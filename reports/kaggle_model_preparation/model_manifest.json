@@ -1,0 +1,22 @@
+{
+  "model": "roman-bushuiev/DreaMS",
+  "revision": "c81a62766b10dd1d39fcda3edec5ef88623e5f6b",
+  "file": "DreaMS_embedding_model_torchscript.pt",
+  "sha256": "df69866990b194b27d5497e440f87f6ceca568ee512e7c22cb1f278721376f0c",
+  "bytes": 468475544,
+  "source_url": "https://huggingface.co/roman-bushuiev/DreaMS/resolve/c81a62766b10dd1d39fcda3edec5ef88623e5f6b/DreaMS_embedding_model_torchscript.pt",
+  "settings": {
+    "model_name": "DreaMS",
+    "embedding_dim": 1024,
+    "prec_intens": 1.1,
+    "n_highest_peaks": 100
+  },
+  "forward_schema": "forward(__torch__.dreams.models.heads.heads.ContrastiveHead self, Tensor spec) -> Tensor",
+  "torch": "2.11.0+cpu",
+  "license": "Hugging Face model card MIT; upstream Zenodo weight attribution CC BY 4.0 retained",
+  "host_permission": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745604",
+  "storage": "Kaggle versioned notebook output; no local model download",
+  "seconds": 5.955028454000001,
+  "training": false,
+  "quality_improvement_measured": false
+}

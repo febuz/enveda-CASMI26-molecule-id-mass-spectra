@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "platform": "kaggle_cpu",
+  "internet_required_at_inference": false,
+  "gpu_used": false,
+  "model": "MIST MSG noaug",
+  "source_revision": "48e339be6535546c87ba4f6b81a0f787c2e4ac40",
+  "fingerprint_shape": [
+    8,
+    4096
+  ],
+  "prediction_range": [
+    3.017424035078875e-07,
+    0.9993930459022522
+  ],
+  "repeat_consistent": true,
+  "two_forward_seconds": 0.4740695730000084,
+  "cached_validation_spectra": 19429,
+  "input_target_fingerprints_used": false,
+  "casmi_raw_spectrum_featurizer_tested": false,
+  "candidate_ranking_quality_measured": false,
+  "glacier_checkpoint_format_verified": true,
+  "glacier_forward_tested": false,
+  "seconds": 5.800934838999979,
+  "colab_tested": false,
+  "production_promoted": false,
+  "warning": "Functional test on publisher MSG spectrum-only cache. No CASMI MRR improvement or formula inference claim."
+}

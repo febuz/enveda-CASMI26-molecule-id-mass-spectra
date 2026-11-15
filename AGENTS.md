@@ -19,3 +19,5 @@
 - Keep API tokens, full data, wheels and model binaries out of Git. Store data
   and models in the private Kaggle assets dataset and retain hashes/provenance.
 - Do not modify the separate snelstart_auto accounting repository for this task.
+
+- All new model/data tests run remotely: Kaggle CPU for functional checks/ablations, Colab for GPU training. Do not restore large datasets or run experiments on the laptop. Local code generation, Git and small evidence handling are allowed.

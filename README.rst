@@ -6,6 +6,15 @@ The implementation is a measured retrieval baseline with experimental learned
 rerankers. No leaderboard performance or medal is claimed without an official
 submission result.
 
+For a new machine or a new agent, start with `docs/HANDOFF.rst <docs/HANDOFF.rst>`_.
+It gives remote-only execution commands, dependency order, evidence paths,
+validation rules, storage cleanup and the exact remaining work. Review
+`docs/PRIOR_COMPETITIONS_AND_MODELS.rst <docs/PRIOR_COMPETITIONS_AND_MODELS.rst>`_
+for historical notebook findings and pretrained-model decisions.
+
+All new model/data tests run remotely. Keep datasets and weights on Kaggle;
+use Colab for GPU training. The laptop is only a code/control/evidence host.
+
 Artifacts
 ---------
 
@@ -15,9 +24,31 @@ Artifacts
 * ``VERSIONS.csv`` / ``VERSIONS.json``: model/code/data versions and measured scores.
 * ``reports/medal_targets.json``: dated public leaderboard medal targets.
 * ``reports/CASMI26_aanpak_en_metingen.html``: methods, budgets and limitations.
+* ``reports/run_index.json``: new remote jobs, versions and report paths.
+* ``reports/kaggle_integration/integration_report.json``: offline DreaMS and
+  17.6-million-row PubChem functional test; no quality gain implied.
+* ``reports/research/``: pinned notebook/code hashes, model metadata and host
+  permission summaries. These distinguish allowed MSG from prohibited NIST weights.
 
 Current evidence
 ----------------
+
+The new Kaggle CPU audit (156 development / 120 fresh audit identities) improves
+MRR@25 from **0.40266 to 0.60932**, an absolute **+0.20666** and relative **+51.32%**.
+Top-1 increases from 27.5% to 45.8%; top-25 from 80.8% to 95.0%. The paired
+95% interval for the MRR delta is [+0.13713, +0.27799]. Features and ensemble
+weights were selected using development OOF only. Correct targets remain in the
+candidate catalog, and the natural-product subset scores 0.49645 versus 0.72219
+for synthetic compounds. This is not an official leaderboard or de novo score.
+
+The new DreaMS and MIST offline functional tests pass on Kaggle CPU. DreaMS was
+tested on three positive fixture spectra; MIST on eight public MSG cached inputs.
+GLACIER checkpoint format was verified, but its forward pass remains untested.
+These checks do not establish their quality contribution to the ensemble.
+
+The new ranker remains experimental: Colab parity and final inference integration
+are pending. The historical baseline evidence is retained below for comparison
+of methods and platforms, not a direct comparison of different audit cohorts.
 
 * 275,810 raw training structure keys and 479,689 COCONUT structure keys;
   these counts are not a metric-deduplicated union.

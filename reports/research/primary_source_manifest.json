@@ -1,0 +1,423 @@
+{
+  "captured_utc": "2026-11-15T06:47:01.728326+00:00",
+  "policy": "Review only; no third-party notebook execution. License and checkpoint lineage are separate gates.",
+  "sources": [
+    {
+      "repo": "pluskal-lab/MassSpecGym",
+      "url": "https://github.com/pluskal-lab/MassSpecGym",
+      "commit": "f259fe3780d5bd227fc6ece36ce6f397c2eef716",
+      "license": "MIT",
+      "notebook_paths": [
+        "notebooks/dataset_analysis/analyze_leakage.ipynb",
+        "notebooks/dataset_analysis/dataset_statistics.ipynb",
+        "notebooks/dataset_analysis/dataset_statistics_main.ipynb",
+        "notebooks/dataset_analysis/examples.ipynb",
+        "notebooks/dataset_construction/1_Load_data_from_repositories.ipynb",
+        "notebooks/dataset_construction/2_clean_library.ipynb",
+        "notebooks/dataset_construction/3_remove_duplicates_and_profiled_spectra.ipynb",
+        "notebooks/dataset_construction/4_standardization_and_cleaning.ipynb",
+        "notebooks/dataset_construction/5_split.ipynb",
+        "notebooks/dataset_construction/6_final_postprocessing.ipynb",
+        "notebooks/dataset_construction/7_format_conversions.ipynb",
+        "notebooks/demo.ipynb",
+        "notebooks/evaluation.ipynb",
+        "notebooks/massspecgym_in_the_wild/massspecgym_v1.5_validation.ipynb",
+        "notebooks/readme_demo.ipynb",
+        "notebooks/retrieval_candidates_construction/1_biodb_analysis.ipynb",
+        "notebooks/retrieval_candidates_construction/2_download_pubchem.ipynb",
+        "notebooks/retrieval_candidates_construction/3_generate_retrieval_candidates.ipynb",
+        "notebooks/retrieval_candidates_construction/4_analyze_retrieval_candidates.ipynb",
+        "notebooks/simulation/evaluation.ipynb"
+      ],
+      "reviewed_files": [
+        {
+          "path": "notebooks/demo.ipynb",
+          "sha256": "c45ad834237d50caa632d0e578eb0010734f02df37437b51429c47d570db97d4",
+          "bytes": 124637,
+          "url": "https://github.com/pluskal-lab/MassSpecGym/blob/f259fe3780d5bd227fc6ece36ce6f397c2eef716/notebooks/demo.ipynb",
+          "code_cells": 19,
+          "code_lines": 514,
+          "executed_by_us": false,
+          "imports": [
+            "from pathlib import Path",
+            "import pandas as pd",
+            "import torch",
+            "import pytorch_lightning as pl",
+            "from pytorch_lightning import Trainer",
+            "import massspecgym.utils as utils",
+            "from massspecgym.data import MassSpecDataset, RetrievalDataset, MassSpecDataModule",
+            "from massspecgym.data.transforms import SpecTokenizer, MolFingerprinter, SpecBinner",
+            "from massspecgym.models.retrieval import DeepSetsRetrieval, RandomRetrieval, FingerprintFFNRetrieval, FromDictRetrieval",
+            "from massspecgym.models.de_novo import DummyDeNovo, RandomDeNovo, SmilesTransformer",
+            "from massspecgym.models.tokenizers import SmilesBPETokenizer, SelfiesTokenizer",
+            "import os",
+            "import torch",
+            "from torch.utils.data import DataLoader",
+            "import pytorch_lightning as pl",
+            "from pytorch_lightning.callbacks import ModelCheckpoint",
+            "import os",
+            "import wandb",
+            "from massspecgym.data.datasets import SimulationDataset, RetrievalSimulationDataset",
+            "from massspecgym.data.transforms import SpecToMzsInts, MolToPyG, StandardMeta, MolToFingerprints",
+            "from massspecgym.models.simulation.fp import FPSimulationMassSpecGymModel",
+            "from massspecgym.models.simulation.gnn import GNNSimulationMassSpecGymModel",
+            "from massspecgym.models.simulation.prec_only import PrecOnlySimulationMassSpecGymModel",
+            "from massspecgym.simulation_utils.run_utils import load_config, get_split_ss"
+          ]
+        },
+        {
+          "path": "notebooks/evaluation.ipynb",
+          "sha256": "b295150692532123555c38418a7dbc12df4ea88f7bd1f0ab25f71d2563734a6b",
+          "bytes": 22652,
+          "url": "https://github.com/pluskal-lab/MassSpecGym/blob/f259fe3780d5bd227fc6ece36ce6f397c2eef716/notebooks/evaluation.ipynb",
+          "code_cells": 9,
+          "code_lines": 85,
+          "executed_by_us": false,
+          "imports": [
+            "import random",
+            "from pathlib import Path",
+            "import numpy as np",
+            "import pandas as pd",
+            "import seaborn as sns",
+            "from scipy.stats import bootstrap",
+            "from tqdm import tqdm"
+          ]
+        },
+        {
+          "path": "notebooks/dataset_analysis/analyze_leakage.ipynb",
+          "sha256": "cb9a6c797b363883ebcd0c00c697c9a6b78e23eb3934547dc6135a28f248c3d1",
+          "bytes": 1028630,
+          "url": "https://github.com/pluskal-lab/MassSpecGym/blob/f259fe3780d5bd227fc6ece36ce6f397c2eef716/notebooks/dataset_analysis/analyze_leakage.ipynb",
+          "code_cells": 13,
+          "code_lines": 135,
+          "executed_by_us": false,
+          "imports": [
+            "import collections",
+            "import random",
+            "import math",
+            "import itertools",
+            "import numpy as np",
+            "import pandas as pd",
+            "from pandarallel import pandarallel",
+            "import seaborn as sns",
+            "import matplotlib.pyplot as plt",
+            "from rdkit import Chem",
+            "from rdkit.Chem import DataStructs",
+            "from tqdm import tqdm",
+            "from sklearn.model_selection import train_test_split",
+            "import massspecgym.utils as utils"
+          ]
+        },
+        {
+          "path": "notebooks/massspecgym_in_the_wild/massspecgym_v1.5_validation.ipynb",
+          "sha256": "892ca1586feb4af2aefbf9a030e9174dfeb97cca1595171a1547754bf6637554",
+          "bytes": 312852,
+          "url": "https://github.com/pluskal-lab/MassSpecGym/blob/f259fe3780d5bd227fc6ece36ce6f397c2eef716/notebooks/massspecgym_in_the_wild/massspecgym_v1.5_validation.ipynb",
+          "code_cells": 11,
+          "code_lines": 405,
+          "executed_by_us": false,
+          "imports": [
+            "from pathlib import Path",
+            "import json, random",
+            "from collections import Counter",
+            "import numpy as np",
+            "import pandas as pd",
+            "import matplotlib.pyplot as plt",
+            "from rdkit import Chem, RDLogger",
+            "from rdkit.Chem import rdMolDescriptors",
+            "from rdkit.Chem.inchi import MolToInchi, InchiToInchiKey",
+            "import massspecgym.utils as utils",
+            "import re",
+            "import os",
+            "import wandb"
+          ]
+        },
+        {
+          "path": "README.md",
+          "sha256": "08bf3607e6e2e5462b81eac85d0e71d9d23ce1c9bf1a370c9d1079ecd60ee2d8",
+          "bytes": 12301,
+          "url": "https://github.com/pluskal-lab/MassSpecGym/blob/f259fe3780d5bd227fc6ece36ce6f397c2eef716/README.md"
+        }
+      ]
+    },
+    {
+      "repo": "boschresearch/BCAI_kaggle_CHAMPS",
+      "url": "https://github.com/boschresearch/BCAI_kaggle_CHAMPS",
+      "commit": "4a42e18b5b88043fb40ec15289216a1d88789698",
+      "license": "MIT",
+      "notebook_paths": [],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "9d2a094bc7d87989b203d9281f14e38571b06a78f3c759a760c5819ed94d382c",
+          "bytes": 4727,
+          "url": "https://github.com/boschresearch/BCAI_kaggle_CHAMPS/blob/4a42e18b5b88043fb40ec15289216a1d88789698/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "62cc37899dbc44214c6e90ddfa5479ef9b7aaf89b5b904f57d5aac8cc4f9e9e2",
+          "bytes": 1071,
+          "url": "https://github.com/boschresearch/BCAI_kaggle_CHAMPS/blob/4a42e18b5b88043fb40ec15289216a1d88789698/LICENSE"
+        }
+      ]
+    },
+    {
+      "repo": "voanhkha/champs_kaggle_molecular_challenge_2019",
+      "url": "https://github.com/voanhkha/champs_kaggle_molecular_challenge_2019",
+      "commit": "7c453322e1a3cccc483f64ab810597295c496c2a",
+      "license": null,
+      "notebook_paths": [
+        "Feature_Permutation_Importance.ipynb",
+        "other_utility_code/rdkit.ipynb"
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "0ba13b963764f3e8514315a704339d7c5781bd0c789284de3759770de1480858",
+          "bytes": 1683,
+          "url": "https://github.com/voanhkha/champs_kaggle_molecular_challenge_2019/blob/7c453322e1a3cccc483f64ab810597295c496c2a/README.md"
+        },
+        {
+          "path": "Feature_Permutation_Importance.ipynb",
+          "sha256": "0e02f7d2df56924b6a6edd3425cef04046d3ae0db0d4c3fad880161807b110c3",
+          "bytes": 41554,
+          "url": "https://github.com/voanhkha/champs_kaggle_molecular_challenge_2019/blob/7c453322e1a3cccc483f64ab810597295c496c2a/Feature_Permutation_Importance.ipynb",
+          "code_cells": 8,
+          "code_lines": 258,
+          "executed_by_us": false,
+          "imports": [
+            "import numpy as np",
+            "import pandas as pd",
+            "import os",
+            "import time",
+            "import datetime",
+            "import gc",
+            "from sklearn.preprocessing import LabelEncoder",
+            "from sklearn.model_selection import GroupKFold, train_test_split, KFold",
+            "from sklearn.metrics import mean_absolute_error as mae",
+            "import matplotlib.pyplot as plt",
+            "import seaborn as sns",
+            "from tqdm import tqdm_notebook as tqdm",
+            "from catboost import CatBoostRegressor, Pool",
+            "import lightgbm as lgb",
+            "import catboost",
+            "import xgboost as xgb",
+            "import warnings"
+          ]
+        },
+        {
+          "path": "other_utility_code/rdkit.ipynb",
+          "sha256": "c3a8622d03c09872a53dfbc7ec0fcddd427d8b421ec8f1391fb165cb00a79b9e",
+          "bytes": 194572,
+          "url": "https://github.com/voanhkha/champs_kaggle_molecular_challenge_2019/blob/7c453322e1a3cccc483f64ab810597295c496c2a/other_utility_code/rdkit.ipynb",
+          "code_cells": 18,
+          "code_lines": 91,
+          "executed_by_us": false,
+          "imports": [
+            "import numpy as np, pandas as pd",
+            "from rdkit import Chem",
+            "from rdkit.Chem import AllChem",
+            "from rdkit.Chem.Draw import IPythonConsole #Needed to show molecules",
+            "from rdkit.Chem import Draw",
+            "from rdkit.Chem.Draw.MolDrawing import MolDrawing, DrawingOptions #Only needed if modifying defaults",
+            "from rdkit.Chem.rdmolops import SanitizeFlags",
+            "from IPython.display import SVG",
+            "from xyz2mol import xyz2mol, xyz2AC, AC2mol, read_xyz_file",
+            "from pathlib import Path",
+            "import pickle",
+            "from cairosvg import svg2png",
+            "import matplotlib.pyplot as plt",
+            "import matplotlib.image as mpimg",
+            "from tqdm import tqdm_notebook as tqdm"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "pluskal-lab/DreaMS",
+      "url": "https://github.com/pluskal-lab/DreaMS",
+      "commit": "dbec3a0b514a99e5056cfccde4559fda8cfe8129",
+      "license": "MIT",
+      "notebook_paths": [
+        "dreams/algorithms/murcko_hist/murcko_hist_examples.ipynb",
+        "experiments/ablation/lr_bs.ipynb",
+        "experiments/ablation/ssl_ablation.ipynb",
+        "experiments/attention_heads_analysis/attention_heads_analysis.ipynb",
+        "experiments/attention_heads_analysis/fragmentation_trees.ipynb",
+        "experiments/clustering/clustering_evaluation.ipynb",
+        "experiments/dreams_atlas/DreaMS_altlas_TMAP.ipynb",
+        "experiments/dreams_atlas/DreaMS_atlas_local_example.ipynb",
+        "experiments/dreams_atlas/DreaMS_atlas_stats.ipynb",
+        "experiments/embeddings_projections/adducts.ipynb",
+        "experiments/embeddings_projections/umap_embeddings.ipynb",
+        "experiments/embeddings_projections/umap_ssl_abstract.ipynb",
+        "experiments/fluorine_detection/fluorine_detection.ipynb",
+        "experiments/foodomics/foodomics.ipynb",
+        "experiments/lsh_estimations/lsh_gems.ipynb",
+        "experiments/lsh_estimations/lsh_mona.ipynb",
+        "experiments/mol_emergence_from_ssl/mol_emergence_from_ssl.ipynb",
+        "experiments/mol_props/baselines.ipynb",
+        "experiments/mol_props/props_analysis.ipynb",
+        "experiments/spec_sim/contrastive_dataset_sampling.ipynb",
+        "experiments/spec_sim/mol_sim_corr.ipynb",
+        "experiments/spec_sim/spec_retrieval.ipynb",
+        "tutorials/atlas.ipynb",
+        "tutorials/compute_embeddings.ipynb",
+        "tutorials/constructing_gems.ipynb",
+        "tutorials/dreams_fluorine.ipynb",
+        "tutorials/fine_tuning.ipynb",
+        "tutorials/library_matching.ipynb",
+        "tutorials/lsh_clustering.ipynb",
+        "tutorials/msdata.ipynb",
+        "tutorials/murcko_hist_split.ipynb",
+        "tutorials/networking.ipynb",
+        "tutorials/pre_trained_module.ipynb",
+        "tutorials/pre_training.ipynb",
+        "tutorials/spectral_quality.ipynb"
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "a6afe934f9894cc71fb9b561c7a122d043b377c27b3fc6f18505fe65b6226256",
+          "bytes": 9295,
+          "url": "https://github.com/pluskal-lab/DreaMS/blob/dbec3a0b514a99e5056cfccde4559fda8cfe8129/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "747bb9267b9d0e006a0486165ac2c9d5bd6481dfa7aefe808832703224af005d",
+          "bytes": 1071,
+          "url": "https://github.com/pluskal-lab/DreaMS/blob/dbec3a0b514a99e5056cfccde4559fda8cfe8129/LICENSE"
+        },
+        {
+          "path": "dreams/algorithms/murcko_hist/murcko_hist_examples.ipynb",
+          "sha256": "de283eeb3394979cb0b471b14dc0c1b731726a1a798593fef289537ce80b1827",
+          "bytes": 324317,
+          "url": "https://github.com/pluskal-lab/DreaMS/blob/dbec3a0b514a99e5056cfccde4559fda8cfe8129/dreams/algorithms/murcko_hist/murcko_hist_examples.ipynb",
+          "code_cells": 8,
+          "code_lines": 22,
+          "executed_by_us": false,
+          "imports": [
+            "from rdkit import Chem",
+            "from rdkit.Chem.Draw import IPythonConsole",
+            "from murcko_hist import murcko_hist"
+          ]
+        },
+        {
+          "path": "experiments/ablation/lr_bs.ipynb",
+          "sha256": "68971a29439cfeec6cd8736687d300d9fc1294acd697ed2c2e01fa159061b13c",
+          "bytes": 47616,
+          "url": "https://github.com/pluskal-lab/DreaMS/blob/dbec3a0b514a99e5056cfccde4559fda8cfe8129/experiments/ablation/lr_bs.ipynb",
+          "code_cells": 6,
+          "code_lines": 19,
+          "executed_by_us": false,
+          "imports": [
+            "from msml.experiments.ablation.ablation import *",
+            "import matplotlib.pyplot as plt",
+            "import seaborn as sns",
+            "from msml.utils.plots import init_plotting"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "coleygroup/ms-pred",
+      "url": "https://github.com/coleygroup/ms-pred",
+      "commit": "e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6",
+      "license": "MIT",
+      "notebook_paths": [
+        "notebooks/iceberg_2024_analy_chem/iceberg_demo.ipynb",
+        "notebooks/iceberg_2024_analy_chem/iceberg_fig_cosine.ipynb",
+        "notebooks/iceberg_2024_analy_chem/iceberg_fig_qualitative.ipynb",
+        "notebooks/iceberg_2024_analy_chem/iceberg_fig_retrieval.ipynb",
+        "notebooks/iceberg_2024_analy_chem/iceberg_fig_tree.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_demo_pubchem_elucidation.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_fig_qualitative.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_fig_quantitative.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_fig_visual_msms.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_pesticide_kinetics.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_pooled_cn_coupling.ipynb",
+        "notebooks/iceberg_2025_biorxiv/iceberg_withanolide_elucidation.ipynb",
+        "notebooks/iceberg_2025_biorxiv/sirius_eval_msnlib.ipynb",
+        "notebooks/scarf_2023_neurips/scarf_demo.ipynb",
+        "notebooks/scarf_2023_neurips/scarf_fig_coverage.ipynb",
+        "notebooks/scarf_2023_neurips/scarf_fig_data.ipynb",
+        "notebooks/scarf_2023_neurips/scarf_fig_retrieval.ipynb",
+        "notebooks/scarf_2023_neurips/scarf_fig_weave.ipynb"
+      ],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "7c971d39e935f46125db2a6859d2f6130996794abeaab4375740bb44ce88529e",
+          "bytes": 33247,
+          "url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "611892e1b74471385c70d627fbc8466ba143ff6e92a17e32e9d937da67c62d0c",
+          "bytes": 1071,
+          "url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/LICENSE"
+        },
+        {
+          "path": "notebooks/iceberg_2024_analy_chem/iceberg_demo.ipynb",
+          "sha256": "8073bd8d05053bb0c4bc2aac0dffc6bb46c6761e58855b66df565d9ec4d8a0fe",
+          "bytes": 204143,
+          "url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/notebooks/iceberg_2024_analy_chem/iceberg_demo.ipynb",
+          "code_cells": 11,
+          "code_lines": 108,
+          "executed_by_us": false,
+          "imports": [
+            "import pandas as pd",
+            "import numpy as np",
+            "from collections import defaultdict",
+            "import ms_pred.magma.fragmentation as fe",
+            "from ms_pred.common.plot_utils import *",
+            "from ms_pred.iceberg import joint_model"
+          ]
+        },
+        {
+          "path": "notebooks/iceberg_2024_analy_chem/iceberg_fig_cosine.ipynb",
+          "sha256": "77b38298eb84877d3b6544c5017af965f6021d899956c036a32d4708f8684415",
+          "bytes": 304501,
+          "url": "https://github.com/coleygroup/ms-pred/blob/e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6/notebooks/iceberg_2024_analy_chem/iceberg_fig_cosine.ipynb",
+          "code_cells": 23,
+          "code_lines": 453,
+          "executed_by_us": false,
+          "imports": [
+            "from pathlib import Path",
+            "import pandas as pd",
+            "import numpy as np",
+            "import yaml",
+            "from ms_pred.common.plot_utils import *",
+            "from collections import defaultdict",
+            "from scipy.stats import sem",
+            "import random",
+            "import tdc",
+            "from rdkit.Chem import Descriptors",
+            "from ms_pred import common"
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "OpenDFM/MS-BART",
+      "url": "https://github.com/OpenDFM/MS-BART",
+      "commit": "44c7e852d75690c72ea9e52165cc7ddbb7fac3af",
+      "license": "MIT",
+      "notebook_paths": [],
+      "reviewed_files": [
+        {
+          "path": "README.md",
+          "sha256": "6247f9bbe44e5d9329a3752359edbd78a1e1f2706b1e6770660f971f7b29e366",
+          "bytes": 11215,
+          "url": "https://github.com/OpenDFM/MS-BART/blob/44c7e852d75690c72ea9e52165cc7ddbb7fac3af/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "ceb6c031be58374ec3c5411ced4d80673d14f49349b95386a52ca58b13afd094",
+          "bytes": 1086,
+          "url": "https://github.com/OpenDFM/MS-BART/blob/44c7e852d75690c72ea9e52165cc7ddbb7fac3af/LICENSE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "version": "2026-11-15.fragment.audit",
+  "platform": "kaggle_cpu",
+  "primary_metric": "MRR@25",
+  "selection_sha256": "d1014a5465040bcc66b7d5a485599e9c5eee5032300446b68d06234213c48d9b",
+  "audit_identities": 120,
+  "development_identities": 156,
+  "metrics": {
+    "analog": {
+      "mrr25": 0.40265788023553206,
+      "top1": 0.275,
+      "top5": 0.5666666666666667,
+      "top10": 0.6833333333333333,
+      "top25": 0.8083333333333333,
+      "molecules": 120
+    },
+    "selected": {
+      "mrr25": 0.6093164699454661,
+      "top1": 0.4583333333333333,
+      "top5": 0.8,
+      "top10": 0.8666666666666667,
+      "top25": 0.95,
+      "molecules": 120
+    }
+  },
+  "per_cohort": {
+    "np": {
+      "analog": {
+        "mrr25": 0.3962037085472272,
+        "top1": 0.26666666666666666,
+        "top5": 0.5666666666666667,
+        "top10": 0.6833333333333333,
+        "top25": 0.8333333333333334,
+        "molecules": 60
+      },
+      "selected": {
+        "mrr25": 0.49644709333008563,
+        "top1": 0.31666666666666665,
+        "top5": 0.7166666666666667,
+        "top10": 0.8166666666666667,
+        "top25": 0.9166666666666666,
+        "molecules": 60
+      }
+    },
+    "synthetic": {
+      "analog": {
+        "mrr25": 0.4091120519238369,
+        "top1": 0.2833333333333333,
+        "top5": 0.5666666666666667,
+        "top10": 0.6833333333333333,
+        "top25": 0.7833333333333333,
+        "molecules": 60
+      },
+      "selected": {
+        "mrr25": 0.7221858465608465,
+        "top1": 0.6,
+        "top5": 0.8833333333333333,
+        "top10": 0.9166666666666666,
+        "top25": 0.9833333333333333,
+        "molecules": 60
+      }
+    }
+  },
+  "absolute_mrr_delta": 0.20665858970993412,
+  "relative_mrr_change": 0.5132361735701051,
+  "paired_stratified_bootstrap_delta95": [
+    0.1371250622100553,
+    0.2779882723961925
+  ],
+  "selected_mrr95": [
+    0.5432624997462752,
+    0.6761807220623756
+  ],
+  "candidate_recall": 1.0,
+  "improved_identities": 70,
+  "worsened_identities": 21,
+  "unchanged_identities": 29,
+  "seconds": 10.540019400000347,
+  "gold_probability": null,
+  "target_gold_probability": 0.8,
+  "gold_probability_reason": "No official score or validated local-to-private-rank calibration. Validation bootstrap is not probability of a gold medal.",
+  "rmse": null,
+  "rmse_reason": "Structure retrieval uses MRR@25, not regression.",
+  "log_loss": null,
+  "brier": null,
+  "probability_metric_reason": "LambdaRank outputs are uncalibrated ranking scores.",
+  "training": {
+    "lightgbm": "4.6.0",
+    "gpu_used": false,
+    "folds": 3,
+    "rounds": 120
+  },
+  "validation_scope": "Unseen spectra/metric identities, but target structures remain in the candidate catalog; not de novo performance.",
+  "production_promoted": false,
+  "colab_tested": false
+}

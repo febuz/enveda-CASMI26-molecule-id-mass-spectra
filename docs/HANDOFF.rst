@@ -1,0 +1,167 @@
+CASMI26 handoff: remote execution and evidence
+============================================
+
+This repository belongs to Edwin Hauwert. Keep it private. Kaggle user:
+``develuse``. No official submission score is implied by a completed notebook.
+
+Start here on another computer
+-----------------------------
+
+1. Clone ``febuz/enveda-CASMI26-molecule-id-mass-spectra`` and read
+   ``AGENTS.md``, ``README.rst`` and ``VERSIONS.json``.
+2. Install only control tools on the laptop: Git, Python and the Kaggle CLI.
+   Authenticate with your own Kaggle credentials. Do not copy tokens into
+   notebooks, command files, Git or documentation.
+3. Open the existing private notebooks on Kaggle. Large data, caches and model
+   weights stay there. The local scripts generate/upload notebooks and fetch
+   small reports; they are not instructions to run model tests locally.
+4. Confirm notebook version, source hashes and dataset manifest before comparing
+   scores. Preserve every audit result, including unsuccessful experiments.
+
+Kaggle jobs and their order
+--------------------------
+
+* ``develuse/casmi26-approved-model-preparation``: internet-enabled CPU job.
+  Downloads the official DreaMS TorchScript checkpoint at a pinned HF revision,
+  checks its published LFS SHA-256 and exports a model manifest.
+* ``develuse/casmi26-approved-model-offline-functional-test``: offline CPU job.
+  Depends on that preparation output, our assets dataset and the public
+  ``rishavae/casmi-2026-candidate-database``. Checks baseline retrieval, DreaMS
+  embeddings, a small illustrative fusion and streaming candidate retrieval.
+  Its same-fixture neighbors are ONLY a functional check, not a quality score.
+* ``develuse/casmi26-fragment-ablation-and-audit``: offline CPU experiment.
+  Builds fresh features and evaluates a development-selected ranker on a new
+  120-identity audit. Uses competition train data and our assets, not hidden
+  test labels. Does not train neural models or consume GPU quota.
+* ``develuse/casmi26-msg-model-artifact-preparation``: internet-enabled CPU job.
+  Downloads official MIST MSG noaug, GLACIER MSG, a small MSG feature cache,
+  and pinned source code. Validates publisher MD5 and records SHA-256.
+* ``develuse/casmi26-mist-msg-offline-functional-test``: offline CPU job.
+  Depends on the MSG preparation output. Tests one spectrum-only input batch
+  with pretrained MIST; separately checks GLACIER checkpoint format.
+  It does not yet test GLACIER forward inference or raw CASMI featurization.
+* ``develuse/casmi26-colab-training-and-selection``: historical CPU Kaggle
+  compatibility job / portable Colab training notebook. Long GPU training is
+  enabled only in Colab. Original candidate ranker was not promoted.
+* ``develuse/casmi26-offline-ensemble-inference``: production baseline,
+  internet disabled. Writes ``submission.csv``. New research branches remain
+  outside production selection until quality and platform checks pass.
+
+Each URL is ``https://www.kaggle.com/code/`` followed by its identifier above.
+Preparation internet access is separate from competition inference, which must
+remain offline. All jobs are private. No automatic official submission occurs.
+
+Remote control commands
+-----------------------
+
+The generated notebook files contain their shared source; uploading them does
+not require local raw data or model weights::
+
+    python make_integration_notebooks.py
+    python make_mist_notebooks.py
+    kaggle kernels push -p kaggle/casmi26-approved-model-preparation --timeout 3600
+    kaggle kernels status develuse/casmi26-approved-model-preparation
+
+Wait for preparation to be COMPLETE before launching a dependent offline job::
+
+    kaggle kernels push -p kaggle/casmi26-approved-model-offline-functional-test --timeout 32400
+    kaggle kernels push -p kaggle/casmi26-fragment-ablation-and-audit --timeout 32400
+    kaggle kernels push -p kaggle/casmi26-msg-model-artifact-preparation --timeout 3600
+    kaggle kernels status develuse/casmi26-msg-model-artifact-preparation
+    kaggle kernels push -p kaggle/casmi26-mist-msg-offline-functional-test --timeout 32400
+
+``kaggle_workflow.py`` wraps the first three jobs. Fetch only evidence files::
+
+    python kaggle_workflow.py reports functional --version 1
+    python kaggle_workflow.py reports audit --version 1
+
+For MIST use an explicit small-file filter; do not download the weight outputs::
+
+    kaggle kernels output develuse/casmi26-mist-msg-offline-functional-test/1 \
+      -p reports/remote_runs/mist/v1 --file-pattern '^mist_functional_report.json$' -q
+
+The Kaggle platform retains raw caches, predictions, model files and complete
+output listings. The repository retains the small reports, source snapshots or
+their pinned download instructions, and evidence hashes. Use versioned output
+references (``/1`` etc.) for readback; never silently overwrite a historical run.
+
+Metrics and comparison protocol
+-------------------------------
+
+The contest metric is mean reciprocal rank at 25. Higher is better. Record:
+MRR@25, top-1, top-5, top-10, top-25, candidate recall, absolute and relative MRR
+delta, per-cohort results, identity count and a paired confidence interval.
+
+RMSE is not meaningful for this structure-ranking target. LambdaRank scores are
+not class probabilities, so log loss and Brier remain null unless a separate
+calibration protocol is fitted on development data and tested independently.
+Neural fingerprint BCE/Tanimoto are model diagnostics, not contest MRR.
+
+The old 156-identity cohort has been examined. It is now development data.
+The new audit uses 60 natural-product and 60 synthetic identities, chosen with
+seed 20261115; all 276 development/audit identities and metric aliases are
+excluded from the reference spectra. The target structure remains in the
+candidate catalog. This is retrieval validation, not de novo success.
+
+Freeze ``frozen_plan.json`` before feature scoring and
+``frozen_selection.json`` before computing audit metrics. Select feature family
+and fusion weights using 3 grouped development OOF folds. Report the fresh audit
+once and do not tune again on its outcome. A future model-selection cycle needs
+another untouched audit or a nested validation protocol.
+
+Compare models on identical candidates, reference exclusions and identities.
+The v1 71-identity holdout and new 120-identity audit are different cohorts:
+their scores cannot be used as a direct improvement delta.
+
+An 80% gold probability is a target, not a measured result. Keep
+``gold_probability`` null until an official score and a defensible calibration
+to final private rank exist. A bootstrap interval on this audit is not a medal
+probability. Public leaderboard cutoffs are dated targets and can change.
+
+Platform and storage policy
+---------------------------
+
+* No further model/data tests on the laptop. Use Kaggle CPU for functional
+  checks and CPU ablations. Use Colab for GPU training and heavy GPU preparation.
+* Kaggle GPU quota is reserved for short compatibility and final inference
+  checks. Both Colab and Kaggle runs must be recorded before claiming parity.
+* RDKit 2026.03.3 is mandatory. Remove stereochemistry before tautomer
+  canonicalization; compare the first InChIKey block and deduplicate top-25.
+* DreaMS adapter currently accepts positive ``[M+H]+`` with precursor <=1000.
+  Other modes/adducts need validated routes; keep the existing baseline fallback.
+* MIST functional prediction uses 4096-bit output. Our old analogue baseline
+  uses 2048-bit fingerprints. Do not mix them without the correct fingerprint
+  specification and a candidate-side adapter. Raw CASMI formula/subformula
+  assignment is not yet validated; never provide true held-out formulae as if
+  the competition supplied them.
+* External candidate IK14 labels are raw source identifiers. Recompute the
+  official metric identity; a raw IK14 is not a scaffold identifier and may not
+  match the tautomer-normalized contest key.
+
+Local cleanup
+-------------
+
+``reports/local_data_cleanup.json`` records deletion of the reproducible local
+competition downloads. ``reports/local_asset_cleanup.json`` records only cache
+files whose hashes match the read-back Kaggle v4 manifest. Scripts, reports,
+credentials and unrelated user documents were preserved. Future runs attach
+the competition and private assets directly on Kaggle, rather than restoring
+datasets onto this laptop.
+
+Open implementation work
+------------------------
+
+1. Complete raw CASMI -> MIST formula/subformula features without oracle input.
+2. Run DreaMS reference embedding preparation in Colab; exclude all future
+   validation identities and keep nearest structural neighbors as diagnostics.
+3. Validate GLACIER's exact optional environment and candidate-forward adapter.
+4. Benchmark broader candidate coverage and candidate dilution together. More
+   molecules can increase recall while reducing top-25 precision and runtime.
+5. Add generative FRIGID / MS-BART only with permitted checkpoints, predicted
+   formula handling and a measured budget. Then calibrate ensemble weights on
+   OOF predictions and evaluate a new independent audit.
+6. Execute the same fixtures on Colab and Kaggle before promotion. Record an
+   official public submission score separately from all local/audit scores.
+
+Do not restart the research from scratch: inspect ``reports/research/`` and
+``reports/run_index.json`` first for source hashes, notebook versions and status.

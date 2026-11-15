@@ -1,0 +1,43 @@
+{
+  "status": "prepared",
+  "source_repository": "coleygroup/MIST",
+  "source_revision": "48e339be6535546c87ba4f6b81a0f787c2e4ac40",
+  "weight_source": "https://zenodo.org/records/23303289",
+  "license": "MIT",
+  "training_variant": "MassSpecGym no synthetic augmentation",
+  "host_permission": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742991",
+  "glacier_host_permission": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744338",
+  "files": [
+    {
+      "name": "mist_source.zip",
+      "url": "https://api.github.com/repos/coleygroup/MIST/zipball/48e339be6535546c87ba4f6b81a0f787c2e4ac40",
+      "bytes": 137974,
+      "sha256": "af107fdd5c0836efee1f5009d87fa82c418a121bd5da563937c5db2957eee860",
+      "upstream_md5": null
+    },
+    {
+      "name": "mist_msg_noaug.ckpt",
+      "url": "https://zenodo.org/api/records/23303289/files/mist_msg_noaug.ckpt/content",
+      "bytes": 289222619,
+      "sha256": "6f8df582df36aa4a984f120efee14ee0a62f3a7723caa770b856a6e704236727",
+      "upstream_md5": "80594e4dfd82d15fb32a3b186e686b6b"
+    },
+    {
+      "name": "glacier_msg.ckpt",
+      "url": "https://zenodo.org/api/records/23303289/files/glacier_msg.ckpt/content",
+      "bytes": 54264785,
+      "sha256": "f43322c71802eafd1fe35886598df9b95649c9074a24d5fb5b84733159ea8fdb",
+      "upstream_md5": "66bb00aaa652a21cca94e254b38554e5"
+    },
+    {
+      "name": "msg_compact.tar.gz",
+      "url": "https://zenodo.org/api/records/23303289/files/msg_compact.tar.gz/content",
+      "bytes": 15682874,
+      "sha256": "a19e657a802cf5869d97b3486c7ce41021cba9c9a6279818e5d186307e3e7a35",
+      "upstream_md5": "13e86837ee49ea81e15f3d096cc636ec"
+    }
+  ],
+  "seconds": 221.09650021599998,
+  "model_forward_tested": false,
+  "gpu_used": false
+}

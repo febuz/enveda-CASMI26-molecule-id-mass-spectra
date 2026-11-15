@@ -1,0 +1,146 @@
+{
+  "created_utc": "2026-11-15T07:36:09.189100+00:00",
+  "chosen_on": "156 identity-grouped development OOF only",
+  "chosen": {
+    "family": "fragment_ranker",
+    "ranker_weight": 0.75,
+    "mrr25": 0.5952957114617629,
+    "top1": 0.46794871794871795,
+    "top5": 0.75,
+    "top10": 0.8589743589743589,
+    "top25": 0.9423076923076923,
+    "molecules": 156
+  },
+  "grid": [
+    {
+      "family": "base_ranker",
+      "ranker_weight": 0.0,
+      "mrr25": 0.37957172457172456,
+      "top1": 0.26282051282051283,
+      "top5": 0.5128205128205128,
+      "top10": 0.6089743589743589,
+      "top25": 0.7051282051282052,
+      "molecules": 156
+    },
+    {
+      "family": "base_ranker",
+      "ranker_weight": 0.25,
+      "mrr25": 0.4119102534892009,
+      "top1": 0.3141025641025641,
+      "top5": 0.5256410256410257,
+      "top10": 0.6282051282051282,
+      "top25": 0.717948717948718,
+      "molecules": 156
+    },
+    {
+      "family": "base_ranker",
+      "ranker_weight": 0.5,
+      "mrr25": 0.4225374330419656,
+      "top1": 0.3141025641025641,
+      "top5": 0.5769230769230769,
+      "top10": 0.6538461538461539,
+      "top25": 0.7307692307692307,
+      "molecules": 156
+    },
+    {
+      "family": "base_ranker",
+      "ranker_weight": 0.75,
+      "mrr25": 0.4131240694657062,
+      "top1": 0.3141025641025641,
+      "top5": 0.5256410256410257,
+      "top10": 0.6217948717948718,
+      "top25": 0.7371794871794872,
+      "molecules": 156
+    },
+    {
+      "family": "base_ranker",
+      "ranker_weight": 1.0,
+      "mrr25": 0.3939951065989486,
+      "top1": 0.2948717948717949,
+      "top5": 0.5064102564102564,
+      "top10": 0.6025641025641025,
+      "top25": 0.7371794871794872,
+      "molecules": 156
+    },
+    {
+      "family": "fragment_ranker",
+      "ranker_weight": 0.0,
+      "mrr25": 0.37957172457172456,
+      "top1": 0.26282051282051283,
+      "top5": 0.5128205128205128,
+      "top10": 0.6089743589743589,
+      "top25": 0.7051282051282052,
+      "molecules": 156
+    },
+    {
+      "family": "fragment_ranker",
+      "ranker_weight": 0.25,
+      "mrr25": 0.4509953036816511,
+      "top1": 0.33974358974358976,
+      "top5": 0.5576923076923077,
+      "top10": 0.6538461538461539,
+      "top25": 0.8653846153846154,
+      "molecules": 156
+    },
+    {
+      "family": "fragment_ranker",
+      "ranker_weight": 0.5,
+      "mrr25": 0.5453351354145669,
+      "top1": 0.4230769230769231,
+      "top5": 0.7115384615384616,
+      "top10": 0.8269230769230769,
+      "top25": 0.9230769230769231,
+      "molecules": 156
+    },
+    {
+      "family": "fragment_ranker",
+      "ranker_weight": 0.75,
+      "mrr25": 0.5952957114617629,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top10": 0.8589743589743589,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "family": "fragment_ranker",
+      "ranker_weight": 1.0,
+      "mrr25": 0.5874173484467602,
+      "top1": 0.4551282051282051,
+      "top5": 0.7435897435897436,
+      "top10": 0.8525641025641025,
+      "top25": 0.9358974358974359,
+      "molecules": 156
+    }
+  ],
+  "features": [
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density",
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count"
+  ],
+  "plan_sha256": "57e1bb20f2d037448605b835da7c6cf7c824ab739b647c023fbf0500c4e22a33",
+  "model_sha256": "e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff",
+  "pairs_sha256": "4c932631d04a99428b85a46ba3cfc6c9ddddb2aab7ece39c0ab9bd78f7f7f9d5",
+  "production_promoted": false,
+  "audit_used_for_selection": false
+}

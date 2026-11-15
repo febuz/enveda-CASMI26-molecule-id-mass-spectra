@@ -1,0 +1,53 @@
+{
+  "seed": 20261115,
+  "created_utc": "2026-11-15T07:06:22.097333+00:00",
+  "development_identities": 156,
+  "fresh_audit_identities": 120,
+  "audit_used_for_selection": false,
+  "reference_exclusions": "All dev and audit metric identities, on both partitions",
+  "features_base": [
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density"
+  ],
+  "features_additional": [
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count"
+  ],
+  "candidate_catalog": "Targets retained; retrieval quality, not de novo identification",
+  "selection": "3 identity-grouped OOF folds on development only; fixed LightGBM; RRF weights .0,.25,.5,.75,1",
+  "primary_metric": "MRR@25",
+  "secondary_metrics": [
+    "top1",
+    "top5",
+    "top10",
+    "top25",
+    "candidate_recall"
+  ],
+  "manifest_sha256": "a6b3a788415f210ac351aedf7453919d3dbc8cd79351a67bf866ede08c7822e5",
+  "code_sha256": "6ca39fe577754cde92eb3fa6b886ba0a161a8c76cc24918041ef56a9eda8254c",
+  "sample_checks": {
+    "ethanol_mass_check": true,
+    "intensity_scale_order_invariant": true,
+    "invalid_and_empty_handled": true,
+    "ppm_absolute_tolerance_checked": true
+  }
+}

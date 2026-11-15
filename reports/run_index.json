@@ -1,0 +1,75 @@
+{
+  "updated_utc": "2026-11-15T07:58:15.335855+00:00",
+  "repository": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra",
+  "account": "develuse",
+  "policy": "All current model/data tests remote. GPU training in Colab; Kaggle CPU for these jobs.",
+  "official_public_score": null,
+  "gold_probability": null,
+  "target_gold_probability": 0.8,
+  "runs": [
+    {
+      "kernel": "develuse/casmi26-approved-model-preparation",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-approved-model-preparation",
+      "report": "reports/kaggle_model_preparation/model_manifest.json",
+      "report_available": true,
+      "local_generated_notebook_sha256": "c5f24ae7f892f17f6206e7c82a22d37d737dcfec23abbc159ae25be5da27143f",
+      "status": "complete",
+      "report_sha256": "6d81b55e12cfdbd309123a87b4e8773f57e898563b3082893d4da33ef06d26ca",
+      "seconds": 5.955028454000001
+    },
+    {
+      "kernel": "develuse/casmi26-approved-model-offline-functional-test",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-approved-model-offline-functional-test",
+      "report": "reports/kaggle_integration/integration_report.json",
+      "report_available": true,
+      "local_generated_notebook_sha256": "538f1598455cb5ac4dd0d5a58fcab57e81d2ad5ce59d02cec578c695545c4674",
+      "executed_notebook_source": "reports/executed_source/integration/casmi26-approved-model-offline-functional-test.ipynb",
+      "executed_notebook_sha256": "5105a38719e8d16e0fcff866c3ef09a999c1bb2fe646b1419e8e9aab39973a00",
+      "executed_cell_text_sha256": "071e54497f88ae937215d292307c6d16f78bd635461798d9cff49b1ea3060d0c",
+      "status": "passed",
+      "report_sha256": "c9922769025c34d5e8358dd9790e21040747a7d2d783072c2992051d2b41849d",
+      "seconds": 88.054703163
+    },
+    {
+      "kernel": "develuse/casmi26-fragment-ablation-and-audit",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-fragment-ablation-and-audit",
+      "report": "reports/kaggle_ablation_v1/fragment_ablation/metrics.json",
+      "report_available": true,
+      "local_generated_notebook_sha256": "c26ae086ba38bdcc475153a9e1367811a2e33996470c0fd101f43f8fab50c71e",
+      "executed_notebook_source": "reports/executed_source/audit/casmi26-fragment-ablation-and-audit.ipynb",
+      "executed_notebook_sha256": "9836e91df71d1fe3a7a554f27a29a051a072ef0b515369309d28475e843e0d91",
+      "executed_cell_text_sha256": "a0675b5f39fd2268f792691fbbb4f6588739214d23474390a0b1aaa92f650f46",
+      "status": "complete",
+      "report_sha256": "5addc9766e37ca454eb5f09ad2a6e61b18cd019d1b714498b528c1e93dc15661",
+      "seconds": 10.540019400000347
+    },
+    {
+      "kernel": "develuse/casmi26-msg-model-artifact-preparation",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-msg-model-artifact-preparation",
+      "report": "reports/kaggle_mist_preparation/mist_artifact_manifest.json",
+      "report_available": true,
+      "local_generated_notebook_sha256": "7464f9b2c736becbb08c0c1699204ecc966261f18c1de381d0a98b59de6d44ac",
+      "status": "prepared",
+      "report_sha256": "0121df605fc39bf0dda4a6a2d73d41b249cafecce4a64be7ddf45242763baa4c",
+      "seconds": 221.09650021599998
+    },
+    {
+      "kernel": "develuse/casmi26-mist-msg-offline-functional-test",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-mist-msg-offline-functional-test",
+      "report": "reports/kaggle_mist_functional/mist_functional_report.json",
+      "report_available": true,
+      "local_generated_notebook_sha256": "bb3ae53baca01a3b09a220973dd9dc08ea7beb3049eaab6302014c7479cd37aa",
+      "executed_notebook_source": "reports/executed_source/mist/casmi26-mist-msg-offline-functional-test.ipynb",
+      "executed_notebook_sha256": "ebaac60b193e9026ee84fe2466b80770786e1224645aed33dfd75de917b3aeb4",
+      "executed_cell_text_sha256": "e64ec59dde61c577448352b44f900b7b84cea647bd512e72f325af0e73c72d0a",
+      "status": "passed",
+      "report_sha256": "d9ad2ac8d9abcfc12338eb2ca29975bfe50c7f78ab965a68f8f7f44edeba54fb",
+      "seconds": 5.800934838999979
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "platform": "kaggle_cpu",
+  "internet_required_at_inference": false,
+  "gpu_used": false,
+  "model_sha256": "df69866990b194b27d5497e440f87f6ceca568ee512e7c22cb1f278721376f0c",
+  "embedding_shape": [
+    3,
+    1024
+  ],
+  "embedding_seconds": 0.8920862229999784,
+  "embedding_repeated_batch_consistent": true,
+  "fixture_baseline_molecules": 8,
+  "fixture_fused_molecules": 3,
+  "external_candidate_raw_rows": 17595828,
+  "external_shards": 8,
+  "external_mass_window_rows": 32282,
+  "external_stream_scan_seconds": 58.73376029899998,
+  "external_identity_sample_valid": 64,
+  "fragment_checks": {
+    "ethanol_mass_check": true,
+    "intensity_scale_order_invariant": true,
+    "invalid_and_empty_handled": true,
+    "ppm_absolute_tolerance_checked": true
+  },
+  "seconds": 88.054703163,
+  "quality_improvement_measured": false,
+  "production_promoted": false,
+  "colab_tested": false,
+  "warning": "Functionality only. Same-fixture neighbors, fixed illustrative weights; no held-out performance or medal claim."
+}
