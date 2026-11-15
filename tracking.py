@@ -60,7 +60,7 @@ def record(row):
  path=ROOT/'VERSIONS.json';rows=json.loads(path.read_text()) if path.exists() else []
  existing=next((x for x in rows if x['version']==row['version']),None)
  row={'recorded_utc':now(),'git_commit':None,'code_sha256':None,'public_lb_score':None,'public_lb_rank':None,
-      'private_lb_score':None,'medal_indication':'unknown_no_official_rank','colab_tested':False,**row}
+      'private_lb_score':None,'medal_indication':'unknown_no_official_rank','colab_tested':False,**(existing or {}),**row}
  snapshot_path=ROOT/'reports/medal_targets.json'
  if snapshot_path.exists() and (row.get('public_lb_rank') is not None or row.get('public_lb_score') is not None):
   snapshot=json.loads(snapshot_path.read_text());rank=row.get('public_lb_rank');score=row.get('public_lb_score')
@@ -110,7 +110,7 @@ def backfill_verified():
 def bind_commit(commit):
  path=ROOT/'VERSIONS.json';rows=json.loads(path.read_text())
  for row in rows:
-  if row.get('code_sha256')==code_hash():row['git_commit']=commit;record(row)
+  if row.get('code_sha256')==code_hash() and not row.get('git_commit'):row['git_commit']=commit;record(row)
 
 def main():
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)

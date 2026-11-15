@@ -2,7 +2,6 @@
   "dataset": "https://www.kaggle.com/datasets/develuse/casmi26-ensemble-assets",
   "remote_manifest_version": 3,
   "remote_manifest_matches_local_bytes": true,
-  "kaggle_cpu": "retest version 4 running",
   "colab_gpu": "not executed; no connected browser",
   "kaggle_gpu": "not executed; waits for Colab validation",
   "local_example_molecules": 400,
@@ -17,14 +16,9 @@
     0.5
   ],
   "kaggle_cpu_training": {
-    "status": "complete",
     "version": 7,
+    "status": "complete",
     "gpu_used": false
-  },
-  "kaggle_cpu_inference": {
-    "version": 6,
-    "status": "running",
-    "execution_limit_seconds": 32400
   },
   "local_neural_cpu": {
     "structures": 64,
@@ -48,7 +42,10 @@
   "kaggle_cpu_inference_final": {
     "version": 6,
     "status": "complete",
-    "execution_limit_seconds": 32400
+    "execution_limit_seconds": 32400,
+    "seconds": 630.6583684670001,
+    "identical_to_verified_v5": true,
+    "rows": 400
   },
   "cpu_cross_platform_differences": {
     "top1_identical_molecules": 400,

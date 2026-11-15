@@ -39,9 +39,9 @@
     "cv_dev_mrr25": 0.37250301332654273,
     "cv_holdout_mrr25": 0.38828577525760627,
     "local_runtime_seconds": 138.9361858329994,
-    "kaggle_runtime_seconds": 678.224662264,
+    "kaggle_runtime_seconds": 630.6583684670001,
     "kaggle_tested": true,
-    "notes": "Inference v5 completed, v6 has identical source and a 32400s timeout. Local optimization preserved all 400 predictions. Mac/Kaggle top-1 agrees for 400/400; four lower-rank lists differ. CV uses the fixed validation feature artifact, not a public LB score."
+    "notes": "Kaggle v5 and final v6 completed with identical 400 predictions. V6 timeout is 32400s. Local optimization preserved all 400 predictions. Mac/Kaggle top-1 agrees 400/400; four lower-rank lists differ. CV refers to the fixed validation feature artifact, not a leaderboard score."
   },
   {
     "recorded_utc": "2026-11-15T05:34:29.047307+00:00",
