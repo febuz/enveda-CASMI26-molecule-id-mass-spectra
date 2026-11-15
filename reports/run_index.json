@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-15T07:58:15.335855+00:00",
+  "updated_utc": "2026-11-15T12:21:49.145084+00:00",
   "repository": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra",
   "account": "develuse",
   "policy": "All current model/data tests remote. GPU training in Colab; Kaggle CPU for these jobs.",
@@ -70,6 +70,55 @@
       "status": "passed",
       "report_sha256": "d9ad2ac8d9abcfc12338eb2ca29975bfe50c7f78ab965a68f8f7f44edeba54fb",
       "seconds": 5.800934838999979
+    },
+    {
+      "kernel": "develuse/casmi26-fragment-ensemble-submission",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-fragment-ensemble-submission",
+      "report": "reports/official_submission/execution/submission_audit.json",
+      "report_available": true,
+      "status": "passed",
+      "report_sha256": "de68e26467012364390e2cc07fe19e669954cb23cb071e85c867653d59187823",
+      "seconds": 1657.1584464250002
+    },
+    {
+      "kernel": "develuse/casmi26-independent-spectra-source",
+      "version": 2,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-independent-spectra-source",
+      "report": "reports/external_source_v2/massbank_schema.json",
+      "report_available": true,
+      "status": "prepared",
+      "report_sha256": "4d797ef654f9fb713d4bfead291fd8c3ba45d3bd8e8eb112150d9de344b8e047",
+      "seconds": 24.75639888500001
+    },
+    {
+      "kernel": "develuse/casmi26-independent-spectra-benchmark",
+      "version": 2,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-independent-spectra-benchmark",
+      "report": "reports/external_benchmark/independent_benchmark/benchmark_report.json",
+      "report_available": true,
+      "status": "passed",
+      "report_sha256": "3878a1ecaac42c7cd0b560884f13a9849da90ff69c5d2bbf698020c54d0fe9d3",
+      "seconds": 286.17636842400003
+    },
+    {
+      "kernel": "develuse/casmi26-independent-full-spectra-library",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-independent-full-spectra-library",
+      "report": "reports/external_full_library/independent_full_library/benchmark_report.json",
+      "report_available": false,
+      "status": "pending_report"
+    },
+    {
+      "kernel": "develuse/casmi26-external-frozen-evaluation",
+      "version": 1,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-external-frozen-evaluation",
+      "report": "reports/external_evaluation/external_evaluation/external_evaluation.json",
+      "report_available": false,
+      "status": "pending_report"
     }
-  ]
+  ],
+  "participation_confirmed": false,
+  "official_submission_registered": true,
+  "official_submission_ref": 58383900
 }

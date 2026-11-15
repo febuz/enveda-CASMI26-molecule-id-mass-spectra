@@ -1,0 +1,70 @@
+"""Register existing remote execution, official-score and external-data evidence.
+
+This controller performs no model evaluation. Every score comes from a saved
+Kaggle report or official API receipt. Missing scores remain null.
+"""
+from pathlib import Path
+import hashlib,json,sys,datetime,re
+ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
+from tracking import record,code_hash
+
+def read(name):
+ p=ROOT/name;return json.loads(p.read_text()) if p.exists() else None
+def main():
+ stamp=datetime.datetime.now(datetime.timezone.utc).isoformat();code=code_hash()
+ official=read('reports/official_submission/official_result.json')
+ execution=read('reports/official_submission/execution/submission_audit.json')
+ request=read('reports/official_submission/request_receipt.json')
+ audit=read('reports/kaggle_ablation_v1/fragment_ablation/metrics.json')
+ snapshot=read('reports/medal_targets.json') or {}
+ row={'version':'2026-11-15.fragment.submission.v1','code_sha256':code,'model':'Frozen 25% analogue + 75% fragment LambdaRank',
+  'dataset_version':4,'kernel_version':1,'local_tested':False,'kaggle_tested':bool(execution),
+  'colab_tested':False,'official_submission_requested':bool(request),'public_lb_score':official['public_score'] if official else None,
+  'public_lb_rank':snapshot.get('own_public_rank') if official else None,'private_lb_score':None,
+  'gold_probability':None,'target_gold_probability':.8,
+  'kaggle_runtime_seconds':execution['seconds'] if execution else None,
+  'cv_holdout_mrr25':audit['metrics']['selected']['mrr25'] if audit else None,'holdout_molecules':120,
+  'validation_protocol':'Frozen development-selected model. Audit inherited from 120-identity retrieval evaluation; official score is separate.',
+  'notes':'Explicitly authorized first official submission. Colab parity pending. No final award claim.'}
+ if official:row['official_submission_ref']=official['submission'].get('ref',official['submission'].get('id'))
+ elif request:
+  found=re.search(r'Submission ref:\s*(\d+)',request.get('stdout',''))
+  if found:row['official_submission_ref']=int(found[1])
+ record(row)
+ runs=[('develuse/casmi26-fragment-ensemble-submission',1,'reports/official_submission/execution/submission_audit.json'),
+  ('develuse/casmi26-independent-spectra-source',2,'reports/external_source_v2/massbank_schema.json'),
+  ('develuse/casmi26-independent-spectra-benchmark',2,'reports/external_benchmark/independent_benchmark/benchmark_report.json'),
+  ('develuse/casmi26-independent-full-spectra-library',1,'reports/external_full_library/independent_full_library/benchmark_report.json'),
+  ('develuse/casmi26-external-frozen-evaluation',1,'reports/external_evaluation/external_evaluation/external_evaluation.json')]
+ index=read('reports/run_index.json') or {'runs':[]}
+ for kernel,version,file in runs:
+  report=read(file);entry={'kernel':kernel,'version':version,'url':'https://www.kaggle.com/code/'+kernel,
+   'report':file,'report_available':report is not None,'status':report.get('status','complete') if report else 'pending_report'}
+  if report:entry.update(report_sha256=hashlib.sha256((ROOT/file).read_bytes()).hexdigest(),seconds=report.get('seconds'))
+  previous=next((x for x in index['runs'] if x['kernel']==kernel and x['version']==version),None)
+  if previous:index['runs'][index['runs'].index(previous)]=entry
+  else:index['runs'].append(entry)
+ index.update(updated_utc=stamp,official_public_score=official['public_score'] if official else index.get('official_public_score'),
+   participation_confirmed=bool(official),official_submission_registered=bool(request),
+   official_submission_ref=row.get('official_submission_ref'),gold_probability=None)
+ (ROOT/'reports/run_index.json').write_text(json.dumps(index,indent=2))
+ dataset=read('reports/external_benchmark/independent_benchmark/benchmark_report.json')
+ if dataset:
+  record({'version':'2026-11-15.external.massbank.dataset.v2','code_sha256':code,'model':'Dataset curation and physics MS1 simulation; no model quality score',
+   'dataset_version':'MassBank2026.11/benchmark-v2','kernel_version':2,'local_tested':False,'kaggle_tested':True,'colab_tested':False,
+   'validation_protocol':'Structure/formula/mass checks; metric-identity disjoint from competition training. Anonymous input IDs, labels stored separately.',
+   'external_molecules':dataset['measured_compounds'],'external_spectra':dataset['measured_ms2_spectra'],
+   'kaggle_runtime_seconds':dataset['seconds'],'notes':'Published source assignments, no new lab confirmation. Simulated MS1 is separate from measured MS/MS. Pretrained external-library exposure unknown.'})
+ external=read('reports/external_evaluation/external_evaluation/external_evaluation.json')
+ if external:
+  m=external['metrics']['selected'];record({'version':'2026-11-15.external.massbank.eval.v1','code_sha256':code,
+   'model':'Exact frozen submission model, external measured MS/MS','dataset_version':'MassBank2026.11/benchmark-v2','kernel_version':1,
+   'local_tested':False,'kaggle_tested':True,'colab_tested':False,'external_mrr25':m['mrr25'],'external_molecules':m['molecules'],
+   **{k:m[k] for k in ['top1','top5','top10','top25']},'candidate_recall':external['candidate_recall'],
+   'mrr_absolute_delta':external['mrr_absolute_delta'],'mrr_delta_ci95':external['paired_identity_bootstrap_delta95'],
+   'validation_protocol':external['protocol'],'kaggle_runtime_seconds':external['seconds'],
+   'notes':'Single external evaluation after frozen selection; no correct targets injected into candidate catalog. Not a Kaggle leaderboard score.'})
+ print(json.dumps({'official_score':official['public_score'] if official else None,'participation_confirmed':bool(official),
+  'dataset_report':bool(dataset),'external_score_report':bool(external)}))
+
+if __name__=='__main__':main()

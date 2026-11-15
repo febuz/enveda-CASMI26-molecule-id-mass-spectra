@@ -96,6 +96,24 @@ Benchmark files remain in the versioned Kaggle output:
   exclusion evidence, limitations, selection seed and content hashes.
 * ``benchmark_bundle.zip`` — complete generated benchmark package on Kaggle.
 
+The primary panel passed with **948 measured MS/MS spectra / 332 independent
+compound identities**, plus 332 separately simulated MS1 envelopes and 332
+spectrum/structure picture pairs. Its maximum observed precursor error is
+3.70 ppm. The source includes 4687 spectra passing initial quality checks;
+raw training overlaps and a further canonical alias were excluded before the
+final primary panel was frozen.
+
+``develuse/casmi26-independent-full-spectra-library`` retains all eligible
+acquisitions instead of capping each compound at three. Its report gives the
+full measurement count. These extra collision energies and instruments increase
+spectral diversity, not the count of independent molecular identities.
+
+``develuse/casmi26-external-frozen-evaluation`` tests the exact submitted model
+once on the anonymous primary measured panel, reading labels only after
+inference. It reports candidate coverage, MRR@25, top-k and a paired interval
+against the analogue baseline. No correct target is inserted into the candidate
+database; theoretical MS1 images are not counted as MS/MS validation samples.
+
 The benchmark is frozen before model evaluation and must not become training
 data. Independence is established against the competition training identities
 used by our current submitted model. Exposure through external pretraining of

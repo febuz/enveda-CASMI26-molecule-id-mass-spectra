@@ -1,0 +1,2458 @@
+{
+  "version": "2026-11-15.fragment.submission.v1",
+  "status": "passed",
+  "platform": "kaggle_cpu",
+  "molecules": 400,
+  "spectra": 1213,
+  "seconds": 1657.1584464250002,
+  "submission_sha256": "3f9b8da2ee38c7d4e8fad5c3cbcfc2616f02ecc0ff5edb6a56701b94bab4dcc4",
+  "ranker_sha256": "e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff",
+  "selection_sha256": "d1014a5465040bcc66b7d5a485599e9c5eee5032300446b68d06234213c48d9b",
+  "feature_order": [
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density",
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count"
+  ],
+  "weights": {
+    "analogue": 0.25,
+    "fragment_ranker": 0.75
+  },
+  "sample_checks": {
+    "ethanol_mass_check": true,
+    "intensity_scale_order_invariant": true,
+    "invalid_and_empty_handled": true,
+    "ppm_absolute_tolerance_checked": true
+  },
+  "all_ids_once": true,
+  "all_smiles_valid": true,
+  "metric_unique_candidates": true,
+  "internet_required": false,
+  "gpu_used": false,
+  "training_performed": false,
+  "colab_tested": false,
+  "validation_evidence": "New 120-identity audit MRR@25 0.609316; targets retained in catalog. Not an official score.",
+  "official_submission_score": null,
+  "gold_probability": null,
+  "queries": [
+    {
+      "molecule_id": "m_005e53",
+      "candidates": 89,
+      "spectra": 4,
+      "query_neutral_mass": 374.06362354790906
+    },
+    {
+      "molecule_id": "m_006153",
+      "candidates": 420,
+      "spectra": 6,
+      "query_neutral_mass": 341.14919999999995
+    },
+    {
+      "molecule_id": "m_00b5aa",
+      "candidates": 191,
+      "spectra": 2,
+      "query_neutral_mass": 306.19502354790905
+    },
+    {
+      "molecule_id": "m_01e922",
+      "candidates": 105,
+      "spectra": 3,
+      "query_neutral_mass": 249.13712354790906
+    },
+    {
+      "molecule_id": "m_0259d4",
+      "candidates": 516,
+      "spectra": 7,
+      "query_neutral_mass": 339.1702235479091
+    },
+    {
+      "molecule_id": "m_02d188",
+      "candidates": 590,
+      "spectra": 2,
+      "query_neutral_mass": 345.12462354790904
+    },
+    {
+      "molecule_id": "m_0318b5",
+      "candidates": 267,
+      "spectra": 3,
+      "query_neutral_mass": 378.18632354790907
+    },
+    {
+      "molecule_id": "m_043e86",
+      "candidates": 215,
+      "spectra": 3,
+      "query_neutral_mass": 289.1000235479091
+    },
+    {
+      "molecule_id": "m_050bf1",
+      "candidates": 308,
+      "spectra": 2,
+      "query_neutral_mass": 325.1644735479091
+    },
+    {
+      "molecule_id": "m_05b52e",
+      "candidates": 185,
+      "spectra": 2,
+      "query_neutral_mass": 343.08395
+    },
+    {
+      "molecule_id": "m_068354",
+      "candidates": 435,
+      "spectra": 6,
+      "query_neutral_mass": 313.17962354790905
+    },
+    {
+      "molecule_id": "m_06e13d",
+      "candidates": 52,
+      "spectra": 1,
+      "query_neutral_mass": 358.0394764520909
+    },
+    {
+      "molecule_id": "m_06f339",
+      "candidates": 463,
+      "spectra": 3,
+      "query_neutral_mass": 348.17442354790904
+    },
+    {
+      "molecule_id": "m_070985",
+      "candidates": 144,
+      "spectra": 1,
+      "query_neutral_mass": 292.06522354790906
+    },
+    {
+      "molecule_id": "m_074e83",
+      "candidates": 114,
+      "spectra": 3,
+      "query_neutral_mass": 387.2535235479091
+    },
+    {
+      "molecule_id": "m_089267",
+      "candidates": 215,
+      "spectra": 2,
+      "query_neutral_mass": 375.1892235479091
+    },
+    {
+      "molecule_id": "m_08d7f1",
+      "candidates": 19,
+      "spectra": 3,
+      "query_neutral_mass": 290.01942354790907
+    },
+    {
+      "molecule_id": "m_0a8bf5",
+      "candidates": 590,
+      "spectra": 2,
+      "query_neutral_mass": 333.15212354790907
+    },
+    {
+      "molecule_id": "m_0af51a",
+      "candidates": 53,
+      "spectra": 1,
+      "query_neutral_mass": 347.0388235479091
+    },
+    {
+      "molecule_id": "m_0c4e10",
+      "candidates": 179,
+      "spectra": 1,
+      "query_neutral_mass": 347.22152354790904
+    },
+    {
+      "molecule_id": "m_0cc9ea",
+      "candidates": 22,
+      "spectra": 1,
+      "query_neutral_mass": 372.0225235479091
+    },
+    {
+      "molecule_id": "m_0d08be",
+      "candidates": 397,
+      "spectra": 2,
+      "query_neutral_mass": 319.13132354790906
+    },
+    {
+      "molecule_id": "m_0d2197",
+      "candidates": 276,
+      "spectra": 1,
+      "query_neutral_mass": 319.1650235479091
+    },
+    {
+      "molecule_id": "m_0d3550",
+      "candidates": 84,
+      "spectra": 4,
+      "query_neutral_mass": 294.19492354790907
+    },
+    {
+      "molecule_id": "m_0d463f",
+      "candidates": 131,
+      "spectra": 4,
+      "query_neutral_mass": 346.05637354790906
+    },
+    {
+      "molecule_id": "m_0ea8a3",
+      "candidates": 658,
+      "spectra": 4,
+      "query_neutral_mass": 334.21632354790904
+    },
+    {
+      "molecule_id": "m_0ee46b",
+      "candidates": 181,
+      "spectra": 4,
+      "query_neutral_mass": 299.1527235479091
+    },
+    {
+      "molecule_id": "m_0f05e7",
+      "candidates": 204,
+      "spectra": 5,
+      "query_neutral_mass": 277.09192354790906
+    },
+    {
+      "molecule_id": "m_0fe9d9",
+      "candidates": 130,
+      "spectra": 4,
+      "query_neutral_mass": 279.08465
+    },
+    {
+      "molecule_id": "m_108fdb",
+      "candidates": 529,
+      "spectra": 4,
+      "query_neutral_mass": 341.1742235479091
+    },
+    {
+      "molecule_id": "m_12945e",
+      "candidates": 506,
+      "spectra": 4,
+      "query_neutral_mass": 314.1437235479091
+    },
+    {
+      "molecule_id": "m_13152b",
+      "candidates": 440,
+      "spectra": 3,
+      "query_neutral_mass": 343.15402354790905
+    },
+    {
+      "molecule_id": "m_134d4a",
+      "candidates": 485,
+      "spectra": 4,
+      "query_neutral_mass": 313.1430235479091
+    },
+    {
+      "molecule_id": "m_145679",
+      "candidates": 332,
+      "spectra": 3,
+      "query_neutral_mass": 319.1534235479091
+    },
+    {
+      "molecule_id": "m_153108",
+      "candidates": 40,
+      "spectra": 1,
+      "query_neutral_mass": 343.0080235479091
+    },
+    {
+      "molecule_id": "m_156305",
+      "candidates": 618,
+      "spectra": 3,
+      "query_neutral_mass": 330.18107645209096
+    },
+    {
+      "molecule_id": "m_15dab4",
+      "candidates": 168,
+      "spectra": 3,
+      "query_neutral_mass": 376.0916235479091
+    },
+    {
+      "molecule_id": "m_163bfd",
+      "candidates": 434,
+      "spectra": 4,
+      "query_neutral_mass": 328.11532354790904
+    },
+    {
+      "molecule_id": "m_163da0",
+      "candidates": 629,
+      "spectra": 4,
+      "query_neutral_mass": 342.15222354790905
+    },
+    {
+      "molecule_id": "m_1700bc",
+      "candidates": 747,
+      "spectra": 4,
+      "query_neutral_mass": 330.1525235479091
+    },
+    {
+      "molecule_id": "m_1712db",
+      "candidates": 182,
+      "spectra": 3,
+      "query_neutral_mass": 292.1908235479091
+    },
+    {
+      "molecule_id": "m_1777b7",
+      "candidates": 721,
+      "spectra": 3,
+      "query_neutral_mass": 349.1468235479091
+    },
+    {
+      "molecule_id": "m_1813a1",
+      "candidates": 565,
+      "spectra": 3,
+      "query_neutral_mass": 328.19042354790906
+    },
+    {
+      "molecule_id": "m_18f297",
+      "candidates": 952,
+      "spectra": 1,
+      "query_neutral_mass": 330.17502354790906
+    },
+    {
+      "molecule_id": "m_1a0749",
+      "candidates": 69,
+      "spectra": 2,
+      "query_neutral_mass": 388.0341235479091
+    },
+    {
+      "molecule_id": "m_1a8b29",
+      "candidates": 609,
+      "spectra": 3,
+      "query_neutral_mass": 248.13922354790907
+    },
+    {
+      "molecule_id": "m_1b1573",
+      "candidates": 278,
+      "spectra": 2,
+      "query_neutral_mass": 298.18022354790907
+    },
+    {
+      "molecule_id": "m_1b27e6",
+      "candidates": 98,
+      "spectra": 5,
+      "query_neutral_mass": 367.0795764520909
+    },
+    {
+      "molecule_id": "m_1beae5",
+      "candidates": 253,
+      "spectra": 3,
+      "query_neutral_mass": 311.1754235479091
+    },
+    {
+      "molecule_id": "m_1d7bdd",
+      "candidates": 467,
+      "spectra": 3,
+      "query_neutral_mass": 340.17952354790907
+    },
+    {
+      "molecule_id": "m_1de28b",
+      "candidates": 128,
+      "spectra": 1,
+      "query_neutral_mass": 305.18592354790906
+    },
+    {
+      "molecule_id": "m_1f86e6",
+      "candidates": 37,
+      "spectra": 4,
+      "query_neutral_mass": 439.0692235479091
+    },
+    {
+      "molecule_id": "m_20b8f2",
+      "candidates": 191,
+      "spectra": 6,
+      "query_neutral_mass": 272.12802354790904
+    },
+    {
+      "molecule_id": "m_20c386",
+      "candidates": 397,
+      "spectra": 2,
+      "query_neutral_mass": 307.1267235479091
+    },
+    {
+      "molecule_id": "m_214040",
+      "candidates": 5,
+      "spectra": 2,
+      "query_neutral_mass": 408.98749999999995
+    },
+    {
+      "molecule_id": "m_217b19",
+      "candidates": 660,
+      "spectra": 3,
+      "query_neutral_mass": 337.14692354790907
+    },
+    {
+      "molecule_id": "m_21cd44",
+      "candidates": 343,
+      "spectra": 3,
+      "query_neutral_mass": 325.1158235479091
+    },
+    {
+      "molecule_id": "m_2363c0",
+      "candidates": 107,
+      "spectra": 2,
+      "query_neutral_mass": 404.0924764520909
+    },
+    {
+      "molecule_id": "m_23ff71",
+      "candidates": 232,
+      "spectra": 2,
+      "query_neutral_mass": 279.14112354790905
+    },
+    {
+      "molecule_id": "m_254f59",
+      "candidates": 253,
+      "spectra": 2,
+      "query_neutral_mass": 284.16442354790905
+    },
+    {
+      "molecule_id": "m_25a38e",
+      "candidates": 311,
+      "spectra": 3,
+      "query_neutral_mass": 315.10482354790906
+    },
+    {
+      "molecule_id": "m_25cfa1",
+      "candidates": 179,
+      "spectra": 5,
+      "query_neutral_mass": 347.22142354790907
+    },
+    {
+      "molecule_id": "m_26bf54",
+      "candidates": 96,
+      "spectra": 1,
+      "query_neutral_mass": 249.14847929990907
+    },
+    {
+      "molecule_id": "m_273696",
+      "candidates": 223,
+      "spectra": 2,
+      "query_neutral_mass": 330.08862354790904
+    },
+    {
+      "molecule_id": "m_27df2d",
+      "candidates": 551,
+      "spectra": 2,
+      "query_neutral_mass": 331.13587354790906
+    },
+    {
+      "molecule_id": "m_293ec0",
+      "candidates": 225,
+      "spectra": 3,
+      "query_neutral_mass": 370.12042354790907
+    },
+    {
+      "molecule_id": "m_2a0e17",
+      "candidates": 512,
+      "spectra": 4,
+      "query_neutral_mass": 314.1208235479091
+    },
+    {
+      "molecule_id": "m_2aa8ea",
+      "candidates": 140,
+      "spectra": 5,
+      "query_neutral_mass": 387.21632354790904
+    },
+    {
+      "molecule_id": "m_2ac2ed",
+      "candidates": 388,
+      "spectra": 2,
+      "query_neutral_mass": 358.11052354790905
+    },
+    {
+      "molecule_id": "m_2b524a",
+      "candidates": 45,
+      "spectra": 4,
+      "query_neutral_mass": 263.2007235479091
+    },
+    {
+      "molecule_id": "m_2b7513",
+      "candidates": 220,
+      "spectra": 5,
+      "query_neutral_mass": 319.17837645209096
+    },
+    {
+      "molecule_id": "m_2c1f87",
+      "candidates": 409,
+      "spectra": 2,
+      "query_neutral_mass": 315.14492354790906
+    },
+    {
+      "molecule_id": "m_2c2340",
+      "candidates": 18,
+      "spectra": 4,
+      "query_neutral_mass": 321.25382354790906
+    },
+    {
+      "molecule_id": "m_2d1eba",
+      "candidates": 379,
+      "spectra": 3,
+      "query_neutral_mass": 288.10492354790904
+    },
+    {
+      "molecule_id": "m_2e265c",
+      "candidates": 450,
+      "spectra": 5,
+      "query_neutral_mass": 329.1858235479091
+    },
+    {
+      "molecule_id": "m_2efd6f",
+      "candidates": 72,
+      "spectra": 2,
+      "query_neutral_mass": 273.08332354790906
+    },
+    {
+      "molecule_id": "m_2f1128",
+      "candidates": 311,
+      "spectra": 3,
+      "query_neutral_mass": 341.10152354790904
+    },
+    {
+      "molecule_id": "m_2f9ab1",
+      "candidates": 87,
+      "spectra": 4,
+      "query_neutral_mass": 270.0773235479091
+    },
+    {
+      "molecule_id": "m_30024e",
+      "candidates": 107,
+      "spectra": 3,
+      "query_neutral_mass": 305.2001235479091
+    },
+    {
+      "molecule_id": "m_31ebaa",
+      "candidates": 459,
+      "spectra": 4,
+      "query_neutral_mass": 351.15902354790904
+    },
+    {
+      "molecule_id": "m_328338",
+      "candidates": 177,
+      "spectra": 3,
+      "query_neutral_mass": 264.0941235479091
+    },
+    {
+      "molecule_id": "m_347e26",
+      "candidates": 569,
+      "spectra": 2,
+      "query_neutral_mass": 329.14442354790907
+    },
+    {
+      "molecule_id": "m_34c00a",
+      "candidates": 310,
+      "spectra": 2,
+      "query_neutral_mass": 313.10982354790906
+    },
+    {
+      "molecule_id": "m_34c315",
+      "candidates": 453,
+      "spectra": 3,
+      "query_neutral_mass": 341.18622354790904
+    },
+    {
+      "molecule_id": "m_36d3ce",
+      "candidates": 197,
+      "spectra": 4,
+      "query_neutral_mass": 303.09382354790904
+    },
+    {
+      "molecule_id": "m_370436",
+      "candidates": 189,
+      "spectra": 3,
+      "query_neutral_mass": 292.1582235479091
+    },
+    {
+      "molecule_id": "m_3883ef",
+      "candidates": 464,
+      "spectra": 2,
+      "query_neutral_mass": 348.1736235479091
+    },
+    {
+      "molecule_id": "m_38941f",
+      "candidates": 479,
+      "spectra": 3,
+      "query_neutral_mass": 339.1951235479091
+    },
+    {
+      "molecule_id": "m_3a5731",
+      "candidates": 350,
+      "spectra": 2,
+      "query_neutral_mass": 335.1524764520909
+    },
+    {
+      "molecule_id": "m_3aa487",
+      "candidates": 587,
+      "spectra": 4,
+      "query_neutral_mass": 333.149560348
+    },
+    {
+      "molecule_id": "m_3ae355",
+      "candidates": 384,
+      "spectra": 2,
+      "query_neutral_mass": 327.12612354790906
+    },
+    {
+      "molecule_id": "m_3aecdc",
+      "candidates": 166,
+      "spectra": 2,
+      "query_neutral_mass": 371.10462354790906
+    },
+    {
+      "molecule_id": "m_3ba5ce",
+      "candidates": 113,
+      "spectra": 4,
+      "query_neutral_mass": 287.17552354790905
+    },
+    {
+      "molecule_id": "m_3ce578",
+      "candidates": 166,
+      "spectra": 6,
+      "query_neutral_mass": 394.12052354790904
+    },
+    {
+      "molecule_id": "m_3d62dd",
+      "candidates": 123,
+      "spectra": 4,
+      "query_neutral_mass": 319.22627354790905
+    },
+    {
+      "molecule_id": "m_3db789",
+      "candidates": 352,
+      "spectra": 3,
+      "query_neutral_mass": 343.0997235479091
+    },
+    {
+      "molecule_id": "m_3dc915",
+      "candidates": 76,
+      "spectra": 1,
+      "query_neutral_mass": 335.2329235479091
+    },
+    {
+      "molecule_id": "m_3f6bab",
+      "candidates": 295,
+      "spectra": 4,
+      "query_neutral_mass": 322.0890764520909
+    },
+    {
+      "molecule_id": "m_3f8028",
+      "candidates": 79,
+      "spectra": 4,
+      "query_neutral_mass": 255.13782354790908
+    },
+    {
+      "molecule_id": "m_3ff7be",
+      "candidates": 529,
+      "spectra": 3,
+      "query_neutral_mass": 349.16062354790904
+    },
+    {
+      "molecule_id": "m_402004",
+      "candidates": 268,
+      "spectra": 3,
+      "query_neutral_mass": 333.18022354790907
+    },
+    {
+      "molecule_id": "m_417c79",
+      "candidates": 234,
+      "spectra": 2,
+      "query_neutral_mass": 351.13517645209095
+    },
+    {
+      "molecule_id": "m_43683b",
+      "candidates": 276,
+      "spectra": 1,
+      "query_neutral_mass": 286.14337645209093
+    },
+    {
+      "molecule_id": "m_436a8d",
+      "candidates": 622,
+      "spectra": 3,
+      "query_neutral_mass": 333.12462354790904
+    },
+    {
+      "molecule_id": "m_436c77",
+      "candidates": 21,
+      "spectra": 2,
+      "query_neutral_mass": 349.2734235479091
+    },
+    {
+      "molecule_id": "m_43e809",
+      "candidates": 473,
+      "spectra": 4,
+      "query_neutral_mass": 339.13722354790906
+    },
+    {
+      "molecule_id": "m_444a56",
+      "candidates": 481,
+      "spectra": 1,
+      "query_neutral_mass": 296.1568235479091
+    },
+    {
+      "molecule_id": "m_44cb82",
+      "candidates": 284,
+      "spectra": 2,
+      "query_neutral_mass": 341.21127354790906
+    },
+    {
+      "molecule_id": "m_451ad6",
+      "candidates": 108,
+      "spectra": 2,
+      "query_neutral_mass": 307.2014735479091
+    },
+    {
+      "molecule_id": "m_45d613",
+      "candidates": 667,
+      "spectra": 3,
+      "query_neutral_mass": 325.14102354790907
+    },
+    {
+      "molecule_id": "m_466863",
+      "candidates": 258,
+      "spectra": 1,
+      "query_neutral_mass": 352.0905235479091
+    },
+    {
+      "molecule_id": "m_4690d3",
+      "candidates": 166,
+      "spectra": 2,
+      "query_neutral_mass": 297.18462354790904
+    },
+    {
+      "molecule_id": "m_471696",
+      "candidates": 246,
+      "spectra": 3,
+      "query_neutral_mass": 374.18952354790906
+    },
+    {
+      "molecule_id": "m_47617a",
+      "candidates": 34,
+      "spectra": 1,
+      "query_neutral_mass": 383.26952354790905
+    },
+    {
+      "molecule_id": "m_478c2e",
+      "candidates": 563,
+      "spectra": 2,
+      "query_neutral_mass": 332.14652354790906
+    },
+    {
+      "molecule_id": "m_47ae67",
+      "candidates": 356,
+      "spectra": 1,
+      "query_neutral_mass": 360.19932354790905
+    },
+    {
+      "molecule_id": "m_47e099",
+      "candidates": 187,
+      "spectra": 4,
+      "query_neutral_mass": 417.1663235479091
+    },
+    {
+      "molecule_id": "m_48bfe1",
+      "candidates": 369,
+      "spectra": 3,
+      "query_neutral_mass": 334.09942354790905
+    },
+    {
+      "molecule_id": "m_4b55af",
+      "candidates": 415,
+      "spectra": 4,
+      "query_neutral_mass": 302.14362354790904
+    },
+    {
+      "molecule_id": "m_4b86b5",
+      "candidates": 465,
+      "spectra": 3,
+      "query_neutral_mass": 323.12972354790907
+    },
+    {
+      "molecule_id": "m_4bb17c",
+      "candidates": 308,
+      "spectra": 3,
+      "query_neutral_mass": 318.1815235479091
+    },
+    {
+      "molecule_id": "m_4bc064",
+      "candidates": 260,
+      "spectra": 3,
+      "query_neutral_mass": 297.10417645209094
+    },
+    {
+      "molecule_id": "m_4fb975",
+      "candidates": 139,
+      "spectra": 2,
+      "query_neutral_mass": 373.23782354790904
+    },
+    {
+      "molecule_id": "m_517c87",
+      "candidates": 823,
+      "spectra": 2,
+      "query_neutral_mass": 336.1603989999091
+    },
+    {
+      "molecule_id": "m_53dfe2",
+      "candidates": 485,
+      "spectra": 4,
+      "query_neutral_mass": 282.14062354790906
+    },
+    {
+      "molecule_id": "m_55fde0",
+      "candidates": 721,
+      "spectra": 4,
+      "query_neutral_mass": 349.14692354790907
+    },
+    {
+      "molecule_id": "m_5667e2",
+      "candidates": 231,
+      "spectra": 2,
+      "query_neutral_mass": 346.2263735479091
+    },
+    {
+      "molecule_id": "m_568a04",
+      "candidates": 76,
+      "spectra": 2,
+      "query_neutral_mass": 368.07469714809093
+    },
+    {
+      "molecule_id": "m_56bcbe",
+      "candidates": 319,
+      "spectra": 4,
+      "query_neutral_mass": 313.11012354790904
+    },
+    {
+      "molecule_id": "m_572a36",
+      "candidates": 221,
+      "spectra": 4,
+      "query_neutral_mass": 369.13615
+    },
+    {
+      "molecule_id": "m_57bec0",
+      "candidates": 594,
+      "spectra": 2,
+      "query_neutral_mass": 338.13865
+    },
+    {
+      "molecule_id": "m_57f31b",
+      "candidates": 736,
+      "spectra": 3,
+      "query_neutral_mass": 330.1557235479091
+    },
+    {
+      "molecule_id": "m_59b1bd",
+      "candidates": 518,
+      "spectra": 2,
+      "query_neutral_mass": 333.15785
+    },
+    {
+      "molecule_id": "m_59bced",
+      "candidates": 166,
+      "spectra": 3,
+      "query_neutral_mass": 326.0633235479091
+    },
+    {
+      "molecule_id": "m_5ae66f",
+      "candidates": 565,
+      "spectra": 3,
+      "query_neutral_mass": 328.19052354790904
+    },
+    {
+      "molecule_id": "m_5bfac3",
+      "candidates": 409,
+      "spectra": 3,
+      "query_neutral_mass": 341.1628764520909
+    },
+    {
+      "molecule_id": "m_5c710b",
+      "candidates": 267,
+      "spectra": 6,
+      "query_neutral_mass": 319.1208
+    },
+    {
+      "molecule_id": "m_5c8d41",
+      "candidates": 363,
+      "spectra": 2,
+      "query_neutral_mass": 319.1090264520909
+    },
+    {
+      "molecule_id": "m_5da1ef",
+      "candidates": 429,
+      "spectra": 4,
+      "query_neutral_mass": 313.1797235479091
+    },
+    {
+      "molecule_id": "m_5dda21",
+      "candidates": 658,
+      "spectra": 4,
+      "query_neutral_mass": 346.13582354790907
+    },
+    {
+      "molecule_id": "m_5fef1c",
+      "candidates": 278,
+      "spectra": 1,
+      "query_neutral_mass": 343.22742354790904
+    },
+    {
+      "molecule_id": "m_6007c7",
+      "candidates": 122,
+      "spectra": 2,
+      "query_neutral_mass": 381.2168235479091
+    },
+    {
+      "molecule_id": "m_60e7b1",
+      "candidates": 283,
+      "spectra": 2,
+      "query_neutral_mass": 321.12667354790904
+    },
+    {
+      "molecule_id": "m_6105c1",
+      "candidates": 356,
+      "spectra": 6,
+      "query_neutral_mass": 315.1704235479091
+    },
+    {
+      "molecule_id": "m_610a9f",
+      "candidates": 562,
+      "spectra": 4,
+      "query_neutral_mass": 328.1910235479091
+    },
+    {
+      "molecule_id": "m_612431",
+      "candidates": 123,
+      "spectra": 1,
+      "query_neutral_mass": 315.2070792999091
+    },
+    {
+      "molecule_id": "m_62973b",
+      "candidates": 264,
+      "spectra": 3,
+      "query_neutral_mass": 275.1199235479091
+    },
+    {
+      "molecule_id": "m_62dd85",
+      "candidates": 712,
+      "spectra": 2,
+      "query_neutral_mass": 322.13535142390907
+    },
+    {
+      "molecule_id": "m_637284",
+      "candidates": 667,
+      "spectra": 3,
+      "query_neutral_mass": 325.14102354790907
+    },
+    {
+      "molecule_id": "m_64030c",
+      "candidates": 355,
+      "spectra": 3,
+      "query_neutral_mass": 327.19562354790907
+    },
+    {
+      "molecule_id": "m_64306c",
+      "candidates": 211,
+      "spectra": 2,
+      "query_neutral_mass": 393.14762354790906
+    },
+    {
+      "molecule_id": "m_65a7ff",
+      "candidates": 382,
+      "spectra": 3,
+      "query_neutral_mass": 364.1545235479091
+    },
+    {
+      "molecule_id": "m_6817b1",
+      "candidates": 501,
+      "spectra": 4,
+      "query_neutral_mass": 317.1346235479091
+    },
+    {
+      "molecule_id": "m_6b66aa",
+      "candidates": 36,
+      "spectra": 4,
+      "query_neutral_mass": 315.01337645209094
+    },
+    {
+      "molecule_id": "m_6d224e",
+      "candidates": 230,
+      "spectra": 2,
+      "query_neutral_mass": 364.10344999999995
+    },
+    {
+      "molecule_id": "m_6d3dc0",
+      "candidates": 498,
+      "spectra": 3,
+      "query_neutral_mass": 329.12202354790907
+    },
+    {
+      "molecule_id": "m_6d9287",
+      "candidates": 79,
+      "spectra": 3,
+      "query_neutral_mass": 255.13782354790908
+    },
+    {
+      "molecule_id": "m_6e1c94",
+      "candidates": 644,
+      "spectra": 4,
+      "query_neutral_mass": 328.134
+    },
+    {
+      "molecule_id": "m_6ebcf9",
+      "candidates": 627,
+      "spectra": 6,
+      "query_neutral_mass": 340.18952354790906
+    },
+    {
+      "molecule_id": "m_6f127a",
+      "candidates": 605,
+      "spectra": 4,
+      "query_neutral_mass": 330.13862354790905
+    },
+    {
+      "molecule_id": "m_6f3a5c",
+      "candidates": 446,
+      "spectra": 3,
+      "query_neutral_mass": 325.18002354790906
+    },
+    {
+      "molecule_id": "m_6f414f",
+      "candidates": 241,
+      "spectra": 4,
+      "query_neutral_mass": 341.08382354790905
+    },
+    {
+      "molecule_id": "m_6f45e5",
+      "candidates": 70,
+      "spectra": 2,
+      "query_neutral_mass": 382.2485235479091
+    },
+    {
+      "molecule_id": "m_70464b",
+      "candidates": 146,
+      "spectra": 4,
+      "query_neutral_mass": 271.0882235479091
+    },
+    {
+      "molecule_id": "m_70fe91",
+      "candidates": 177,
+      "spectra": 3,
+      "query_neutral_mass": 348.05912354790905
+    },
+    {
+      "molecule_id": "m_70ff2a",
+      "candidates": 565,
+      "spectra": 3,
+      "query_neutral_mass": 328.19072354790904
+    },
+    {
+      "molecule_id": "m_7108be",
+      "candidates": 36,
+      "spectra": 4,
+      "query_neutral_mass": 271.17862354790907
+    },
+    {
+      "molecule_id": "m_7125ae",
+      "candidates": 102,
+      "spectra": 3,
+      "query_neutral_mass": 282.15882354790904
+    },
+    {
+      "molecule_id": "m_741f2c",
+      "candidates": 120,
+      "spectra": 4,
+      "query_neutral_mass": 323.0644235479091
+    },
+    {
+      "molecule_id": "m_75100f",
+      "candidates": 242,
+      "spectra": 6,
+      "query_neutral_mass": 384.197110348
+    },
+    {
+      "molecule_id": "m_75dece",
+      "candidates": 249,
+      "spectra": 5,
+      "query_neutral_mass": 287.16402354790904
+    },
+    {
+      "molecule_id": "m_762dcf",
+      "candidates": 258,
+      "spectra": 5,
+      "query_neutral_mass": 287.12792354790906
+    },
+    {
+      "molecule_id": "m_76b47b",
+      "candidates": 273,
+      "spectra": 4,
+      "query_neutral_mass": 367.18982354790904
+    },
+    {
+      "molecule_id": "m_76ffc5",
+      "candidates": 30,
+      "spectra": 2,
+      "query_neutral_mass": 397.0429235479091
+    },
+    {
+      "molecule_id": "m_773a95",
+      "candidates": 233,
+      "spectra": 1,
+      "query_neutral_mass": 270.08397645209095
+    },
+    {
+      "molecule_id": "m_77b2b0",
+      "candidates": 529,
+      "spectra": 2,
+      "query_neutral_mass": 333.1481764520909
+    },
+    {
+      "molecule_id": "m_7874d0",
+      "candidates": 322,
+      "spectra": 2,
+      "query_neutral_mass": 371.1409735479091
+    },
+    {
+      "molecule_id": "m_78c402",
+      "candidates": 215,
+      "spectra": 3,
+      "query_neutral_mass": 272.1312235479091
+    },
+    {
+      "molecule_id": "m_78cd05",
+      "candidates": 80,
+      "spectra": 4,
+      "query_neutral_mass": 246.10082354790907
+    },
+    {
+      "molecule_id": "m_79cf07",
+      "candidates": 138,
+      "spectra": 1,
+      "query_neutral_mass": 277.14342354790904
+    },
+    {
+      "molecule_id": "m_7b993b",
+      "candidates": 344,
+      "spectra": 4,
+      "query_neutral_mass": 345.20592354790904
+    },
+    {
+      "molecule_id": "m_7d4c58",
+      "candidates": 122,
+      "spectra": 1,
+      "query_neutral_mass": 276.15922354790905
+    },
+    {
+      "molecule_id": "m_7e912f",
+      "candidates": 187,
+      "spectra": 4,
+      "query_neutral_mass": 371.22167354790906
+    },
+    {
+      "molecule_id": "m_7ee70f",
+      "candidates": 285,
+      "spectra": 3,
+      "query_neutral_mass": 282.1333235479091
+    },
+    {
+      "molecule_id": "m_80401f",
+      "candidates": 280,
+      "spectra": 4,
+      "query_neutral_mass": 282.11982354790905
+    },
+    {
+      "molecule_id": "m_8071e1",
+      "candidates": 159,
+      "spectra": 4,
+      "query_neutral_mass": 320.2107235479091
+    },
+    {
+      "molecule_id": "m_808712",
+      "candidates": 362,
+      "spectra": 4,
+      "query_neutral_mass": 319.1097235479091
+    },
+    {
+      "molecule_id": "m_80b537",
+      "candidates": 274,
+      "spectra": 2,
+      "query_neutral_mass": 367.19092354790905
+    },
+    {
+      "molecule_id": "m_8114e3",
+      "candidates": 296,
+      "spectra": 2,
+      "query_neutral_mass": 350.1386
+    },
+    {
+      "molecule_id": "m_82f2e2",
+      "candidates": 154,
+      "spectra": 3,
+      "query_neutral_mass": 328.21602354790906
+    },
+    {
+      "molecule_id": "m_83ac87",
+      "candidates": 167,
+      "spectra": 6,
+      "query_neutral_mass": 306.0775
+    },
+    {
+      "molecule_id": "m_83e861",
+      "candidates": 861,
+      "spectra": 3,
+      "query_neutral_mass": 330.1500235479091
+    },
+    {
+      "molecule_id": "m_83fdb3",
+      "candidates": 276,
+      "spectra": 3,
+      "query_neutral_mass": 284.12022354790906
+    },
+    {
+      "molecule_id": "m_847112",
+      "candidates": 42,
+      "spectra": 4,
+      "query_neutral_mass": 381.0440235479091
+    },
+    {
+      "molecule_id": "m_875d74",
+      "candidates": 294,
+      "spectra": 4,
+      "query_neutral_mass": 288.09375
+    },
+    {
+      "molecule_id": "m_88505f",
+      "candidates": 184,
+      "spectra": 3,
+      "query_neutral_mass": 339.06967645209096
+    },
+    {
+      "molecule_id": "m_88a263",
+      "candidates": 501,
+      "spectra": 3,
+      "query_neutral_mass": 317.13522354790905
+    },
+    {
+      "molecule_id": "m_895051",
+      "candidates": 678,
+      "spectra": 2,
+      "query_neutral_mass": 338.17532354790904
+    },
+    {
+      "molecule_id": "m_89a6f2",
+      "candidates": 124,
+      "spectra": 3,
+      "query_neutral_mass": 343.21262354790906
+    },
+    {
+      "molecule_id": "m_89b9d2",
+      "candidates": 203,
+      "spectra": 2,
+      "query_neutral_mass": 301.0883764520909
+    },
+    {
+      "molecule_id": "m_8b6b8e",
+      "candidates": 118,
+      "spectra": 4,
+      "query_neutral_mass": 260.12792354790906
+    },
+    {
+      "molecule_id": "m_8bb047",
+      "candidates": 156,
+      "spectra": 3,
+      "query_neutral_mass": 266.1172235479091
+    },
+    {
+      "molecule_id": "m_8c72d4",
+      "candidates": 175,
+      "spectra": 3,
+      "query_neutral_mass": 405.1552235479091
+    },
+    {
+      "molecule_id": "m_8d19fa",
+      "candidates": 367,
+      "spectra": 1,
+      "query_neutral_mass": 312.14787929990905
+    },
+    {
+      "molecule_id": "m_8d374f",
+      "candidates": 806,
+      "spectra": 2,
+      "query_neutral_mass": 346.14772354790904
+    },
+    {
+      "molecule_id": "m_8d75c7",
+      "candidates": 28,
+      "spectra": 1,
+      "query_neutral_mass": 354.01592354790904
+    },
+    {
+      "molecule_id": "m_8db7e3",
+      "candidates": 382,
+      "spectra": 4,
+      "query_neutral_mass": 315.18797354790905
+    },
+    {
+      "molecule_id": "m_8e45f7",
+      "candidates": 284,
+      "spectra": 2,
+      "query_neutral_mass": 318.07767445190905
+    },
+    {
+      "molecule_id": "m_8eaf01",
+      "candidates": 71,
+      "spectra": 2,
+      "query_neutral_mass": 289.19092354790905
+    },
+    {
+      "molecule_id": "m_9068e1",
+      "candidates": 505,
+      "spectra": 6,
+      "query_neutral_mass": 310.1611235479091
+    },
+    {
+      "molecule_id": "m_907412",
+      "candidates": 177,
+      "spectra": 1,
+      "query_neutral_mass": 312.0585235479091
+    },
+    {
+      "molecule_id": "m_90baa7",
+      "candidates": 104,
+      "spectra": 1,
+      "query_neutral_mass": 437.14492354790906
+    },
+    {
+      "molecule_id": "m_91512a",
+      "candidates": 378,
+      "spectra": 4,
+      "query_neutral_mass": 299.13112354790906
+    },
+    {
+      "molecule_id": "m_916daf",
+      "candidates": 511,
+      "spectra": 3,
+      "query_neutral_mass": 339.17032354790905
+    },
+    {
+      "molecule_id": "m_921c43",
+      "candidates": 357,
+      "spectra": 4,
+      "query_neutral_mass": 292.15962354790906
+    },
+    {
+      "molecule_id": "m_930a3b",
+      "candidates": 472,
+      "spectra": 2,
+      "query_neutral_mass": 327.17572354790906
+    },
+    {
+      "molecule_id": "m_935b22",
+      "candidates": 103,
+      "spectra": 4,
+      "query_neutral_mass": 296.20092354790904
+    },
+    {
+      "molecule_id": "m_93b6a1",
+      "candidates": 176,
+      "spectra": 3,
+      "query_neutral_mass": 281.13162354790904
+    },
+    {
+      "molecule_id": "m_94a765",
+      "candidates": 195,
+      "spectra": 3,
+      "query_neutral_mass": 299.17502354790906
+    },
+    {
+      "molecule_id": "m_95e8da",
+      "candidates": 458,
+      "spectra": 3,
+      "query_neutral_mass": 308.1706235479091
+    },
+    {
+      "molecule_id": "m_966da0",
+      "candidates": 53,
+      "spectra": 1,
+      "query_neutral_mass": 321.24252354790906
+    },
+    {
+      "molecule_id": "m_97693a",
+      "candidates": 268,
+      "spectra": 2,
+      "query_neutral_mass": 402.1198
+    },
+    {
+      "molecule_id": "m_97cca9",
+      "candidates": 515,
+      "spectra": 7,
+      "query_neutral_mass": 314.1742764520909
+    },
+    {
+      "molecule_id": "m_982aac",
+      "candidates": 312,
+      "spectra": 3,
+      "query_neutral_mass": 350.1403235479091
+    },
+    {
+      "molecule_id": "m_987cff",
+      "candidates": 180,
+      "spectra": 3,
+      "query_neutral_mass": 306.20602354790907
+    },
+    {
+      "molecule_id": "m_9910fd",
+      "candidates": 646,
+      "spectra": 4,
+      "query_neutral_mass": 349.14342354790904
+    },
+    {
+      "molecule_id": "m_997dbc",
+      "candidates": 14,
+      "spectra": 2,
+      "query_neutral_mass": 405.02542354790904
+    },
+    {
+      "molecule_id": "m_99e777",
+      "candidates": 363,
+      "spectra": 4,
+      "query_neutral_mass": 294.14092354790904
+    },
+    {
+      "molecule_id": "m_9b41d0",
+      "candidates": 287,
+      "spectra": 4,
+      "query_neutral_mass": 281.10942354790905
+    },
+    {
+      "molecule_id": "m_9b8030",
+      "candidates": 199,
+      "spectra": 2,
+      "query_neutral_mass": 348.2170235479091
+    },
+    {
+      "molecule_id": "m_9b95d4",
+      "candidates": 168,
+      "spectra": 4,
+      "query_neutral_mass": 415.157010348
+    },
+    {
+      "molecule_id": "m_9c4788",
+      "candidates": 219,
+      "spectra": 2,
+      "query_neutral_mass": 323.0831764520909
+    },
+    {
+      "molecule_id": "m_9dc5c4",
+      "candidates": 434,
+      "spectra": 5,
+      "query_neutral_mass": 348.1061235479091
+    },
+    {
+      "molecule_id": "m_9e99f7",
+      "candidates": 158,
+      "spectra": 3,
+      "query_neutral_mass": 383.19947645209095
+    },
+    {
+      "molecule_id": "m_9f1fb6",
+      "candidates": 12,
+      "spectra": 2,
+      "query_neutral_mass": 271.22662354790907
+    },
+    {
+      "molecule_id": "m_9fcc62",
+      "candidates": 120,
+      "spectra": 4,
+      "query_neutral_mass": 258.14862354790904
+    },
+    {
+      "molecule_id": "m_a06450",
+      "candidates": 146,
+      "spectra": 2,
+      "query_neutral_mass": 385.23699999999997
+    },
+    {
+      "molecule_id": "m_a0edff",
+      "candidates": 233,
+      "spectra": 3,
+      "query_neutral_mass": 319.19042354790906
+    },
+    {
+      "molecule_id": "m_a12514",
+      "candidates": 176,
+      "spectra": 4,
+      "query_neutral_mass": 286.16822354790907
+    },
+    {
+      "molecule_id": "m_a3c949",
+      "candidates": 565,
+      "spectra": 2,
+      "query_neutral_mass": 326.15512354790906
+    },
+    {
+      "molecule_id": "m_a5509a",
+      "candidates": 280,
+      "spectra": 4,
+      "query_neutral_mass": 304.15472354790904
+    },
+    {
+      "molecule_id": "m_a5bb0e",
+      "candidates": 425,
+      "spectra": 2,
+      "query_neutral_mass": 326.14967645209094
+    },
+    {
+      "molecule_id": "m_a5d8e5",
+      "candidates": 143,
+      "spectra": 1,
+      "query_neutral_mass": 356.2331235479091
+    },
+    {
+      "molecule_id": "m_a87b11",
+      "candidates": 199,
+      "spectra": 1,
+      "query_neutral_mass": 289.14342354790904
+    },
+    {
+      "molecule_id": "m_a94f72",
+      "candidates": 185,
+      "spectra": 3,
+      "query_neutral_mass": 265.1432235479091
+    },
+    {
+      "molecule_id": "m_a98076",
+      "candidates": 676,
+      "spectra": 3,
+      "query_neutral_mass": 338.17477645209095
+    },
+    {
+      "molecule_id": "m_aa5754",
+      "candidates": 184,
+      "spectra": 4,
+      "query_neutral_mass": 280.1428235479091
+    },
+    {
+      "molecule_id": "m_ab3260",
+      "candidates": 208,
+      "spectra": 4,
+      "query_neutral_mass": 351.10852354790904
+    },
+    {
+      "molecule_id": "m_ab91a8",
+      "candidates": 83,
+      "spectra": 5,
+      "query_neutral_mass": 247.15802354790907
+    },
+    {
+      "molecule_id": "m_abbd02",
+      "candidates": 582,
+      "spectra": 4,
+      "query_neutral_mass": 334.17392354790906
+    },
+    {
+      "molecule_id": "m_acdfec",
+      "candidates": 453,
+      "spectra": 1,
+      "query_neutral_mass": 341.1865235479091
+    },
+    {
+      "molecule_id": "m_ace790",
+      "candidates": 219,
+      "spectra": 3,
+      "query_neutral_mass": 283.09377645209094
+    },
+    {
+      "molecule_id": "m_acfc1e",
+      "candidates": 168,
+      "spectra": 4,
+      "query_neutral_mass": 307.190410348
+    },
+    {
+      "molecule_id": "m_aec773",
+      "candidates": 63,
+      "spectra": 1,
+      "query_neutral_mass": 342.03827645209094
+    },
+    {
+      "molecule_id": "m_aef2b4",
+      "candidates": 159,
+      "spectra": 1,
+      "query_neutral_mass": 291.1018235479091
+    },
+    {
+      "molecule_id": "m_b047da",
+      "candidates": 429,
+      "spectra": 2,
+      "query_neutral_mass": 303.1386735479091
+    },
+    {
+      "molecule_id": "m_b084eb",
+      "candidates": 422,
+      "spectra": 3,
+      "query_neutral_mass": 337.18002354790906
+    },
+    {
+      "molecule_id": "m_b0ce2a",
+      "candidates": 138,
+      "spectra": 2,
+      "query_neutral_mass": 277.1432235479091
+    },
+    {
+      "molecule_id": "m_b11a90",
+      "candidates": 429,
+      "spectra": 3,
+      "query_neutral_mass": 337.11842354790906
+    },
+    {
+      "molecule_id": "m_b4039c",
+      "candidates": 252,
+      "spectra": 2,
+      "query_neutral_mass": 317.1853235479091
+    },
+    {
+      "molecule_id": "m_b43690",
+      "candidates": 157,
+      "spectra": 3,
+      "query_neutral_mass": 283.16922354790904
+    },
+    {
+      "molecule_id": "m_b51204",
+      "candidates": 237,
+      "spectra": 6,
+      "query_neutral_mass": 294.16962354790905
+    },
+    {
+      "molecule_id": "m_b53b6e",
+      "candidates": 7,
+      "spectra": 2,
+      "query_neutral_mass": 369.97377645209093
+    },
+    {
+      "molecule_id": "m_b6b7fe",
+      "candidates": 410,
+      "spectra": 4,
+      "query_neutral_mass": 349.1908235479091
+    },
+    {
+      "molecule_id": "m_b70863",
+      "candidates": 496,
+      "spectra": 4,
+      "query_neutral_mass": 330.169610348
+    },
+    {
+      "molecule_id": "m_b7be8a",
+      "candidates": 27,
+      "spectra": 4,
+      "query_neutral_mass": 288.04392354790906
+    },
+    {
+      "molecule_id": "m_b7d932",
+      "candidates": 834,
+      "spectra": 1,
+      "query_neutral_mass": 348.1629235479091
+    },
+    {
+      "molecule_id": "m_b81b9d",
+      "candidates": 142,
+      "spectra": 1,
+      "query_neutral_mass": 279.09392354790907
+    },
+    {
+      "molecule_id": "m_b8415b",
+      "candidates": 99,
+      "spectra": 8,
+      "query_neutral_mass": 360.05915000000005
+    },
+    {
+      "molecule_id": "m_b8a6f4",
+      "candidates": 835,
+      "spectra": 5,
+      "query_neutral_mass": 341.17512354790904
+    },
+    {
+      "molecule_id": "m_b8f328",
+      "candidates": 104,
+      "spectra": 2,
+      "query_neutral_mass": 388.07214999999997
+    },
+    {
+      "molecule_id": "m_b9f2b4",
+      "candidates": 26,
+      "spectra": 2,
+      "query_neutral_mass": 377.26852354790907
+    },
+    {
+      "molecule_id": "m_baccbd",
+      "candidates": 273,
+      "spectra": 4,
+      "query_neutral_mass": 338.19759999999997
+    },
+    {
+      "molecule_id": "m_bb75e4",
+      "candidates": 31,
+      "spectra": 2,
+      "query_neutral_mass": 297.03392354790907
+    },
+    {
+      "molecule_id": "m_bbb21f",
+      "candidates": 234,
+      "spectra": 5,
+      "query_neutral_mass": 312.18452354790907
+    },
+    {
+      "molecule_id": "m_bbc0aa",
+      "candidates": 178,
+      "spectra": 2,
+      "query_neutral_mass": 302.20042354790905
+    },
+    {
+      "molecule_id": "m_bcb981",
+      "candidates": 562,
+      "spectra": 4,
+      "query_neutral_mass": 328.1912235479091
+    },
+    {
+      "molecule_id": "m_bcd97d",
+      "candidates": 41,
+      "spectra": 3,
+      "query_neutral_mass": 251.07612354790908
+    },
+    {
+      "molecule_id": "m_bcdd81",
+      "candidates": 73,
+      "spectra": 5,
+      "query_neutral_mass": 252.14762354790906
+    },
+    {
+      "molecule_id": "m_bd0de9",
+      "candidates": 146,
+      "spectra": 3,
+      "query_neutral_mass": 314.06822354790904
+    },
+    {
+      "molecule_id": "m_bd907b",
+      "candidates": 92,
+      "spectra": 2,
+      "query_neutral_mass": 285.1847235479091
+    },
+    {
+      "molecule_id": "m_bda18e",
+      "candidates": 188,
+      "spectra": 3,
+      "query_neutral_mass": 280.10032354790906
+    },
+    {
+      "molecule_id": "m_bf639c",
+      "candidates": 179,
+      "spectra": 2,
+      "query_neutral_mass": 349.2173235479091
+    },
+    {
+      "molecule_id": "m_bf6cfe",
+      "candidates": 201,
+      "spectra": 4,
+      "query_neutral_mass": 285.1118
+    },
+    {
+      "molecule_id": "m_c1b10a",
+      "candidates": 246,
+      "spectra": 3,
+      "query_neutral_mass": 394.22692354790905
+    },
+    {
+      "molecule_id": "m_c1ec62",
+      "candidates": 438,
+      "spectra": 4,
+      "query_neutral_mass": 304.17092354790907
+    },
+    {
+      "molecule_id": "m_c2176f",
+      "candidates": 294,
+      "spectra": 1,
+      "query_neutral_mass": 353.1471235479091
+    },
+    {
+      "molecule_id": "m_c2313f",
+      "candidates": 227,
+      "spectra": 3,
+      "query_neutral_mass": 340.07522354790905
+    },
+    {
+      "molecule_id": "m_c30e40",
+      "candidates": 367,
+      "spectra": 3,
+      "query_neutral_mass": 394.19312354790907
+    },
+    {
+      "molecule_id": "m_c3e52e",
+      "candidates": 169,
+      "spectra": 4,
+      "query_neutral_mass": 290.17502354790906
+    },
+    {
+      "molecule_id": "m_c50497",
+      "candidates": 36,
+      "spectra": 4,
+      "query_neutral_mass": 346.97937645209095
+    },
+    {
+      "molecule_id": "m_c567df",
+      "candidates": 92,
+      "spectra": 6,
+      "query_neutral_mass": 415.12677354790907
+    },
+    {
+      "molecule_id": "m_c57b9d",
+      "candidates": 257,
+      "spectra": 3,
+      "query_neutral_mass": 356.1967235479091
+    },
+    {
+      "molecule_id": "m_c63e89",
+      "candidates": 802,
+      "spectra": 8,
+      "query_neutral_mass": 346.14985
+    },
+    {
+      "molecule_id": "m_c772b8",
+      "candidates": 179,
+      "spectra": 1,
+      "query_neutral_mass": 278.17512354790904
+    },
+    {
+      "molecule_id": "m_c886af",
+      "candidates": 204,
+      "spectra": 3,
+      "query_neutral_mass": 337.07997645209093
+    },
+    {
+      "molecule_id": "m_c8934f",
+      "candidates": 738,
+      "spectra": 1,
+      "query_neutral_mass": 340.14652354790906
+    },
+    {
+      "molecule_id": "m_c89ffd",
+      "candidates": 235,
+      "spectra": 1,
+      "query_neutral_mass": 298.0994764520909
+    },
+    {
+      "molecule_id": "m_c933b7",
+      "candidates": 742,
+      "spectra": 3,
+      "query_neutral_mass": 330.14172354790907
+    },
+    {
+      "molecule_id": "m_c9a4bc",
+      "candidates": 188,
+      "spectra": 1,
+      "query_neutral_mass": 318.08942354790906
+    },
+    {
+      "molecule_id": "m_c9c302",
+      "candidates": 241,
+      "spectra": 2,
+      "query_neutral_mass": 359.22172354790905
+    },
+    {
+      "molecule_id": "m_c9c422",
+      "candidates": 219,
+      "spectra": 5,
+      "query_neutral_mass": 323.0831764520909
+    },
+    {
+      "molecule_id": "m_cad5a6",
+      "candidates": 226,
+      "spectra": 4,
+      "query_neutral_mass": 349.09282354790906
+    },
+    {
+      "molecule_id": "m_cc35ab",
+      "candidates": 276,
+      "spectra": 2,
+      "query_neutral_mass": 315.19492354790907
+    },
+    {
+      "molecule_id": "m_cc95e9",
+      "candidates": 410,
+      "spectra": 3,
+      "query_neutral_mass": 340.1052235479091
+    },
+    {
+      "molecule_id": "m_cd50d8",
+      "candidates": 471,
+      "spectra": 2,
+      "query_neutral_mass": 356.1887735479091
+    },
+    {
+      "molecule_id": "m_cd6458",
+      "candidates": 36,
+      "spectra": 4,
+      "query_neutral_mass": 425.03785000000005
+    },
+    {
+      "molecule_id": "m_ce56d4",
+      "candidates": 292,
+      "spectra": 3,
+      "query_neutral_mass": 322.0898235479091
+    },
+    {
+      "molecule_id": "m_ced31c",
+      "candidates": 686,
+      "spectra": 1,
+      "query_neutral_mass": 346.15642354790907
+    },
+    {
+      "molecule_id": "m_cfb3df",
+      "candidates": 238,
+      "spectra": 4,
+      "query_neutral_mass": 395.1310235479091
+    },
+    {
+      "molecule_id": "m_d01f54",
+      "candidates": 91,
+      "spectra": 4,
+      "query_neutral_mass": 335.03172354790905
+    },
+    {
+      "molecule_id": "m_d07b86",
+      "candidates": 251,
+      "spectra": 3,
+      "query_neutral_mass": 305.0905235479091
+    },
+    {
+      "molecule_id": "m_d1e5ef",
+      "candidates": 216,
+      "spectra": 4,
+      "query_neutral_mass": 387.1842235479091
+    },
+    {
+      "molecule_id": "m_d1ecad",
+      "candidates": 566,
+      "spectra": 3,
+      "query_neutral_mass": 342.16977645209096
+    },
+    {
+      "molecule_id": "m_d258c4",
+      "candidates": 71,
+      "spectra": 1,
+      "query_neutral_mass": 337.2374235479091
+    },
+    {
+      "molecule_id": "m_d274b6",
+      "candidates": 299,
+      "spectra": 1,
+      "query_neutral_mass": 353.1926235479091
+    },
+    {
+      "molecule_id": "m_d3998e",
+      "candidates": 209,
+      "spectra": 4,
+      "query_neutral_mass": 298.10777354790906
+    },
+    {
+      "molecule_id": "m_d4c45b",
+      "candidates": 290,
+      "spectra": 4,
+      "query_neutral_mass": 297.10442354790905
+    },
+    {
+      "molecule_id": "m_d56a4e",
+      "candidates": 93,
+      "spectra": 4,
+      "query_neutral_mass": 271.14402354790906
+    },
+    {
+      "molecule_id": "m_d6c1c0",
+      "candidates": 578,
+      "spectra": 5,
+      "query_neutral_mass": 326.1550235479091
+    },
+    {
+      "molecule_id": "m_d74296",
+      "candidates": 416,
+      "spectra": 1,
+      "query_neutral_mass": 392.17392354790906
+    },
+    {
+      "molecule_id": "m_d7ad1b",
+      "candidates": 44,
+      "spectra": 1,
+      "query_neutral_mass": 439.10372354790906
+    },
+    {
+      "molecule_id": "m_d7ecc5",
+      "candidates": 437,
+      "spectra": 1,
+      "query_neutral_mass": 316.1432235479091
+    },
+    {
+      "molecule_id": "m_d86693",
+      "candidates": 486,
+      "spectra": 4,
+      "query_neutral_mass": 336.10495000000003
+    },
+    {
+      "molecule_id": "m_d90c36",
+      "candidates": 311,
+      "spectra": 2,
+      "query_neutral_mass": 305.13562354790906
+    },
+    {
+      "molecule_id": "m_daf5f1",
+      "candidates": 381,
+      "spectra": 1,
+      "query_neutral_mass": 343.20017645209094
+    },
+    {
+      "molecule_id": "m_db2018",
+      "candidates": 203,
+      "spectra": 1,
+      "query_neutral_mass": 295.13307445190907
+    },
+    {
+      "molecule_id": "m_db2c0e",
+      "candidates": 247,
+      "spectra": 2,
+      "query_neutral_mass": 316.06370000000004
+    },
+    {
+      "molecule_id": "m_dbd1b2",
+      "candidates": 589,
+      "spectra": 2,
+      "query_neutral_mass": 334.1448235479091
+    },
+    {
+      "molecule_id": "m_dbd5d0",
+      "candidates": 664,
+      "spectra": 5,
+      "query_neutral_mass": 340.1545235479091
+    },
+    {
+      "molecule_id": "m_dc5eb2",
+      "candidates": 167,
+      "spectra": 4,
+      "query_neutral_mass": 292.17952354790907
+    },
+    {
+      "molecule_id": "m_dc7be7",
+      "candidates": 778,
+      "spectra": 3,
+      "query_neutral_mass": 345.15892354790907
+    },
+    {
+      "molecule_id": "m_dd5487",
+      "candidates": 287,
+      "spectra": 4,
+      "query_neutral_mass": 324.1955235479091
+    },
+    {
+      "molecule_id": "m_de93b1",
+      "candidates": 252,
+      "spectra": 1,
+      "query_neutral_mass": 347.08619714809095
+    },
+    {
+      "molecule_id": "m_ded5eb",
+      "candidates": 453,
+      "spectra": 4,
+      "query_neutral_mass": 315.15882354790904
+    },
+    {
+      "molecule_id": "m_e138be",
+      "candidates": 236,
+      "spectra": 3,
+      "query_neutral_mass": 277.15982354790907
+    },
+    {
+      "molecule_id": "m_e17598",
+      "candidates": 356,
+      "spectra": 4,
+      "query_neutral_mass": 327.1953235479091
+    },
+    {
+      "molecule_id": "m_e1bfd4",
+      "candidates": 203,
+      "spectra": 2,
+      "query_neutral_mass": 272.1273764520909
+    },
+    {
+      "molecule_id": "m_e1d7ad",
+      "candidates": 151,
+      "spectra": 2,
+      "query_neutral_mass": 279.1754235479091
+    },
+    {
+      "molecule_id": "m_e1f9f4",
+      "candidates": 159,
+      "spectra": 3,
+      "query_neutral_mass": 286.0526235479091
+    },
+    {
+      "molecule_id": "m_e2993b",
+      "candidates": 181,
+      "spectra": 6,
+      "query_neutral_mass": 269.10905
+    },
+    {
+      "molecule_id": "m_e3b936",
+      "candidates": 216,
+      "spectra": 5,
+      "query_neutral_mass": 356.1047235479091
+    },
+    {
+      "molecule_id": "m_e44302",
+      "candidates": 54,
+      "spectra": 2,
+      "query_neutral_mass": 365.0603264520909
+    },
+    {
+      "molecule_id": "m_e4865d",
+      "candidates": 73,
+      "spectra": 1,
+      "query_neutral_mass": 256.1792235479091
+    },
+    {
+      "molecule_id": "m_e5050e",
+      "candidates": 727,
+      "spectra": 3,
+      "query_neutral_mass": 346.15382354790904
+    },
+    {
+      "molecule_id": "m_e58af8",
+      "candidates": 338,
+      "spectra": 2,
+      "query_neutral_mass": 334.1311
+    },
+    {
+      "molecule_id": "m_e5b5fa",
+      "candidates": 163,
+      "spectra": 1,
+      "query_neutral_mass": 273.16582354790904
+    },
+    {
+      "molecule_id": "m_e6b2c8",
+      "candidates": 519,
+      "spectra": 4,
+      "query_neutral_mass": 330.19742354790907
+    },
+    {
+      "molecule_id": "m_e6bed4",
+      "candidates": 256,
+      "spectra": 4,
+      "query_neutral_mass": 290.1638235479091
+    },
+    {
+      "molecule_id": "m_e73d71",
+      "candidates": 345,
+      "spectra": 4,
+      "query_neutral_mass": 322.18022354790907
+    },
+    {
+      "molecule_id": "m_e77f56",
+      "candidates": 446,
+      "spectra": 2,
+      "query_neutral_mass": 325.1414235479091
+    },
+    {
+      "molecule_id": "m_e7af25",
+      "candidates": 513,
+      "spectra": 3,
+      "query_neutral_mass": 326.14172354790907
+    },
+    {
+      "molecule_id": "m_e80818",
+      "candidates": 313,
+      "spectra": 5,
+      "query_neutral_mass": 301.1543235479091
+    },
+    {
+      "molecule_id": "m_e8359d",
+      "candidates": 474,
+      "spectra": 9,
+      "query_neutral_mass": 332.1531792999091
+    },
+    {
+      "molecule_id": "m_e8d835",
+      "candidates": 510,
+      "spectra": 1,
+      "query_neutral_mass": 317.1266764520909
+    },
+    {
+      "molecule_id": "m_e993ec",
+      "candidates": 183,
+      "spectra": 4,
+      "query_neutral_mass": 278.12732354790904
+    },
+    {
+      "molecule_id": "m_ea2f71",
+      "candidates": 217,
+      "spectra": 4,
+      "query_neutral_mass": 299.13952354790905
+    },
+    {
+      "molecule_id": "m_ea7270",
+      "candidates": 516,
+      "spectra": 2,
+      "query_neutral_mass": 337.125
+    },
+    {
+      "molecule_id": "m_eaecd7",
+      "candidates": 125,
+      "spectra": 2,
+      "query_neutral_mass": 297.07680000000005
+    },
+    {
+      "molecule_id": "m_ebcb8a",
+      "candidates": 657,
+      "spectra": 4,
+      "query_neutral_mass": 322.1436764520909
+    },
+    {
+      "molecule_id": "m_ec2936",
+      "candidates": 37,
+      "spectra": 4,
+      "query_neutral_mass": 345.25382354790906
+    },
+    {
+      "molecule_id": "m_ec5045",
+      "candidates": 502,
+      "spectra": 4,
+      "query_neutral_mass": 331.1330292999091
+    },
+    {
+      "molecule_id": "m_ec755b",
+      "candidates": 466,
+      "spectra": 5,
+      "query_neutral_mass": 348.1149235479091
+    },
+    {
+      "molecule_id": "m_ecbfb5",
+      "candidates": 112,
+      "spectra": 5,
+      "query_neutral_mass": 378.0816235479091
+    },
+    {
+      "molecule_id": "m_ed201b",
+      "candidates": 413,
+      "spectra": 3,
+      "query_neutral_mass": 312.1767235479091
+    },
+    {
+      "molecule_id": "m_edaa12",
+      "candidates": 422,
+      "spectra": 2,
+      "query_neutral_mass": 337.17982354790905
+    },
+    {
+      "molecule_id": "m_edccdd",
+      "candidates": 169,
+      "spectra": 4,
+      "query_neutral_mass": 290.17502354790906
+    },
+    {
+      "molecule_id": "m_edd5cd",
+      "candidates": 296,
+      "spectra": 4,
+      "query_neutral_mass": 338.09122354790907
+    },
+    {
+      "molecule_id": "m_eff2fa",
+      "candidates": 330,
+      "spectra": 2,
+      "query_neutral_mass": 393.2055235479091
+    },
+    {
+      "molecule_id": "m_f0bee0",
+      "candidates": 529,
+      "spectra": 2,
+      "query_neutral_mass": 341.17412354790906
+    },
+    {
+      "molecule_id": "m_f10ba9",
+      "candidates": 282,
+      "spectra": 4,
+      "query_neutral_mass": 304.15402354790905
+    },
+    {
+      "molecule_id": "m_f1a045",
+      "candidates": 301,
+      "spectra": 5,
+      "query_neutral_mass": 302.13787645209095
+    },
+    {
+      "molecule_id": "m_f22b14",
+      "candidates": 105,
+      "spectra": 1,
+      "query_neutral_mass": 324.20692354790907
+    },
+    {
+      "molecule_id": "m_f22bed",
+      "candidates": 526,
+      "spectra": 3,
+      "query_neutral_mass": 341.17442354790904
+    },
+    {
+      "molecule_id": "m_f24d72",
+      "candidates": 193,
+      "spectra": 2,
+      "query_neutral_mass": 350.094
+    },
+    {
+      "molecule_id": "m_f2d901",
+      "candidates": 268,
+      "spectra": 2,
+      "query_neutral_mass": 295.11322354790906
+    },
+    {
+      "molecule_id": "m_f55e93",
+      "candidates": 359,
+      "spectra": 3,
+      "query_neutral_mass": 370.1606764520909
+    },
+    {
+      "molecule_id": "m_f5c42c",
+      "candidates": 166,
+      "spectra": 2,
+      "query_neutral_mass": 288.18412354790905
+    },
+    {
+      "molecule_id": "m_f7002e",
+      "candidates": 164,
+      "spectra": 3,
+      "query_neutral_mass": 337.06842354790905
+    },
+    {
+      "molecule_id": "m_f7302f",
+      "candidates": 221,
+      "spectra": 4,
+      "query_neutral_mass": 290.13652354790906
+    },
+    {
+      "molecule_id": "m_f82743",
+      "candidates": 430,
+      "spectra": 1,
+      "query_neutral_mass": 315.1756235479091
+    },
+    {
+      "molecule_id": "m_f858ee",
+      "candidates": 551,
+      "spectra": 3,
+      "query_neutral_mass": 340.10462354790906
+    },
+    {
+      "molecule_id": "m_f866a0",
+      "candidates": 188,
+      "spectra": 6,
+      "query_neutral_mass": 394.1142
+    },
+    {
+      "molecule_id": "m_f8bf38",
+      "candidates": 147,
+      "spectra": 5,
+      "query_neutral_mass": 264.11182354790907
+    },
+    {
+      "molecule_id": "m_f8d39e",
+      "candidates": 333,
+      "spectra": 2,
+      "query_neutral_mass": 324.1843
+    },
+    {
+      "molecule_id": "m_f8ef30",
+      "candidates": 180,
+      "spectra": 2,
+      "query_neutral_mass": 269.1209735479091
+    },
+    {
+      "molecule_id": "m_fb2bcc",
+      "candidates": 511,
+      "spectra": 2,
+      "query_neutral_mass": 344.17442354790904
+    },
+    {
+      "molecule_id": "m_fb6996",
+      "candidates": 180,
+      "spectra": 5,
+      "query_neutral_mass": 389.1960235479091
+    },
+    {
+      "molecule_id": "m_fbf20a",
+      "candidates": 55,
+      "spectra": 4,
+      "query_neutral_mass": 283.19042354790906
+    },
+    {
+      "molecule_id": "m_fd4556",
+      "candidates": 334,
+      "spectra": 3,
+      "query_neutral_mass": 332.18552354790904
+    },
+    {
+      "molecule_id": "m_fd693e",
+      "candidates": 217,
+      "spectra": 1,
+      "query_neutral_mass": 291.11977929990906
+    },
+    {
+      "molecule_id": "m_fe6eaa",
+      "candidates": 369,
+      "spectra": 4,
+      "query_neutral_mass": 338.10220000000004
+    },
+    {
+      "molecule_id": "m_fe9649",
+      "candidates": 413,
+      "spectra": 4,
+      "query_neutral_mass": 345.19722354790906
+    },
+    {
+      "molecule_id": "m_fea652",
+      "candidates": 486,
+      "spectra": 4,
+      "query_neutral_mass": 339.15922354790905
+    },
+    {
+      "molecule_id": "m_feb5c1",
+      "candidates": 81,
+      "spectra": 5,
+      "query_neutral_mass": 363.0816235479091
+    },
+    {
+      "molecule_id": "m_ff32bb",
+      "candidates": 192,
+      "spectra": 2,
+      "query_neutral_mass": 283.08782354790907
+    },
+    {
+      "molecule_id": "m_ff4ed5",
+      "candidates": 133,
+      "spectra": 1,
+      "query_neutral_mass": 348.0471764520909
+    },
+    {
+      "molecule_id": "m_ff5db9",
+      "candidates": 173,
+      "spectra": 1,
+      "query_neutral_mass": 344.07592354790904
+    },
+    {
+      "molecule_id": "m_ff7740",
+      "candidates": 78,
+      "spectra": 2,
+      "query_neutral_mass": 348.01734999999996
+    },
+    {
+      "molecule_id": "m_ff926d",
+      "candidates": 161,
+      "spectra": 4,
+      "query_neutral_mass": 286.18002354790906
+    }
+  ]
+}

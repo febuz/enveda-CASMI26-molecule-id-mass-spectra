@@ -1,0 +1,9 @@
+{
+  "seed": 20261115,
+  "target_compounds": 1000,
+  "selected_before_model_evaluation": true,
+  "purpose": "Frozen external benchmark; never use as model training data or select weights on it",
+  "independence": "Metric identity disjoint from competition training after heavy-formula-safe alias exclusion",
+  "pretrained_model_exposure": "Not established for DreaMS/MIST/other models trained on external public libraries",
+  "candidate_coverage": "Not guaranteed; measured separately before retrieval MRR interpretation"
+}

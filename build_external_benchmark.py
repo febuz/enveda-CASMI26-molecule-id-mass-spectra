@@ -46,7 +46,8 @@ def smiles_heavy_signature(smiles):
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,required=True);ap.add_argument('--train',type=Path,required=True)
- ap.add_argument('--out',type=Path,required=True);ap.add_argument('--target',type=int,default=1000);a=ap.parse_args()
+ ap.add_argument('--out',type=Path,required=True);ap.add_argument('--target',type=int,default=1000)
+ ap.add_argument('--max-spectra-per-compound',type=int,default=3);a=ap.parse_args()
  t=time.monotonic();a.out.mkdir(parents=True,exist_ok=True);figdir=a.out/'images';figdir.mkdir(exist_ok=True)
  jsonpath=a.source/'MassBank_2026_11.json';msppath=a.source/'MassBank_2026_11.msp'
  assert sha(jsonpath)=='293e4738173558c3c344b7eb9ecb05187ada8e99922c65d216060f7b981e472d'
@@ -126,7 +127,9 @@ def main():
  anonymous_ids={key:f'external_{i:06d}' for i,key in enumerate(keys,1)}
  for r in remaining:
   if r['truth_key'] in anonymous_ids:r['molecule_id']=anonymous_ids[r['truth_key']]
- selected=pd.DataFrame([r for r in remaining if r['truth_key'] in set(keys)]).sort_values(['molecule_id','accession']).groupby('molecule_id',sort=True).head(3).reset_index(drop=True)
+ selected=pd.DataFrame([r for r in remaining if r['truth_key'] in set(keys)]).sort_values(['molecule_id','accession'])
+ if a.max_spectra_per_compound>0:selected=selected.groupby('molecule_id',sort=True).head(a.max_spectra_per_compound)
+ selected=selected.reset_index(drop=True)
  if selected.empty:raise RuntimeError('No independent identities remained after canonical overlap exclusion')
  assert not set(selected.truth_key)&known_keys
  labels=selected[['molecule_id','truth_key','smiles','molecular_formula','neutral_mass','name']].drop_duplicates('molecule_id')
@@ -167,6 +170,7 @@ def main():
  if simulation:pd.DataFrame(simulation).to_parquet(a.out/'simulated_ms1_envelopes.parquet',index=False)
  (a.out/'gallery.html').write_text('<!doctype html><meta charset="utf-8"><title>Independent spectra gallery</title><h1>Measured MS/MS and separately simulated MS1</h1><p>Structure/formula checked; competition-training metric identities excluded. Simulated MS1 does not establish MS/MS identification accuracy.</p>'+''.join(gallery))
  plan={'seed':20261115,'target_compounds':a.target,'selected_before_model_evaluation':True,
+  'max_spectra_per_compound':a.max_spectra_per_compound,
   'purpose':'Frozen external benchmark; never use as model training data or select weights on it',
   'independence':'Metric identity disjoint from competition training after heavy-formula-safe alias exclusion',
   'pretrained_model_exposure':'Not established for DreaMS/MIST/other models trained on external public libraries',
@@ -175,6 +179,7 @@ def main():
  report={'status':'passed','source_release':'MassBank 2026.11','source_paper':'https://doi.org/10.1093/nar/gkaf1193',
   'source_json_sha256':sha(jsonpath),'source_msp_sha256':sha(msppath),
   'measured_ms2_spectra':len(queries),'measured_compounds':len(labels),'simulated_ms1_compounds':len(simulation),
+  'max_spectra_per_compound':a.max_spectra_per_compound,
   'spectrum_images':len(gallery),'structure_images':len(gallery),'queries_sha256':sha(a.out/'external_measured_queries.parquet'),
   'labels_sha256':sha(a.out/'external_labels.parquet'),'training_unique_smiles_considered_for_aliases':len(relevant),
   'canonical_training_overlap':0,'formula_consistency_checked':True,'raw_key_consistency_checked':True,

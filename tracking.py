@@ -84,6 +84,7 @@ def record(row):
  fields=['version','recorded_utc','code_sha256','git_commit','dataset_version','kernel_version','model',
   'cv_dev_mrr25','cv_holdout_mrr25','holdout_molecules','public_lb_score','public_lb_rank','private_lb_score',
   'top1','top5','top10','top25','candidate_recall','mrr_absolute_delta','mrr_relative_change',
+  'external_mrr25','external_molecules','external_spectra',
   'mrr_delta_ci95','rmse','log_loss','brier','gold_probability','target_gold_probability',
   'medal_indication','local_runtime_seconds','kaggle_runtime_seconds','local_tested','kaggle_tested','colab_tested','validation_protocol','notes']
  with (ROOT/'VERSIONS.csv').open('w',newline='') as f:
