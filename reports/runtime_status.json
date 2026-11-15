@@ -1,0 +1,64 @@
+{
+  "dataset": "https://www.kaggle.com/datasets/develuse/casmi26-ensemble-assets",
+  "remote_manifest_version": 3,
+  "remote_manifest_matches_local_bytes": true,
+  "kaggle_cpu": "retest version 4 running",
+  "colab_gpu": "not executed; no connected browser",
+  "kaggle_gpu": "not executed; waits for Colab validation",
+  "local_example_molecules": 400,
+  "local_example_seconds": 631.8731161669994,
+  "official_identity_checks": 125,
+  "production_weights": [
+    1,
+    0
+  ],
+  "candidate_weights": [
+    0.5,
+    0.5
+  ],
+  "kaggle_cpu_training": {
+    "status": "complete",
+    "version": 7,
+    "gpu_used": false
+  },
+  "kaggle_cpu_inference": {
+    "version": 6,
+    "status": "running",
+    "execution_limit_seconds": 32400
+  },
+  "local_neural_cpu": {
+    "structures": 64,
+    "optimizer_steps": 2,
+    "parameters": 398848,
+    "training_and_export_seconds": 1.072548750000351,
+    "quality_not_validated": true
+  },
+  "cpu_selection_reproduces_local_exactly": true,
+  "gpu_validation_complete": false,
+  "optimized_local_inference": {
+    "seconds": 138.9361858329994,
+    "speedup_vs_serial": 4.547937690807978,
+    "identical_molecules": 400
+  },
+  "kaggle_cpu_inference_test": {
+    "version": 5,
+    "status": "complete",
+    "seconds_from_log": 678.193869142
+  },
+  "kaggle_cpu_inference_final": {
+    "version": 6,
+    "status": "complete",
+    "execution_limit_seconds": 32400
+  },
+  "cpu_cross_platform_differences": {
+    "top1_identical_molecules": 400,
+    "lower_rank_differences": 4,
+    "first_different_ranks": [
+      7,
+      5,
+      10,
+      15
+    ],
+    "fixed_fixture_identical": true
+  }
+}

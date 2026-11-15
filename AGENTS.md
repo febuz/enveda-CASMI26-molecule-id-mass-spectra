@@ -1,0 +1,21 @@
+# CASMI26 project rules
+
+- Keep this repository private unless Edwin explicitly changes that instruction.
+- GPU development and long training belong in Google Colab. Use Kaggle GPU quota
+  for short compatibility checks and final competition tests.
+- A method needs recorded Colab and Kaggle tests before claiming dual-platform
+  validation. Current Colab GPU execution remains pending.
+- Pin the chemical metric to RDKit 2026.03.3. Strip stereochemistry before tautomer
+  canonicalization and deduplicate final candidates by metric InChIKey14.
+- Every model/data/code release gets a row in VERSIONS.json and VERSIONS.csv:
+  source hash, Git commit, dataset and notebook versions, validation protocol,
+  scores, runtime and platform test status. Use tracking.py.
+- Keep local CV, public leaderboard and private leaderboard scores separate.
+  Never infer a medal from a CV score. Refresh medal_targets.json against the
+  official public leaderboard and progression rules; final rank can change.
+- Tune only on grouped development OOF data. Report the fixed holdout separately.
+  All spectra and canonical aliases of held-out identities must be excluded.
+- The downloadable example test is for execution checks, not model selection.
+- Keep API tokens, full data, wheels and model binaries out of Git. Store data
+  and models in the private Kaggle assets dataset and retain hashes/provenance.
+- Do not modify the separate snelstart_auto accounting repository for this task.

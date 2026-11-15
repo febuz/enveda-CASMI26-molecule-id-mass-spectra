@@ -1,0 +1,34 @@
+CASMI26 - Edwin Hauwert - blijvende projectmap
+
+Kaggle dataset: https://www.kaggle.com/datasets/develuse/casmi26-ensemble-assets
+Training: https://www.kaggle.com/code/develuse/casmi26-colab-training-and-selection
+Inferentie: https://www.kaggle.com/code/develuse/casmi26-offline-ensemble-inference
+
+Hoofdrapport: reports/CASMI26_aanpak_en_metingen.html
+Databronnen: originele wedstrijddata blijft in Downloads/CASMI2026.
+
+Colab:
+1. Open notebooks/casmi26-colab-training-and-selection.ipynb in Google Colab.
+2. Kies een GPU-runtime. Zet KAGGLE_API_TOKEN in Colab Secrets en geef uitsluitend
+   dit notebook toegang. Er staat geen token in deze projectbestanden.
+3. Gebruik een blijvende checkpointmap, bijvoorbeeld je gemounte Drive, of download
+   modellen/checkpoints voordat je de runtime sluit.
+4. Voer de eenmalige canonieke preprocessing uit en hervat indien nodig.
+5. Train, selecteer op identity-grouped OOF, rapporteer de vaste holdout.
+6. Exporteer modelbestanden, bronhashes, featurevolgorde en platformrapporten.
+
+Kaggle:
+- Internet uit, GPU uit voor CPU-compatibiliteit. GPU pas kort testen nadat de
+  methode op Colab heeft gedraaid. Limiet voor competitie-inferentie: negen uur.
+- Het inferentienotebook ontdekt alle test-ID's dynamisch. Geen tuning op test.
+- De voorbeeldtest is een uitvoerbaarheidstest, geen onafhankelijke wedstrijdscore.
+
+Status:
+Private dataset en twee notebooks zijn daadwerkelijk opgeslagen en teruggelezen.
+De Colab-browserverbinding ontbreekt nog. Colab-GPU en Kaggle-GPU zijn niet als
+getest gerapporteerd. H2O/Synapse zijn optionele, nog niet gemeten trainingsroutes.
+De LightGBM-fusie is een kandidaat: ontwikkelwinst, geen holdoutwinst. Daarom staat
+de productie-selectie op de retrievalbasis totdat de platformtests zijn voltooid.
+
+API-token alleen in ~/.kaggle/access_token (0600) of Colab Secrets bewaren.
+Geen financiële/accounting code in snelstart_auto is gewijzigd.

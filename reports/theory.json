@@ -1,0 +1,43 @@
+{
+  "basis": "Analytical resource model, established before initial sample benchmarks; restored after temporary-folder loss.",
+  "full_training_spectra": 2539608,
+  "training_raw_structure_keys": 275810,
+  "coconut_raw_structure_keys": 479689,
+  "reference_rows": 120000,
+  "reference_nnz": 8546749,
+  "dense_reference_float32_bytes": 23042880000,
+  "csr_reference_uncompressed_bytes": 68853996,
+  "one_query_dense_similarity_bytes": 480000,
+  "bilstm_parameters": 398848,
+  "bilstm_float32_weight_bytes": 1595392,
+  "bilstm_adam_weights_grad_moments_lower_bound_bytes": 6381568,
+  "packed_full_raw_candidate_morgan2048_bytes": 193407744,
+  "pair_table_1000000x32_float32_bytes": 128000000,
+  "gpu_break_even": "CPU time > H2D bytes/bandwidth + GPU time + D2H + launch overhead. No numerical GPU gain asserted.",
+  "planned_colab_gpu_training_seconds": 18000,
+  "planned_kaggle_gpu_smoke_seconds": 600,
+  "competition_run_limit_seconds": 32400,
+  "planning_caveat": "Use actual Colab GPU allocation and live account quota. No guaranteed Colab hardware, duration or GPU availability.",
+  "kaggle_inference_work_budget_seconds": 28800,
+  "kaggle_export_reserve_seconds": 3600,
+  "model_promotion": "Train in Colab, identity-grouped OOF dev selection, fixed holdout assessment, artifact hash parity test on both platforms. Never select on the example test.",
+  "canonical_cache_sample": {
+    "molecules": 128,
+    "sources": "64 competition training + 64 COCONUT, seeded independently of test inputs",
+    "uncached_seconds": 2.0651667079991967,
+    "cached_seconds": 0.00010800000018207356,
+    "exact_same_results": true,
+    "normalizer_component_time_ratio": 19121.913930718532,
+    "per_molecule_seconds_quantiles": [
+      0.0011521880001055251,
+      0.008314837299803911,
+      0.3076249249097784
+    ],
+    "python_cache_retained_bytes": 42618,
+    "bytes_per_molecule": 332.953125,
+    "full_catalog_cache_payload_extrapolated_bytes": 251545752.984375,
+    "full_catalog_single_cpu_time_extrapolated_seconds": 12189.307677552228,
+    "limits": "Small heterogeneous sample; long-tail chemistry and parallel efficiency are uncertain. Python cache payload excludes RDKit internals and lru bookkeeping. Component ratio is not end-to-end inference speedup."
+  },
+  "serial_example_inference_seconds": 631.8731161669994
+}

@@ -1,0 +1,10 @@
+rdkit==2026.3.3
+lightgbm==4.6.0
+numpy>=2.2,<3
+pandas>=2.2,<3.1
+scipy>=1.15,<2
+pyarrow>=20,<24
+polars>=1.35,<3
+# Use the Colab/Kaggle-provided torch build matching its CUDA runtime.
+# Tested CPU model shape: torch 2.13 locally, torch 2.11.0+cpu on Kaggle.
+# Optional H2O and Synapse/Spark packages are not yet validated or selected.
