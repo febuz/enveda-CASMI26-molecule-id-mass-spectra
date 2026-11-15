@@ -56,6 +56,14 @@ def main():
    'external_molecules':dataset['measured_compounds'],'external_spectra':dataset['measured_ms2_spectra'],
    'kaggle_runtime_seconds':dataset['seconds'],'notes':'Published source assignments, no new lab confirmation. Simulated MS1 is separate from measured MS/MS. Pretrained external-library exposure unknown.'})
  external=read('reports/external_evaluation/external_evaluation/external_evaluation.json')
+ full=read('reports/external_full_library/independent_full_library/benchmark_report.json')
+ if full:
+  record({'version':'2026-11-15.external.massbank.library.v1','code_sha256':code,
+   'model':'Full measured acquisition library; no model quality score','dataset_version':'MassBank2026.11/full-library-v1',
+   'kernel_version':1,'local_tested':False,'kaggle_tested':True,'colab_tested':False,
+   'external_molecules':full['measured_compounds'],'external_spectra':full['measured_ms2_spectra'],
+   'validation_protocol':'Same independent compounds as frozen panel, with every eligible acquisition retained.',
+   'kaggle_runtime_seconds':full['seconds'],'notes':'Multiple spectra per compound increase acquisition diversity, not independent molecule count. No model fitting or quality score.'})
  if external:
   m=external['metrics']['selected'];record({'version':'2026-11-15.external.massbank.eval.v1','code_sha256':code,
    'model':'Exact frozen submission model, external measured MS/MS','dataset_version':'MassBank2026.11/benchmark-v2','kernel_version':1,
@@ -65,6 +73,6 @@ def main():
    'validation_protocol':external['protocol'],'kaggle_runtime_seconds':external['seconds'],
    'notes':'Single external evaluation after frozen selection; no correct targets injected into candidate catalog. Not a Kaggle leaderboard score.'})
  print(json.dumps({'official_score':official['public_score'] if official else None,'participation_confirmed':bool(official),
-  'dataset_report':bool(dataset),'external_score_report':bool(external)}))
+  'dataset_report':bool(dataset),'full_library_report':bool(full),'external_score_report':bool(external)}))
 
 if __name__=='__main__':main()

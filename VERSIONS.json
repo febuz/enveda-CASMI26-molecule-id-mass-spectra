@@ -194,5 +194,26 @@
     "external_spectra": 948,
     "kaggle_runtime_seconds": 286.17636842400003,
     "notes": "Published source assignments, no new lab confirmation. Simulated MS1 is separate from measured MS/MS. Pretrained external-library exposure unknown."
+  },
+  {
+    "recorded_utc": "2026-11-15T12:28:22.282460+00:00",
+    "git_commit": null,
+    "code_sha256": "a272a5225643f1587d2a61de9226455860798bc4c27be3758a7b976973c7c442",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-15.external.massbank.library.v1",
+    "model": "Full measured acquisition library; no model quality score",
+    "dataset_version": "MassBank2026.11/full-library-v1",
+    "kernel_version": 1,
+    "local_tested": false,
+    "kaggle_tested": true,
+    "external_molecules": 332,
+    "external_spectra": 4686,
+    "validation_protocol": "Same independent compounds as frozen panel, with every eligible acquisition retained.",
+    "kaggle_runtime_seconds": 315.163975645,
+    "notes": "Multiple spectra per compound increase acquisition diversity, not independent molecule count. No model fitting or quality score."
   }
 ]

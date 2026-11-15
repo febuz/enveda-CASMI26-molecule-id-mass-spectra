@@ -1,0 +1,105 @@
+[{"stream_name":"stderr","time":7.969799674,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.9698482649999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.969852485,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.969854814,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.605857185,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.605888895,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.605893565,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.605897045,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.250085383,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":20.263296895,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":20.452202374,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":20.452228214,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":20.67646134,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":20.878899482,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":21.756674491,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":21.958919594,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":50.87863174,"data":"{\"canonical_prepared\": 2048, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":51.086459192,"data":"{\"canonical_prepared\": 2048, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":65.890220076,"data":"{\"canonical_prepared\": 10240, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":66.093424039,"data":"{\"canonical_prepared\": 10240, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":102.975376678,"data":"{\"canonical_prepared\": 18432, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":103.182486254,"data":"{\"canonical_prepared\": 18432, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":354.298332489,"data":"{\"canonical_prepared\": 25896, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stdout","time":354.50489531,"data":"{\"canonical_prepared\": 25896, \"total\": 25896, \"workers\": 4}\n"}
+,{"stream_name":"stderr","time":532.793275221,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":532.793766921,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 55, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":532.793802821,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":532.793808161,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":532.793812581,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 34, in main\n"}
+,{"stream_name":"stderr","time":532.793817461,"data":"    predictions,audit=run(queries,a.assets,a.model,a.out/'inference')\n"}
+,{"stream_name":"stderr","time":532.793839091,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.793842651,"data":"  File \"/kaggle/working/project/fragment_inference.py\", line 25, in run\n"}
+,{"stream_name":"stderr","time":532.793845611,"data":"    baseline,records=predict(test,assets,out/'analogue_diagnostics',collect_pair_features=True,budget_seconds=budget_seconds)\n"}
+,{"stream_name":"stderr","time":532.793848661,"data":"                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.793852121,"data":"  File \"/kaggle/working/project/pipeline.py\", line 268, in predict\n"}
+,{"stream_name":"stderr","time":532.793855281,"data":"    assert len({identity(s)[0] for s in guesses})==len(guesses)\n"}
+,{"stream_name":"stderr","time":532.793858041,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.793861021,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":532.997179113,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":532.997201673,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 55, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":532.997206843,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":532.997210463,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":532.997213863,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 34, in main\n"}
+,{"stream_name":"stderr","time":532.997217373,"data":"    predictions,audit=run(queries,a.assets,a.model,a.out/'inference')\n"}
+,{"stream_name":"stderr","time":532.997220753,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997224133,"data":"  File \"/kaggle/working/project/fragment_inference.py\", line 25, in run\n"}
+,{"stream_name":"stderr","time":532.997227543,"data":"    baseline,records=predict(test,assets,out/'analogue_diagnostics',collect_pair_features=True,budget_seconds=budget_seconds)\n"}
+,{"stream_name":"stderr","time":532.997231113,"data":"                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997234343,"data":"  File \"/kaggle/working/project/pipeline.py\", line 268, in predict\n"}
+,{"stream_name":"stderr","time":532.997237373,"data":"    assert len({identity(s)[0] for s in guesses})==len(guesses)\n"}
+,{"stream_name":"stderr","time":532.997240253,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997243173,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":532.997245923,"data":"\n"}
+,{"stream_name":"stderr","time":532.997248693,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":532.997251573,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 55, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":532.997255303,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":532.997258453,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":532.997261643,"data":"  File \"/kaggle/working/project/evaluate_external_benchmark.py\", line 34, in main\n"}
+,{"stream_name":"stderr","time":532.997263783,"data":"    predictions,audit=run(queries,a.assets,a.model,a.out/'inference')\n"}
+,{"stream_name":"stderr","time":532.997265683,"data":"                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997274633,"data":"  File \"/kaggle/working/project/fragment_inference.py\", line 25, in run\n"}
+,{"stream_name":"stderr","time":532.997276743,"data":"    baseline,records=predict(test,assets,out/'analogue_diagnostics',collect_pair_features=True,budget_seconds=budget_seconds)\n"}
+,{"stream_name":"stderr","time":532.997278773,"data":"                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997280763,"data":"  File \"/kaggle/working/project/pipeline.py\", line 268, in predict\n"}
+,{"stream_name":"stderr","time":532.997282823,"data":"    assert len({identity(s)[0] for s in guesses})==len(guesses)\n"}
+,{"stream_name":"stderr","time":532.997284743,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":532.997286943,"data":"AssertionError\n"}
+,{"stream_name":"stderr","time":533.719068325,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":533.719592385,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":533.719603315,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=32400)\n"}
+,{"stream_name":"stderr","time":533.719609075,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":533.719613335,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":533.719616815,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":533.719620155,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":533.719623095,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":533.719626415,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":533.719629555,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":533.719631515,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":533.719633465,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":533.719635435,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":533.719637365,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":533.719639295,"data":"/tmp/ipykernel_17/1924418023.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":533.719641325,"data":"     15 ASSETS=next(Path('/kaggle/input').rglob('training_candidate_catalog.parquet')).parent\n"}
+,{"stream_name":"stderr","time":533.719643285,"data":"     16 MODEL=next(Path('/kaggle/input').rglob('frozen_selection.json')).parent\n"}
+,{"stream_name":"stderr","time":533.719645815,"data":"---\u003e 17 subprocess.run([sys.executable,str(PROJECT/'evaluate_external_benchmark.py'),'--benchmark',str(BENCHMARK),'--assets',str(ASSETS),'--model',str(MODEL),'--out',str(WORK/'external_evaluation')],check=True)\n"}
+,{"stream_name":"stderr","time":533.719649565,"data":"     18 print((WORK/'external_evaluation/external_evaluation.json').read_text())\n"}
+,{"stream_name":"stderr","time":533.719664245,"data":"\n"}
+,{"stream_name":"stderr","time":533.719667955,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":533.719671365,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":533.719674465,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":533.719677915,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":533.719681395,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":533.719684705,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":533.719687945,"data":"\n"}
+,{"stream_name":"stderr","time":533.719691785,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/project/evaluate_external_benchmark.py', '--benchmark', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-benchmark/independent_benchmark', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--model', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation', '--out', '/kaggle/working/external_evaluation']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":533.719696835,"data":"\n"}
+,{"stream_name":"stderr","time":535.963070269,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":535.963105359,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":536.151350532,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":536.151412202,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":536.877527434,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":536.940964432,"data":"[NbConvertApp] Writing 42944 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":539.401921358,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":539.87961631,"data":"[NbConvertApp] Writing 378125 bytes to __results__.html\n"}
+]

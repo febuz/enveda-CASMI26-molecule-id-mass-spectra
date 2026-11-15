@@ -90,6 +90,9 @@ Benchmark files remain in the versioned Kaggle output:
 * ``simulated_ms1_envelopes.parquet`` — separately labelled theoretical isotope
   envelopes. Nominal bins contain probability-weighted exact-mass centroids;
   fine isotope structure is unresolved. These are not experimental MS/MS.
+  Simulations consistently use ``[M+H]+``; the measured MS/MS retains its
+  published positive/negative adduct. Compare absolute masses with that adduct
+  distinction in mind. Formula and neutral mass refer to the same molecule.
 * ``gallery.html`` and ``images/`` — measured spectrum, separate simulated MS1
   plot and 2D structure, linked to the original record.
 * ``benchmark_report.json`` / ``frozen_benchmark_plan.json`` — counts, checks,
@@ -105,7 +108,8 @@ final primary panel was frozen.
 
 ``develuse/casmi26-independent-full-spectra-library`` retains all eligible
 acquisitions instead of capping each compound at three. Its report gives the
-full measurement count. These extra collision energies and instruments increase
+full measurement count: **4686 measured spectra across the same 332 compounds**.
+These extra collision energies and instruments increase
 spectral diversity, not the count of independent molecular identities.
 
 ``develuse/casmi26-external-frozen-evaluation`` tests the exact submitted model
