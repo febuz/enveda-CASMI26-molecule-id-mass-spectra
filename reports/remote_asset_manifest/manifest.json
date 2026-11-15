@@ -1,0 +1,122 @@
+{
+  "version": 4,
+  "created_utc": "2026-11-15T05:17:50.386926+00:00",
+  "stage": "optimized four-CPU retrieval, reproducible ensemble candidate and offline runtime dependencies",
+  "training_raw_keys": 275810,
+  "coconut_raw_keys": 479689,
+  "reference": {
+    "references": 120000,
+    "nnz": 8546749,
+    "candidate_raw_keys": 275810,
+    "seconds": 21.85781145800047,
+    "independent_of_test": true,
+    "max_references": 120000,
+    "rdkit": "2026.03.3"
+  },
+  "metric": "RDKit 2026.03.3, remove stereo before tautomer canonicalization, then InChIKey14",
+  "external_candidate_canonicalization": "lazy within actual query mass windows; raw structure counts are not metric-deduplicated total counts",
+  "contains_test_data": false,
+  "contains_credentials": false,
+  "platform_policy": "Colab GPU development; Kaggle compatibility and offline inference",
+  "platform_validation_at_packaging": {
+    "local_cpu": "125 official identity checks; 156-identity retrieval validation; 400 predictions unchanged with 4.55x speedup",
+    "colab_gpu": "pending accessible signed-in runtime",
+    "kaggle_cpu_training": "passed version 7; CPU folds reproduce local exactly",
+    "kaggle_cpu_inference": "full optimized run in progress; final run has a 32400-second competition budget",
+    "kaggle_gpu": "pending Colab validation"
+  },
+  "files": {
+    "LICENSES.txt": {
+      "sha256": "0fea6d09366908a763f57cb26e345ecb013e3188579f7fc2374d8c79152bd9b0",
+      "bytes": 321
+    },
+    "candidate_pairs.parquet": {
+      "sha256": "2c99f3d82df4999af23a9f0f15d00581953f54cee0528c23792f09a7194963b1",
+      "bytes": 1226623
+    },
+    "candidate_selection.json": {
+      "sha256": "03e8c55420f6e7a5c77437787d990efc6988bdee3d67bc9a3d10224d0a8f4d9d",
+      "bytes": 1305
+    },
+    "coconut_catalog.parquet": {
+      "sha256": "4ea853373aeb24fd954dc67976936a294a0b30f53243fabcecdf40f05b12a399",
+      "bytes": 30066401
+    },
+    "coconut_provenance.json": {
+      "sha256": "8fdd0ebbd4e4fb30c7c3c4548d9dcde10190dc95ab35093d68d8634a8878f94b",
+      "bytes": 253
+    },
+    "lightgbm_ranker.txt": {
+      "sha256": "3d5dfcc49be9071f5a8da17ad65e99ae2a9a01976dfdff935f38762f758c8de5",
+      "bytes": 212970
+    },
+    "parity_fixture.parquet": {
+      "sha256": "0fec32faab105d715c63d27b7cc44a4fcdb02e58499fce4c0b1e8110f46526ca",
+      "bytes": 26310
+    },
+    "project_source.zip": {
+      "sha256": "f9c0bc5a29fdb074e2b5bda761c5e8cc22327036ff7f9e42defba2b19b92fc56",
+      "bytes": 27070,
+      "expanded_files": {
+        "src/precompute.py": "a9d47f2c04c46d946ce17a7139ff8d538575c9b05d863abb5672914c72d59cd0",
+        "src/pipeline.py": "cfd7159884415f86f09edfd70f8c3757d301e99375196a373114f6331dd9442c",
+        "src/platform_tests.py": "9f9cb8ec2cd28a8a96a25791f9be5599b0ebd095e87e2bf5715024d9e28a95db",
+        "src/training.py": "5c5f9e4bd1f41c08270019380b953849d45276c7e389861f95db6c9520031087",
+        "make_validation.py": "58df9f65e77f53dcb5681d4a676a26a30b48ed75bd815d70e6220cead8f5ffbb",
+        "platform_parity.py": "c7867fc4791db3c7df80750a64f3cb4477c593e35c9ca8d8c275fe907ceae5fb",
+        "benchmark_and_test.py": "ad902821bdf8f67da72610daaae3c97094ad04ebcb44eb5194ef07334723a58e",
+        "prepare_full.py": "3e9bef0d639b207cc18a71c7c45de68e13c25ebe52a254b944245657d77a878f",
+        "select_local.py": "044ec230d94c79c31a6e6698e34e9e8a34c11ec1d3345d2c2033ce4c26c2d617",
+        "make_notebooks.py": "7127c81e02ebcfba873703285c13e0cc6740bdddde2621dfd91c637008fc721f",
+        "LEESMIJ.txt": "331f7162cd71dc7cd40a2f04b528bde1a7b33c58ef7534f2a8638b3672bf3de4",
+        "requirements.txt": "bfc4e36e904b9bf826ae1b5a9217b3fc87c21673cd9b55a64b671eca5e8b2a3a",
+        "benchmark_canonical_cache.py": "3da3daf96b035adfe59db382ce14fadf64970128cd858bf56ff79e6f432684af",
+        "test_parallel_chemistry.py": "0adc6659195aa17eeef232747d456577fd65faa9fe69d69538bc7ba5df7219e6"
+      }
+    },
+    "ranker_holdout_per_molecule.csv": {
+      "sha256": "1dba38d95fe020bc279e1bf7b1e3408aa186073eda11d2caefa157a4a1cc67de",
+      "bytes": 5857
+    },
+    "rdkit-2026.3.3-cp311-cp311-manylinux_2_28_x86_64.whl": {
+      "sha256": "49daed64f54ca589590cf63c5ec4c43afb94301cdf4ca85fec270fcd675e2c4d",
+      "bytes": 37257559
+    },
+    "rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl": {
+      "sha256": "c69a40ad52a2489cf592d55b41f5f6fa482f028341c038f3ed7d6b46834d1d3d",
+      "bytes": 37188323
+    },
+    "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl": {
+      "sha256": "9a21f96d92c434c32a4c0d1cc6ebde5f0e57ddbbf24cbfbfd085a3a80e1ceab3",
+      "bytes": 37187145
+    },
+    "reference_manifest.json": {
+      "sha256": "b4071f91ba9479492cad9156a0eda30b4807663c76f4e0a411ff3660ca07bf92",
+      "bytes": 191
+    },
+    "reference_spectra.npz": {
+      "sha256": "2125056d9b8275116b407cc712acd13faf2f2ec00cf844211ed8b0b3006abda5",
+      "bytes": 35054850
+    },
+    "references.parquet": {
+      "sha256": "8521cb7fc8e9bfb4c99c80bfa4d255a551c78b32a7cc00d0319756a4025b8a41",
+      "bytes": 6433608
+    },
+    "selection.json": {
+      "sha256": "ac80b9d1129d62864d3c7394f193b380f43e7c51d84a4daa9a2493208d8bb36b",
+      "bytes": 521
+    },
+    "training_candidate_catalog.parquet": {
+      "sha256": "c662cf539473cf6fadd6a1d5ef53485ea661a328568287eaed107f6353854d9a",
+      "bytes": 11900204
+    },
+    "training_source_counts.csv": {
+      "sha256": "01d06cc45eef8234f406b7b2cf85b0898d0844bd5866a976130eaa7e83ff8da1",
+      "bytes": 526
+    },
+    "validation_manifest.parquet": {
+      "sha256": "178ac4383d636dafc1b63ae2b16cab66bceed3b5fb456d884ef6a30202917798",
+      "bytes": 27970
+    }
+  }
+}

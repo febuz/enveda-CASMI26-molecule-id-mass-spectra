@@ -148,6 +148,12 @@ credentials and unrelated user documents were preserved. Future runs attach
 the competition and private assets directly on Kaggle, rather than restoring
 datasets onto this laptop.
 
+``reports/local_coconut_cleanup.json`` also records deletion of the two cached
+original COCONUT download archives after matching their recorded source hash.
+The three ``cleanup_*.py`` files are historical, scoped maintenance helpers for
+the original control host. Do not run them on a new machine; they are not part
+of the model workflow. Large downloadable data belongs on Kaggle.
+
 Open implementation work
 ------------------------
 
