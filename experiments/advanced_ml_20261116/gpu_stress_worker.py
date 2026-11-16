@@ -4,7 +4,7 @@ import argparse, gc, hashlib, json, os, re, sys, time, traceback
 import numpy as np
 import polars as pl
 import torch
-from dreams_adapter import DreamsEmbedding, eligible, normalize, preprocess, MODEL_SHA256
+from dreams_adapter import DreamsEmbedding, eligible, normalize, preprocess, MODEL_SHA256, load_scripted_model
 
 def sha(p):return hashlib.file_digest(Path(p).open('rb'),'sha256').hexdigest()
 def save(p,r):Path(p).write_text(json.dumps(r,indent=2,allow_nan=False))
@@ -66,6 +66,7 @@ def prepare(queries,checkpoint,out,massbank_dir=None):
         d.select('molecule_id','source_accession','source_url','source_license').write_csv(out/'source_attribution.csv')
     rows=list(d.iter_rows(named=True));del d;gc.collect();assert len(rows)>=4
     inputs=np.stack([preprocess(r) for r in rows]);encoder=DreamsEmbedding(checkpoint,device='cpu')
+    device_manifest=encoder.device_manifest
     expected=normalize(encoder.encode(rows,batch_size=8));del encoder;gc.collect()
     rng=np.random.default_rng(20261116);checks=[]
     for r in rows[:8]:
@@ -84,6 +85,7 @@ def prepare(queries,checkpoint,out,massbank_dir=None):
     report={'status':'passed','mode':'cpu_reference','unique_supported_molecules':len(rows),
             'queries_sha256':sha(queries) if queries else None,
             'reference_source':'anonymous frozen external measured panel' if queries else 'public MassBank 2026.11, measured MS2, per-record CC0/BY/BY-SA filtered',
+            'scripted_device_attributes':device_manifest,
             'model_sha256':sha(checkpoint),'adapter_sha256':sha(Path(__file__).parent/'dreams_adapter.py'),
             'input_sha256':sha(out/'input_spectra.npz'),'embeddings_sha256':sha(out/'cpu_embeddings.npy'),
             'input_array_sha256':hashlib.sha256(inputs.tobytes()).hexdigest(),
@@ -112,7 +114,8 @@ def profile(reference,checkpoint,out,batch,precision,repeats):
         assert sha(reference/'cpu_embeddings.npy')==manifest['embeddings_sha256']
         with np.load(reference/'input_spectra.npz',allow_pickle=False) as z:x=z['spectra']
         expected=np.load(reference/'cpu_embeddings.npy',allow_pickle=False)
-        model=torch.jit.load(str(checkpoint),map_location='cuda').eval()
+        model,device_manifest=load_scripted_model(checkpoint,'cuda:0')
+        report['scripted_device_attributes']=device_manifest
         dtype={'fp16':torch.float16,'bf16':torch.bfloat16}.get(precision)
         torch.cuda.reset_peak_memory_stats()
         output_dtypes=set()

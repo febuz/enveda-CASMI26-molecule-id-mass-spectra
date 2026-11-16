@@ -14,25 +14,16 @@ def main():
     python=runtime/'venv/bin/python'
     if not python.exists():
         subprocess.run([uv,'venv','--python','3.11',str(runtime/'venv')],check=True,env=env)
-        packages=['setuptools==70.3.0','numpy==1.26.4','polars==1.35.2','pyarrow==19.0.1','lightgbm==4.6.0','scikit-learn==1.6.1',
+        packages=['setuptools==70.3.0','jdk4py==17.0.9.2','numpy==1.26.4','polars==1.35.2','pyarrow==19.0.1','lightgbm==4.6.0','scikit-learn==1.6.1',
                   'pyspark==3.5.3','synapseml==1.1.3','h2o_pysparkling_3.5==3.46.0.6.post1','h2o==3.46.0.6']
         subprocess.run([uv,'pip','install','--python',str(python),*packages],check=True,env=env)
-    for parent in Path('/usr/lib/jvm').glob('*17*'):
-        if (parent/'bin/java').exists():env['JAVA_HOME']=str(parent);break
-    if not env.get('JAVA_HOME') or '17' not in env['JAVA_HOME']:
-        jdk=runtime/'jdk17';jdk.mkdir(exist_ok=True)
-        homes=list(jdk.glob('*/bin/java'))
-        if not homes:
-            url='https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jdk&os=linux&vendor=eclipse'
-            with urllib.request.urlopen(url,timeout=60) as response:assets=json.load(response)
-            package=assets[0]['binary']['package'];archive=runtime/'jdk17.tar.gz'
-            urllib.request.urlretrieve(package['link'],archive)
-            assert hashlib.file_digest(archive.open('rb'),'sha256').hexdigest()==package['checksum']
-            (runtime/'jdk_manifest.json').write_text(json.dumps(package,indent=2))
-            with tarfile.open(archive) as t:t.extractall(jdk,filter='data')
-            archive.unlink();homes=list(jdk.glob('*/bin/java'))
-        assert homes,'Java 17 extraction failed'
-        env['JAVA_HOME']=str(homes[0].parents[1])
+    # A pinned PyPI JDK avoids the Adoptium API, which returned HTTP 403 on Kaggle.
+    installed=subprocess.check_output([str(python),'-c','from jdk4py import JAVA_HOME; print(JAVA_HOME)'],env=env,text=True).strip()
+    env['JAVA_HOME']=installed
+    assert (Path(installed)/'bin/java').exists(),'Pinned JDK was not installed'
+    (runtime/'jdk_manifest.json').write_text(json.dumps({'distribution':'jdk4py','version':'17.0.9.2',
+        'linux_x86_64_wheel_sha256':'d9e5235e110182b9291ea09da413309b19dcf12d104d9aa3624abe210e593d7c',
+        'java_home':installed},indent=2))
     env['PATH']=env['JAVA_HOME']+'/bin'+os.pathsep+env.get('PATH','')
     env['PYSPARK_PYTHON']=str(python);env['PYSPARK_DRIVER_PYTHON']=str(python)
     worker=Path(__file__).parent/'spark_candidate_test.py'
