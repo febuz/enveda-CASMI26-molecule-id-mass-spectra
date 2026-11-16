@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tracking import record
 from kaggle.api.kaggle_api_extended import KaggleApi
 JOBS=[
- ('casmi26-dreams-device-repair-gpu-smoke','2026-11-16.dreams.gpu.smoke.v1',r'(^|/)gpu_profile.json$'),
+ ('casmi26-dreams-device-repair-gpu-smoke','2026-11-16.dreams.gpu.smoke.v2',r'(^|/)gpu_profile.json$'),
  ('casmi26-quantum-chemistry-feasibility','2026-11-16.quantum.feasibility.v2',r'(^|/)(quantum_probe_report.json|quantum_descriptor_samples.csv)$'),
  ('casmi26-physics-spectrum-transformer','2026-11-16.transformer.preregistered.v1',r'(^|/)(transformer_report.json|preregistered_plan.json|split_manifest.json|frozen_selection.json|training_history.json|confirmation_per_identity.csv)$'),
  ('casmi26-public-library-retrieval-robustness','2026-11-16.public.library.robustness.v1',r'(^|/)(public_library_report.json|preregistered_plan.json|known_library_per_identity.csv)$')]

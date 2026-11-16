@@ -729,7 +729,7 @@
     "local_tested": false,
     "source_manifest": null,
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:47:29.419270+00:00",
+    "updated_utc": "2026-11-16T08:48:34.176658+00:00",
     "receipts": [
       "reports/campaign_20261116/casmi26-quantum-chemistry-feasibility/quantum_probe/quantum_probe_report.json"
     ],
@@ -752,7 +752,7 @@
     "local_tested": false,
     "source_manifest": "experiments/campaign_20261116/transformer_v1_sources/manifest.json",
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:47:29.420468+00:00"
+    "updated_utc": "2026-11-16T08:48:34.829950+00:00"
   },
   {
     "recorded_utc": "2026-11-16T08:44:49.866490+00:00",
@@ -771,6 +771,23 @@
     "local_tested": false,
     "source_manifest": null,
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:47:29.421482+00:00"
+    "updated_utc": "2026-11-16T08:48:36.257081+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T08:48:28.513031+00:00",
+    "git_commit": null,
+    "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.dreams.gpu.smoke.v2",
+    "status": "queued",
+    "model": "DreaMS GPU device/parity smoke, two fixed FP32 profiles",
+    "kernel_version": 2,
+    "kaggle_tested": false,
+    "notes": "v1 remained queued on default hardware. v2 requests NvidiaTeslaT4 explicitly and caps notebook runtime at600seconds. Same test, no new model tuning.",
+    "updated_utc": "2026-11-16T08:48:31.439051+00:00"
   }
 ]
