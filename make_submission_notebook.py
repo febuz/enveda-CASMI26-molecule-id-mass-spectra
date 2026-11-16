@@ -28,7 +28,7 @@ audit=json.loads((WORK/'submission_audit.json').read_text())
 print({k:v for k,v in audit.items() if k not in ['queries','feature_order']})
 assert (WORK/'submission.csv').is_file() and audit['status']=='passed'
 """
- cells=[md('# CASMI26 — frozen fragment ensemble submission\n\nOfficial competition candidate: 25% analogue retrieval and 75% fragment-feature LambdaRank, weights selected on grouped development OOF. No training or tuning occurs here. Internet disabled, CPU only, exact RDKit metric, dynamic test IDs. The independent retrieval audit scored MRR@25 0.609316; official score remains unknown until Kaggle scoring. Colab parity remains pending.'),code(source),code(bootstrap),code(run)]
+ cells=[md('# CASMI26 — frozen fragment ensemble submission v2\n\nOfficial competition candidate: 25% analogue retrieval and 75% fragment-feature LambdaRank, weights selected on grouped development OOF. Output-format repair preserves the original source SMILES for scoring while leaving canonical feature representations and learned weights unchanged. Every submitted candidate is checked with an uncached official metric implementation. No training or tuning occurs here. Internet disabled, CPU only, dynamic test IDs. The retrieval audit scored MRR@25 0.609316; official score remains separate. Colab parity remains pending.'),code(source),code(bootstrap),code(run)]
  for c in cells:c['id']=hashlib.sha256(''.join(c['source']).encode()).hexdigest()[:12]
  folder=ROOT/'kaggle/casmi26-fragment-ensemble-submission';folder.mkdir(parents=True,exist_ok=True)
  (folder/'notebook.ipynb').write_text(json.dumps({'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}},'cells':cells},indent=1))

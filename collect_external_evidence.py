@@ -4,7 +4,7 @@ import subprocess,time,json
 ROOT=Path(__file__).parent
 JOBS=[('develuse/casmi26-independent-full-spectra-library',1,'external_full_library',
  r'^independent_full_library/(benchmark_report\.json|frozen_benchmark_plan\.json)$'),
- ('develuse/casmi26-external-frozen-evaluation',1,'external_evaluation',
+ ('develuse/casmi26-external-frozen-evaluation',2,'external_evaluation/v2',
  r'^external_evaluation/(external_evaluation\.json|per_molecule\.csv)$')]
 
 def call(args):

@@ -172,7 +172,8 @@
     "holdout_molecules": 120,
     "validation_protocol": "Frozen development-selected model. Audit inherited from 120-identity retrieval evaluation; official score is separate.",
     "notes": "Explicitly authorized first official submission. Colab parity pending. No final award claim.",
-    "official_submission_ref": 58383900
+    "official_submission_ref": 58383900,
+    "updated_utc": "2026-11-15T12:55:03.393979+00:00"
   },
   {
     "recorded_utc": "2026-11-15T12:18:35.392823+00:00",
@@ -193,7 +194,8 @@
     "external_molecules": 332,
     "external_spectra": 948,
     "kaggle_runtime_seconds": 286.17636842400003,
-    "notes": "Published source assignments, no new lab confirmation. Simulated MS1 is separate from measured MS/MS. Pretrained external-library exposure unknown."
+    "notes": "Published source assignments, no new lab confirmation. Simulated MS1 is separate from measured MS/MS. Pretrained external-library exposure unknown.",
+    "updated_utc": "2026-11-15T12:55:03.396046+00:00"
   },
   {
     "recorded_utc": "2026-11-15T12:28:22.282460+00:00",
@@ -214,6 +216,81 @@
     "external_spectra": 4686,
     "validation_protocol": "Same independent compounds as frozen panel, with every eligible acquisition retained.",
     "kaggle_runtime_seconds": 315.163975645,
-    "notes": "Multiple spectra per compound increase acquisition diversity, not independent molecule count. No model fitting or quality score."
+    "notes": "Multiple spectra per compound increase acquisition diversity, not independent molecule count. No model fitting or quality score.",
+    "updated_utc": "2026-11-15T12:55:03.396846+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-15T12:47:46.980091+00:00",
+    "git_commit": null,
+    "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-15.fragment.submission.v2",
+    "model": "Same frozen weights; preserve source SMILES for official metric",
+    "dataset_version": 4,
+    "kernel_version": 2,
+    "local_tested": false,
+    "kaggle_tested": true,
+    "official_submission_requested": true,
+    "kaggle_runtime_seconds": 986.367396674,
+    "gold_probability": null,
+    "target_gold_probability": 0.8,
+    "validation_protocol": "Representation-only repair; every output key checked independently. No feature or weight changes.",
+    "notes": "External evaluation v1 failed at duplicate output-key assertion before metrics. v2 preserves first-pass official identities.",
+    "updated_utc": "2026-11-15T12:55:03.397998+00:00",
+    "official_submission_ref": 58385027
+  },
+  {
+    "recorded_utc": "2026-11-16T05:00:44.405377+00:00",
+    "git_commit": null,
+    "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-15.external.massbank.eval.v2",
+    "model": "Frozen fragment ensemble, serialization repair; no retraining",
+    "kernel_version": 2,
+    "dataset_version": 4,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "external_mrr25": 0.283400790140248,
+    "external_molecules": 332,
+    "external_spectra": 948,
+    "candidate_recall": 0.4066265060240964,
+    "mrr_absolute_delta": 0.11501490900874241,
+    "mrr_delta_ci95": [
+      0.08618063641685592,
+      0.14523581459922572
+    ],
+    "kaggle_runtime_seconds": 3047.056096748,
+    "validation_protocol": "frozen_external_massbank_v2",
+    "notes": "Measured MS/MS only; no simulated MS1 is scored as MS/MS. Closed existing candidate catalog, no injected correct targets.",
+    "updated_utc": "2026-11-16T05:00:44.405720+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T05:00:44.407472+00:00",
+    "git_commit": null,
+    "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.spectrum.regimes.markov.v2",
+    "model": "Soft spectral-regime specialists + optional sticky Markov + top1 confidence",
+    "experiment_sha256": "28e3a01a6f4f7a28f7ae9c2226776e651503bd810018eeb3ebec38a0f90680f1",
+    "kernel_version": 2,
+    "dataset_version": 4,
+    "kaggle_tested": false,
+    "local_tested": false,
+    "status": "submitted_for_remote_execution",
+    "validation_protocol": "Development-only 156 OOF; reused independent 332-identity MassBank panel after freeze",
+    "notes": "Source and notebook uploaded. No production promotion or chemical-class AUC claim.",
+    "updated_utc": "2026-11-16T05:00:44.407478+00:00"
   }
 ]

@@ -198,7 +198,11 @@ def canonical_candidates(cat,mass,ppm=30):
   ident=identity(row.smiles)
   if ident is None:continue
   k,s=ident
-  if k not in bykey:bykey[k]={'key':k,'smiles':s,'coconut':False}
+  # Serialize the original representative for scoring. Canonical feature SMILES
+  # can lose isotope/explicit-H information when isomericSmiles=False is used;
+  # normalizing that serialized string again need not return the original key.
+  # Keep the exact audited feature representation separate from output text.
+  if k not in bykey:bykey[k]={'key':k,'smiles':s,'output_smiles':row.smiles,'coconut':False}
   bykey[k]['coconut']|=row.source=='coconut_cc0_2026_11'
  return sorted(bykey.values(),key=lambda x:x['key']),fallback
 
@@ -264,7 +268,7 @@ def predict(test,assets,out=None,exclude_keys=None,ranker=None,weights=(1.,0.),b
   # Preserve the original float32 feature precision, including deterministic ties.
   score=rrf((analog/len(g)).astype(np.float32))*weights[0]
   if ranker is not None and weights[1]:score+=rrf(ranker.predict(pair_features(records,mass),num_threads=1))*weights[1]
-  order=np.argsort(-score,kind='stable')[:25];guesses=[records[i]['smiles'] for i in order]
+  order=np.argsort(-score,kind='stable')[:25];guesses=[records[i].get('output_smiles',records[i]['smiles']) for i in order]
   assert len({identity(s)[0] for s in guesses})==len(guesses)
   rows.append({'molecule_id':molid,'smiles':';'.join(guesses)})
   records_by_id[molid]=records;audit.append({'molecule_id':molid,'candidates':len(records),'mass_fallback':fallback})

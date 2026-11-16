@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "protocol": "frozen_external_massbank_v2",
+  "source_queries_sha256": "3222d19a678fabfe97c3ebd59730aae38c646b87c1efbd32ed574fd7fbf27a76",
+  "metrics": {
+    "baseline": {
+      "mrr25": 0.16838588113150557,
+      "top1": 0.09939759036144578,
+      "top5": 0.25903614457831325,
+      "top10": 0.29518072289156627,
+      "top25": 0.35542168674698793,
+      "molecules": 332
+    },
+    "selected": {
+      "mrr25": 0.283400790140248,
+      "top1": 0.21686746987951808,
+      "top5": 0.37349397590361444,
+      "top10": 0.39156626506024095,
+      "top25": 0.4066265060240964,
+      "molecules": 332
+    }
+  },
+  "candidate_recall": 0.4066265060240964,
+  "mrr_absolute_delta": 0.11501490900874241,
+  "paired_identity_bootstrap_delta95": [
+    0.08618063641685592,
+    0.14523581459922572
+  ],
+  "training_identity_overlap": 0,
+  "test_labels_used_in_inference": false,
+  "model_tuned_on_external_data": false,
+  "scope": "Measured MS/MS only; no simulated MS1 is scored as MS/MS. Closed existing candidate catalog, no injected correct targets.",
+  "platform": "kaggle_cpu",
+  "seconds": 3047.056096748,
+  "official_lb_score": null,
+  "gold_probability": null
+}

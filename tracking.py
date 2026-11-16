@@ -61,6 +61,7 @@ def record(row):
  existing=next((x for x in rows if x['version']==row['version']),None)
  row={'recorded_utc':now(),'git_commit':None,'code_sha256':None,'public_lb_score':None,'public_lb_rank':None,
       'private_lb_score':None,'medal_indication':'unknown_no_official_rank','colab_tested':False,**(existing or {}),**row}
+ row['updated_utc']=now()
  snapshot_path=ROOT/'reports/medal_targets.json'
  if snapshot_path.exists() and (row.get('public_lb_rank') is not None or row.get('public_lb_score') is not None):
   snapshot=json.loads(snapshot_path.read_text());rank=row.get('public_lb_rank');score=row.get('public_lb_score')
@@ -81,12 +82,12 @@ def record(row):
  if existing:rows[rows.index(existing)]={**existing,**row}
  else:rows.append(row)
  path.write_text(json.dumps(rows,indent=2))
- fields=['version','recorded_utc','code_sha256','git_commit','dataset_version','kernel_version','model',
+ fields=['version','recorded_utc','updated_utc','code_sha256','git_commit','dataset_version','kernel_version','model',
   'cv_dev_mrr25','cv_holdout_mrr25','holdout_molecules','public_lb_score','public_lb_rank','private_lb_score',
   'top1','top5','top10','top25','candidate_recall','mrr_absolute_delta','mrr_relative_change',
   'external_mrr25','external_molecules','external_spectra',
   'mrr_delta_ci95','rmse','log_loss','brier','gold_probability','target_gold_probability',
-  'medal_indication','local_runtime_seconds','kaggle_runtime_seconds','local_tested','kaggle_tested','colab_tested','validation_protocol','notes']
+  'official_submission_requested','official_submission_ref','medal_indication','local_runtime_seconds','kaggle_runtime_seconds','local_tested','kaggle_tested','colab_tested','validation_protocol','notes']
  with (ROOT/'VERSIONS.csv').open('w',newline='') as f:
   writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
  return rows

@@ -1,0 +1,338 @@
+{
+  "created_utc": "2026-11-16T04:42:17.942236+00:00",
+  "authorization": "User requested cleanup of training-only local files; archive unique artifacts on Kaggle first.",
+  "archive_dataset": "develuse/casmi26-local-training-archive",
+  "archive_version": 1,
+  "archive_private": true,
+  "archive_status": "ready",
+  "archive_readback": "all four files match original SHA-256 and bytes",
+  "free_bytes_before_scoped_deletion": 3805671424,
+  "package_cache_cleanup": {
+    "command": "uv cache clean --force rdkit lightgbm polars polars-runtime-32 pyarrow torch",
+    "reported_removed": "2733 files (502.4MiB)",
+    "force_reason": "Unrelated live multimail server holds the global cache lock; its declared dependencies contain none of the selected packages."
+  },
+  "deleted_files": [
+    {
+      "path": "/Users/develuse/Documents/CASMI2026/reports/neural_cpu_sample/bilstm.pt",
+      "bytes": 1600469,
+      "sha256": "4d34fdd36ff0e9e9800ffb6f64e5b72b782021542befe208ad895cdd23d2ab8f",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/Users/develuse/Documents/CASMI2026/reports/neural_cpu_sample/bilstm_checkpoint.pt",
+      "bytes": 4807895,
+      "sha256": "443d7565f1f53901cf3bc6132d81fbeb04fae5da1733629a92df53f4c7265ae5",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/Users/develuse/Documents/CASMI2026/reports/neural_cpu_sample/neural_train_manifest.parquet",
+      "bytes": 3840,
+      "sha256": "5008657edac8705a2078cff1949f21e057525f1cd71861713aa5feac59ceb4a3",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_rebuild/reports/neural_cpu_sample/bilstm.pt",
+      "bytes": 1600469,
+      "sha256": "4d34fdd36ff0e9e9800ffb6f64e5b72b782021542befe208ad895cdd23d2ab8f",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_rebuild/reports/neural_cpu_sample/bilstm_checkpoint.pt",
+      "bytes": 4807895,
+      "sha256": "443d7565f1f53901cf3bc6132d81fbeb04fae5da1733629a92df53f4c7265ae5",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_rebuild/reports/neural_cpu_sample/neural_train_manifest.parquet",
+      "bytes": 3840,
+      "sha256": "5008657edac8705a2078cff1949f21e057525f1cd71861713aa5feac59ceb4a3",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_20261116/bilstm.pt",
+      "bytes": 1600469,
+      "sha256": "4d34fdd36ff0e9e9800ffb6f64e5b72b782021542befe208ad895cdd23d2ab8f",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_20261116/bilstm_checkpoint.pt",
+      "bytes": 4807895,
+      "sha256": "443d7565f1f53901cf3bc6132d81fbeb04fae5da1733629a92df53f4c7265ae5",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_20261116/neural_train_manifest.parquet",
+      "bytes": 3840,
+      "sha256": "5008657edac8705a2078cff1949f21e057525f1cd71861713aa5feac59ceb4a3",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_readback_20261116/bilstm.pt",
+      "bytes": 1600469,
+      "sha256": "4d34fdd36ff0e9e9800ffb6f64e5b72b782021542befe208ad895cdd23d2ab8f",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_readback_20261116/bilstm_checkpoint.pt",
+      "bytes": 4807895,
+      "sha256": "443d7565f1f53901cf3bc6132d81fbeb04fae5da1733629a92df53f4c7265ae5",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/private/tmp/casmi_training_archive_readback_20261116/neural_train_manifest.parquet",
+      "bytes": 3840,
+      "sha256": "5008657edac8705a2078cff1949f21e057525f1cd71861713aa5feac59ceb4a3",
+      "recovery": "develuse/casmi26-local-training-archive/versions/1"
+    },
+    {
+      "path": "/Users/develuse/Documents/CASMI2026/enveda-CASMI26-molecule-id-mass-spectra.zip",
+      "bytes": 31457280,
+      "reason": "Closed, truncated ZIP; original competition files remain on Kaggle"
+    }
+  ],
+  "deleted_training_environments": [
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/rZAIHNhMR67ouy2U",
+      "packages": [
+        {
+          "Name": "pandas",
+          "Version": "3.1.1"
+        },
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pillow",
+          "Version": "12.2.0"
+        },
+        {
+          "Name": "pyarrow",
+          "Version": "26.0.1"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        },
+        {
+          "Name": "tzdata",
+          "Version": "2026.6"
+        },
+        {
+          "Name": "python-dateutil",
+          "Version": "4.0.0"
+        },
+        {
+          "Name": "polars",
+          "Version": "2.1.0"
+        },
+        {
+          "Name": "scipy",
+          "Version": "1.18.1"
+        },
+        {
+          "Name": "polars-runtime-32",
+          "Version": "2.1.0"
+        }
+      ],
+      "original_logical_bytes": 575869212,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    },
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/MfVCSjaP_n9TpSoF",
+      "packages": [
+        {
+          "Name": "pandas",
+          "Version": "3.1.1"
+        },
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pyarrow",
+          "Version": "26.0.1"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        },
+        {
+          "Name": "pillow",
+          "Version": "13.0.0"
+        },
+        {
+          "Name": "tzdata",
+          "Version": "2026.6"
+        },
+        {
+          "Name": "python-dateutil",
+          "Version": "4.0.0"
+        },
+        {
+          "Name": "polars",
+          "Version": "2.1.0"
+        },
+        {
+          "Name": "scipy",
+          "Version": "1.18.1"
+        },
+        {
+          "Name": "polars-runtime-32",
+          "Version": "2.1.0"
+        }
+      ],
+      "original_logical_bytes": 550216788,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    },
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/0uYrcke-AOD-lXzt",
+      "packages": [
+        {
+          "Name": "pandas",
+          "Version": "3.1.1"
+        },
+        {
+          "Name": "packaging",
+          "Version": "26.3"
+        },
+        {
+          "Name": "Pygments",
+          "Version": "2.21.0"
+        },
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pillow",
+          "Version": "12.2.0"
+        },
+        {
+          "Name": "iniconfig",
+          "Version": "2.3.1"
+        },
+        {
+          "Name": "pyarrow",
+          "Version": "26.0.1"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        },
+        {
+          "Name": "pluggy",
+          "Version": "1.7.0"
+        },
+        {
+          "Name": "pytest",
+          "Version": "9.2.0"
+        },
+        {
+          "Name": "tzdata",
+          "Version": "2026.6"
+        },
+        {
+          "Name": "python-dateutil",
+          "Version": "4.0.0"
+        },
+        {
+          "Name": "scipy",
+          "Version": "1.18.1"
+        }
+      ],
+      "original_logical_bytes": 408795287,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    },
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/ip4cwWcxXJyXnbgl",
+      "packages": [
+        {
+          "Name": "pandas",
+          "Version": "3.1.1"
+        },
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pyarrow",
+          "Version": "26.0.1"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        },
+        {
+          "Name": "pillow",
+          "Version": "13.0.0"
+        },
+        {
+          "Name": "tzdata",
+          "Version": "2026.6"
+        },
+        {
+          "Name": "python-dateutil",
+          "Version": "4.0.0"
+        },
+        {
+          "Name": "scipy",
+          "Version": "1.18.1"
+        }
+      ],
+      "original_logical_bytes": 398944438,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    },
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/cGQ8puyCZgo3HR6s",
+      "packages": [
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pillow",
+          "Version": "12.2.0"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        }
+      ],
+      "original_logical_bytes": 140762852,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    },
+    {
+      "path": "/Users/develuse/.cache/uv/archive-v0/ADHNGPvJ34NzuGhJ",
+      "packages": [
+        {
+          "Name": "rdkit",
+          "Version": "2026.3.3"
+        },
+        {
+          "Name": "pillow",
+          "Version": "12.2.0"
+        },
+        {
+          "Name": "numpy",
+          "Version": "2.5.4"
+        }
+      ],
+      "original_logical_bytes": 140724669,
+      "reason": "Inactive cached CASMI chemistry/training environment; reinstallable from recorded package versions"
+    }
+  ],
+  "retained": [
+    "source code",
+    "Git history",
+    "reports and receipts",
+    "active Kaggle CLI",
+    "credentials",
+    "unrelated accounting and mail projects"
+  ],
+  "free_bytes_after_scoped_deletion": 4351332352,
+  "logical_file_entry_bytes_removed": 57106096,
+  "environment_logical_bytes_removed": 2215313246,
+  "size_note": "Logical sizes can count hard-linked copies more than once. Disk free bytes fluctuate with other macOS activity; no sum is presented as exact physical reclamation."
+}

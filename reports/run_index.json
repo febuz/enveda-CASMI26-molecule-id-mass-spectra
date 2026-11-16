@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-15T12:28:22.277450+00:00",
+  "updated_utc": "2026-11-15T12:55:03.391638+00:00",
   "repository": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra",
   "account": "develuse",
   "policy": "All current model/data tests remote. GPU training in Colab; Kaggle CPU for these jobs.",
@@ -118,6 +118,24 @@
       "report": "reports/external_evaluation/external_evaluation/external_evaluation.json",
       "report_available": false,
       "status": "pending_report"
+    },
+    {
+      "kernel": "develuse/casmi26-external-frozen-evaluation",
+      "version": 2,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-external-frozen-evaluation",
+      "report": "reports/external_evaluation/v2/external_evaluation/external_evaluation.json",
+      "report_available": false,
+      "status": "pending_report"
+    },
+    {
+      "kernel": "develuse/casmi26-fragment-ensemble-submission",
+      "version": 2,
+      "url": "https://www.kaggle.com/code/develuse/casmi26-fragment-ensemble-submission",
+      "report": "reports/official_submission/v2/execution/submission_audit.json",
+      "report_available": true,
+      "status": "passed",
+      "report_sha256": "745c06a4ccff29b90366c595316d94dc738ae09e054c183e3c2337a6c7483b5d",
+      "seconds": 986.367396674
     }
   ],
   "participation_confirmed": false,
