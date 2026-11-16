@@ -21,3 +21,5 @@
 - Do not modify the separate snelstart_auto accounting repository for this task.
 
 - All new model/data tests run remotely: Kaggle CPU for functional checks/ablations, Colab for GPU training. Do not restore large datasets or run experiments on the laptop. Local code generation, Git and small evidence handling are allowed.
+
+- New advanced ML branches must use Polars, PySpark and Arrow/native Parquet. Do not use pandas dataframes, to_pandas, toPandas, pandas_udf, applyInPandas or mapInPandas. Optional-dependency availability probes must remain safe; use an isolated environment without pandas.

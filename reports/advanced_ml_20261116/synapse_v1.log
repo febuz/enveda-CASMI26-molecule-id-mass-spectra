@@ -1,0 +1,327 @@
+[{"stream_name":"stderr","time":9.815845265,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.815912645000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.815917215,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.815919635,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.574382529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.574419489,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.574424049,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.574427679,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.220371062,"data":"{'provider_inputs': '/kaggle/input', 'ablation_found': True, 'dataframes_in_notebook_kernel': False}\n"}
+,{"stream_name":"stderr","time":17.543798195,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.747798248,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.747843918,"data":"\n"}
+,{"stream_name":"stderr","time":17.747849328,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.868018529,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":18.071414452,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":18.071457521,"data":"\n"}
+,{"stream_name":"stderr","time":18.071462121,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":18.673887036,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.849658195,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":18.849692635,"data":"Creating virtual environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":18.850724366,"data":"Activate with: source spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":18.877049449,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.877082979,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":18.877087509,"data":"Creating virtual environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":18.877090859,"data":"Activate with: source spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":18.877094069,"data":"\n"}
+,{"stream_name":"stderr","time":18.877096819,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.877100149,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":18.877103339,"data":"Creating virtual environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":18.877106769,"data":"Activate with: source spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":19.004112693,"data":"Using Python 3.11.18 environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.206849446,"data":"Using Python 3.11.18 environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.206881266,"data":"\n"}
+,{"stream_name":"stderr","time":19.206884996,"data":"Using Python 3.11.18 environment at: spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":45.055856842,"data":"Resolved 21 packages in 26.05s\n"}
+,{"stream_name":"stderr","time":45.058399223,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":45.058561863,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":45.058608983,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":45.068668318,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":45.098111423,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":45.098140703,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":45.098146323,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":45.098174353,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":45.122820436,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":45.273975632,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":45.282472787,"data":"Resolved 21 packages in 26.05s\n"}
+,{"stream_name":"stderr","time":45.282517887,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":45.282578946,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":45.282586257,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":45.282591417,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282596366,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282601337,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":45.282605357,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":45.282609446,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282613477,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":45.282617486,"data":"\n"}
+,{"stream_name":"stderr","time":45.282877417,"data":"Resolved 21 packages in 26.05s\n"}
+,{"stream_name":"stderr","time":45.282889897,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":45.282894707,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":45.282898857,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":45.282917737,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282922747,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282926937,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":45.282930917,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":45.282934937,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":45.282938997,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":45.480285787,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":45.480518817,"data":"\n"}
+,{"stream_name":"stderr","time":45.48704719,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":45.530058042,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":45.730273993,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":45.732667234,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":45.732698784,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":45.732703614,"data":"\n"}
+,{"stream_name":"stderr","time":45.732855344,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":45.732866024,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":46.011756335,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":46.114283077,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":46.144023603,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":46.214737478,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":46.214821018,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":46.214825488,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":46.214828918,"data":"\n"}
+,{"stream_name":"stderr","time":46.214831998,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":46.214835428,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":46.214838928,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":57.142631106,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":57.344576458,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":57.344622738,"data":"\n"}
+,{"stream_name":"stderr","time":57.344626868,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":57.887057493,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.086429913,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.096432488,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.096473579,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.096477909,"data":"\n"}
+,{"stream_name":"stderr","time":58.096481039,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.096483949,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.670703999,"data":"Prepared 21 packages in 13.61s\n"}
+,{"stream_name":"stderr","time":58.733918271,"data":"Installed 21 packages in 63ms\n"}
+,{"stream_name":"stderr","time":58.733950841,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":58.733955141,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":58.733958311,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":58.733961501,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.733963481,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":58.733965501,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":58.733967421,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":58.733969361,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":58.734054821,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":58.734061821,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":58.734098161,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":58.734150301,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":58.734154921,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":58.734162351,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.734280701,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":58.734367021,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":58.734372771,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":58.734485471,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":58.734491591,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":58.734495111,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":58.734498141,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":58.873595172,"data":"Prepared 21 packages in 13.61s\n"}
+,{"stream_name":"stderr","time":58.873628052,"data":"Installed 21 packages in 63ms\n"}
+,{"stream_name":"stderr","time":58.873632822,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":58.873636282,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":58.873639571,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":58.873643192,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.873646772,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":58.873649742,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":58.873652442,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":58.873655532,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":58.873658772,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":58.873661892,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":58.873665082,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":58.873668152,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":58.873671602,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":58.873674742,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.873677862,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":58.873681052,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":58.873684152,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":58.873687422,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":58.873690812,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":58.873694192,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":58.873697412,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":58.873700552,"data":"\n"}
+,{"stream_name":"stderr","time":58.873703832,"data":"Prepared 21 packages in 13.61s\n"}
+,{"stream_name":"stderr","time":58.873707192,"data":"Installed 21 packages in 63ms\n"}
+,{"stream_name":"stderr","time":58.873710222,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":58.873713342,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":58.873716592,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":58.873719762,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":58.873723152,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":58.873726212,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":58.873729422,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":58.873732642,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":58.873735642,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":58.873738442,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":58.873772312,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":58.873776452,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":58.873779722,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":58.873782862,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":58.873786132,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":58.873799262,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":58.873802692,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":58.873806122,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":58.873809252,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":58.873812072,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":58.873815442,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":59.218083076,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.218121156,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218127316,"data":"    import polars as pl\n"}
+,{"stream_name":"stderr","time":59.218130556,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/__init__.py\", line 56, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218134306,"data":"    from polars import api, exceptions, plugins, selectors\n"}
+,{"stream_name":"stderr","time":59.218137296,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/api.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218417346,"data":"    import polars._reexport as pl\n"}
+,{"stream_name":"stderr","time":59.218431506,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_reexport.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218436066,"data":"    from polars.dataframe import DataFrame\n"}
+,{"stream_name":"stderr","time":59.218439086,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218442366,"data":"    from polars.dataframe.frame import DataFrame\n"}
+,{"stream_name":"stderr","time":59.218445276,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/frame.py\", line 32, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218448706,"data":"    from polars import functions as F\n"}
+,{"stream_name":"stderr","time":59.218451946,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218455056,"data":"    from polars.functions.aggregation import (\n"}
+,{"stream_name":"stderr","time":59.218458116,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218461446,"data":"    from polars.functions.aggregation.horizontal import (\n"}
+,{"stream_name":"stderr","time":59.218464756,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/horizontal.py\", line 7, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218568416,"data":"    from polars._utils.parse import parse_into_list_of_expressions\n"}
+,{"stream_name":"stderr","time":59.218576956,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/__init__.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218580546,"data":"    from polars._utils.various import NoDefault, _polars_warn, is_column, no_default\n"}
+,{"stream_name":"stderr","time":59.218583816,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/various.py\", line 31, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218690586,"data":"    from polars._dependencies import _check_for_numpy, import_optional, subprocess\n"}
+,{"stream_name":"stderr","time":59.218698266,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 191, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.218739076,"data":"    pandas, _PANDAS_AVAILABLE = _lazy_import(\"pandas\")\n"}
+,{"stream_name":"stderr","time":59.218978986,"data":"                                ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.218985466,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 134, in _lazy_import\n"}
+,{"stream_name":"stderr","time":59.218989317,"data":"    module_spec = find_spec(module_name)\n"}
+,{"stream_name":"stderr","time":59.218992386,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.218995386,"data":"  File \"\u003cfrozen importlib.util\u003e\", line 104, in find_spec\n"}
+,{"stream_name":"stderr","time":59.218999117,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 10, in find_spec\n"}
+,{"stream_name":"stderr","time":59.219002337,"data":"    raise ImportError('Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.')\n"}
+,{"stream_name":"stderr","time":59.219005517,"data":"ImportError: Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.\n"}
+,{"stream_name":"stderr","time":59.289670802,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.290082143,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 38, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.290109003,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":59.290113583,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":59.290116632,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 30, in main\n"}
+,{"stream_name":"stderr","time":59.290119632,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":59.290122532,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.290125292,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stderr","time":59.318005197,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.318040246,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318048447,"data":"    import polars as pl\n"}
+,{"stream_name":"stderr","time":59.318052247,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/__init__.py\", line 56, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318056187,"data":"    from polars import api, exceptions, plugins, selectors\n"}
+,{"stream_name":"stderr","time":59.318059847,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/api.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318063487,"data":"    import polars._reexport as pl\n"}
+,{"stream_name":"stderr","time":59.318070536,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_reexport.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318074716,"data":"    from polars.dataframe import DataFrame\n"}
+,{"stream_name":"stderr","time":59.318078847,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318098807,"data":"    from polars.dataframe.frame import DataFrame\n"}
+,{"stream_name":"stderr","time":59.318102676,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/frame.py\", line 32, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318106727,"data":"    from polars import functions as F\n"}
+,{"stream_name":"stderr","time":59.318110287,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318113967,"data":"    from polars.functions.aggregation import (\n"}
+,{"stream_name":"stderr","time":59.318116747,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318120327,"data":"    from polars.functions.aggregation.horizontal import (\n"}
+,{"stream_name":"stderr","time":59.318123747,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/horizontal.py\", line 7, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318127836,"data":"    from polars._utils.parse import parse_into_list_of_expressions\n"}
+,{"stream_name":"stderr","time":59.318131127,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/__init__.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318134916,"data":"    from polars._utils.various import NoDefault, _polars_warn, is_column, no_default\n"}
+,{"stream_name":"stderr","time":59.318137787,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/various.py\", line 31, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318141427,"data":"    from polars._dependencies import _check_for_numpy, import_optional, subprocess\n"}
+,{"stream_name":"stderr","time":59.318143796,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 191, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318147696,"data":"    pandas, _PANDAS_AVAILABLE = _lazy_import(\"pandas\")\n"}
+,{"stream_name":"stderr","time":59.318149896,"data":"                                ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318151947,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 134, in _lazy_import\n"}
+,{"stream_name":"stderr","time":59.318154216,"data":"    module_spec = find_spec(module_name)\n"}
+,{"stream_name":"stderr","time":59.318156177,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318158167,"data":"  File \"\u003cfrozen importlib.util\u003e\", line 104, in find_spec\n"}
+,{"stream_name":"stderr","time":59.318160397,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 10, in find_spec\n"}
+,{"stream_name":"stderr","time":59.318162567,"data":"    raise ImportError('Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.')\n"}
+,{"stream_name":"stderr","time":59.318164677,"data":"ImportError: Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.\n"}
+,{"stream_name":"stderr","time":59.318166777,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.318168787,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 38, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318171017,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":59.318176277,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":59.318178447,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 30, in main\n"}
+,{"stream_name":"stderr","time":59.318180617,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":59.318183097,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318186607,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stderr","time":59.318189687,"data":"\n"}
+,{"stream_name":"stderr","time":59.318198057,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.318200937,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318204157,"data":"    import polars as pl\n"}
+,{"stream_name":"stderr","time":59.318206906,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/__init__.py\", line 56, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318210017,"data":"    from polars import api, exceptions, plugins, selectors\n"}
+,{"stream_name":"stderr","time":59.318212917,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/api.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318216206,"data":"    import polars._reexport as pl\n"}
+,{"stream_name":"stderr","time":59.318219426,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_reexport.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318222637,"data":"    from polars.dataframe import DataFrame\n"}
+,{"stream_name":"stderr","time":59.318225866,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318228217,"data":"    from polars.dataframe.frame import DataFrame\n"}
+,{"stream_name":"stderr","time":59.318230706,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/dataframe/frame.py\", line 32, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318232977,"data":"    from polars import functions as F\n"}
+,{"stream_name":"stderr","time":59.318235006,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318237246,"data":"    from polars.functions.aggregation import (\n"}
+,{"stream_name":"stderr","time":59.318239266,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/__init__.py\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318241537,"data":"    from polars.functions.aggregation.horizontal import (\n"}
+,{"stream_name":"stderr","time":59.318243546,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/functions/aggregation/horizontal.py\", line 7, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318245806,"data":"    from polars._utils.parse import parse_into_list_of_expressions\n"}
+,{"stream_name":"stderr","time":59.318247857,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/__init__.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318250086,"data":"    from polars._utils.various import NoDefault, _polars_warn, is_column, no_default\n"}
+,{"stream_name":"stderr","time":59.318256586,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_utils/various.py\", line 31, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318259026,"data":"    from polars._dependencies import _check_for_numpy, import_optional, subprocess\n"}
+,{"stream_name":"stderr","time":59.318261126,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 191, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318263407,"data":"    pandas, _PANDAS_AVAILABLE = _lazy_import(\"pandas\")\n"}
+,{"stream_name":"stderr","time":59.318265567,"data":"                                ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318267607,"data":"  File \"/kaggle/working/spark_runtime/venv/lib/python3.11/site-packages/polars/_dependencies.py\", line 134, in _lazy_import\n"}
+,{"stream_name":"stderr","time":59.318269857,"data":"    module_spec = find_spec(module_name)\n"}
+,{"stream_name":"stderr","time":59.318271847,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318273827,"data":"  File \"\u003cfrozen importlib.util\u003e\", line 104, in find_spec\n"}
+,{"stream_name":"stderr","time":59.318276037,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 10, in find_spec\n"}
+,{"stream_name":"stderr","time":59.318278217,"data":"    raise ImportError('Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.')\n"}
+,{"stream_name":"stderr","time":59.318280347,"data":"ImportError: Pandas is disabled for this experiment; use Polars, Arrow or Spark native paths.\n"}
+,{"stream_name":"stderr","time":59.318282437,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.318284477,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 38, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.318286617,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":59.318288597,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":59.318291007,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 30, in main\n"}
+,{"stream_name":"stderr","time":59.318293147,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":59.318295827,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.318297967,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stderr","time":59.750425535,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":59.750864855,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":59.750896886,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":59.750956036,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.750961625,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":59.750965205,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":59.750982925,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":59.750986216,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":59.750989756,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":59.750992796,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":59.750995905,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":59.750999116,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":59.751002325,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":59.751005445,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":59.751008716,"data":"/tmp/ipykernel_16/1875236145.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":59.751012165,"data":"      1 OUT=WORK/'synapse'\n"}
+,{"stream_name":"stderr","time":59.751015305,"data":"----\u003e 2 subprocess.run([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','synapse','--ablation',str(ABLATION),'--out',str(OUT)],check=True)\n"}
+,{"stream_name":"stderr","time":59.751018906,"data":"\n"}
+,{"stream_name":"stderr","time":59.751021326,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":59.751023366,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":59.751025236,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":59.751028146,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":59.751031426,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":59.751034956,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":59.751046286,"data":"\n"}
+,{"stream_name":"stderr","time":59.751050406,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/project/spark_runtime.py', '--backend', 'synapse', '--ablation', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation', '--out', '/kaggle/working/synapse']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":59.751054866,"data":"\n"}
+,{"stream_name":"stderr","time":62.93745057,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":62.93749206,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":63.158221327,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":63.158368466,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":63.985147924,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":64.062831488,"data":"[NbConvertApp] Writing 37663 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":66.939575194,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":67.475118423,"data":"[NbConvertApp] Writing 352672 bytes to __results__.html\n"}
+]
