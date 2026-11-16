@@ -221,7 +221,7 @@
   },
   {
     "recorded_utc": "2026-11-15T12:47:46.980091+00:00",
-    "git_commit": null,
+    "git_commit": "bfc3cb1ed3a4d1e7c3a0bef8bba04038bc43040a",
     "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -240,12 +240,12 @@
     "target_gold_probability": 0.8,
     "validation_protocol": "Representation-only repair; every output key checked independently. No feature or weight changes.",
     "notes": "External evaluation v1 failed at duplicate output-key assertion before metrics. v2 preserves first-pass official identities.",
-    "updated_utc": "2026-11-15T12:55:03.397998+00:00",
+    "updated_utc": "2026-11-16T05:11:28.754670+00:00",
     "official_submission_ref": 58385027
   },
   {
     "recorded_utc": "2026-11-16T05:00:44.405377+00:00",
-    "git_commit": null,
+    "git_commit": "bfc3cb1ed3a4d1e7c3a0bef8bba04038bc43040a",
     "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -270,11 +270,11 @@
     "kaggle_runtime_seconds": 3047.056096748,
     "validation_protocol": "frozen_external_massbank_v2",
     "notes": "Measured MS/MS only; no simulated MS1 is scored as MS/MS. Closed existing candidate catalog, no injected correct targets.",
-    "updated_utc": "2026-11-16T05:00:44.405720+00:00"
+    "updated_utc": "2026-11-16T05:11:28.756237+00:00"
   },
   {
     "recorded_utc": "2026-11-16T05:00:44.407472+00:00",
-    "git_commit": null,
+    "git_commit": "bfc3cb1ed3a4d1e7c3a0bef8bba04038bc43040a",
     "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -291,6 +291,6 @@
     "status": "submitted_for_remote_execution",
     "validation_protocol": "Development-only 156 OOF; reused independent 332-identity MassBank panel after freeze",
     "notes": "Source and notebook uploaded. No production promotion or chemical-class AUC claim.",
-    "updated_utc": "2026-11-16T05:00:44.407478+00:00"
+    "updated_utc": "2026-11-16T05:11:28.756846+00:00"
   }
 ]
