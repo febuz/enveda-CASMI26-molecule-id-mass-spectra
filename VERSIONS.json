@@ -270,7 +270,7 @@
     "kaggle_runtime_seconds": 3047.056096748,
     "validation_protocol": "frozen_external_massbank_v2",
     "notes": "Measured MS/MS only; no simulated MS1 is scored as MS/MS. Closed existing candidate catalog, no injected correct targets.",
-    "updated_utc": "2026-11-16T05:39:29.917891+00:00",
+    "updated_utc": "2026-11-16T05:40:58.880092+00:00",
     "status": "passed"
   },
   {
@@ -292,7 +292,7 @@
     "status": "passed",
     "validation_protocol": "Development-only 156 OOF; reused independent 332-identity MassBank panel after freeze",
     "notes": "External results after development-only selection. AUC describes top1 correctness, not chemical class. Fresh holdout and Colab parity required before promotion.",
-    "updated_utc": "2026-11-16T05:39:29.918841+00:00",
+    "updated_utc": "2026-11-16T05:40:58.881113+00:00",
     "external_mrr25": 0.29636802705326803,
     "external_molecules": 332,
     "external_spectra": 948,
@@ -322,12 +322,15 @@
     "version": "2026-11-16.external.gpu.provider.fixture.v1",
     "model": "Frozen DreaMS CPU/GPU cross-provider parity fixture",
     "experiment_sha256": "ebcc15b318542b3d8ac27c1294d7a24de51ebd684077f415415a7bcf6097af3b",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "deepnote_tested": false,
-    "status": "prepared_external_connection_required",
+    "status": "cpu_anchor_passed_external_connection_required",
     "validation_protocol": "Same SHA-pinned DreaMS, same private fixture, cross-provider CPU and GPU numeric tolerance; no quality score",
-    "notes": "External GPU notebook prepared. Kaggle CPU anchor launched. No controllable browser; Deepnote/TinyFish connection not yet confirmed. No paid compute started.",
-    "updated_utc": "2026-11-16T05:40:00.805452+00:00"
+    "notes": "External GPU notebook prepared. Kaggle CPU anchor passed (CPU only), if receipt present. No controllable browser; Deepnote/TinyFish connection not yet confirmed. No external GPU execution or paid compute started.",
+    "updated_utc": "2026-11-16T05:40:58.881827+00:00",
+    "kaggle_gpu_tested": false,
+    "kaggle_runtime_seconds": 35.55892062600003,
+    "kernel_version": 1
   }
 ]

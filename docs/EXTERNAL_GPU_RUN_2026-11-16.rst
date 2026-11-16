@@ -42,6 +42,14 @@ The external notebook reads that reference through the authenticated Kaggle API.
 KAGGLE_API_TOKEN must come from provider Secrets/environment settings, not a
 notebook literal or Git. Supplied account passwords are not copied into files.
 
+The Kaggle CPU anchor passed on 16 November 2026 at 05:21 UTC: 3 supported
+fixture spectra, PyTorch 2.11.0+cpu, 35.56 seconds total and 4.92 repeated-fixture
+spectra/second. Its device is CPU and gpu_used is false. The receipt's legacy
+cpu_gpu error/cosine field names describe CPU self-comparison in this anchor;
+they are not evidence of a GPU run. External cross-provider parity remains
+unexecuted until a real connected GPU runtime returns its own receipt.
+Evidence: reports/gpu_provider/cpu_reference/gpu_provider_report.json.
+
 Current access finding
 ----------------------
 
