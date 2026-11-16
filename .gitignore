@@ -102,3 +102,11 @@ reports/**/*.npy
 
 !reports/advanced_ml_20261116/
 !reports/advanced_ml_20261116/**
+
+# Small campaign evidence only; dataset/checkpoint exclusions still apply.
+!reports/campaign_20261116/
+!reports/campaign_20261116/**/
+!reports/campaign_20261116/**/*.json
+!reports/campaign_20261116/**/*.csv
+!reports/campaign_20261116/**/*.log
+!reports/campaign_20261116/colab_original/*.ipynb

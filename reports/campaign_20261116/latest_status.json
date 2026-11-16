@@ -1,0 +1,30 @@
+[
+  {
+    "kernel": "develuse/casmi26-dreams-device-repair-gpu-smoke",
+    "version": "2026-11-16.dreams.gpu.smoke.v1",
+    "kaggle_state": "QUEUED"
+  },
+  {
+    "kernel": "develuse/casmi26-quantum-chemistry-feasibility",
+    "version": "2026-11-16.quantum.feasibility.v2",
+    "kaggle_state": "COMPLETE",
+    "verified_report_status": "passed"
+  },
+  {
+    "kernel": "develuse/casmi26-physics-spectrum-transformer",
+    "version": "2026-11-16.transformer.preregistered.v1",
+    "kaggle_state": "ERROR",
+    "errors": [
+      "AssertionError",
+      "papermill.exceptions.PapermillExecutionError: ",
+      "AssertionError                            Traceback (most recent call last)",
+      "AssertionError: Experiment failed; inspect the retained worker log. No model is promoted."
+    ]
+  },
+  {
+    "kernel": "develuse/casmi26-public-library-retrieval-robustness",
+    "version": "2026-11-16.public.library.robustness.v1",
+    "kaggle_state": "COMPLETE",
+    "verified_report_status": "passed"
+  }
+]

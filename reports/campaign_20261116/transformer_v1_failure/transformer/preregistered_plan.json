@@ -1,0 +1,28 @@
+{
+  "seed": 20261116,
+  "variants": [
+    "dreams",
+    "raw",
+    "hybrid"
+  ],
+  "epochs": 8,
+  "patience": 2,
+  "max_training_identities": 8192,
+  "max_development_identities": 128,
+  "max_confirmation_identities": 128,
+  "max_seconds": 1800,
+  "split": "SHA256 metric identity modulo 20: 0 confirmation, 1 development, remainder training; exclude all earlier ranker dev/audit identities.",
+  "selection": "Best epoch and then variant on development MRR@25 only. Confirmation scored once after variant selection.",
+  "stress": [
+    "mz_5ppm",
+    "intensity_sigma02",
+    "weak_peak_drop25"
+  ],
+  "candidate_rule": "Measured precursor mass only; existing catalogue window 30ppm or .003Da; no truth injection.",
+  "metric": "Official tautomer/InChIKey14, RDKit2026.03.3; no stereochemical credit",
+  "pretrained_exposure": "DreaMS pretraining may include public structures in our new groups; not established.",
+  "no_pandas": true,
+  "local_tests": false,
+  "production_promotion": false,
+  "official_submission": false
+}

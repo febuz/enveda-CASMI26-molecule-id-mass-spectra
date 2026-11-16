@@ -248,6 +248,28 @@ hashes against the standalone sources. It does not import ML code or run a
 model. Full receipts are expandable in the Colab display; verbose Spark output
 stays in remote log files so notebook outputs remain small.
 
+Actual T4 DreaMS repair check
+------------------------------
+
+Kaggle casmi26-dreams-device-repair-gpu-smoke version 1 passed on a Tesla T4.
+The scripted checkpoint had saved CPU device attributes in its root/backbone;
+the loader now updates those attributes alongside moving the model. The model
+weights and source hash remain unchanged.
+
+Against 64 measured-spectrum CPU references, FP32 batch sizes 8 and 32 both
+passed numerical parity and repeated/permuted batch checks. Maximum absolute
+embedding differences were 2.38e-7 and 3.01e-7. Top-1 nearest-neighbour agreement
+and top-25-set overlap were 1.0 within this fixture. Timed repeats of 256 spectra
+achieved about 165.5 and 175.6 spectra/second, with peak allocated CUDA memory
+0.822 and 1.849 GB respectively (decimal bytes). Retained allocation growth
+between trials was zero; worker exit releases the remaining CUDA context.
+
+Neither run imported pandas. These are inference/parity and bounded performance
+measurements, not training, chemical identification accuracy or MRR gains.
+Colab execution is still pending. The raw reports are under
+reports/campaign_20261116/dreams_gpu_smoke_v1/. Version 2 was still queued at
+the 16 November 09:57 UTC status check and is kept as a separate record.
+
 Consult reports/advanced_ml_20261116 and VERSIONS.json for current receipts.
 Pending/running tests are not labelled passed. A local syntax or frame-policy
 inspection is not a local model test and does not establish a GPU result.

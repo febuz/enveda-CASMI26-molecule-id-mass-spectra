@@ -1,0 +1,69 @@
+[{"stream_name":"stderr","time":8.618563686,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.618626786,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.618635316,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.618638696,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.303366678,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.303407369,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.303412718,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.303416069,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.488612698,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":15.501697391,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":15.69130885,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":15.6913419,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":15.830907979,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":16.033317481,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":16.951758122,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":17.154531575,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":298.133238656,"data":"{\n"}
+,{"stream_name":"stdout","time":298.133278286,"data":"  \"status\": \"passed_probe\",\n"}
+,{"stream_name":"stdout","time":298.133284556,"data":"  \"source\": \"MassBank2026.11; record-level CC0/BY/BY-SA\",\n"}
+,{"stream_name":"stdout","time":298.133289546,"data":"  \"reference_records\": 73501,\n"}
+,{"stream_name":"stdout","time":298.133294286,"data":"  \"reference_metric_identities\": 7296,\n"}
+,{"stream_name":"stdout","time":298.133299046,"data":"  \"known_library_validation_identities\": 128,\n"}
+,{"stream_name":"stdout","time":298.133304136,"data":"  \"known_library_mrr25\": 0.9192708333333334,\n"}
+,{"stream_name":"stdout","time":298.133309616,"data":"  \"known_library_top1\": 0.8515625,\n"}
+,{"stream_name":"stdout","time":298.133314656,"data":"  \"validation_limit\": \"Known-library identification. Same compound is intentionally present in the reference. Not independent unseen-structure accuracy.\",\n"}
+,{"stream_name":"stdout","time":298.133319646,"data":"  \"robustness\": {\n"}
+,{"stream_name":"stdout","time":298.133324106,"data":"    \"mz_5ppm\": {\n"}
+,{"stream_name":"stdout","time":298.133328836,"data":"      \"mrr25\": 0.9153645833333334,\n"}
+,{"stream_name":"stdout","time":298.133333496,"data":"      \"delta_vs_clean\": -0.00390625,\n"}
+,{"stream_name":"stdout","time":298.133338156,"data":"      \"paired_identity_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":298.133343386,"data":"        -0.01171875,\n"}
+,{"stream_name":"stdout","time":298.133347886,"data":"        0.0\n"}
+,{"stream_name":"stdout","time":298.133352226,"data":"      ]\n"}
+,{"stream_name":"stdout","time":298.133372956,"data":"    },\n"}
+,{"stream_name":"stdout","time":298.133376956,"data":"    \"intensity_sigma02\": {\n"}
+,{"stream_name":"stdout","time":298.133380516,"data":"      \"mrr25\": 0.9153645833333334,\n"}
+,{"stream_name":"stdout","time":298.133384066,"data":"      \"delta_vs_clean\": -0.00390625,\n"}
+,{"stream_name":"stdout","time":298.133387536,"data":"      \"paired_identity_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":298.133390996,"data":"        -0.01171875,\n"}
+,{"stream_name":"stdout","time":298.133394096,"data":"        0.0\n"}
+,{"stream_name":"stdout","time":298.133397206,"data":"      ]\n"}
+,{"stream_name":"stdout","time":298.133400436,"data":"    },\n"}
+,{"stream_name":"stdout","time":298.133403636,"data":"    \"weak_peak_drop25\": {\n"}
+,{"stream_name":"stdout","time":298.133406996,"data":"      \"mrr25\": 0.9149739583333334,\n"}
+,{"stream_name":"stdout","time":298.133410586,"data":"      \"delta_vs_clean\": -0.004296875,\n"}
+,{"stream_name":"stdout","time":298.133414076,"data":"      \"paired_identity_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":298.133417356,"data":"        -0.012890625,\n"}
+,{"stream_name":"stdout","time":298.133420826,"data":"        0.0\n"}
+,{"stream_name":"stdout","time":298.133424146,"data":"      ]\n"}
+,{"stream_name":"stdout","time":298.133427286,"data":"    }\n"}
+,{"stream_name":"stdout","time":298.133430235,"data":"  },\n"}
+,{"stream_name":"stdout","time":298.133433126,"data":"  \"test_molecules\": 400,\n"}
+,{"stream_name":"stdout","time":298.133436146,"data":"  \"unlabeled_molecules_with_candidates\": 120,\n"}
+,{"stream_name":"stdout","time":298.133439166,"data":"  \"unlabeled_molecules_with_near_exact_hit\": 0,\n"}
+,{"stream_name":"stdout","time":298.133442386,"data":"  \"test_accuracy_measured\": false,\n"}
+,{"stream_name":"stdout","time":298.133445866,"data":"  \"test_labels_loaded\": false,\n"}
+,{"stream_name":"stdout","time":298.133449126,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":298.133452246,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":298.133455426,"data":"  \"seconds\": 279.60010909899995\n"}
+,{"stream_name":"stdout","time":298.133459106,"data":"}\n"}
+,{"stream_name":"stderr","time":300.735344084,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":300.735377374,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":300.915246547,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":300.915268137,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":301.686257897,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":301.745663502,"data":"[NbConvertApp] Writing 17966 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":304.317021669,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":304.787895318,"data":"[NbConvertApp] Writing 324047 bytes to __results__.html\n"}
+]

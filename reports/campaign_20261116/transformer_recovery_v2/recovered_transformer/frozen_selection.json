@@ -1,0 +1,41 @@
+{
+  "selected_variant": "dreams",
+  "development_results": {
+    "dreams": {
+      "mrr25": 0.17565433240663963,
+      "top1": 0.09375,
+      "top5": 0.2734375,
+      "top25": 0.5546875,
+      "molecules": 128
+    },
+    "raw": {
+      "mrr25": 0.08498117550851926,
+      "top1": 0.03125,
+      "top5": 0.1171875,
+      "top25": 0.3359375,
+      "molecules": 128
+    },
+    "hybrid": {
+      "mrr25": 0.16459583636392847,
+      "top1": 0.0703125,
+      "top5": 0.28125,
+      "top25": 0.5625,
+      "molecules": 128
+    }
+  },
+  "confirmation_metrics_computed": false,
+  "checkpoints": {
+    "dreams": {
+      "file": "dreams.pt",
+      "sha256": "dcb5e3cbe6b1f0d183b3d5b0bab4baf38b8b6cf1943f183a955469de4782f45f"
+    },
+    "raw": {
+      "file": "raw.pt",
+      "sha256": "5b2fb4dd1b92c5d899069362497e798aae1a3478849a124d91c059402d7fc970"
+    },
+    "hybrid": {
+      "file": "hybrid.pt",
+      "sha256": "e820577187a29483708c258cfef32a272c67501bb6b1c8c8312bbbb52dfcd5a4"
+    }
+  }
+}

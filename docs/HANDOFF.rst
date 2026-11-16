@@ -157,6 +157,12 @@ of the model workflow. Large downloadable data belongs on Kaggle.
 Open implementation work
 ------------------------
 
+Account notebook update: ten separate module files and a shared index now have
+verified Drive readbacks. Modules 04/09/10 use develusey@gmail.com, as explicitly
+requested. Colab execution remains NOT RUN; inspect
+docs/COLAB_MODULAR_ACCOUNTS_2026-11-16.rst for links, assignments and honest
+CPU/GPU scope. Do not ask again which account replaces the two work emails.
+
 2026-11-16 update: SynapseML and H2O Sparkling Water now pass real Kaggle CPU
 tests without pandas, including exact native/MOJO export parity. Their reused
 external gains are not statistically established. See

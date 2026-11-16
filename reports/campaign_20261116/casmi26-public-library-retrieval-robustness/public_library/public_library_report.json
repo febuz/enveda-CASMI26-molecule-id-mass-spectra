@@ -1,0 +1,44 @@
+{
+  "status": "passed_probe",
+  "source": "MassBank2026.11; record-level CC0/BY/BY-SA",
+  "reference_records": 73501,
+  "reference_metric_identities": 7296,
+  "known_library_validation_identities": 128,
+  "known_library_mrr25": 0.9192708333333334,
+  "known_library_top1": 0.8515625,
+  "validation_limit": "Known-library identification. Same compound is intentionally present in the reference. Not independent unseen-structure accuracy.",
+  "robustness": {
+    "mz_5ppm": {
+      "mrr25": 0.9153645833333334,
+      "delta_vs_clean": -0.00390625,
+      "paired_identity_bootstrap_delta95": [
+        -0.01171875,
+        0.0
+      ]
+    },
+    "intensity_sigma02": {
+      "mrr25": 0.9153645833333334,
+      "delta_vs_clean": -0.00390625,
+      "paired_identity_bootstrap_delta95": [
+        -0.01171875,
+        0.0
+      ]
+    },
+    "weak_peak_drop25": {
+      "mrr25": 0.9149739583333334,
+      "delta_vs_clean": -0.004296875,
+      "paired_identity_bootstrap_delta95": [
+        -0.012890625,
+        0.0
+      ]
+    }
+  },
+  "test_molecules": 400,
+  "unlabeled_molecules_with_candidates": 120,
+  "unlabeled_molecules_with_near_exact_hit": 0,
+  "test_accuracy_measured": false,
+  "test_labels_loaded": false,
+  "production_promoted": false,
+  "pandas_imported": false,
+  "seconds": 279.60010909899995
+}

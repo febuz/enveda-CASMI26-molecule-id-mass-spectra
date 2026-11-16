@@ -684,14 +684,31 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.dreams.gpu.smoke.v1",
-    "status": "queued",
+    "status": "passed_gpu_numeric_only",
     "model": "Repaired scripted DreaMS actual GPU parity",
     "kernel_version": 1,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "source_manifest": null,
-    "notes": "Queued background GPU reservation; no executed GPU receipt yet. Explicit T4 restart was rejected by concurrent-session limit. No GPU accuracy claim.",
-    "updated_utc": "2026-11-16T08:52:58.107913+00:00"
+    "notes": "Actual T4 pass; no training or chemical accuracy/MRR measured. Colab pending. Performance fixtures contain repeated spectra.",
+    "updated_utc": "2026-11-16T10:01:12.885501+00:00",
+    "pandas_imported": false,
+    "gpu": "Tesla T4",
+    "batch_sizes": [
+      32,
+      8
+    ],
+    "gpu_worker_seconds": [
+      7.215222336000011,
+      10.017772059999999
+    ],
+    "max_abs_error": 3.0090450309216976e-07,
+    "minimum_top1_parity": 1.0,
+    "receipts": [
+      "reports/campaign_20261116/dreams_gpu_smoke_v1/gpu_batch_32/gpu_profile.json",
+      "reports/campaign_20261116/dreams_gpu_smoke_v1/gpu_batch_8/gpu_profile.json"
+    ],
+    "validation_protocol": "64 measured-spectrum CPU references; fixed FP32 batches 8/32; repeated 256-spectrum timings; numerical parity and batch invariance"
   },
   {
     "recorded_utc": "2026-11-16T08:44:49.862887+00:00",
@@ -722,14 +739,14 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.quantum.feasibility.v2",
-    "status": "passed",
+    "status": "passed_feasibility_only",
     "model": "GFN2-xTB feasibility and rigid-motion/charge checks",
     "kernel_version": 2,
     "kaggle_tested": true,
     "local_tested": false,
     "source_manifest": null,
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:53:02.239448+00:00",
+    "updated_utc": "2026-11-16T09:06:49.854283+00:00",
     "receipts": [
       "reports/campaign_20261116/casmi26-quantum-chemistry-feasibility/quantum_probe/quantum_probe_report.json"
     ],
@@ -745,14 +762,65 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.transformer.preregistered.v1",
-    "status": "running",
+    "status": "failed_final_module_guard_training_completed",
     "model": "Raw spectral transformer, frozen DreaMS head, and hybrid",
     "kernel_version": 1,
     "kaggle_tested": false,
     "local_tested": false,
     "source_manifest": "experiments/campaign_20261116/transformer_v1_sources/manifest.json",
-    "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:53:02.858202+00:00"
+    "notes": "Final module-import guard failed after all numerical work. Immutable recovery v2 recovered saved metrics: selected DreaMS head MRR.16149; hybrid secondary MRR.19013, delta CI includes zero. Do not choose hybrid from confirmation; no production promotion.",
+    "updated_utc": "2026-11-16T09:46:18.191786+00:00",
+    "error_summary": [
+      "AssertionError",
+      "papermill.exceptions.PapermillExecutionError: ",
+      "AssertionError                            Traceback (most recent call last)",
+      "AssertionError: Experiment failed; inspect the retained worker log. No model is promoted."
+    ],
+    "failure_log": "reports/campaign_20261116/casmi26-physics-spectrum-transformer/failure_decoded.log",
+    "training_completed": true,
+    "confirmation_generated_before_failure": true,
+    "recovered_confirmation": {
+      "dreams": {
+        "mrr25": 0.1614904073153154,
+        "top1": 0.078125,
+        "top5": 0.2578125,
+        "top25": 0.4921875,
+        "molecules": 128
+      },
+      "raw": {
+        "mrr25": 0.09320417826645795,
+        "top1": 0.0390625,
+        "top5": 0.1328125,
+        "top25": 0.34375,
+        "molecules": 128
+      },
+      "hybrid": {
+        "mrr25": 0.19013252086375837,
+        "top1": 0.109375,
+        "top5": 0.2734375,
+        "top25": 0.5078125,
+        "molecules": 128
+      }
+    },
+    "recovered_comparisons": {
+      "raw": {
+        "absolute_mrr_delta": -0.06828622904885745,
+        "paired_identity_bootstrap_delta95": [
+          -0.10774104768569313,
+          -0.03018285102392687
+        ],
+        "secondary_comparison_only": true
+      },
+      "hybrid": {
+        "absolute_mrr_delta": 0.028642113548442944,
+        "paired_identity_bootstrap_delta95": [
+          -0.00530762783114578,
+          0.06756193335307985
+        ],
+        "secondary_comparison_only": true
+      }
+    },
+    "frozen_selected_variant": "dreams"
   },
   {
     "recorded_utc": "2026-11-16T08:44:49.866490+00:00",
@@ -764,14 +832,14 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.public.library.robustness.v1",
-    "status": "passed",
+    "status": "passed_probe",
     "model": "Public MassBank high-resolution library matching with paired spectrum stress",
     "kernel_version": 1,
     "kaggle_tested": true,
     "local_tested": false,
     "source_manifest": null,
     "notes": "Known-library cross-record validation, not novel-structure accuracy. Hidden competition labels never read.",
-    "updated_utc": "2026-11-16T08:53:06.491675+00:00",
+    "updated_utc": "2026-11-16T09:06:56.957799+00:00",
     "receipts": [
       "reports/campaign_20261116/casmi26-public-library-retrieval-robustness/public_library/public_library_report.json"
     ],
@@ -818,11 +886,84 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.dreams.gpu.smoke.v2",
-    "status": "rejected_concurrency_limit",
+    "status": "submitted",
     "model": "DreaMS GPU device/parity smoke, two fixed FP32 profiles",
+    "kernel_version": 2,
+    "kaggle_tested": false,
+    "notes": "After transformer v1 ended, the unchanged short numerical test was successfully pushed as actual version2 with T4 and600-second cap. Colab remains separately pending.",
+    "updated_utc": "2026-11-16T09:20:35.229415+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T09:20:35.228130+00:00",
+    "git_commit": null,
+    "code_sha256": null,
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.dreams.gpu.smoke.v2.attempt1",
+    "status": "rejected_concurrency_limit",
     "kernel_version": null,
     "kaggle_tested": false,
-    "notes": "No v2 execution was created: Kaggle rejected the push with Maximum batch GPU session count of2reached. v1 remains queued; transformer v1 is running. Do not count this as a GPU test.",
-    "updated_utc": "2026-11-16T08:50:59.785232+00:00"
+    "notes": "First explicit-T4 v2 push rejected: Maximum batch GPU session count of 2 reached. No execution in this attempt.",
+    "updated_utc": "2026-11-16T09:20:35.228134+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T09:20:35.230601+00:00",
+    "git_commit": null,
+    "code_sha256": null,
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.transformer.recovery.v1",
+    "status": "invalid_input_mount",
+    "kernel_version": 1,
+    "kaggle_tested": false,
+    "notes": "Kaggle does not allow ERROR-run output as a kernel source. Push warned that source was not added. Original artifacts remain downloadable via API; stage unchanged weights in a private dataset.",
+    "updated_utc": "2026-11-16T09:20:35.230604+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T09:46:18.189889+00:00",
+    "git_commit": null,
+    "code_sha256": null,
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.transformer.recovery.v2",
+    "status": "passed_receipt_recovery_only",
+    "kernel_version": 2,
+    "kaggle_tested": true,
+    "model": "Immutable transformer checkpoint and saved-metric recovery",
+    "notes": "Original source run remains ERROR. No refitting or new model selection. Three checkpoint hashes and tensor shapes verified on Kaggle CPU without pandas. Temporary transfer files deleted after remote verification.",
+    "receipt": "reports/campaign_20261116/transformer_recovery_v2/recovered_transformer/recovered_transformer_report.json",
+    "updated_utc": "2026-11-16T09:46:18.189979+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T10:00:29.082617+00:00",
+    "git_commit": null,
+    "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.colab.modular.accounts.v1",
+    "status": "prepared_drive_readback_verified_not_executed",
+    "experiment_source_sha256": "2271b38e45cc25e0ae0e8a9dc9c63242260c3117dcad0fcffdb2c4d185413815",
+    "model": "ten T4 account modules and shared Colab transformer validation",
+    "local_tested": false,
+    "kaggle_tested": false,
+    "validation_protocol": "source AST checks and raw Drive SHA-256 readback; no new module runtime execution",
+    "notebook_index_id": "1tx7k84YnvCSltcm1jRaKVpjyBpv1gNm1",
+    "drive_account": "develusey@gmail.com",
+    "account_count": 8,
+    "module_count": 10,
+    "notes": "Modules 04/09/10 assigned to develusey. Existing Kaggle model results separate; CPU stages within T4 hosts explicit; MIST/GLACIER not run. No score or medal claim.",
+    "updated_utc": "2026-11-16T10:00:29.082623+00:00"
   }
 ]

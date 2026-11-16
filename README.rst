@@ -33,6 +33,15 @@ Artifacts
   narrated GPU profiles, Polars/Arrow/PySpark, SynapseML and H2O Sparkling Water.
 * `Advanced ML results <docs/ADVANCED_ML_POLARS_SPARK_GPU_2026-11-16.rst>`_:
   actual remote receipts, failed-run repairs and pending external GPU execution.
+* `100 hypotheses and validation rules <docs/IMPROVEMENT_100_NO_OVERFIT_2026-11-16.rst>`_:
+  prioritised first batch, not 100 searches against one holdout.
+* `Colab module index and account handoff <docs/COLAB_MODULAR_ACCOUNTS_2026-11-16.rst>`_:
+  ten separate T4 notebooks, verified Drive files, Colab execution pending.
+* `Spectrum transformer <docs/TRANSFORMER_EXPERIMENT_2026-11-16.rst>`_:
+  raw-peak, frozen-DreaMS and hybrid controls; new confirmation identities.
+* `Quantum chemistry <docs/QUANTUM_CHEMISTRY_CASMI_2026-11-16.rst>`_ and
+  `public-library robustness <docs/PUBLIC_LIBRARY_ROBUSTNESS_2026-11-16.rst>`_:
+  measured scope and limitations of the first probes.
 
 Current evidence
 ----------------
@@ -50,9 +59,10 @@ tested on three positive fixture spectra; MIST on eight public MSG cached inputs
 GLACIER checkpoint format was verified, but its forward pass remains untested.
 These checks do not establish their quality contribution to the ensemble.
 
-The new ranker remains experimental: Colab parity and final inference integration
-are pending. The historical baseline evidence is retained below for comparison
-of methods and platforms, not a direct comparison of different audit cohorts.
+Further neural and specialist integrations remain experimental; Colab parity
+is pending. Current production remains the frozen submitted fragment ensemble.
+The historical baseline evidence is retained below for comparison of methods
+and platforms, not a direct comparison of different audit cohorts.
 
 * 275,810 raw training structure keys and 479,689 COCONUT structure keys;
   these counts are not a metric-deduplicated union.

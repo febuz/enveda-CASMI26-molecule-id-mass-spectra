@@ -1,0 +1,93 @@
+{
+  "status": "passed_receipt_recovery_only",
+  "original_training_run": "develuse/casmi26-physics-spectrum-transformer/1",
+  "original_run_status": "ERROR at final pandas-import assertion after training and evaluation",
+  "weights_verified_unchanged": {
+    "dreams": {
+      "sha256": "dcb5e3cbe6b1f0d183b3d5b0bab4baf38b8b6cf1943f183a955469de4782f45f",
+      "parameters": 1577472
+    },
+    "raw": {
+      "sha256": "5b2fb4dd1b92c5d899069362497e798aae1a3478849a124d91c059402d7fc970",
+      "parameters": 1387136
+    },
+    "hybrid": {
+      "sha256": "e820577187a29483708c258cfef32a272c67501bb6b1c8c8312bbbb52dfcd5a4",
+      "parameters": 1913472
+    }
+  },
+  "architecture_selected_before_confirmation": "dreams",
+  "development_results": {
+    "dreams": {
+      "mrr25": 0.17565433240663963,
+      "top1": 0.09375,
+      "top5": 0.2734375,
+      "top25": 0.5546875,
+      "molecules": 128
+    },
+    "raw": {
+      "mrr25": 0.08498117550851926,
+      "top1": 0.03125,
+      "top5": 0.1171875,
+      "top25": 0.3359375,
+      "molecules": 128
+    },
+    "hybrid": {
+      "mrr25": 0.16459583636392847,
+      "top1": 0.0703125,
+      "top5": 0.28125,
+      "top25": 0.5625,
+      "molecules": 128
+    }
+  },
+  "confirmation": {
+    "dreams": {
+      "mrr25": 0.1614904073153154,
+      "top1": 0.078125,
+      "top5": 0.2578125,
+      "top25": 0.4921875,
+      "molecules": 128
+    },
+    "raw": {
+      "mrr25": 0.09320417826645795,
+      "top1": 0.0390625,
+      "top5": 0.1328125,
+      "top25": 0.34375,
+      "molecules": 128
+    },
+    "hybrid": {
+      "mrr25": 0.19013252086375837,
+      "top1": 0.109375,
+      "top5": 0.2734375,
+      "top25": 0.5078125,
+      "molecules": 128
+    }
+  },
+  "comparisons_to_dreams_control": {
+    "raw": {
+      "absolute_mrr_delta": -0.06828622904885745,
+      "paired_identity_bootstrap_delta95": [
+        -0.10774104768569313,
+        -0.03018285102392687
+      ],
+      "secondary_comparison_only": true
+    },
+    "hybrid": {
+      "absolute_mrr_delta": 0.028642113548442944,
+      "paired_identity_bootstrap_delta95": [
+        -0.00530762783114578,
+        0.06756193335307985
+      ],
+      "secondary_comparison_only": true
+    }
+  },
+  "training_repeated": false,
+  "new_model_selection": false,
+  "confirmation_now_observed": true,
+  "scope": "New identity-disjoint conditional-catalogue panel, not a leaderboard score; pretrained exposure not established.",
+  "robustness_limit": "Original stress summaries were lost at the final assertion. Do not infer missing numerical values; recover separately with frozen-weight inference.",
+  "original_frame_path": "Polars/Arrow/NumPy/Torch; source contains no pandas dataframe or conversion calls. A transitive module import tripped a stricter guard.",
+  "pandas_imported_in_this_recovery": false,
+  "production_promoted": false,
+  "colab_tested": false
+}

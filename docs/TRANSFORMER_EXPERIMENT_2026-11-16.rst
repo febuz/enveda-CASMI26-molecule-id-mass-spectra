@@ -95,3 +95,35 @@ All checkpoints and full data stay on Kaggle. Only small evidence returns to
 the laptop. The parent notebook creates no CUDA context; the worker releases
 models between stages and its process exits after the run. No automatic
 production promotion or official submission occurs.
+
+Observed first run and immutable recovery
+-----------------------------------------
+
+Kaggle transformer version 1 completed training, development selection and
+confirmation inference, then failed its final strict pandas-import assertion.
+The source uses Polars/Arrow/NumPy/Torch without pandas DataFrame conversions,
+but a transitive module import violated the stricter guard. The original run
+remains ERROR. Recovery version 2 performed no training or new model selection;
+it verified all three unchanged checkpoint hashes and tensor shapes. Its
+receipt is reports/campaign_20261116/transformer_recovery_v2/
+recovered_transformer/recovered_transformer_report.json.
+
+The measured parameter counts equal the analytical counts above. Development
+MRR was 0.175654 for DreaMS, 0.084981 for raw and 0.164596 for hybrid, selecting
+DreaMS before confirmation. On the separate 128-identity confirmation panel,
+MRR was 0.161490, 0.093204 and 0.190133 respectively; top-1 was 0.078125,
+0.039063 and 0.109375. These are conditional-catalogue panel scores, not the
+production baseline's benchmark or official leaderboard scores.
+
+The secondary paired hybrid-minus-DreaMS MRR difference was +0.028642 with
+95% identity-bootstrap interval [-0.005308, +0.067562]. This does not establish
+an improvement and does not justify selecting hybrid after seeing confirmation.
+Raw-minus-DreaMS was -0.068286, interval [-0.107741, -0.030183]. The original
+stress summaries were not saved before the assertion; their values remain
+unknown. Recover them through frozen-weight inference rather than inventing
+robustness results or retraining on the observed confirmation set.
+
+The shared Colab now targets recovery version 2. Its file readback is verified,
+but Colab GPU execution and trained-checkpoint parity remain NOT RUN. The
+temporary administrative checkpoint transfer was deleted after remote Kaggle
+readback and SHA verification; models were not tested on the laptop.

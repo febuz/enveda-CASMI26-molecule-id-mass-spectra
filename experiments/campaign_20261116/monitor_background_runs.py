@@ -5,20 +5,23 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from tracking import record
 from kaggle.api.kaggle_api_extended import KaggleApi
 JOBS=[
- ('casmi26-dreams-device-repair-gpu-smoke','2026-11-16.dreams.gpu.smoke.v1',r'(^|/)gpu_profile.json$'),
- ('casmi26-quantum-chemistry-feasibility','2026-11-16.quantum.feasibility.v2',r'(^|/)(quantum_probe_report.json|quantum_descriptor_samples.csv)$'),
- ('casmi26-physics-spectrum-transformer','2026-11-16.transformer.preregistered.v1',r'(^|/)(transformer_report.json|preregistered_plan.json|split_manifest.json|frozen_selection.json|training_history.json|confirmation_per_identity.csv)$'),
- ('casmi26-public-library-retrieval-robustness','2026-11-16.public.library.robustness.v1',r'(^|/)(public_library_report.json|preregistered_plan.json|known_library_per_identity.csv)$')]
+ ('casmi26-dreams-device-repair-gpu-smoke','2026-11-16.dreams.gpu.smoke.v1',1,r'(^|/)gpu_profile.json$'),
+ ('casmi26-dreams-device-repair-gpu-smoke','2026-11-16.dreams.gpu.smoke.v2',2,r'(^|/)gpu_profile.json$'),
+ ('casmi26-quantum-chemistry-feasibility','2026-11-16.quantum.feasibility.v2',2,r'(^|/)(quantum_probe_report.json|quantum_descriptor_samples.csv)$'),
+ ('casmi26-physics-spectrum-transformer','2026-11-16.transformer.preregistered.v1',1,r'(^|/)(transformer_report.json|preregistered_plan.json|split_manifest.json|frozen_selection.json|training_history.json|confirmation_per_identity.csv)$'),
+ ('casmi26-public-library-retrieval-robustness','2026-11-16.public.library.robustness.v1',1,r'(^|/)(public_library_report.json|preregistered_plan.json|known_library_per_identity.csv)$'),
+ ('casmi26-transformer-checkpoint-recovery','2026-11-16.transformer.receipt.recovery.v2',2,r'(^|/)recovered_transformer_report.json$')]
 def main():
     api=KaggleApi();api.authenticate();base=ROOT/'reports/campaign_20261116';base.mkdir(exist_ok=True);states=[]
-    for slug,version,pattern in JOBS:
-        number=2 if 'quantum-chemistry' in slug else 1
+    for slug,version,number,pattern in JOBS:
         ref='develuse/'+slug+'/'+str(number)
         response=api.kernels_status(ref)
         status=response.get('status') if isinstance(response,dict) else getattr(response,'status','unknown')
         status=str(getattr(status,'name',status)).rsplit('.',1)[-1]
-        row={'kernel':'develuse/'+slug,'version':version,'kaggle_state':status};print(json.dumps(row),flush=True)
-        folder=base/slug;folder.mkdir(exist_ok=True)
+        row={'kernel':'develuse/'+slug,'kernel_version':number,'version':version,'kaggle_state':status};print(json.dumps(row),flush=True)
+        folder=base/slug
+        if 'dreams-device-repair' in slug and number>1:folder=folder/('v'+str(number))
+        folder.mkdir(parents=True,exist_ok=True)
         if status=='COMPLETE':
             api.kernels_output(ref,path=str(folder),file_pattern=pattern,quiet=True)
             reports=[]
@@ -26,7 +29,8 @@ def main():
                 if p.name.endswith('_report.json') or p.name=='gpu_profile.json':reports.append((p,json.loads(p.read_text())))
             passed=bool(reports) and all(r.get('status','').startswith('passed') for _,r in reports)
             row['verified_report_status']='passed' if passed else 'missing_or_failed_receipt'
-            update={'version':version,'status':row['verified_report_status'],'kaggle_tested':passed,
+            receipt_status=reports[0][1]['status'] if passed and len(reports)==1 else 'passed_gpu_numeric_only' if passed else row['verified_report_status']
+            update={'version':version,'status':receipt_status,'kaggle_tested':passed,
                 'receipts':[str(p.relative_to(ROOT)) for p,_ in reports],'colab_tested':False}
             for p,r in reports:
                 if 'seconds' in r:update['kaggle_runtime_seconds']=r['seconds']

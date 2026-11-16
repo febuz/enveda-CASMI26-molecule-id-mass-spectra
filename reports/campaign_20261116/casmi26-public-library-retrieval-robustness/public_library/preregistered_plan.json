@@ -1,0 +1,14 @@
+{
+  "seed": 20261116,
+  "matching": "same adduct; precursor 10ppm/.003Da; fragment20ppm/.005Da; square-root intensities; fixed top128 peaks",
+  "validation": "128 deterministic public identities with different accessions and non-identical peak arrays; exact query copy excluded.",
+  "limitation": "Known-library identification. Same compound is intentionally present in the reference. Not independent unseen-structure accuracy.",
+  "robustness": [
+    "mz_5ppm",
+    "intensity_sigma02",
+    "weak_peak_drop25"
+  ],
+  "test_probe": "Unlabeled candidate availability and fixed cosine>=.99 with >=6 matched peaks. No true test labels or parameter selection.",
+  "auto_promote": false,
+  "official_submission": false
+}
