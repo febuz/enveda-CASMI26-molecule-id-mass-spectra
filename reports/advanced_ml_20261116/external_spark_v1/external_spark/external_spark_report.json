@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "protocol": "frozen_spark_exports_reused_external_v1",
+  "training_performed": false,
+  "tuned_on_external": false,
+  "production_promoted": false,
+  "colab_tested": false,
+  "gpu_used": false,
+  "baseline": {
+    "mrr25": 0.283400790140248,
+    "top1": 0.21686746987951808,
+    "top5": 0.37349397590361444,
+    "top25": 0.4066265060240964,
+    "molecules": 332
+  },
+  "comparisons": {
+    "synapse": {
+      "metrics": {
+        "mrr25": 0.2833938024826579,
+        "top1": 0.21686746987951808,
+        "top5": 0.37349397590361444,
+        "top25": 0.4066265060240964,
+        "molecules": 332
+      },
+      "absolute_mrr_delta": -6.987657590067204e-06,
+      "paired_identity_bootstrap_delta95": [
+        -9.323006310958106e-05,
+        6.50955470232578e-05
+      ]
+    },
+    "h2o": {
+      "metrics": {
+        "mrr25": 0.283664333048635,
+        "top1": 0.21686746987951808,
+        "top5": 0.3704819277108434,
+        "top25": 0.4066265060240964,
+        "molecules": 332
+      },
+      "absolute_mrr_delta": 0.0002635429083869905,
+      "paired_identity_bootstrap_delta95": [
+        -0.00019245649716060785,
+        0.0008952388256184322
+      ]
+    }
+  },
+  "candidate_recall": 0.4066265060240964,
+  "native_lightgbm_portability_max_abs": 0.0,
+  "native_lightgbm_portability_rows": 59709,
+  "h2o_mojo_portability_rows": 59709,
+  "h2o_mojo_portability_max_abs": 0.0,
+  "h2o_mojo_prediction_rows": 27035,
+  "external_feature_sha256": "b9e356165305e9e729692265a1b665885171fa5d5e3b11503c309d84f3842ecf",
+  "labels_opened_after_predictions": true,
+  "development_identity_overlap": 0,
+  "frozen_plan_sha256": "ebebd0e77afc847dce01bc79088577494bc257b83937d652096982f710845e50",
+  "pandas_imported": false,
+  "seconds": 41.78721584499999,
+  "arrow_bytes_at_exit": 0
+}

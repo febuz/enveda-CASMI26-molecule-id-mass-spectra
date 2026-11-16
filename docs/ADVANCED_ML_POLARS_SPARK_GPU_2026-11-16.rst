@@ -196,6 +196,58 @@ no training, no new weight selection and no catalogue target insertion. The
 separate notebook is notebooks/casmi26_external_spark_ensemble_validation.ipynb.
 Its external numbers must not be described as fresh blind confirmation.
 
+Frozen external result
+-----------------------
+
+The separate external notebook completed on Kaggle CPU in 41.7872 seconds
+inside the worker. Native LightGBM exactly reproduced all 59,709 original
+SynapseML scores; the H2O MOJO exactly reproduced all 59,709 original H2O
+scores. Maximum absolute error was 0 for each export. The models can therefore
+be loaded without retraining; these portability checks used the same pinned
+runtime and do not establish compatibility with arbitrary library versions.
+
+On the 332 previously observed external identities:
+
+========================== =========== ===========
+Fixed model/fusion          MRR@25      Top1
+========================== =========== ===========
+Frozen production baseline 0.28340079  0.21686747
+SynapseML 12.5% fusion      0.28339380  0.21686747
+H2O 12.5% fusion            0.28366433  0.21686747
+========================== =========== ===========
+
+SynapseML delta: -0.00000699; paired 95% interval
+[-0.00009323, +0.00006510]. H2O delta: +0.00026354; paired 95% interval
+[-0.00019246, +0.00089524]. Both intervals include zero; neither adds a proven
+external improvement. H2O's 0.61358 conditional-catalogue audit number should
+therefore not be taken as a generalization or leaderboard forecast.
+
+Candidate recall remained 0.40662651 for every branch. Correct structures
+were not injected. The existing frozen baseline was reproduced exactly.
+Labels were opened only after predictions; the original development identity
+overlap is zero. This external panel has already been observed, so it is a
+reused evaluation, not new blind evidence. There was no training or further
+weight selection. No candidate was promoted and no official submission made.
+
+Pandas was not imported; Arrow allocated bytes at exit were zero. All feature
+tables and model binaries remain on Kaggle. The small report, model hashes,
+frozen plan, per-molecule metrics and cleanup receipt are under
+reports/advanced_ml_20261116/external_spark_v1/external_spark/.
+
+Rebuilding the notebooks
+-------------------------
+
+Local commands generate or statically inspect code only::
+
+    python experiments/advanced_ml_20261116/make_full_notebook.py
+    python experiments/advanced_ml_20261116/make_external_notebook.py
+    python experiments/advanced_ml_20261116/verify_packaging.py
+
+The verifier rejects pandas imports/conversions and checks the embedded worker
+hashes against the standalone sources. It does not import ML code or run a
+model. Full receipts are expandable in the Colab display; verbose Spark output
+stays in remote log files so notebook outputs remain small.
+
 Consult reports/advanced_ml_20261116 and VERSIONS.json for current receipts.
 Pending/running tests are not labelled passed. A local syntax or frame-policy
 inspection is not a local model test and does not establish a GPU result.

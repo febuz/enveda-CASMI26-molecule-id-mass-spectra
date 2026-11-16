@@ -20,8 +20,24 @@ def show_report(path):
         rows=''.join('<tr>'+''.join('<td style="padding:8px">'+html.escape(str(p.get(c,'')))+'</td>' for c in columns)+'</tr>' for p in r['profiles'])
         display(HTML('<table style="font:13px Arial;border-collapse:collapse"><tr style="background:#173248;color:white">'+header+'</tr>'+rows+'</table>'))
         r={k:v for k,v in r.items() if k!='profiles'}
-    display(HTML('<pre style="white-space:pre-wrap;background:#f0f6f7;color:#173248;padding:16px;border-radius:12px">'+html.escape(json.dumps(r,indent=2,default=str))+'</pre>'))
+    if 'metrics' in r:
+        body=''
+        for name,values in r['metrics'].items():
+            body+='<tr><td style="padding:8px">'+html.escape(name)+'</td>'+''.join('<td style="padding:8px">'+str(round(values.get(k,0),5))+'</td>' for k in ['mrr25','top1','top25','molecules'])+'</tr>'
+        display(HTML('<table style="font:14px Arial"><tr><th>Model</th><th>MRR@25</th><th>Top1</th><th>Top25</th><th>Molecules</th></tr>'+body+'</table>'))
+    highlights={k:r[k] for k in ['status','seconds','pandas_imported','arrow_bytes_at_exit','selected_weight','absolute_mrr_delta','paired_bootstrap_delta95'] if k in r}
+    display(HTML('<pre style="white-space:pre-wrap;background:#f0f6f7;color:#173248;padding:16px;border-radius:12px">'+html.escape(json.dumps(highlights or r,indent=2,default=str))+'</pre><details><summary>Full evidence receipt</summary><pre style="white-space:pre-wrap">'+html.escape(json.dumps(r,indent=2,default=str))+'</pre></details>'))
     del r;gc.collect()
+def run_worker(args,label):
+    logs=WORK/'worker_logs';logs.mkdir(exist_ok=True);path=logs/(label+'.log')
+    print('Starting',label,'; verbose output stays in',path)
+    with path.open('w') as output:
+        result=subprocess.run(args,stdout=output,stderr=subprocess.STDOUT)
+    print(label,'completed' if result.returncode==0 else 'FAILED, exit '+str(result.returncode))
+    if result.returncode:
+        with path.open('rb') as source:
+            source.seek(max(0,path.stat().st_size-4000));print(source.read().decode(errors='replace'))
+    return result.returncode
 probe=subprocess.run(['nvidia-smi','--query-gpu=name,memory.total,driver_version','--format=csv,noheader'],capture_output=True,text=True)
 assert probe.returncode==0 and probe.stdout.strip(),'Select a free GPU runtime first.'
 print('Assigned NVIDIA hardware:',probe.stdout.strip())
@@ -94,10 +110,10 @@ The following model tests use Polars → Arrow → native Parquet → Spark, wit
 '''),code(inputs),md('''## 5 · Test SynapseML LightGBM
 
 Use matched Python/Scala/Spark/JVM versions. Fit grouped rankers, select the fusion on development OOF and export the native model. This tests the open SynapseML library inside the notebook, without provisioning Azure. This branch is a CPU compatibility/quality test; the published native library is not called GPU-accelerated without a separate successful backend test.
-'''),code("SYNAPSE=WORK/'synapse'\nsubprocess.run([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','synapse','--ablation',str(ABLATION),'--out',str(SYNAPSE)],check=True)\n"),md('### Intermediate result · SynapseML selection, scores and cleanup'),code("show_report(SYNAPSE/'frozen_selection.json')\nshow_report(SYNAPSE/'backend_report.json')\nshow_report(SYNAPSE/'process_cleanup.json')\n"),md('''## 6 · Test H2O Sparkling Water AutoML
+'''),code("SYNAPSE=WORK/'synapse'\nrun_worker([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','synapse','--ablation',str(ABLATION),'--out',str(SYNAPSE)],'synapse')\n"),md('### Intermediate result · SynapseML selection, scores and cleanup'),code("show_report(SYNAPSE/'frozen_selection.json')\nshow_report(SYNAPSE/'backend_report.json')\nshow_report(SYNAPSE/'process_cleanup.json')\n"),md('''## 6 · Test H2O Sparkling Water AutoML
 
 Start H2O inside Spark and use H2OContext's native dataframe bridge. Identity-fold CV and native CSV/Parquet exports avoid pandas. Report MRR@25, top-k, candidate-pair AUC/AP, runtime and a paired bootstrap interval. The CPU AutoML test is distinct from the GPU model tests; XGBoost GPU support needs its own measured backend check.
-'''),code("SPARKLING=WORK/'sparkling'\nsubprocess.run([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','sparkling','--ablation',str(ABLATION),'--out',str(SPARKLING)],check=True)\n"),md('### Intermediate result · Sparkling Water selection, scores and cleanup'),code("show_report(SPARKLING/'frozen_selection.json')\nshow_report(SPARKLING/'backend_report.json')\nshow_report(SPARKLING/'process_cleanup.json')\n"),md('''## 7 · Save evidence and release the runtime
+'''),code("SPARKLING=WORK/'sparkling'\nrun_worker([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','sparkling','--ablation',str(ABLATION),'--out',str(SPARKLING)],'sparkling')\n"),md('### Intermediate result · Sparkling Water selection, scores and cleanup'),code("show_report(SPARKLING/'frozen_selection.json')\nshow_report(SPARKLING/'backend_report.json')\nshow_report(SPARKLING/'process_cleanup.json')\n"),md('''## 7 · Save evidence and release the runtime
 
 Export JSON/CSV receipts only. Models, raw sources and packed spectra stay on the provider. Failures and skipped tests remain visible. No model is promoted and no official submission is made here.
 '''),code(export)]

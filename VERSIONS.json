@@ -508,7 +508,7 @@
     "kaggle_tested": true,
     "validation_protocol": "156 grouped-development identities; 120 reused conditional-catalog audit. CPU functionality and scoring.",
     "notes": "59,709 real candidate rows; PySpark3.5.3/Java17.0.9. Grouped ranker and OOF fusion completed without pandas. Reused 120-identity audit with target catalogue presence; not leaderboard or external generalization. Tiny MRR delta CI includes zero; no production promotion.",
-    "updated_utc": "2026-11-16T07:19:07.030860+00:00",
+    "updated_utc": "2026-11-16T07:32:01.747378+00:00",
     "kaggle_runtime_seconds": 56.789907384,
     "cv_dev_mrr25": 0.5954137887715822,
     "cv_holdout_mrr25": 0.6094385115157174,
@@ -526,7 +526,19 @@
     ],
     "pandas_imported": false,
     "arrow_bytes_at_exit": 0,
-    "receipt": "reports/advanced_ml_20261116/synapse_v4/synapse/backend_report.json"
+    "receipt": "reports/advanced_ml_20261116/synapse_v4/synapse/backend_report.json",
+    "external_mrr25": 0.2833938024826579,
+    "external_molecules": 332,
+    "external_top1": 0.21686746987951808,
+    "external_mrr_absolute_delta": -6.987657590067204e-06,
+    "external_mrr_delta_ci95": [
+      -9.323006310958106e-05,
+      6.50955470232578e-05
+    ],
+    "external_candidate_recall": 0.4066265060240964,
+    "external_receipt": "reports/advanced_ml_20261116/external_spark_v1/external_spark/external_spark_report.json",
+    "native_inference_parity": true,
+    "external_validation_scope": "Previously observed real spectra panel; training identities excluded; no injected catalogue targets; fixed development weights; no Colab run yet."
   },
   {
     "recorded_utc": "2026-11-16T07:15:40.113725+00:00",
@@ -601,7 +613,7 @@
     "kaggle_tested": true,
     "validation_protocol": "156 grouped-development identities; 120 reused conditional-catalog audit. CPU functionality and scoring.",
     "notes": "Real H2OContext Spark bridge, four AutoML models (two XGBoost, GLM and GBM); winner XGBoost. Reused conditional-catalog audit fusion gain CI includes zero. No independent external validation or production promotion yet.",
-    "updated_utc": "2026-11-16T07:27:24.290019+00:00",
+    "updated_utc": "2026-11-16T07:32:01.748224+00:00",
     "kaggle_runtime_seconds": 89.906855528,
     "cv_dev_mrr25": 0.6000227096098137,
     "cv_holdout_mrr25": 0.6135787467821137,
@@ -623,7 +635,19 @@
     "automl_grouped_cv_logloss": 0.02282336822428376,
     "automl_grouped_cv_rmse": 0.07475265648917129,
     "automl_metric_scope": "candidate-pair probability under identity-grouped CV; not SMILES RMSE",
-    "receipt": "reports/advanced_ml_20261116/sparkling_v6/sparkling/backend_report.json"
+    "receipt": "reports/advanced_ml_20261116/sparkling_v6/sparkling/backend_report.json",
+    "external_mrr25": 0.283664333048635,
+    "external_molecules": 332,
+    "external_top1": 0.21686746987951808,
+    "external_mrr_absolute_delta": 0.0002635429083869905,
+    "external_mrr_delta_ci95": [
+      -0.00019245649716060785,
+      0.0008952388256184322
+    ],
+    "external_candidate_recall": 0.4066265060240964,
+    "external_receipt": "reports/advanced_ml_20261116/external_spark_v1/external_spark/external_spark_report.json",
+    "native_inference_parity": true,
+    "external_validation_scope": "Previously observed real spectra panel; training identities excluded; no injected catalogue targets; fixed development weights; no Colab run yet."
   },
   {
     "recorded_utc": "2026-11-16T07:27:24.293569+00:00",
@@ -635,13 +659,19 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.external.spark.frozen.v1",
-    "status": "running",
+    "status": "passed_cpu_only",
     "model": "Frozen native SynapseML ranker and H2O MOJO fusion",
     "kernel_version": 1,
     "validation_protocol": "59,709-row export parity then previously observed 332 identity-disjoint real spectra; no training or selection on external; no injected catalogue targets.",
-    "kaggle_tested": false,
-    "notes": "Both .125 fusion weights already selected using development OOF. No triple-blend search. CPU-only notebook; feature tables and model binaries stay remote.",
-    "updated_utc": "2026-11-16T07:28:33.197757+00:00",
-    "source_manifest": "experiments/advanced_ml_20261116/external_spark_v1_sources/manifest.json"
+    "kaggle_tested": true,
+    "notes": "Native LightGBM and H2O MOJO each exactly match 59,709 original scores. Both fixed .125 fusions evaluated without retraining. External H2O delta CI includes zero. No proven quality gain or production promotion.",
+    "updated_utc": "2026-11-16T07:32:01.746153+00:00",
+    "source_manifest": "experiments/advanced_ml_20261116/external_spark_v1_sources/manifest.json",
+    "kaggle_runtime_seconds": 41.78721584499999,
+    "candidate_recall": 0.4066265060240964,
+    "external_molecules": 332,
+    "receipt": "reports/advanced_ml_20261116/external_spark_v1/external_spark/external_spark_report.json",
+    "native_lightgbm_portability_max_abs": 0.0,
+    "h2o_mojo_portability_max_abs": 0.0
   }
 ]
