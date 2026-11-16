@@ -1,0 +1,638 @@
+[{"stream_name":"stderr","time":9.288723502,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.288789991,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.288795948,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.288799444,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.110543859,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.110580895,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.11058715,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.110591997,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.771973803,"data":"{'provider_inputs': '/kaggle/input', 'ablation_found': True, 'dataframes_in_notebook_kernel': False}\n"}
+,{"stream_name":"stderr","time":17.027820311,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.230265601,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.230299584,"data":"\n"}
+,{"stream_name":"stderr","time":17.23030554,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":17.433037369,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":17.635724266,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":17.635757464,"data":"\n"}
+,{"stream_name":"stderr","time":17.63576348,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":18.664952508,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.867788727,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.867822784,"data":"\n"}
+,{"stream_name":"stderr","time":18.867828618,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":18.899212421,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":18.899246177,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":18.900237496,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":19.102178965,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":19.102214938,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.102221106000002,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":19.102225947,"data":"\n"}
+,{"stream_name":"stderr","time":19.102230275,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":19.102235142,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.102239988,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":19.141876158,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.344774452,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":19.344812052,"data":"\n"}
+,{"stream_name":"stderr","time":19.344818165,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":35.978461281,"data":"Resolved 23 packages in 16.83s\n"}
+,{"stream_name":"stderr","time":35.981552692,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":35.981654883,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":35.98179944,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":35.999606084,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":36.008114932,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":36.085672543,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":36.101555282,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":36.109043203,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":36.120596739,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":36.126713009,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186323334,"data":"Resolved 23 packages in 16.83s\n"}
+,{"stream_name":"stderr","time":36.186393466,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":36.186400386,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":36.186405718,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":36.186410213,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186414729,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":36.186419278,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":36.186423728,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186428098,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":36.186432314,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":36.186436479,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186440792,"data":"\n"}
+,{"stream_name":"stderr","time":36.186445664,"data":"Resolved 23 packages in 16.83s\n"}
+,{"stream_name":"stderr","time":36.186449837,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":36.186454147,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":36.186458306,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":36.186462329,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186466825,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":36.186471023,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":36.186475548,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":36.186480011,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":36.186484677,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":36.186489468,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":36.952041752,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":37.15720152,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":37.157231204,"data":"\n"}
+,{"stream_name":"stderr","time":37.160552172,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":38.043838501,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":38.246659322,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":38.246689212,"data":"\n"}
+,{"stream_name":"stderr","time":38.246694047,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":38.301037126,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":38.503491281,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":38.503518105,"data":"\n"}
+,{"stream_name":"stderr","time":38.505547812,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":39.740554907,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":39.826520289,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":39.918830184,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":39.943909748,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":39.943984853,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":39.943994409,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":39.944002136,"data":"\n"}
+,{"stream_name":"stderr","time":39.946534337,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":39.946563369,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":39.946569562,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":40.024346525,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":40.226961688,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":40.227025683,"data":"\n"}
+,{"stream_name":"stderr","time":40.227032627,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":54.11864912,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":54.325291994,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":54.325322245,"data":"\n"}
+,{"stream_name":"stderr","time":54.325328498,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":54.580220862,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":54.783363014,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":54.78339616,"data":"\n"}
+,{"stream_name":"stderr","time":54.783402465,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":66.04614698,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.250187212,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.250215082,"data":"\n"}
+,{"stream_name":"stderr","time":66.250220772,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.668804159,"data":"Prepared 23 packages in 30.68s\n"}
+,{"stream_name":"stderr","time":66.739208485,"data":"Installed 23 packages in 70ms\n"}
+,{"stream_name":"stderr","time":66.739416617,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":66.739430192,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":66.739436331,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":66.739634982,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":66.739644851,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":66.73965038,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":66.739666738,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":66.739712346,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":66.739749995,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":66.739820123,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":66.739894767,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":66.739911194,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":66.739994942,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":66.740171545,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":66.740178587,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.740183079,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":66.740229752,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":66.740299401,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":66.740697216,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":66.740710005,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":66.740714812,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":66.740934563,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":66.740943654,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":66.871954533,"data":"Prepared 23 packages in 30.68s\n"}
+,{"stream_name":"stderr","time":66.871993377,"data":"Installed 23 packages in 70ms\n"}
+,{"stream_name":"stderr","time":66.871999377,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":66.87200388,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":66.872008436,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":66.87201285,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":66.872017794,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":66.872022129,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":66.872026208,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":66.872030552,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":66.872034518,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":66.872038838,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":66.8720433,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":66.872048004,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":66.872052473,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":66.872056741,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":66.872061118,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.87206556,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":66.872070009,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":66.872074217,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":66.872108875,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":66.872114155,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":66.872118762,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":66.872123305,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":66.872128027,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":66.872132586,"data":"\n"}
+,{"stream_name":"stderr","time":66.872137222,"data":"Prepared 23 packages in 30.68s\n"}
+,{"stream_name":"stderr","time":66.872141524,"data":"Installed 23 packages in 70ms\n"}
+,{"stream_name":"stderr","time":66.872156557,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":66.872159772,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":66.872162704,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":66.872165602,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":66.872168438,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":66.872171376,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":66.872174187,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":66.872176995,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":66.872179792,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":66.872182607,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":66.872185402,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":66.87218829,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":66.872191097,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":66.872193885,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":66.872196675,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":66.872199559,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":66.872202434,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":66.872205274,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":66.872208022,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":66.872210861,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":66.872213647,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":66.872216417,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":66.872219275,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stdout","time":74.402093997,"data":"Feature bridge ready: 59709 candidate rows\n"}
+,{"stream_name":"stdout","time":74.604640921,"data":"Feature bridge ready: 59709 candidate rows\n"}
+,{"stream_name":"stdout","time":80.531083969,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":80.63541047,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":80.635478476,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":80.64228654,"data":"ai.h2o#sparkling-water-package_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":80.643809596,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847;1.0\n"}
+,{"stream_name":"stderr","time":80.643840573,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stdout","time":80.736147027,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":80.839282669,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":80.839360688,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":80.839370105,"data":"ai.h2o#sparkling-water-package_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":80.839376856,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847;1.0\n"}
+,{"stream_name":"stderr","time":80.839383102,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":80.839388824,"data":"\n"}
+,{"stream_name":"stderr","time":80.841578219,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":80.841609688,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":80.841614633,"data":"ai.h2o#sparkling-water-package_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":80.841619526,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847;1.0\n"}
+,{"stream_name":"stderr","time":80.841624786,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":81.54115575,"data":"\tfound ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 in central\n"}
+,{"stream_name":"stderr","time":81.743885986,"data":"\tfound ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 in central\n"}
+,{"stream_name":"stderr","time":81.74392673,"data":"\n"}
+,{"stream_name":"stderr","time":81.743932662,"data":"\tfound ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 in central\n"}
+,{"stream_name":"stderr","time":81.772582466,"data":"downloading https://repo1.maven.org/maven2/ai/h2o/sparkling-water-package_2.12/3.46.0.6-1-3.5/sparkling-water-package_2.12-3.46.0.6-1-3.5.jar ...\n"}
+,{"stream_name":"stderr","time":81.976797192,"data":"downloading https://repo1.maven.org/maven2/ai/h2o/sparkling-water-package_2.12/3.46.0.6-1-3.5/sparkling-water-package_2.12-3.46.0.6-1-3.5.jar ...\n"}
+,{"stream_name":"stderr","time":81.976847704,"data":"\n"}
+,{"stream_name":"stderr","time":81.976854059,"data":"downloading https://repo1.maven.org/maven2/ai/h2o/sparkling-water-package_2.12/3.46.0.6-1-3.5/sparkling-water-package_2.12-3.46.0.6-1-3.5.jar ...\n"}
+,{"stream_name":"stderr","time":86.717441351,"data":"\t[SUCCESSFUL ] ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5!sparkling-water-package_2.12.jar (5161ms)\n"}
+,{"stream_name":"stderr","time":86.718474243,"data":":: resolution report :: resolve 909ms :: artifacts dl 5166ms\n"}
+,{"stream_name":"stderr","time":86.718642983,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":86.719853337,"data":"\tai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":86.71987499,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.719921842,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":86.719927792,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":86.719933451,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.719939374,"data":"\t|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |\n"}
+,{"stream_name":"stderr","time":86.719945073,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.724817979,"data":":: retrieving :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847\n"}
+,{"stream_name":"stderr","time":86.724866415,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":86.89424633,"data":"\t1 artifacts copied, 0 already retrieved (234451kB/169ms)\n"}
+,{"stream_name":"stderr","time":86.929120745,"data":"\t[SUCCESSFUL ] ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5!sparkling-water-package_2.12.jar (5161ms)\n"}
+,{"stream_name":"stderr","time":86.929168389,"data":":: resolution report :: resolve 909ms :: artifacts dl 5166ms\n"}
+,{"stream_name":"stderr","time":86.929174939,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":86.929192749,"data":"\tai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":86.929197907,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929202311,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":86.929206791,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":86.929211767,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929216795,"data":"\t|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |\n"}
+,{"stream_name":"stderr","time":86.929221439,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929226005,"data":":: retrieving :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847\n"}
+,{"stream_name":"stderr","time":86.929230565,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":86.929235011,"data":"\t1 artifacts copied, 0 already retrieved (234451kB/169ms)\n"}
+,{"stream_name":"stderr","time":86.929239563,"data":"\n"}
+,{"stream_name":"stderr","time":86.929243957,"data":"\t[SUCCESSFUL ] ai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5!sparkling-water-package_2.12.jar (5161ms)\n"}
+,{"stream_name":"stderr","time":86.929248432,"data":":: resolution report :: resolve 909ms :: artifacts dl 5166ms\n"}
+,{"stream_name":"stderr","time":86.929252908,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":86.929257062,"data":"\tai.h2o#sparkling-water-package_2.12;3.46.0.6-1-3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":86.929262012,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929266374,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":86.929270841,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":86.92927531,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929279575,"data":"\t|      default     |   1   |   1   |   1   |   0   ||   1   |   1   |\n"}
+,{"stream_name":"stderr","time":86.929284021,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":86.929288537,"data":":: retrieving :: org.apache.spark#spark-submit-parent-c2265a7c-f8da-4200-99a8-65e6f2dbd847\n"}
+,{"stream_name":"stderr","time":86.929293428,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":86.929297879,"data":"\t1 artifacts copied, 0 already retrieved (234451kB/169ms)\n"}
+,{"stream_name":"stderr","time":87.214738872,"data":"26/11/16 07:16:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":87.419204084,"data":"26/11/16 07:16:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":87.419263664,"data":"\n"}
+,{"stream_name":"stderr","time":87.421580066,"data":"26/11/16 07:16:22 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":87.521327674,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":87.521402288,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":87.726016199,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":87.726049739,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":87.726055747,"data":"\n"}
+,{"stream_name":"stderr","time":87.726295222,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":87.726306129,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":93.103754182,"data":"\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":93.410839865,"data":"\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":100.744824855,"data":"\r                                                                                \r26/11/16 07:16:36 WARN InternalH2OBackend: Increasing 'spark.locality.wait' to value 0 (Infinitive) as we need to ensure we run on the nodes with H2O\n"}
+,{"stream_name":"stderr","time":100.947949402,"data":"26/11/16 07:16:36 WARN InternalH2OBackend: Increasing 'spark.locality.wait' to value 0 (Infinitive) as we need to ensure we run on the nodes with H2O\n"}
+,{"stream_name":"stderr","time":100.947997907,"data":"\n"}
+,{"stream_name":"stderr","time":100.948003899,"data":"26/11/16 07:16:36 WARN InternalH2OBackend: Increasing 'spark.locality.wait' to value 0 (Infinitive) as we need to ensure we run on the nodes with H2O\n"}
+,{"stream_name":"stdout","time":103.294652056,"data":"11-16 07:16:38.828 172.19.2.2:54323      136      Thread-4  INFO water.default: ----- H2O started  -----\n"}
+,{"stream_name":"stdout","time":103.295130966,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git branch: rel-3.46.0\n"}
+,{"stream_name":"stdout","time":103.295308473,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git hash: 6f19a169c2c10d11afe7d7a2c8d8eb3e14216dd4\n"}
+,{"stream_name":"stdout","time":103.295477324,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git describe: jenkins-3.46.0.5-22-g6f19a169c2c\n"}
+,{"stream_name":"stdout","time":103.295902258,"data":"11-16 07:16:38.830 172.19.2.2:54323      136      Thread-4  INFO water.default: Build project version: 3.46.0.6\n"}
+,{"stream_name":"stdout","time":103.296267258,"data":"11-16 07:16:38.830 172.19.2.2:54323      136      Thread-4  INFO water.default: Build age: 2 years and 14 days\n"}
+,{"stream_name":"stdout","time":103.29666451,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  INFO water.default: Built by: 'jenkins'\n"}
+,{"stream_name":"stdout","time":103.297002877,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  INFO water.default: Built on: '2024-11-02 04:16:28'\n"}
+,{"stream_name":"stdout","time":103.2976063,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  WARN water.default: \n"}
+,{"stream_name":"stdout","time":103.298029609,"data":"11-16 07:16:38.832 172.19.2.2:54323      136      Thread-4  WARN water.default: *** Your H2O version is over 100 days old. Please download the latest version from: https://h2o-release.s3.amazonaws.com/h2o/latest_stable.html ***\n"}
+,{"stream_name":"stdout","time":103.298465184,"data":"11-16 07:16:38.832 172.19.2.2:54323      136      Thread-4  WARN water.default: \n"}
+,{"stream_name":"stdout","time":103.29880021,"data":"11-16 07:16:38.833 172.19.2.2:54323      136      Thread-4  INFO water.default: Found H2O Core extensions: [HiveTableImporter, StackTraceCollector, MojoPipeline, HiveFrameSaver, XGBoost]\n"}
+,{"stream_name":"stdout","time":103.299158058,"data":"11-16 07:16:38.833 172.19.2.2:54323      136      Thread-4  INFO water.default: Processed H2O arguments: [-internal_security_conf_rel_paths, -name, sparkling-water-root_local-1794813384141, -port_offset, 1, -hdfs_config, /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/userFiles-a271ba11-eea0-4251-8db9-f03ee0328d01/hdfs_conf16827915149757795954.xml, -log_level, INFO, -embedded, -baseport, 54321, -log_dir, /kaggle/working/h2ologs/local-1794813384141, -quiet, -flatfile, /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7/flatfile.txt]\n"}
+,{"stream_name":"stdout","time":103.299526314,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java availableProcessors: 4\n"}
+,{"stream_name":"stdout","time":103.299917972,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java heap totalMemory: 180.0 MB\n"}
+,{"stream_name":"stdout","time":103.300243978,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java heap maxMemory: 3.00 GB\n"}
+,{"stream_name":"stdout","time":103.30064962,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: Java version: Java 17.0.9 (from Eclipse Adoptium)\n"}
+,{"stream_name":"stdout","time":103.300986522,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: JVM launch parameters: [-Xmx3g, -XX:+IgnoreUnrecognizedVMOptions, --add-opens=java.base/java.lang=ALL-UNNAMED, --add-opens=java.base/java.lang.invoke=ALL-UNNAMED, --add-opens=java.base/java.lang.reflect=ALL-UNNAMED, --add-opens=java.base/java.io=ALL-UNNAMED, --add-opens=java.base/java.net=ALL-UNNAMED, --add-opens=java.base/java.nio=ALL-UNNAMED, --add-opens=java.base/java.util=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED, --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED, --add-opens=java.base/sun.nio.ch=ALL-UNNAMED, --add-opens=java.base/sun.nio.cs=ALL-UNNAMED, --add-opens=java.base/sun.security.action=ALL-UNNAMED, --add-opens=java.base/sun.util.calendar=ALL-UNNAMED, --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED, -Djdk.reflect.useDirectMethodHandle=false]\n"}
+,{"stream_name":"stdout","time":103.301347878,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: JVM process id: 136@bdc2e6dbcb70\n"}
+,{"stream_name":"stdout","time":103.301736885,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: OS version: Linux 6.18.55+ (amd64)\n"}
+,{"stream_name":"stdout","time":103.302004261,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: Machine physical memory: 30.00 GB\n"}
+,{"stream_name":"stdout","time":103.302436755,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: Machine locale: en_US\n"}
+,{"stream_name":"stdout","time":103.302890897,"data":"11-16 07:16:38.837 172.19.2.2:54323      136      Thread-4  WARN water.default: SECURITY_WARNING: web_ip is not specified. H2O Rest API is listening on all available interfaces.\n"}
+,{"stream_name":"stdout","time":103.303142503,"data":"11-16 07:16:38.837 172.19.2.2:54323      136      Thread-4  INFO water.default: X-h2o-cluster-id: 1794813396472\n"}
+,{"stream_name":"stdout","time":103.303613876,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: User name: 'root'\n"}
+,{"stream_name":"stdout","time":103.303888466,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: IPv6 stack selected: false\n"}
+,{"stream_name":"stdout","time":103.304259097,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: eth0 (eth0), 172.19.2.2\n"}
+,{"stream_name":"stdout","time":103.304643205,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: lo (lo), 0:0:0:0:0:0:0:1%lo\n"}
+,{"stream_name":"stdout","time":103.30493378,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: lo (lo), 127.0.0.1\n"}
+,{"stream_name":"stdout","time":103.305295635,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O node running in unencrypted mode.\n"}
+,{"stream_name":"stdout","time":103.307876218,"data":"11-16 07:16:38.842 172.19.2.2:54323      136      Thread-4  INFO water.default: Internal communication uses port: 54324\n"}
+,{"stream_name":"stdout","time":103.308171847,"data":"11-16 07:16:38.842 172.19.2.2:54323      136      Thread-4  INFO water.default: Listening for HTTP and REST traffic on http://172.19.2.2:54323/\n"}
+,{"stream_name":"stdout","time":103.30946321,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  WARN water.default: Flatfile configuration does not include self: /172.19.2.2:54323, but contains []\n"}
+,{"stream_name":"stdout","time":103.309908691,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O cloud name: 'sparkling-water-root_local-1794813384141' on /172.19.2.2:54323, static configuration based on -flatfile /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7/flatfile.txt\n"}
+,{"stream_name":"stdout","time":103.310257451,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  INFO water.default: If you have trouble connecting, try SSH tunneling from your local machine (e.g., via port 55555):\n"}
+,{"stream_name":"stdout","time":103.310590337,"data":"11-16 07:16:38.845 172.19.2.2:54323      136      Thread-4  INFO water.default:   1. Open a terminal and run 'ssh -L 55555:localhost:54323 root@172.19.2.2'\n"}
+,{"stream_name":"stdout","time":103.310838811,"data":"11-16 07:16:38.845 172.19.2.2:54323      136      Thread-4  INFO water.default:   2. Point your browser to http://localhost:55555\n"}
+,{"stream_name":"stdout","time":103.498000537,"data":"11-16 07:16:38.828 172.19.2.2:54323      136      Thread-4  INFO water.default: ----- H2O started  -----\n"}
+,{"stream_name":"stdout","time":103.49803315,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git branch: rel-3.46.0\n"}
+,{"stream_name":"stdout","time":103.498039562,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git hash: 6f19a169c2c10d11afe7d7a2c8d8eb3e14216dd4\n"}
+,{"stream_name":"stdout","time":103.498044862,"data":"11-16 07:16:38.829 172.19.2.2:54323      136      Thread-4  INFO water.default: Build git describe: jenkins-3.46.0.5-22-g6f19a169c2c\n"}
+,{"stream_name":"stdout","time":103.498050649,"data":"11-16 07:16:38.830 172.19.2.2:54323      136      Thread-4  INFO water.default: Build project version: 3.46.0.6\n"}
+,{"stream_name":"stdout","time":103.498055849,"data":"11-16 07:16:38.830 172.19.2.2:54323      136      Thread-4  INFO water.default: Build age: 2 years and 14 days\n"}
+,{"stream_name":"stdout","time":103.498060912,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  INFO water.default: Built by: 'jenkins'\n"}
+,{"stream_name":"stdout","time":103.498065926,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  INFO water.default: Built on: '2024-11-02 04:16:28'\n"}
+,{"stream_name":"stdout","time":103.498086372,"data":"11-16 07:16:38.831 172.19.2.2:54323      136      Thread-4  WARN water.default: \n"}
+,{"stream_name":"stdout","time":103.498091706,"data":"11-16 07:16:38.832 172.19.2.2:54323      136      Thread-4  WARN water.default: *** Your H2O version is over 100 days old. Please download the latest version from: https://h2o-release.s3.amazonaws.com/h2o/latest_stable.html ***\n"}
+,{"stream_name":"stdout","time":103.49809737,"data":"11-16 07:16:38.832 172.19.2.2:54323      136      Thread-4  WARN water.default: \n"}
+,{"stream_name":"stdout","time":103.498102513,"data":"11-16 07:16:38.833 172.19.2.2:54323      136      Thread-4  INFO water.default: Found H2O Core extensions: [HiveTableImporter, StackTraceCollector, MojoPipeline, HiveFrameSaver, XGBoost]\n"}
+,{"stream_name":"stdout","time":103.49810907,"data":"11-16 07:16:38.833 172.19.2.2:54323      136      Thread-4  INFO water.default: Processed H2O arguments: [-internal_security_conf_rel_paths, -name, sparkling-water-root_local-1794813384141, -port_offset, 1, -hdfs_config, /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/userFiles-a271ba11-eea0-4251-8db9-f03ee0328d01/hdfs_conf16827915149757795954.xml, -log_level, INFO, -embedded, -baseport, 54321, -log_dir, /kaggle/working/h2ologs/local-1794813384141, -quiet, -flatfile, /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7/flatfile.txt]\n"}
+,{"stream_name":"stdout","time":103.498116821,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java availableProcessors: 4\n"}
+,{"stream_name":"stdout","time":103.49812164,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java heap totalMemory: 180.0 MB\n"}
+,{"stream_name":"stdout","time":103.498126843,"data":"11-16 07:16:38.834 172.19.2.2:54323      136      Thread-4  INFO water.default: Java heap maxMemory: 3.00 GB\n"}
+,{"stream_name":"stdout","time":103.49813158,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: Java version: Java 17.0.9 (from Eclipse Adoptium)\n"}
+,{"stream_name":"stdout","time":103.498137126,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: JVM launch parameters: [-Xmx3g, -XX:+IgnoreUnrecognizedVMOptions, --add-opens=java.base/java.lang=ALL-UNNAMED, --add-opens=java.base/java.lang.invoke=ALL-UNNAMED, --add-opens=java.base/java.lang.reflect=ALL-UNNAMED, --add-opens=java.base/java.io=ALL-UNNAMED, --add-opens=java.base/java.net=ALL-UNNAMED, --add-opens=java.base/java.nio=ALL-UNNAMED, --add-opens=java.base/java.util=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent=ALL-UNNAMED, --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED, --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED, --add-opens=java.base/sun.nio.ch=ALL-UNNAMED, --add-opens=java.base/sun.nio.cs=ALL-UNNAMED, --add-opens=java.base/sun.security.action=ALL-UNNAMED, --add-opens=java.base/sun.util.calendar=ALL-UNNAMED, --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED, -Djdk.reflect.useDirectMethodHandle=false]\n"}
+,{"stream_name":"stdout","time":103.498146078,"data":"11-16 07:16:38.835 172.19.2.2:54323      136      Thread-4  INFO water.default: JVM process id: 136@bdc2e6dbcb70\n"}
+,{"stream_name":"stdout","time":103.498151485,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: OS version: Linux 6.18.55+ (amd64)\n"}
+,{"stream_name":"stdout","time":103.498156459,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: Machine physical memory: 30.00 GB\n"}
+,{"stream_name":"stdout","time":103.498161341,"data":"11-16 07:16:38.836 172.19.2.2:54323      136      Thread-4  INFO water.default: Machine locale: en_US\n"}
+,{"stream_name":"stdout","time":103.498171169,"data":"11-16 07:16:38.837 172.19.2.2:54323      136      Thread-4  WARN water.default: SECURITY_WARNING: web_ip is not specified. H2O Rest API is listening on all available interfaces.\n"}
+,{"stream_name":"stdout","time":103.498176801,"data":"11-16 07:16:38.837 172.19.2.2:54323      136      Thread-4  INFO water.default: X-h2o-cluster-id: 1794813396472\n"}
+,{"stream_name":"stdout","time":103.498181931,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: User name: 'root'\n"}
+,{"stream_name":"stdout","time":103.498186723,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: IPv6 stack selected: false\n"}
+,{"stream_name":"stdout","time":103.49819214,"data":"11-16 07:16:38.838 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: eth0 (eth0), 172.19.2.2\n"}
+,{"stream_name":"stdout","time":103.498197183,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: lo (lo), 0:0:0:0:0:0:0:1%lo\n"}
+,{"stream_name":"stdout","time":103.498202165,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: Possible IP Address: lo (lo), 127.0.0.1\n"}
+,{"stream_name":"stdout","time":103.49820773,"data":"11-16 07:16:38.839 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O node running in unencrypted mode.\n"}
+,{"stream_name":"stdout","time":103.498212441,"data":"11-16 07:16:38.842 172.19.2.2:54323      136      Thread-4  INFO water.default: Internal communication uses port: 54324\n"}
+,{"stream_name":"stdout","time":103.498217586,"data":"11-16 07:16:38.842 172.19.2.2:54323      136      Thread-4  INFO water.default: Listening for HTTP and REST traffic on http://172.19.2.2:54323/\n"}
+,{"stream_name":"stdout","time":103.498222706,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  WARN water.default: Flatfile configuration does not include self: /172.19.2.2:54323, but contains []\n"}
+,{"stream_name":"stdout","time":103.498228026,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O cloud name: 'sparkling-water-root_local-1794813384141' on /172.19.2.2:54323, static configuration based on -flatfile /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7/flatfile.txt\n"}
+,{"stream_name":"stdout","time":103.498234283,"data":"11-16 07:16:38.844 172.19.2.2:54323      136      Thread-4  INFO water.default: If you have trouble connecting, try SSH tunneling from your local machine (e.g., via port 55555):\n"}
+,{"stream_name":"stdout","time":103.498239462,"data":"11-16 07:16:38.845 172.19.2.2:54323      136      Thread-4  INFO water.default:   1. Open a terminal and run 'ssh -L 55555:localhost:54323 root@172.19.2.2'\n"}
+,{"stream_name":"stdout","time":103.498245267,"data":"11-16 07:16:38.845 172.19.2.2:54323      136      Thread-4  INFO water.default:   2. Point your browser to http://localhost:55555\n"}
+,{"stream_name":"stdout","time":104.057264474,"data":"11-16 07:16:39.591 172.19.2.2:54323      136      Thread-4  INFO water.default: Log dir: '/kaggle/working/h2ologs/local-1794813384141'\n"}
+,{"stream_name":"stdout","time":104.057611642,"data":"11-16 07:16:39.592 172.19.2.2:54323      136      Thread-4  INFO water.default: Cur dir: '/kaggle/working'\n"}
+,{"stream_name":"stdout","time":104.074014681,"data":"11-16 07:16:39.608 172.19.2.2:54323      136      Thread-4  INFO water.default: Distributed HTTP import not available (import from HTTP/HTTPS will be eager)\n"}
+,{"stream_name":"stdout","time":104.108281408,"data":"11-16 07:16:39.642 172.19.2.2:54323      136      Thread-4  INFO water.default: HDFS subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.117930935,"data":"11-16 07:16:39.652 172.19.2.2:54323      136      Thread-4  INFO water.default: S3 subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.15955493,"data":"11-16 07:16:39.691 172.19.2.2:54323      136      Thread-4  INFO water.default: GCS subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.159585163,"data":"11-16 07:16:39.692 172.19.2.2:54323      136      Thread-4  INFO water.default: Drive subsystem not available\n"}
+,{"stream_name":"stdout","time":104.159591276,"data":"11-16 07:16:39.692 172.19.2.2:54323      136      Thread-4  INFO water.default: Flow dir: '/root/h2oflows'\n"}
+,{"stream_name":"stdout","time":104.175734535,"data":"11-16 07:16:39.709 172.19.2.2:54323      136      Thread-4  INFO water.default: Cloud of size 1 formed [bdc2e6dbcb70/172.19.2.2:54323]\n"}
+,{"stream_name":"stdout","time":104.19875125,"data":"11-16 07:16:39.733 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered parsers: [GUESS, ARFF, XLS, SVMLight, AVRO, PARQUET, ORC, CSV]\n"}
+,{"stream_name":"stdout","time":104.200413962,"data":"11-16 07:16:39.734 172.19.2.2:54323      136      Thread-4  INFO water.default: HiveTableImporter extension initialized\n"}
+,{"stream_name":"stdout","time":104.200633984,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: StackTraceCollector extension initialized\n"}
+,{"stream_name":"stdout","time":104.200803216,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: MojoPipeline extension initialized\n"}
+,{"stream_name":"stdout","time":104.201008921,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: HiveFrameSaver extension initialized\n"}
+,{"stream_name":"stdout","time":104.2012427,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: XGBoost extension initialized\n"}
+,{"stream_name":"stdout","time":104.201656027,"data":"11-16 07:16:39.736 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered 5 core extensions in: 1972ms\n"}
+,{"stream_name":"stdout","time":104.201980961,"data":"11-16 07:16:39.736 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered H2O core extensions: [HiveTableImporter, StackTraceCollector, MojoPipeline, HiveFrameSaver, XGBoost]\n"}
+,{"stream_name":"stdout","time":104.261192483,"data":"11-16 07:16:39.591 172.19.2.2:54323      136      Thread-4  INFO water.default: Log dir: '/kaggle/working/h2ologs/local-1794813384141'\n"}
+,{"stream_name":"stdout","time":104.26122562,"data":"11-16 07:16:39.592 172.19.2.2:54323      136      Thread-4  INFO water.default: Cur dir: '/kaggle/working'\n"}
+,{"stream_name":"stdout","time":104.261231491,"data":"11-16 07:16:39.608 172.19.2.2:54323      136      Thread-4  INFO water.default: Distributed HTTP import not available (import from HTTP/HTTPS will be eager)\n"}
+,{"stream_name":"stdout","time":104.26123629,"data":"11-16 07:16:39.642 172.19.2.2:54323      136      Thread-4  INFO water.default: HDFS subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.261241442,"data":"11-16 07:16:39.652 172.19.2.2:54323      136      Thread-4  INFO water.default: S3 subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.261246224,"data":"11-16 07:16:39.691 172.19.2.2:54323      136      Thread-4  INFO water.default: GCS subsystem successfully initialized\n"}
+,{"stream_name":"stdout","time":104.261250809,"data":"11-16 07:16:39.692 172.19.2.2:54323      136      Thread-4  INFO water.default: Drive subsystem not available\n"}
+,{"stream_name":"stdout","time":104.261255601,"data":"11-16 07:16:39.692 172.19.2.2:54323      136      Thread-4  INFO water.default: Flow dir: '/root/h2oflows'\n"}
+,{"stream_name":"stdout","time":104.261260202,"data":"11-16 07:16:39.709 172.19.2.2:54323      136      Thread-4  INFO water.default: Cloud of size 1 formed [bdc2e6dbcb70/172.19.2.2:54323]\n"}
+,{"stream_name":"stdout","time":104.261281469,"data":"11-16 07:16:39.733 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered parsers: [GUESS, ARFF, XLS, SVMLight, AVRO, PARQUET, ORC, CSV]\n"}
+,{"stream_name":"stdout","time":104.261287159,"data":"11-16 07:16:39.734 172.19.2.2:54323      136      Thread-4  INFO water.default: HiveTableImporter extension initialized\n"}
+,{"stream_name":"stdout","time":104.261292164,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: StackTraceCollector extension initialized\n"}
+,{"stream_name":"stdout","time":104.261296849,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: MojoPipeline extension initialized\n"}
+,{"stream_name":"stdout","time":104.261301842,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: HiveFrameSaver extension initialized\n"}
+,{"stream_name":"stdout","time":104.261306385,"data":"11-16 07:16:39.735 172.19.2.2:54323      136      Thread-4  INFO water.default: XGBoost extension initialized\n"}
+,{"stream_name":"stdout","time":104.261311165,"data":"11-16 07:16:39.736 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered 5 core extensions in: 1972ms\n"}
+,{"stream_name":"stdout","time":104.261316491,"data":"11-16 07:16:39.736 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered H2O core extensions: [HiveTableImporter, StackTraceCollector, MojoPipeline, HiveFrameSaver, XGBoost]\n"}
+,{"stream_name":"stdout","time":104.284373033,"data":"11-16 07:16:39.818 172.19.2.2:54323      136    agerMaster  INFO org.apache.spark.storage.BlockManagerInfo: Removed broadcast_2_piece0 on 127.0.0.1:41127 in memory (size: 7.7 KiB, free: 1663.2 MiB)\n"}
+,{"stream_name":"stdout","time":104.297574088,"data":"11-16 07:16:39.831 172.19.2.2:54323      136    agerMaster  INFO org.apache.spark.storage.BlockManagerInfo: Removed broadcast_3_piece0 on 127.0.0.1:41127 in memory (size: 5.9 KiB, free: 1663.2 MiB)\n"}
+,{"stream_name":"stdout","time":104.488407457,"data":"11-16 07:16:39.818 172.19.2.2:54323      136    agerMaster  INFO org.apache.spark.storage.BlockManagerInfo: Removed broadcast_2_piece0 on 127.0.0.1:41127 in memory (size: 7.7 KiB, free: 1663.2 MiB)\n"}
+,{"stream_name":"stdout","time":104.488552007,"data":"11-16 07:16:39.831 172.19.2.2:54323      136    agerMaster  INFO org.apache.spark.storage.BlockManagerInfo: Removed broadcast_3_piece0 on 127.0.0.1:41127 in memory (size: 5.9 KiB, free: 1663.2 MiB)\n"}
+,{"stream_name":"stdout","time":104.643286869,"data":"11-16 07:16:40.177 172.19.2.2:54323      136      Thread-4  INFO hex.tree.xgboost.XGBoostExtension: Found XGBoost backend with library: xgboost4j_gpu\n"}
+,{"stream_name":"stdout","time":104.644853283,"data":"11-16 07:16:40.178 172.19.2.2:54323      136      Thread-4  INFO hex.tree.xgboost.XGBoostExtension: XGBoost supported backends: [WITH_GPU, WITH_OMP]\n"}
+,{"stream_name":"stdout","time":104.847847154,"data":"11-16 07:16:40.177 172.19.2.2:54323      136      Thread-4  INFO hex.tree.xgboost.XGBoostExtension: Found XGBoost backend with library: xgboost4j_gpu\n"}
+,{"stream_name":"stdout","time":104.847884335,"data":"11-16 07:16:40.178 172.19.2.2:54323      136      Thread-4  INFO hex.tree.xgboost.XGBoostExtension: XGBoost supported backends: [WITH_GPU, WITH_OMP]\n"}
+,{"stream_name":"stdout","time":104.862075624,"data":"11-16 07:16:40.396 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered: 296 REST APIs in: 660ms\n"}
+,{"stream_name":"stdout","time":104.862651464,"data":"11-16 07:16:40.396 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered REST API extensions: [Mojo 2 pipeline extensions, XGBoost, Algos, Amazon S3, Sparkling Water REST API Extensions, AutoML, Core V3, TargetEncoder, Core V4]\n"}
+,{"stream_name":"stdout","time":105.070422928,"data":"11-16 07:16:40.396 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered: 296 REST APIs in: 660ms\n"}
+,{"stream_name":"stdout","time":105.070506593,"data":"11-16 07:16:40.396 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered REST API extensions: [Mojo 2 pipeline extensions, XGBoost, Algos, Amazon S3, Sparkling Water REST API Extensions, AutoML, Core V3, TargetEncoder, Core V4]\n"}
+,{"stream_name":"stdout","time":105.070794606,"data":"11-16 07:16:40.602 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered: 340 schemas in 205ms\n"}
+,{"stream_name":"stdout","time":105.070807922,"data":"11-16 07:16:40.602 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O started in 4162ms\n"}
+,{"stream_name":"stdout","time":105.070813242,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: \n"}
+,{"stream_name":"stdout","time":105.070833174,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: Open H2O Flow in your web browser: http://172.19.2.2:54323\n"}
+,{"stream_name":"stdout","time":105.070838054,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: \n"}
+,{"stream_name":"stdout","time":105.076219346,"data":"11-16 07:16:40.610 172.19.2.2:54323      136      Thread-4  INFO ai.h2o.sparkling.H2OContext: Connecting to H2O cluster.\n"}
+,{"stream_name":"stdout","time":105.07760535,"data":"11-16 07:16:40.612 172.19.2.2:54323      136      Thread-4  INFO ai.h2o.sparkling.H2OContext: Trying to lock H2O cluster 172.19.2.2:54323 - sparkling-water-root_local-1794813384141.\n"}
+,{"stream_name":"stdout","time":105.13398163,"data":"11-16 07:16:40.668 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.SparkContext: SparkContext is stopping with exitCode 0.\n"}
+,{"stream_name":"stdout","time":105.154668118,"data":"11-16 07:16:40.689 172.19.2.2:54323      136    ent-loop-0  INFO org.apache.spark.MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n"}
+,{"stream_name":"stdout","time":105.173643143,"data":"11-16 07:16:40.708 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.memory.MemoryStore: MemoryStore cleared\n"}
+,{"stream_name":"stdout","time":105.174072982,"data":"11-16 07:16:40.708 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.BlockManager: BlockManager stopped\n"}
+,{"stream_name":"stdout","time":105.17774531,"data":"11-16 07:16:40.712 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.BlockManagerMaster: BlockManagerMaster stopped\n"}
+,{"stream_name":"stdout","time":105.180445169,"data":"11-16 07:16:40.715 172.19.2.2:54323      136    ent-loop-0  INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n"}
+,{"stream_name":"stdout","time":105.189805965,"data":"11-16 07:16:40.724 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.SparkContext: Successfully stopped SparkContext\n"}
+,{"stream_name":"stdout","time":105.274050194,"data":"11-16 07:16:40.602 172.19.2.2:54323      136      Thread-4  INFO water.default: Registered: 340 schemas in 205ms\n"}
+,{"stream_name":"stdout","time":105.274099593,"data":"11-16 07:16:40.602 172.19.2.2:54323      136      Thread-4  INFO water.default: H2O started in 4162ms\n"}
+,{"stream_name":"stdout","time":105.274106575,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: \n"}
+,{"stream_name":"stdout","time":105.274111492,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: Open H2O Flow in your web browser: http://172.19.2.2:54323\n"}
+,{"stream_name":"stdout","time":105.274135467,"data":"11-16 07:16:40.603 172.19.2.2:54323      136      Thread-4  INFO water.default: \n"}
+,{"stream_name":"stdout","time":105.274139072,"data":"11-16 07:16:40.610 172.19.2.2:54323      136      Thread-4  INFO ai.h2o.sparkling.H2OContext: Connecting to H2O cluster.\n"}
+,{"stream_name":"stdout","time":105.274142361,"data":"11-16 07:16:40.612 172.19.2.2:54323      136      Thread-4  INFO ai.h2o.sparkling.H2OContext: Trying to lock H2O cluster 172.19.2.2:54323 - sparkling-water-root_local-1794813384141.\n"}
+,{"stream_name":"stdout","time":105.274145819,"data":"11-16 07:16:40.668 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.SparkContext: SparkContext is stopping with exitCode 0.\n"}
+,{"stream_name":"stdout","time":105.274149079,"data":"11-16 07:16:40.689 172.19.2.2:54323      136    ent-loop-0  INFO org.apache.spark.MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n"}
+,{"stream_name":"stdout","time":105.274152265,"data":"11-16 07:16:40.708 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.memory.MemoryStore: MemoryStore cleared\n"}
+,{"stream_name":"stdout","time":105.274155438,"data":"11-16 07:16:40.708 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.BlockManager: BlockManager stopped\n"}
+,{"stream_name":"stdout","time":105.274158656,"data":"11-16 07:16:40.712 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.storage.BlockManagerMaster: BlockManagerMaster stopped\n"}
+,{"stream_name":"stdout","time":105.274161831,"data":"11-16 07:16:40.715 172.19.2.2:54323      136    ent-loop-0  INFO org.apache.spark.scheduler.OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n"}
+,{"stream_name":"stdout","time":105.274165082,"data":"11-16 07:16:40.724 172.19.2.2:54323      136      Thread-4  INFO org.apache.spark.SparkContext: Successfully stopped SparkContext\n"}
+,{"stream_name":"stderr","time":105.746654678,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":105.746684707,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 206, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":105.746689501,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":105.747587966,"data":"                            ^^^^^^\n"}
+,{"stream_name":"stderr","time":105.747613743,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 133, in main\n"}
+,{"stream_name":"stderr","time":105.7476197,"data":"    hc=H2OContext.getOrCreate()\n"}
+,{"stream_name":"stderr","time":105.747624257,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.747644456,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/ai/h2o/sparkling/H2OContext.py\", line 90, in getOrCreate\n"}
+,{"stream_name":"stderr","time":105.747650048,"data":"    jhc = module.getOrCreate(selected_conf._jconf)\n"}
+,{"stream_name":"stderr","time":105.747654565,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.747659188,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/java_gateway.py\", line 1322, in __call__\n"}
+,{"stream_name":"stderr","time":105.747664245,"data":"    return_value = get_return_value(\n"}
+,{"stream_name":"stderr","time":105.74766847,"data":"                   ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.747672619,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py\", line 179, in deco\n"}
+,{"stream_name":"stderr","time":105.747678301,"data":"    return f(*a, **kw)\n"}
+,{"stream_name":"stderr","time":105.747682927,"data":"           ^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.747701838,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/protocol.py\", line 326, in get_return_value\n"}
+,{"stream_name":"stderr","time":105.747786139,"data":"    raise Py4JJavaError(\n"}
+,{"stream_name":"stderr","time":105.748450377,"data":"py4j.protocol.Py4JJavaError: An error occurred while calling o57.getOrCreate.\n"}
+,{"stream_name":"stderr","time":105.748468953,"data":": java.lang.IllegalAccessError: class ai.h2o.sparkling.backend.utils.RestCommunication (in unnamed module @0x412118d) cannot access class sun.net.www.protocol.http.Handler (in module java.base) because module java.base does not export sun.net.www.protocol.http to unnamed module @0x412118d\n"}
+,{"stream_name":"stderr","time":105.748475799,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.resolveUrl(RestCommunication.scala:312)\n"}
+,{"stream_name":"stderr","time":105.748481288,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent(RestCommunication.scala:371)\n"}
+,{"stream_name":"stderr","time":105.74848628,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent$(RestCommunication.scala:360)\n"}
+,{"stream_name":"stderr","time":105.74849154,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.readURLContent(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.748496406,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request(RestCommunication.scala:182)\n"}
+,{"stream_name":"stderr","time":105.748501523,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request$(RestCommunication.scala:172)\n"}
+,{"stream_name":"stderr","time":105.748506243,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.request(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.748510776,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update(RestCommunication.scala:88)\n"}
+,{"stream_name":"stderr","time":105.74851397,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update$(RestCommunication.scala:81)\n"}
+,{"stream_name":"stderr","time":105.748517153,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.update(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.74852021,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.lockCloud(H2OContextExtensions.scala:234)\n"}
+,{"stream_name":"stderr","time":105.74852331,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.tryToLockCloud(H2OContextExtensions.scala:121)\n"}
+,{"stream_name":"stderr","time":105.748526994,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes(H2OContextExtensions.scala:136)\n"}
+,{"stream_name":"stderr","time":105.748531673,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes$(H2OContextExtensions.scala:130)\n"}
+,{"stream_name":"stderr","time":105.7485361,"data":"\tat ai.h2o.sparkling.H2OContext.getAndVerifyWorkerNodes(H2OContext.scala:64)\n"}
+,{"stream_name":"stderr","time":105.748540593,"data":"\tat ai.h2o.sparkling.H2OContext.\u003cinit\u003e(H2OContext.scala:84)\n"}
+,{"stream_name":"stderr","time":105.7485455,"data":"\tat ai.h2o.sparkling.H2OContext$.getOrCreate(H2OContext.scala:447)\n"}
+,{"stream_name":"stderr","time":105.748549701,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n"}
+,{"stream_name":"stderr","time":105.748555109,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.748559648,"data":"\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.74857375,"data":"\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.748578662,"data":"\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n"}
+,{"stream_name":"stderr","time":105.748583415,"data":"\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n"}
+,{"stream_name":"stderr","time":105.748588072,"data":"\tat py4j.Gateway.invoke(Gateway.java:282)\n"}
+,{"stream_name":"stderr","time":105.748592706,"data":"\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n"}
+,{"stream_name":"stderr","time":105.748597346,"data":"\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n"}
+,{"stream_name":"stderr","time":105.748602012,"data":"\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\n"}
+,{"stream_name":"stderr","time":105.748606706,"data":"\tat py4j.ClientServerConnection.run(ClientServerConnection.java:106)\n"}
+,{"stream_name":"stderr","time":105.748611434,"data":"\tat java.base/java.lang.Thread.run(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.74861611,"data":"\n"}
+,{"stream_name":"stderr","time":105.950537586,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":105.950572658,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 206, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":105.950580748,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":105.95058548,"data":"                            ^^^^^^\n"}
+,{"stream_name":"stderr","time":105.95059025,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 133, in main\n"}
+,{"stream_name":"stderr","time":105.950595001,"data":"    hc=H2OContext.getOrCreate()\n"}
+,{"stream_name":"stderr","time":105.950599189,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950603726,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/ai/h2o/sparkling/H2OContext.py\", line 90, in getOrCreate\n"}
+,{"stream_name":"stderr","time":105.950608535,"data":"    jhc = module.getOrCreate(selected_conf._jconf)\n"}
+,{"stream_name":"stderr","time":105.950612701,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950617213,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/java_gateway.py\", line 1322, in __call__\n"}
+,{"stream_name":"stderr","time":105.95062213,"data":"    return_value = get_return_value(\n"}
+,{"stream_name":"stderr","time":105.950626661,"data":"                   ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950631013,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py\", line 179, in deco\n"}
+,{"stream_name":"stderr","time":105.950635976,"data":"    return f(*a, **kw)\n"}
+,{"stream_name":"stderr","time":105.950640254,"data":"           ^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950644523,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/protocol.py\", line 326, in get_return_value\n"}
+,{"stream_name":"stderr","time":105.950649566,"data":"    raise Py4JJavaError(\n"}
+,{"stream_name":"stderr","time":105.950653452,"data":"py4j.protocol.Py4JJavaError: An error occurred while calling o57.getOrCreate.\n"}
+,{"stream_name":"stderr","time":105.950656743,"data":": java.lang.IllegalAccessError: class ai.h2o.sparkling.backend.utils.RestCommunication (in unnamed module @0x412118d) cannot access class sun.net.www.protocol.http.Handler (in module java.base) because module java.base does not export sun.net.www.protocol.http to unnamed module @0x412118d\n"}
+,{"stream_name":"stderr","time":105.950675004,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.resolveUrl(RestCommunication.scala:312)\n"}
+,{"stream_name":"stderr","time":105.950678516,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent(RestCommunication.scala:371)\n"}
+,{"stream_name":"stderr","time":105.950681628,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent$(RestCommunication.scala:360)\n"}
+,{"stream_name":"stderr","time":105.950686068,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.readURLContent(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.950690558,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request(RestCommunication.scala:182)\n"}
+,{"stream_name":"stderr","time":105.950695276,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request$(RestCommunication.scala:172)\n"}
+,{"stream_name":"stderr","time":105.950701308,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.request(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.950705899,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update(RestCommunication.scala:88)\n"}
+,{"stream_name":"stderr","time":105.950710453,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update$(RestCommunication.scala:81)\n"}
+,{"stream_name":"stderr","time":105.950714848,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.update(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.950729906,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.lockCloud(H2OContextExtensions.scala:234)\n"}
+,{"stream_name":"stderr","time":105.950734886,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.tryToLockCloud(H2OContextExtensions.scala:121)\n"}
+,{"stream_name":"stderr","time":105.950739752,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes(H2OContextExtensions.scala:136)\n"}
+,{"stream_name":"stderr","time":105.950744901,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes$(H2OContextExtensions.scala:130)\n"}
+,{"stream_name":"stderr","time":105.950749731,"data":"\tat ai.h2o.sparkling.H2OContext.getAndVerifyWorkerNodes(H2OContext.scala:64)\n"}
+,{"stream_name":"stderr","time":105.950754422,"data":"\tat ai.h2o.sparkling.H2OContext.\u003cinit\u003e(H2OContext.scala:84)\n"}
+,{"stream_name":"stderr","time":105.950759309,"data":"\tat ai.h2o.sparkling.H2OContext$.getOrCreate(H2OContext.scala:447)\n"}
+,{"stream_name":"stderr","time":105.950764313,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n"}
+,{"stream_name":"stderr","time":105.950768902,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.950773521,"data":"\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.950776723,"data":"\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.950779786,"data":"\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n"}
+,{"stream_name":"stderr","time":105.950782883,"data":"\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n"}
+,{"stream_name":"stderr","time":105.950787541,"data":"\tat py4j.Gateway.invoke(Gateway.java:282)\n"}
+,{"stream_name":"stderr","time":105.950791766,"data":"\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n"}
+,{"stream_name":"stderr","time":105.950801248,"data":"\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n"}
+,{"stream_name":"stderr","time":105.950805705,"data":"\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\n"}
+,{"stream_name":"stderr","time":105.95081055,"data":"\tat py4j.ClientServerConnection.run(ClientServerConnection.java:106)\n"}
+,{"stream_name":"stderr","time":105.95081499,"data":"\tat java.base/java.lang.Thread.run(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.950819815,"data":"\n"}
+,{"stream_name":"stderr","time":105.950823861,"data":"\n"}
+,{"stream_name":"stderr","time":105.950828255,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":105.950832754,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 206, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":105.950837856,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":105.950842305,"data":"                            ^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950879849,"data":"  File \"/kaggle/working/project/spark_candidate_test.py\", line 133, in main\n"}
+,{"stream_name":"stderr","time":105.950885496,"data":"    hc=H2OContext.getOrCreate()\n"}
+,{"stream_name":"stderr","time":105.950890426,"data":"       ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.95089531,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/ai/h2o/sparkling/H2OContext.py\", line 90, in getOrCreate\n"}
+,{"stream_name":"stderr","time":105.950900286,"data":"    jhc = module.getOrCreate(selected_conf._jconf)\n"}
+,{"stream_name":"stderr","time":105.950904716,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950909237,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/java_gateway.py\", line 1322, in __call__\n"}
+,{"stream_name":"stderr","time":105.950914052,"data":"    return_value = get_return_value(\n"}
+,{"stream_name":"stderr","time":105.950918641,"data":"                   ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950923375,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/errors/exceptions/captured.py\", line 179, in deco\n"}
+,{"stream_name":"stderr","time":105.950928529,"data":"    return f(*a, **kw)\n"}
+,{"stream_name":"stderr","time":105.950992011,"data":"           ^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":105.950996702,"data":"  File \"/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/py4j/protocol.py\", line 326, in get_return_value\n"}
+,{"stream_name":"stderr","time":105.951001548,"data":"    raise Py4JJavaError(\n"}
+,{"stream_name":"stderr","time":105.951005846,"data":"py4j.protocol.Py4JJavaError: An error occurred while calling o57.getOrCreate.\n"}
+,{"stream_name":"stderr","time":105.951010511,"data":": java.lang.IllegalAccessError: class ai.h2o.sparkling.backend.utils.RestCommunication (in unnamed module @0x412118d) cannot access class sun.net.www.protocol.http.Handler (in module java.base) because module java.base does not export sun.net.www.protocol.http to unnamed module @0x412118d\n"}
+,{"stream_name":"stderr","time":105.95101558100001,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.resolveUrl(RestCommunication.scala:312)\n"}
+,{"stream_name":"stderr","time":105.951020271,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent(RestCommunication.scala:371)\n"}
+,{"stream_name":"stderr","time":105.951024915,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.readURLContent$(RestCommunication.scala:360)\n"}
+,{"stream_name":"stderr","time":105.951029819,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.readURLContent(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.95103941,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request(RestCommunication.scala:182)\n"}
+,{"stream_name":"stderr","time":105.951044512,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.request$(RestCommunication.scala:172)\n"}
+,{"stream_name":"stderr","time":105.951049356,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.request(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.951054153,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update(RestCommunication.scala:88)\n"}
+,{"stream_name":"stderr","time":105.951058919,"data":"\tat ai.h2o.sparkling.backend.utils.RestCommunication.update$(RestCommunication.scala:81)\n"}
+,{"stream_name":"stderr","time":105.951063756,"data":"\tat ai.h2o.sparkling.backend.utils.RestApiUtils$.update(RestApiUtils.scala:96)\n"}
+,{"stream_name":"stderr","time":105.951069668,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.lockCloud(H2OContextExtensions.scala:234)\n"}
+,{"stream_name":"stderr","time":105.951074456,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.tryToLockCloud(H2OContextExtensions.scala:121)\n"}
+,{"stream_name":"stderr","time":105.951079179,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes(H2OContextExtensions.scala:136)\n"}
+,{"stream_name":"stderr","time":105.951084295,"data":"\tat ai.h2o.sparkling.backend.utils.H2OContextExtensions.getAndVerifyWorkerNodes$(H2OContextExtensions.scala:130)\n"}
+,{"stream_name":"stderr","time":105.951089661,"data":"\tat ai.h2o.sparkling.H2OContext.getAndVerifyWorkerNodes(H2OContext.scala:64)\n"}
+,{"stream_name":"stderr","time":105.951094116,"data":"\tat ai.h2o.sparkling.H2OContext.\u003cinit\u003e(H2OContext.scala:84)\n"}
+,{"stream_name":"stderr","time":105.951098611,"data":"\tat ai.h2o.sparkling.H2OContext$.getOrCreate(H2OContext.scala:447)\n"}
+,{"stream_name":"stderr","time":105.951103085,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n"}
+,{"stream_name":"stderr","time":105.951107611,"data":"\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.951112244,"data":"\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.951116675,"data":"\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.95112122,"data":"\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n"}
+,{"stream_name":"stderr","time":105.951125831,"data":"\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n"}
+,{"stream_name":"stderr","time":105.951130466,"data":"\tat py4j.Gateway.invoke(Gateway.java:282)\n"}
+,{"stream_name":"stderr","time":105.951144702,"data":"\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n"}
+,{"stream_name":"stderr","time":105.951149365,"data":"\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n"}
+,{"stream_name":"stderr","time":105.951153991,"data":"\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)\n"}
+,{"stream_name":"stderr","time":105.951163375,"data":"\tat py4j.ClientServerConnection.run(ClientServerConnection.java:106)\n"}
+,{"stream_name":"stderr","time":105.951168246,"data":"\tat java.base/java.lang.Thread.run(Unknown Source)\n"}
+,{"stream_name":"stderr","time":105.951173126,"data":"\n"}
+,{"stream_name":"stdout","time":106.254751315,"data":"11-16 07:16:41.789 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Shutdown hook called\n"}
+,{"stream_name":"stdout","time":106.25551195,"data":"11-16 07:16:41.790 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01\n"}
+,{"stream_name":"stdout","time":106.259690953,"data":"11-16 07:16:41.794 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7\n"}
+,{"stream_name":"stdout","time":106.263362918,"data":"11-16 07:16:41.798 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-7dca25c3-342b-404b-934a-2ba5eca57302\n"}
+,{"stream_name":"stdout","time":106.267495082,"data":"11-16 07:16:41.802 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/pyspark-d5ed1ff2-ea21-4ae0-989e-9dc7b2b2838d\n"}
+,{"stream_name":"stderr","time":106.285200889,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.287243692,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.287302014,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":106.287308134,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":106.287313484,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":106.287318824,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":106.287324019,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.287329349,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stdout","time":106.320846424,"data":"11-16 07:16:41.789 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Shutdown hook called\n"}
+,{"stream_name":"stdout","time":106.320882356,"data":"11-16 07:16:41.790 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01\n"}
+,{"stream_name":"stdout","time":106.320889258,"data":"11-16 07:16:41.794 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/sparkling-water-36736bc4-c0b1-4f99-8e03-74f347614bb7\n"}
+,{"stream_name":"stdout","time":106.320895703,"data":"11-16 07:16:41.798 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-7dca25c3-342b-404b-934a-2ba5eca57302\n"}
+,{"stream_name":"stdout","time":106.320901006,"data":"11-16 07:16:41.802 172.19.2.2:54323      136    own-hook-0  INFO org.apache.spark.util.ShutdownHookManager: Deleting directory /tmp/spark-bb159e69-b5c8-45fd-94d4-974945ca4b01/pyspark-d5ed1ff2-ea21-4ae0-989e-9dc7b2b2838d\n"}
+,{"stream_name":"stderr","time":106.322072276,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.322100874,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.322107632,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":106.322112523,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":106.322117063,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":106.322139178,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":106.32214469,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.322149707,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stderr","time":106.322154418,"data":"\n"}
+,{"stream_name":"stderr","time":106.322158473,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.322163083,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.322168055,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":106.32217285,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":106.322177715,"data":"  File \"/kaggle/working/project/spark_runtime.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":106.32218291,"data":"    if code:raise RuntimeError('Spark worker failed with exit '+str(code)+'; see backend_report.json')\n"}
+,{"stream_name":"stderr","time":106.322193197,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.322197924,"data":"RuntimeError: Spark worker failed with exit 1; see backend_report.json\n"}
+,{"stream_name":"stderr","time":106.757055263,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":106.757780728,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":106.75780659,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":106.757814563,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.757820315,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":106.75782531,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":106.75783014,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":106.757834228,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":106.757837493,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":106.757840493,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":106.757843537,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":106.757847884,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":106.757852628,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":106.757857295,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":106.757861865,"data":"/tmp/ipykernel_17/3362278783.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":106.757866788,"data":"      1 OUT=WORK/'sparkling'\n"}
+,{"stream_name":"stderr","time":106.757888708,"data":"----\u003e 2 subprocess.run([sys.executable,str(PROJECT/'spark_runtime.py'),'--backend','sparkling','--ablation',str(ABLATION),'--out',str(OUT)],check=True)\n"}
+,{"stream_name":"stderr","time":106.757894577,"data":"\n"}
+,{"stream_name":"stderr","time":106.757899011,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":106.757903855,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":106.75790835,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":106.75791318,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":106.757916701,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":106.757919704,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":106.757922652,"data":"\n"}
+,{"stream_name":"stderr","time":106.757926584,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/project/spark_runtime.py', '--backend', 'sparkling', '--ablation', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation', '--out', '/kaggle/working/sparkling']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":106.757930293,"data":"\n"}
+,{"stream_name":"stderr","time":109.857860975,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":109.85796954,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":110.073694002,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":110.07372467,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":110.994479068,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":111.106539047,"data":"[NbConvertApp] Writing 55822 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":114.530097567,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":115.217850588,"data":"[NbConvertApp] Writing 371976 bytes to __results__.html\n"}
+]

@@ -1,0 +1,113 @@
+{
+  "backend": "synapse",
+  "status": "passed",
+  "gpu_used": false,
+  "azure_cluster_provisioned": false,
+  "data_path": "Polars -> Arrow roundtrip -> Parquet -> Spark native -> engine; predictions -> Parquet/CSV -> Polars",
+  "test_scope": "real candidate features; grouped development selection; reused 120-identity audit, not a new holdout or official score",
+  "candidate_rows": 59709,
+  "features": [
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density",
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count"
+  ],
+  "polars_arrow_roundtrip": true,
+  "input_pairs_sha256": "4c932631d04a99428b85a46ba3cfc6c9ddddb2aab7ece39c0ab9bd78f7f7f9d5",
+  "spark_version": "3.5.3",
+  "java_version": "17.0.9",
+  "export": "synapse_native_model",
+  "native_inference_parity": "not yet evaluated",
+  "training_seconds": 28.657332777000022,
+  "metrics": {
+    "frozen_baseline": {
+      "mrr25": 0.6093164699454661,
+      "top1": 0.4583333333333333,
+      "top5": 0.8,
+      "top25": 0.95,
+      "molecules": 120
+    },
+    "new_model": {
+      "mrr25": 0.6089789602329565,
+      "top1": 0.48333333333333334,
+      "top5": 0.8,
+      "top25": 0.9416666666666667,
+      "molecules": 120
+    },
+    "selected_fusion": {
+      "mrr25": 0.6094385115157174,
+      "top1": 0.4583333333333333,
+      "top5": 0.8,
+      "top25": 0.95,
+      "molecules": 120
+    }
+  },
+  "candidate_pair_auc": 0.9590371888281725,
+  "candidate_pair_average_precision": 0.18227888843263787,
+  "absolute_mrr_delta": 0.00012204157025128884,
+  "paired_bootstrap_delta95": [
+    -9.191176470588238e-05,
+    0.0004810318602078505
+  ],
+  "selected_weight": 0.125,
+  "development_grid": [
+    {
+      "weight": 0.0,
+      "mrr25": 0.5952957114617629,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.125,
+      "mrr25": 0.5954137887715822,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.25,
+      "mrr25": 0.5935440799024391,
+      "top1": 0.46153846153846156,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.5,
+      "mrr25": 0.5903571018390023,
+      "top1": 0.4551282051282051,
+      "top5": 0.7564102564102564,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    }
+  ],
+  "production_promoted": false,
+  "pandas_imported": false,
+  "blocked_optional_pandas_imports": 0,
+  "seconds": 56.789907384,
+  "python_peak_rss_bytes": 419270656,
+  "arrow_bytes_at_exit": 0,
+  "cleanup": "Spark cache clear and stop requested; caller also terminates the isolated worker process group."
+}

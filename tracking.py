@@ -82,7 +82,7 @@ def record(row):
  if existing:rows[rows.index(existing)]={**existing,**row}
  else:rows.append(row)
  path.write_text(json.dumps(rows,indent=2))
- fields=['version','recorded_utc','updated_utc','code_sha256','git_commit','dataset_version','kernel_version','model',
+ fields=['version','status','candidate_pair_auc','candidate_pair_average_precision','pandas_imported','arrow_bytes_at_exit','recorded_utc','updated_utc','code_sha256','git_commit','dataset_version','kernel_version','model',
   'cv_dev_mrr25','cv_holdout_mrr25','holdout_molecules','public_lb_score','public_lb_rank','private_lb_score',
   'top1','top5','top10','top25','candidate_recall','mrr_absolute_delta','mrr_relative_change',
   'external_mrr25','external_molecules','external_spectra',

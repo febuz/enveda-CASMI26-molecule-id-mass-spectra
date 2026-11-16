@@ -24,6 +24,10 @@ def main():
     (runtime/'jdk_manifest.json').write_text(json.dumps({'distribution':'jdk4py','version':'17.0.9.2',
         'linux_x86_64_wheel_sha256':'d9e5235e110182b9291ea09da413309b19dcf12d104d9aa3624abe210e593d7c',
         'java_home':installed},indent=2))
+    if a.backend=='sparkling':
+        # Sparkling's REST client uses this JDK package; explicitly export it on Java 17.
+        flag='--add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED'
+        env['JAVA_TOOL_OPTIONS']=(env.get('JAVA_TOOL_OPTIONS','')+' '+flag).strip()
     env['PATH']=env['JAVA_HOME']+'/bin'+os.pathsep+env.get('PATH','')
     env['PYSPARK_PYTHON']=str(python);env['PYSPARK_DRIVER_PYTHON']=str(python)
     worker=Path(__file__).parent/'spark_candidate_test.py'

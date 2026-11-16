@@ -18,6 +18,10 @@ for name,p in [('dreams_adapter.py',REPO/'src/dreams_adapter.py'),('gpu_provider
 
 title='''# CASMI26: Colab / Deepnote GPU validation
 
+For the narrated batch/precision matrix and both Spark engines, use
+[the comprehensive notebook](https://colab.research.google.com/github/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/notebooks/casmi26_advanced_ml_gpu_pyspark_polars.ipynb).
+This file is the short fixture parity check.
+
 Use a free GPU runtime when available. This notebook does not purchase compute,
 train on test labels, or submit to the competition. It downloads the publisher's
 SHA-pinned DreaMS checkpoint on the REMOTE runtime and reads our private Kaggle
@@ -29,7 +33,7 @@ Runtime → Change runtime type → GPU. If no GPU is assigned, the notebook sto
 Kaggle stays the final execution/competition test platform.
 '''
 setup='''import importlib.util
-missing=[name for name in ['kaggle','six','pyarrow'] if importlib.util.find_spec(name) is None]
+missing=[name for name in ['kaggle','six','pyarrow','polars'] if importlib.util.find_spec(name) is None]
 if missing: subprocess.run([sys.executable,'-m','pip','install','--quiet',*missing],check=True)
 import torch
 assert torch.cuda.is_available(), 'Select a GPU runtime first. No GPU test has run.'

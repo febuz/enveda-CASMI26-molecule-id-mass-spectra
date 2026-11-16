@@ -501,14 +501,32 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.synapse.polars.spark.v4",
-    "status": "running",
+    "status": "passed_cpu_only",
     "model": "synapse via Polars/Arrow/Parquet/Spark, no pandas",
     "kernel_version": 4,
     "source_manifest": "experiments/advanced_ml_20261116/jdk_pypi_sources/manifest.json",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "validation_protocol": "156 grouped-development identities; 120 reused conditional-catalog audit. CPU functionality and scoring.",
-    "notes": "JDK now pinned via PyPI jdk4py 17.0.9.2; avoids forbidden Adoptium endpoint. Real training result pending.",
-    "updated_utc": "2026-11-16T07:15:42.565648+00:00"
+    "notes": "59,709 real candidate rows; PySpark3.5.3/Java17.0.9. Grouped ranker and OOF fusion completed without pandas. Reused 120-identity audit with target catalogue presence; not leaderboard or external generalization. Tiny MRR delta CI includes zero; no production promotion.",
+    "updated_utc": "2026-11-16T07:19:07.030860+00:00",
+    "kaggle_runtime_seconds": 56.789907384,
+    "cv_dev_mrr25": 0.5954137887715822,
+    "cv_holdout_mrr25": 0.6094385115157174,
+    "holdout_molecules": 120,
+    "top1": 0.4583333333333333,
+    "top5": 0.8,
+    "top25": 0.95,
+    "candidate_pair_auc": 0.9590371888281725,
+    "candidate_pair_average_precision": 0.18227888843263787,
+    "mrr_absolute_delta": 0.00012204157025128884,
+    "mrr_relative_change": 0.00020029258401994547,
+    "mrr_delta_ci95": [
+      -9.191176470588238e-05,
+      0.0004810318602078505
+    ],
+    "pandas_imported": false,
+    "arrow_bytes_at_exit": 0,
+    "receipt": "reports/advanced_ml_20261116/synapse_v4/synapse/backend_report.json"
   },
   {
     "recorded_utc": "2026-11-16T07:15:40.113725+00:00",
@@ -520,14 +538,14 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.sparkling.polars.spark.v5",
-    "status": "running",
+    "status": "failed",
     "model": "sparkling via Polars/Arrow/Parquet/Spark, no pandas",
     "kernel_version": 5,
     "source_manifest": "experiments/advanced_ml_20261116/jdk_pypi_sources/manifest.json",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "validation_protocol": "156 grouped-development identities; 120 reused conditional-catalog audit. CPU functionality and scoring.",
-    "notes": "JDK now pinned via PyPI jdk4py 17.0.9.2; avoids forbidden Adoptium endpoint. Real training result pending.",
-    "updated_utc": "2026-11-16T07:15:42.566632+00:00"
+    "notes": "Reached genuine H2O-in-Spark startup but Java 17 denied access to sun.net.www.protocol.http.Handler. Retained failure log; no quality result.",
+    "updated_utc": "2026-11-16T07:18:24.317838+00:00"
   },
   {
     "recorded_utc": "2026-11-16T07:15:40.114643+00:00",
@@ -539,13 +557,15 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.gpu.extensive.cpu_reference.v2",
-    "status": "running",
+    "status": "passed_cpu_only",
     "kernel_version": 2,
     "source_manifest": "experiments/advanced_ml_20261116/jdk_pypi_sources/manifest.json",
     "model": "DreaMS scripted device metadata repair CPU preflight",
-    "kaggle_tested": false,
-    "notes": "Checks official TorchScript _device attributes after load; CPU only. Actual CUDA still requires external run.",
-    "updated_utc": "2026-11-16T07:15:42.567468+00:00"
+    "kaggle_tested": true,
+    "notes": "64 measured spectra; scripted _device attributes updated successfully. CPU embedding SHA exactly equals v1. No CUDA used.",
+    "updated_utc": "2026-11-16T07:16:54.913477+00:00",
+    "kaggle_runtime_seconds": 17.615606481999976,
+    "receipt": "reports/advanced_ml_20261116/real_spectrum_cpu_reference_v2.json"
   },
   {
     "recorded_utc": "2026-11-16T07:15:40.115544+00:00",
@@ -562,5 +582,24 @@
     "kaggle_tested": false,
     "notes": "Fixes known historical CUDA/CPU mismatch by relocating scripted _device values as well as tensors. No GPU receipt yet.",
     "updated_utc": "2026-11-16T07:15:42.568457+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-16T07:18:24.320851+00:00",
+    "git_commit": null,
+    "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.sparkling.polars.spark.v6",
+    "status": "running",
+    "model": "H2O Sparkling Water AutoML via native Spark bridge",
+    "kernel_version": 6,
+    "source_manifest": "experiments/advanced_ml_20261116/sparkling_v6_sources/manifest.json",
+    "kaggle_tested": false,
+    "validation_protocol": "156 grouped-development identities; 120 reused conditional-catalog audit. CPU functionality and scoring.",
+    "notes": "Adds narrowly scoped Java 17 export needed by Sparkling REST client. Actual AutoML result pending.",
+    "updated_utc": "2026-11-16T07:18:24.320855+00:00"
   }
 ]

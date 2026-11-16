@@ -1,0 +1,853 @@
+[{"stream_name":"stderr","time":14.697609324,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.697678276,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.697684118,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.697687259,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.722139189,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":15.722217549,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":15.722225467,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":15.722230351,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.605806993,"data":"{'provider_inputs': '/kaggle/input', 'ablation_found': True, 'dataframes_in_notebook_kernel': False}\n"}
+,{"stream_name":"stderr","time":24.460569116,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":24.663775644,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":24.663838911,"data":"\n"}
+,{"stream_name":"stderr","time":24.66384653,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":24.866973113,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":25.069698972,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":25.069735003,"data":"\n"}
+,{"stream_name":"stderr","time":25.06974022,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":26.266939267,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":26.470291765,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":26.470369901,"data":"\n"}
+,{"stream_name":"stderr","time":26.470376171,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":26.495718924,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":26.496056584,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.496919896,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":26.698764327,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":26.698803489,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.698809926,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":26.69881457,"data":"\n"}
+,{"stream_name":"stderr","time":26.69881854,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":26.698822346,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.698828417,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":26.719242399,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.922928968,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.922963036,"data":"\n"}
+,{"stream_name":"stderr","time":26.922968275,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":49.041838451,"data":"Resolved 23 packages in 22.32s\n"}
+,{"stream_name":"stderr","time":49.046078733,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":49.046124346,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":49.046709876,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":49.077991381,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":49.085597904,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":49.104971865,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":49.109804584,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":49.118132411,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":49.17056159,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":49.218174319,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":49.257836252,"data":"Resolved 23 packages in 22.32s\n"}
+,{"stream_name":"stderr","time":49.25791228,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":49.257923387,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":49.257930084,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":49.257934437,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":49.257940303,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":49.257946428,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":49.257951934,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":49.257956584,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":49.257960876,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":49.25796469,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":49.257998978,"data":"\n"}
+,{"stream_name":"stderr","time":49.258003062,"data":"Resolved 23 packages in 22.32s\n"}
+,{"stream_name":"stderr","time":49.258007338,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":49.258028205,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":49.258033789,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":49.25803804,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":49.258042722,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":49.258047196,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":49.258051865,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":49.258083657,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":49.258088861,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":49.258093683,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":49.72318105,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":49.931058397,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":49.931092241,"data":"\n"}
+,{"stream_name":"stderr","time":49.931097442,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":51.387512605,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":51.59310031,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":51.593129806,"data":"\n"}
+,{"stream_name":"stderr","time":51.595963677,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":51.977501253,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":52.184233111,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":52.184297696,"data":"\n"}
+,{"stream_name":"stderr","time":52.186164675,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":53.362237956,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":53.375625732,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":53.569311372,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":53.569345904,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":53.569351344,"data":"\n"}
+,{"stream_name":"stderr","time":53.572193179,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":53.572283438,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":53.59059123,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":53.67258423,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":53.795031469,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":53.795059974,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":53.795065367,"data":"\n"}
+,{"stream_name":"stderr","time":53.795069412,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":53.795073586,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":68.10782307,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":68.310334946,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":68.310405141,"data":"\n"}
+,{"stream_name":"stderr","time":68.310410476,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":68.764800334,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":68.968129519,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":68.968178301,"data":"\n"}
+,{"stream_name":"stderr","time":68.968184434,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":74.358714036,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":74.565239937,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":74.565273141,"data":"\n"}
+,{"stream_name":"stderr","time":74.565525153,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":74.974656853,"data":"Prepared 23 packages in 25.93s\n"}
+,{"stream_name":"stderr","time":75.064164545,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":75.064194355,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":75.064316626,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":75.064481099,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":75.064490741,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":75.064581554,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":75.064700569,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":75.064858058,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":75.065097401,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":75.065206823,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":75.065285749,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":75.065433032,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":75.065465336,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":75.065654058,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":75.065840486,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":75.065851046,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":75.066037935,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":75.066068498,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":75.066196156,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":75.066373484,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":75.066394219,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":75.066573317,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":75.066640428,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":75.066755562,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":75.177986104,"data":"Prepared 23 packages in 25.93s\n"}
+,{"stream_name":"stderr","time":75.178036513,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":75.178042741,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":75.178046806,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":75.178050865,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":75.178054827,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":75.178058588,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":75.178062145,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":75.178066166,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":75.178070284,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":75.178073888,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":75.178077831,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":75.17808146,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":75.178084896,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":75.178089117,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":75.178093519,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":75.178097898,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":75.178102436,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":75.178106684,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":75.178111196,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":75.178115165,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":75.17811903,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":75.178122873,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":75.178126744,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":75.17813051,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":75.178136485,"data":"\n"}
+,{"stream_name":"stderr","time":75.178145158,"data":"Prepared 23 packages in 25.93s\n"}
+,{"stream_name":"stderr","time":75.178148707,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":75.178165493,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":75.178168343,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":75.178170988,"data":" + cloudpickle==3.1.2\n"}
+,{"stream_name":"stderr","time":75.178179587,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":75.178182204,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":75.178185209,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":75.178187919,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":75.178190584,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":75.178193171,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":75.178195868,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":75.17820167,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":75.178204305,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":75.178206912,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":75.178209565,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":75.178212153,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":75.178214749,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":75.178217431,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":75.178220122,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":75.178222706,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":75.178225302,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":75.178227891,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":75.178230552,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":75.178233275,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stdout","time":83.044811629,"data":"Feature bridge ready: 59709 candidate rows\n"}
+,{"stream_name":"stdout","time":83.252095421,"data":"Feature bridge ready: 59709 candidate rows\n"}
+,{"stream_name":"stderr","time":89.347537579,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stdout","time":89.391045012,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":89.504853812,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":89.504908066,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":89.511960165,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":89.5134549,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d;1.0\n"}
+,{"stream_name":"stderr","time":89.513496189,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":89.551468419,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":89.551532445,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":89.551539934,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":89.551545183,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":89.551550416,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d;1.0\n"}
+,{"stream_name":"stderr","time":89.551555413,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":89.55157836,"data":"\n"}
+,{"stream_name":"stderr","time":89.551582346,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":89.551586263,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":89.551589902,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":89.551613286,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":89.551617714,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d;1.0\n"}
+,{"stream_name":"stderr","time":89.551621607,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stdout","time":89.594331398,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":90.215738965,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":90.353693861,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":90.418229304,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":90.41826829,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":90.41827364,"data":"\n"}
+,{"stream_name":"stderr","time":90.418277826,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":90.418282297,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":91.571193252,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.652744785,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":91.776509751,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.776550471,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":91.776554597,"data":"\n"}
+,{"stream_name":"stderr","time":91.776557735,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.776560817,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":92.386872815,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":92.478447612,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":92.581999214,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":92.592014999,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":92.592052861,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":92.59205871,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":92.592062981,"data":"\n"}
+,{"stream_name":"stderr","time":92.592066567,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":92.592070255,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":92.592074249,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":92.677353934,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":92.880552606,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":92.88059546,"data":"\n"}
+,{"stream_name":"stderr","time":92.880602202,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":93.082278911,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":93.286135137,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":93.286172771,"data":"\n"}
+,{"stream_name":"stderr","time":93.286178209,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":93.981714663,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.186101732,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.186139763,"data":"\n"}
+,{"stream_name":"stderr","time":94.186146344,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.382029769,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.471436004,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.585557415,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.585617594,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.585624555,"data":"\n"}
+,{"stream_name":"stderr","time":94.585628839,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.585633292,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":94.862993586,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":95.065994127,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":95.066030095,"data":"\n"}
+,{"stream_name":"stderr","time":95.06603581,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":95.212861622,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":95.416034591,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":95.416076711,"data":"\n"}
+,{"stream_name":"stderr","time":95.416082822,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":96.039055186,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.119232385,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.244732771,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.244770457,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.244776122,"data":"\n"}
+,{"stream_name":"stderr","time":96.24477986,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.244783722,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":96.497306254,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":96.700492734,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":96.700530259,"data":"\n"}
+,{"stream_name":"stderr","time":96.700535878,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":97.05153787,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":97.132622716,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":97.226027281,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":97.255113815,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":97.255150025,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":97.255188618,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":97.255193104,"data":"\n"}
+,{"stream_name":"stderr","time":97.255197169,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":97.255201663,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":97.255206077,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":97.610981166,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":97.813850069,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":97.813888257,"data":"\n"}
+,{"stream_name":"stderr","time":97.813918985,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":97.982176464,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":98.063940378,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":98.174872449,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":98.185809892,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":98.185846341,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":98.185851938,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":98.185856669,"data":"\n"}
+,{"stream_name":"stderr","time":98.185860542,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":98.185864465,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":98.185868419,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":98.243580215,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.325957023,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (136ms)\n"}
+,{"stream_name":"stderr","time":98.359972826,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.446536594,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.446569185,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (136ms)\n"}
+,{"stream_name":"stderr","time":98.446574601,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.446579125,"data":"\n"}
+,{"stream_name":"stderr","time":98.446582989,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.446587501,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (136ms)\n"}
+,{"stream_name":"stderr","time":98.446591857,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":98.482629498,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (155ms)\n"}
+,{"stream_name":"stderr","time":98.507401058,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":98.640413935,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (156ms)\n"}
+,{"stream_name":"stderr","time":98.671751911,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":98.685846325,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (155ms)\n"}
+,{"stream_name":"stderr","time":98.685880208,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":98.685927278,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (156ms)\n"}
+,{"stream_name":"stderr","time":98.685935382,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":98.685939918,"data":"\n"}
+,{"stream_name":"stderr","time":98.685943777,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (155ms)\n"}
+,{"stream_name":"stderr","time":98.685948006,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":98.685952185,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (156ms)\n"}
+,{"stream_name":"stderr","time":98.685956294,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":98.700367803,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":98.730958361,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":98.761616257,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (61ms)\n"}
+,{"stream_name":"stderr","time":98.78699805,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":98.831626199,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (69ms)\n"}
+,{"stream_name":"stderr","time":98.857295135,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":98.892023041,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (59ms)\n"}
+,{"stream_name":"stderr","time":98.904257079,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":98.904296206,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":98.904302528,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (61ms)\n"}
+,{"stream_name":"stderr","time":98.904307508,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":98.904312113,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (69ms)\n"}
+,{"stream_name":"stderr","time":98.904316889,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":98.904321163,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (59ms)\n"}
+,{"stream_name":"stderr","time":98.904325443,"data":"\n"}
+,{"stream_name":"stderr","time":98.904331633,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":98.904342295,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":98.904345826,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (61ms)\n"}
+,{"stream_name":"stderr","time":98.904348665,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":98.904351431,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (69ms)\n"}
+,{"stream_name":"stderr","time":98.904354263,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":98.904357018,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (59ms)\n"}
+,{"stream_name":"stderr","time":98.924263503,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":98.951826685,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (59ms)\n"}
+,{"stream_name":"stderr","time":98.978077318,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.0109611,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.034820324,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.061159596,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (49ms)\n"}
+,{"stream_name":"stderr","time":99.091081645,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":99.118597517,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (56ms)\n"}
+,{"stream_name":"stderr","time":99.127944029,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":99.12803355,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (59ms)\n"}
+,{"stream_name":"stderr","time":99.12804135,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.128045941,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.128060185,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.128063491,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (49ms)\n"}
+,{"stream_name":"stderr","time":99.128066458,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":99.128069483,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (56ms)\n"}
+,{"stream_name":"stderr","time":99.128072399,"data":"\n"}
+,{"stream_name":"stderr","time":99.128075078,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":99.128077855,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (59ms)\n"}
+,{"stream_name":"stderr","time":99.128080625,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.128083598,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.128087409,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.128105707,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (49ms)\n"}
+,{"stream_name":"stderr","time":99.128110726,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":99.128115655,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (56ms)\n"}
+,{"stream_name":"stderr","time":99.144232041,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":99.171876434,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (52ms)\n"}
+,{"stream_name":"stderr","time":99.19747009,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.259160955,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (86ms)\n"}
+,{"stream_name":"stderr","time":99.284489737,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.322187099,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.347121235,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":99.347159881,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (52ms)\n"}
+,{"stream_name":"stderr","time":99.347165975,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.347191144,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (86ms)\n"}
+,{"stream_name":"stderr","time":99.34719566,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.347199647,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.347203488,"data":"\n"}
+,{"stream_name":"stderr","time":99.3472074,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":99.347211375,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (52ms)\n"}
+,{"stream_name":"stderr","time":99.347215368,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.347219462,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (86ms)\n"}
+,{"stream_name":"stderr","time":99.34722369,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.34722805,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.349716769,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.377620683,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (55ms)\n"}
+,{"stream_name":"stderr","time":99.409022045,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":99.436074175,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (57ms)\n"}
+,{"stream_name":"stderr","time":99.462379146,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.495603549,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.52092101,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.552738639,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.552764455,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (55ms)\n"}
+,{"stream_name":"stderr","time":99.552770023,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":99.552774493,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (57ms)\n"}
+,{"stream_name":"stderr","time":99.552778829,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.552783417,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.552787601,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.552791917,"data":"\n"}
+,{"stream_name":"stderr","time":99.552795711,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":99.552811083,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (55ms)\n"}
+,{"stream_name":"stderr","time":99.552816652,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":99.552821097,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (57ms)\n"}
+,{"stream_name":"stderr","time":99.552826103,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":99.552831013,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.552836263,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.554246446,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.579974419,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.608771119,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.634479679,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":99.659635603,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.686080868,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":99.74292646399999,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (82ms)\n"}
+,{"stream_name":"stderr","time":99.757386187,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.757427403,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.757433903,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.757438581,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":99.757445098,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.75745399,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":99.757460929,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (82ms)\n"}
+,{"stream_name":"stderr","time":99.757463995,"data":"\n"}
+,{"stream_name":"stderr","time":99.757466681,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (58ms)\n"}
+,{"stream_name":"stderr","time":99.757469536,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":99.757472314,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.757475225,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":99.757479348,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.757500804,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":99.757503884,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (82ms)\n"}
+,{"stream_name":"stderr","time":99.768089525,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":99.804913459,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.831219865,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":99.859658626,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.88448141800001,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":99.910788374,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.911491722,"data":":: resolution report :: resolve 8675ms :: artifacts dl 1723ms\n"}
+,{"stream_name":"stderr","time":99.911711609,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":99.911841169,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.911849951,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.911854705,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912265763,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912510343,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912520343,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912525471,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912530201,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912534786,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912539274,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912543785,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912560263,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.91256508,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912744039,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912752055,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912756491,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912760738,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.912765097,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.91301487,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.913030726,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.913035331,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.913121671,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.91312634,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.913130074,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.913134281,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":99.913138526,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":99.913142866,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.913146758,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":99.913151306,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":99.913155461,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.91323898,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":99.913245456,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.924927319,"data":":: retrieving :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d\n"}
+,{"stream_name":"stderr","time":99.924960143,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":99.971326572,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":99.971353947,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.9713681,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":99.971373114,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.971377867,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":99.971382223,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.971386509,"data":":: resolution report :: resolve 8675ms :: artifacts dl 1723ms\n"}
+,{"stream_name":"stderr","time":99.971390882,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":99.97139538,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971399818,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971404197,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971408566,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971413114,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971417266,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971434523,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971439007,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971443329,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971447554,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971451895,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971455986,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971460212,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97146463199999,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.9714689,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971473245,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97147753,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971481786,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971486069,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97149025,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971494896,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97149922,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971503251,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97150894399999,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971513836,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":99.971517947,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":99.9715223,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.971526503,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":99.971530539,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":99.971534572,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.971538671,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":99.971542737,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.971547248,"data":":: retrieving :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d\n"}
+,{"stream_name":"stderr","time":99.971551333,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":99.971555134,"data":"\n"}
+,{"stream_name":"stderr","time":99.971827812,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":99.971875092,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (61ms)\n"}
+,{"stream_name":"stderr","time":99.971914826,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":99.971920332,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (54ms)\n"}
+,{"stream_name":"stderr","time":99.971924809,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":99.971929345,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (50ms)\n"}
+,{"stream_name":"stderr","time":99.971933506,"data":":: resolution report :: resolve 8675ms :: artifacts dl 1723ms\n"}
+,{"stream_name":"stderr","time":99.971938002,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":99.971942389,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97194654,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971950877,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971955689,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97196033,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971964792,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971969196,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.971973379,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972010059,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.97201835,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972022806,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972026669,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972030792,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972034808,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972038838,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972043293,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972047532,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972051935,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972056224,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972060438,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972064692,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972068637,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972094515,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972108023,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":99.972112581,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":99.972116746,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":99.972121207,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.972125872,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":99.972130205,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":99.972134543,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.972138934,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":99.972143233,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":99.972147652,"data":":: retrieving :: org.apache.spark#spark-submit-parent-fdc561de-f2d4-49a0-879a-74f4d0a0356d\n"}
+,{"stream_name":"stderr","time":99.972151757,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":99.975084005,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/50ms)\n"}
+,{"stream_name":"stderr","time":100.182856551,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/50ms)\n"}
+,{"stream_name":"stderr","time":100.182935294,"data":"\n"}
+,{"stream_name":"stderr","time":100.182941961,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/50ms)\n"}
+,{"stream_name":"stderr","time":100.261332832,"data":"26/11/16 07:16:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":100.464565758,"data":"26/11/16 07:16:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":100.464621709,"data":"\n"}
+,{"stream_name":"stderr","time":100.464627346,"data":"26/11/16 07:16:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":100.578219342,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":100.578256304,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":100.78418133,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":100.784230417,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":100.784236764,"data":"\n"}
+,{"stream_name":"stderr","time":100.784241001,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":100.784245207,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":105.379827861,"data":"\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":105.738853941,"data":"\r[Stage 0:\u003e                                                          (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":112.814605964,"data":"Synapse query groups: {'groups': 100, 'max_candidates': 716}\n"}
+,{"stream_name":"stdout","time":113.01757732,"data":"Synapse query groups: {'groups': 100, 'max_candidates': 716}\n"}
+,{"stream_name":"stderr","time":115.392139767,"data":"\r                                                                                \r26/11/16 07:16:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":115.605503209,"data":"26/11/16 07:16:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":115.605540081,"data":"\n"}
+,{"stream_name":"stderr","time":115.605546525,"data":"26/11/16 07:16:50 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":116.991103347,"data":"\r[Stage 13:\u003e                                                         (0 + 1) / 1]\r\r[Stage 13:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":117.306821507,"data":"\r[Stage 13:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":119.396779784,"data":"\r                                                                                \r\r[Stage 19:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r[Stage 19:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":119.525939445,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":119.729655175,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":120.437409138,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 22152 num_data\n"}
+,{"stream_name":"stdout","time":120.643054221,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 22152 num_data\n"}
+,{"stream_name":"stderr","time":120.799132308,"data":"\r[Stage 19:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r[Stage 22:\u003e                                                         (0 + 1) / 1]\r\r[Stage 22:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":121.83082732,"data":"\r[Stage 22:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":123.404906123,"data":"\r                                                                                \r\r[Stage 23:\u003e                                                         (0 + 1) / 1]\r\r[Stage 23:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":124.057969209,"data":"\r[Stage 23:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":124.067747666,"data":"Synapse grouped OOF fold complete: 0\n"}
+,{"stream_name":"stdout","time":124.271224779,"data":"Synapse grouped OOF fold complete: 0\n"}
+,{"stream_name":"stdout","time":124.535172065,"data":"Synapse query groups: {'groups': 117, 'max_candidates': 621}\n"}
+,{"stream_name":"stdout","time":124.73852181,"data":"Synapse query groups: {'groups': 117, 'max_candidates': 621}\n"}
+,{"stream_name":"stdout","time":126.592726408,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":126.798760896,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":127.267629808,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 25811 num_data\n"}
+,{"stream_name":"stdout","time":127.470508262,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 25811 num_data\n"}
+,{"stream_name":"stderr","time":127.811238047,"data":"\r                                                                                \r\r[Stage 42:\u003e                                                         (0 + 1) / 1]\r\r[Stage 42:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":128.118276493,"data":"\r[Stage 42:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":129.168034119,"data":"Synapse grouped OOF fold complete: 1\n"}
+,{"stream_name":"stdout","time":129.372905599,"data":"Synapse grouped OOF fold complete: 1\n"}
+,{"stream_name":"stdout","time":129.585413938,"data":"Synapse query groups: {'groups': 95, 'max_candidates': 716}\n"}
+,{"stream_name":"stdout","time":129.790719175,"data":"Synapse query groups: {'groups': 95, 'max_candidates': 716}\n"}
+,{"stream_name":"stdout","time":131.187123069,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":131.392859264,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":131.712252089,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 16315 num_data\n"}
+,{"stream_name":"stdout","time":131.914868341,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 16315 num_data\n"}
+,{"stream_name":"stdout","time":133.486431955,"data":"Synapse grouped OOF fold complete: 2\n"}
+,{"stream_name":"stdout","time":133.689646238,"data":"Synapse grouped OOF fold complete: 2\n"}
+,{"stream_name":"stdout","time":133.808449471,"data":"Synapse query groups: {'groups': 156, 'max_candidates': 716}\n"}
+,{"stream_name":"stdout","time":134.011352013,"data":"Synapse query groups: {'groups': 156, 'max_candidates': 716}\n"}
+,{"stream_name":"stdout","time":135.456237544,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":135.659424878,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":136.026199109,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 32139 num_data\n"}
+,{"stream_name":"stdout","time":136.229415674,"data":"[LightGBM] [Info] Loaded reference dataset: 23 features, 32139 num_data\n"}
+,{"stream_name":"stderr","time":136.624713985,"data":"\r                                                                                \r\r[Stage 82:\u003e                                                         (0 + 1) / 1]\r\r[Stage 82:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":137.000131236,"data":"\r[Stage 82:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":138.026831571,"data":"\r                                                                                \r\r[Stage 83:\u003e                                                         (0 + 1) / 1]\r\r[Stage 83:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":138.726749617,"data":"\r[Stage 83:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":139.054199372,"data":"Selection frozen: {'weight': 0.125, 'mrr25': 0.5954137887715822, 'top1': 0.46794871794871795, 'top5': 0.75, 'top25': 0.9423076923076923, 'molecules': 156}\n"}
+,{"stream_name":"stdout","time":139.26062246,"data":"Selection frozen: {'weight': 0.125, 'mrr25': 0.5954137887715822, 'top1': 0.46794871794871795, 'top5': 0.75, 'top25': 0.9423076923076923, 'molecules': 156}\n"}
+,{"stream_name":"stdout","time":139.89848888,"data":"{\n"}
+,{"stream_name":"stdout","time":139.898520412,"data":"  \"backend\": \"synapse\",\n"}
+,{"stream_name":"stdout","time":139.898525592,"data":"  \"status\": \"passed\",\n"}
+,{"stream_name":"stdout","time":139.898529926,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":139.898533681,"data":"  \"azure_cluster_provisioned\": false,\n"}
+,{"stream_name":"stdout","time":139.898538085,"data":"  \"data_path\": \"Polars -\u003e Arrow roundtrip -\u003e Parquet -\u003e Spark native -\u003e engine; predictions -\u003e Parquet/CSV -\u003e Polars\",\n"}
+,{"stream_name":"stdout","time":139.898543633,"data":"  \"test_scope\": \"real candidate features; grouped development selection; reused 120-identity audit, not a new holdout or official score\",\n"}
+,{"stream_name":"stdout","time":139.898548072,"data":"  \"candidate_rows\": 59709,\n"}
+,{"stream_name":"stdout","time":139.898551998,"data":"  \"features\": [\n"}
+,{"stream_name":"stdout","time":139.898555941,"data":"    \"analog\",\n"}
+,{"stream_name":"stdout","time":139.898559869,"data":"    \"library\",\n"}
+,{"stream_name":"stdout","time":139.898563808,"data":"    \"coconut\",\n"}
+,{"stream_name":"stdout","time":139.898567761,"data":"    \"mass_error_ppm\",\n"}
+,{"stream_name":"stdout","time":139.898571586,"data":"    \"log_candidate_count\",\n"}
+,{"stream_name":"stdout","time":139.898575624,"data":"    \"mass\",\n"}
+,{"stream_name":"stdout","time":139.898579453,"data":"    \"logp\",\n"}
+,{"stream_name":"stdout","time":139.898583455,"data":"    \"tpsa\",\n"}
+,{"stream_name":"stdout","time":139.898587622,"data":"    \"hbd\",\n"}
+,{"stream_name":"stdout","time":139.898591359,"data":"    \"hba\",\n"}
+,{"stream_name":"stdout","time":139.898595368,"data":"    \"rings\",\n"}
+,{"stream_name":"stdout","time":139.898599356,"data":"    \"rotatable\",\n"}
+,{"stream_name":"stdout","time":139.898603299,"data":"    \"sp3\",\n"}
+,{"stream_name":"stdout","time":139.898607549,"data":"    \"heavy\",\n"}
+,{"stream_name":"stdout","time":139.898611738,"data":"    \"fp_density\",\n"}
+,{"stream_name":"stdout","time":139.898615631,"data":"    \"cut_intensity_coverage\",\n"}
+,{"stream_name":"stdout","time":139.898634915,"data":"    \"cut_peak_coverage\",\n"}
+,{"stream_name":"stdout","time":139.898639693,"data":"    \"cut_top10_coverage\",\n"}
+,{"stream_name":"stdout","time":139.898643428,"data":"    \"cut_log_hypotheses\",\n"}
+,{"stream_name":"stdout","time":139.898647271,"data":"    \"cut_match_precision\",\n"}
+,{"stream_name":"stdout","time":139.898651234,"data":"    \"loss_intensity_coverage\",\n"}
+,{"stream_name":"stdout","time":139.898654878,"data":"    \"cut_applicable\",\n"}
+,{"stream_name":"stdout","time":139.898658712,"data":"    \"cut_spectrum_count\"\n"}
+,{"stream_name":"stdout","time":139.898662505,"data":"  ],\n"}
+,{"stream_name":"stdout","time":139.898677294,"data":"  \"polars_arrow_roundtrip\": true,\n"}
+,{"stream_name":"stdout","time":139.898681104,"data":"  \"input_pairs_sha256\": \"4c932631d04a99428b85a46ba3cfc6c9ddddb2aab7ece39c0ab9bd78f7f7f9d5\",\n"}
+,{"stream_name":"stdout","time":139.898859247,"data":"  \"spark_version\": \"3.5.3\",\n"}
+,{"stream_name":"stdout","time":139.898878421,"data":"  \"java_version\": \"17.0.9\",\n"}
+,{"stream_name":"stdout","time":139.898933698,"data":"  \"export\": \"synapse_native_model\",\n"}
+,{"stream_name":"stdout","time":139.898939077,"data":"  \"native_inference_parity\": \"not yet evaluated\",\n"}
+,{"stream_name":"stdout","time":139.898943331,"data":"  \"training_seconds\": 28.657332777000022,\n"}
+,{"stream_name":"stdout","time":139.898947922,"data":"  \"metrics\": {\n"}
+,{"stream_name":"stdout","time":139.89895796,"data":"    \"frozen_baseline\": {\n"}
+,{"stream_name":"stdout","time":139.898964692,"data":"      \"mrr25\": 0.6093164699454661,\n"}
+,{"stream_name":"stdout","time":139.898967609,"data":"      \"top1\": 0.4583333333333333,\n"}
+,{"stream_name":"stdout","time":139.898970511,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":139.898973295,"data":"      \"top25\": 0.95,\n"}
+,{"stream_name":"stdout","time":139.898976152,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":139.898979071,"data":"    },\n"}
+,{"stream_name":"stdout","time":139.89898161,"data":"    \"new_model\": {\n"}
+,{"stream_name":"stdout","time":139.898984341,"data":"      \"mrr25\": 0.6089789602329565,\n"}
+,{"stream_name":"stdout","time":139.898987328,"data":"      \"top1\": 0.48333333333333334,\n"}
+,{"stream_name":"stdout","time":139.898990173,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":139.898992809,"data":"      \"top25\": 0.9416666666666667,\n"}
+,{"stream_name":"stdout","time":139.898995665,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":139.898998452,"data":"    },\n"}
+,{"stream_name":"stdout","time":139.899001166,"data":"    \"selected_fusion\": {\n"}
+,{"stream_name":"stdout","time":139.899003832,"data":"      \"mrr25\": 0.6094385115157174,\n"}
+,{"stream_name":"stdout","time":139.899006504,"data":"      \"top1\": 0.4583333333333333,\n"}
+,{"stream_name":"stdout","time":139.899009272,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":139.899011955,"data":"      \"top25\": 0.95,\n"}
+,{"stream_name":"stdout","time":139.899014784,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":139.89901753,"data":"    }\n"}
+,{"stream_name":"stdout","time":139.899020057,"data":"  },\n"}
+,{"stream_name":"stdout","time":139.89902264,"data":"  \"candidate_pair_auc\": 0.9590371888281725,\n"}
+,{"stream_name":"stdout","time":139.899025361,"data":"  \"candidate_pair_average_precision\": 0.18227888843263787,\n"}
+,{"stream_name":"stdout","time":139.899028421,"data":"  \"absolute_mrr_delta\": 0.00012204157025128884,\n"}
+,{"stream_name":"stdout","time":139.899041244,"data":"  \"paired_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":139.899044187,"data":"    -9.191176470588238e-05,\n"}
+,{"stream_name":"stdout","time":139.899046834,"data":"    0.0004810318602078505\n"}
+,{"stream_name":"stdout","time":139.899049657,"data":"  ],\n"}
+,{"stream_name":"stdout","time":139.899052279,"data":"  \"selected_weight\": 0.125,\n"}
+,{"stream_name":"stdout","time":139.899054997,"data":"  \"development_grid\": [\n"}
+,{"stream_name":"stdout","time":139.899057644,"data":"    {\n"}
+,{"stream_name":"stdout","time":139.899060177,"data":"      \"weight\": 0.0,\n"}
+,{"stream_name":"stdout","time":139.899062848,"data":"      \"mrr25\": 0.5952957114617629,\n"}
+,{"stream_name":"stdout","time":139.899065827,"data":"      \"top1\": 0.46794871794871795,\n"}
+,{"stream_name":"stdout","time":139.899068444,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":139.899071081,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":139.899073707,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":139.899076332,"data":"    },\n"}
+,{"stream_name":"stdout","time":139.899078893,"data":"    {\n"}
+,{"stream_name":"stdout","time":139.899081578,"data":"      \"weight\": 0.125,\n"}
+,{"stream_name":"stdout","time":139.899084512,"data":"      \"mrr25\": 0.5954137887715822,\n"}
+,{"stream_name":"stdout","time":139.899087346,"data":"      \"top1\": 0.46794871794871795,\n"}
+,{"stream_name":"stdout","time":139.899090066,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":139.899092872,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":139.89909559,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":139.899098352,"data":"    },\n"}
+,{"stream_name":"stdout","time":139.899100989,"data":"    {\n"}
+,{"stream_name":"stdout","time":139.899103615,"data":"      \"weight\": 0.25,\n"}
+,{"stream_name":"stdout","time":139.89910636,"data":"      \"mrr25\": 0.5935440799024391,\n"}
+,{"stream_name":"stdout","time":139.899109015,"data":"      \"top1\": 0.46153846153846156,\n"}
+,{"stream_name":"stdout","time":139.89911177,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":139.899114654,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":139.8991173,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":139.89911991,"data":"    },\n"}
+,{"stream_name":"stdout","time":139.899122452,"data":"    {\n"}
+,{"stream_name":"stdout","time":139.899124964,"data":"      \"weight\": 0.5,\n"}
+,{"stream_name":"stdout","time":139.899127587,"data":"      \"mrr25\": 0.5903571018390023,\n"}
+,{"stream_name":"stdout","time":139.899130225,"data":"      \"top1\": 0.4551282051282051,\n"}
+,{"stream_name":"stdout","time":139.899132899,"data":"      \"top5\": 0.7564102564102564,\n"}
+,{"stream_name":"stdout","time":139.89913573,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":139.899138367,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":139.899141099,"data":"    }\n"}
+,{"stream_name":"stdout","time":139.899143709,"data":"  ],\n"}
+,{"stream_name":"stdout","time":139.899146264,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":139.899148968,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":139.899151741,"data":"  \"blocked_optional_pandas_imports\": 0,\n"}
+,{"stream_name":"stdout","time":139.899154432,"data":"  \"seconds\": 56.789907384,\n"}
+,{"stream_name":"stdout","time":139.899160079,"data":"  \"python_peak_rss_bytes\": 419270656,\n"}
+,{"stream_name":"stdout","time":139.8991631,"data":"  \"arrow_bytes_at_exit\": 0,\n"}
+,{"stream_name":"stdout","time":139.899165824,"data":"  \"cleanup\": \"Spark cache clear and stop requested; caller also terminates the isolated worker process group.\"\n"}
+,{"stream_name":"stdout","time":139.899168838,"data":"}\n"}
+,{"stream_name":"stdout","time":140.101897105,"data":"{\n"}
+,{"stream_name":"stdout","time":140.101952407,"data":"  \"backend\": \"synapse\",\n"}
+,{"stream_name":"stdout","time":140.101966875,"data":"  \"status\": \"passed\",\n"}
+,{"stream_name":"stdout","time":140.101970336,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":140.10197342,"data":"  \"azure_cluster_provisioned\": false,\n"}
+,{"stream_name":"stdout","time":140.101976567,"data":"  \"data_path\": \"Polars -\u003e Arrow roundtrip -\u003e Parquet -\u003e Spark native -\u003e engine; predictions -\u003e Parquet/CSV -\u003e Polars\",\n"}
+,{"stream_name":"stdout","time":140.101980711,"data":"  \"test_scope\": \"real candidate features; grouped development selection; reused 120-identity audit, not a new holdout or official score\",\n"}
+,{"stream_name":"stdout","time":140.101983786,"data":"  \"candidate_rows\": 59709,\n"}
+,{"stream_name":"stdout","time":140.101986682,"data":"  \"features\": [\n"}
+,{"stream_name":"stdout","time":140.101989443,"data":"    \"analog\",\n"}
+,{"stream_name":"stdout","time":140.101992232,"data":"    \"library\",\n"}
+,{"stream_name":"stdout","time":140.102004437,"data":"    \"coconut\",\n"}
+,{"stream_name":"stdout","time":140.102007118,"data":"    \"mass_error_ppm\",\n"}
+,{"stream_name":"stdout","time":140.102009846,"data":"    \"log_candidate_count\",\n"}
+,{"stream_name":"stdout","time":140.102012526,"data":"    \"mass\",\n"}
+,{"stream_name":"stdout","time":140.102015218,"data":"    \"logp\",\n"}
+,{"stream_name":"stdout","time":140.102017795,"data":"    \"tpsa\",\n"}
+,{"stream_name":"stdout","time":140.102020472,"data":"    \"hbd\",\n"}
+,{"stream_name":"stdout","time":140.102023203,"data":"    \"hba\",\n"}
+,{"stream_name":"stdout","time":140.102025797,"data":"    \"rings\",\n"}
+,{"stream_name":"stdout","time":140.102028418,"data":"    \"rotatable\",\n"}
+,{"stream_name":"stdout","time":140.102031209,"data":"    \"sp3\",\n"}
+,{"stream_name":"stdout","time":140.102034023,"data":"    \"heavy\",\n"}
+,{"stream_name":"stdout","time":140.102036629,"data":"    \"fp_density\",\n"}
+,{"stream_name":"stdout","time":140.102039346,"data":"    \"cut_intensity_coverage\",\n"}
+,{"stream_name":"stdout","time":140.102042018,"data":"    \"cut_peak_coverage\",\n"}
+,{"stream_name":"stdout","time":140.102044647,"data":"    \"cut_top10_coverage\",\n"}
+,{"stream_name":"stdout","time":140.102047365,"data":"    \"cut_log_hypotheses\",\n"}
+,{"stream_name":"stdout","time":140.102049961,"data":"    \"cut_match_precision\",\n"}
+,{"stream_name":"stdout","time":140.102052572,"data":"    \"loss_intensity_coverage\",\n"}
+,{"stream_name":"stdout","time":140.102055385,"data":"    \"cut_applicable\",\n"}
+,{"stream_name":"stdout","time":140.102058166,"data":"    \"cut_spectrum_count\"\n"}
+,{"stream_name":"stdout","time":140.102060872,"data":"  ],\n"}
+,{"stream_name":"stdout","time":140.102063555,"data":"  \"polars_arrow_roundtrip\": true,\n"}
+,{"stream_name":"stdout","time":140.102066323,"data":"  \"input_pairs_sha256\": \"4c932631d04a99428b85a46ba3cfc6c9ddddb2aab7ece39c0ab9bd78f7f7f9d5\",\n"}
+,{"stream_name":"stdout","time":140.10206919,"data":"  \"spark_version\": \"3.5.3\",\n"}
+,{"stream_name":"stdout","time":140.102093727,"data":"  \"java_version\": \"17.0.9\",\n"}
+,{"stream_name":"stdout","time":140.102105272,"data":"  \"export\": \"synapse_native_model\",\n"}
+,{"stream_name":"stdout","time":140.10210848,"data":"  \"native_inference_parity\": \"not yet evaluated\",\n"}
+,{"stream_name":"stdout","time":140.102111297,"data":"  \"training_seconds\": 28.657332777000022,\n"}
+,{"stream_name":"stdout","time":140.102265201,"data":"  \"metrics\": {\n"}
+,{"stream_name":"stdout","time":140.102268341,"data":"    \"frozen_baseline\": {\n"}
+,{"stream_name":"stdout","time":140.102271061,"data":"      \"mrr25\": 0.6093164699454661,\n"}
+,{"stream_name":"stdout","time":140.102273844,"data":"      \"top1\": 0.4583333333333333,\n"}
+,{"stream_name":"stdout","time":140.102276573,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":140.102279409,"data":"      \"top25\": 0.95,\n"}
+,{"stream_name":"stdout","time":140.102282199,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":140.10228497,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.102287647,"data":"    \"new_model\": {\n"}
+,{"stream_name":"stdout","time":140.102290472,"data":"      \"mrr25\": 0.6089789602329565,\n"}
+,{"stream_name":"stdout","time":140.102293262,"data":"      \"top1\": 0.48333333333333334,\n"}
+,{"stream_name":"stdout","time":140.102295971,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":140.10229874,"data":"      \"top25\": 0.9416666666666667,\n"}
+,{"stream_name":"stdout","time":140.102301392,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":140.102304042,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.102306616,"data":"    \"selected_fusion\": {\n"}
+,{"stream_name":"stdout","time":140.102309293,"data":"      \"mrr25\": 0.6094385115157174,\n"}
+,{"stream_name":"stdout","time":140.102311966,"data":"      \"top1\": 0.4583333333333333,\n"}
+,{"stream_name":"stdout","time":140.102314637,"data":"      \"top5\": 0.8,\n"}
+,{"stream_name":"stdout","time":140.102317269,"data":"      \"top25\": 0.95,\n"}
+,{"stream_name":"stdout","time":140.102320063,"data":"      \"molecules\": 120\n"}
+,{"stream_name":"stdout","time":140.102322705,"data":"    }\n"}
+,{"stream_name":"stdout","time":140.102325267,"data":"  },\n"}
+,{"stream_name":"stdout","time":140.102327881,"data":"  \"candidate_pair_auc\": 0.9590371888281725,\n"}
+,{"stream_name":"stdout","time":140.102330601,"data":"  \"candidate_pair_average_precision\": 0.18227888843263787,\n"}
+,{"stream_name":"stdout","time":140.102333426,"data":"  \"absolute_mrr_delta\": 0.00012204157025128884,\n"}
+,{"stream_name":"stdout","time":140.102336187,"data":"  \"paired_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":140.102339006,"data":"    -9.191176470588238e-05,\n"}
+,{"stream_name":"stdout","time":140.102341892,"data":"    0.0004810318602078505\n"}
+,{"stream_name":"stdout","time":140.10234469,"data":"  ],\n"}
+,{"stream_name":"stdout","time":140.102347254,"data":"  \"selected_weight\": 0.125,\n"}
+,{"stream_name":"stdout","time":140.102349942,"data":"  \"development_grid\": [\n"}
+,{"stream_name":"stdout","time":140.102352589,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.10235532,"data":"      \"weight\": 0.0,\n"}
+,{"stream_name":"stdout","time":140.102358103,"data":"      \"mrr25\": 0.5952957114617629,\n"}
+,{"stream_name":"stdout","time":140.102363377,"data":"      \"top1\": 0.46794871794871795,\n"}
+,{"stream_name":"stdout","time":140.10236615,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":140.102368785,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":140.102378521,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":140.102381315,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.102384077,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.102386818,"data":"      \"weight\": 0.125,\n"}
+,{"stream_name":"stdout","time":140.102389696,"data":"      \"mrr25\": 0.5954137887715822,\n"}
+,{"stream_name":"stdout","time":140.10239245,"data":"      \"top1\": 0.46794871794871795,\n"}
+,{"stream_name":"stdout","time":140.102395157,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":140.102397917,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":140.102400597,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":140.102403257,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.102406058,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.102408647,"data":"      \"weight\": 0.25,\n"}
+,{"stream_name":"stdout","time":140.102411556,"data":"      \"mrr25\": 0.5935440799024391,\n"}
+,{"stream_name":"stdout","time":140.102414411,"data":"      \"top1\": 0.46153846153846156,\n"}
+,{"stream_name":"stdout","time":140.102417158,"data":"      \"top5\": 0.75,\n"}
+,{"stream_name":"stdout","time":140.102419852,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":140.102422532,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":140.102425174,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.102427772,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.102430346,"data":"      \"weight\": 0.5,\n"}
+,{"stream_name":"stdout","time":140.102433027,"data":"      \"mrr25\": 0.5903571018390023,\n"}
+,{"stream_name":"stdout","time":140.102435737,"data":"      \"top1\": 0.4551282051282051,\n"}
+,{"stream_name":"stdout","time":140.102438461,"data":"      \"top5\": 0.7564102564102564,\n"}
+,{"stream_name":"stdout","time":140.102441172,"data":"      \"top25\": 0.9423076923076923,\n"}
+,{"stream_name":"stdout","time":140.102443867,"data":"      \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":140.102446517,"data":"    }\n"}
+,{"stream_name":"stdout","time":140.102449089,"data":"  ],\n"}
+,{"stream_name":"stdout","time":140.102451711,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":140.102454427,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":140.102457121,"data":"  \"blocked_optional_pandas_imports\": 0,\n"}
+,{"stream_name":"stdout","time":140.10246012,"data":"  \"seconds\": 56.789907384,\n"}
+,{"stream_name":"stdout","time":140.102462964,"data":"  \"python_peak_rss_bytes\": 419270656,\n"}
+,{"stream_name":"stdout","time":140.102465698,"data":"  \"arrow_bytes_at_exit\": 0,\n"}
+,{"stream_name":"stdout","time":140.102468485,"data":"  \"cleanup\": \"Spark cache clear and stop requested; caller also terminates the isolated worker process group.\"\n"}
+,{"stream_name":"stdout","time":140.102471457,"data":"}\n"}
+,{"stream_name":"stderr","time":144.340744996,"data":"\r                                                                                \r/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":144.340802576,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":144.612401871,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":144.612436588,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":145.639974623,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":145.754977477,"data":"[NbConvertApp] Writing 58941 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":149.217223391,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":149.927965761,"data":"[NbConvertApp] Writing 371540 bytes to __results__.html\n"}
+]

@@ -6,7 +6,8 @@ fixture data remain on the remote provider. Credentials are never logged.
 from pathlib import Path
 import argparse, datetime, hashlib, json, os, platform, time
 import numpy as np
-import pandas as pd
+import polars as pl
+import gc,sys
 import torch
 from dreams_adapter import DreamsEmbedding, eligible, normalize, MODEL_SHA256
 
@@ -28,11 +29,11 @@ def main():
         torch.backends.cuda.matmul.allow_tf32=False
         torch.backends.cudnn.allow_tf32=False
         torch.cuda.reset_peak_memory_stats()
-    rows=[r for r in pd.read_parquet(a.fixture).to_dict('records') if eligible(r)]
+    rows=[r for r in pl.read_parquet(a.fixture).iter_rows(named=True) if eligible(r)]
     assert len(rows)>=2, 'Need at least two supported positive [M+H]+ fixture spectra'
     cpu=DreamsEmbedding(a.checkpoint,device='cpu')
     expected=normalize(cpu.encode(rows,batch_size=2))
-    del cpu
+    del cpu;gc.collect()
     if a.reference:
         frozen=np.load(a.reference/'fixture_embeddings.npy')
         manifest=json.loads((a.reference/'gpu_provider_report.json').read_text())
@@ -65,7 +66,7 @@ def main():
             'cpu_gpu_min_normalized_cosine':float(cos.min()),'batch_size_parity':True,
             'throughput_repeated_fixture_spectra':128,'throughput_seconds':seconds,
             'spectra_per_second':128/max(seconds,1e-9),'seconds_total':time.monotonic()-start,
-            'training_performed':False,'quality_improvement_measured':False,'competition_submission_made':False}
+            'pandas_imported':'pandas' in sys.modules,'training_performed':False,'quality_improvement_measured':False,'competition_submission_made':False}
     (a.out/'gpu_provider_report.json').write_text(json.dumps(report,indent=2))
     print(json.dumps(report,indent=2),flush=True)
 

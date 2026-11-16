@@ -1,0 +1,73 @@
+{
+  "backend": "synapse",
+  "selected": {
+    "weight": 0.125,
+    "mrr25": 0.5954137887715822,
+    "top1": 0.46794871794871795,
+    "top5": 0.75,
+    "top25": 0.9423076923076923,
+    "molecules": 156
+  },
+  "grid": [
+    {
+      "weight": 0.0,
+      "mrr25": 0.5952957114617629,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.125,
+      "mrr25": 0.5954137887715822,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.25,
+      "mrr25": 0.5935440799024391,
+      "top1": 0.46153846153846156,
+      "top5": 0.75,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "weight": 0.5,
+      "mrr25": 0.5903571018390023,
+      "top1": 0.4551282051282051,
+      "top5": 0.7564102564102564,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    }
+  ],
+  "selected_only_on": "156 identity-grouped development OOF",
+  "features": [
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density",
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count"
+  ],
+  "audit_used_for_selection": false,
+  "production_promoted": false
+}

@@ -41,6 +41,13 @@ zero/NaN padding and invalid-domain checks in 17.9735 seconds. Pandas was not
 imported. GPU was not used; no identification accuracy or training gain is
 claimed. Evidence is in reports/advanced_ml_20261116/real_spectrum_cpu_reference_v1.json.
 
+Version 2 also completed on Kaggle CPU, in 17.6156 seconds. The repaired
+loader updates both scripted Lightning ``_device`` attributes, including the
+backbone attribute used by ``_normalize_spec``. Its CPU embedding file is
+byte-for-byte identical to version 1, as is the input fixture. Pandas was not
+imported. This establishes unchanged CPU behaviour, not a CUDA pass. Evidence:
+reports/advanced_ml_20261116/real_spectrum_cpu_reference_v2.json.
+
 Pandas-free frame path
 ----------------------
 
@@ -104,8 +111,20 @@ Failures retained and repairs
   transfer, verifies real group sizes and reruns the test. A runtime that fits
   after this repair still needs its own score receipt before being marked passed.
 * Sparkling v2 failed importing pkg_resources. Pin setuptools 70.3.0 for the
-  Sparkling Water version. Java 17 is now selected explicitly, downloading and
-  verifying an Adoptium build if the provider only supplies a newer JDK.
+  Sparkling Water version.
+* Synapse v3 and Sparkling v4 failed before training because the Adoptium
+  metadata API returned HTTP 403 on Kaggle. Synapse v4 and Sparkling v5 now
+  install the pinned jdk4py 17.0.9.2 distribution through PyPI. The expected
+  Linux wheel SHA and the actual JVM version are recorded. Runtime and wheel
+  files stay under remote /tmp.
+* The earlier DreaMS GPU reference job failed with a genuine device mismatch:
+  the official scripted model constructs its normalization tensor using a
+  saved ``self._device`` value, which remains CPU after ``map_location='cuda'``.
+  The new loader explicitly updates device-valued attributes in the root and
+  backbone, in addition to the tensor relocation performed by torch.jit.load.
+  It does not rewrite the graph or alter learned weights. CPU parity passed;
+  an actual external CUDA run is still required to establish the GPU repair.
+  The original error log is retained as historical_dreams_gpu_decoded.log.
 
 Logs and version source snapshots are retained. Temporary data and models are
 not downloaded onto the laptop. Spark/H2O are stopped and the worker's own
@@ -127,6 +146,29 @@ links were retained in the review; legacy credential literals were not copied.
 
 Results and runtime status
 ---------------------------
+
+SynapseML version 4 completed on Kaggle CPU: 59,709 candidate rows, Spark
+3.5.3, Java 17.0.9, 56.7899 seconds inside the worker. No pandas import;
+Arrow reported zero allocated bytes at worker exit. The Python peak RSS was
+419,270,656 bytes; that number does not include the JVM's memory.
+
+The reused 120-identity audit gave baseline MRR@25 0.60931647, Synapse-only
+0.60897896 and development-selected fusion 0.60943851. The fusion's paired
+bootstrap delta interval is [-0.00009191, 0.00048103], including zero. Its
+top1 remains 0.4583333. Candidate-pair AUC is 0.9590372 and AP is 0.1822789;
+these are candidate-pair classification metrics, not identification accuracy.
+The correct structure is present in this audit's catalogue by construction.
+This is a functionality pass and a negligible quality difference, not a reason
+to replace production. Native-model portability has not yet been tested.
+
+The receipt, development selection, per-molecule audit and cleanup records are
+under reports/advanced_ml_20261116/synapse_v4/synapse/.
+
+Sparkling Water version 5 reached H2O-in-Spark startup but failed Java module
+access to sun.net.www.protocol.http.Handler. Version 6 adds an explicit export
+of that single JDK package to the notebook's own JVM. Its actual AutoML outcome
+is pending. Java module export behaviour is described in Oracle's migration
+guide: https://docs.oracle.com/en/java/javase/17/migrate/migrating-jdk-8-later-jdk-releases.html.
 
 Consult reports/advanced_ml_20261116 and VERSIONS.json for current receipts.
 Pending/running tests are not labelled passed. A local syntax or frame-policy
