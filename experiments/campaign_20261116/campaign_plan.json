@@ -1,0 +1,1029 @@
+{
+  "version": "campaign_20261116_v1",
+  "seed": 20261116,
+  "hypotheses": [
+    {
+      "id": "H001",
+      "category": "Candidate coverage",
+      "proposal": "Add openly licensed MassBank structures via precursor-mass windows",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H002",
+      "category": "Candidate coverage",
+      "proposal": "Add approved GNPS library structures with record-level provenance",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H003",
+      "category": "Candidate coverage",
+      "proposal": "Retrieve PubChem candidates only within measured neutral-mass uncertainty",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H004",
+      "category": "Candidate coverage",
+      "proposal": "Enumerate several plausible formulae without using the true formula",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H005",
+      "category": "Candidate coverage",
+      "proposal": "Expand missing natural-product families from permitted COCONUT releases",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H006",
+      "category": "Candidate coverage",
+      "proposal": "Preserve charged and neutral representations until metric deduplication",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H007",
+      "category": "Candidate coverage",
+      "proposal": "Handle multicharged and multimer adduct masses explicitly",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H008",
+      "category": "Candidate coverage",
+      "proposal": "Join spectra across adducts only when the input molecule grouping permits it",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H009",
+      "category": "Candidate coverage",
+      "proposal": "Measure candidate recall and dilution as catalogue size increases",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H010",
+      "category": "Candidate coverage",
+      "proposal": "Use an open-set abstention flag when no candidate fits precursor chemistry",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H011",
+      "category": "Spectrum preprocessing",
+      "proposal": "Compare square-root, logarithmic and learned intensity transforms",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H012",
+      "category": "Spectrum preprocessing",
+      "proposal": "Use ppm-aware matching instead of one absolute fragment-bin width",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H013",
+      "category": "Spectrum preprocessing",
+      "proposal": "Keep separate fragment and neutral-loss channels",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H014",
+      "category": "Spectrum preprocessing",
+      "proposal": "Merge duplicate m/z peaks with intensity conservation",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H015",
+      "category": "Spectrum preprocessing",
+      "proposal": "Retain low-abundance diagnostic peaks with a bounded token budget",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H016",
+      "category": "Spectrum preprocessing",
+      "proposal": "Remove precursor/isotope peaks using charge-aware tolerances",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H017",
+      "category": "Spectrum preprocessing",
+      "proposal": "Apply relative rather than fixed absolute intensity cutoffs",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H018",
+      "category": "Spectrum preprocessing",
+      "proposal": "Normalize collision-energy units and retain unknown-unit flags",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H019",
+      "category": "Spectrum preprocessing",
+      "proposal": "Estimate and correct small calibration offsets from confident peak matches",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H020",
+      "category": "Spectrum preprocessing",
+      "proposal": "Preserve negative-ion spectra through a separate supported preprocessing path",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H021",
+      "category": "Evidence features",
+      "proposal": "Count matched fragments at several ppm tolerances",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H022",
+      "category": "Evidence features",
+      "proposal": "Weight matched peaks by their information content in training spectra",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H023",
+      "category": "Evidence features",
+      "proposal": "Score explained intensity separately from explained peak count",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H024",
+      "category": "Evidence features",
+      "proposal": "Match several diagnostic neutral-loss families",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H025",
+      "category": "Evidence features",
+      "proposal": "Check candidate subformula feasibility for observed fragments",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H026",
+      "category": "Evidence features",
+      "proposal": "Add precursor mass defect and fragment mass-defect patterns",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H027",
+      "category": "Evidence features",
+      "proposal": "Aggregate evidence across recorded collision energies",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H028",
+      "category": "Evidence features",
+      "proposal": "Represent unmatched high-intensity peaks as contradictory evidence",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H029",
+      "category": "Evidence features",
+      "proposal": "Use candidate-specific nitrogen and halogen chemistry constraints",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H030",
+      "category": "Evidence features",
+      "proposal": "Measure agreement between instrument-specific spectral neighbours",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H031",
+      "category": "Transformers and pretrained models",
+      "proposal": "Use the approved frozen DreaMS spectrum transformer as an embedding channel",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H032",
+      "category": "Transformers and pretrained models",
+      "proposal": "Train a small fingerprint head on frozen DreaMS embeddings",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H033",
+      "category": "Transformers and pretrained models",
+      "proposal": "Build a permutation-invariant raw-peak transformer with padding masks",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H034",
+      "category": "Transformers and pretrained models",
+      "proposal": "Combine frozen DreaMS with a small trainable peak-transformer residual",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H035",
+      "category": "Transformers and pretrained models",
+      "proposal": "Predict molecular fingerprints using a preregistered identity-disjoint split",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H036",
+      "category": "Transformers and pretrained models",
+      "proposal": "Distil a larger spectrum encoder into a smaller offline model",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H037",
+      "category": "Transformers and pretrained models",
+      "proposal": "Use approved MIST fingerprint likelihoods as an independent channel",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H038",
+      "category": "Transformers and pretrained models",
+      "proposal": "Forward-score candidates with an approved GLACIER checkpoint",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H039",
+      "category": "Transformers and pretrained models",
+      "proposal": "Test a permitted generative transformer only on out-of-catalogue cases",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H040",
+      "category": "Transformers and pretrained models",
+      "proposal": "Use collision-energy and ion-mode embeddings with unknown-value masks",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H041",
+      "category": "Ranking and training",
+      "proposal": "Use stronger regularization for the low-identity-count ranker",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H042",
+      "category": "Ranking and training",
+      "proposal": "Train ranking losses at molecule level rather than unweighted pairs",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H043",
+      "category": "Ranking and training",
+      "proposal": "Sample hard negatives from the same formula or mass window",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H044",
+      "category": "Ranking and training",
+      "proposal": "Reweight training molecules so candidate-rich groups do not dominate",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H045",
+      "category": "Ranking and training",
+      "proposal": "Compare listwise and pairwise loss on grouped development folds",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H046",
+      "category": "Ranking and training",
+      "proposal": "Calibrate selection on the actual MRR@25 objective",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H047",
+      "category": "Ranking and training",
+      "proposal": "Use feature ablation to remove unstable proxy features",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H048",
+      "category": "Ranking and training",
+      "proposal": "Learn missing-value behaviour instead of silently filling every absence with zero",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H049",
+      "category": "Ranking and training",
+      "proposal": "Check source-balanced weights to reduce library-source shortcuts",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H050",
+      "category": "Ranking and training",
+      "proposal": "Enforce the same feature generation and dtypes at training and inference",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H051",
+      "category": "Ensembles",
+      "proposal": "Fuse genuinely different spectral, fingerprint and forward-model channels",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H052",
+      "category": "Ensembles",
+      "proposal": "Select fusion weights on grouped OOF only",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H053",
+      "category": "Ensembles",
+      "proposal": "Compare rank fusion with calibrated score fusion",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H054",
+      "category": "Ensembles",
+      "proposal": "Use shrinkage toward the existing model when OOF support is weak",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H055",
+      "category": "Ensembles",
+      "proposal": "Route by ion mode with adequate identity support per branch",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H056",
+      "category": "Ensembles",
+      "proposal": "Route by spectrum quality using a soft gate",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H057",
+      "category": "Ensembles",
+      "proposal": "Use a fixed sticky Markov model only for real ordered collision-energy series",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H058",
+      "category": "Ensembles",
+      "proposal": "Use uncertainty-weighted mixtures with development-only calibration",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H059",
+      "category": "Ensembles",
+      "proposal": "Measure error correlation before adding another model",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H060",
+      "category": "Ensembles",
+      "proposal": "Compare leave-one-model-out ensembles before increasing complexity",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H061",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Calculate GFN2-xTB partial charges for plausible fragmentation centres",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H062",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Use Wiberg bond orders as candidate bond-cleavage descriptors",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H063",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Compare protonation-site microstates rather than one neutral geometry",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H064",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Evaluate deprotonation sites for negative-ion spectra",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H065",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Use conformer ensembles and record descriptor variation",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H066",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Estimate ionization and electron-affinity descriptors with method-specific validation",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H067",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Use approximate bond-energy features only after ion-state checks",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H068",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Precompute quantum descriptors outside the nine-hour inference budget",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H069",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Test QM9 transfer only within its element and molecule-size domain",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H070",
+      "category": "Quantum chemistry and chemistry physics",
+      "proposal": "Audit EI-simulator versus ESI-CID mismatch before using simulated spectra",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H071",
+      "category": "Robustness and statistical validation",
+      "proposal": "Verify fragment-order invariance of every encoder",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H072",
+      "category": "Robustness and statistical validation",
+      "proposal": "Verify zero-padding and duplicate-padding invariance",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H073",
+      "category": "Robustness and statistical validation",
+      "proposal": "Stress measured m/z with preregistered ppm perturbations",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H074",
+      "category": "Robustness and statistical validation",
+      "proposal": "Stress intensities with fixed lognormal noise levels",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H075",
+      "category": "Robustness and statistical validation",
+      "proposal": "Drop weak peaks at fixed severities and compare paired degradation",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H076",
+      "category": "Robustness and statistical validation",
+      "proposal": "Report performance by ion mode, mass and spectrum richness",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H077",
+      "category": "Robustness and statistical validation",
+      "proposal": "Block validation by chemical identity and structural scaffold",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H078",
+      "category": "Robustness and statistical validation",
+      "proposal": "Use repeated nested grouped CV for hyperparameter selection",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H079",
+      "category": "Robustness and statistical validation",
+      "proposal": "Keep a fresh confirmation set sealed until the shortlist is frozen",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H080",
+      "category": "Robustness and statistical validation",
+      "proposal": "Use paired identity bootstrap intervals and account for multiple comparisons",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H081",
+      "category": "Data integrity and calibration",
+      "proposal": "Deduplicate final predictions using the pinned official metric identity",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H082",
+      "category": "Data integrity and calibration",
+      "proposal": "Retain original output SMILES while separating feature representations",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H083",
+      "category": "Data integrity and calibration",
+      "proposal": "Check tautomer and stereoisomer aliases across all data splits",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H084",
+      "category": "Data integrity and calibration",
+      "proposal": "Reject inconsistent precursor, formula, charge and structure records",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H085",
+      "category": "Data integrity and calibration",
+      "proposal": "Audit per-record source licences and model-training-data permissions",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H086",
+      "category": "Data integrity and calibration",
+      "proposal": "Keep sample accession and structure metadata out of query features",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H087",
+      "category": "Data integrity and calibration",
+      "proposal": "Calibrate top1 correctness on OOF predictions rather than pair probabilities",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H088",
+      "category": "Data integrity and calibration",
+      "proposal": "Report Brier, log loss and reliability bins alongside AUC",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H089",
+      "category": "Data integrity and calibration",
+      "proposal": "Test missing and malformed adduct handling without silent feature loss",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H090",
+      "category": "Data integrity and calibration",
+      "proposal": "Track reused-benchmark exposure and the full experiment count",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H091",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Use Polars and Arrow streaming rather than pandas materialization",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H092",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Partition feature data by molecule and bounded Parquet row groups",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H093",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Benchmark GPU batch sizes with numerical parity gates",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H094",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Use mixed precision only after measured ranking parity",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H095",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Cache structure fingerprints by metric key and source hash",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H096",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Precompute heavy model embeddings on the provider",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H097",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Export rankers and MOJOs and verify original-score parity",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "first_batch",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H098",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Release isolated worker processes and verify memory high-water marks",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H099",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Use a fixed runtime budget and a validated graceful fallback",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    },
+    {
+      "id": "H100",
+      "category": "Efficient and reproducible inference",
+      "proposal": "Package offline assets with hashes and separate training from fast inference",
+      "status": "proposed_not_proven",
+      "primary_metric": "MRR@25 and top1; operational checks use stated acceptance criteria",
+      "evidence_rule": "Frozen grouped development selection; paired accuracy and stress comparisons; no leaderboard-based selection",
+      "priority": "backlog",
+      "no_claim": "A proposal is not evidence of a score improvement."
+    }
+  ],
+  "validation": {
+    "exploration": "Training identities and grouped development OOF only",
+    "diagnostic": "The 120-identity catalogue audit and 332-identity external panel have already been observed; never use them for weight selection.",
+    "confirmation": "New deterministic identity groups, canonical aliases excluded, not opened until the neural shortlist is frozen.",
+    "pretrained_exposure": "Identity exclusion from our fitting does not prove absence from a pretrained model corpus.",
+    "test_labels": "Never use hidden competition answers or public leaderboard score to select a model.",
+    "claim_gate": "Paired identity-bootstrap improvement must exclude zero; report absolute and relative changes, top1/topk, candidate recall and subgroup uncertainty.",
+    "robustness_gate": "Report baseline and candidate degradation at the same fixed stress severities. Metamorphic checks are numeric correctness tests, not extra independent accuracy samples.",
+    "multiple_testing": "100 ideas are a backlog, not 100 trials against one holdout. Freeze a small shortlist; a reused confirmation set becomes diagnostic after exposure."
+  },
+  "first_jobs": [
+    "DreaMS GPU device/parity check",
+    "Quantum descriptor feasibility/invariance/cost",
+    "Public-library retrieval and spectrum stress study",
+    "Small transformer with frozen-DreaMS and raw-peak ablations"
+  ],
+  "policy": {
+    "run_on": "Kaggle background, as explicitly requested",
+    "pandas": false,
+    "local_model_tests": false,
+    "auto_submit": false,
+    "auto_promote": false
+  }
+}

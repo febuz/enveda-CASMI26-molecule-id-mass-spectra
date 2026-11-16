@@ -23,3 +23,5 @@
 - All new model/data tests run remotely: Kaggle CPU for functional checks/ablations, Colab for GPU training. Do not restore large datasets or run experiments on the laptop. Local code generation, Git and small evidence handling are allowed.
 
 - New advanced ML branches must use Polars, PySpark and Arrow/native Parquet. Do not use pandas dataframes, to_pandas, toPandas, pandas_udf, applyInPandas or mapInPandas. Optional-dependency availability probes must remain safe; use an isolated environment without pandas.
+
+- User update 2026-11-16: background experiments are explicitly requested on Kaggle, including the transformer work. Bounded Kaggle GPU background checks/training are now authorized; keep quota limits and separate Colab status honest. Do not treat a Kaggle pass as dual-platform validation.

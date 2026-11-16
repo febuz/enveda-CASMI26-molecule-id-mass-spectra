@@ -1,0 +1,156 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+Resolved 8 packages in 748ms
+Downloading pillow (6.8MiB)
+Downloading rdkit (35.5MiB)
+Downloading polars-runtime-32 (39.4MiB)
+Downloading numpy (17.4MiB)
+Resolved 8 packages in 748ms
+Downloading pillow (6.8MiB)
+Downloading rdkit (35.5MiB)
+Downloading polars-runtime-32 (39.4MiB)
+Downloading numpy (17.4MiB)
+
+Resolved 8 packages in 748ms
+Downloading pillow (6.8MiB)
+Downloading rdkit (35.5MiB)
+Downloading polars-runtime-32 (39.4MiB)
+Downloading numpy (17.4MiB)
+ Downloaded pillow
+ Downloaded pillow
+
+ Downloaded pillow
+Downloading xtb (16.6MiB)
+ Downloaded numpy
+Downloading xtb (16.6MiB)
+ Downloaded numpy
+
+Downloading xtb (16.6MiB)
+ Downloaded numpy
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+ Downloaded xtb
+Prepared 8 packages in 7.22s
+Installed 8 packages in 35ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + xtb==22.1
+ Downloaded xtb
+Prepared 8 packages in 7.22s
+Installed 8 packages in 35ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + xtb==22.1
+
+ Downloaded xtb
+Prepared 8 packages in 7.22s
+Installed 8 packages in 35ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + xtb==22.1
+Traceback (most recent call last):
+  File "/kaggle/working/project/quantum_probe.py", line 9, in <module>
+    from xtb.interface import Calculator,Param
+  File "/tmp/casmi_quantum_runtime/lib/python3.11/site-packages/xtb/interface.py", line 20, in <module>
+    from typing_extensions import Literal
+ModuleNotFoundError: No module named 'typing_extensions'
+Traceback (most recent call last):
+  File "/kaggle/working/project/quantum_probe.py", line 9, in <module>
+    from xtb.interface import Calculator,Param
+  File "/tmp/casmi_quantum_runtime/lib/python3.11/site-packages/xtb/interface.py", line 20, in <module>
+    from typing_extensions import Literal
+ModuleNotFoundError: No module named 'typing_extensions'
+
+Traceback (most recent call last):
+  File "/kaggle/working/project/quantum_probe.py", line 9, in <module>
+    from xtb.interface import Calculator,Param
+  File "/tmp/casmi_quantum_runtime/lib/python3.11/site-packages/xtb/interface.py", line 20, in <module>
+    from typing_extensions import Literal
+ModuleNotFoundError: No module named 'typing_extensions'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+CalledProcessError                        Traceback (most recent call last)
+/tmp/ipykernel_15/326864600.py in <cell line: 0>()
+      9 python=runtime/'bin/python'
+     10 subprocess.run([uv,'pip','install','--python',str(python),'numpy==1.26.4','polars==1.35.2','rdkit==2026.3.3','xtb==22.1'],check=True,env=env)
+---> 11 subprocess.run([str(python),str(PROJECT/'quantum_probe.py'),'--out',str(WORK/'quantum_probe')],check=True,env=env,timeout=600)
+
+/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)
+    576         retcode = process.poll()
+    577         if check and retcode:
+--> 578             raise CalledProcessError(retcode, process.args,
+    579                                      output=stdout, stderr=stderr)
+    580     return CompletedProcess(process.args, retcode, stdout, stderr)
+
+CalledProcessError: Command '['/tmp/casmi_quantum_runtime/bin/python', '/kaggle/working/project/quantum_probe.py', '--out', '/kaggle/working/quantum_probe']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 14315 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 300836 bytes to __results__.html

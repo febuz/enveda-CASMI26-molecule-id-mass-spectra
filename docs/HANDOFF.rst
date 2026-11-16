@@ -157,6 +157,32 @@ of the model workflow. Large downloadable data belongs on Kaggle.
 Open implementation work
 ------------------------
 
+2026-11-16 update: SynapseML and H2O Sparkling Water now pass real Kaggle CPU
+tests without pandas, including exact native/MOJO export parity. Their reused
+external gains are not statistically established. See
+docs/ADVANCED_ML_POLARS_SPARK_GPU_2026-11-16.rst.
+
+The user subsequently requested background experiments on Kaggle, 100 improvement
+hypotheses, measured accuracy and robustness, a transformer and quantum-chemistry
+investigation. This explicitly authorizes bounded Kaggle background GPU work.
+Do not claim a Colab test from a Kaggle receipt. The frozen first-wave plan is
+experiments/campaign_20261116/campaign_plan.json; the 100 hypotheses are listed
+in docs/IMPROVEMENT_100_NO_OVERFIT_2026-11-16.rst.
+
+The small spectrum transformer compares raw peaks, a frozen-DreaMS fingerprint
+head and a hybrid. Its own development and confirmation identities are separate
+from all earlier ranker dev/audit identities. It is a conditional-catalogue
+experiment; pretraining corpus exposure is not established. Do not reinterpret
+the fresh confirmation set as reusable tuning data after the first result.
+
+Remote job status and small reports can be collected without downloading data::
+
+    uv run --no-project --with kaggle --with six python experiments/campaign_20261116/monitor_background_runs.py
+
+The first actual xTB probe passed numerical/physical invariance checks on four
+small molecules. It establishes feasibility only; see
+docs/QUANTUM_CHEMISTRY_CASMI_2026-11-16.rst for method and domain limits.
+
 1. Complete raw CASMI -> MIST formula/subformula features without oracle input.
 2. Run DreaMS reference embedding preparation in Colab; exclude all future
    validation identities and keep nearest structural neighbors as diagnostics.

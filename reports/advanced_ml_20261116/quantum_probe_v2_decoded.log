@@ -1,0 +1,276 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+
+Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+
+ Downloaded cpython-3.11.18-linux-x86_64-gnu (download)
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+
+Using CPython 3.11.18
+Creating virtual environment at: /tmp/casmi_quantum_runtime
+Activate with: source /tmp/casmi_quantum_runtime/bin/activate
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+
+Using Python 3.11.18 environment at: /tmp/casmi_quantum_runtime
+Resolved 9 packages in 384ms
+Downloading pillow (6.8MiB)
+Downloading numpy (17.4MiB)
+Downloading rdkit (35.5MiB)
+Downloading xtb (16.6MiB)
+Downloading polars-runtime-32 (39.4MiB)
+Resolved 9 packages in 384ms
+Downloading pillow (6.8MiB)
+Downloading numpy (17.4MiB)
+Downloading rdkit (35.5MiB)
+Downloading xtb (16.6MiB)
+Downloading polars-runtime-32 (39.4MiB)
+
+Resolved 9 packages in 384ms
+Downloading pillow (6.8MiB)
+Downloading numpy (17.4MiB)
+Downloading rdkit (35.5MiB)
+Downloading xtb (16.6MiB)
+Downloading polars-runtime-32 (39.4MiB)
+ Downloaded pillow
+ Downloaded pillow
+
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded xtb
+ Downloaded numpy
+ Downloaded xtb
+
+ Downloaded numpy
+ Downloaded xtb
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+Prepared 9 packages in 1.27s
+Installed 9 packages in 36ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + typing-extensions==4.15.0
+ + xtb==22.1
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+Prepared 9 packages in 1.27s
+Installed 9 packages in 36ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + typing-extensions==4.15.0
+ + xtb==22.1
+
+ Downloaded rdkit
+ Downloaded polars-runtime-32
+Prepared 9 packages in 1.27s
+Installed 9 packages in 36ms
+ + cffi==2.1.1
+ + numpy==1.26.4
+ + pillow==13.0.0
+ + polars==1.35.2
+ + polars-runtime-32==1.35.2
+ + pycparser==3.12
+ + rdkit==2026.3.3
+ + typing-extensions==4.15.0
+ + xtb==22.1
+ethanol completed
+pyridine completed
+ethanol completed
+pyridine completed
+caffeine completed
+caffeine completed
+quercetin completed
+{
+  "status": "passed_feasibility_only",
+  "cases": [
+    {
+      "name": "ethanol",
+      "smiles": "CCO",
+      "atoms_including_h": 9,
+      "energy_hartree": -11.389520915162372,
+      "dipole_norm_au": 0.7002474133485616,
+      "min_atomic_charge": -0.4349177146012335,
+      "max_atomic_charge": 0.28340159452134456,
+      "vertical_delta_gfn2_ip_ev": 14.57059746616143,
+      "vertical_delta_gfn2_ea_ev": -4.578898528126779,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.4619416788264061e-12,
+      "three_charge_states_seconds": 0.030366352000044117
+    },
+    {
+      "name": "pyridine",
+      "smiles": "c1ccncc1",
+      "atoms_including_h": 11,
+      "energy_hartree": -16.14378322824391,
+      "dipole_norm_au": 0.8345268885937319,
+      "min_atomic_charge": -0.22081887859543883,
+      "max_atomic_charge": 0.055678197259735496,
+      "vertical_delta_gfn2_ip_ev": 13.547081193958062,
+      "vertical_delta_gfn2_ea_ev": 3.564170331549582,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 6.551204023708124e-12,
+      "three_charge_states_seconds": 0.03593005799996263
+    },
+    {
+      "name": "caffeine",
+      "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "atoms_including_h": 24,
+      "energy_hartree": -42.131869221315824,
+      "dipole_norm_au": 1.62572354024984,
+      "min_atomic_charge": -0.4746459183765622,
+      "max_atomic_charge": 0.29637113802935466,
+      "vertical_delta_gfn2_ip_ev": 13.219978205548271,
+      "vertical_delta_gfn2_ea_ev": 4.5657676118266695,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.4729550912306877e-11,
+      "three_charge_states_seconds": 0.14331245599998965
+    },
+    {
+      "name": "quercetin",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "atoms_including_h": 32,
+      "energy_hartree": -65.65654361820418,
+      "dipole_norm_au": 1.4048384049666611,
+      "min_atomic_charge": -0.48735767458429935,
+      "max_atomic_charge": 0.3292739073885986,
+      "vertical_delta_gfn2_ip_ev": 12.094787544771572,
+      "vertical_delta_gfn2_ea_ev": 5.504964045198433,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.1146994438604452e-10,
+      "three_charge_states_seconds": 0.24871761200006404
+    }
+  ],
+  "failures": [],
+  "xtb_python_version": "22.1",
+  "method": "GFN2-xTB single points at deterministic RDKit ETKDG/UFF geometries; gas phase",
+  "units": "Coordinates converted Angstrom to bohr; API energies Hartree, dipoles atomic units",
+  "ip_ea_limit": "These are raw GFN2 charge-state energy differences, NOT the calibrated GFN1-IPEA method and NOT protonation free energies.",
+  "esi_limit": "ESI protonated/deprotonated microstates, solvents, collision energy and fragmentation dynamics are not modelled here.",
+  "spectral_accuracy_measured": false,
+  "mrr_improvement_measured": false,
+  "training_performed": false,
+  "full_catalogue_timing_limit": "Four molecules cannot establish runtime or accuracy for all large natural products.",
+  "pandas_imported": false,
+  "seconds": 1.1126633200000242,
+  "illustrative_serial_seconds_27035_candidates": 3097.7140831829083
+}
+quercetin completed
+{
+  "status": "passed_feasibility_only",
+  "cases": [
+    {
+      "name": "ethanol",
+      "smiles": "CCO",
+      "atoms_including_h": 9,
+      "energy_hartree": -11.389520915162372,
+      "dipole_norm_au": 0.7002474133485616,
+      "min_atomic_charge": -0.4349177146012335,
+      "max_atomic_charge": 0.28340159452134456,
+      "vertical_delta_gfn2_ip_ev": 14.57059746616143,
+      "vertical_delta_gfn2_ea_ev": -4.578898528126779,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.4619416788264061e-12,
+      "three_charge_states_seconds": 0.030366352000044117
+    },
+    {
+      "name": "pyridine",
+      "smiles": "c1ccncc1",
+      "atoms_including_h": 11,
+      "energy_hartree": -16.14378322824391,
+      "dipole_norm_au": 0.8345268885937319,
+      "min_atomic_charge": -0.22081887859543883,
+      "max_atomic_charge": 0.055678197259735496,
+      "vertical_delta_gfn2_ip_ev": 13.547081193958062,
+      "vertical_delta_gfn2_ea_ev": 3.564170331549582,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 6.551204023708124e-12,
+      "three_charge_states_seconds": 0.03593005799996263
+    },
+    {
+      "name": "caffeine",
+      "smiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "atoms_including_h": 24,
+      "energy_hartree": -42.131869221315824,
+      "dipole_norm_au": 1.62572354024984,
+      "min_atomic_charge": -0.4746459183765622,
+      "max_atomic_charge": 0.29637113802935466,
+      "vertical_delta_gfn2_ip_ev": 13.219978205548271,
+      "vertical_delta_gfn2_ea_ev": 4.5657676118266695,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.4729550912306877e-11,
+      "three_charge_states_seconds": 0.14331245599998965
+    },
+    {
+      "name": "quercetin",
+      "smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+      "atoms_including_h": 32,
+      "energy_hartree": -65.65654361820418,
+      "dipole_norm_au": 1.4048384049666611,
+      "min_atomic_charge": -0.48735767458429935,
+      "max_atomic_charge": 0.3292739073885986,
+      "vertical_delta_gfn2_ip_ev": 12.094787544771572,
+      "vertical_delta_gfn2_ea_ev": 5.504964045198433,
+      "charge_conservation_passed": true,
+      "wbo_symmetry_passed": true,
+      "rigid_transform_energy_abs_error_hartree": 1.1146994438604452e-10,
+      "three_charge_states_seconds": 0.24871761200006404
+    }
+  ],
+  "failures": [],
+  "xtb_python_version": "22.1",
+  "method": "GFN2-xTB single points at deterministic RDKit ETKDG/UFF geometries; gas phase",
+  "units": "Coordinates converted Angstrom to bohr; API energies Hartree, dipoles atomic units",
+  "ip_ea_limit": "These are raw GFN2 charge-state energy differences, NOT the calibrated GFN1-IPEA method and NOT protonation free energies.",
+  "esi_limit": "ESI protonated/deprotonated microstates, solvents, collision energy and fragmentation dynamics are not modelled here.",
+  "spectral_accuracy_measured": false,
+  "mrr_improvement_measured": false,
+  "training_performed": false,
+  "full_catalogue_timing_limit": "Four molecules cannot establish runtime or accuracy for all large natural products.",
+  "pandas_imported": false,
+  "seconds": 1.1126633200000242,
+  "illustrative_serial_seconds_27035_candidates": 3097.7140831829083
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 14678 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 300612 bytes to __results__.html
