@@ -1,6 +1,6 @@
 """Bootstrap a pinned REMOTE-only Spark runtime and stop its entire process group."""
 from pathlib import Path
-import argparse,json,os,shutil,signal,subprocess,sys,time
+import argparse,hashlib,json,os,shutil,signal,subprocess,sys,tarfile,time,urllib.request
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--backend',required=True);p.add_argument('--ablation',required=True,type=Path)
@@ -19,7 +19,21 @@ def main():
         subprocess.run([uv,'pip','install','--python',str(python),*packages],check=True,env=env)
     for parent in Path('/usr/lib/jvm').glob('*17*'):
         if (parent/'bin/java').exists():env['JAVA_HOME']=str(parent);break
-    assert shutil.which('java',path=env.get('PATH')), 'Install Java 17 on the remote provider before starting Spark'
+    if not env.get('JAVA_HOME') or '17' not in env['JAVA_HOME']:
+        jdk=runtime/'jdk17';jdk.mkdir(exist_ok=True)
+        homes=list(jdk.glob('*/bin/java'))
+        if not homes:
+            url='https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jdk&os=linux&vendor=eclipse'
+            with urllib.request.urlopen(url,timeout=60) as response:assets=json.load(response)
+            package=assets[0]['binary']['package'];archive=runtime/'jdk17.tar.gz'
+            urllib.request.urlretrieve(package['link'],archive)
+            assert hashlib.file_digest(archive.open('rb'),'sha256').hexdigest()==package['checksum']
+            (runtime/'jdk_manifest.json').write_text(json.dumps(package,indent=2))
+            with tarfile.open(archive) as t:t.extractall(jdk,filter='data')
+            archive.unlink();homes=list(jdk.glob('*/bin/java'))
+        assert homes,'Java 17 extraction failed'
+        env['JAVA_HOME']=str(homes[0].parents[1])
+    env['PATH']=env['JAVA_HOME']+'/bin'+os.pathsep+env.get('PATH','')
     env['PYSPARK_PYTHON']=str(python);env['PYSPARK_DRIVER_PYTHON']=str(python)
     worker=Path(__file__).parent/'spark_candidate_test.py'
     args=[str(python),str(worker),'--backend',a.backend,'--ablation',str(a.ablation),'--out',str(a.out)]

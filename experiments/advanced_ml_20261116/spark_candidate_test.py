@@ -62,6 +62,8 @@ def main():
         identities=data.filter(pl.col('split')=='dev')['truth_key'].unique().to_list()
         folds={key:int(hashlib.sha256(key.encode()).hexdigest()[8:16],16)%3 for key in identities}
         data=data.with_columns(pl.col('truth_key').replace_strict(folds,default=-1).cast(pl.Int32).alias('fold_id'))
+        query_ids={key:i for i,key in enumerate(sorted(data['molecule_id'].unique().to_list()))}
+        data=data.with_columns(pl.col('molecule_id').replace_strict(query_ids).cast(pl.Int32).alias('query_group_id'))
         assert data.filter(pl.col('split')=='dev')['molecule_id'].n_unique()==156
         assert data.filter(pl.col('split')=='audit')['molecule_id'].n_unique()==120
         dev_keys=set(identities);assert not dev_keys & set(data.filter(pl.col('split')=='audit')['truth_key'].unique())
@@ -100,10 +102,13 @@ def main():
             from pyspark.ml.feature import VectorAssembler
             from synapse.ml.lightgbm import LightGBMRanker
             def fit(train):
-                assembled=VectorAssembler(inputCols=features,outputCol='features').transform(train.repartition(1).sortWithinPartitions('molecule_id','row_id'))
-                result=LightGBMRanker(objective='lambdarank',featuresCol='features',labelCol='label',groupCol='molecule_id',
+                group_check=train.groupBy('query_group_id').count().agg(F.count('*').alias('groups'),F.max('count').alias('max_candidates')).first()
+                assert group_check.groups>1 and group_check.max_candidates<10000, 'Ranking queries collapsed or an actual oversized group exists'
+                print('Synapse query groups:',group_check.asDict(),flush=True)
+                assembled=VectorAssembler(inputCols=features,outputCol='features').transform(train.repartition(1).sortWithinPartitions('query_group_id','row_id'))
+                result=LightGBMRanker(objective='lambdarank',featuresCol='features',labelCol='label',groupCol='query_group_id',
                     numIterations=120,numLeaves=15,maxDepth=5,learningRate=.035,minDataInLeaf=40,numThreads=2,
-                    numTasks=1,baggingSeed=SEED,featureFraction=.9).fit(assembled)
+                    numTasks=1,baggingSeed=SEED,featureFraction=.9,executionMode='bulk',repartitionByGroupingColumn=False).fit(assembled)
                 del assembled;release();return result
             def score(model,frame,name):
                 assembled=VectorAssembler(inputCols=features,outputCol='features').transform(frame)

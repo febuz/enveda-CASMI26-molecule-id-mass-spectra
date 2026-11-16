@@ -1,0 +1,232 @@
+[{"stream_name":"stderr","time":7.442185799,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.442227621,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.442231538,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.442234272,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.03816239,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.038193135,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.038196774,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.038199571,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.138640515,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":10.152321715,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":10.342475154,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":10.342506439,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":10.561731768,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":10.76426371,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":11.803943987,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":12.006337366,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stderr","time":72.957952324,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":72.958720147,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 47, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":72.958740338,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":72.95876128,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":72.958766237,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 19, in main\n"}
+,{"stream_name":"stderr","time":72.958772266,"data":"    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))\n"}
+,{"stream_name":"stderr","time":72.95877773,"data":"                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":72.958782422,"data":"  File \"/kaggle/working/project/dreams_adapter.py\", line 43, in encode\n"}
+,{"stream_name":"stderr","time":72.95878899,"data":"    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()\n"}
+,{"stream_name":"stderr","time":72.958793575,"data":"                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":72.95879816,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":72.958802969,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":72.958807045,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":72.958823872,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":72.958827883,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":72.958837117,"data":"RuntimeError: The following operation failed in the TorchScript interpreter.\n"}
+,{"stream_name":"stderr","time":72.958839831,"data":"Traceback of TorchScript, serialized code (most recent call last):\n"}
+,{"stream_name":"stderr","time":72.958842123,"data":"  File \"code/__torch__/dreams/models/heads/heads.py\", line 30, in forward\n"}
+,{"stream_name":"stderr","time":72.958844509,"data":"    spec: Tensor) -\u003e Tensor:\n"}
+,{"stream_name":"stderr","time":72.958846842,"data":"    backbone = self.backbone\n"}
+,{"stream_name":"stderr","time":72.958849021,"data":"    embs = (backbone).forward(spec, )\n"}
+,{"stream_name":"stderr","time":72.958851198,"data":"            ~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958853537,"data":"    precursor_emb = self.precursor_emb\n"}
+,{"stream_name":"stderr","time":72.958855964,"data":"    if precursor_emb:\n"}
+,{"stream_name":"stderr","time":72.958858189,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 62, in forward\n"}
+,{"stream_name":"stderr","time":72.958861526,"data":"      pass\n"}
+,{"stream_name":"stderr","time":72.958863723,"data":"    ff_peak = self.ff_peak\n"}
+,{"stream_name":"stderr","time":72.958865847,"data":"    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )\n"}
+,{"stream_name":"stderr","time":72.958868081,"data":"                                   ~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958870442,"data":"    ff_fourier = self.ff_fourier\n"}
+,{"stream_name":"stderr","time":72.958872799,"data":"    fourier_enc = self.fourier_enc\n"}
+,{"stream_name":"stderr","time":72.958874992,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 84, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":72.958877274,"data":"    _dtype = self._dtype\n"}
+,{"stream_name":"stderr","time":72.95887948,"data":"    _8 = torch.tensor(_7, dtype=_dtype, device=_device)\n"}
+,{"stream_name":"stderr","time":72.958881756,"data":"    return torch.div(spec, _8)\n"}
+,{"stream_name":"stderr","time":72.958883876,"data":"           ~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958886074,"data":"\n"}
+,{"stream_name":"stderr","time":72.958888137,"data":"Traceback of TorchScript, original code (most recent call last):\n"}
+,{"stream_name":"stderr","time":72.958891265,"data":"  File \"/Users/roman/DreaMS/dreams/models/heads/heads.py\", line 86, in forward\n"}
+,{"stream_name":"stderr","time":72.958893585,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":72.958895794,"data":"        # Get backbone embeddings\n"}
+,{"stream_name":"stderr","time":72.958897942,"data":"        embs = self.backbone(spec)#, charge)\n"}
+,{"stream_name":"stderr","time":72.95890009,"data":"               ~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958902309,"data":"    \n"}
+,{"stream_name":"stderr","time":72.95890439,"data":"        if self.precursor_emb:\n"}
+,{"stream_name":"stderr","time":72.958906581,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 165, in forward\n"}
+,{"stream_name":"stderr","time":72.958908937,"data":"    \n"}
+,{"stream_name":"stderr","time":72.958910989,"data":"        # Lift peaks to d_peak (m/z's are normalized)\n"}
+,{"stream_name":"stderr","time":72.958913144,"data":"        peak_embs = self.ff_peak(self._normalize_spec(spec))\n"}
+,{"stream_name":"stderr","time":72.958918344,"data":"                                 ~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958920716,"data":"    \n"}
+,{"stream_name":"stderr","time":72.958922799,"data":"        # ms2prop variant\n"}
+,{"stream_name":"stderr","time":72.958933224,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 394, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":72.958935732,"data":"        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.\n"}
+,{"stream_name":"stderr","time":72.958938066,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":72.958940205,"data":"        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)\n"}
+,{"stream_name":"stderr","time":72.958942473,"data":"               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":72.958944806,"data":"RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"}
+,{"stream_name":"stderr","time":72.958947085,"data":"\n"}
+,{"stream_name":"stderr","time":73.162396354,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.162423571,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 47, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":73.162436692,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":73.16245774,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":73.162461639,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 19, in main\n"}
+,{"stream_name":"stderr","time":73.162465576,"data":"    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))\n"}
+,{"stream_name":"stderr","time":73.162469171,"data":"                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.162472584,"data":"  File \"/kaggle/working/project/dreams_adapter.py\", line 43, in encode\n"}
+,{"stream_name":"stderr","time":73.162476227,"data":"    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()\n"}
+,{"stream_name":"stderr","time":73.162479847,"data":"                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.162501129,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":73.162505431,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":73.162509405,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.162513371,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":73.162517497,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":73.162521421,"data":"RuntimeError: The following operation failed in the TorchScript interpreter.\n"}
+,{"stream_name":"stderr","time":73.162525523,"data":"Traceback of TorchScript, serialized code (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.16252965,"data":"  File \"code/__torch__/dreams/models/heads/heads.py\", line 30, in forward\n"}
+,{"stream_name":"stderr","time":73.162533697,"data":"    spec: Tensor) -\u003e Tensor:\n"}
+,{"stream_name":"stderr","time":73.162537972,"data":"    backbone = self.backbone\n"}
+,{"stream_name":"stderr","time":73.162551376,"data":"    embs = (backbone).forward(spec, )\n"}
+,{"stream_name":"stderr","time":73.162555509,"data":"            ~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162559468,"data":"    precursor_emb = self.precursor_emb\n"}
+,{"stream_name":"stderr","time":73.16256344,"data":"    if precursor_emb:\n"}
+,{"stream_name":"stderr","time":73.162567243,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 62, in forward\n"}
+,{"stream_name":"stderr","time":73.162571411,"data":"      pass\n"}
+,{"stream_name":"stderr","time":73.162575229,"data":"    ff_peak = self.ff_peak\n"}
+,{"stream_name":"stderr","time":73.162579461,"data":"    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )\n"}
+,{"stream_name":"stderr","time":73.162583584,"data":"                                   ~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.16258769,"data":"    ff_fourier = self.ff_fourier\n"}
+,{"stream_name":"stderr","time":73.162592183,"data":"    fourier_enc = self.fourier_enc\n"}
+,{"stream_name":"stderr","time":73.162596097,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 84, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":73.162600678,"data":"    _dtype = self._dtype\n"}
+,{"stream_name":"stderr","time":73.162604607,"data":"    _8 = torch.tensor(_7, dtype=_dtype, device=_device)\n"}
+,{"stream_name":"stderr","time":73.162608691,"data":"    return torch.div(spec, _8)\n"}
+,{"stream_name":"stderr","time":73.162612729,"data":"           ~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162616886,"data":"\n"}
+,{"stream_name":"stderr","time":73.162623271,"data":"Traceback of TorchScript, original code (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.162627421,"data":"  File \"/Users/roman/DreaMS/dreams/models/heads/heads.py\", line 86, in forward\n"}
+,{"stream_name":"stderr","time":73.162631396,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":73.16263535,"data":"        # Get backbone embeddings\n"}
+,{"stream_name":"stderr","time":73.162639603,"data":"        embs = self.backbone(spec)#, charge)\n"}
+,{"stream_name":"stderr","time":73.16264396,"data":"               ~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162648041,"data":"    \n"}
+,{"stream_name":"stderr","time":73.162651927,"data":"        if self.precursor_emb:\n"}
+,{"stream_name":"stderr","time":73.162655812,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 165, in forward\n"}
+,{"stream_name":"stderr","time":73.162659948,"data":"    \n"}
+,{"stream_name":"stderr","time":73.162663724,"data":"        # Lift peaks to d_peak (m/z's are normalized)\n"}
+,{"stream_name":"stderr","time":73.162667672,"data":"        peak_embs = self.ff_peak(self._normalize_spec(spec))\n"}
+,{"stream_name":"stderr","time":73.162671623,"data":"                                 ~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162675743,"data":"    \n"}
+,{"stream_name":"stderr","time":73.16267945,"data":"        # ms2prop variant\n"}
+,{"stream_name":"stderr","time":73.162683411,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 394, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":73.162687472,"data":"        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.\n"}
+,{"stream_name":"stderr","time":73.162691527,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":73.162695459,"data":"        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)\n"}
+,{"stream_name":"stderr","time":73.162703962,"data":"               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162708492,"data":"RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"}
+,{"stream_name":"stderr","time":73.162712454,"data":"\n"}
+,{"stream_name":"stderr","time":73.162716094,"data":"\n"}
+,{"stream_name":"stderr","time":73.162719895,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.162723722,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 47, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":73.162727958,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":73.16273169,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":73.162735705,"data":"  File \"/kaggle/working/project/precompute_dreams_references.py\", line 19, in main\n"}
+,{"stream_name":"stderr","time":73.162739732,"data":"    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))\n"}
+,{"stream_name":"stderr","time":73.162743717,"data":"                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.162747569,"data":"  File \"/kaggle/working/project/dreams_adapter.py\", line 43, in encode\n"}
+,{"stream_name":"stderr","time":73.162751573,"data":"    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()\n"}
+,{"stream_name":"stderr","time":73.162755549,"data":"                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.1627596,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":73.162763738,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":73.162767575,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":73.162772657,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":73.162776959,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":73.162780765,"data":"RuntimeError: The following operation failed in the TorchScript interpreter.\n"}
+,{"stream_name":"stderr","time":73.162784772,"data":"Traceback of TorchScript, serialized code (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.16278885,"data":"  File \"code/__torch__/dreams/models/heads/heads.py\", line 30, in forward\n"}
+,{"stream_name":"stderr","time":73.162792967,"data":"    spec: Tensor) -\u003e Tensor:\n"}
+,{"stream_name":"stderr","time":73.16279699,"data":"    backbone = self.backbone\n"}
+,{"stream_name":"stderr","time":73.162800887,"data":"    embs = (backbone).forward(spec, )\n"}
+,{"stream_name":"stderr","time":73.162804855,"data":"            ~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162808886,"data":"    precursor_emb = self.precursor_emb\n"}
+,{"stream_name":"stderr","time":73.162812772,"data":"    if precursor_emb:\n"}
+,{"stream_name":"stderr","time":73.162816809,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 62, in forward\n"}
+,{"stream_name":"stderr","time":73.162820912,"data":"      pass\n"}
+,{"stream_name":"stderr","time":73.162824712,"data":"    ff_peak = self.ff_peak\n"}
+,{"stream_name":"stderr","time":73.162828577,"data":"    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )\n"}
+,{"stream_name":"stderr","time":73.162837075,"data":"                                   ~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.16284186,"data":"    ff_fourier = self.ff_fourier\n"}
+,{"stream_name":"stderr","time":73.162845856,"data":"    fourier_enc = self.fourier_enc\n"}
+,{"stream_name":"stderr","time":73.162849683,"data":"  File \"code/__torch__/dreams/models/dreams/dreams.py\", line 84, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":73.162853777,"data":"    _dtype = self._dtype\n"}
+,{"stream_name":"stderr","time":73.162857808,"data":"    _8 = torch.tensor(_7, dtype=_dtype, device=_device)\n"}
+,{"stream_name":"stderr","time":73.162861818,"data":"    return torch.div(spec, _8)\n"}
+,{"stream_name":"stderr","time":73.162865608,"data":"           ~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162869818,"data":"\n"}
+,{"stream_name":"stderr","time":73.162873685,"data":"Traceback of TorchScript, original code (most recent call last):\n"}
+,{"stream_name":"stderr","time":73.162877879,"data":"  File \"/Users/roman/DreaMS/dreams/models/heads/heads.py\", line 86, in forward\n"}
+,{"stream_name":"stderr","time":73.162882194,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":73.162886046,"data":"        # Get backbone embeddings\n"}
+,{"stream_name":"stderr","time":73.162890116,"data":"        embs = self.backbone(spec)#, charge)\n"}
+,{"stream_name":"stderr","time":73.162894813,"data":"               ~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162898737,"data":"    \n"}
+,{"stream_name":"stderr","time":73.162902544,"data":"        if self.precursor_emb:\n"}
+,{"stream_name":"stderr","time":73.16290644,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 165, in forward\n"}
+,{"stream_name":"stderr","time":73.162910948,"data":"    \n"}
+,{"stream_name":"stderr","time":73.162914692,"data":"        # Lift peaks to d_peak (m/z's are normalized)\n"}
+,{"stream_name":"stderr","time":73.162918732,"data":"        peak_embs = self.ff_peak(self._normalize_spec(spec))\n"}
+,{"stream_name":"stderr","time":73.162923017,"data":"                                 ~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.162927094,"data":"    \n"}
+,{"stream_name":"stderr","time":73.162930713,"data":"        # ms2prop variant\n"}
+,{"stream_name":"stderr","time":73.162934517,"data":"  File \"/Users/roman/DreaMS/dreams/models/dreams/dreams.py\", line 394, in _normalize_spec\n"}
+,{"stream_name":"stderr","time":73.162938926,"data":"        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.\n"}
+,{"stream_name":"stderr","time":73.162943157,"data":"        \"\"\"\n"}
+,{"stream_name":"stderr","time":73.162947143,"data":"        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)\n"}
+,{"stream_name":"stderr","time":73.162951377,"data":"               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \u003c--- HERE\n"}
+,{"stream_name":"stderr","time":73.16295736,"data":"RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!\n"}
+,{"stream_name":"stderr","time":73.162961485,"data":"\n"}
+,{"stream_name":"stderr","time":76.415208448,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":76.415912025,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":76.415929649,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)\n"}
+,{"stream_name":"stderr","time":76.415946097,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":76.415950741,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":76.415954463,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":76.41595775,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":76.415961331,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":76.415982335,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":76.415984793,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":76.415987034,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":76.415989435,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":76.415991703,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":76.415993969,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":76.415996201,"data":"/tmp/ipykernel_23/1858616954.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":76.415998639,"data":"     14 ASSETS=next(Path('/kaggle/input').rglob('references.parquet')).parent\n"}
+,{"stream_name":"stderr","time":76.416000859,"data":"     15 CHECKPOINT=next(Path('/kaggle/input').rglob('DreaMS_embedding_model_torchscript.pt'))\n"}
+,{"stream_name":"stderr","time":76.416003178,"data":"---\u003e 16 subprocess.run([sys.executable,str(PROJECT/'precompute_dreams_references.py'),'--train',str(TRAIN),'--assets',str(ASSETS),'--checkpoint',str(CHECKPOINT),'--out',str(WORK/'dreams_references'),'--budget-seconds','900'],check=True)\n"}
+,{"stream_name":"stderr","time":76.416005807,"data":"     17 print((WORK/'dreams_references/dreams_reference_report.json').read_text())\n"}
+,{"stream_name":"stderr","time":76.416008081,"data":"\n"}
+,{"stream_name":"stderr","time":76.416010201,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":76.416012478,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":76.416014741,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":76.416016914,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":76.416019168,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":76.416021397,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":76.416023733,"data":"\n"}
+,{"stream_name":"stderr","time":76.416026692,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/project/precompute_dreams_references.py', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--checkpoint', '/kaggle/input/notebooks/develuse/casmi26-approved-model-preparation/DreaMS_embedding_model_torchscript.pt', '--out', '/kaggle/working/dreams_references', '--budget-seconds', '900']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":76.416033714,"data":"\n"}
+,{"stream_name":"stderr","time":78.502332025,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":78.502357691,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":78.664811338,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":78.664838904,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":79.461009969,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":79.532039163,"data":"[NbConvertApp] Writing 38148 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":82.042355917,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":82.532596967,"data":"[NbConvertApp] Writing 356222 bytes to __results__.html\n"}
+]

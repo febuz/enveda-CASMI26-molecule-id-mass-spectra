@@ -1,0 +1,231 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+Traceback (most recent call last):
+  File "/kaggle/working/project/precompute_dreams_references.py", line 47, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/project/precompute_dreams_references.py", line 19, in main
+    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/project/dreams_adapter.py", line 43, in encode
+    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+RuntimeError: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__/dreams/models/heads/heads.py", line 30, in forward
+    spec: Tensor) -> Tensor:
+    backbone = self.backbone
+    embs = (backbone).forward(spec, )
+            ~~~~~~~~~~~~~~~~~ <--- HERE
+    precursor_emb = self.precursor_emb
+    if precursor_emb:
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 62, in forward
+      pass
+    ff_peak = self.ff_peak
+    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )
+                                   ~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    ff_fourier = self.ff_fourier
+    fourier_enc = self.fourier_enc
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 84, in _normalize_spec
+    _dtype = self._dtype
+    _8 = torch.tensor(_7, dtype=_dtype, device=_device)
+    return torch.div(spec, _8)
+           ~~~~~~~~~ <--- HERE
+
+Traceback of TorchScript, original code (most recent call last):
+  File "/Users/roman/DreaMS/dreams/models/heads/heads.py", line 86, in forward
+        """
+        # Get backbone embeddings
+        embs = self.backbone(spec)#, charge)
+               ~~~~~~~~~~~~~ <--- HERE
+    
+        if self.precursor_emb:
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 165, in forward
+    
+        # Lift peaks to d_peak (m/z's are normalized)
+        peak_embs = self.ff_peak(self._normalize_spec(spec))
+                                 ~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    
+        # ms2prop variant
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 394, in _normalize_spec
+        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.
+        """
+        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+
+Traceback (most recent call last):
+  File "/kaggle/working/project/precompute_dreams_references.py", line 47, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/project/precompute_dreams_references.py", line 19, in main
+    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/project/dreams_adapter.py", line 43, in encode
+    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+RuntimeError: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__/dreams/models/heads/heads.py", line 30, in forward
+    spec: Tensor) -> Tensor:
+    backbone = self.backbone
+    embs = (backbone).forward(spec, )
+            ~~~~~~~~~~~~~~~~~ <--- HERE
+    precursor_emb = self.precursor_emb
+    if precursor_emb:
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 62, in forward
+      pass
+    ff_peak = self.ff_peak
+    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )
+                                   ~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    ff_fourier = self.ff_fourier
+    fourier_enc = self.fourier_enc
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 84, in _normalize_spec
+    _dtype = self._dtype
+    _8 = torch.tensor(_7, dtype=_dtype, device=_device)
+    return torch.div(spec, _8)
+           ~~~~~~~~~ <--- HERE
+
+Traceback of TorchScript, original code (most recent call last):
+  File "/Users/roman/DreaMS/dreams/models/heads/heads.py", line 86, in forward
+        """
+        # Get backbone embeddings
+        embs = self.backbone(spec)#, charge)
+               ~~~~~~~~~~~~~ <--- HERE
+    
+        if self.precursor_emb:
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 165, in forward
+    
+        # Lift peaks to d_peak (m/z's are normalized)
+        peak_embs = self.ff_peak(self._normalize_spec(spec))
+                                 ~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    
+        # ms2prop variant
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 394, in _normalize_spec
+        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.
+        """
+        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+
+
+Traceback (most recent call last):
+  File "/kaggle/working/project/precompute_dreams_references.py", line 47, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/project/precompute_dreams_references.py", line 19, in main
+    gpu_values=normalize(cuda.encode(probe,batch_size=8));delta=float(np.max(abs(cpu_values-gpu_values)))
+                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/project/dreams_adapter.py", line 43, in encode
+    with self.torch.inference_mode():y=self.model(self.torch.from_numpy(x).to(self.device)).float().cpu().numpy()
+                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+RuntimeError: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__/dreams/models/heads/heads.py", line 30, in forward
+    spec: Tensor) -> Tensor:
+    backbone = self.backbone
+    embs = (backbone).forward(spec, )
+            ~~~~~~~~~~~~~~~~~ <--- HERE
+    precursor_emb = self.precursor_emb
+    if precursor_emb:
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 62, in forward
+      pass
+    ff_peak = self.ff_peak
+    peak_embs = (ff_peak).forward((self)._normalize_spec(spec, ), )
+                                   ~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    ff_fourier = self.ff_fourier
+    fourier_enc = self.fourier_enc
+  File "code/__torch__/dreams/models/dreams/dreams.py", line 84, in _normalize_spec
+    _dtype = self._dtype
+    _8 = torch.tensor(_7, dtype=_dtype, device=_device)
+    return torch.div(spec, _8)
+           ~~~~~~~~~ <--- HERE
+
+Traceback of TorchScript, original code (most recent call last):
+  File "/Users/roman/DreaMS/dreams/models/heads/heads.py", line 86, in forward
+        """
+        # Get backbone embeddings
+        embs = self.backbone(spec)#, charge)
+               ~~~~~~~~~~~~~ <--- HERE
+    
+        if self.precursor_emb:
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 165, in forward
+    
+        # Lift peaks to d_peak (m/z's are normalized)
+        peak_embs = self.ff_peak(self._normalize_spec(spec))
+                                 ~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    
+        # ms2prop variant
+  File "/Users/roman/DreaMS/dreams/models/dreams/dreams.py", line 394, in _normalize_spec
+        for Fourier features. Intensities are supposed to be normalized in `__getitem__`.
+        """
+        return spec / torch.tensor([self.max_mz, 1.], device=self._device, dtype=self._dtype)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+CalledProcessError                        Traceback (most recent call last)
+/tmp/ipykernel_23/1858616954.py in <cell line: 0>()
+     14 ASSETS=next(Path('/kaggle/input').rglob('references.parquet')).parent
+     15 CHECKPOINT=next(Path('/kaggle/input').rglob('DreaMS_embedding_model_torchscript.pt'))
+---> 16 subprocess.run([sys.executable,str(PROJECT/'precompute_dreams_references.py'),'--train',str(TRAIN),'--assets',str(ASSETS),'--checkpoint',str(CHECKPOINT),'--out',str(WORK/'dreams_references'),'--budget-seconds','900'],check=True)
+     17 print((WORK/'dreams_references/dreams_reference_report.json').read_text())
+
+/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)
+    576         retcode = process.poll()
+    577         if check and retcode:
+--> 578             raise CalledProcessError(retcode, process.args,
+    579                                      output=stdout, stderr=stderr)
+    580     return CompletedProcess(process.args, retcode, stdout, stderr)
+
+CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/project/precompute_dreams_references.py', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--checkpoint', '/kaggle/input/notebooks/develuse/casmi26-approved-model-preparation/DreaMS_embedding_model_torchscript.pt', '--out', '/kaggle/working/dreams_references', '--budget-seconds', '900']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 38148 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 356222 bytes to __results__.html
