@@ -29,11 +29,15 @@ Artifacts
   17.6-million-row PubChem functional test; no quality gain implied.
 * ``reports/research/``: pinned notebook/code hashes, model metadata and host
   permission summaries. These distinguish allowed MSG from prohibited NIST weights.
+* `Advanced ML test notebook <https://colab.research.google.com/github/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/notebooks/casmi26_advanced_ml_gpu_pyspark_polars.ipynb>`_:
+  narrated GPU profiles, Polars/Arrow/PySpark, SynapseML and H2O Sparkling Water.
+* `Advanced ML results <docs/ADVANCED_ML_POLARS_SPARK_GPU_2026-11-16.rst>`_:
+  actual remote receipts, failed-run repairs and pending external GPU execution.
 
 Current evidence
 ----------------
 
-The new Kaggle CPU audit (156 development / 120 fresh audit identities) improves
+The fixed Kaggle CPU audit (156 development / 120 audit identities) improves
 MRR@25 from **0.40266 to 0.60932**, an absolute **+0.20666** and relative **+51.32%**.
 Top-1 increases from 27.5% to 45.8%; top-25 from 80.8% to 95.0%. The paired
 95% interval for the MRR delta is [+0.13713, +0.27799]. Features and ensemble
@@ -62,8 +66,11 @@ of methods and platforms, not a direct comparison of different audit cohorts.
   The analogue baseline's holdout MRR@25 is 0.388. The candidate has no proven
   holdout improvement and is not promoted to the production selection.
 * There is no official public leaderboard score for our version yet.
-* Colab GPU and Kaggle GPU checks remain pending. H2O and Synapse branches are
-  optional and have not been benchmarked or selected.
+* Colab GPU validation remains pending. The SynapseML and H2O Sparkling Water
+  branches now complete on Kaggle CPU through Polars/Arrow/native Parquet and
+  PySpark, with no pandas import. Their reused-audit scores and selection
+  outcomes are recorded separately; a functionality pass does not establish
+  a quality gain or automatic production promotion.
 
 Workflow
 --------

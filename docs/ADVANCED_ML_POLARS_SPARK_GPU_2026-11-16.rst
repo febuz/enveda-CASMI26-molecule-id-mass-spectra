@@ -166,9 +166,35 @@ under reports/advanced_ml_20261116/synapse_v4/synapse/.
 
 Sparkling Water version 5 reached H2O-in-Spark startup but failed Java module
 access to sun.net.www.protocol.http.Handler. Version 6 adds an explicit export
-of that single JDK package to the notebook's own JVM. Its actual AutoML outcome
-is pending. Java module export behaviour is described in Oracle's migration
-guide: https://docs.oracle.com/en/java/javase/17/migrate/migrating-jdk-8-later-jdk-releases.html.
+of that single JDK package to the notebook's own JVM and completed in 89.9069
+seconds inside the worker. It trained four models: two XGBoost, one GLM and
+one GBM. The selected model is XGBoost_2. No pandas import; Arrow reported
+zero allocated bytes at worker exit. Python peak RSS was 516,100,096 bytes,
+excluding JVM memory. Java module export behaviour is described in Oracle's
+migration guide:
+https://docs.oracle.com/en/java/javase/17/migrate/migrating-jdk-8-later-jdk-releases.html.
+
+The H2O-only audit MRR@25 is 0.52530499. Its development-selected 12.5% fusion
+with the frozen ensemble reaches 0.61357875, versus baseline 0.60931647.
+Top1 rises from 0.4583333 to 0.4666667. The MRR delta interval is
+[-0.00056105, 0.01312121], including zero. Candidate-pair audit AUC is
+0.9638162 and AP 0.2129677. This does not establish a new external or official
+score. These are the same 120 audit identities used above.
+
+The AutoML leader's identity-fold CV AUC is 0.9573286, log loss 0.0228234 and
+RMSE 0.0747527. These measure candidate-pair class probabilities under CV;
+they are not an RMSE for SMILES and are not directly comparable to MRR. The
+GLM has lower probability RMSE but was not selected, because this preregistered
+AutoML search selected its leader on AUC. This distinction is retained in
+the CSV/JSON version records. The four-model leaderboard and receipts are
+under reports/advanced_ml_20261116/sparkling_v6/sparkling/.
+
+A separate frozen-export test now checks native LightGBM and H2O MOJO parity
+against original predictions, then evaluates their already-selected fusions
+on the previously observed 332-identity measured external panel. It performs
+no training, no new weight selection and no catalogue target insertion. The
+separate notebook is notebooks/casmi26_external_spark_ensemble_validation.ipynb.
+Its external numbers must not be described as fresh blind confirmation.
 
 Consult reports/advanced_ml_20261116 and VERSIONS.json for current receipts.
 Pending/running tests are not labelled passed. A local syntax or frame-policy

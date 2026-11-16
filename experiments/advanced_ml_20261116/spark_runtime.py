@@ -4,7 +4,10 @@ import argparse,hashlib,json,os,shutil,signal,subprocess,sys,tarfile,time,urllib
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--backend',required=True);p.add_argument('--ablation',required=True,type=Path)
-    p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    p.add_argument('--out',required=True,type=Path)
+    p.add_argument('--worker',default='spark_candidate_test.py')
+    p.add_argument('--extra-args-json',default='[]')
+    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     assert Path('/kaggle/working').exists() or Path('/content').exists() or os.environ.get('DEEPNOTE_PROJECT_ID'), 'Remote notebooks only'
     runtime=Path('/tmp/casmi26_spark_runtime');runtime.mkdir(exist_ok=True)
     subprocess.run([sys.executable,'-m','pip','install','--quiet','uv'],check=True)
@@ -30,8 +33,12 @@ def main():
         env['JAVA_TOOL_OPTIONS']=(env.get('JAVA_TOOL_OPTIONS','')+' '+flag).strip()
     env['PATH']=env['JAVA_HOME']+'/bin'+os.pathsep+env.get('PATH','')
     env['PYSPARK_PYTHON']=str(python);env['PYSPARK_DRIVER_PYTHON']=str(python)
-    worker=Path(__file__).parent/'spark_candidate_test.py'
+    assert Path(a.worker).name==a.worker,'Worker must be a sibling script'
+    worker=Path(__file__).parent/a.worker
     args=[str(python),str(worker),'--backend',a.backend,'--ablation',str(a.ablation),'--out',str(a.out)]
+    extra=json.loads(a.extra_args_json)
+    assert isinstance(extra,list) and all(isinstance(v,str) for v in extra)
+    args.extend(extra)
     started=time.monotonic();proc=None
     try:
         proc=subprocess.Popen(args,env=env,start_new_session=True)

@@ -35,7 +35,8 @@ def main():
             rows.append(r)
             print(json.dumps({k:r.get(k) for k in ['precision_requested','batch_size','status','median_spectra_per_second','peak_allocated_bytes','min_cosine']}),flush=True)
             (a.out/'intermediate_profiles.json').write_text(json.dumps(rows,indent=2))
-            if r['status'] in ['oom','memory_budget_exceeded','skipped','failed_without_receipt']:break
+            if r['status'] in ['oom','memory_budget_exceeded','skipped','failed_without_receipt','error']:
+                stopped.append(f'{precision}: larger batches stopped after '+r['status']);break
         if 'walltime_budget' in stopped:break
     valid=[r for r in rows if r['status']=='passed' and r['precision_requested']=='fp32']
     chosen=max(valid,key=lambda r:r['median_spectra_per_second']) if valid else None

@@ -174,6 +174,8 @@ def profile(reference,checkpoint,out,batch,precision,repeats):
         del model;clean_gpu()
         report['allocated_after_model_release']=int(torch.cuda.memory_allocated()) if torch.cuda.is_initialized() else None
         report['reserved_after_model_release']=int(torch.cuda.memory_reserved()) if torch.cuda.is_initialized() else None
+        report['pandas_imported']='pandas' in sys.modules
+        if report['pandas_imported']:report['status']='failed_dataframe_policy'
         report.update(seconds=time.monotonic()-started,
                       cleanup='Model and temporary tensors released. Process exits after receipt; OS then releases this entire CUDA context.')
         save(out/'gpu_profile.json',report);print(json.dumps(report,indent=2),flush=True)
