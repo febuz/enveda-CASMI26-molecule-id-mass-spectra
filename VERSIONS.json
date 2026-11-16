@@ -690,8 +690,8 @@
     "kaggle_tested": false,
     "local_tested": false,
     "source_manifest": null,
-    "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:47:29.416626+00:00"
+    "notes": "Queued background GPU reservation; no executed GPU receipt yet. Explicit T4 restart was rejected by concurrent-session limit. No GPU accuracy claim.",
+    "updated_utc": "2026-11-16T08:52:58.107913+00:00"
   },
   {
     "recorded_utc": "2026-11-16T08:44:49.862887+00:00",
@@ -729,7 +729,7 @@
     "local_tested": false,
     "source_manifest": null,
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:48:34.176658+00:00",
+    "updated_utc": "2026-11-16T08:53:02.239448+00:00",
     "receipts": [
       "reports/campaign_20261116/casmi26-quantum-chemistry-feasibility/quantum_probe/quantum_probe_report.json"
     ],
@@ -752,7 +752,7 @@
     "local_tested": false,
     "source_manifest": "experiments/campaign_20261116/transformer_v1_sources/manifest.json",
     "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:48:34.829950+00:00"
+    "updated_utc": "2026-11-16T08:53:02.858202+00:00"
   },
   {
     "recorded_utc": "2026-11-16T08:44:49.866490+00:00",
@@ -764,14 +764,49 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.public.library.robustness.v1",
-    "status": "running",
+    "status": "passed",
     "model": "Public MassBank high-resolution library matching with paired spectrum stress",
     "kernel_version": 1,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "source_manifest": null,
-    "notes": "No automatic promotion or official submission. Keep known-library, conditional-catalogue, novel-identity and numerical robustness scopes distinct.",
-    "updated_utc": "2026-11-16T08:48:36.257081+00:00"
+    "notes": "Known-library cross-record validation, not novel-structure accuracy. Hidden competition labels never read.",
+    "updated_utc": "2026-11-16T08:53:06.491675+00:00",
+    "receipts": [
+      "reports/campaign_20261116/casmi26-public-library-retrieval-robustness/public_library/public_library_report.json"
+    ],
+    "kaggle_runtime_seconds": 279.60010909899995,
+    "known_library_mrr25": 0.9192708333333334,
+    "known_library_validation_identities": 128,
+    "known_library_top1": 0.8515625,
+    "known_library_robustness": {
+      "mz_5ppm": {
+        "mrr25": 0.9153645833333334,
+        "delta_vs_clean": -0.00390625,
+        "paired_identity_bootstrap_delta95": [
+          -0.01171875,
+          0.0
+        ]
+      },
+      "intensity_sigma02": {
+        "mrr25": 0.9153645833333334,
+        "delta_vs_clean": -0.00390625,
+        "paired_identity_bootstrap_delta95": [
+          -0.01171875,
+          0.0
+        ]
+      },
+      "weak_peak_drop25": {
+        "mrr25": 0.9149739583333334,
+        "delta_vs_clean": -0.004296875,
+        "paired_identity_bootstrap_delta95": [
+          -0.012890625,
+          0.0
+        ]
+      }
+    },
+    "unlabeled_test_molecules_with_candidates": 120,
+    "unlabeled_test_near_exact_hits": 0
   },
   {
     "recorded_utc": "2026-11-16T08:48:28.513031+00:00",
@@ -783,11 +818,11 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-16.dreams.gpu.smoke.v2",
-    "status": "queued",
+    "status": "rejected_concurrency_limit",
     "model": "DreaMS GPU device/parity smoke, two fixed FP32 profiles",
-    "kernel_version": 2,
+    "kernel_version": null,
     "kaggle_tested": false,
-    "notes": "v1 remained queued on default hardware. v2 requests NvidiaTeslaT4 explicitly and caps notebook runtime at600seconds. Same test, no new model tuning.",
-    "updated_utc": "2026-11-16T08:50:14.247413+00:00"
+    "notes": "No v2 execution was created: Kaggle rejected the push with Maximum batch GPU session count of2reached. v1 remains queued; transformer v1 is running. Do not count this as a GPU test.",
+    "updated_utc": "2026-11-16T08:50:59.785232+00:00"
   }
 ]
