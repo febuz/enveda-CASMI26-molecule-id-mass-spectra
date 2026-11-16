@@ -86,7 +86,7 @@ def record(row):
   'cv_dev_mrr25','cv_holdout_mrr25','holdout_molecules','public_lb_score','public_lb_rank','private_lb_score',
   'top1','top5','top10','top25','candidate_recall','mrr_absolute_delta','mrr_relative_change',
   'external_mrr25','external_molecules','external_spectra',
-  'mrr_delta_ci95','rmse','log_loss','brier','gold_probability','target_gold_probability',
+  'mrr_delta_ci95','rmse','log_loss','brier','roc_auc_top1_correct','average_precision_top1_correct','confidence_ece_5bins','gold_probability','target_gold_probability',
   'official_submission_requested','official_submission_ref','medal_indication','local_runtime_seconds','kaggle_runtime_seconds','local_tested','kaggle_tested','colab_tested','validation_protocol','notes']
  with (ROOT/'VERSIONS.csv').open('w',newline='') as f:
   writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)

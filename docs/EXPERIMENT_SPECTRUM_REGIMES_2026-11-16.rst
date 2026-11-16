@@ -137,3 +137,68 @@ Do not run this data/model experiment on the laptop.
 The Kaggle output contains frozen_plan.json, frozen_selection.json, expert
 models, external_per_molecule.csv and categorization_report.json. Only small
 reports and code return to Git; data and model weights remain on Kaggle.
+
+Measured version 2 result
+-------------------------
+
+Kaggle execution passed and the executed source SHA-256 matches the stored
+Python source. The unchanged frozen baseline scores were reproduced.
+
+==========================  ============  ============
+Metric                      Global model  Soft experts
+==========================  ============  ============
+Development OOF MRR@25       0.595296      0.605158
+External MRR@25              0.283401      0.296368
+External top1               21.6867%      23.7952%
+External top25              40.6627%      40.6627%
+==========================  ============  ============
+
+Development selected alpha=.25: .25 analogue, .50 global ranker and .25
+category specialists. The Markov version tied the soft version on development
+MRR at every tested alpha. This is not evidence of a separate Markov gain.
+A separate no-training eligibility audit checks how many valid energy sequences
+were actually available and whether smoothing changed any gate weights.
+
+That audit completed successfully: development had zero eligible energy series
+among 156 identities / 414 spectra, so Markov routing reduced to independent
+aggregation there. The external primary panel had 48 eligible series among
+332 identities / 948 spectra; smoothing changed the gate for all 48, with
+maximum L1 change 0.500178. Therefore the tied development scores do not test
+the usefulness of genuine Markov transitions. A development cohort containing
+measured energy series is needed before selecting or validating such a model.
+No Markov accuracy gain or loss has been established by this experiment.
+Audit: https://www.kaggle.com/code/develuse/casmi26-markov-energy-eligibility-audit
+
+External MRR improved by 0.012967 (4.58% relative). The paired 4,000-replicate
+identity-bootstrap delta interval is [0.002860, 0.023779]. There were 79 correct
+first choices versus 72 before, among 332 identities. The model choice used
+development only. This is evidence on the reused external panel, not a fresh
+final holdout or a competition score. No production submission was changed.
+
+The first-choice correctness predictor produced:
+
+* ROC AUC 0.709436; average precision 0.398484.
+* Brier 0.185040; log loss 0.558037; five-bin ECE 0.125082.
+* Average predicted correctness 36.3033%, actual correctness 23.7952%.
+
+Therefore its probability percentages remain overconfident externally. In the
+highest bin only eight examples were present: mean confidence 85.2%, observed
+correctness 12.5%. That small bin is unstable and gives no support for trusting
+high-confidence percentages. AUC is a ranking measure and does not repair this
+calibration gap. Expand calibration with unseen structures and candidate-absent
+examples before using these percentages operationally; validate that expansion
+on a fresh holdout rather than recalibrating and reporting on the same examples.
+
+Remote timing: specialist/OOF/calibrator fitting 9.10 seconds; external
+reranking/confidence 1.20 seconds; total experiment 43.17 seconds. The existing
+external candidate/fragment features were reused; these figures do not include
+the original 3,047-second feature-generation run. GPU was not used. Colab
+execution has not been verified.
+
+An external GPU parity notebook has now been prepared separately as
+notebooks/casmi26_colab_deepnote_gpu_validation.ipynb. It validates frozen
+DreaMS embeddings against a Kaggle CPU anchor; it does not convert this CPU
+ranker into a GPU algorithm or imply new identification accuracy.
+
+Evidence: reports/spectrum_categories_markov/v2/categorization_report.json,
+frozen_plan.json, frozen_selection.json and external_per_molecule.csv.

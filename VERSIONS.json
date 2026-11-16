@@ -270,7 +270,8 @@
     "kaggle_runtime_seconds": 3047.056096748,
     "validation_protocol": "frozen_external_massbank_v2",
     "notes": "Measured MS/MS only; no simulated MS1 is scored as MS/MS. Closed existing candidate catalog, no injected correct targets.",
-    "updated_utc": "2026-11-16T05:11:28.756237+00:00"
+    "updated_utc": "2026-11-16T05:39:29.917891+00:00",
+    "status": "passed"
   },
   {
     "recorded_utc": "2026-11-16T05:00:44.407472+00:00",
@@ -286,11 +287,47 @@
     "experiment_sha256": "28e3a01a6f4f7a28f7ae9c2226776e651503bd810018eeb3ebec38a0f90680f1",
     "kernel_version": 2,
     "dataset_version": 4,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "status": "passed",
+    "validation_protocol": "Development-only 156 OOF; reused independent 332-identity MassBank panel after freeze",
+    "notes": "External results after development-only selection. AUC describes top1 correctness, not chemical class. Fresh holdout and Colab parity required before promotion.",
+    "updated_utc": "2026-11-16T05:39:29.918841+00:00",
+    "external_mrr25": 0.29636802705326803,
+    "external_molecules": 332,
+    "external_spectra": 948,
+    "candidate_recall": 0.4066265060240964,
+    "cv_dev_mrr25": 0.6051582697965248,
+    "mrr_absolute_delta": 0.012967236913020047,
+    "mrr_delta_ci95": [
+      0.0028595455958031267,
+      0.023778595170726193
+    ],
+    "kaggle_runtime_seconds": 43.17299704699997,
+    "log_loss": 0.5580365964217453,
+    "brier": 0.1850401048379302,
+    "roc_auc_top1_correct": 0.7094361334867664,
+    "average_precision_top1_correct": 0.3984839616082933,
+    "confidence_ece_5bins": 0.12508164691672904
+  },
+  {
+    "recorded_utc": "2026-11-16T05:39:29.919474+00:00",
+    "git_commit": null,
+    "code_sha256": "253d2becfd9b4f0def0e2e7a8b5c86ed5e601ac7194c6505ea29959ee5ca2068",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-16.external.gpu.provider.fixture.v1",
+    "model": "Frozen DreaMS CPU/GPU cross-provider parity fixture",
+    "experiment_sha256": "ebcc15b318542b3d8ac27c1294d7a24de51ebd684077f415415a7bcf6097af3b",
     "kaggle_tested": false,
     "local_tested": false,
-    "status": "submitted_for_remote_execution",
-    "validation_protocol": "Development-only 156 OOF; reused independent 332-identity MassBank panel after freeze",
-    "notes": "Source and notebook uploaded. No production promotion or chemical-class AUC claim.",
-    "updated_utc": "2026-11-16T05:11:28.756846+00:00"
+    "deepnote_tested": false,
+    "status": "prepared_external_connection_required",
+    "validation_protocol": "Same SHA-pinned DreaMS, same private fixture, cross-provider CPU and GPU numeric tolerance; no quality score",
+    "notes": "External GPU notebook prepared. Kaggle CPU anchor launched. No controllable browser; Deepnote/TinyFish connection not yet confirmed. No paid compute started.",
+    "updated_utc": "2026-11-16T05:39:29.919477+00:00"
   }
 ]

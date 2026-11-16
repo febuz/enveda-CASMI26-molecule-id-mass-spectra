@@ -1,0 +1,57 @@
+{
+  "seed": 20261116,
+  "groups": 3,
+  "minimum_expert_training_identities": 20,
+  "route_grid": [
+    {
+      "mode": "soft",
+      "alpha": 0.0
+    },
+    {
+      "mode": "soft",
+      "alpha": 0.25
+    },
+    {
+      "mode": "soft",
+      "alpha": 0.5
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.0
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.25
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.5
+    }
+  ],
+  "select_only_on": "156 development identities, three identity-grouped OOF folds; minimum MRR gain .005",
+  "markov": "fixed 0.8 same-state transition, 0.1 each other state; sorted eV within same ion/instrument only; no inter-molecule chain",
+  "calibration": "fixed L2 logistic regression on development OOF confidence features; external labels opened only after model freeze",
+  "primary_metric": "MRR@25",
+  "external_used_for_selection": false,
+  "external_interpretation": "Previously observed 332-identity benchmark reused for a new development-only choice; needs a fresh final holdout before promotion",
+  "code_sha256": "28e3a01a6f4f7a28f7ae9c2226776e651503bd810018eeb3ebec38a0f90680f1",
+  "regime_features": [
+    "log_precursor",
+    "negative_mode",
+    "protonated",
+    "deprotonated",
+    "metal_adduct",
+    "log_peaks",
+    "entropy",
+    "base_peak_fraction",
+    "low_fragment_fraction",
+    "high_fragment_fraction",
+    "mean_relative_mass",
+    "relative_mass_sd",
+    "water_loss_fraction",
+    "carbon_dioxide_loss_fraction"
+  ],
+  "chemical_class_labels": false,
+  "local_model_testing": false,
+  "production_promotion": false
+}

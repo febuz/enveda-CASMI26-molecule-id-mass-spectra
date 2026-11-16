@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "protocol": "development_frozen_regime_router_v1",
+  "platform": "kaggle_cpu",
+  "selected": {
+    "mode": "soft",
+    "alpha": 0.25,
+    "mrr25": 0.6051582697965248,
+    "top1": 0.48717948717948717,
+    "top5": 0.7435897435897436,
+    "top10": 0.8589743589743589,
+    "top25": 0.9487179487179487,
+    "molecules": 156
+  },
+  "development_grid": [
+    {
+      "mode": "soft",
+      "alpha": 0.0,
+      "mrr25": 0.5952957114617629,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top10": 0.8589743589743589,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "mode": "soft",
+      "alpha": 0.25,
+      "mrr25": 0.6051582697965248,
+      "top1": 0.48717948717948717,
+      "top5": 0.7435897435897436,
+      "top10": 0.8589743589743589,
+      "top25": 0.9487179487179487,
+      "molecules": 156
+    },
+    {
+      "mode": "soft",
+      "alpha": 0.5,
+      "mrr25": 0.5821145996657505,
+      "top1": 0.44871794871794873,
+      "top5": 0.7243589743589743,
+      "top10": 0.8589743589743589,
+      "top25": 0.9487179487179487,
+      "molecules": 156
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.0,
+      "mrr25": 0.5952957114617629,
+      "top1": 0.46794871794871795,
+      "top5": 0.75,
+      "top10": 0.8589743589743589,
+      "top25": 0.9423076923076923,
+      "molecules": 156
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.25,
+      "mrr25": 0.6051582697965248,
+      "top1": 0.48717948717948717,
+      "top5": 0.7435897435897436,
+      "top10": 0.8589743589743589,
+      "top25": 0.9487179487179487,
+      "molecules": 156
+    },
+    {
+      "mode": "markov",
+      "alpha": 0.5,
+      "mrr25": 0.5821145996657505,
+      "top1": 0.44871794871794873,
+      "top5": 0.7243589743589743,
+      "top10": 0.8589743589743589,
+      "top25": 0.9487179487179487,
+      "molecules": 156
+    }
+  ],
+  "external": {
+    "baseline": {
+      "mrr25": 0.283400790140248,
+      "top1": 0.21686746987951808,
+      "top5": 0.37349397590361444,
+      "top10": 0.39156626506024095,
+      "top25": 0.4066265060240964,
+      "molecules": 332
+    },
+    "routed": {
+      "mrr25": 0.29636802705326803,
+      "top1": 0.23795180722891565,
+      "top5": 0.3674698795180723,
+      "top10": 0.39457831325301207,
+      "top25": 0.4066265060240964,
+      "molecules": 332
+    },
+    "candidate_recall": 0.4066265060240964,
+    "absolute_mrr_delta": 0.012967236913020047,
+    "paired_identity_bootstrap_delta95": [
+      0.0028595455958031267,
+      0.023778595170726193
+    ],
+    "probability_metrics": {
+      "roc_auc_top1_correct": 0.7094361334867664,
+      "average_precision": 0.3984839616082933,
+      "brier": 0.1850401048379302,
+      "log_loss": 0.5580365964217453,
+      "ece_5bins": 0.12508164691672904,
+      "mean_confidence": 0.36303345414564475,
+      "actual_top1_accuracy": 0.23795180722891565,
+      "reliability": [
+        {
+          "bin": 0,
+          "count": 78,
+          "mean_confidence": 0.14236131494237073,
+          "empirical_accuracy": 0.08974358974358974
+        },
+        {
+          "bin": 1,
+          "count": 129,
+          "mean_confidence": 0.29625540405603273,
+          "empirical_accuracy": 0.14728682170542637
+        },
+        {
+          "bin": 2,
+          "count": 83,
+          "mean_confidence": 0.4997330705554518,
+          "empirical_accuracy": 0.3855421686746988
+        },
+        {
+          "bin": 3,
+          "count": 34,
+          "mean_confidence": 0.6738544153110617,
+          "empirical_accuracy": 0.5882352941176471
+        },
+        {
+          "bin": 4,
+          "count": 8,
+          "mean_confidence": 0.8521352638677895,
+          "empirical_accuracy": 0.125
+        }
+      ],
+      "probability_target": "first candidate has correct official atom-connectivity identity; NOT regime membership or gold medal chance"
+    },
+    "markov_sequences_used": 0,
+    "per_regime": {
+      "0": {
+        "baseline": {
+          "mrr25": 0.2432900432900433,
+          "top1": 0.17857142857142858,
+          "top5": 0.32142857142857145,
+          "top10": 0.35714285714285715,
+          "top25": 0.375,
+          "molecules": 56
+        },
+        "routed": {
+          "mrr25": 0.2657738095238095,
+          "top1": 0.21428571428571427,
+          "top5": 0.3392857142857143,
+          "top10": 0.375,
+          "top25": 0.375,
+          "molecules": 56
+        }
+      },
+      "1": {
+        "baseline": {
+          "mrr25": 0.2116094941094941,
+          "top1": 0.15675675675675677,
+          "top5": 0.2918918918918919,
+          "top10": 0.3027027027027027,
+          "top25": 0.31891891891891894,
+          "molecules": 185
+        },
+        "routed": {
+          "mrr25": 0.21733343233343236,
+          "top1": 0.16756756756756758,
+          "top5": 0.2756756756756757,
+          "top10": 0.3027027027027027,
+          "top25": 0.31891891891891894,
+          "molecules": 185
+        }
+      },
+      "2": {
+        "baseline": {
+          "mrr25": 0.4540336647479504,
+          "top1": 0.3626373626373626,
+          "top5": 0.5714285714285714,
+          "top10": 0.5934065934065934,
+          "top25": 0.6043956043956044,
+          "molecules": 91
+        },
+        "routed": {
+          "mrr25": 0.4758699633699634,
+          "top1": 0.3956043956043956,
+          "top5": 0.5714285714285714,
+          "top10": 0.5934065934065934,
+          "top25": 0.6043956043956044,
+          "molecules": 91
+        }
+      }
+    }
+  },
+  "training_seconds": 9.102838408000025,
+  "inference_seconds": 1.198819702000037,
+  "seconds_total": 43.17299704699997,
+  "candidate_generation_unchanged": true,
+  "model_tuned_on_external": false,
+  "chemical_class_accuracy_auc": null,
+  "probability_caveat": "Top1 confidence is estimated from only 156 OOF identities; external candidate coverage differs. Read reliability bins before trusting any percentage.",
+  "colab_tested": false,
+  "production_promoted": false,
+  "positive_external_evidence": true,
+  "plan_sha256": "bf3eb22ccb28c60041fbec582e199081fdb992bf512bbc90c61ac99e076d8cc1",
+  "selection_sha256": "2335d0a7182c9692c66cead5aaf8e2e467cf2c95982fbc0512ee95115a6cbb9b",
+  "sample_checks": {
+    "uniform_markov_posterior": true,
+    "single_step_markov_identity": true,
+    "frozen_baseline_reproduced": true
+  }
+}

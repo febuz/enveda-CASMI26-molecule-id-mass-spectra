@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "training_performed": false,
+  "external_labels_read": false,
+  "transition_prior": {
+    "stay": 0.8,
+    "other": 0.1
+  },
+  "partitions": {
+    "development": {
+      "molecules": 156,
+      "spectra": 414,
+      "eligible_molecules": 0,
+      "valid_energy_sequences": 0,
+      "changed_gate_weights_molecules": 0,
+      "max_gate_l1_change": 0.0,
+      "observed_metadata_columns": [
+        "collision_energy_ev",
+        "instrument_type"
+      ]
+    },
+    "external_primary_panel": {
+      "molecules": 332,
+      "spectra": 948,
+      "eligible_molecules": 48,
+      "valid_energy_sequences": 48,
+      "changed_gate_weights_molecules": 48,
+      "max_gate_l1_change": 0.5001776296527478,
+      "observed_metadata_columns": [
+        "collision_energy_ev",
+        "instrument_type"
+      ]
+    }
+  },
+  "seconds": 37.05183174900003,
+  "interpretation": "No eligible energy sequence means Markov falls back to independent aggregation; it is not evidence that a genuine Markov model cannot help on richer acquisition series."
+}
