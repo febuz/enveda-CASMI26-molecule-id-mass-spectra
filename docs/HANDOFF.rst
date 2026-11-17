@@ -10,10 +10,12 @@ Latest state -- 17 November, after actual Colab execution
 The shared explained notebook ID 1qFsXLuBTQLX-5QSw6rxYFniqJbrZwfC3 ran on a
 real Tesla T4 under ehhauwert@gmail.com. DreaMS FP32 and raw/head/hybrid
 transformer numerical fixtures passed; FP16 errored and BF16 failed stability.
-Private SynapseML/H2O/trained-checkpoint phases remain NOT RUN. Colab Secrets
-setup was interrupted by a native Google Touch ID prompt; user verification
-was requested. Never put the token into source or outputs. The official Chrome
-extension is installed; desktop ChatGPT app binding is not yet verified.
+Private SynapseML/H2O/trained-checkpoint phases remain NOT RUN. Later private
+access attempts failed SDK authentication and then secret-format validation.
+The user reported a Google sign-out in another tab; browser retries and profile
+switching stopped. The local Kaggle API still authenticates as develuse. Never
+put the token into source or outputs. The official Chrome extension is installed;
+desktop ChatGPT app binding is not yet verified.
 Read docs/COLAB_LIVE_DEMO_2026-11-17.rst and the saved small receipts in
 reports/progress_20261117/colab_public_v1/ before interpreting older pending
 statements below.
@@ -22,6 +24,11 @@ The 1,536-grid numeric audit v1 failed; v2 passed all 36,864 checks after fixed
 centering/tie handling. The frozen-cache reevaluation retained identical nested
 scores and fold selections. No new fits or accuracy improvement from that
 repair; no production promotion. See docs/NESTED_SCREEN_1536_2026-11-17.rst.
+
+The updated Colab source handles missing/invalid private credentials with an
+explicit NOT RUN receipt, tries the supported secret aliases, isolates SDK calls
+and serializes SDK status objects correctly. It is source code, not proof of a
+successful new Colab run. See docs/PRIVATE_ACCESS_REPAIR_2026-11-17.rst.
 
 Start here on another computer
 -----------------------------
@@ -181,9 +188,10 @@ with 216 CPU fits and CUDA fusion. Nested MRR rose .579989 to .612596 but
 the interval includes zero. See docs/NESTED_SCREEN_1536_2026-11-17.rst and
 docs/PROGRESS_LAST24H_2026-11-17.rst. A frozen-cache numeric audit was submitted
 as develuse/casmi26-frozen-fusion-numpy-cuda-audit/1. Collect its small receipt.
-The shared Colab now has 31 explained cells, source/readback verified. Colab
-execution is not verified: Mac native UI works but the desktop app waits for
-the user's Google phone verification. See docs/COLAB_LIVE_DEMO_2026-11-17.rst.
+The shared Colab now has 31 explained cells. Its public DreaMS FP32 and untrained
+transformer numerical execution was verified subsequently. Private access is
+still unresolved in Colab. See the latest state above rather than interpreting
+this older checkpoint as the current result.
 
 Account notebook update: ten separate module files and a shared index now have
 verified Drive readbacks. Modules 04/09/10 use develusey@gmail.com, as explicitly

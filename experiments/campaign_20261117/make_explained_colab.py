@@ -46,29 +46,7 @@ Officiële inzendingen hebben API-status COMPLETE maar nog lege scorevelden.
 De live-tests hieronder schrijven eigen receipts; deze tabel is alleen context.
 '''
     nb['cells'][1:1]=[cell('markdown',explanation),cell('markdown',reference)]
-    private='''# Optional private phases; public GPU tests need no Kaggle secret.
-RUN_PRIVATE_TESTS=False
-private_token=os.environ.get('KAGGLE_API_TOKEN')
-if not private_token:
-    try:
-        from google.colab import userdata
-        private_token=userdata.get('KAGGLE_API_TOKEN')
-    except Exception:
-        private_token=None
-if private_token:
-    os.environ['KAGGLE_API_TOKEN']=private_token
-    if importlib.util.find_spec('kaggle') is None:
-        subprocess.run([sys.executable,'-m','pip','install','--quiet','kaggle','six'],check=True)
-    from kaggle.api.kaggle_api_extended import KaggleApi
-    api=KaggleApi();api.authenticate();PRIVATE=WORK/'private_inputs';PRIVATE.mkdir(exist_ok=True)
-    api.kernels_output('develuse/casmi26-fragment-ablation-and-audit',path=str(PRIVATE),file_pattern=r'(^|/)(pairs.parquet|experimental_ranker.txt|frozen_selection.json)$',quiet=True)
-    ABLATION=next(PRIVATE.rglob('pairs.parquet')).parent
-    RUN_PRIVATE_TESTS=True
-    print('Private feature table located. No secret value is printed.')
-else:
-    print('NOT RUN: private phases. Add KAGGLE_API_TOKEN in Colab Secrets to run them; the public GPU demo remains independent.')
-del private_token
-'''
+    private=(BASE/'private_kaggle_access.py').read_text()
     for c in nb['cells']:
         if c['cell_type']!='code':continue
         s=''.join(c['source'])
@@ -82,8 +60,10 @@ del private_token
 Deze laatste tabel leest uitsluitend hier geschreven receipts. Ontbrekende
 bestanden zijn NOT RUN. Historische Kaggle-resultaten tellen niet als
 Colab-tests. Fouten en niet-uitgevoerde privéstappen blijven zichtbaar.
+De DreaMS-status betreft een geslaagde FP32-configuratie; de tabel met
+precisieprofielen hierboven toont afzonderlijk afgewezen FP16/BF16-runs.
 '''
-    show='''checks=[('DreaMS CUDA',WORK/'gpu_tests/gpu_stress_report.json'),('Eigen transformer',WORK/'transformer_numerics/transformer_gpu_validation.json'),('SynapseML CPU in T4',WORK/'synapse/backend_report.json'),('H2O CPU in T4',WORK/'sparkling/backend_report.json'),('Vaste checkpoint',WORK/'frozen_transformer_numerics/transformer_gpu_validation.json')]
+    show='''checks=[('DreaMS FP32',WORK/'gpu_tests/gpu_stress_report.json'),('Eigen transformer',WORK/'transformer_numerics/transformer_gpu_validation.json'),('SynapseML CPU in T4',WORK/'synapse/backend_report.json'),('H2O CPU in T4',WORK/'sparkling/backend_report.json'),('Vaste checkpoint',WORK/'frozen_transformer_numerics/transformer_gpu_validation.json')]
 rows=[]
 for label,file in checks:
     receipt=json.loads(file.read_text()) if file.exists() else {}

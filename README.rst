@@ -49,6 +49,8 @@ Artifacts
 * `Live Colab demonstration <docs/COLAB_LIVE_DEMO_2026-11-17.rst>`_:
   actual T4 execution; FP32 passes, reduced precision rejected, private phases
   explicitly NOT RUN pending secret access.
+* `Private-access repair <docs/PRIVATE_ACCESS_REPAIR_2026-11-17.rst>`_:
+  secret handling and SDK status serialization; browser sign-in remains separate.
 
 Current evidence
 ----------------

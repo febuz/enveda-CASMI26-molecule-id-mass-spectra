@@ -1,0 +1,33 @@
+{
+  "status": "passed_offline_interface_fixtures",
+  "provider": "Kaggle CPU",
+  "tests": [
+    "normalize_raw",
+    "normalize_whitespace",
+    "normalize_quoted",
+    "normalize_assignment",
+    "normalize_export",
+    "invalid_0",
+    "invalid_1",
+    "invalid_2",
+    "invalid_3",
+    "invalid_4",
+    "invalid_primary_does_not_hide_valid_alias",
+    "invalid_token_returns_none",
+    "environment_fallback",
+    "sdk_object_status_serializes",
+    "download_none_serializes",
+    "controlled_failure_exit",
+    "controlled_failure_nameerror",
+    "controlled_failure_wrong_account",
+    "missing_private_phase_explicit_not_run",
+    "invalid_private_phase_explicit_not_run"
+  ],
+  "count": 20,
+  "seconds": 0.47408766999998875,
+  "source_sha256": "1ca400fd364e70cfd972e2d8eb5edc59bc1f62efc0791cc0f523e7b6cc85513d",
+  "live_colab_authentication_tested": false,
+  "live_kaggle_authentication_tested": false,
+  "chemical_accuracy_measured": false,
+  "gpu_used": false
+}

@@ -1,0 +1,35 @@
+{
+  "status": "private_colab_access_not_validated",
+  "attempts": [
+    {
+      "local_snapshot_name": "colab_private_first_run.ipynb",
+      "sha256": "ed267da858c3b8c905a0ce8fbd1fadba5a24d97d4869f0d841d247fffaece7b3",
+      "errors": [
+        {
+          "type": "NameError",
+          "message": "name 'exit' is not defined"
+        }
+      ]
+    },
+    {
+      "local_snapshot_name": "colab_isolated_auth_progress.ipynb",
+      "sha256": "a55ede6aa2d025a481cdb33bd31a32fc7f5b2961bd7f59bcf4865f5ebd6eed65",
+      "errors": [
+        {
+          "type": "ValueError",
+          "message": "Colab secret has an invalid token format. No secret value is printed."
+        }
+      ]
+    }
+  ],
+  "observations": [
+    "SDK authentication failed and its failure path raised NameError in IPython.",
+    "A later run rejected the Colab secret format before SDK authentication.",
+    "User subsequently reported Google account signed out in another tab. Browser retries stopped."
+  ],
+  "unproven_causes": [
+    "The actual saved secret was not verified; stale environment credentials are one hypothesis, not a confirmed cause."
+  ],
+  "public_gpu_results_unchanged": true,
+  "new_colab_code_executed": false
+}

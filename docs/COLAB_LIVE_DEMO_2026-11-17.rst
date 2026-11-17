@@ -101,3 +101,17 @@ and notebook access were not verified. Do not claim that the private phases
 are enabled. User completion/dismissal of that native authentication prompt
 was requested before further secret input. No token was placed in source,
 outputs or Git. The Chrome app binding remains separate from native UI control.
+
+Subsequent private access and browser sign-out
+----------------------------------------------
+
+Later executed private cells failed SDK authentication (NameError on its
+IPython exit path), then failed the token-format guard. These are genuine
+failures; the actual saved secret was not verified. The user subsequently
+reported a Google sign-out in another tab. Browser retries and profile switching
+stopped. The real Kaggle control API still authenticates as develuse independently.
+
+The source now gives explicit NOT RUN private receipts, handles secret aliases,
+redacts bounded SDK child-process failures and serializes SDK status objects.
+It has not been rerun in Colab. See docs/PRIVATE_ACCESS_REPAIR_2026-11-17.rst;
+the public T4 results above remain the last verified Colab execution evidence.

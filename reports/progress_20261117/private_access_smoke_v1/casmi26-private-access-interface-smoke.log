@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":7.182757302,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.182816433,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.264684049,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.264719356,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.264751083,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.264754955,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.038546667,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.03858372,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.038589752,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.03859483,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.798612736,"data":"Private phases: NOT RUN missing_or_invalid_credential\n"}
+,{"stream_name":"stdout","time":10.798640243,"data":"Public GPU results remain separate. No private-model pass is claimed; no automatic login retry.\n"}
+,{"stream_name":"stdout","time":10.798646263,"data":"Private phases: NOT RUN missing_or_invalid_credential\n"}
+,{"stream_name":"stdout","time":10.798650977,"data":"Public GPU results remain separate. No private-model pass is claimed; no automatic login retry.\n"}
+,{"stream_name":"stdout","time":10.798655888999999,"data":"{\n"}
+,{"stream_name":"stdout","time":10.798660303,"data":"  \"status\": \"passed_offline_interface_fixtures\",\n"}
+,{"stream_name":"stdout","time":10.798665107,"data":"  \"provider\": \"Kaggle CPU\",\n"}
+,{"stream_name":"stdout","time":10.798669724,"data":"  \"tests\": [\n"}
+,{"stream_name":"stdout","time":10.798674364,"data":"    \"normalize_raw\",\n"}
+,{"stream_name":"stdout","time":10.798678767,"data":"    \"normalize_whitespace\",\n"}
+,{"stream_name":"stdout","time":10.798683607,"data":"    \"normalize_quoted\",\n"}
+,{"stream_name":"stdout","time":10.798688227,"data":"    \"normalize_assignment\",\n"}
+,{"stream_name":"stdout","time":10.79869304,"data":"    \"normalize_export\",\n"}
+,{"stream_name":"stdout","time":10.798697316,"data":"    \"invalid_0\",\n"}
+,{"stream_name":"stdout","time":10.798701922,"data":"    \"invalid_1\",\n"}
+,{"stream_name":"stdout","time":10.798706524,"data":"    \"invalid_2\",\n"}
+,{"stream_name":"stdout","time":10.798744608,"data":"    \"invalid_3\",\n"}
+,{"stream_name":"stdout","time":10.798752503,"data":"    \"invalid_4\",\n"}
+,{"stream_name":"stdout","time":10.7987572,"data":"    \"invalid_primary_does_not_hide_valid_alias\",\n"}
+,{"stream_name":"stdout","time":10.798762139,"data":"    \"invalid_token_returns_none\",\n"}
+,{"stream_name":"stdout","time":10.798766555,"data":"    \"environment_fallback\",\n"}
+,{"stream_name":"stdout","time":10.798770994,"data":"    \"sdk_object_status_serializes\",\n"}
+,{"stream_name":"stdout","time":10.798775344,"data":"    \"download_none_serializes\",\n"}
+,{"stream_name":"stdout","time":10.798794507,"data":"    \"controlled_failure_exit\",\n"}
+,{"stream_name":"stdout","time":10.798799576,"data":"    \"controlled_failure_nameerror\",\n"}
+,{"stream_name":"stdout","time":10.798804411999999,"data":"    \"controlled_failure_wrong_account\",\n"}
+,{"stream_name":"stdout","time":10.79880932,"data":"    \"missing_private_phase_explicit_not_run\",\n"}
+,{"stream_name":"stdout","time":10.79881424,"data":"    \"invalid_private_phase_explicit_not_run\"\n"}
+,{"stream_name":"stdout","time":10.798818955,"data":"  ],\n"}
+,{"stream_name":"stdout","time":10.798823744,"data":"  \"count\": 20,\n"}
+,{"stream_name":"stdout","time":10.798828501,"data":"  \"seconds\": 0.47408766999998875,\n"}
+,{"stream_name":"stdout","time":10.798833334,"data":"  \"source_sha256\": \"1ca400fd364e70cfd972e2d8eb5edc59bc1f62efc0791cc0f523e7b6cc85513d\",\n"}
+,{"stream_name":"stdout","time":10.798838469,"data":"  \"live_colab_authentication_tested\": false,\n"}
+,{"stream_name":"stdout","time":10.798843406,"data":"  \"live_kaggle_authentication_tested\": false,\n"}
+,{"stream_name":"stdout","time":10.798848262,"data":"  \"chemical_accuracy_measured\": false,\n"}
+,{"stream_name":"stdout","time":10.798852828,"data":"  \"gpu_used\": false\n"}
+,{"stream_name":"stdout","time":10.798857272,"data":"}\n"}
+,{"stream_name":"stderr","time":14.093636136,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14.093673241,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14.299494131,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14.299525754,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":15.196893667,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":15.293391053,"data":"[NbConvertApp] Writing 15141 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":18.629857686,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":19.282285547,"data":"[NbConvertApp] Writing 312552 bytes to __results__.html\n"}
+]
