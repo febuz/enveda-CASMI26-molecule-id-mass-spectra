@@ -1,0 +1,105 @@
+{
+  "labels_read": false,
+  "seconds": 85.059538723,
+  "files": [
+    {
+      "kind": "baseline",
+      "source": "training_candidate_catalog.parquet",
+      "file": "filtered_training_candidate_catalog.parquet",
+      "input_rows": 275810,
+      "selected_rows": 9999,
+      "source_sha256": "c662cf539473cf6fadd6a1d5ef53485ea661a328568287eaed107f6353854d9a",
+      "filtered_sha256": "dcf24178f0d0407c5d8623556df2d8a14ffc26125c424193fe92da2910cc25c4"
+    },
+    {
+      "kind": "baseline",
+      "source": "coconut_catalog.parquet",
+      "file": "filtered_coconut_catalog.parquet",
+      "input_rows": 479689,
+      "selected_rows": 15738,
+      "source_sha256": "4ea853373aeb24fd954dc67976936a294a0b30f53243fabcecdf40f05b12a399",
+      "filtered_sha256": "edf07ae44eacd251407f43a5130f3925e7c186a800a6edfea0262be4df5c70a9"
+    },
+    {
+      "kind": "expanded",
+      "source": "coconut/coconut_pure_shard_01.parquet",
+      "file": "filtered_coconut_coconut_pure_shard_01.parquet",
+      "input_rows": 435074,
+      "selected_rows": 14709,
+      "source_sha256": "553d7f5ed97d463636144cdf9a35599d5205edac53303c307bd403f8dbfc5868",
+      "filtered_sha256": "79253f99c5df7da1138511b87e78b8f7596d598421a03c652df5be1c78f2ed1d"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_01.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_01.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 85985,
+      "source_sha256": "6d7c311413bb4b670b5e8962f86f461195c52b4e6d9e9be663cf2c48599954d9",
+      "filtered_sha256": "167c834cf9ec5f091e6f85f5519a5af95ed41fedd6302495478d3045b82a0e2f"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_02.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_02.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 97352,
+      "source_sha256": "5ca065b27c3afa4954ff9e0a1738bc8a8905b0ffe09212b7e46913007ea6875c",
+      "filtered_sha256": "94a51ef1aa3d4735aae810b8aa173cb2ea22f086db9cddf54cd969a8d73a517a"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_03.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_03.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 92495,
+      "source_sha256": "b071d2966f153ba8ec71d9446b45836ee13e65273f24823df056e89ebe327885",
+      "filtered_sha256": "fecef3c3f65b6bbbbd9489bf2ed6060dceb2610671b94f691ec97d8cbaa2bbec"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_04.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_04.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 93069,
+      "source_sha256": "fe1926b137ca285bc320be2093b603ffb724eb647779eeb3b1e29f68c4dbf3e9",
+      "filtered_sha256": "901f43d0de46531bda43250bb6ff338bda6bb0c0727fb201cde8af287b9ac237"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_05.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_05.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 87153,
+      "source_sha256": "206846c18c5c20fe8532a45d3207074d855609314beb9dd7d0ad0ebd4648bf26",
+      "filtered_sha256": "c2f8713e42fd9da0743a80c32f3705a7888a47dce0e55deb212e9655857ec72d"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_06.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_06.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 91099,
+      "source_sha256": "3f5099d9543bc283ea804d6ef28f7bcd91d8b1581857365ed4d5957011fcaa7d",
+      "filtered_sha256": "bdb12fb26eb741982a6b49a866af4a0bf151b8318ca7cdf71e00ad5840afdca1"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_07.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_07.parquet",
+      "input_rows": 2500000,
+      "selected_rows": 103001,
+      "source_sha256": "f1262f5de8c0d9f6f6ab455b6b38108b52ca9322cdc0946dbaaa5c94487a5c02",
+      "filtered_sha256": "c4f6a003bdbc02942152b2ddb17a00759ea380fe65a1a111154516c3c04e6112"
+    },
+    {
+      "kind": "expanded",
+      "source": "pubchem/pubchem_pure_shard_08.parquet",
+      "file": "filtered_pubchem_pubchem_pure_shard_08.parquet",
+      "input_rows": 95828,
+      "selected_rows": 2867,
+      "source_sha256": "e226a8d9e3c719aa5107b5b319cb206e8c15ecc04d3b6c31467ae27fbcf2fa40",
+      "filtered_sha256": "e284837ceaaeb88386534564bf00ac52fc60551018fa2dad020ba16e0fa0df09"
+    }
+  ]
+}

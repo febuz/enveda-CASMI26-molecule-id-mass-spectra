@@ -1,0 +1,11 @@
+{
+  "protocol": "mass_window_catalogue_coverage_lower_bound_v1",
+  "queries_sha256": "2712812eb2b211de88ca9a3569695eea23eff756c05d5f0fa3be188ff2a616e2",
+  "labels_sha256": "8b99db8efaecae841bb17bc67572568c179dde3e583afa9dbcbd8bfe111a2b4d",
+  "mass_window": "max(0.003 Da, observed neutral mass * 30 ppm)",
+  "generation": "observed precursor/adduct only; no label/formula-dependent retrieval",
+  "verification": "post-generation labels select raw-key aliases to canonicalize; verified hits only",
+  "scope": "Reused 332-identity external diagnostic, no new independent accuracy estimate",
+  "no_model_fit": true,
+  "no_hidden_test": true
+}

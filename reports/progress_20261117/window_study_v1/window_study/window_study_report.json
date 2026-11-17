@@ -1,0 +1,104 @@
+{
+  "status": "passed_diagnostic_only",
+  "identities": 332,
+  "window_metrics": [
+    {
+      "ppm": 5,
+      "baseline_verified_hits": 135,
+      "expanded_verified_hits": 190,
+      "union_verified_hits": 201,
+      "union_verified_coverage_lower_bound": 0.6054216867469879,
+      "expanded_median_raw_candidates": 355.5,
+      "expanded_total_raw_candidate_rows": 246309,
+      "expanded_raw_row_fraction_vs_30ppm": 0.3460173634524612,
+      "predicted_row_fraction_under_uniform_mass_density": 0.28224347182008613
+    },
+    {
+      "ppm": 10,
+      "baseline_verified_hits": 135,
+      "expanded_verified_hits": 190,
+      "union_verified_hits": 201,
+      "union_verified_coverage_lower_bound": 0.6054216867469879,
+      "expanded_median_raw_candidates": 498.0,
+      "expanded_total_raw_candidate_rows": 296430,
+      "expanded_raw_row_fraction_vs_30ppm": 0.4164278489548213,
+      "predicted_row_fraction_under_uniform_mass_density": 0.3543763768598645
+    },
+    {
+      "ppm": 20,
+      "baseline_verified_hits": 135,
+      "expanded_verified_hits": 190,
+      "union_verified_hits": 201,
+      "union_verified_coverage_lower_bound": 0.6054216867469879,
+      "expanded_median_raw_candidates": 768.0,
+      "expanded_total_raw_candidate_rows": 492904,
+      "expanded_raw_row_fraction_vs_30ppm": 0.6924365025848506,
+      "predicted_row_fraction_under_uniform_mass_density": 0.6668751692386579
+    },
+    {
+      "ppm": 30,
+      "baseline_verified_hits": 135,
+      "expanded_verified_hits": 190,
+      "union_verified_hits": 201,
+      "union_verified_coverage_lower_bound": 0.6054216867469879,
+      "expanded_median_raw_candidates": 1147.5,
+      "expanded_total_raw_candidate_rows": 711840,
+      "expanded_raw_row_fraction_vs_30ppm": 1.0,
+      "predicted_row_fraction_under_uniform_mass_density": 1.0
+    }
+  ],
+  "label_blind_formula_samples": [
+    {
+      "molecule_id": "external_000026",
+      "candidate_smiles_in_window": 9814,
+      "sampled_smiles": 512,
+      "invalid_smiles": 0,
+      "distinct_sampled_formulae": 93,
+      "dominant_formula_fraction": 0.17578125
+    },
+    {
+      "molecule_id": "external_000122",
+      "candidate_smiles_in_window": 1021,
+      "sampled_smiles": 512,
+      "invalid_smiles": 0,
+      "distinct_sampled_formulae": 39,
+      "dominant_formula_fraction": 0.40234375
+    },
+    {
+      "molecule_id": "external_000212",
+      "candidate_smiles_in_window": 12000,
+      "sampled_smiles": 512,
+      "invalid_smiles": 0,
+      "distinct_sampled_formulae": 81,
+      "dominant_formula_fraction": 0.271484375
+    },
+    {
+      "molecule_id": "external_000267",
+      "candidate_smiles_in_window": 6378,
+      "sampled_smiles": 512,
+      "invalid_smiles": 0,
+      "distinct_sampled_formulae": 34,
+      "dominant_formula_fraction": 0.48046875
+    },
+    {
+      "molecule_id": "external_000329",
+      "candidate_smiles_in_window": 563,
+      "sampled_smiles": 512,
+      "invalid_smiles": 0,
+      "distinct_sampled_formulae": 57,
+      "dominant_formula_fraction": 0.25390625
+    }
+  ],
+  "coverage_source_report_sha256": "2e28282231825589ddbf288dbabdebdaf1b50a10126b8a5ca9da49222cff90f4",
+  "seconds": 214.080364019,
+  "peak_rss_mib": 276.9375,
+  "pandas_imported": false,
+  "gpu_used": false,
+  "production_tolerance_changed": false,
+  "mrr_measured": false,
+  "limitations": [
+    "Mass-consistency preselection favours narrow tolerances in this benchmark; do not generalize to new instruments.",
+    "Raw rows include duplicates. Same-formula isomers cannot be separated by precursor mass.",
+    "Formula composition samples are candidate samples, not query labels or model accuracy."
+  ]
+}

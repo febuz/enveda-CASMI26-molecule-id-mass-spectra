@@ -1,0 +1,55 @@
+{
+  "status": "passed_coverage_diagnostic_only",
+  "protocol": "mass_window_catalogue_coverage_lower_bound_v1",
+  "coverage": {
+    "baseline": {
+      "verified_hits": 135,
+      "identities": 332,
+      "verified_coverage_lower_bound": 0.4066265060240964
+    },
+    "expanded": {
+      "verified_hits": 190,
+      "identities": 332,
+      "verified_coverage_lower_bound": 0.572289156626506
+    },
+    "union": {
+      "verified_hits": 201,
+      "identities": 332,
+      "verified_coverage_lower_bound": 0.6054216867469879
+    }
+  },
+  "new_verified_identities": 66,
+  "candidate_row_counts": {
+    "baseline": {
+      "p50": 41.0,
+      "p90": 224.4000000000002,
+      "p99": 515.56,
+      "max": 732.0
+    },
+    "expanded": {
+      "p50": 1147.5,
+      "p90": 6312.400000000001,
+      "p99": 10696.539999999999,
+      "max": 12000.0
+    }
+  },
+  "source_catalogue_rows": 18030902,
+  "selected_expanded_rows": 667730,
+  "candidate_generation_seconds": 83.22793390100003,
+  "seconds": 296.793700967,
+  "verification_smiles_canonicalized": 329,
+  "raw_key_verification_disagreements": 9,
+  "label_recanonicalization_disagreements": 0,
+  "peak_rss_mib": 425.828125,
+  "pandas_imported": false,
+  "gpu_used": false,
+  "limits": [
+    "Verified-hit coverage is a lower bound; unmatched raw-key aliases are unresolved, not proven absent.",
+    "Candidate counts are raw catalogue rows, before official metric deduplication.",
+    "Label-aware verification time is not a production inference runtime estimate.",
+    "Reused external panel; no new independent MRR, ranking accuracy or medal evidence."
+  ],
+  "mrr25": null,
+  "production_promoted": false,
+  "test_labels_loaded": false
+}

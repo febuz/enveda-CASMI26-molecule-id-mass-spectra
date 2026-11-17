@@ -1,0 +1,28 @@
+{
+  "status": "theoretical_capacity_and_verified_remote_diagnostic",
+  "candidate_rows": 17595828,
+  "dense_fp4096_float32_bytes": 288290045952,
+  "packed_fp4096_bytes": 9009063936,
+  "reference_embedding_float32_bytes_15000": 61440000,
+  "simulations_for_400_queries_100_candidates_2_energies": 80000,
+  "required_simulations_per_second_for_one_hour": 22.22222222222222,
+  "accuracy_gain_measured": false,
+  "notes": "Candidate figures verified by isolated Kaggle replay and byte-identical per-identity receipt. Memory estimates exclude model/context/metadata; original17,595,828-row formulas describe the PubChem portion.",
+  "source_catalogue_rows_including_coconut": 18030902,
+  "remote_receipt": "reports/progress_20261117/coverage_v2/candidate_coverage/candidate_coverage_report.json",
+  "verified_remote_diagnostic": {
+    "identities": 332,
+    "baseline_verified_hits": 135,
+    "union_verified_hits": 201,
+    "baseline_median_raw_candidates": 41.0,
+    "expanded_median_raw_candidates": 1147.5,
+    "expanded_max_raw_candidates": 12000
+  },
+  "mass_window_theory_and_remote_check": {
+    "predicted_uniform_density_fraction_5ppm": 0.28224347182008613,
+    "measured_fraction_5ppm": 0.3460173634524612,
+    "retained_verified_hits": 201,
+    "source_receipt": "reports/progress_20261117/window_study_v1/window_study/window_study_report.json",
+    "not_an_inference_speed_measurement": true
+  }
+}

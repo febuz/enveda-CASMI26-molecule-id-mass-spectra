@@ -30,6 +30,29 @@ explicit NOT RUN receipt, tries the supported secret aliases, isolates SDK calls
 and serializes SDK status objects correctly. It is source code, not proof of a
 successful new Colab run. See docs/PRIVATE_ACCESS_REPAIR_2026-11-17.rst.
 
+Catalogue research -- 17 November
+---------------------------------
+
+New catalogue research on 17 November: the mass-window scan of 18,030,902
+PubChem/COCONUT rows completed on Kaggle CPU without pandas. The union verifies
+201/332 structures versus 135/332 baseline: +66, or 19.88 coverage percentage
+points. This is a lower bound on a reused diagnostic panel, not an MRR gain.
+Kaggle source iteration 2 is notebook version 3. Version 1's final pandas guard
+failed; exact source and failure are preserved and its per-identity CSV matches
+the successful isolated replay byte for byte.
+
+The fixed 5/10/20/30 ppm follow-up also completed. With a 0.003 Da floor, 5 ppm kept
+all 201 verified hits and reduced query-candidate associations 65.40% on this
+mass-consistency-preselected panel. Production tolerance/model remain unchanged.
+See docs/RESEARCH_PRIORITIES_2026-11-17.rst, reports/progress_20261117/coverage_v2/
+and window_study_v1/. Next: formula-hypothesis recall and raw-input MIST 4096
+ranking, preserving the baseline catalogue union. The frozen design is
+experiments/campaign_20261117/next_ranking_confirmation_plan.json.
+
+Filtered diagnostic rows are research caches, not a universal catalogue for
+production. Actual inference must filter the original full shards using its
+own observed query masses.
+
 Start here on another computer
 -----------------------------
 

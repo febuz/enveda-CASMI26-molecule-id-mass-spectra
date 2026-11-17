@@ -51,6 +51,9 @@ Artifacts
   explicitly NOT RUN pending secret access.
 * `Private-access repair <docs/PRIVATE_ACCESS_REPAIR_2026-11-17.rst>`_:
   secret handling and SDK status serialization; browser sign-in remains separate.
+* `Further improvement research <docs/RESEARCH_PRIORITIES_2026-11-17.rst>`_:
+  verified catalogue coverage 135/332 to 201/332; fixed mass-window study and
+  ranked MIST/GLACIER/formula-hypothesis work. No new ranking MRR claimed.
 
 Current evidence
 ----------------

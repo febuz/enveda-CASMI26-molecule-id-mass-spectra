@@ -1,0 +1,66 @@
+{
+  "status": "frozen_design_not_executed",
+  "name": "expanded_catalogue_and_formula_aware_ranking_v1",
+  "primary_metric": "MRR@25",
+  "secondary_metrics": [
+    "top1",
+    "top5",
+    "top25",
+    "metric_identity_candidate_recall",
+    "runtime",
+    "peak_memory"
+  ],
+  "candidate_construction": {
+    "baseline": "Existing training plus COCONUT catalogue",
+    "expanded": "Union baseline with permitted PubChem/COCONUT shards; keep existing candidates and deduplicate by pinned official metric",
+    "query_inputs": [
+      "precursor_mz",
+      "adduct",
+      "MS/MS peaks",
+      "available acquisition metadata"
+    ],
+    "forbidden_label_inputs": [
+      "truth_key",
+      "true molecular formula",
+      "coverage-verifier aliases",
+      "held-out SMILES"
+    ],
+    "parent_formula_hypotheses": "Derive from mass-compatible candidate structures, then score using observed fragment compatibility; never read label formula",
+    "formula_hypothesis_metrics": [
+      "formula_recall_at1",
+      "formula_recall_at3",
+      "formula_recall_at8",
+      "formula_assignment_runtime"
+    ],
+    "formula_metric_safety": "True formula may be read only after hypotheses are frozen to score recall. Missing structure need not imply missing molecular formula."
+  },
+  "model_channels": [
+    "Frozen existing analogue and fragment ranker",
+    "MIST MSG noaug, pinned source and weights, raw-input feature contract, 4096-bit Morgan radius2 without chirality",
+    "Frozen DreaMS positive-H embedding retrieval; existing fallback for unsupported inputs",
+    "Optional compatible MSG GLACIER only after a separate strict-loading/forward/parity/throughput test"
+  ],
+  "initial_comparison": "Same inputs and identity exclusions; fixed existing model, baseline vs expanded catalogue. This initial reused-panel diagnostic cannot establish independent generalization.",
+  "future_selection": "Grouped identity OOF on development only; freeze features, model weights, formula count, fusion weights and resource budget before confirmation",
+  "future_confirmation": {
+    "identities": 256,
+    "source_preference": "Newly curated public measured MS/MS with metric-identity exclusion against all previous development/audit/confirmation panels and every reference spectrum",
+    "pretraining_exposure": "Audit and declare separately; disjoint from our tuning does not prove disjoint from public foundation-model pretraining",
+    "sealed_until_selection": true,
+    "choose_new_model_after_confirmation": false,
+    "paired_identity_bootstrap": 4000,
+    "stress_conditions": [
+      "fragment m/z jitter 5ppm",
+      "lognormal intensity perturbation sigma0.2",
+      "drop weakest25pct peaks"
+    ]
+  },
+  "execution": {
+    "dataframe_path": "Polars and Arrow; PySpark/SynapseML for trained ranker branches; exported native inference after parity proof",
+    "local_model_or_data_testing": false,
+    "gpu_provider": "Existing authorized Colab T4 when Google session is restored; bounded Kaggle T4 checks are separately authorized",
+    "cpu_work": "Remote catalogue indexing and chemistry feature preparation",
+    "final_notebook": "Offline, submission.csv, <=9h, at most25 unique metric identities per query",
+    "promotion": "Requires measured quality, robustness and resource results; never infer leaderboard score or medal odds from these diagnostics"
+  }
+}
