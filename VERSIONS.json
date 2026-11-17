@@ -968,7 +968,7 @@
   },
   {
     "recorded_utc": "2026-11-17T03:48:35.361629+00:00",
-    "git_commit": null,
+    "git_commit": "00f8e4273e4fe851a0124a6205824d36c2f5f316",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1002,11 +1002,11 @@
     "receipt": "reports/progress_20261117/nested_v1/nested_screen/nested_screen_report.json",
     "validation_protocol": "three outer/three inner identity folds; frozen upstream features; no external/test labels read",
     "notes": "Nested downstream gain CI includes zero. Exploratory winner .644173 is selected on OOF and not a final result. Four fusion families, not 1536 novel techniques. No production promotion.",
-    "updated_utc": "2026-11-17T03:48:35.361728+00:00"
+    "updated_utc": "2026-11-17T04:23:41.689506+00:00"
   },
   {
     "recorded_utc": "2026-11-17T03:48:35.363891+00:00",
-    "git_commit": null,
+    "git_commit": "00f8e4273e4fe851a0124a6205824d36c2f5f316",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1020,7 +1020,7 @@
     "kaggle_tested": false,
     "receipt": "reports/progress_20261117/colab_demo_readback.json",
     "notes": "Saved Drive outputs verified. Eight FP32 batch sizes pass; FP16 errors and BF16 fails stability. Own transformer numerical fixture passes. SynapseML/H2O/frozen checkpoint NOT RUN because private token unavailable. Native Touch ID prompt blocks setup. Evidence reports/progress_20261117/colab_public_v1; no new MRR or official submission.",
-    "updated_utc": "2026-11-17T04:23:21.115636+00:00",
+    "updated_utc": "2026-11-17T04:23:41.691390+00:00",
     "validation_protocol": "Actual Colab T4, 64 supported measured references; numerical and runtime tests only",
     "generated_notebook_sha256": "0c498d828b8990427228a2f9e08883369cea3a6209e40cf8af4e165a0599c727",
     "executed_notebook_sha256": "063b1fabe0c366bec2b2389c31b03352167a8b5c41b33501de429e46fbdfe39f",
@@ -1028,7 +1028,7 @@
   },
   {
     "recorded_utc": "2026-11-17T03:48:35.365532+00:00",
-    "git_commit": null,
+    "git_commit": "00f8e4273e4fe851a0124a6205824d36c2f5f316",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1043,12 +1043,12 @@
     "kaggle_tested": false,
     "local_tested": false,
     "notes": "Actual GPU audit found nearly-constant-score normalization offsets and rank-power roundoff ties. Failure preserved; stable v2 is a separate run.",
-    "updated_utc": "2026-11-17T03:56:44.867987+00:00",
+    "updated_utc": "2026-11-17T04:23:41.692824+00:00",
     "failure_log": "reports/progress_20261117/numeric_audit_v1/failure_log.json"
   },
   {
     "recorded_utc": "2026-11-17T03:56:44.872711+00:00",
-    "git_commit": null,
+    "git_commit": "00f8e4273e4fe851a0124a6205824d36c2f5f316",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1070,11 +1070,11 @@
     "numeric_runtime_seconds": 5.216502876999982,
     "receipt": "reports/progress_20261117/numeric_audit_v2/numeric_audit/numeric_audit_report.json",
     "notes": "All four families agree on top1/top25 sets/true RR across 36864 numerical configuration/case checks. Only12 unique identities. Not extra accuracy samples or MS-stress robustness. No refitting; frozen cache reevaluation leaves nested metrics/config choices unchanged.",
-    "updated_utc": "2026-11-17T03:56:44.872717+00:00"
+    "updated_utc": "2026-11-17T04:23:41.694169+00:00"
   },
   {
     "recorded_utc": "2026-11-17T03:56:44.874170+00:00",
-    "git_commit": null,
+    "git_commit": "00f8e4273e4fe851a0124a6205824d36c2f5f316",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1100,6 +1100,6 @@
     "new_ranker_fits": 0,
     "gpu_evaluation_seconds": 53.03715679700002,
     "notes": "Same scores and selections after centered normalization and deterministic ties; same reused development panel. Does not count as another1536 techniques or independent quality evidence.",
-    "updated_utc": "2026-11-17T03:56:44.874174+00:00"
+    "updated_utc": "2026-11-17T04:23:41.695705+00:00"
   }
 ]
