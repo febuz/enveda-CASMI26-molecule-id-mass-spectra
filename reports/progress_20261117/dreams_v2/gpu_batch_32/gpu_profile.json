@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "batch_size": 32,
+  "precision_requested": "fp32",
+  "gpu_used": true,
+  "training_performed": false,
+  "identification_accuracy_measured": false,
+  "gpu_name": "Tesla T4",
+  "gpu_total_bytes": 15636037632,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "scripted_device_attributes": [
+    {
+      "module": "<root>",
+      "attribute": "_device",
+      "before": "cpu",
+      "after": "cuda:0"
+    },
+    {
+      "module": "backbone",
+      "attribute": "_device",
+      "before": "cpu",
+      "after": "cuda:0"
+    }
+  ],
+  "unique_reference_molecules": 64,
+  "model_sha256": "df69866990b194b27d5497e440f87f6ceca568ee512e7c22cb1f278721376f0c",
+  "output_dtypes": [
+    "torch.float32"
+  ],
+  "max_abs_error": 3.0090450309216976e-07,
+  "min_cosine": 0.9999998807907104,
+  "numeric_parity_passed": true,
+  "repeated_batch_stable": true,
+  "batch_permutation_stable": true,
+  "nearest_neighbor_top1_agreement": 1.0,
+  "reliable_margin_rows": 64,
+  "reliable_margin_top1_agreement": 1.0,
+  "nearest_neighbor_top25_set_overlap": 1.0,
+  "benchmark_repeated_spectra": 256,
+  "repeated_trials": 2,
+  "e2e_seconds": [
+    1.4562832350000008,
+    1.462732955999968
+  ],
+  "kernel_milliseconds": [
+    1452.4983978271484,
+    1459.2149658203125
+  ],
+  "median_spectra_per_second": 175.40156220394377,
+  "peak_allocated_bytes": 1849051648,
+  "peak_reserved_bytes": 2162163712,
+  "resident_after_each_trial": [
+    {
+      "allocated": 478575616,
+      "reserved": 492830720
+    },
+    {
+      "allocated": 478575616,
+      "reserved": 492830720
+    }
+  ],
+  "retained_allocation_growth_bytes": 0,
+  "allocated_after_model_release": 9568256,
+  "reserved_after_model_release": 23068672,
+  "pandas_imported": false,
+  "seconds": 7.068265610000026,
+  "cleanup": "Model and temporary tensors released. Process exits after receipt; OS then releases this entire CUDA context."
+}

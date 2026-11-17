@@ -1,0 +1,43 @@
+{
+  "status": "passed_numerical_only",
+  "gpu_used": true,
+  "gpu_name": "Tesla T4",
+  "checkpoint_used": false,
+  "training_for_identification_performed": false,
+  "identification_accuracy_measured": false,
+  "cases": [
+    {
+      "variant": "dreams",
+      "trainable_parameters": 1577472,
+      "max_abs_errors": {
+        "cpu_gpu": 1.1920928955078125e-07,
+        "fragment_permutation": 1.1920928955078125e-07,
+        "padding": 1.1920928955078125e-07
+      },
+      "finite_gradient_check_synthetic_labels": true
+    },
+    {
+      "variant": "raw",
+      "trainable_parameters": 1387136,
+      "max_abs_errors": {
+        "cpu_gpu": 2.866983413696289e-05,
+        "fragment_permutation": 1.1920928955078125e-07,
+        "padding": 1.1920928955078125e-07
+      },
+      "finite_gradient_check_synthetic_labels": true
+    },
+    {
+      "variant": "hybrid",
+      "trainable_parameters": 1913472,
+      "max_abs_errors": {
+        "cpu_gpu": 2.6941299438476562e-05,
+        "fragment_permutation": 1.7881393432617188e-07,
+        "padding": 1.7881393432617188e-07
+      },
+      "finite_gradient_check_synthetic_labels": true
+    }
+  ],
+  "pandas_imported": false,
+  "cuda_allocated_at_exit": 17039360,
+  "seconds": 3.750713714000028
+}

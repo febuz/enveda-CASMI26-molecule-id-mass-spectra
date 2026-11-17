@@ -89,7 +89,7 @@ def record(row):
   'mrr_delta_ci95','rmse','log_loss','brier','roc_auc_top1_correct','average_precision_top1_correct','confidence_ece_5bins','gold_probability','target_gold_probability',
   'official_submission_requested','official_submission_ref','medal_indication','local_runtime_seconds','kaggle_runtime_seconds','local_tested','kaggle_tested','colab_tested','validation_protocol','notes']
  with (ROOT/'VERSIONS.csv').open('w',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore');writer.writeheader();writer.writerows(rows)
+  writer=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore',lineterminator='\n');writer.writeheader();writer.writerows(rows)
  return rows
 
 def backfill_verified():

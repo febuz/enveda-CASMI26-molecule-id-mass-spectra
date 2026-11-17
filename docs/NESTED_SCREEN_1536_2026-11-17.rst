@@ -1,0 +1,90 @@
+1,536 configuration screen -- measured result
+==============================================
+
+Run: https://www.kaggle.com/code/develuse/casmi26-1536-nested-gpu-configurations
+Version 1 completed. The source, generated notebook and frozen grid are in
+experiments/campaign_20261117. Raw small receipts are in
+reports/progress_20261117/nested_v1/nested_screen/.
+
+Design and interpretation
+---------------------------
+
+Six LightGBM settings (leaves 7/15/31, rounds 80/120), four fusion families,
+eight shape parameters and eight specialist weights make 1,536 configurations.
+These are four fusion families with six ranker settings, not 1,536 different
+AI techniques. Every configuration completed; the resulting per-identity RR
+vectors were distinct in this panel.
+
+The 156 existing development identities use three outer and three inner
+identity folds. Each outer selection uses its own training-only inner OOF
+predictions. Clusters/scalers and supported specialists are fitted only in
+the corresponding training fold. An expert needs at least 20 training
+identities; otherwise the matching global ranker is reused. All spectra and
+candidate rows stay with their molecule.
+
+Precomputed analogue/library features are held fixed: they are not rebuilt
+inside every fold. The nested claim concerns this downstream ranker/fusion
+screen. These development identities were already used in earlier experiments.
+A fresh full-pipeline external confirmation is required before promotion.
+No hidden test or external benchmark labels were read by this job.
+
+Measured quality
+-----------------
+
+Nested reference MRR: 0.57998861; selected procedure: 0.61259645.
+Difference +0.03260785; paired 95% identity-bootstrap interval
+[-0.00710379, +0.07294274]. The interval includes zero, so improvement is not
+statistically established. Top1 rose from 70/156 (44.8718%) to
+77/156 (49.3590%). This is a different evaluation from the reused 332-identity
+external panel; do not combine their scores.
+
+Outer folds chose different configurations: softmax with 7 leaves/80 rounds,
+shape .4/alpha .125; clipped-z with 31 leaves/120 rounds, shape 6/alpha .125;
+and softmax with 7 leaves/80 rounds, shape 3.2/alpha .1875. This selection
+instability is another reason to require fresh confirmation.
+
+The best exploratory all-OOF row was config 933 (softmax .8, alpha .375,
+15 leaves, 120 rounds), MRR 0.64417347. It was chosen using that same table
+and is not an unbiased accuracy estimate. No production promotion or
+official submission was made.
+
+Measured cost and numerical scope
+----------------------------------
+
+The job fitted 216 rankers in 75.2191 seconds on host CPU, then evaluated all
+configurations using actual Tesla T4 CUDA in 49.7438 seconds. These worker
+times exclude provider startup, dependency installation and output packaging.
+The CUDA allocation high-water mark was 497,152 bytes; driver/context and host
+memory are excluded. Maximum candidate count was 716. Model caches and feature
+costs are shared, so dividing by 1,536 is amortized cost, not the wall time of
+1,536 independent complete pipelines.
+
+No pandas was imported in either worker. Preparation retained 269,184 Arrow
+bytes at its final receipt; the isolated process then exited. The report does
+not claim zero live Arrow buffers before exit. Data/cache/model artifacts
+remain on Kaggle. Only small JSON/CSV receipts returned locally.
+
+The version-1 independent NumPy/CUDA formula checks cover RRF. A separate
+frozen-cache audit checks all four families, including rank agreement, without
+refitting or selecting a new model. Numerical stability and nested identity
+validation do not establish better robustness against spectrum perturbations.
+
+
+Stable numeric reevaluation
+-----------------------------
+
+The first all-family audit failed: nearly constant clipped-z inputs produced
+platform-dependent constant offsets, and rank-power roundoff changed a few
+tied rankings. The failure log and source snapshot are retained. Version 2
+centers before standardization and uses a fixed 12-decimal fused-score tie
+rule with stable candidate order. This is a numerical rule, not a rule chosen
+from accuracy labels.
+
+The repaired independent NumPy/CUDA audit passed all four families: 36,864
+configuration/case checks across 24 context cases (12 unique identities).
+Top1, top25 sets and true reciprocal ranks agreed in all checks. Largest
+absolute score error was 6.44e-15. These checks are not additional independent
+chemical samples. The same frozen 1,536-grid caches were reevaluated on T4
+without new ranker fitting; nested metrics and fold selections were unchanged.
+Stable GPU reevaluation took 53.04 seconds, separate numeric audit 5.22 seconds.
+Evidence: reports/progress_20261117/numeric_audit_v2/.

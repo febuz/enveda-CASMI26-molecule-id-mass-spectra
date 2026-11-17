@@ -4,7 +4,8 @@
 - GPU development and long training belong in Google Colab. Use Kaggle GPU quota
   for short compatibility checks and final competition tests.
 - A method needs recorded Colab and Kaggle tests before claiming dual-platform
-  validation. Current Colab GPU execution remains pending.
+  validation. Colab DreaMS FP32 and untrained-transformer numerical fixtures
+  passed on 2026-11-17; private Spark/checkpoint phases remain untested there.
 - Pin the chemical metric to RDKit 2026.03.3. Strip stereochemistry before tautomer
   canonicalization and deduplicate final candidates by metric InChIKey14.
 - Every model/data/code release gets a row in VERSIONS.json and VERSIONS.csv:

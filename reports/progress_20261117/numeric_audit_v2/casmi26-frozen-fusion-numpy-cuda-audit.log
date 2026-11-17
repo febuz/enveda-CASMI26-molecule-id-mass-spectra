@@ -1,0 +1,383 @@
+[{"stream_name":"stderr","time":11.883022035,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.883064954,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.883073817,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.883076633,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.618387934,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.618422774999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.618427824,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.618431548,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":33.98541581,"data":"{\n"}
+,{"stream_name":"stdout","time":33.985445828,"data":"  \"status\": \"passed_numeric_audit\",\n"}
+,{"stream_name":"stdout","time":33.985451113,"data":"  \"source_kernel\": \"develuse/casmi26-1536-nested-gpu-configurations/1\",\n"}
+,{"stream_name":"stdout","time":33.98545504,"data":"  \"source_worker_sha256\": \"7527099e985960c1a8c4dcd722366bb8e97f60648340d5ce10aaa4a367395b47\",\n"}
+,{"stream_name":"stdout","time":33.985459013,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":33.985462688,"data":"  \"actual_cuda\": true,\n"}
+,{"stream_name":"stdout","time":33.985466198,"data":"  \"fitting_performed\": false,\n"}
+,{"stream_name":"stdout","time":33.985469755,"data":"  \"new_model_selection\": false,\n"}
+,{"stream_name":"stdout","time":33.985473309,"data":"  \"cases\": 24,\n"}
+,{"stream_name":"stdout","time":33.985476798,"data":"  \"unique_identities\": 12,\n"}
+,{"stream_name":"stdout","time":33.98548037,"data":"  \"configurations_per_case\": 1536,\n"}
+,{"stream_name":"stdout","time":33.985483939,"data":"  \"family_results\": {\n"}
+,{"stream_name":"stdout","time":33.985489163,"data":"    \"rrf\": {\n"}
+,{"stream_name":"stdout","time":33.985496832,"data":"      \"max_abs_score_error\": 0.0,\n"}
+,{"stream_name":"stdout","time":33.985499591,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985502,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985504884,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985521493,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":33.985526156,"data":"    },\n"}
+,{"stream_name":"stdout","time":33.985530084,"data":"    \"rank_power\": {\n"}
+,{"stream_name":"stdout","time":33.98553391,"data":"      \"max_abs_score_error\": 6.661338147750939e-16,\n"}
+,{"stream_name":"stdout","time":33.985538422,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985542558,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985546366,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985550017,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":33.985553756,"data":"    },\n"}
+,{"stream_name":"stdout","time":33.985557087,"data":"    \"softmax\": {\n"}
+,{"stream_name":"stdout","time":33.985560577,"data":"      \"max_abs_score_error\": 4.3298697960381105e-15,\n"}
+,{"stream_name":"stdout","time":33.985564288,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985580022,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":33.98558376,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985587295,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":33.985690698,"data":"    },\n"}
+,{"stream_name":"stdout","time":33.985699824,"data":"    \"clipped_z\": {\n"}
+,{"stream_name":"stdout","time":33.985723827,"data":"      \"max_abs_score_error\": 6.439293542825908e-15,\n"}
+,{"stream_name":"stdout","time":33.985728677,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985732325,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985735811,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":33.985739344,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":33.985742883,"data":"    }\n"}
+,{"stream_name":"stdout","time":33.985746265,"data":"  },\n"}
+,{"stream_name":"stdout","time":33.98574968,"data":"  \"maximum_score_error\": 6.439293542825908e-15,\n"}
+,{"stream_name":"stdout","time":33.985755069,"data":"  \"fixed_tie_quantization_decimals\": 12,\n"}
+,{"stream_name":"stdout","time":33.985761889,"data":"  \"stable_centered_standardization\": true,\n"}
+,{"stream_name":"stdout","time":33.985764565,"data":"  \"scope\": \"Independent float64 NumPy/CUDA formula and rank checks on frozen measured-query candidate features. Not spectral-stress robustness or independent accuracy.\",\n"}
+,{"stream_name":"stdout","time":33.98576738,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":33.985769876,"data":"  \"seconds\": 5.216502876999982,\n"}
+,{"stream_name":"stdout","time":33.985772368,"data":"  \"peak_cuda_allocated_bytes\": 133632\n"}
+,{"stream_name":"stdout","time":33.985774954,"data":"}\n"}
+,{"stream_name":"stdout","time":34.188188848,"data":"{\n"}
+,{"stream_name":"stdout","time":34.188231876,"data":"  \"status\": \"passed_numeric_audit\",\n"}
+,{"stream_name":"stdout","time":34.188235878,"data":"  \"source_kernel\": \"develuse/casmi26-1536-nested-gpu-configurations/1\",\n"}
+,{"stream_name":"stdout","time":34.188238673,"data":"  \"source_worker_sha256\": \"7527099e985960c1a8c4dcd722366bb8e97f60648340d5ce10aaa4a367395b47\",\n"}
+,{"stream_name":"stdout","time":34.188241298,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":34.188243729,"data":"  \"actual_cuda\": true,\n"}
+,{"stream_name":"stdout","time":34.188246021,"data":"  \"fitting_performed\": false,\n"}
+,{"stream_name":"stdout","time":34.188248338,"data":"  \"new_model_selection\": false,\n"}
+,{"stream_name":"stdout","time":34.18825059,"data":"  \"cases\": 24,\n"}
+,{"stream_name":"stdout","time":34.188253083,"data":"  \"unique_identities\": 12,\n"}
+,{"stream_name":"stdout","time":34.188255397,"data":"  \"configurations_per_case\": 1536,\n"}
+,{"stream_name":"stdout","time":34.188257801,"data":"  \"family_results\": {\n"}
+,{"stream_name":"stdout","time":34.188260089,"data":"    \"rrf\": {\n"}
+,{"stream_name":"stdout","time":34.188262436,"data":"      \"max_abs_score_error\": 0.0,\n"}
+,{"stream_name":"stdout","time":34.188264721,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188266996,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188269201,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188271624,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":34.188282589,"data":"    },\n"}
+,{"stream_name":"stdout","time":34.188284924,"data":"    \"rank_power\": {\n"}
+,{"stream_name":"stdout","time":34.188287211,"data":"      \"max_abs_score_error\": 6.661338147750939e-16,\n"}
+,{"stream_name":"stdout","time":34.188289606,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188291868,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188294098,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188296617,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":34.188299071,"data":"    },\n"}
+,{"stream_name":"stdout","time":34.188301226,"data":"    \"softmax\": {\n"}
+,{"stream_name":"stdout","time":34.188303548,"data":"      \"max_abs_score_error\": 4.3298697960381105e-15,\n"}
+,{"stream_name":"stdout","time":34.18830584,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188308078,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188310298,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188312634,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":34.1883149,"data":"    },\n"}
+,{"stream_name":"stdout","time":34.188317058,"data":"    \"clipped_z\": {\n"}
+,{"stream_name":"stdout","time":34.188319313,"data":"      \"max_abs_score_error\": 6.439293542825908e-15,\n"}
+,{"stream_name":"stdout","time":34.188321698,"data":"      \"mixtures_checked\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188323941,"data":"      \"same_top1\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188326149,"data":"      \"same_top25_set\": 9216,\n"}
+,{"stream_name":"stdout","time":34.188328795,"data":"      \"same_true_reciprocal_rank\": 9216\n"}
+,{"stream_name":"stdout","time":34.188331366,"data":"    }\n"}
+,{"stream_name":"stdout","time":34.18833355,"data":"  },\n"}
+,{"stream_name":"stdout","time":34.188335741,"data":"  \"maximum_score_error\": 6.439293542825908e-15,\n"}
+,{"stream_name":"stdout","time":34.188338038,"data":"  \"fixed_tie_quantization_decimals\": 12,\n"}
+,{"stream_name":"stdout","time":34.188340302,"data":"  \"stable_centered_standardization\": true,\n"}
+,{"stream_name":"stdout","time":34.188342665,"data":"  \"scope\": \"Independent float64 NumPy/CUDA formula and rank checks on frozen measured-query candidate features. Not spectral-stress robustness or independent accuracy.\",\n"}
+,{"stream_name":"stdout","time":34.188345284,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":34.188347548,"data":"  \"seconds\": 5.216502876999982,\n"}
+,{"stream_name":"stdout","time":34.188349824,"data":"  \"peak_cuda_allocated_bytes\": 133632\n"}
+,{"stream_name":"stdout","time":34.188352129,"data":"}\n"}
+,{"stream_name":"stdout","time":46.500958686,"data":"{\"gpu_context_complete\": \"o0_i0\", \"seconds\": 4.511606098000016}\n"}
+,{"stream_name":"stdout","time":46.704173899,"data":"{\"gpu_context_complete\": \"o0_i0\", \"seconds\": 4.511606098000016}\n"}
+,{"stream_name":"stdout","time":49.297716839,"data":"{\"gpu_context_complete\": \"o0_i1\", \"seconds\": 2.7966286050000235}\n"}
+,{"stream_name":"stdout","time":49.500211301,"data":"{\"gpu_context_complete\": \"o0_i1\", \"seconds\": 2.7966286050000235}\n"}
+,{"stream_name":"stdout","time":53.931896708,"data":"{\"gpu_context_complete\": \"o0_i2\", \"seconds\": 4.633929045000002}\n"}
+,{"stream_name":"stdout","time":54.134008896,"data":"{\"gpu_context_complete\": \"o0_i2\", \"seconds\": 4.633929045000002}\n"}
+,{"stream_name":"stdout","time":59.779392812,"data":"{\"gpu_context_complete\": \"o0_eval\", \"seconds\": 5.847248180000008}\n"}
+,{"stream_name":"stdout","time":59.981706768,"data":"{\"gpu_context_complete\": \"o0_eval\", \"seconds\": 5.847248180000008}\n"}
+,{"stream_name":"stdout","time":64.120555422,"data":"{\"gpu_context_complete\": \"o1_i0\", \"seconds\": 4.34110739700003}\n"}
+,{"stream_name":"stdout","time":64.323206222,"data":"{\"gpu_context_complete\": \"o1_i0\", \"seconds\": 4.34110739700003}\n"}
+,{"stream_name":"stdout","time":66.787348335,"data":"{\"gpu_context_complete\": \"o1_i1\", \"seconds\": 2.666549148999991}\n"}
+,{"stream_name":"stdout","time":66.990016331,"data":"{\"gpu_context_complete\": \"o1_i1\", \"seconds\": 2.666549148999991}\n"}
+,{"stream_name":"stdout","time":71.433570668,"data":"{\"gpu_context_complete\": \"o1_i2\", \"seconds\": 4.646087221000016}\n"}
+,{"stream_name":"stdout","time":71.636019796,"data":"{\"gpu_context_complete\": \"o1_i2\", \"seconds\": 4.646087221000016}\n"}
+,{"stream_name":"stdout","time":77.244198685,"data":"{\"gpu_context_complete\": \"o1_eval\", \"seconds\": 5.810402487999966}\n"}
+,{"stream_name":"stdout","time":77.448583194,"data":"{\"gpu_context_complete\": \"o1_eval\", \"seconds\": 5.810402487999966}\n"}
+,{"stream_name":"stdout","time":81.325085305,"data":"{\"gpu_context_complete\": \"o2_i0\", \"seconds\": 4.08075721199998}\n"}
+,{"stream_name":"stdout","time":81.527247898,"data":"{\"gpu_context_complete\": \"o2_i0\", \"seconds\": 4.08075721199998}\n"}
+,{"stream_name":"stdout","time":84.585363332,"data":"{\"gpu_context_complete\": \"o2_i1\", \"seconds\": 3.260066144999996}\n"}
+,{"stream_name":"stdout","time":84.787499322,"data":"{\"gpu_context_complete\": \"o2_i1\", \"seconds\": 3.260066144999996}\n"}
+,{"stream_name":"stdout","time":89.030237079,"data":"{\"gpu_context_complete\": \"o2_i2\", \"seconds\": 4.444691574000046}\n"}
+,{"stream_name":"stdout","time":89.232478745,"data":"{\"gpu_context_complete\": \"o2_i2\", \"seconds\": 4.444691574000046}\n"}
+,{"stream_name":"stdout","time":94.706697505,"data":"{\"gpu_context_complete\": \"o2_eval\", \"seconds\": 5.676192460000038}\n"}
+,{"stream_name":"stdout","time":94.893814569,"data":"{\n"}
+,{"stream_name":"stdout","time":94.893878431,"data":"  \"status\": \"passed_nested_screen_only\",\n"}
+,{"stream_name":"stdout","time":94.893888009,"data":"  \"configuration_count\": 1536,\n"}
+,{"stream_name":"stdout","time":94.89389328,"data":"  \"configurations_completed\": 1536,\n"}
+,{"stream_name":"stdout","time":94.893897642,"data":"  \"ranker_settings\": 6,\n"}
+,{"stream_name":"stdout","time":94.89390191,"data":"  \"fusion_families\": 4,\n"}
+,{"stream_name":"stdout","time":94.893906196,"data":"  \"not_distinct_novel_techniques\": true,\n"}
+,{"stream_name":"stdout","time":94.893910364,"data":"  \"distinct_rr_outcome_vectors\": 1536,\n"}
+,{"stream_name":"stdout","time":94.893914472,"data":"  \"nested_outer_baseline\": {\n"}
+,{"stream_name":"stdout","time":94.893918772,"data":"    \"mrr25\": 0.5799886057134808,\n"}
+,{"stream_name":"stdout","time":94.893922939,"data":"    \"top1\": 0.44871794871794873,\n"}
+,{"stream_name":"stdout","time":94.893927123,"data":"    \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":94.893931415,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.893937143,"data":"  \"nested_outer_selected\": {\n"}
+,{"stream_name":"stdout","time":94.893944639,"data":"    \"mrr25\": 0.6125964538160894,\n"}
+,{"stream_name":"stdout","time":94.893947575,"data":"    \"top1\": 0.4935897435897436,\n"}
+,{"stream_name":"stdout","time":94.893950805,"data":"    \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":94.893954308,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.893985464,"data":"  \"absolute_mrr_delta\": 0.032607848102608764,\n"}
+,{"stream_name":"stdout","time":94.893989764,"data":"  \"paired_identity_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":94.893993226,"data":"    -0.007103785948600188,\n"}
+,{"stream_name":"stdout","time":94.893996452,"data":"    0.07294274018875489\n"}
+,{"stream_name":"stdout","time":94.893999717,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.894002891,"data":"  \"selected_by_fold\": [\n"}
+,{"stream_name":"stdout","time":94.894006227,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.89400941,"data":"      \"outer\": 0,\n"}
+,{"stream_name":"stdout","time":94.894012666,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.894015971,"data":"        \"id\": 154,\n"}
+,{"stream_name":"stdout","time":94.894019258,"data":"        \"variant\": 0,\n"}
+,{"stream_name":"stdout","time":94.894022599,"data":"        \"leaves\": 7,\n"}
+,{"stream_name":"stdout","time":94.89402593,"data":"        \"rounds\": 80,\n"}
+,{"stream_name":"stdout","time":94.894029245,"data":"        \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.894032623,"data":"        \"shape\": 0.4,\n"}
+,{"stream_name":"stdout","time":94.89403599,"data":"        \"alpha\": 0.125\n"}
+,{"stream_name":"stdout","time":94.894039327,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.89404769,"data":"      \"inner_mrr25\": 0.6369989833814232,\n"}
+,{"stream_name":"stdout","time":94.894051101,"data":"      \"inner_reference_mrr25\": 0.559149506726978\n"}
+,{"stream_name":"stdout","time":94.8940673,"data":"    },\n"}
+,{"stream_name":"stdout","time":94.894071031,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.894074797,"data":"      \"outer\": 1,\n"}
+,{"stream_name":"stdout","time":94.894078366,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.894082387,"data":"        \"id\": 1530,\n"}
+,{"stream_name":"stdout","time":94.894085987,"data":"        \"variant\": 5,\n"}
+,{"stream_name":"stdout","time":94.894089198,"data":"        \"leaves\": 31,\n"}
+,{"stream_name":"stdout","time":94.894092414,"data":"        \"rounds\": 120,\n"}
+,{"stream_name":"stdout","time":94.894095819,"data":"        \"family\": \"clipped_z\",\n"}
+,{"stream_name":"stdout","time":94.89409913,"data":"        \"shape\": 6.0,\n"}
+,{"stream_name":"stdout","time":94.894102345,"data":"        \"alpha\": 0.125\n"}
+,{"stream_name":"stdout","time":94.89410555,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.894108737,"data":"      \"inner_mrr25\": 0.6455620224553305,\n"}
+,{"stream_name":"stdout","time":94.894112102,"data":"      \"inner_reference_mrr25\": 0.5804072663447664\n"}
+,{"stream_name":"stdout","time":94.894115413,"data":"    },\n"}
+,{"stream_name":"stdout","time":94.894118469,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.894121614,"data":"      \"outer\": 2,\n"}
+,{"stream_name":"stdout","time":94.894124779,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.894127972,"data":"        \"id\": 179,\n"}
+,{"stream_name":"stdout","time":94.894131184,"data":"        \"variant\": 0,\n"}
+,{"stream_name":"stdout","time":94.894134504,"data":"        \"leaves\": 7,\n"}
+,{"stream_name":"stdout","time":94.894138273,"data":"        \"rounds\": 80,\n"}
+,{"stream_name":"stdout","time":94.894146494,"data":"        \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.894149629,"data":"        \"shape\": 3.2,\n"}
+,{"stream_name":"stdout","time":94.894163648,"data":"        \"alpha\": 0.1875\n"}
+,{"stream_name":"stdout","time":94.894171737,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.894175967,"data":"      \"inner_mrr25\": 0.5918944189952594,\n"}
+,{"stream_name":"stdout","time":94.894180067,"data":"      \"inner_reference_mrr25\": 0.517611042930736\n"}
+,{"stream_name":"stdout","time":94.894183628,"data":"    }\n"}
+,{"stream_name":"stdout","time":94.89418676,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.894189856,"data":"  \"exploratory_all_oof_winner\": {\n"}
+,{"stream_name":"stdout","time":94.894193234,"data":"    \"id\": 933,\n"}
+,{"stream_name":"stdout","time":94.894196425,"data":"    \"variant\": 3,\n"}
+,{"stream_name":"stdout","time":94.894199786,"data":"    \"leaves\": 15,\n"}
+,{"stream_name":"stdout","time":94.894203001,"data":"    \"rounds\": 120,\n"}
+,{"stream_name":"stdout","time":94.894206258,"data":"    \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.894209588,"data":"    \"shape\": 0.8,\n"}
+,{"stream_name":"stdout","time":94.894212882,"data":"    \"alpha\": 0.375\n"}
+,{"stream_name":"stdout","time":94.89422424,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.894227552,"data":"  \"exploratory_winner_mrr\": 0.64417347000695,\n"}
+,{"stream_name":"stdout","time":94.894260217,"data":"  \"winner_requires_fresh_confirmation\": true,\n"}
+,{"stream_name":"stdout","time":94.894264734,"data":"  \"frozen_upstream_features_limit\": \"Precomputed analogue/library and chemical features remain frozen; nested claim applies to this downstream screen, not a full rebuild of upstream source features.\",\n"}
+,{"stream_name":"stdout","time":94.894272712,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":94.894276839,"data":"  \"actual_cuda_scoring\": true,\n"}
+,{"stream_name":"stdout","time":94.894280246,"data":"  \"maximum_cpu_gpu_score_error\": 0.0,\n"}
+,{"stream_name":"stdout","time":94.894283679,"data":"  \"gpu_evaluation_seconds\": 53.03715679700002,\n"}
+,{"stream_name":"stdout","time":94.894287097,"data":"  \"gpu_context_seconds\": {\n"}
+,{"stream_name":"stdout","time":94.894290393,"data":"    \"o0_i0\": 4.511606098000016,\n"}
+,{"stream_name":"stdout","time":94.894293765,"data":"    \"o0_i1\": 2.7966286050000235,\n"}
+,{"stream_name":"stdout","time":94.894297055,"data":"    \"o0_i2\": 4.633929045000002,\n"}
+,{"stream_name":"stdout","time":94.894300574,"data":"    \"o0_eval\": 5.847248180000008,\n"}
+,{"stream_name":"stdout","time":94.894303889,"data":"    \"o1_i0\": 4.34110739700003,\n"}
+,{"stream_name":"stdout","time":94.894307221,"data":"    \"o1_i1\": 2.666549148999991,\n"}
+,{"stream_name":"stdout","time":94.894310449,"data":"    \"o1_i2\": 4.646087221000016,\n"}
+,{"stream_name":"stdout","time":94.894313653,"data":"    \"o1_eval\": 5.810402487999966,\n"}
+,{"stream_name":"stdout","time":94.894316918,"data":"    \"o2_i0\": 4.08075721199998,\n"}
+,{"stream_name":"stdout","time":94.894320228,"data":"    \"o2_i1\": 3.260066144999996,\n"}
+,{"stream_name":"stdout","time":94.894323431,"data":"    \"o2_i2\": 4.444691574000046,\n"}
+,{"stream_name":"stdout","time":94.894326673,"data":"    \"o2_eval\": 5.676192460000038\n"}
+,{"stream_name":"stdout","time":94.894330009,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.894337951,"data":"  \"peak_cuda_allocated_bytes\": 497152,\n"}
+,{"stream_name":"stdout","time":94.894341531,"data":"  \"prepare\": {\n"}
+,{"stream_name":"stdout","time":94.89435625,"data":"    \"status\": \"passed_prepare_only\",\n"}
+,{"stream_name":"stdout","time":94.894360523,"data":"    \"fit_count\": 216,\n"}
+,{"stream_name":"stdout","time":94.894368856,"data":"    \"contexts\": 12,\n"}
+,{"stream_name":"stdout","time":94.894372872,"data":"    \"development_identities\": 156,\n"}
+,{"stream_name":"stdout","time":94.894376246,"data":"    \"maximum_candidates\": 716,\n"}
+,{"stream_name":"stdout","time":94.894379593,"data":"    \"cpu_fitting_seconds\": 75.21911915099997,\n"}
+,{"stream_name":"stdout","time":94.894382987,"data":"    \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":94.894386245,"data":"    \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":94.89438953,"data":"    \"external_or_test_labels_read\": false,\n"}
+,{"stream_name":"stdout","time":94.894392914,"data":"    \"arrow_bytes_at_exit\": 269184\n"}
+,{"stream_name":"stdout","time":94.89439621,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.894399379,"data":"  \"hardware_scope\": \"T4 CUDA fusion/ranking; LightGBM fits use CPU inside the T4 host.\",\n"}
+,{"stream_name":"stdout","time":94.894402934,"data":"  \"efficiency_scope\": \"Shared feature/model caches and vectorized fusion; amortized timing is not 1536 independent full-pipeline runtimes.\",\n"}
+,{"stream_name":"stdout","time":94.894406658,"data":"  \"robustness_scope\": \"Nested identity generalization and numerical CPU/GPU parity, not an end-to-end spectral-stress improvement.\",\n"}
+,{"stream_name":"stdout","time":94.89441028,"data":"  \"evaluation_source_sha256\": \"cfe624c7f39fc8c7383fad5d156afd23274527eaedfc4eac00fa1b085eeaf2a3\",\n"}
+,{"stream_name":"stdout","time":94.894413882,"data":"  \"numeric_stability\": \"center before standardization; quantize fused float64 scores to 12 decimals; stable original candidate index breaks ties\",\n"}
+,{"stream_name":"stdout","time":94.894417598,"data":"  \"rmse_improvement\": null,\n"}
+,{"stream_name":"stdout","time":94.894420992,"data":"  \"external_or_test_read\": false,\n"}
+,{"stream_name":"stdout","time":94.894424323,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":94.894429267,"data":"  \"official_submission\": false,\n"}
+,{"stream_name":"stdout","time":94.89443551,"data":"  \"colab_tested\": false,\n"}
+,{"stream_name":"stdout","time":94.894449206,"data":"  \"pandas_imported\": false\n"}
+,{"stream_name":"stdout","time":94.89445317,"data":"}\n"}
+,{"stream_name":"stdout","time":94.909170951,"data":"{\"gpu_context_complete\": \"o2_eval\", \"seconds\": 5.676192460000038}\n"}
+,{"stream_name":"stdout","time":94.909194024,"data":"{\n"}
+,{"stream_name":"stdout","time":94.909198484,"data":"  \"status\": \"passed_nested_screen_only\",\n"}
+,{"stream_name":"stdout","time":94.909202229,"data":"  \"configuration_count\": 1536,\n"}
+,{"stream_name":"stdout","time":94.9092056,"data":"  \"configurations_completed\": 1536,\n"}
+,{"stream_name":"stdout","time":94.909208988,"data":"  \"ranker_settings\": 6,\n"}
+,{"stream_name":"stdout","time":94.909212351,"data":"  \"fusion_families\": 4,\n"}
+,{"stream_name":"stdout","time":94.909215874,"data":"  \"not_distinct_novel_techniques\": true,\n"}
+,{"stream_name":"stdout","time":94.909219631,"data":"  \"distinct_rr_outcome_vectors\": 1536,\n"}
+,{"stream_name":"stdout","time":94.909223545,"data":"  \"nested_outer_baseline\": {\n"}
+,{"stream_name":"stdout","time":94.909226799,"data":"    \"mrr25\": 0.5799886057134808,\n"}
+,{"stream_name":"stdout","time":94.909230105,"data":"    \"top1\": 0.44871794871794873,\n"}
+,{"stream_name":"stdout","time":94.909233386,"data":"    \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":94.909236726,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.90923984,"data":"  \"nested_outer_selected\": {\n"}
+,{"stream_name":"stdout","time":94.909253049,"data":"    \"mrr25\": 0.6125964538160894,\n"}
+,{"stream_name":"stdout","time":94.909256404,"data":"    \"top1\": 0.4935897435897436,\n"}
+,{"stream_name":"stdout","time":94.90925973,"data":"    \"molecules\": 156\n"}
+,{"stream_name":"stdout","time":94.909263343,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.909266423,"data":"  \"absolute_mrr_delta\": 0.032607848102608764,\n"}
+,{"stream_name":"stdout","time":94.909270028,"data":"  \"paired_identity_bootstrap_delta95\": [\n"}
+,{"stream_name":"stdout","time":94.909273284,"data":"    -0.007103785948600188,\n"}
+,{"stream_name":"stdout","time":94.909276834,"data":"    0.07294274018875489\n"}
+,{"stream_name":"stdout","time":94.909280055,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.90928304,"data":"  \"selected_by_fold\": [\n"}
+,{"stream_name":"stdout","time":94.909286359,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.909289641,"data":"      \"outer\": 0,\n"}
+,{"stream_name":"stdout","time":94.909293024,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.909296394,"data":"        \"id\": 154,\n"}
+,{"stream_name":"stdout","time":94.909299658,"data":"        \"variant\": 0,\n"}
+,{"stream_name":"stdout","time":94.909302904,"data":"        \"leaves\": 7,\n"}
+,{"stream_name":"stdout","time":94.909306438,"data":"        \"rounds\": 80,\n"}
+,{"stream_name":"stdout","time":94.909309992,"data":"        \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.909313638,"data":"        \"shape\": 0.4,\n"}
+,{"stream_name":"stdout","time":94.909316876,"data":"        \"alpha\": 0.125\n"}
+,{"stream_name":"stdout","time":94.90932001,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.909323118,"data":"      \"inner_mrr25\": 0.6369989833814232,\n"}
+,{"stream_name":"stdout","time":94.909326625,"data":"      \"inner_reference_mrr25\": 0.559149506726978\n"}
+,{"stream_name":"stdout","time":94.909329742,"data":"    },\n"}
+,{"stream_name":"stdout","time":94.909332714,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.909335674,"data":"      \"outer\": 1,\n"}
+,{"stream_name":"stdout","time":94.909339031,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.909342268,"data":"        \"id\": 1530,\n"}
+,{"stream_name":"stdout","time":94.909345723,"data":"        \"variant\": 5,\n"}
+,{"stream_name":"stdout","time":94.909349016,"data":"        \"leaves\": 31,\n"}
+,{"stream_name":"stdout","time":94.909352419,"data":"        \"rounds\": 120,\n"}
+,{"stream_name":"stdout","time":94.909355745,"data":"        \"family\": \"clipped_z\",\n"}
+,{"stream_name":"stdout","time":94.909359294,"data":"        \"shape\": 6.0,\n"}
+,{"stream_name":"stdout","time":94.909362562,"data":"        \"alpha\": 0.125\n"}
+,{"stream_name":"stdout","time":94.909365811,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.909369015,"data":"      \"inner_mrr25\": 0.6455620224553305,\n"}
+,{"stream_name":"stdout","time":94.909372754,"data":"      \"inner_reference_mrr25\": 0.5804072663447664\n"}
+,{"stream_name":"stdout","time":94.909376224,"data":"    },\n"}
+,{"stream_name":"stdout","time":94.909379371,"data":"    {\n"}
+,{"stream_name":"stdout","time":94.909382628,"data":"      \"outer\": 2,\n"}
+,{"stream_name":"stdout","time":94.90938598299999,"data":"      \"config\": {\n"}
+,{"stream_name":"stdout","time":94.909389323,"data":"        \"id\": 179,\n"}
+,{"stream_name":"stdout","time":94.909392596,"data":"        \"variant\": 0,\n"}
+,{"stream_name":"stdout","time":94.909400701,"data":"        \"leaves\": 7,\n"}
+,{"stream_name":"stdout","time":94.909404623,"data":"        \"rounds\": 80,\n"}
+,{"stream_name":"stdout","time":94.909407863,"data":"        \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.909411418,"data":"        \"shape\": 3.2,\n"}
+,{"stream_name":"stdout","time":94.9094146,"data":"        \"alpha\": 0.1875\n"}
+,{"stream_name":"stdout","time":94.909417759,"data":"      },\n"}
+,{"stream_name":"stdout","time":94.909420632,"data":"      \"inner_mrr25\": 0.5918944189952594,\n"}
+,{"stream_name":"stdout","time":94.909424087,"data":"      \"inner_reference_mrr25\": 0.517611042930736\n"}
+,{"stream_name":"stdout","time":94.909427504,"data":"    }\n"}
+,{"stream_name":"stdout","time":94.909430547,"data":"  ],\n"}
+,{"stream_name":"stdout","time":94.9094339,"data":"  \"exploratory_all_oof_winner\": {\n"}
+,{"stream_name":"stdout","time":94.909437286,"data":"    \"id\": 933,\n"}
+,{"stream_name":"stdout","time":94.909440512,"data":"    \"variant\": 3,\n"}
+,{"stream_name":"stdout","time":94.909443908,"data":"    \"leaves\": 15,\n"}
+,{"stream_name":"stdout","time":94.909447199,"data":"    \"rounds\": 120,\n"}
+,{"stream_name":"stdout","time":94.909450619,"data":"    \"family\": \"softmax\",\n"}
+,{"stream_name":"stdout","time":94.909453879,"data":"    \"shape\": 0.8,\n"}
+,{"stream_name":"stdout","time":94.90945731,"data":"    \"alpha\": 0.375\n"}
+,{"stream_name":"stdout","time":94.909460679,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.909463975,"data":"  \"exploratory_winner_mrr\": 0.64417347000695,\n"}
+,{"stream_name":"stdout","time":94.909467196,"data":"  \"winner_requires_fresh_confirmation\": true,\n"}
+,{"stream_name":"stdout","time":94.909472898,"data":"  \"frozen_upstream_features_limit\": \"Precomputed analogue/library and chemical features remain frozen; nested claim applies to this downstream screen, not a full rebuild of upstream source features.\",\n"}
+,{"stream_name":"stdout","time":94.909476969,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":94.909480573,"data":"  \"actual_cuda_scoring\": true,\n"}
+,{"stream_name":"stdout","time":94.909484304,"data":"  \"maximum_cpu_gpu_score_error\": 0.0,\n"}
+,{"stream_name":"stdout","time":94.909488259,"data":"  \"gpu_evaluation_seconds\": 53.03715679700002,\n"}
+,{"stream_name":"stdout","time":94.909491692,"data":"  \"gpu_context_seconds\": {\n"}
+,{"stream_name":"stdout","time":94.909494971,"data":"    \"o0_i0\": 4.511606098000016,\n"}
+,{"stream_name":"stdout","time":94.909498292,"data":"    \"o0_i1\": 2.7966286050000235,\n"}
+,{"stream_name":"stdout","time":94.909501579,"data":"    \"o0_i2\": 4.633929045000002,\n"}
+,{"stream_name":"stdout","time":94.909504964,"data":"    \"o0_eval\": 5.847248180000008,\n"}
+,{"stream_name":"stdout","time":94.909508578,"data":"    \"o1_i0\": 4.34110739700003,\n"}
+,{"stream_name":"stdout","time":94.909512023,"data":"    \"o1_i1\": 2.666549148999991,\n"}
+,{"stream_name":"stdout","time":94.909515219,"data":"    \"o1_i2\": 4.646087221000016,\n"}
+,{"stream_name":"stdout","time":94.909518553,"data":"    \"o1_eval\": 5.810402487999966,\n"}
+,{"stream_name":"stdout","time":94.909522144,"data":"    \"o2_i0\": 4.08075721199998,\n"}
+,{"stream_name":"stdout","time":94.909525344,"data":"    \"o2_i1\": 3.260066144999996,\n"}
+,{"stream_name":"stdout","time":94.909528751,"data":"    \"o2_i2\": 4.444691574000046,\n"}
+,{"stream_name":"stdout","time":94.909532191,"data":"    \"o2_eval\": 5.676192460000038\n"}
+,{"stream_name":"stdout","time":94.909535666,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.909542815,"data":"  \"peak_cuda_allocated_bytes\": 497152,\n"}
+,{"stream_name":"stdout","time":94.909546533,"data":"  \"prepare\": {\n"}
+,{"stream_name":"stdout","time":94.909549873,"data":"    \"status\": \"passed_prepare_only\",\n"}
+,{"stream_name":"stdout","time":94.909553384,"data":"    \"fit_count\": 216,\n"}
+,{"stream_name":"stdout","time":94.909556863,"data":"    \"contexts\": 12,\n"}
+,{"stream_name":"stdout","time":94.909560118,"data":"    \"development_identities\": 156,\n"}
+,{"stream_name":"stdout","time":94.909563467,"data":"    \"maximum_candidates\": 716,\n"}
+,{"stream_name":"stdout","time":94.909566801,"data":"    \"cpu_fitting_seconds\": 75.21911915099997,\n"}
+,{"stream_name":"stdout","time":94.909570053,"data":"    \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":94.909573431,"data":"    \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":94.909576673,"data":"    \"external_or_test_labels_read\": false,\n"}
+,{"stream_name":"stdout","time":94.909580124,"data":"    \"arrow_bytes_at_exit\": 269184\n"}
+,{"stream_name":"stdout","time":94.909583589,"data":"  },\n"}
+,{"stream_name":"stdout","time":94.909586889,"data":"  \"hardware_scope\": \"T4 CUDA fusion/ranking; LightGBM fits use CPU inside the T4 host.\",\n"}
+,{"stream_name":"stdout","time":94.909590496,"data":"  \"efficiency_scope\": \"Shared feature/model caches and vectorized fusion; amortized timing is not 1536 independent full-pipeline runtimes.\",\n"}
+,{"stream_name":"stdout","time":94.909593805,"data":"  \"robustness_scope\": \"Nested identity generalization and numerical CPU/GPU parity, not an end-to-end spectral-stress improvement.\",\n"}
+,{"stream_name":"stdout","time":94.909597097,"data":"  \"evaluation_source_sha256\": \"cfe624c7f39fc8c7383fad5d156afd23274527eaedfc4eac00fa1b085eeaf2a3\",\n"}
+,{"stream_name":"stdout","time":94.909600497,"data":"  \"numeric_stability\": \"center before standardization; quantize fused float64 scores to 12 decimals; stable original candidate index breaks ties\",\n"}
+,{"stream_name":"stdout","time":94.909603724,"data":"  \"rmse_improvement\": null,\n"}
+,{"stream_name":"stdout","time":94.909606908,"data":"  \"external_or_test_read\": false,\n"}
+,{"stream_name":"stdout","time":94.909610212,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":94.909613289,"data":"  \"official_submission\": false,\n"}
+,{"stream_name":"stdout","time":94.909616548,"data":"  \"colab_tested\": false,\n"}
+,{"stream_name":"stdout","time":94.909619849,"data":"  \"pandas_imported\": false\n"}
+,{"stream_name":"stdout","time":94.90962321,"data":"}\n"}
+,{"stream_name":"stderr","time":97.949939021,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":97.949981923,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":98.164670643,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":98.164697459,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":98.980408154,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":99.052671919,"data":"[NbConvertApp] Writing 37981 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":101.52456933,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":102.04236064,"data":"[NbConvertApp] Writing 363483 bytes to __results__.html\n"}
+]

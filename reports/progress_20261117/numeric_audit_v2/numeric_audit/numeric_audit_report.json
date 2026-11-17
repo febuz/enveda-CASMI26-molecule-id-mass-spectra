@@ -1,0 +1,49 @@
+{
+  "status": "passed_numeric_audit",
+  "source_kernel": "develuse/casmi26-1536-nested-gpu-configurations/1",
+  "source_worker_sha256": "7527099e985960c1a8c4dcd722366bb8e97f60648340d5ce10aaa4a367395b47",
+  "gpu_name": "Tesla T4",
+  "actual_cuda": true,
+  "fitting_performed": false,
+  "new_model_selection": false,
+  "cases": 24,
+  "unique_identities": 12,
+  "configurations_per_case": 1536,
+  "family_results": {
+    "rrf": {
+      "max_abs_score_error": 0.0,
+      "mixtures_checked": 9216,
+      "same_top1": 9216,
+      "same_top25_set": 9216,
+      "same_true_reciprocal_rank": 9216
+    },
+    "rank_power": {
+      "max_abs_score_error": 6.661338147750939e-16,
+      "mixtures_checked": 9216,
+      "same_top1": 9216,
+      "same_top25_set": 9216,
+      "same_true_reciprocal_rank": 9216
+    },
+    "softmax": {
+      "max_abs_score_error": 4.3298697960381105e-15,
+      "mixtures_checked": 9216,
+      "same_top1": 9216,
+      "same_top25_set": 9216,
+      "same_true_reciprocal_rank": 9216
+    },
+    "clipped_z": {
+      "max_abs_score_error": 6.439293542825908e-15,
+      "mixtures_checked": 9216,
+      "same_top1": 9216,
+      "same_top25_set": 9216,
+      "same_true_reciprocal_rank": 9216
+    }
+  },
+  "maximum_score_error": 6.439293542825908e-15,
+  "fixed_tie_quantization_decimals": 12,
+  "stable_centered_standardization": true,
+  "scope": "Independent float64 NumPy/CUDA formula and rank checks on frozen measured-query candidate features. Not spectral-stress robustness or independent accuracy.",
+  "pandas_imported": false,
+  "seconds": 5.216502876999982,
+  "peak_cuda_allocated_bytes": 133632
+}

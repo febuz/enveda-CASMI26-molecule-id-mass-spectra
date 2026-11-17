@@ -1,0 +1,122 @@
+{
+  "status": "passed_nested_screen_only",
+  "configuration_count": 1536,
+  "configurations_completed": 1536,
+  "ranker_settings": 6,
+  "fusion_families": 4,
+  "not_distinct_novel_techniques": true,
+  "distinct_rr_outcome_vectors": 1536,
+  "nested_outer_baseline": {
+    "mrr25": 0.5799886057134808,
+    "top1": 0.44871794871794873,
+    "molecules": 156
+  },
+  "nested_outer_selected": {
+    "mrr25": 0.6125964538160894,
+    "top1": 0.4935897435897436,
+    "molecules": 156
+  },
+  "absolute_mrr_delta": 0.032607848102608764,
+  "paired_identity_bootstrap_delta95": [
+    -0.007103785948600188,
+    0.07294274018875489
+  ],
+  "selected_by_fold": [
+    {
+      "outer": 0,
+      "config": {
+        "id": 154,
+        "variant": 0,
+        "leaves": 7,
+        "rounds": 80,
+        "family": "softmax",
+        "shape": 0.4,
+        "alpha": 0.125
+      },
+      "inner_mrr25": 0.6369989833814232,
+      "inner_reference_mrr25": 0.559149506726978
+    },
+    {
+      "outer": 1,
+      "config": {
+        "id": 1530,
+        "variant": 5,
+        "leaves": 31,
+        "rounds": 120,
+        "family": "clipped_z",
+        "shape": 6.0,
+        "alpha": 0.125
+      },
+      "inner_mrr25": 0.6455620224553305,
+      "inner_reference_mrr25": 0.5804072663447664
+    },
+    {
+      "outer": 2,
+      "config": {
+        "id": 179,
+        "variant": 0,
+        "leaves": 7,
+        "rounds": 80,
+        "family": "softmax",
+        "shape": 3.2,
+        "alpha": 0.1875
+      },
+      "inner_mrr25": 0.5918944189952594,
+      "inner_reference_mrr25": 0.517611042930736
+    }
+  ],
+  "exploratory_all_oof_winner": {
+    "id": 933,
+    "variant": 3,
+    "leaves": 15,
+    "rounds": 120,
+    "family": "softmax",
+    "shape": 0.8,
+    "alpha": 0.375
+  },
+  "exploratory_winner_mrr": 0.64417347000695,
+  "winner_requires_fresh_confirmation": true,
+  "frozen_upstream_features_limit": "Precomputed analogue/library and chemical features remain frozen; nested claim applies to this downstream screen, not a full rebuild of upstream source features.",
+  "gpu_name": "Tesla T4",
+  "actual_cuda_scoring": true,
+  "maximum_cpu_gpu_score_error": 0.0,
+  "gpu_evaluation_seconds": 53.03715679700002,
+  "gpu_context_seconds": {
+    "o0_i0": 4.511606098000016,
+    "o0_i1": 2.7966286050000235,
+    "o0_i2": 4.633929045000002,
+    "o0_eval": 5.847248180000008,
+    "o1_i0": 4.34110739700003,
+    "o1_i1": 2.666549148999991,
+    "o1_i2": 4.646087221000016,
+    "o1_eval": 5.810402487999966,
+    "o2_i0": 4.08075721199998,
+    "o2_i1": 3.260066144999996,
+    "o2_i2": 4.444691574000046,
+    "o2_eval": 5.676192460000038
+  },
+  "peak_cuda_allocated_bytes": 497152,
+  "prepare": {
+    "status": "passed_prepare_only",
+    "fit_count": 216,
+    "contexts": 12,
+    "development_identities": 156,
+    "maximum_candidates": 716,
+    "cpu_fitting_seconds": 75.21911915099997,
+    "pandas_imported": false,
+    "gpu_used": false,
+    "external_or_test_labels_read": false,
+    "arrow_bytes_at_exit": 269184
+  },
+  "hardware_scope": "T4 CUDA fusion/ranking; LightGBM fits use CPU inside the T4 host.",
+  "efficiency_scope": "Shared feature/model caches and vectorized fusion; amortized timing is not 1536 independent full-pipeline runtimes.",
+  "robustness_scope": "Nested identity generalization and numerical CPU/GPU parity, not an end-to-end spectral-stress improvement.",
+  "evaluation_source_sha256": "cfe624c7f39fc8c7383fad5d156afd23274527eaedfc4eac00fa1b085eeaf2a3",
+  "numeric_stability": "center before standardization; quantize fused float64 scores to 12 decimals; stable original candidate index breaks ties",
+  "rmse_improvement": null,
+  "external_or_test_read": false,
+  "production_promoted": false,
+  "official_submission": false,
+  "colab_tested": false,
+  "pandas_imported": false
+}

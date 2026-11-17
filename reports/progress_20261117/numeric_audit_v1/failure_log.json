@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":7.83993294,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.839999015,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.840006153,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.84001027,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.470158987,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.470202754,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.470207302,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.470210222,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":23.724768363,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":23.724806048,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 65, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":23.7248116,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":23.724815266,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":23.724819048,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 56, in main\n"}
+,{"stream_name":"stderr","time":23.724822826,"data":"    assert max_error\u003c1e-10,rows\n"}
+,{"stream_name":"stderr","time":23.72482638,"data":"           ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":23.724832656,"data":"AssertionError: {'rrf': {'max_abs_score_error': 0.0, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'rank_power': {'max_abs_score_error': 6.661338147750939e-16, 'mixtures_checked': 9216, 'same_top1': 9214, 'same_top25_set': 9215, 'same_true_reciprocal_rank': 9208}, 'softmax': {'max_abs_score_error': 3.9968028886505635e-15, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'clipped_z': {'max_abs_score_error': 0.001072415415021899, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}}\n"}
+,{"stream_name":"stderr","time":23.927442715,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":23.927475699,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 65, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":23.927481687,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":23.927487734,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":23.927495841,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 56, in main\n"}
+,{"stream_name":"stderr","time":23.927498871,"data":"    assert max_error\u003c1e-10,rows\n"}
+,{"stream_name":"stderr","time":23.927501516,"data":"           ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":23.92750595,"data":"AssertionError: {'rrf': {'max_abs_score_error': 0.0, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'rank_power': {'max_abs_score_error': 6.661338147750939e-16, 'mixtures_checked': 9216, 'same_top1': 9214, 'same_top25_set': 9215, 'same_true_reciprocal_rank': 9208}, 'softmax': {'max_abs_score_error': 3.9968028886505635e-15, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'clipped_z': {'max_abs_score_error': 0.001072415415021899, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}}\n"}
+,{"stream_name":"stderr","time":23.927522229,"data":"\n"}
+,{"stream_name":"stderr","time":23.927525129,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":23.927527868,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 65, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":23.927530637,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":23.927533222,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":23.927535898,"data":"  File \"/kaggle/working/audit_project/audit_fusions.py\", line 56, in main\n"}
+,{"stream_name":"stderr","time":23.927538549,"data":"    assert max_error\u003c1e-10,rows\n"}
+,{"stream_name":"stderr","time":23.927541117,"data":"           ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":23.927544115,"data":"AssertionError: {'rrf': {'max_abs_score_error': 0.0, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'rank_power': {'max_abs_score_error': 6.661338147750939e-16, 'mixtures_checked': 9216, 'same_top1': 9214, 'same_top25_set': 9215, 'same_true_reciprocal_rank': 9208}, 'softmax': {'max_abs_score_error': 3.9968028886505635e-15, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}, 'clipped_z': {'max_abs_score_error': 0.001072415415021899, 'mixtures_checked': 9216, 'same_top1': 9216, 'same_top25_set': 9216, 'same_true_reciprocal_rank': 9216}}\n"}
+,{"stream_name":"stderr","time":26.966558493,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":26.967252276,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":26.967272247,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=600)\n"}
+,{"stream_name":"stderr","time":26.967277499,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":26.967281847,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":26.967285858,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":26.967289153,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":26.967292967,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":26.967297229,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":26.967300869,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":26.967304387,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":26.967308479,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":26.967313017,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":26.967316375,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":26.96732029,"data":"/tmp/ipykernel_22/3925316165.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":26.967324345,"data":"      7 CACHE=next(INPUT.rglob(\"contexts.json\")).parent\n"}
+,{"stream_name":"stderr","time":26.967337767,"data":"      8 OUT=WORK/\"numeric_audit\";OUT.mkdir(exist_ok=True)\n"}
+,{"stream_name":"stderr","time":26.967341633,"data":"----\u003e 9 subprocess.run([sys.executable,str(PROJECT/\"audit_fusions.py\"),\"--cache\",str(CACHE),\"--out\",str(OUT)],check=True,env={**os.environ,\"OMP_NUM_THREADS\":\"2\",\"OPENBLAS_NUM_THREADS\":\"2\"})\n"}
+,{"stream_name":"stderr","time":26.967346065,"data":"\n"}
+,{"stream_name":"stderr","time":26.967349443,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":26.967352972,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":26.967356447,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":26.967359894,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":26.96736373,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":26.967367127,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":26.967370779,"data":"\n"}
+,{"stream_name":"stderr","time":26.967375617,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/audit_project/audit_fusions.py', '--cache', '/kaggle/input/notebooks/develuse/casmi26-1536-nested-gpu-configurations/nested_screen', '--out', '/kaggle/working/numeric_audit']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":26.967379988,"data":"\n"}
+,{"stream_name":"stderr","time":29.260654567,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":29.260684906,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":29.437057421,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":29.43708208,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30.259167012,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":30.339465518,"data":"[NbConvertApp] Writing 33099 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":33.087411371,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":33.634002921,"data":"[NbConvertApp] Writing 356290 bytes to __results__.html\n"}
+]

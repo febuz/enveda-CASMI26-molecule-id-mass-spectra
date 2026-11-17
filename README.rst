@@ -42,9 +42,28 @@ Artifacts
 * `Quantum chemistry <docs/QUANTUM_CHEMISTRY_CASMI_2026-11-16.rst>`_ and
   `public-library robustness <docs/PUBLIC_LIBRARY_ROBUSTNESS_2026-11-16.rst>`_:
   measured scope and limitations of the first probes.
+* `Measured progress, 17 November <docs/PROGRESS_LAST24H_2026-11-17.rst>`_:
+  matched-panel accuracy, uncertainty, robustness and RMSE scope.
+* `1,536 configurations <docs/NESTED_SCREEN_1536_2026-11-17.rst>`_:
+  nested downstream evaluation and independent NumPy/CUDA numerical repair.
+* `Live Colab demonstration <docs/COLAB_LIVE_DEMO_2026-11-17.rst>`_:
+  actual T4 execution; FP32 passes, reduced precision rejected, private phases
+  explicitly NOT RUN pending secret access.
 
 Current evidence
 ----------------
+
+Latest: soft specialists on the reused 332-identity external panel improve MRR
+0.283401 to 0.296368 and top1 72/332 to 79/332. The downstream nested screen
+on 156 existing development identities improves MRR 0.579989 to 0.612596, but
+its paired interval includes zero. These are different cohorts. Neither is an
+official competition score; no comparable before/after RMSE is established.
+
+Colab executed DreaMS FP32 and own-transformer numerical fixtures on a real
+Tesla T4. FP16 errored and BF16 failed numerical stability. SynapseML, H2O and
+the trained checkpoint are still NOT RUN on Colab. See the dated documents
+above and VERSIONS.json for precise scope. The older conditional-catalogue
+audit below guarantees target presence and overstates open-world performance.
 
 The fixed Kaggle CPU audit (156 development / 120 audit identities) improves
 MRR@25 from **0.40266 to 0.60932**, an absolute **+0.20666** and relative **+51.32%**.
@@ -59,8 +78,9 @@ tested on three positive fixture spectra; MIST on eight public MSG cached inputs
 GLACIER checkpoint format was verified, but its forward pass remains untested.
 These checks do not establish their quality contribution to the ensemble.
 
-Further neural and specialist integrations remain experimental; Colab parity
-is pending. Current production remains the frozen submitted fragment ensemble.
+Further neural and specialist integrations remain experimental; full trained
+pipeline Colab parity is pending. Current production remains the frozen
+submitted fragment ensemble.
 The historical baseline evidence is retained below for comparison of methods
 and platforms, not a direct comparison of different audit cohorts.
 
@@ -76,7 +96,7 @@ and platforms, not a direct comparison of different audit cohorts.
   The analogue baseline's holdout MRR@25 is 0.388. The candidate has no proven
   holdout improvement and is not promoted to the production selection.
 * There is no official public leaderboard score for our version yet.
-* Colab GPU validation remains pending. The SynapseML and H2O Sparkling Water
+* Full trained-pipeline Colab validation remains pending. The SynapseML and H2O Sparkling Water
   branches now complete on Kaggle CPU through Polars/Arrow/native Parquet and
   PySpark, with no pandas import. Their reused-audit scores and selection
   outcomes are recorded separately; a functionality pass does not establish
