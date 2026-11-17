@@ -1130,7 +1130,7 @@
   },
   {
     "recorded_utc": "2026-11-17T12:07:27.366703+00:00",
-    "git_commit": null,
+    "git_commit": "c22a9f8f89da369f76bd62e7d11444fac9acec22",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1148,11 +1148,11 @@
     "model": "Catalogue coverage and dilution diagnostic; no model fit",
     "failure_log": "reports/progress_20261117/coverage_v1/failure_decoded.log",
     "notes": "Candidate scan and post-generation verification completed, then strict final guard failed on transitive pandas import. Original source preserved; no success or MRR claim.",
-    "updated_utc": "2026-11-17T12:07:27.368247+00:00"
+    "updated_utc": "2026-11-17T12:29:33.912839+00:00"
   },
   {
     "recorded_utc": "2026-11-17T12:07:27.376612+00:00",
-    "git_commit": null,
+    "git_commit": "c22a9f8f89da369f76bd62e7d11444fac9acec22",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1171,7 +1171,7 @@
     "model": "Same catalogue audit in allowlisted Python -S runtime without pandas",
     "validation_protocol": "Reused332 external identities; observed-mass catalogue filtering before label-aware verified-hit lower bound; no ranking or new MRR measurement",
     "notes": "Kaggle v3 completed; source and runtime hashes match. Same per-identity CSV as original final-guard failure. Union catalogue verifies201/332 vs135/332, +66 identities; lower bounds only. Median expanded1147.5 raw candidates vs41 baseline. No ranking/MRR improvement measured; reused panel, no production promotion.",
-    "updated_utc": "2026-11-17T12:22:02.420005+00:00",
+    "updated_utc": "2026-11-17T12:29:33.915541+00:00",
     "kaggle_runtime_seconds": 296.793700967,
     "candidate_generation_seconds": 83.22793390100003,
     "verified_candidate_recall_lower_bound": 0.6054216867469879,
@@ -1184,7 +1184,7 @@
   },
   {
     "recorded_utc": "2026-11-17T12:22:02.426229+00:00",
-    "git_commit": null,
+    "git_commit": "c22a9f8f89da369f76bd62e7d11444fac9acec22",
     "code_sha256": "1227bcdc733bb987b1c2af03b99ebad6b736c8a50ef9dbf6e5342c853fe803fc",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1201,7 +1201,7 @@
     "kaggle_tested": true,
     "gpu_used": false,
     "notes": "All source hashes and coverage input report hash verified. 5ppm floor.003Da retains201 verified hits and cuts raw candidate associations65.40% on mass-consistency-preselected reused panel. No production tolerance change, ranking/MRR gain, independent generalization or GPU claim.",
-    "updated_utc": "2026-11-17T12:27:59.910738+00:00",
+    "updated_utc": "2026-11-17T12:29:33.917651+00:00",
     "kaggle_runtime_seconds": 214.080364019,
     "pandas_imported": false,
     "peak_rss_mib": 276.9375,
