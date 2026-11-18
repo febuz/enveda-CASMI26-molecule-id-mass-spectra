@@ -134,9 +134,11 @@ def bind_commit(commit):
   if row.get('git_commit'):continue
   h=row.get('code_sha256')
   if h==code_hash() or h in matching:
-   row['git_commit']=commit
-   if h in matching:row['code_source_path']=matching[h];row['git_binding_scope']='Committed snapshot contains exact worker source; not an invented historical execution commit'
-   record(row)
+   binding={'version':row['version'],'git_commit':commit}
+   if h in matching:binding['code_source_path']=matching[h];binding['git_binding_scope']='Committed snapshot contains exact worker source; not an invented historical execution commit'
+   # A background run may have updated its status since rows was read. Apply
+   # only binding fields so publication cannot revert a newer remote result.
+   record(binding)
 
 def main():
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
