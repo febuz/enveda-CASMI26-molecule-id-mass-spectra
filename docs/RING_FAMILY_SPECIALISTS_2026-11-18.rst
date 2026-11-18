@@ -1348,3 +1348,252 @@ Extra measured data outcome
   "pandas_imported": false,
   "seconds": 111.17498637400001
 }
+
+Identification development outcome
+-----------------------------------
+
+{
+  "status": "completed_ring_routing_development_ablation",
+  "cohorts": {
+    "external332": {
+      "baseline": {
+        "mrr25": 0.283400790140248,
+        "top1": 0.21686746987951808,
+        "top25": 0.4066265060240964,
+        "molecules": 332
+      },
+      "variants": {
+        "raw_w0.25_protect0": {
+          "mrr25": 0.28341513322688017,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 1.4343086632243249e-05,
+          "exploratory_ci95": [
+            0.0,
+            4.302925989672975e-05
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "raw_w0.25_protect1": {
+          "mrr25": 0.28341513322688017,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 1.4343086632243249e-05,
+          "exploratory_ci95": [
+            0.0,
+            4.302925989672975e-05
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "raw_w0.5_protect0": {
+          "mrr25": 0.28343771355819547,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 3.692341794751436e-05,
+          "exploratory_ci95": [
+            -1.3039169665675665e-05,
+            0.00011705162307571953
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "raw_w0.5_protect1": {
+          "mrr25": 0.28343771355819547,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 3.692341794751436e-05,
+          "exploratory_ci95": [
+            -1.3039169665675665e-05,
+            0.00011705162307571953
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.25_protect0": {
+          "mrr25": 0.28341513322688017,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 1.4343086632243249e-05,
+          "exploratory_ci95": [
+            0.0,
+            4.302925989672975e-05
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.25_protect1": {
+          "mrr25": 0.28341513322688017,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 1.4343086632243249e-05,
+          "exploratory_ci95": [
+            0.0,
+            4.302925989672975e-05
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.5_protect0": {
+          "mrr25": 0.2834442331430283,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 4.344300278035219e-05,
+          "exploratory_ci95": [
+            0.0,
+            0.00011792361754711208
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.5_protect1": {
+          "mrr25": 0.2834442331430283,
+          "top1": 0.21686746987951808,
+          "top25": 0.4066265060240964,
+          "molecules": 332,
+          "mrr_delta": 4.344300278035219e-05,
+          "exploratory_ci95": [
+            0.0,
+            0.00011792361754711208
+          ],
+          "placebo_mrr25": 0.283400790140248,
+          "top1_losses_net": 0
+        }
+      }
+    },
+    "consumed128": {
+      "baseline": {
+        "mrr25": 0.6781711647727273,
+        "top1": 0.5625,
+        "top25": 0.9609375,
+        "molecules": 128
+      },
+      "variants": {
+        "raw_w0.25_protect0": {
+          "mrr25": 0.6781711647727273,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": 0.0,
+          "exploratory_ci95": [
+            0.0,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781711647727272,
+          "top1_losses_net": 0
+        },
+        "raw_w0.25_protect1": {
+          "mrr25": 0.6781711647727273,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": 0.0,
+          "exploratory_ci95": [
+            0.0,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781711647727272,
+          "top1_losses_net": 0
+        },
+        "raw_w0.5_protect0": {
+          "mrr25": 0.6781542545995671,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": -1.691017316017313e-05,
+          "exploratory_ci95": [
+            -5.073051948051939e-05,
+            0.0
+          ],
+          "placebo_mrr25": 0.678154254599567,
+          "top1_losses_net": 0
+        },
+        "raw_w0.5_protect1": {
+          "mrr25": 0.6781542545995671,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": -1.691017316017313e-05,
+          "exploratory_ci95": [
+            -5.073051948051939e-05,
+            0.0
+          ],
+          "placebo_mrr25": 0.678154254599567,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.25_protect0": {
+          "mrr25": 0.6781711647727273,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": 0.0,
+          "exploratory_ci95": [
+            0.0,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781711647727272,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.25_protect1": {
+          "mrr25": 0.6781711647727273,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": 0.0,
+          "exploratory_ci95": [
+            0.0,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781711647727272,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.5_protect0": {
+          "mrr25": 0.6781542545995671,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": -1.691017316017313e-05,
+          "exploratory_ci95": [
+            -5.073051948051939e-05,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781049332611833,
+          "top1_losses_net": 0
+        },
+        "prior_corrected_w0.5_protect1": {
+          "mrr25": 0.6781542545995671,
+          "top1": 0.5625,
+          "top25": 0.9609375,
+          "molecules": 128,
+          "mrr_delta": -1.691017316017313e-05,
+          "exploratory_ci95": [
+            -5.073051948051939e-05,
+            0.0
+          ],
+          "placebo_mrr25": 0.6781049332611833,
+          "top1_losses_net": 0
+        }
+      }
+    }
+  },
+  "chosen": null,
+  "supported_positive_queries": 390,
+  "training_identity_overlap": 0,
+  "independent_metric_spot_checks": 32,
+  "class_ties_use_average_rank": true,
+  "query_true_family_used": false,
+  "new_strict256_inputs_mounted": false,
+  "model_or_expert_fitted_on_evaluation": false,
+  "production_promoted": false,
+  "scope": "8 fixed soft consistency variants plus paired family-probability placebos on460 consumed development identities. Not new confirmation or trained per-family ranking experts.",
+  "pandas_imported": false,
+  "seconds": 764.7063984260001
+}
