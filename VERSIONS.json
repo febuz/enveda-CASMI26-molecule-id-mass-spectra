@@ -8102,5 +8102,315 @@
     "updated_utc": "2026-11-18T14:32:24.778947+00:00",
     "code_source_path": "experiments/physics_router_20261118/train_normalized_experts.py",
     "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+  },
+  {
+    "recorded_utc": "2026-11-18T14:32:52.353514+00:00",
+    "git_commit": null,
+    "code_sha256": "41c8c369c05bd6fa4e39adcdf0fcb263235153b5eef96b22768c86854317d9d2",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.physics.mass_confound.v1",
+    "status": "completed_quantum_size_confound_diagnostic",
+    "kernel_version": 1,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "kaggle_runtime_seconds": 5.470453329999998,
+    "quantum_mass_diagnostic": {
+      "ion_regime": {
+        "training_prior_control": {
+          "accuracy": 0.29213483146067415,
+          "top2_accuracy": 0.6292134831460674,
+          "macro_f1_present_classes": 0.11304347826086956,
+          "balanced_accuracy_present_classes": 0.25,
+          "log_loss": 1.353494364334325,
+          "brier_multiclass": 0.73376520931815,
+          "ece_5bins": 0.011732571854242924,
+          "macro_ovr_auc_supported_classes": 0.5,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 13,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "1": {
+              "support": 26,
+              "precision": 0.29213483146067415,
+              "recall": 1.0
+            },
+            "2": {
+              "support": 30,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "3": {
+              "support": 20,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        "precursor_mass_only_control": {
+          "accuracy": 0.29213483146067415,
+          "top2_accuracy": 0.5617977528089888,
+          "macro_f1_present_classes": 0.22164276401564534,
+          "balanced_accuracy_present_classes": 0.24839743589743588,
+          "log_loss": 1.3764327370115121,
+          "brier_multiclass": 0.7445386813956058,
+          "ece_5bins": 0.03725056386184362,
+          "macro_ovr_auc_supported_classes": 0.5201297490201516,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 13,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "1": {
+              "support": 26,
+              "precision": 0.28846153846153844,
+              "recall": 0.5769230769230769
+            },
+            "2": {
+              "support": 30,
+              "precision": 0.27586206896551724,
+              "recall": 0.26666666666666666
+            },
+            "3": {
+              "support": 20,
+              "precision": 0.5,
+              "recall": 0.15
+            }
+          }
+        },
+        "selected_model": {
+          "accuracy": 0.38202247191011235,
+          "top2_accuracy": 0.6067415730337079,
+          "macro_f1_present_classes": 0.32602823321814567,
+          "balanced_accuracy_present_classes": 0.34615384615384615,
+          "log_loss": 1.3248322085386606,
+          "brier_multiclass": 0.7186451789851817,
+          "ece_5bins": 0.04422762510619928,
+          "macro_ovr_auc_supported_classes": 0.6058976269822564,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 13,
+              "precision": 0.25,
+              "recall": 0.23076923076923078
+            },
+            "1": {
+              "support": 26,
+              "precision": 0.4146341463414634,
+              "recall": 0.6538461538461539
+            },
+            "2": {
+              "support": 30,
+              "precision": 0.42857142857142855,
+              "recall": 0.4
+            },
+            "3": {
+              "support": 20,
+              "precision": 0.25,
+              "recall": 0.1
+            }
+          }
+        },
+        "mass_control_temperature_from_development": 2.0,
+        "selected_minus_mass_accuracy": {
+          "delta": 0.0898876404494382,
+          "ci95": [
+            -0.03297619047619047,
+            0.2235294117647059
+          ],
+          "scaffold_groups": 78
+        },
+        "selected_minus_histogram_accuracy": {
+          "delta": 0.0898876404494382,
+          "ci95": [
+            -0.03572504302925989,
+            0.21951219512195122
+          ],
+          "scaffold_groups": 78
+        }
+      },
+      "raw_curvature": {
+        "training_prior_control": {
+          "accuracy": 0.4606741573033708,
+          "top2_accuracy": 1.0,
+          "macro_f1_present_classes": 0.3153846153846154,
+          "balanced_accuracy_present_classes": 0.5,
+          "log_loss": 0.6931471805599453,
+          "brier_multiclass": 0.5,
+          "ece_5bins": 0.0393258426966292,
+          "macro_ovr_auc_supported_classes": 0.5,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 41,
+              "precision": 0.4606741573033708,
+              "recall": 1.0
+            },
+            "1": {
+              "support": 48,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          }
+        },
+        "precursor_mass_only_control": {
+          "accuracy": 0.6404494382022472,
+          "top2_accuracy": 1.0,
+          "macro_f1_present_classes": 0.6326109391124872,
+          "balanced_accuracy_present_classes": 0.6559959349593496,
+          "log_loss": 0.5485138507148731,
+          "brier_multiclass": 0.3938913692448694,
+          "ece_5bins": 0.14450046804193367,
+          "macro_ovr_auc_supported_classes": 0.8020833333333334,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 41,
+              "precision": 0.5737704918032787,
+              "recall": 0.8536585365853658
+            },
+            "1": {
+              "support": 48,
+              "precision": 0.7857142857142857,
+              "recall": 0.4583333333333333
+            }
+          }
+        },
+        "selected_model": {
+          "accuracy": 0.7415730337078652,
+          "top2_accuracy": 1.0,
+          "macro_f1_present_classes": 0.7415730337078651,
+          "balanced_accuracy_present_classes": 0.7461890243902439,
+          "log_loss": 0.4865978867429954,
+          "brier_multiclass": 0.32366036908823037,
+          "ece_5bins": 0.025346520270861487,
+          "macro_ovr_auc_supported_classes": 0.8465447154471545,
+          "identities": 89,
+          "per_class": {
+            "0": {
+              "support": 41,
+              "precision": 0.6875,
+              "recall": 0.8048780487804879
+            },
+            "1": {
+              "support": 48,
+              "precision": 0.8048780487804879,
+              "recall": 0.6875
+            }
+          }
+        },
+        "mass_control_temperature_from_development": 0.7,
+        "selected_minus_mass_accuracy": {
+          "delta": 0.10112359550561797,
+          "ci95": [
+            -0.010326271666477847,
+            0.2053778534609721
+          ],
+          "scaffold_groups": 78
+        },
+        "selected_minus_histogram_accuracy": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "scaffold_groups": 78
+        }
+      }
+    },
+    "notes": "Precursor-only/prior controls and scaffold-clustered intervals; no model reselected; reused scaffold panel, not identification confirmation.",
+    "updated_utc": "2026-11-18T14:32:52.353535+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T14:34:12.407183+00:00",
+    "git_commit": null,
+    "code_sha256": "a78436190605fd1e3715aca0b80b9eb80f03089fdc0980955a4241bfb688c0d1",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.physics.classifier.ring_family.v1",
+    "status": "completed_reused_scaffold_classification",
+    "class_task": "ring_family",
+    "class_accuracy": 0.39461883408071746,
+    "class_macro_auc": 0.7529545945264253,
+    "class_log_loss": 1.553906252847845,
+    "class_count": 9,
+    "class_validation_identities": 446,
+    "class_validation_scope": "reused scaffold validation; not identification MRR or fresh confirmation",
+    "kernel_version": 1,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "model": "hybrid SynapseML LightGBM",
+    "model_sha256": "c7e4c683a0f8d57c7f09bea14babafe38eb8cc7c8303e9818dc1d6dd81a0ff89",
+    "histogram_control_accuracy": 0.336322869955157,
+    "campaign_runtime_seconds": 319.728581973,
+    "notes": "Development-selected class model; actual native/JVM parity. Complete 9-model suite runtime stored once at campaign level. No official-score or medal attribution.",
+    "updated_utc": "2026-11-18T14:34:12.407321+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T14:34:12.413707+00:00",
+    "git_commit": null,
+    "code_sha256": "a78436190605fd1e3715aca0b80b9eb80f03089fdc0980955a4241bfb688c0d1",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.physics.classifier.ion_regime.v1",
+    "status": "completed_reused_scaffold_classification",
+    "class_task": "ion_regime",
+    "class_accuracy": 0.38202247191011235,
+    "class_macro_auc": 0.6058976269822564,
+    "class_log_loss": 1.3248322085386606,
+    "class_count": 4,
+    "class_validation_identities": 89,
+    "class_validation_scope": "reused scaffold validation; not identification MRR or fresh confirmation",
+    "kernel_version": 1,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "model": "hybrid SynapseML LightGBM",
+    "model_sha256": "81896386114fa6a18e2960847dea0bf55b25771276ebcd4bf32fcfe4003ca7a5",
+    "histogram_control_accuracy": 0.29213483146067415,
+    "campaign_runtime_seconds": 319.728581973,
+    "notes": "Development-selected class model; actual native/JVM parity. Complete 9-model suite runtime stored once at campaign level. No official-score or medal attribution.",
+    "updated_utc": "2026-11-18T14:34:12.413713+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T14:34:12.419709+00:00",
+    "git_commit": null,
+    "code_sha256": "a78436190605fd1e3715aca0b80b9eb80f03089fdc0980955a4241bfb688c0d1",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.physics.classifier.raw_curvature.v1",
+    "status": "completed_reused_scaffold_classification",
+    "class_task": "raw_curvature",
+    "class_accuracy": 0.7415730337078652,
+    "class_macro_auc": 0.8465447154471545,
+    "class_log_loss": 0.4865978867429954,
+    "class_count": 2,
+    "class_validation_identities": 89,
+    "class_validation_scope": "reused scaffold validation; not identification MRR or fresh confirmation",
+    "kernel_version": 1,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "model": "histogram SynapseML LightGBM",
+    "model_sha256": "60402e3fb5981f37a12dc58ac4b8b41ba35c718315c15486d818e873d20069ee",
+    "histogram_control_accuracy": 0.7415730337078652,
+    "campaign_runtime_seconds": 319.728581973,
+    "notes": "Development-selected class model; actual native/JVM parity. Complete 9-model suite runtime stored once at campaign level. No official-score or medal attribution.",
+    "updated_utc": "2026-11-18T14:34:12.419713+00:00"
   }
 ]

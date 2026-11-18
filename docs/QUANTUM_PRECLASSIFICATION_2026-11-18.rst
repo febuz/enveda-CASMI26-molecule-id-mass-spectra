@@ -120,7 +120,15 @@ Actual CPU/CUDA minimum cosine: 0.999999940.
 The ion task has only89 validation identities; some ring families have1-4.
 Do not interpret these scores as reliable performance for every subcategory.
 
-The precursor-size confound diagnostic has no completed receipt yet.
+Size-confound and uncertainty control
+-------------------------------------
+
+ion_regime: precursor-only accuracy 0.2921, AUC 0.5201; selected-minus-mass accuracy +0.0899, scaffold-bootstrap95% interval [-0.03297619047619047, 0.2235294117647059].
+
+raw_curvature: precursor-only accuracy 0.6404, AUC 0.8021; selected-minus-mass accuracy +0.1011, scaffold-bootstrap95% interval [-0.010326271666477847, 0.2053778534609721].
+
+Models were not reselected after this diagnostic. Mass correlations are retained
+in the JSON receipt. A learnable raw descriptor need not be a useful CID regime.
 
 Actual ranking experts and controls
 -------------------------------------
@@ -145,7 +153,9 @@ Unnormalized v1: selected_domain_guarded_experts, 46 actual fits, 233.27s worker
 Development selection: global_w0.5_protect1; smallest MRR delta across the four scenarios +0.005286.
 Physics variants beating all matched controls in every scenario: 0.
 
-Loss-scale-normalized follow-up: no completed ranking receipt yet.
+Loss-scale-normalized follow-up: selected_domain_guarded_experts, 46 actual fits, 220.04s worker time.
+Development selection: global_w0.5_protect1; smallest MRR delta across the four scenarios +0.005286.
+Physics variants beating all matched controls in every scenario: 0.
 
 The development gate requires positive worst-source/OOF MRR delta without
 net top1 loss. A quantum-specific claim additionally requires beating all matched
