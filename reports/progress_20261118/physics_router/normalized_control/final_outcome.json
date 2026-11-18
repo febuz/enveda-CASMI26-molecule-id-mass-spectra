@@ -1,0 +1,1425 @@
+{
+  "status": "selected_domain_guarded_experts",
+  "chosen": {
+    "name": "global_w0.5_protect1",
+    "worst_domain_delta": 0.005285699543512043,
+    "max_top1_loss": 0,
+    "results": {
+      "oof_external332": {
+        "mrr25": 0.29612563614017945,
+        "baseline_mrr25": 0.283400790140248,
+        "delta": 0.012724845999931468,
+        "top1": 0.21686746987951808,
+        "molecules": 332
+      },
+      "oof_consumed128": {
+        "mrr25": 0.6850587346681096,
+        "baseline_mrr25": 0.6781711647727273,
+        "delta": 0.006887569895382395,
+        "top1": 0.5625,
+        "molecules": 128
+      },
+      "source_transfer_external332": {
+        "mrr25": 0.2897225722164865,
+        "baseline_mrr25": 0.283400790140248,
+        "delta": 0.0063217820762385205,
+        "top1": 0.21686746987951808,
+        "molecules": 332
+      },
+      "source_transfer_consumed128": {
+        "mrr25": 0.6834568643162393,
+        "baseline_mrr25": 0.6781711647727273,
+        "delta": 0.005285699543512043,
+        "top1": 0.5625,
+        "molecules": 128
+      }
+    }
+  },
+  "candidates": [
+    {
+      "name": "global_w0.1_protect0",
+      "worst_domain_delta": 0.00018601190476190475,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2883173776813496,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.004916587541101617,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6783571766774892,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.00018601190476190475,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2887920757797002,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005391285639452219,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6861758770743146,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.008004712301587301,
+          "top1": 0.578125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "global_w0.1_protect1",
+      "worst_domain_delta": 0.00018601190476190475,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28826359110647864,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.004862800966230704,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6783571766774892,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.00018601190476190475,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28873828920482925,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005337499064581306,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6783633770743146,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.00019221230158730145,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "global_w0.25_protect0",
+      "worst_domain_delta": 0.0011462842712842713,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2899831411937644,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.006582351053516441,
+          "top1": 0.21987951807228914,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6793174490440115,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0011462842712842713,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2887837089791647,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005382918838916744,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6944484365867732,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.016277271814045986,
+          "top1": 0.5859375,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "global_w0.25_protect1",
+      "worst_domain_delta": 0.0011462842712842713,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28842333052250796,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005022540382259986,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6793174490440115,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0011462842712842713,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28872992240429385,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0053291322640458315,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6827296865867732,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0045585218140459845,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "global_w0.5_protect0",
+      "worst_domain_delta": 0.004774166805416808,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.30119950303633547,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.017798712896087518,
+          "top1": 0.22590361445783133,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6850587346681096,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.006887569895382395,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28977635879135744,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.006375568651109433,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6829453315781441,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.004774166805416808,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "global_w0.5_protect1",
+      "worst_domain_delta": 0.005285699543512043,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.29612563614017945,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.012724845999931468,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6850587346681096,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.006887569895382395,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2897225722164865,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0063217820762385205,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6834568643162393,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.005285699543512043,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.1_protect0",
+      "worst_domain_delta": 1.860119047619052e-05,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28639776806192474,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0029969779216767168,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6781897659632035,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 1.860119047619052e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2873561372202677,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003955347080019683,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6859898651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.007818700396825397,
+          "top1": 0.578125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.1_protect1",
+      "worst_domain_delta": 6.200396825396695e-06,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28629736645549897,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0028965763152510138,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6781897659632035,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 1.860119047619052e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2873333186733527,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003932528533104751,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6781773651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.200396825396695e-06,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.25_protect0",
+      "worst_domain_delta": 6.937324371534881e-05,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2865323318503687,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003131541710120731,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6782405380164427,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.937324371534881e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28737016391528303,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003969373775035039,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.692960341348678,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.014789176575950747,
+          "top1": 0.5859375,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.25_protect1",
+      "worst_domain_delta": 6.937324371534881e-05,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.286431930243943,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003031140103695029,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6782405380164427,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.937324371534881e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2873473453683681,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003946555228120106,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.681241591348678,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0030704265759507457,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.5_protect0",
+      "worst_domain_delta": -0.0009727013437950945,
+      "max_top1_loss": 1,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2934730400711974,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.010072249930949434,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6771984634289321,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": -0.0009727013437950945,
+          "top1": 0.5546875,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28861424279490405,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005213452654656087,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6843646024114773,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.006193437638750141,
+          "top1": 0.5703125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "physics_w0.5_protect1",
+      "worst_domain_delta": 0.002026770972083472,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.29287063043264316,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.009469840292395218,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6811047134289321,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0029335486562049057,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2885914242479891,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005190634107741155,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6801979357448107,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.002026770972083472,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.1_protect0",
+      "worst_domain_delta": 6.121482683982689e-05,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2859101026675095,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.002509312527261561,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6782323795995671,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.121482683982689e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28638967889364214,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0029888887533941434,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6859898651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.007818700396825397,
+          "top1": 0.578125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.1_protect1",
+      "worst_domain_delta": 6.200396825396695e-06,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2859002593727619,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.002499469232513943,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6782323795995671,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.121482683982689e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2863731291782972,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0029723390380492474,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6781773651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.200396825396695e-06,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.25_protect0",
+      "worst_domain_delta": -0.00015553205931495437,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28651076160578365,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003109971465535666,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6780156327134124,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": -0.00015553205931495437,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2864165721810775,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0030157820408295995,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.686973796945014,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.008802632172286778,
+          "top1": 0.578125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.25_protect1",
+      "worst_domain_delta": -0.00015553205931495437,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.286500918311036,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0031001281707880484,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6780156327134124,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": -0.00015553205931495437,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28640002246573265,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0029992323254847035,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.679161296945014,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0009901321722867774,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.5_protect0",
+      "worst_domain_delta": 0.0021893601190476186,
+      "max_top1_loss": 1,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2943836673875074,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.010982877247259382,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6803605248917749,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0021893601190476186,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28632822049811213,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.002927430357864167,
+          "top1": 0.21385542168674698,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6926869137806637,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.01451574900793651,
+          "top1": 0.5859375,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "ring_w0.5_protect1",
+      "worst_domain_delta": 0.0021893601190476194,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.29387181606063123,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.010471025920383249,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6803605248917749,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0021893601190476194,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28781769487915276,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.004416904738904813,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6809681637806637,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0027969990079365075,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.1_protect0",
+      "worst_domain_delta": 1.860119047619052e-05,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2862682665393509,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0028674763991029047,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6781897659632035,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 1.860119047619052e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2873226700181258,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003921879877877782,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6859898651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.007818700396825397,
+          "top1": 0.578125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.1_protect1",
+      "worst_domain_delta": 6.200396825396695e-06,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.28619655110618963,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0027957609659416886,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6781897659632035,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 1.860119047619052e-05,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2872998514712108,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0038990613309628497,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6781773651695526,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 6.200396825396695e-06,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.25_protect0",
+      "worst_domain_delta": 0.0004599982437153487,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2864028303277949,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.00300204018754692,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6786311630164426,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0004599982437153487,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28740841214630236,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.004007622006054355,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.692960341348678,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.014789176575950747,
+          "top1": 0.5859375,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.25_protect1",
+      "worst_domain_delta": 0.0004599982437153487,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2863311148946337,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.002930324754385704,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6786311630164426,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0004599982437153487,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28738559359938737,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.003984803459139422,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.681241591348678,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0030704265759507457,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.5_protect0",
+      "worst_domain_delta": 0.0022282535173160168,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2935945425646878,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.01019375242443988,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6803994182900432,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0022282535173160168,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.28858077559276213,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.0051799854525141865,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6843646024114773,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.006193437638750141,
+          "top1": 0.5703125,
+          "molecules": 128
+        }
+      }
+    },
+    {
+      "name": "uniform_physics_w0.5_protect1",
+      "worst_domain_delta": 0.002026770972083472,
+      "max_top1_loss": 0,
+      "results": {
+        "oof_external332": {
+          "mrr25": 0.2930208190993981,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.00962002895915015,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "oof_consumed128": {
+          "mrr25": 0.6803994182900432,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.0022282535173160168,
+          "top1": 0.5625,
+          "molecules": 128
+        },
+        "source_transfer_external332": {
+          "mrr25": 0.2885579570458472,
+          "baseline_mrr25": 0.283400790140248,
+          "delta": 0.005157166905599254,
+          "top1": 0.21686746987951808,
+          "molecules": 332
+        },
+        "source_transfer_consumed128": {
+          "mrr25": 0.6801979357448107,
+          "baseline_mrr25": 0.6781711647727273,
+          "delta": 0.002026770972083472,
+          "top1": 0.5625,
+          "molecules": 128
+        }
+      }
+    }
+  ],
+  "quantum_specific_controls": [
+    {
+      "name": "physics_w0.1_protect0",
+      "worst_delta_vs_all_matched_controls": -0.0019196096194248988
+    },
+    {
+      "name": "physics_w0.1_protect1",
+      "worst_delta_vs_all_matched_controls": -0.0019662246509796893
+    },
+    {
+      "name": "physics_w0.25_protect0",
+      "worst_delta_vs_all_matched_controls": -0.0034508093433957073
+    },
+    {
+      "name": "physics_w0.25_protect1",
+      "worst_delta_vs_all_matched_controls": -0.0019914002785649558
+    },
+    {
+      "name": "physics_w0.5_protect0",
+      "worst_delta_vs_all_matched_controls": -0.008322311369186368
+    },
+    {
+      "name": "physics_w0.5_protect1",
+      "worst_delta_vs_all_matched_controls": -0.003954021239177489
+    }
+  ],
+  "ranking_queries": 460,
+  "candidate_rows": 1355873,
+  "fits": [
+    {
+      "tag": "oof_0",
+      "expert": "global",
+      "seconds": 6.412210285000015,
+      "normalization_scale": 1.0,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 198.37084220382408,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "physics_0",
+      "seconds": 4.1395676270000195,
+      "normalization_scale": 4.155747849936977,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 192.56920979363176,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "physics_1",
+      "seconds": 3.1286011689999214,
+      "normalization_scale": 3.411722806351646,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.44881889763778,
+      "effective_queries": 186.54256074369505,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "physics_2",
+      "seconds": 3.0612785099999655,
+      "normalization_scale": 3.3723907406488838,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 195.37608230985802,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "physics_3",
+      "seconds": 2.9273869819999163,
+      "normalization_scale": 4.352806615278809,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 188.8171637195276,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "ring_0",
+      "seconds": 2.9231270720000566,
+      "normalization_scale": 6.757046788658993,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 131.7190715645851,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "ring_1",
+      "seconds": 2.8334383690000777,
+      "normalization_scale": 4.635636656543174,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.44881889763778,
+      "effective_queries": 147.4356717645095,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "ring_2",
+      "seconds": 2.757680366000045,
+      "normalization_scale": 2.209487186388671,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.4488188976378,
+      "effective_queries": 157.18043859048467,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_0",
+      "expert": "ring_3",
+      "seconds": 2.7369104770000376,
+      "normalization_scale": 4.103531364865375,
+      "query_count": 209,
+      "total_base_weight": 254.4488188976378,
+      "total_expert_weight": 254.44881889763784,
+      "effective_queries": 153.8526447456839,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "global",
+      "seconds": 2.9470046699999557,
+      "normalization_scale": 1.0,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 202.24604017887634,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "physics_0",
+      "seconds": 2.8908367149999776,
+      "normalization_scale": 4.203113672894099,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 197.0828843745736,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "physics_1",
+      "seconds": 3.031923792999919,
+      "normalization_scale": 3.378645707594224,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 190.4437968359134,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "physics_2",
+      "seconds": 2.8655062170000747,
+      "normalization_scale": 3.4614345512203712,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 200.96694477619522,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "physics_3",
+      "seconds": 2.779019833999996,
+      "normalization_scale": 4.2157271473300515,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 191.02838354858466,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "ring_0",
+      "seconds": 2.778922214999966,
+      "normalization_scale": 6.862749320618063,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.60629921259846,
+      "effective_queries": 133.15228875761355,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "ring_1",
+      "seconds": 2.72965018900004,
+      "normalization_scale": 5.004166576331336,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.60629921259846,
+      "effective_queries": 162.00498716270917,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "ring_2",
+      "seconds": 2.830199779000054,
+      "normalization_scale": 2.2472628582537917,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 163.99022603215946,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_1",
+      "expert": "ring_3",
+      "seconds": 2.8799358449999772,
+      "normalization_scale": 3.711035675519518,
+      "query_count": 213,
+      "total_base_weight": 266.6062992125985,
+      "total_expert_weight": 266.6062992125985,
+      "effective_queries": 161.65804872337392,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "global",
+      "seconds": 2.880333885999903,
+      "normalization_scale": 1.0,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 222.1305356204694,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "physics_0",
+      "seconds": 2.8309836299999915,
+      "normalization_scale": 4.21253284325671,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 219.0913220626151,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "physics_1",
+      "seconds": 2.9694274280000172,
+      "normalization_scale": 3.43522136556974,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 208.73559441746937,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "physics_2",
+      "seconds": 2.879854263000084,
+      "normalization_scale": 3.3612199701016103,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.94488188976374,
+      "effective_queries": 219.7399838531311,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "physics_3",
+      "seconds": 2.7879464960000178,
+      "normalization_scale": 4.273503432892341,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 210.3893307561951,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "ring_0",
+      "seconds": 2.963108580000039,
+      "normalization_scale": 6.791810190059881,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.94488188976385,
+      "effective_queries": 147.83424602485434,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "ring_1",
+      "seconds": 2.8163732949999485,
+      "normalization_scale": 4.515622381509571,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 168.9694980627581,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "ring_2",
+      "seconds": 2.7826239359999363,
+      "normalization_scale": 2.2421137053155875,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897637,
+      "effective_queries": 179.85067010948396,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "oof_2",
+      "expert": "ring_3",
+      "seconds": 2.7748537759999863,
+      "normalization_scale": 4.076595616628207,
+      "query_count": 234,
+      "total_base_weight": 282.9448818897638,
+      "total_expert_weight": 282.9448818897638,
+      "effective_queries": 177.4069188994285,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "global",
+      "seconds": 2.583527373000038,
+      "normalization_scale": 1.0,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000006,
+      "effective_queries": 127.00000000000001,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "physics_0",
+      "seconds": 2.268819093999923,
+      "normalization_scale": 4.3541459955915505,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000009,
+      "effective_queries": 121.17166314335378,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "physics_1",
+      "seconds": 2.1874761459999945,
+      "normalization_scale": 3.225679825750318,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000009,
+      "effective_queries": 122.02998942888091,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "physics_2",
+      "seconds": 2.2754559940000263,
+      "normalization_scale": 3.5760797552142067,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.0000000000001,
+      "effective_queries": 122.51483639621692,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "physics_3",
+      "seconds": 2.2491308539999864,
+      "normalization_scale": 4.154793526853799,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 200.99999999999997,
+      "effective_queries": 121.43800464174788,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "ring_0",
+      "seconds": 2.35480629999995,
+      "normalization_scale": 10.416281818917023,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000006,
+      "effective_queries": 61.1005785299005,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "ring_1",
+      "seconds": 2.2270116550000694,
+      "normalization_scale": 5.804466214905741,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.0,
+      "effective_queries": 95.37246679939935,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "ring_2",
+      "seconds": 2.2122892349999574,
+      "normalization_scale": 1.918830715767849,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000009,
+      "effective_queries": 113.54928930581742,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_external332",
+      "expert": "ring_3",
+      "seconds": 2.169795006999948,
+      "normalization_scale": 3.695974905549339,
+      "query_count": 127,
+      "total_base_weight": 201.00000000000006,
+      "total_expert_weight": 201.00000000000006,
+      "effective_queries": 105.0222629514091,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "global",
+      "seconds": 2.0479831310000236,
+      "normalization_scale": 1.0,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 201.0,
+      "effective_queries": 201.0,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "physics_0",
+      "seconds": 2.186565195999947,
+      "normalization_scale": 4.040183322021309,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 200.99999999999997,
+      "effective_queries": 195.65121121356142,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "physics_1",
+      "seconds": 2.150372736999998,
+      "normalization_scale": 3.614103397553926,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 201.0,
+      "effective_queries": 197.15623154349018,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "physics_2",
+      "seconds": 2.1111754579999342,
+      "normalization_scale": 3.2357222219452217,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 200.99999999999997,
+      "effective_queries": 196.21565152808864,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "physics_3",
+      "seconds": 2.139807747000077,
+      "normalization_scale": 4.410285995417077,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 200.99999999999997,
+      "effective_queries": 194.8082143255493,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "ring_0",
+      "seconds": 2.0936844190000556,
+      "normalization_scale": 5.052065097732646,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 201.0,
+      "effective_queries": 146.21902564470628,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "ring_1",
+      "seconds": 2.1513621379999677,
+      "normalization_scale": 3.95791285160848,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 201.0,
+      "effective_queries": 143.09991042419927,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "ring_2",
+      "seconds": 2.1409293439999146,
+      "normalization_scale": 2.6712568671317554,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 201.0,
+      "effective_queries": 172.9376190417861,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "source_transfer_consumed128",
+      "expert": "ring_3",
+      "seconds": 2.133693767000068,
+      "normalization_scale": 4.254466248634823,
+      "query_count": 201,
+      "total_base_weight": 201.0,
+      "total_expert_weight": 200.99999999999994,
+      "effective_queries": 160.87292474519063,
+      "uniform_gate_matches_global": true
+    },
+    {
+      "tag": "full",
+      "expert": "global",
+      "seconds": 3.6469084100000373,
+      "normalization_scale": 1.0,
+      "query_count": 328,
+      "total_base_weight": 402.0,
+      "total_expert_weight": 402.0,
+      "effective_queries": 311.3048780487805,
+      "uniform_gate_matches_global": true
+    }
+  ],
+  "classifier_training_identity_overlap": 0,
+  "query_weight_scale_preserved": true,
+  "query_true_quantum_regime_used": false,
+  "selection": "Loss-scale-normalized follow-up fixed before results; consumed exploratory development only. Positive worst delta across identity OOF and both source-transfer directions; no net top1 loss. This is consumed development, not confirmation.",
+  "new_confirmation_labels_read": false,
+  "pandas_imported": false,
+  "seconds": 220.04439420000006,
+  "production_promoted": false,
+  "colab_tested": false
+}

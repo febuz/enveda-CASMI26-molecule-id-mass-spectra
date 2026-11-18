@@ -1,0 +1,1036 @@
+[{"stream_name":"stderr","time":7.430435853,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.4304903620000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.430494142,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.430496762,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.014275846,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.014312346,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.014316906,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.014320295,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.434702798,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":13.638032496,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":13.638054546,"data":"\n"}
+,{"stream_name":"stderr","time":13.638058176,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":13.757730531,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":13.959752638,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":13.959773978,"data":"\n"}
+,{"stream_name":"stderr","time":13.959784028,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":14.691589117,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":14.830324393,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":14.830353193,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":14.831329653,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":14.893764275,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":14.893792255,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":14.893796905,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":14.893800405,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":14.893803895,"data":"\n"}
+,{"stream_name":"stderr","time":14.893807145,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":14.893810225,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":14.893813695,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":14.893817245,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":14.964981258,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.166936145,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.166974726,"data":"\n"}
+,{"stream_name":"stderr","time":15.166977926,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":26.131597985,"data":"Resolved 23 packages in 11.16s\n"}
+,{"stream_name":"stderr","time":26.134848945,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":26.134916435,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":26.135122055,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":26.189504838,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":26.189840788,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":26.191727098,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":26.213510738,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":26.225169569,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":26.227872489,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":26.233413389,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341844373,"data":"Resolved 23 packages in 11.16s\n"}
+,{"stream_name":"stderr","time":26.341869413,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":26.341873923,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":26.341877364,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":26.341880773,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":26.341884033,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341887433,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":26.341890553,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341893884,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":26.341897233,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":26.341900404,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341903704,"data":"\n"}
+,{"stream_name":"stderr","time":26.341906684,"data":"Resolved 23 packages in 11.16s\n"}
+,{"stream_name":"stderr","time":26.341910124,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":26.341913353,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":26.341916804,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":26.341920033,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":26.341923253,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341926473,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":26.341936773,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":26.341940044,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":26.341943064,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":26.341946133,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":26.562603792,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":26.76982464,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":26.76984943,"data":"\n"}
+,{"stream_name":"stderr","time":26.76995691,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":27.217627958,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":27.420429276,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":27.420452345,"data":"\n"}
+,{"stream_name":"stderr","time":27.420515345,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":27.440792666,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":27.644748234,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":27.644776734,"data":"\n"}
+,{"stream_name":"stderr","time":27.644986494,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":28.116911183,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":28.320355601,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":28.449861066,"data":"\n"}
+,{"stream_name":"stderr","time":28.449878906,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":28.523449739,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":28.53919729,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":28.726208647,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":28.726262967,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":28.726269277,"data":"\n"}
+,{"stream_name":"stderr","time":28.726272277,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":28.726275087,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":31.405411872,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":31.60844667,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":31.60850484,"data":"\n"}
+,{"stream_name":"stderr","time":31.61047497,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":37.843061764,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":38.045553932,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":38.045702932,"data":"\n"}
+,{"stream_name":"stderr","time":38.045708642,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":38.204888168,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":38.407619946,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":38.407658416,"data":"\n"}
+,{"stream_name":"stderr","time":38.407941016,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":39.713395977,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":39.916667795,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":39.916692595,"data":"\n"}
+,{"stream_name":"stderr","time":39.916696455,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":43.038817778,"data":"Prepared 23 packages in 16.90s\n"}
+,{"stream_name":"stderr","time":43.128455231,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":43.128573211,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":43.128583931,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":43.128589431,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":43.128593831,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":43.128598571,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":43.128603291,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":43.128607941,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":43.128666941,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":43.128729031,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":43.128735111,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":43.128738641,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":43.128743281,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":43.128746611,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":43.128749811,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":43.128753141,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":43.128978221,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":43.128996081,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":43.128999971,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":43.129002731,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":43.129005481,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":43.129008301,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":43.129011081,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":43.129013781,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":43.241466735,"data":"Prepared 23 packages in 16.90s\n"}
+,{"stream_name":"stderr","time":43.241503785,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":43.241508485,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":43.241514585,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":43.241516625,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":43.241518545,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":43.241520425,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":43.241522345,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":43.241524175,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":43.241526415,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":43.241529785,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":43.241532795,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":43.241536205,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":43.241539255,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":43.241542585,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":43.241545815,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":43.241549015,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":43.241552235,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":43.241555315,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":43.241558555,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":43.241561745,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":43.241564835,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":43.241567805,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":43.241570595,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":43.241573585,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":43.241576475,"data":"\n"}
+,{"stream_name":"stderr","time":43.241579495,"data":"Prepared 23 packages in 16.90s\n"}
+,{"stream_name":"stderr","time":43.241582545,"data":"Installed 23 packages in 89ms\n"}
+,{"stream_name":"stderr","time":43.241585325,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":43.241588325,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":43.241606435,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":43.241608475,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":43.241610335,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":43.241612215,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":43.241614045,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":43.241615865,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":43.241617665,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":43.241619475,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":43.241621295,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":43.241623205,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":43.241625055,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":43.241627945,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":43.241631155,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":43.241634325,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":43.241637345,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":43.241640645,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":43.241644025,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":43.241647235,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":43.241650375,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":43.241653545,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":43.241656845,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":65.654535463,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stdout","time":65.709657919,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":65.797972102,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":65.798007692,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":65.805184071,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":65.806322241,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58;1.0\n"}
+,{"stream_name":"stderr","time":65.806425561,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":65.868181076,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":65.868219796,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":65.868225016,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":65.868229486,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":65.868234026,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58;1.0\n"}
+,{"stream_name":"stderr","time":65.868239056,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":65.868243626,"data":"\n"}
+,{"stream_name":"stderr","time":65.868247686,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":65.868251766,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":65.868268566,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":65.868271766,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":65.868274706,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58;1.0\n"}
+,{"stream_name":"stderr","time":65.868277636,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stdout","time":65.913667512,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":66.393942984,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":66.541460912,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":66.596471308,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":66.596503928,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":66.596508348,"data":"\n"}
+,{"stream_name":"stderr","time":66.596511457,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":66.596514437,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":68.79945939,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":68.876698404,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":69.001925614,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":69.001954374,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":69.001989394,"data":"\n"}
+,{"stream_name":"stderr","time":69.001993304,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":69.001995954,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":70.601412355,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":70.678883049,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":70.782727021,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":70.805424779,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":70.805449489,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":70.805453959,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":70.805457479,"data":"\n"}
+,{"stream_name":"stderr","time":70.805480979,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":70.805486489,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":70.805490219,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":70.874234573,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":71.076790417,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":71.076820017,"data":"\n"}
+,{"stream_name":"stderr","time":71.076823327,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":71.63942665,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":71.841924616,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":71.841955016,"data":"\n"}
+,{"stream_name":"stderr","time":71.841959356,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":74.173767898,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":74.376625781,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":74.376658032,"data":"\n"}
+,{"stream_name":"stderr","time":74.376662441,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.063634286,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.167250828,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.26604643,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.26607663,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.2660809,"data":"\n"}
+,{"stream_name":"stderr","time":75.26608391,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":75.26608718,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":76.108802502,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":76.311223306,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":76.311259076,"data":"\n"}
+,{"stream_name":"stderr","time":76.311263586,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":76.978333091,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":77.181614075,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":77.181650545,"data":"\n"}
+,{"stream_name":"stderr","time":77.181654785,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":79.109568751,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.183025295,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.310194594,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.310224834,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.310229045,"data":"\n"}
+,{"stream_name":"stderr","time":79.310232225,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.310235275,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":79.99264922,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":80.194732833,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":80.194768253,"data":"\n"}
+,{"stream_name":"stderr","time":80.194772733,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":81.516081476,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":81.616734499,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":81.718403971,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":81.718438601,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":81.718443191,"data":"\n"}
+,{"stream_name":"stderr","time":81.718446451,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":81.718450131,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":81.72639942,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":81.928727264,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":81.928754984,"data":"\n"}
+,{"stream_name":"stderr","time":81.928757974,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":82.510331467,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":82.712687251,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":82.712719171,"data":"\n"}
+,{"stream_name":"stderr","time":82.712723501,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":83.320789181,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":83.391617656,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":83.490727578,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":83.523306386,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":83.523336585,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":83.523340425,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":83.523343476,"data":"\n"}
+,{"stream_name":"stderr","time":83.523346325,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":83.523349056,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":83.523351816,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":83.550658713,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.602507919,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (101ms)\n"}
+,{"stream_name":"stderr","time":83.636007527,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.750280807,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (147ms)\n"}
+,{"stream_name":"stderr","time":83.753139867,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.753166697,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (101ms)\n"}
+,{"stream_name":"stderr","time":83.753180717,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.753184167,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (147ms)\n"}
+,{"stream_name":"stderr","time":83.753187737,"data":"\n"}
+,{"stream_name":"stderr","time":83.753190717,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.753194517,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (101ms)\n"}
+,{"stream_name":"stderr","time":83.753197517,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":83.753200647,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (147ms)\n"}
+,{"stream_name":"stderr","time":83.831031611,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":83.936925672,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (186ms)\n"}
+,{"stream_name":"stderr","time":83.964618449,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":83.992329898,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (54ms)\n"}
+,{"stream_name":"stderr","time":84.027235224,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":84.033466414,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":84.033496924,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (186ms)\n"}
+,{"stream_name":"stderr","time":84.033500914,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":84.033503244,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (54ms)\n"}
+,{"stream_name":"stderr","time":84.033505244,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":84.033507294,"data":"\n"}
+,{"stream_name":"stderr","time":84.033509194,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":84.033511134,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (186ms)\n"}
+,{"stream_name":"stderr","time":84.033513064,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":84.033515074,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (54ms)\n"}
+,{"stream_name":"stderr","time":84.033517024,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":84.09576772,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (103ms)\n"}
+,{"stream_name":"stderr","time":84.126981006,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":84.175342693,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (79ms)\n"}
+,{"stream_name":"stderr","time":84.20829838,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.252746547,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (77ms)\n"}
+,{"stream_name":"stderr","time":84.277337375,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":84.298819743,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (103ms)\n"}
+,{"stream_name":"stderr","time":84.298845863,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":84.298850523,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (79ms)\n"}
+,{"stream_name":"stderr","time":84.298854113,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.298857663,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (77ms)\n"}
+,{"stream_name":"stderr","time":84.298860993,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":84.298864413,"data":"\n"}
+,{"stream_name":"stderr","time":84.298867663,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (103ms)\n"}
+,{"stream_name":"stderr","time":84.298871473,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":84.298874833,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (79ms)\n"}
+,{"stream_name":"stderr","time":84.298878233,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.298881763,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (77ms)\n"}
+,{"stream_name":"stderr","time":84.298885783,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":84.300920553,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (48ms)\n"}
+,{"stream_name":"stderr","time":84.34030459,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.389899696,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.411767034,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":84.434591532,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (44ms)\n"}
+,{"stream_name":"stderr","time":84.462293109,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.498804117,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (64ms)\n"}
+,{"stream_name":"stderr","time":84.503401247,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (48ms)\n"}
+,{"stream_name":"stderr","time":84.503474687,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.503480987,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.503484597,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":84.503487717,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (44ms)\n"}
+,{"stream_name":"stderr","time":84.503491057,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.503494257,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (64ms)\n"}
+,{"stream_name":"stderr","time":84.503497217,"data":"\n"}
+,{"stream_name":"stderr","time":84.503500347,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (48ms)\n"}
+,{"stream_name":"stderr","time":84.503502337,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.503504347,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.503506237,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":84.503508147,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (44ms)\n"}
+,{"stream_name":"stderr","time":84.503510057,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":84.503512067,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (64ms)\n"}
+,{"stream_name":"stderr","time":84.528350194,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":84.555441822,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (56ms)\n"}
+,{"stream_name":"stderr","time":84.58010853,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.644062355,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.668500143,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.715598479,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (71ms)\n"}
+,{"stream_name":"stderr","time":84.730699028,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":84.730730839,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (56ms)\n"}
+,{"stream_name":"stderr","time":84.730735768,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.730738868,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.730740899,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.730779668,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (71ms)\n"}
+,{"stream_name":"stderr","time":84.730784908,"data":"\n"}
+,{"stream_name":"stderr","time":84.730787799,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":84.730790639,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (56ms)\n"}
+,{"stream_name":"stderr","time":84.730793439,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.730796379,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (88ms)\n"}
+,{"stream_name":"stderr","time":84.730799168,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.730801999,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (71ms)\n"}
+,{"stream_name":"stderr","time":84.746815006,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.790721974,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (75ms)\n"}
+,{"stream_name":"stderr","time":84.818129381,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":84.846738949,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (55ms)\n"}
+,{"stream_name":"stderr","time":84.882174736,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.908590414,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (62ms)\n"}
+,{"stream_name":"stderr","time":84.948342251,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":84.94938981,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.94940499,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (75ms)\n"}
+,{"stream_name":"stderr","time":84.94940965,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":84.94941296,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (55ms)\n"}
+,{"stream_name":"stderr","time":84.94941633,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.94941992,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (62ms)\n"}
+,{"stream_name":"stderr","time":84.949423451,"data":"\n"}
+,{"stream_name":"stderr","time":84.949426251,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":84.94942926,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (75ms)\n"}
+,{"stream_name":"stderr","time":84.94943242,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":84.9494359,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (55ms)\n"}
+,{"stream_name":"stderr","time":84.94945574,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":84.949459391,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (62ms)\n"}
+,{"stream_name":"stderr","time":84.982249078,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.009903395,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":85.060578942,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (78ms)\n"}
+,{"stream_name":"stderr","time":85.085669249,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":85.122694615,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (62ms)\n"}
+,{"stream_name":"stderr","time":85.150917275,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":85.150957174,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.150962254,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":85.150965714,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (78ms)\n"}
+,{"stream_name":"stderr","time":85.150969054,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":85.150972174,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (62ms)\n"}
+,{"stream_name":"stderr","time":85.150975104,"data":"\n"}
+,{"stream_name":"stderr","time":85.150977734,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":85.150980544,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.150983624,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":85.150986154,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (78ms)\n"}
+,{"stream_name":"stderr","time":85.150988094,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":85.150990064,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (62ms)\n"}
+,{"stream_name":"stderr","time":85.153118274,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":85.20406683,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (81ms)\n"}
+,{"stream_name":"stderr","time":85.242547677,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":85.286744063,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (82ms)\n"}
+,{"stream_name":"stderr","time":85.312532142,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":85.344444309,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (57ms)\n"}
+,{"stream_name":"stderr","time":85.355815958,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":85.355844698,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (81ms)\n"}
+,{"stream_name":"stderr","time":85.355849138,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":85.355852958,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (82ms)\n"}
+,{"stream_name":"stderr","time":85.355856078,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":85.355859568,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (57ms)\n"}
+,{"stream_name":"stderr","time":85.355862108,"data":"\n"}
+,{"stream_name":"stderr","time":85.355864188,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":85.355866198,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (81ms)\n"}
+,{"stream_name":"stderr","time":85.355868168,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":85.355870078,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (82ms)\n"}
+,{"stream_name":"stderr","time":85.355871988,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":85.355873948,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (57ms)\n"}
+,{"stream_name":"stderr","time":85.393526295,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":85.417736343,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.418024043,"data":":: resolution report :: resolve 17695ms :: artifacts dl 1917ms\n"}
+,{"stream_name":"stderr","time":85.418090193,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":85.418507853,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.418518773,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.418566593,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.418571153,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.418647403,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.418725503,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419090233,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419097963,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419112993,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419160813,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419165113,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419167973,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419210783,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419215533,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419218773,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419221723,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419224663,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419227723,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419235593,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419239083,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419242143,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419265183,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419268943,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419271863,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.419401393,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":85.419548533,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":85.419557283,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.419560783,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":85.419610433,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":85.419618453,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.419807143,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":85.419814273,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.428889732,"data":":: retrieving :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58\n"}
+,{"stream_name":"stderr","time":85.428906522,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":85.493678677,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/65ms)\n"}
+,{"stream_name":"stderr","time":85.597570729,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":85.597600109,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.597604479,"data":":: resolution report :: resolve 17695ms :: artifacts dl 1917ms\n"}
+,{"stream_name":"stderr","time":85.597608529,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":85.597612109,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597615359,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597618299,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597651809,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597656219,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597659219,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597661989,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597664869,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597667609,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597670399,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597673169,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597676009,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597678839,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597681629,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597684399,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597687289,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597690069,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597692799,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597696249,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597699189,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597702139,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597705439,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597707329,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597709189,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597711049,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":85.597712879,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":85.597714789,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597716719,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":85.597732549,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":85.597736219,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597739579,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":85.597742969,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597751109,"data":":: retrieving :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58\n"}
+,{"stream_name":"stderr","time":85.597754389,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":85.597757489,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/65ms)\n"}
+,{"stream_name":"stderr","time":85.597760649,"data":"\n"}
+,{"stream_name":"stderr","time":85.597763649,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":85.597766529,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (73ms)\n"}
+,{"stream_name":"stderr","time":85.597769299,"data":":: resolution report :: resolve 17695ms :: artifacts dl 1917ms\n"}
+,{"stream_name":"stderr","time":85.597772079,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":85.597774899,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597778099,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597781349,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597784659,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597787939,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597790919,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597793769,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597796749,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597799759,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597803109,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597806729,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597809899,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597813459,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597816429,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597819849,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597823519,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597826829,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597830359,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597833419,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597836329,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597840169,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597843299,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597846129,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597854199,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":85.597857319,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":85.597860569,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":85.597863839,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597867029,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":85.597870719,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":85.597874069,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597877439,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":85.597887519,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":85.597890559,"data":":: retrieving :: org.apache.spark#spark-submit-parent-7e3e3792-cda6-4053-90b1-82bbd8284a58\n"}
+,{"stream_name":"stderr","time":85.597893449,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":85.597896199,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/65ms)\n"}
+,{"stream_name":"stderr","time":85.670507683,"data":"26/11/18 14:27:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":85.874785566,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":85.874832066,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":85.875604517,"data":"26/11/18 14:27:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":85.875621106,"data":"\n"}
+,{"stream_name":"stderr","time":85.875624746,"data":"26/11/18 14:27:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":86.07694968,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":86.07698301,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":86.07698635,"data":"\n"}
+,{"stream_name":"stderr","time":86.0769886,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":86.07699073,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":91.628787323,"data":"26/11/18 14:27:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":91.831361937,"data":"26/11/18 14:27:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":91.831429007,"data":"\n"}
+,{"stream_name":"stderr","time":91.831436087,"data":"26/11/18 14:27:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":93.193026998,"data":"\r[Stage 1:=============================\u003e                             (1 + 1) / 2]\r\r[Stage 1:=============================\u003e                             (1 + 1) / 2]\r\n"}
+,{"stream_name":"stderr","time":96.52696303,"data":"\r[Stage 1:=============================\u003e                             (1 + 1) / 2]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":100.553166876,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":100.756227039,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":101.052889765,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":101.260328899,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":101.61304766,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":101.625529409,"data":"\r                                                                                \r\r[Stage 17:\u003e                                                         (0 + 1) / 1]\r\r[Stage 17:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stdout","time":101.816279634,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":103.10613397,"data":"\r[Stage 17:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":105.859422059,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":106.061865802,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":106.231274049,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":106.434412192,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":106.752356477,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":106.831004051,"data":"\r                                                                                \r\r[Stage 31:\u003e                                                         (0 + 1) / 1]\r\r[Stage 31:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stdout","time":106.955696471,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":108.063300351,"data":"\r[Stage 31:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":109.940482999,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":110.143437062,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":110.240053733,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":110.443056116,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":110.532431969,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":110.734701022,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":111.033295016,"data":"\r                                                                                \r\r[Stage 45:\u003e                                                         (0 + 1) / 1]\r\r[Stage 45:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":111.797518332,"data":"\r[Stage 45:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":113.641462525,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":113.844268468,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":113.926930771,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":114.129778504,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":114.218992796,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":114.421449439,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":114.63780185,"data":"\r                                                                                \r\r[Stage 59:\u003e                                                         (0 + 1) / 1]\r\r[Stage 59:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":115.47496185,"data":"\r[Stage 59:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":117.153734717,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":117.35651238,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":117.435576483,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":117.637489366,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":117.734898088,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":117.93769253,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":118.043704822,"data":"\r                                                                                \r\r[Stage 73:\u003e                                                         (0 + 1) / 1]\r\r[Stage 73:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":118.99902645,"data":"\r[Stage 73:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":120.740718883,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":120.943007055,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":121.001980311,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":121.204318013,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":121.294798186,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":121.498479089,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":121.646338876,"data":"\r                                                                                \r\r[Stage 87:\u003e                                                         (0 + 1) / 1]\r\r[Stage 87:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":122.606267784,"data":"\r[Stage 87:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":124.19114274,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":124.393995873,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":124.444265099,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":124.647045851,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":124.737585714,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":124.940252057,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":125.25058812,"data":"\r                                                                                \r\r[Stage 101:\u003e                                                        (0 + 1) / 1]\r\r[Stage 101:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":125.96527353,"data":"\r[Stage 101:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":127.623491079,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":127.825557422,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":127.881666977,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":128.0843104,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":128.154214724,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":128.356951947,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":128.665916001,"data":"\r                                                                                \r\r[Stage 115:\u003e                                                        (0 + 1) / 1]\r\r[Stage 115:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":129.37823417,"data":"\r[Stage 115:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":130.847320575,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":131.049544358,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":131.104535914,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":131.312182276,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 141559 num_data\n"}
+,{"stream_name":"stdout","time":131.404945958,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":131.607363531,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":131.877022738,"data":"\r                                                                                \r\r[Stage 129:\u003e                                                        (0 + 1) / 1]\r\r[Stage 129:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":132.661580382,"data":"\r[Stage 129:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":133.14692252,"data":"{\"completed\": \"oof_0\", \"seconds\": 82.599376442}\n"}
+,{"stream_name":"stdout","time":133.349520293,"data":"{\"completed\": \"oof_0\", \"seconds\": 82.599376442}\n"}
+,{"stream_name":"stdout","time":134.222768909,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":134.425387582,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":134.460468389,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":134.660528222,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":134.827218638,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":135.030623701,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":135.079265866,"data":"\r                                                                                \r\r[Stage 143:\u003e                                                        (0 + 1) / 1]\r\r[Stage 143:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":136.182167163,"data":"\r[Stage 143:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":137.671773947,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":137.874001519,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":137.921606575,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":138.124030158,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":138.155364026,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":138.358261028,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":138.678927501,"data":"\r                                                                                \r\r[Stage 157:\u003e                                                        (0 + 1) / 1]\r\r[Stage 157:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":139.527008789,"data":"\r[Stage 157:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":141.072902568,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":141.275910661,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":141.315987487,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":141.52211988,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":141.661398158,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":141.864134331,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":142.082754163,"data":"\r                                                                                \r\r[Stage 171:\u003e                                                        (0 + 1) / 1]\r\r[Stage 171:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":143.030461002,"data":"\r[Stage 171:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":144.411541375,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":144.614093598,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":144.672944953,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":144.875810115,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":144.952068569,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":145.155920342,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":145.284679011,"data":"\r                                                                                \r\r[Stage 185:\u003e                                                        (0 + 1) / 1]\r\r[Stage 185:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":146.311494174,"data":"\r[Stage 185:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":147.639004021,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":147.841636654,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":147.892866379,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":148.095680972,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":148.151126268,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":148.353486011,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":148.686299242,"data":"\r                                                                                \r\r[Stage 199:\u003e                                                        (0 + 1) / 1]\r\r[Stage 199:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":149.495921284,"data":"\r[Stage 199:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":150.852412379,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":151.054869931,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":151.095465918,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":151.298314081,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":151.360784786,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":151.563071388,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":151.89252157,"data":"\r                                                                                \r\r[Stage 213:\u003e                                                        (0 + 1) / 1]\r\r[Stage 213:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":152.781005535,"data":"\r[Stage 213:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":154.180876166,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":154.383477159,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":154.431846925,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":154.634505868,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":154.664628005,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":154.866945558,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":155.094145729,"data":"\r                                                                                \r\r[Stage 227:\u003e                                                        (0 + 1) / 1]\r\r[Stage 227:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":155.924232198,"data":"\r[Stage 227:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":157.326803169,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":157.529889662,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":157.593768077,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":157.795848539,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":157.855356984,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":158.057714687,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":158.295321587,"data":"\r                                                                                \r\r[Stage 241:\u003e                                                        (0 + 1) / 1]\r\r[Stage 241:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":159.127584567,"data":"\r[Stage 241:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":160.576099664,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":160.778207776,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":160.827247042,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":161.029863745,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 153476 num_data\n"}
+,{"stream_name":"stdout","time":161.105300519,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":161.308736782,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":161.508269005,"data":"\r                                                                                \r\r[Stage 255:\u003e                                                        (0 + 1) / 1]\r\r[Stage 255:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":162.464713924,"data":"\r[Stage 255:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":162.835788362,"data":"{\"completed\": \"oof_1\", \"seconds\": 112.28826866400004}\n"}
+,{"stream_name":"stdout","time":163.038883265,"data":"{\"completed\": \"oof_1\", \"seconds\": 112.28826866400004}\n"}
+,{"stream_name":"stdout","time":163.856213265,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":164.058492578,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":164.077420697,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":164.27758,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":164.390599,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":164.592662533,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":164.703504104,"data":"\r                                                                                \r\r[Stage 269:\u003e                                                        (0 + 1) / 1]\r\r[Stage 269:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":165.788911942,"data":"\r[Stage 269:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":167.257167017,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":167.4600647,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":167.504124776,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":167.706874709,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":167.831042908,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":168.033435891,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":168.306212768,"data":"\r                                                                                \r\r[Stage 283:\u003e                                                        (0 + 1) / 1]\r\r[Stage 283:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":169.173920314,"data":"\r[Stage 283:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":170.64324138,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":170.845816033,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":170.904460818,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":171.105496341,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":171.222781651,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":171.426683093,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":171.507311026,"data":"\r                                                                                \r\r[Stage 297:\u003e                                                        (0 + 1) / 1]\r\r[Stage 297:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":172.661814498,"data":"\r[Stage 297:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":173.999401345,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":174.201727538,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":174.245508284,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":174.449405557,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":174.557697987,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":174.760273878,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":174.910052883,"data":"\r                                                                                \r\r[Stage 311:\u003e                                                        (0 + 1) / 1]\r\r[Stage 311:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":175.973346367,"data":"\r[Stage 311:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":177.35747034,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":177.559452193,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":177.620957521,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":177.824153284,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":177.93865282,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":178.141929684,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":178.314673408,"data":"\r                                                                                \r\r[Stage 325:\u003e                                                        (0 + 1) / 1]\r\r[Stage 325:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":179.314196554,"data":"\r[Stage 325:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":180.662308108,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":180.864494352,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":180.90413076,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":181.106610283,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":181.20989003,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":181.412090393,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":181.51691118,"data":"\r                                                                                \r\r[Stage 339:\u003e                                                        (0 + 1) / 1]\r\r[Stage 339:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":182.717508019,"data":"\r[Stage 339:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":184.236941598,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":184.439264851,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":184.48400302,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":184.686204683,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":184.793577179,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":184.995943282,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":185.117690788,"data":"\r                                                                                \r\r[Stage 353:\u003e                                                        (0 + 1) / 1]\r\r[Stage 353:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":186.184178452,"data":"\r[Stage 353:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":187.468419079,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":187.670697102,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":187.699053441,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":187.901653494,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":188.01326643,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":188.216607653,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":188.32146612,"data":"\r                                                                                \r\r[Stage 367:\u003e                                                        (0 + 1) / 1]\r\r[Stage 367:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":189.352668905,"data":"\r[Stage 367:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":190.705021289,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":190.907649453,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":190.96831922,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":191.170886414,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 161447 num_data\n"}
+,{"stream_name":"stdout","time":191.28305792,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":191.485608673,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":191.735840615,"data":"\r                                                                                \r\r[Stage 381:\u003e                                                        (0 + 1) / 1]\r\r[Stage 381:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":192.672114903,"data":"\r[Stage 381:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":193.014225642,"data":"{\"completed\": \"oof_2\", \"seconds\": 142.46671872299999}\n"}
+,{"stream_name":"stdout","time":193.216685474,"data":"{\"completed\": \"oof_2\", \"seconds\": 142.46671872299999}\n"}
+,{"stream_name":"stdout","time":194.210467561,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":194.412513994,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":194.458134812,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":194.660704056,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":194.684975065,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":194.887686388,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":195.12978017,"data":"\r                                                                                \r\r[Stage 395:\u003e                                                        (0 + 1) / 1]\r\r[Stage 395:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":195.689316021,"data":"\r[Stage 395:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":197.224497149,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":197.426878423,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":197.455867192,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":197.658738265,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":197.673619774,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":197.876434167,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":198.133450079,"data":"\r                                                                                \r\r[Stage 409:\u003e                                                        (0 + 1) / 1]\r\r[Stage 409:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":198.69627455,"data":"\r[Stage 409:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":200.189203149,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":200.391711002,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":200.392634282,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":200.595033925,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":200.618601535,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":200.820899058,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":201.136446327,"data":"\r                                                                                \r\r[Stage 423:\u003e                                                        (0 + 1) / 1]\r\r[Stage 423:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":201.63799193,"data":"\r[Stage 423:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":203.191552348,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":203.393943751,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":203.401922191,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":203.604433534,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":203.633128253,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":203.835454636,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":204.138425366,"data":"\r                                                                                \r\r[Stage 437:\u003e                                                        (0 + 1) / 1]\r\r[Stage 437:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":204.628589139,"data":"\r[Stage 437:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":206.105642699,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":206.307978843,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":206.325973702,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":206.528357265,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":206.557775974,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":206.760173487,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":206.964817781,"data":"\r                                                                                \r\r[Stage 451:\u003e                                                        (0 + 1) / 1]\r\r[Stage 451:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":207.58212659,"data":"\r[Stage 451:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":209.080262339,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":209.286104092,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":209.389833059,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":209.592676652,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":209.620473991,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":209.822832344,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":210.167625672,"data":"\r                                                                                \r\r[Stage 465:\u003e                                                        (0 + 1) / 1]\r\r[Stage 465:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":210.638590557,"data":"\r[Stage 465:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":212.052664899,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":212.255213682,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":212.31111997,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":212.513734173,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":212.561492872,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":212.763742945,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":212.969992468,"data":"\r                                                                                \r\r[Stage 479:\u003e                                                        (0 + 1) / 1]\r\r[Stage 479:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":213.557663748,"data":"\r[Stage 479:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":214.98583707,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":215.188292723,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":215.201069772,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":215.403760416,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":215.434291745,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":215.636290848,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":215.971383277,"data":"\r                                                                                \r\r[Stage 493:\u003e                                                        (0 + 1) / 1]\r\r[Stage 493:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":216.425433181,"data":"\r[Stage 493:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":217.882012762,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":218.084225875,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":218.097461895,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":218.300358918,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 122300 num_data\n"}
+,{"stream_name":"stdout","time":218.321936807,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":218.52474925,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":218.774934642,"data":"\r                                                                                \r\r[Stage 507:\u003e                                                        (0 + 1) / 1]\r\r[Stage 507:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":219.318809124,"data":"\r[Stage 507:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":219.885887865,"data":"{\"completed\": \"source_transfer_external332\", \"seconds\": 169.338438237}\n"}
+,{"stream_name":"stdout","time":220.088879548,"data":"{\"completed\": \"source_transfer_external332\", \"seconds\": 169.338438237}\n"}
+,{"stream_name":"stdout","time":220.630817009,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":220.827288203,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":220.833139862,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":220.833159752,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":221.036160855,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":221.238937589,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":221.576798427,"data":"\r                                                                                \r\r[Stage 521:\u003e                                                        (0 + 1) / 1]\r\r[Stage 521:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":222.08183424,"data":"\r[Stage 521:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":223.407479326,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":223.608772979,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":223.672312017,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":223.86468451,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":223.8746541,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":223.87467819,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":224.379002513,"data":"\r                                                                                \r\r[Stage 535:\u003e                                                        (0 + 1) / 1]\r\r[Stage 535:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":224.914978825,"data":"\r[Stage 535:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":226.159554033,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":226.360916426,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":226.392735405,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":226.595293728,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":226.610273267,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":226.8130514,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":227.181570868,"data":"\r                                                                                \r\r[Stage 549:\u003e                                                        (0 + 1) / 1]\r\r[Stage 549:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":227.649007732,"data":"\r[Stage 549:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":228.973422808,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":229.176208941,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":229.20485806,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":229.397876923,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":229.407314333,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":229.407337423,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":229.985445313,"data":"\r                                                                                \r\r[Stage 563:\u003e                                                        (0 + 1) / 1]\r\r[Stage 563:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":230.439023178,"data":"\r[Stage 563:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":231.757638824,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":231.961034227,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":231.965003626,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":232.16750383,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":232.195910049,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":232.398268562,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":232.588256075,"data":"\r                                                                                \r\r[Stage 577:\u003e                                                        (0 + 1) / 1]\r\r[Stage 577:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":233.228704524,"data":"\r[Stage 577:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":234.471191982,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":234.673431495,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":234.682611115,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":234.879637188,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":234.884481378,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":234.884499088,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":235.390755651,"data":"\r                                                                                \r\r[Stage 591:\u003e                                                        (0 + 1) / 1]\r\r[Stage 591:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":235.933146713,"data":"\r[Stage 591:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":237.264638878,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":237.467263331,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":237.520186109,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":237.716337982,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":237.722711372,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":237.722730372,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":238.209065696,"data":"\r                                                                                \r\r[Stage 605:\u003e                                                        (0 + 1) / 1]\r\r[Stage 605:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":238.724616729,"data":"\r[Stage 605:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":239.960206979,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":240.162862696,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":240.168231263,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":240.37080254,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":240.379439606,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":240.581671163,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":240.811108448,"data":"\r                                                                                \r\r[Stage 619:\u003e                                                        (0 + 1) / 1]\r\r[Stage 619:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":241.449629703,"data":"\r[Stage 619:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":242.729618014,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":242.927036353,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":242.931598201,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":242.931617311,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 105941 num_data\n"}
+,{"stream_name":"stdout","time":243.113597407,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":243.316127953,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":243.613205376,"data":"\r                                                                                \r\r[Stage 633:\u003e                                                        (0 + 1) / 1]\r\r[Stage 633:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":244.17059694,"data":"\r[Stage 633:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":244.732698661,"data":"{\"completed\": \"source_transfer_consumed128\", \"seconds\": 194.18514776300003}\n"}
+,{"stream_name":"stdout","time":244.935428777,"data":"{\"completed\": \"source_transfer_consumed128\", \"seconds\": 194.18514776300003}\n"}
+,{"stream_name":"stdout","time":267.408799934,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":267.623756245,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":267.688601745,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 228241 num_data\n"}
+,{"stream_name":"stdout","time":267.892234982,"data":"[LightGBM] [Info] Loaded reference dataset: 17 features, 228241 num_data\n"}
+,{"stream_name":"stdout","time":268.167432535,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stdout","time":268.369957422,"data":"[LightGBM] [Info] Calculating query weights...\n"}
+,{"stream_name":"stderr","time":268.443817718,"data":"\r                                                                                \r\r[Stage 647:\u003e                                                        (0 + 1) / 1]\r\r[Stage 647:\u003e                                                        (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":270.021122411,"data":"\r[Stage 647:\u003e                                                        (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":270.594949647,"data":"{\n"}
+,{"stream_name":"stdout","time":270.594984466,"data":"  \"status\": \"selected_domain_guarded_experts\",\n"}
+,{"stream_name":"stdout","time":270.594990166,"data":"  \"chosen\": {\n"}
+,{"stream_name":"stdout","time":270.594994326,"data":"    \"name\": \"global_w0.5_protect1\",\n"}
+,{"stream_name":"stdout","time":270.594998617,"data":"    \"worst_domain_delta\": 0.005285699543512043,\n"}
+,{"stream_name":"stdout","time":270.595002846,"data":"    \"max_top1_loss\": 0,\n"}
+,{"stream_name":"stdout","time":270.595006897,"data":"    \"results\": {\n"}
+,{"stream_name":"stdout","time":270.595010897,"data":"      \"oof_external332\": {\n"}
+,{"stream_name":"stdout","time":270.595015006,"data":"        \"mrr25\": 0.29612563614017945,\n"}
+,{"stream_name":"stdout","time":270.595019106,"data":"        \"baseline_mrr25\": 0.283400790140248,\n"}
+,{"stream_name":"stdout","time":270.595023277,"data":"        \"delta\": 0.012724845999931468,\n"}
+,{"stream_name":"stdout","time":270.595027226,"data":"        \"top1\": 0.21686746987951808,\n"}
+,{"stream_name":"stdout","time":270.595031346,"data":"        \"molecules\": 332\n"}
+,{"stream_name":"stdout","time":270.595035306,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.595039246,"data":"      \"oof_consumed128\": {\n"}
+,{"stream_name":"stdout","time":270.595043466,"data":"        \"mrr25\": 0.6850587346681096,\n"}
+,{"stream_name":"stdout","time":270.595047597,"data":"        \"baseline_mrr25\": 0.6781711647727273,\n"}
+,{"stream_name":"stdout","time":270.595064926,"data":"        \"delta\": 0.006887569895382395,\n"}
+,{"stream_name":"stdout","time":270.595068217,"data":"        \"top1\": 0.5625,\n"}
+,{"stream_name":"stdout","time":270.595071017,"data":"        \"molecules\": 128\n"}
+,{"stream_name":"stdout","time":270.595073806,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.595076537,"data":"      \"source_transfer_external332\": {\n"}
+,{"stream_name":"stdout","time":270.595079377,"data":"        \"mrr25\": 0.2897225722164865,\n"}
+,{"stream_name":"stdout","time":270.595082086,"data":"        \"baseline_mrr25\": 0.283400790140248,\n"}
+,{"stream_name":"stdout","time":270.595084846,"data":"        \"delta\": 0.0063217820762385205,\n"}
+,{"stream_name":"stdout","time":270.595088057,"data":"        \"top1\": 0.21686746987951808,\n"}
+,{"stream_name":"stdout","time":270.595091026,"data":"        \"molecules\": 332\n"}
+,{"stream_name":"stdout","time":270.595093796,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.595096626,"data":"      \"source_transfer_consumed128\": {\n"}
+,{"stream_name":"stdout","time":270.595099466,"data":"        \"mrr25\": 0.6834568643162393,\n"}
+,{"stream_name":"stdout","time":270.595102316,"data":"        \"baseline_mrr25\": 0.6781711647727273,\n"}
+,{"stream_name":"stdout","time":270.595345836,"data":"        \"delta\": 0.005285699543512043,\n"}
+,{"stream_name":"stdout","time":270.595366606,"data":"        \"top1\": 0.5625,\n"}
+,{"stream_name":"stdout","time":270.595397956,"data":"        \"molecules\": 128\n"}
+,{"stream_name":"stdout","time":270.595401467,"data":"      }\n"}
+,{"stream_name":"stdout","time":270.595404056,"data":"    }\n"}
+,{"stream_name":"stdout","time":270.595406656,"data":"  },\n"}
+,{"stream_name":"stdout","time":270.595409307,"data":"  \"seconds\": 220.04439420000006\n"}
+,{"stream_name":"stdout","time":270.595412076,"data":"}\n"}
+,{"stream_name":"stdout","time":270.797084363,"data":"{\n"}
+,{"stream_name":"stdout","time":270.797114473,"data":"  \"status\": \"selected_domain_guarded_experts\",\n"}
+,{"stream_name":"stdout","time":270.797117853,"data":"  \"chosen\": {\n"}
+,{"stream_name":"stdout","time":270.797120153,"data":"    \"name\": \"global_w0.5_protect1\",\n"}
+,{"stream_name":"stdout","time":270.797122373,"data":"    \"worst_domain_delta\": 0.005285699543512043,\n"}
+,{"stream_name":"stdout","time":270.797124533,"data":"    \"max_top1_loss\": 0,\n"}
+,{"stream_name":"stdout","time":270.797126583,"data":"    \"results\": {\n"}
+,{"stream_name":"stdout","time":270.797128493,"data":"      \"oof_external332\": {\n"}
+,{"stream_name":"stdout","time":270.797130493,"data":"        \"mrr25\": 0.29612563614017945,\n"}
+,{"stream_name":"stdout","time":270.797132503,"data":"        \"baseline_mrr25\": 0.283400790140248,\n"}
+,{"stream_name":"stdout","time":270.797135383,"data":"        \"delta\": 0.012724845999931468,\n"}
+,{"stream_name":"stdout","time":270.797138813,"data":"        \"top1\": 0.21686746987951808,\n"}
+,{"stream_name":"stdout","time":270.797142363,"data":"        \"molecules\": 332\n"}
+,{"stream_name":"stdout","time":270.797145643,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.797148783,"data":"      \"oof_consumed128\": {\n"}
+,{"stream_name":"stdout","time":270.797152463,"data":"        \"mrr25\": 0.6850587346681096,\n"}
+,{"stream_name":"stdout","time":270.797155843,"data":"        \"baseline_mrr25\": 0.6781711647727273,\n"}
+,{"stream_name":"stdout","time":270.797159503,"data":"        \"delta\": 0.006887569895382395,\n"}
+,{"stream_name":"stdout","time":270.797175313,"data":"        \"top1\": 0.5625,\n"}
+,{"stream_name":"stdout","time":270.797178803,"data":"        \"molecules\": 128\n"}
+,{"stream_name":"stdout","time":270.797181963,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.797184973,"data":"      \"source_transfer_external332\": {\n"}
+,{"stream_name":"stdout","time":270.797188183,"data":"        \"mrr25\": 0.2897225722164865,\n"}
+,{"stream_name":"stdout","time":270.797191293,"data":"        \"baseline_mrr25\": 0.283400790140248,\n"}
+,{"stream_name":"stdout","time":270.797194463,"data":"        \"delta\": 0.0063217820762385205,\n"}
+,{"stream_name":"stdout","time":270.797197583,"data":"        \"top1\": 0.21686746987951808,\n"}
+,{"stream_name":"stdout","time":270.797200653,"data":"        \"molecules\": 332\n"}
+,{"stream_name":"stdout","time":270.797203743,"data":"      },\n"}
+,{"stream_name":"stdout","time":270.797206713,"data":"      \"source_transfer_consumed128\": {\n"}
+,{"stream_name":"stdout","time":270.797209873,"data":"        \"mrr25\": 0.6834568643162393,\n"}
+,{"stream_name":"stdout","time":270.797213573,"data":"        \"baseline_mrr25\": 0.6781711647727273,\n"}
+,{"stream_name":"stdout","time":270.797216503,"data":"        \"delta\": 0.005285699543512043,\n"}
+,{"stream_name":"stdout","time":270.797219673,"data":"        \"top1\": 0.5625,\n"}
+,{"stream_name":"stdout","time":270.797222063,"data":"        \"molecules\": 128\n"}
+,{"stream_name":"stdout","time":270.797224033,"data":"      }\n"}
+,{"stream_name":"stdout","time":270.797225943,"data":"    }\n"}
+,{"stream_name":"stdout","time":270.797227773,"data":"  },\n"}
+,{"stream_name":"stdout","time":270.797229633,"data":"  \"seconds\": 220.04439420000006\n"}
+,{"stream_name":"stdout","time":270.797231593,"data":"}\n"}
+,{"stream_name":"stderr","time":274.49504727,"data":"\r                                                                                \r/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":274.49508789,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":274.672752798,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":274.672776658,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":275.358238012,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":275.470387671,"data":"[NbConvertApp] Writing 59528 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":277.83733797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":278.305769644,"data":"[NbConvertApp] Writing 375888 bytes to __results__.html\n"}
+]

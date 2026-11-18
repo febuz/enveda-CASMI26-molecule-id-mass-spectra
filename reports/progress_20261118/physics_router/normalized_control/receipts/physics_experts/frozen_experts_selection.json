@@ -1,0 +1,67 @@
+{
+  "chosen": {
+    "name": "global_w0.5_protect1",
+    "worst_domain_delta": 0.005285699543512043,
+    "max_top1_loss": 0,
+    "results": {
+      "oof_external332": {
+        "mrr25": 0.29612563614017945,
+        "baseline_mrr25": 0.283400790140248,
+        "delta": 0.012724845999931468,
+        "top1": 0.21686746987951808,
+        "molecules": 332
+      },
+      "oof_consumed128": {
+        "mrr25": 0.6850587346681096,
+        "baseline_mrr25": 0.6781711647727273,
+        "delta": 0.006887569895382395,
+        "top1": 0.5625,
+        "molecules": 128
+      },
+      "source_transfer_external332": {
+        "mrr25": 0.2897225722164865,
+        "baseline_mrr25": 0.283400790140248,
+        "delta": 0.0063217820762385205,
+        "top1": 0.21686746987951808,
+        "molecules": 332
+      },
+      "source_transfer_consumed128": {
+        "mrr25": 0.6834568643162393,
+        "baseline_mrr25": 0.6781711647727273,
+        "delta": 0.005285699543512043,
+        "top1": 0.5625,
+        "molecules": 128
+      }
+    }
+  },
+  "models": {
+    "global": {
+      "file": "global.txt",
+      "sha256": "3bfada62cf0a5d6ecae47fd443111d305999cfda1932a092cd8ffedb26a8a1a2",
+      "native_jvm_parity_max_error": 0.0
+    }
+  },
+  "features": [
+    "r_analog",
+    "r_frozen_fusion_score",
+    "r_cut_intensity_coverage",
+    "r_cut_peak_coverage",
+    "r_cut_top10_coverage",
+    "r_cut_match_precision",
+    "r_loss_intensity_coverage",
+    "r_mist_soft_tanimoto",
+    "r_mist_loglik_mean",
+    "a_cut_intensity_coverage",
+    "a_cut_peak_coverage",
+    "a_cut_match_precision",
+    "a_formula_intensity_fraction",
+    "a_mist_available",
+    "a_cut_applicable",
+    "r_legacy",
+    "mass_bin5"
+  ],
+  "classifier_selection_sha256": "15797707bdda1367396fe5bc51a557276be191077f093c9a488defe863e303bf",
+  "new_confirmation_labels_read": false,
+  "production_promoted": false,
+  "unsupported_regime_policy": "Exact legacy list retained"
+}

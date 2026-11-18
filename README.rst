@@ -6,6 +6,11 @@ The implementation is a measured retrieval baseline with experimental learned
 rerankers. No leaderboard performance or medal is claimed without an official
 submission result.
 
+18 November official result: repaired submission ``58510393`` completed without
+an exposed rerun error and scored public MRR@25 ``0.177``. This is the first
+verified official score, and it does not establish a medal. Exact API receipt:
+``reports/progress_20261118/generalization/safe_submission_control/final_outcome.json``.
+
 18 November official-status correction: both previous submission attempts have
 a nonempty ``errorDescription`` from a failed hidden rerun and no exposed score.
 ``COMPLETE`` alone was insufficient. The source now checks the error field;
@@ -65,6 +70,9 @@ Artifacts
 * `Ring-family classifier and extra spectra <docs/RING_FAMILY_SPECIALISTS_2026-11-18.rst>`_:
   scaffold-separated family classification,soft-routing ablation and16734
   traceable measured library spectra. Class accuracy is not identification MRR.
+* `Ion-aware quantum preclassification <docs/QUANTUM_PRECLASSIFICATION_2026-11-18.rst>`_:
+  actual explicit-ion GFN2 targets, DreaMS/classifier controls, size-confound
+  diagnostics and loss-scale-matched ranking experts. No automatic promotion.
 
 Current evidence
 ----------------
