@@ -1,0 +1,24 @@
+{
+  "id": "develuse/casmi26-mist-synapse-cpu-submission",
+  "title": "CASMI26 MIST Synapse CPU submission",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "rishavae/casmi-2026-candidate-database"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-msg-model-artifact-preparation",
+    "develuse/casmi26-mist-synapse-selection",
+    "develuse/casmi26-mist-frozen-confirmation"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "passed_raw_input_t4_fp32",
+  "gpu": "Tesla T4",
+  "input_rows": 96,
+  "fingerprint_shape": [
+    96,
+    4096
+  ],
+  "strict_checkpoint_loading": true,
+  "max_cpu_gpu_absolute_error": 1.4901161193847656e-07,
+  "max_repeat_absolute_error": 1.6391277313232422e-07,
+  "torch_peak_allocated_bytes": 330428416,
+  "seconds": 2.0281249239999966,
+  "pandas_imported": false,
+  "true_formula_or_fingerprint_targets_read": false,
+  "identification_accuracy_measured": false,
+  "colab_tested": false,
+  "torch_allocated_after_cleanup_bytes": 9568256
+}

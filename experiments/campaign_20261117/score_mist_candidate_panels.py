@@ -19,13 +19,13 @@ def features_batch(arrays,first,last,device):
             dtype=torch.float32 if key in ('form_vec','intens') else torch.long) for key in arrays.files}
 
 
-def score_role(role,input_root,model,out):
+def score_role(role,input_root,model,out,device='cuda:0'):
     out.mkdir(exist_ok=True);arrays=np.load(input_root/'features.npz',allow_pickle=False)
     n=len(arrays['form_vec']);assert n>0
     probabilities=np.lib.format.open_memmap(out/'fingerprint_probabilities.npy',mode='w+',dtype=np.float32,shape=(n,4096))
     with torch.inference_mode():
         for first in range(0,n,32):
-            batch=features_batch(arrays,first,min(n,first+32),'cuda:0')
+            batch=features_batch(arrays,first,min(n,first+32),device)
             value,aux=model(batch);p=value.float().cpu().numpy()
             assert np.isfinite(p).all() and p.min()>=0 and p.max()<=1
             probabilities[first:first+len(p)]=p
@@ -46,12 +46,12 @@ def score_role(role,input_root,model,out):
         fragments=coverage.copy();error=coverage.copy();available=np.zeros(n_cand,np.uint8)
         for slot,(mean,quality,count,mass_error) in grouped.get(mid,{}).items():
             indices=np.flatnonzero(slots==slot)
-            p=torch.from_numpy(mean).to('cuda:0').clamp(1e-6,1-1e-6)
+            p=torch.from_numpy(mean).to(device).clamp(1e-6,1-1e-6)
             logits=torch.log(p)-torch.log1p(-p);constant=torch.log1p(-p).sum();p_sum=p.sum()
             for first in range(0,len(indices),512):
                 ids=indices[first:first+512]
                 bits=np.unpackbits(panel['packed_fingerprints'][ids],axis=1,bitorder='little')
-                x=torch.from_numpy(bits).to(device='cuda:0',dtype=torch.float32)
+                x=torch.from_numpy(bits).to(device=device,dtype=torch.float32)
                 intersection=x@p
                 similarities=intersection/(x.sum(1)+p_sum-intersection).clamp_min(1e-9)
                 likelihood=(x@logits+constant)/4096
@@ -67,13 +67,15 @@ def score_role(role,input_root,model,out):
         files.append(destination.name);rows+=n_cand
         del frame,panel;gc.collect()
         if number%32==0:print(json.dumps({'role':role,'scored_molecules':number}),flush=True)
-    del probabilities,arrays,metadata,grouped;gc.collect();torch.cuda.empty_cache()
+    del probabilities,arrays,metadata,grouped;gc.collect()
+    if device.startswith('cuda'):torch.cuda.empty_cache()
     return {'molecules':len(files),'candidate_rows':rows,'feature_rows':n,'labels_opened':False}
 
 
 def main():
     p=argparse.ArgumentParser()
     for name in ['development','confirmation','checkpoint','out']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--stress',type=Path)
     a=p.parse_args();a.out.mkdir(exist_ok=True);start=time.monotonic()
     assert torch.cuda.is_available() and 'T4' in torch.cuda.get_device_name(0)
     torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
@@ -89,6 +91,10 @@ def main():
     roles={}
     roles['development']=score_role('development',a.development,model,a.out/'development')
     roles['confirmation']=score_role('confirmation',a.confirmation,model,a.out/'confirmation')
+    if a.stress:
+        for kind in ['mz_5ppm','intensity_sigma02','weak_peak_drop25']:
+            role='confirmation_'+kind
+            roles[role]=score_role(role,a.stress/role,model,a.out/role)
     report={'status':'passed_label_blind_mist_candidate_scoring','roles':roles,
         'gpu':torch.cuda.get_device_name(0),'seconds':time.monotonic()-start,
         'max_cpu_gpu_probability_error':difference,'torch_peak_allocated_bytes':torch.cuda.max_memory_allocated(),

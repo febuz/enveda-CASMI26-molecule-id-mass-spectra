@@ -43,7 +43,9 @@ def main():
         manifest.append({'module': name, 'source': str(source)})
         parent = source.parent
         stem = name.lstrip('_')
-        for sibling in list(parent.glob(stem+'*.dist-info')) + list(parent.glob(stem+'.libs')):
+        stems={'PIL':['pillow','Pillow'],'yaml':['yaml','pyyaml','PyYAML']}.get(name,[stem])
+        siblings=[p for prefix in stems for p in list(parent.glob(prefix+'*.dist-info'))+list(parent.glob(prefix+'.libs'))]
+        for sibling in siblings:
             destination = root/sibling.name
             if not destination.exists():
                 destination.symlink_to(sibling, target_is_directory=sibling.is_dir())

@@ -30,6 +30,21 @@ MAX_PARENT_FORMULAS=32
 MAX_HYPOTHESES=8
 
 
+def stress_queries(query,kind):
+    """Replay the predeclared noise from fresh_confirmation_runner exactly."""
+    ids=sorted(query['molecule_id'].to_list(),key=lambda s:hashlib.sha256(s.encode()).hexdigest())[:32]
+    rng=np.random.default_rng(202611171);rows=[]
+    for row in query.filter(pl.col('molecule_id').is_in(ids)).to_dicts():
+        mz=np.array(row['ms2_mzs'],float);v=np.array(row['ms2_normalized_intensities'],float)
+        if kind=='mz_5ppm':mz*=1+rng.normal(0,5e-6,len(mz))
+        elif kind=='intensity_sigma02':v*=np.exp(rng.normal(0,.2,len(v)))
+        elif kind=='weak_peak_drop25':
+            keep=np.ones(len(v),bool);keep[np.argsort(v,kind='stable')[:len(v)//4]]=False;mz=mz[keep];v=v[keep]
+        else:raise ValueError(kind)
+        rows.append({**row,'ms2_mzs':mz.tolist(),'ms2_normalized_intensities':v.tolist()})
+    return pl.DataFrame(rows)
+
+
 @lru_cache(maxsize=40000)
 def candidate_properties(smiles):
     mol=Chem.MolFromSmiles(smiles)
@@ -97,7 +112,7 @@ def main():
     p=argparse.ArgumentParser()
     for name in ['development','confirmation','queries']:p.add_argument('--'+name,type=Path)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--role',choices=['both','development','confirmation'],default='both')
+    p.add_argument('--role',choices=['both','development','confirmation','stress'],default='both')
     a=p.parse_args();a.out.mkdir(exist_ok=True);started=time.monotonic();all_info={}
     (a.out/'frozen_preparation_plan.json').write_text(json.dumps({'parents_max':32,'retained_formulae_max':8,
         'selection':'assigned spectral intensity fraction, then observed mass error and catalogue frequency',
@@ -106,9 +121,14 @@ def main():
     roles=[]
     if a.role in ('both','development'):roles.append(('development',a.development/'candidate_panels',a.queries))
     if a.role in ('both','confirmation'):roles.append(('confirmation',a.confirmation/'clean/candidate_panels',a.confirmation/'fresh_queries.parquet'))
+    if a.role=='stress':
+        for kind in ['mz_5ppm','intensity_sigma02','weak_peak_drop25']:
+            roles.append(('confirmation_'+kind,a.confirmation/kind/'candidate_panels',a.confirmation/'fresh_queries.parquet'))
     for role,panel_root,query_path in roles:
         destination=a.out/role;destination.mkdir(exist_ok=True);(destination/'panels').mkdir(exist_ok=True)
-        query=pl.read_parquet(query_path);groups=query.partition_by('molecule_id',maintain_order=True)
+        query=pl.read_parquet(query_path)
+        if role.startswith('confirmation_'):query=stress_queries(query,role.removeprefix('confirmation_'))
+        groups=query.partition_by('molecule_id',maintain_order=True)
         all_rows=[];all_meta=[];coverage=[]
         assert len(list(panel_root.glob('*.parquet')))==len(groups)
         for n,frame in enumerate(sorted(groups,key=lambda f:f['molecule_id'][0]),1):

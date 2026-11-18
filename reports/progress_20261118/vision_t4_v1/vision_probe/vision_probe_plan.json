@@ -1,0 +1,15 @@
+{
+  "model": "Official Kaggle Qwen3-VL-2B-Instruct, version1",
+  "samples": 12,
+  "candidate_rerank": 5,
+  "data": "Reused external development, not fresh confirmation",
+  "selection": "12 lowest SHA256(seed+ID), no label filtering",
+  "comparison": "Fixed greedy text+image vs identical text/peaks/candidates without image; randomized candidate display order shared across modes",
+  "output": "JSON order of existing candidate labels; keep remaining baseline ranks",
+  "max_new_tokens": 96,
+  "per_generation_max_seconds": 25,
+  "promotion": false,
+  "query_truth_formula_in_prompt": false,
+  "answer_images_in_prompt": false,
+  "pretraining_limit": "Generic foundation pretraining exposure to public spectra/structures unknown."
+}

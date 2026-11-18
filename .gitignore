@@ -120,3 +120,10 @@ reports/**/*.npy
 
 # Executed Drive snapshots stay local; commit redacted receipts, never live outputs.
 reports/progress_20261117/*.ipynb
+
+# Small November 18 receipts; keep full data/model/runtime outputs remote.
+!reports/progress_20261118/
+!reports/progress_20261118/**/
+!reports/progress_20261118/**/*.json
+!reports/progress_20261118/**/*.csv
+!reports/progress_20261118/**/*.log

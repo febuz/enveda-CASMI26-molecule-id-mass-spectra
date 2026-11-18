@@ -1,0 +1,23 @@
+{
+  "id": "develuse/casmi26-qwen3-vl-vision-t4",
+  "title": "CASMI26 Qwen3 VL vision T4",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3-vl/transformers/2b-instruct/1"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-offline-vision-runtime-preparation",
+    "develuse/casmi26-independent-spectra-benchmark",
+    "develuse/casmi26-external-frozen-evaluation"
+  ],
+  "competition_sources": []
+}

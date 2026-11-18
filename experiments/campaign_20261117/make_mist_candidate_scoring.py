@@ -27,6 +27,8 @@ DEVELOPMENT=next(p.parent for p in Path('/kaggle/input').rglob('features.npz') i
 CONFIRMATION=next(p.parent for p in Path('/kaggle/input').rglob('features.npz') if p.parent.name=='confirmation')
 OUT=WORK/'mist_candidate_scores';OUT.mkdir(exist_ok=True)
 arguments=['--development',str(DEVELOPMENT),'--confirmation',str(CONFIRMATION),'--checkpoint',str(INPUT/'mist_msg_noaug.ckpt'),'--out',str(OUT)]
+STRESS=next(p.parent.parent for p in Path('/kaggle/input').rglob('features.npz') if p.parent.name=='confirmation_mz_5ppm')
+arguments+=['--stress',str(STRESS)]
 packages=['mist','torch','torchgen','functorch','nvidia','triton','sympy','mpmath','networkx','jinja2','markupsafe','filelock','fsspec','yaml','einops']
 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'score_mist_candidate_panels.py'),'--pinned',str(PINNED),'--extra-packages-json',json.dumps(packages),'--gpu','--timeout-seconds','1000','--args-json',json.dumps(arguments)],check=True,timeout=1050,env={**os.environ,'PYTHONPATH':str(MIST)})
 shutil.copyfile(PROJECT/'runtime_manifest.json',OUT/'runtime_manifest.json')
@@ -40,5 +42,5 @@ nb={'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_name':'Py
 (folder/'notebook.ipynb').write_text(json.dumps(nb,indent=1))
 (folder/'kernel-metadata.json').write_text(json.dumps({'id':'develuse/casmi26-mist-candidate-scoring-t4','title':'CASMI26 MIST candidate scoring T4',
     'code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_tpu':False,'enable_internet':False,
-    'dataset_sources':['develuse/casmi26-ensemble-assets'],'kernel_sources':['develuse/casmi26-msg-model-artifact-preparation','develuse/casmi26-mist-development-inputs','develuse/casmi26-mist-confirmation-inputs'],'competition_sources':[]},indent=2))
+    'dataset_sources':['develuse/casmi26-ensemble-assets'],'kernel_sources':['develuse/casmi26-msg-model-artifact-preparation','develuse/casmi26-mist-development-inputs','develuse/casmi26-mist-confirmation-inputs','develuse/casmi26-mist-stress-inputs'],'competition_sources':[]},indent=2))
 print(json.dumps({'folder':str(folder),'prerequisites':'Both CPU input-preparation roles must complete before push.'}))

@@ -9,13 +9,13 @@ Verified progress
 -----------------
 
 * ``casmi26-polars-frozen-parity/2`` passed: all eight complete ranked top-25
-  metric-key lists equal the existing official submission. Runtime89.87s;
+  metric-key lists equal the existing official submission. Runtime 89.87s;
   pandas absent. Port uses the original numerical functions extracted into
   numeric_contract.py and the unchanged fragment heuristics.
-* ``casmi26-mist-raw-spectrum-features/1`` passed:96 feature rows from8 raw
+* ``casmi26-mist-raw-spectrum-features/1`` passed: 96 feature rows from 8 raw
   public external-query identities, with catalogue-derived formula hypotheses.
-  No query truth formula/fingerprint targets opened. Runtime2.924s.
-* ``casmi26-mist-raw-spectrum-t4/2`` passed on real TeslaT4, FP32:96x4096
+  No query truth formula/fingerprint targets opened. Runtime 2.924s.
+* ``casmi26-mist-raw-spectrum-t4/2`` passed on real Tesla T4, FP32: 96x4096
   probabilities, strict checkpoint loading, CPU/GPU max error1.490116e-7,
   repeat max error1.639128e-7, Torch peak330,428,416B. Worker2.028s.
   No identification accuracy measured; Colab NOT tested.9,568,256B remained
@@ -93,3 +93,35 @@ a supported size is verified. Keep installed runtime packages under/tmp:
 putting pinned RDKit under/kaggle/working exposes thousands of output files,
 slowing paginated receipt collection. Download only small receipts/code; full
 data/model binaries stay on Kaggle. Google browser retries remain stopped.
+
+Execution update, 00:30 UTC
+--------------------------
+
+* MIST confirmation input preparation COMPLETE: 128 identities, 927 feature
+  rows, 436.49 seconds, no query labels/target fingerprints or pandas.
+* All three confirmation noise preparations COMPLETE. Their feature/status
+  receipts can be read; fresh quality scores remain sealed.
+* Expanded full ranking is still RUNNING. A bounded live-log snapshot confirmed
+  24/332 identities after 1,440.53 inference seconds. This is a substantial CPU
+  cost, not a measured completed model improvement. Do not report it as done.
+* A separate label-blind stage profiler has been submitted to distinguish
+  canonical identity, fingerprint, descriptor and fragment-feature costs.
+* run_neural_campaign.py runs as a local control plane only. It gates the remote
+  development preparation, bounded T4 scorer and development-only SynapseML
+  selection on completed dependencies. It never opens confirmation labels or
+  submits a model automatically. Its receipts live under
+  reports/progress_20261118/campaign_control/.
+* New selection code declares 21 fusion configurations, identity-grouped
+  three-fold development OOF, and a 2,048-row per-query TRAINING-only cap.
+  All validation candidates remain eligible. Export must pass native/JVM
+  prediction parity. No fresh labels are mounted in that selection notebook.
+* The frozen-confirmation and general offline T4 submission notebooks have
+  been generated, not executed. Treat them as unverified until their actual
+  remote receipts pass. They must not be described as a new official entry.
+* submit_neural_official.py is prepared for the new notebook only: require
+  completed offline checks, zero degraded/fallback molecules, and preserve
+  one-time intent/request receipts to avoid duplicate submissions.
+
+Remote jobs can take hours. Continue useful profiling and implementation while
+waiting; preserve the selection/confirmation boundary. The final unresolved
+objective remains an evidence-backed improved official submission.
