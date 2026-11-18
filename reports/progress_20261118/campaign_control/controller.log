@@ -1,2 +1,69 @@
 {"utc": "2026-11-18T01:10:22.438430+00:00", "states": {"casmi26-expanded-catalogue-ranking": "RUNNING", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "RUNNING", "casmi26-mist-development-inputs": "NOT_CREATED", "casmi26-mist-candidate-scoring-t4": "NOT_CREATED", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
 {"utc": "2026-11-18T02:31:48.598163+00:00", "states": {"casmi26-expanded-catalogue-ranking": "RUNNING", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "NOT_CREATED", "casmi26-mist-candidate-scoring-t4": "NOT_CREATED", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
+Traceback (most recent call last):
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_neural_campaign.py", line 96, in <module>
+    state=api.kernels_status('develuse/'+slug)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 7651, in kernels_status
+    return kaggle.kernels.kernels_api_client.get_kernel_session_status(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 82, in get_kernel_session_status
+    return self._client.call("kernels.KernelsApiService", "GetKernelSessionStatus", request, ApiGetKernelSessionStatusResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/kagglesdk/kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/XZXlFVDK7su_dp1j/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/GetKernelSessionStatus (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 8] nodename nor servname provided, or not known)"))
+{"utc": "2026-11-18T03:53:42.582339+00:00", "states": {"casmi26-expanded-catalogue-ranking": "RUNNING", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "NOT_CREATED", "casmi26-mist-candidate-scoring-t4": "NOT_CREATED", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}

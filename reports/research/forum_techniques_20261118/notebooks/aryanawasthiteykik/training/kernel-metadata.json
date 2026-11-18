@@ -1,0 +1,29 @@
+{
+  "id": "aryanawasthiteykik/casmi26-gpu-training-fingerprint-v3-ranker",
+  "id_no": 138538912,
+  "title": "CASMI26: GPU Training - Fingerprint v3 + Ranker",
+  "code_file": "casmi26-gpu-fingerprint-fragmentation-ranker.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "aryanawasthiteykik/casmi26-spectrum-to-fingerprint-mlp",
+    "ahmedberatozer/casmi26-pubchem-tier",
+    "prvsiyan/coconut-casmi26-candidates",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

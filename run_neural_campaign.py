@@ -5,6 +5,7 @@ fresh labels or confirmation metrics and never submits an unverified model.
 """
 from pathlib import Path
 import datetime,json,subprocess,time,hashlib,re,sys,fcntl
+import requests
 from kaggle.api.kaggle_api_extended import KaggleApi
 from tracking import record as track_record
 
@@ -13,6 +14,22 @@ _controller_lock=(ROOT/'.campaign_controller.lock').open('a+')
 try:fcntl.flock(_controller_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 except BlockingIOError:raise SystemExit('Another campaign controller already owns the process lock; no duplicate started.')
 api=KaggleApi();api.authenticate()
+
+
+def read_api(function,*args,**kwargs):
+    """Retry transport-only read failures; never repeat a mutation blindly."""
+    attempt=0
+    while True:
+        try:
+            return function(*args,**kwargs)
+        except (requests.exceptions.ConnectionError,requests.exceptions.Timeout) as error:
+            attempt+=1
+            receipt={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                'operation':function.__name__,'error_type':type(error).__name__,
+                'attempt':attempt,'retry_seconds':30,'remote_mutation_retried':False}
+            (OUT/'transient_read_error.json').write_text(json.dumps(receipt,indent=2))
+            print(json.dumps(receipt),flush=True)
+            time.sleep(30)
 jobs={
     'casmi26-expanded-catalogue-ranking':{'existing':True},
     'casmi26-mist-confirmation-inputs':{'existing':True},
@@ -31,7 +48,7 @@ def collect(slug,filename):
     destination=OUT/'receipts'/slug;destination.mkdir(parents=True,exist_ok=True)
     paths=list(destination.rglob(filename))
     if not paths:
-        api.kernels_output('develuse/'+slug,path=str(destination),file_pattern=r'(^|/)'+re.escape(filename)+r'$',quiet=True)
+        read_api(api.kernels_output,'develuse/'+slug,path=str(destination),file_pattern=r'(^|/)'+re.escape(filename)+r'$',quiet=True)
         paths=list(destination.rglob(filename))
     assert len(paths)==1,filename
     return json.loads(paths[0].read_text())
@@ -93,7 +110,7 @@ while True:
     states={}
     for slug,job in jobs.items():
         try:
-            state=api.kernels_status('develuse/'+slug)
+            state=read_api(api.kernels_status,'develuse/'+slug)
             states[slug]=getattr(state.status,'name',str(state.status)).upper()
         except Exception as error:
             # Kaggle returns 403 for our not-yet-created private notebook slugs.
@@ -108,7 +125,7 @@ while True:
     failed=[s for s,v in states.items() if v in ('ERROR','CANCELLED','CANCELED')]
     if failed:
         for slug in failed:
-            (OUT/(slug+'_failure.log')).write_text(api.kernels_logs('develuse/'+slug)[-200000:])
+            (OUT/(slug+'_failure.log')).write_text(read_api(api.kernels_logs,'develuse/'+slug)[-200000:])
             track_record({'version':'2026-11-18.'+slug+'.failed','status':'remote_failed','model':slug,
                 'kaggle_tested':True,'local_tested':False,'colab_tested':False,'official_submission_requested':False,
                 'notes':'See versioned failure log; no automatic retry or promotion.'})

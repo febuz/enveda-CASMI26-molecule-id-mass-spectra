@@ -1,0 +1,21 @@
+{
+  "version": "2026-11-18.forum.shortlist_ablation.v1",
+  "status": "predeclared_before_remote_predictions",
+  "scope": "Previously observed 332-identity external panel is DEVELOPMENT. Rerank the exact frozen baseline top25 only; no candidate or label injection. Not independent confirmation or official score.",
+  "baseline_expected_mrr25": 0.283400790140248,
+  "methods": [
+    {"name": "network025", "change": "Modified-cosine spectrum graph; unlabeled neighbours' frozen top5 Morgan fingerprints; lambda0.25, tau0.6, >=6 matched peaks", "source": "https://www.kaggle.com/code/akihirokkkkk/casmi26-public-alex-v14-reproduction-20261117"},
+    {"name": "network035", "change": "Same graph, public alternate lambda0.35; independent comparison to baseline", "source": "https://www.kaggle.com/code/ccuuuuy/casmi26-0-492-test-set-network-rerank"},
+    {"name": "massgate5", "change": "If leader mass error>5ppm and library confidence<0.9, place mass-consistent candidates first, preserving order within groups", "source": "https://www.kaggle.com/code/akihirokkkkk/casmi26-public-alex-v14-reproduction-20261117"},
+    {"name": "singlecut025", "change": "Single-cut explained-intensity score; 0.25 RRF with unchanged baseline as control", "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748524"},
+    {"name": "twocut025", "change": "Add budgeted two-bond-cut fragments including rings; same0.25 RRF, <=96 pairs, <=60 heavy atoms; not a trained GS-EGNN or physical CID simulator", "source": "https://www.kaggle.com/code/toasthink/casmi26-gs-egnn-analysis"},
+    {"name": "rarity025", "change": "Candidate-local inverse-frequency weighting of matched fragment peaks; same0.25 RRF", "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744417"},
+    {"name": "electron_shift025", "change": "Subtract one electron mass only from positive MS2 peaks in the two-cut reranker; no precursor shift; experimental calibration hypothesis, not a global fix", "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743395"},
+    {"name": "network_placebo025", "change": "Own negative control: fixed permutation of graph endpoints with degree/weights preserved; no truth is used", "source": "Own causal control for the public network method"}
+  ],
+  "selection": "No fitting, tuning, hidden-test data or sealed confirmation. All declared outcomes retained. No automatic promotion or official submission.",
+  "robustness": "Three fixed perturbations: 5ppm mass jitter, lognormal intensity sigma0.2, weakest25% peak removal. Frozen baseline lists remain fixed: this measures POSTPROCESSOR sensitivity, not full-pipeline robustness.",
+  "statistics": "4000 paired identity bootstrap replicates;95% CI and familywise Bonferroni CI for all8 tests. Spectrum graph methods additionally report component-cluster CI, with insufficient-cluster flag if <10 components.",
+  "runtime": "Remote Kaggle CPU only, offline, no pandas; separate common preprocessing and per-method times; no new GPU allocation.",
+  "limits": "Top25 recall cannot improve because the candidate set is unchanged. Public notebook scores and local development gains do not establish competition gains. The new family must receive a new untouched confirmation if selected after the existing MIST confirmation is used."
+}

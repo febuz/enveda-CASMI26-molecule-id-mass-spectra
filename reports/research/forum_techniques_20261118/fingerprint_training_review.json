@@ -1,0 +1,12 @@
+{
+  "ref": "aryanawasthiteykik/casmi26-gpu-training-fingerprint-v3-ranker",
+  "sha256": "db67207c9ea4dd25efe719876460ffb672c9bbad446d2ebd5287d69f441b667e",
+  "code_lines": 89,
+  "executed": false,
+  "relevant_lines": [
+    "CFG = dict(hidden=4096, depth=3, epochs=25, max_per_struct=64)",
+    "    CFG = dict(hidden=64, depth=3, epochs=1, max_per_struct=1)",
+    "train_gpu.train(WORK, 'fpnet_v3h', exclude_validation=True, holdout_file=WORK / 'holdout_e180.txt',",
+    "V3 = f\"fpnet_v3h:277:{CFG['hidden']}:{CFG['depth']}\""
+  ]
+}
