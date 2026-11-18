@@ -262,3 +262,17 @@ docs/QUANTUM_CHEMISTRY_CASMI_2026-11-16.rst for method and domain limits.
 
 Do not restart the research from scratch: inspect ``reports/research/`` and
 ``reports/run_index.json`` first for source hashes, notebook versions and status.
+
+
+Quantum and entropy research, November 18
+-----------------------------------------
+
+See QUANTUM_AND_MS_PRIORITIES_2026-11-18.rst and
+experiments/campaign_20261118/quantum_branch_plan.json. These separate actual
+xTB numerical feasibility from a proposed ion-aware inference branch. No quantum
+identification gain or hardware advantage is established. The independent CPU
+probe develuse/casmi26-entropy-fidelity-comparison/3 compares cosine, amplitude
+fidelity and entropy on the existing 128 known-library identities. Its failed
+v1/v2 attempts are archived. collect_entropy_research_20261118.py collects only
+small v3 receipts and publishes them; it never opens sealed fresh confirmation.
+The separate run_neural_campaign.py controller continues the existing MIST chain.
