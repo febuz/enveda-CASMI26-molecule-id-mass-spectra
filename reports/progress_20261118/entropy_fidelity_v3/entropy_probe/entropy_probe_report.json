@@ -1,0 +1,110 @@
+{
+  "status": "passed_paired_entropy_and_fidelity_probe",
+  "identities": 128,
+  "reference_spectra": 73501,
+  "metrics": {
+    "cosine": {
+      "mrr25": 0.9192708333333334,
+      "top1": 0.8515625,
+      "mrr_delta_vs_cosine": 0.0,
+      "paired_identity_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "noise": {
+        "mz_5ppm": {
+          "mrr25": 0.9153645833333333,
+          "drop_from_clean": 0.003906250000000111
+        },
+        "intensity_sigma02": {
+          "mrr25": 0.9153645833333333,
+          "drop_from_clean": 0.003906250000000111
+        },
+        "weak_peak_drop25": {
+          "mrr25": 0.9149739583333333,
+          "drop_from_clean": 0.004296875000000089
+        }
+      }
+    },
+    "amplitude_fidelity": {
+      "mrr25": 0.9192708333333334,
+      "top1": 0.8515625,
+      "mrr_delta_vs_cosine": 0.0,
+      "paired_identity_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "noise": {
+        "mz_5ppm": {
+          "mrr25": 0.9153645833333333,
+          "drop_from_clean": 0.003906250000000111
+        },
+        "intensity_sigma02": {
+          "mrr25": 0.9153645833333333,
+          "drop_from_clean": 0.003906250000000111
+        },
+        "weak_peak_drop25": {
+          "mrr25": 0.9149739583333333,
+          "drop_from_clean": 0.004296875000000089
+        }
+      }
+    },
+    "entropy": {
+      "mrr25": 0.9192708333333334,
+      "top1": 0.8515625,
+      "mrr_delta_vs_cosine": 0.0,
+      "paired_identity_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "noise": {
+        "mz_5ppm": {
+          "mrr25": 0.9153645833333333,
+          "drop_from_clean": 0.003906250000000111
+        },
+        "intensity_sigma02": {
+          "mrr25": 0.9231770833333333,
+          "drop_from_clean": -0.003906249999999889
+        },
+        "weak_peak_drop25": {
+          "mrr25": 0.9188802083333333,
+          "drop_from_clean": 0.0003906250000000888
+        }
+      }
+    },
+    "weighted_entropy": {
+      "mrr25": 0.9208333333333334,
+      "top1": 0.8515625,
+      "mrr_delta_vs_cosine": 0.0015625,
+      "paired_identity_delta_ci95": [
+        -0.015625,
+        0.01953125
+      ],
+      "noise": {
+        "mz_5ppm": {
+          "mrr25": 0.9208333333333333,
+          "drop_from_clean": 1.1102230246251565e-16
+        },
+        "intensity_sigma02": {
+          "mrr25": 0.9208333333333333,
+          "drop_from_clean": 1.1102230246251565e-16
+        },
+        "weak_peak_drop25": {
+          "mrr25": 0.9149739583333333,
+          "drop_from_clean": 0.005859375000000111
+        }
+      }
+    }
+  },
+  "baseline_parity": true,
+  "cosine_fidelity_rank_lists_identical_for_all_queries_and_noise": true,
+  "actual_quantum_hardware_used": false,
+  "quantum_advantage_claimed": false,
+  "pandas_imported": false,
+  "stream_reader_fixtures_passed": true,
+  "hidden_or_fresh_confirmation_accessed": false,
+  "production_promoted": false,
+  "seconds": 468.67842364800003,
+  "scope": "Previously observed public known-library identities; exact accession and identical peak arrays excluded; same compound intentionally present in reference.",
+  "entropy_limit": "Published score equations with shared existing cleaning/alignment; not a full reproduction of the publishers cleaning/search pipeline."
+}

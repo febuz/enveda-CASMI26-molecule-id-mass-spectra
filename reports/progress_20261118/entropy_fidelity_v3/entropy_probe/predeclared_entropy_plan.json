@@ -1,0 +1,23 @@
+{
+  "selection_seed": 20261116,
+  "identities": 128,
+  "fitting": false,
+  "methods": [
+    "cosine",
+    "amplitude_fidelity",
+    "entropy",
+    "weighted_entropy"
+  ],
+  "hypothesis": "Different entropy weighting can change retrieval; squared nonnegative amplitude overlap alone cannot change these ranks.",
+  "cleaning": "Same existing5e-3 intensity threshold,128 peaks, precursor+/-1Da removal in all methods",
+  "alignment": "Existing greedy20ppm/.005Da; same adduct and precursor10ppm/.003Da",
+  "scope": "Previously observed public known-library identities; exact accession and identical peak arrays excluded; same compound intentionally present in reference.",
+  "noise": [
+    "mz_5ppm",
+    "intensity_sigma02",
+    "weak_peak_drop25"
+  ],
+  "hidden_or_fresh_test_access": false,
+  "production_promotion": false,
+  "entropy_limit": "Published score equations with shared existing cleaning/alignment; not a full reproduction of the publishers cleaning/search pipeline."
+}

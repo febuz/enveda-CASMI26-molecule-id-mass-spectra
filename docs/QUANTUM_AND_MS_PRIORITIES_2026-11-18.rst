@@ -314,3 +314,19 @@ No Google account/profile loops or account quota pooling were started. This
 research CPU probe does not spend the T4 reserve needed for the active neural
 pipeline. Reproducible source, failed attempts and measured receipts belong in
 the private GitHub repository, with a version record for each actual run.
+
+Remote entropy result (v3)
+--------------------------
+
+Completed remote CPU experiment; local work here is receipt readback only.
+The original cosine baseline and all identical-fidelity ranks passed.
+Known-library retrieval on 128 reused identities; not independent CASMI accuracy.
+
+* cosine: MRR@25 0.9192708333; top-1 0.8515625000; delta versus cosine +0.0000000000; paired 95% CI [0.0, 0.0].
+* amplitude_fidelity: MRR@25 0.9192708333; top-1 0.8515625000; delta versus cosine +0.0000000000; paired 95% CI [0.0, 0.0].
+* entropy: MRR@25 0.9192708333; top-1 0.8515625000; delta versus cosine +0.0000000000; paired 95% CI [0.0, 0.0].
+* weighted_entropy: MRR@25 0.9208333333; top-1 0.8515625000; delta versus cosine +0.0015625000; paired 95% CI [-0.015625, 0.01953125].
+
+Worker runtime 468.678 s; 73501 eligible measured reference spectra.
+All three fixed noise conditions are retained in the JSON and per-identity CSV.
+No branch is automatically promoted; no quantum advantage or official gain is claimed.
