@@ -285,6 +285,13 @@ The paper reports 10.2%/13.2% top-1/top-10 on MassSpecGym, not our CASMI score.
 
 Primary paper: https://arxiv.org/abs/2607.23607v2 .
 
+The released README specifies a known-formula protocol and a 150.1M-parameter
+decoder. Its reported accuracy therefore cannot be transferred to our
+unknown-formula workflow: formula hypotheses must be inferred from permitted
+precursor/fragment information, and their recall and computational cost count.
+The true hidden formula must never enter preprocessing or candidate generation.
+Primary implementation: https://github.com/VIKI623/MS-GPT .
+
 This is a research lead, not an approved integration. Its exact checkpoint,
 pretraining/spectral datasets, NIST ancestry, licence, formula requirements,
 GPU/VRAM cost and no-pandas compatibility must be checked before any use.
@@ -330,3 +337,12 @@ Known-library retrieval on 128 reused identities; not independent CASMI accuracy
 Worker runtime 468.678 s; 73501 eligible measured reference spectra.
 All three fixed noise conditions are retained in the JSON and per-identity CSV.
 No branch is automatically promoted; no quantum advantage or official gain is claimed.
+
+Interpretation: weighted entropy's observed +0.0015625 MRR is +0.15625
+percentage point, with paired 95% interval -1.5625 to +1.953125 percentage points.
+Top-1 is unchanged at 109/128. This is not an established improvement and does
+not justify replacing the production matcher. Unweighted entropy ties the clean
+MRR, though some noise-condition outcomes differ. Amplitude fidelity preserves
+every full top-25 cosine list for all 128 x 4 = 512 clean/noisy queries, directly
+confirming the monotonic-transform argument. The reported worker duration is
+shared across all four methods; it must not be counted four times.

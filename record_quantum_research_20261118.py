@@ -39,6 +39,7 @@ for number in [1,2,3]:
                 'mrr_delta_ci95':metrics['paired_identity_delta_ci95'],'kaggle_runtime_seconds':report['seconds'],
                 'pandas_imported':report['pandas_imported'],
                 'notes':json.dumps({'scope':report['scope'],'noise':metrics['noise'],'production_promoted':False,
+                    'runtime_attribution':'Shared four-channel experiment; not separate per-method timings',
                     'full_library_mrr25_not_competition_mrr':True,'fidelity_ranks_identical':report['cosine_fidelity_rank_lists_identical_for_all_queries_and_noise']})})
     else:
         failed=(folder/'failure.log').exists()
