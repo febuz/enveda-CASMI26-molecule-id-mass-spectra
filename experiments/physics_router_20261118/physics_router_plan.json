@@ -1,0 +1,22 @@
+{
+  "utc": "2026-11-18T13:57:40.591648+00:00",
+  "quantum_labels_sha256": "7e2bf59b2ff90ef08390a5db506f8dec08f9b3acd4f9e90ffb3caddb36f863d4",
+  "embedding_worker_sha256": "cb1cede3787e1efc2fc157aa49d4a29cfb7e186882e730ecac98e33a472536af",
+  "quantum_parent_caps": {
+    "train": 512,
+    "development": 128,
+    "validation": 128
+  },
+  "quantum_targets": [
+    "positive-part atomic charge participation",
+    "heavy-bond-order response to explicit protonation",
+    "raw neutral charge-state energy curvature"
+  ],
+  "quantum_scope": "GFN2-xTB single points at classical geometries, up to2 protomers; not BDE/PA/free energies or measured mechanisms",
+  "learning": "Compare histogram controls with DreaMS/hybrid for quantum descriptor classes and ring families; probabilities from MS only; PySpark/SynapseML fits",
+  "identification": "Development OOF with predicted-regime weighted experts; require a new frozen confirmation before any promotion",
+  "new_locked_panels_used": false,
+  "t4_timeout_seconds": 1200,
+  "final_gpu_reserve_seconds": 12600,
+  "gold_probability": null
+}
