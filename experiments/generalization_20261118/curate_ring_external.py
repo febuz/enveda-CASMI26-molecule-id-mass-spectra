@@ -38,8 +38,13 @@ def main():
     for entry in source['files']:
         path=a.downloads/entry['key'];assert path.stat().st_size==entry['size']
         md5=hashlib.file_digest(path.open('rb'),'md5').hexdigest();assert entry['checksum']=='md5:'+md5
-        raw=json.loads(path.read_text());entries=records(raw)
-        schema.append({'file':entry['key'],'root_type':type(raw).__name__,'root_keys':list(raw)[:20] if isinstance(raw,dict) else [],
+        text=path.read_text()
+        try:raw=json.loads(text);entries=records(raw);storage_format='json'
+        except json.JSONDecodeError as e:
+            if e.msg!='Extra data':raise
+            entries=[json.loads(line) for line in text.splitlines() if line.strip()];raw=None;storage_format='jsonl_in_json_extension'
+        del text
+        schema.append({'file':entry['key'],'storage_format':storage_format,'root_type':type(raw).__name__,'root_keys':list(raw)[:20] if isinstance(raw,dict) else [],
             'first_record_field_types':{k:type(v).__name__ for k,v in entries[0].items()} if entries and isinstance(entries[0],dict) else {},'source_records':len(entries)})
         for number,item in enumerate(entries):
             if not isinstance(item,dict):skipped['non_object_record']+=1;continue

@@ -1,0 +1,474 @@
+{
+  "status": "completed_ring_family_classification_pilot",
+  "chosen_by_development": "spectral_histograms",
+  "variants": {
+    "metadata_shape": {
+      "temperature_selected_on_development": 1.5,
+      "development": {
+        "accuracy": 0.2593320235756385,
+        "top2_accuracy": 0.4636542239685658,
+        "macro_f1_present_classes": 0.17685737910009044,
+        "balanced_accuracy_present_classes": 0.22455935926283083,
+        "log_loss": 1.8338404842342464,
+        "brier_multiclass": 0.8169226556227676,
+        "ece_5bins": 0.01421889352973935,
+        "macro_ovr_auc_supported_classes": 0.738916116087485,
+        "identities": 509,
+        "per_class": {
+          "0": {
+            "support": 61,
+            "precision": 0.3958333333333333,
+            "recall": 0.3114754098360656
+          },
+          "1": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "2": {
+            "support": 96,
+            "precision": 0.2777777777777778,
+            "recall": 0.2604166666666667
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.3235294117647059,
+            "recall": 0.34375
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.22727272727272727,
+            "recall": 0.10416666666666667
+          },
+          "5": {
+            "support": 17,
+            "precision": 0.10476190476190476,
+            "recall": 0.6470588235294118
+          },
+          "6": {
+            "support": 28,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.288135593220339,
+            "recall": 0.3541666666666667
+          }
+        }
+      },
+      "scaffold_validation": {
+        "accuracy": 0.2645739910313901,
+        "top2_accuracy": 0.5022421524663677,
+        "macro_f1_present_classes": 0.17447562697768706,
+        "balanced_accuracy_present_classes": 0.26650098872321093,
+        "log_loss": 1.782639307202608,
+        "brier_multiclass": 0.8047404598442638,
+        "ece_5bins": 0.007225999797650318,
+        "macro_ovr_auc_supported_classes": 0.6902092246831075,
+        "identities": 446,
+        "per_class": {
+          "0": {
+            "support": 54,
+            "precision": 0.46511627906976744,
+            "recall": 0.37037037037037035
+          },
+          "1": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "2": {
+            "support": 77,
+            "precision": 0.17857142857142858,
+            "recall": 0.19480519480519481
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.29,
+            "recall": 0.3020833333333333
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.3333333333333333,
+            "recall": 0.1875
+          },
+          "5": {
+            "support": 3,
+            "precision": 0.03896103896103896,
+            "recall": 1.0
+          },
+          "6": {
+            "support": 19,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.3793103448275862,
+            "recall": 0.34375
+          }
+        }
+      },
+      "noise_validation": {
+        "accuracy": 0.2645739910313901,
+        "top2_accuracy": 0.5067264573991032,
+        "macro_f1_present_classes": 0.17157270342453257,
+        "balanced_accuracy_present_classes": 0.2647005772005772,
+        "log_loss": 1.7810094314371023,
+        "brier_multiclass": 0.8045000726310346,
+        "ece_5bins": 0.018366737489360286,
+        "macro_ovr_auc_supported_classes": 0.7074063837632918,
+        "identities": 446,
+        "per_class": {
+          "0": {
+            "support": 54,
+            "precision": 0.4186046511627907,
+            "recall": 0.3333333333333333
+          },
+          "1": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "2": {
+            "support": 77,
+            "precision": 0.1744186046511628,
+            "recall": 0.19480519480519481
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.27835051546391754,
+            "recall": 0.28125
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.32727272727272727,
+            "recall": 0.1875
+          },
+          "5": {
+            "support": 3,
+            "precision": 0.043478260869565216,
+            "recall": 1.0
+          },
+          "6": {
+            "support": 19,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.3894736842105263,
+            "recall": 0.3854166666666667
+          }
+        }
+      },
+      "native_jvm_parity_max_error": 0.0
+    },
+    "spectral_histograms": {
+      "temperature_selected_on_development": 1.5,
+      "development": {
+        "accuracy": 0.3300589390962672,
+        "top2_accuracy": 0.5363457760314342,
+        "macro_f1_present_classes": 0.22620776129960607,
+        "balanced_accuracy_present_classes": 0.25739535340547876,
+        "log_loss": 1.775407598822923,
+        "brier_multiclass": 0.7929698294776052,
+        "ece_5bins": 0.04248246335709511,
+        "macro_ovr_auc_supported_classes": 0.7522361662892495,
+        "identities": 509,
+        "per_class": {
+          "0": {
+            "support": 61,
+            "precision": 0.5454545454545454,
+            "recall": 0.4918032786885246
+          },
+          "1": {
+            "support": 6,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "2": {
+            "support": 96,
+            "precision": 0.3711340206185567,
+            "recall": 0.375
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.3763440860215054,
+            "recall": 0.3645833333333333
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.27692307692307694,
+            "recall": 0.1875
+          },
+          "5": {
+            "support": 17,
+            "precision": 0.10256410256410256,
+            "recall": 0.47058823529411764
+          },
+          "6": {
+            "support": 28,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 13,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.3474576271186441,
+            "recall": 0.4270833333333333
+          }
+        }
+      },
+      "scaffold_validation": {
+        "accuracy": 0.3475336322869955,
+        "top2_accuracy": 0.5582959641255605,
+        "macro_f1_present_classes": 0.2605368890906665,
+        "balanced_accuracy_present_classes": 0.34604644326866546,
+        "log_loss": 1.7041087098026801,
+        "brier_multiclass": 0.7739282517890375,
+        "ece_5bins": 0.05851106659162844,
+        "macro_ovr_auc_supported_classes": 0.7267977853274618,
+        "identities": 446,
+        "per_class": {
+          "0": {
+            "support": 54,
+            "precision": 0.6304347826086957,
+            "recall": 0.5370370370370371
+          },
+          "1": {
+            "support": 4,
+            "precision": 0.3333333333333333,
+            "recall": 0.25
+          },
+          "2": {
+            "support": 77,
+            "precision": 0.3384615384615385,
+            "recall": 0.2857142857142857
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.38461538461538464,
+            "recall": 0.3645833333333333
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.4444444444444444,
+            "recall": 0.2916666666666667
+          },
+          "5": {
+            "support": 3,
+            "precision": 0.045454545454545456,
+            "recall": 1.0
+          },
+          "6": {
+            "support": 19,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.33035714285714285,
+            "recall": 0.3854166666666667
+          }
+        }
+      },
+      "noise_validation": {
+        "accuracy": 0.3542600896860987,
+        "top2_accuracy": 0.5493273542600897,
+        "macro_f1_present_classes": 0.23381159626574816,
+        "balanced_accuracy_present_classes": 0.3235129068462401,
+        "log_loss": 1.711275654515511,
+        "brier_multiclass": 0.7766972071639907,
+        "ece_5bins": 0.06486561267862084,
+        "macro_ovr_auc_supported_classes": 0.7251830026997912,
+        "identities": 446,
+        "per_class": {
+          "0": {
+            "support": 54,
+            "precision": 0.6382978723404256,
+            "recall": 0.5555555555555556
+          },
+          "1": {
+            "support": 4,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "2": {
+            "support": 77,
+            "precision": 0.3230769230769231,
+            "recall": 0.2727272727272727
+          },
+          "3": {
+            "support": 96,
+            "precision": 0.391304347826087,
+            "recall": 0.375
+          },
+          "4": {
+            "support": 96,
+            "precision": 0.4696969696969697,
+            "recall": 0.3229166666666667
+          },
+          "5": {
+            "support": 3,
+            "precision": 0.046875,
+            "recall": 1.0
+          },
+          "6": {
+            "support": 19,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "7": {
+            "support": 1,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "8": {
+            "support": 96,
+            "precision": 0.33636363636363636,
+            "recall": 0.3854166666666667
+          }
+        }
+      },
+      "native_jvm_parity_max_error": 0.0
+    }
+  },
+  "class_prior_validation": {
+    "accuracy": 0.21524663677130046,
+    "top2_accuracy": 0.4304932735426009,
+    "macro_f1_present_classes": 0.03936039360393604,
+    "balanced_accuracy_present_classes": 0.1111111111111111,
+    "log_loss": 1.9511544722470984,
+    "brier_multiclass": 0.8480353709088132,
+    "ece_5bins": 0.04829011503217001,
+    "macro_ovr_auc_supported_classes": 0.5,
+    "identities": 446,
+    "per_class": {
+      "0": {
+        "support": 54,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "1": {
+        "support": 4,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "2": {
+        "support": 77,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "3": {
+        "support": 96,
+        "precision": 0.21524663677130046,
+        "recall": 1.0
+      },
+      "4": {
+        "support": 96,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "5": {
+        "support": 3,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "6": {
+        "support": 19,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "7": {
+        "support": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "8": {
+        "support": 96,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    }
+  },
+  "spectral_minus_metadata_validation_accuracy": 0.08295964125560538,
+  "scaffold_cluster_bootstrap_ci95": [
+    0.035162907268170424,
+    0.12963778756730301
+  ],
+  "validation_scaffold_groups": 408,
+  "parents": 3255,
+  "role_family_counts": {
+    "train": {
+      "acyclic": 277,
+      "macrocycle": 38,
+      "spiro_or_bridged": 376,
+      "fused_aromatic": 384,
+      "fused_mixed_or_saturated": 384,
+      "single_aromatic_ring": 384,
+      "single_nonaromatic_heterocycle": 45,
+      "single_nonaromatic_carbocycle": 28,
+      "multiple_unfused_rings": 384
+    },
+    "development": {
+      "acyclic": 61,
+      "macrocycle": 6,
+      "spiro_or_bridged": 96,
+      "fused_aromatic": 96,
+      "fused_mixed_or_saturated": 96,
+      "single_aromatic_ring": 17,
+      "single_nonaromatic_heterocycle": 28,
+      "single_nonaromatic_carbocycle": 13,
+      "multiple_unfused_rings": 96
+    },
+    "validation": {
+      "acyclic": 54,
+      "macrocycle": 4,
+      "spiro_or_bridged": 77,
+      "fused_aromatic": 96,
+      "fused_mixed_or_saturated": 96,
+      "single_aromatic_ring": 3,
+      "single_nonaromatic_heterocycle": 19,
+      "single_nonaromatic_carbocycle": 1,
+      "multiple_unfused_rings": 96
+    }
+  },
+  "identity_overlap": 0,
+  "scaffold_group_overlap": 0,
+  "query_structure_used_for_prediction": false,
+  "old_locked_panels_opened": false,
+  "new_strict256_outcomes_used": false,
+  "ranking_mrr_measured": false,
+  "production_promoted": false,
+  "gpu_used": false,
+  "colab_tested": false,
+  "calibration_scope": "Scaffold-separated class-capped pilot; not the unknown competition class prevalence or universal confidence.",
+  "pandas_imported": false,
+  "seconds": 47.41876891999999
+}

@@ -73,7 +73,7 @@ try:
         if s=='COMPLETE':break
         time.sleep(45)
     er=collect(extra_ref,'ring_external_report.json');save(OUT/'extra_data_outcome.json',er)
-    record({'version':'2026-11-18.ring_router.extra_data.v1','status':er['status'],'kaggle_tested':True,'local_tested':False,'colab_tested':False,
+    record({'version':'2026-11-18.ring_router.extra_data.v'+str(extra_value['versionNumber']),'status':er['status'],'kaggle_tested':True,'local_tested':False,'colab_tested':False,
         'code_sha256':hashlib.sha256((BASE/'curate_ring_external.py').read_bytes()).hexdigest(),'kernel_version':extra_value['versionNumber'],'kaggle_runtime_seconds':er['seconds'],
         'notes':'CC BY4.0 MSnLib measured training curation only; outside-pilot identities not auto-trained; no quality or independent validation claim.'})
     with (ROOT/'docs/RING_FAMILY_SPECIALISTS_2026-11-18.rst').open('a') as stream:stream.write('\nExtra measured data outcome\n----------------------------\n\n'+json.dumps(er,indent=2)+'\n')

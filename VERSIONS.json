@@ -4035,7 +4035,7 @@
     "kernel_version": 2,
     "validation_protocol": "Nonempty atom-specific Murcko; acyclic full generic graph topology; all acquisitions/noise grouped with parent.",
     "notes": "Training pool contained in old14032, all8448 augmentation identities excluded. No strict256 inputs or truth. Positive-mode pilot; classification not MRR.",
-    "updated_utc": "2026-11-18T13:11:09.534404+00:00",
+    "updated_utc": "2026-11-18T13:13:36.390973+00:00",
     "code_source_path": "experiments/generalization_20261118/prepare_ring_router.py",
     "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
@@ -4070,15 +4070,91 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-18.ring_router.synapse.v2",
-    "status": "remote_running",
+    "status": "completed_ring_family_classification_pilot",
     "kernel_version": 2,
     "model": "SynapseML calibrated ring-family classifier",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "official_submission_requested": false,
-    "notes": "Native VectorUDT Parquet -> Polars probability decoding, no pandas dependency.3,255 parents, scaffold-disjoint pilot, identification contribution tested separately.",
-    "updated_utc": "2026-11-18T13:11:10.894336+00:00",
+    "notes": "Class accuracy/AUC/calibration only. No identification MRR measured, no ranking experts or competition deployment promoted. Separate scaffold validation and noise control.",
+    "updated_utc": "2026-11-18T13:12:52.439177+00:00",
     "code_source_path": "experiments/generalization_20261118/train_ring_router.py",
-    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit",
+    "kaggle_runtime_seconds": 47.41876891999999,
+    "ring_classification_validation": {
+      "accuracy": 0.3475336322869955,
+      "top2_accuracy": 0.5582959641255605,
+      "macro_f1_present_classes": 0.2605368890906665,
+      "balanced_accuracy_present_classes": 0.34604644326866546,
+      "log_loss": 1.7041087098026801,
+      "brier_multiclass": 0.7739282517890375,
+      "ece_5bins": 0.05851106659162844,
+      "macro_ovr_auc_supported_classes": 0.7267977853274618,
+      "identities": 446,
+      "per_class": {
+        "0": {
+          "support": 54,
+          "precision": 0.6304347826086957,
+          "recall": 0.5370370370370371
+        },
+        "1": {
+          "support": 4,
+          "precision": 0.3333333333333333,
+          "recall": 0.25
+        },
+        "2": {
+          "support": 77,
+          "precision": 0.3384615384615385,
+          "recall": 0.2857142857142857
+        },
+        "3": {
+          "support": 96,
+          "precision": 0.38461538461538464,
+          "recall": 0.3645833333333333
+        },
+        "4": {
+          "support": 96,
+          "precision": 0.4444444444444444,
+          "recall": 0.2916666666666667
+        },
+        "5": {
+          "support": 3,
+          "precision": 0.045454545454545456,
+          "recall": 1.0
+        },
+        "6": {
+          "support": 19,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "7": {
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "8": {
+          "support": 96,
+          "precision": 0.33035714285714285,
+          "recall": 0.3854166666666667
+        }
+      }
+    },
+    "pandas_imported": false
+  },
+  {
+    "recorded_utc": "2026-11-18T13:12:22.258807+00:00",
+    "git_commit": null,
+    "code_sha256": "cddec26f3eacb7774b75a7d1009535bffcb7686177746bfcc8e2914c72246934",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.ring_router.extra_data.v1",
+    "status": "failed_jsonl_format_detection",
+    "kaggle_tested": true,
+    "kernel_version": 1,
+    "notes": "Source bytes/MD5 passed; publisher .json files contain newline-delimited JSON. Added explicit JSONL parser; original source/log retained. No fitting or false quality claim.",
+    "updated_utc": "2026-11-18T13:12:22.258832+00:00"
   }
 ]

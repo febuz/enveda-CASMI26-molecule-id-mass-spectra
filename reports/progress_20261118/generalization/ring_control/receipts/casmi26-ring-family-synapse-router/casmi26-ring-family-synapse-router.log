@@ -1,0 +1,1565 @@
+[{"stream_name":"stderr","time":7.203091556,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.203139216,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.203143316,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.203145706,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.794138552,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.794172032,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.794177202,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.794180902,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.729860074,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":13.932084998,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":13.932118768,"data":"\n"}
+,{"stream_name":"stderr","time":13.932122998,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":14.066472478,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":14.269119462,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":14.269144591,"data":"\n"}
+,{"stream_name":"stderr","time":14.269148642,"data":"Downloading cpython-3.11.18-linux-x86_64-gnu (download) (29.4MiB)\n"}
+,{"stream_name":"stderr","time":14.987386874,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":15.142060071,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":15.142106551,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.142879661,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":15.190101179,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":15.190134349,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":15.190139069,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.190142259,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":15.190145389,"data":"\n"}
+,{"stream_name":"stderr","time":15.190148088,"data":" Downloaded cpython-3.11.18-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stderr","time":15.190149999,"data":"Using CPython 3.11.18\n"}
+,{"stream_name":"stderr","time":15.190151879,"data":"Creating virtual environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.190153748,"data":"Activate with: source /tmp/casmi26_spark_runtime/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":15.280151871,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.482245926,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":15.482275066,"data":"\n"}
+,{"stream_name":"stderr","time":15.482279106,"data":"Using Python 3.11.18 environment at: /tmp/casmi26_spark_runtime/venv\n"}
+,{"stream_name":"stderr","time":65.492990562,"data":"Resolved 23 packages in 50.21s\n"}
+,{"stream_name":"stderr","time":65.495891713,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":65.496318124,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":65.496436813,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":65.555391273,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":65.560661496,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":65.56862361,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":65.56897109,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":65.570526361,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":65.604662108,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":65.699324195,"data":"Resolved 23 packages in 50.21s\n"}
+,{"stream_name":"stderr","time":65.699349505,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":65.699355835,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":65.699361185,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":65.699365955,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":65.699370945,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":65.699375725,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":65.699380375,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":65.699385055,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":65.699389295,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":65.699393545,"data":"\n"}
+,{"stream_name":"stderr","time":65.699571925,"data":"Resolved 23 packages in 50.21s\n"}
+,{"stream_name":"stderr","time":65.699582525,"data":"   Building h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":65.699587245,"data":"   Building pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":65.699591455,"data":"   Building h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":65.699595835,"data":"Downloading lightgbm (3.4MiB)\n"}
+,{"stream_name":"stderr","time":65.699599845,"data":"Downloading numpy (17.4MiB)\n"}
+,{"stream_name":"stderr","time":65.699604985,"data":"Downloading jdk4py (36.1MiB)\n"}
+,{"stream_name":"stderr","time":65.699609615,"data":"Downloading scikit-learn (12.9MiB)\n"}
+,{"stream_name":"stderr","time":65.699614235,"data":"Downloading scipy (33.7MiB)\n"}
+,{"stream_name":"stderr","time":65.702250607,"data":"Downloading pyarrow (40.1MiB)\n"}
+,{"stream_name":"stderr","time":65.752846582,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":65.882201986,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":65.959520645,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":65.959554055,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":65.959560365,"data":"\n"}
+,{"stream_name":"stderr","time":65.959615845,"data":"Downloading polars-runtime-32 (39.4MiB)\n"}
+,{"stream_name":"stderr","time":65.959627095,"data":" Downloaded lightgbm\n"}
+,{"stream_name":"stderr","time":66.477360954,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":66.680103556,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":66.680126076,"data":"\n"}
+,{"stream_name":"stderr","time":66.680263555,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":66.724248527,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":66.933622182,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":66.933646302,"data":"\n"}
+,{"stream_name":"stderr","time":66.936188154,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":67.34855467,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":67.464032027,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":67.551383011,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":67.551407301,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":67.551411141,"data":"\n"}
+,{"stream_name":"stderr","time":67.551413961,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":67.551416861,"data":" Downloaded jdk4py\n"}
+,{"stream_name":"stderr","time":68.213696832,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":68.318317635,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":68.417171974,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":68.417200724,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":68.417242284,"data":"\n"}
+,{"stream_name":"stderr","time":68.417245954,"data":" Downloaded polars-runtime-32\n"}
+,{"stream_name":"stderr","time":68.417248904,"data":" Downloaded pyarrow\n"}
+,{"stream_name":"stderr","time":76.138233505,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":76.269874461,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":76.340408226,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":76.340444946,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":76.340449716,"data":"\n"}
+,{"stream_name":"stderr","time":76.340453096,"data":"      Built h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":76.340458616,"data":"      Built h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":79.071190501,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":79.277291294,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":79.277312944,"data":"\n"}
+,{"stream_name":"stderr","time":79.277316534,"data":"      Built pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":79.437190904,"data":"Prepared 23 packages in 13.94s\n"}
+,{"stream_name":"stderr","time":79.639512095,"data":"Prepared 23 packages in 13.94s\n"}
+,{"stream_name":"stderr","time":79.639544395,"data":"\n"}
+,{"stream_name":"stderr","time":79.639547496,"data":"Prepared 23 packages in 13.94s\n"}
+,{"stream_name":"stderr","time":82.515164153,"data":"Installed 23 packages in 3.07s\n"}
+,{"stream_name":"stderr","time":82.515189093,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":82.515193463,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":82.515197293,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":82.515302343,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":82.515319233,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":82.515322863,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":82.515325723,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":82.515336903,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":82.515339823,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":82.515342653,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":82.515345293,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":82.515348093,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":82.515350913,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":82.515477313,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":82.515485793,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":82.515488893,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":82.515491653,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":82.515494353,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":82.515497413,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":82.515500413,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":82.515503353,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":82.515620883,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":82.515629774,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":82.717541144,"data":"Installed 23 packages in 3.07s\n"}
+,{"stream_name":"stderr","time":82.717565084,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":82.717569414,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":82.717572895,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":82.717576455,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":82.717579844,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":82.717583095,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":82.717586335,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":82.717589655,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":82.717592884,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":82.717596164,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":82.717599644,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":82.717602915,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":82.717606304,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":82.717610075,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":82.717613415,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":82.717616704,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":82.717619964,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":82.717623155,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":82.717626055,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":82.717629304,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":82.717632695,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":82.717635915,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":82.717638855,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":82.717641875,"data":"\n"}
+,{"stream_name":"stderr","time":82.717644855,"data":"Installed 23 packages in 3.07s\n"}
+,{"stream_name":"stderr","time":82.717648235,"data":" + certifi==2026.10.23\n"}
+,{"stream_name":"stderr","time":82.717651644,"data":" + charset-normalizer==3.5.2\n"}
+,{"stream_name":"stderr","time":82.717655095,"data":" + cloudpickle==3.1.3\n"}
+,{"stream_name":"stderr","time":82.717665995,"data":" + h2o==3.46.0.6\n"}
+,{"stream_name":"stderr","time":82.717669344,"data":" + h2o-pysparkling-3-5==3.46.0.6.post1\n"}
+,{"stream_name":"stderr","time":82.717672875,"data":" + idna==3.20\n"}
+,{"stream_name":"stderr","time":82.717676224,"data":" + jdk4py==17.0.9.2\n"}
+,{"stream_name":"stderr","time":82.717679235,"data":" + joblib==1.6.0\n"}
+,{"stream_name":"stderr","time":82.717682315,"data":" + lightgbm==4.6.0\n"}
+,{"stream_name":"stderr","time":82.717685424,"data":" + numpy==1.26.4\n"}
+,{"stream_name":"stderr","time":82.717688644,"data":" + polars==1.35.2\n"}
+,{"stream_name":"stderr","time":82.717691854,"data":" + polars-runtime-32==1.35.2\n"}
+,{"stream_name":"stderr","time":82.717695304,"data":" + py4j==0.10.9.7\n"}
+,{"stream_name":"stderr","time":82.717698534,"data":" + pyarrow==19.0.1\n"}
+,{"stream_name":"stderr","time":82.717702044,"data":" + pyspark==3.5.3\n"}
+,{"stream_name":"stderr","time":82.717706614,"data":" + requests==2.34.2\n"}
+,{"stream_name":"stderr","time":82.717709474,"data":" + scikit-learn==1.6.1\n"}
+,{"stream_name":"stderr","time":82.717712134,"data":" + scipy==1.17.1\n"}
+,{"stream_name":"stderr","time":82.717714865,"data":" + setuptools==70.3.0\n"}
+,{"stream_name":"stderr","time":82.717717605,"data":" + synapseml==1.1.3\n"}
+,{"stream_name":"stderr","time":82.717720245,"data":" + tabulate==0.10.0\n"}
+,{"stream_name":"stderr","time":82.717722854,"data":" + threadpoolctl==3.8.0\n"}
+,{"stream_name":"stderr","time":82.717725525,"data":" + urllib3==2.8.0\n"}
+,{"stream_name":"stderr","time":88.413367452,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stdout","time":88.439808636,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":88.505412328,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":88.505445639,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":88.511061981,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":88.511963052,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348;1.0\n"}
+,{"stream_name":"stderr","time":88.511973912,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":88.617390584,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":88.617417424,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":88.617460925,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":88.617464105,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":88.617470634,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348;1.0\n"}
+,{"stream_name":"stderr","time":88.617473865,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":88.617477054,"data":"\n"}
+,{"stream_name":"stderr","time":88.617480205,"data":"https://mmlspark.blob.core.windows.net/maven added as a remote repository with the name: repo-1\n"}
+,{"stream_name":"stderr","time":88.617483394,"data":"Ivy Default Cache set to: /root/.ivy2/cache\n"}
+,{"stream_name":"stderr","time":88.617486205,"data":"The jars for the packages stored in: /root/.ivy2/jars\n"}
+,{"stream_name":"stderr","time":88.617501594,"data":"com.microsoft.azure#synapseml-lightgbm_2.12 added as a dependency\n"}
+,{"stream_name":"stderr","time":88.617505094,"data":":: resolving dependencies :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348;1.0\n"}
+,{"stream_name":"stderr","time":88.617508774,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stdout","time":88.645233528,"data":":: loading settings :: url = jar:file:/tmp/casmi26_spark_runtime/venv/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml\n"}
+,{"stream_name":"stderr","time":89.021351726,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":89.223468608,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":89.223504557,"data":"\n"}
+,{"stream_name":"stderr","time":89.223508608,"data":"\tfound com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":89.256094594,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":89.458447825,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":89.458477975,"data":"\n"}
+,{"stream_name":"stderr","time":89.458482185,"data":"\tfound com.microsoft.azure#synapseml-core_2.12;1.1.3 in central\n"}
+,{"stream_name":"stderr","time":91.592314032,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.670581731,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":91.795552093,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.795593873,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":91.795598013,"data":"\n"}
+,{"stream_name":"stderr","time":91.795601253,"data":"\tfound org.apache.spark#spark-avro_2.12;3.5.0 in central\n"}
+,{"stream_name":"stderr","time":91.795604753,"data":"\tfound org.tukaani#xz;1.9 in central\n"}
+,{"stream_name":"stderr","time":93.360154386,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":93.52806122,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":93.561749997,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":93.561779787,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":93.561783287,"data":"\n"}
+,{"stream_name":"stderr","time":93.561785307,"data":"\tfound commons-lang#commons-lang;2.6 in central\n"}
+,{"stream_name":"stderr","time":93.561787327,"data":"\tfound org.scalactic#scalactic_2.12;3.2.14 in central\n"}
+,{"stream_name":"stderr","time":93.597328194,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":93.693606603,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":93.799899436,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":93.799933626,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":93.799938176,"data":"\n"}
+,{"stream_name":"stderr","time":93.799941356,"data":"\tfound org.scala-lang#scala-reflect;2.12.15 in central\n"}
+,{"stream_name":"stderr","time":93.799944426,"data":"\tfound io.spray#spray-json_2.12;1.3.5 in central\n"}
+,{"stream_name":"stderr","time":94.50822314,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":94.709293431,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":94.709327791,"data":"\n"}
+,{"stream_name":"stderr","time":94.709332231,"data":"\tfound com.jcraft#jsch;0.1.54 in central\n"}
+,{"stream_name":"stderr","time":96.583826828,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":96.78765118,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":96.78767634,"data":"\n"}
+,{"stream_name":"stderr","time":96.78790823,"data":"\tfound org.apache.httpcomponents.client5#httpclient5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.499605946,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.576046194,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.703161528,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.703195837,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.703202088,"data":"\n"}
+,{"stream_name":"stderr","time":97.703207088,"data":"\tfound org.apache.httpcomponents.core5#httpcore5;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":97.703211837,"data":"\tfound org.apache.httpcomponents.core5#httpcore5-h2;5.1.3 in central\n"}
+,{"stream_name":"stderr","time":98.450328671,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":98.652919102,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":98.652951252,"data":"\n"}
+,{"stream_name":"stderr","time":98.652957392,"data":"\tfound org.slf4j#slf4j-api;1.7.25 in central\n"}
+,{"stream_name":"stderr","time":99.312175382,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":99.514326463,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":99.514359473,"data":"\n"}
+,{"stream_name":"stderr","time":99.514365193,"data":"\tfound commons-codec#commons-codec;1.15 in central\n"}
+,{"stream_name":"stderr","time":101.194326193,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":101.265728339,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":101.396567954,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":101.396629664,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":101.396635684,"data":"\n"}
+,{"stream_name":"stderr","time":101.396640454,"data":"\tfound org.apache.httpcomponents#httpmime;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":101.396645424,"data":"\tfound org.apache.httpcomponents#httpclient;4.5.13 in central\n"}
+,{"stream_name":"stderr","time":102.145263859,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":102.34831408,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":102.34834181,"data":"\n"}
+,{"stream_name":"stderr","time":102.34834584,"data":"\tfound org.apache.httpcomponents#httpcore;4.4.13 in central\n"}
+,{"stream_name":"stderr","time":102.944270058,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":103.047247079,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":103.145575169,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":103.145622889,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":103.145627999,"data":"\n"}
+,{"stream_name":"stderr","time":103.145630789,"data":"\tfound commons-logging#commons-logging;1.2 in central\n"}
+,{"stream_name":"stderr","time":103.145632909,"data":"\tfound com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 in central\n"}
+,{"stream_name":"stderr","time":103.20866753,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":103.410955901,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":103.410986781,"data":"\n"}
+,{"stream_name":"stderr","time":103.410989901,"data":"\tfound com.chuusai#shapeless_2.12;2.3.10 in central\n"}
+,{"stream_name":"stderr","time":104.159476426,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":104.361441367,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":104.361475896,"data":"\n"}
+,{"stream_name":"stderr","time":104.361480047,"data":"\tfound org.testng#testng;6.8.8 in central\n"}
+,{"stream_name":"stderr","time":104.982051217,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":105.057180025,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":105.156909654,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":105.184179488,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":105.184211738,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":105.184214978,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":105.184217148,"data":"\n"}
+,{"stream_name":"stderr","time":105.184218998,"data":"\tfound org.beanshell#bsh;2.0b4 in central\n"}
+,{"stream_name":"stderr","time":105.184220968,"data":"\tfound com.beust#jcommander;1.27 in central\n"}
+,{"stream_name":"stderr","time":105.184222868,"data":"\tfound com.microsoft.ml.lightgbm#lightgbmlib;3.3.510 in central\n"}
+,{"stream_name":"stderr","time":105.295669794,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.366901149,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.479742096,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.497527975,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.497560345,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.497564115,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.497578425,"data":"\n"}
+,{"stream_name":"stderr","time":105.497580565,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-lightgbm_2.12/1.1.3/synapseml-lightgbm_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.497582605,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-lightgbm_2.12;1.1.3!synapseml-lightgbm_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.497584625,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/azure/synapseml-core_2.12/1.1.3/synapseml-core_2.12-1.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":105.56850535,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.716395324,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":105.770670481,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.770694941,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":105.770699401,"data":"\n"}
+,{"stream_name":"stderr","time":105.770702781,"data":"\t[SUCCESSFUL ] com.microsoft.azure#synapseml-core_2.12;1.1.3!synapseml-core_2.12.jar (201ms)\n"}
+,{"stream_name":"stderr","time":105.770706471,"data":"downloading https://repo1.maven.org/maven2/com/microsoft/ml/lightgbm/lightgbmlib/3.3.510/lightgbmlib-3.3.510.jar ...\n"}
+,{"stream_name":"stderr","time":105.84791285,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (279ms)\n"}
+,{"stream_name":"stderr","time":105.951247772,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":105.983801818,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (135ms)\n"}
+,{"stream_name":"stderr","time":106.030437691,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":106.049773721,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (279ms)\n"}
+,{"stream_name":"stderr","time":106.049797221,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":106.049800531,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (135ms)\n"}
+,{"stream_name":"stderr","time":106.049802691,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":106.049804661,"data":"\n"}
+,{"stream_name":"stderr","time":106.049806601,"data":"\t[SUCCESSFUL ] com.microsoft.ml.lightgbm#lightgbmlib;3.3.510!lightgbmlib.jar (279ms)\n"}
+,{"stream_name":"stderr","time":106.049808551,"data":"downloading https://repo1.maven.org/maven2/org/apache/spark/spark-avro_2.12/3.5.0/spark-avro_2.12-3.5.0.jar ...\n"}
+,{"stream_name":"stderr","time":106.049810511,"data":"\t[SUCCESSFUL ] org.apache.spark#spark-avro_2.12;3.5.0!spark-avro_2.12.jar (135ms)\n"}
+,{"stream_name":"stderr","time":106.049812451,"data":"downloading https://repo1.maven.org/maven2/commons-lang/commons-lang/2.6/commons-lang-2.6.jar ...\n"}
+,{"stream_name":"stderr","time":106.060220736,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.200027916,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":106.237345895,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (176ms)\n"}
+,{"stream_name":"stderr","time":106.262171937,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.262197317,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":106.262200577,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (176ms)\n"}
+,{"stream_name":"stderr","time":106.262202797,"data":"\n"}
+,{"stream_name":"stderr","time":106.262204747,"data":"\t[SUCCESSFUL ] commons-lang#commons-lang;2.6!commons-lang.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.262206707,"data":"downloading https://repo1.maven.org/maven2/org/scalactic/scalactic_2.12/3.2.14/scalactic_2.12-3.2.14.jar ...\n"}
+,{"stream_name":"stderr","time":106.262208667,"data":"\t[SUCCESSFUL ] org.scalactic#scalactic_2.12;3.2.14!scalactic_2.12.jar(bundle) (176ms)\n"}
+,{"stream_name":"stderr","time":106.2679304,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.296775344,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":106.330225921,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":106.358082415,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (61ms)\n"}
+,{"stream_name":"stderr","time":106.397570285,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.435162744,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.461862317,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":106.469897171,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.469923591,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":106.469927071,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":106.469929401,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (61ms)\n"}
+,{"stream_name":"stderr","time":106.469931391,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.469933411,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.469935341,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":106.469937291,"data":"\n"}
+,{"stream_name":"stderr","time":106.469939211,"data":"downloading https://repo1.maven.org/maven2/io/spray/spray-json_2.12/1.3.5/spray-json_2.12-1.3.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.469941141,"data":"\t[SUCCESSFUL ] io.spray#spray-json_2.12;1.3.5!spray-json_2.12.jar (58ms)\n"}
+,{"stream_name":"stderr","time":106.469943051,"data":"downloading https://repo1.maven.org/maven2/com/jcraft/jsch/0.1.54/jsch-0.1.54.jar ...\n"}
+,{"stream_name":"stderr","time":106.469954781,"data":"\t[SUCCESSFUL ] com.jcraft#jsch;0.1.54!jsch.jar (61ms)\n"}
+,{"stream_name":"stderr","time":106.469956841,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/client5/httpclient5/5.1.3/httpclient5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.469959501,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.client5#httpclient5;5.1.3!httpclient5.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.469963141,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpmime/4.5.13/httpmime-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":106.504890829,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (67ms)\n"}
+,{"stream_name":"stderr","time":106.585658579,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.611710292,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (107ms)\n"}
+,{"stream_name":"stderr","time":106.642660347,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":106.68853724,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.705472619,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (67ms)\n"}
+,{"stream_name":"stderr","time":106.705501909,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.705505239,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (107ms)\n"}
+,{"stream_name":"stderr","time":106.705507499,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":106.705509439,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.705511369,"data":"\n"}
+,{"stream_name":"stderr","time":106.705513189,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpmime;4.5.13!httpmime.jar (67ms)\n"}
+,{"stream_name":"stderr","time":106.705515209,"data":"downloading https://repo1.maven.org/maven2/com/linkedin/isolation-forest/isolation-forest_3.5.0_2.12/3.0.5/isolation-forest_3.5.0_2.12-3.0.5.jar ...\n"}
+,{"stream_name":"stderr","time":106.705517229,"data":"\t[SUCCESSFUL ] com.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5!isolation-forest_3.5.0_2.12.jar (107ms)\n"}
+,{"stream_name":"stderr","time":106.705519209,"data":"downloading https://repo1.maven.org/maven2/org/tukaani/xz/1.9/xz-1.9.jar ...\n"}
+,{"stream_name":"stderr","time":106.705521129,"data":"\t[SUCCESSFUL ] org.tukaani#xz;1.9!xz.jar (76ms)\n"}
+,{"stream_name":"stderr","time":106.717043224,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":106.774681624,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (85ms)\n"}
+,{"stream_name":"stderr","time":106.813143672,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.845289248,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (70ms)\n"}
+,{"stream_name":"stderr","time":106.870469651,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.90889266,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (63ms)\n"}
+,{"stream_name":"stderr","time":106.919024216,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":106.919052296,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (85ms)\n"}
+,{"stream_name":"stderr","time":106.919057376,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.919060125,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (70ms)\n"}
+,{"stream_name":"stderr","time":106.919062185,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.919064176,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (63ms)\n"}
+,{"stream_name":"stderr","time":106.919066096,"data":"\n"}
+,{"stream_name":"stderr","time":106.919089985,"data":"downloading https://repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.12.15/scala-reflect-2.12.15.jar ...\n"}
+,{"stream_name":"stderr","time":106.919093876,"data":"\t[SUCCESSFUL ] org.scala-lang#scala-reflect;2.12.15!scala-reflect.jar (85ms)\n"}
+,{"stream_name":"stderr","time":106.919097316,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5/5.1.3/httpcore5-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.919100896,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5;5.1.3!httpcore5.jar (70ms)\n"}
+,{"stream_name":"stderr","time":106.919104116,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/core5/httpcore5-h2/5.1.3/httpcore5-h2-5.1.3.jar ...\n"}
+,{"stream_name":"stderr","time":106.919107405,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents.core5#httpcore5-h2;5.1.3!httpcore5-h2.jar (63ms)\n"}
+,{"stream_name":"stderr","time":106.932337562,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":106.956121214,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (47ms)\n"}
+,{"stream_name":"stderr","time":106.992610062,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":107.035551564,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (78ms)\n"}
+,{"stream_name":"stderr","time":107.075419334,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.102392517,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (66ms)\n"}
+,{"stream_name":"stderr","time":107.134441413,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":107.134470943,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (47ms)\n"}
+,{"stream_name":"stderr","time":107.134475913,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":107.134479903,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (78ms)\n"}
+,{"stream_name":"stderr","time":107.134483433,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.134501063,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (66ms)\n"}
+,{"stream_name":"stderr","time":107.134504913,"data":"\n"}
+,{"stream_name":"stderr","time":107.134508003,"data":"downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar ...\n"}
+,{"stream_name":"stderr","time":107.134511313,"data":"\t[SUCCESSFUL ] org.slf4j#slf4j-api;1.7.25!slf4j-api.jar (47ms)\n"}
+,{"stream_name":"stderr","time":107.134514133,"data":"downloading https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar ...\n"}
+,{"stream_name":"stderr","time":107.134516183,"data":"\t[SUCCESSFUL ] commons-codec#commons-codec;1.15!commons-codec.jar (78ms)\n"}
+,{"stream_name":"stderr","time":107.134518123,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.134520093,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpclient;4.5.13!httpclient.jar (66ms)\n"}
+,{"stream_name":"stderr","time":107.149735821,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.175908014,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (73ms)\n"}
+,{"stream_name":"stderr","time":107.204778898,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":107.226684399,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":107.300526926,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":107.351903202,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.351923822,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (73ms)\n"}
+,{"stream_name":"stderr","time":107.351929252,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":107.351933282,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":107.351937002,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":107.351940672,"data":"\n"}
+,{"stream_name":"stderr","time":107.351944012,"data":"downloading https://repo1.maven.org/maven2/org/apache/httpcomponents/httpcore/4.4.13/httpcore-4.4.13.jar ...\n"}
+,{"stream_name":"stderr","time":107.351947712,"data":"\t[SUCCESSFUL ] org.apache.httpcomponents#httpcore;4.4.13!httpcore.jar (73ms)\n"}
+,{"stream_name":"stderr","time":107.351951082,"data":"downloading https://repo1.maven.org/maven2/commons-logging/commons-logging/1.2/commons-logging-1.2.jar ...\n"}
+,{"stream_name":"stderr","time":107.351954892,"data":"\t[SUCCESSFUL ] commons-logging#commons-logging;1.2!commons-logging.jar (50ms)\n"}
+,{"stream_name":"stderr","time":107.351958212,"data":"downloading https://repo1.maven.org/maven2/com/chuusai/shapeless_2.12/2.3.10/shapeless_2.12-2.3.10.jar ...\n"}
+,{"stream_name":"stderr","time":107.397924005,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (171ms)\n"}
+,{"stream_name":"stderr","time":107.495112733,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":107.523754978,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (125ms)\n"}
+,{"stream_name":"stderr","time":107.558628115,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":107.594414063,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (70ms)\n"}
+,{"stream_name":"stderr","time":107.599754136,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (171ms)\n"}
+,{"stream_name":"stderr","time":107.599774126,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":107.599778236,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (125ms)\n"}
+,{"stream_name":"stderr","time":107.599781576,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":107.599784546,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (70ms)\n"}
+,{"stream_name":"stderr","time":107.599787636,"data":"\n"}
+,{"stream_name":"stderr","time":107.599790636,"data":"\t[SUCCESSFUL ] com.chuusai#shapeless_2.12;2.3.10!shapeless_2.12.jar(bundle) (171ms)\n"}
+,{"stream_name":"stderr","time":107.599793876,"data":"downloading https://repo1.maven.org/maven2/org/testng/testng/6.8.8/testng-6.8.8.jar ...\n"}
+,{"stream_name":"stderr","time":107.599821126,"data":"\t[SUCCESSFUL ] org.testng#testng;6.8.8!testng.jar (125ms)\n"}
+,{"stream_name":"stderr","time":107.599825196,"data":"downloading https://repo1.maven.org/maven2/org/beanshell/bsh/2.0b4/bsh-2.0b4.jar ...\n"}
+,{"stream_name":"stderr","time":107.599831896,"data":"\t[SUCCESSFUL ] org.beanshell#bsh;2.0b4!bsh.jar (70ms)\n"}
+,{"stream_name":"stderr","time":107.62738219,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":107.654371003,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (59ms)\n"}
+,{"stream_name":"stderr","time":107.654534313,"data":":: resolution report :: resolve 16653ms :: artifacts dl 2488ms\n"}
+,{"stream_name":"stderr","time":107.654573033,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":107.654920504,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.654927133,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655032914,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655038383,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655041514,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655168124,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655177724,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655218924,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655223264,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655303724,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655310384,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655322594,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655419904,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655430694,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655434954,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655495074,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655501404,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655504804,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655507804,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655848964,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655907814,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655913774,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655916974,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655919914,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.655923124,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":107.655926104,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":107.655929514,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.655967844,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":107.656050234,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":107.656059024,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.656155174,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":107.656165524,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.664028278,"data":":: retrieving :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348\n"}
+,{"stream_name":"stderr","time":107.664045908,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":107.691597062,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/27ms)\n"}
+,{"stream_name":"stderr","time":107.832153632,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":107.832181842,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (59ms)\n"}
+,{"stream_name":"stderr","time":107.832186182,"data":":: resolution report :: resolve 16653ms :: artifacts dl 2488ms\n"}
+,{"stream_name":"stderr","time":107.832189412,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":107.832192412,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832195352,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832211522,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832214772,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832218192,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832221502,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832224812,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832228002,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832231242,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832234722,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832241262,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832244412,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832247502,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832250672,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832253952,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832257122,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832260312,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832263342,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832266412,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832269472,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832272652,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832275832,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832279022,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832282282,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832285322,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":107.832288332,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":107.832291412,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832294622,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":107.832299542,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":107.832302622,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832305842,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":107.832312872,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832315962,"data":":: retrieving :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348\n"}
+,{"stream_name":"stderr","time":107.832318932,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":107.832321582,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/27ms)\n"}
+,{"stream_name":"stderr","time":107.832324442,"data":"\n"}
+,{"stream_name":"stderr","time":107.832546292,"data":"downloading https://repo1.maven.org/maven2/com/beust/jcommander/1.27/jcommander-1.27.jar ...\n"}
+,{"stream_name":"stderr","time":107.832556332,"data":"\t[SUCCESSFUL ] com.beust#jcommander;1.27!jcommander.jar (59ms)\n"}
+,{"stream_name":"stderr","time":107.832606722,"data":":: resolution report :: resolve 16653ms :: artifacts dl 2488ms\n"}
+,{"stream_name":"stderr","time":107.832610222,"data":"\t:: modules in use:\n"}
+,{"stream_name":"stderr","time":107.832613472,"data":"\tcom.beust#jcommander;1.27 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832616622,"data":"\tcom.chuusai#shapeless_2.12;2.3.10 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832620042,"data":"\tcom.jcraft#jsch;0.1.54 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832623322,"data":"\tcom.linkedin.isolation-forest#isolation-forest_3.5.0_2.12;3.0.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832626632,"data":"\tcom.microsoft.azure#synapseml-core_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832630182,"data":"\tcom.microsoft.azure#synapseml-lightgbm_2.12;1.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832633742,"data":"\tcom.microsoft.ml.lightgbm#lightgbmlib;3.3.510 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832637302,"data":"\tcommons-codec#commons-codec;1.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832640622,"data":"\tcommons-lang#commons-lang;2.6 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832643942,"data":"\tcommons-logging#commons-logging;1.2 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832647113,"data":"\tio.spray#spray-json_2.12;1.3.5 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832650333,"data":"\torg.apache.httpcomponents#httpclient;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832653373,"data":"\torg.apache.httpcomponents#httpcore;4.4.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832656353,"data":"\torg.apache.httpcomponents#httpmime;4.5.13 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832659362,"data":"\torg.apache.httpcomponents.client5#httpclient5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832662582,"data":"\torg.apache.httpcomponents.core5#httpcore5;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832793083,"data":"\torg.apache.httpcomponents.core5#httpcore5-h2;5.1.3 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832802092,"data":"\torg.apache.spark#spark-avro_2.12;3.5.0 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832805863,"data":"\torg.beanshell#bsh;2.0b4 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832809312,"data":"\torg.scala-lang#scala-reflect;2.12.15 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832812603,"data":"\torg.scalactic#scalactic_2.12;3.2.14 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832822943,"data":"\torg.slf4j#slf4j-api;1.7.25 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832825983,"data":"\torg.testng#testng;6.8.8 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832828892,"data":"\torg.tukaani#xz;1.9 from central in [default]\n"}
+,{"stream_name":"stderr","time":107.832831672,"data":"\t:: evicted modules:\n"}
+,{"stream_name":"stderr","time":107.832834343,"data":"\tcommons-codec#commons-codec;1.11 by [commons-codec#commons-codec;1.15] in [default]\n"}
+,{"stream_name":"stderr","time":107.832837183,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832840063,"data":"\t|                  |            modules            ||   artifacts   |\n"}
+,{"stream_name":"stderr","time":107.832844323,"data":"\t|       conf       | number| search|dwnlded|evicted|| number|dwnlded|\n"}
+,{"stream_name":"stderr","time":107.832848003,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832851483,"data":"\t|      default     |   25  |   24  |   24  |   1   ||   24  |   24  |\n"}
+,{"stream_name":"stderr","time":107.832877822,"data":"\t---------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":107.832881472,"data":":: retrieving :: org.apache.spark#spark-submit-parent-79e6874e-3321-4f06-affa-0f8122e7c348\n"}
+,{"stream_name":"stderr","time":107.832884502,"data":"\tconfs: [default]\n"}
+,{"stream_name":"stderr","time":107.832887422,"data":"\t24 artifacts copied, 0 already retrieved (23275kB/27ms)\n"}
+,{"stream_name":"stderr","time":107.859314746,"data":"26/11/18 13:11:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":108.054727033,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":108.054760693,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":108.063161447,"data":"26/11/18 13:11:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":108.065331519,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":108.065345169,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":108.065348869,"data":"\n"}
+,{"stream_name":"stderr","time":108.065352279,"data":"26/11/18 13:11:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable\n"}
+,{"stream_name":"stderr","time":108.065356269,"data":"Setting default log level to \"WARN\".\n"}
+,{"stream_name":"stderr","time":108.065359829,"data":"To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).\n"}
+,{"stream_name":"stderr","time":116.939293856,"data":"\r[Stage 2:\u003e                                                          (0 + 1) / 1]\r\r[Stage 2:\u003e                                                          (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":118.557508475,"data":"\r[Stage 2:\u003e                                                          (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":119.910165291,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":120.10852804,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":120.312684552,"data":"[LightGBM] [Info] Loaded reference dataset: 8 features, 4600 num_data\n"}
+,{"stream_name":"stdout","time":120.514979213,"data":"[LightGBM] [Info] Loaded reference dataset: 8 features, 4600 num_data\n"}
+,{"stream_name":"stderr","time":120.944901809,"data":"\r                                                                                \r\r[Stage 16:\u003e                                                         (0 + 1) / 1]\r\r[Stage 16:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":121.211672362,"data":"\r[Stage 16:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":121.313649143,"data":"\r                                                                                \r26/11/18 13:12:06 WARN TaskSetManager: Stage 17 contains a task of very large size (1433 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":121.516115784,"data":"26/11/18 13:12:06 WARN TaskSetManager: Stage 17 contains a task of very large size (1433 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":121.516145704,"data":"\n"}
+,{"stream_name":"stderr","time":121.516148784,"data":"26/11/18 13:12:06 WARN TaskSetManager: Stage 17 contains a task of very large size (1433 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":122.241578877,"data":"26/11/18 13:12:07 WARN DAGScheduler: Broadcasting large task binary with size 1698.8 KiB\n"}
+,{"stream_name":"stderr","time":122.444038618,"data":"26/11/18 13:12:07 WARN DAGScheduler: Broadcasting large task binary with size 1698.8 KiB\n"}
+,{"stream_name":"stderr","time":122.444087698,"data":"\n"}
+,{"stream_name":"stderr","time":122.444094308,"data":"26/11/18 13:12:07 WARN DAGScheduler: Broadcasting large task binary with size 1698.8 KiB\n"}
+,{"stream_name":"stdout","time":122.751827692,"data":"{\"variant\": \"metadata_shape\", \"development_logloss\": 1.8338404842342464, \"seconds\": 36.58644242399998}\n"}
+,{"stream_name":"stdout","time":122.953904023,"data":"{\"variant\": \"metadata_shape\", \"development_logloss\": 1.8338404842342464, \"seconds\": 36.58644242399998}\n"}
+,{"stream_name":"stderr","time":123.442113897,"data":"26/11/18 13:12:08 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":123.645138439,"data":"26/11/18 13:12:08 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":123.645165109,"data":"\n"}
+,{"stream_name":"stderr","time":123.645169389,"data":"26/11/18 13:12:08 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.\n"}
+,{"stream_name":"stderr","time":124.349988191,"data":"\r[Stage 21:\u003e                                                         (0 + 1) / 1]\r\r[Stage 21:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":125.10828605,"data":"\r[Stage 21:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r                                                                                \r\n"}
+,{"stream_name":"stderr","time":126.351005242,"data":"\r                                                                                \r\r[Stage 30:\u003e                                                         (0 + 1) / 1]\r\r[Stage 30:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":127.163210898,"data":"\r[Stage 30:\u003e                                                         (0 + 1) / 1]\r\r[Stage 32:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r[Stage 32:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\n"}
+,{"stream_name":"stdout","time":127.210743382,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stdout","time":127.413274153,"data":"[LightGBM] [Info] Saving data reference to binary buffer\n"}
+,{"stream_name":"stderr","time":128.152932603,"data":"\r[Stage 32:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r\r[Stage 33:\u003e                                                         (0 + 1) / 1]\r\r[Stage 33:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stdout","time":128.24714619,"data":"[LightGBM] [Info] Loaded reference dataset: 335 features, 4600 num_data\n"}
+,{"stream_name":"stdout","time":128.451368412,"data":"[LightGBM] [Info] Loaded reference dataset: 335 features, 4600 num_data\n"}
+,{"stream_name":"stderr","time":128.953110493,"data":"\r[Stage 33:\u003e                                                         (0 + 1) / 1]\r\r[Stage 35:\u003e                                                         (0 + 1) / 1]\r\r[Stage 35:\u003e                                                         (0 + 1) / 1]\r\n"}
+,{"stream_name":"stderr","time":132.300592587,"data":"\r[Stage 35:\u003e                                                         (0 + 1) / 1]\r\r                                                                                \r26/11/18 13:12:17 WARN TaskSetManager: Stage 36 contains a task of very large size (1488 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":132.340864977,"data":"\r                                                                                \r26/11/18 13:12:17 WARN TaskSetManager: Stage 36 contains a task of very large size (1488 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":132.340896357,"data":"\n"}
+,{"stream_name":"stderr","time":132.340900627,"data":"\r                                                                                \r26/11/18 13:12:17 WARN TaskSetManager: Stage 36 contains a task of very large size (1488 KiB). The maximum recommended task size is 1000 KiB.\n"}
+,{"stream_name":"stderr","time":133.020826537,"data":"26/11/18 13:12:17 WARN DAGScheduler: Broadcasting large task binary with size 1866.3 KiB\n"}
+,{"stream_name":"stderr","time":133.224755989,"data":"26/11/18 13:12:17 WARN DAGScheduler: Broadcasting large task binary with size 1866.3 KiB\n"}
+,{"stream_name":"stderr","time":133.224844299,"data":"\n"}
+,{"stream_name":"stderr","time":133.224851039,"data":"26/11/18 13:12:17 WARN DAGScheduler: Broadcasting large task binary with size 1866.3 KiB\n"}
+,{"stream_name":"stdout","time":133.505419339,"data":"{\"variant\": \"spectral_histograms\", \"development_logloss\": 1.775407598822923, \"seconds\": 47.34018763099999}\n"}
+,{"stream_name":"stdout","time":133.585318609,"data":"{\n"}
+,{"stream_name":"stdout","time":133.585365869,"data":"  \"status\": \"completed_ring_family_classification_pilot\",\n"}
+,{"stream_name":"stdout","time":133.585370949,"data":"  \"chosen_by_development\": \"spectral_histograms\",\n"}
+,{"stream_name":"stdout","time":133.585374479,"data":"  \"variants\": {\n"}
+,{"stream_name":"stdout","time":133.585378229,"data":"    \"metadata_shape\": {\n"}
+,{"stream_name":"stdout","time":133.585381839,"data":"      \"temperature_selected_on_development\": 1.5,\n"}
+,{"stream_name":"stdout","time":133.585385639,"data":"      \"development\": {\n"}
+,{"stream_name":"stdout","time":133.585389009,"data":"        \"accuracy\": 0.2593320235756385,\n"}
+,{"stream_name":"stdout","time":133.585392129,"data":"        \"top2_accuracy\": 0.4636542239685658,\n"}
+,{"stream_name":"stdout","time":133.585395659,"data":"        \"macro_f1_present_classes\": 0.17685737910009044,\n"}
+,{"stream_name":"stdout","time":133.585398709,"data":"        \"balanced_accuracy_present_classes\": 0.22455935926283083,\n"}
+,{"stream_name":"stdout","time":133.585401769,"data":"        \"log_loss\": 1.8338404842342464,\n"}
+,{"stream_name":"stdout","time":133.585404919,"data":"        \"brier_multiclass\": 0.8169226556227676,\n"}
+,{"stream_name":"stdout","time":133.585407729,"data":"        \"ece_5bins\": 0.01421889352973935,\n"}
+,{"stream_name":"stdout","time":133.585410509,"data":"        \"macro_ovr_auc_supported_classes\": 0.738916116087485,\n"}
+,{"stream_name":"stdout","time":133.585413409,"data":"        \"identities\": 509,\n"}
+,{"stream_name":"stdout","time":133.585416349,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.585419149,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.585421949,"data":"            \"support\": 61,\n"}
+,{"stream_name":"stdout","time":133.585424799,"data":"            \"precision\": 0.3958333333333333,\n"}
+,{"stream_name":"stdout","time":133.585427679,"data":"            \"recall\": 0.3114754098360656\n"}
+,{"stream_name":"stdout","time":133.585430479,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585433069,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.585436049,"data":"            \"support\": 6,\n"}
+,{"stream_name":"stdout","time":133.585439139,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585442079,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585445309,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585450269,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.585452149,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585454499,"data":"            \"precision\": 0.2777777777777778,\n"}
+,{"stream_name":"stdout","time":133.585458109,"data":"            \"recall\": 0.2604166666666667\n"}
+,{"stream_name":"stdout","time":133.585461239,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585464249,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.585467479,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585470529,"data":"            \"precision\": 0.3235294117647059,\n"}
+,{"stream_name":"stdout","time":133.585473809,"data":"            \"recall\": 0.34375\n"}
+,{"stream_name":"stdout","time":133.585476929,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585480279,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.585483569,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585486729,"data":"            \"precision\": 0.22727272727272727,\n"}
+,{"stream_name":"stdout","time":133.585495269,"data":"            \"recall\": 0.10416666666666667\n"}
+,{"stream_name":"stdout","time":133.585498369,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585500979,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.585503629,"data":"            \"support\": 17,\n"}
+,{"stream_name":"stdout","time":133.585506449,"data":"            \"precision\": 0.10476190476190476,\n"}
+,{"stream_name":"stdout","time":133.585509339,"data":"            \"recall\": 0.6470588235294118\n"}
+,{"stream_name":"stdout","time":133.585512089,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585514769,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.585517459,"data":"            \"support\": 28,\n"}
+,{"stream_name":"stdout","time":133.585520199,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585522979,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585525689,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585528379,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.585531079,"data":"            \"support\": 13,\n"}
+,{"stream_name":"stdout","time":133.585533869,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585536679,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585539359,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585542119,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.585545289,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585548239,"data":"            \"precision\": 0.288135593220339,\n"}
+,{"stream_name":"stdout","time":133.585551199,"data":"            \"recall\": 0.3541666666666667\n"}
+,{"stream_name":"stdout","time":133.585554359,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.585557849,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.585560999,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.585564189,"data":"      \"scaffold_validation\": {\n"}
+,{"stream_name":"stdout","time":133.585567519,"data":"        \"accuracy\": 0.2645739910313901,\n"}
+,{"stream_name":"stdout","time":133.585570809,"data":"        \"top2_accuracy\": 0.5022421524663677,\n"}
+,{"stream_name":"stdout","time":133.585575959,"data":"        \"macro_f1_present_classes\": 0.17447562697768706,\n"}
+,{"stream_name":"stdout","time":133.585579449,"data":"        \"balanced_accuracy_present_classes\": 0.26650098872321093,\n"}
+,{"stream_name":"stdout","time":133.585583049,"data":"        \"log_loss\": 1.782639307202608,\n"}
+,{"stream_name":"stdout","time":133.585586319,"data":"        \"brier_multiclass\": 0.8047404598442638,\n"}
+,{"stream_name":"stdout","time":133.585589799,"data":"        \"ece_5bins\": 0.007225999797650318,\n"}
+,{"stream_name":"stdout","time":133.585592749,"data":"        \"macro_ovr_auc_supported_classes\": 0.6902092246831075,\n"}
+,{"stream_name":"stdout","time":133.585595639,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.585598359,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.585601129,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.585603969,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.585606709,"data":"            \"precision\": 0.46511627906976744,\n"}
+,{"stream_name":"stdout","time":133.585609559,"data":"            \"recall\": 0.37037037037037035\n"}
+,{"stream_name":"stdout","time":133.585612379,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585618929,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.585621809,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.585624539,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585627279,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585630009,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585632699,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.585635479,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.585638129,"data":"            \"precision\": 0.17857142857142858,\n"}
+,{"stream_name":"stdout","time":133.585641049,"data":"            \"recall\": 0.19480519480519481\n"}
+,{"stream_name":"stdout","time":133.585644279,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585647109,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.585649819,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585653099,"data":"            \"precision\": 0.29,\n"}
+,{"stream_name":"stdout","time":133.585656479,"data":"            \"recall\": 0.3020833333333333\n"}
+,{"stream_name":"stdout","time":133.585659719,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585662699,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.585665799,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585669059,"data":"            \"precision\": 0.3333333333333333,\n"}
+,{"stream_name":"stdout","time":133.585672479,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.585675679,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585678929,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.585682209,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.585685459,"data":"            \"precision\": 0.03896103896103896,\n"}
+,{"stream_name":"stdout","time":133.585688379,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.585691119,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585693829,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.585696539,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.585699229,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585702119,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585705029,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585707649,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.585710359,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.585713119,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585715829,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585718559,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585721259,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.585723899,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585726639,"data":"            \"precision\": 0.3793103448275862,\n"}
+,{"stream_name":"stdout","time":133.58572937899999,"data":"            \"recall\": 0.34375\n"}
+,{"stream_name":"stdout","time":133.585732079,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.585734729,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.585737909,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.585740649,"data":"      \"noise_validation\": {\n"}
+,{"stream_name":"stdout","time":133.585748599,"data":"        \"accuracy\": 0.2645739910313901,\n"}
+,{"stream_name":"stdout","time":133.585752349,"data":"        \"top2_accuracy\": 0.5067264573991032,\n"}
+,{"stream_name":"stdout","time":133.585755649,"data":"        \"macro_f1_present_classes\": 0.17157270342453257,\n"}
+,{"stream_name":"stdout","time":133.585758939,"data":"        \"balanced_accuracy_present_classes\": 0.2647005772005772,\n"}
+,{"stream_name":"stdout","time":133.585762329,"data":"        \"log_loss\": 1.7810094314371023,\n"}
+,{"stream_name":"stdout","time":133.585765649,"data":"        \"brier_multiclass\": 0.8045000726310346,\n"}
+,{"stream_name":"stdout","time":133.585768949,"data":"        \"ece_5bins\": 0.018366737489360286,\n"}
+,{"stream_name":"stdout","time":133.585772349,"data":"        \"macro_ovr_auc_supported_classes\": 0.7074063837632918,\n"}
+,{"stream_name":"stdout","time":133.585775789,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.585778969,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.585781709,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.585784419,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.585787169,"data":"            \"precision\": 0.4186046511627907,\n"}
+,{"stream_name":"stdout","time":133.585790519,"data":"            \"recall\": 0.3333333333333333\n"}
+,{"stream_name":"stdout","time":133.585793339,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585796039,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.585798779,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.585801589,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585804379,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585807169,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585809819,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.585812559,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.585815299,"data":"            \"precision\": 0.1744186046511628,\n"}
+,{"stream_name":"stdout","time":133.58581808899999,"data":"            \"recall\": 0.19480519480519481\n"}
+,{"stream_name":"stdout","time":133.585820889,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585823549,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.585826269,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585829259,"data":"            \"precision\": 0.27835051546391754,\n"}
+,{"stream_name":"stdout","time":133.585832229,"data":"            \"recall\": 0.28125\n"}
+,{"stream_name":"stdout","time":133.585835139,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585838129,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.585840319,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58584381,"data":"            \"precision\": 0.32727272727272727,\n"}
+,{"stream_name":"stdout","time":133.58584703,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.58585041,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585853639,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.585856919,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.585860209,"data":"            \"precision\": 0.043478260869565216,\n"}
+,{"stream_name":"stdout","time":133.585863469,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.585866809,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585874349,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.585877259,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.585880029,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585882829,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585885589,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585888259,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.585890899,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.585893659,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.585896449,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585899119,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585901699,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.585904369,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.585907209,"data":"            \"precision\": 0.3894736842105263,\n"}
+,{"stream_name":"stdout","time":133.585910049,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.585912859,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.585915529,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.585918149,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.585920839,"data":"      \"native_jvm_parity_max_error\": 0.0\n"}
+,{"stream_name":"stdout","time":133.585924209,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.585926979,"data":"    \"spectral_histograms\": {\n"}
+,{"stream_name":"stdout","time":133.585929989,"data":"      \"temperature_selected_on_development\": 1.5,\n"}
+,{"stream_name":"stdout","time":133.585933039,"data":"      \"development\": {\n"}
+,{"stream_name":"stdout","time":133.585936249,"data":"        \"accuracy\": 0.3300589390962672,\n"}
+,{"stream_name":"stdout","time":133.585939459,"data":"        \"top2_accuracy\": 0.5363457760314342,\n"}
+,{"stream_name":"stdout","time":133.585942949,"data":"        \"macro_f1_present_classes\": 0.22620776129960607,\n"}
+,{"stream_name":"stdout","time":133.585946319,"data":"        \"balanced_accuracy_present_classes\": 0.25739535340547876,\n"}
+,{"stream_name":"stdout","time":133.585949869,"data":"        \"log_loss\": 1.775407598822923,\n"}
+,{"stream_name":"stdout","time":133.585953079,"data":"        \"brier_multiclass\": 0.7929698294776052,\n"}
+,{"stream_name":"stdout","time":133.585956699,"data":"        \"ece_5bins\": 0.04248246335709511,\n"}
+,{"stream_name":"stdout","time":133.585959879,"data":"        \"macro_ovr_auc_supported_classes\": 0.7522361662892495,\n"}
+,{"stream_name":"stdout","time":133.585963399,"data":"        \"identities\": 509,\n"}
+,{"stream_name":"stdout","time":133.585966229,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.585968949,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.585979329,"data":"            \"support\": 61,\n"}
+,{"stream_name":"stdout","time":133.585982229,"data":"            \"precision\": 0.5454545454545454,\n"}
+,{"stream_name":"stdout","time":133.585985009,"data":"            \"recall\": 0.4918032786885246\n"}
+,{"stream_name":"stdout","time":133.58598778,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.585990449,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.585993229,"data":"            \"support\": 6,\n"}
+,{"stream_name":"stdout","time":133.585995929,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.5860024,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58600534,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58600806,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.58601074,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58601366,"data":"            \"precision\": 0.3711340206185567,\n"}
+,{"stream_name":"stdout","time":133.58601764,"data":"            \"recall\": 0.375\n"}
+,{"stream_name":"stdout","time":133.5860206,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58602358,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.586025729,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.586029389,"data":"            \"precision\": 0.3763440860215054,\n"}
+,{"stream_name":"stdout","time":133.586032529,"data":"            \"recall\": 0.3645833333333333\n"}
+,{"stream_name":"stdout","time":133.586036949,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58604016,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.58604368,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.5860471,"data":"            \"precision\": 0.27692307692307694,\n"}
+,{"stream_name":"stdout","time":133.586050429,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.58605388,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586056889,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.586059579,"data":"            \"support\": 17,\n"}
+,{"stream_name":"stdout","time":133.586062279,"data":"            \"precision\": 0.10256410256410256,\n"}
+,{"stream_name":"stdout","time":133.586065059,"data":"            \"recall\": 0.47058823529411764\n"}
+,{"stream_name":"stdout","time":133.586089699,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586093669,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.586096869,"data":"            \"support\": 28,\n"}
+,{"stream_name":"stdout","time":133.586100259,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586103069,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586105789,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586108389,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.586111089,"data":"            \"support\": 13,\n"}
+,{"stream_name":"stdout","time":133.586113829,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586116599,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586119319,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586122019,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.586124839,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58612757,"data":"            \"precision\": 0.3474576271186441,\n"}
+,{"stream_name":"stdout","time":133.58613035,"data":"            \"recall\": 0.4270833333333333\n"}
+,{"stream_name":"stdout","time":133.586133079,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.58613599,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.58613867,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58614127,"data":"      \"scaffold_validation\": {\n"}
+,{"stream_name":"stdout","time":133.586144059,"data":"        \"accuracy\": 0.3475336322869955,\n"}
+,{"stream_name":"stdout","time":133.58614679,"data":"        \"top2_accuracy\": 0.5582959641255605,\n"}
+,{"stream_name":"stdout","time":133.586154399,"data":"        \"macro_f1_present_classes\": 0.2605368890906665,\n"}
+,{"stream_name":"stdout","time":133.586157499,"data":"        \"balanced_accuracy_present_classes\": 0.34604644326866546,\n"}
+,{"stream_name":"stdout","time":133.58616069,"data":"        \"log_loss\": 1.7041087098026801,\n"}
+,{"stream_name":"stdout","time":133.58616489,"data":"        \"brier_multiclass\": 0.7739282517890375,\n"}
+,{"stream_name":"stdout","time":133.58616845,"data":"        \"ece_5bins\": 0.05851106659162844,\n"}
+,{"stream_name":"stdout","time":133.58617163,"data":"        \"macro_ovr_auc_supported_classes\": 0.7267977853274618,\n"}
+,{"stream_name":"stdout","time":133.586175079,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.586178219,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.586181739,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.58618511,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.586188559,"data":"            \"precision\": 0.6304347826086957,\n"}
+,{"stream_name":"stdout","time":133.586191939,"data":"            \"recall\": 0.5370370370370371\n"}
+,{"stream_name":"stdout","time":133.586195279,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58619807,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.58620079,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.58620355,"data":"            \"precision\": 0.3333333333333333,\n"}
+,{"stream_name":"stdout","time":133.586206259,"data":"            \"recall\": 0.25\n"}
+,{"stream_name":"stdout","time":133.586209019,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586211639,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.586214339,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.586217059,"data":"            \"precision\": 0.3384615384615385,\n"}
+,{"stream_name":"stdout","time":133.586219819,"data":"            \"recall\": 0.2857142857142857\n"}
+,{"stream_name":"stdout","time":133.586222639,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586225339,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.58622805,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58623079,"data":"            \"precision\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":133.58623363,"data":"            \"recall\": 0.3645833333333333\n"}
+,{"stream_name":"stdout","time":133.586236459,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586239059,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.586241699,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58624445,"data":"            \"precision\": 0.4444444444444444,\n"}
+,{"stream_name":"stdout","time":133.58624779,"data":"            \"recall\": 0.2916666666666667\n"}
+,{"stream_name":"stdout","time":133.58625063,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58625368,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.586256349,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.58625966,"data":"            \"precision\": 0.045454545454545456,\n"}
+,{"stream_name":"stdout","time":133.58626294,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.586266169,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586269269,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.586272329,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.586281209,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586284849,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586288289,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58629094,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.586293669,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.586296369,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586299089,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586301829,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58630452,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.586307349,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58631008,"data":"            \"precision\": 0.33035714285714285,\n"}
+,{"stream_name":"stdout","time":133.586312849,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.586315789,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.586318469,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.586322689,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58632538,"data":"      \"noise_validation\": {\n"}
+,{"stream_name":"stdout","time":133.586328209,"data":"        \"accuracy\": 0.3542600896860987,\n"}
+,{"stream_name":"stdout","time":133.58633102,"data":"        \"top2_accuracy\": 0.5493273542600897,\n"}
+,{"stream_name":"stdout","time":133.58633378,"data":"        \"macro_f1_present_classes\": 0.23381159626574816,\n"}
+,{"stream_name":"stdout","time":133.586336549,"data":"        \"balanced_accuracy_present_classes\": 0.3235129068462401,\n"}
+,{"stream_name":"stdout","time":133.586339689,"data":"        \"log_loss\": 1.711275654515511,\n"}
+,{"stream_name":"stdout","time":133.586342729,"data":"        \"brier_multiclass\": 0.7766972071639907,\n"}
+,{"stream_name":"stdout","time":133.58634578,"data":"        \"ece_5bins\": 0.06486561267862084,\n"}
+,{"stream_name":"stdout","time":133.586348429,"data":"        \"macro_ovr_auc_supported_classes\": 0.7251830026997912,\n"}
+,{"stream_name":"stdout","time":133.58635162,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.586354989,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.586358049,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.58636124,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.586364449,"data":"            \"precision\": 0.6382978723404256,\n"}
+,{"stream_name":"stdout","time":133.586367629,"data":"            \"recall\": 0.5555555555555556\n"}
+,{"stream_name":"stdout","time":133.58637082,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586374069,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.58637728,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.586380549,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586383289,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586386109,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58638884,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.5863915,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.58639422,"data":"            \"precision\": 0.3230769230769231,\n"}
+,{"stream_name":"stdout","time":133.58639701,"data":"            \"recall\": 0.2727272727272727\n"}
+,{"stream_name":"stdout","time":133.58640404,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58640681,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.58640962,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.5864124,"data":"            \"precision\": 0.391304347826087,\n"}
+,{"stream_name":"stdout","time":133.58641528,"data":"            \"recall\": 0.375\n"}
+,{"stream_name":"stdout","time":133.58641802,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58642072,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.58642342,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58642618,"data":"            \"precision\": 0.4696969696969697,\n"}
+,{"stream_name":"stdout","time":133.58642891,"data":"            \"recall\": 0.3229166666666667\n"}
+,{"stream_name":"stdout","time":133.5864322,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58643501,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.58643797,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.58644049,"data":"            \"precision\": 0.046875,\n"}
+,{"stream_name":"stdout","time":133.58644278,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.58644625,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58644923,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.58645235,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.586455539,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586458959,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586462239,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.586465419,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.586468459,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.586471899,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58647521,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58647833,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.58648111,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.58648395,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58648793,"data":"            \"precision\": 0.33636363636363636,\n"}
+,{"stream_name":"stdout","time":133.58649081,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.586493759,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.586496799,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.586499699,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58650241,"data":"      \"native_jvm_parity_max_error\": 0.0\n"}
+,{"stream_name":"stdout","time":133.586505099,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.58650767,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.586510299,"data":"  \"class_prior_validation\": {\n"}
+,{"stream_name":"stdout","time":133.58651303,"data":"    \"accuracy\": 0.21524663677130046,\n"}
+,{"stream_name":"stdout","time":133.58651575,"data":"    \"top2_accuracy\": 0.4304932735426009,\n"}
+,{"stream_name":"stdout","time":133.586518479,"data":"    \"macro_f1_present_classes\": 0.03936039360393604,\n"}
+,{"stream_name":"stdout","time":133.58652123,"data":"    \"balanced_accuracy_present_classes\": 0.1111111111111111,\n"}
+,{"stream_name":"stdout","time":133.58652409,"data":"    \"log_loss\": 1.9511544722470984,\n"}
+,{"stream_name":"stdout","time":133.5865312,"data":"    \"brier_multiclass\": 0.8480353709088132,\n"}
+,{"stream_name":"stdout","time":133.58653418,"data":"    \"ece_5bins\": 0.04829011503217001,\n"}
+,{"stream_name":"stdout","time":133.58653738,"data":"    \"macro_ovr_auc_supported_classes\": 0.5,\n"}
+,{"stream_name":"stdout","time":133.58654084,"data":"    \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.58654426,"data":"    \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.58654737,"data":"      \"0\": {\n"}
+,{"stream_name":"stdout","time":133.58655066,"data":"        \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.58655366,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.5865569,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58656008,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58656267,"data":"      \"1\": {\n"}
+,{"stream_name":"stdout","time":133.58656539,"data":"        \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.58656811,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.5865708,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58657361,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58657624,"data":"      \"2\": {\n"}
+,{"stream_name":"stdout","time":133.586652749,"data":"        \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.58665976,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58666259,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58666545,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58666851,"data":"      \"3\": {\n"}
+,{"stream_name":"stdout","time":133.58667172,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58667555,"data":"        \"precision\": 0.21524663677130046,\n"}
+,{"stream_name":"stdout","time":133.58667848,"data":"        \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.58668132,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58668426,"data":"      \"4\": {\n"}
+,{"stream_name":"stdout","time":133.58668721,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58669026,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.586693,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58669574,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58669835,"data":"      \"5\": {\n"}
+,{"stream_name":"stdout","time":133.58670102,"data":"        \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.58670371,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58670641,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58670908,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58671171,"data":"      \"6\": {\n"}
+,{"stream_name":"stdout","time":133.58671438,"data":"        \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.58671704,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58671969,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58672243,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58672496,"data":"      \"7\": {\n"}
+,{"stream_name":"stdout","time":133.58672754,"data":"        \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.58673022,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58673285,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.5867355,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.58674392,"data":"      \"8\": {\n"}
+,{"stream_name":"stdout","time":133.58674695,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.58675019,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.58675296,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.58675483,"data":"      }\n"}
+,{"stream_name":"stdout","time":133.58675665,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.58675845,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.5867603,"data":"  \"spectral_minus_metadata_validation_accuracy\": 0.08295964125560538,\n"}
+,{"stream_name":"stdout","time":133.58676226,"data":"  \"scaffold_cluster_bootstrap_ci95\": [\n"}
+,{"stream_name":"stdout","time":133.58676433,"data":"    0.035162907268170424,\n"}
+,{"stream_name":"stdout","time":133.58676628,"data":"    0.12963778756730301\n"}
+,{"stream_name":"stdout","time":133.58676821,"data":"  ],\n"}
+,{"stream_name":"stdout","time":133.58677007,"data":"  \"validation_scaffold_groups\": 408,\n"}
+,{"stream_name":"stdout","time":133.58677194,"data":"  \"parents\": 3255,\n"}
+,{"stream_name":"stdout","time":133.58677441,"data":"  \"role_family_counts\": {\n"}
+,{"stream_name":"stdout","time":133.5867765,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":133.58677835,"data":"      \"acyclic\": 277,\n"}
+,{"stream_name":"stdout","time":133.5867802,"data":"      \"macrocycle\": 38,\n"}
+,{"stream_name":"stdout","time":133.58678207,"data":"      \"spiro_or_bridged\": 376,\n"}
+,{"stream_name":"stdout","time":133.58678392,"data":"      \"fused_aromatic\": 384,\n"}
+,{"stream_name":"stdout","time":133.5867858,"data":"      \"fused_mixed_or_saturated\": 384,\n"}
+,{"stream_name":"stdout","time":133.58678768,"data":"      \"single_aromatic_ring\": 384,\n"}
+,{"stream_name":"stdout","time":133.58678958,"data":"      \"single_nonaromatic_heterocycle\": 45,\n"}
+,{"stream_name":"stdout","time":133.58679146,"data":"      \"single_nonaromatic_carbocycle\": 28,\n"}
+,{"stream_name":"stdout","time":133.58679332,"data":"      \"multiple_unfused_rings\": 384\n"}
+,{"stream_name":"stdout","time":133.5867952,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.58679699,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":133.58679888,"data":"      \"acyclic\": 61,\n"}
+,{"stream_name":"stdout","time":133.58680075,"data":"      \"macrocycle\": 6,\n"}
+,{"stream_name":"stdout","time":133.58680261,"data":"      \"spiro_or_bridged\": 96,\n"}
+,{"stream_name":"stdout","time":133.58680451,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":133.58680637,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":133.58680825,"data":"      \"single_aromatic_ring\": 17,\n"}
+,{"stream_name":"stdout","time":133.58681012,"data":"      \"single_nonaromatic_heterocycle\": 28,\n"}
+,{"stream_name":"stdout","time":133.58681201,"data":"      \"single_nonaromatic_carbocycle\": 13,\n"}
+,{"stream_name":"stdout","time":133.58681392,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":133.58681584,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.58681763,"data":"    \"validation\": {\n"}
+,{"stream_name":"stdout","time":133.5868195,"data":"      \"acyclic\": 54,\n"}
+,{"stream_name":"stdout","time":133.58682135,"data":"      \"macrocycle\": 4,\n"}
+,{"stream_name":"stdout","time":133.58682318,"data":"      \"spiro_or_bridged\": 77,\n"}
+,{"stream_name":"stdout","time":133.58682499,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":133.58682905,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":133.58683101,"data":"      \"single_aromatic_ring\": 3,\n"}
+,{"stream_name":"stdout","time":133.5868329,"data":"      \"single_nonaromatic_heterocycle\": 19,\n"}
+,{"stream_name":"stdout","time":133.58683477,"data":"      \"single_nonaromatic_carbocycle\": 1,\n"}
+,{"stream_name":"stdout","time":133.58683664,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":133.58683851,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.58684038,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.58684218,"data":"  \"identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":133.58684405,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":133.58684593,"data":"  \"query_structure_used_for_prediction\": false,\n"}
+,{"stream_name":"stdout","time":133.58684786,"data":"  \"old_locked_panels_opened\": false,\n"}
+,{"stream_name":"stdout","time":133.58685054,"data":"  \"new_strict256_outcomes_used\": false,\n"}
+,{"stream_name":"stdout","time":133.58685252,"data":"  \"ranking_mrr_measured\": false,\n"}
+,{"stream_name":"stdout","time":133.58685439,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":133.58685628,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":133.58685817,"data":"  \"colab_tested\": false,\n"}
+,{"stream_name":"stdout","time":133.58686008,"data":"  \"calibration_scope\": \"Scaffold-separated class-capped pilot; not the unknown competition class prevalence or universal confidence.\",\n"}
+,{"stream_name":"stdout","time":133.58686218,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":133.58686411,"data":"  \"seconds\": 47.41876891999999\n"}
+,{"stream_name":"stdout","time":133.58686602,"data":"}\n"}
+,{"stream_name":"stdout","time":133.70784556,"data":"{\"variant\": \"spectral_histograms\", \"development_logloss\": 1.775407598822923, \"seconds\": 47.34018763099999}\n"}
+,{"stream_name":"stdout","time":133.707879,"data":"{\n"}
+,{"stream_name":"stdout","time":133.70788319,"data":"  \"status\": \"completed_ring_family_classification_pilot\",\n"}
+,{"stream_name":"stdout","time":133.70788676,"data":"  \"chosen_by_development\": \"spectral_histograms\",\n"}
+,{"stream_name":"stdout","time":133.70788992,"data":"  \"variants\": {\n"}
+,{"stream_name":"stdout","time":133.70789344,"data":"    \"metadata_shape\": {\n"}
+,{"stream_name":"stdout","time":133.70790337,"data":"      \"temperature_selected_on_development\": 1.5,\n"}
+,{"stream_name":"stdout","time":133.70790589,"data":"      \"development\": {\n"}
+,{"stream_name":"stdout","time":133.70790792,"data":"        \"accuracy\": 0.2593320235756385,\n"}
+,{"stream_name":"stdout","time":133.70790993,"data":"        \"top2_accuracy\": 0.4636542239685658,\n"}
+,{"stream_name":"stdout","time":133.70791186,"data":"        \"macro_f1_present_classes\": 0.17685737910009044,\n"}
+,{"stream_name":"stdout","time":133.70791383,"data":"        \"balanced_accuracy_present_classes\": 0.22455935926283083,\n"}
+,{"stream_name":"stdout","time":133.70791583,"data":"        \"log_loss\": 1.8338404842342464,\n"}
+,{"stream_name":"stdout","time":133.70791769,"data":"        \"brier_multiclass\": 0.8169226556227676,\n"}
+,{"stream_name":"stdout","time":133.70791959,"data":"        \"ece_5bins\": 0.01421889352973935,\n"}
+,{"stream_name":"stdout","time":133.70792148,"data":"        \"macro_ovr_auc_supported_classes\": 0.738916116087485,\n"}
+,{"stream_name":"stdout","time":133.70793328,"data":"        \"identities\": 509,\n"}
+,{"stream_name":"stdout","time":133.70793535,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.70793725,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.70793914,"data":"            \"support\": 61,\n"}
+,{"stream_name":"stdout","time":133.70794107,"data":"            \"precision\": 0.3958333333333333,\n"}
+,{"stream_name":"stdout","time":133.70794298,"data":"            \"recall\": 0.3114754098360656\n"}
+,{"stream_name":"stdout","time":133.707944901,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70794673,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.707948581,"data":"            \"support\": 6,\n"}
+,{"stream_name":"stdout","time":133.70795047,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.707952401,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70795425,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70795607,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.70795791,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70795977,"data":"            \"precision\": 0.2777777777777778,\n"}
+,{"stream_name":"stdout","time":133.70796167,"data":"            \"recall\": 0.2604166666666667\n"}
+,{"stream_name":"stdout","time":133.707963561,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.707965361,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.707967201,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70796913,"data":"            \"precision\": 0.3235294117647059,\n"}
+,{"stream_name":"stdout","time":133.70797101,"data":"            \"recall\": 0.34375\n"}
+,{"stream_name":"stdout","time":133.707972881,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70797469,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.70797651,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70797839,"data":"            \"precision\": 0.22727272727272727,\n"}
+,{"stream_name":"stdout","time":133.707980281,"data":"            \"recall\": 0.10416666666666667\n"}
+,{"stream_name":"stdout","time":133.70798457,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.707986601,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.707988681,"data":"            \"support\": 17,\n"}
+,{"stream_name":"stdout","time":133.707990581,"data":"            \"precision\": 0.10476190476190476,\n"}
+,{"stream_name":"stdout","time":133.70799247,"data":"            \"recall\": 0.6470588235294118\n"}
+,{"stream_name":"stdout","time":133.707994341,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.707996161,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.70799799,"data":"            \"support\": 28,\n"}
+,{"stream_name":"stdout","time":133.70799985,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.70800171,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70800357,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708005401,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.708007241,"data":"            \"support\": 13,\n"}
+,{"stream_name":"stdout","time":133.70800911,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.70801096,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70801283,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70801741,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.70801932,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70802118,"data":"            \"precision\": 0.288135593220339,\n"}
+,{"stream_name":"stdout","time":133.70802305,"data":"            \"recall\": 0.3541666666666667\n"}
+,{"stream_name":"stdout","time":133.70802492,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.70802675,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.70802853,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.70803038,"data":"      \"scaffold_validation\": {\n"}
+,{"stream_name":"stdout","time":133.7080336,"data":"        \"accuracy\": 0.2645739910313901,\n"}
+,{"stream_name":"stdout","time":133.70803573,"data":"        \"top2_accuracy\": 0.5022421524663677,\n"}
+,{"stream_name":"stdout","time":133.70803768,"data":"        \"macro_f1_present_classes\": 0.17447562697768706,\n"}
+,{"stream_name":"stdout","time":133.70803965,"data":"        \"balanced_accuracy_present_classes\": 0.26650098872321093,\n"}
+,{"stream_name":"stdout","time":133.70804162,"data":"        \"log_loss\": 1.782639307202608,\n"}
+,{"stream_name":"stdout","time":133.70804354,"data":"        \"brier_multiclass\": 0.8047404598442638,\n"}
+,{"stream_name":"stdout","time":133.70804542,"data":"        \"ece_5bins\": 0.007225999797650318,\n"}
+,{"stream_name":"stdout","time":133.7080473,"data":"        \"macro_ovr_auc_supported_classes\": 0.6902092246831075,\n"}
+,{"stream_name":"stdout","time":133.70804924,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.70805117,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.70805306,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.70805496,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.70805688,"data":"            \"precision\": 0.46511627906976744,\n"}
+,{"stream_name":"stdout","time":133.7080588,"data":"            \"recall\": 0.37037037037037035\n"}
+,{"stream_name":"stdout","time":133.70806071,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70806258,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.70806444,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.708085091,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.70809278,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708095851,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708098751,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708101691,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.70810494,"data":"            \"precision\": 0.17857142857142858,\n"}
+,{"stream_name":"stdout","time":133.708108331,"data":"            \"recall\": 0.19480519480519481\n"}
+,{"stream_name":"stdout","time":133.70811162,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708114471,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.70811716,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708119011,"data":"            \"precision\": 0.29,\n"}
+,{"stream_name":"stdout","time":133.708120911,"data":"            \"recall\": 0.3020833333333333\n"}
+,{"stream_name":"stdout","time":133.70812278,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70812456,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.708126391,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70813174,"data":"            \"precision\": 0.3333333333333333,\n"}
+,{"stream_name":"stdout","time":133.708133711,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.7081356,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708137371,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.70813922,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.708141071,"data":"            \"precision\": 0.03896103896103896,\n"}
+,{"stream_name":"stdout","time":133.708143051,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.70814494,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708147591,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.708150791,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.70815276,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.70815464,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708156491,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70815838,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.7081602,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.708162431,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708164591,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708166471,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70816828,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.7081701,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708171951,"data":"            \"precision\": 0.3793103448275862,\n"}
+,{"stream_name":"stdout","time":133.708173811,"data":"            \"recall\": 0.34375\n"}
+,{"stream_name":"stdout","time":133.708175671,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.70817748,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.708179271,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.7081811,"data":"      \"noise_validation\": {\n"}
+,{"stream_name":"stdout","time":133.708183,"data":"        \"accuracy\": 0.2645739910313901,\n"}
+,{"stream_name":"stdout","time":133.708184911,"data":"        \"top2_accuracy\": 0.5067264573991032,\n"}
+,{"stream_name":"stdout","time":133.70818684,"data":"        \"macro_f1_present_classes\": 0.17157270342453257,\n"}
+,{"stream_name":"stdout","time":133.708188811,"data":"        \"balanced_accuracy_present_classes\": 0.2647005772005772,\n"}
+,{"stream_name":"stdout","time":133.70819076,"data":"        \"log_loss\": 1.7810094314371023,\n"}
+,{"stream_name":"stdout","time":133.70819264,"data":"        \"brier_multiclass\": 0.8045000726310346,\n"}
+,{"stream_name":"stdout","time":133.708194551,"data":"        \"ece_5bins\": 0.018366737489360286,\n"}
+,{"stream_name":"stdout","time":133.70819644,"data":"        \"macro_ovr_auc_supported_classes\": 0.7074063837632918,\n"}
+,{"stream_name":"stdout","time":133.70819836,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.708200731,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.70820264,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.708204491,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.70820636,"data":"            \"precision\": 0.4186046511627907,\n"}
+,{"stream_name":"stdout","time":133.70820825,"data":"            \"recall\": 0.3333333333333333\n"}
+,{"stream_name":"stdout","time":133.708223461,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70822775,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.70822969,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.708231541,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708233401,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70823523,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70824159,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708243881,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.70824575,"data":"            \"precision\": 0.1744186046511628,\n"}
+,{"stream_name":"stdout","time":133.708247621,"data":"            \"recall\": 0.19480519480519481\n"}
+,{"stream_name":"stdout","time":133.70824959,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708251381,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.708253241,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70825511,"data":"            \"precision\": 0.27835051546391754,\n"}
+,{"stream_name":"stdout","time":133.708256981,"data":"            \"recall\": 0.28125\n"}
+,{"stream_name":"stdout","time":133.708258841,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708260641,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.70826247,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70826433,"data":"            \"precision\": 0.32727272727272727,\n"}
+,{"stream_name":"stdout","time":133.708266181,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.70826803,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70826983,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.708271681,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.708273541,"data":"            \"precision\": 0.043478260869565216,\n"}
+,{"stream_name":"stdout","time":133.70827543,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.70827729,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708279161,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.70828109,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.70828293,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.70828481,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70828667,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70828855,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.70829041,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.708292241,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708294101,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.70829595,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70829777,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.708299601,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708301441,"data":"            \"precision\": 0.3894736842105263,\n"}
+,{"stream_name":"stdout","time":133.70830331,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.708305221,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.708307041,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.708308841,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.70831287,"data":"      \"native_jvm_parity_max_error\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708322661,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.708324501,"data":"    \"spectral_histograms\": {\n"}
+,{"stream_name":"stdout","time":133.708326421,"data":"      \"temperature_selected_on_development\": 1.5,\n"}
+,{"stream_name":"stdout","time":133.708328341,"data":"      \"development\": {\n"}
+,{"stream_name":"stdout","time":133.708330221,"data":"        \"accuracy\": 0.3300589390962672,\n"}
+,{"stream_name":"stdout","time":133.70833209,"data":"        \"top2_accuracy\": 0.5363457760314342,\n"}
+,{"stream_name":"stdout","time":133.708334001,"data":"        \"macro_f1_present_classes\": 0.22620776129960607,\n"}
+,{"stream_name":"stdout","time":133.708335921,"data":"        \"balanced_accuracy_present_classes\": 0.25739535340547876,\n"}
+,{"stream_name":"stdout","time":133.70833787,"data":"        \"log_loss\": 1.775407598822923,\n"}
+,{"stream_name":"stdout","time":133.708339741,"data":"        \"brier_multiclass\": 0.7929698294776052,\n"}
+,{"stream_name":"stdout","time":133.70834163,"data":"        \"ece_5bins\": 0.04248246335709511,\n"}
+,{"stream_name":"stdout","time":133.708343521,"data":"        \"macro_ovr_auc_supported_classes\": 0.7522361662892495,\n"}
+,{"stream_name":"stdout","time":133.708345441,"data":"        \"identities\": 509,\n"}
+,{"stream_name":"stdout","time":133.708347321,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.70834917,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.708351021,"data":"            \"support\": 61,\n"}
+,{"stream_name":"stdout","time":133.708352861,"data":"            \"precision\": 0.5454545454545454,\n"}
+,{"stream_name":"stdout","time":133.708354811,"data":"            \"recall\": 0.4918032786885246\n"}
+,{"stream_name":"stdout","time":133.708356701,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708358511,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.708360341,"data":"            \"support\": 6,\n"}
+,{"stream_name":"stdout","time":133.708362551,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708364401,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708367201,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708369031,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708370921,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708372781,"data":"            \"precision\": 0.3711340206185567,\n"}
+,{"stream_name":"stdout","time":133.708374631,"data":"            \"recall\": 0.375\n"}
+,{"stream_name":"stdout","time":133.708376491,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708378381,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.708380211,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708382031,"data":"            \"precision\": 0.3763440860215054,\n"}
+,{"stream_name":"stdout","time":133.708383961,"data":"            \"recall\": 0.3645833333333333\n"}
+,{"stream_name":"stdout","time":133.708385861,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708387651,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.708389471,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708391321,"data":"            \"precision\": 0.27692307692307694,\n"}
+,{"stream_name":"stdout","time":133.708393191,"data":"            \"recall\": 0.1875\n"}
+,{"stream_name":"stdout","time":133.708395041,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70840344,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.70840534,"data":"            \"support\": 17,\n"}
+,{"stream_name":"stdout","time":133.70840716,"data":"            \"precision\": 0.10256410256410256,\n"}
+,{"stream_name":"stdout","time":133.70840904,"data":"            \"recall\": 0.47058823529411764\n"}
+,{"stream_name":"stdout","time":133.708410951,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708412751,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.70841456,"data":"            \"support\": 28,\n"}
+,{"stream_name":"stdout","time":133.7084164,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708418251,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708420111,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70842192,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.70842384,"data":"            \"support\": 13,\n"}
+,{"stream_name":"stdout","time":133.7084257,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708427551,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708429411,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70843132,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.708433131,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70843498,"data":"            \"precision\": 0.3474576271186441,\n"}
+,{"stream_name":"stdout","time":133.70843686,"data":"            \"recall\": 0.4270833333333333\n"}
+,{"stream_name":"stdout","time":133.70843874,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.70844056,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.70844238,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708444171,"data":"      \"scaffold_validation\": {\n"}
+,{"stream_name":"stdout","time":133.708446051,"data":"        \"accuracy\": 0.3475336322869955,\n"}
+,{"stream_name":"stdout","time":133.70844794,"data":"        \"top2_accuracy\": 0.5582959641255605,\n"}
+,{"stream_name":"stdout","time":133.70844986,"data":"        \"macro_f1_present_classes\": 0.2605368890906665,\n"}
+,{"stream_name":"stdout","time":133.708451771,"data":"        \"balanced_accuracy_present_classes\": 0.34604644326866546,\n"}
+,{"stream_name":"stdout","time":133.70845368,"data":"        \"log_loss\": 1.7041087098026801,\n"}
+,{"stream_name":"stdout","time":133.708455571,"data":"        \"brier_multiclass\": 0.7739282517890375,\n"}
+,{"stream_name":"stdout","time":133.70845746,"data":"        \"ece_5bins\": 0.05851106659162844,\n"}
+,{"stream_name":"stdout","time":133.708459351,"data":"        \"macro_ovr_auc_supported_classes\": 0.7267977853274618,\n"}
+,{"stream_name":"stdout","time":133.708461231,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.708463111,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.708464991,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.70846682,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.70846868,"data":"            \"precision\": 0.6304347826086957,\n"}
+,{"stream_name":"stdout","time":133.708470591,"data":"            \"recall\": 0.5370370370370371\n"}
+,{"stream_name":"stdout","time":133.708472491,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.7084743,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.708476131,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.70848106,"data":"            \"precision\": 0.3333333333333333,\n"}
+,{"stream_name":"stdout","time":133.708482991,"data":"            \"recall\": 0.25\n"}
+,{"stream_name":"stdout","time":133.708484831,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.7084866,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708488431,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.708490291,"data":"            \"precision\": 0.3384615384615385,\n"}
+,{"stream_name":"stdout","time":133.708492171,"data":"            \"recall\": 0.2857142857142857\n"}
+,{"stream_name":"stdout","time":133.708494041,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708495861,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.708497671,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708499541,"data":"            \"precision\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":133.708501421,"data":"            \"recall\": 0.3645833333333333\n"}
+,{"stream_name":"stdout","time":133.708503271,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708505081,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.708506941,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708509111,"data":"            \"precision\": 0.4444444444444444,\n"}
+,{"stream_name":"stdout","time":133.708511011,"data":"            \"recall\": 0.2916666666666667\n"}
+,{"stream_name":"stdout","time":133.708512891,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708514681,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.708516531,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.708518401,"data":"            \"precision\": 0.045454545454545456,\n"}
+,{"stream_name":"stdout","time":133.708520281,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.708522131,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708523931,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.708525751,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.708528761,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708530641,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708532501,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708534291,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.708536151,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.708538031,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708539891,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708541741,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708543551,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.708545381,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708547241,"data":"            \"precision\": 0.33035714285714285,\n"}
+,{"stream_name":"stdout","time":133.708549101,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.708550981,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.708552781,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.708554581,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708556381,"data":"      \"noise_validation\": {\n"}
+,{"stream_name":"stdout","time":133.708558611,"data":"        \"accuracy\": 0.3542600896860987,\n"}
+,{"stream_name":"stdout","time":133.708562871,"data":"        \"top2_accuracy\": 0.5493273542600897,\n"}
+,{"stream_name":"stdout","time":133.708564851,"data":"        \"macro_f1_present_classes\": 0.23381159626574816,\n"}
+,{"stream_name":"stdout","time":133.708566771,"data":"        \"balanced_accuracy_present_classes\": 0.3235129068462401,\n"}
+,{"stream_name":"stdout","time":133.708568661,"data":"        \"log_loss\": 1.711275654515511,\n"}
+,{"stream_name":"stdout","time":133.708570521,"data":"        \"brier_multiclass\": 0.7766972071639907,\n"}
+,{"stream_name":"stdout","time":133.708572381,"data":"        \"ece_5bins\": 0.06486561267862084,\n"}
+,{"stream_name":"stdout","time":133.708574261,"data":"        \"macro_ovr_auc_supported_classes\": 0.7251830026997912,\n"}
+,{"stream_name":"stdout","time":133.708576161,"data":"        \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.708578031,"data":"        \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.708579911,"data":"          \"0\": {\n"}
+,{"stream_name":"stdout","time":133.708581751,"data":"            \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.708583611,"data":"            \"precision\": 0.6382978723404256,\n"}
+,{"stream_name":"stdout","time":133.708585461,"data":"            \"recall\": 0.5555555555555556\n"}
+,{"stream_name":"stdout","time":133.708587361,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708589171,"data":"          \"1\": {\n"}
+,{"stream_name":"stdout","time":133.708591011,"data":"            \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.708592851,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708594691,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708596541,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70859835,"data":"          \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708600181,"data":"            \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.708602001,"data":"            \"precision\": 0.3230769230769231,\n"}
+,{"stream_name":"stdout","time":133.70860385,"data":"            \"recall\": 0.2727272727272727\n"}
+,{"stream_name":"stdout","time":133.70860571,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708607521,"data":"          \"3\": {\n"}
+,{"stream_name":"stdout","time":133.708609361,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70861121,"data":"            \"precision\": 0.391304347826087,\n"}
+,{"stream_name":"stdout","time":133.70861307,"data":"            \"recall\": 0.375\n"}
+,{"stream_name":"stdout","time":133.708614941,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.70861675,"data":"          \"4\": {\n"}
+,{"stream_name":"stdout","time":133.70861859,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.70862045,"data":"            \"precision\": 0.4696969696969697,\n"}
+,{"stream_name":"stdout","time":133.70862233,"data":"            \"recall\": 0.3229166666666667\n"}
+,{"stream_name":"stdout","time":133.70862419,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708626001,"data":"          \"5\": {\n"}
+,{"stream_name":"stdout","time":133.708627831,"data":"            \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.708629681,"data":"            \"precision\": 0.046875,\n"}
+,{"stream_name":"stdout","time":133.708631561,"data":"            \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.708633431,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708635241,"data":"          \"6\": {\n"}
+,{"stream_name":"stdout","time":133.708639591,"data":"            \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.708641491,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708643341,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708645181,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708653381,"data":"          \"7\": {\n"}
+,{"stream_name":"stdout","time":133.708655341,"data":"            \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.708657291,"data":"            \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708659411,"data":"            \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708661291,"data":"          },\n"}
+,{"stream_name":"stdout","time":133.708663071,"data":"          \"8\": {\n"}
+,{"stream_name":"stdout","time":133.708664891,"data":"            \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708666711,"data":"            \"precision\": 0.33636363636363636,\n"}
+,{"stream_name":"stdout","time":133.708668591,"data":"            \"recall\": 0.3854166666666667\n"}
+,{"stream_name":"stdout","time":133.708670451,"data":"          }\n"}
+,{"stream_name":"stdout","time":133.708672241,"data":"        }\n"}
+,{"stream_name":"stdout","time":133.708674031,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708675821,"data":"      \"native_jvm_parity_max_error\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708677691,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.708679461,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.708681291,"data":"  \"class_prior_validation\": {\n"}
+,{"stream_name":"stdout","time":133.708683161,"data":"    \"accuracy\": 0.21524663677130046,\n"}
+,{"stream_name":"stdout","time":133.708685071,"data":"    \"top2_accuracy\": 0.4304932735426009,\n"}
+,{"stream_name":"stdout","time":133.708686941,"data":"    \"macro_f1_present_classes\": 0.03936039360393604,\n"}
+,{"stream_name":"stdout","time":133.708688831,"data":"    \"balanced_accuracy_present_classes\": 0.1111111111111111,\n"}
+,{"stream_name":"stdout","time":133.708690731,"data":"    \"log_loss\": 1.9511544722470984,\n"}
+,{"stream_name":"stdout","time":133.708692611,"data":"    \"brier_multiclass\": 0.8480353709088132,\n"}
+,{"stream_name":"stdout","time":133.708694481,"data":"    \"ece_5bins\": 0.04829011503217001,\n"}
+,{"stream_name":"stdout","time":133.708696381,"data":"    \"macro_ovr_auc_supported_classes\": 0.5,\n"}
+,{"stream_name":"stdout","time":133.708698281,"data":"    \"identities\": 446,\n"}
+,{"stream_name":"stdout","time":133.708700171,"data":"    \"per_class\": {\n"}
+,{"stream_name":"stdout","time":133.708702041,"data":"      \"0\": {\n"}
+,{"stream_name":"stdout","time":133.708703891,"data":"        \"support\": 54,\n"}
+,{"stream_name":"stdout","time":133.708705781,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708707671,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708709551,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708711371,"data":"      \"1\": {\n"}
+,{"stream_name":"stdout","time":133.708713191,"data":"        \"support\": 4,\n"}
+,{"stream_name":"stdout","time":133.708715061,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708716901,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708719421,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708721211,"data":"      \"2\": {\n"}
+,{"stream_name":"stdout","time":133.708723021,"data":"        \"support\": 77,\n"}
+,{"stream_name":"stdout","time":133.708724871,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708729131,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708731061,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708732851,"data":"      \"3\": {\n"}
+,{"stream_name":"stdout","time":133.708734711,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708736591,"data":"        \"precision\": 0.21524663677130046,\n"}
+,{"stream_name":"stdout","time":133.708738521,"data":"        \"recall\": 1.0\n"}
+,{"stream_name":"stdout","time":133.708740371,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708742161,"data":"      \"4\": {\n"}
+,{"stream_name":"stdout","time":133.708743981,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708745821,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708747681,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708749521,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708751301,"data":"      \"5\": {\n"}
+,{"stream_name":"stdout","time":133.708753101,"data":"        \"support\": 3,\n"}
+,{"stream_name":"stdout","time":133.708754961,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708756791,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708758651,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708760461,"data":"      \"6\": {\n"}
+,{"stream_name":"stdout","time":133.708762281,"data":"        \"support\": 19,\n"}
+,{"stream_name":"stdout","time":133.708764101,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708765971,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708767801,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708769611,"data":"      \"7\": {\n"}
+,{"stream_name":"stdout","time":133.708771431,"data":"        \"support\": 1,\n"}
+,{"stream_name":"stdout","time":133.708773281,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708775131,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708777001,"data":"      },\n"}
+,{"stream_name":"stdout","time":133.708778881,"data":"      \"8\": {\n"}
+,{"stream_name":"stdout","time":133.708780681,"data":"        \"support\": 96,\n"}
+,{"stream_name":"stdout","time":133.708782511,"data":"        \"precision\": 0.0,\n"}
+,{"stream_name":"stdout","time":133.708784341,"data":"        \"recall\": 0.0\n"}
+,{"stream_name":"stdout","time":133.708786261,"data":"      }\n"}
+,{"stream_name":"stdout","time":133.708788071,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.708789891,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.708791711,"data":"  \"spectral_minus_metadata_validation_accuracy\": 0.08295964125560538,\n"}
+,{"stream_name":"stdout","time":133.708793661,"data":"  \"scaffold_cluster_bootstrap_ci95\": [\n"}
+,{"stream_name":"stdout","time":133.708795551,"data":"    0.035162907268170424,\n"}
+,{"stream_name":"stdout","time":133.708797781,"data":"    0.12963778756730301\n"}
+,{"stream_name":"stdout","time":133.708799911,"data":"  ],\n"}
+,{"stream_name":"stdout","time":133.708801721,"data":"  \"validation_scaffold_groups\": 408,\n"}
+,{"stream_name":"stdout","time":133.708803591,"data":"  \"parents\": 3255,\n"}
+,{"stream_name":"stdout","time":133.708805471,"data":"  \"role_family_counts\": {\n"}
+,{"stream_name":"stdout","time":133.708807341,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":133.708809221,"data":"      \"acyclic\": 277,\n"}
+,{"stream_name":"stdout","time":133.708813231,"data":"      \"macrocycle\": 38,\n"}
+,{"stream_name":"stdout","time":133.708815151,"data":"      \"spiro_or_bridged\": 376,\n"}
+,{"stream_name":"stdout","time":133.708817011,"data":"      \"fused_aromatic\": 384,\n"}
+,{"stream_name":"stdout","time":133.708818871,"data":"      \"fused_mixed_or_saturated\": 384,\n"}
+,{"stream_name":"stdout","time":133.708820751,"data":"      \"single_aromatic_ring\": 384,\n"}
+,{"stream_name":"stdout","time":133.708822621,"data":"      \"single_nonaromatic_heterocycle\": 45,\n"}
+,{"stream_name":"stdout","time":133.708825031,"data":"      \"single_nonaromatic_carbocycle\": 28,\n"}
+,{"stream_name":"stdout","time":133.708826961,"data":"      \"multiple_unfused_rings\": 384\n"}
+,{"stream_name":"stdout","time":133.708828801,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.708830591,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":133.708832481,"data":"      \"acyclic\": 61,\n"}
+,{"stream_name":"stdout","time":133.708834321,"data":"      \"macrocycle\": 6,\n"}
+,{"stream_name":"stdout","time":133.708836171,"data":"      \"spiro_or_bridged\": 96,\n"}
+,{"stream_name":"stdout","time":133.708838031,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":133.708839911,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":133.708841811,"data":"      \"single_aromatic_ring\": 17,\n"}
+,{"stream_name":"stdout","time":133.708843681,"data":"      \"single_nonaromatic_heterocycle\": 28,\n"}
+,{"stream_name":"stdout","time":133.708845571,"data":"      \"single_nonaromatic_carbocycle\": 13,\n"}
+,{"stream_name":"stdout","time":133.708847451,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":133.708849331,"data":"    },\n"}
+,{"stream_name":"stdout","time":133.708851121,"data":"    \"validation\": {\n"}
+,{"stream_name":"stdout","time":133.708852991,"data":"      \"acyclic\": 54,\n"}
+,{"stream_name":"stdout","time":133.708854851,"data":"      \"macrocycle\": 4,\n"}
+,{"stream_name":"stdout","time":133.708856701,"data":"      \"spiro_or_bridged\": 77,\n"}
+,{"stream_name":"stdout","time":133.708858571,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":133.708860431,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":133.708862341,"data":"      \"single_aromatic_ring\": 3,\n"}
+,{"stream_name":"stdout","time":133.708864241,"data":"      \"single_nonaromatic_heterocycle\": 19,\n"}
+,{"stream_name":"stdout","time":133.708866111,"data":"      \"single_nonaromatic_carbocycle\": 1,\n"}
+,{"stream_name":"stdout","time":133.708867991,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":133.708869851,"data":"    }\n"}
+,{"stream_name":"stdout","time":133.708871631,"data":"  },\n"}
+,{"stream_name":"stdout","time":133.708873431,"data":"  \"identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":133.708875301,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":133.708877481,"data":"  \"query_structure_used_for_prediction\": false,\n"}
+,{"stream_name":"stdout","time":133.708879711,"data":"  \"old_locked_panels_opened\": false,\n"}
+,{"stream_name":"stdout","time":133.708881631,"data":"  \"new_strict256_outcomes_used\": false,\n"}
+,{"stream_name":"stdout","time":133.708883541,"data":"  \"ranking_mrr_measured\": false,\n"}
+,{"stream_name":"stdout","time":133.708885421,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":133.708887291,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":133.708891531,"data":"  \"colab_tested\": false,\n"}
+,{"stream_name":"stdout","time":133.708893531,"data":"  \"calibration_scope\": \"Scaffold-separated class-capped pilot; not the unknown competition class prevalence or universal confidence.\",\n"}
+,{"stream_name":"stdout","time":133.708895671,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":133.708897531,"data":"  \"seconds\": 47.41876891999999\n"}
+,{"stream_name":"stdout","time":133.708899441,"data":"}\n"}
+,{"stream_name":"stderr","time":136.492202272,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":136.492231863,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":136.635934034,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":136.635970054,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":137.297320295,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":137.364284718,"data":"[NbConvertApp] Writing 52340 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":139.583780208,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":140.003113828,"data":"[NbConvertApp] Writing 354240 bytes to __results__.html\n"}
+]
