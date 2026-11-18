@@ -1,0 +1,127 @@
+[{"stream_name":"stderr","time":7.672533036,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.672598046,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.937527658,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.937564538,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.937568958,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.937572298,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.63237247,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.6324123,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.6324174,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.63242157,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.280779577,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":12.295895797,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":12.483655957,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":12.483687166,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":12.563018202,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":12.765359641,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":13.685513072,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":13.887954161,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stderr","time":14.869658628,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.870073728,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 145, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.870094658,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":14.870098678,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.870101828,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 64, in main\n"}
+,{"stream_name":"stderr","time":14.870105308,"data":"    assert list(iter_json_array(fixture,chunk_size))==expected\n"}
+,{"stream_name":"stderr","time":14.870108348,"data":"           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.870111128,"data":"  File \"/tmp/casmi26_entropy_probe/json_stream.py\", line 54, in iter_json_array\n"}
+,{"stream_name":"stderr","time":14.870113948,"data":"    raise ValueError('Missing JSON array separator')\n"}
+,{"stream_name":"stderr","time":14.870116548,"data":"ValueError: Missing JSON array separator\n"}
+,{"stream_name":"stderr","time":14.938620364,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.939407784,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.939426914,"data":"    main()\n"}
+,{"stream_name":"stderr","time":14.939431014,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.939434544000001,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":14.939438434,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":14.939442044,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.939445274,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":14.939448994,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.939452314,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":14.939455774,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":14.939458984,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":14.939463114,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py', '--source', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-source', '--out', '/kaggle/working/entropy_probe']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":14.965840033,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.965875942,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 145, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.965881073,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":14.965884613,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.965888313,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 64, in main\n"}
+,{"stream_name":"stderr","time":14.965891833,"data":"    assert list(iter_json_array(fixture,chunk_size))==expected\n"}
+,{"stream_name":"stderr","time":14.965895142,"data":"           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.965898362,"data":"  File \"/tmp/casmi26_entropy_probe/json_stream.py\", line 54, in iter_json_array\n"}
+,{"stream_name":"stderr","time":14.965901913,"data":"    raise ValueError('Missing JSON array separator')\n"}
+,{"stream_name":"stderr","time":14.965905253,"data":"ValueError: Missing JSON array separator\n"}
+,{"stream_name":"stderr","time":14.965908173,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.965911642,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.965914042,"data":"    main()\n"}
+,{"stream_name":"stderr","time":14.965916193,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.965918092999999,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":14.965920142,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":14.965922142,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.965938233,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":14.965940362,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.965942322,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":14.965944313,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":14.965946233,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":14.965948233,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py', '--source', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-source', '--out', '/kaggle/working/entropy_probe']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":14.965950573,"data":"\n"}
+,{"stream_name":"stderr","time":14.965952442,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.965954353,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 145, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.965956502000001,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":14.965958402,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.965960282,"data":"  File \"/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py\", line 64, in main\n"}
+,{"stream_name":"stderr","time":14.965962282,"data":"    assert list(iter_json_array(fixture,chunk_size))==expected\n"}
+,{"stream_name":"stderr","time":14.965964233,"data":"           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.965966162,"data":"  File \"/tmp/casmi26_entropy_probe/json_stream.py\", line 54, in iter_json_array\n"}
+,{"stream_name":"stderr","time":14.965969473,"data":"    raise ValueError('Missing JSON array separator')\n"}
+,{"stream_name":"stderr","time":14.965971502,"data":"ValueError: Missing JSON array separator\n"}
+,{"stream_name":"stderr","time":14.965973442,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14.965975342,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14.965977473,"data":"    main()\n"}
+,{"stream_name":"stderr","time":14.965993593,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":14.965995533,"data":"  File \"/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":14.965997562,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":14.965999542,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.966001513,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":14.966003442,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14.966005393,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":14.966007333,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":14.966009273,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":14.966011293,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py', '--source', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-source', '--out', '/kaggle/working/entropy_probe']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":15.291068032,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.291607382,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.291624291,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1600)\n"}
+,{"stream_name":"stderr","time":15.291629311,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.291633371,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15.291636902,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15.291640011,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.291643442,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15.291646831,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15.291649891,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15.291653151,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.291656442,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":15.291660091,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.291663551,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15.291666971,"data":"/tmp/ipykernel_16/1188347772.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15.291670791,"data":"     15 OUT=Path('/kaggle/working/entropy_probe');OUT.mkdir(exist_ok=True)\n"}
+,{"stream_name":"stderr","time":15.291674322,"data":"     16 arguments=['--source',str(SOURCE),'--out',str(OUT)]\n"}
+,{"stream_name":"stderr","time":15.291677531,"data":"---\u003e 17 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'entropy_fidelity_probe.py'),'--pinned',str(PINNED),\n"}
+,{"stream_name":"stderr","time":15.291681511,"data":"     18     '--timeout-seconds','1400','--args-json',json.dumps(arguments)],check=True,timeout=1450)\n"}
+,{"stream_name":"stderr","time":15.291684971,"data":"     19 shutil.copyfile(PROJECT/'runtime_manifest.json',OUT/'runtime_manifest.json')\n"}
+,{"stream_name":"stderr","time":15.291688051,"data":"\n"}
+,{"stream_name":"stderr","time":15.291691171,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.291694791,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":15.291698282,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":15.291701462,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":15.291704771,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":15.291718522,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":15.291722002,"data":"\n"}
+,{"stream_name":"stderr","time":15.291725851,"data":"CalledProcessError: Command '['/usr/bin/python3', '/tmp/casmi26_entropy_probe/isolated_catalog_runtime.py', '--worker', '/tmp/casmi26_entropy_probe/entropy_fidelity_probe.py', '--pinned', '/tmp/casmi26_entropy_probe/pinned', '--timeout-seconds', '1400', '--args-json', '[\"--source\", \"/kaggle/input/notebooks/develuse/casmi26-independent-spectra-source\", \"--out\", \"/kaggle/working/entropy_probe\"]']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":15.291730991,"data":"\n"}
+,{"stream_name":"stderr","time":17.703913638,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17.703963848,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17.89988272,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17.89993376,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18.663862544,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":18.726653358,"data":"[NbConvertApp] Writing 30519 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21.25847098,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21.734392992,"data":"[NbConvertApp] Writing 351740 bytes to __results__.html\n"}
+]

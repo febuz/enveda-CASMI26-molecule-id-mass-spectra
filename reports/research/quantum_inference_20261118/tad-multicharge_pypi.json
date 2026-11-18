@@ -1,0 +1,42 @@
+{
+  "package": "tad-multicharge",
+  "version": "0.8.0",
+  "requires_python": "<3.15,>=3.10",
+  "requires_dist": [
+    "tad-mctc<0.12.0,>=0.11.3",
+    "torch<3,>=2.7",
+    "black; extra == \"dev\"",
+    "covdefaults; extra == \"dev\"",
+    "mypy; extra == \"dev\"",
+    "pre-commit; extra == \"dev\"",
+    "pylint; extra == \"dev\"",
+    "pytest; extra == \"dev\"",
+    "pytest-cov; extra == \"dev\"",
+    "pytest-random-order; extra == \"dev\"",
+    "pytest-xdist; extra == \"dev\"",
+    "tox; extra == \"dev\"",
+    "covdefaults; extra == \"tox\"",
+    "pytest; extra == \"tox\"",
+    "pytest-cov; extra == \"tox\"",
+    "pytest-random-order; extra == \"tox\"",
+    "pytest-xdist; extra == \"tox\""
+  ],
+  "project_urls": {
+    "Documentation": "https://tad-multicharge.readthedocs.io/en/latest/",
+    "Source Code": "https://github.com/tad-mctc/tad-multicharge",
+    "Tracker": "https://github.com/tad-mctc/tad-multicharge/issues"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "filename": "tad_multicharge-0.8.0-py3-none-any.whl",
+      "sha256": "0f7e494f4dbbffd235601e3c8767c029c4f4348055060af99b3323e1428bf634",
+      "bytes": 36928
+    },
+    {
+      "filename": "tad_multicharge-0.8.0.tar.gz",
+      "sha256": "285f825193c02dd2d35170328e13dabaf420a76496188df08b0b675815a28305",
+      "bytes": 35558
+    }
+  ]
+}

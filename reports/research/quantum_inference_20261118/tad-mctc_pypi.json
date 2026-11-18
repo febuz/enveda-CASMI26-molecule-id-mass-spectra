@@ -1,0 +1,48 @@
+{
+  "package": "tad-mctc",
+  "version": "0.11.3",
+  "requires_python": "<3.15,>=3.10",
+  "requires_dist": [
+    "numpy",
+    "opt-einsum",
+    "torch<3,>=2.7",
+    "typing-extensions",
+    "black; extra == \"dev\"",
+    "covdefaults; extra == \"dev\"",
+    "mypy; extra == \"dev\"",
+    "pre-commit; extra == \"dev\"",
+    "pylint; extra == \"dev\"",
+    "pytest; extra == \"dev\"",
+    "pytest-cov; extra == \"dev\"",
+    "pytest-random-order; extra == \"dev\"",
+    "pytest-xdist; extra == \"dev\"",
+    "scipy; extra == \"dev\"",
+    "tox; extra == \"dev\"",
+    "covdefaults; extra == \"tox\"",
+    "pytest; extra == \"tox\"",
+    "pytest-cov; extra == \"tox\"",
+    "pytest-random-order; extra == \"tox\"",
+    "pytest-xdist; extra == \"tox\"",
+    "scipy; extra == \"tox\"",
+    "triton>=2.0; extra == \"triton\""
+  ],
+  "project_urls": {
+    "Documentation": "https://tad-mctc.readthedocs.io",
+    "Homepage": "https://github.com/tad-mctc/tad-mctc",
+    "Source": "https://github.com/tad-mctc/tad-mctc",
+    "Tracker": "https://github.com/tad-mctc/tad-mctc/issues"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "filename": "tad_mctc-0.11.3-py3-none-any.whl",
+      "sha256": "7e8593a0efbb28ce8578bd0974d7d781f620b8b75b0bde232f18b1dfe00d2e79",
+      "bytes": 8454347
+    },
+    {
+      "filename": "tad_mctc-0.11.3.tar.gz",
+      "sha256": "aaa0f107b18ef97322e37893d40ece557c3cf2787549b7194d125cd3532cd08f",
+      "bytes": 8331539
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "package": "dxtb",
+  "version": "0.4.0",
+  "requires_python": "<3.15,>=3.8",
+  "requires_dist": [
+    "h5py",
+    "numpy",
+    "pydantic>=2.0.0",
+    "scipy",
+    "tad-dftd3==0.6.0",
+    "tad-dftd4==0.8.0",
+    "tad-mctc==0.7.0",
+    "tad-multicharge==0.5.0",
+    "tomli",
+    "tomli-w",
+    "torch<3,>=1.11.0",
+    "typing-extensions",
+    "black; extra == \"dev\"",
+    "covdefaults; extra == \"dev\"",
+    "mypy; extra == \"dev\"",
+    "pre-commit; extra == \"dev\"",
+    "pylint; extra == \"dev\"",
+    "pyscf; extra == \"dev\"",
+    "pytest; extra == \"dev\"",
+    "pytest-cov; extra == \"dev\"",
+    "pytest-random-order; extra == \"dev\"",
+    "pytest-xdist; extra == \"dev\"",
+    "pyyaml; extra == \"dev\"",
+    "tox; extra == \"dev\"",
+    "tad-libcint>=0.1.2; extra == \"libcint\"",
+    "pyscf; extra == \"pyscf\"",
+    "covdefaults; extra == \"tox\"",
+    "pytest; extra == \"tox\"",
+    "pytest-cov; extra == \"tox\"",
+    "pytest-random-order; extra == \"tox\"",
+    "pytest-xdist; extra == \"tox\"",
+    "pyyaml; extra == \"tox\""
+  ],
+  "project_urls": {
+    "Documentation": "https://github.com/grimme-lab/dxtb",
+    "Homepage": "https://github.com/grimme-lab/dxtb",
+    "Source Code": "https://github.com/grimme-lab/dxtb",
+    "Tracker": "https://github.com/grimme-lab/dxtb/issues"
+  },
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "filename": "dxtb-0.4.0-py3-none-any.whl",
+      "sha256": "5c5099c7fffc30715da7441f9141cd7e560c1fd8a951805b1550aac08d7564a5",
+      "bytes": 544434
+    },
+    {
+      "filename": "dxtb-0.4.0.tar.gz",
+      "sha256": "80bba3b3c5c779297d8be3390afde962a1a0ac3971028eaeb5bb5a9b05f6e227",
+      "bytes": 342599
+    }
+  ]
+}

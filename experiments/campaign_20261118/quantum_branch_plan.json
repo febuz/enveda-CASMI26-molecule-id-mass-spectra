@@ -1,0 +1,74 @@
+{
+  "version": "2026-11-18.research.quantum_ion_features.predeclared.v1",
+  "status": "research_plan_not_executed",
+  "objective": "Test incremental measured-spectrum identification signal from ion-aware physical features after the current neural baseline is frozen.",
+  "candidate_budget": {
+    "shortlist_top_k": 5,
+    "initial_molecules": 32,
+    "initial_microstates_per_candidate_max": 4,
+    "initial_conformers_per_microstate_max": 2
+  },
+  "no_local_model_or_data_execution": true,
+  "no_online_qpu_in_competition_inference": true,
+  "feature_families": [
+    "validated ion/protomer relative energies",
+    "atomic charge distribution and fragment charge retention",
+    "bond orders as descriptors, not asserted BDEs",
+    "mass/formula-compatible fragment features",
+    "availability and convergence flags"
+  ],
+  "physical_controls": [
+    "neutral versus actual protonated/deprotonated composition",
+    "correct electron count and spin",
+    "Angstrom-to-bohr and Hartree/eV unit contracts",
+    "charge conservation",
+    "rigid-motion invariance",
+    "independent conformer repeatability",
+    "calculation failure reporting",
+    "no PA/GB/BDE claims from raw single points"
+  ],
+  "candidate_controls": [
+    "same frozen candidates and catalogue recall",
+    "original heuristic fragments",
+    "neutral-only quantum descriptors",
+    "ion-aware quantum descriptors",
+    "matched computation-budget classical descriptors",
+    "uniform ion-mixture weights versus energy-informed or grouped-OOF learned weights"
+  ],
+  "neural_integration": "New advanced-ML ranker fits must use Polars/Arrow to PySpark/SynapseML; pure native inference after parity. No pandas.",
+  "selection": "Grouped development OOF only. Use a newly reserved confirmation after the current sealed 128 is used. Never tune on official test or fresh confirmation metrics.",
+  "identification_metrics": [
+    "MRR@25",
+    "top1",
+    "top5",
+    "top25",
+    "catalogue recall",
+    "paired identity delta95",
+    "per-adduct/instrument/source subgroup",
+    "fixed noise robustness",
+    "failure coverage"
+  ],
+  "physical_metrics": "Energy/charge errors require suitable physical reference labels; arbitrary rank-score RMSE and AUC do not replace CASMI MRR.",
+  "compute_gate": "Measure real ion/conformer preparation, numerical stability and cache cost before a full experiment. Reserve T4 quota for the running MIST chain; no new GPU allocation was requested by this plan.",
+  "promotion_gate": "Strict functional pass, useful grouped OOF signal, frozen code/weights, untouched confirmation and complete offline runtime pass. Published performance alone cannot promote a branch.",
+  "quantum_circuit_alternative": {
+    "status": "not_prioritized_without_advantage_evidence",
+    "redundant_case": "Squared nonnegative square-root-intensity cosine preserves the same standalone rank; verify on real library data.",
+    "nontrivial_baselines": [
+      "RBF",
+      "polynomial",
+      "random Fourier features",
+      "Nystrom kernel",
+      "small MLP"
+    ],
+    "full_cost_required": [
+      "feature/state preparation",
+      "kernel matrix",
+      "shots and shot noise",
+      "classical simulation",
+      "training",
+      "inference"
+    ]
+  },
+  "latent_ion_inference": "Marginalize P(spectrum|structure,z,collision) over valid ions/protomers z with preregistered weights; quantum relative energies can inform weights but arbitrary Boltzmann equilibrium is not an observed ESI population."
+}

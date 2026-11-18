@@ -1,0 +1,6 @@
+{
+  "tag_name": "v1.2.0",
+  "published_at": "2025-07-10T12:06:40Z",
+  "html_url": "https://github.com/grimme-lab/QCxMS2/releases/tag/v1.2.0",
+  "body": "Includes\r\n-CID mode is now available via -cid command\r\n-fix for bug that occurred for closed-shell molecules with the newest xTB version, which requires specifying the multiplicity. This requires the newest CREST version to also work.\r\n-tblite implementation of GFN2-xTB can now be used with the command --gfn2_tblite, but requires the newest xTB version to work properly.\r\n(See grimme-lab/xtb Issue: electronic temperature now also set for tblite correctly via command line flag --etemp #1327)\r\nWith the old xtb version, many calculations will not converge as the restart at elevated electronic temperature does not work.\r\n-single-point hessian calculations are now only performed, if they are necessary. (Different level for geometry optimizations than GFN2-xTB used or no fully converged TS found.)\r\n-Single-point Hessian calculations are now only performed if necessary. (Different level than GFN2 used for geometry optimisations or when no fully converged TS is found.)"
+}
