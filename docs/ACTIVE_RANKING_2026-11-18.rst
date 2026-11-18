@@ -125,3 +125,50 @@ Execution update, 00:30 UTC
 Remote jobs can take hours. Continue useful profiling and implementation while
 waiting; preserve the selection/confirmation boundary. The final unresolved
 objective remains an evidence-backed improved official submission.
+
+Execution update, 01:14 UTC
+--------------------------
+
+The daemon restarted; the detached control plane survived. Confirmed running
+PIDs were83868(uv) and83880(Python). Read the current PID receipt/process list
+before restarting; ``launch_neural_campaign.py`` checks the controller lock.
+Do not start duplicate notebooks or a duplicate official submission.
+
+* ``casmi26-expanded-catalogue-ranking/2`` still RUNNING.
+* ``casmi26-canonical-structure-cache/1`` RUNNING. It builds a structure-only
+  normalization cache on CPU: no query IDs, peaks, features or predictions.
+  Generic cache misses use the original normalizer. Final loader verifies
+  hashes/schema/conflicts and32 independent hash-selected structures.
+* The label-blind stage profile completed:256 candidates in four windows.
+  Tautomer normalization took98.10% of the measured stages. Whole-pipeline
+  cache speedup is still UNMEASURED; see STRUCTURE_CACHE_2026-11-18.rst.
+* Fresh128 and all three32-identity noise-input preparations are COMPLETE.
+  Their quality labels/scores are still SEALED until development selection.
+* ``casmi26-qwen3-vl-vision-t4/2`` COMPLETE: official2B model offline on T4,
+ 32/32 valid candidate orders per mode; MRR baseline0.226042, text0.125521,
+  vision0.139583; image-text95% interval includes zero. Peak4,814,961,152B;
+ 290.61s. Not promoted. v1 had mostly invalid generated JSON and is retained.
+* ``casmi26-qwen3-vl-4b-vision-t4/1`` COMPLETE: same32 reused development IDs,
+  baseline0.226042, text0.131771, vision0.144792. Peak9,981,743,616B;
+ 275.40s; image-text95% interval includes zero. Not promoted. Both models
+  repeat exactly, with no pandas or fresh/hidden test access.
+
+The vision test uses20 numerical peaks and adds a plot of up to64 peaks. Any
+image gain would not isolate representation alone. Both models trail the
+existing baseline here; do not claim that a functioning VLM improves CASMI.
+See VISION_MODELS_2026-11-18.rst and the versioned Kaggle receipts.
+
+The detached controller now gates the FULL path: development inputs -> bounded
+T4 MIST scores -> development-only Synapse selection -> frozen fresh/noise
+confirmation -> cached, general offline T4 submission notebook -> conditional
+official submission request. Final T4 timeout is12,600s to preserve quota.
+Only a passed predeclared quality gate plus zero degraded/fallback molecules
+allows submission. A CPU notebook alternative remains generated. All generated
+later stages are UNTESTED until their remote receipts pass.
+
+Completed reports/version rows and failures are collected and published to the
+private repository automatically, under file/process locks. API score fields
+remain unavailable; no new official score or medal is established. Inspect
+``campaign_control/status.json``, ``controller.log`` and exact push/request
+receipts rather than assuming any later stage has run. A failure halts automatic
+promotion and must be diagnosed before retrying. No Google auth loops resumed.
