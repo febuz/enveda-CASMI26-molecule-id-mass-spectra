@@ -1,0 +1,1415 @@
+{
+  "status": "completed_actual_ion_quantum_labels",
+  "targets": [
+    "ion_positive_charge_participation",
+    "protonation_bond_order_response",
+    "neutral_raw_charge_curvature_ev"
+  ],
+  "thresholds_from_training_only": {
+    "ion_positive_charge_participation": 0.37941508109976185,
+    "protonation_bond_order_response": 0.2942314047455459,
+    "neutral_raw_charge_curvature_ev": 7.83782951287758
+  },
+  "attempted": 768,
+  "converged": 553,
+  "roles": {
+    "train": 362,
+    "development": 102,
+    "validation": 89
+  },
+  "failures": [
+    {
+      "metric_key": "AGQMGOKHECAWOP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ADQAZCWYTHAALZ",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BBYHQQADNMGUIL",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AAGPAINRECHCNA",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CEQGGZQHZPZNPF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ADFOJJHRTBFFOF",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "ADMKLNKDFPAHCZ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AFAPHBIQCIEIIP",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CLHBVSNWROHYMH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BDQHAQLGRDSHKW",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ADUZYKDBHDERQD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AXZGHPKOQKIIBM",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AKDLSISGGARWFP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AGARAZVAHOWLOQ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BAKONHAEUUCSJZ",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GSDUGKJWURBKJG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DIJPHAVBBAOWBD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AJGMALLWSBMMPP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AEFVOSYUQKJTFU",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BAKBQKJGKQLORV",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AEBORMNUOJEQOL",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DUFQJKUNMNJPAD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "IYCYEZLMOLRFAN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "3D embedding failed"
+    },
+    {
+      "metric_key": "AQOAOHQXWWEUBM",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "AJICVXQVCKSIEN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AHOHCXSBCHAPBY",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BBBJOZSQLPIBGI",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "HNAABUHVQASPFW",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ALAAMSXNHZAMSR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "JLAYIPCCKCGWDR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BPEXJHGGARTCIR",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ASTZXVSQSSBFOS",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "JQXXHWHPUNPDRT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AVBJHQDHVYGQLS",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "AMJALMUHGMYUPN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "AKWZWMSGGGEKPS",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BOPNAZCWGBLUMQ",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BYWYYPYRVAAJCP",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "KASCOJMXMYGVSP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AMOAPEAITLGZED",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "LTLYEAJONXGNFG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BFAUSACGBFMEPL",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "KJMIDUOUTLARSE",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BHRLEDURZAVDJT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "MFIXNSMKBDFZEH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "OEDAYEZAGQXCIT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "LPDKPBDXVBTVRR",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CBVLNMNYILSPBN",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "RJXVYMMSQBYEHN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BPCRVQOBIAIVSF",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "OWUREPXBPJFMOK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CBIWWSLLFPJKCA",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "QNMVPLAOMNKLPD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ARWSDMHWLDKLRB",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AZUKRZGSIRBRCH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BUXRNUPNCUNXRX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BFJLXZPQYDJPPT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FBCLJCSTWJKZSQ",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "OMNFIVGZYGXEFU",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BGGJLWLWWIPPSY",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "TYNHZVDVANHWOT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "SUBWVHAACKTENX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "MXZXIBZNZUOHER",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BWKILASWCLJPBO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "HRCSHZDPOQFJRN",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "UJZWYKADCILAEK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "SUYRLXYYZQTJHF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BEFPRBFARJHWPA",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BYNBJNABVGIMKZ",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BXHPFIWBDGZECR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BHUZXDHVVYPFTH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "AYWNHWGQTMCQIV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "TUSDEZXZIZRFGC",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BERVETORAGUKGM",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "PPMPLIBYTIWXPG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BXOLCCMLGPOKAW",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BJOLTFLFRLZFRM",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BIOWRMNRHMERIO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "AZKFDXBTHSKUSV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "VBQDUSUKSGAFMN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BGIUKQZUFKBODV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BOBLHFUVNSFZPJ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FQGHJIGNCFGFFB",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DFZLZPCTCUESPC",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "VPFBJAPGZBCLNH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "VKYYZOPCSAFKST",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "YMJKISFVUDJIHL",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CBVCZFGXHXORBI",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BPWYDRTYBYRFDY",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BCXBAULNBCOXID",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "VVPPKGFUMJBZSU",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CADZJHPQRNDYKB",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DANUORFCFTYTSZ",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "WABTUXPZUNQNCC",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BQBXWPYYDFIDQY",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "BEDAFJYDKDOALK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "WGYPAJVJMXQXTR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CGMZWBZSOINWHL",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "3D embedding failed"
+    },
+    {
+      "metric_key": "WWYBIFCBAWCPFI",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CQWJABAOWNKQDD",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BRYGTYJNHLWJEN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "XEYBRNLFEZDVAW",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FOBYNVLPDAHPNO",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BWLVZMJCOBGRFX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CNWJMENRUDJXQK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YQWUHRGHDYSGNN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YFSXYWAZCKMYJN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "SRVFFFJZQVENJC",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "LIXZYDIOQOMEOS",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YYAZSYBBIFIQJT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YLQAIUOJWNYATH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BYYQHXAXRYWENC",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "TUXRXNRLQQHIDE",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CQMYCPZZIPXILQ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "FTPVVIQFSRVURS",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ZNHGRRSFSUWMKE",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "ZPRWGNIYRGILHV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BZBAEKCJLULBKI",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CZOSTDZGCCEZTJ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "3D embedding failed"
+    },
+    {
+      "metric_key": "CTHCZGUSHSEEMA",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CEPJPOGTFLMJSO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BZBXOKOUNDLLBP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DBHKHNGBVGWQJE",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CHXOAEUGKIXVLW",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BZSHCLBDKGDCFA",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "GJOCRXBSBLPZGT",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DEGCQMIOKCJOEA",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CJIMETNLCYMIMT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CZBHRUAJNIBZGZ",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DFXKPWOAECRAPC",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "BUVRFGBECZFCRL",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DHCJPRUOUGRZTQ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CKHSUZOTJQWRKZ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "TUXHHVJPGQUPCF",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "GOHRUNJZWITRRS",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CLFWVKULSPYAGO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DPBZYYCXECHYNI",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CMWSCUMXEFYVKT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CMIZPAWJQOZWHJ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "UKVJHGAETBFGBY",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YNMUTYLWSRFTPX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DPUOLQHDNGRHBS",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "HMABGVSZJUHQEP",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "YTOPFCCWCSOHFV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CMJDJSOTYWTGJD",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CVXODHBTCATAHB",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DTNSOISBYQKHCS",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "CLTQRONQZGRGTF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DSFYPIUSAMSERP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CVNYHSDFZXHMMJ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CYCLOVJFBXQXRT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "CZELECRJBYEJKT",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DEDHMXBDEJSZFE",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DIQYKAJHMKSQSV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DVHIYVOBSKWPJD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "RWKYXKNYZFYCEA",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DIXRMZGIJNJUGL",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DKBCFULYXQTMKR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "FJMQYIDIKQNDHE",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "CSCIQXYITNCJEB",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DNBVAYODWUUHJN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FGHPDPYCRTXYNZ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DAQRAXNSMKCGMT",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "FHQVHHIBKUMWTI",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "3D embedding failed"
+    },
+    {
+      "metric_key": "DQOSPZSMHDNKMO",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DATSJVRLMKMTPG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FJHOKADPEMDKHR",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "WGTDLPBPQKAPMN",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DEYFVOXDNWADAV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "JBLQHYDMYCFUBA",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "FQUVPTVNRMUOPO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DLKJYDSQGKBADO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DMDUIAZTJCZFLK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DDZVGTQNJLVRIP",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DUJBXIDICZNKEF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GBAZNXGXYRSXMU",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "3D embedding failed"
+    },
+    {
+      "metric_key": "DMIGIXJNDDDPQZ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DVQWFJPKMWVMNI",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "IURWMKSBPILHRN",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DMKJNBCQXTYCPZ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DVBCEBJKXVPDGF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GEDUKLGQNAJZPS",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "XOBLMJHTXIQOHS",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DQVOIFRNZDNOEG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "GEPXMLWOXVCTPF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DZXPWHWTOSGXDV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DRILAVUBZVHVFV",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "COUZJTKJINDPEN",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FSYJLPBWZYZWMD",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FDWFEGCUCCVGTG",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DTGLRZJPTCXITN",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FBKYKXXNIGMODQ",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DPGSUVWSNMAHDK",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FBWNMEQMRUMQSO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GHWBCCMRTPZLER",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DRXCUKXWTNOXTD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GFVAMRYSGNPOSC",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GEWUBFCXNZWHKH",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DSQYWPXGQQKANX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DROFMBXVRDKCTO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "GREKFFPQEHOLIB",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "XVTXMBZTDMASHY",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "KIRZZJWYOHOMHU",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "DYASCJBKTCOJMF",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FDTCPIABQMLQPM",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GUZJCKBQAGGXGH",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GPXPJKFETRLRAS",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DYOKDAQBNHPJFD",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "GVDWJYDLWVNEAX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "DMBDYYGJJRIRMQ",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FCLHSSZLSQAREE",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "HDSYTNXTXGEPQX",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "GHRCVZINFSBBQQ",
+      "role": "development",
+      "error_type": "ValueError",
+      "error": "No ion state converged"
+    },
+    {
+      "metric_key": "KKSMWDJSRJDDFD",
+      "role": "validation",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    },
+    {
+      "metric_key": "FLCZKEPMGZLEOO",
+      "role": "train",
+      "error_type": "ValueError",
+      "error": "Classical geometry did not converge"
+    }
+  ],
+  "fixture_checks": [
+    {
+      "ion_positive_charge_participation": 0.47561917189163294,
+      "protonation_bond_order_response": 0.12107628193936137,
+      "neutral_raw_charge_curvature_ev": 19.35255635243221,
+      "geometry": "MMFF94",
+      "valid_protomers": 1,
+      "attempted_protomers": 1,
+      "protomer_electronic_energy_span_ev": 0.0,
+      "protomer_details": [
+        {
+          "site": 2,
+          "energy_hartree": -11.428029400172974,
+          "positive_charge_participation": 0.47561917189163294,
+          "max_heavy_bond_order_response": 0.12107628193936137,
+          "charge_sum": 1.0000000000000073,
+          "closed_shell": true,
+          "geometry": "MMFF94"
+        }
+      ],
+      "protomer_failures": [],
+      "rigid_invariance": {
+        "energy_abs_hartree": 2.62545540863357e-12,
+        "max_charge_error": 5.1160853331566614e-11
+      },
+      "seconds": 0.10633811799993964
+    },
+    {
+      "ion_positive_charge_participation": 0.6085747255004962,
+      "protonation_bond_order_response": 0.09404519305753634,
+      "neutral_raw_charge_curvature_ev": 10.139623954846991,
+      "geometry": "MMFF94",
+      "valid_protomers": 1,
+      "attempted_protomers": 1,
+      "protomer_electronic_energy_span_ev": 0.0,
+      "protomer_details": [
+        {
+          "site": 3,
+          "energy_hartree": -16.24559812765906,
+          "positive_charge_participation": 0.6085747255004962,
+          "max_heavy_bond_order_response": 0.09404519305753634,
+          "charge_sum": 0.9999999999999996,
+          "closed_shell": true,
+          "geometry": "MMFF94"
+        }
+      ],
+      "protomer_failures": [],
+      "rigid_invariance": {
+        "energy_abs_hartree": 6.799893981224159e-12,
+        "max_charge_error": 8.445594223971398e-11
+      },
+      "seconds": 0.08612932300002285
+    },
+    {
+      "ion_positive_charge_participation": 0.5623961799945534,
+      "protonation_bond_order_response": 0.2065183974369198,
+      "neutral_raw_charge_curvature_ev": 11.933085295488588,
+      "geometry": "MMFF94",
+      "valid_protomers": 2,
+      "attempted_protomers": 2,
+      "protomer_electronic_energy_span_ev": 0.291479947313741,
+      "protomer_details": [
+        {
+          "site": 0,
+          "energy_hartree": -17.939861954217776,
+          "positive_charge_participation": 0.5827432291117831,
+          "max_heavy_bond_order_response": 0.08313363775855653,
+          "charge_sum": 0.9999999999999873,
+          "closed_shell": true,
+          "geometry": "MMFF94"
+        },
+        {
+          "site": 3,
+          "energy_hartree": -17.9291502637262,
+          "positive_charge_participation": 0.5420491308773235,
+          "max_heavy_bond_order_response": 0.32990315711528306,
+          "charge_sum": 0.9999999999999976,
+          "closed_shell": true,
+          "geometry": "MMFF94"
+        }
+      ],
+      "protomer_failures": [],
+      "rigid_invariance": {
+        "energy_abs_hartree": 2.1017854123783763e-11,
+        "max_charge_error": 8.381945137969637e-11
+      },
+      "seconds": 0.09212690300000759
+    }
+  ],
+  "method": "GFN2-xTB single points on deterministic ETKDG/MMFF94 or UFF geometries; neutral +/- charge controls and explicit [M+H]+ protomers",
+  "ensemble": "Equal descriptor averages over up to2 valid N/O/S protonation sites, not Boltzmann population estimates",
+  "not_claimed": [
+    "experimental fragmentation mechanism",
+    "BDE",
+    "proton affinity",
+    "free energy",
+    "calibrated IP/EA",
+    "true experimental hardness"
+  ],
+  "new_query_ground_truth_needed_at_inference": false,
+  "new_model_accuracy_measured": false,
+  "pandas_imported": false,
+  "seconds": 637.5592565709999
+}

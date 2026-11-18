@@ -112,3 +112,27 @@ Control:run_physics_router_campaign.py. Evidence:
 reports/progress_20261118/physics_router/. Version scores:VERSIONS.json/CSV.
 The two initial jobs are actual-ion quantum labels and a bounded1200s T4
 embedding run,retaining12600s of the available GPU budget for final work.
+
+Actual physics and encoding receipts
+------------------------------------
+
+{
+  "quantum": {
+    "status": "completed_actual_ion_quantum_labels",
+    "attempted": 768,
+    "converged": 553,
+    "roles": {
+      "train": 362,
+      "development": 102,
+      "validation": 89
+    },
+    "seconds": 637.5592565709999
+  },
+  "encoding": {
+    "status": "passed_frozen_dreams_physics_embeddings",
+    "training_rows": 5654,
+    "measured_extra_rows_selected": 99,
+    "seconds": 55.719094574000025,
+    "cpu_cuda_min_cosine": 0.9999999403953552
+  }
+}
