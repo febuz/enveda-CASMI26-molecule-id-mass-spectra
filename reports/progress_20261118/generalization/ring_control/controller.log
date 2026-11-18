@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 37, in <module>
+    s=status(data);save(OUT/'status.json',{'utc':now(),'stage':'data_preparation','status':s})
+      ^^^^^^^^^^^^
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 25, in status
+    (OUT/(ref.split('/')[1]+'_failure.log')).write_text(raw[-250000:]);raise RuntimeError('Remote module failed: '+ref)
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Remote module failed: develuse/casmi26-ring-family-training-data/1

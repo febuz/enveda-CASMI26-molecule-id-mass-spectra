@@ -1,0 +1,125 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 68, in main
+    x=features(r,noisy=variant!='real',seed=int(idx)+20261118)
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 27, in features
+    bins=np.floor(values/scale*128).astype(int);ok=(bins>=0)&(bins<128);h=np.bincount(bins[ok],weights=np.sqrt(v[ok]),minlength=128);h/=max(np.linalg.norm(h),1e-12);x.extend(h)
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 68, in main
+    x=features(r,noisy=variant!='real',seed=int(idx)+20261118)
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 27, in features
+    bins=np.floor(values/scale*128).astype(int);ok=(bins>=0)&(bins<128);h=np.bincount(bins[ok],weights=np.sqrt(v[ok]),minlength=128);h/=max(np.linalg.norm(h),1e-12);x.extend(h)
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 68, in main
+    x=features(r,noisy=variant!='real',seed=int(idx)+20261118)
+  File "/tmp/casmi26-ring-family-training-data/prepare_ring_router.py", line 27, in features
+    bins=np.floor(values/scale*128).astype(int);ok=(bins>=0)&(bins<128);h=np.bincount(bins[ok],weights=np.sqrt(v[ok]),minlength=128);h/=max(np.linalg.norm(h),1e-12);x.extend(h)
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 61, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26-ring-family-training-data/prepare_ring_router.py', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-benchmark/independent_benchmark', '--consumed', '/kaggle/input/notebooks/develuse/casmi26-fresh-catalogue-confirmation/ranking_results', '--out', '/kaggle/working/ring_data']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 61, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26-ring-family-training-data/prepare_ring_router.py', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-benchmark/independent_benchmark', '--consumed', '/kaggle/input/notebooks/develuse/casmi26-fresh-catalogue-confirmation/ranking_results', '--out', '/kaggle/working/ring_data']' returned non-zero exit status 1.
+
+Traceback (most recent call last):
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py", line 61, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26-ring-family-training-data/prepare_ring_router.py', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-independent-spectra-benchmark/independent_benchmark', '--consumed', '/kaggle/input/notebooks/develuse/casmi26-fresh-catalogue-confirmation/ranking_results', '--out', '/kaggle/working/ring_data']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=2000)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+CalledProcessError                        Traceback (most recent call last)
+/tmp/ipykernel_16/4287960499.py in <cell line: 0>()
+     15 OUT=Path('/kaggle/working/ring_data');OUT.mkdir(exist_ok=True)
+     16 arguments=[x for n,v in [('train',TRAIN),('prior',PRIOR),('consumed',CONSUMED),('out',OUT)] for x in ['--'+n,str(v)]]
+---> 17 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'prepare_ring_router.py'),'--pinned',str(PINNED),
+     18     '--extra-packages-json','["scipy"]','--timeout-seconds','1800','--args-json',json.dumps(arguments)],check=True,timeout=1850)
+     19 (OUT/'source_manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in PROJECT.glob('*.py')},indent=2))
+
+/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)
+    576         retcode = process.poll()
+    577         if check and retcode:
+--> 578             raise CalledProcessError(retcode, process.args,
+    579                                      output=stdout, stderr=stderr)
+    580     return CompletedProcess(process.args, retcode, stdout, stderr)
+
+CalledProcessError: Command '['/usr/bin/python3', '/tmp/casmi26-ring-family-training-data/isolated_catalog_runtime.py', '--worker', '/tmp/casmi26-ring-family-training-data/prepare_ring_router.py', '--pinned', '/tmp/casmi26-ring-family-training-data/pinned', '--extra-packages-json', '["scipy"]', '--timeout-seconds', '1800', '--args-json', '["--train", "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet", "--prior", "/kaggle/input/notebooks/develuse/casmi26-independent-spectra-benchmark/independent_benchmark", "--consumed", "/kaggle/input/notebooks/develuse/casmi26-fresh-catalogue-confirmation/ranking_results", "--out", "/kaggle/working/ring_data"]']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 66298 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 430076 bytes to __results__.html
