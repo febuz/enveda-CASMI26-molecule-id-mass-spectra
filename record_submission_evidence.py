@@ -96,6 +96,19 @@ def main():
  if results:
   best=max(results,key=lambda r:r['public_score']);index.update(official_public_score=best['public_score'],participation_confirmed=True,
    best_official_kernel_version=best['kernel_version'],best_official_submission_ref=best['submission'].get('ref'))
+ # Kaggle may report COMPLETE for a failed hidden rerun. A nonempty
+ # errorDescription is authoritative and must not be called a scored entry.
+ current=read('reports/progress_20261118/generalization/control/current_official_status.json')
+ if current:
+  for submission in current.get('submissions',[]):
+   version={58383900:'2026-11-15.fragment.submission.v1',58385027:'2026-11-15.fragment.submission.v2'}.get(submission.get('ref'))
+   if version and submission.get('errorDescription'):
+    record({'version':version,'status':'official_hidden_rerun_failed','official_submission_error':submission['errorDescription'],
+     'public_lb_score':None,'private_lb_score':None,'official_scoring_verified':False,
+     'notes':'Public execution succeeded, but latest official API errorDescription confirms hidden rerun failed. COMPLETE is not scoring success.'})
+  if current.get('submissions') and all(s.get('errorDescription') for s in current['submissions']):
+   index.update(participation_confirmed=False,official_public_score=None,official_failure_checked_utc=current['utc'],
+    official_failure_reason='All observed attempts have nonempty errorDescription despite COMPLETE status')
  (ROOT/'reports/run_index.json').write_text(json.dumps(index,indent=2))
  print(json.dumps({'official_score':official['public_score'] if official else None,'participation_confirmed':bool(official),
   'dataset_report':bool(dataset),'full_library_report':bool(full),'external_score_report':bool(external)}))

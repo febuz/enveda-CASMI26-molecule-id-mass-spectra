@@ -3,6 +3,24 @@ Generalization work,18 November2026
 
 The new primary is a frozen mixture of the unchanged baseline and FIORA simulated-spectrum matching. There is no confirmed new-data gain yet. Do not infer a medal or leaderboard result.
 
+Official execution correction
+----------------------------
+
+The live official API check at09:52UTC returns COMPLETE together with a nonempty
+errorDescription for both58383900 and58385027: the hidden notebook rerun failed.
+Neither attempt has an exposed score. The earlier status-only receipt did not
+capture that field and cannot establish a valid scored entry. Error-aware
+monitoring now rejects such responses.
+
+The hidden traceback is not exposed by this API. Therefore no unique root cause
+is claimed. Concrete risks in the original path include brittle chemical
+representation assertions and retaining every query's candidate matrices. A
+separate compatibility branch uses streaming Polars inference, retains original
+SMILES, recomputes and deduplicates metric keys, processes variable query counts
+and has an explicit timed completion path. It keeps the original trained model
+and weights. Its remote regression and whole-input tests must pass before any
+new official repair attempt. This is not promotion of FIORA or the relative ranker.
+
 Post-mortem on two consumed cohorts
 ---------------------------------
 

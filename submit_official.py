@@ -43,7 +43,8 @@ def monitor_score(receipt_path):
    state=str(candidate.get('status','')).casefold()
    if state!=last_state:
     print(json.dumps({'utc':now(),'official_submission':candidate},default=str),flush=True);last_state=state;sync_registry()
-   if any(s in state for s in ['error','failed','cancel']):
+   error=candidate.get('errorDescription',candidate.get('error_description'))
+   if error or any(s in state for s in ['error','failed','cancel']):
     (OUT/'scoring_failure.json').write_text(json.dumps(candidate,indent=2,default=str));sync_registry();raise RuntimeError('Official scoring failed')
    value=candidate.get('publicScore',candidate.get('public_score'))
    if value is not None and str(value) not in ['', 'None','null']:

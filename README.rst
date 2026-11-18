@@ -6,6 +6,11 @@ The implementation is a measured retrieval baseline with experimental learned
 rerankers. No leaderboard performance or medal is claimed without an official
 submission result.
 
+18 November official-status correction: both previous submission attempts have
+a nonempty ``errorDescription`` from a failed hidden rerun and no exposed score.
+``COMPLETE`` alone was insufficient. The source now checks the error field;
+execution repair and independent model confirmation are separate remote jobs.
+
 For a new machine or a new agent, start with `docs/HANDOFF.rst <docs/HANDOFF.rst>`_.
 It gives remote-only execution commands, dependency order, evidence paths,
 validation rules, storage cleanup and the exact remaining work. Review
@@ -84,8 +89,8 @@ GLACIER checkpoint format was verified, but its forward pass remains untested.
 These checks do not establish their quality contribution to the ensemble.
 
 Further neural and specialist integrations remain experimental; full trained
-pipeline Colab parity is pending. Current production remains the frozen
-submitted fragment ensemble.
+pipeline Colab parity is pending. The frozen fragment ensemble remains the
+baseline model; its two original official attempts failed the hidden rerun.
 The historical baseline evidence is retained below for comparison of methods
 and platforms, not a direct comparison of different audit cohorts.
 

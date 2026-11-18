@@ -171,9 +171,12 @@
     "cv_holdout_mrr25": 0.6093164699454661,
     "holdout_molecules": 120,
     "validation_protocol": "Frozen development-selected model. Audit inherited from 120-identity retrieval evaluation; official score is separate.",
-    "notes": "Explicitly authorized first official submission. Colab parity pending. No final award claim.",
+    "notes": "Public execution succeeded. Live errorDescription proves hidden rerun failed, despite COMPLETE. Hidden traceback/root cause not exposed.",
     "official_submission_ref": 58383900,
-    "updated_utc": "2026-11-15T12:55:03.393979+00:00"
+    "updated_utc": "2026-11-18T09:58:45.529255+00:00",
+    "status": "official_hidden_rerun_failed",
+    "official_submission_error": "Your notebook hit an unhandled error while rerunning your code. Note that the hidden dataset can be larger/smaller/different than the public dataset",
+    "official_scoring_verified": false
   },
   {
     "recorded_utc": "2026-11-15T12:18:35.392823+00:00",
@@ -239,9 +242,12 @@
     "gold_probability": null,
     "target_gold_probability": 0.8,
     "validation_protocol": "Representation-only repair; every output key checked independently. No feature or weight changes.",
-    "notes": "External evaluation v1 failed at duplicate output-key assertion before metrics. v2 preserves first-pass official identities.",
-    "updated_utc": "2026-11-16T05:11:28.754670+00:00",
-    "official_submission_ref": 58385027
+    "notes": "Public execution succeeded. Live errorDescription proves hidden rerun failed, despite COMPLETE. Hidden traceback/root cause not exposed.",
+    "updated_utc": "2026-11-18T09:58:45.525747+00:00",
+    "official_submission_ref": 58385027,
+    "status": "official_hidden_rerun_failed",
+    "official_submission_error": "Your notebook hit an unhandled error while rerunning your code. Note that the hidden dataset can be larger/smaller/different than the public dataset",
+    "official_scoring_verified": false
   },
   {
     "recorded_utc": "2026-11-16T05:00:44.405377+00:00",
@@ -3893,5 +3899,43 @@
     "notes": "96/96 scale/order invariance checks. All seven stochastic conditions retain positive mean MRR vs unchanged baseline in both consumed24-identity subsets; combined severe MRR0.29737/0.73611. Conditional forward channel only, not independent or end-to-end.",
     "code_source_path": "experiments/generalization_20261118/forward_robustness.py",
     "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+  },
+  {
+    "recorded_utc": "2026-11-18T09:58:45.533887+00:00",
+    "git_commit": null,
+    "code_sha256": "dfc91d8e3aefee41a4095a7d5dd072ff56891f06af3530b8fe625ec732202b53",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.generalization.casmi26-safe-fragment-contract.v1",
+    "status": "remote_running",
+    "kernel_version": 1,
+    "kaggle_kernel": "https://www.kaggle.com/code/develuse/casmi26-safe-fragment-contract",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "official_submission_requested": false,
+    "validation_protocol": "Remote functional/provenance check, not an accuracy score",
+    "updated_utc": "2026-11-18T09:58:45.533891+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T09:58:45.539128+00:00",
+    "git_commit": null,
+    "code_sha256": "db7b17af95a81bf3d3d1afb42cb5eddc78b9f93bf4da80092485bb5f9b07186d",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.generalization.casmi26-strict-novelty-characterization.v1",
+    "status": "remote_running",
+    "kernel_version": 1,
+    "kaggle_kernel": "https://www.kaggle.com/code/develuse/casmi26-strict-novelty-characterization",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "official_submission_requested": false,
+    "validation_protocol": "Remote functional/provenance check, not an accuracy score",
+    "updated_utc": "2026-11-18T09:58:45.539133+00:00"
   }
 ]
