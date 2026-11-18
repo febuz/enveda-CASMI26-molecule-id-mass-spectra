@@ -199,6 +199,27 @@ candidate structures are labelled directly. Its460 identities are consumed
 development data, and the result is not a new confirmation. A protected original
 top1 cannot itself demonstrate improved top1 identification.
 
+Decision after the identification ablation
+------------------------------------------
+
+No routing variant passed the prespecified gate on both development sources.
+The largest external332 gain was only0.00004344 MRR; the corresponding128-case
+delta was-0.00001691. No variant increased top1. These conservative
+entropy-weighted consistency scores barely reorder candidates, so this is not
+evidence that every learned family specialist would fail. It does establish
+that this specific addition has no demonstrated useful identification gain.
+It is not promoted, and its tiny development differences are not rounded into
+a claimed improvement.
+
+Next evidence-gated comparison: stronger spectrum embeddings for family
+prediction, and learned per-family ranking experts with sufficient independent
+training support. Compare them with the global model using predicted query
+family probabilities, a shuffled-family control and a new frozen confirmation.
+Extra measured acquisitions can expand the eligible training identities;
+outside-pilot structures require protected split construction first. The
+separately confirmed FIORA gain is retained as its own result, not attributed
+to this ring classifier.
+
 Measured classification outcome
 -------------------------------
 

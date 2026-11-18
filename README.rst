@@ -69,7 +69,15 @@ Artifacts
 Current evidence
 ----------------
 
-Latest: soft specialists on the reused 332-identity external panel improve MRR
+18 November: a frozen FIORA mixture improved MRR0.404785 ->0.415757 on256
+project-reserved real identities (+2.71% relative;95% paired delta interval
+[0.002662,0.021153]), with top1 80 ->84. Foundation pretraining overlap is
+unknown and target structures remain in the catalogue. This method still
+requires its complete deployment check. The9-family classifier separately
+improves scaffold-validation family accuracy26.46% ->34.75%; its initial
+soft-routing ablation has no useful identification gain and is not deployed.
+
+Earlier development: soft specialists on the reused 332-identity panel improve MRR
 0.283401 to 0.296368 and top1 72/332 to 79/332. The downstream nested screen
 on 156 existing development identities improves MRR 0.579989 to 0.612596, but
 its paired interval includes zero. These are different cohorts. Neither is an
