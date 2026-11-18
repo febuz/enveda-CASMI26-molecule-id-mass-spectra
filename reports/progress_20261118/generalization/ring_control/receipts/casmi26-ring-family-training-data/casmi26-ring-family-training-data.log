@@ -1,0 +1,189 @@
+[{"stream_name":"stderr","time":10.329844218,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.329908838,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.329914861,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.329918055,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.184221797,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.184262137,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.184268141,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.184272653,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.611338826,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":19.630784861,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":19.815030908,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":19.815070671,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":20.069700757,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":20.272525637,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":21.651228551,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":21.854030154,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":205.675721256,"data":"{\n"}
+,{"stream_name":"stdout","time":205.675872587,"data":"  \"status\": \"prepared_ring_family_router\",\n"}
+,{"stream_name":"stdout","time":205.675936239,"data":"  \"families\": [\n"}
+,{"stream_name":"stdout","time":205.675941838,"data":"    \"acyclic\",\n"}
+,{"stream_name":"stdout","time":205.675946422,"data":"    \"macrocycle\",\n"}
+,{"stream_name":"stdout","time":205.675955166,"data":"    \"spiro_or_bridged\",\n"}
+,{"stream_name":"stdout","time":205.675959694,"data":"    \"fused_aromatic\",\n"}
+,{"stream_name":"stdout","time":205.675964337,"data":"    \"fused_mixed_or_saturated\",\n"}
+,{"stream_name":"stdout","time":205.675969287,"data":"    \"single_aromatic_ring\",\n"}
+,{"stream_name":"stdout","time":205.675974088,"data":"    \"single_nonaromatic_heterocycle\",\n"}
+,{"stream_name":"stdout","time":205.675979127,"data":"    \"single_nonaromatic_carbocycle\",\n"}
+,{"stream_name":"stdout","time":205.675983901,"data":"    \"multiple_unfused_rings\"\n"}
+,{"stream_name":"stdout","time":205.675988603,"data":"  ],\n"}
+,{"stream_name":"stdout","time":205.67599334,"data":"  \"metadata_features\": [\n"}
+,{"stream_name":"stdout","time":205.675998207,"data":"    \"log_precursor\",\n"}
+,{"stream_name":"stdout","time":205.676003142,"data":"    \"negative\",\n"}
+,{"stream_name":"stdout","time":205.676008209,"data":"    \"protonated\",\n"}
+,{"stream_name":"stdout","time":205.67601317,"data":"    \"deprotonated\",\n"}
+,{"stream_name":"stdout","time":205.676017937,"data":"    \"metal_adduct\",\n"}
+,{"stream_name":"stdout","time":205.676022878,"data":"    \"log_peaks\",\n"}
+,{"stream_name":"stdout","time":205.676042016,"data":"    \"entropy\",\n"}
+,{"stream_name":"stdout","time":205.676045793,"data":"    \"base_fraction\",\n"}
+,{"stream_name":"stdout","time":205.676049287,"data":"    \"mean_relative_mass\",\n"}
+,{"stream_name":"stdout","time":205.676053113,"data":"    \"relative_sd\",\n"}
+,{"stream_name":"stdout","time":205.676055728,"data":"    \"low_fragment_fraction\",\n"}
+,{"stream_name":"stdout","time":205.676058235,"data":"    \"high_fragment_fraction\"\n"}
+,{"stream_name":"stdout","time":205.676061236,"data":"  ],\n"}
+,{"stream_name":"stdout","time":205.67606481,"data":"  \"role_family_counts\": {\n"}
+,{"stream_name":"stdout","time":205.676068333,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":205.676071896,"data":"      \"acyclic\": 277,\n"}
+,{"stream_name":"stdout","time":205.676075382,"data":"      \"macrocycle\": 38,\n"}
+,{"stream_name":"stdout","time":205.676079169,"data":"      \"spiro_or_bridged\": 376,\n"}
+,{"stream_name":"stdout","time":205.676083123,"data":"      \"fused_aromatic\": 384,\n"}
+,{"stream_name":"stdout","time":205.676087383,"data":"      \"fused_mixed_or_saturated\": 384,\n"}
+,{"stream_name":"stdout","time":205.676091496,"data":"      \"single_aromatic_ring\": 384,\n"}
+,{"stream_name":"stdout","time":205.676095441,"data":"      \"single_nonaromatic_heterocycle\": 45,\n"}
+,{"stream_name":"stdout","time":205.676099576,"data":"      \"single_nonaromatic_carbocycle\": 28,\n"}
+,{"stream_name":"stdout","time":205.676103446,"data":"      \"multiple_unfused_rings\": 384\n"}
+,{"stream_name":"stdout","time":205.676107002,"data":"    },\n"}
+,{"stream_name":"stdout","time":205.676110678,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":205.676114763,"data":"      \"acyclic\": 61,\n"}
+,{"stream_name":"stdout","time":205.676125348,"data":"      \"macrocycle\": 6,\n"}
+,{"stream_name":"stdout","time":205.676129411,"data":"      \"spiro_or_bridged\": 96,\n"}
+,{"stream_name":"stdout","time":205.676133421,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":205.676137354,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":205.676141314,"data":"      \"single_aromatic_ring\": 17,\n"}
+,{"stream_name":"stdout","time":205.676145247,"data":"      \"single_nonaromatic_heterocycle\": 28,\n"}
+,{"stream_name":"stdout","time":205.676149222,"data":"      \"single_nonaromatic_carbocycle\": 13,\n"}
+,{"stream_name":"stdout","time":205.67615325,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":205.67615733,"data":"    },\n"}
+,{"stream_name":"stdout","time":205.676159753,"data":"    \"validation\": {\n"}
+,{"stream_name":"stdout","time":205.676163134,"data":"      \"acyclic\": 54,\n"}
+,{"stream_name":"stdout","time":205.67616679,"data":"      \"macrocycle\": 4,\n"}
+,{"stream_name":"stdout","time":205.676170589,"data":"      \"spiro_or_bridged\": 77,\n"}
+,{"stream_name":"stdout","time":205.676174506,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":205.676178454,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":205.676182938,"data":"      \"single_aromatic_ring\": 3,\n"}
+,{"stream_name":"stdout","time":205.676186807,"data":"      \"single_nonaromatic_heterocycle\": 19,\n"}
+,{"stream_name":"stdout","time":205.676190982,"data":"      \"single_nonaromatic_carbocycle\": 1,\n"}
+,{"stream_name":"stdout","time":205.676194899,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":205.676198843,"data":"    }\n"}
+,{"stream_name":"stdout","time":205.676207821,"data":"  },\n"}
+,{"stream_name":"stdout","time":205.67621156,"data":"  \"parents\": 3255,\n"}
+,{"stream_name":"stdout","time":205.676215367,"data":"  \"spectra_feature_rows\": 6001,\n"}
+,{"stream_name":"stdout","time":205.676219506,"data":"  \"identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":205.676223364,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":205.67622716,"data":"  \"all_training_parent_keys_inside_prior_excluded14032_pool\": true,\n"}
+,{"stream_name":"stdout","time":205.676231338,"data":"  \"chemical_ontology_fixtures_passed\": 7,\n"}
+,{"stream_name":"stdout","time":205.676235217,"data":"  \"invalid_or_unsupported_pool_structures\": 0,\n"}
+,{"stream_name":"stdout","time":205.676239287,"data":"  \"empty_and_out_of_window_histogram_regressions_passed\": true,\n"}
+,{"stream_name":"stdout","time":205.676243267,"data":"  \"empty_spectra_imputed_with_fake_peaks\": false,\n"}
+,{"stream_name":"stdout","time":205.676247218,"data":"  \"entire_augmentation8448_superset_excluded\": true,\n"}
+,{"stream_name":"stdout","time":205.676251258,"data":"  \"old_augmentation_locked_file_opened\": false,\n"}
+,{"stream_name":"stdout","time":205.676255486,"data":"  \"new_strict256_inputs_mounted\": false,\n"}
+,{"stream_name":"stdout","time":205.676259152,"data":"  \"new_model_accuracy_measured\": false,\n"}
+,{"stream_name":"stdout","time":205.67626295,"data":"  \"positive_mode_pilot_only\": true,\n"}
+,{"stream_name":"stdout","time":205.676266938,"data":"  \"scaffold_rule\": \"Nonempty atom-specific Murcko; acyclic full generic graph topology; all acquisitions/noise grouped with parent.\",\n"}
+,{"stream_name":"stdout","time":205.676270995,"data":"  \"query_features_only\": \"Observed peaks, precursor, adduct/polarity; no query truth, scaffold label, source name or structure in model features\",\n"}
+,{"stream_name":"stdout","time":205.676275898,"data":"  \"source_file_sha256\": \"9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98\",\n"}
+,{"stream_name":"stdout","time":205.67628021,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":205.676284421,"data":"  \"seconds\": 181.56041624499994\n"}
+,{"stream_name":"stdout","time":205.676288492,"data":"}\n"}
+,{"stream_name":"stdout","time":205.880510966,"data":"{\n"}
+,{"stream_name":"stdout","time":205.880537259,"data":"  \"status\": \"prepared_ring_family_router\",\n"}
+,{"stream_name":"stdout","time":205.880542138,"data":"  \"families\": [\n"}
+,{"stream_name":"stdout","time":205.880545853,"data":"    \"acyclic\",\n"}
+,{"stream_name":"stdout","time":205.880549232,"data":"    \"macrocycle\",\n"}
+,{"stream_name":"stdout","time":205.880552899,"data":"    \"spiro_or_bridged\",\n"}
+,{"stream_name":"stdout","time":205.880556421,"data":"    \"fused_aromatic\",\n"}
+,{"stream_name":"stdout","time":205.880560102,"data":"    \"fused_mixed_or_saturated\",\n"}
+,{"stream_name":"stdout","time":205.880563527,"data":"    \"single_aromatic_ring\",\n"}
+,{"stream_name":"stdout","time":205.880567265,"data":"    \"single_nonaromatic_heterocycle\",\n"}
+,{"stream_name":"stdout","time":205.880571138,"data":"    \"single_nonaromatic_carbocycle\",\n"}
+,{"stream_name":"stdout","time":205.880574988,"data":"    \"multiple_unfused_rings\"\n"}
+,{"stream_name":"stdout","time":205.880578506,"data":"  ],\n"}
+,{"stream_name":"stdout","time":205.880582173,"data":"  \"metadata_features\": [\n"}
+,{"stream_name":"stdout","time":205.880585583,"data":"    \"log_precursor\",\n"}
+,{"stream_name":"stdout","time":205.880589251,"data":"    \"negative\",\n"}
+,{"stream_name":"stdout","time":205.880599762,"data":"    \"protonated\",\n"}
+,{"stream_name":"stdout","time":205.88060236,"data":"    \"deprotonated\",\n"}
+,{"stream_name":"stdout","time":205.880604718,"data":"    \"metal_adduct\",\n"}
+,{"stream_name":"stdout","time":205.88060707,"data":"    \"log_peaks\",\n"}
+,{"stream_name":"stdout","time":205.880609434,"data":"    \"entropy\",\n"}
+,{"stream_name":"stdout","time":205.88061221,"data":"    \"base_fraction\",\n"}
+,{"stream_name":"stdout","time":205.880614725,"data":"    \"mean_relative_mass\",\n"}
+,{"stream_name":"stdout","time":205.88061718,"data":"    \"relative_sd\",\n"}
+,{"stream_name":"stdout","time":205.880619577,"data":"    \"low_fragment_fraction\",\n"}
+,{"stream_name":"stdout","time":205.880622133,"data":"    \"high_fragment_fraction\"\n"}
+,{"stream_name":"stdout","time":205.880624533,"data":"  ],\n"}
+,{"stream_name":"stdout","time":205.880626867,"data":"  \"role_family_counts\": {\n"}
+,{"stream_name":"stdout","time":205.880629353,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":205.880632041,"data":"      \"acyclic\": 277,\n"}
+,{"stream_name":"stdout","time":205.880634539,"data":"      \"macrocycle\": 38,\n"}
+,{"stream_name":"stdout","time":205.880637014,"data":"      \"spiro_or_bridged\": 376,\n"}
+,{"stream_name":"stdout","time":205.880639522,"data":"      \"fused_aromatic\": 384,\n"}
+,{"stream_name":"stdout","time":205.880641997,"data":"      \"fused_mixed_or_saturated\": 384,\n"}
+,{"stream_name":"stdout","time":205.880644543,"data":"      \"single_aromatic_ring\": 384,\n"}
+,{"stream_name":"stdout","time":205.88064708,"data":"      \"single_nonaromatic_heterocycle\": 45,\n"}
+,{"stream_name":"stdout","time":205.880649543,"data":"      \"single_nonaromatic_carbocycle\": 28,\n"}
+,{"stream_name":"stdout","time":205.880652194,"data":"      \"multiple_unfused_rings\": 384\n"}
+,{"stream_name":"stdout","time":205.880655132,"data":"    },\n"}
+,{"stream_name":"stdout","time":205.880659773,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":205.880662217,"data":"      \"acyclic\": 61,\n"}
+,{"stream_name":"stdout","time":205.880664642,"data":"      \"macrocycle\": 6,\n"}
+,{"stream_name":"stdout","time":205.880667274,"data":"      \"spiro_or_bridged\": 96,\n"}
+,{"stream_name":"stdout","time":205.880669752,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":205.880672363,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":205.880674843,"data":"      \"single_aromatic_ring\": 17,\n"}
+,{"stream_name":"stdout","time":205.880677278,"data":"      \"single_nonaromatic_heterocycle\": 28,\n"}
+,{"stream_name":"stdout","time":205.880679833,"data":"      \"single_nonaromatic_carbocycle\": 13,\n"}
+,{"stream_name":"stdout","time":205.880682223,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":205.880684646,"data":"    },\n"}
+,{"stream_name":"stdout","time":205.88068695,"data":"    \"validation\": {\n"}
+,{"stream_name":"stdout","time":205.880689403,"data":"      \"acyclic\": 54,\n"}
+,{"stream_name":"stdout","time":205.880691974,"data":"      \"macrocycle\": 4,\n"}
+,{"stream_name":"stdout","time":205.880694423,"data":"      \"spiro_or_bridged\": 77,\n"}
+,{"stream_name":"stdout","time":205.880696843,"data":"      \"fused_aromatic\": 96,\n"}
+,{"stream_name":"stdout","time":205.880699357,"data":"      \"fused_mixed_or_saturated\": 96,\n"}
+,{"stream_name":"stdout","time":205.88070178,"data":"      \"single_aromatic_ring\": 3,\n"}
+,{"stream_name":"stdout","time":205.880704278,"data":"      \"single_nonaromatic_heterocycle\": 19,\n"}
+,{"stream_name":"stdout","time":205.880708838,"data":"      \"single_nonaromatic_carbocycle\": 1,\n"}
+,{"stream_name":"stdout","time":205.880711356,"data":"      \"multiple_unfused_rings\": 96\n"}
+,{"stream_name":"stdout","time":205.880713978,"data":"    }\n"}
+,{"stream_name":"stdout","time":205.880716346,"data":"  },\n"}
+,{"stream_name":"stdout","time":205.880718672,"data":"  \"parents\": 3255,\n"}
+,{"stream_name":"stdout","time":205.880721114,"data":"  \"spectra_feature_rows\": 6001,\n"}
+,{"stream_name":"stdout","time":205.880723543,"data":"  \"identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":205.880726107,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":205.880728647,"data":"  \"all_training_parent_keys_inside_prior_excluded14032_pool\": true,\n"}
+,{"stream_name":"stdout","time":205.880731235,"data":"  \"chemical_ontology_fixtures_passed\": 7,\n"}
+,{"stream_name":"stdout","time":205.880733899,"data":"  \"invalid_or_unsupported_pool_structures\": 0,\n"}
+,{"stream_name":"stdout","time":205.880736393,"data":"  \"empty_and_out_of_window_histogram_regressions_passed\": true,\n"}
+,{"stream_name":"stdout","time":205.880738901,"data":"  \"empty_spectra_imputed_with_fake_peaks\": false,\n"}
+,{"stream_name":"stdout","time":205.880741423,"data":"  \"entire_augmentation8448_superset_excluded\": true,\n"}
+,{"stream_name":"stdout","time":205.880745386,"data":"  \"old_augmentation_locked_file_opened\": false,\n"}
+,{"stream_name":"stdout","time":205.880747964,"data":"  \"new_strict256_inputs_mounted\": false,\n"}
+,{"stream_name":"stdout","time":205.880750429,"data":"  \"new_model_accuracy_measured\": false,\n"}
+,{"stream_name":"stdout","time":205.880752831,"data":"  \"positive_mode_pilot_only\": true,\n"}
+,{"stream_name":"stdout","time":205.880755563,"data":"  \"scaffold_rule\": \"Nonempty atom-specific Murcko; acyclic full generic graph topology; all acquisitions/noise grouped with parent.\",\n"}
+,{"stream_name":"stdout","time":205.880758383,"data":"  \"query_features_only\": \"Observed peaks, precursor, adduct/polarity; no query truth, scaffold label, source name or structure in model features\",\n"}
+,{"stream_name":"stdout","time":205.880761271,"data":"  \"source_file_sha256\": \"9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98\",\n"}
+,{"stream_name":"stdout","time":205.880763893,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":205.880766343,"data":"  \"seconds\": 181.56041624499994\n"}
+,{"stream_name":"stdout","time":205.880768829,"data":"}\n"}
+,{"stream_name":"stderr","time":209.450532118,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":209.450568382,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":209.686259506,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":209.686290765,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":210.688733841,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":210.784683173,"data":"[NbConvertApp] Writing 61983 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":214.194989873,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":214.860632285,"data":"[NbConvertApp] Writing 426955 bytes to __results__.html\n"}
+]

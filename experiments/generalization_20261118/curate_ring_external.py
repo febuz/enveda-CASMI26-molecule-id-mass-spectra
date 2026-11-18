@@ -74,7 +74,7 @@ def main():
         'files':files,'schema':schema,'accepted_spectra':len(items),'accepted_metric_identities':len({r['metric_key'] for r in items}),'skipped':dict(skipped),
         'families':families,'roles':roles,'new_identity_training_allowed':False,'models_fitted':False,'classification_or_identification_gain_measured':False,
         'heldout_acquisitions_excluded_from_eligible_training_file':True,'source_structures_are_labels_for_training_or_curation_only':True,
-        'foundation_pretraining_overlap':'Expected for FIORA MSnLib; this is supplemental training curation, not independent validation',
+        'foundation_pretraining_overlap':'Unresolved; FIORA uses MSnLib, so this source is not treated as independent validation',
         'pandas_imported':'pandas' in sys.modules,'seconds':time.monotonic()-start}
     (a.out/'ring_external_report.json').write_text(json.dumps(report,indent=2,allow_nan=False));print(json.dumps(report,indent=2),flush=True)
 if __name__=='__main__':main()

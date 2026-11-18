@@ -1,0 +1,36 @@
+{
+  "retrieved_utc": "2026-11-18T10:24:55.443906+00:00",
+  "primary_sources_only": true,
+  "sources": [
+    {
+      "name": "NPClassifier",
+      "url": "https://pubs.acs.org/doi/10.1021/acs.jnatprod.1c00399",
+      "use": "Structural ontology reference; fingerprint/structure input, not direct MS query classification."
+    },
+    {
+      "name": "MSnLib primary paper",
+      "url": "https://www.nature.com/articles/s41592-025-02813-0",
+      "use": "Annotated measured MS2/MSn and source/license provenance."
+    },
+    {
+      "name": "MSnLib pinned source",
+      "url": "https://zenodo.org/records/21105617",
+      "use": "Two named TargetMol natural-product MS2 JSON files, CC BY4.0; metadata/checksums pinned separately."
+    },
+    {
+      "name": "MassSpecGym",
+      "url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym",
+      "use": "Permitted public measured-source option; staged artifacts available."
+    },
+    {
+      "name": "GLACIER/ICEBERG publisher",
+      "url": "https://github.com/coleygroup/ms-pred",
+      "use": "Model mechanisms and permitted MSG variants; NIST variants excluded."
+    },
+    {
+      "name": "SynapseML multiclass documentation",
+      "url": "https://microsoft.github.io/SynapseML/docs/Explore%20Algorithms/LightGBM/Overview/",
+      "use": "Native multiclass classifier and Parquet/PySpark training contract."
+    }
+  ]
+}
