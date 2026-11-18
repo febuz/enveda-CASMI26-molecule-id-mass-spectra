@@ -14,3 +14,11 @@ Traceback (most recent call last):
     p=subprocess.run([sys.executable,'publish_github.py'],cwd=ROOT,capture_output=True,text=True);save(OUT/'github_publication.json',{'utc':now(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr});assert p.returncode==0
                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^
 AssertionError
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 62, in <module>
+    s=status(ref);save(OUT/'status.json',{'utc':now(),'stage':'training_and_scaffold_validation','status':s})
+      ^^^^^^^^^^^
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 25, in status
+    (OUT/(ref.split('/')[1]+'_failure.log')).write_text(raw[-250000:]);raise RuntimeError('Remote module failed: '+ref)
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Remote module failed: develuse/casmi26-ring-family-synapse-router/1
