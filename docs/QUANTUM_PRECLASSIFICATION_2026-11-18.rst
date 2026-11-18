@@ -2,7 +2,8 @@ Quantum-chemistry-guided preclassification
 ==========================================
 
 Edwin requests stronger classifiers and specialist models, grounded in quantum
-chemistry. There is no justified guarantee of a gold medal. Source evidence,+numerical checks, class calibration, development MRR and fresh identification
+chemistry. There is no justified guarantee of a gold medal. Source evidence,
+numerical checks, class calibration, development MRR and fresh identification
 confirmation remain separate.
 
 Physical starting point

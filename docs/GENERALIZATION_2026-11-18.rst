@@ -368,3 +368,30 @@ One-time strict256 confirmation
   "production_promoted": false,
   "official_submission_requested": false
 }
+
+Official execution-repair outcome
+---------------------------------
+
+{
+  "utc": "2026-11-18T14:18:19.471652+00:00",
+  "status": "official_scored",
+  "submission_ref": 58510393,
+  "submission": {
+    "ref": 58510393,
+    "totalBytes": 619339,
+    "date": "2026-11-18T13:01:26.910Z",
+    "description": "Frozen fragment execution repair 2026-11-18 v1: Polars streaming, dynamic input IDs and metric-safe source SMILES. Original trained weights; no quality or medal claim.",
+    "errorDescription": null,
+    "fileName": "submission.csv",
+    "publicScore": "0.177",
+    "privateScore": null,
+    "status": "COMPLETE",
+    "submittedBy": "develuse",
+    "submittedByRef": "develuse",
+    "teamName": "Edwin Hauwert M.Sc.",
+    "url": "/submissions/58510393/58510393.raw"
+  },
+  "public_score": "0.177",
+  "award_claim": false,
+  "hidden_traceback_exposed": false
+}
