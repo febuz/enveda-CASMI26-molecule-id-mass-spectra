@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-18T09:45:20.737281+00:00",
+  "worker_sha256": "3408721291fe04b1e946e36b344728e976fcf35ada1c8ff675a23462668f0a12",
+  "primary_selection_sha256": "6b523be803136eac9ff3511b7a9403bdbd7d74d810969682e3486f59aff2517c",
+  "development_only": true,
+  "configuration_selection_allowed": false,
+  "new_locked_inputs": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "scenarios": [
+    "clean",
+    "scale_intensity_100",
+    "reverse_peak_order",
+    "mass_jitter_2ppm",
+    "mass_jitter_10ppm",
+    "intensity_noise_sigma025",
+    "drop_20pct_peaks",
+    "add_5pct_spurious",
+    "combined_moderate",
+    "combined_severe"
+  ],
+  "scope": "Forward matching conditional on fixed baseline; not end-to-end robustness or independent generalization."
+}

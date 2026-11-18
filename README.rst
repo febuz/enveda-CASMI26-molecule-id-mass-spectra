@@ -110,6 +110,15 @@ and platforms, not a direct comparison of different audit cohorts.
 Workflow
 --------
 
+The 18 November generalization work is documented in
+``docs/GENERALIZATION_2026-11-18.rst``. A frozen FIORA forward-spectrum gate and
+a separate relative-evidence SynapseML ranker improve consumed development
+cohorts. The independent 256-identity confirmation is running; no new-data gain
+or production promotion is claimed while that result is pending.
+``run_generalization_campaign.py`` controls the remote dependencies, records
+receipts and publishes the outcome. It does not train locally or automatically
+submit a new competition entry.
+
 1. Open ``notebooks/casmi26-colab-training-and-selection.ipynb`` in Colab.
    Add ``KAGGLE_API_TOKEN`` using Colab Secrets and choose a GPU runtime.
 2. Complete or resume the one-time canonicalization checkpoints. The notebook

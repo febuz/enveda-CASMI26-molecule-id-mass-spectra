@@ -57,3 +57,18 @@ Source and receipts
 * Code:experiments/generalization_20261118/.
 * Evidence:reports/progress_20261118/generalization/.
 * FIORA:https://github.com/BAMeScience/fiora/tree/e19ef82c9a6cb9dbac92bce23e914008f1aeb44e .
+
+Frozen forward-channel robustness
+--------------------------------
+
+An additional private Kaggle CPU notebook runs ten prespecified controls on the
+same48 consumed development queries. These include intensity-scale and peak-order
+invariance,2/10ppm mass jitter, lognormal intensity noise,20% missing peaks,
+spurious peaks and two combined perturbation levels. Stochastic conditions use
+three reproducible repeats, averaged within identity before paired uncertainty
+estimation. The primary quality gate and residual weights are not reselected.
+
+This test holds baseline candidate retrieval and ranking fixed. It diagnoses
+only the incremental forward-spectrum channel. It is neither an independent
+confirmation nor proof of end-to-end robustness. Synthetic peak perturbations
+are labelled as such; they are not additional measured molecules.
