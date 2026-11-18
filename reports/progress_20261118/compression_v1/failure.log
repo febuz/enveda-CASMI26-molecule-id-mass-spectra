@@ -1,0 +1,48 @@
+[{"stream_name":"stderr","time":14.575680632,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.575742902,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.57574812,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.57575115,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.567865017999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":15.567904911,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":15.567910756,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":15.56791519,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":23.8462765,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":23.872977318,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":24.050222111,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":24.05025974,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":24.354340063,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":24.558078357,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":26.078896499,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":26.282489732,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stderr","time":31.958905769,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":31.959826974,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":31.959857255,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1200)\n"}
+,{"stream_name":"stderr","time":31.959880432,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":31.959884592,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":31.959887629,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":31.95989041,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":31.959893132,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":31.95989601,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":31.959898621,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":31.959901367,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":31.959904113,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":31.959922922,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":31.959926191,"data":"StopIteration                             Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":31.959929014,"data":"/tmp/ipykernel_16/381724113.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":31.95993198,"data":"     10     dirs=sorted({str(p.parent) for p in INPUT.rglob('rdkit-2026.3.3-*.whl')});assert dirs\n"}
+,{"stream_name":"stderr","time":31.959934866,"data":"     11     subprocess.run([sys.executable,'-m','pip','install','--no-index',*[x for d in dirs for x in ['--find-links',d]],'rdkit==2026.3.3','--no-deps','--target',str(PINNED)],check=True)\n"}
+,{"stream_name":"stderr","time":31.959937824,"data":"---\u003e 12 ASSETS=next(INPUT.rglob('canonical_candidates.parquet')).parent;BENCHMARK=next(INPUT.rglob('external_measured_queries.parquet')).parent\n"}
+,{"stream_name":"stderr","time":31.959940983,"data":"     13 OUT=Path('/kaggle/working/compression');OUT.mkdir(exist_ok=True)\n"}
+,{"stream_name":"stderr","time":31.959943659,"data":"     14 arguments=[x for k,v in [('assets',ASSETS),('benchmark',BENCHMARK),('out',OUT)] for x in ['--'+k,str(v)]]\n"}
+,{"stream_name":"stderr","time":31.959946421,"data":"\n"}
+,{"stream_name":"stderr","time":31.959948921,"data":"StopIteration: \n"}
+,{"stream_name":"stderr","time":31.959951562,"data":"\n"}
+,{"stream_name":"stderr","time":35.45319115,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":35.453235769,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":35.750191106,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":35.750242307,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":36.976771951,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":37.094940928,"data":"[NbConvertApp] Writing 20655 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":41.195309646,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":41.962062233,"data":"[NbConvertApp] Writing 323262 bytes to __results__.html\n"}
+]

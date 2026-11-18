@@ -1,0 +1,32 @@
+{
+  "status": "completed_fixed_model_comparison",
+  "metrics": {
+    "baseline": {
+      "mrr25": 0.283400790140248,
+      "top1": 0.21686746987951808,
+      "top5": 0.37349397590361444,
+      "top25": 0.4066265060240964,
+      "molecules": 332
+    },
+    "expanded": {
+      "mrr25": 0.21106299678341514,
+      "top1": 0.14156626506024098,
+      "top5": 0.2921686746987952,
+      "top25": 0.4427710843373494,
+      "molecules": 332
+    }
+  },
+  "absolute_mrr_delta": -0.07233779335683284,
+  "paired_identity_delta_ci95": [
+    -0.10870150112483758,
+    -0.034647363130224595
+  ],
+  "improved": 36,
+  "worsened": 86,
+  "seconds": 17256.850268211998,
+  "peak_rss_mib": 1165.00390625,
+  "pandas_imported": false,
+  "model_weights_changed": false,
+  "production_promoted": false,
+  "official_score": null
+}

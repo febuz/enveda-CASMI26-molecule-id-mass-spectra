@@ -2307,5 +2307,30 @@
     "validation_protocol": "Previously observed 332-identity external panel is DEVELOPMENT. Rerank the exact frozen baseline top25 only; no candidate or label injection. Not independent confirmation or official score.",
     "notes": "{\"scope\": \"Reused development, not independent confirmation\", \"postprocessor_noise_drop\": 2.161757076146742e-05, \"familywise_ci\": [-0.0008218707990548423, 0.001026571209505911], \"shared_batch_runtime_not_per_method\": true, \"placebo_dependency_ci_excluded\": false, \"production_promoted\": false}",
     "updated_utc": "2026-11-18T04:21:46.335307+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T04:48:11.186655+00:00",
+    "git_commit": "bf0fe955c147b79eaec724a18f35a162a72e811b",
+    "code_sha256": "e468c805803d24542f42bbcb9a7806eaf30f48cda0a868eab31296aad4030c2c",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.casmi26-expanded-catalogue-ranking.v2",
+    "status": "completed_fixed_model_comparison",
+    "kernel_version": 2,
+    "model": "casmi26-expanded-catalogue-ranking",
+    "kaggle_tested": true,
+    "local_tested": false,
+    "kaggle_runtime_seconds": 17256.850268211998,
+    "pandas_imported": false,
+    "official_submission_requested": false,
+    "gold_probability": null,
+    "validation_protocol": "See versioned ranking_quality_report.json; source and role kept separate from official scores",
+    "notes": "Previously observed332-identity DEVELOPMENT; fixed model, broader catalogue. Not fresh confirmation or official score.",
+    "cv_dev_mrr25": 0.21106299678341514,
+    "external_molecules": 332,
+    "updated_utc": "2026-11-18T04:48:11.186675+00:00"
   }
 ]
