@@ -180,3 +180,24 @@ Worker duration 947.148s shared across the whole batch; no GPU, pandas or fittin
 Detailed identity/component and familywise intervals are in the small JSON receipt.
 Placebo original-graph component intervals are excluded from interpretation and the version ledger.
 No method is automatically selected or promoted by these development results.
+
+
+Optimized audit version
+------------------------
+
+The original v1 redundantly recomputes every baseline candidate identity and is
+retained as a slow reference run. The active v2 notebook is
+https://www.kaggle.com/code/develuse/casmi26-forum-shortlist-fast-ablation .
+It reuses the ordered identities from the immutable, checksum-verified old
+submission and its complete prior official metric audit. It verifies32
+hash-selected candidates independently, keeps an exact baseline-MRR guard, and
+changes none of the eight scoring interventions. It also uses permuted graph
+component membership for the placebo dependency intervals. The old v1 caveat
+therefore does not apply to those v2 intervals. Successful execution or a
+runtime improvement is recorded only after the remote report is collected.
+
+The API-only run_forum_campaign_20261118.py collects this v2 report, verifies
+the small per-identity metrics, records all eight versions, publishes privately
+and then starts the four-setting generation-coverage experiment. It does not
+open sealed confirmation, train locally, repeat ambiguous remote mutations,
+or submit a research candidate.

@@ -15,6 +15,7 @@ assert rdkit.__version__=='2026.03.3'
 RDLogger.DisableLog('rdApp.*');GEN=rdFingerprintGenerator.GetMorganGenerator(radius=2,fpSize=2048,includeChirality=False)
 
 
+@lru_cache(maxsize=100000)
 def key(s):
     m=Chem.MolFromSmiles(s)
     if m is None:return None

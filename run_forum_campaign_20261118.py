@@ -47,23 +47,23 @@ def track_shortlist(r,notebook,folder):
     for name,v in r['methods'].items():
         assert abs(sum(float(x['clean__'+name+'_rr']) for x in rows)/332-v['metrics']['clean']['mrr25'])<1e-12
         graph=name.startswith('network');ci=v.get('component_delta_ci95') if graph else v['paired_identity_delta_ci95']
-        if name=='network_placebo025':ci=None
-        record({**source(notebook),'version':'2026-11-18.forum.shortlist.v1.'+name,'status':r['status'],
+        if name=='network_placebo025' and not r.get('placebo_components_use_permuted_membership'):ci=None
+        record({**source(notebook),'version':'2026-11-18.forum.shortlist.v2.'+name,'status':r['status'],
             'model':name+'; fixed-top25 postprocessor','kernel_version':1,'kaggle_tested':True,'local_tested':False,'colab_tested':False,
             'cv_dev_mrr25':v['metrics']['clean']['mrr25'],'top1':v['metrics']['clean']['top1'],'top25':v['metrics']['clean']['top25'],
             'mrr_absolute_delta':v['absolute_mrr_delta'],'mrr_delta_ci95':ci,'kaggle_runtime_seconds':r['seconds'],
             'pandas_imported':False,'official_submission_requested':False,'public_lb_score':None,'gold_probability':None,
             'validation_protocol':r['protocol'],'notes':json.dumps({'scope':'Reused development, not independent confirmation',
-                'postprocessor_noise_drop':v['worst_postprocessor_noise_drop'],'familywise_ci':v.get('component_familywise_delta_ci') if graph and name!='network_placebo025' else v['familywise_delta_ci'] if not graph else None,
-                'shared_batch_runtime_not_per_method':True,'placebo_dependency_ci_excluded':name=='network_placebo025','production_promoted':False})})
-    doc=ROOT/'docs/FORUM_ABLATIONS_2026-11-18.rst';text=doc.read_text().split('\nMeasured shortlist results (v1)\n')[0]
-    lines=['','Measured shortlist results (v1)','--------------------------------','',
+                'postprocessor_noise_drop':v['worst_postprocessor_noise_drop'],'familywise_ci':v.get('component_familywise_delta_ci') if graph and (name!='network_placebo025' or r.get('placebo_components_use_permuted_membership')) else v['familywise_delta_ci'] if not graph else None,
+                'shared_batch_runtime_not_per_method':True,'placebo_dependency_ci_excluded':name=='network_placebo025' and not r.get('placebo_components_use_permuted_membership'),'production_promoted':False})})
+    doc=ROOT/'docs/FORUM_ABLATIONS_2026-11-18.rst';text=doc.read_text().split('\nMeasured shortlist results (v2)\n')[0]
+    lines=['','Measured shortlist results (v2)','--------------------------------','',
         f"Remote baseline MRR@25 {r['baseline']['mrr25']:.10f}; top1 {r['baseline']['top1']:.6f}. All332 identities retained.",
         f"Worker duration {r['seconds']:.3f}s shared across the whole batch; no GPU, pandas or fitting.",'']
     for name,v in r['methods'].items():
         lines.append(f"* {name}: MRR {v['metrics']['clean']['mrr25']:.10f}; delta {v['absolute_mrr_delta']:+.10f}; top1 {v['metrics']['clean']['top1']:.6f}; worst postprocessor noise drop {v['worst_postprocessor_noise_drop']:.6f}.")
     lines+=['','Detailed identity/component and familywise intervals are in the small JSON receipt.',
-        'Placebo original-graph component intervals are excluded from interpretation and the version ledger.',
+        'Fast-version placebo component intervals use the actual permuted graph membership.',
         'No method is automatically selected or promoted by these development results.','']
     doc.write_text(text+'\n'.join(lines))
 
@@ -84,7 +84,7 @@ def track_generation(r,notebook):
     doc.write_text(text+'\n'.join(lines)+'\n')
 
 
-jobs=[('casmi26-forum-shortlist-ablation','forum_shortlist_v1','forum_ablation_report.json'),
+jobs=[('casmi26-forum-shortlist-fast-ablation','forum_shortlist_v2','forum_ablation_report.json'),
       ('casmi26-forum-parent-generation','forum_generation_v1','generation_report.json')]
 for index,(slug,name,filename) in enumerate(jobs):
     folder=OUT/name;folder.mkdir(exist_ok=True);notebook=BASE/'kaggle'/slug/'notebook.ipynb'
