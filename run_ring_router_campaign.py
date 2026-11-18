@@ -30,7 +30,8 @@ def collect(ref,name):
         read(api.kernels_output,ref,path=str(folder),file_pattern=r'(^|/)('+name+r'|source_manifest.json|frozen_ring_router.json)$',quiet=True);found=list(folder.rglob(name))
     assert len(found)==1;return json.loads(found[0].read_text())
 def publish():
-    p=subprocess.run([sys.executable,'publish_github.py'],cwd=ROOT,capture_output=True,text=True);save(OUT/'github_publication.json',{'utc':now(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr});assert p.returncode==0
+    p=subprocess.run([sys.executable,'publish_github.py'],cwd=ROOT,capture_output=True,text=True);save(OUT/'github_publication.json',{'utc':now(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr,'publication_needs_retry':p.returncode!=0})
+    if p.returncode:print('Publication receipt saved; continue remote experiment dependencies.',flush=True)
 try:
     active=json.loads((BASE/'ring_router_active.json').read_text())
     data='develuse/casmi26-ring-family-training-data/'+str(active['data_version']);training='develuse/casmi26-ring-family-synapse-router'

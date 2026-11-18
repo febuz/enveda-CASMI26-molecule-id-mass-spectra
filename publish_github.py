@@ -47,8 +47,10 @@ call(['git',*credentials,'push','-u','origin','main'])
 head=call(['git','rev-parse','HEAD']).stdout.strip()
 remote=call(['git',*credentials,'ls-remote','origin','refs/heads/main']).stdout.split()[0]
 if remote!=head:raise RuntimeError('Remote commit does not match the local commit')
-tracked=call(['git','ls-files']).stdout.splitlines()
+snapshot=call(['git','ls-tree','-r','-l','-z',head]).stdout
+blobs=[entry.split('\t',1)[0].split() for entry in snapshot.split('\0') if entry]
+blobs=[entry for entry in blobs if entry[1]=='blob']
 report={**info,'code_source_commit':source_commit,'pushed_commit':head,'remote_head_matches':True,
-        'tracked_files':len(tracked),'tracked_bytes':sum((ROOT/p).stat().st_size for p in tracked)}
+        'tracked_files':len(blobs),'tracked_bytes':sum(int(entry[3]) for entry in blobs)}
 (ROOT/'reports/github_repository.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report))
