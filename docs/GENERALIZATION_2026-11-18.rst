@@ -106,3 +106,26 @@ original baseline in both24-identity subsets. Moderate combined perturbation:
 0.29737/0.73611. Missing20% of peaks lowers the second cohort from0.78472 clean
 to0.75116, showing genuine sensitivity. This is a small conditional diagnostic,
 not statistically established generalization or full pipeline robustness.
+
+Novelty description, without outcomes
+------------------------------------
+
+The separate CPU data steward compares256 targets against22462 specified
+project-pool structures.147 have a nonempty Murcko scaffold absent from those
+pools,73 have a seen nonempty scaffold and36 are acyclic (not treated as sharing
+a meaningful empty scaffold).142 have maximum Morgan radius2/2048bit Tanimoto
+below0.5; the median maximum similarity is0.47194. Raw target structures are not
+exported, no prediction/correctness files are read and no model choice is made.
+These distances do not describe all foundation pretraining or the full candidate
+catalogue, so they do not prove universal chemical novelty.
+
+Execution repair background control
+-----------------------------------
+
+run_safe_submission_repair.py waits for the independent functional regression,
+verifies its worker hash, then runs the same frozen baseline on all mounted
+competition inputs offline. Only a complete, nondegraded, metric-valid execution
+can lead to one official repair request under the existing authorization for a
+functioning entry. It checks errorDescription as well as status and retains an
+intent/response to prevent blind duplicate requests. No unconfirmed learned
+model is promoted or submitted through this controller. All compute is remote.

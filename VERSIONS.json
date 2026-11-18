@@ -3932,16 +3932,19 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-18.generalization.casmi26-strict-novelty-characterization.v1",
-    "status": "remote_running",
+    "status": "completed_strict_panel_novelty_description",
     "kernel_version": 1,
     "kaggle_kernel": "https://www.kaggle.com/code/develuse/casmi26-strict-novelty-characterization",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "official_submission_requested": false,
     "validation_protocol": "Remote functional/provenance check, not an accuracy score",
-    "updated_utc": "2026-11-18T09:58:47.916724+00:00",
+    "updated_utc": "2026-11-18T10:02:19.503116+00:00",
     "code_source_path": "experiments/generalization_20261118/characterize_strict_novelty.py",
-    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit",
+    "kaggle_runtime_seconds": 16.749262958999964,
+    "pandas_imported": false,
+    "notes": "256 targets vs22462 project-pool structures:147 nonempty Murcko scaffolds unseen,36 acyclic;142 max Morgan similarity<0.5. No correctness files/model choices. Foundation overlap remains unknown."
   },
   {
     "recorded_utc": "2026-11-18T10:02:01.575434+00:00",
