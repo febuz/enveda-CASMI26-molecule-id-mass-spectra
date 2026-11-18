@@ -1,0 +1,405 @@
+[{"stream_name":"stderr","time":9.915232076,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.915305597,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.915313709,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.91531892,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.736097191,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.736148698000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.736153816,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.736157063,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.483460494,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":13.505184065,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":13.68738643,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":13.687424034,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":13.867162527,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":14.070483446,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":15.361198942,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":15.563945487,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":215.48695178,"data":"{\n"}
+,{"stream_name":"stdout","time":215.48699715,"data":"  \"status\": \"curated_measured_ring_index\",\n"}
+,{"stream_name":"stdout","time":215.487004888,"data":"  \"source\": \"https://zenodo.org/api/records/21105617\",\n"}
+,{"stream_name":"stdout","time":215.487010128,"data":"  \"license\": \"CC BY4.0\",\n"}
+,{"stream_name":"stdout","time":215.487015379,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":215.487020175,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.487024977,"data":"      \"file\": \"20250828_targetmol_hts_np_neg_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.48703003,"data":"      \"bytes\": 20978224,\n"}
+,{"stream_name":"stdout","time":215.487034948,"data":"      \"md5\": \"40319ec152c79dc1686eaf2deffa0dbf\",\n"}
+,{"stream_name":"stdout","time":215.487040093,"data":"      \"sha256\": \"e7cdce15abc933ff440fdb1390ccedc4597d19120b828b9add17ecef54753cfe\"\n"}
+,{"stream_name":"stdout","time":215.487045579,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.4870504,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.487055243,"data":"      \"file\": \"20250828_targetmol_hts_np_pos_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.487060699,"data":"      \"bytes\": 22877120,\n"}
+,{"stream_name":"stdout","time":215.487065724,"data":"      \"md5\": \"85ef1e2acfff3c4af019a0bacfddd65d\",\n"}
+,{"stream_name":"stdout","time":215.48707113,"data":"      \"sha256\": \"9c99714d6b73affe9ccdeca97d59c3212557e336c8560f9f7fb79c98d98d9008\"\n"}
+,{"stream_name":"stdout","time":215.487076127,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.487080856,"data":"  ],\n"}
+,{"stream_name":"stdout","time":215.48710827,"data":"  \"schema\": [\n"}
+,{"stream_name":"stdout","time":215.487113203,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.487117051,"data":"      \"file\": \"20250828_targetmol_hts_np_neg_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.487121121,"data":"      \"storage_format\": \"jsonl_in_json_extension\",\n"}
+,{"stream_name":"stdout","time":215.487125038,"data":"      \"root_type\": \"NoneType\",\n"}
+,{"stream_name":"stdout","time":215.487129096,"data":"      \"root_keys\": [],\n"}
+,{"stream_name":"stdout","time":215.487133701,"data":"      \"first_record_field_types\": {\n"}
+,{"stream_name":"stdout","time":215.487138497,"data":"        \"softwaresource\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487143103,"data":"        \"featurelist_feature_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487147724,"data":"        \"adduct\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487152092,"data":"        \"ms_level\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487156457,"data":"        \"scan_number\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487160896,"data":"        \"isolation_window\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487164702,"data":"        \"rt\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487168817,"data":"        \"source_scan_usi\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487172694,"data":"        \"lib_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487176697,"data":"        \"compound_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487181063,"data":"        \"exact_mass\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487185543,"data":"        \"raw_file_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487190176,"data":"        \"precursor_purity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487194703,"data":"        \"dataset_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487199246,"data":"        \"polarity\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487204066,"data":"        \"ion_source\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487208741,"data":"        \"feature_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.48721934,"data":"        \"formula\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487224059,"data":"        \"instrument_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487228778,"data":"        \"investigator\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.48723326,"data":"        \"instrument\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487237758,"data":"        \"merge_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487242865,"data":"        \"precursor_mz\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487247174,"data":"        \"datacollector\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487250944,"data":"        \"inchikey\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.4872549,"data":"        \"ims_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487264791,"data":"        \"collision_energy\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487267903,"data":"        \"feature_ms1_height\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487270564,"data":"        \"inchi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487273366,"data":"        \"acquisition\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487275998,"data":"        \"fragmenation_method\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487278644,"data":"        \"charge\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.48729233,"data":"        \"merged_across_n_samples\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487295253,"data":"        \"num_peaks\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487297935,"data":"        \"feature_full_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487300696,"data":"        \"quality_explained_intensity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487303447,"data":"        \"quality_explained_signals\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487306154,"data":"        \"smiles\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487308812,"data":"        \"usi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487314137,"data":"        \"description\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487316897,"data":"        \"quality_chimeric\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487319556,"data":"        \"peaks\": \"list\"\n"}
+,{"stream_name":"stdout","time":215.48732224,"data":"      },\n"}
+,{"stream_name":"stdout","time":215.487324895,"data":"      \"source_records\": 8331\n"}
+,{"stream_name":"stdout","time":215.487327625,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487330184,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.487332688,"data":"      \"file\": \"20250828_targetmol_hts_np_pos_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.487340346,"data":"      \"storage_format\": \"jsonl_in_json_extension\",\n"}
+,{"stream_name":"stdout","time":215.487343114,"data":"      \"root_type\": \"NoneType\",\n"}
+,{"stream_name":"stdout","time":215.48734605,"data":"      \"root_keys\": [],\n"}
+,{"stream_name":"stdout","time":215.487348681,"data":"      \"first_record_field_types\": {\n"}
+,{"stream_name":"stdout","time":215.487351383,"data":"        \"softwaresource\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487354619,"data":"        \"featurelist_feature_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487376361,"data":"        \"adduct\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487380776,"data":"        \"ms_level\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487385398,"data":"        \"scan_number\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487390075,"data":"        \"isolation_window\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487394466,"data":"        \"rt\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487398976,"data":"        \"source_scan_usi\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487403388,"data":"        \"lib_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487408042,"data":"        \"compound_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487411982,"data":"        \"exact_mass\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487415882,"data":"        \"raw_file_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487419972,"data":"        \"precursor_purity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487429561,"data":"        \"dataset_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487432774,"data":"        \"polarity\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487435366,"data":"        \"ion_source\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487473465,"data":"        \"feature_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487484029,"data":"        \"formula\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487497817,"data":"        \"instrument_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487502078,"data":"        \"investigator\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487557543,"data":"        \"instrument\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487569183,"data":"        \"merge_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487574432,"data":"        \"precursor_mz\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487579411,"data":"        \"datacollector\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487583599,"data":"        \"inchikey\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487587575,"data":"        \"ims_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487591531,"data":"        \"collision_energy\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.487596205,"data":"        \"feature_ms1_height\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487604597,"data":"        \"inchi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487607893,"data":"        \"acquisition\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487610579,"data":"        \"fragmenation_method\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487613383,"data":"        \"charge\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487616035,"data":"        \"merged_across_n_samples\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487618726,"data":"        \"num_peaks\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.487621393,"data":"        \"feature_full_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487624143,"data":"        \"quality_explained_intensity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487626864,"data":"        \"quality_explained_signals\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.487629682,"data":"        \"smiles\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.48763232,"data":"        \"usi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.48763495,"data":"        \"description\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487637629,"data":"        \"quality_chimeric\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.487640556,"data":"        \"peaks\": \"list\"\n"}
+,{"stream_name":"stdout","time":215.487643791,"data":"      },\n"}
+,{"stream_name":"stdout","time":215.487661841,"data":"      \"source_records\": 8403\n"}
+,{"stream_name":"stdout","time":215.487666588,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.487670949,"data":"  ],\n"}
+,{"stream_name":"stdout","time":215.487675217,"data":"  \"accepted_spectra\": 16734,\n"}
+,{"stream_name":"stdout","time":215.487680279,"data":"  \"accepted_metric_identities\": 1420,\n"}
+,{"stream_name":"stdout","time":215.487684782,"data":"  \"skipped\": {},\n"}
+,{"stream_name":"stdout","time":215.487688568,"data":"  \"families\": {\n"}
+,{"stream_name":"stdout","time":215.487692427,"data":"    \"fused_aromatic\": {\n"}
+,{"stream_name":"stdout","time":215.487696431,"data":"      \"spectra\": 6442,\n"}
+,{"stream_name":"stdout","time":215.48770035,"data":"      \"identities\": 523\n"}
+,{"stream_name":"stdout","time":215.487704287,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.48770813,"data":"    \"fused_mixed_or_saturated\": {\n"}
+,{"stream_name":"stdout","time":215.487711967,"data":"      \"spectra\": 3297,\n"}
+,{"stream_name":"stdout","time":215.48772008,"data":"      \"identities\": 258\n"}
+,{"stream_name":"stdout","time":215.487722823,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487726264,"data":"    \"acyclic\": {\n"}
+,{"stream_name":"stdout","time":215.48773041,"data":"      \"spectra\": 531,\n"}
+,{"stream_name":"stdout","time":215.487733852,"data":"      \"identities\": 68\n"}
+,{"stream_name":"stdout","time":215.487736567,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487745641,"data":"    \"single_nonaromatic_heterocycle\": {\n"}
+,{"stream_name":"stdout","time":215.487761698,"data":"      \"spectra\": 189,\n"}
+,{"stream_name":"stdout","time":215.487766321,"data":"      \"identities\": 23\n"}
+,{"stream_name":"stdout","time":215.487770766,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487775324,"data":"    \"macrocycle\": {\n"}
+,{"stream_name":"stdout","time":215.487779867,"data":"      \"spectra\": 392,\n"}
+,{"stream_name":"stdout","time":215.487784434,"data":"      \"identities\": 32\n"}
+,{"stream_name":"stdout","time":215.487788501,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487792279,"data":"    \"multiple_unfused_rings\": {\n"}
+,{"stream_name":"stdout","time":215.487796217,"data":"      \"spectra\": 2875,\n"}
+,{"stream_name":"stdout","time":215.487800096,"data":"      \"identities\": 220\n"}
+,{"stream_name":"stdout","time":215.487804237,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487807926,"data":"    \"single_nonaromatic_carbocycle\": {\n"}
+,{"stream_name":"stdout","time":215.487812095,"data":"      \"spectra\": 103,\n"}
+,{"stream_name":"stdout","time":215.487816094,"data":"      \"identities\": 15\n"}
+,{"stream_name":"stdout","time":215.487819947,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487823634,"data":"    \"spiro_or_bridged\": {\n"}
+,{"stream_name":"stdout","time":215.487827673,"data":"      \"spectra\": 2202,\n"}
+,{"stream_name":"stdout","time":215.487831644,"data":"      \"identities\": 185\n"}
+,{"stream_name":"stdout","time":215.487839754,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487842381,"data":"    \"single_aromatic_ring\": {\n"}
+,{"stream_name":"stdout","time":215.487845036,"data":"      \"spectra\": 703,\n"}
+,{"stream_name":"stdout","time":215.487848254,"data":"      \"identities\": 96\n"}
+,{"stream_name":"stdout","time":215.487862372,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.487866714,"data":"  },\n"}
+,{"stream_name":"stdout","time":215.487871123,"data":"  \"roles\": {\n"}
+,{"stream_name":"stdout","time":215.487875232,"data":"    \"outside_pilot_requires_split_review\": {\n"}
+,{"stream_name":"stdout","time":215.487879925,"data":"      \"spectra\": 15418,\n"}
+,{"stream_name":"stdout","time":215.487884369,"data":"      \"identities\": 1293\n"}
+,{"stream_name":"stdout","time":215.487888128,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487891991,"data":"    \"held_out_pilot_identity\": {\n"}
+,{"stream_name":"stdout","time":215.487895927,"data":"      \"spectra\": 21,\n"}
+,{"stream_name":"stdout","time":215.487899803,"data":"      \"identities\": 1\n"}
+,{"stream_name":"stdout","time":215.487903726,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487907459,"data":"    \"held_out_pilot_scaffold\": {\n"}
+,{"stream_name":"stdout","time":215.487911412,"data":"      \"spectra\": 1026,\n"}
+,{"stream_name":"stdout","time":215.487915321,"data":"      \"identities\": 101\n"}
+,{"stream_name":"stdout","time":215.487919295,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.487923072,"data":"    \"extra_acquisition_training_identity\": {\n"}
+,{"stream_name":"stdout","time":215.487927,"data":"      \"spectra\": 269,\n"}
+,{"stream_name":"stdout","time":215.487930876,"data":"      \"identities\": 25\n"}
+,{"stream_name":"stdout","time":215.487934758,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.48793873,"data":"  },\n"}
+,{"stream_name":"stdout","time":215.487946359,"data":"  \"new_identity_training_allowed\": false,\n"}
+,{"stream_name":"stdout","time":215.487965283,"data":"  \"models_fitted\": false,\n"}
+,{"stream_name":"stdout","time":215.487971246,"data":"  \"classification_or_identification_gain_measured\": false,\n"}
+,{"stream_name":"stdout","time":215.487975955,"data":"  \"heldout_acquisitions_excluded_from_eligible_training_file\": true,\n"}
+,{"stream_name":"stdout","time":215.487980934,"data":"  \"source_structures_are_labels_for_training_or_curation_only\": true,\n"}
+,{"stream_name":"stdout","time":215.48798559,"data":"  \"foundation_pretraining_overlap\": \"Unresolved; FIORA uses MSnLib, so this source is not treated as independent validation\",\n"}
+,{"stream_name":"stdout","time":215.488002249,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":215.488006189,"data":"  \"seconds\": 111.17498637400001\n"}
+,{"stream_name":"stdout","time":215.488010194,"data":"}\n"}
+,{"stream_name":"stdout","time":215.691519483,"data":"{\n"}
+,{"stream_name":"stdout","time":215.691543182,"data":"  \"status\": \"curated_measured_ring_index\",\n"}
+,{"stream_name":"stdout","time":215.691547018,"data":"  \"source\": \"https://zenodo.org/api/records/21105617\",\n"}
+,{"stream_name":"stdout","time":215.691550001,"data":"  \"license\": \"CC BY4.0\",\n"}
+,{"stream_name":"stdout","time":215.691552924,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":215.691555678,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.691558441,"data":"      \"file\": \"20250828_targetmol_hts_np_neg_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.6915613,"data":"      \"bytes\": 20978224,\n"}
+,{"stream_name":"stdout","time":215.691564053,"data":"      \"md5\": \"40319ec152c79dc1686eaf2deffa0dbf\",\n"}
+,{"stream_name":"stdout","time":215.691566844,"data":"      \"sha256\": \"e7cdce15abc933ff440fdb1390ccedc4597d19120b828b9add17ecef54753cfe\"\n"}
+,{"stream_name":"stdout","time":215.691570989,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691575054,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.691577839,"data":"      \"file\": \"20250828_targetmol_hts_np_pos_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.691580617,"data":"      \"bytes\": 22877120,\n"}
+,{"stream_name":"stdout","time":215.691583293,"data":"      \"md5\": \"85ef1e2acfff3c4af019a0bacfddd65d\",\n"}
+,{"stream_name":"stdout","time":215.6915861,"data":"      \"sha256\": \"9c99714d6b73affe9ccdeca97d59c3212557e336c8560f9f7fb79c98d98d9008\"\n"}
+,{"stream_name":"stdout","time":215.69158916,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.691591704,"data":"  ],\n"}
+,{"stream_name":"stdout","time":215.691594303,"data":"  \"schema\": [\n"}
+,{"stream_name":"stdout","time":215.691596976,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.691599593,"data":"      \"file\": \"20250828_targetmol_hts_np_neg_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.691602355,"data":"      \"storage_format\": \"jsonl_in_json_extension\",\n"}
+,{"stream_name":"stdout","time":215.691605159,"data":"      \"root_type\": \"NoneType\",\n"}
+,{"stream_name":"stdout","time":215.691607918,"data":"      \"root_keys\": [],\n"}
+,{"stream_name":"stdout","time":215.691610676,"data":"      \"first_record_field_types\": {\n"}
+,{"stream_name":"stdout","time":215.691613403,"data":"        \"softwaresource\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691616175,"data":"        \"featurelist_feature_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691618938,"data":"        \"adduct\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691621704,"data":"        \"ms_level\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691624396,"data":"        \"scan_number\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.691634673,"data":"        \"isolation_window\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691637555,"data":"        \"rt\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691640253,"data":"        \"source_scan_usi\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.69164296,"data":"        \"lib_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691645604,"data":"        \"compound_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691648272,"data":"        \"exact_mass\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691651017,"data":"        \"raw_file_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691653713,"data":"        \"precursor_purity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691656414,"data":"        \"dataset_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691659106,"data":"        \"polarity\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691661887,"data":"        \"ion_source\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.69166454,"data":"        \"feature_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691667213,"data":"        \"formula\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691669948,"data":"        \"instrument_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691672688,"data":"        \"investigator\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691675361,"data":"        \"instrument\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691677997,"data":"        \"merge_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691680664,"data":"        \"precursor_mz\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691683418,"data":"        \"datacollector\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691686098,"data":"        \"inchikey\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691688751,"data":"        \"ims_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691691435,"data":"        \"collision_energy\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.691694488,"data":"        \"feature_ms1_height\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691697213,"data":"        \"inchi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691699865,"data":"        \"acquisition\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691702538,"data":"        \"fragmenation_method\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691705234,"data":"        \"charge\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691707895,"data":"        \"merged_across_n_samples\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691710584,"data":"        \"num_peaks\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.69171325,"data":"        \"feature_full_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691715939,"data":"        \"quality_explained_intensity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691719116,"data":"        \"quality_explained_signals\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691721893,"data":"        \"smiles\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691724616,"data":"        \"usi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691728335,"data":"        \"description\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691731132,"data":"        \"quality_chimeric\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691733858,"data":"        \"peaks\": \"list\"\n"}
+,{"stream_name":"stdout","time":215.691736577,"data":"      },\n"}
+,{"stream_name":"stdout","time":215.691739233,"data":"      \"source_records\": 8331\n"}
+,{"stream_name":"stdout","time":215.691744369,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691747051,"data":"    {\n"}
+,{"stream_name":"stdout","time":215.691749637,"data":"      \"file\": \"20250828_targetmol_hts_np_pos_ms2.json\",\n"}
+,{"stream_name":"stdout","time":215.691752627,"data":"      \"storage_format\": \"jsonl_in_json_extension\",\n"}
+,{"stream_name":"stdout","time":215.691755412,"data":"      \"root_type\": \"NoneType\",\n"}
+,{"stream_name":"stdout","time":215.691758178,"data":"      \"root_keys\": [],\n"}
+,{"stream_name":"stdout","time":215.691760857,"data":"      \"first_record_field_types\": {\n"}
+,{"stream_name":"stdout","time":215.691763581,"data":"        \"softwaresource\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691766328,"data":"        \"featurelist_feature_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691769058,"data":"        \"adduct\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691771733,"data":"        \"ms_level\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.69177441,"data":"        \"scan_number\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.69177712,"data":"        \"isolation_window\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691779864,"data":"        \"rt\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691782572,"data":"        \"source_scan_usi\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.691785295,"data":"        \"lib_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.69178798,"data":"        \"compound_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691790681,"data":"        \"exact_mass\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691793404,"data":"        \"raw_file_name\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691796113,"data":"        \"precursor_purity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691798821,"data":"        \"dataset_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691801522,"data":"        \"polarity\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691804234,"data":"        \"ion_source\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691806921,"data":"        \"feature_id\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691809619,"data":"        \"formula\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691812335,"data":"        \"instrument_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691815025,"data":"        \"investigator\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691817725,"data":"        \"instrument\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691820443,"data":"        \"merge_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691823158,"data":"        \"precursor_mz\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691825854,"data":"        \"datacollector\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691828573,"data":"        \"inchikey\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691831249,"data":"        \"ims_type\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691834235,"data":"        \"collision_energy\": \"list\",\n"}
+,{"stream_name":"stdout","time":215.691836967,"data":"        \"feature_ms1_height\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691839697,"data":"        \"inchi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691842387,"data":"        \"acquisition\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691845104,"data":"        \"fragmenation_method\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691847825,"data":"        \"charge\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691852894,"data":"        \"merged_across_n_samples\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.6918557,"data":"        \"num_peaks\": \"int\",\n"}
+,{"stream_name":"stdout","time":215.691858441,"data":"        \"feature_full_id\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691861173,"data":"        \"quality_explained_intensity\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.69186391,"data":"        \"quality_explained_signals\": \"float\",\n"}
+,{"stream_name":"stdout","time":215.691866633,"data":"        \"smiles\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691869318,"data":"        \"usi\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691871973,"data":"        \"description\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691874684,"data":"        \"quality_chimeric\": \"str\",\n"}
+,{"stream_name":"stdout","time":215.691877384,"data":"        \"peaks\": \"list\"\n"}
+,{"stream_name":"stdout","time":215.691880073,"data":"      },\n"}
+,{"stream_name":"stdout","time":215.691882613,"data":"      \"source_records\": 8403\n"}
+,{"stream_name":"stdout","time":215.691885316,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.691887865,"data":"  ],\n"}
+,{"stream_name":"stdout","time":215.691892864,"data":"  \"accepted_spectra\": 16734,\n"}
+,{"stream_name":"stdout","time":215.691895755,"data":"  \"accepted_metric_identities\": 1420,\n"}
+,{"stream_name":"stdout","time":215.691898729,"data":"  \"skipped\": {},\n"}
+,{"stream_name":"stdout","time":215.69190173,"data":"  \"families\": {\n"}
+,{"stream_name":"stdout","time":215.691904441,"data":"    \"fused_aromatic\": {\n"}
+,{"stream_name":"stdout","time":215.691907224,"data":"      \"spectra\": 6442,\n"}
+,{"stream_name":"stdout","time":215.691910027,"data":"      \"identities\": 523\n"}
+,{"stream_name":"stdout","time":215.691912823,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691915534,"data":"    \"fused_mixed_or_saturated\": {\n"}
+,{"stream_name":"stdout","time":215.691918261,"data":"      \"spectra\": 3297,\n"}
+,{"stream_name":"stdout","time":215.691920928,"data":"      \"identities\": 258\n"}
+,{"stream_name":"stdout","time":215.69192363,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691926186,"data":"    \"acyclic\": {\n"}
+,{"stream_name":"stdout","time":215.691928831,"data":"      \"spectra\": 531,\n"}
+,{"stream_name":"stdout","time":215.691931455,"data":"      \"identities\": 68\n"}
+,{"stream_name":"stdout","time":215.691934125,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691937113,"data":"    \"single_nonaromatic_heterocycle\": {\n"}
+,{"stream_name":"stdout","time":215.69194131,"data":"      \"spectra\": 189,\n"}
+,{"stream_name":"stdout","time":215.691944076,"data":"      \"identities\": 23\n"}
+,{"stream_name":"stdout","time":215.691946881,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691949546,"data":"    \"macrocycle\": {\n"}
+,{"stream_name":"stdout","time":215.691952306,"data":"      \"spectra\": 392,\n"}
+,{"stream_name":"stdout","time":215.691955305,"data":"      \"identities\": 32\n"}
+,{"stream_name":"stdout","time":215.691957939,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691960566,"data":"    \"multiple_unfused_rings\": {\n"}
+,{"stream_name":"stdout","time":215.691963251,"data":"      \"spectra\": 2875,\n"}
+,{"stream_name":"stdout","time":215.691965904,"data":"      \"identities\": 220\n"}
+,{"stream_name":"stdout","time":215.69196863,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691971191,"data":"    \"single_nonaromatic_carbocycle\": {\n"}
+,{"stream_name":"stdout","time":215.691977479,"data":"      \"spectra\": 103,\n"}
+,{"stream_name":"stdout","time":215.691980224,"data":"      \"identities\": 15\n"}
+,{"stream_name":"stdout","time":215.691982861,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.691985397,"data":"    \"spiro_or_bridged\": {\n"}
+,{"stream_name":"stdout","time":215.691988047,"data":"      \"spectra\": 2202,\n"}
+,{"stream_name":"stdout","time":215.691990673,"data":"      \"identities\": 185\n"}
+,{"stream_name":"stdout","time":215.691993501,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.69199604,"data":"    \"single_aromatic_ring\": {\n"}
+,{"stream_name":"stdout","time":215.691998707,"data":"      \"spectra\": 703,\n"}
+,{"stream_name":"stdout","time":215.69200135,"data":"      \"identities\": 96\n"}
+,{"stream_name":"stdout","time":215.692003971,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.692006538,"data":"  },\n"}
+,{"stream_name":"stdout","time":215.692009069,"data":"  \"roles\": {\n"}
+,{"stream_name":"stdout","time":215.692011727,"data":"    \"outside_pilot_requires_split_review\": {\n"}
+,{"stream_name":"stdout","time":215.692015136,"data":"      \"spectra\": 15418,\n"}
+,{"stream_name":"stdout","time":215.69201788,"data":"      \"identities\": 1293\n"}
+,{"stream_name":"stdout","time":215.69202053,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.692023167,"data":"    \"held_out_pilot_identity\": {\n"}
+,{"stream_name":"stdout","time":215.692025931,"data":"      \"spectra\": 21,\n"}
+,{"stream_name":"stdout","time":215.692028632,"data":"      \"identities\": 1\n"}
+,{"stream_name":"stdout","time":215.692031354,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.69203399,"data":"    \"held_out_pilot_scaffold\": {\n"}
+,{"stream_name":"stdout","time":215.69203675,"data":"      \"spectra\": 1026,\n"}
+,{"stream_name":"stdout","time":215.692039452,"data":"      \"identities\": 101\n"}
+,{"stream_name":"stdout","time":215.692042069,"data":"    },\n"}
+,{"stream_name":"stdout","time":215.692044627,"data":"    \"extra_acquisition_training_identity\": {\n"}
+,{"stream_name":"stdout","time":215.692047318,"data":"      \"spectra\": 269,\n"}
+,{"stream_name":"stdout","time":215.692049951,"data":"      \"identities\": 25\n"}
+,{"stream_name":"stdout","time":215.69205276,"data":"    }\n"}
+,{"stream_name":"stdout","time":215.6920554,"data":"  },\n"}
+,{"stream_name":"stdout","time":215.692058023,"data":"  \"new_identity_training_allowed\": false,\n"}
+,{"stream_name":"stdout","time":215.692060791,"data":"  \"models_fitted\": false,\n"}
+,{"stream_name":"stdout","time":215.69206373,"data":"  \"classification_or_identification_gain_measured\": false,\n"}
+,{"stream_name":"stdout","time":215.692066525,"data":"  \"heldout_acquisitions_excluded_from_eligible_training_file\": true,\n"}
+,{"stream_name":"stdout","time":215.692076864,"data":"  \"source_structures_are_labels_for_training_or_curation_only\": true,\n"}
+,{"stream_name":"stdout","time":215.692079793,"data":"  \"foundation_pretraining_overlap\": \"Unresolved; FIORA uses MSnLib, so this source is not treated as independent validation\",\n"}
+,{"stream_name":"stdout","time":215.692082844,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":215.692085615,"data":"  \"seconds\": 111.17498637400001\n"}
+,{"stream_name":"stdout","time":215.692089399,"data":"}\n"}
+,{"stream_name":"stderr","time":218.87399864,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":218.874050478,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":219.087496902,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":219.08757796,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":220.01913633,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":220.108324533,"data":"[NbConvertApp] Writing 33043 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":223.336422937,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":223.971992615,"data":"[NbConvertApp] Writing 355905 bytes to __results__.html\n"}
+]

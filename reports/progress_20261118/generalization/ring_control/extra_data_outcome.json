@@ -1,0 +1,190 @@
+{
+  "status": "curated_measured_ring_index",
+  "source": "https://zenodo.org/api/records/21105617",
+  "license": "CC BY4.0",
+  "files": [
+    {
+      "file": "20250828_targetmol_hts_np_neg_ms2.json",
+      "bytes": 20978224,
+      "md5": "40319ec152c79dc1686eaf2deffa0dbf",
+      "sha256": "e7cdce15abc933ff440fdb1390ccedc4597d19120b828b9add17ecef54753cfe"
+    },
+    {
+      "file": "20250828_targetmol_hts_np_pos_ms2.json",
+      "bytes": 22877120,
+      "md5": "85ef1e2acfff3c4af019a0bacfddd65d",
+      "sha256": "9c99714d6b73affe9ccdeca97d59c3212557e336c8560f9f7fb79c98d98d9008"
+    }
+  ],
+  "schema": [
+    {
+      "file": "20250828_targetmol_hts_np_neg_ms2.json",
+      "storage_format": "jsonl_in_json_extension",
+      "root_type": "NoneType",
+      "root_keys": [],
+      "first_record_field_types": {
+        "softwaresource": "str",
+        "featurelist_feature_id": "str",
+        "adduct": "str",
+        "ms_level": "int",
+        "scan_number": "list",
+        "isolation_window": "float",
+        "rt": "float",
+        "source_scan_usi": "list",
+        "lib_id": "int",
+        "compound_name": "str",
+        "exact_mass": "float",
+        "raw_file_name": "str",
+        "precursor_purity": "float",
+        "dataset_id": "str",
+        "polarity": "str",
+        "ion_source": "str",
+        "feature_id": "int",
+        "formula": "str",
+        "instrument_type": "str",
+        "investigator": "str",
+        "instrument": "str",
+        "merge_type": "str",
+        "precursor_mz": "float",
+        "datacollector": "str",
+        "inchikey": "str",
+        "ims_type": "str",
+        "collision_energy": "list",
+        "feature_ms1_height": "float",
+        "inchi": "str",
+        "acquisition": "str",
+        "fragmenation_method": "str",
+        "charge": "int",
+        "merged_across_n_samples": "int",
+        "num_peaks": "int",
+        "feature_full_id": "str",
+        "quality_explained_intensity": "float",
+        "quality_explained_signals": "float",
+        "smiles": "str",
+        "usi": "str",
+        "description": "str",
+        "quality_chimeric": "str",
+        "peaks": "list"
+      },
+      "source_records": 8331
+    },
+    {
+      "file": "20250828_targetmol_hts_np_pos_ms2.json",
+      "storage_format": "jsonl_in_json_extension",
+      "root_type": "NoneType",
+      "root_keys": [],
+      "first_record_field_types": {
+        "softwaresource": "str",
+        "featurelist_feature_id": "str",
+        "adduct": "str",
+        "ms_level": "int",
+        "scan_number": "list",
+        "isolation_window": "float",
+        "rt": "float",
+        "source_scan_usi": "list",
+        "lib_id": "int",
+        "compound_name": "str",
+        "exact_mass": "float",
+        "raw_file_name": "str",
+        "precursor_purity": "float",
+        "dataset_id": "str",
+        "polarity": "str",
+        "ion_source": "str",
+        "feature_id": "int",
+        "formula": "str",
+        "instrument_type": "str",
+        "investigator": "str",
+        "instrument": "str",
+        "merge_type": "str",
+        "precursor_mz": "float",
+        "datacollector": "str",
+        "inchikey": "str",
+        "ims_type": "str",
+        "collision_energy": "list",
+        "feature_ms1_height": "int",
+        "inchi": "str",
+        "acquisition": "str",
+        "fragmenation_method": "str",
+        "charge": "int",
+        "merged_across_n_samples": "int",
+        "num_peaks": "int",
+        "feature_full_id": "str",
+        "quality_explained_intensity": "float",
+        "quality_explained_signals": "float",
+        "smiles": "str",
+        "usi": "str",
+        "description": "str",
+        "quality_chimeric": "str",
+        "peaks": "list"
+      },
+      "source_records": 8403
+    }
+  ],
+  "accepted_spectra": 16734,
+  "accepted_metric_identities": 1420,
+  "skipped": {},
+  "families": {
+    "fused_aromatic": {
+      "spectra": 6442,
+      "identities": 523
+    },
+    "fused_mixed_or_saturated": {
+      "spectra": 3297,
+      "identities": 258
+    },
+    "acyclic": {
+      "spectra": 531,
+      "identities": 68
+    },
+    "single_nonaromatic_heterocycle": {
+      "spectra": 189,
+      "identities": 23
+    },
+    "macrocycle": {
+      "spectra": 392,
+      "identities": 32
+    },
+    "multiple_unfused_rings": {
+      "spectra": 2875,
+      "identities": 220
+    },
+    "single_nonaromatic_carbocycle": {
+      "spectra": 103,
+      "identities": 15
+    },
+    "spiro_or_bridged": {
+      "spectra": 2202,
+      "identities": 185
+    },
+    "single_aromatic_ring": {
+      "spectra": 703,
+      "identities": 96
+    }
+  },
+  "roles": {
+    "outside_pilot_requires_split_review": {
+      "spectra": 15418,
+      "identities": 1293
+    },
+    "held_out_pilot_identity": {
+      "spectra": 21,
+      "identities": 1
+    },
+    "held_out_pilot_scaffold": {
+      "spectra": 1026,
+      "identities": 101
+    },
+    "extra_acquisition_training_identity": {
+      "spectra": 269,
+      "identities": 25
+    }
+  },
+  "new_identity_training_allowed": false,
+  "models_fitted": false,
+  "classification_or_identification_gain_measured": false,
+  "heldout_acquisitions_excluded_from_eligible_training_file": true,
+  "source_structures_are_labels_for_training_or_curation_only": true,
+  "foundation_pretraining_overlap": "Unresolved; FIORA uses MSnLib, so this source is not treated as independent validation",
+  "pandas_imported": false,
+  "seconds": 111.17498637400001
+}
