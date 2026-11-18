@@ -90,9 +90,12 @@ for index,(slug,name,filename) in enumerate(jobs):
     folder=OUT/name;folder.mkdir(exist_ok=True);notebook=BASE/'kaggle'/slug/'notebook.ipynb'
     if index==1 and not (folder/'push_receipt.json').exists():
         # Do not repeat an ambiguous or previously launched mutation.
+        if (folder/'push_intent.json').exists():
+            raise SystemExit('A prior push intent needs reconciliation; no repeated mutation.')
         (folder/'push_intent.json').write_text(json.dumps({'utc':now(),'slug':slug,'notebook_sha256':sha(notebook)},indent=2))
         result=api.kernels_push(str(notebook.parent),timeout=3600)
         (folder/'push_receipt.json').write_text(json.dumps({'utc':now(),'result':str(result),'notebook_sha256':sha(notebook)},indent=2))
+        if getattr(result,'error',None):raise SystemExit('Remote push rejected; receipt preserved.')
     started=time.monotonic()
     while True:
         status=read(api.kernels_status,'develuse/'+slug);state=getattr(status.status,'name',str(status.status));receipt={'utc':now(),'slug':slug,'status':state}
