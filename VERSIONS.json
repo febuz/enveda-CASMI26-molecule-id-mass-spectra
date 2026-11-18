@@ -2502,5 +2502,37 @@
     "notes": "Automatically collected completed remote receipt; no new result inferred from a running job.",
     "cv_dev_mrr25": 0.3873640791938985,
     "updated_utc": "2026-11-18T05:11:14.778361+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T05:15:10.065383+00:00",
+    "git_commit": "eab76e4ca6b0a049a8cad57cf7043873779ae85d",
+    "code_sha256": "b2626b9e01d5533e2e6a06741c43a907483bf558da9d2002a561377d43304640",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.casmi26-mist-frozen-confirmation.v1",
+    "status": "completed_frozen_neural_confirmation",
+    "kernel_version": 1,
+    "model": "casmi26-mist-frozen-confirmation",
+    "kaggle_tested": true,
+    "local_tested": false,
+    "kaggle_runtime_seconds": 158.60170869100006,
+    "pandas_imported": false,
+    "official_submission_requested": false,
+    "gold_probability": null,
+    "validation_protocol": "See versioned confirmation_report.json; source and role kept separate from official scores",
+    "notes": "Fresh own tuning identities with references excluded; target catalogue coverage is conditional; foundation pretraining overlap unknown.",
+    "cv_holdout_mrr25": 0.33490788427822826,
+    "holdout_molecules": 128,
+    "mrr_absolute_delta": -0.34326328049449906,
+    "mrr_delta_ci95": [
+      -0.41326519159157055,
+      -0.27207702006056517
+    ],
+    "top1": 0.203125,
+    "top25": 0.7109375,
+    "updated_utc": "2026-11-18T05:15:10.065402+00:00"
   }
 ]
