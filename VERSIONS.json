@@ -4077,7 +4077,7 @@
     "local_tested": false,
     "official_submission_requested": false,
     "notes": "Class accuracy/AUC/calibration only. No identification MRR measured, no ranking experts or competition deployment promoted. Separate scaffold validation and noise control.",
-    "updated_utc": "2026-11-18T13:13:39.540319+00:00",
+    "updated_utc": "2026-11-18T13:26:45.905855+00:00",
     "code_source_path": "experiments/generalization_20261118/train_ring_router.py",
     "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit",
     "kaggle_runtime_seconds": 47.41876891999999,
@@ -4139,7 +4139,14 @@
         }
       }
     },
-    "pandas_imported": false
+    "pandas_imported": false,
+    "ring_class_accuracy": 0.3475336322869955,
+    "ring_class_top2_accuracy": 0.5582959641255605,
+    "ring_class_macro_auc": 0.7267977853274618,
+    "ring_class_log_loss": 1.7041087098026801,
+    "ring_class_brier": 0.7739282517890375,
+    "ring_class_ece": 0.05851106659162844,
+    "dataset_version": "ring-family-training-data/v2;3255 parents;scaffold-grouped"
   },
   {
     "recorded_utc": "2026-11-18T13:12:22.258807+00:00",

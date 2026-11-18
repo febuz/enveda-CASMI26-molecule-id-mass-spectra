@@ -63,7 +63,10 @@ try:
         if s=='COMPLETE':break
         time.sleep(45)
     r=collect(ref,'ring_router_report.json');save(OUT/'final_outcome.json',r)
+    cv=r['variants'][r['chosen_by_development']]['scaffold_validation']
     record({'version':'2026-11-18.ring_router.synapse.v'+str(version),'status':r['status'],'kaggle_tested':True,'kaggle_runtime_seconds':r['seconds'],
+        'ring_class_accuracy':cv['accuracy'],'ring_class_top2_accuracy':cv['top2_accuracy'],'ring_class_macro_auc':cv['macro_ovr_auc_supported_classes'],
+        'ring_class_log_loss':cv['log_loss'],'ring_class_brier':cv['brier_multiclass'],'ring_class_ece':cv['ece_5bins'],
         'ring_classification_validation':r['variants'][r['chosen_by_development']]['scaffold_validation'],'pandas_imported':r['pandas_imported'],
         'notes':'Class accuracy/AUC/calibration only. No identification MRR measured, no ranking experts or competition deployment promoted. Separate scaffold validation and noise control.'})
     with (ROOT/'docs/RING_FAMILY_SPECIALISTS_2026-11-18.rst').open('a') as stream:stream.write('\nMeasured classification outcome\n-------------------------------\n\n'+json.dumps(r,indent=2)+'\n')
