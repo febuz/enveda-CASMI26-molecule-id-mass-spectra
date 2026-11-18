@@ -201,3 +201,22 @@ the small per-identity metrics, records all eight versions, publishes privately
 and then starts the four-setting generation-coverage experiment. It does not
 open sealed confirmation, train locally, repeat ambiguous remote mutations,
 or submit a research candidate.
+
+Measured shortlist results (v2)
+--------------------------------
+
+Remote baseline MRR@25 0.2834007901; top1 0.216867. All332 identities retained.
+Worker duration 56.860s shared across the whole batch; no GPU, pandas or fitting.
+
+* network025: MRR 0.2884710713; delta +0.0050702811; top1 0.219880; worst postprocessor noise drop 0.000753.
+* network035: MRR 0.2954991837; delta +0.0120983936; top1 0.231928; worst postprocessor noise drop 0.003765.
+* massgate5: MRR 0.2886490559; delta +0.0052482658; top1 0.225904; worst postprocessor noise drop 0.000000.
+* singlecut025: MRR 0.2855201651; delta +0.0021193749; top1 0.222892; worst postprocessor noise drop 0.001594.
+* twocut025: MRR 0.2844316995; delta +0.0010309094; top1 0.219880; worst postprocessor noise drop 0.000753.
+* rarity025: MRR 0.2852316191; delta +0.0018308290; top1 0.219880; worst postprocessor noise drop 0.001610.
+* electron_shift025: MRR 0.2844316995; delta +0.0010309094; top1 0.219880; worst postprocessor noise drop 0.000753.
+* network_placebo025: MRR 0.2833796167; delta -0.0000211735; top1 0.216867; worst postprocessor noise drop 0.000022.
+
+Detailed identity/component and familywise intervals are in the small JSON receipt.
+Fast-version placebo component intervals use the actual permuted graph membership.
+No method is automatically selected or promoted by these development results.
