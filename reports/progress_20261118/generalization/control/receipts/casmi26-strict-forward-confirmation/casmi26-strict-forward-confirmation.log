@@ -1,0 +1,483 @@
+[{"stream_name":"stderr","time":12.398984682,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.399231467,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.399248021,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.399252942,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.311229164,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.311302345,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.311324447,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.311331273,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.923884146,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":16.946544169,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":17.127380708,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":17.127428771,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":17.410165357,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":17.614890355,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":19.203179356,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":19.407188623,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":377.437557534,"data":"{\n"}
+,{"stream_name":"stdout","time":377.437616908,"data":"  \"status\": \"completed_once_frozen_primary_confirmation\",\n"}
+,{"stream_name":"stdout","time":377.437630827,"data":"  \"primary_method\": \"FIORA_quality40\",\n"}
+,{"stream_name":"stdout","time":377.437635065,"data":"  \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.437638714,"data":"    \"mrr25\": 0.4047845203968825,\n"}
+,{"stream_name":"stdout","time":377.43764328,"data":"    \"top1\": 0.3125,\n"}
+,{"stream_name":"stdout","time":377.437647436,"data":"    \"top5\": 0.50390625,\n"}
+,{"stream_name":"stdout","time":377.437650935,"data":"    \"top25\": 0.71484375,\n"}
+,{"stream_name":"stdout","time":377.437654367,"data":"    \"molecules\": 256\n"}
+,{"stream_name":"stdout","time":377.437657947,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.437661189,"data":"  \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.437664465,"data":"    \"mrr25\": 0.41575663045849165,\n"}
+,{"stream_name":"stdout","time":377.437668044,"data":"    \"top1\": 0.328125,\n"}
+,{"stream_name":"stdout","time":377.437671369,"data":"    \"top5\": 0.51171875,\n"}
+,{"stream_name":"stdout","time":377.437674676,"data":"    \"top25\": 0.71484375,\n"}
+,{"stream_name":"stdout","time":377.437677994,"data":"    \"molecules\": 256\n"}
+,{"stream_name":"stdout","time":377.437681328,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.437684569,"data":"  \"mrr_delta\": 0.010972110061609143,\n"}
+,{"stream_name":"stdout","time":377.437688194,"data":"  \"relative_mrr_change\": 0.02710605151316366,\n"}
+,{"stream_name":"stdout","time":377.437706249,"data":"  \"paired_identity_ci95\": [\n"}
+,{"stream_name":"stdout","time":377.437709318,"data":"    0.0026617132229494363,\n"}
+,{"stream_name":"stdout","time":377.437711961,"data":"    0.021153152435034323\n"}
+,{"stream_name":"stdout","time":377.437714654,"data":"  ],\n"}
+,{"stream_name":"stdout","time":377.437717193,"data":"  \"improved_identities\": 10,\n"}
+,{"stream_name":"stdout","time":377.437719885,"data":"  \"worsened_identities\": 2,\n"}
+,{"stream_name":"stdout","time":377.437722613,"data":"  \"subgroups\": {\n"}
+,{"stream_name":"stdout","time":377.437725322,"data":"    \"enveda-180\": {\n"}
+,{"stream_name":"stdout","time":377.437727965,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.437730726,"data":"        \"mrr25\": 0.3810934980052627,\n"}
+,{"stream_name":"stdout","time":377.4377335,"data":"        \"top1\": 0.2727272727272727,\n"}
+,{"stream_name":"stdout","time":377.437736326,"data":"        \"top5\": 0.5151515151515151,\n"}
+,{"stream_name":"stdout","time":377.437739071,"data":"        \"top25\": 0.6666666666666666,\n"}
+,{"stream_name":"stdout","time":377.43774177,"data":"        \"molecules\": 33\n"}
+,{"stream_name":"stdout","time":377.437744495,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437747185,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.43774985,"data":"        \"mrr25\": 0.39624501315677785,\n"}
+,{"stream_name":"stdout","time":377.437753252,"data":"        \"top1\": 0.30303030303030304,\n"}
+,{"stream_name":"stdout","time":377.437755966,"data":"        \"top5\": 0.5151515151515151,\n"}
+,{"stream_name":"stdout","time":377.437758634,"data":"        \"top25\": 0.6666666666666666,\n"}
+,{"stream_name":"stdout","time":377.43776133,"data":"        \"molecules\": 33\n"}
+,{"stream_name":"stdout","time":377.437763997,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437766595,"data":"      \"delta\": 0.015151515151515152\n"}
+,{"stream_name":"stdout","time":377.4377693,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.437771918,"data":"    \"pluskal_ms2\": {\n"}
+,{"stream_name":"stdout","time":377.437774584,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.43777725,"data":"        \"mrr25\": 0.4346350078492936,\n"}
+,{"stream_name":"stdout","time":377.43777994,"data":"        \"top1\": 0.35714285714285715,\n"}
+,{"stream_name":"stdout","time":377.437782758,"data":"        \"top5\": 0.5,\n"}
+,{"stream_name":"stdout","time":377.437785435,"data":"        \"top25\": 0.7142857142857143,\n"}
+,{"stream_name":"stdout","time":377.437788083,"data":"        \"molecules\": 28\n"}
+,{"stream_name":"stdout","time":377.437790722,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437793283,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.437795943,"data":"        \"mrr25\": 0.47451596023024595,\n"}
+,{"stream_name":"stdout","time":377.437798621,"data":"        \"top1\": 0.42857142857142855,\n"}
+,{"stream_name":"stdout","time":377.437801288,"data":"        \"top5\": 0.5357142857142857,\n"}
+,{"stream_name":"stdout","time":377.437804021,"data":"        \"top25\": 0.7142857142857143,\n"}
+,{"stream_name":"stdout","time":377.437806697,"data":"        \"molecules\": 28\n"}
+,{"stream_name":"stdout","time":377.437809317,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.43786026,"data":"      \"delta\": 0.03988095238095237\n"}
+,{"stream_name":"stdout","time":377.437864489,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.437868535,"data":"    \"gnps\": {\n"}
+,{"stream_name":"stdout","time":377.437872514,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.43788757,"data":"        \"mrr25\": 0.4190327380952381,\n"}
+,{"stream_name":"stdout","time":377.437890537,"data":"        \"top1\": 0.34375,\n"}
+,{"stream_name":"stdout","time":377.437893245,"data":"        \"top5\": 0.53125,\n"}
+,{"stream_name":"stdout","time":377.437895876,"data":"        \"top25\": 0.75,\n"}
+,{"stream_name":"stdout","time":377.437898554,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.437901299,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437903887,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.437906635,"data":"        \"mrr25\": 0.4432142857142857,\n"}
+,{"stream_name":"stdout","time":377.437909313,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.437918258,"data":"        \"top5\": 0.53125,\n"}
+,{"stream_name":"stdout","time":377.437921046,"data":"        \"top25\": 0.75,\n"}
+,{"stream_name":"stdout","time":377.437923709,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.437926357,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437929025,"data":"      \"delta\": 0.02418154761904762\n"}
+,{"stream_name":"stdout","time":377.43793173,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.437934332,"data":"    \"spectraverse\": {\n"}
+,{"stream_name":"stdout","time":377.437937025,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.437939792,"data":"        \"mrr25\": 0.49004329004329006,\n"}
+,{"stream_name":"stdout","time":377.437942555,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.437947731,"data":"        \"top5\": 0.5625,\n"}
+,{"stream_name":"stdout","time":377.437950522,"data":"        \"top25\": 0.90625,\n"}
+,{"stream_name":"stdout","time":377.437953325,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.43795597,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437962173,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.437965218,"data":"        \"mrr25\": 0.5028273809523809,\n"}
+,{"stream_name":"stdout","time":377.437968,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.437970813,"data":"        \"top5\": 0.59375,\n"}
+,{"stream_name":"stdout","time":377.437974456,"data":"        \"top25\": 0.90625,\n"}
+,{"stream_name":"stdout","time":377.437977183,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.437980019,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.437982692,"data":"      \"delta\": 0.012784090909090908\n"}
+,{"stream_name":"stdout","time":377.437985529,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.437988198,"data":"    \"riken\": {\n"}
+,{"stream_name":"stdout","time":377.43799083,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.437993673,"data":"        \"mrr25\": 0.3151564973815613,\n"}
+,{"stream_name":"stdout","time":377.437996443,"data":"        \"top1\": 0.21739130434782608,\n"}
+,{"stream_name":"stdout","time":377.437999234,"data":"        \"top5\": 0.43478260869565216,\n"}
+,{"stream_name":"stdout","time":377.438002968,"data":"        \"top25\": 0.6521739130434783,\n"}
+,{"stream_name":"stdout","time":377.43800568,"data":"        \"molecules\": 23\n"}
+,{"stream_name":"stdout","time":377.438008467,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438011144,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438013902,"data":"        \"mrr25\": 0.31549750334916576,\n"}
+,{"stream_name":"stdout","time":377.438019537,"data":"        \"top1\": 0.21739130434782608,\n"}
+,{"stream_name":"stdout","time":377.438022661,"data":"        \"top5\": 0.43478260869565216,\n"}
+,{"stream_name":"stdout","time":377.438025424,"data":"        \"top25\": 0.6521739130434783,\n"}
+,{"stream_name":"stdout","time":377.438028128,"data":"        \"molecules\": 23\n"}
+,{"stream_name":"stdout","time":377.43803085,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438033658,"data":"      \"delta\": 0.00034100596760443307\n"}
+,{"stream_name":"stdout","time":377.438036922,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438039779,"data":"    \"massbank\": {\n"}
+,{"stream_name":"stdout","time":377.438042493,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438045252,"data":"        \"mrr25\": 0.3421829836829836,\n"}
+,{"stream_name":"stdout","time":377.438047923,"data":"        \"top1\": 0.2,\n"}
+,{"stream_name":"stdout","time":377.43805066,"data":"        \"top5\": 0.52,\n"}
+,{"stream_name":"stdout","time":377.438053421,"data":"        \"top25\": 0.68,\n"}
+,{"stream_name":"stdout","time":377.438056088,"data":"        \"molecules\": 25\n"}
+,{"stream_name":"stdout","time":377.438058731,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438061961,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438064613,"data":"        \"mrr25\": 0.3419052059052059,\n"}
+,{"stream_name":"stdout","time":377.438067272,"data":"        \"top1\": 0.2,\n"}
+,{"stream_name":"stdout","time":377.438069921,"data":"        \"top5\": 0.52,\n"}
+,{"stream_name":"stdout","time":377.438072558,"data":"        \"top25\": 0.68,\n"}
+,{"stream_name":"stdout","time":377.438075218,"data":"        \"molecules\": 25\n"}
+,{"stream_name":"stdout","time":377.438077864,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438080457,"data":"      \"delta\": -0.0002777777777777779\n"}
+,{"stream_name":"stdout","time":377.438083141,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438085724,"data":"    \"mona\": {\n"}
+,{"stream_name":"stdout","time":377.438088741,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438091404,"data":"        \"mrr25\": 0.2614450961225155,\n"}
+,{"stream_name":"stdout","time":377.438094097,"data":"        \"top1\": 0.16129032258064516,\n"}
+,{"stream_name":"stdout","time":377.438096793,"data":"        \"top5\": 0.3548387096774194,\n"}
+,{"stream_name":"stdout","time":377.438099485,"data":"        \"top25\": 0.5161290322580645,\n"}
+,{"stream_name":"stdout","time":377.438102169,"data":"        \"molecules\": 31\n"}
+,{"stream_name":"stdout","time":377.438104807,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438107359,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438110016,"data":"        \"mrr25\": 0.2614450961225155,\n"}
+,{"stream_name":"stdout","time":377.438112739,"data":"        \"top1\": 0.16129032258064516,\n"}
+,{"stream_name":"stdout","time":377.43811545,"data":"        \"top5\": 0.3548387096774194,\n"}
+,{"stream_name":"stdout","time":377.438118144,"data":"        \"top25\": 0.5161290322580645,\n"}
+,{"stream_name":"stdout","time":377.438120837,"data":"        \"molecules\": 31\n"}
+,{"stream_name":"stdout","time":377.438123507,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438126067,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.438128756,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438131317,"data":"    \"drug_plus\": {\n"}
+,{"stream_name":"stdout","time":377.438133984,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438139862,"data":"        \"mrr25\": 0.7645454545454544,\n"}
+,{"stream_name":"stdout","time":377.438142741,"data":"        \"top1\": 0.7,\n"}
+,{"stream_name":"stdout","time":377.438145387,"data":"        \"top5\": 0.85,\n"}
+,{"stream_name":"stdout","time":377.438148046,"data":"        \"top25\": 0.9,\n"}
+,{"stream_name":"stdout","time":377.438150701,"data":"        \"molecules\": 20\n"}
+,{"stream_name":"stdout","time":377.438153348,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.43815591,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438158564,"data":"        \"mrr25\": 0.7645454545454544,\n"}
+,{"stream_name":"stdout","time":377.438161896,"data":"        \"top1\": 0.7,\n"}
+,{"stream_name":"stdout","time":377.438164537,"data":"        \"top5\": 0.85,\n"}
+,{"stream_name":"stdout","time":377.438167181,"data":"        \"top25\": 0.9,\n"}
+,{"stream_name":"stdout","time":377.438169845,"data":"        \"molecules\": 20\n"}
+,{"stream_name":"stdout","time":377.438172751,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438175444,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.438178108,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438180671,"data":"    \"msdial\": {\n"}
+,{"stream_name":"stdout","time":377.438183478,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438186171,"data":"        \"mrr25\": 0.37708861651169345,\n"}
+,{"stream_name":"stdout","time":377.438188968,"data":"        \"top1\": 0.34615384615384615,\n"}
+,{"stream_name":"stdout","time":377.438192062,"data":"        \"top5\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":377.438194966,"data":"        \"top25\": 0.6923076923076923,\n"}
+,{"stream_name":"stdout","time":377.438197636,"data":"        \"molecules\": 26\n"}
+,{"stream_name":"stdout","time":377.438200347,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438202905,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438205583,"data":"        \"mrr25\": 0.37687728937728937,\n"}
+,{"stream_name":"stdout","time":377.438208256,"data":"        \"top1\": 0.34615384615384615,\n"}
+,{"stream_name":"stdout","time":377.438210939,"data":"        \"top5\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":377.438213608,"data":"        \"top25\": 0.6923076923076923,\n"}
+,{"stream_name":"stdout","time":377.438216376,"data":"        \"molecules\": 26\n"}
+,{"stream_name":"stdout","time":377.4382191,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438221763,"data":"      \"delta\": -0.0002113271344040578\n"}
+,{"stream_name":"stdout","time":377.438224465,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438227042,"data":"    \"enveda-np-examples\": {\n"}
+,{"stream_name":"stdout","time":377.438229754,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438232404,"data":"        \"mrr25\": 0.1111111111111111,\n"}
+,{"stream_name":"stdout","time":377.438235085,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438237733,"data":"        \"top5\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438240372,"data":"        \"top25\": 1.0,\n"}
+,{"stream_name":"stdout","time":377.438243026,"data":"        \"molecules\": 1\n"}
+,{"stream_name":"stdout","time":377.438245671,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438248219,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.438250868,"data":"        \"mrr25\": 0.125,\n"}
+,{"stream_name":"stdout","time":377.438253538,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438258742,"data":"        \"top5\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438261594,"data":"        \"top25\": 1.0,\n"}
+,{"stream_name":"stdout","time":377.438264238,"data":"        \"molecules\": 1\n"}
+,{"stream_name":"stdout","time":377.438266893,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438269462,"data":"      \"delta\": 0.013888888888888895\n"}
+,{"stream_name":"stdout","time":377.438272152,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.438275388,"data":"    \"masaryk\": {\n"}
+,{"stream_name":"stdout","time":377.438278016,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.438280677,"data":"        \"mrr25\": 0.13484848484848483,\n"}
+,{"stream_name":"stdout","time":377.438283344,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438286965,"data":"        \"top5\": 0.4,\n"}
+,{"stream_name":"stdout","time":377.438289626,"data":"        \"top25\": 0.6,\n"}
+,{"stream_name":"stdout","time":377.438292385,"data":"        \"molecules\": 5\n"}
+,{"stream_name":"stdout","time":377.438295039,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.43829759,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.43830038,"data":"        \"mrr25\": 0.13484848484848483,\n"}
+,{"stream_name":"stdout","time":377.438303097,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.438305733,"data":"        \"top5\": 0.4,\n"}
+,{"stream_name":"stdout","time":377.438308382,"data":"        \"top25\": 0.6,\n"}
+,{"stream_name":"stdout","time":377.438311124,"data":"        \"molecules\": 5\n"}
+,{"stream_name":"stdout","time":377.438313779,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.438316332,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.438318977,"data":"    }\n"}
+,{"stream_name":"stdout","time":377.438321734,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.43832433,"data":"  \"reference_exclusion_mask_verified\": true,\n"}
+,{"stream_name":"stdout","time":377.438327122,"data":"  \"candidate_failure_fraction\": 0.0034653465346534654,\n"}
+,{"stream_name":"stdout","time":377.438329934,"data":"  \"eligible_for_full_competition_test\": true,\n"}
+,{"stream_name":"stdout","time":377.438332674,"data":"  \"full_400_offline_inference_tested\": false,\n"}
+,{"stream_name":"stdout","time":377.438335405,"data":"  \"new_method_noise_robustness_tested\": false,\n"}
+,{"stream_name":"stdout","time":377.438338142,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":377.438340925,"data":"  \"foundation_pretraining_overlap\": \"Unknown; project selection/training pools excluded, target structures preexist in catalogue\",\n"}
+,{"stream_name":"stdout","time":377.438345411,"data":"  \"selected_configuration_changed\": false,\n"}
+,{"stream_name":"stdout","time":377.438349985,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":377.438352731,"data":"  \"selection_sha256\": \"6b523be803136eac9ff3511b7a9403bdbd7d74d810969682e3486f59aff2517c\",\n"}
+,{"stream_name":"stdout","time":377.43835558,"data":"  \"new_locked_labels_now_consumed\": true,\n"}
+,{"stream_name":"stdout","time":377.438358284,"data":"  \"old_augmentation_locked128_opened\": false,\n"}
+,{"stream_name":"stdout","time":377.43836096,"data":"  \"official_score\": null,\n"}
+,{"stream_name":"stdout","time":377.438363623,"data":"  \"seconds\": 354.81942322199995\n"}
+,{"stream_name":"stdout","time":377.438366304,"data":"}\n"}
+,{"stream_name":"stdout","time":377.644084553,"data":"{\n"}
+,{"stream_name":"stdout","time":377.644118846,"data":"  \"status\": \"completed_once_frozen_primary_confirmation\",\n"}
+,{"stream_name":"stdout","time":377.644150799,"data":"  \"primary_method\": \"FIORA_quality40\",\n"}
+,{"stream_name":"stdout","time":377.644157063,"data":"  \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644161972,"data":"    \"mrr25\": 0.4047845203968825,\n"}
+,{"stream_name":"stdout","time":377.644166531,"data":"    \"top1\": 0.3125,\n"}
+,{"stream_name":"stdout","time":377.644171019,"data":"    \"top5\": 0.50390625,\n"}
+,{"stream_name":"stdout","time":377.64417495,"data":"    \"top25\": 0.71484375,\n"}
+,{"stream_name":"stdout","time":377.644178929,"data":"    \"molecules\": 256\n"}
+,{"stream_name":"stdout","time":377.644182849,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.644186565,"data":"  \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644190544,"data":"    \"mrr25\": 0.41575663045849165,\n"}
+,{"stream_name":"stdout","time":377.644194698,"data":"    \"top1\": 0.328125,\n"}
+,{"stream_name":"stdout","time":377.644200596,"data":"    \"top5\": 0.51171875,\n"}
+,{"stream_name":"stdout","time":377.644209825,"data":"    \"top25\": 0.71484375,\n"}
+,{"stream_name":"stdout","time":377.64421249,"data":"    \"molecules\": 256\n"}
+,{"stream_name":"stdout","time":377.644215288,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.644217933,"data":"  \"mrr_delta\": 0.010972110061609143,\n"}
+,{"stream_name":"stdout","time":377.644220673,"data":"  \"relative_mrr_change\": 0.02710605151316366,\n"}
+,{"stream_name":"stdout","time":377.644223395,"data":"  \"paired_identity_ci95\": [\n"}
+,{"stream_name":"stdout","time":377.644226145,"data":"    0.0026617132229494363,\n"}
+,{"stream_name":"stdout","time":377.644228894,"data":"    0.021153152435034323\n"}
+,{"stream_name":"stdout","time":377.644246076,"data":"  ],\n"}
+,{"stream_name":"stdout","time":377.644250446,"data":"  \"improved_identities\": 10,\n"}
+,{"stream_name":"stdout","time":377.644255189,"data":"  \"worsened_identities\": 2,\n"}
+,{"stream_name":"stdout","time":377.644259915,"data":"  \"subgroups\": {\n"}
+,{"stream_name":"stdout","time":377.644264696,"data":"    \"enveda-180\": {\n"}
+,{"stream_name":"stdout","time":377.644268437,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644273146,"data":"        \"mrr25\": 0.3810934980052627,\n"}
+,{"stream_name":"stdout","time":377.644277744,"data":"        \"top1\": 0.2727272727272727,\n"}
+,{"stream_name":"stdout","time":377.644281864,"data":"        \"top5\": 0.5151515151515151,\n"}
+,{"stream_name":"stdout","time":377.644285753,"data":"        \"top25\": 0.6666666666666666,\n"}
+,{"stream_name":"stdout","time":377.644289666,"data":"        \"molecules\": 33\n"}
+,{"stream_name":"stdout","time":377.644293943,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644297757,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644301499,"data":"        \"mrr25\": 0.39624501315677785,\n"}
+,{"stream_name":"stdout","time":377.644305508,"data":"        \"top1\": 0.30303030303030304,\n"}
+,{"stream_name":"stdout","time":377.64430936,"data":"        \"top5\": 0.5151515151515151,\n"}
+,{"stream_name":"stdout","time":377.644313331,"data":"        \"top25\": 0.6666666666666666,\n"}
+,{"stream_name":"stdout","time":377.644317186,"data":"        \"molecules\": 33\n"}
+,{"stream_name":"stdout","time":377.644321112,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644331263,"data":"      \"delta\": 0.015151515151515152\n"}
+,{"stream_name":"stdout","time":377.644348876,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644359022,"data":"    \"pluskal_ms2\": {\n"}
+,{"stream_name":"stdout","time":377.644363532,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644368177,"data":"        \"mrr25\": 0.4346350078492936,\n"}
+,{"stream_name":"stdout","time":377.644372706,"data":"        \"top1\": 0.35714285714285715,\n"}
+,{"stream_name":"stdout","time":377.644376743,"data":"        \"top5\": 0.5,\n"}
+,{"stream_name":"stdout","time":377.644380621,"data":"        \"top25\": 0.7142857142857143,\n"}
+,{"stream_name":"stdout","time":377.644384579,"data":"        \"molecules\": 28\n"}
+,{"stream_name":"stdout","time":377.644388417,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644392211,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644396206,"data":"        \"mrr25\": 0.47451596023024595,\n"}
+,{"stream_name":"stdout","time":377.644400252,"data":"        \"top1\": 0.42857142857142855,\n"}
+,{"stream_name":"stdout","time":377.644404127,"data":"        \"top5\": 0.5357142857142857,\n"}
+,{"stream_name":"stdout","time":377.644408052,"data":"        \"top25\": 0.7142857142857143,\n"}
+,{"stream_name":"stdout","time":377.644411958,"data":"        \"molecules\": 28\n"}
+,{"stream_name":"stdout","time":377.644415873,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644419644,"data":"      \"delta\": 0.03988095238095237\n"}
+,{"stream_name":"stdout","time":377.644423749,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644429472,"data":"    \"gnps\": {\n"}
+,{"stream_name":"stdout","time":377.644437834,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644455123,"data":"        \"mrr25\": 0.4190327380952381,\n"}
+,{"stream_name":"stdout","time":377.644459984,"data":"        \"top1\": 0.34375,\n"}
+,{"stream_name":"stdout","time":377.644464487,"data":"        \"top5\": 0.53125,\n"}
+,{"stream_name":"stdout","time":377.644469793,"data":"        \"top25\": 0.75,\n"}
+,{"stream_name":"stdout","time":377.644474138,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.644478751,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644482527,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644486484,"data":"        \"mrr25\": 0.4432142857142857,\n"}
+,{"stream_name":"stdout","time":377.644490317,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.644494146,"data":"        \"top5\": 0.53125,\n"}
+,{"stream_name":"stdout","time":377.644498024,"data":"        \"top25\": 0.75,\n"}
+,{"stream_name":"stdout","time":377.644502021,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.64450585,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644509495,"data":"      \"delta\": 0.02418154761904762\n"}
+,{"stream_name":"stdout","time":377.644513328,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.64451701,"data":"    \"spectraverse\": {\n"}
+,{"stream_name":"stdout","time":377.644520745,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644524662,"data":"        \"mrr25\": 0.49004329004329006,\n"}
+,{"stream_name":"stdout","time":377.644528436,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.644535947,"data":"        \"top5\": 0.5625,\n"}
+,{"stream_name":"stdout","time":377.644555777,"data":"        \"top25\": 0.90625,\n"}
+,{"stream_name":"stdout","time":377.644559829,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.644563481,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644567148,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644575819,"data":"        \"mrr25\": 0.5028273809523809,\n"}
+,{"stream_name":"stdout","time":377.644579954,"data":"        \"top1\": 0.375,\n"}
+,{"stream_name":"stdout","time":377.644583596,"data":"        \"top5\": 0.59375,\n"}
+,{"stream_name":"stdout","time":377.644587153,"data":"        \"top25\": 0.90625,\n"}
+,{"stream_name":"stdout","time":377.644590869,"data":"        \"molecules\": 32\n"}
+,{"stream_name":"stdout","time":377.644594637,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644598463,"data":"      \"delta\": 0.012784090909090908\n"}
+,{"stream_name":"stdout","time":377.644602766,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644607154,"data":"    \"riken\": {\n"}
+,{"stream_name":"stdout","time":377.644610958,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644615407,"data":"        \"mrr25\": 0.3151564973815613,\n"}
+,{"stream_name":"stdout","time":377.644619721,"data":"        \"top1\": 0.21739130434782608,\n"}
+,{"stream_name":"stdout","time":377.644624447,"data":"        \"top5\": 0.43478260869565216,\n"}
+,{"stream_name":"stdout","time":377.644629009,"data":"        \"top25\": 0.6521739130434783,\n"}
+,{"stream_name":"stdout","time":377.644632851,"data":"        \"molecules\": 23\n"}
+,{"stream_name":"stdout","time":377.64463687800003,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644640593,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644644529,"data":"        \"mrr25\": 0.31549750334916576,\n"}
+,{"stream_name":"stdout","time":377.644648321,"data":"        \"top1\": 0.21739130434782608,\n"}
+,{"stream_name":"stdout","time":377.644652155,"data":"        \"top5\": 0.43478260869565216,\n"}
+,{"stream_name":"stdout","time":377.644655986,"data":"        \"top25\": 0.6521739130434783,\n"}
+,{"stream_name":"stdout","time":377.644659866,"data":"        \"molecules\": 23\n"}
+,{"stream_name":"stdout","time":377.644663722,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.64466746,"data":"      \"delta\": 0.00034100596760443307\n"}
+,{"stream_name":"stdout","time":377.644671422,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644675046,"data":"    \"massbank\": {\n"}
+,{"stream_name":"stdout","time":377.644678881,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644682814,"data":"        \"mrr25\": 0.3421829836829836,\n"}
+,{"stream_name":"stdout","time":377.64470386,"data":"        \"top1\": 0.2,\n"}
+,{"stream_name":"stdout","time":377.644708607,"data":"        \"top5\": 0.52,\n"}
+,{"stream_name":"stdout","time":377.644713214,"data":"        \"top25\": 0.68,\n"}
+,{"stream_name":"stdout","time":377.644717337,"data":"        \"molecules\": 25\n"}
+,{"stream_name":"stdout","time":377.644721984,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644726304,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644730244,"data":"        \"mrr25\": 0.3419052059052059,\n"}
+,{"stream_name":"stdout","time":377.644734142,"data":"        \"top1\": 0.2,\n"}
+,{"stream_name":"stdout","time":377.644738019,"data":"        \"top5\": 0.52,\n"}
+,{"stream_name":"stdout","time":377.644741877,"data":"        \"top25\": 0.68,\n"}
+,{"stream_name":"stdout","time":377.644745638,"data":"        \"molecules\": 25\n"}
+,{"stream_name":"stdout","time":377.64474944,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644753119,"data":"      \"delta\": -0.0002777777777777779\n"}
+,{"stream_name":"stdout","time":377.644757085,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644760786,"data":"    \"mona\": {\n"}
+,{"stream_name":"stdout","time":377.644769459,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644773522,"data":"        \"mrr25\": 0.2614450961225155,\n"}
+,{"stream_name":"stdout","time":377.644777377,"data":"        \"top1\": 0.16129032258064516,\n"}
+,{"stream_name":"stdout","time":377.644781417,"data":"        \"top5\": 0.3548387096774194,\n"}
+,{"stream_name":"stdout","time":377.644792031,"data":"        \"top25\": 0.5161290322580645,\n"}
+,{"stream_name":"stdout","time":377.644808891,"data":"        \"molecules\": 31\n"}
+,{"stream_name":"stdout","time":377.644813377,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644835956,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644841888,"data":"        \"mrr25\": 0.2614450961225155,\n"}
+,{"stream_name":"stdout","time":377.644846065,"data":"        \"top1\": 0.16129032258064516,\n"}
+,{"stream_name":"stdout","time":377.644850013,"data":"        \"top5\": 0.3548387096774194,\n"}
+,{"stream_name":"stdout","time":377.644853908,"data":"        \"top25\": 0.5161290322580645,\n"}
+,{"stream_name":"stdout","time":377.644862438,"data":"        \"molecules\": 31\n"}
+,{"stream_name":"stdout","time":377.6448665,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644870208,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.644874064,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644877868,"data":"    \"drug_plus\": {\n"}
+,{"stream_name":"stdout","time":377.644881687,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644885505,"data":"        \"mrr25\": 0.7645454545454544,\n"}
+,{"stream_name":"stdout","time":377.644889339,"data":"        \"top1\": 0.7,\n"}
+,{"stream_name":"stdout","time":377.644893237,"data":"        \"top5\": 0.85,\n"}
+,{"stream_name":"stdout","time":377.644897177,"data":"        \"top25\": 0.9,\n"}
+,{"stream_name":"stdout","time":377.644902994,"data":"        \"molecules\": 20\n"}
+,{"stream_name":"stdout","time":377.644923175,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644927561,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.644932432,"data":"        \"mrr25\": 0.7645454545454544,\n"}
+,{"stream_name":"stdout","time":377.644936488,"data":"        \"top1\": 0.7,\n"}
+,{"stream_name":"stdout","time":377.644941162,"data":"        \"top5\": 0.85,\n"}
+,{"stream_name":"stdout","time":377.6449459,"data":"        \"top25\": 0.9,\n"}
+,{"stream_name":"stdout","time":377.644950355,"data":"        \"molecules\": 20\n"}
+,{"stream_name":"stdout","time":377.644954557,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644958837,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.644962997,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.644966781,"data":"    \"msdial\": {\n"}
+,{"stream_name":"stdout","time":377.64497069,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.644974665,"data":"        \"mrr25\": 0.37708861651169345,\n"}
+,{"stream_name":"stdout","time":377.644978622,"data":"        \"top1\": 0.34615384615384615,\n"}
+,{"stream_name":"stdout","time":377.644983683,"data":"        \"top5\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":377.644987776,"data":"        \"top25\": 0.6923076923076923,\n"}
+,{"stream_name":"stdout","time":377.644991598,"data":"        \"molecules\": 26\n"}
+,{"stream_name":"stdout","time":377.644995464,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.644999197,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.645003061,"data":"        \"mrr25\": 0.37687728937728937,\n"}
+,{"stream_name":"stdout","time":377.645011928,"data":"        \"top1\": 0.34615384615384615,\n"}
+,{"stream_name":"stdout","time":377.64501746,"data":"        \"top5\": 0.38461538461538464,\n"}
+,{"stream_name":"stdout","time":377.645022032,"data":"        \"top25\": 0.6923076923076923,\n"}
+,{"stream_name":"stdout","time":377.645026805,"data":"        \"molecules\": 26\n"}
+,{"stream_name":"stdout","time":377.645031443,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.645035946,"data":"      \"delta\": -0.0002113271344040578\n"}
+,{"stream_name":"stdout","time":377.645039863,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.645043662,"data":"    \"enveda-np-examples\": {\n"}
+,{"stream_name":"stdout","time":377.645047562,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.645051524,"data":"        \"mrr25\": 0.1111111111111111,\n"}
+,{"stream_name":"stdout","time":377.645083817,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.645087702,"data":"        \"top5\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.645091605,"data":"        \"top25\": 1.0,\n"}
+,{"stream_name":"stdout","time":377.645112928,"data":"        \"molecules\": 1\n"}
+,{"stream_name":"stdout","time":377.645117866,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.645122221,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.645126681,"data":"        \"mrr25\": 0.125,\n"}
+,{"stream_name":"stdout","time":377.645131469,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.645136247,"data":"        \"top5\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.645140321,"data":"        \"top25\": 1.0,\n"}
+,{"stream_name":"stdout","time":377.645144165,"data":"        \"molecules\": 1\n"}
+,{"stream_name":"stdout","time":377.645147956,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.645151687,"data":"      \"delta\": 0.013888888888888895\n"}
+,{"stream_name":"stdout","time":377.645155744,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.645159392,"data":"    \"masaryk\": {\n"}
+,{"stream_name":"stdout","time":377.645163304,"data":"      \"baseline\": {\n"}
+,{"stream_name":"stdout","time":377.645167227,"data":"        \"mrr25\": 0.13484848484848483,\n"}
+,{"stream_name":"stdout","time":377.645171162,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.64517493,"data":"        \"top5\": 0.4,\n"}
+,{"stream_name":"stdout","time":377.645178795,"data":"        \"top25\": 0.6,\n"}
+,{"stream_name":"stdout","time":377.645182626,"data":"        \"molecules\": 5\n"}
+,{"stream_name":"stdout","time":377.645186449,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.645190101,"data":"      \"selected\": {\n"}
+,{"stream_name":"stdout","time":377.645195748,"data":"        \"mrr25\": 0.13484848484848483,\n"}
+,{"stream_name":"stdout","time":377.645204665,"data":"        \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":377.645221448,"data":"        \"top5\": 0.4,\n"}
+,{"stream_name":"stdout","time":377.645225801,"data":"        \"top25\": 0.6,\n"}
+,{"stream_name":"stdout","time":377.645230545,"data":"        \"molecules\": 5\n"}
+,{"stream_name":"stdout","time":377.645234379,"data":"      },\n"}
+,{"stream_name":"stdout","time":377.645238781,"data":"      \"delta\": 0.0\n"}
+,{"stream_name":"stdout","time":377.645243264,"data":"    }\n"}
+,{"stream_name":"stdout","time":377.645246823,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.645250476,"data":"  \"reference_exclusion_mask_verified\": true,\n"}
+,{"stream_name":"stdout","time":377.645264267,"data":"  \"candidate_failure_fraction\": 0.0034653465346534654,\n"}
+,{"stream_name":"stdout","time":377.645268416,"data":"  \"eligible_for_full_competition_test\": true,\n"}
+,{"stream_name":"stdout","time":377.645272417,"data":"  \"full_400_offline_inference_tested\": false,\n"}
+,{"stream_name":"stdout","time":377.645276582,"data":"  \"new_method_noise_robustness_tested\": false,\n"}
+,{"stream_name":"stdout","time":377.645280571,"data":"  \"production_promoted\": false,\n"}
+,{"stream_name":"stdout","time":377.645284864,"data":"  \"foundation_pretraining_overlap\": \"Unknown; project selection/training pools excluded, target structures preexist in catalogue\",\n"}
+,{"stream_name":"stdout","time":377.645289388,"data":"  \"selected_configuration_changed\": false,\n"}
+,{"stream_name":"stdout","time":377.645293373,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":377.64529745,"data":"  \"selection_sha256\": \"6b523be803136eac9ff3511b7a9403bdbd7d74d810969682e3486f59aff2517c\",\n"}
+,{"stream_name":"stdout","time":377.645308734,"data":"  \"new_locked_labels_now_consumed\": true,\n"}
+,{"stream_name":"stdout","time":377.645325773,"data":"  \"old_augmentation_locked128_opened\": false,\n"}
+,{"stream_name":"stdout","time":377.645330681,"data":"  \"official_score\": null,\n"}
+,{"stream_name":"stdout","time":377.645334975,"data":"  \"seconds\": 354.81942322199995\n"}
+,{"stream_name":"stdout","time":377.645339101,"data":"}\n"}
+,{"stream_name":"stderr","time":381.422126486,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":381.422178854,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":381.673446515,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":381.673497776,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":382.757507989,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":382.854144248,"data":"[NbConvertApp] Writing 51073 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":386.425474958,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":387.197461169,"data":"[NbConvertApp] Writing 395082 bytes to __results__.html\n"}
+]

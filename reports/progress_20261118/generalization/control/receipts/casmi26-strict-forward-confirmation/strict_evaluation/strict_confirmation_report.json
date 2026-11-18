@@ -1,0 +1,229 @@
+{
+  "status": "completed_once_frozen_primary_confirmation",
+  "primary_method": "FIORA_quality40",
+  "baseline": {
+    "mrr25": 0.4047845203968825,
+    "top1": 0.3125,
+    "top5": 0.50390625,
+    "top25": 0.71484375,
+    "molecules": 256
+  },
+  "selected": {
+    "mrr25": 0.41575663045849165,
+    "top1": 0.328125,
+    "top5": 0.51171875,
+    "top25": 0.71484375,
+    "molecules": 256
+  },
+  "mrr_delta": 0.010972110061609143,
+  "relative_mrr_change": 0.02710605151316366,
+  "paired_identity_ci95": [
+    0.0026617132229494363,
+    0.021153152435034323
+  ],
+  "improved_identities": 10,
+  "worsened_identities": 2,
+  "subgroups": {
+    "enveda-180": {
+      "baseline": {
+        "mrr25": 0.3810934980052627,
+        "top1": 0.2727272727272727,
+        "top5": 0.5151515151515151,
+        "top25": 0.6666666666666666,
+        "molecules": 33
+      },
+      "selected": {
+        "mrr25": 0.39624501315677785,
+        "top1": 0.30303030303030304,
+        "top5": 0.5151515151515151,
+        "top25": 0.6666666666666666,
+        "molecules": 33
+      },
+      "delta": 0.015151515151515152
+    },
+    "pluskal_ms2": {
+      "baseline": {
+        "mrr25": 0.4346350078492936,
+        "top1": 0.35714285714285715,
+        "top5": 0.5,
+        "top25": 0.7142857142857143,
+        "molecules": 28
+      },
+      "selected": {
+        "mrr25": 0.47451596023024595,
+        "top1": 0.42857142857142855,
+        "top5": 0.5357142857142857,
+        "top25": 0.7142857142857143,
+        "molecules": 28
+      },
+      "delta": 0.03988095238095237
+    },
+    "gnps": {
+      "baseline": {
+        "mrr25": 0.4190327380952381,
+        "top1": 0.34375,
+        "top5": 0.53125,
+        "top25": 0.75,
+        "molecules": 32
+      },
+      "selected": {
+        "mrr25": 0.4432142857142857,
+        "top1": 0.375,
+        "top5": 0.53125,
+        "top25": 0.75,
+        "molecules": 32
+      },
+      "delta": 0.02418154761904762
+    },
+    "spectraverse": {
+      "baseline": {
+        "mrr25": 0.49004329004329006,
+        "top1": 0.375,
+        "top5": 0.5625,
+        "top25": 0.90625,
+        "molecules": 32
+      },
+      "selected": {
+        "mrr25": 0.5028273809523809,
+        "top1": 0.375,
+        "top5": 0.59375,
+        "top25": 0.90625,
+        "molecules": 32
+      },
+      "delta": 0.012784090909090908
+    },
+    "riken": {
+      "baseline": {
+        "mrr25": 0.3151564973815613,
+        "top1": 0.21739130434782608,
+        "top5": 0.43478260869565216,
+        "top25": 0.6521739130434783,
+        "molecules": 23
+      },
+      "selected": {
+        "mrr25": 0.31549750334916576,
+        "top1": 0.21739130434782608,
+        "top5": 0.43478260869565216,
+        "top25": 0.6521739130434783,
+        "molecules": 23
+      },
+      "delta": 0.00034100596760443307
+    },
+    "massbank": {
+      "baseline": {
+        "mrr25": 0.3421829836829836,
+        "top1": 0.2,
+        "top5": 0.52,
+        "top25": 0.68,
+        "molecules": 25
+      },
+      "selected": {
+        "mrr25": 0.3419052059052059,
+        "top1": 0.2,
+        "top5": 0.52,
+        "top25": 0.68,
+        "molecules": 25
+      },
+      "delta": -0.0002777777777777779
+    },
+    "mona": {
+      "baseline": {
+        "mrr25": 0.2614450961225155,
+        "top1": 0.16129032258064516,
+        "top5": 0.3548387096774194,
+        "top25": 0.5161290322580645,
+        "molecules": 31
+      },
+      "selected": {
+        "mrr25": 0.2614450961225155,
+        "top1": 0.16129032258064516,
+        "top5": 0.3548387096774194,
+        "top25": 0.5161290322580645,
+        "molecules": 31
+      },
+      "delta": 0.0
+    },
+    "drug_plus": {
+      "baseline": {
+        "mrr25": 0.7645454545454544,
+        "top1": 0.7,
+        "top5": 0.85,
+        "top25": 0.9,
+        "molecules": 20
+      },
+      "selected": {
+        "mrr25": 0.7645454545454544,
+        "top1": 0.7,
+        "top5": 0.85,
+        "top25": 0.9,
+        "molecules": 20
+      },
+      "delta": 0.0
+    },
+    "msdial": {
+      "baseline": {
+        "mrr25": 0.37708861651169345,
+        "top1": 0.34615384615384615,
+        "top5": 0.38461538461538464,
+        "top25": 0.6923076923076923,
+        "molecules": 26
+      },
+      "selected": {
+        "mrr25": 0.37687728937728937,
+        "top1": 0.34615384615384615,
+        "top5": 0.38461538461538464,
+        "top25": 0.6923076923076923,
+        "molecules": 26
+      },
+      "delta": -0.0002113271344040578
+    },
+    "enveda-np-examples": {
+      "baseline": {
+        "mrr25": 0.1111111111111111,
+        "top1": 0.0,
+        "top5": 0.0,
+        "top25": 1.0,
+        "molecules": 1
+      },
+      "selected": {
+        "mrr25": 0.125,
+        "top1": 0.0,
+        "top5": 0.0,
+        "top25": 1.0,
+        "molecules": 1
+      },
+      "delta": 0.013888888888888895
+    },
+    "masaryk": {
+      "baseline": {
+        "mrr25": 0.13484848484848483,
+        "top1": 0.0,
+        "top5": 0.4,
+        "top25": 0.6,
+        "molecules": 5
+      },
+      "selected": {
+        "mrr25": 0.13484848484848483,
+        "top1": 0.0,
+        "top5": 0.4,
+        "top25": 0.6,
+        "molecules": 5
+      },
+      "delta": 0.0
+    }
+  },
+  "reference_exclusion_mask_verified": true,
+  "candidate_failure_fraction": 0.0034653465346534654,
+  "eligible_for_full_competition_test": true,
+  "full_400_offline_inference_tested": false,
+  "new_method_noise_robustness_tested": false,
+  "production_promoted": false,
+  "foundation_pretraining_overlap": "Unknown; project selection/training pools excluded, target structures preexist in catalogue",
+  "selected_configuration_changed": false,
+  "pandas_imported": false,
+  "selection_sha256": "6b523be803136eac9ff3511b7a9403bdbd7d74d810969682e3486f59aff2517c",
+  "new_locked_labels_now_consumed": true,
+  "old_augmentation_locked128_opened": false,
+  "official_score": null,
+  "seconds": 354.81942322199995
+}
