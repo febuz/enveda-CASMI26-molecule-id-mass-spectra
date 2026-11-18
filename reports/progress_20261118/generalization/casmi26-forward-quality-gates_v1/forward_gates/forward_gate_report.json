@@ -1,0 +1,688 @@
+{
+  "status": "completed_development_quality_gates",
+  "cohorts": {
+    "external332": {
+      "quality40": {
+        "mrr25": 0.3125,
+        "baseline_mrr25": 0.296875,
+        "delta": 0.015625,
+        "top1": 0.25,
+        "exploratory_ci95": [
+          0.0,
+          0.046875
+        ]
+      },
+      "quality60": {
+        "mrr25": 0.2976190476190476,
+        "baseline_mrr25": 0.296875,
+        "delta": 0.0007440476190476187,
+        "top1": 0.25,
+        "exploratory_ci95": [
+          0.0,
+          0.002232142857142856
+        ]
+      },
+      "quality40_placebo": {
+        "mrr25": 0.2734375,
+        "baseline_mrr25": 0.296875,
+        "delta": -0.0234375,
+        "top1": 0.20833333333333334,
+        "exploratory_ci95": [
+          -0.06770833333333333,
+          0.0
+        ]
+      },
+      "quality60_placebo": {
+        "mrr25": 0.296875,
+        "baseline_mrr25": 0.296875,
+        "delta": 0.0,
+        "top1": 0.25,
+        "exploratory_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "consumed128": {
+      "quality40": {
+        "mrr25": 0.7847222222222222,
+        "baseline_mrr25": 0.71875,
+        "delta": 0.06597222222222222,
+        "top1": 0.7083333333333334,
+        "exploratory_ci95": [
+          -0.006944444444444445,
+          0.15625
+        ]
+      },
+      "quality60": {
+        "mrr25": 0.75,
+        "baseline_mrr25": 0.71875,
+        "delta": 0.03125,
+        "top1": 0.625,
+        "exploratory_ci95": [
+          0.0,
+          0.09375
+        ]
+      },
+      "quality40_placebo": {
+        "mrr25": 0.5962301587301587,
+        "baseline_mrr25": 0.71875,
+        "delta": -0.12251984126984128,
+        "top1": 0.4583333333333333,
+        "exploratory_ci95": [
+          -0.22668650793650794,
+          -0.034201388888888795
+        ]
+      },
+      "quality60_placebo": {
+        "mrr25": 0.6597222222222222,
+        "baseline_mrr25": 0.71875,
+        "delta": -0.05902777777777778,
+        "top1": 0.5,
+        "exploratory_ci95": [
+          -0.1527777777777778,
+          0.006944444444444443
+        ]
+      }
+    }
+  },
+  "chosen": "quality40",
+  "frozen_gate": {
+    "cosine": 0.4,
+    "margin": 0.05,
+    "matches": 3
+  },
+  "low_weight": 0.1,
+  "high_weight": 0.5,
+  "top_candidates": 20,
+  "native_CE": [
+    10,
+    20,
+    40
+  ],
+  "preserve_prefix": 0,
+  "exact_previous_prediction_parity": true,
+  "gate_details": [
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000250",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000250",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000197",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000197",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000235",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000235",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000131",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000131",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000268",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000268",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000148",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000148",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000173",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000173",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000297",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000297",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000203",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000203",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000227",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000227",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000179",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000179",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000184",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000184",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000230",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000230",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000243",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000243",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000192",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000192",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000055",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000055",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000204",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000204",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000082",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000082",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000112",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000112",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000226",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000226",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000220",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000220",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000168",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000168",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000088",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000088",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000177",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "external332",
+      "molecule_id": "external_000177",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000025",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000025",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000049",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000049",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000113",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000113",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000097",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000097",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000004",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000004",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000119",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000119",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000014",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000014",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000110",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000110",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000115",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000115",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000093",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000093",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000059",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000059",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000064",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000064",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000117",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000117",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000066",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000066",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000127",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000127",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000058",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000058",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000030",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000030",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000045",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000045",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000090",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000090",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000120",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000120",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000010",
+      "gate": "quality40",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000010",
+      "gate": "quality60",
+      "weight": 0.5
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000016",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000016",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000038",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000038",
+      "gate": "quality60",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000094",
+      "gate": "quality40",
+      "weight": 0.1
+    },
+    {
+      "cohort": "consumed128",
+      "molecule_id": "fresh_000094",
+      "gate": "quality60",
+      "weight": 0.1
+    }
+  ],
+  "scope": "Two fixed gates on48 already consumed development identities, not new confirmation",
+  "new_locked_inputs_mounted": false,
+  "pandas_imported": false,
+  "seconds": 90.50744084099995,
+  "production_promoted": false
+}

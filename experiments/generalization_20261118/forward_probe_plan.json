@@ -1,0 +1,34 @@
+{
+  "utc": "2026-11-18T06:03:28.126561+00:00",
+  "before_forward_ranking_results": true,
+  "cohorts": [
+    "consumed external332",
+    "consumed prior128"
+  ],
+  "sample": "24 input-supported identities per cohort, SHA(fiora20261118+id), no label-based sampling",
+  "top_candidates": 20,
+  "native_HCD_CE_grid": [
+    10,
+    20,
+    40
+  ],
+  "fusions": {
+    "preserve_baseline_prefix": [
+      0,
+      1,
+      3
+    ],
+    "new_weight": [
+      0.1,
+      0.25,
+      0.5
+    ]
+  },
+  "controls": [
+    "same score distribution permuted across candidates within query"
+  ],
+  "selection_policy": "Exploratory comparison; require nonnegative delta in BOTH cohorts, consider spectrum-blind controls and runtime. Freeze before fresh256 evaluation.",
+  "new_locked_inputs_attached": false,
+  "weights_unchanged": true,
+  "source_sha256": "a0b90d63b3bf3660ed26224a652a27cd0ac194392e32d75eecdabee181dfc73a"
+}

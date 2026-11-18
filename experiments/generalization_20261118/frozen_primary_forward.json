@@ -1,0 +1,28 @@
+{
+  "frozen_utc": "2026-11-18T09:38:19.960581+00:00",
+  "primary_method": "FIORA_quality40",
+  "gate": {
+    "cosine": 0.4,
+    "margin": 0.05,
+    "matches": 3
+  },
+  "low_weight": 0.1,
+  "high_weight": 0.5,
+  "candidate_cap": 20,
+  "native_CE": [
+    10,
+    20,
+    40
+  ],
+  "protect_prefix": 0,
+  "selection_data": "48 hash-selected, already-consumed development cases; primary fixed before strict256 labels are opened",
+  "selection_reason": "Both development cohorts improved; spectrum-matching placebo deteriorated; choose a distinct physical channel rather than the failed sub-ppm-dependent ranker.",
+  "development_report_sha256": "4ab6aeda69b68fdabc0d341dceb40de5070c903763599e1d4dcf8854ab48dd84",
+  "new_locked_labels_read": false,
+  "forward_model": "FIORA MSnLib v7 v1.0.0",
+  "source_revision": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+  "relative_ranker_is_separate_unconfirmed_candidate": true,
+  "prediction_worker_sha256": "75752f0eab502cd50718505b156dda6e2188bcc92c0fd8f58804bd7964ef2214",
+  "evaluation_worker_sha256": "70e50f7a58b76a50da3b989eebd6e42c464f659eb2da508e10b677f06402e002",
+  "confirmation_rule": "Positive paired MRR with95% identity CI excluding zero, no net top1 loss and <=1% candidate failures. Still requires full400 offline and robustness validation before production."
+}

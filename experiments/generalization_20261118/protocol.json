@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-18T05:46:18.833226+00:00",
+  "development_panels": [
+    "reused external332",
+    "consumed128, explicitly now development"
+  ],
+  "new_locked128_attached": false,
+  "postmortem_controls": [
+    "reproduce original332 OOF",
+    "spectral feature shuffle",
+    "spectral feature zero",
+    "feature/source shifts",
+    "model gain importances"
+  ],
+  "guarded_reranking": {
+    "baseline_prefix_preserved": [
+      1,
+      3,
+      5
+    ],
+    "residual_weights": [
+      0.1,
+      0.25
+    ]
+  },
+  "no_generalization_claim_from_consumed_panels": true,
+  "forward_source": {
+    "repo": "BAMeScience/fiora",
+    "revision": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+    "weights": "MSnLib v7 v1.0.0 open state/params",
+    "proprietary_NIST": false
+  },
+  "next_model_decision": "Use worst-cohort and spectrum-blind controls, then freeze before any new locked-label evaluation",
+  "worker_sha256": {
+    "generalization_audit.py": "2e0f24c4db724df8512fb5222bad1d253087b5e8e156f015a68149dd2ccc3b2d",
+    "prepare_fiora.py": "e3fa56bf1b0433f0347e6cb8ee4bc28287ed96c9a13329f5d182e535762c29d4",
+    "make_jobs.py": "a6a4afa718515ccdf45ae89b278acdc1d6179f5945eacec25521124d314bc6c5"
+  }
+}

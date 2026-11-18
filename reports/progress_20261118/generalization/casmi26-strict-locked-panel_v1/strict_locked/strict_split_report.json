@@ -1,0 +1,27 @@
+{
+  "status": "prepared_strict_locked256",
+  "molecules": 256,
+  "source_adduct_round_robin": true,
+  "excluded_prior_raw_pool_size": 14032,
+  "excluded_augmentation_raw_pool_superset": 8448,
+  "excluded_metric_identities": 22454,
+  "prior_project_selection_identity_overlap": 0,
+  "augmentation_locked_file_opened": false,
+  "model_or_accuracy_evaluation_performed": false,
+  "new_label_values_printed": false,
+  "reference_rows_excluded": 133,
+  "reference_mask_rows": 120000,
+  "files": {
+    "sealed_strict_labels.parquet": "93dae986674c55dd4f1a88e830177d989c8321b696ebd9fbd763b5da506defc8",
+    "strict_queries.parquet": "53d8409e8cb8c47f288eee0ec35704ed5fed563b10b6da112c80bb13c6a78665",
+    "reference_keep_mask.npy": "9d5f25271654d733ad27c52d1305460688bf7e96f98087435a52206ecfaca825"
+  },
+  "foundation_model_training_overlap": "Unknown for FIORA/MIST/DreaMS; not a universal pretraining-clean claim",
+  "limitations": [
+    "Identity separation, not an MCES/scaffold-distance guarantee",
+    "Public spectral structures may have been seen by foundation models",
+    "No model decision may use this panel outcomes until all parameters are frozen"
+  ],
+  "pandas_imported": false,
+  "seconds": 245.01201641300003
+}

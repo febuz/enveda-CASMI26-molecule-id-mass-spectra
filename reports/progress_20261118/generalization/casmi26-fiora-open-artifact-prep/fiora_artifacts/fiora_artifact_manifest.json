@@ -1,0 +1,167 @@
+{
+  "status": "prepared_public_fiora_msnlib_artifacts",
+  "source_url": "https://api.github.com/repos/BAMeScience/fiora/zipball/e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+  "source_revision": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+  "source_license": "MIT",
+  "upstream_zip_sha256": "118c25e9390c7c20e58ea59a63b1302f6361ec55a8c466f3e5cea1e4b4be615b",
+  "training_library": "MSnLib v7",
+  "model_params": {
+    "param_tag": "default",
+    "gnn_type": "RGCNConv",
+    "depth": 10,
+    "hidden_dimension": 300,
+    "residual_connections": false,
+    "layer_stacking": true,
+    "embedding_aggregation": "concat",
+    "embedding_dimension": 300,
+    "subgraph_features": true,
+    "pooling_func": "avg",
+    "dense_layers": 2,
+    "dense_dim": 500,
+    "input_dropout": 0.25,
+    "latent_dropout": 0.25,
+    "node_feature_layout": {
+      "symbol": 10,
+      "num_hydrogen": 5,
+      "ring_type": 5
+    },
+    "edge_feature_layout": {
+      "bond_type": 4,
+      "ring_type": 5
+    },
+    "static_feature_dimension": 18,
+    "static_rt_feature_dimension": 17,
+    "output_dimension": 10,
+    "atom_features": [
+      "bond_type",
+      "ring_type"
+    ],
+    "setup_features": [
+      "collision_energy",
+      "molecular_weight",
+      "precursor_mode",
+      "instrument",
+      "element_composition"
+    ],
+    "setup_features_categorical_set": {
+      "instrument": [
+        "HCD"
+      ],
+      "precursor_mode": [
+        "[M+H]+",
+        "[M-H]-",
+        "[M]+",
+        "[M]-"
+      ]
+    },
+    "rt_features": [
+      "molecular_weight",
+      "precursor_mode",
+      "instrument",
+      "element_composition"
+    ],
+    "prepare_additional_layers": false,
+    "rt_supported": false,
+    "ccs_supported": false,
+    "version": "FIORA OS v1.0.0",
+    "training_label": "compiled_probsALL",
+    "version_number": "1.0.0",
+    "training_library": "MSnLib v7",
+    "comment": "This is an open-source FIORA model released on GitHub trained on the MSnLib v7.",
+    "disclaimer": "No prediction software is perfect. Use with caution.",
+    "layer_norm": true
+  },
+  "model_forward_tested": false,
+  "gpu_used": false,
+  "pandas_used": false,
+  "source_files": [
+    "LICENSE",
+    "examples/example_input.csv",
+    "examples/expected_output.mgf",
+    "fiora/GNN/AtomFeatureEncoder.py",
+    "fiora/GNN/BondFeatureEncoder.py",
+    "fiora/GNN/CovariateFeatureEncoder.py",
+    "fiora/GNN/Datasets.py",
+    "fiora/GNN/EdgePropertyPredictor.py",
+    "fiora/GNN/FeatureEmbedding.py",
+    "fiora/GNN/FioraModel.py",
+    "fiora/GNN/GNN.py",
+    "fiora/GNN/GNNCustomLayers.py",
+    "fiora/GNN/GraphPropertyPredictor.py",
+    "fiora/GNN/Losses.py",
+    "fiora/GNN/MLP.py",
+    "fiora/GNN/MLPEdgeClassifier.py",
+    "fiora/GNN/Trainer.py",
+    "fiora/GNN/__init__.py",
+    "fiora/GNN/fabric_training.py",
+    "fiora/IO/LibraryLoader.py",
+    "fiora/IO/__init__.py",
+    "fiora/IO/cfmReader.py",
+    "fiora/IO/fraggraphReader.py",
+    "fiora/IO/mgfReader.py",
+    "fiora/IO/mgfWriter.py",
+    "fiora/IO/molReader.py",
+    "fiora/IO/mspReader.py",
+    "fiora/IO/mspWriter.py",
+    "fiora/IO/mspredReader.py",
+    "fiora/IO/mspredWriter.py",
+    "fiora/MOL/FragmentationTree.py",
+    "fiora/MOL/Metabolite.py",
+    "fiora/MOL/MetaboliteDatasetStatistics.py",
+    "fiora/MOL/MetaboliteIndex.py",
+    "fiora/MOL/__init__.py",
+    "fiora/MOL/collision_energy.py",
+    "fiora/MOL/constants.py",
+    "fiora/MOL/mol_graph.py",
+    "fiora/MS/SimulationFramework.py",
+    "fiora/MS/__init__.py",
+    "fiora/MS/ms_utility.py",
+    "fiora/MS/spectral_scores.py",
+    "fiora/__init__.py",
+    "fiora/cli/__init__.py",
+    "fiora/cli/eval.py",
+    "fiora/cli/model_info.py",
+    "fiora/cli/predict.py",
+    "fiora/cli/train.py",
+    "fiora/resources/__init__.py",
+    "fiora/resources/models/__init__.py",
+    "fiora/visualization/__init__.py",
+    "fiora/visualization/define_colors.py",
+    "fiora/visualization/inspect_mgf_file.py",
+    "fiora/visualization/plot_spectrum.py",
+    "fiora/visualization/spectrum_visualizer.py"
+  ],
+  "files": [
+    {
+      "file": "fiora_OS_v1.0.0_params.json",
+      "bytes": 1323,
+      "sha256": "c214195f945b1273b7b350cfe4bd964b9a410316433966e74c0a8bf9acdb86c5"
+    },
+    {
+      "file": "fiora_OS_v1.0.0_state.pt",
+      "bytes": 53814639,
+      "sha256": "83221e187991f116a8aed1bf272dd656cf31721a177dcbb0239f414c8df31a0e"
+    },
+    {
+      "file": "fiora_source.zip",
+      "bytes": 77762,
+      "sha256": "38263352e1df2d2609ccc43aa79c14e144fd69a754509709de3b1761ab82b4fc"
+    },
+    {
+      "file": "wheels/dill-0.4.0-py3-none-any.whl",
+      "bytes": 119668,
+      "sha256": "44f54bf6412c2c8464c14e8243eb163690a9800dbe2c367330883b19c7561049"
+    },
+    {
+      "file": "wheels/torch_geometric-2.6.1-py3-none-any.whl",
+      "bytes": 1135632,
+      "sha256": "8faeb353f9655f7dbec44c5e0b44c721773bdfb279994da96b9b8b12fd30f427"
+    },
+    {
+      "file": "wheels/treelib-1.8.0-py3-none-any.whl",
+      "bytes": 30728,
+      "sha256": "5235d1ebf988c5026f26ce6e5e0cd470007f16d4978185f5c9b3eee8a25aef81"
+    }
+  ],
+  "seconds": 13.990864046999945
+}

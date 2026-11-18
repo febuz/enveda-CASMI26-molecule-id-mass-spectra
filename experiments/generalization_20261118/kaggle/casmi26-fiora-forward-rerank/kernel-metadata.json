@@ -1,0 +1,21 @@
+{
+  "id": "develuse/casmi26-fiora-forward-rerank",
+  "title": "casmi26 fiora forward rerank",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fiora-open-artifact-prep",
+    "develuse/casmi26-independent-spectra-benchmark",
+    "develuse/casmi26-expanded-catalogue-ranking",
+    "develuse/casmi26-fresh-catalogue-confirmation"
+  ],
+  "competition_sources": []
+}

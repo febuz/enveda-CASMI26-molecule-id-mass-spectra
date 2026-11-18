@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-18T09:26:47.814692+00:00",
+  "before_gate_results": true,
+  "two_fixed_gates": {
+    "quality40": {
+      "minimum_cosine": 0.4,
+      "minimum_margin": 0.05,
+      "minimum_matched_peaks": 3
+    },
+    "quality60": {
+      "minimum_cosine": 0.6,
+      "minimum_margin": 0.1,
+      "minimum_matched_peaks": 4
+    }
+  },
+  "low_weight": 0.1,
+  "high_weight": 0.5,
+  "protect_prefix": 0,
+  "candidate_cap": 20,
+  "native_CE": [
+    10,
+    20,
+    40
+  ],
+  "selection": "Require nonnegative delta on both consumed cohorts and a positive delta on at least one; maximize worst then pooled delta. No new locked results used.",
+  "source_sha256": "da1823097f866d4f75a3371ec289578d3deb2ff3919590bf964c0f9f6b6078e4"
+}

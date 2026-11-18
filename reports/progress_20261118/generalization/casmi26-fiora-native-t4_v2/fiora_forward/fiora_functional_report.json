@@ -1,0 +1,71 @@
+{
+  "status": "passed_native_forward_parity",
+  "checks": [
+    {
+      "name": "Example_0",
+      "sqrt_cosine_to_publisher": 0.9999999999999978,
+      "predicted_peaks": 4
+    },
+    {
+      "name": "Example_1",
+      "sqrt_cosine_to_publisher": 0.999999999999918,
+      "predicted_peaks": 5
+    },
+    {
+      "name": "Example_2",
+      "sqrt_cosine_to_publisher": 0.9999999999999754,
+      "predicted_peaks": 5
+    },
+    {
+      "name": "Example_3",
+      "sqrt_cosine_to_publisher": 0.9999999999999346,
+      "predicted_peaks": 10
+    },
+    {
+      "name": "Example_4",
+      "sqrt_cosine_to_publisher": 0.9999999999999909,
+      "predicted_peaks": 9
+    },
+    {
+      "name": "Example_5",
+      "sqrt_cosine_to_publisher": 0.9999999999999933,
+      "predicted_peaks": 8
+    },
+    {
+      "name": "Example_6",
+      "sqrt_cosine_to_publisher": 0.9999999999999335,
+      "predicted_peaks": 3
+    },
+    {
+      "name": "Example_7",
+      "sqrt_cosine_to_publisher": 0.9999999999999621,
+      "predicted_peaks": 14
+    },
+    {
+      "name": "Example_8",
+      "sqrt_cosine_to_publisher": 0.9999999999999546,
+      "predicted_peaks": 13
+    },
+    {
+      "name": "Example_9",
+      "sqrt_cosine_to_publisher": 0.999999999999981,
+      "predicted_peaks": 10
+    }
+  ],
+  "gpu": "Tesla T4",
+  "strict_state_loading": true,
+  "training_library": "MSnLib v7",
+  "source_revision": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+  "decoder_source_sha256": "05e8b3ee19c095847ea328259940cdc2954b422d4e7a7f02375c419da8036d1c",
+  "publisher_parity_representation": "Raw fragment-level entries including repeated masses; training library separately sums duplicate masses into centroids.",
+  "pandas_imported": false,
+  "identification_accuracy_measured": false,
+  "new_locked_labels_read": false,
+  "energy_unit": "Publisher-native HCD CE values; no asserted conversion to eV or NCE",
+  "production_promoted": false,
+  "colab_tested": false,
+  "predicted_training_identities": 24,
+  "predicted_training_spectra": 72,
+  "seconds": 9.002126110000006,
+  "peak_gpu_allocated_bytes": 80833536
+}
