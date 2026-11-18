@@ -13,11 +13,13 @@ jobs={
     'casmi26-expanded-catalogue-ranking':{'existing':True},
     'casmi26-mist-confirmation-inputs':{'existing':True},
     'casmi26-mist-stress-inputs':{'existing':True},
+    'casmi26-canonical-structure-cache':{'existing':True},
     'casmi26-mist-development-inputs':{'requires':['casmi26-expanded-catalogue-ranking']},
     'casmi26-mist-candidate-scoring-t4':{'requires':['casmi26-mist-development-inputs','casmi26-mist-confirmation-inputs','casmi26-mist-stress-inputs'],'gpu':True},
     'casmi26-mist-synapse-selection':{'requires':['casmi26-mist-candidate-scoring-t4']},
     'casmi26-mist-frozen-confirmation':{'requires':['casmi26-mist-synapse-selection']},
-    'casmi26-mist-synapse-cpu-submission':{'requires':['casmi26-mist-frozen-confirmation'],'quality_gate':True},
+    'casmi26-mist-synapse-submission':{'requires':['casmi26-mist-frozen-confirmation','casmi26-canonical-structure-cache'],
+        'quality_gate':True,'gpu':True,'timeout':12600},
 }
 
 
@@ -61,7 +63,7 @@ while True:
         receipt=OUT/(slug+'_push.json')
         if receipt.exists():continue
         folder=ROOT/'experiments/campaign_20261117/kaggle'/slug
-        args=['kaggle','kernels','push','-p',str(folder),'--timeout',str(1500 if job.get('gpu') else 31000)]
+        args=['kaggle','kernels','push','-p',str(folder),'--timeout',str(job.get('timeout',1500 if job.get('gpu') else 31000))]
         if job.get('gpu'):args+=['--accelerator','NvidiaTeslaT4']
         result=subprocess.run(args,capture_output=True,text=True)
         record={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'slug':slug,'returncode':result.returncode,
@@ -69,12 +71,12 @@ while True:
             'notebook_sha256':hashlib.sha256((folder/'notebook.ipynb').read_bytes()).hexdigest()}
         receipt.write_text(json.dumps(record,indent=2));print(json.dumps(record),flush=True)
         if result.returncode:raise RuntimeError('Push failed; see receipt '+str(receipt))
-    if states['casmi26-mist-synapse-cpu-submission']=='COMPLETE':
-        audit=collect('casmi26-mist-synapse-cpu-submission','submission_audit.json')
+    if states['casmi26-mist-synapse-submission']=='COMPLETE':
+        audit=collect('casmi26-mist-synapse-submission','submission_audit.json')
         assert audit['status']=='passed' and not audit['degraded'] and audit['fallback_molecules']==0
         request=OUT/'official_submit_control.json'
         if not request.exists():
-            result=subprocess.run([sys.executable,str(ROOT/'submit_neural_official.py'),'--kernel','develuse/casmi26-mist-synapse-cpu-submission','--version','1'],
+            result=subprocess.run([sys.executable,str(ROOT/'submit_neural_official.py'),'--kernel','develuse/casmi26-mist-synapse-submission','--version','1'],
                 capture_output=True,text=True)
             record={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'returncode':result.returncode,
                 'stdout':result.stdout,'stderr':result.stderr}

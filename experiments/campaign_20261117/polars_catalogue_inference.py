@@ -6,9 +6,11 @@ are kept separate from feature SMILES for the official tautomer metric.
 """
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
 import collections
 import gc
 import hashlib
+import heapq
 import json
 import multiprocessing
 import os
@@ -35,12 +37,43 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+@lru_cache(maxsize=100000)
 def official_key(smiles):
     molecule = Chem.MolFromSmiles(smiles)
     if molecule is None:
         return None
     Chem.RemoveStereochemistry(molecule)
     return Chem.MolToInchiKey(rdMolStandardize.TautomerEnumerator().Canonicalize(molecule))[:14]
+
+
+def load_structure_cache(root):
+    """Load checksummed structure-only memoization; no query keys or predictions."""
+    root=Path(root);manifest_path=root/'structure_cache_manifest.json'
+    manifest=json.loads(manifest_path.read_text())
+    assert manifest['status']=='passed_structure_cache' and not manifest['labels_read']
+    assert not any(manifest[k] for k in ['query_ids_stored','query_peaks_stored','predictions_stored'])
+    count=0;sample=[]
+    for item in manifest['files']:
+        path=root/item['file'];assert path.resolve().is_relative_to(root.resolve())
+        assert digest(path)==item['sha256']
+        frame=pl.read_parquet(path);assert frame.columns==['smiles','metric_key','canonical_smiles']
+        assert frame.height==item['rows']
+        for raw,key,canonical in frame.iter_rows():
+            value=(key,canonical)
+            if raw in KNOWN_IDENTITIES:assert KNOWN_IDENTITIES[raw]==value,'Structural cache conflicts with the original asset'
+            KNOWN_IDENTITIES[raw]=value
+            priority=-int.from_bytes(hashlib.sha256(raw.encode()).digest()[:8],'big')
+            if len(sample)<32:heapq.heappush(sample,(priority,raw))
+            elif priority>sample[0][0]:heapq.heapreplace(sample,(priority,raw))
+        count+=frame.height
+    for _,raw in sample:
+        mol=Chem.MolFromSmiles(raw);assert mol is not None;Chem.RemoveStereochemistry(mol)
+        canonical=rdMolStandardize.TautomerEnumerator().Canonicalize(mol)
+        independent=(Chem.MolToInchiKey(canonical)[:14],Chem.MolToSmiles(canonical,isomericSmiles=False))
+        assert independent==KNOWN_IDENTITIES[raw],'Independent structure-cache parity failed'
+    identity.cache_clear()
+    return {'entries':count,'manifest_sha256':digest(manifest_path),'key':'raw structure only','generic_miss_fallback':True,
+            'independent_hashed_structure_checks':len(sample)}
 
 
 def identity_chunk(strings):

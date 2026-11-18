@@ -45,11 +45,21 @@ if r:
         'notes':'Tesla T4, peak5,007,578,624B. Valid JSON orders text0/12 and vision1/12. Fallback MRR0.088889 is not evidence of a useful vision ranker. Direct candidate-token likelihood replaces this output contract in v2.'})
 r=receipt('vision_t4_v2','vision_probe_report.json')
 if r:
-    record({**shared,**code(BASE/'vision_spectrum_probe.py'),'version':'2026-11-18.vision.qwen3vl.label_likelihood.v2',
+    record({**shared,**code(BASE/'vision_label_likelihood_v2_sources/vision_spectrum_probe.py'),'version':'2026-11-18.vision.qwen3vl.label_likelihood.v2',
         'status':r['status'],'kernel_version':2,'model':'Qwen3-VL-2B-Instruct, candidate-letter likelihood,2 display permutations',
         'kaggle_runtime_seconds':r.get('seconds'),'pandas_imported':r.get('pandas_imported'),
         'cv_dev_mrr25':r.get('metrics',{}).get('vision',{}).get('mrr25'),
         'validation_protocol':'32 reused development identities; paired text+image vs text; exploratory only',
         'mrr_absolute_delta':r.get('vision_minus_text_mrr'),'mrr_delta_ci95':r.get('paired_identity_delta_ci95'),
         'notes':'No independent accuracy or official score; no automatic promotion. Both modes receive20 numeric peaks; plot contains64 peaks, so any gain can include added peak information.'})
+r=receipt('vision_t4_4b_v1','vision_probe_report.json')
+if r:
+    record({**shared,**code(BASE/'kaggle/casmi26-qwen3-vl-4b-vision-t4/notebook.ipynb'),
+        'version':'2026-11-18.vision.qwen3vl4b.label_likelihood.v1','status':r['status'],'kernel_version':1,
+        'model':'Qwen3-VL-4B-Instruct, candidate-letter likelihood,2 display permutations',
+        'kaggle_runtime_seconds':r.get('seconds'),'pandas_imported':r.get('pandas_imported'),
+        'cv_dev_mrr25':r.get('metrics',{}).get('vision',{}).get('mrr25'),
+        'validation_protocol':'Same32 reused development identities and prompts as2B; exploratory only',
+        'mrr_absolute_delta':r.get('vision_minus_text_mrr'),'mrr_delta_ci95':r.get('paired_identity_delta_ci95'),
+        'notes':'No independent accuracy/official score or automatic promotion; image has up to64 peaks vs20 numeric peaks in text.'})
 print('Verified November18 receipts recorded; sealed confirmation not opened.')

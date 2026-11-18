@@ -29,6 +29,7 @@ ASSETS=next(INPUT.rglob('training_candidate_catalog.parquet')).parent
 MODEL=next(p for p in INPUT.rglob('experimental_ranker.txt') if hashlib.file_digest(p.open('rb'),'sha256').hexdigest()=='e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff')
 CATALOG=next(INPUT.rglob('pubchem_pure_shard_01.parquet')).parent.parent
 TEST=next(INPUT.rglob('test.parquet'))
+STRUCTURE_CACHE=next(INPUT.rglob('structure_cache_manifest.json')).parent
 MIST_ASSETS=next(INPUT.rglob('mist_artifact_manifest.json')).parent
 manifest=json.loads((MIST_ASSETS/'mist_artifact_manifest.json').read_text())
 for name in ['mist_source.zip','mist_msg_noaug.ckpt']:
@@ -64,7 +65,8 @@ def show(path):
 print('Pinned assets verified. Every prediction will be calculated from the mounted input file.')
 '''
 chemistry='''PANELS=WORK/'chemistry';PANELS.mkdir(exist_ok=True)
-run('competition_panels.py',args(assets=ASSETS,model=MODEL,catalog=CATALOG,test=TEST,out=PANELS),['scipy','lightgbm'],28000)
+chemistry_args=args(assets=ASSETS,model=MODEL,catalog=CATALOG,test=TEST,out=PANELS)+['--structure-cache',str(STRUCTURE_CACHE)]
+run('competition_panels.py',chemistry_args,['scipy','lightgbm'],28000)
 show(PANELS/'input_summary.json')
 show(PANELS/'panels_report.json')
 '''
@@ -112,7 +114,10 @@ its own no-pandas process and releases its hardware when the process exits.
 The small summary below reports molecule/spectrum counts, polarity and precursor
 range. Dataframes live in an isolated CPU worker, not in the presentation kernel.
 Finish a complete legacy fallback first, then extend the catalogue from original
-PubChem/COCONUT shards. Every input ID is processed dynamically.
+PubChem/COCONUT shards. Every input ID is processed dynamically. The expensive
+unchanged chemical normalization is memoized by raw structure in a separate CPU
+job; this cache stores no query IDs, spectra, query features or predictions.
+Any structure missing from the cache uses the original normalizer.
 '''),cell('code',chemistry),
     cell('markdown','''## 3 · Explain fragments with candidate formula hypotheses
 
@@ -145,6 +150,6 @@ if a.device=='cuda':nb['metadata']['accelerator']='GPU';(folder/'notebook.ipynb'
 (folder/'kernel-metadata.json').write_text(json.dumps({'id':'develuse/'+slug,'title':'CASMI26 MIST Synapse '+('submission' if a.device=='cuda' else 'CPU submission'),
     'code_file':'notebook.ipynb','language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':a.device=='cuda','enable_tpu':False,'enable_internet':False,
     'dataset_sources':['develuse/casmi26-ensemble-assets','rishavae/casmi-2026-candidate-database'],
-    'kernel_sources':['develuse/casmi26-fragment-ablation-and-audit','develuse/casmi26-msg-model-artifact-preparation','develuse/casmi26-mist-synapse-selection','develuse/casmi26-mist-frozen-confirmation'],
+    'kernel_sources':['develuse/casmi26-fragment-ablation-and-audit','develuse/casmi26-msg-model-artifact-preparation','develuse/casmi26-mist-synapse-selection','develuse/casmi26-mist-frozen-confirmation','develuse/casmi26-canonical-structure-cache'],
     'competition_sources':['enveda-CASMI26-molecule-id-mass-spectra']},indent=2))
 print(folder)

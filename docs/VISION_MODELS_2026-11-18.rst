@@ -59,7 +59,23 @@ correctness probabilities. Report MRR/top1, paired identity uncertainty,
 numerical repeatability, runtime and actual GPU memory separately.
 
 No production promotion follows this small reused development experiment.
-Current v2 execution status is in the Kaggle notebook and small versioned
-receipts. Do not turn its prepared code into a passed accuracy result.
+Version2 completed on a real TeslaT4, with32/32 valid orders in each mode.
+The worker took290.61seconds and peaked at4,814,961,152B. The repeated candidate
+probability vector matched exactly. No pandas, fresh confirmation or hidden
+test data were accessed. Results on the same32 identities:
+
+======================= =========== ===========
+Method                  MRR@25      Top1
+======================= =========== ===========
+Original baseline       0.226042    0.187500
+Qwen2B text only        0.125521    0.031250
+Qwen2B text plus image  0.139583    0.062500
+======================= =========== ===========
+
+Image minus text MRR is+0.014063, with paired95% interval[-0.010938,0.052083].
+This does not establish a positive image benefit. Both LLM variants trail the
+original baseline in this exploratory sample; neither is promoted. These are
+not official scores. A bounded4B comparison uses the same fixed prompts and
+IDs. Its status/result must be verified separately.
 
 Notebook: https://www.kaggle.com/code/develuse/casmi26-qwen3-vl-vision-t4

@@ -50,8 +50,9 @@ def parse_response(text,count):
 def main():
     p=argparse.ArgumentParser()
     for name in ['model','benchmark','predictions','out']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--model-ref',default='qwen-lm/qwen-3-vl/transformers/2b-instruct/1')
     a=p.parse_args();a.out.mkdir(exist_ok=True);(a.out/'spectrum_images').mkdir(exist_ok=True);started=time.monotonic()
-    plan={'model':'Official Kaggle Qwen3-VL-2B-Instruct, version1','samples':32,'candidate_rerank':5,
+    plan={'model':a.model_ref,'samples':32,'candidate_rerank':5,
         'data':'Reused external development, not fresh confirmation','selection':'32 lowest SHA256(seed+ID), no label filtering',
         'comparison':'Next-token likelihood of candidate letters, with/without image; average two shared randomized display permutations',
         'output':'Restricted candidate-letter probabilities; no generated text or JSON parser required',
@@ -83,7 +84,7 @@ def main():
         (a.out/'label_blind_fixtures.json').write_text(json.dumps(fixtures,indent=2))
         hashes=[{'file':str(path.relative_to(a.model)),'sha256':digest(path),'bytes':path.stat().st_size}
             for path in sorted(a.model.rglob('*')) if path.is_file() and path.suffix in ['.safetensors','.json']]
-        (a.out/'model_manifest.json').write_text(json.dumps({'source':'qwen-lm/qwen-3-vl/transformers/2b-instruct/1','files':hashes},indent=2))
+        (a.out/'model_manifest.json').write_text(json.dumps({'source':a.model_ref,'files':hashes},indent=2))
         processor=AutoProcessor.from_pretrained(a.model,local_files_only=True,trust_remote_code=False,use_fast=False,
             min_pixels=64*32*32,max_pixels=256*32*32)
         model=Qwen3VLForConditionalGeneration.from_pretrained(a.model,local_files_only=True,trust_remote_code=False,

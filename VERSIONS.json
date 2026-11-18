@@ -1377,7 +1377,7 @@
   },
   {
     "recorded_utc": "2026-11-18T00:53:04.770038+00:00",
-    "git_commit": "7657b1162f7d61bae0339028f9b898837e0c1e46",
+    "git_commit": "f407b7c7d72063a78a41884435d1774c9fb8d1f3",
     "code_sha256": "22c54a40f539bf34261db60056b6b88163f3b9227cdfa5812a53ec430ccb3072",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1396,11 +1396,11 @@
     "pandas_imported": false,
     "validation_protocol": "Label-blind input preparation; no accuracy/confirmation score read",
     "notes": "{\"confirmation\": {\"molecules\": 128, \"feature_rows\": 927}}",
-    "updated_utc": "2026-11-18T00:53:04.770144+00:00"
+    "updated_utc": "2026-11-18T01:04:21.430413+00:00"
   },
   {
     "recorded_utc": "2026-11-18T00:53:04.783538+00:00",
-    "git_commit": null,
+    "git_commit": "f407b7c7d72063a78a41884435d1774c9fb8d1f3",
     "code_sha256": "483193579963e6010787fce6ebfd9061f613f40fc0133aa2b3d68e8b34d35387",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1419,11 +1419,11 @@
     "pandas_imported": false,
     "validation_protocol": "Label-blind input preparation; no accuracy/confirmation score read",
     "notes": "{\"confirmation_mz_5ppm\": {\"molecules\": 32, \"feature_rows\": 224}, \"confirmation_intensity_sigma02\": {\"molecules\": 32, \"feature_rows\": 224}, \"confirmation_weak_peak_drop25\": {\"molecules\": 32, \"feature_rows\": 224}}",
-    "updated_utc": "2026-11-18T00:53:04.783548+00:00"
+    "updated_utc": "2026-11-18T01:04:21.454247+00:00"
   },
   {
     "recorded_utc": "2026-11-18T00:53:04.796309+00:00",
-    "git_commit": null,
+    "git_commit": "f407b7c7d72063a78a41884435d1774c9fb8d1f3",
     "code_sha256": "440aff01bb817b8c8c6fb3841940744977fc45162dfa3bb55e3b7f3ffc2ec1d9",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1441,11 +1441,11 @@
     "pandas_imported": false,
     "validation_protocol": "Four fixed query windows, up to64 candidates each, labels unopened",
     "notes": "Canonical identity consumed98.10% of measured stage time in these samples. No full-pipeline speedup or model gain claimed.",
-    "updated_utc": "2026-11-18T00:53:04.796320+00:00"
+    "updated_utc": "2026-11-18T01:04:21.477946+00:00"
   },
   {
     "recorded_utc": "2026-11-18T00:53:04.809513+00:00",
-    "git_commit": null,
+    "git_commit": "f407b7c7d72063a78a41884435d1774c9fb8d1f3",
     "code_sha256": "25b3163493282d91d6b4a134e1ef84639c9cf58a25e521e338723e50076c1999",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -1464,6 +1464,35 @@
     "pandas_imported": false,
     "validation_protocol": "12 reused development identities, text vs image; no fresh/hidden test",
     "notes": "Tesla T4, peak5,007,578,624B. Valid JSON orders text0/12 and vision1/12. Fallback MRR0.088889 is not evidence of a useful vision ranker. Direct candidate-token likelihood replaces this output contract in v2.",
-    "updated_utc": "2026-11-18T00:53:04.809522+00:00"
+    "updated_utc": "2026-11-18T01:04:21.503739+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-18T01:04:21.516794+00:00",
+    "git_commit": null,
+    "code_sha256": "d6438dd858adc4618c05b4196c90dd22637e2c7f9613228580ac0f5d652e6cdb",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "official_submission_requested": false,
+    "gold_probability": null,
+    "version": "2026-11-18.vision.qwen3vl.label_likelihood.v2",
+    "status": "passed_offline_t4_vision_ablation",
+    "kernel_version": 2,
+    "model": "Qwen3-VL-2B-Instruct, candidate-letter likelihood,2 display permutations",
+    "kaggle_runtime_seconds": 290.607521493,
+    "pandas_imported": false,
+    "cv_dev_mrr25": 0.13958333333333334,
+    "validation_protocol": "32 reused development identities; paired text+image vs text; exploratory only",
+    "mrr_absolute_delta": 0.0140625,
+    "mrr_delta_ci95": [
+      -0.010937499999999998,
+      0.05208333333333334
+    ],
+    "notes": "No independent accuracy or official score; no automatic promotion. Both modes receive20 numeric peaks; plot contains64 peaks, so any gain can include added peak information.",
+    "updated_utc": "2026-11-18T01:04:21.516806+00:00"
   }
 ]

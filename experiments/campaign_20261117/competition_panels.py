@@ -8,7 +8,7 @@ import argparse,gc,importlib.util,json,sys,time,traceback
 assert importlib.util.find_spec('pandas') is None
 import numpy as np
 import polars as pl
-from polars_catalogue_inference import FrozenEngine,build_expanded_cache,query_groups,official_key,digest
+from polars_catalogue_inference import FrozenEngine,build_expanded_cache,query_groups,official_key,digest,load_structure_cache
 from numeric_contract import FEATURES
 from fragment_contract import NAMES
 
@@ -16,6 +16,7 @@ from fragment_contract import NAMES
 def main():
     p=argparse.ArgumentParser()
     for name in ['assets','model','catalog','test','out']:p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--structure-cache',type=Path)
     a=p.parse_args();a.out.mkdir(exist_ok=True);started=time.monotonic()
     queries=pl.read_parquet(a.test);groups=query_groups(queries)
     info={'molecules':len(groups),'spectra':queries.height,'test_sha256':digest(a.test),
@@ -25,6 +26,7 @@ def main():
     (a.out/'input_summary.json').write_text(json.dumps(info,indent=2))
     engine=FrozenEngine(a.assets,a.model)
     try:
+        cache_info=load_structure_cache(a.structure_cache) if a.structure_cache else None
         # Finish every legacy prediction before spending the broad-catalogue budget.
         baseline=engine.infer(queries,a.out/'legacy',budget=6000)['baseline']
         pl.DataFrame(baseline).write_csv(a.out/'baseline_submission.csv')
@@ -51,6 +53,7 @@ def main():
         assert finished,'No broad-catalogue panels completed'
         queries.filter(pl.col('molecule_id').is_in(finished)).write_parquet(a.out/'prepared_queries.parquet')
         report={**info,'status':'passed' if not failures else 'degraded','expanded_molecules':len(finished),
+            'structure_only_cache':cache_info,
             'fallback_molecules':len(failures),'failures':failures,'seconds':time.monotonic()-started,
             'pandas_imported':'pandas' in sys.modules,'candidate_count_median':float(np.median([r['candidates'] for r in counts])),
             'candidate_count_max':max(r['candidates'] for r in counts),'query_labels_read':False,'hidden_test_tuning':False}

@@ -1,0 +1,13 @@
+{
+  "model": "Official Kaggle Qwen3-VL-2B-Instruct, version1",
+  "samples": 32,
+  "candidate_rerank": 5,
+  "data": "Reused external development, not fresh confirmation",
+  "selection": "32 lowest SHA256(seed+ID), no label filtering",
+  "comparison": "Next-token likelihood of candidate letters, with/without image; average two shared randomized display permutations",
+  "output": "Restricted candidate-letter probabilities; no generated text or JSON parser required",
+  "promotion": false,
+  "query_truth_formula_in_prompt": false,
+  "answer_images_in_prompt": false,
+  "pretraining_limit": "Generic foundation pretraining exposure to public spectra/structures unknown."
+}
