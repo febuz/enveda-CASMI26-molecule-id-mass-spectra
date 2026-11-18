@@ -25,7 +25,8 @@ def status(ref):
         (OUT/'remote_failure.log').write_text(raw[-250000:]);raise RuntimeError('Remote dependency failed: '+ref)
     return state
 try:
-    model='develuse/casmi26-ring-family-synapse-router/1';slug='casmi26-ring-family-routing-ablation'
+    active=json.loads((BASE/'ring_router_active.json').read_text())
+    model='develuse/casmi26-ring-family-synapse-router/'+str(active['training_version']);slug='casmi26-ring-family-routing-ablation'
     while True:
         state=status(model);save(OUT/'status.json',{'utc':now(),'stage':'await_frozen_classifier','status':state})
         if state=='COMPLETE':break

@@ -31,7 +31,6 @@ def main():
     prep=json.loads((a.ablation/'ring_data_report.json').read_text());frame=pl.read_parquet(a.ablation/'ring_router_features.parquet');k=len(prep['families'])
     from pyspark.sql import SparkSession,functions as F
     from pyspark.ml.feature import VectorAssembler
-    from pyspark.ml.functions import vector_to_array
     from synapse.ml.lightgbm import LightGBMClassifier
     spark=(SparkSession.builder.master('local[2]').appName('CASMI-ring-family-router').config('spark.ui.enabled','false').config('spark.driver.memory','3g')
         .config('spark.driver.bindAddress','127.0.0.1').config('spark.driver.host','127.0.0.1').config('spark.sql.shuffle.partitions','2')
@@ -53,8 +52,15 @@ def main():
             folder=a.out/(name+'_native');model.saveNativeModel(str(folder),overwrite=True);path=next(folder.glob('part-*'));booster=lgb.Booster(model_file=str(path));models[name]=(booster,path)
             fixture=frame.filter((pl.col('role')=='train')&(pl.col('variant')=='real')).head(64);fixture.write_parquet(a.out/'parity_input.parquet')
             scored=model.transform(assembler.transform(spark.read.parquet(str(a.out/'parity_input.parquet')).withColumn('label',F.col('label').cast('double'))))
-            parity_folder=a.out/(name+'_spark_parity');scored.select('row_id',vector_to_array('probability').alias('probabilities')).coalesce(1).write.mode('overwrite').parquet(str(parity_folder))
-            expected=np.stack(pl.read_parquet(str(parity_folder/'*.parquet')).sort('row_id')['probabilities'].to_list());observed=booster.predict(fixture.sort('row_id').select(features).to_numpy(),num_threads=2)
+            # Importing pyspark.ml.functions eagerly imports pandas in Spark3.5.
+            # Preserve native VectorUDT through Parquet and decode it in Polars.
+            parity_folder=a.out/(name+'_spark_parity');scored.select('row_id','probability').coalesce(1).write.mode('overwrite').parquet(str(parity_folder))
+            vectors=pl.read_parquet(str(parity_folder/'*.parquet')).sort('row_id')['probability'].to_list();decoded=[]
+            for v in vectors:
+                if v['type']==1:decoded.append(np.asarray(v['values'],float))
+                else:
+                    dense=np.zeros(v['size']);dense[v['indices']]=v['values'];decoded.append(dense)
+            expected=np.stack(decoded);observed=booster.predict(fixture.sort('row_id').select(features).to_numpy(),num_threads=2)
             parity=float(np.max(abs(expected-observed)));assert parity<1e-7,parity
             dev_raw=booster.predict(development.select(features).to_numpy(),num_threads=2);y=development['label'].to_numpy().astype(int)
             t=min([.7,1.,1.5,2.,3.],key=lambda t:metrics(y,calibrated(dev_raw,t),k)['log_loss']);temperatures[name]=t;dev_predictions[name]=calibrated(dev_raw,t)

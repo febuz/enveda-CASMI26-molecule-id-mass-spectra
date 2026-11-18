@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_ring_identification_ablation.py", line 30, in <module>
+    state=status(model);save(OUT/'status.json',{'utc':now(),'stage':'await_frozen_classifier','status':state})
+          ^^^^^^^^^^^^^
+  File "/Users/develuse/Documents/CASMI2026/run_ring_identification_ablation.py", line 25, in status
+    (OUT/'remote_failure.log').write_text(raw[-250000:]);raise RuntimeError('Remote dependency failed: '+ref)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Remote dependency failed: develuse/casmi26-ring-family-synapse-router/1

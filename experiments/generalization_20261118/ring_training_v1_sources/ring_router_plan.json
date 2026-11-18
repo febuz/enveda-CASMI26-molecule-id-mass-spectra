@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-18T10:20:39.455609+00:00",
+  "ontology_worker_sha256": "0f8c45ebf1221fdd71b075c145a0688f85ea0a8429d8960f93d77d446b665673",
+  "data_worker_sha256": "dc6646ddbc973322653ee1a03506f9c94a314dcee5e05a0b197b50a580293643",
+  "training_worker_sha256": "ced162bf81f6343c4bbd9d93b01a1beb07933b07543f8f2bb04dd392f55d6397",
+  "classification_variants": [
+    "metadata_shape",
+    "spectral_histograms"
+  ],
+  "temperatures": [
+    0.7,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "selection": "Minimum development logloss, then one separate scaffold validation; no MRR or new strict256 use.",
+  "new_branch_only": true,
+  "training_parent_pool": "Subset of original14032 pool; entire8448 augmentation superset and consumed/public held identities excluded",
+  "maximum_per_role_family": {
+    "train": 384,
+    "development": 96,
+    "validation": 96
+  },
+  "training_noise_repeats": 1,
+  "gpu_requested": false,
+  "external_data_used_in_this_pilot": false
+}

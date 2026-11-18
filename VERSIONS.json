@@ -4035,7 +4035,7 @@
     "kernel_version": 2,
     "validation_protocol": "Nonempty atom-specific Murcko; acyclic full generic graph topology; all acquisitions/noise grouped with parent.",
     "notes": "Training pool contained in old14032, all8448 augmentation identities excluded. No strict256 inputs or truth. Positive-mode pilot; classification not MRR.",
-    "updated_utc": "2026-11-18T13:03:36.247210+00:00",
+    "updated_utc": "2026-11-18T13:11:09.534404+00:00",
     "code_source_path": "experiments/generalization_20261118/prepare_ring_router.py",
     "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
@@ -4049,14 +4049,34 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-18.ring_router.synapse.v1",
-    "status": "remote_running",
+    "status": "failed_optional_pandas_import_in_spark_helper",
     "kernel_version": 1,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "model": "Ring family probability classifier, SynapseML multiclass",
     "official_submission_requested": false,
-    "updated_utc": "2026-11-18T13:01:23.731627+00:00",
+    "updated_utc": "2026-11-18T13:09:51.008187+00:00",
     "code_source_path": "experiments/generalization_20261118/train_ring_router.py",
-    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit",
+    "notes": "No model fitted. pyspark.ml.functions imports pandas eagerly; replaced vector_to_array with native VectorUDT Parquet and Polars decoding. Exact source/log retained."
+  },
+  {
+    "recorded_utc": "2026-11-18T13:11:05.131579+00:00",
+    "git_commit": null,
+    "code_sha256": "a6fca5c9a5d9cb10ee2fa4db9c3d0377be2d0405bf4c9ae76ea29c53af7d0c86",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-11-18.ring_router.synapse.v2",
+    "status": "remote_running",
+    "kernel_version": 2,
+    "model": "SynapseML calibrated ring-family classifier",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "official_submission_requested": false,
+    "notes": "Native VectorUDT Parquet -> Polars probability decoding, no pandas dependency.3,255 parents, scaffold-disjoint pilot, identification contribution tested separately.",
+    "updated_utc": "2026-11-18T13:11:05.131588+00:00"
   }
 ]

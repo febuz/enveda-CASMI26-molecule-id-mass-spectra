@@ -49,7 +49,7 @@ try:
         assert not intent.exists(),'Ambiguous mutation intent; inspect before retry'
         save(intent,{'utc':now(),'training_worker_sha256':plan['training_worker_sha256']})
         r=api.kernels_push(str(BASE/'kaggle'/training.split('/')[1]),timeout=1800);value=json.loads(str(r));save(receipt,{'utc':now(),'result':value});assert not value.get('error')
-        record({'version':'2026-11-18.ring_router.synapse.v1','status':'remote_running','code_sha256':plan['training_worker_sha256'],'kernel_version':value['versionNumber'],
+        record({'version':'2026-11-18.ring_router.synapse.v'+str(value['versionNumber']),'status':'remote_running','code_sha256':plan['training_worker_sha256'],'kernel_version':value['versionNumber'],
             'kaggle_tested':False,'local_tested':False,'colab_tested':False,'model':'Ring family probability classifier, SynapseML multiclass','official_submission_requested':False})
         publish()
     extra=OUT/'extra_data_push.json';extra_intent=OUT/'extra_data_push_intent.json'
@@ -63,7 +63,7 @@ try:
         if s=='COMPLETE':break
         time.sleep(45)
     r=collect(ref,'ring_router_report.json');save(OUT/'final_outcome.json',r)
-    record({'version':'2026-11-18.ring_router.synapse.v1','status':r['status'],'kaggle_tested':True,'kaggle_runtime_seconds':r['seconds'],
+    record({'version':'2026-11-18.ring_router.synapse.v'+str(version),'status':r['status'],'kaggle_tested':True,'kaggle_runtime_seconds':r['seconds'],
         'ring_classification_validation':r['variants'][r['chosen_by_development']]['scaffold_validation'],'pandas_imported':r['pandas_imported'],
         'notes':'Class accuracy/AUC/calibration only. No identification MRR measured, no ranking experts or competition deployment promoted. Separate scaffold validation and noise control.'})
     with (ROOT/'docs/RING_FAMILY_SPECIALISTS_2026-11-18.rst').open('a') as stream:stream.write('\nMeasured classification outcome\n-------------------------------\n\n'+json.dumps(r,indent=2)+'\n')
