@@ -17,6 +17,7 @@ TEMP = Path('/tmp/casmi26_top3_public_review')
 LOCAL = threading.local()
 RATE_LOCK=threading.Lock()
 NEXT_READ=0.0
+READ_INTERVAL=2.5
 PATTERNS = {
     'distillation': r'distill|teacher.{0,20}student|soft.?label|noisy.?student',
     'quantization': r'quantiz|\bGPTQ\b|\bAWQ\b|\bINT8\b|\bINT4\b|\bFP8\b|bitsandbytes',
@@ -47,7 +48,7 @@ def retry_read(fn):
             with RATE_LOCK:
                 delay=max(0,NEXT_READ-time.monotonic())
                 if delay:time.sleep(delay)
-                NEXT_READ=time.monotonic()+6.5
+                NEXT_READ=time.monotonic()+READ_INTERVAL
             return fn()
         except Exception as e:
             status = getattr(getattr(e, 'response', None), 'status_code', None)
@@ -124,13 +125,16 @@ def run(items,fn,path,workers=2):
     return list(done.values())
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--inventory',type=Path,required=True);p.add_argument('--mode',choices=['writeups','notebooks','all'],default='all');a=p.parse_args()
+    global READ_INTERVAL
+    p=argparse.ArgumentParser();p.add_argument('--inventory',type=Path,required=True);p.add_argument('--mode',choices=['writeups','notebooks','all'],default='all');p.add_argument('--notebook-scope',choices=['exact','all'],default='exact');a=p.parse_args()
     OUT.mkdir(parents=True,exist_ok=True);TEMP.mkdir(exist_ok=True)
     if a.mode in ('writeups','all'):
+        READ_INTERVAL=2.5
         rows=list(csv.DictReader((a.inventory/'top3_writeup_candidates.csv').open()))
         results=run(rows,writeup,OUT/'writeup_content_inventory.json')
         print(json.dumps({'writeup_access':dict(collections.Counter(r['status'] for r in results))}),flush=True)
     if a.mode in ('notebooks','all'):
+        READ_INTERVAL=1.25
         rows=list(csv.DictReader((a.inventory/'exact_top3_submitted_notebooks.csv').open()));items={}
         for row in rows:
             if not row['exact_submitted_notebook_url']:continue
@@ -141,7 +145,7 @@ def main():
                             url=row['exact_submitted_notebook_url'],competition=row['Slug'],competition_title=row['Title'],rank=int(row['FinalRank']),
                             top3_teams=[row['TeamId']],lineage='official_private_final_submission_version')
         # Inspect all linked current public notebooks by top3 authors as a separate, weaker pool.
-        rows=list(csv.DictReader((a.inventory/'notebook_review_queue.csv').open()))
+        rows=list(csv.DictReader((a.inventory/'notebook_review_queue.csv').open())) if a.notebook_scope=='all' else []
         for row in rows:
             key=row['UserName']+'/'+row['CurrentUrlSlug']+'/current'
             if key in items:continue
