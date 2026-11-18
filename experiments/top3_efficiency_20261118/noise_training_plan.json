@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-18T05:28:48.480825+00:00",
+  "status": "frozen_before_training",
+  "architecture": "13 input numerical features,60 peaks,96 hidden,2 transformer layers,4 heads,2048 fingerprint logits",
+  "arms": [
+    "real_only",
+    "real_plus_noise"
+  ],
+  "seeds": [
+    202611181,
+    202611182,
+    202611183
+  ],
+  "steps": 256,
+  "batch": 32,
+  "optim": "AdamW lr3e-4 weight_decay.01",
+  "primary_for_this_pilot": "mean per-identity fingerprint RMSE on128 real development identities, NOT CASMI MRR",
+  "equal_parent_sampling_and_gradient_steps": true,
+  "new_locked_test_not_opened": true,
+  "trained_model_count": 6,
+  "hard_gpu_budget_seconds": 900,
+  "no_hyperparameter_search": true,
+  "no_model_promotion_on_this_metric": true,
+  "source_sha256": "f36d713807e46d599cd6b799af514ded7bced14debcdcc88903de880346cef66"
+}

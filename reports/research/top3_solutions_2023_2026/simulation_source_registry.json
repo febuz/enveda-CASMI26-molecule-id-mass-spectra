@@ -1,0 +1,77 @@
+{
+  "reviewed_utc": "2026-11-18T05:29:59.500706+00:00",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2610.37979",
+      "type": "primary research",
+      "finding": "Reports simulation-augmented training gains under its own MassSpecGym setup; supports testing, not a guaranteed CASMI gain."
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.19624",
+      "type": "primary evaluation audit",
+      "finding": "Synthetic-spectrum pretraining can leak held-out identities through simulator training or simulation of test molecules. Freeze identity/scaffold splits before generation."
+    },
+    {
+      "url": "https://github.com/coleygroup/MIST/blob/48e339be6535546c87ba4f6b81a0f787c2e4ac40/docs/glacier.md",
+      "type": "existing approved generator",
+      "source_commit": "48e339be6535546c87ba4f6b81a0f787c2e4ac40",
+      "ms_pred_compatible_commit": "708148c2a8eb0c32120644436fefd2fe90cd2214",
+      "checkpoint": "glacier_msg.ckpt",
+      "status": "checkpoint staged; actual forward generation not yet validated",
+      "constraints": "Publisher compatibility loader, strict state loading; eV not NCE; release supports H+/Na+ and Orbitrap/QTOF. Never use NIST variant."
+    },
+    {
+      "url": "https://github.com/BAMeScience/fiora",
+      "type": "forward generator candidate",
+      "source_commit": "e19ef82c9a6cb9dbac92bce23e914008f1aeb44e",
+      "code_license": "MIT",
+      "candidate_weights": "open MSnLib default v1.0.0; actual file lineage to be checked before importing",
+      "status": "source reviewed, not executed here",
+      "integration_issue": "Publisher CLI and SimulationFramework use pandas. Need a native graph/Polars adapter and parity test, not an unmodified CLI install."
+    },
+    {
+      "url": "https://tools.thermofisher.com/content/sfs/manuals/Orbitrap-Elite-Getting-Started.pdf",
+      "type": "manufacturer manual image",
+      "example": "Figure3-3 low-range positive calibration solution",
+      "decision": "exclude_from_single_compound_MS2_training",
+      "reason": "Mixed calibration solution including caffeine and other calibrants; not one isolated molecule MS/MS spectrum. Figure mass labels rounded."
+    },
+    {
+      "url": "https://tools.thermofisher.com/content/sfs/manuals/Man-80011-97003-Orbitrap-Fusion-Start-Man8001197003-EN.pdf",
+      "type": "manufacturer manual",
+      "example": "Reserpine tune example, Table14 and Figure29",
+      "decision": "quarantine_until_stage_specific_metadata_and_rights",
+      "reason": "Includes MS2 and MS3. 33% normalized collision energy must not be passed to an eV-based generator as33eV."
+    },
+    {
+      "url": "https://www.agilent.com/cs/library/applications/Enviro_Compendium.pdf",
+      "type": "manufacturer application compilation",
+      "example": "Caffeine targeted MS/MS Fig11, application5989-7339EN",
+      "decision": "qualitative_fragmentation_check_only_pending_full_numeric_data_and_rights",
+      "reason": "Contains labelled fragment masses; does not by itself establish full centroid intensities or data reuse licence. Do not invent unlabelled peaks."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6384780/",
+      "type": "academic tutorial",
+      "decision": "chemistry-reference candidate; digitized spectra not yet admitted",
+      "reason": "Record exact compound, figure, ionization stage, precursor/adduct, energy units and figure-specific licence before numeric training."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6099382/",
+      "type": "academic tutorial",
+      "licence_observed": "CC BY-NC4.0 on article page",
+      "decision": "candidate reference figures; no numeric training data admitted",
+      "reason": "Figure-specific structure/stage/metadata and numerical peak fidelity remain to be checked. No manual figure has been represented as new experimental evidence."
+    }
+  ],
+  "raster_precision_example": {
+    "mass_range_da": 500,
+    "width_pixels": 1000,
+    "da_per_pixel": 0.5,
+    "half_pixel_error_da": 0.25,
+    "ppm_at_300da": 833.3333333333334,
+    "scope": "Illustrative geometry, not measurement of a particular vendor figure. Accurate printed mass labels or source peak tables can avoid this raster bound."
+  },
+  "no_vendor_or_book_images_added_to_training": true,
+  "no_synthetic_efficacy_result_claimed": true
+}

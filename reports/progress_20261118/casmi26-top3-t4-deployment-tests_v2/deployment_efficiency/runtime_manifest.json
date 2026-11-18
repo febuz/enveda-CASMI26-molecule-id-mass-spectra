@@ -1,0 +1,95 @@
+{
+  "mode": "python -S with allowlisted symlinks",
+  "packages": [
+    {
+      "module": "numpy",
+      "source": "/usr/local/lib/python3.13/dist-packages/numpy"
+    },
+    {
+      "module": "polars",
+      "source": "/usr/local/lib/python3.13/dist-packages/polars"
+    },
+    {
+      "module": "_polars_runtime_32",
+      "source": "/usr/local/lib/python3.13/dist-packages/_polars_runtime_32"
+    },
+    {
+      "module": "pyarrow",
+      "source": "/usr/local/lib/python3.13/dist-packages/pyarrow"
+    },
+    {
+      "module": "rdkit",
+      "source": "/tmp/casmi26-top3-t4-deployment-tests/pinned/rdkit"
+    },
+    {
+      "module": "typing_extensions",
+      "source": "/usr/local/lib/python3.13/dist-packages/typing_extensions.py"
+    },
+    {
+      "module": "packaging",
+      "source": "/usr/local/lib/python3.13/dist-packages/packaging"
+    },
+    {
+      "module": "mist",
+      "source": "/tmp/casmi26-top3-t4-deployment-tests/publisher/coleygroup-MIST-48e339b/src/mist"
+    },
+    {
+      "module": "torch",
+      "source": "/usr/local/lib/python3.13/dist-packages/torch"
+    },
+    {
+      "module": "torchgen",
+      "source": "/usr/local/lib/python3.13/dist-packages/torchgen"
+    },
+    {
+      "module": "functorch",
+      "source": "/usr/local/lib/python3.13/dist-packages/functorch"
+    },
+    {
+      "module": "nvidia",
+      "source": "/usr/local/lib/python3.13/dist-packages/nvidia"
+    },
+    {
+      "module": "triton",
+      "source": "/usr/local/lib/python3.13/dist-packages/triton"
+    },
+    {
+      "module": "sympy",
+      "source": "/usr/local/lib/python3.13/dist-packages/sympy"
+    },
+    {
+      "module": "mpmath",
+      "source": "/usr/local/lib/python3.13/dist-packages/mpmath"
+    },
+    {
+      "module": "networkx",
+      "source": "/usr/local/lib/python3.13/dist-packages/networkx"
+    },
+    {
+      "module": "jinja2",
+      "source": "/usr/local/lib/python3.13/dist-packages/jinja2"
+    },
+    {
+      "module": "markupsafe",
+      "source": "/usr/local/lib/python3.13/dist-packages/markupsafe"
+    },
+    {
+      "module": "filelock",
+      "source": "/usr/local/lib/python3.13/dist-packages/filelock"
+    },
+    {
+      "module": "fsspec",
+      "source": "/usr/local/lib/python3.13/dist-packages/fsspec"
+    },
+    {
+      "module": "yaml",
+      "source": "/usr/local/lib/python3.13/dist-packages/yaml"
+    },
+    {
+      "module": "einops",
+      "source": "/usr/local/lib/python3.13/dist-packages/einops"
+    }
+  ],
+  "pandas_included": false,
+  "network_install": false
+}

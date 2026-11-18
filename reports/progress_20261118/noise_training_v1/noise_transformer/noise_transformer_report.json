@@ -1,0 +1,93 @@
+{
+  "status": "completed_paired_noise_transformer_pilot",
+  "gpu": "Tesla T4",
+  "trained_models": 6,
+  "training_identities": 512,
+  "development_identities": 128,
+  "records": [
+    {
+      "arm": "real_only",
+      "seed": 202611181,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13418497145175934,
+      "development_fingerprint_bce": 0.08402855694293976,
+      "seconds": 4.605368548999991,
+      "peak_gpu_allocated_bytes": 108680704
+    },
+    {
+      "arm": "real_plus_noise",
+      "seed": 202611181,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13409298658370972,
+      "development_fingerprint_bce": 0.08391713351011276,
+      "seconds": 1.8948700390000113,
+      "peak_gpu_allocated_bytes": 108680704
+    },
+    {
+      "arm": "real_only",
+      "seed": 202611182,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13426977396011353,
+      "development_fingerprint_bce": 0.08409186452627182,
+      "seconds": 1.7481337149999945,
+      "peak_gpu_allocated_bytes": 108680704
+    },
+    {
+      "arm": "real_plus_noise",
+      "seed": 202611182,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13435593247413635,
+      "development_fingerprint_bce": 0.0841480940580368,
+      "seconds": 1.80984562499998,
+      "peak_gpu_allocated_bytes": 108680704
+    },
+    {
+      "arm": "real_only",
+      "seed": 202611183,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13398215174674988,
+      "development_fingerprint_bce": 0.08404101431369781,
+      "seconds": 1.7138759900000196,
+      "peak_gpu_allocated_bytes": 108680704
+    },
+    {
+      "arm": "real_plus_noise",
+      "seed": 202611183,
+      "steps": 256,
+      "batch": 32,
+      "sampled_examples": 8192,
+      "development_fingerprint_rmse": 0.13397060334682465,
+      "development_fingerprint_bce": 0.08400670439004898,
+      "seconds": 1.8604748950000385,
+      "peak_gpu_allocated_bytes": 108680704
+    }
+  ],
+  "class_prior_rmse": 0.13370510935783386,
+  "real_only_mean_rmse": 0.13414564728736877,
+  "real_plus_noise_mean_rmse": 0.13413985073566437,
+  "rmse_delta_augmented_minus_real": -5.7952129282057285e-06,
+  "rmse_delta_identity_bootstrap_ci95": [
+    -3.027651982847601e-05,
+    2.10084006539546e-05
+  ],
+  "equal_gradient_updates_and_parent_sampling": true,
+  "locked_test_opened": false,
+  "mrr_or_structure_identification_accuracy_measured": false,
+  "metric_scope": "Auxiliary2048-bit fingerprint prediction on real measured development spectra; not CASMI MRR, not official RMSE.",
+  "target_representation": "Morgan radius2/2048/no chirality of stored normalized training SMILES; not the metric tautomer identity itself",
+  "foundation_models_used": false,
+  "pandas_imported": false,
+  "colab_tested": false,
+  "production_promoted": false,
+  "seconds": 23.468306298000016
+}

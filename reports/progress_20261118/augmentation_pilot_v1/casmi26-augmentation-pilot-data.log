@@ -1,0 +1,125 @@
+[{"stream_name":"stderr","time":9.438354701,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.438439961,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.438445921,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.438450211,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.166742985,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.166791105,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.166795454,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.166798714,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.017735066,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":18.033147952,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":18.220652213,"data":"Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets\n"}
+,{"stream_name":"stdout","time":18.220693362,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":18.394538159,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":18.596937635,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":19.497119291,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":19.699662447,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":83.301674506,"data":"{\n"}
+,{"stream_name":"stdout","time":83.301707886,"data":"  \"status\": \"prepared_measured_noise_augmentation_pilot\",\n"}
+,{"stream_name":"stdout","time":83.301714576,"data":"  \"roles\": {\n"}
+,{"stream_name":"stdout","time":83.301720356,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":83.301725886,"data":"      \"identities\": 512,\n"}
+,{"stream_name":"stdout","time":83.301731396,"data":"      \"spectra\": 4096,\n"}
+,{"stream_name":"stdout","time":83.301736596,"data":"      \"file\": \"train_spectra.parquet\",\n"}
+,{"stream_name":"stdout","time":83.301742046,"data":"      \"sha256\": \"b9707749352353030e4fb5bda360cd2e52ac9b10c79fdf9e4e6d15dc9421957a\"\n"}
+,{"stream_name":"stdout","time":83.301775606,"data":"    },\n"}
+,{"stream_name":"stdout","time":83.301781246,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":83.301791806,"data":"      \"identities\": 128,\n"}
+,{"stream_name":"stdout","time":83.301796466,"data":"      \"spectra\": 128,\n"}
+,{"stream_name":"stdout","time":83.301801846,"data":"      \"file\": \"development_spectra.parquet\",\n"}
+,{"stream_name":"stdout","time":83.301807406,"data":"      \"sha256\": \"2534922632da636016807693bab731c3dc003dc613e737296fd420af6e50aed2\"\n"}
+,{"stream_name":"stdout","time":83.301812776,"data":"    },\n"}
+,{"stream_name":"stdout","time":83.301818006,"data":"    \"locked_test\": {\n"}
+,{"stream_name":"stdout","time":83.301826876,"data":"      \"identities\": 128,\n"}
+,{"stream_name":"stdout","time":83.301832796,"data":"      \"spectra\": 128,\n"}
+,{"stream_name":"stdout","time":83.301849626,"data":"      \"file\": \"sealed_locked_test.parquet\",\n"}
+,{"stream_name":"stdout","time":83.301853956,"data":"      \"sha256\": \"0df3ff7049ce054c195d1b782faf0a3bc88106ad5f1610ad190818d96e659cad\"\n"}
+,{"stream_name":"stdout","time":83.301857866,"data":"    }\n"}
+,{"stream_name":"stdout","time":83.301861606,"data":"  },\n"}
+,{"stream_name":"stdout","time":83.301865116,"data":"  \"parent_identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":83.301868586,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":83.301872446,"data":"  \"prior_observed_evaluation_identities_excluded\": 460,\n"}
+,{"stream_name":"stdout","time":83.301876226,"data":"  \"synthetic_kinds\": [\n"}
+,{"stream_name":"stdout","time":83.301880056,"data":"    \"mz2ppm\",\n"}
+,{"stream_name":"stdout","time":83.301883936,"data":"    \"mz5ppm\",\n"}
+,{"stream_name":"stdout","time":83.301887176,"data":"    \"intensity01\",\n"}
+,{"stream_name":"stdout","time":83.301890896,"data":"    \"intensity02\",\n"}
+,{"stream_name":"stdout","time":83.301894626,"data":"    \"weak_drop10\",\n"}
+,{"stream_name":"stdout","time":83.301898186,"data":"    \"weak_drop25\",\n"}
+,{"stream_name":"stdout","time":83.301901926,"data":"    \"mixed\"\n"}
+,{"stream_name":"stdout","time":83.301905666,"data":"  ],\n"}
+,{"stream_name":"stdout","time":83.301909146,"data":"  \"new_independent_molecules_created_by_noise\": 0,\n"}
+,{"stream_name":"stdout","time":83.301913676,"data":"  \"generated_numeric_stick_plots\": 16,\n"}
+,{"stream_name":"stdout","time":83.301917286,"data":"  \"plots_are_training_not_validation_examples\": true,\n"}
+,{"stream_name":"stdout","time":83.301920946,"data":"  \"invalid_structures\": 0,\n"}
+,{"stream_name":"stdout","time":83.301924716,"data":"  \"no_false_ce_labels_created\": true,\n"}
+,{"stream_name":"stdout","time":83.301928616,"data":"  \"locked_test_labels_printed\": false,\n"}
+,{"stream_name":"stdout","time":83.301932216,"data":"  \"locked_test_to_be_used_once_after_freeze\": true,\n"}
+,{"stream_name":"stdout","time":83.301936226,"data":"  \"foundation_pretraining_overlap\": \"unknown; this split only controls training performed in this project\",\n"}
+,{"stream_name":"stdout","time":83.301940147,"data":"  \"split_limit\": \"Murcko scaffold groups, acyclic examples only in training; not an MCES\u003e=10 guarantee or balanced-domain test.\",\n"}
+,{"stream_name":"stdout","time":83.301944467,"data":"  \"accuracy_gain_measured\": false,\n"}
+,{"stream_name":"stdout","time":83.301948436,"data":"  \"training_performed\": false,\n"}
+,{"stream_name":"stdout","time":83.301952206,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":83.301979636,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":83.301986566,"data":"  \"forward_fragmentation_simulated\": false,\n"}
+,{"stream_name":"stdout","time":83.301990666,"data":"  \"seconds\": 61.99422477499999\n"}
+,{"stream_name":"stdout","time":83.301994206,"data":"}\n"}
+,{"stream_name":"stdout","time":83.499027428,"data":"{\n"}
+,{"stream_name":"stdout","time":83.499054979,"data":"  \"status\": \"prepared_measured_noise_augmentation_pilot\",\n"}
+,{"stream_name":"stdout","time":83.499059239,"data":"  \"roles\": {\n"}
+,{"stream_name":"stdout","time":83.499062539,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":83.499065559,"data":"      \"identities\": 512,\n"}
+,{"stream_name":"stdout","time":83.499068548,"data":"      \"spectra\": 4096,\n"}
+,{"stream_name":"stdout","time":83.499071719,"data":"      \"file\": \"train_spectra.parquet\",\n"}
+,{"stream_name":"stdout","time":83.499085228,"data":"      \"sha256\": \"b9707749352353030e4fb5bda360cd2e52ac9b10c79fdf9e4e6d15dc9421957a\"\n"}
+,{"stream_name":"stdout","time":83.499089008,"data":"    },\n"}
+,{"stream_name":"stdout","time":83.499092448,"data":"    \"development\": {\n"}
+,{"stream_name":"stdout","time":83.499095788,"data":"      \"identities\": 128,\n"}
+,{"stream_name":"stdout","time":83.499098508,"data":"      \"spectra\": 128,\n"}
+,{"stream_name":"stdout","time":83.499101499,"data":"      \"file\": \"development_spectra.parquet\",\n"}
+,{"stream_name":"stdout","time":83.499104628,"data":"      \"sha256\": \"2534922632da636016807693bab731c3dc003dc613e737296fd420af6e50aed2\"\n"}
+,{"stream_name":"stdout","time":83.499108019,"data":"    },\n"}
+,{"stream_name":"stdout","time":83.499111168,"data":"    \"locked_test\": {\n"}
+,{"stream_name":"stdout","time":83.499114148,"data":"      \"identities\": 128,\n"}
+,{"stream_name":"stdout","time":83.499116979,"data":"      \"spectra\": 128,\n"}
+,{"stream_name":"stdout","time":83.499119819,"data":"      \"file\": \"sealed_locked_test.parquet\",\n"}
+,{"stream_name":"stdout","time":83.499122819,"data":"      \"sha256\": \"0df3ff7049ce054c195d1b782faf0a3bc88106ad5f1610ad190818d96e659cad\"\n"}
+,{"stream_name":"stdout","time":83.499125928,"data":"    }\n"}
+,{"stream_name":"stdout","time":83.499128608,"data":"  },\n"}
+,{"stream_name":"stdout","time":83.499131388,"data":"  \"parent_identity_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":83.499141308,"data":"  \"scaffold_group_overlap\": 0,\n"}
+,{"stream_name":"stdout","time":83.499144288,"data":"  \"prior_observed_evaluation_identities_excluded\": 460,\n"}
+,{"stream_name":"stdout","time":83.499147299,"data":"  \"synthetic_kinds\": [\n"}
+,{"stream_name":"stdout","time":83.499150178,"data":"    \"mz2ppm\",\n"}
+,{"stream_name":"stdout","time":83.499153498,"data":"    \"mz5ppm\",\n"}
+,{"stream_name":"stdout","time":83.499156998,"data":"    \"intensity01\",\n"}
+,{"stream_name":"stdout","time":83.499159828,"data":"    \"intensity02\",\n"}
+,{"stream_name":"stdout","time":83.499162858,"data":"    \"weak_drop10\",\n"}
+,{"stream_name":"stdout","time":83.499166258,"data":"    \"weak_drop25\",\n"}
+,{"stream_name":"stdout","time":83.499169348,"data":"    \"mixed\"\n"}
+,{"stream_name":"stdout","time":83.499172608,"data":"  ],\n"}
+,{"stream_name":"stdout","time":83.499175488,"data":"  \"new_independent_molecules_created_by_noise\": 0,\n"}
+,{"stream_name":"stdout","time":83.499178808,"data":"  \"generated_numeric_stick_plots\": 16,\n"}
+,{"stream_name":"stdout","time":83.499182218,"data":"  \"plots_are_training_not_validation_examples\": true,\n"}
+,{"stream_name":"stdout","time":83.499185589,"data":"  \"invalid_structures\": 0,\n"}
+,{"stream_name":"stdout","time":83.499188789,"data":"  \"no_false_ce_labels_created\": true,\n"}
+,{"stream_name":"stdout","time":83.499192189,"data":"  \"locked_test_labels_printed\": false,\n"}
+,{"stream_name":"stdout","time":83.499195549,"data":"  \"locked_test_to_be_used_once_after_freeze\": true,\n"}
+,{"stream_name":"stdout","time":83.499199198,"data":"  \"foundation_pretraining_overlap\": \"unknown; this split only controls training performed in this project\",\n"}
+,{"stream_name":"stdout","time":83.499202349,"data":"  \"split_limit\": \"Murcko scaffold groups, acyclic examples only in training; not an MCES\u003e=10 guarantee or balanced-domain test.\",\n"}
+,{"stream_name":"stdout","time":83.499205978,"data":"  \"accuracy_gain_measured\": false,\n"}
+,{"stream_name":"stdout","time":83.499209689,"data":"  \"training_performed\": false,\n"}
+,{"stream_name":"stdout","time":83.499217518,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":83.499220478,"data":"  \"gpu_used\": false,\n"}
+,{"stream_name":"stdout","time":83.499223358,"data":"  \"forward_fragmentation_simulated\": false,\n"}
+,{"stream_name":"stdout","time":83.499226269,"data":"  \"seconds\": 61.99422477499999\n"}
+,{"stream_name":"stdout","time":83.499229089,"data":"}\n"}
+,{"stream_name":"stderr","time":86.169048925,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":86.169084045,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":86.364615687,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":86.364653607,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":87.190571809,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":87.255562533,"data":"[NbConvertApp] Writing 19724 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":89.940926746,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":90.434697902,"data":"[NbConvertApp] Writing 326494 bytes to __results__.html\n"}
+]

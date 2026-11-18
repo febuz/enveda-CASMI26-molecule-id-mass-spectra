@@ -1,0 +1,50 @@
+{
+  "status": "prepared_measured_noise_augmentation_pilot",
+  "roles": {
+    "train": {
+      "identities": 512,
+      "spectra": 4096,
+      "file": "train_spectra.parquet",
+      "sha256": "b9707749352353030e4fb5bda360cd2e52ac9b10c79fdf9e4e6d15dc9421957a"
+    },
+    "development": {
+      "identities": 128,
+      "spectra": 128,
+      "file": "development_spectra.parquet",
+      "sha256": "2534922632da636016807693bab731c3dc003dc613e737296fd420af6e50aed2"
+    },
+    "locked_test": {
+      "identities": 128,
+      "spectra": 128,
+      "file": "sealed_locked_test.parquet",
+      "sha256": "0df3ff7049ce054c195d1b782faf0a3bc88106ad5f1610ad190818d96e659cad"
+    }
+  },
+  "parent_identity_overlap": 0,
+  "scaffold_group_overlap": 0,
+  "prior_observed_evaluation_identities_excluded": 460,
+  "synthetic_kinds": [
+    "mz2ppm",
+    "mz5ppm",
+    "intensity01",
+    "intensity02",
+    "weak_drop10",
+    "weak_drop25",
+    "mixed"
+  ],
+  "new_independent_molecules_created_by_noise": 0,
+  "generated_numeric_stick_plots": 16,
+  "plots_are_training_not_validation_examples": true,
+  "invalid_structures": 0,
+  "no_false_ce_labels_created": true,
+  "locked_test_labels_printed": false,
+  "locked_test_to_be_used_once_after_freeze": true,
+  "foundation_pretraining_overlap": "unknown; this split only controls training performed in this project",
+  "split_limit": "Murcko scaffold groups, acyclic examples only in training; not an MCES>=10 guarantee or balanced-domain test.",
+  "accuracy_gain_measured": false,
+  "training_performed": false,
+  "pandas_imported": false,
+  "gpu_used": false,
+  "forward_fragmentation_simulated": false,
+  "seconds": 61.99422477499999
+}

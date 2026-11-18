@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-18T05:23:55.886943+00:00",
+  "status": "frozen_before_pilot_data_results",
+  "training_identities": 512,
+  "development_identities": 128,
+  "new_locked_test_identities": 128,
+  "types": [
+    "measured real",
+    "2ppm jitter",
+    "5ppm jitter",
+    "lognormal intensity sigma0.1",
+    "lognormal intensity sigma0.2",
+    "weakest10% dropped",
+    "weakest25% dropped",
+    "combined perturbation"
+  ],
+  "prior332_and_consumed128_excluded": true,
+  "new_locked_test_must_not_be_inspected_before_model_freeze": true,
+  "split": "Official metric identities plus disjoint Murcko groups; acyclic molecules confined to training; no MCES guarantee",
+  "foundation_pretraining_overlap": "unknown",
+  "measurements_not_created_by_noise": true,
+  "training_or_accuracy_measurement": "not part of data-preparation job",
+  "next_ablation_arms": [
+    "real-only same training schedule",
+    "real+measurement noise",
+    "real+forward synthetic MS/MS after generator validation",
+    "real+forward synthetic+measurement noise"
+  ],
+  "seeds": [
+    202611181,
+    202611182,
+    202611183
+  ],
+  "primary_endpoint": "MRR@25 on real measured identity-held-out spectra after reference exclusion; no selection on generated spectra",
+  "secondary": [
+    "top1",
+    "top5",
+    "top25",
+    "candidate recall",
+    "instrument/adduct/energy subgroups",
+    "paired bootstrap CI by identity",
+    "runtime and VRAM"
+  ],
+  "manual_figures": "Only numeric spectra with verified compound, ionization/adduct, CE units, instrument and usable source licence. EI/MS1 figures not silently relabelled LC-ESI-MS/MS.",
+  "forward_candidates": [
+    "Existing host-approved GLACIER MSG using compatible pinned MIST adapter",
+    "FIORA open MSnLib weights; Polars/native graph integration needed because publisher CLI uses pandas"
+  ],
+  "source_sha256": "6624b82eb490228bdf739c9f73b5ea6d05ae77d675eab05009de1195519471f9"
+}

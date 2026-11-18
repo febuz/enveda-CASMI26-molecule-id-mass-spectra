@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-11-18T05:16:52.360671+00:00",
+  "status": "frozen_before_new_deployment_results",
+  "cpu_configurations": 24,
+  "cpu_axes": {
+    "layout": [
+      "dense",
+      "packed_active"
+    ],
+    "threads": [
+      1,
+      2,
+      4
+    ],
+    "batch": [
+      256,
+      1024,
+      4096,
+      8192
+    ]
+  },
+  "gpu_configurations": 16,
+  "gpu_axes": {
+    "precision": [
+      "fp32",
+      "fp16_autocast"
+    ],
+    "ordering": [
+      "original",
+      "bucketed_by_peak_count"
+    ],
+    "batch": [
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "data": "8192 real structure-only fingerprints /32 structure queries for CPU;32 identity-hash-selected reused development spectra groups for T4",
+  "labels_read": false,
+  "fresh_128_attached": false,
+  "mrr_not_measured": true,
+  "promotion": "No automatic promotion. GPU numerical/rank tests do not establish accuracy or full pipeline performance.",
+  "gpu_hard_timeout_seconds": 600,
+  "gpu_final_inference_reserve_seconds": 12600,
+  "source_sha256": {
+    "cpu_batch_efficiency.py": "13cb187ed89f61e8c017917164a57533ca69e6082bcbf1de114ee96b4d7d5f5f",
+    "gpu_batch_efficiency.py": "7015058a1b3f279cf82418839746c23db354c5f941582125af831a05c55705b0"
+  },
+  "sources": [
+    "https://www.kaggle.com/code/leonshangguan/speedup-exp-of-bird2025-onnx-sub?scriptVersionId=243734023",
+    "https://www.kaggle.com/code/sayoulala/v7-gemma-gptq?scriptVersionId=191029701",
+    "https://www.kaggle.com/code/luoziqian/trt-sub-model-6tta-t4x2-patch-norm-v4?scriptVersionId=220902477"
+  ],
+  "not_implemented_yet": [
+    "distillation",
+    "ONNX export",
+    "TensorRT engine",
+    "INT8 quantization",
+    "confidence gated cascade"
+  ],
+  "configuration_count_is_not_independent_models": true
+}
