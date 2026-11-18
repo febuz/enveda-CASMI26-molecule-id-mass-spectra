@@ -3865,14 +3865,17 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-18.generalization.forward_stress.v1",
-    "status": "remote_running",
+    "status": "completed_frozen_forward_channel_stress",
     "model": "Frozen FIORA quality40 forward channel",
     "kernel_version": 1,
     "kaggle_kernel": "https://www.kaggle.com/code/develuse/casmi26-frozen-forward-channel-robustness",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "validation_protocol": "48 consumed development identities;10 fixed controls;3 noise repeats;baseline fixed. Not end-to-end or independent confirmation.",
     "official_submission_requested": false,
-    "updated_utc": "2026-11-18T09:47:22.046881+00:00"
+    "updated_utc": "2026-11-18T09:49:33.534962+00:00",
+    "kaggle_runtime_seconds": 101.03512454099996,
+    "pandas_imported": false,
+    "notes": "96/96 scale/order invariance checks. All seven stochastic conditions retain positive mean MRR vs unchanged baseline in both consumed24-identity subsets; combined severe MRR0.29737/0.73611. Conditional forward channel only, not independent or end-to-end."
   }
 ]

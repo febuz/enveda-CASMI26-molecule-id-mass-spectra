@@ -118,8 +118,25 @@ def backfill_verified():
 
 def bind_commit(commit):
  path=ROOT/'VERSIONS.json';rows=json.loads(path.read_text())
+ # Experiment workers have their own source hash. Bind only when the exact
+ # tested bytes are present in this committed snapshot, not merely HEAD's name.
+ needed={r.get('code_sha256') for r in rows if not r.get('git_commit') and r.get('code_sha256')}
+ matching={}
+ tracked=subprocess.run(['git','ls-tree','-r','--name-only',commit],cwd=ROOT,capture_output=True,text=True,check=True).stdout.splitlines()
+ for name in tracked:
+  p=ROOT/name
+  if p.suffix!='.py' or not p.is_file():continue
+  h=digest(p)
+  if h not in needed or h in matching:continue
+  committed=subprocess.run(['git','show',f'{commit}:{name}'],cwd=ROOT,capture_output=True,check=True).stdout
+  if hashlib.sha256(committed).hexdigest()==h:matching[h]=name
  for row in rows:
-  if row.get('code_sha256')==code_hash() and not row.get('git_commit'):row['git_commit']=commit;record(row)
+  if row.get('git_commit'):continue
+  h=row.get('code_sha256')
+  if h==code_hash() or h in matching:
+   row['git_commit']=commit
+   if h in matching:row['code_source_path']=matching[h];row['git_binding_scope']='Committed snapshot contains exact worker source; not an invented historical execution commit'
+   record(row)
 
 def main():
  p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)

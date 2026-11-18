@@ -20,7 +20,11 @@ Selected relative_mass_bin5, residual weight0.5, preserve baseline top1:
 * Train128/test332:0.28340 ->0.28972.
 * Train332/test128:0.67817 ->0.68270.
 
-No net top1 loss in any of these four comparisons. These are exploratory DEVELOPMENT results; both cohorts were already observed. This ranker remains a separate unconfirmed candidate and is not selected on the new confirmation outcome.
+The original top1 is preserved by construction in all four comparisons; these
+gains concern positions2--25 and do not demonstrate improved top1 accuracy.
+These are exploratory DEVELOPMENT results; both cohorts were already observed.
+This ranker remains a separate unconfirmed candidate and is not selected on the
+new confirmation outcome.
 
 Actual forward simulation
 -------------------------
@@ -72,3 +76,15 @@ This test holds baseline candidate retrieval and ranking fixed. It diagnoses
 only the incremental forward-spectrum channel. It is neither an independent
 confirmation nor proof of end-to-end robustness. Synthetic peak perturbations
 are labelled as such; they are not additional measured molecules.
+
+Forward-channel diagnostic outcome
+----------------------------------
+
+The CPU worker completed in101.04s, no pandas/GPU. All96 scale/order checks
+passed; clean results exactly reproduce the selected development gate.
+In all seven stochastic conditions the average MRR remains above the unchanged
+original baseline in both24-identity subsets. Moderate combined perturbation:
+0.30754/0.77431 versus original baselines0.296875/0.71875; severe combined:
+0.29737/0.73611. Missing20% of peaks lowers the second cohort from0.78472 clean
+to0.75116, showing genuine sensitivity. This is a small conditional diagnostic,
+not statistically established generalization or full pipeline robustness.
