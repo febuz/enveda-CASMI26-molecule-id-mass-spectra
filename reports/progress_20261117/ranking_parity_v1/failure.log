@@ -1,0 +1,72 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=1800)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+StopIteration                             Traceback (most recent call last)
+/usr/lib/python3.13/importlib/metadata/__init__.py in from_name(cls, name)
+    406         try:
+--> 407             return next(iter(cls.discover(name=name)))
+    408         except StopIteration:
+
+StopIteration: 
+
+During handling of the above exception, another exception occurred:
+
+PackageNotFoundError                      Traceback (most recent call last)
+/tmp/ipykernel_16/332244275.py in <cell line: 0>()
+      8 (PROJECT/'isolated_catalog_runtime.py').write_text('"""Remote-only allowlisted installed packages, without pandas or network installs."""\nfrom pathlib import Path\nimport argparse\nimport importlib.util\nimport json\nimport os\nimport subprocess\nimport sys\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\'--worker\', type=Path, required=True)\n    parser.add_argument(\'--pinned\', type=Path, required=True)\n    parser.add_argument(\'--args-json\', required=True)\n    parser.add_argument(\'--extra-packages-json\', default=\'[]\')\n    args = parser.parse_args()\n    assert Path(\'/kaggle/working\').exists() or Path(\'/content\').exists(), \'Remote only\'\n    root = args.worker.parent/\'allowed_packages\'\n    root.mkdir(exist_ok=True)\n    if args.pinned.exists():\n        sys.path.insert(0, str(args.pinned))\n    manifest = []\n    packages = [\'numpy\', \'polars\', \'_polars_runtime_32\', \'_polars_runtime_64\',\n                \'_polars_runtime_compat\', \'pyarrow\', \'rdkit\', \'typing_extensions\', \'packaging\']\n    packages.extend(json.loads(args.extra_packages_json))\n    for name in packages:\n        spec = importlib.util.find_spec(name)\n        if spec is None or not spec.origin:\n            continue\n        origin = Path(spec.origin)\n        source = origin.parent if spec.submodule_search_locations else origin\n        target = root/source.name\n        if not target.exists():\n            target.symlink_to(source, target_is_directory=source.is_dir())\n        manifest.append({\'module\': name, \'source\': str(source)})\n        parent = source.parent\n        stem = name.lstrip(\'_\')\n        for sibling in list(parent.glob(stem+\'*.dist-info\')) + list(parent.glob(stem+\'.libs\')):\n            destination = root/sibling.name\n            if not destination.exists():\n                destination.symlink_to(sibling, target_is_directory=sibling.is_dir())\n    assert not (root/\'pandas\').exists()\n    (args.worker.parent/\'runtime_manifest.json\').write_text(json.dumps({\n        \'mode\': \'python -S with allowlisted symlinks\', \'packages\': manifest,\n        \'pandas_included\': False, \'network_install\': False}, indent=2))\n    environment = {**os.environ, \'PYTHONPATH\': str(root), \'PYTHONNOUSERSITE\': \'1\',\n                   \'POLARS_MAX_THREADS\': \'2\', \'OMP_NUM_THREADS\': \'2\', \'CUDA_VISIBLE_DEVICES\': \'\'}\n    subprocess.run([sys.executable, \'-S\', str(args.worker), *json.loads(args.args_json)],\n                   check=True, timeout=1800, env=environment)\n\n\nif __name__ == \'__main__\':\n    main()\n')
+      9 PINNED=WORK/'pinned'
+---> 10 if tuple(map(int,importlib.metadata.version('rdkit').split('.')))!=(2026,3,3):
+     11     dirs=sorted({str(p.parent) for p in Path('/kaggle/input').rglob('rdkit-2026.3.3-*.whl')})
+     12     assert dirs
+
+/usr/lib/python3.13/importlib/metadata/__init__.py in version(distribution_name)
+    985         "Version" metadata key.
+    986     """
+--> 987     return distribution(distribution_name).version
+    988 
+    989 
+
+/usr/lib/python3.13/importlib/metadata/__init__.py in distribution(distribution_name)
+    958     :return: A ``Distribution`` instance (or subclass thereof).
+    959     """
+--> 960     return Distribution.from_name(distribution_name)
+    961 
+    962 
+
+/usr/lib/python3.13/importlib/metadata/__init__.py in from_name(cls, name)
+    407             return next(iter(cls.discover(name=name)))
+    408         except StopIteration:
+--> 409             raise PackageNotFoundError(name)
+    410 
+    411     @classmethod
+
+PackageNotFoundError: No package metadata was found for rdkit
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 45529 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 385091 bytes to __results__.html

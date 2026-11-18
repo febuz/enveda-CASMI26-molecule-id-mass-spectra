@@ -1,0 +1,296 @@
+"""Polars/Arrow port of the frozen numerical ranking contract, plus catalogue union.
+
+No training and no labels in this module. Pure numerical functions and fragment
+heuristics are packaged unchanged from the audited source. Raw output SMILES
+are kept separate from feature SMILES for the official tautomer metric.
+"""
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import collections
+import gc
+import hashlib
+import json
+import multiprocessing
+import os
+import time
+
+import numpy as np
+import polars as pl
+import pyarrow as pa
+import pyarrow.parquet as pq
+from scipy import sparse
+from rdkit import Chem, DataStructs
+from rdkit.Chem.MolStandardize import rdMolStandardize
+from numeric_contract import (
+    FEATURES, KNOWN_IDENTITIES, identity, fp, formula_mass, neutral_mass,
+    spectral_matrix, pair_features, rrf,
+)
+from fragment_contract import NAMES, score
+
+MODEL_SHA = 'e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff'
+
+
+def digest(path):
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def official_key(smiles):
+    molecule = Chem.MolFromSmiles(smiles)
+    if molecule is None:
+        return None
+    Chem.RemoveStereochemistry(molecule)
+    return Chem.MolToInchiKey(rdMolStandardize.TautomerEnumerator().Canonicalize(molecule))[:14]
+
+
+def identity_chunk(strings):
+    return [identity(s) for s in strings]
+
+
+def fragment_chunk(payload):
+    strings, spectra = payload
+    return np.stack([score(s, spectra) for s in strings]).astype(np.float32)
+
+
+def reference_exclusion_chunk(payload):
+    strings, signatures, excluded = payload
+    keep = []
+    for smiles in strings:
+        molecule = Chem.MolFromSmiles(smiles)
+        signature = tuple(sorted(collections.Counter(a.GetSymbol() for a in molecule.GetAtoms()
+                                                     if a.GetAtomicNum() != 1).items())) if molecule else None
+        value = identity(smiles) if signature is None or signature in signatures else None
+        keep.append(not (value and value[0] in excluded))
+    return np.asarray(keep, dtype=bool)
+
+
+def query_groups(frame):
+    result = []
+    for group in frame.partition_by('molecule_id', maintain_order=True):
+        rows = group.to_dicts()
+        masses = [neutral_mass(r['precursor_mz'], r['adduct']) for r in rows]
+        result.append((rows[0]['molecule_id'], float(np.nanmedian(masses)), rows))
+    return sorted(result, key=lambda x: x[0])
+
+
+def load_baseline_catalogue(assets):
+    parts = []
+    for name in ('training_candidate_catalog.parquet', 'coconut_catalog.parquet'):
+        frame = pl.read_parquet(assets/name)
+        if 'mass' not in frame.columns:
+            frame = frame.with_columns(pl.Series('mass', [formula_mass(f) for f in frame['formula']]))
+        if frame['mass'].null_count() or frame['mass'].is_nan().any():
+            frame = frame.with_columns(pl.Series('mass', [m if m is not None and np.isfinite(m) else formula_mass(f)
+                                                         for m, f in zip(frame['mass'], frame['formula'])]))
+        if 'source' not in frame.columns:
+            frame = frame.with_columns(pl.lit('coconut_cc0_2026_11' if 'coconut' in name else 'competition_training').alias('source'))
+        parts.append(frame.select('smiles', pl.col('mass').cast(pl.Float64),
+                                  (pl.col('source') == 'coconut_cc0_2026_11').alias('coconut')))
+    frame = pl.concat(parts).filter(pl.col('mass').is_finite()).sort('mass', maintain_order=True)
+    cache = assets/'canonical_candidates.parquet'
+    if cache.exists():
+        values = pl.read_parquet(cache, columns=['smiles', 'metric_key', 'canonical_smiles'])
+        KNOWN_IDENTITIES.update({s: (k, c) for s, k, c in values.iter_rows() if isinstance(k, str)})
+        identity.cache_clear()
+    return frame
+
+
+def build_expanded_cache(root, groups, out, ppm=30):
+    """One label-blind pass over original shards; never use diagnostic target aliases."""
+    out.mkdir(parents=True, exist_ok=True)
+    intervals = []
+    for _, mass, _ in sorted(groups, key=lambda x: x[1]):
+        tol = max(.003, mass*ppm*1e-6)
+        if intervals and mass-tol <= intervals[-1][1]:
+            intervals[-1][1] = max(intervals[-1][1], mass+tol)
+        else:
+            intervals.append([mass-tol, mass+tol])
+    starts, ends = np.asarray(intervals).T
+    manifest = []
+    for path in sorted(root.rglob('*_shard_*.parquet')):
+        target = out/(path.parent.name+'_'+path.name)
+        writer = None
+        total = 0
+        for batch in pq.ParquetFile(path).iter_batches(batch_size=65536, columns=['smiles', 'exact_mass']):
+            frame = pl.from_arrow(batch).rename({'exact_mass': 'mass'})
+            masses = frame['mass'].to_numpy()
+            pos = np.searchsorted(starts, masses, side='right')-1
+            keep = (pos >= 0) & np.isfinite(masses) & (masses <= ends[np.maximum(pos, 0)])
+            frame = frame.filter(pl.Series(keep)).with_columns(
+                pl.col('mass').cast(pl.Float64), pl.lit(path.parent.name == 'coconut').alias('coconut'))
+            if frame.height:
+                table = frame.to_arrow()
+                if writer is None:
+                    writer = pq.ParquetWriter(target, table.schema)
+                writer.write_table(table)
+                total += frame.height
+        if writer is not None:
+            writer.close()
+            manifest.append({'file': target.name, 'rows': total, 'sha256': digest(target)})
+        print(json.dumps({'expanded_shard': path.name, 'rows': total}), flush=True)
+    (out/'cache_manifest.json').write_text(json.dumps({'label_inputs': False, 'ppm': ppm, 'files': manifest}, indent=2))
+    return pl.concat([pl.read_parquet(out/m['file']) for m in manifest]).sort('mass', maintain_order=True)
+
+
+class FrozenEngine:
+    def __init__(self, assets, model_path, workers=3):
+        import lightgbm as lgb
+        self.assets = Path(assets)
+        assert digest(model_path) == MODEL_SHA
+        self.model = lgb.Booster(model_file=str(model_path))
+        assert self.model.feature_name() == FEATURES+NAMES
+        self.catalogue = load_baseline_catalogue(self.assets)
+        self.references = pl.read_parquet(self.assets/'references.parquet')
+        self.library = sparse.load_npz(self.assets/'reference_spectra.npz')
+        assert self.library.shape[0] == self.references.height
+        self.reference_smiles = self.references['normalized_smiles'].to_list()
+        self.polarities = np.array([s.casefold() for s in self.references['ionization_mode']])
+        self.keep = np.ones(self.references.height, dtype=bool)
+        self.pool = ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn'))
+
+    def close(self):
+        self.pool.shutdown(wait=True, cancel_futures=True)
+
+    def exclude_validation(self, labels):
+        excluded = set(labels['truth_key'])
+        signatures = set()
+        for smiles in labels['smiles']:
+            mol = Chem.MolFromSmiles(smiles)
+            signatures.add(tuple(sorted(collections.Counter(a.GetSymbol() for a in mol.GetAtoms()
+                                                           if a.GetAtomicNum() != 1).items())))
+        chunks = [(self.reference_smiles[i:i+512], signatures, excluded)
+                  for i in range(0, len(self.reference_smiles), 512)]
+        self.keep = np.concatenate(list(self.pool.map(reference_exclusion_chunk, chunks)))
+        return {'evaluated_metric_identities': len(excluded), 'removed_reference_rows': int((~self.keep).sum()),
+                'signature_source': 'Actual RDKit heavy-atom counts, not stored formula text'}
+
+    def candidates(self, catalogue, mass, ppm=30):
+        masses = catalogue['mass'].to_numpy()
+        tol = max(.003, abs(mass)*ppm*1e-6)
+        lo = int(np.searchsorted(masses, mass-tol))
+        hi = int(np.searchsorted(masses, mass+tol, side='right'))
+        if lo == hi:
+            center = int(np.searchsorted(masses, mass))
+            frame = catalogue.slice(max(0, center-50), min(100, catalogue.height-max(0, center-50)))
+        else:
+            frame = catalogue.slice(lo, hi-lo)
+        strings = frame['smiles'].to_list()
+        unknown = list(dict.fromkeys(s for s in strings if s not in KNOWN_IDENTITIES))
+        chunks = [unknown[i:i+128] for i in range(0, len(unknown), 128)]
+        for chunk, values in zip(chunks, self.pool.map(identity_chunk, chunks)):
+            for s, value in zip(chunk, values):
+                if value:
+                    KNOWN_IDENTITIES[s] = value
+        bykey = {}
+        for row in frame.iter_rows(named=True):
+            value = identity(row['smiles'])
+            if value is None:
+                continue
+            key, feature_smiles = value
+            if key not in bykey:
+                bykey[key] = {'key': key, 'smiles': feature_smiles,
+                              'output_smiles': row['smiles'], 'coconut': False}
+            bykey[key]['coconut'] |= row['coconut']
+        return sorted(bykey.values(), key=lambda r: r['key'])
+
+    def neighbours(self, spectra):
+        queries = spectral_matrix((r['ms2_mzs'], r['ms2_normalized_intensities'], r['precursor_mz']) for r in spectra)
+        summaries = []
+        for i, row in enumerate(spectra):
+            scores = (queries[i]@self.library.T).toarray().ravel()
+            scores[~(self.keep & (self.polarities == row['ionization_mode'].casefold()))] = 0
+            k = min(256, len(scores))
+            indices = np.argpartition(scores, -k)[-k:]
+            indices = indices[np.argsort(-scores[indices], kind='stable')]
+            direct = {}
+            neighbours = []
+            seen = set()
+            for j in indices:
+                if scores[j] <= 0:
+                    break
+                ident = identity(self.reference_smiles[j])
+                if not ident or ident[0] in seen:
+                    continue
+                seen.add(ident[0])
+                direct[ident[0]] = float(scores[j])
+                if len(neighbours) < 8:
+                    neighbours.append((ident[1], float(scores[j])**3))
+            summaries.append((neighbours, direct))
+        return summaries
+
+    def rank(self, records, mass, spectra, summaries):
+        if not records:
+            raise ValueError('No valid candidate structures')
+        candidate_fp = [fp(r['smiles']) for r in records]
+        analogue = np.zeros(len(records))
+        library = np.zeros(len(records))
+        for neighbours, direct in summaries:
+            total = sum(w for _, w in neighbours)
+            if total:
+                for smiles, weight in neighbours:
+                    analogue += weight/total*np.asarray(DataStructs.BulkTanimotoSimilarity(fp(smiles), candidate_fp))
+            library += [direct.get(r['key'], 0.) for r in records]
+        for record, a, b in zip(records, analogue/len(spectra), library/len(spectra)):
+            record.update(analog=float(a), library=float(b))
+        base = pair_features(records, mass)
+        strings = [r['smiles'] for r in records]
+        chunks = [(strings[i:i+128], spectra) for i in range(0, len(strings), 128)]
+        extra = np.concatenate(list(self.pool.map(fragment_chunk, chunks)))
+        X = np.c_[base, extra].astype(np.float32)
+        ranker = self.model.predict(X, num_threads=2)
+        fusion = .25*rrf(base[:, 0])+.75*rrf(ranker)
+        order = np.argsort(-fusion, kind='stable')
+        result = []
+        seen = set()
+        # Retain raw representatives; recompute the independent official metric.
+        for index in order:
+            record = records[int(index)]
+            key = official_key(record['output_smiles'])
+            assert key == record['key'], 'Source representative failed independent official metric check'
+            if key in seen:
+                continue
+            seen.add(key)
+            result.append(record['output_smiles'])
+            if len(result) == 25:
+                break
+        return result, X, fusion
+
+    def infer(self, queries, out, expanded=None, budget=26000):
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=True)
+        groups = query_groups(queries)
+        catalogues = {'baseline': self.catalogue}
+        if expanded is not None:
+            catalogues['expanded'] = pl.concat([self.catalogue, expanded]).sort('mass', maintain_order=True)
+        predictions = {name: [] for name in catalogues}
+        started = time.monotonic()
+        audit = []
+        for number, (mid, mass, spectra) in enumerate(groups, 1):
+            if time.monotonic()-started > budget:
+                raise TimeoutError('Research inference budget exceeded; no production file promoted')
+            summaries = self.neighbours(spectra)
+            row = {'molecule_id': mid}
+            for name, catalogue in catalogues.items():
+                records = self.candidates(catalogue, mass)
+                guesses, features, fusion = self.rank(records, mass, spectra, summaries)
+                predictions[name].append({'molecule_id': mid, 'smiles': ';'.join(guesses)})
+                row[name+'_candidates'] = len(records)
+                if name == 'expanded':
+                    panels = out/'candidate_panels';panels.mkdir(exist_ok=True)
+                    panel = pl.DataFrame({'molecule_id': [mid]*len(records),
+                        'candidate_key': [r['key'] for r in records],
+                        'raw_smiles': [r['output_smiles'] for r in records],
+                        'feature_smiles': [r['smiles'] for r in records],
+                        'frozen_fusion_score': fusion})
+                    panel = panel.with_columns([pl.Series(feature, features[:, i]) for i, feature in enumerate(FEATURES+NAMES)])
+                    panel.write_parquet(panels/(mid+'.parquet'))
+            audit.append(row)
+            if number % 8 == 0:
+                print(json.dumps({'molecules': number, 'total': len(groups), 'seconds': time.monotonic()-started}), flush=True)
+            gc.collect()
+        for name, rows in predictions.items():
+            pl.DataFrame(rows).write_csv(out/(name+'_submission.csv'))
+        (out/'inference_receipt.json').write_text(json.dumps({'seconds': time.monotonic()-started,
+            'molecules': len(groups), 'feature_order': FEATURES+NAMES, 'model_sha256': MODEL_SHA,
+            'pandas_imported': 'pandas' in __import__('sys').modules, 'queries': audit}, indent=2))
+        return predictions

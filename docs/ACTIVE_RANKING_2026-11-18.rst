@@ -1,0 +1,95 @@
+Active end-to-end ranking campaign -- 18 November
+================================================
+
+The user explicitly rejected stopping at coverage research: continue to a
+measurably improved, valid official submission. A winning medal/score has not
+been established. No new official submission has yet been made in this campaign.
+
+Verified progress
+-----------------
+
+* ``casmi26-polars-frozen-parity/2`` passed: all eight complete ranked top-25
+  metric-key lists equal the existing official submission. Runtime89.87s;
+  pandas absent. Port uses the original numerical functions extracted into
+  numeric_contract.py and the unchanged fragment heuristics.
+* ``casmi26-mist-raw-spectrum-features/1`` passed:96 feature rows from8 raw
+  public external-query identities, with catalogue-derived formula hypotheses.
+  No query truth formula/fingerprint targets opened. Runtime2.924s.
+* ``casmi26-mist-raw-spectrum-t4/2`` passed on real TeslaT4, FP32:96x4096
+  probabilities, strict checkpoint loading, CPU/GPU max error1.490116e-7,
+  repeat max error1.639128e-7, Torch peak330,428,416B. Worker2.028s.
+  No identification accuracy measured; Colab NOT tested.9,568,256B remained
+  allocated before process exit; do not describe live allocator memory as zero.
+
+Runs and state
+--------------
+
+* ``casmi26-expanded-catalogue-ranking/1`` failed on a feature-SMILES parse
+  roundtrip. Version2 is the corrected full332-identity development comparison.
+* ``casmi26-fresh-catalogue-confirmation/1`` failed on the same candidate feature
+  serializer issue. Version2 COMPLETE. Its ranking/robustness report is SEALED:
+  do not read it before new ensemble selection is frozen. Use only query inputs
+  and candidate panels for label-blind neural feature preparation.
+* ``casmi26-mist-confirmation-inputs/1`` prepares neural inputs from that sealed
+  query/candidate set. Check actual completion; query labels remain unopened.
+* ``make_mist_ranking_preparation.py --role development`` is ready but its push
+  must wait for expanded-catalogue-ranking version2 COMPLETE.
+* ``make_mist_candidate_scoring.py`` is prepared, not executed. It requires both
+  CPU preparation roles. It predicts MIST probabilities and scores candidate
+  fingerprints on T4 without opening development or confirmation query labels.
+
+The rare feature serializer can produce a string that no longer parses, while
+the raw source representative is valid. The corrected engine uses that raw
+representative for features and retains the independently checked metric key;
+it counts these fallbacks. Source failures are preserved. Do not drop compounds
+or invent a replacement structure to make the pipeline pass.
+
+Validation boundary
+-------------------
+
+The previously viewed MassBank332 panel is now DEVELOPMENT for the new ensemble.
+It is no longer an independent audit. The fresh128 IDs exclude the old ranker
+dev/audit IDs, the earlier neural14,000-row raw preselection (canonical aliases
+included), and the previously inspected known-library identities. References
+are excluded by actual heavy-atom signatures and metric keys. Targets already
+exist in the preexisting candidate catalogue: report conditional retrieval,
+not de novo generalization. Public foundation pretraining exposure is unknown.
+
+Do not read fresh_confirmation_report.json, sealed_fresh_labels.parquet or their
+log metrics until the new ensemble/model selection is frozen on development.
+The old fresh run already calculated some metrics internally; that does not
+break blinding if those metrics are not viewed or used in selection. Preserve
+this boundary during the remaining work.
+
+Next concrete work
+------------------
+
+1. Collect small status/functional receipts; keep confirmation metrics sealed.
+2. Finish corrected expanded ranking and MIST development/confirmation inputs.
+3. Run the bounded MIST candidate scorer on T4. Candidate-side fingerprints are
+   derived from candidate structures; these are not query target fingerprints.
+4. Select fusion/meta-ranking on grouped development OOF only. Prefer the
+   already-proven Polars/Arrow -> Parquet -> PySpark/SynapseML path for a new
+   ranker; export the native booster after parity checks. No pandas.
+5. Freeze model/weights, then evaluate the sealed128 and stated noise stresses.
+6. Build offline general inference that reads the actual competition inputs;
+   do not hardcode diagnostic/test IDs or reuse fixed per-query predictions.
+   It must emit every ID exactly once, <=25 metric-unique SMILES, within9h.
+7. If evidence supports improvement, execute and officially submit that notebook,
+   verify the submission reference and actual scoring status. Continue improving
+   if it does not support the user's requested outcome.
+
+Control/API corrections
+-----------------------
+
+The current SDK ApiSubmission serialization contains no score fields. Earlier
+empty-string public/private fields were defaults, not proof that scoring is
+pending. Both historical references58383900 and58385027 are COMPLETE. Their
+team is EdwinHauwertM.Sc.; no matching team was found in the checked public
+leaderboard export. Official scores/rank remain unverified.
+
+Kernel output page_size1000 is rejected with HTTP400. Use the default20 unless
+a supported size is verified. Keep installed runtime packages under/tmp:
+putting pinned RDKit under/kaggle/working exposes thousands of output files,
+slowing paginated receipt collection. Download only small receipts/code; full
+data/model binaries stay on Kaggle. Google browser retries remain stopped.

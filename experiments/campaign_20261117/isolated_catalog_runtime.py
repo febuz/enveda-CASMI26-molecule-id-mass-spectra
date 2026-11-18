@@ -13,6 +13,9 @@ def main():
     parser.add_argument('--worker', type=Path, required=True)
     parser.add_argument('--pinned', type=Path, required=True)
     parser.add_argument('--args-json', required=True)
+    parser.add_argument('--extra-packages-json', default='[]')
+    parser.add_argument('--timeout-seconds', type=int, default=1800)
+    parser.add_argument('--gpu', action='store_true')
     args = parser.parse_args()
     assert Path('/kaggle/working').exists() or Path('/content').exists(), 'Remote only'
     root = args.worker.parent/'allowed_packages'
@@ -22,12 +25,18 @@ def main():
     manifest = []
     packages = ['numpy', 'polars', '_polars_runtime_32', '_polars_runtime_64',
                 '_polars_runtime_compat', 'pyarrow', 'rdkit', 'typing_extensions', 'packaging']
+    packages.extend(json.loads(args.extra_packages_json))
     for name in packages:
         spec = importlib.util.find_spec(name)
-        if spec is None or not spec.origin:
+        if spec is None:
             continue
-        origin = Path(spec.origin)
-        source = origin.parent if spec.submodule_search_locations else origin
+        if spec.origin:
+            origin = Path(spec.origin)
+            source = origin.parent if spec.submodule_search_locations else origin
+        elif spec.submodule_search_locations:
+            source = Path(next(iter(spec.submodule_search_locations)))
+        else:
+            continue
         target = root/source.name
         if not target.exists():
             target.symlink_to(source, target_is_directory=source.is_dir())
@@ -43,9 +52,12 @@ def main():
         'mode': 'python -S with allowlisted symlinks', 'packages': manifest,
         'pandas_included': False, 'network_install': False}, indent=2))
     environment = {**os.environ, 'PYTHONPATH': str(root), 'PYTHONNOUSERSITE': '1',
-                   'POLARS_MAX_THREADS': '2', 'OMP_NUM_THREADS': '2', 'CUDA_VISIBLE_DEVICES': ''}
+                   'POLARS_MAX_THREADS': '2', 'OMP_NUM_THREADS': '2',
+                   'OPENBLAS_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1',
+                   'NUMEXPR_NUM_THREADS': '1',
+                   'CUDA_VISIBLE_DEVICES': os.environ.get('CUDA_VISIBLE_DEVICES', '0') if args.gpu else ''}
     subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
-                   check=True, timeout=1800, env=environment)
+                   check=True, timeout=args.timeout_seconds, env=environment)
 
 
 if __name__ == '__main__':

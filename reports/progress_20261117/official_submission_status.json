@@ -5,14 +5,16 @@
     {
       "ref": "58385027",
       "status": "SubmissionStatus.COMPLETE",
-      "public_score": "",
-      "private_score": ""
+      "public_score": null,
+      "private_score": null
     },
     {
       "ref": "58383900",
       "status": "SubmissionStatus.COMPLETE",
-      "public_score": "",
-      "private_score": ""
+      "public_score": null,
+      "private_score": null
     }
-  ]
+  ],
+  "score_status": "not_exposed_by_current_submission_list_schema",
+  "correction": "Earlier empty-score strings were SDK defaults. They do not establish that scoring is pending. Official score remains unverified."
 }

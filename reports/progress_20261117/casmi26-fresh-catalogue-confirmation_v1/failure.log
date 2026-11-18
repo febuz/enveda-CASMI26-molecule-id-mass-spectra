@@ -1,0 +1,175 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+{"expanded_shard": "coconut_pure_shard_01.parquet", "rows": 11628}
+{"expanded_shard": "coconut_pure_shard_01.parquet", "rows": 11628}
+{"expanded_shard": "pubchem_pure_shard_01.parquet", "rows": 85458}
+{"expanded_shard": "pubchem_pure_shard_01.parquet", "rows": 85458}
+{"expanded_shard": "pubchem_pure_shard_02.parquet", "rows": 98137}
+{"expanded_shard": "pubchem_pure_shard_02.parquet", "rows": 98137}
+{"expanded_shard": "pubchem_pure_shard_03.parquet", "rows": 79938}
+{"expanded_shard": "pubchem_pure_shard_03.parquet", "rows": 79938}
+{"expanded_shard": "pubchem_pure_shard_04.parquet", "rows": 78280}
+{"expanded_shard": "pubchem_pure_shard_04.parquet", "rows": 78280}
+{"expanded_shard": "pubchem_pure_shard_05.parquet", "rows": 67616}
+{"expanded_shard": "pubchem_pure_shard_05.parquet", "rows": 67616}
+{"expanded_shard": "pubchem_pure_shard_06.parquet", "rows": 65330}
+{"expanded_shard": "pubchem_pure_shard_06.parquet", "rows": 65330}
+{"expanded_shard": "pubchem_pure_shard_07.parquet", "rows": 96571}
+{"expanded_shard": "pubchem_pure_shard_08.parquet", "rows": 4207}
+{"expanded_shard": "pubchem_pure_shard_07.parquet", "rows": 96571}
+{"expanded_shard": "pubchem_pure_shard_08.parquet", "rows": 4207}
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 129, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 97, in main
+    predictions=add_protected(engine.infer(queries,a.out/'clean',expanded))
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 275, in infer
+    guesses, features, fusion = self.rank(records, mass, spectra, summaries)
+                                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 224, in rank
+    candidate_fp = [fp(r['smiles']) for r in records]
+                    ~~^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/numeric_contract.py", line 30, in fp
+    return GEN.GetFingerprint(Chem.MolFromSmiles(s))
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+Boost.Python.ArgumentError: Python argument types in
+    FingerprintGenerator64.GetFingerprint(FingerprintGenerator64, NoneType)
+did not match C++ signature:
+    GetFingerprint(RDKit::FingerprintGenerator<unsigned long> const* self, RDKit::ROMol mol, boost::python::api::object fromAtoms=[], boost::python::api::object ignoreAtoms=[], int confId=-1, boost::python::api::object customAtomInvariants=[], boost::python::api::object customBondInvariants=[], boost::python::api::object additionalOutput=None)
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 129, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 97, in main
+    predictions=add_protected(engine.infer(queries,a.out/'clean',expanded))
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 275, in infer
+    guesses, features, fusion = self.rank(records, mass, spectra, summaries)
+                                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 224, in rank
+    candidate_fp = [fp(r['smiles']) for r in records]
+                    ~~^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/numeric_contract.py", line 30, in fp
+    return GEN.GetFingerprint(Chem.MolFromSmiles(s))
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+Boost.Python.ArgumentError: Python argument types in
+    FingerprintGenerator64.GetFingerprint(FingerprintGenerator64, NoneType)
+did not match C++ signature:
+    GetFingerprint(RDKit::FingerprintGenerator<unsigned long> const* self, RDKit::ROMol mol, boost::python::api::object fromAtoms=[], boost::python::api::object ignoreAtoms=[], int confId=-1, boost::python::api::object customAtomInvariants=[], boost::python::api::object customBondInvariants=[], boost::python::api::object additionalOutput=None)
+
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 129, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/tmp/casmi26_ranking/fresh_confirmation_runner.py", line 97, in main
+    predictions=add_protected(engine.infer(queries,a.out/'clean',expanded))
+                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 275, in infer
+    guesses, features, fusion = self.rank(records, mass, spectra, summaries)
+                                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/polars_catalogue_inference.py", line 224, in rank
+    candidate_fp = [fp(r['smiles']) for r in records]
+                    ~~^^^^^^^^^^^^^
+  File "/tmp/casmi26_ranking/numeric_contract.py", line 30, in fp
+    return GEN.GetFingerprint(Chem.MolFromSmiles(s))
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+Boost.Python.ArgumentError: Python argument types in
+    FingerprintGenerator64.GetFingerprint(FingerprintGenerator64, NoneType)
+did not match C++ signature:
+    GetFingerprint(RDKit::FingerprintGenerator<unsigned long> const* self, RDKit::ROMol mol, boost::python::api::object fromAtoms=[], boost::python::api::object ignoreAtoms=[], int confId=-1, boost::python::api::object customAtomInvariants=[], boost::python::api::object customBondInvariants=[], boost::python::api::object additionalOutput=None)
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_ranking/fresh_confirmation_runner.py', '--mode', 'confirm', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--model', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt', '--out', '/kaggle/working/ranking_results', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/manifest.parquet', '--catalog', '/kaggle/input/datasets/rishavae/casmi-2026-candidate-database']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_ranking/fresh_confirmation_runner.py', '--mode', 'confirm', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--model', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt', '--out', '/kaggle/working/ranking_results', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/manifest.parquet', '--catalog', '/kaggle/input/datasets/rishavae/casmi-2026-candidate-database']' returned non-zero exit status 1.
+
+Traceback (most recent call last):
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_ranking/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_ranking/fresh_confirmation_runner.py', '--mode', 'confirm', '--assets', '/kaggle/input/datasets/develuse/casmi26-ensemble-assets', '--model', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt', '--out', '/kaggle/working/ranking_results', '--train', '/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet', '--prior', '/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/manifest.parquet', '--catalog', '/kaggle/input/datasets/rishavae/casmi-2026-candidate-database']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=32400)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+CalledProcessError                        Traceback (most recent call last)
+/tmp/ipykernel_17/1182361671.py in <cell line: 0>()
+     26 arguments+=['--train',str(TRAIN),'--prior',str(PRIOR),'--catalog',str(CATALOG)]
+     27 worker_name='fresh_confirmation_runner.py'
+---> 28 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/worker_name),'--pinned',str(PINNED),'--extra-packages-json','["scipy","lightgbm"]','--timeout-seconds','28000','--args-json',json.dumps(arguments)],check=True,timeout=29000)
+     29 shutil.copyfile(PROJECT/'runtime_manifest.json',OUT/'runtime_manifest.json')
+     30 (OUT/'source_manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in PROJECT.glob('*.py')},indent=2))
+
+/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)
+    576         retcode = process.poll()
+    577         if check and retcode:
+--> 578             raise CalledProcessError(retcode, process.args,
+    579                                      output=stdout, stderr=stderr)
+    580     return CompletedProcess(process.args, retcode, stdout, stderr)
+
+CalledProcessError: Command '['/usr/bin/python3', '/tmp/casmi26_ranking/isolated_catalog_runtime.py', '--worker', '/tmp/casmi26_ranking/fresh_confirmation_runner.py', '--pinned', '/tmp/casmi26_ranking/pinned', '--extra-packages-json', '["scipy","lightgbm"]', '--timeout-seconds', '28000', '--args-json', '["--mode", "confirm", "--assets", "/kaggle/input/datasets/develuse/casmi26-ensemble-assets", "--model", "/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt", "--out", "/kaggle/working/ranking_results", "--train", "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet", "--prior", "/kaggle/input/notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/manifest.parquet", "--catalog", "/kaggle/input/datasets/rishavae/casmi-2026-candidate-database"]']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 69869 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 440135 bytes to __results__.html

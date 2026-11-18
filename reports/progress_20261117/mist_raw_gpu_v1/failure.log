@@ -1,0 +1,154 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py", line 11, in <module>
+    import torch
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/__init__.py", line 2230, in <module>
+    from torch import _VF as _VF, functional as functional  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/functional.py", line 8, in <module>
+    import torch.nn.functional as F
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/__init__.py", line 8, in <module>
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/__init__.py", line 1, in <module>
+    from .module import Module  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/module.py", line 17, in <module>
+    from torch.utils._python_dispatch import is_traceable_wrapper_subclass
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/utils/_python_dispatch.py", line 13, in <module>
+    import torchgen
+ModuleNotFoundError: No module named 'torchgen'
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py", line 11, in <module>
+    import torch
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/__init__.py", line 2230, in <module>
+    from torch import _VF as _VF, functional as functional  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/functional.py", line 8, in <module>
+    import torch.nn.functional as F
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/__init__.py", line 8, in <module>
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/__init__.py", line 1, in <module>
+    from .module import Module  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/module.py", line 17, in <module>
+    from torch.utils._python_dispatch import is_traceable_wrapper_subclass
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/utils/_python_dispatch.py", line 13, in <module>
+    import torchgen
+ModuleNotFoundError: No module named 'torchgen'
+
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py", line 11, in <module>
+    import torch
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/__init__.py", line 2230, in <module>
+    from torch import _VF as _VF, functional as functional  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/functional.py", line 8, in <module>
+    import torch.nn.functional as F
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/__init__.py", line 8, in <module>
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/__init__.py", line 1, in <module>
+    from .module import Module  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/nn/modules/module.py", line 17, in <module>
+    from torch.utils._python_dispatch import is_traceable_wrapper_subclass
+  File "/tmp/casmi26_mist_gpu/allowed_packages/torch/utils/_python_dispatch.py", line 13, in <module>
+    import torchgen
+ModuleNotFoundError: No module named 'torchgen'
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py', '--features', '/kaggle/input/notebooks/develuse/casmi26-mist-raw-spectrum-features/mist_raw_features/mist_raw_features.npz', '--checkpoint', '/kaggle/input/notebooks/develuse/casmi26-msg-model-artifact-preparation/mist_msg_noaug.ckpt', '--out', '/kaggle/working/mist_raw_gpu']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py', '--features', '/kaggle/input/notebooks/develuse/casmi26-mist-raw-spectrum-features/mist_raw_features/mist_raw_features.npz', '--checkpoint', '/kaggle/input/notebooks/develuse/casmi26-msg-model-artifact-preparation/mist_msg_noaug.ckpt', '--out', '/kaggle/working/mist_raw_gpu']' returned non-zero exit status 1.
+
+Traceback (most recent call last):
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py", line 59, in main
+    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=args.timeout_seconds, env=environment)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py', '--features', '/kaggle/input/notebooks/develuse/casmi26-mist-raw-spectrum-features/mist_raw_features/mist_raw_features.npz', '--checkpoint', '/kaggle/input/notebooks/develuse/casmi26-msg-model-artifact-preparation/mist_msg_noaug.ckpt', '--out', '/kaggle/working/mist_raw_gpu']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=600)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+CalledProcessError                        Traceback (most recent call last)
+/tmp/ipykernel_22/2102881100.py in <cell line: 0>()
+     26 arguments=['--features',str(FEATURES),'--checkpoint',str(INPUT/'mist_msg_noaug.ckpt'),'--out',str(OUT)]
+     27 packages=['mist','torch','nvidia','triton','sympy','mpmath','networkx','jinja2','markupsafe','filelock','fsspec','yaml','einops']
+---> 28 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'mist_raw_gpu_probe.py'),'--pinned',str(PINNED),'--extra-packages-json',json.dumps(packages),'--gpu','--timeout-seconds','360','--args-json',json.dumps(arguments)],check=True,timeout=420,env={**os.environ,'PYTHONPATH':str(MIST)})
+     29 shutil.copyfile(PROJECT/'runtime_manifest.json',OUT/'runtime_manifest.json')
+     30 (OUT/'source_manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in PROJECT.glob('*.py')},indent=2))
+
+/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)
+    576         retcode = process.poll()
+    577         if check and retcode:
+--> 578             raise CalledProcessError(retcode, process.args,
+    579                                      output=stdout, stderr=stderr)
+    580     return CompletedProcess(process.args, retcode, stdout, stderr)
+
+CalledProcessError: Command '['/usr/bin/python3', '/tmp/casmi26_mist_gpu/isolated_catalog_runtime.py', '--worker', '/tmp/casmi26_mist_gpu/mist_raw_gpu_probe.py', '--pinned', '/tmp/casmi26_mist_gpu/pinned', '--extra-packages-json', '["mist", "torch", "nvidia", "triton", "sympy", "mpmath", "networkx", "jinja2", "markupsafe", "filelock", "fsspec", "yaml", "einops"]', '--gpu', '--timeout-seconds', '360', '--args-json', '["--features", "/kaggle/input/notebooks/develuse/casmi26-mist-raw-spectrum-features/mist_raw_features/mist_raw_features.npz", "--checkpoint", "/kaggle/input/notebooks/develuse/casmi26-msg-model-artifact-preparation/mist_msg_noaug.ckpt", "--out", "/kaggle/working/mist_raw_gpu"]']' returned non-zero exit status 1.
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 23184 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 321762 bytes to __results__.html
