@@ -7,3 +7,10 @@ Traceback (most recent call last):
                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 RuntimeError: Remote module failed: develuse/casmi26-ring-family-training-data/1
 {"utc": "2026-11-18T10:24:06.692839+00:00", "note": "Data v1 failure archived; controller resumed on v2, active state in status.json"}
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 53, in <module>
+    publish()
+  File "/Users/develuse/Documents/CASMI2026/run_ring_router_campaign.py", line 33, in publish
+    p=subprocess.run([sys.executable,'publish_github.py'],cwd=ROOT,capture_output=True,text=True);save(OUT/'github_publication.json',{'utc':now(),'returncode':p.returncode,'stdout':p.stdout,'stderr':p.stderr});assert p.returncode==0
+                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^
+AssertionError

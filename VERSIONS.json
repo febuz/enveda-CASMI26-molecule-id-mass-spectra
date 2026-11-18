@@ -3956,15 +3956,18 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-11-18.execution_repair.full.v1",
-    "status": "remote_running",
+    "status": "official_repair_request_accepted",
     "kernel_version": 1,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "model": "Original frozen fragment model with streaming/metric execution repair",
-    "official_submission_requested": false,
-    "updated_utc": "2026-11-18T10:02:04.138241+00:00",
+    "official_submission_requested": true,
+    "updated_utc": "2026-11-18T13:01:29.161653+00:00",
     "code_source_path": "experiments/generalization_20261118/competition_safe_inference.py",
-    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit",
+    "kaggle_runtime_seconds": 2245.642483314,
+    "notes": "Public actual-input execution only; hidden rerun and official score remain separate. Original trained model, no new quality claim.",
+    "official_submission_ref": 58510393
   },
   {
     "recorded_utc": "2026-11-18T10:13:39.288432+00:00",
