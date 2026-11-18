@@ -75,7 +75,15 @@ Qwen2B text plus image  0.139583    0.062500
 Image minus text MRR is+0.014063, with paired95% interval[-0.010938,0.052083].
 This does not establish a positive image benefit. Both LLM variants trail the
 original baseline in this exploratory sample; neither is promoted. These are
-not official scores. A bounded4B comparison uses the same fixed prompts and
-IDs. Its status/result must be verified separately.
+not official scores.
+
+The4B comparison also completed offline on a real TeslaT4. It has4,437,815,808
+parameters, took275.40worker seconds and peaked at9,981,743,616B. Both modes
+gave32/32 valid orders; repeat probability error was zero. On the same32 IDs,
+text MRR was0.131771 and image+text MRR0.144792, both below baseline0.226042.
+Image minus text was+0.013021, paired95% interval[-0.010938,0.042188]. There is
+no reliable positive image gain established, and4B is not promoted either.
+
+4B notebook: https://www.kaggle.com/code/develuse/casmi26-qwen3-vl-4b-vision-t4
 
 Notebook: https://www.kaggle.com/code/develuse/casmi26-qwen3-vl-vision-t4
