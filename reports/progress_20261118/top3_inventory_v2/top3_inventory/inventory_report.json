@@ -1,0 +1,95 @@
+{
+  "status": "passed_streaming_top3_metadata_inventory",
+  "window_start": "2023-11-18",
+  "window_end_exclusive": "2026-11-18",
+  "total_competition_rows": 12878,
+  "unparsed_deadline_rows": 0,
+  "competitions_in_window": 5261,
+  "verified_competitions_in_window": 227,
+  "competitions_with_verified_top3": 173,
+  "top3_team_rows": 517,
+  "unverified_top3_team_rows_excluded": 0,
+  "winner_member_rows": 818,
+  "public_notebook_candidate_rows": 740,
+  "exact_public_final_notebook_links": 91,
+  "submission_version_column": "SourceKernelVersionId",
+  "official_top3_writeup_rows": 306,
+  "official_top3_unique_writeup_topics": 306,
+  "all_solution_contents_reviewed": false,
+  "candidate_notebook_is_not_final_solution_proof": true,
+  "rank_basis": "Verified final leaderboard flag and private rank1..3 in official MetaKaggle; exact final submission notebook version when recorded",
+  "coverage_limits": [
+    "Unpublished/private source cannot be inferred from metadata",
+    "Exact submitted notebook links are separate from current top3-author notebook candidates",
+    "Missing notebook-version or writeup fields are reported, not treated as proof no solution exists"
+  ],
+  "source_files": [
+    {
+      "name": "Competitions.csv",
+      "bytes": 187326369
+    },
+    {
+      "name": "Teams.csv",
+      "bytes": 798634304
+    },
+    {
+      "name": "TeamMemberships.csv",
+      "bytes": 443197982
+    },
+    {
+      "name": "Kernels.csv",
+      "bytes": 323827529
+    },
+    {
+      "name": "KernelVersions.csv",
+      "bytes": 5112890209
+    },
+    {
+      "name": "KernelVersionCompetitionSources.csv",
+      "bytes": 175156697
+    },
+    {
+      "name": "Users.csv",
+      "bytes": 2728418821
+    },
+    {
+      "name": "ForumTopics.csv",
+      "bytes": 72497143
+    },
+    {
+      "name": "Submissions.csv",
+      "bytes": 2730645897
+    }
+  ],
+  "host_segment_counts": [
+    {
+      "HostSegmentTitle": "Research",
+      "len": 31
+    },
+    {
+      "HostSegmentTitle": "Featured",
+      "len": 55
+    },
+    {
+      "HostSegmentTitle": "Community",
+      "len": 49
+    },
+    {
+      "HostSegmentTitle": "Playground",
+      "len": 38
+    }
+  ],
+  "output_file_bytes": {
+    "exact_top3_submitted_notebooks.csv": 151253,
+    "top3_public_notebook_candidates.csv": 259066,
+    "top3_team_members.csv": 29425,
+    "top3_teams.csv": 99659,
+    "top3_teams_including_unverified.csv": 99659,
+    "completed_competitions_3years.csv": 797854,
+    "top3_writeup_candidates.csv": 122955,
+    "notebook_review_queue.csv": 263373
+  },
+  "pandas_imported": false,
+  "local_model_data_tests": false,
+  "seconds": 51.128877327
+}

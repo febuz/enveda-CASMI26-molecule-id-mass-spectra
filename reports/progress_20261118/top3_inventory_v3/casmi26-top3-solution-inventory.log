@@ -1,0 +1,310 @@
+[{"stream_name":"stderr","time":9.917815544,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.917879196,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.917887238,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.917892707,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.746272902,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.746310189999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.746316335,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.746321414,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":32.152593854,"data":"{\"stage\": \"competitions\", \"seconds\": 18.70206234700001, \"rows\": 5261, \"unparsed_deadlines\": 0}\n"}
+,{"stream_name":"stdout","time":32.355968157,"data":"{\"stage\": \"competitions\", \"seconds\": 18.70206234700001, \"rows\": 5261, \"unparsed_deadlines\": 0}\n"}
+,{"stream_name":"stdout","time":41.317949996,"data":"{\"stage\": \"verified_top3\", \"seconds\": 27.867660290000003, \"teams\": 517, \"competitions\": 173}\n"}
+,{"stream_name":"stdout","time":41.521085155,"data":"{\"stage\": \"verified_top3\", \"seconds\": 27.867660290000003, \"teams\": 517, \"competitions\": 173}\n"}
+,{"stream_name":"stdout","time":185.512864181,"data":"{\"stage\": \"exact_submission_versions\", \"seconds\": 172.06267188099997, \"schema_version_column\": \"SourceKernelVersionId\", \"public_version_rows\": 91}\n"}
+,{"stream_name":"stdout","time":185.717265235,"data":"{\"stage\": \"exact_submission_versions\", \"seconds\": 172.06267188099997, \"schema_version_column\": \"SourceKernelVersionId\", \"public_version_rows\": 91}\n"}
+,{"stream_name":"stdout","time":214.986198431,"data":"{\"stage\": \"public_kernels_and_members\", \"seconds\": 201.536052191, \"kernels\": 7346, \"members\": 818}\n"}
+,{"stream_name":"stdout","time":215.1888869,"data":"{\"stage\": \"public_kernels_and_members\", \"seconds\": 201.536052191, \"kernels\": 7346, \"members\": 818}\n"}
+,{"stream_name":"stdout","time":223.312158032,"data":"{\n"}
+,{"stream_name":"stdout","time":223.312196652,"data":"  \"status\": \"passed_streaming_top3_metadata_inventory\",\n"}
+,{"stream_name":"stdout","time":223.312204072,"data":"  \"window_start\": \"2023-11-18\",\n"}
+,{"stream_name":"stdout","time":223.312209392,"data":"  \"window_end_exclusive\": \"2026-11-18\",\n"}
+,{"stream_name":"stdout","time":223.312214484,"data":"  \"total_competition_rows\": 12878,\n"}
+,{"stream_name":"stdout","time":223.3122196,"data":"  \"unparsed_deadline_rows\": 0,\n"}
+,{"stream_name":"stdout","time":223.312224877,"data":"  \"competitions_in_window\": 5261,\n"}
+,{"stream_name":"stdout","time":223.312229726,"data":"  \"verified_competitions_in_window\": 227,\n"}
+,{"stream_name":"stdout","time":223.312234561,"data":"  \"competitions_with_verified_top3\": 173,\n"}
+,{"stream_name":"stdout","time":223.312239297,"data":"  \"top3_team_rows\": 517,\n"}
+,{"stream_name":"stdout","time":223.312244481,"data":"  \"unverified_top3_team_rows_excluded\": 0,\n"}
+,{"stream_name":"stdout","time":223.312249883,"data":"  \"winner_member_rows\": 818,\n"}
+,{"stream_name":"stdout","time":223.312254611,"data":"  \"public_notebook_candidate_rows\": 740,\n"}
+,{"stream_name":"stdout","time":223.312259619,"data":"  \"exact_public_final_notebook_links\": 91,\n"}
+,{"stream_name":"stdout","time":223.312278297,"data":"  \"submission_version_column\": \"SourceKernelVersionId\",\n"}
+,{"stream_name":"stdout","time":223.312283023,"data":"  \"official_top3_writeup_rows\": 306,\n"}
+,{"stream_name":"stdout","time":223.312287008,"data":"  \"official_top3_unique_writeup_topics\": 306,\n"}
+,{"stream_name":"stdout","time":223.312291231,"data":"  \"all_solution_contents_reviewed\": false,\n"}
+,{"stream_name":"stdout","time":223.312295143,"data":"  \"candidate_notebook_is_not_final_solution_proof\": true,\n"}
+,{"stream_name":"stdout","time":223.312299696,"data":"  \"rank_basis\": \"Verified final leaderboard flag and private rank1..3 in official MetaKaggle; exact final submission notebook version when recorded\",\n"}
+,{"stream_name":"stdout","time":223.312304917,"data":"  \"coverage_limits\": [\n"}
+,{"stream_name":"stdout","time":223.312308779,"data":"    \"Unpublished/private source cannot be inferred from metadata\",\n"}
+,{"stream_name":"stdout","time":223.312313168,"data":"    \"Exact submitted notebook links are separate from current top3-author notebook candidates\",\n"}
+,{"stream_name":"stdout","time":223.312317233,"data":"    \"Missing notebook-version or writeup fields are reported, not treated as proof no solution exists\"\n"}
+,{"stream_name":"stdout","time":223.312321662,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.312325542,"data":"  \"source_files\": [\n"}
+,{"stream_name":"stdout","time":223.31232972,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312334012,"data":"      \"name\": \"Competitions.csv\",\n"}
+,{"stream_name":"stdout","time":223.312338618,"data":"      \"bytes\": 187326369\n"}
+,{"stream_name":"stdout","time":223.31234314,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312347413,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312351224,"data":"      \"name\": \"Teams.csv\",\n"}
+,{"stream_name":"stdout","time":223.312355839,"data":"      \"bytes\": 798634304\n"}
+,{"stream_name":"stdout","time":223.312359966,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312363592,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312367272,"data":"      \"name\": \"TeamMemberships.csv\",\n"}
+,{"stream_name":"stdout","time":223.312379209,"data":"      \"bytes\": 443197982\n"}
+,{"stream_name":"stdout","time":223.312382597,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312385165,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.31238768,"data":"      \"name\": \"Kernels.csv\",\n"}
+,{"stream_name":"stdout","time":223.312390316,"data":"      \"bytes\": 323827529\n"}
+,{"stream_name":"stdout","time":223.312392875,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.31239545,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312398034,"data":"      \"name\": \"KernelVersions.csv\",\n"}
+,{"stream_name":"stdout","time":223.312400765,"data":"      \"bytes\": 5112890209\n"}
+,{"stream_name":"stdout","time":223.312403423,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312405994,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.3124086,"data":"      \"name\": \"KernelVersionCompetitionSources.csv\",\n"}
+,{"stream_name":"stdout","time":223.312411309,"data":"      \"bytes\": 175156697\n"}
+,{"stream_name":"stdout","time":223.312414552,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312417154,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312419669,"data":"      \"name\": \"Users.csv\",\n"}
+,{"stream_name":"stdout","time":223.312422333,"data":"      \"bytes\": 2728418821\n"}
+,{"stream_name":"stdout","time":223.312429989,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312432794,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312435331,"data":"      \"name\": \"ForumTopics.csv\",\n"}
+,{"stream_name":"stdout","time":223.312438186,"data":"      \"bytes\": 72497143\n"}
+,{"stream_name":"stdout","time":223.312440897,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312443386,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312445916,"data":"      \"name\": \"Submissions.csv\",\n"}
+,{"stream_name":"stdout","time":223.312448542,"data":"      \"bytes\": 2730645897\n"}
+,{"stream_name":"stdout","time":223.312451106,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.312453591,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.312456126,"data":"  \"host_segment_counts\": [\n"}
+,{"stream_name":"stdout","time":223.312458772,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312461307,"data":"      \"HostSegmentTitle\": \"Research\",\n"}
+,{"stream_name":"stdout","time":223.31246405,"data":"      \"len\": 31\n"}
+,{"stream_name":"stdout","time":223.312466687,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312469193,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.3124717,"data":"      \"HostSegmentTitle\": \"Featured\",\n"}
+,{"stream_name":"stdout","time":223.312474408,"data":"      \"len\": 55\n"}
+,{"stream_name":"stdout","time":223.312476991,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312479531,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312483815,"data":"      \"HostSegmentTitle\": \"Community\",\n"}
+,{"stream_name":"stdout","time":223.312486577,"data":"      \"len\": 49\n"}
+,{"stream_name":"stdout","time":223.312489152,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.312491677,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.312494204,"data":"      \"HostSegmentTitle\": \"Playground\",\n"}
+,{"stream_name":"stdout","time":223.312496916,"data":"      \"len\": 38\n"}
+,{"stream_name":"stdout","time":223.312499463,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.312501951,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.312504477,"data":"  \"output_file_bytes\": {\n"}
+,{"stream_name":"stdout","time":223.312507138,"data":"    \"top3_public_notebook_candidates.csv\": 259066,\n"}
+,{"stream_name":"stdout","time":223.312509889,"data":"    \"completed_competitions_3years.csv\": 797854,\n"}
+,{"stream_name":"stdout","time":223.312512551,"data":"    \"top3_teams.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.3125152,"data":"    \"top3_teams_including_unverified.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.312517884,"data":"    \"top3_team_members.csv\": 29425,\n"}
+,{"stream_name":"stdout","time":223.312520565,"data":"    \"exact_top3_submitted_notebooks.csv\": 153674,\n"}
+,{"stream_name":"stdout","time":223.312523231,"data":"    \"top3_writeup_candidates.csv\": 122955,\n"}
+,{"stream_name":"stdout","time":223.312525909,"data":"    \"notebook_review_queue.csv\": 263373\n"}
+,{"stream_name":"stdout","time":223.312528569,"data":"  },\n"}
+,{"stream_name":"stdout","time":223.312532181,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":223.312536055,"data":"  \"local_model_data_tests\": false,\n"}
+,{"stream_name":"stdout","time":223.312539829,"data":"  \"seconds\": 209.86169735599998\n"}
+,{"stream_name":"stdout","time":223.312543956,"data":"}\n"}
+,{"stream_name":"stdout","time":223.516229311,"data":"{\n"}
+,{"stream_name":"stdout","time":223.516259888,"data":"  \"status\": \"passed_streaming_top3_metadata_inventory\",\n"}
+,{"stream_name":"stdout","time":223.516276722,"data":"  \"window_start\": \"2023-11-18\",\n"}
+,{"stream_name":"stdout","time":223.516281732,"data":"  \"window_end_exclusive\": \"2026-11-18\",\n"}
+,{"stream_name":"stdout","time":223.51628603,"data":"  \"total_competition_rows\": 12878,\n"}
+,{"stream_name":"stdout","time":223.516289883,"data":"  \"unparsed_deadline_rows\": 0,\n"}
+,{"stream_name":"stdout","time":223.516298582,"data":"  \"competitions_in_window\": 5261,\n"}
+,{"stream_name":"stdout","time":223.516302296,"data":"  \"verified_competitions_in_window\": 227,\n"}
+,{"stream_name":"stdout","time":223.516305068,"data":"  \"competitions_with_verified_top3\": 173,\n"}
+,{"stream_name":"stdout","time":223.516307949,"data":"  \"top3_team_rows\": 517,\n"}
+,{"stream_name":"stdout","time":223.516310564,"data":"  \"unverified_top3_team_rows_excluded\": 0,\n"}
+,{"stream_name":"stdout","time":223.516313244,"data":"  \"winner_member_rows\": 818,\n"}
+,{"stream_name":"stdout","time":223.516315882,"data":"  \"public_notebook_candidate_rows\": 740,\n"}
+,{"stream_name":"stdout","time":223.516318596,"data":"  \"exact_public_final_notebook_links\": 91,\n"}
+,{"stream_name":"stdout","time":223.516321249,"data":"  \"submission_version_column\": \"SourceKernelVersionId\",\n"}
+,{"stream_name":"stdout","time":223.516323982,"data":"  \"official_top3_writeup_rows\": 306,\n"}
+,{"stream_name":"stdout","time":223.516326577,"data":"  \"official_top3_unique_writeup_topics\": 306,\n"}
+,{"stream_name":"stdout","time":223.516329289,"data":"  \"all_solution_contents_reviewed\": false,\n"}
+,{"stream_name":"stdout","time":223.516331945,"data":"  \"candidate_notebook_is_not_final_solution_proof\": true,\n"}
+,{"stream_name":"stdout","time":223.516334784,"data":"  \"rank_basis\": \"Verified final leaderboard flag and private rank1..3 in official MetaKaggle; exact final submission notebook version when recorded\",\n"}
+,{"stream_name":"stdout","time":223.516337713,"data":"  \"coverage_limits\": [\n"}
+,{"stream_name":"stdout","time":223.516340628,"data":"    \"Unpublished/private source cannot be inferred from metadata\",\n"}
+,{"stream_name":"stdout","time":223.516343384,"data":"    \"Exact submitted notebook links are separate from current top3-author notebook candidates\",\n"}
+,{"stream_name":"stdout","time":223.51634626,"data":"    \"Missing notebook-version or writeup fields are reported, not treated as proof no solution exists\"\n"}
+,{"stream_name":"stdout","time":223.516349064,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.516351685,"data":"  \"source_files\": [\n"}
+,{"stream_name":"stdout","time":223.516354367,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516356956,"data":"      \"name\": \"Competitions.csv\",\n"}
+,{"stream_name":"stdout","time":223.516359673,"data":"      \"bytes\": 187326369\n"}
+,{"stream_name":"stdout","time":223.516362346,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516364839,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516367388,"data":"      \"name\": \"Teams.csv\",\n"}
+,{"stream_name":"stdout","time":223.516370103,"data":"      \"bytes\": 798634304\n"}
+,{"stream_name":"stdout","time":223.516372746,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.51637525,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516377778,"data":"      \"name\": \"TeamMemberships.csv\",\n"}
+,{"stream_name":"stdout","time":223.516380488,"data":"      \"bytes\": 443197982\n"}
+,{"stream_name":"stdout","time":223.51638308,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516385602,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516388109,"data":"      \"name\": \"Kernels.csv\",\n"}
+,{"stream_name":"stdout","time":223.516394467,"data":"      \"bytes\": 323827529\n"}
+,{"stream_name":"stdout","time":223.516397207,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516399716,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516402312,"data":"      \"name\": \"KernelVersions.csv\",\n"}
+,{"stream_name":"stdout","time":223.516405014,"data":"      \"bytes\": 5112890209\n"}
+,{"stream_name":"stdout","time":223.516407599,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516410099,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516412635,"data":"      \"name\": \"KernelVersionCompetitionSources.csv\",\n"}
+,{"stream_name":"stdout","time":223.516415329,"data":"      \"bytes\": 175156697\n"}
+,{"stream_name":"stdout","time":223.516417875,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516420361,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516422865,"data":"      \"name\": \"Users.csv\",\n"}
+,{"stream_name":"stdout","time":223.516425503,"data":"      \"bytes\": 2728418821\n"}
+,{"stream_name":"stdout","time":223.516428208,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516430716,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.51643329,"data":"      \"name\": \"ForumTopics.csv\",\n"}
+,{"stream_name":"stdout","time":223.516436127,"data":"      \"bytes\": 72497143\n"}
+,{"stream_name":"stdout","time":223.516438752,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516441251,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516443783,"data":"      \"name\": \"Submissions.csv\",\n"}
+,{"stream_name":"stdout","time":223.516446404,"data":"      \"bytes\": 2730645897\n"}
+,{"stream_name":"stdout","time":223.51644899,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.51645149,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.516454005,"data":"  \"host_segment_counts\": [\n"}
+,{"stream_name":"stdout","time":223.516456582,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516459094,"data":"      \"HostSegmentTitle\": \"Research\",\n"}
+,{"stream_name":"stdout","time":223.516461812,"data":"      \"len\": 31\n"}
+,{"stream_name":"stdout","time":223.51646441,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516466907,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516469439,"data":"      \"HostSegmentTitle\": \"Featured\",\n"}
+,{"stream_name":"stdout","time":223.516472138,"data":"      \"len\": 55\n"}
+,{"stream_name":"stdout","time":223.516474698,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.51647724,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516481523,"data":"      \"HostSegmentTitle\": \"Community\",\n"}
+,{"stream_name":"stdout","time":223.516484305,"data":"      \"len\": 49\n"}
+,{"stream_name":"stdout","time":223.516486851,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.516489339,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.516491848,"data":"      \"HostSegmentTitle\": \"Playground\",\n"}
+,{"stream_name":"stdout","time":223.516494527,"data":"      \"len\": 38\n"}
+,{"stream_name":"stdout","time":223.516497075,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.516499567,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.516502085,"data":"  \"output_file_bytes\": {\n"}
+,{"stream_name":"stdout","time":223.516504725,"data":"    \"top3_public_notebook_candidates.csv\": 259066,\n"}
+,{"stream_name":"stdout","time":223.516507459,"data":"    \"completed_competitions_3years.csv\": 797854,\n"}
+,{"stream_name":"stdout","time":223.516510142,"data":"    \"top3_teams.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.516515408,"data":"    \"top3_teams_including_unverified.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.516518177,"data":"    \"top3_team_members.csv\": 29425,\n"}
+,{"stream_name":"stdout","time":223.516520836,"data":"    \"exact_top3_submitted_notebooks.csv\": 153674,\n"}
+,{"stream_name":"stdout","time":223.516523502,"data":"    \"top3_writeup_candidates.csv\": 122955,\n"}
+,{"stream_name":"stdout","time":223.516526178,"data":"    \"notebook_review_queue.csv\": 263373\n"}
+,{"stream_name":"stdout","time":223.516528819,"data":"  },\n"}
+,{"stream_name":"stdout","time":223.516531336,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":223.51653395,"data":"  \"local_model_data_tests\": false,\n"}
+,{"stream_name":"stdout","time":223.516536796,"data":"  \"seconds\": 209.86169735599998\n"}
+,{"stream_name":"stdout","time":223.516539592,"data":"}\n"}
+,{"stream_name":"stdout","time":223.545523387,"data":"{\n"}
+,{"stream_name":"stdout","time":223.545552522,"data":"  \"status\": \"passed_streaming_top3_metadata_inventory\",\n"}
+,{"stream_name":"stdout","time":223.545558538,"data":"  \"window_start\": \"2023-11-18\",\n"}
+,{"stream_name":"stdout","time":223.545563023,"data":"  \"window_end_exclusive\": \"2026-11-18\",\n"}
+,{"stream_name":"stdout","time":223.545567285,"data":"  \"total_competition_rows\": 12878,\n"}
+,{"stream_name":"stdout","time":223.545571428,"data":"  \"unparsed_deadline_rows\": 0,\n"}
+,{"stream_name":"stdout","time":223.545575582,"data":"  \"competitions_in_window\": 5261,\n"}
+,{"stream_name":"stdout","time":223.545579642,"data":"  \"verified_competitions_in_window\": 227,\n"}
+,{"stream_name":"stdout","time":223.545583665,"data":"  \"competitions_with_verified_top3\": 173,\n"}
+,{"stream_name":"stdout","time":223.545587657,"data":"  \"top3_team_rows\": 517,\n"}
+,{"stream_name":"stdout","time":223.545591664,"data":"  \"unverified_top3_team_rows_excluded\": 0,\n"}
+,{"stream_name":"stdout","time":223.545604016,"data":"  \"winner_member_rows\": 818,\n"}
+,{"stream_name":"stdout","time":223.545607963,"data":"  \"public_notebook_candidate_rows\": 740,\n"}
+,{"stream_name":"stdout","time":223.54561182,"data":"  \"exact_public_final_notebook_links\": 91,\n"}
+,{"stream_name":"stdout","time":223.545615555,"data":"  \"submission_version_column\": \"SourceKernelVersionId\",\n"}
+,{"stream_name":"stdout","time":223.545621518,"data":"  \"official_top3_writeup_rows\": 306,\n"}
+,{"stream_name":"stdout","time":223.545630508,"data":"  \"official_top3_unique_writeup_topics\": 306,\n"}
+,{"stream_name":"stdout","time":223.545633356,"data":"  \"all_solution_contents_reviewed\": false,\n"}
+,{"stream_name":"stdout","time":223.545636135,"data":"  \"candidate_notebook_is_not_final_solution_proof\": true,\n"}
+,{"stream_name":"stdout","time":223.545638959,"data":"  \"rank_basis\": \"Verified final leaderboard flag and private rank1..3 in official MetaKaggle; exact final submission notebook version when recorded\",\n"}
+,{"stream_name":"stdout","time":223.54564234,"data":"  \"coverage_limits\": [\n"}
+,{"stream_name":"stdout","time":223.545645206,"data":"    \"Unpublished/private source cannot be inferred from metadata\",\n"}
+,{"stream_name":"stdout","time":223.545648139,"data":"    \"Exact submitted notebook links are separate from current top3-author notebook candidates\",\n"}
+,{"stream_name":"stdout","time":223.545651099,"data":"    \"Missing notebook-version or writeup fields are reported, not treated as proof no solution exists\"\n"}
+,{"stream_name":"stdout","time":223.545653951,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.545656536,"data":"  \"source_files\": [\n"}
+,{"stream_name":"stdout","time":223.545670696,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545673464,"data":"      \"name\": \"Competitions.csv\",\n"}
+,{"stream_name":"stdout","time":223.545676223,"data":"      \"bytes\": 187326369\n"}
+,{"stream_name":"stdout","time":223.545678876,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545681371,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.54568394,"data":"      \"name\": \"Teams.csv\",\n"}
+,{"stream_name":"stdout","time":223.545686655,"data":"      \"bytes\": 798634304\n"}
+,{"stream_name":"stdout","time":223.545689248,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545691739,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545694325,"data":"      \"name\": \"TeamMemberships.csv\",\n"}
+,{"stream_name":"stdout","time":223.545697008,"data":"      \"bytes\": 443197982\n"}
+,{"stream_name":"stdout","time":223.545699554,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545702039,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545704608,"data":"      \"name\": \"Kernels.csv\",\n"}
+,{"stream_name":"stdout","time":223.545707225,"data":"      \"bytes\": 323827529\n"}
+,{"stream_name":"stdout","time":223.545709783,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545712271,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545714837,"data":"      \"name\": \"KernelVersions.csv\",\n"}
+,{"stream_name":"stdout","time":223.545717462,"data":"      \"bytes\": 5112890209\n"}
+,{"stream_name":"stdout","time":223.54572004,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545722528,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545725036,"data":"      \"name\": \"KernelVersionCompetitionSources.csv\",\n"}
+,{"stream_name":"stdout","time":223.545727731,"data":"      \"bytes\": 175156697\n"}
+,{"stream_name":"stdout","time":223.545730265,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545732755,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545735255,"data":"      \"name\": \"Users.csv\",\n"}
+,{"stream_name":"stdout","time":223.545737896,"data":"      \"bytes\": 2728418821\n"}
+,{"stream_name":"stdout","time":223.545740555,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545743073,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545745623,"data":"      \"name\": \"ForumTopics.csv\",\n"}
+,{"stream_name":"stdout","time":223.545748255,"data":"      \"bytes\": 72497143\n"}
+,{"stream_name":"stdout","time":223.545750807,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545753302,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545755871,"data":"      \"name\": \"Submissions.csv\",\n"}
+,{"stream_name":"stdout","time":223.545758512,"data":"      \"bytes\": 2730645897\n"}
+,{"stream_name":"stdout","time":223.545761082,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.545763547,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.545766041,"data":"  \"host_segment_counts\": [\n"}
+,{"stream_name":"stdout","time":223.545768675,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545771179,"data":"      \"HostSegmentTitle\": \"Research\",\n"}
+,{"stream_name":"stdout","time":223.545773881,"data":"      \"len\": 31\n"}
+,{"stream_name":"stdout","time":223.545776434,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545778911,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545781406,"data":"      \"HostSegmentTitle\": \"Featured\",\n"}
+,{"stream_name":"stdout","time":223.545784073,"data":"      \"len\": 55\n"}
+,{"stream_name":"stdout","time":223.545786595,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545791556,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545795541,"data":"      \"HostSegmentTitle\": \"Community\",\n"}
+,{"stream_name":"stdout","time":223.545798324,"data":"      \"len\": 49\n"}
+,{"stream_name":"stdout","time":223.545800894,"data":"    },\n"}
+,{"stream_name":"stdout","time":223.545803386,"data":"    {\n"}
+,{"stream_name":"stdout","time":223.545805891,"data":"      \"HostSegmentTitle\": \"Playground\",\n"}
+,{"stream_name":"stdout","time":223.545808538,"data":"      \"len\": 38\n"}
+,{"stream_name":"stdout","time":223.545811095,"data":"    }\n"}
+,{"stream_name":"stdout","time":223.545813575,"data":"  ],\n"}
+,{"stream_name":"stdout","time":223.545816075,"data":"  \"output_file_bytes\": {\n"}
+,{"stream_name":"stdout","time":223.545818689,"data":"    \"top3_public_notebook_candidates.csv\": 259066,\n"}
+,{"stream_name":"stdout","time":223.545821368,"data":"    \"completed_competitions_3years.csv\": 797854,\n"}
+,{"stream_name":"stdout","time":223.545824074,"data":"    \"top3_teams.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.545826777,"data":"    \"top3_teams_including_unverified.csv\": 99659,\n"}
+,{"stream_name":"stdout","time":223.545829421,"data":"    \"top3_team_members.csv\": 29425,\n"}
+,{"stream_name":"stdout","time":223.545832072,"data":"    \"exact_top3_submitted_notebooks.csv\": 153674,\n"}
+,{"stream_name":"stdout","time":223.545834717,"data":"    \"top3_writeup_candidates.csv\": 122955,\n"}
+,{"stream_name":"stdout","time":223.545837338,"data":"    \"notebook_review_queue.csv\": 263373\n"}
+,{"stream_name":"stdout","time":223.545840005,"data":"  },\n"}
+,{"stream_name":"stdout","time":223.545842514,"data":"  \"pandas_imported\": false,\n"}
+,{"stream_name":"stdout","time":223.545845116,"data":"  \"local_model_data_tests\": false,\n"}
+,{"stream_name":"stdout","time":223.545847798,"data":"  \"seconds\": 209.86169735599998\n"}
+,{"stream_name":"stdout","time":223.545850542,"data":"}\n"}
+,{"stream_name":"stderr","time":226.895162844,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":226.895262539,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":227.120388923,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":227.120437038,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":228.065089926,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":228.154218112,"data":"[NbConvertApp] Writing 27371 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":231.38006769,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":232.009372173,"data":"[NbConvertApp] Writing 342423 bytes to __results__.html\n"}
+]

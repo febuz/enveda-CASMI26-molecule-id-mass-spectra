@@ -71,3 +71,37 @@ requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.kaggle.com', 
 {"utc": "2026-11-18T04:48:22.078673+00:00", "slug": "casmi26-mist-development-inputs", "returncode": 0, "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/develuse/casmi26-mist-development-inputs\n", "stderr": "", "requires": ["casmi26-expanded-catalogue-ranking"], "notebook_sha256": "0af40c90a678c97c9abfa2eeea35adcba8f66f199075f319e29adeb254dac441"}
 {"utc": "2026-11-18T04:49:00.034296+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "RUNNING", "casmi26-mist-candidate-scoring-t4": "NOT_CREATED", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
 {"utc": "2026-11-18T04:57:56.549398+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "COMPLETE", "casmi26-mist-candidate-scoring-t4": "NOT_CREATED", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
+{"utc": "2026-11-18T04:58:29.323446+00:00", "slug": "casmi26-mist-candidate-scoring-t4", "returncode": 0, "stdout": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/develuse/casmi26-mist-candidate-scoring-t4\n", "stderr": "", "requires": ["casmi26-mist-development-inputs", "casmi26-mist-confirmation-inputs", "casmi26-mist-stress-inputs"], "notebook_sha256": "a35953d13357d34c9fef294dc8ce9937874e8c09d6aa34173b9c6fc408608466"}
+{"utc": "2026-11-18T04:59:07.250214+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "COMPLETE", "casmi26-mist-candidate-scoring-t4": "RUNNING", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
+{"utc": "2026-11-18T05:02:17.897404+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "COMPLETE", "casmi26-mist-candidate-scoring-t4": "COMPLETE", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
+Traceback (most recent call last):
+  File "/Users/develuse/Documents/CASMI2026/run_neural_campaign.py", line 135, in <module>
+    if state=='COMPLETE' and slug in REPORTS:changed=track_completed(slug) or changed
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/Documents/CASMI2026/run_neural_campaign.py", line 73, in track_completed
+    filename,version=REPORTS[slug];report=collect(slug,filename)
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/Documents/CASMI2026/run_neural_campaign.py", line 51, in collect
+    read_api(api.kernels_output,'develuse/'+slug,path=str(destination),file_pattern=r'(^|/)'+re.escape(filename)+r'$',quiet=True)
+  File "/Users/develuse/Documents/CASMI2026/run_neural_campaign.py", line 24, in read_api
+    return function(*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 7576, in kernels_output
+    page_outfiles, token = self.kernels_output(
+                           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/kaggle/api/kaggle_api_extended.py", line 7534, in kernels_output
+    response = kaggle.kernels.kernels_api_client.list_kernel_session_output(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/kagglesdk/kernels/services/kernels_api_service.py", line 70, in list_kernel_session_output
+    return self._client.call("kernels.KernelsApiService", "ListKernelSessionOutput", request, ApiListKernelSessionOutputResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/kagglesdk/kaggle_http_client.py", line 106, in call
+    response = self._prepare_response(response_type, http_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/kagglesdk/kaggle_http_client.py", line 134, in _prepare_response
+    http_response.raise_for_status()
+  File "/Users/develuse/.cache/uv/archive-v0/4SztAm6MfM1VU5Df/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.kaggle.com/v1/kernels.KernelsApiService/ListKernelSessionOutput
+{"utc": "2026-11-18T05:05:55.508925+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "COMPLETE", "casmi26-mist-candidate-scoring-t4": "COMPLETE", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}
+{"utc": "2026-11-18T05:06:07.063595+00:00", "states": {"casmi26-expanded-catalogue-ranking": "COMPLETE", "casmi26-mist-confirmation-inputs": "COMPLETE", "casmi26-mist-stress-inputs": "COMPLETE", "casmi26-canonical-structure-cache": "COMPLETE", "casmi26-mist-development-inputs": "COMPLETE", "casmi26-mist-candidate-scoring-t4": "COMPLETE", "casmi26-mist-synapse-selection": "NOT_CREATED", "casmi26-mist-frozen-confirmation": "NOT_CREATED", "casmi26-mist-synapse-submission": "NOT_CREATED"}}

@@ -40,7 +40,7 @@ def main():
             .join(teams.select('SubmissionId').filter(pl.col('SubmissionId').is_not_null()).unique().lazy(),on='SubmissionId',how='semi')).select('SubmissionId','KernelVersionId')
         exact=teams.join(subs,on='SubmissionId',how='left')
         script_col=next(c for c in ['ScriptId','KernelId'] if c in schemas['KernelVersions.csv'])
-        available=[c for c in ['Title','CreationDate'] if c in schemas['KernelVersions.csv']]
+        available=[c for c in ['Title','CreationDate','VersionNumber','RunningTimeInMilliseconds','AcceleratorTypeId'] if c in schemas['KernelVersions.csv']]
         versions=collect(scan(a.root,'KernelVersions.csv').select('Id',script_col,*available).with_columns(number('Id').alias('KernelVersionId'),number(script_col).alias('KernelId'))
             .join(subs.select('KernelVersionId').filter(pl.col('KernelVersionId').is_not_null()).unique().lazy(),on='KernelVersionId',how='semi'))
         if 'Title' in versions.columns:versions=versions.rename({'Title':'NotebookTitle'})

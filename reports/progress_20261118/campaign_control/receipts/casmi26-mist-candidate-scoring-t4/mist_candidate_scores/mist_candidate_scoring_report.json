@@ -1,0 +1,44 @@
+{
+  "status": "passed_label_blind_mist_candidate_scoring",
+  "roles": {
+    "development": {
+      "molecules": 332,
+      "candidate_rows": 720494,
+      "feature_rows": 6436,
+      "labels_opened": false
+    },
+    "confirmation": {
+      "molecules": 128,
+      "candidate_rows": 635379,
+      "feature_rows": 927,
+      "labels_opened": false
+    },
+    "confirmation_mz_5ppm": {
+      "molecules": 32,
+      "candidate_rows": 177672,
+      "feature_rows": 224,
+      "labels_opened": false
+    },
+    "confirmation_intensity_sigma02": {
+      "molecules": 32,
+      "candidate_rows": 177672,
+      "feature_rows": 224,
+      "labels_opened": false
+    },
+    "confirmation_weak_peak_drop25": {
+      "molecules": 32,
+      "candidate_rows": 177672,
+      "feature_rows": 224,
+      "labels_opened": false
+    }
+  },
+  "gpu": "Tesla T4",
+  "seconds": 133.55024295499993,
+  "max_cpu_gpu_probability_error": 1.564621925354004e-07,
+  "torch_peak_allocated_bytes": 363532800,
+  "pandas_imported": false,
+  "query_labels_opened": false,
+  "fresh_accuracy_viewed": false,
+  "note": "Candidate fingerprints are generated from candidate structures, not loaded query target fingerprints.",
+  "allocated_after_cleanup": 9568256
+}

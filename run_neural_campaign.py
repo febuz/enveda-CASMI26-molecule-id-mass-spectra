@@ -22,14 +22,17 @@ def read_api(function,*args,**kwargs):
     while True:
         try:
             return function(*args,**kwargs)
-        except (requests.exceptions.ConnectionError,requests.exceptions.Timeout) as error:
+        except (requests.exceptions.ConnectionError,requests.exceptions.Timeout,requests.exceptions.HTTPError) as error:
+            status=getattr(getattr(error,'response',None),'status_code',None)
+            if isinstance(error,requests.exceptions.HTTPError) and status not in (408,429,500,502,503,504):raise
             attempt+=1
+            delay=60 if status==429 else 30
             receipt={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'operation':function.__name__,'error_type':type(error).__name__,
-                'attempt':attempt,'retry_seconds':30,'remote_mutation_retried':False}
+                'attempt':attempt,'retry_seconds':delay,'http_status':status,'remote_mutation_retried':False}
             (OUT/'transient_read_error.json').write_text(json.dumps(receipt,indent=2))
             print(json.dumps(receipt),flush=True)
-            time.sleep(30)
+            time.sleep(delay)
 jobs={
     'casmi26-expanded-catalogue-ranking':{'existing':True},
     'casmi26-mist-confirmation-inputs':{'existing':True},
@@ -109,6 +112,10 @@ previous=None
 while True:
     states={}
     for slug,job in jobs.items():
+        # A finished immutable version cannot become running again. Poll only
+        # unfinished jobs; otherwise nine status reads per loop waste API quota.
+        if previous and previous.get(slug)=='COMPLETE':
+            states[slug]='COMPLETE';continue
         try:
             state=read_api(api.kernels_status,'develuse/'+slug)
             states[slug]=getattr(state.status,'name',str(state.status)).upper()
