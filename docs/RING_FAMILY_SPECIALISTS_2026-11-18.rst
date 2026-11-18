@@ -153,6 +153,52 @@ winner before a new real-spectrum confirmation. Classify unknown families
 conservatively, measure runtime, and complete offline/hidden-input checks.
 No automatic deployment follows from the classifier pilot.
 
+Readable results of the first pilot
+-----------------------------------
+
+Actual split:2300 training parents,509 development parents,446 validation
+parents in408 scaffold groups. The9-family spectral model was selected on
+development logloss before this validation.
+
+=============================== =============== ================
+Scaffold validation metric      Metadata/shape  Spectral bins
+=============================== =============== ================
+Family accuracy                 26.46%          34.75%
+Top2 family accuracy            50.22%          55.83%
+Macro-F1                        0.1745          0.2605
+Supported-class macro AUC       0.6902          0.7268
+Logloss                         1.7826          1.7041
+Multiclass Brier                 0.8047          0.7739
+ECE,5 bins                      0.0072          0.0585
+=============================== =============== ================
+
+Accuracy gain:+8.30 percentage points; scaffold-cluster95% interval
+[+3.52,+12.96] points. Native/JVM probability parity passed; no pandas was
+imported. The47.42s worker time excludes downloading/starting the Spark runtime.
+
+This is useful but uncertain family information. Calibration ECE is worse,
+despite better logloss/Brier, so do not call its confidence universally reliable.
+Several rare validation families have1--4 examples; per-family model superiority
+cannot be inferred from them. Under the fixed noise perturbation, spectral
+family accuracy is35.43%, macro-F1 is0.2338 and AUC is0.7252. This is one
+perturbation diagnostic, not additional independent molecules or proven gain.
+
+The measured-source curator accepts16734 MS2 spectra for1420 metric identities.
+Its checksummed source files contain JSON Lines despite the .json extension;
+the parser now records that representation explicitly.269 acquisitions of25
+existing training identities are eligible;21 acquisitions of1 held-out identity
+and1026 acquisitions of101 held-out scaffold identities are excluded.15418
+spectra for1293 outside-pilot identities remain separately indexed for split
+review. No extra-data model was fitted in this curation step.
+
+The fixed identification ablation is8 soft consistency variants (raw/prior-
+corrected probabilities,2 weights,0/1 protected original guesses), each with a
+paired permuted-family control. Equal candidate-family scores use average ranks
+to avoid arbitrary tie advantages. Query families are inferred from MS; only
+candidate structures are labelled directly. Its460 identities are consumed
+development data, and the result is not a new confirmation. A protected original
+top1 cannot itself demonstrate improved top1 identification.
+
 Measured classification outcome
 -------------------------------
 

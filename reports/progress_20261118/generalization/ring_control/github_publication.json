@@ -1,6 +1,7 @@
 {
-  "utc": "2026-11-18T13:01:31.890132+00:00",
-  "returncode": 1,
-  "stdout": "",
-  "stderr": "Traceback (most recent call last):\n  File \"/Users/develuse/Documents/CASMI2026/publish_github.py\", line 52, in <module>\n    'tracked_files':len(tracked),'tracked_bytes':sum((ROOT/p).stat().st_size for p in tracked)}\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/develuse/Documents/CASMI2026/publish_github.py\", line 52, in <genexpr>\n    'tracked_files':len(tracked),'tracked_bytes':sum((ROOT/p).stat().st_size for p in tracked)}\n                                                     ^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 840, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/develuse/Documents/CASMI2026/reports/progress_20261118/generalization/safe_submission_control/receipts/casmi26-safe-fragment-submission/submission_audit.json.kaggle-partial'\n"
+  "utc": "2026-11-18T13:17:21.911255+00:00",
+  "returncode": 0,
+  "stdout": "{\"isPrivate\": true, \"nameWithOwner\": \"febuz/enveda-CASMI26-molecule-id-mass-spectra\", \"url\": \"https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra\", \"code_source_commit\": \"2d789d77c62efdaa8057d228d90795c4d2a1d9c4\", \"pushed_commit\": \"2475aae304ff9a0b0cb44b2d7f622ce162bf091e\", \"remote_head_matches\": true, \"tracked_files\": 1142, \"tracked_bytes\": 51327646}\n",
+  "stderr": "",
+  "publication_needs_retry": false
 }

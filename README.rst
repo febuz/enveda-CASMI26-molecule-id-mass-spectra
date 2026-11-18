@@ -59,6 +59,12 @@ Artifacts
 * `Further improvement research <docs/RESEARCH_PRIORITIES_2026-11-17.rst>`_:
   verified catalogue coverage 135/332 to 201/332; fixed mass-window study and
   ranked MIST/GLACIER/formula-hypothesis work. No new ranking MRR claimed.
+* `Measured generalization and execution repair <docs/GENERALIZATION_2026-11-18.rst>`_:
+  frozen FIORA confirmation on256 reserved identities,+2.71% relative MRR and
+  four additional correct first answers. Separate official rerun repair.
+* `Ring-family classifier and extra spectra <docs/RING_FAMILY_SPECIALISTS_2026-11-18.rst>`_:
+  scaffold-separated family classification,soft-routing ablation and16734
+  traceable measured library spectra. Class accuracy is not identification MRR.
 
 Current evidence
 ----------------

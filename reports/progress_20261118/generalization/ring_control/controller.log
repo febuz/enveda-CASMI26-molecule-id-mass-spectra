@@ -24,3 +24,66 @@ Traceback (most recent call last):
 RuntimeError: Remote module failed: develuse/casmi26-ring-family-synapse-router/1
 /opt/homebrew/Cellar/python@3.12/3.12.3/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
   warnings.warn('resource_tracker: There appear to be %d '
+{
+  "utc": "2026-11-18T13:17:21.912400+00:00",
+  "status": "completed_ring_family_classification_pilot",
+  "chosen": "spectral_histograms",
+  "classification": {
+    "accuracy": 0.3475336322869955,
+    "top2_accuracy": 0.5582959641255605,
+    "macro_f1_present_classes": 0.2605368890906665,
+    "balanced_accuracy_present_classes": 0.34604644326866546,
+    "log_loss": 1.7041087098026801,
+    "brier_multiclass": 0.7739282517890375,
+    "ece_5bins": 0.05851106659162844,
+    "macro_ovr_auc_supported_classes": 0.7267977853274618,
+    "identities": 446,
+    "per_class": {
+      "0": {
+        "support": 54,
+        "precision": 0.6304347826086957,
+        "recall": 0.5370370370370371
+      },
+      "1": {
+        "support": 4,
+        "precision": 0.3333333333333333,
+        "recall": 0.25
+      },
+      "2": {
+        "support": 77,
+        "precision": 0.3384615384615385,
+        "recall": 0.2857142857142857
+      },
+      "3": {
+        "support": 96,
+        "precision": 0.38461538461538464,
+        "recall": 0.3645833333333333
+      },
+      "4": {
+        "support": 96,
+        "precision": 0.4444444444444444,
+        "recall": 0.2916666666666667
+      },
+      "5": {
+        "support": 3,
+        "precision": 0.045454545454545456,
+        "recall": 1.0
+      },
+      "6": {
+        "support": 19,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "7": {
+        "support": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "8": {
+        "support": 96,
+        "precision": 0.33035714285714285,
+        "recall": 0.3854166666666667
+      }
+    }
+  }
+}
