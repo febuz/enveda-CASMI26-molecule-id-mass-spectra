@@ -4,10 +4,14 @@ Idempotent push receipts prevent duplicate runs. This controller never opens
 fresh labels or confirmation metrics and never submits an unverified model.
 """
 from pathlib import Path
-import datetime,json,subprocess,time,hashlib,re,sys
+import datetime,json,subprocess,time,hashlib,re,sys,fcntl
 from kaggle.api.kaggle_api_extended import KaggleApi
+from tracking import record as track_record
 
 ROOT=Path(__file__).parent;OUT=ROOT/'reports/progress_20261118/campaign_control';OUT.mkdir(parents=True,exist_ok=True)
+_controller_lock=(ROOT/'.campaign_controller.lock').open('a+')
+try:fcntl.flock(_controller_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+except BlockingIOError:raise SystemExit('Another campaign controller already owns the process lock; no duplicate started.')
 api=KaggleApi();api.authenticate()
 jobs={
     'casmi26-expanded-catalogue-ranking':{'existing':True},
@@ -31,6 +35,59 @@ def collect(slug,filename):
         paths=list(destination.rglob(filename))
     assert len(paths)==1,filename
     return json.loads(paths[0].read_text())
+
+
+REPORTS={
+    'casmi26-expanded-catalogue-ranking':('ranking_quality_report.json',2),
+    'casmi26-mist-confirmation-inputs':('mist_ranking_preparation_report.json',1),
+    'casmi26-mist-stress-inputs':('mist_ranking_preparation_report.json',1),
+    'casmi26-canonical-structure-cache':('structure_cache_report.json',1),
+    'casmi26-mist-development-inputs':('mist_ranking_preparation_report.json',1),
+    'casmi26-mist-candidate-scoring-t4':('mist_candidate_scoring_report.json',1),
+    'casmi26-mist-synapse-selection':('selection_report.json',1),
+    'casmi26-mist-frozen-confirmation':('confirmation_report.json',1),
+    'casmi26-mist-synapse-submission':('submission_audit.json',1),
+}
+
+
+def track_completed(slug):
+    flag=OUT/(slug+'_recorded.json')
+    if flag.exists():return False
+    filename,version=REPORTS[slug];report=collect(slug,filename)
+    folder=ROOT/'experiments/campaign_20261117/kaggle'/slug
+    notebook=folder/'notebook.ipynb'
+    if not notebook.exists():return False
+    row={'version':'2026-11-18.'+slug+'.v'+str(version),'status':report.get('status','complete'),
+        'code_sha256':hashlib.sha256(notebook.read_bytes()).hexdigest(),'git_commit':None,
+        'kernel_version':version,'model':slug,'kaggle_tested':True,'local_tested':False,'colab_tested':False,
+        'kaggle_runtime_seconds':report.get('seconds'),'pandas_imported':report.get('pandas_imported'),
+        'official_submission_requested':False,'public_lb_score':None,'private_lb_score':None,'gold_probability':None,
+        'validation_protocol':'See versioned '+filename+'; source and role kept separate from official scores',
+        'notes':'Automatically collected completed remote receipt; no new result inferred from a running job.'}
+    if slug=='casmi26-expanded-catalogue-ranking':
+        row.update(cv_dev_mrr25=report['metrics']['expanded']['mrr25'],external_molecules=332,
+            notes='Previously observed332-identity DEVELOPMENT; fixed model, broader catalogue. Not fresh confirmation or official score.')
+    if slug=='casmi26-mist-synapse-selection':row['cv_dev_mrr25']=report['selected']['mrr25']
+    if slug=='casmi26-mist-frozen-confirmation':
+        row.update(cv_holdout_mrr25=report['metrics']['selected']['mrr25'],holdout_molecules=128,
+            mrr_absolute_delta=report['paired_comparisons']['legacy']['mrr_delta'],
+            mrr_delta_ci95=report['paired_comparisons']['legacy']['paired_delta_ci95'],
+            top1=report['metrics']['selected']['top1'],top25=report['metrics']['selected']['top25'],
+            notes='Fresh own tuning identities with references excluded; target catalogue coverage is conditional; foundation pretraining overlap unknown.')
+    shown=subprocess.run(['git','show','HEAD:'+str(notebook.relative_to(ROOT))],cwd=ROOT,capture_output=True)
+    if shown.returncode==0 and shown.stdout==notebook.read_bytes():
+        row['git_commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    track_record(row);flag.write_text(json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'version':row['version']},indent=2))
+    return True
+
+
+def publish_receipts():
+    publisher=ROOT/'publish_github.py'
+    if not publisher.exists():return
+    result=subprocess.run([sys.executable,str(publisher)],cwd=ROOT,capture_output=True,text=True)
+    (OUT/'github_publish_latest.json').write_text(json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr},indent=2))
+    if result.returncode:raise RuntimeError('Private GitHub publication failed; remote jobs are unaffected. See github_publish_latest.json.')
 previous=None
 while True:
     states={}
@@ -49,7 +106,17 @@ while True:
     (OUT/'status.json').write_text(json.dumps(snapshot,indent=2))
     if states!=previous:print(json.dumps(snapshot),flush=True);previous=states
     failed=[s for s,v in states.items() if v in ('ERROR','CANCELLED','CANCELED')]
-    if failed:raise RuntimeError('Remote job failed; inspect before retry: '+','.join(failed))
+    if failed:
+        for slug in failed:
+            (OUT/(slug+'_failure.log')).write_text(api.kernels_logs('develuse/'+slug)[-200000:])
+            track_record({'version':'2026-11-18.'+slug+'.failed','status':'remote_failed','model':slug,
+                'kaggle_tested':True,'local_tested':False,'colab_tested':False,'official_submission_requested':False,
+                'notes':'See versioned failure log; no automatic retry or promotion.'})
+        publish_receipts();raise RuntimeError('Remote job failed; inspect before retry: '+','.join(failed))
+    changed=False
+    for slug,state in states.items():
+        if state=='COMPLETE' and slug in REPORTS:changed=track_completed(slug) or changed
+    if changed:publish_receipts()
     for slug,job in jobs.items():
         if job.get('existing') or states[slug]!='NOT_CREATED':continue
         if not all(states[r]=='COMPLETE' for r in job['requires']):continue
@@ -82,5 +149,6 @@ while True:
                 'stdout':result.stdout,'stderr':result.stderr}
             request.write_text(json.dumps(record,indent=2));print(json.dumps(record),flush=True)
             if result.returncode:raise RuntimeError('Submission control failed; inspect intent/receipt before retry')
+            publish_receipts()
         print('Validated offline ensemble submission requested; score and medal remain unverified.',flush=True);break
     time.sleep(30)

@@ -247,7 +247,11 @@ class FrozenEngine:
                 seen.add(ident[0])
                 direct[ident[0]] = float(scores[j])
                 if len(neighbours) < 8:
-                    neighbours.append((ident[1], float(scores[j])**3))
+                    representation=ident[1]
+                    if Chem.MolFromSmiles(representation) is None:
+                        representation=self.reference_smiles[j]
+                        assert Chem.MolFromSmiles(representation) is not None,'Invalid raw reference structure'
+                    neighbours.append((representation, float(scores[j])**3))
             summaries.append((neighbours, direct))
         return summaries
 

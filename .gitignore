@@ -2,6 +2,9 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+.versions.lock
+.publish.lock
+.campaign_controller.lock
 .DS_Store
 .env
 .env.*
@@ -18,7 +21,6 @@ readback/
 *.whl
 *.zip
 persist.py
-publish_github.py
 reports/*
 !reports/CASMI26_aanpak_en_metingen.html
 !reports/theory.json

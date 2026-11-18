@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,datetime,json,re,subprocess
 from kaggle.api.kaggle_api_extended import KaggleApi
+from tracking import record
 
 ROOT=Path(__file__).parent
 COMP='enveda-CASMI26-molecule-id-mass-spectra'
@@ -46,6 +47,12 @@ def main():
     if match:receipt['submission_ref']=int(match[1])
     receipt_path.write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt),flush=True)
     if result.returncode:raise RuntimeError('Official submission request failed; inspect recorded intent/receipt before retry')
+    record({'version':'2026-11-18.official.'+suffix+'.v'+str(a.version),'status':'official_request_accepted',
+        'kernel_version':a.version,'model':'Frozen MIST MSG and Synapse ensemble','kaggle_tested':True,'local_tested':False,'colab_tested':False,
+        'kaggle_runtime_seconds':audit['seconds'],'official_submission_requested':True,'official_submission_ref':receipt.get('submission_ref'),
+        'public_lb_score':None,'private_lb_score':None,'gold_probability':None,
+        'validation_protocol':'Frozen development selection, fresh/noise confirmation, generic offline actual-input execution',
+        'notes':'Submission request accepted. Official scoring/rank are not inferred from unavailable ApiSubmission score fields.'})
 
 
 if __name__=='__main__':main()

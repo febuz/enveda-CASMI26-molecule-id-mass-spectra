@@ -1,7 +1,7 @@
 """Versioned scores and evidence-backed public medal targets; no CV->LB guessing."""
 from pathlib import Path
 from datetime import datetime,timezone
-import argparse,csv,hashlib,json,math,re,subprocess,zipfile
+import argparse,csv,hashlib,json,math,re,subprocess,zipfile,fcntl
 
 ROOT=Path(__file__).parent
 COMP='enveda-CASMI26-molecule-id-mass-spectra'
@@ -57,6 +57,11 @@ def refresh_leaderboard(download=False):
  return snapshot
 
 def record(row):
+ with (ROOT/'.versions.lock').open('a+') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX)
+  return _record_locked(row)
+
+def _record_locked(row):
  path=ROOT/'VERSIONS.json';rows=json.loads(path.read_text()) if path.exists() else []
  existing=next((x for x in rows if x['version']==row['version']),None)
  row={'recorded_utc':now(),'git_commit':None,'code_sha256':None,'public_lb_score':None,'public_lb_rank':None,

@@ -1,0 +1,45 @@
+{
+  "status": "passed_offline_t4_vision_ablation",
+  "production_promoted": false,
+  "colab_tested": false,
+  "official_score": null,
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "model_parameters": 4437815808,
+  "metrics": {
+    "baseline": {
+      "mrr25": 0.22604166666666667,
+      "top1": 0.1875,
+      "molecules": 32
+    },
+    "text": {
+      "mrr25": 0.13177083333333334,
+      "top1": 0.0625,
+      "molecules": 32
+    },
+    "vision": {
+      "mrr25": 0.14479166666666665,
+      "top1": 0.0625,
+      "molecules": 32
+    }
+  },
+  "vision_minus_text_mrr": 0.013020833333333334,
+  "paired_identity_delta_ci95": [
+    -0.010937500000000001,
+    0.042187499999999996
+  ],
+  "valid_orders": {
+    "text": 32,
+    "vision": 32
+  },
+  "repeat_max_probability_error": 0.0,
+  "torch_peak_allocated_bytes": 9981743616,
+  "seconds": 275.397325874,
+  "pandas_imported": false,
+  "query_labels_read_after_predictions": true,
+  "fresh_confirmation_accessed": false,
+  "hidden_test_accessed": false,
+  "probability_note": "Probabilities are normalized over five letters, not calibrated whole-catalogue correctness probabilities.",
+  "limit": "32 reused development identities; exploratory, not a powered holdout or official score; no automatic model promotion.",
+  "allocated_after_cleanup": 9568256
+}
