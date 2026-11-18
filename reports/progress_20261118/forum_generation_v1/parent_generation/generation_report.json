@@ -1,0 +1,66 @@
+{
+  "status": "passed_generation_coverage_probe",
+  "molecules": 64,
+  "settings": {
+    "top6": {
+      "new_targets_recovered": 0,
+      "new_targets_absent_from_full_panel": 0,
+      "union_coverage": 0.4375,
+      "coverage_delta": 0.0,
+      "paired_coverage_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_extra_candidates": 43.5,
+      "total_extra_candidates": 4613
+    },
+    "top12": {
+      "new_targets_recovered": 0,
+      "new_targets_absent_from_full_panel": 0,
+      "union_coverage": 0.4375,
+      "coverage_delta": 0.0,
+      "paired_coverage_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_extra_candidates": 79.0,
+      "total_extra_candidates": 9373
+    },
+    "top20": {
+      "new_targets_recovered": 0,
+      "new_targets_absent_from_full_panel": 0,
+      "union_coverage": 0.4375,
+      "coverage_delta": 0.0,
+      "paired_coverage_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "median_extra_candidates": 130.5,
+      "total_extra_candidates": 14741
+    },
+    "diverse20_of_top25": {
+      "new_targets_recovered": 1,
+      "new_targets_absent_from_full_panel": 1,
+      "union_coverage": 0.453125,
+      "coverage_delta": 0.015625,
+      "paired_coverage_delta_ci95": [
+        0.0,
+        0.046875
+      ],
+      "median_extra_candidates": 133.0,
+      "total_extra_candidates": 14801
+    }
+  },
+  "baseline_top25_coverage": 0.4375,
+  "baseline_full_panel_coverage": 0.4375,
+  "scope": "64 identities selected by SHA256(20261118+id) from the same332 previously observed development identities, independent of outcomes",
+  "ranked_mrr_measured": false,
+  "unknown_truth_formula_used": false,
+  "labels_read_after_generation": true,
+  "hidden_test_or_fresh_confirmation_accessed": false,
+  "fitting_performed": false,
+  "pandas_imported": false,
+  "seconds": 2261.850025729,
+  "production_promoted": false,
+  "limits": "Only positional/ring-substituent isomers; not arbitrary new chemistry. More generated true targets do not prove the ranker can select them. Public forum 100/130 generation-potential claim is not adopted as our result."
+}

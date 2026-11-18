@@ -1,0 +1,102 @@
+{
+  "status": "passed_storage_and_numerical_parity",
+  "molecules": 8192,
+  "fingerprint_bits": 4096,
+  "packed_memory_bytes": 4194304,
+  "dense_float32_memory_bytes": 134217728,
+  "ram_reduction_factor": 32.0,
+  "bit_roundtrip_exact": true,
+  "candidate_tanimoto_scores_exact": true,
+  "all32_top25_orders_identical": true,
+  "dense_tanimoto_seconds": 0.08049515499999416,
+  "packed_tanimoto_seconds": 0.7905993499999795,
+  "fingerprint_preparation_seconds": 3.2371277729999974,
+  "codec_trials": [
+    {
+      "format": "packed_parquet_uncompressed",
+      "bytes": 4597959,
+      "write_seconds": 0.04983109199997671,
+      "read_median_seconds": 0.014727786999969794,
+      "all_bits_and_structure_order_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "packed_parquet_snappy",
+      "bytes": 1192327,
+      "write_seconds": 0.01566858600000387,
+      "read_median_seconds": 0.019749726999975792,
+      "all_bits_and_structure_order_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "packed_parquet_lz4",
+      "bytes": 1362641,
+      "write_seconds": 0.026487127999985205,
+      "read_median_seconds": 0.015898063000008733,
+      "all_bits_and_structure_order_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "packed_parquet_zstd",
+      "bytes": 723979,
+      "write_seconds": 0.029744429000004402,
+      "read_median_seconds": 0.020909861000006913,
+      "all_bits_and_structure_order_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "packed_npy",
+      "bytes": 4194432,
+      "write_seconds": 0.0017484190000232047,
+      "read_median_seconds": 0.0018889639999883912,
+      "all_values_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "packed_npz",
+      "bytes": 559487,
+      "write_seconds": 0.3036654750000025,
+      "read_median_seconds": 0.024343505999979698,
+      "all_values_exact": true,
+      "warm_cache_read_repetitions": 3
+    },
+    {
+      "format": "dense_float32_npy",
+      "bytes": 134217856,
+      "write_seconds": 0.049743827999975565,
+      "read_median_seconds": 0.031704555000033,
+      "all_values_exact": true,
+      "warm_cache_read_repetitions": 3
+    }
+  ],
+  "peak_mass_numeric_fidelity": {
+    "float32": {
+      "max_absolute_da_error": 6.0156249901410774e-05,
+      "max_ppm_error": 0.05950797554674405,
+      "fraction_exceeding_fragment_tolerance": 0.0
+    },
+    "float16": {
+      "max_absolute_da_error": 0.48260000000004766,
+      "max_ppm_error": 487.4570107620466,
+      "fraction_exceeding_fragment_tolerance": 0.9105361181322336
+    },
+    "scaled_uint32_microda": {
+      "max_absolute_da_error": 0.0,
+      "max_ppm_error": 0.0,
+      "range_validated": true,
+      "lossless": false,
+      "prediction_parity_tested": false
+    }
+  },
+  "peak_mass_values": 15034,
+  "raw_smiles_fallbacks": 0,
+  "pandas_imported": false,
+  "gpu_used": false,
+  "model_or_ranking_accuracy_measured": false,
+  "production_promoted": false,
+  "runtime_scope": "Warm-cache storage and exact fingerprint scoring on real candidate structures; not full CASMI inference, not cold cloud I/O.",
+  "input_structure_source": "Existing training_candidate_catalog raw SMILES; no query IDs or predictions in new fingerprint sidefile",
+  "fingerprint_representation": "Exactly the stored raw SMILES, radius2,4096 bits, no chirality; no implicit tautomer canonicalization",
+  "seconds": 6.323964854000053,
+  "peak_rss_mib": 464.109375
+}

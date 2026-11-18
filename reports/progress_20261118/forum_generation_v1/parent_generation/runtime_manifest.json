@@ -1,0 +1,39 @@
+{
+  "mode": "python -S with allowlisted symlinks",
+  "packages": [
+    {
+      "module": "numpy",
+      "source": "/usr/local/lib/python3.13/dist-packages/numpy"
+    },
+    {
+      "module": "polars",
+      "source": "/usr/local/lib/python3.13/dist-packages/polars"
+    },
+    {
+      "module": "_polars_runtime_32",
+      "source": "/usr/local/lib/python3.13/dist-packages/_polars_runtime_32"
+    },
+    {
+      "module": "pyarrow",
+      "source": "/usr/local/lib/python3.13/dist-packages/pyarrow"
+    },
+    {
+      "module": "rdkit",
+      "source": "/tmp/casmi26_forum_generation/pinned/rdkit"
+    },
+    {
+      "module": "typing_extensions",
+      "source": "/usr/local/lib/python3.13/dist-packages/typing_extensions.py"
+    },
+    {
+      "module": "packaging",
+      "source": "/usr/local/lib/python3.13/dist-packages/packaging"
+    },
+    {
+      "module": "scipy",
+      "source": "/usr/local/lib/python3.13/dist-packages/scipy"
+    }
+  ],
+  "pandas_included": false,
+  "network_install": false
+}

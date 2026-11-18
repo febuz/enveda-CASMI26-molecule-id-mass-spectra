@@ -1,0 +1,22 @@
+{
+  "version": "2026-11-18.forum.parent_generation.v1",
+  "status": "predeclared_before_remote_generation",
+  "sources": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241",
+    "https://www.kaggle.com/code/toasthink/casmi26-gs-egnn-analysis"
+  ],
+  "sample": "64 identities selected by SHA256(20261118+id) from the same332 previously observed development identities, independent of outcomes",
+  "parents": [
+    "top6",
+    "top12",
+    "top20",
+    "diverse20_of_top25"
+  ],
+  "mutations": "Reattach substituents within ring systems to another atom of the same element with an available H; swap two attachments. RDKit sanitization, unchanged parent formula, neutral molecules, <=60 heavy atoms, <=80 unique mutations per parent.",
+  "mass": "Generated structure must match query-inferred neutral mass at30ppm or0.003Da; no hidden or truth formula is used",
+  "metrics": "Generation coverage, newly recovered targets absent from baseline top25/full candidate panel, number of extra candidates, paired confidence intervals for binary coverage. NOT MRR, ranked identification or a claimed de novo accuracy.",
+  "controls": "Same cached mutations per parent across settings; top6 subset top12 subset top20. Diversity chooses farthest-first Morgan fingerprints among the same frozen25 parents. No ranking parameters trained or selected.",
+  "data": "No actual competition test and no sealed confirmation inputs. Labels are read only after all generated candidate sets are frozen.",
+  "limits": "Only positional/ring-substituent isomers; not arbitrary new chemistry. More generated true targets do not prove the ranker can select them. Public forum 100/130 generation-potential claim is not adopted as our result.",
+  "promotion": false
+}

@@ -220,3 +220,14 @@ Worker duration 56.860s shared across the whole batch; no GPU, pandas or fitting
 Detailed identity/component and familywise intervals are in the small JSON receipt.
 Fast-version placebo component intervals use the actual permuted graph membership.
 No method is automatically selected or promoted by these development results.
+
+Measured generation coverage (v1)
+--------------------------------
+
+64 reused development identities; baseline top25 coverage 0.437500. Runtime 2261.850s.
+This is candidate generation, not ranked MRR or official accuracy.
+
+* top6: newly recovered targets 0; absent from old full panel 0; union coverage 0.437500; median extra candidates 43.5.
+* top12: newly recovered targets 0; absent from old full panel 0; union coverage 0.437500; median extra candidates 79.0.
+* top20: newly recovered targets 0; absent from old full panel 0; union coverage 0.437500; median extra candidates 130.5.
+* diverse20_of_top25: newly recovered targets 1; absent from old full panel 1; union coverage 0.453125; median extra candidates 133.0.

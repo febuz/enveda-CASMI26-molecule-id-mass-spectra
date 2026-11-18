@@ -1,0 +1,134 @@
+[{"stream_name":"stderr","time":8.87265232,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.872821344,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.872833033,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.872836396,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.663217252,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.663255939999999,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.66326045,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.663263763,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.31557212,"data":"{\"stage\": \"competitions\", \"rows\": 5261, \"seconds\": 3.071325753999986}\n"}
+,{"stream_name":"stderr","time":15.328665633,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.32945509,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 73, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.329481296,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":15.329487465,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.329492511,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 33, in main\n"}
+,{"stream_name":"stderr","time":15.329496979,"data":"    .filter(pl.col('FinalRank').is_between(1,3)).join(comp.select('CompetitionId','Slug','Title','deadline',*extra),on='CompetitionId',how='inner'))\n"}
+,{"stream_name":"stderr","time":15.329501514,"data":"                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.329506023,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/deprecation.py\", line 128, in wrapper\n"}
+,{"stream_name":"stderr","time":15.329510413,"data":"    return function(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.329514311,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/lazyframe/frame.py\", line 5839, in join\n"}
+,{"stream_name":"stderr","time":15.32951865,"data":"    require_same_type(self, other)\n"}
+,{"stream_name":"stderr","time":15.329522619,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.329526507,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/various.py\", line 782, in require_same_type\n"}
+,{"stream_name":"stderr","time":15.329530805,"data":"    raise TypeError(msg)\n"}
+,{"stream_name":"stderr","time":15.329534882,"data":"TypeError: expected `other` to be a 'LazyFrame', not 'DataFrame'\n"}
+,{"stream_name":"stderr","time":15.390248371,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.391170898,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.391197264,"data":"    main()\n"}
+,{"stream_name":"stderr","time":15.391205047,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.391209203,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":15.391214345,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":15.391239886,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.391245232,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":15.391250445,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.39125468,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":15.391258981,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":15.391263052,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":15.391267139,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_top3_inventory/metakaggle_inventory.py', '--root', '/kaggle/input/datasets/kaggle/meta-kaggle', '--out', '/kaggle/working/top3_inventory']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":15.436362212,"data":"{\"stage\": \"competitions\", \"rows\": 5261, \"seconds\": 3.071325753999986}\n"}
+,{"stream_name":"stderr","time":15.438188577,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.438226078,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 73, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.438233133,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":15.438237492,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.438241861,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 33, in main\n"}
+,{"stream_name":"stderr","time":15.438246301,"data":"    .filter(pl.col('FinalRank').is_between(1,3)).join(comp.select('CompetitionId','Slug','Title','deadline',*extra),on='CompetitionId',how='inner'))\n"}
+,{"stream_name":"stderr","time":15.438250886,"data":"                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438255175,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/deprecation.py\", line 128, in wrapper\n"}
+,{"stream_name":"stderr","time":15.438259415,"data":"    return function(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.438265521,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/lazyframe/frame.py\", line 5839, in join\n"}
+,{"stream_name":"stderr","time":15.438274955,"data":"    require_same_type(self, other)\n"}
+,{"stream_name":"stderr","time":15.438278827,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438298864,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/various.py\", line 782, in require_same_type\n"}
+,{"stream_name":"stderr","time":15.43830417,"data":"    raise TypeError(msg)\n"}
+,{"stream_name":"stderr","time":15.438309023,"data":"TypeError: expected `other` to be a 'LazyFrame', not 'DataFrame'\n"}
+,{"stream_name":"stderr","time":15.438313916,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.438318371,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.438323394,"data":"    main()\n"}
+,{"stream_name":"stderr","time":15.438327358,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.438331229,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":15.438349109,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":15.438353444,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438357621,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":15.43836188,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438366224,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":15.438370375,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":15.438374354,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":15.43838256,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_top3_inventory/metakaggle_inventory.py', '--root', '/kaggle/input/datasets/kaggle/meta-kaggle', '--out', '/kaggle/working/top3_inventory']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":15.438389612,"data":"\n"}
+,{"stream_name":"stderr","time":15.438393638,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.438398118,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 73, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.438403044,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stderr","time":15.438408446,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.43841344,"data":"  File \"/tmp/casmi26_top3_inventory/metakaggle_inventory.py\", line 33, in main\n"}
+,{"stream_name":"stderr","time":15.438418739,"data":"    .filter(pl.col('FinalRank').is_between(1,3)).join(comp.select('CompetitionId','Slug','Title','deadline',*extra),on='CompetitionId',how='inner'))\n"}
+,{"stream_name":"stderr","time":15.438423647,"data":"                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438427975,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/deprecation.py\", line 128, in wrapper\n"}
+,{"stream_name":"stderr","time":15.438431818,"data":"    return function(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.438435486,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/lazyframe/frame.py\", line 5839, in join\n"}
+,{"stream_name":"stderr","time":15.438439291,"data":"    require_same_type(self, other)\n"}
+,{"stream_name":"stderr","time":15.43844287,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438446423,"data":"  File \"/tmp/casmi26_top3_inventory/allowed_packages/polars/_utils/various.py\", line 782, in require_same_type\n"}
+,{"stream_name":"stderr","time":15.438450114,"data":"    raise TypeError(msg)\n"}
+,{"stream_name":"stderr","time":15.438453728,"data":"TypeError: expected `other` to be a 'LazyFrame', not 'DataFrame'\n"}
+,{"stream_name":"stderr","time":15.43845748,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.438461162,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 66, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.438465281,"data":"    main()\n"}
+,{"stream_name":"stderr","time":15.438468928,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":15.438472716,"data":"  File \"/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py\", line 61, in main\n"}
+,{"stream_name":"stderr","time":15.438482405,"data":"    subprocess.run([sys.executable, '-S', str(args.worker), *json.loads(args.args_json)],\n"}
+,{"stream_name":"stderr","time":15.438487164,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438491713,"data":"                   check=True, timeout=args.timeout_seconds, env=environment)\n"}
+,{"stream_name":"stderr","time":15.438496559,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.438550138,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":15.438557701,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":15.438561697,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":15.438568051,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-S', '/tmp/casmi26_top3_inventory/metakaggle_inventory.py', '--root', '/kaggle/input/datasets/kaggle/meta-kaggle', '--out', '/kaggle/working/top3_inventory']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":15.868362429,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.869133419,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.869156678,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=3600)\n"}
+,{"stream_name":"stderr","time":15.869165111000001,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.869170256,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15.869174844,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15.8691791,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.86918309,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15.869189506,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15.869199509,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15.869202532,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.869213668,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":15.869216797,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.869219673,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15.869222528,"data":"/tmp/ipykernel_16/2694256777.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15.869225824,"data":"      6 ROOT=next(Path('/kaggle/input').rglob('Competitions.csv')).parent\n"}
+,{"stream_name":"stderr","time":15.869228664,"data":"      7 OUT=Path('/kaggle/working/top3_inventory');OUT.mkdir(exist_ok=True)\n"}
+,{"stream_name":"stderr","time":15.869231969,"data":"----\u003e 8 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'metakaggle_inventory.py'),'--pinned',str(PROJECT/'empty'),\n"}
+,{"stream_name":"stderr","time":15.869250052,"data":"      9     '--timeout-seconds','3300','--args-json',json.dumps(['--root',str(ROOT),'--out',str(OUT)])],check=True,timeout=3400)\n"}
+,{"stream_name":"stderr","time":15.869253121,"data":"     10 shutil.copyfile(PROJECT/'runtime_manifest.json',OUT/'runtime_manifest.json')\n"}
+,{"stream_name":"stderr","time":15.869255906,"data":"\n"}
+,{"stream_name":"stderr","time":15.869258626,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.86926182,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":15.869265335,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":15.869267995,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":15.86927087,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":15.869274569,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":15.869277461,"data":"\n"}
+,{"stream_name":"stderr","time":15.869280244,"data":"CalledProcessError: Command '['/usr/bin/python3', '/tmp/casmi26_top3_inventory/isolated_catalog_runtime.py', '--worker', '/tmp/casmi26_top3_inventory/metakaggle_inventory.py', '--pinned', '/tmp/casmi26_top3_inventory/empty', '--timeout-seconds', '3300', '--args-json', '[\"--root\", \"/kaggle/input/datasets/kaggle/meta-kaggle\", \"--out\", \"/kaggle/working/top3_inventory\"]']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":15.869284329,"data":"\n"}
+,{"stream_name":"stderr","time":18.795648082,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18.795688762,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19.008733045,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19.008762217,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19.940601872,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":20.030213909,"data":"[NbConvertApp] Writing 22487 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":23.329843647,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23.964334151,"data":"[NbConvertApp] Writing 331080 bytes to __results__.html\n"}
+]
