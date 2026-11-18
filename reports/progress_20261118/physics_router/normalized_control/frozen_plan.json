@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-18T14:26:15.955765+00:00",
+  "worker_sha256": "b98cee062fdec0d2fc2d2b772229dd24e66aa6657b8448725911c69462fe42ca",
+  "notebook_sha256": "7ce16b9db016872ac468d79a3a9472f4930ac14892ff8a35cb8ea1e17d6f8074",
+  "reason": "Preserve total query loss weight relative to fixed lambdaL2; v1 has an approximately fourfold scale confound.",
+  "normalization": "Each expert/fold/source: scale = sum(base query weights) / sum(base query weights * (0.02 + 0.98 * predicted probability)); queries counted once.",
+  "uniform_gate_contract": "All 0.25 probabilities recover the exact global query weights.",
+  "quality_parameters_changed": false,
+  "new_confirmation_labels_read": false,
+  "v1_results_read_at_freeze": false,
+  "promotion_allowed": false
+}
