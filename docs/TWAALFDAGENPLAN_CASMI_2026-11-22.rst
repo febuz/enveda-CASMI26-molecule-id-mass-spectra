@@ -1,10 +1,10 @@
 CASMI | Twaalf dagen naar een publieke MRR@25 boven 0,600
-========================================================
+=========================================================
 
 22 november tot en met 3 december 2026. Edwin beoordeelt het resultaat aan de hand van de door Kaggle gerapporteerde publieke score van een geldige inzending. Een getoonde 0,600 geldt als grensgeval door afronding. Bewaar de inzendingsreferentie, notebookversie, datum en score. De private eindscore krijgt later een eigen regel.
 
 Hoe groot is de opgave?
-----------------------
+-----------------------
 
 Op 21 november gaf de Kaggle-API voor V5 en V5b beide 0,284 (inzendingen 58657715 en 58657719). De eerste positie op het publieke klassement stond bij controle op 0,552. Om 0,600 te passeren is vanaf V5 meer dan 0,316 absolute MRR nodig, circa 111,3% relatieve winst. Twaalf keer 1% relatieve winst brengt V5 op 0,320. Een gelijkmatig samengesteld groeipad naar precies 0,600 zou 6,43% per dag vragen. Gebruik deze cijfers om de omvang van de opgave te beoordelen. Dagelijkse besluiten volgen uit de prestaties op vooraf gekozen moleculen.
 
@@ -45,6 +45,16 @@ Uitvoering en beslissingen
 **Dag 11 · wo 2 december · Volledige Kaggle-run en officiële meting.** Claude beheert de uiteindelijke notebook. Codex controleert de offline-run met echte voorbewerking, kandidaatgeneratie en fragmenttijd vanuit ruwe pieken. Controleer alle vereiste ID’s, maximaal 25 unieke wedstrijdidentiteiten per regel, determinisme, piekgeheugen en looptijd. Streef naar maximaal 7,2 uur van de 9 beschikbare uren. Reserveer bij de teamafstemming één officieel slot voor de gekozen kandidaat. Leg na de afgesproken indiening referentie, versie, runstatus en publieke score vast. Zo resteert een volle dag voor een technisch herstel.
 
 **Dag 12 · do 3 december · Verifieer de doeluitkomst.** Lees het ontvangstbewijs en de door Kaggle getoonde publieke MRR uit. Herstel bij een uitvoerfout de concrete fout, controleer pariteit van de voorspellingen en herhaal binnen de afgesproken slotruimte. Bij een wachtende score blijft de status in behandeling. Is de score hoogstens 0,600, vermeld het absolute tekort en de grootste resterende foutgroep uit het onafhankelijke panel. Bij een hogere score archiveert Edwin de inzending als publieke mijlpaal. Leg in beide gevallen vast welke bijdrage al op nieuwe moleculen is bevestigd en welke verklaring nog onderzoek vraagt.
+
+Hoe toetsen we overfitting aan het publieke klassement?
+-------------------------------------------------------
+
+Edwin wil kunnen vertrouwen op de prestatie op nieuwe spectra. We behandelen de publieke ranglijst als een tussenmeting van de wedstrijd. Het verschil tussen publieke en private scores van andere teams is op 21 november onbekend. Een publieke positie op zichzelf geeft geen schatting van overfitting per team.
+
+* Dag 1 legt Codex de ontwikkelfolds, bronnen, blootstelling aan voortraining en selectiecriteria vast. Houd een groep uit een andere bron of acquisitiecampagne apart en sluit trainidentiteiten en gedeelde skeletten uit voor de toets op nieuwe skeletten. Ontbreekt een controleerbare trainingslijst voor een extern model, rapporteer die groep met onbekende blootstelling apart. Archiveer wat al door iemand is bekeken.
+* Dag 9 leggen Edwin en het team hun keuze, de terugvalversie en de verwachte sterke en zwakke groepen vast voordat de score van de inzending bekend is. Houd per kandidaat een log bij van ingeziene panels en publieke scores. Kies gewichten, drempels en bronnen op gegroepeerde ontwikkeldata. Herhaalde inzendingen die alleen een drempel wijzigen op grond van een eerder publiek resultaat vervallen.
+* Dag 10 rapporteert Codex naast de gepaarde winst tegenover de referentie ook het verschil tussen de eerder geschatte ontwikkelwinst en de winst op de nieuwe bron. Geef aantallen en intervallen per skeletgroep, instrument en herkenningsklasse. De bevestigingsset is na deze ene vergelijking verbruikt. Een volgende modelkeuze vraagt een nieuw panel. Bij onvoldoende onafhankelijke voorbeelden blijft de generalisatieclaim open.
+* Dag 12 registreert Edwin de publieke mijlpaal. Na afloop voegen we de private eindscore toe en vergelijken die met onze vooraf vastgelegde keuze en verwachtingen. Een terugval is aanleiding voor onderzoek naar steekproefvariatie, bronverschillen en selectie op publieke feedback. Voor het beoordelen van onze methode is de prestatie op nieuwe moleculen doorslaggevend.
 
 Scorekaart, afstemming en promotie
 ----------------------------------
