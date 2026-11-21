@@ -9177,7 +9177,7 @@
   },
   {
     "recorded_utc": "2026-11-21T18:28:16.188073+00:00",
-    "git_commit": null,
+    "git_commit": "HEAD",
     "code_sha256": "2e82e72fd3be5a30678cfb08e8fa008ec046f236f4d753d50bd9e540504754cf",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -9196,11 +9196,13 @@
     "validation_protocol": "300 NP DEV versus 1117 actually fitted NP TRAIN identities; RDKit 2026.03.3; HOLDOUT not read; metadata only",
     "official_submission_requested": false,
     "notes": "Exact identity overlap 0. Cyclic 256: 80 seen ring scaffolds, 176 unseen. Acyclic 44. Median nearest Morgan Tanimoto 0.4366; 179/300 <0.5. Version 1 incorrectly used all 1200 train-panel identities and is superseded.",
-    "updated_utc": "2026-11-21T18:28:16.188367+00:00"
+    "updated_utc": "2026-11-21T18:28:35.545921+00:00",
+    "code_source_path": "experiments/scaffold_exposure/audit.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T18:28:16.236602+00:00",
-    "git_commit": null,
+    "git_commit": "HEAD",
     "code_sha256": "41b642d26f499836d9a5f674fd25c2675f27cc322790e126380608ef89370475",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -9220,6 +9222,8 @@
     "official_submission_requested": false,
     "rmse": null,
     "notes": "Clean class3 unseen ring scaffold n=176: V4 MRR 0.4557 vs R+fp+pop 0.6211, paired delta +0.1654 [0.1159,0.2179]. Clean class1 seen ring scaffold n=41: 0.6587 vs 0.6271, delta -0.0317 [-0.1150,0.0381]. DEV diagnostic only; no promotion or official LB score. Version 1 used superseded exposure; version 2 added v2 assertion; version 3 reports paired intervals.",
-    "updated_utc": "2026-11-21T18:28:16.236799+00:00"
+    "updated_utc": "2026-11-21T18:28:35.552833+00:00",
+    "code_source_path": "experiments/scaffold_exposure/performance.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   }
 ]
