@@ -1,0 +1,32 @@
+{
+  "scope": "300 NP DEV identities; mass-only PubChem tier + supplements; no HOLDOUT",
+  "metric": "raw PubChem InChIKey14 match; lower bound because tautomer metric normalization not applied",
+  "neutral_mass": "recovered from candidate mass and mass_error_ppm, both query-derived panel features",
+  "identities": 300,
+  "incumbent_missing": 23,
+  "mass_recovery_residual_ppm_max": 0.007489649281296806,
+  "raw_pubchem_recall_10ppm": 246,
+  "raw_pubchem_recall_30ppm": 261,
+  "missing_recovered_raw_10ppm": 0,
+  "missing_recovered_raw_30ppm": 0,
+  "metric_key_differs_from_source_key": 0,
+  "missing_source_key_differs": 0,
+  "source_key_recall_30ppm": 261,
+  "missing_recovered_source_key_30ppm": 0,
+  "truth_mass_within_window_all": 272,
+  "truth_mass_within_window_missing": 0,
+  "truth_mass_error_ppm_missing_median": 533.0057844196501,
+  "truth_mass_error_ppm_missing_max": 297007.28388260986,
+  "candidate_count_30ppm": {
+    "median": 10636.5,
+    "p90": 41441.0,
+    "max": 54955
+  },
+  "missing_candidate_count_30ppm": {
+    "median": 3999.0,
+    "max": 38760
+  },
+  "seconds": 15.451210700000047,
+  "pandas_imported": false,
+  "decision": "coverage audit only; do not promote candidate expansion on presence alone"
+}

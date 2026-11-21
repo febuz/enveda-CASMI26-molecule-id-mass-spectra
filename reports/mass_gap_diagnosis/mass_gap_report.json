@@ -1,0 +1,25 @@
+{
+  "scope": "post-hoc 300 NP DEV identity diagnosis; no HOLDOUT; no candidate generation",
+  "identities": 300,
+  "incumbent_missing": 23,
+  "missing_any_smiles_mass_in_window": 0,
+  "missing_any_formula_mass_in_window": 0,
+  "missing_neither_in_window": 23,
+  "missing_smiles_mass_error_median_ppm": 533.0057844196501,
+  "missing_formula_mass_error_median_ppm": 533.0057844196501,
+  "missing_closest_adduct_counts": {
+    "[M+H]+": 13,
+    "[M-H]-": 10
+  },
+  "missing_closest_source_counts": {
+    "mona": 1,
+    "riken": 11,
+    "gnps": 5,
+    "massbank": 6
+  },
+  "source_structure_variants_over_one_on_missing": 0,
+  "rdkit_version": "2026.03.3",
+  "seconds": 1.089835929000003,
+  "pandas_imported": false,
+  "warning": "Truth structures and formulas are used only after the original mass-only retrieval, for error diagnosis. Never use them as inference inputs."
+}

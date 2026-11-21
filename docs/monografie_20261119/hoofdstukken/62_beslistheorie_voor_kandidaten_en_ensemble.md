@@ -1,0 +1,39 @@
+# Beslistheorie voor kandidaten, rangorde en ensemble
+
+## Van waarschijnlijkheid naar een top 25-beslissing
+
+Een probabilistisch model kan voor elke kandidaatstructuur *G* een posterior `p(G | X)` berekenen. De wedstrijd vraagt geen posterior, maar een geordende lijst van maximaal 25 connectiviteiten. Als de posterior correct gekalibreerd is, optimaliseert sorteren op posterior de verwachte reciprocal rank voor een vaste kandidatenverzameling. De proof is een eenvoudige verwisselingsredenering: voor twee kandidaten met kansen *p₁ ≥ p₂* op posities *r < s* levert de volgorde *1, 2* verwachte bijdrage `p₁/r + p₂/s`; de omgekeerde volgorde levert `p₂/r + p₁/s`. Het verschil is `(p₁−p₂)(1/r−1/s) ≥ 0`. In de praktijk zijn scores zelden gekalibreerde posterioren, en meerdere kandidaat-SMILES kunnen tot dezelfde metrische InChIKey14 samenvallen. Daarom moet men vóór sortering op de werkelijke metrische equivalentieklasse dedupliceren.
+
+Een scorefunctie kan uit vier termen bestaan: massa/adduct-consistentie, experimentele spectraalle overeenkomst, voorspeld fragmentatiegedrag en chemische prior. Wanneer deze termen log-likelihoods zijn en conditioneel onafhankelijk gegeven *G*, kan men ze optellen. Die onafhankelijkheid is hier meestal onwaar. Een bibliotheekscore en een geleerde spectraalinbedding gebruiken grotendeels dezelfde pieken; een vingerafdrukmodel kan op dezelfde bibliotheekdata zijn getraind; een documentatieprior kan sterk samenhangen met de samenstelling van de structuurcatalogus. Onkritisch optellen telt bewijslast dubbel en maakt het ensemble overzeker.
+
+Daarom onderscheiden we fusie op het niveau van *waarnemingen* en fusie op het niveau van *beslissingen*. In de eerste vorm wordt een expliciet generatief of discriminatief model met gedeelde kenmerken geleerd, met onzekerheidsmodellering. In de tweede vorm worden ranglijsten met bijvoorbeeld reciprocal-rank fusion gecombineerd. De tweede vorm is vaak robuuster bij verschillend gekalibreerde scores, maar gooit scoremarges weg. Beide moeten op dezelfde queryset en met dezelfde kandidaatdekking worden vergeleken. Een ensemblewinst kan anders simpelweg door een nieuwe kandidaatbron komen in plaats van door de fusie.
+
+## Attributie van een winst
+
+Een modulaire pipeline bestaat uit kandidaatgeneratie *C*, individuele scorers *S₁...Sₖ*, een poort *Q* en een fusie *F*. Voor een nieuwe component vergelijken we minstens vier condities: incumbent `C₀+F₀`, nieuwe kandidaatbron met oude ranker `C₁+F₀`, oude kandidaatbron met nieuwe scorer `C₀+F₁`, en beide samen `C₁+F₁`. Het verschil tussen de eerste twee meet de bijdrage van de kandidatenruimte, het verschil tussen eerste en derde de bijdrage van de scorefunctie onder vaste kandidaten. De interactie is `MRR(C₁,F₁) − MRR(C₁,F₀) − MRR(C₀,F₁) + MRR(C₀,F₀)`. Zonder dit factoriele ontwerp wordt ‘modelverbetering’ gemakkelijk aan de verkeerde module toegeschreven.
+
+De rangschikking verdient daarnaast een per-query verschuivingstabel. Voor elke query registreren we: aanwezigheid van de waarheid, oude en nieuwe rang, verandering van reciprocal rank, gekozen kanaal, chemische klasse, bron en nearest-neighbor-gelijkenis. Zo zien we of de gemiddelde winst uit twintig kleine verbeteringen komt of uit één grote verschuiving. Een positieve gemiddelde MRR met geconcentreerde schade in onbekende skeletten is voor de beoogde generalisatie onvoldoende.
+
+Onze bestaande fragmentregelstudie illustreert een nuttige negatieve uitslag. Een vaste herhaalde-fragmentsteunregel leek fysisch aannemelijk, maar verlaagde op het onderzochte DEV-paneel de schone en verstoorde MRR licht ten opzichte van de basis met de betreffende ranker en populariteitskenmerken. Dat is geen weerlegging van ruiszuivering in het algemeen. Het zegt dat die specifieke regel, in die pipeline en die metingen, niet promoveert. [Interne attributieproef](../../RFP_FRAGMENT_ATTRIBUTION_2026-11-21.rst).
+
+## De waarde van een extra kandidaat
+
+Stel dat een nieuwe generator voor een fractie *q* van de queries de waarheid toevoegt, en dat de ranker haar dan gemiddeld op rang *r* zet. De directe maximaal verwachte MRR-winst van die herstelqueries is ongeveer `q/r`, vóór schade op alle andere queries. Als *q* 0,01 is en de rang gemiddeld 10, is dat slechts 0,001. Daartegenover staat dat duizenden afleiders posities van al aanwezige waarheden kunnen verslechteren. Een kandidatenbron moet dus worden beoordeeld op *marginale* doelherstelkans per toegevoegde kandidaat en per seconde rekentijd. Ruwe catalogusgrootte is geen prestatiemaatstaf.
+
+Dit verklaart waarom de PubChem-massavensteraudit uit hoofdstuk 60 direct een productbesluit beïnvloedt. Zij vond op het onderzochte paneel geen van de 23 incumbent-missers binnen het bestaande venster, terwijl de mediane kandidaatgroei groot zou zijn. Een bruteforcekanaal heeft daar een lage verwachte waarde. Een eigen, zorgvuldig gefilterde NCBI-laag kan elders nog wel waarde hebben, maar moet op nieuw materiaal aantonen welke identiteiten hij daadwerkelijk toevoegt en op welke rang die terechtkomen.
+
+## Zachte poorten en foutkosten
+
+Een poort kiest welke specialist of bibliotheek wordt geraadpleegd. Een harde poort kan efficiënter zijn, maar de kosten van een fout-negatief zijn hoog: de juiste tak wordt nooit uitgevoerd. Een zachte poort geeft een gewichtsverdeling over experts. Haar waarde hangt af van calibratie en van de correlatie tussen experts. Als twee experts vrijwel identieke fouten maken, geeft middelen weinig diversiteitswinst. Een derde expert met lagere individuele MRR maar aanvullende successen kan meer bijdragen. Complementariteit moet met een paired query-overlapmatrix worden gemeten: hoeveel queries wint expert A die B mist, en vice versa?
+
+Een poort mag kenmerken gebruiken die tijdens inference beschikbaar zijn: precursorbetrouwbaarheid, aantal pieken, energiereeks, ionisatiemodus, spectral entropy, nearest-library-similarity en eventueel klasseposterior. Zij mag geen indicator gebruiken die post-hoc uit de ware structuur is berekend. Ook afgeleide labels, zoals ‘dit was een incumbent-misser’, zijn tijdens inference onbekend en horen uit de beslissing te blijven. Dat is een eenvoudige grens met grote praktische gevolgen: een foutanalyse kan een mechanisme aanwijzen, maar pas een opnieuw ontworpen label-blinde detector maakt er een toepasbare methode van.
+
+## Wanneer een extra experiment informatie oplevert
+
+Beslistheorie geldt niet alleen voor compute, maar ook voor de meetproef. Als men in een laboratorium een extra botsingsenergie, adduct of ionisatiemodus zou kunnen meten, is de relevante vraag welke conditie de huidige kandidaten het sterkst onderscheidt. Formeel is de verwachte informatiewinst van conditie *c* de verwachte daling van de entropie van `p(G|X)` na de nieuwe meting. Voor twee kandidaatstructuren die onder alle bestaande spectra gelijk scoren, kan een selectief hogere energie zinvol zijn; voor andere kandidaten helpt een negatieve ionisatiemodus meer.
+
+In de competitie liggen de testmetingen vast. Actieve acquisitie kan daar niet meer plaatsvinden. De waarde van dit perspectief is dat het de bestaande energiereeksen beter benut en een vervolgexperiment na de competitie richt. Het voorkomt tevens een onterechte claim dat een algoritme uit een intrinsiek ambigu bestaand spectrum altijd één structuur kan bepalen.
+
+## Een rationeel promotiecriterium
+
+Een module wordt pas productiekandidaat als zij vier poorten passeert: herleidbare en toelaatbare herkomst, technische functionaliteit binnen de notebooklimieten, positieve paired MRR op een vooraf gekozen nieuw paneel, en geen grote vooraf gedefinieerde schade op onbekende skeletten of bronshift. Pas daarna volgt een officiële inzending. Een nullresultaat wordt niet weggepoetst. Het verkleint de zoekruimte van toekomstige hypothesen en maakt de paper eerlijker.

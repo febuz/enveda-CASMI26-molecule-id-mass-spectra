@@ -1,0 +1,17 @@
+{
+  "version": "2026-11-21.pubchem-mass-coverage.v4",
+  "status": "completed_negative_dev_coverage_audit",
+  "model": "PubChem 105.9M tier plus delta/growth, fixed 10 and 30 ppm mass windows",
+  "code_sha256": "4e604099f6e997c566eab0c0c038b58496ab2d34dace8841ef9f493069e9ee0a",
+  "kernel_version": 4,
+  "dataset_version": "dmitriigluzdov/casmi26-pubchem-popularity-prior, Kaggle snapshot 2026-10-27",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 15.4512107,
+  "validation_protocol": "300 NP DEV query masses from frozen candidate features, all searched uniformly; label used only post-retrieval; HOLDOUT not read; raw InChIKey14 match",
+  "official_submission_requested": false,
+  "rmse": null,
+  "notes": "Incumbent absent 23/300; direct PubChem raw-key recovery 0/23 at 30ppm and 3mDa floor. Overall raw-key coverage 261/300. Median candidates per 30ppm window 10636.5, p90 41441. Source-structure exact mass is outside the window for all 23 (median 533ppm), but multiple source variants still require separate diagnosis. No MRR gain or official submission claimed."
+}

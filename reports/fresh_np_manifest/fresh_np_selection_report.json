@@ -1,0 +1,53 @@
+{
+  "selection_salt": "casmi26-fresh-np-2026-11-21-v1",
+  "scope": "metadata-only, no ranking scores; future fpnet must exclude all selected identities",
+  "v4_excluded": 1910,
+  "audited_excluded": 120,
+  "validation_excluded": 156,
+  "eligible_np_candidates": 22014,
+  "eligible_query_sources": {
+    "riken": 8033,
+    "gnps": 9693,
+    "massbank": 1984,
+    "mona": 334,
+    "msdial": 132,
+    "spectraverse": 1833,
+    "masaryk": 5
+  },
+  "eligible_unseen_ring_query_sources": {
+    "riken": 5074,
+    "gnps": 6102,
+    "massbank": 884,
+    "mona": 105,
+    "msdial": 56,
+    "spectraverse": 228,
+    "masaryk": 1
+  },
+  "dev_identities": 1000,
+  "confirm_identities": 200,
+  "confirm_unique_scaffolds": 200,
+  "confirm_scaffold_overlap_with_ranker_train": 0,
+  "confirm_scaffold_overlap_with_dev": 0,
+  "dev_query_sources": {
+    "riken": 200,
+    "gnps": 261,
+    "massbank": 200,
+    "mona": 200,
+    "msdial": 85,
+    "spectraverse": 53,
+    "masaryk": 1
+  },
+  "confirm_query_sources": {
+    "riken": 40,
+    "gnps": 40,
+    "massbank": 40,
+    "mona": 40,
+    "msdial": 40,
+    "spectraverse": 0,
+    "masaryk": 0
+  },
+  "rdkit_version": "2026.03.3",
+  "seconds": 18.889679679999972,
+  "pandas_imported": false,
+  "warning": "Cohorts are in the current COCONUT catalogue. No claim about novel structures or fpnet generalization until retraining with exclude list."
+}

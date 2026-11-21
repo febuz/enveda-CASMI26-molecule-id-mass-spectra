@@ -1,0 +1,16 @@
+{
+  "version": "2026-11-21.fresh-np-manifest.v2",
+  "status": "frozen_metadata_selection_no_scores",
+  "model": "Source-diverse 1000 DEV and 200 scaffold-held-out CONFIRM natural-product identities",
+  "code_sha256": "e49994ed42219a86903b502ecd97ff7dc9b38d07665d0f372a7a82cd72d74b74",
+  "kernel_version": 2,
+  "dataset_version": "competition train 2026 snapshot, COCONUT catalogue and v4 identity list",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 18.88967968,
+  "validation_protocol": "Metadata selection only. Excludes 1910 v4 identities, 120 audit identities and 156 original validation identities. CONFIRM 200 unique ring scaffolds disjoint from fitted ranker TRAIN and new DEV; no labels or scores read.",
+  "official_submission_requested": false,
+  "notes": "22014 eligible natural products. DEV 1000; CONFIRM 200, 40 each RIKEN/GNPS/MassBank/MoNA/MS-DIAL. Must exclude all 1200 keys from future fpnet training before claiming independent confirmation. v1 had source imbalance and was replaced before model scoring. Manifest SHA 7f1b08dcdec029f457c08e7d27330205aef6362285eceb4f5f9d131b43d521fd; exclusion SHA d8b9f5239f2d5a35bc74a80394bd7c7db260b4cbb812c7c7e243d3e347f935d7."
+}

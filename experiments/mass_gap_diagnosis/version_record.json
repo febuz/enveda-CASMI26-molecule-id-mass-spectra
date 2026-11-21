@@ -1,0 +1,17 @@
+{
+  "version": "2026-11-21.mass-gap-diagnosis.v1",
+  "status": "completed_post_hoc_dev_diagnosis_no_model_change",
+  "model": "All-source-SMILES/formula/adduct exact-mass audit for 23 missing NP DEV identities",
+  "code_sha256": "575d972a45d34c2f7617a04002c095e957553563e50e6649fa583de3873193d3",
+  "kernel_version": 1,
+  "dataset_version": "competition train 2026 snapshot and frozen PubChem coverage query masses",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 1.089835929,
+  "validation_protocol": "300 NP DEV; labels only after the mass-only retrieval; all source SMILES and formulas searched; HOLDOUT unopened",
+  "official_submission_requested": false,
+  "rmse": null,
+  "notes": "All 23 incumbent misses have every source-SMILES and source-formula exact mass outside the current 30ppm/min3mDa window; median minimum error 533.006ppm. Zero of the 23 have more than one source-SMILES variant. This identifies a candidate-generation gap, not its cause or a proven correction. No MRR claim."
+}
