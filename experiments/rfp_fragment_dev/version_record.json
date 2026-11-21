@@ -1,0 +1,18 @@
+{
+  "version": "2026-11-21.rfp-pop-fragment-dev.v2",
+  "status": "rejected_development_ablation",
+  "model": "Frozen R+fp + PubChem 0.15 prior + gated fragment 0.25",
+  "code_sha256": "55ff19461e7606de8aa4f930e2c1ccc4fb06809a79c297e6178ebb668bc202a5",
+  "kernel_version": 2,
+  "dataset_version": "v4 NP DEV eval plus fold-safe fp features and PubChem prior",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 10.704156397,
+  "validation_protocol": "300 NP DEV identities; frozen candidate panels; class-1 n=150; clean/perturbed; 4000 identity bootstrap; HOLDOUT not read; no official submission",
+  "mrr_absolute_delta": -0.0010669295294488679,
+  "rmse": null,
+  "official_submission_requested": false,
+  "notes": "Primary class-mix DEV proxy R+fp+pop 0.62711568 clean/0.60632512 perturbed, with fragment 0.62604875/0.60360474. Delta field is clean proxy difference, not official LB or simple per-identity CV MRR. Fragment branch rejected. Remote source SHA verified against local audit.py."
+}

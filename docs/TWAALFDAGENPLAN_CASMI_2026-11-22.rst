@@ -6,6 +6,14 @@ CASMI | Twaalf dagen naar een publieke MRR@25 boven 0,600
 Hoe groot is de opgave?
 -----------------------
 
+Status van vroege uitvoering (21 november): de geplande 2x2-meting van
+fragmentbewijs bovenop R+fp en de PubChem-prior is al uitgevoerd op
+Kaggle CPU. De fragmentregel verlaagt de schone primaire DEV-proxy
+van 0,62712 naar 0,62605 en de verstoorde proxy van 0,60633 naar
+0,60360. Deze tak gaat niet naar de finale kandidaat; zie
+RFP_FRAGMENT_ATTRIBUTION_2026-11-21.rst. De prior blijft een
+DEV-kandidaat zonder onafhankelijke bevestiging of officiële score.
+
 Op 21 november gaf de Kaggle-API voor V5 en V5b beide 0,284 (inzendingen 58657715 en 58657719). De eerste positie op het publieke klassement stond bij controle op 0,552. Om 0,600 te passeren is vanaf V5 meer dan 0,316 absolute MRR nodig, circa 111,3% relatieve winst. Twaalf keer 1% relatieve winst brengt V5 op 0,320. Een gelijkmatig samengesteld groeipad naar precies 0,600 zou 6,43% per dag vragen. Gebruik deze cijfers om de omvang van de opgave te beoordelen. Dagelijkse besluiten volgen uit de prestaties op vooraf gekozen moleculen.
 
 Op ons ontwikkelpaneel kunnen we een hardere vraag beantwoorden. Neem voor elke combinatie van molecuul, klasse en conditie achteraf de beste reciproke rang uit V5, V5 met fragmentbewijs, V5 met margeregel en V5 met beide regels. Middel eerst binnen de identiteit en vervolgens over de 300 identiteiten. Zelfs met kennis van het antwoord bedraagt dit maximum **0,52250**, tegenover 0,51683 voor de beste vaste combinatie. Alleen kiezen tussen deze vier bestaande ranglijsten biedt hier hoogstens 0,00568 extra. Een nieuw model dat kandidaten binnen één lijst van positie laat wisselen, of een bron die ontbrekende structuren levert, kan boven dat maximum uitkomen. De rekensom is reproduceerbaar met de kolommen key, cls, cond, version en mrr in het opgeslagen bestand met de vier varianten [2]_.

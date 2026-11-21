@@ -1,0 +1,23 @@
+{
+  "id": "develuse/casmi26-rfp-fragment-dev",
+  "title": "casmi26 rfp fragment dev",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-fpscore",
+    "develuse/casmi26-audit-v4-analysis"
+  ]
+}
