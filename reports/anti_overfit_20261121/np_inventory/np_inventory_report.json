@@ -1,0 +1,75 @@
+{
+  "scope": "raw-key metadata inventory only; no predictions or accuracy",
+  "seconds": 1.3913603000000307,
+  "train_raw_identities": 275810,
+  "coconut_raw_identities": 479689,
+  "np_raw_overlap": 26111,
+  "target_source_raw_ids": 22794,
+  "target_source_ids_excluded_from_fpnet": 253,
+  "sources": [
+    {
+      "ingest_lib": "gnps",
+      "np_raw_identities": 16912,
+      "excluded_from_fpnet": 236
+    },
+    {
+      "ingest_lib": "riken",
+      "np_raw_identities": 12552,
+      "excluded_from_fpnet": 246
+    },
+    {
+      "ingest_lib": "mona",
+      "np_raw_identities": 9450,
+      "excluded_from_fpnet": 231
+    },
+    {
+      "ingest_lib": "pluskal_ms2",
+      "np_raw_identities": 8128,
+      "excluded_from_fpnet": 224
+    },
+    {
+      "ingest_lib": "msdial",
+      "np_raw_identities": 7326,
+      "excluded_from_fpnet": 227
+    },
+    {
+      "ingest_lib": "massbank",
+      "np_raw_identities": 5795,
+      "excluded_from_fpnet": 208
+    },
+    {
+      "ingest_lib": "spectraverse",
+      "np_raw_identities": 2092,
+      "excluded_from_fpnet": 0
+    },
+    {
+      "ingest_lib": "drug_plus",
+      "np_raw_identities": 1949,
+      "excluded_from_fpnet": 145
+    },
+    {
+      "ingest_lib": "masaryk",
+      "np_raw_identities": 353,
+      "excluded_from_fpnet": 52
+    },
+    {
+      "ingest_lib": "enveda-np-examples",
+      "np_raw_identities": 249,
+      "excluded_from_fpnet": 249
+    },
+    {
+      "ingest_lib": "enveda-180",
+      "np_raw_identities": 51,
+      "excluded_from_fpnet": 4
+    }
+  ],
+  "exclusion_sha256": "ce20d8678cdef26e9af9d668ea0f35fffbe226a668d68772a568b9273e6d94a0",
+  "proven_unseen_identities": null,
+  "metric_alias_check_complete": false,
+  "caveats": [
+    "Raw key joins can miss tautomer aliases.",
+    "Not excluded means possible training OR model-selection exposure, not proof of a gradient update.",
+    "Exclusion from FPNet alone does not establish fresh independent holdout status.",
+    "COCONUT inclusion biases this inventory toward catalogue-covered molecules."
+  ]
+}
