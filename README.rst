@@ -6,6 +6,8 @@ The implementation is a measured retrieval baseline with experimental learned
 rerankers. No leaderboard performance or medal is claimed without an official
 submission result.
 
+Current schedule: `Twelve-day CASMI plan, 22 November through 3 December <docs/TWAALFDAGENPLAN_CASMI_2026-11-22.rst>`_. The verified public V5 score on 21 November was 0.284. The target is a published score above 0.600.
+
 18 November official result: repaired submission ``58510393`` completed without
 an exposed rerun error and scored public MRR@25 ``0.177``. This is the first
 verified official score, and it does not establish a medal. Exact API receipt:
