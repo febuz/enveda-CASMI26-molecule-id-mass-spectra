@@ -1,0 +1,38 @@
+{
+  "scope": "NP DEV vs frozen NP ranker TRAIN; metadata only; HOLDOUT not read",
+  "dev_identities": 300,
+  "train_panel_identities": 1200,
+  "ranker_train_identities": 1117,
+  "exact_identity_overlap": 0,
+  "cyclic": 256,
+  "acyclic": 44,
+  "cyclic_scaffold_seen": 80,
+  "cyclic_scaffold_unseen": 176,
+  "nearest_train_tanimoto": {
+    "n": 300,
+    "min": 0.10526315789473684,
+    "p05": 0.2161897191308956,
+    "p25": 0.32043650793650796,
+    "median": 0.43661971830985913,
+    "p75": 0.6159502262443439,
+    "p95": 1.0,
+    "max": 1.0
+  },
+  "nearest_tanimoto_lt_05": 179,
+  "nearest_tanimoto_ge_07": 55,
+  "source_counts": {
+    "drug_plus": 19,
+    "gnps": 202,
+    "masaryk": 3,
+    "massbank": 67,
+    "mona": 98,
+    "msdial": 93,
+    "pluskal_ms2": 81,
+    "riken": 144,
+    "spectraverse": 31
+  },
+  "rdkit_version": "2026.03.3",
+  "seconds": 5.500415914999962,
+  "pandas_imported": false,
+  "note": "Scaffold overlap is an exposure audit, not a new test score. Acyclic structures are reported separately, not lumped into one scaffold."
+}

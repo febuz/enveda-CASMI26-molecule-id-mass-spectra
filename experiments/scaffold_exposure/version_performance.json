@@ -1,0 +1,17 @@
+{
+  "version": "2026-11-21.scaffold-performance.v3",
+  "status": "completed_exploratory_dev_stratification",
+  "model": "Frozen V4 versus R+fp+PubChem 0.15 prior stratified by scaffold exposure",
+  "code_sha256": "41b642d26f499836d9a5f674fd25c2675f27cc322790e126380608ef89370475",
+  "kernel_version": 3,
+  "dataset_version": "v4 NP DEV eval, fold-safe fp features, corrected scaffold exposure v2",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 11.959625887,
+  "validation_protocol": "300 NP DEV; 1117 fitted ranker TRAIN identities; frozen score formulas; 4000 paired bootstrap draws by identity within scaffold strata; HOLDOUT not read",
+  "official_submission_requested": false,
+  "rmse": null,
+  "notes": "Clean class3 unseen ring scaffold n=176: V4 MRR 0.4557 vs R+fp+pop 0.6211, paired delta +0.1654 [0.1159,0.2179]. Clean class1 seen ring scaffold n=41: 0.6587 vs 0.6271, delta -0.0317 [-0.1150,0.0381]. DEV diagnostic only; no promotion or official LB score. Version 1 used superseded exposure; version 2 added v2 assertion; version 3 reports paired intervals."
+}

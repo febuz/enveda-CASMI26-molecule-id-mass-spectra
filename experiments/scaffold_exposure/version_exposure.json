@@ -1,0 +1,16 @@
+{
+  "version": "2026-11-21.scaffold-exposure.v2",
+  "status": "completed_metadata_audit_v1_superseded",
+  "model": "Murcko scaffold and Morgan radius-2 exposure versus fitted R+fp training identities",
+  "code_sha256": "2e82e72fd3be5a30678cfb08e8fa008ec046f236f4d753d50bd9e540504754cf",
+  "kernel_version": 2,
+  "dataset_version": "v4 NP DEV and NP TRAIN panels plus competition train structure metadata",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "kaggle_runtime_seconds": 5.500415915,
+  "validation_protocol": "300 NP DEV versus 1117 actually fitted NP TRAIN identities; RDKit 2026.03.3; HOLDOUT not read; metadata only",
+  "official_submission_requested": false,
+  "notes": "Exact identity overlap 0. Cyclic 256: 80 seen ring scaffolds, 176 unseen. Acyclic 44. Median nearest Morgan Tanimoto 0.4366; 179/300 <0.5. Version 1 incorrectly used all 1200 train-panel identities and is superseded."
+}
