@@ -1,0 +1,136 @@
+{
+  "source": "Kaggle completed kernels: develuse/casmi26-prior-np-replay and develuse/casmi26-audit-v4-np-eval",
+  "official_lb_score": null,
+  "population": "NP DEV only; 300 keys, 150 class1-eligible and 300 each class2/3; clean and deterministic perturbed panels",
+  "replay": {
+    "V5-V4": {
+      "mean_delta": 0.03344296857949745,
+      "cluster_bootstrap_95": [
+        0.021508928782194476,
+        0.04576070011649423
+      ],
+      "positive": 115,
+      "ties": 158,
+      "negative": 27,
+      "identities": 300
+    },
+    "V5b-V5": {
+      "mean_delta": 0.0031064648437085273,
+      "cluster_bootstrap_95": [
+        0.0011026631722835085,
+        0.005763767770733588
+      ],
+      "positive": 41,
+      "ties": 255,
+      "negative": 4,
+      "identities": 300
+    }
+  },
+  "baseline_candidate_coverage": [
+    {
+      "subset": "NP",
+      "cls": "class1",
+      "cond": "clean",
+      "n_queries": 150,
+      "candidate_coverage": 0.8533333333333334,
+      "mrr_v4": 0.6676891071891071,
+      "top1_v4": 0.6266666666666667
+    },
+    {
+      "subset": "NP",
+      "cls": "class1",
+      "cond": "perturbed",
+      "n_queries": 150,
+      "candidate_coverage": 0.8533333333333334,
+      "mrr_v4": 0.6375904280904281,
+      "top1_v4": 0.5866666666666667
+    },
+    {
+      "subset": "NP",
+      "cls": "class2",
+      "cond": "clean",
+      "n_queries": 300,
+      "candidate_coverage": 0.9233333333333333,
+      "mrr_v4": 0.4184283888597356,
+      "top1_v4": 0.29333333333333333
+    },
+    {
+      "subset": "NP",
+      "cls": "class2",
+      "cond": "perturbed",
+      "n_queries": 300,
+      "candidate_coverage": 0.9233333333333333,
+      "mrr_v4": 0.4187053234719644,
+      "top1_v4": 0.30333333333333334
+    },
+    {
+      "subset": "NP",
+      "cls": "class3",
+      "cond": "clean",
+      "n_queries": 300,
+      "candidate_coverage": 0.9233333333333333,
+      "mrr_v4": 0.41669971724182253,
+      "top1_v4": 0.29333333333333333
+    },
+    {
+      "subset": "NP",
+      "cls": "class3",
+      "cond": "perturbed",
+      "n_queries": 300,
+      "candidate_coverage": 0.9233333333333333,
+      "mrr_v4": 0.40840933072202423,
+      "top1_v4": 0.2966666666666667
+    },
+    {
+      "subset": "S1",
+      "cls": "class2",
+      "cond": "clean",
+      "n_queries": 110,
+      "candidate_coverage": 1.0,
+      "mrr_v4": 0.3970603698417166,
+      "top1_v4": 0.2409090909090909
+    },
+    {
+      "subset": "S1",
+      "cls": "class2",
+      "cond": "perturbed",
+      "n_queries": 110,
+      "candidate_coverage": 1.0,
+      "mrr_v4": 0.3717008177034211,
+      "top1_v4": 0.2
+    },
+    {
+      "subset": "S1",
+      "cls": "class3",
+      "cond": "clean",
+      "n_queries": 110,
+      "candidate_coverage": 1.0,
+      "mrr_v4": 0.3720047894532837,
+      "top1_v4": 0.22727272727272727
+    },
+    {
+      "subset": "S1",
+      "cls": "class3",
+      "cond": "perturbed",
+      "n_queries": 110,
+      "candidate_coverage": 1.0,
+      "mrr_v4": 0.3597098005360374,
+      "top1_v4": 0.20454545454545456
+    }
+  ],
+  "harness_check": {
+    "requested_eval_groups": 820,
+    "scored_unique_query_groups": 820,
+    "missing_scored_groups": 0,
+    "v4_eval_kernel_status": "COMPLETE",
+    "v4_eval_kernel_runtime_seconds": 11033.511956026001,
+    "pandas_imported": false
+  },
+  "limits": [
+    "Panel replay is development-only and candidate generation is held fixed.",
+    "Coverage means truth is present anywhere in the catalogue candidate panel, before rank@25.",
+    "Coverage report measures DEV rows only; no independent confirmation was opened.",
+    "The 0.003 replay uplift for V5b is small and official scores tie V5/V5b at 0.284.",
+    "Fingerprint RMSE is not produced by these ranking-formula replays and remains unchanged/unmeasured here."
+  ]
+}

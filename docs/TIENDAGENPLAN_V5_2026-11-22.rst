@@ -5,10 +5,17 @@ V5 is de referentie. Kaggle toont 0,177 op 18 november, 0,263 op 19 november en 
 
 Het cumulatieve streefgetal is 0,284 × 1,01^10 = 0,31371. Een dag zonder promotie is toegestaan. Leg dagelijks vast welke foutbron veranderde en hoeveel moleculen daarvoor het bewijs leveren. Publieke scores zijn alleen beschikbaar na officiële inzendingen.
 
+Vooruitgang vóór dag 1 (21 november)
+-------------------------------------
+
+De vergelijking op opgeslagen NP DEV-panelen is uitgevoerd: V5-V4 geeft gemiddeld +0,0334 gepaarde MRR per identiteit (95%-bootstrapinterval 0,0215–0,0458); V5b-V5 +0,0031. De resultaten staan in ``docs/PRIOR_REPLAY_AND_COVERAGE_2026-11-21.rst``. Dit is replaybewijs, geen onafhankelijke bevestiging en geen RMSE-meting. De NP DEV-kandidaatdekking is 92,33% voor class 2/3 (277/300); 23 doelidentiteiten ontbreken volledig uit de pool. Een eerdere brede catalogus-unie verbeterde recall@25 maar verlaagde MRR op een hergebruikte externe set, dus die proef wordt niet herhaald.
+
+Er is geen T4-hertraining gestart. Het Kaggle-GPU-quotum blijft gereserveerd voor de laatste proefrun. De bestaande foldveilige perceptron is al op Kaggle T4 getraind; deze replay vereiste geen nieuwe GPU-training. Dag 1 is daarom aangepast naar CPU-only foutanalyse en selectieve kandidaat-recovery. Er is geen Kafka/berichtenbus-koppeling in deze sessie beschikbaar; deze sessie kan berichten daaruit dus niet ophalen of doorsturen.
+
 Uitvoering per dag
 ------------------
 
-22 nov | Reproduceer V5 en maak de nulmeting compleet. Vergelijk de opgeslagen V4-, V5- en V5b-rangschikkingsformules op hetzelfde NP-ontwikkelpaneel. Splits schoon en verstoord uit. Tel queries die in opgeslagen kandidatenpanelen ontbreken apart en reconstrueer voor de volledige nulmeting de oorspronkelijke lijst van queries. Controleer de T4-aanvraag met ontbrekende versiebevestiging en start pas na reconciliatie één trainingsrun. Lever een scorekaart met aantallen, databronnen en hashes op.
+22 nov | Reproduceer V5 en maak de nulmeting compleet. Vergelijk de opgeslagen V4-, V5- en V5b-rangschikkingsformules op hetzelfde NP-ontwikkelpaneel. Splits schoon en verstoord uit. Tel queries die in opgeslagen kandidatenpanelen ontbreken apart en reconstrueer voor de volledige nulmeting de oorspronkelijke lijst van queries. Controleer de T4-aanvraagstatus zonder een trainingsrun te starten. Lever een scorekaart met aantallen, databronnen en hashes op; gebruik CPU voor de selectieve kandidaat-recovery die uit de dekkingstelling volgt.
 
 23 nov | Meet waar V5 antwoorden verliest. Rapporteer kandidaatdekking op 25, 100 en de volledige zoeklimiet, en de rang van de juiste structuur wanneer die aanwezig is. Meet ook op één bron waarvoor opname in COCONUT geen selectiecriterium is. Zet de foutgevallen om in twee tellingen: ontbrekende structuren en teruggevonden structuren die te laag eindigen. Rangschikkers kunnen alleen de tweede groep direct verbeteren.
 
