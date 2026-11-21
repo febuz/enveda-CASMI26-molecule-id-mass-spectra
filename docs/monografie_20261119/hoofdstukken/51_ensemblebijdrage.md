@@ -35,3 +35,20 @@ Kaggle CPU-run develuse/casmi26-v5-fragment-attribution, versie 2, vergeleek V5 
 Na middeling per molecuul verbeterden 47 identiteiten, verslechterden 28 en bleven 225 gelijk. Zonder referentiespectrum van de juiste identiteit was de MRR-winst +0,0119 op schone en +0,0109 op verstoorde spectra. Met verdere uitsluiting van sterk gelijkende structuren bedroeg die winst +0,0099 en +0,0158. Voor schone spectra met een bekende bibliotheekreferentie was het verschil −0,0002. De deelgroepen bevatten herhaalde waarnemingen van dezelfde moleculen.
 
 De CPU-berekening op de reeds beschikbare kenmerken duurde 4,7 seconden. Dit cijfer omvat alleen de replay. Bij inferentie uit ruwe spectra komt daar het berekenen van kandidaatfragmenten bij. De variant komt op basis van deze uitkomsten in aanmerking voor de vooraf geplande bevestigingsvergelijking. De relatieve winst van 2,36% geldt voor dit ontwikkelpaneel. De productie-invloed op runtime en de score op nieuwe moleculen staan nog open.
+
+## Wat kost voorzichtigheid bij twee bijna gelijke bibliotheektreffers?
+
+De derde CPU-proef gebruikte vier vaste varianten op dezelfde 300 identiteiten. De nieuwe regel trekt de voorrang voor bibliotheektreffers in als de beste kandidaat minstens 0,70 haalt en minder dan 0,05 voorligt op de tweede kandidaat. Het verschil van 0,05 is voor deze verkennende proef gekozen. De fragmentregel werkt uitsluitend onder 0,70. Daardoor grijpen beide regels in op verschillende spectra en tellen hun bijdragen aan de gemiddelde score exact op.
+
+| Variant | MRR@25 | Top-1 | Recall@25 |
+| --- | --- | --- | --- |
+| V5 | 0,49847 | 38,50% | 82,61% |
+| V5 met alleen de margeregel | 0,50508 | 39,14% | 82,61% |
+| V5 met alleen fragmentbewijs | 0,51022 | 40,44% | 82,92% |
+| V5 met beide regels | 0,51683 | 41,08% | 82,92% |
+
+De bijdrage van de margeregel bedroeg +0,00661 MRR (gepaard 95%-interval +0,00098 tot +0,01313). Met beide regels samen verbeterden 58 moleculen en verslechterden 33. Bij 209 bleef de gemiddelde reciproke rang gelijk. Het gecombineerde verschil met V5 bedroeg +0,01836 MRR (interval +0,00936 tot +0,02865) en +2,58 procentpunt top-1 (interval +1,25 tot +4,19).
+
+Het risico van de margeregel concentreert zich bij daadwerkelijke herkenning. Op schone spectra met een aparte meting van de juiste identiteit kostte de regel bovenop fragmentbewijs 0,01794 MRR (interval −0,03866 tot −0,00111). Op verstoorde spectra in dezelfde groep kostte zij 0,01459. Bij uitsluiting van de juiste identiteit leverde de combinatie tegenover V5 daarentegen +0,02536 schoon en +0,02367 verstoord op. Bij aanvullende uitsluiting van nauwe analogen waren deze verschillen +0,01896 en +0,02137. Voor een populatie met veel bekende stoffen kan de afweging dus anders uitvallen. De fragmentvariant alleen blijft de kandidaat die op het ontwikkelpaneel schone bibliotheekherkenning het best behoudt.
+
+Dezelfde ontwikkelidentiteiten zijn bij opeenvolgende proeven gebruikt. De intervallen geven de steekproefvariatie bij de gekozen regels weer. Selectie op eerdere ontwikkeluitkomsten en de onbekende klasseverdeling in de wedstrijd vragen om een onafhankelijk bevestigingspanel. De uitkomsten zijn vastgelegd in Kaggle-run develuse/casmi26-v5-margin-fragment, versie 1.
