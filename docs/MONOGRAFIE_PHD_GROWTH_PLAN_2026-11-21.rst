@@ -25,9 +25,11 @@ de PubChem-audit is geen productiewinst en een mechanistisch voorstel
 is geen bewezen MRR-verbetering. De gereserveerde CONFIRM- en
 wedstrijdtestlabels blijven buiten methodekeuze.
 
-De bouw van conceptversie 10 telt **95.287 woorden**. Deze tranche
-voegt 6.486 woorden toe ten opzichte van het uitgangspunt (+7,3%).
-Voor de doelomvang ontbreken nog 37.915 woorden. Dit getal is een
+De bouw van conceptversie 10 telt **95.287 woorden**. De vervolgronde
+voegt hoofdstukken 65–68 toe over metrologie, biologische families,
+statistische selectie en herkomst. De bronhoofdstukken tellen daardoor
+**100.019 woorden**, 11.218 meer dan het uitgangspunt (+12,6%).
+Voor de doelomvang ontbreken nog 33.183 woorden. Dit getal is een
 omvangsverschil, geen prestatie- of kwaliteitsmaat.
 
 Vervolgtranches tot de 50%-omvang
