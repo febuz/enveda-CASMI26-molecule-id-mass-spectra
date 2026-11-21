@@ -9074,5 +9074,33 @@
     "kaggle_tested": true,
     "notes": "Lazy candidate preparation inside the budget loop (+ GPU library kernel on the degraded path). CPU, 400/400 full: submission SHA 10c38d10 identical to V5 (LB 0.284); 1,197 s vs 1,984 s eager (-40%).",
     "updated_utc": "2026-11-21T13:33:53.095101+00:00"
+  },
+  {
+    "recorded_utc": "2026-11-21T13:46:25.410165+00:00",
+    "git_commit": "58982bebca98cf13e53b0da89c48cec007145361",
+    "code_sha256": "818e13b16efcd335fd20ddf80aec6ef69f7ab9dde61a3939714051ec08189a97",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "v5-np-dev-fragment-margin-2x2",
+    "status": "completed_dev_replay",
+    "dataset_version": "NP DEV candidate panels from v4-eval and PubChem prior",
+    "kernel_version": "develuse/casmi26-v5-margin-fragment/1",
+    "validation_protocol": "Paired 2x2 CPU replay, 300 DEV molecules, 4000 bootstrap resamples, subgroup regression in library recognition",
+    "cv_dev_mrr25": 0.5168279735246186,
+    "top1": 0.41083333333333333,
+    "top25": 0.8291666666666667,
+    "mrr_absolute_delta": 0.018358034379089817,
+    "mrr_delta_ci95": [
+      0.009359481497089383,
+      0.02864837641608644
+    ],
+    "rmse": null,
+    "kaggle_runtime_seconds": 5.278846067000018,
+    "kaggle_tested": true,
+    "notes": "Frozen 0.05 margin, 0.70 gate, 0.25 fragment weight. No independent confirmation.",
+    "updated_utc": "2026-11-21T13:46:25.410312+00:00"
   }
 ]
