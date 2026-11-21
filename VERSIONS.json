@@ -8807,7 +8807,7 @@
   },
   {
     "recorded_utc": "2026-11-21T08:29:13.035053+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "333813677a8a5fab61926fc8bd3428b500bb3dc012ef7e81fd2165df420be1ab",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -8819,16 +8819,18 @@
     "validation_protocol": "Metadata-only raw-key COCONUT/library/FPNet exclusion overlap; no accuracy, no confirmation opening.",
     "local_tested": false,
     "kaggle_tested": true,
-    "updated_utc": "2026-11-21T08:31:24.378240+00:00",
+    "updated_utc": "2026-11-21T16:47:20.468844+00:00",
     "kernel_version": 1,
     "kaggle_runtime_seconds": 1.3913603000000307,
     "np_raw_candidates": 22794,
     "fpnet_explicit_exclusions": 253,
-    "notes": "22794 target-source COCONUT raw-key identities; only 253 explicitly excluded from FPNet. Possible exposure for 22541; raw keys do not certify metric alias independence."
+    "notes": "22794 target-source COCONUT raw-key identities; only 253 explicitly excluded from FPNet. Possible exposure for 22541; raw keys do not certify metric alias independence.",
+    "code_source_path": "experiments/validation_20261121/inventory.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T08:31:24.386239+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "263b259f6e927bdd5b81b1a532c5fc1211b50eee046e39778f6591294310ba5a",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -8842,11 +8844,13 @@
     "local_tested": false,
     "validation_protocol": "RDKit 2026.03.3 normalization of all unique train SMILES; metric alias and scaffold grouping; provisional reservations, no predictions or confirmation scores.",
     "notes": "Newly reserved identities cannot validate the existing exposed FPNet. Retraining and full historical exposure reconciliation required.",
-    "updated_utc": "2026-11-21T08:31:24.386247+00:00"
+    "updated_utc": "2026-11-21T16:47:20.477394+00:00",
+    "code_source_path": "experiments/validation_20261121/build_identity_manifest.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T08:57:59.955960+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "ff65ba1278fc1dca05557c274232900e03d22d53e9ed86f8b5348ec37648aad6",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -8859,11 +8863,13 @@
     "kaggle_tested": true,
     "local_tested": false,
     "validation_protocol": "12 synthetic checks of alias/scaffold closure, consumed same-scaffold removal, quarantine and invalid mappings. No accuracy measured.",
-    "updated_utc": "2026-11-21T08:57:59.956059+00:00"
+    "updated_utc": "2026-11-21T16:47:20.485239+00:00",
+    "code_source_path": "experiments/validation_20261121/strict_split.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T08:57:59.964467+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "a490e71fe61788b7873c95958b67e0b8fb3231053c2699453d59be9013cb6d5d",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -8876,7 +8882,9 @@
     "local_tested": false,
     "validation_protocol": "Strict metric identity and scaffold exclusions; inner scaffold validation; reserved CONFIRM unopened.",
     "notes": "Control-plane watcher active; T4 launch conditional on completed canonical manifest and passed 12 fixture checks. No new training results yet.",
-    "updated_utc": "2026-11-21T08:57:59.964473+00:00"
+    "updated_utc": "2026-11-21T16:47:20.493598+00:00",
+    "code_source_path": "experiments/validation_20261121/fpnet_strict_train.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T09:35:20.447298+00:00",
@@ -8990,7 +8998,7 @@
   },
   {
     "recorded_utc": "2026-11-21T12:50:06.328203+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "127cb1c575ab29f3fa0e10cc97f718caf362adc51704797c4a158466731949ee",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -9010,7 +9018,9 @@
     ],
     "top1": null,
     "notes": "V5-V4 dev panel replay paired mean per identity=0.033443, CI95=[0.021508928782194476,0.04576070011649423]; V5b-V5=0.003106, CI95=[0.0011026631722835085,0.005763767770733588]. NP DEV candidate coverage class2/3=277/300 (92.33%), class1=128/150 (85.33%); 23 class2/3 DEV identities absent from current pool. Ranking-only replay, RMSE not measured. Separate from official V5/V5b score 0.284; development only, historical exposure risks remain. Kaggle eval groups 820/820 completed. No T4 retraining launched; Kaggle GPU quota reserved.",
-    "updated_utc": "2026-11-21T12:51:12.419778+00:00"
+    "updated_utc": "2026-11-21T16:47:20.505265+00:00",
+    "code_source_path": "experiments/prior_replication/audit.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   },
   {
     "recorded_utc": "2026-11-21T13:28:50.947407+00:00",
@@ -9140,7 +9150,7 @@
   },
   {
     "recorded_utc": "2026-11-21T16:46:43.687928+00:00",
-    "git_commit": null,
+    "git_commit": "504d30a",
     "code_sha256": "55ff19461e7606de8aa4f930e2c1ccc4fb06809a79c297e6178ebb668bc202a5",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -9161,6 +9171,8 @@
     "rmse": null,
     "official_submission_requested": false,
     "notes": "Primary class-mix DEV proxy R+fp+pop 0.62711568 clean/0.60632512 perturbed, with fragment 0.62604875/0.60360474. Delta field is clean proxy difference, not official LB or simple per-identity CV MRR. Fragment branch rejected. Remote source SHA verified against local audit.py.",
-    "updated_utc": "2026-11-21T16:46:43.688194+00:00"
+    "updated_utc": "2026-11-21T16:47:20.514816+00:00",
+    "code_source_path": "experiments/rfp_fragment_dev/audit.py",
+    "git_binding_scope": "Committed snapshot contains exact worker source; not an invented historical execution commit"
   }
 ]
