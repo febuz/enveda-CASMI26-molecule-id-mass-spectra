@@ -1945,3 +1945,35 @@ result yet.
   visible test is a copy of enveda-180 train and says nothing about the hidden test.
 * X1 cannot be validated offline and has a low prior expectation. **No slot or compute.**
 * The capacity goes to X3 (APRIOR), which can be tested on NP DEV.
+
+**V10 result (T9-E1): public 0.334, a new best** (22-11, scored after 09:31 UTC).
+
+* V10 − V9 = +0.021. The class-3 expansion works on the LB.
+* The pre-registered window 0.349–0.389 was **missed on the low side**. It is recorded as a miss.
+* Below the recorded caveat threshold of 0.30? No, so it is not negative evidence for the
+  mechanism.
+* Interpretation with the robustness formula (chapter 83 §6):
+  ρ_test ≈ (0.021 + 0.0037)/(0.55·0.54) ≈ **0.083**, against ρ_DEV = 0.244. The transfer is
+  about one third, which fits the caveat that the test's novel NPs are less biosynthetically close
+  to COCONUT than public-library NPs.
+* Updated expectation for E1c with ρ_test = 0.083:
+  0.313 + 0.55·0.083·0.54 − 0.25·0.007 − 0.20·0.003 ≈ 0.335. That is barely different from E1, so
+  little information.
+
+**X7 exec test v2 passed** (``casmi26-exec-test-x7-cpu`` v2).
+
+* 400/400 full chain, no traceback.
+* Median 146 PubChem and 245 expansion candidates per molecule.
+* 11,057 s on CPU, within the notebook budget.
+* Submission SHA ``98ee2ca3…``.
+
+**Slot 3 / V11 submitted** (22-11, about 14:55 UTC, ``casmi26-t9-e1c`` v1).
+
+* T9-E1c: expansion only where the catalogue's max dmax is below 0.5.
+* Gates passed. Pre-registered window 0.351–0.391. Updated expectation after V10 is ≈ 0.335.
+* **Slot 4: X7** (T9-E1 + own PubChem channel, ``casmi26-t9-x7``). The commit is running.
+  * Pre-registered window 0.30–0.45. Adopt if LB ≥ V10 + 0.02.
+  * Note on the slot-4 rule: the "best-supported combination" (E1c + prior) equals slot 3, so
+    slot 4 becomes the fallback slot. X7 has its own pre-registration. It has no DEV evidence,
+    and none is possible, because NP DEV comes from COCONUT. Recorded here openly as a deviation
+    from "fallback only with DEV evidence"; the owner goal is top 25%.

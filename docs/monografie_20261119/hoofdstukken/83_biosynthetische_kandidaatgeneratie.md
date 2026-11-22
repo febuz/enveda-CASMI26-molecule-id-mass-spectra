@@ -128,6 +128,23 @@ $$
 
 **De expansie is netto positief zolang op de test meer dan ongeveer 1,2% van de nieuwe moleculen terug te vinden is.** Op het ontwikkeldeel was dat 24,4%, twintig keer zoveel. Zelfs bij een tienvoudig slechtere overdracht ($\rho_{\mathrm{test}} = 0{,}024$) blijft er een kleine winst ($\approx +0{,}003$). Bij de helft ($\rho_{\mathrm{test}} = 0{,}12$) is de winst $\approx +0{,}032$. Dit is de wiskundige reden waarom T9 als inzending vooraf is vastgelegd, ondanks de onzekere overdracht. Het risico is asymmetrisch klein.
 
+### 6b. De toets op het klassement (V10, 22 november)
+
+De expansie werd als V10 ingediend (T9-E1: expansie, ouderprior en eigen prior, zonder poort). Het **publieke klassement gaf 0,334**, tegen 0,313 voor dezelfde configuratie zonder expansie (V9). Het vooraf vastgelegde venster was $0{,}303 + 0{,}066 \pm 0{,}02 = [0{,}349;\ 0{,}389]$ en is aan de onderkant **gemist**. Het vooraf vastgelegde voorbehoud wordt wel bevestigd: de route is positief, maar de overdracht is zwakker. Met de formule uit paragraaf 6 kunnen we de werkelijke regeneratiekans op de test terugrekenen:
+
+$$
+\hat{\rho}_{\mathrm{test}} = \frac{\Delta\mathrm{LB} + 0{,}0037}{0{,}55\cdot 0{,}54} = \frac{0{,}021 + 0{,}0037}{0{,}297}\approx 0{,}083
+$$
+
+Dat is ongeveer een derde van $\hat\rho_{\mathrm{DEV}} = 0{,}244$. Het ligt ruim boven het omslagpunt van 0,012. De nieuwe natuurproducten van de test liggen biosynthetisch dus verder van COCONUT dan de goed bestudeerde families uit openbare bibliotheken. Toch heeft ruim een op de twaalf een directe buur via één maatwerkstap.
+
+**Wat dit voor de volgende stap betekent.** Het model zegt welke knop het meest oplevert. Bij $\hat\rho_{\mathrm{test}} = 0{,}083$ levert elk procentpunt extra dekking op de test ongeveer $0{,}55\cdot 0{,}54\cdot 0{,}01\approx +0{,}003$ op. Twee wegen vergroten de dekking:
+
+- meer ouders, uit LOTUS en NPAtlas (zelf herbouwd);
+- een geleide tweede stap.
+
+Beide moeten de verdunning onder controle houden (paragraaf 3). Daarom staan ze vooraf vastgelegd als toets X8, met eerst een regeneratietoets op het ontwikkeldeel.
+
 ## 7. Plaats in de literatuur en de volgende stap
 
 Regelgebaseerde voorspelling van metabolieten en biotransformaties heeft een lange geschiedenis:

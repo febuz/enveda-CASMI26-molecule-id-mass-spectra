@@ -37,7 +37,8 @@ Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, b
 | **V7** | **R+fp zonder poort en zonder prior; alleen eigen assets** | **0,303** | **+0,005 op V6; +0,040 op V4** | **+1,7%** | **0,27–0,32, getroffen** |
 | V8 | V6 plus eigen documentatieprior uit PubChem (NCBI-FTP) | 0,294 | −0,004 tegenover V6 | −1,3% | 0,29–0,34 |
 | **V9** | **R+fp plus eigen prior v2, zonder poort** | **0,313** | **+0,010 op V7** | **+3,3%** | **0,29–0,35, getroffen** |
-| **Totaal tot nu toe** | | | **+0,136** | **+76,8%** | |
+| **V10** | **V9 plus eigen NP-expansie (T9-E1, ouderprior)** | **0,334** | **+0,021 op V9** | **+6,7%** | 0,349–0,389, **gemist** (te laag; voorbehoud overdracht) |
+| **Totaal tot nu toe** | | | **+0,157** | **+88,7%** | |
 
 Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden. De stap van V4 naar V7 is ongeveer 5 eenheden, zonder prior.
 
