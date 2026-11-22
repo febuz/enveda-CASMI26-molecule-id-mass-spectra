@@ -1916,3 +1916,21 @@ result yet.
 * All gates passed. Submissions today before: 1.
 * Pre-registered window 0.349–0.389, with the recorded transfer caveat. Only < 0.30 counts as
   negative evidence for the mechanism.
+
+**Amendment X5 and execution plan X2/X4/X5 on Colab** (22-11, about 09:55 UTC, before any result).
+
+* **X5:** δ is **not** chosen on TRAIN, because the R+fp rankers are trained on TRAIN and their
+  margins there are in-sample, so too large. Instead, cross-fitting on two hash halves of the NP
+  DEV identities: choose δ on half A from the grid {0.25, 0.5, 0.75, 1.0, 1.5}, evaluate on half
+  B, and the other way round. The rule is unchanged.
+* **X2:** 20 random pseudo-test draws (one class condition per identity, weights 0.25/0.20/0.55),
+  exact assignment with ``scipy.optimize.linear_sum_assignment`` over the top 25 by V9 score.
+  Report the average MRR change.
+* **X4:** channels z(R+fp), z(fusion), z(dmax), z(emax), z(fp_ens|fp_mlp), z(analog), z(pop).
+  * Pooled Spearman ρ of the within-group z-scores.
+  * A = equal-weight average of all channels.
+  * B = z(R+fp) + the channels with |ρ| < 0.5 against z(R+fp).
+  * Baseline V9 = z(R+fp) + 0.15·pop.
+* **Execution:** Colab notebook ``CASMI26_Colab/casmi26_x_experiments.ipynb`` on the owner's
+  Drive (ehhauwert). Data via the Kaggle API (token from Colab Secrets). Results to
+  ``CASMI26_Colab/results/x_experiments.json``.
