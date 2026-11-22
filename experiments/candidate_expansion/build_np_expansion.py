@@ -87,15 +87,26 @@ def main():
     hk = set(json.loads(a.holdout_keys.read_text())) if a.holdout_keys else None
     has_rk = 'raw_key' in pl.read_parquet_schema(a.catalog)
     main_cols = ['smiles', 'raw_key'] if has_rk else ['smiles']
-    cat = pl.concat([pl.read_parquet(a.catalog, columns=main_cols)] + [pl.read_parquet(f, columns=['smiles']).with_columns(pl.lit(None, pl.String).alias('raw_key')) if has_rk else pl.read_parquet(f, columns=['smiles']) for f in a.extra_parents], how='vertical').drop_nulls('smiles').unique(subset=['smiles'], maintain_order=True)
+    def _extra(f):   # X8 (22-11): keep the extra file's own raw_key (RDKit InChIKey14) so T9 hold-outs also leave LOTUS/NPAtlas
+        cols = pl.read_parquet_schema(f)
+        d = pl.read_parquet(f, columns=['smiles']+(['raw_key'] if has_rk and 'raw_key' in cols else []))
+        if has_rk and 'raw_key' not in d.columns:
+            d = d.with_columns(pl.lit(None, pl.String).alias('raw_key'))
+        return d.with_columns(pl.lit(Path(f).stem).alias('src'))
+    cat = pl.concat([pl.read_parquet(a.catalog, columns=main_cols).with_columns(pl.lit('main').alias('src'))] + [_extra(f) for f in a.extra_parents],
+                    how='vertical').drop_nulls('smiles').unique(subset=['smiles'], maintain_order=True)
     if a.limit:
         cat = cat.head(a.limit)
-    smiles = cat['smiles'].to_list(); log(stage='catalog', parents=len(smiles))
+    n_main = int((cat['src'] == 'main').sum()); assert (cat['src'][:n_main] == 'main').all()   # main rows first: parent < n_main = main-only baseline
+    smiles = cat['smiles'].to_list(); log(stage='catalog', parents=len(smiles), main=n_main)
     with Pool(a.workers, initializer=_init) as pool:
         can = pool.map(canon, smiles, chunksize=2000)
     known = {c for c in can if c}
+    closure = 0
     if hk is not None:   # T9: hold out the given identities (all their catalogue SMILES variants)
         rk = cat['raw_key'].to_list(); hold = {i for i, c in enumerate(can) if c and rk[i] in hk}
+        if a.extra_parents:   # X8: also every row (any source) with the same stereo-free canonical SMILES as a held-out identity
+            hc = {can[i] for i in hold}; extra_hold = {i for i, c in enumerate(can) if c in hc} - hold; closure = len(extra_hold); hold |= extra_hold
     else:
         hold = {i for i, c in enumerate(can) if c and h(c+'np-expand-holdout') % 1000 < a.holdout_permille}
     parents = [(i, can[i]) for i in range(len(can)) if can[i] and i not in hold]
@@ -111,7 +122,8 @@ def main():
     hold_set = {can[i] for i in hold}
     regenerated = prod.filter(pl.col('smiles').is_in(list(hold_set)))
     if hk is not None:   # per-identity T9 report: which held-out keys come back, by which reaction, and the parent's documentation
-        rk = cat['raw_key'].to_list(); can2key = {can[i]: rk[i] for i in hold}
+        rk = cat['raw_key'].to_list(); can2key = {can[i]: rk[i] for i in hold if rk[i] in hk}
+        keys_present = {rk[i] for i in hold if rk[i] in hk}
         reg = regenerated.with_columns(pl.col('smiles').replace_strict(can2key, default=None).alias('raw_key'))
         par = pl.DataFrame({'parent': list(range(len(can))), 'parent_key': rk}, schema={'parent': pl.Int64, 'parent_key': pl.String})
         reg = reg.join(par, on='parent', how='left')
@@ -119,18 +131,21 @@ def main():
             pr = pl.read_parquet(a.prior, columns=['std_ik14', 'pop']).group_by('std_ik14').agg(pl.col('pop').max())
             reg = reg.join(pr.rename({'std_ik14': 'parent_key', 'pop': 'parent_pop'}), on='parent_key', how='left')
         reg.write_parquet(a.out/'t9_regenerated.parquet')
-        allm = prod.filter(~pl.col('smiles').is_in(list(known-hold_set)))['mass'].sort().to_numpy()
-        hm = {can[i]: None for i in hold}
         from rdkit.Chem import Descriptors, MolFromSmiles
-        win = []
-        for c in hm:
-            m = MolFromSmiles(c); mm = Descriptors.ExactMolWt(m) if m else None
-            if mm:
-                win.append(int(np.searchsorted(allm, mm*(1+30e-6))-np.searchsorted(allm, mm*(1-30e-6))))
-        t9 = {'holdout_keys_given': len(hk), 'held_out_smiles': len(hold_set), 'regenerated_keys': int(reg['raw_key'].n_unique()),
-              'regeneration_rate_keys': reg['raw_key'].n_unique()/max(1, len({rk[i] for i in hold})),
-              'expansion_candidates_per_30ppm_window_at_truth_mass': {'median': float(np.median(win)) if win else None, 'p90': float(np.percentile(win, 90)) if win else None},
-              'parent_pop_median': float(reg['parent_pop'].median()) if 'parent_pop' in reg.columns and reg.height else None}
+        hmass = [mm for mm in (Descriptors.ExactMolWt(m) if m else None for m in (MolFromSmiles(c) for c in hold_set)) if mm]
+
+        def t9_stats(p, r):   # unique products (as at test time) for the window, regenerated keys for coverage
+            allm = p.filter(~pl.col('smiles').is_in(list(known-hold_set))).unique('smiles')['mass'].sort().to_numpy()
+            win = [int(np.searchsorted(allm, mm*(1+30e-6))-np.searchsorted(allm, mm*(1-30e-6))) for mm in hmass]
+            rr = r.drop_nulls('raw_key')
+            return {'regenerated_keys': int(rr['raw_key'].n_unique()), 'regeneration_rate_keys': rr['raw_key'].n_unique()/max(1, len(keys_present)),
+                    'expansion_candidates_per_30ppm_window_at_truth_mass': {'median': float(np.median(win)) if win else None, 'p90': float(np.percentile(win, 90)) if win else None},
+                    'parent_pop_median': float(rr['parent_pop'].median()) if 'parent_pop' in rr.columns and rr.height else None}
+        t9 = {'holdout_keys_given': len(hk), 'holdout_keys_present': len(keys_present), 'held_out_smiles': len(hold_set), 'canonical_closure_rows': closure,
+              **t9_stats(prod, reg)}
+        if a.extra_parents:   # X8: same run, main-catalogue parents only = exact baseline (pre-registered comparison)
+            t9['main_parents_only'] = t9_stats(prod.filter(pl.col('parent') < n_main), reg.filter(pl.col('parent') < n_main))
+            t9['parents_by_source'] = {s: int(n) for s, n in cat.group_by('src').len().iter_rows()}
         (a.out/'t9_report.json').write_text(json.dumps(t9, indent=1)); log(stage='t9', **t9)
     regen = {'holdout': len(hold_set), 'regenerated': regenerated['smiles'].n_unique(),
              'rate': regenerated['smiles'].n_unique()/max(1, len(hold_set)),

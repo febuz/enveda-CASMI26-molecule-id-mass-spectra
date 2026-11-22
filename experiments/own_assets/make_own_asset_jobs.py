@@ -61,3 +61,6 @@ if 'prior-fast' in T:
     write('casmi26-own-prior-fast', 'build_own_prior_direct.py', ['--key-budget', '4000'],
           'Own documentation prior for our catalogue, straight from NCBI FTP (zero-trust; V8)',
           kernels=('develuse/casmi26-canonical-structure-cache',), extra=('build_pubchem_own.py', 'build_own_prior.py'))
+if 'np-parents' in T:   # X8 (pre-registered 22-11): own LOTUS + NPAtlas parent set from primary sources (CC-BY-4.0)
+    write('casmi26-own-np-parents', 'build_np_parents.py', [],
+          'Own natural-product parents from LOTUS frozen 2026-04-13 (Zenodo 19360665) and NPAtlas, CC-BY-4.0; zero-trust rebuild (X8)', datasets=())

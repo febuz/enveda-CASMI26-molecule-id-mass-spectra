@@ -1977,3 +1977,32 @@ result yet.
     slot 4 becomes the fallback slot. X7 has its own pre-registration. It has no DEV evidence,
     and none is possible, because NP DEV comes from COCONUT. Recorded here openly as a deviation
     from "fallback only with DEV evidence"; the owner goal is top 25%.
+
+**X8: more parents for the class-3 expansion — pre-registration** (22-11, about 14:50 UTC, before any result).
+
+* **Motivation.** With ρ_test ≈ 0.083 (from V10), each percentage point of extra coverage is worth
+  ≈ +0.003 on the LB.
+* **Sources, own builds from primary sources:**
+  * LOTUS frozen 2026-04-13 (Zenodo 19360665, CC-BY-4.0);
+  * NPAtlas (npatlas.org download, CC-BY-4.0).
+* **Regeneration test** as in T9 phase 1.
+  * NP DEV keys (324) held out of **all** sources: COCONUT via raw_key, LOTUS/NPAtlas via
+    RDKit-computed InChIKey14.
+  * Measure ρ_1(COCONUT + LOTUS + NPAtlas) against 0.244, plus the window pressure.
+* **Rule.** Proceed to a new expansion for submission if ρ rises ≥ 0.03 absolute and the median
+  window pressure rises ≤ 50%. A rough approximation with q̂ = 0.0046 says the net gain is then
+  positive.
+
+* **X8 implementation** (Claude, Opus 5.5; before any result).
+  * ``build_np_parents.py`` builds the parents from LOTUS (Zenodo) and NPAtlas, with a sha256 manifest.
+  * ``build_np_expansion.py`` changes:
+    * extra parents keep their own RDKit ``raw_key``;
+    * canonical closure: every row with the same stereo-free SMILES as a held-out identity is also held out (count in
+      ``canonical_closure_rows``);
+    * ``main_parents_only`` gives the COCONUT-only baseline **in the same run**, so the comparison is exact and not
+      against an older code version.
+  * The X8 rule compares ``regeneration_rate_keys`` with ``main_parents_only.regeneration_rate_keys``, and the window
+    median p50 with p50.
+  * Jobs:
+    * ``casmi26-own-np-parents`` (internet on, primary sources);
+    * ``casmi26-x8-expansion`` (internet off; guard against the third-party ``natural_products.parquet``).

@@ -141,6 +141,15 @@ if 'np-expansion-full' in sys.argv[1:]:   # test-time expansion (22-11 slot plan
     write('casmi26-np-expansion-full', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'))\nargs=['--catalog',str(CAT),'--out',str(OUT),'--holdout-permille','0','--max-sites','3','--workers','4']\n",
           [], 12000, 'CASMI26 NP expansion for test-time candidates: one tailoring step on all COCONUT parents, parent_key per product',
           file_paths={'build_np_expansion.py': ROOT/'experiments/candidate_expansion/build_np_expansion.py'})
+if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
+    DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
+    write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "NPP=next(INPUT.rglob('natural_products_own.parquet'))\nassert not list(INPUT.rglob('natural_products.parquet')),'third-party NP table attached'\n"
+          "HK=OUT/'t9_np_dev_keys.json';HK.write_text(" + repr(DEVK) + ")\n"
+          "args=['--catalog',str(CAT),'--extra-parents',str(NPP),'--out',str(OUT),'--holdout-keys',str(HK),'--prior',str(PRI),'--max-sites','3','--workers','4']\n",
+          ['develuse/casmi26-own-prior-fast', 'develuse/casmi26-own-np-parents'], 20000,
+          'CASMI26 X8: T9 regeneration with COCONUT + own LOTUS/NPAtlas parents (NP DEV held out of all sources; main-only baseline in the same run)',
+          file_paths={'build_np_expansion.py': ROOT/'experiments/candidate_expansion/build_np_expansion.py'})
 if 'theory' in sys.argv[1:]:   # owner principle 21-11: library recognition used but not leaned on (pre-registered)
     write('casmi26-audit-v4-theory', 'theory_ranker_dev.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'theory_ranker_dev.py'],
           "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
