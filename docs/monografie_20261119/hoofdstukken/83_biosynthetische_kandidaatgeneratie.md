@@ -48,7 +48,7 @@ $$
 
 Per reactie, waarbij één identiteit via meerdere reacties terug kan komen: O-demethylering 31, O-methylering 26, aromatische hydroxylering 19, O-acetylering 15, O-glucosylering 13. De volgorde past bij de biosynthese. Methyltransferasen en cytochroom-P450-hydroxylasen behoren tot de meest gebruikte maatwerkenzymen in de natuurproductchemie.
 
-![Figuur 81.1. Links: regeneratie per reactie met Wilson-betrouwbaarheidsintervallen (n = 324). Rechts: het verdunningsmodel; de verwachte bijdrage van een teruggevonden waarheid daalt met het aantal concurrerende kandidaten N, voor verschillende waarden van q. Het gemeten punt bepaalt q̂ ≈ 0,0046.](figuren/phd81_regeneratie_verdunning.png)
+![Figuur 83.1. Links: regeneratie per reactie met Wilson-betrouwbaarheidsintervallen (n = 324). Rechts: het verdunningsmodel; de verwachte bijdrage van een teruggevonden waarheid daalt met het aantal concurrerende kandidaten N, voor verschillende waarden van q. Het gemeten punt bepaalt q̂ ≈ 0,0046.](figuren/phd81_regeneratie_verdunning.png)
 
 ## 3. Het verdunningsmodel
 

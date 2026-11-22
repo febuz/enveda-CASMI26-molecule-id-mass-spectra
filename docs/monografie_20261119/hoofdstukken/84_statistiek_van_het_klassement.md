@@ -30,7 +30,7 @@ $$
 
 **Empirische controle.** Onze zes vooraf vastgelegde voorspellingen (productie, V4, V6, V7, V8, V9) wijken gemiddeld $-0{,}001$ af van de publieke score, met standaardafwijking $0{,}011$. Dat komt overeen met $\mathrm{SE}(\Delta)$ hierboven. Onze vertaling van de toetsopzet naar het klassement is dus zuiver, en de spreiding wordt gedomineerd door ruis op het klassement.
 
-![Figuur 82.1. Links: de verwachte opwaartse vertekening van de beste van N pogingen, in eenheden van σ, met de exacte integraal en de asymptotiek √(2 ln N). Midden: in de top 2.000 stijgen het gemiddelde en vooral het 90e percentiel van de publieke score met het aantal inzendingen. Rechts: onze vooraf vastgelegde voorspellingen tegen de publieke score (grijs: ±0,02).](figuren/phd82_klassement_statistiek.png)
+![Figuur 84.1. Links: de verwachte opwaartse vertekening van de beste van N pogingen, in eenheden van σ, met de exacte integraal en de asymptotiek √(2 ln N). Midden: in de top 2.000 stijgen het gemiddelde en vooral het 90e percentiel van de publieke score met het aantal inzendingen. Rechts: onze vooraf vastgelegde voorspellingen tegen de publieke score (grijs: ±0,02).](figuren/phd82_klassement_statistiek.png)
 
 ## 2. De vloek van de winnaar
 
