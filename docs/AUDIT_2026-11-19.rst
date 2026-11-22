@@ -1934,3 +1934,14 @@ result yet.
 * **Execution:** Colab notebook ``CASMI26_Colab/casmi26_x_experiments.ipynb`` on the owner's
   Drive (ehhauwert). Data via the Kaggle API (token from Colab Secrets). Results to
   ``CASMI26_Colab/results/x_experiments.json``.
+
+**X1 deprioritised before any measurement** (22-11, about 11:10 UTC).
+
+* Zenodo record 21346580 (CC-BY-4.0) describes Enveda-180 as a library of **drug-like** small
+  molecules.
+* The organisers state that enveda-180 is "a different region of chemical space from the test
+  molecules" (cited in the harness_v4 docstring).
+* The forum hypothesis that the hidden test comes from that campaign is therefore improbable. The
+  visible test is a copy of enveda-180 train and says nothing about the hidden test.
+* X1 cannot be validated offline and has a low prior expectation. **No slot or compute.**
+* The capacity goes to X3 (APRIOR), which can be tested on NP DEV.
