@@ -1,0 +1,52 @@
+{
+ "utc": "2026-11-21T21:07:17.546491+00:00",
+ "label": "V7",
+ "kernel": "develuse/casmi26-v7-own-rfp",
+ "kernel_version": 1,
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "no_prior": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "no_third_party_dataset": true
+ },
+ "done_report": {
+  "t": 1599,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 376,
+  "full_limit": 24,
+  "winner": "R+fp",
+  "w_pop": 0.0,
+  "pop_keys": 0,
+  "gpu": false,
+  "input_repairs": 0,
+  "submission_sha256": "6758c82b98c60bef1918754edda71d49f31782e36d32a6a25473f2a084bf4a31",
+  "seconds": 1599.04137108,
+  "pandas_imported": false
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-fpnet-production",
+  "develuse/casmi26-audit-v4-analysis"
+ ],
+ "submissions_today_before": 3,
+ "predicted_public_lb_window": [
+  0.27,
+  0.32
+ ],
+ "authorized_by": "Owner (Edwin) 21-11 21:10 UTC direct aan zcode: 'pak het claude werk op, beiden zijn tot 1:00 inactief dus we moeten de submissies doen'; V7-slot=Claude per bus #100; prereg #85 + AUDIT V7-sectie",
+ "award_claim": false,
+ "requested_utc": "2026-11-21T21:07:19.212063+00:00",
+ "message": "V7: R+fp, zero-trust own inputs only (no third-party prior); pre-registered window 0.27-0.32",
+ "submission_ref": 58687119,
+ "response": "{\"message\": \"\", \"ref\": 58687119}"
+}

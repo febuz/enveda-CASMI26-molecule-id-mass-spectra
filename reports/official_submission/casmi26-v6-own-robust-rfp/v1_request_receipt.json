@@ -1,0 +1,52 @@
+{
+ "utc": "2026-11-21T21:05:59.635027+00:00",
+ "label": "V6",
+ "kernel": "develuse/casmi26-v6-own-robust-rfp",
+ "kernel_version": 1,
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "no_prior": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "no_third_party_dataset": true
+ },
+ "done_report": {
+  "t": 1674,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 376,
+  "full_limit": 24,
+  "winner": "R+fp+V4",
+  "w_pop": 0.0,
+  "pop_keys": 0,
+  "gpu": false,
+  "input_repairs": 0,
+  "submission_sha256": "fb54a6ac556f5726615b560bf950d4055f573071b2bc3d19142e80db966e1516",
+  "seconds": 1674.1411164639999,
+  "pandas_imported": false
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-fpnet-production",
+  "develuse/casmi26-audit-v4-analysis"
+ ],
+ "submissions_today_before": 2,
+ "predicted_public_lb_window": [
+  0.25,
+  0.32
+ ],
+ "authorized_by": "Owner 21-11 bus #84 'Codex heeft V6' + #100 slots-V6-Codex; zcode neemt over per owner-instructie 'pickup the work of codex' (bus #106)",
+ "award_claim": false,
+ "requested_utc": "2026-11-21T21:06:01.069158+00:00",
+ "message": "V6: R+fp+V4, zero-trust own inputs only (no third-party prior); pre-registered window 0.25-0.32",
+ "submission_ref": 58687075,
+ "response": "{\"message\": \"\", \"ref\": 58687075}"
+}

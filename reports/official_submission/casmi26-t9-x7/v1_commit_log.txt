@@ -1,0 +1,53 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+{"rerun": false, "full_limit": 24, "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0"}
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+{"library_rows": 1024873, "fpnet": ["fpnet_mlp.pt", "fpnet_tf.pt"], "winner": "R+fp"}
+{"t": 36, "stage": "expansion", "products": 2764724, "parent_prior_keys": 729385, "delta": 1.0, "gate": null}
+{"t": 36, "stage": "expansion", "products": 2764724, "parent_prior_keys": 729385, "delta": 1.0, "gate": null}
+{"t": 42, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": false, "winner": "R+fp", "fragment_v3": false}
+{"t": 42, "stage": "candidates", "molecules": 400, "lazy": true}
+{"t": 42, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": false, "winner": "R+fp", "fragment_v3": false}
+{"t": 42, "stage": "candidates", "molecules": 400, "lazy": true}
+{"t": 10620, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "R+fp", "w_pop": 0.15, "pop_keys": 724680, "expansion_products": 2764724, "expansion_median_per_molecule": 163.5, "expansion_gated_molecules": 0, "pubchem_median_per_molecule": 146.0, "gpu": false, "input_repairs": 0, "submission_sha256": "0b8ac104e7f44b2e6e41eebed10da191c865a6d69c9c884b9ce52bccd7a5978c", "seconds": 10620.270097018, "pandas_imported": false}
+{"t": 10620, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "R+fp", "w_pop": 0.15, "pop_keys": 724680, "expansion_products": 2764724, "expansion_median_per_molecule": 163.5, "expansion_gated_molecules": 0, "pubchem_median_per_molecule": 146.0, "gpu": false, "input_repairs": 0, "submission_sha256": "0b8ac104e7f44b2e6e41eebed10da191c865a6d69c9c884b9ce52bccd7a5978c", "seconds": 10620.270097018, "pandas_imported": false}
+{
+ "status": "passed",
+ "molecules": 400,
+ "degraded": 376,
+ "full_limit": 24,
+ "winner": "R+fp",
+ "w_pop": 0.15,
+ "pop_keys": 724680,
+ "expansion_products": 2764724,
+ "expansion_median_per_molecule": 163.5,
+ "expansion_gated_molecules": 0,
+ "pubchem_median_per_molecule": 146.0,
+ "gpu": false,
+ "input_repairs": 0,
+ "submission_sha256": "0b8ac104e7f44b2e6e41eebed10da191c865a6d69c9c884b9ce52bccd7a5978c",
+ "seconds": 10620.270097018,
+ "pandas_imported": false,
+ "wall_seconds": 10627.111605167389
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 153095 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 654935 bytes to __results__.html

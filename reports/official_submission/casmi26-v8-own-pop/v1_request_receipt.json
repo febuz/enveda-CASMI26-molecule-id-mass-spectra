@@ -1,0 +1,53 @@
+{
+ "utc": "2026-11-21T23:28:02.312097+00:00",
+ "label": "V8",
+ "kernel": "develuse/casmi26-v8-own-pop",
+ "kernel_version": 1,
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "own_prior_loaded": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "no_third_party_dataset": true
+ },
+ "done_report": {
+  "t": 1631,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 376,
+  "full_limit": 24,
+  "winner": "R+fp+V4",
+  "w_pop": 0.15,
+  "pop_keys": 726826,
+  "gpu": false,
+  "input_repairs": 0,
+  "submission_sha256": "e043f534ee1b75a48454fcf2584319bd0a95a461e116761b1916f1fe1cc84a62",
+  "seconds": 1630.738675072,
+  "pandas_imported": false
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-fpnet-production",
+  "develuse/casmi26-audit-v4-analysis",
+  "develuse/casmi26-own-prior-fast"
+ ],
+ "submissions_today_before": 4,
+ "predicted_public_lb_window": [
+  0.29,
+  0.34
+ ],
+ "authorized_by": "Owner 21-11 ~23:28 UTC: 'submit v8 en verwerk ook het v8 resultaat met attributies'; earlier ~22:22 'make a better v8 as v7 i'll recall zcode work'; 5th slot (bus #114); prereg AUDIT V8 amendments 2-3; popdev-own v8_choice=R+fp+V4+pop",
+ "award_claim": false,
+ "requested_utc": "2026-11-21T23:28:03.712799+00:00",
+ "message": "V8: R+fp+V4+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.29-0.34",
+ "submission_ref": 58691314,
+ "response": "{\"message\": \"\", \"ref\": 58691314}"
+}

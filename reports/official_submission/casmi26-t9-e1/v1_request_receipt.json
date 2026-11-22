@@ -1,0 +1,57 @@
+{
+ "utc": "2026-11-22T09:30:54.665111+00:00",
+ "label": "V10",
+ "kernel": "develuse/casmi26-t9-e1",
+ "kernel_version": 1,
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "own_prior_loaded": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "no_third_party_dataset": true
+ },
+ "done_report": {
+  "t": 7757,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 376,
+  "full_limit": 24,
+  "winner": "R+fp",
+  "w_pop": 0.15,
+  "pop_keys": 724680,
+  "expansion_products": 2764724,
+  "expansion_median_per_molecule": 163.5,
+  "expansion_gated_molecules": 0,
+  "gpu": false,
+  "input_repairs": 0,
+  "submission_sha256": "7e4a38921d822af35566580c0fc144caf2b986b28d30cc13a8ae26cfd165f564",
+  "seconds": 7756.885954459,
+  "pandas_imported": false
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-fpnet-production",
+  "develuse/casmi26-audit-v4-analysis",
+  "develuse/casmi26-own-prior-fast",
+  "develuse/casmi26-np-expansion-full"
+ ],
+ "submissions_today_before": 1,
+ "predicted_public_lb_window": [
+  0.349,
+  0.389
+ ],
+ "authorized_by": "Owner-approved slot plan 22-11, slot 2: T9-E1 (expansion + parent prior delta 1.0 + own prior v2); prereg AUDIT 'T9 phase 2' decision_E1=true",
+ "award_claim": false,
+ "requested_utc": "2026-11-22T09:30:56.335203+00:00",
+ "message": "V10: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.349-0.389",
+ "submission_ref": 58714147,
+ "response": "{\"message\": \"\", \"ref\": 58714147}"
+}

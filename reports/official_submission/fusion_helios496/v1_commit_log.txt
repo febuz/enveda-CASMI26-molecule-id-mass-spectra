@@ -1,0 +1,160 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets, /kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/rdkit-2026-3-3-wheel
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets, /kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/rdkit-2026-3-3-wheel
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+{
+ "test": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet",
+ "assets": "/kaggle/input/datasets/develuse/casmi26-ensemble-assets",
+ "cache": "/kaggle/input/notebooks/develuse/casmi26-canonical-structure-cache/structure_cache/structures",
+ "lib": "/kaggle/input/notebooks/develuse/casmi26-library-asset/library",
+ "fpnet": "/kaggle/input/notebooks/develuse/casmi26-fpnet-production/fpnet",
+ "pop": [
+  "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/pool_popularity.csv"
+ ],
+ "rankers": []
+}
+{"rerun": false, "our_budget_s": 1200}
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+{"t": 58, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": true, "winner": "V4", "fragment_v3": false}
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_ours/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+{"t": 58, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": true, "winner": "V4", "fragment_v3": false}
+{"t": 1033, "stage": "candidates", "molecules": 400}
+{"t": 1033, "stage": "candidates", "molecules": 400}
+{"t": 1501, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "V4", "w_pop": 0.15, "pop_keys": 710701, "gpu": true, "input_repairs": 0, "submission_sha256": "aa69f43208aac60d123d96508c20e4435788346e6feba88a1228d336527ea948", "seconds": 1501.0283431839998, "pandas_imported": false}
+{"t": 1501, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "V4", "w_pop": 0.15, "pop_keys": 710701, "gpu": true, "input_repairs": 0, "submission_sha256": "aa69f43208aac60d123d96508c20e4435788346e6feba88a1228d336527ea948", "seconds": 1501.0283431839998, "pandas_imported": false}
+our stage ok: True | seconds 1550
+NB_T0 re-based (R = 360 s); session clock 0.53 h
+974 public notebooks, 678 with a score, 279 of those below 0.4 not drawn
+8 modules and the pinned pipeline source ready (0.37 MB)
+Fragment source: eeacdcf0afb1
+[frigid] dataset at /kaggle/input/datasets/heliosli/casmi26-frigid-e1 -> ['DLM.ckpt', 'README_PUBLIC_DEMO.md', 'e1.ckpt', 'frigid_runner.py', 'frigid_src', 'patches', 'public_demo_manifest.json', 'safes', 'token_frozen.joblib', 'wheels313']
+[frigid] watcher started, pid 126 | deadline at 0.40 h
+▶ Official RDKit wheel
+Official-metric RDKit: 2026.03.3
+  done in 2 s
+▶ Public 0.465 pipeline
+  ✓    0.6 min   Competition files                               1 s
+  ✓    0.6 min   Documentation prior table                       2 s
+  ✓    1.5 min   Datasets, priors and wheels                    51 s
+      engine lists 12 667s
+      engine lists 12 670s
+  ✓   12.6 min   Engine 2 · two rankers                        670 s
+      pubchem lists 12 823s
+  ✓   14.3 min   PubChem channel                               102 s
+  ✓   15.8 min   Engine 1 · library, pool, spectrum cache       89 s
+  ✓   16.5 min   Engine 1 · models and rankers                  40 s
+      errors 0 | popularity re-ranked lists 12
+  ✓   17.5 min   Engine 1 · candidate lists                     58 s
+  ✓   20.2 min   GLACIER + ICEBERG forward models              166 s
+      merge stats {'untouched': 12, 'gentle': 0, 'aggressive': 0, 'no_pc': 0, 'promoted': 0}
+  ✓   20.3 min   Two-engine fusion                               6 s
+  ✓   20.5 min   Metric audit and safe tail                     12 s
+  ✓   20.7 min   Metric-identity fusion                         13 s
+  ✓   20.8 min   Fragment score gap                              2 s
+  ✓   21.0 min   Window-40 overlay                              15 s
+      RANK2_OVERLAY {"control_sha256": "1a329efa23e758afcdd33be4a2801c70de0e9aedf450f01897dd465d75dcea3b", "rows": 400, "inserted": 1, "status": "ok", "submission_sha256": "1a329efa23e75
+  ✓   21.4 min   Execution receipt                              23 s
+  ✓   21.4 min   Example answer table                            3 s
+      EXPORTED FROZEN FINAL25 688 candidate rows
+  done in 21.6 min
+▶ Neural scorer · final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (688, 20) final_model.pt
+  done in 10 s
+▶ Outside candidates · collect
+      OUTSIDERS 240 candidates for 12 molecules {"pubchem": 122, "fusion_overflow": 113, "engine2": 4, "main_tail": 1} 2s
+  done in 3 s
+▶ Neural scorer · outside candidates
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (240, 14) final_model.pt
+  done in 7 s
+V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.
+Exact V2 control: 39309f6c46d25e9c
+PARALLAX REPORT {"control_sha256": "c63d6d339f40cead07e62616e6bfc7fd62c8d7566368b1a47fa6bdff5166ed41", "submission_sha256": "ee3274589dfc4d3068519b7a7f1d74cc5356c5354d3ff4d4b857fdd7343736b5", "rows": 400, "changed_rows": 5, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6, "time_budget_exceeded": false, "elapsed_seconds": 2.4, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+SUBMISSION READY: /kaggle/working/submission.csv rows 400 control CUSTOM
+EXPERIMENT: {"control_sha256": "c63d6d339f40cead07e62616e6bfc7fd62c8d7566368b1a47fa6bdff5166ed41", "submission_sha256": "ee3274589dfc4d3068519b7a7f1d74cc5356c5354d3ff4d4b857fdd7343736b5", "rows": 400, "changed_rows": 5, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6, "time_budget_exceeded": false, "elapsed_seconds": 2.4, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py
+SUBMISSION READY: /kaggle/working/submission.csv molecules 400 provenance {'status': 'disabled in this experiment'}
+SUBMISSION READY: /kaggle/working/submission.csv molecules 400 MERGE {"status": "applied", "rows": 400, "merged": 400, "leader_moves": 0, "skipped": {}, "skipped_leader_moves": 0, "output_equals_custom": true, "output_sha256": "39309f6c46d25e9c934dad8871d211ad8afebda07f4441c596714cbe7b6fd9b2"}
+Commit run: the counts cover the 12 visible smoke molecules; the hidden scoring rerun is not shown to anyone.
+spectral_parallax_report.json {"control_sha256": "c63d6d339f40cead07e62616e6bfc7fd62c8d7566368b1a47fa6bdff5166ed41", "submission_sha256": "ee3274589dfc4d3068519b7a7f1d74cc5356c5354d3ff4d4b857fdd7343736b5", "rows": 400, "changed_rows": 5, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6, "time_budget_exceeded": false, "elapsed_seconds": 2.4, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+merge_report.json {"status": "applied", "input_sha256": {"physical_v2": "ee3274589dfc4d3068519b7a7f1d74cc5356c5354d3ff4d4b857fdd7343736b5", "v2": "c63d6d339f40cead07e62616e6bfc7fd62c8d7566368b1a47fa6bdff5166ed41", "custom": "39309f6c46d25e9c934dad8871d211ad8afebda07f4441c596714cbe7b6fd9b2"}, "overlay": {"control_sha256": "c63d6d339f40cead07e62616e6bfc7fd62c8d7566368b1a47fa6bdff5166ed41", "submission_sha256": "ee3274589dfc4d3068519b7a7f1d74cc5356c5354d3ff4d4b857fdd7343736b5", "changed_rows": 5, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6}, "rows": 400, "merged": 400, "leader_moves": 0, "skipped": {
+[guard] FREEZE budget_s 2400 (session 0.91 h)
+[rr3] mode freeze, alpha 1.00, delta 0.00, lib_tau 0.90, device cuda, BASE 400 molecules, casmi code /kaggle/working/v43_v4code
+[rr3] self-test xc_AEMJDNJKSCBKRL: correlation with the offline scores 0.99988
+[rr3] self-test xc_AHKUFTRUMQKIPH: correlation with the offline scores 0.99998
+[rr3] self-test xc_ANZXOIAKUNOVQU: correlation with the offline scores 0.99997
+[rr3] done: {"molecules": 400, "reranked": 0, "changed": 0, "top1_changed": 0, "top1_train_lists": 0, "skipped_library": 12, "skipped_short": 388, "no_spectra": 0, "failed": 0, "timed_out": 0, "mode": "freeze", "alpha": 1.0, "delta": 0.0, "lib_known": 400, "seconds": 21.4}
+[p1gate] p1 self-test xb_ABAIOHPURNHXKB: 0.158126 vs 0.158126 same
+[p1gate] p1 self-test xb_ABTFXPJNHWGWLK: 0.086928 vs 0.086928 same
+[p1gate] p1 self-test xb_ADNMXQSCHOROTR: 0.934729 vs 0.934729 same
+[p1gate] RR-A self-test xc_AEMJDNJKSCBKRL: correlation with the offline scores 0.99987
+[p1gate] RR-A self-test xc_AHKUFTRUMQKIPH: correlation with the offline scores 0.99998
+[p1gate] RR-A self-test xc_ANZXOIAKUNOVQU: correlation with the offline scores 0.99997
+[p1gate] done: {"molecules": 400, "scored": 0, "decoyed": 0, "skipped_library": 12, "skipped_short": 388, "no_spectra": 0, "no_evidence": 0, "rra_missing": 0, "failed": 0, "timed_out": 0, "decoy_in_list": 0, "budget_s": 1500.0, "low": 0, "seconds": 2.1}
+[cvjoint] PX self-test failed (max |dz| 9.2203): overlay skipped
+[m5a     13s] FRIGID guard: {"mode": "core", "status": "applied", "cpus": [0, 1, 2, 3], "groups": [[0, 2], [1, 3]], "topology_ok": true, "reserved": [1, 3], "a_set": [0, 2], "how": "one physical core", "tids_pinned": 40, "cgroup_cpu_max": "400000 100000", "kernel_nice": 0, "builder_procs": 1, "worker_nice": 19}
+[m5a     14s] mode swap | lists 400 | actionable 0 | K 25 | budget 9000 s | strata {'low': 0, 'conf': 0, 'nop1': 400, 'np': 0}
+[m5a     16s] ice_runner site: rc 0, 2.1 s, marker True
+[m5a     16s] builder started: 0 structures, 1 processes
+[m5a     16s] ICE-T worker started: 0 jobs
+[m5a     16s] done: {"mode": "swap", "finished": true, "exception": null, "deadline_stop": false, "actionable": 0, "processed": 0, "selected": 0, "changed": 0, "written": false, "K": 25, "budget_s": 9000.0, "seconds": 16.1}
+[frigid] merge {"frigid_molecules": 0, "inserted": 0, "moved": 0, "kept": 0}
+[m5b] done: {"mode": "swap", "status_found": true, "decisions_found": true, "action": "none", "checks": "ok", "seconds": 0.0}
+public submission kept: True
+fusion stage at session 3004 s; deadline 31900 s
+{"both": 400, "public_only": 0, "ours_only": 0, "neither": 0, "locks": 20, "lock_changed_top1": 10, "agree_top1": 9, "molecules": 400, "keys_computed": 214, "key_mode": "pool", "seconds": 2.7, "weights": {"public": 0.6, "ours": 0.4, "k": 3.0}, "pandas_imported": false}
+{"both": 400, "public_only": 0, "ours_only": 0, "neither": 0, "locks": 20, "lock_changed_top1": 10, "agree_top1": 9, "molecules": 400, "keys_computed": 214, "key_mode": "pool", "seconds": 2.7, "weights": {"public": 0.6, "ours": 0.4, "k": 3.0}, "pandas_imported": false}
+fusion return code 0
+{
+ "both": 400,
+ "public_only": 0,
+ "ours_only": 0,
+ "neither": 0,
+ "locks": 20,
+ "lock_changed_top1": 10,
+ "agree_top1": 9,
+ "molecules": 400,
+ "keys_computed": 214,
+ "key_mode": "pool",
+ "seconds": 2.7,
+ "weights": {
+  "public": 0.6,
+  "ours": 0.4,
+  "k": 3.0
+ },
+ "pandas_imported": false
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 1103260 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 2185844 bytes to __results__.html

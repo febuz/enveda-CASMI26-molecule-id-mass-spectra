@@ -1,0 +1,60 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+{"rerun": false, "full_limit": 24, "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0"}
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Looking in links: /kaggle/input/datasets/develuse/casmi26-ensemble-assets
+Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+Successfully installed rdkit-2026.3.3
+{"library_rows": 1024873, "fpnet": ["fpnet_mlp.pt", "fpnet_tf.pt"], "winner": "R+fp"}
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+{"t": 56, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": true, "winner": "R+fp", "fragment_v3": false}
+{"t": 56, "stage": "candidates", "molecules": 400, "lazy": true}
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+/tmp/casmi_final/gpu_kernels.py:18: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  self.L = torch.sparse_csr_tensor(torch.from_numpy(L.indptr.astype(np.int64)), torch.from_numpy(L.indices.astype(np.int64)),
+{"t": 56, "stage": "inputs", "molecules": 400, "spectra": 1213, "gpu": true, "winner": "R+fp", "fragment_v3": false}
+{"t": 56, "stage": "candidates", "molecules": 400, "lazy": true}
+{"t": 1358, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "R+fp", "w_pop": 0.15, "pop_keys": 726826, "gpu": true, "input_repairs": 0, "submission_sha256": "55a4243e868bcdf1b021e083a43f62bb635b938f50dc19ffb65e62f1a0ef2abd", "seconds": 1357.663696308, "pandas_imported": false}
+{"t": 1358, "stage": "done", "status": "passed", "molecules": 400, "degraded": 376, "full_limit": 24, "winner": "R+fp", "w_pop": 0.15, "pop_keys": 726826, "gpu": true, "input_repairs": 0, "submission_sha256": "55a4243e868bcdf1b021e083a43f62bb635b938f50dc19ffb65e62f1a0ef2abd", "seconds": 1357.663696308, "pandas_imported": false}
+{
+ "status": "passed",
+ "molecules": 400,
+ "degraded": 376,
+ "full_limit": 24,
+ "winner": "R+fp",
+ "w_pop": 0.15,
+ "pop_keys": 726826,
+ "gpu": true,
+ "input_repairs": 0,
+ "submission_sha256": "55a4243e868bcdf1b021e083a43f62bb635b938f50dc19ffb65e62f1a0ef2abd",
+ "seconds": 1357.663696308,
+ "pandas_imported": false,
+ "wall_seconds": 1362.6924843788147
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 142505 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 630145 bytes to __results__.html

@@ -2027,3 +2027,11 @@ result yet.
 * Candidate for 23-11 and later, to be pre-registered separately:
   * a guided second step with a prior penalty (pop − 2δ), tested on panels and not on regeneration alone;
   * the dilution model says that doubling N without a penalty needs about 1.5× the coverage to break even.
+
+**Slot 4 / V12 submitted** (22-11, 17:49 UTC, ref 58734466; ``casmi26-t9-x7`` v1).
+
+* Configuration: T9-E1 plus our own PubChem channel (X7).
+* All ``submit_own.py`` gates passed, with 3 submissions before this one and only our own inputs, including
+  ``casmi26-own-pubchem``.
+* Pre-registered window 0.30–0.45. Adopt if LB ≥ V10 + 0.02 = 0.354.
+* 4/5 slots used. Slot 5 is Codex's if it has a pre-registered gated candidate; otherwise it stays unused.
