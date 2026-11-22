@@ -1,4 +1,4 @@
-"""Own natural-product parent set from primary sources (X8, 22-11): LOTUS frozen 2026-04-13 (Zenodo 19360665, CC-BY-4.0) and
+"""Own natural-product parent set from primary sources (X8, 22-11): LOTUS frozen 2026-04-13 metadata file (Zenodo 19360665, CC-BY-4.0; the structure columns are only in 260413_frozen_metadata.csv.gz) and
 NPAtlas (npatlas.org, CC-BY-4.0). Writes natural_products_own.parquet (smiles, raw_key = RDKit standard InChIKey14, source).
 Attribution: Claude (Opus 5.5). No pandas."""
 from pathlib import Path
@@ -6,7 +6,7 @@ import argparse, gzip, io, json, sys, time, urllib.request, hashlib
 import polars as pl
 from rdkit import Chem, RDLogger
 
-LOTUS = 'https://zenodo.org/api/records/19360665/files/260413_frozen.csv.gz/content'
+LOTUS = 'https://zenodo.org/api/records/19360665/files/260413_frozen_metadata.csv.gz/content'
 NPA = 'https://www.npatlas.org/static/downloads/NPAtlas_download.tsv'
 
 

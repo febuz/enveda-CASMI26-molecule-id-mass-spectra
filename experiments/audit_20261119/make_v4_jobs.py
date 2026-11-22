@@ -150,6 +150,12 @@ if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneratio
           ['develuse/casmi26-own-prior-fast', 'develuse/casmi26-own-np-parents'], 20000,
           'CASMI26 X8: T9 regeneration with COCONUT + own LOTUS/NPAtlas parents (NP DEV held out of all sources; main-only baseline in the same run)',
           file_paths={'build_np_expansion.py': ROOT/'experiments/candidate_expansion/build_np_expansion.py'})
+if 'x8-expansion-full' in sys.argv[1:]:   # X8 test-time asset (only used if the X8 rule passes): all parents, no hold-out, parent_key per product
+    write('casmi26-x8-expansion-full', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));NPP=next(INPUT.rglob('natural_products_own.parquet'))\n"
+          "assert not list(INPUT.rglob('natural_products.parquet')),'third-party NP table attached'\n"
+          "args=['--catalog',str(CAT),'--extra-parents',str(NPP),'--out',str(OUT),'--holdout-permille','0','--max-sites','3','--workers','4']\n",
+          ['develuse/casmi26-own-np-parents'], 20000, 'CASMI26 X8 test-time expansion: COCONUT + own LOTUS/NPAtlas parents, one tailoring step, parent_key per product',
+          file_paths={'build_np_expansion.py': ROOT/'experiments/candidate_expansion/build_np_expansion.py'})
 if 'theory' in sys.argv[1:]:   # owner principle 21-11: library recognition used but not leaned on (pre-registered)
     write('casmi26-audit-v4-theory', 'theory_ranker_dev.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'theory_ranker_dev.py'],
           "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"

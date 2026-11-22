@@ -70,6 +70,7 @@ def main():
         rec = {'tok': tt, 'rank': int(r['Rank']), 'score': float(r['Score']), 'subs': int(r['SubmissionCount']), 'last': r['LastSubmissionDate'],
                'members': mt, 'own': OWN_USER in members, 'note': notes.get(r['TeamId'])}
         rec['np'] = count_papers(rec['note']); rec['nw'] = count_writings(rec['note'], meta.get(r['TeamId']))
+        rec['bg'] = (rec['note'] or {}).get('_bg', ''); rec['al'] = (rec['note'] or {}).get('_al', '')   # background category, name style (22-11)
         h = prev.get(tt, []); rec['history'] = [[x['t'], x['rank'], x['score'], x['subs']] for x in h[-30:]] + [[snap_t, rec['rank'], rec['score'], rec['subs']]]
         teams.append(rec); hist_rows.append({'t': snap_t, 'tok': tt, 'rank': rec['rank'], 'score': rec['score'], 'subs': rec['subs']})
     MAP.write_text(json.dumps(tmap)); os.chmod(MAP, 0o600)
@@ -115,19 +116,19 @@ svg text{fill:var(--ink2);font-size:10px}.empty{color:var(--ink2)}
 </style></head><body>
 <header><h1>Klassement in tokens</h1><span class="sub" id="meta"></span><span class="sub">Lijst en tabs tonen pseudonieme tokens (vb1… team, vbm1… lid). Profielen bevatten alleen publieke, professionele informatie (een publieke paper onthult de naam). Rang en score zijn openbare Kaggle-feiten.</span></header>
 <div class="wrap"><section class="list">
-<div class="ctl"><input id="q" placeholder="Zoek token of rang…"><label class="sub" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="inf" checked style="flex:0;min-width:0"> inferentie aan</label><select id="f"><option value="all">alle teams</option><option value="top100">top 100</option><option value="s100">top 100, &gt;100 inzendingen</option><option value="notes">met notitie</option><option value="papers">met papers</option><option value="own">eigen team</option></select></div>
-<div class="ind" id="ind"></div><div class="rows"><table><thead><tr><th data-k="rank">#</th><th data-k="tok">token</th><th data-k="score">score</th><th data-k="subs">inz.</th><th data-k="members">leden</th><th data-k="np" title="gelinkte academische papers">📄 papers</th><th data-k="nw" title="writeups, oplossingsrepo's, eigen CASMI-notebooks/datasets">✎ writeups</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="ctl"><input id="q" placeholder="Zoek token of rang…"><label class="sub" style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="inf" checked style="flex:0;min-width:0"> inferentie aan</label><select id="f"><option value="all">alle teams</option><option value="top100">top 100</option><option value="s100">top 100, &gt;100 inzendingen</option><option value="notes">met notitie</option><option value="papers">met papers</option><option value="own">eigen team</option><option value="bg:chem">🧪 academisch chemie/bio</option><option value="bg:cs">💻 academisch informatica/ML</option><option value="bg:pro">🏆 competitieprofessional</option><option value="bg:ds">📊 data scientist/programmeur</option><option value="bg:dom">🧬 domeinervaring</option><option value="bg:new">🆕 nieuw account</option><option value="al:p">🎭 alleen pseudoniem</option></select></div>
+<div class="ind" id="ind"></div><div class="rows"><table><thead><tr><th data-k="rank">#</th><th data-k="tok">token</th><th data-k="score">score</th><th data-k="subs">inz.</th><th data-k="members">leden</th><th data-k="np" title="gelinkte academische papers">📄 papers</th><th data-k="nw" title="writeups, oplossingsrepo's, eigen CASMI-notebooks/datasets">✎ writeups</th><th data-k="bg" title="achtergrond (sterkste signaal) en naamstijl; 🎭 = alleen pseudoniem">achtergrond</th></tr></thead><tbody id="tb"></tbody></table></div>
 </section><section class="main"><div class="tabs" id="tabs"></div><div class="panel" id="panel"><p class="empty">Klik op een team om het als tab te openen.</p></div></section></div>
 <script>
-const D=__DATA__;let sortK='rank',sortD=1,open=[],active=null;
+const D=__DATA__;const BG={chem:'🧪',cs:'💻',acad:'🎓',pro:'🏆',ds:'📊',dom:'🧬',new:'🆕',low:'·'};let sortK='rank',sortD=1,open=[],active=null;
 document.getElementById('meta').textContent=`momentopname ${D.snapshot} · ${D.teams.length} teams`;
 const byTok=Object.fromEntries(D.teams.map(t=>[t.tok,t]));
 function fmt(x){return x.toFixed(3).replace('.',',')}
 function rowsFor(){const q=document.getElementById('q').value.trim().toLowerCase(),f=document.getElementById('f').value;
- let r=D.teams.filter(t=>(f==='all'||(f==='top100'&&t.rank<=100)||(f==='s100'&&t.rank<=100&&t.subs>100)||(f==='notes'&&t.note)||(f==='papers'&&t.np>0)||(f==='own'&&t.own))&&(!q||t.tok.includes(q)||String(t.rank)===q));
+ let r=D.teams.filter(t=>(f==='all'||(f==='top100'&&t.rank<=100)||(f==='s100'&&t.rank<=100&&t.subs>100)||(f==='notes'&&t.note)||(f==='papers'&&t.np>0)||(f==='own'&&t.own)||(f.startsWith('bg:')&&t.bg===f.slice(3))||(f==='al:p'&&t.al==='p'))&&(!q||t.tok.includes(q)||String(t.rank)===q));
  r.sort((a,b)=>{const va=sortK==='members'?a.members.length:a[sortK],vb=sortK==='members'?b.members.length:b[sortK];return (va>vb?1:va<vb?-1:0)*sortD});return r}
 function render(){const tb=document.getElementById('tb');const r=rowsFor().slice(0,1500);
- tb.innerHTML=r.map(t=>`<tr class="${t.own?'own':''}" data-t="${t.tok}"><td class="n">${t.rank}</td><td class="tok">${t.tok.slice(0,10)}…${t.note?' ●':''}${t.np?` <span class="chip">📄${t.np}</span>`:''}${t.nw?` <span class="chip">✎${t.nw}</span>`:''}</td><td class="n">${fmt(t.score)}</td><td class="n">${t.subs}</td><td class="n">${t.members.length}</td><td class="n">${t.np||''}</td><td class="n">${t.nw||''}</td></tr>`).join('')}
+ tb.innerHTML=r.map(t=>`<tr class="${t.own?'own':''}" data-t="${t.tok}"><td class="n">${t.rank}</td><td class="tok">${t.tok.slice(0,10)}…${t.note?' ●':''}${t.np?` <span class="chip">📄${t.np}</span>`:''}${t.nw?` <span class="chip">✎${t.nw}</span>`:''}</td><td class="n">${fmt(t.score)}</td><td class="n">${t.subs}</td><td class="n">${t.members.length}</td><td class="n">${t.np||''}</td><td class="n">${t.nw||''}</td><td>${BG[t.bg]||''}${t.al==='p'?' 🎭':''}</td></tr>`).join('')}
 function spark(h){if(h.length<2)return '<p class="empty">Nog één momentopname; bij elke nieuwe run verschijnt hier het verloop.</p>';
  const w=420,hh=90,s=h.map(x=>x[2]),mn=Math.min(...s),mx=Math.max(...s)||1,dx=w/(h.length-1);
  const p=h.map((x,i)=>`${(i*dx).toFixed(1)},${(hh-10-((x[2]-mn)/((mx-mn)||1))*(hh-20)).toFixed(1)}`).join(' ');
@@ -149,7 +150,7 @@ document.getElementById('tabs').addEventListener('click',e=>{if(e.target.dataset
 document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sortD=(sortK===k)?-sortD:1;sortK=k;render()}));
 document.getElementById('q').addEventListener('input',render);document.getElementById('inf').addEventListener('change',()=>{if(active)showTab(active)});document.getElementById('f').addEventListener('change',render);
 const np=D.teams.reduce((a,t)=>a+(t.np||0),0),tp=D.teams.filter(t=>t.np>0).length,nw=D.teams.reduce((a,t)=>a+(t.nw||0),0),nn=D.teams.filter(t=>t.note).length;
-document.getElementById('ind').innerHTML=`<span><b>${np}</b> academische papers gelinkt bij <b>${tp}</b> teams</span><span><b>${nw}</b> writeups/notebooks gelinkt bij <b>${D.teams.filter(t=>t.nw>0).length}</b> teams</span><span><b>${nn}</b> teams met profiel</span>`;
+document.getElementById('ind').innerHTML=`<span><b>${np}</b> academische papers gelinkt bij <b>${tp}</b> teams</span><span><b>${nw}</b> writeups/notebooks gelinkt bij <b>${D.teams.filter(t=>t.nw>0).length}</b> teams</span><span><b>${nn}</b> teams met profiel</span><span>${Object.entries(BG).map(([k,e])=>`${e} ${D.teams.filter(t=>t.bg===k).length}`).join(' · ')} · 🎭 ${D.teams.filter(t=>t.al==='p').length}</span>`;
 render();D.teams.filter(t=>t.rank<=5||t.own).forEach(t=>openTab(t.tok));
 </script></body></html>'''
 
