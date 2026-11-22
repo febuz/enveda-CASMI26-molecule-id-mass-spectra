@@ -15,6 +15,7 @@ This file is the attribution record for every change to `casmi_final.py`, `make_
 | 2026-11-22 | Claude (Opus 5.5) | `--expansion`, `--parent-prior`, `--parent-prior-delta`: T9 NP-expansion candidates in every mass window; expansion pop = pop(parent) − δ | Class 3 (novel) reachable | AUDIT "T9 phase 2" | DEV: ΔLB +0.066; parity without expansion = identical SHA to V9 |
 | 2026-11-22 | Claude (Opus 5.5) | `--expansion-gate`: E1c, expansion only when the catalogue's max dmax is below the gate | Limit class-1 dilution | AUDIT "Slot plan 22-11" | DEV: ΔLB +0.068 |
 | 2026-11-22 | Claude (Opus 5.5) | `--pubchem-layer`, `--pubchem-k`, `--pubchem-ppm`: X7 PubChem channel (own 102.8M layer, FPNet prefilter, top K) | Close the gap to the public PubChem pool | AUDIT "X7" | Exec test running |
+| 2026-11-22 | Claude (Opus 5.5) | X7 OOM fix: probability-Tanimoto from on-bit indices without the dense fingerprint cache; shard LRU 4→2; windows > 30k capped to the best-documented 30k | Exec test X7 died with SIGKILL (`_fp4096` cache of tens of GB) | AUDIT "X7" | New exec test |
 | 2026-11-22 | Claude (Opus 5.5) | `make_final_notebook.py`: attribution cell with this changelog and the active flags in every notebook | Owner: clear attribution of notebook code changes | – | This file |
 
 **Rules.**

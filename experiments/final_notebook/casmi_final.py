@@ -91,7 +91,10 @@ def main():
             PPOP = dict(pl.read_parquet(a.parent_prior, columns=['std_ik14', 'pop']).group_by('std_ik14').agg(pl.col('pop').max()).iter_rows())
         log(stage='expansion', products=EXP.height, parent_prior_keys=len(PPOP), delta=a.parent_prior_delta, gate=a.expansion_gate)
     EXPM = EXP['mass'].to_numpy() if EXP is not None else None
-    PCL = {}   # X7: own PubChem layer, 50-Da shards loaded lazily (LRU of 4)
+    PCL = {}   # X7: own PubChem layer, 50-Da shards loaded lazily (LRU of 2)
+    from rdkit import Chem
+    from rdkit.Chem import rdFingerprintGenerator
+    PCGEN = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)
     def pc_window(mass):
         tol = max(.003, abs(mass)*a.pubchem_ppm*1e-6); out = []
         for lo in sorted({int((mass-tol)//50*50), int((mass+tol)//50*50)}):
@@ -99,7 +102,7 @@ def main():
                 f = a.pubchem_layer/f'pubchem_own_{lo:04d}.parquet'
                 if not f.exists():
                     continue
-                if len(PCL) >= 4:
+                if len(PCL) >= 2:
                     PCL.pop(next(iter(PCL)))
                 PCL[lo] = pl.read_parquet(f, columns=['smiles', 'mono_mass', 'pop'])
             fr = PCL[lo]; mm = fr['mono_mass'].to_numpy(); i0, i1 = int(np.searchsorted(mm, mass-tol)), int(np.searchsorted(mm, mass+tol, side='right'))
@@ -145,8 +148,14 @@ def main():
             if a.pubchem_layer is not None and mid in probs:   # X7: PubChem channel, FPNet probability-Tanimoto prefilter, top K
                 w = pc_window(mass)
                 if w is not None and w.height:
-                    pr = next(iter(probs[mid].values())) if 'ens' not in probs[mid] else probs[mid]['ens']
-                    C = np.stack([_fp4096(s) for s in w['smiles'].to_list()]); inter = C@pr; sc = inter/(pr.sum()+C.sum(1)-inter+1e-6)
+                    pr = next(iter(probs[mid].values())) if 'ens' not in probs[mid] else probs[mid]['ens']; psum = float(pr.sum())
+                    if w.height > 30000:   # memory/time bound for extreme windows: keep the best-documented 30k
+                        w = w.sort('pop', descending=True).head(30000)
+                    sc = np.zeros(w.height, np.float32)   # probability-Tanimoto from on-bit indices: no dense matrix, no cache (OOM fix 22-11)
+                    for i, s in enumerate(w['smiles'].to_list()):
+                        mm = Chem.MolFromSmiles(s)
+                        if mm is not None:
+                            on = list(PCGEN.GetFingerprint(mm).GetOnBits()); inter = float(pr[on].sum()); sc[i] = inter/(psum+len(on)-inter+1e-6)
                     top = np.argsort(-sc)[:a.pubchem_k]; sel = w[top.tolist()].with_columns(pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut')).sort('mass')
                     pcpop = dict(zip(sel['smiles'].to_list(), sel['pop'].to_list()))
                     try:
