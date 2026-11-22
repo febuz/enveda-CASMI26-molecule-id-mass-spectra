@@ -145,6 +145,19 @@ Dat is ongeveer een derde van $\hat\rho_{\mathrm{DEV}} = 0{,}244$. Het ligt ruim
 
 Beide moeten de verdunning onder controle houden (paragraaf 3). Daarom staan ze vooraf vastgelegd als toets X8, met eerst een regeneratietoets op het ontwikkeldeel.
 
+**Uitkomst van X8 (meer ouders).** We bouwden zelf 178.594 extra ouders uit LOTUS en NPAtlas. Daarna herhaalden we de regeneratietoets, met de 324 ontwikkelidentiteiten uit álle bronnen weggelaten. In dezelfde run werd ook de basislijn met alleen COCONUT gemeten.
+
+| | alleen COCONUT | COCONUT + LOTUS/NPAtlas |
+|---|---|---|
+| teruggevonden identiteiten | 81/324 = 0,250 | 81/324 = 0,250 |
+| mediane vensterdruk (±30 ppm) | 221,5 | 225 |
+
+De vooraf vastgelegde regel vroeg om $\Delta\rho \ge +0{,}03$. De gemeten $\Delta\rho$ is precies 0, dus **X8 is verworpen**. Dat klopt met de herkomst van de bronnen: COCONUT bevat LOTUS al. De extra ouders liggen dus vrijwel nooit op één maatwerkstap van een verborgen natuurproduct waar COCONUT er nog geen had.
+
+De les is scherper dan de hypothese. De ontbrekende 75% van de identiteiten ligt niet op één van de zes stappen van een **bekend** natuurproduct. Om ze te bereiken is andere chemie nodig: meer stappen of andere reacties. Meer ouders helpen niet.
+
+Voor een tweede stap geeft het verdunningsmodel een harde ondergrens. Bij $N \approx 225$ en $\hat q = 0{,}0046$ geldt $E[1/R] \approx 0{,}62$. Verdubbelt $N$ zonder strafterm, dan zakt dat naar ongeveer $0{,}42$. De dekking moet dan met een factor van ongeveer $1{,}5$ stijgen om quitte te spelen. Een tweede stap komt daarom alleen in aanmerking met een eigen strafterm in de prior ($\mathrm{pop}-2\delta$). Bovendien moet hij op panelen getoetst worden en niet alleen op regeneratie.
+
 ## 7. Plaats in de literatuur en de volgende stap
 
 Regelgebaseerde voorspelling van metabolieten en biotransformaties heeft een lange geschiedenis:
