@@ -1,0 +1,229 @@
+{
+  "input": "per_identity.parquet",
+  "input_sha256": "3d430330108b284a9fb62a16dc30748cf69fcd001299c16294fba7867ef7f812",
+  "baseline": "v4",
+  "candidate": "v5",
+  "identities": 300,
+  "rows": 1500,
+  "scope": "supplied panel; not official leaderboard",
+  "fingerprint_rmse": null,
+  "fingerprint_rmse_reason": "No per-bit probability and truth vectors in this ranking panel",
+  "cells": [
+    {
+      "cls": "class1",
+      "cond": "clean",
+      "n": 150,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.6676891071891071,
+          "candidate": 0.6915399913811678,
+          "delta": 0.023850884192060662,
+          "paired_bootstrap_95": [
+            0.0062780609423256474,
+            0.04303212283903462
+          ]
+        },
+        "top1": {
+          "baseline": 0.6266666666666667,
+          "candidate": 0.6466666666666666,
+          "delta": 0.02,
+          "paired_bootstrap_95": [
+            -0.006666666666666667,
+            0.04683333333333394
+          ]
+        },
+        "recall25": {
+          "baseline": 0.78,
+          "candidate": 0.8133333333333334,
+          "delta": 0.03333333333333333,
+          "paired_bootstrap_95": [
+            0.006666666666666667,
+            0.06666666666666667
+          ]
+        }
+      }
+    },
+    {
+      "cls": "class1",
+      "cond": "perturbed",
+      "n": 150,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.6375904280904282,
+          "candidate": 0.6557698412698413,
+          "delta": 0.018179413179413177,
+          "paired_bootstrap_95": [
+            -0.0002624458874458875,
+            0.03839864117364118
+          ]
+        },
+        "top1": {
+          "baseline": 0.5866666666666667,
+          "candidate": 0.5866666666666667,
+          "delta": 0.0,
+          "paired_bootstrap_95": [
+            -0.02666666666666667,
+            0.02666666666666667
+          ]
+        },
+        "recall25": {
+          "baseline": 0.78,
+          "candidate": 0.8066666666666666,
+          "delta": 0.02666666666666667,
+          "paired_bootstrap_95": [
+            0.006666666666666667,
+            0.05333333333333334
+          ]
+        }
+      }
+    },
+    {
+      "cls": "class2",
+      "cond": "clean",
+      "n": 300,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.41842838885973566,
+          "candidate": 0.45790379429228534,
+          "delta": 0.03947540543254974,
+          "paired_bootstrap_95": [
+            0.0242578922314611,
+            0.054869344744914984
+          ]
+        },
+        "top1": {
+          "baseline": 0.29333333333333333,
+          "candidate": 0.33666666666666667,
+          "delta": 0.043333333333333335,
+          "paired_bootstrap_95": [
+            0.016666666666666666,
+            0.07
+          ]
+        },
+        "recall25": {
+          "baseline": 0.7966666666666666,
+          "candidate": 0.8266666666666667,
+          "delta": 0.03,
+          "paired_bootstrap_95": [
+            0.013333333333333334,
+            0.05
+          ]
+        }
+      }
+    },
+    {
+      "cls": "class2",
+      "cond": "perturbed",
+      "n": 300,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.4187053234719644,
+          "candidate": 0.46204089180089986,
+          "delta": 0.043335568328935536,
+          "paired_bootstrap_95": [
+            0.025594944954208484,
+            0.06183699176527981
+          ]
+        },
+        "top1": {
+          "baseline": 0.30333333333333334,
+          "candidate": 0.34,
+          "delta": 0.03666666666666667,
+          "paired_bootstrap_95": [
+            0.01,
+            0.06666666666666667
+          ]
+        },
+        "recall25": {
+          "baseline": 0.77,
+          "candidate": 0.8133333333333334,
+          "delta": 0.043333333333333335,
+          "paired_bootstrap_95": [
+            0.02,
+            0.07
+          ]
+        }
+      }
+    },
+    {
+      "cls": "class3",
+      "cond": "clean",
+      "n": 300,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.41669971724182253,
+          "candidate": 0.45590945057768995,
+          "delta": 0.03920973333586741,
+          "paired_bootstrap_95": [
+            0.024021163520575282,
+            0.0551409894835314
+          ]
+        },
+        "top1": {
+          "baseline": 0.29333333333333333,
+          "candidate": 0.3333333333333333,
+          "delta": 0.04,
+          "paired_bootstrap_95": [
+            0.013333333333333334,
+            0.06666666666666667
+          ]
+        },
+        "recall25": {
+          "baseline": 0.7866666666666666,
+          "candidate": 0.8233333333333334,
+          "delta": 0.03666666666666667,
+          "paired_bootstrap_95": [
+            0.016666666666666666,
+            0.06
+          ]
+        }
+      }
+    },
+    {
+      "cls": "class3",
+      "cond": "perturbed",
+      "n": 300,
+      "metrics": {
+        "mrr25": {
+          "baseline": 0.40840933072202423,
+          "candidate": 0.4495428729115766,
+          "delta": 0.04113354218955242,
+          "paired_bootstrap_95": [
+            0.023555858808841215,
+            0.05921526293362652
+          ]
+        },
+        "top1": {
+          "baseline": 0.2966666666666667,
+          "candidate": 0.33,
+          "delta": 0.03333333333333333,
+          "paired_bootstrap_95": [
+            0.006666666666666667,
+            0.06333333333333334
+          ]
+        },
+        "recall25": {
+          "baseline": 0.76,
+          "candidate": 0.8033333333333333,
+          "delta": 0.043333333333333335,
+          "paired_bootstrap_95": [
+            0.02,
+            0.07
+          ]
+        }
+      }
+    }
+  ],
+  "robustness": {
+    "n_identity": 300,
+    "n_identity_class_pairs": 750,
+    "aggregation": "equal weight per identity; mean across available classes within identity",
+    "baseline_perturbed_minus_clean": -0.006365948917496908,
+    "candidate_perturbed_minus_clean": -0.006426729074196769,
+    "delta": -6.078015669986336e-05,
+    "paired_bootstrap_95": [
+      -0.011903576698579712,
+      0.012074071369527033
+    ]
+  }
+}

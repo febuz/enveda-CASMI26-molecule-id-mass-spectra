@@ -1,80 +1,121 @@
-CASMI | Twaalf dagen naar een publieke MRR@25 boven 0,600
-=========================================================
+CASMI | Herzien twaalfdagenplan: sterke voorspelling, weinig leaderboard-overfit
+===============================================================================
 
-22 november tot en met 3 december 2026. Edwin beoordeelt het resultaat aan de hand van de door Kaggle gerapporteerde publieke score van een geldige inzending. Een getoonde 0,600 geldt als grensgeval door afronding. Bewaar de inzendingsreferentie, notebookversie, datum en score. De private eindscore krijgt later een eigen regel.
+**Periode:** 22 november–3 december 2026. Dit plan vervangt de eerste versie van
+22 november. Het publieke doel van 0,600 blijft een stretchdoel, geen voorspelling
+of harde belofte. Het primaire doel voor deze twaalf dagen is een aantoonbaar
+betere, reproduceerbare pijplijn met kandidaatdekking voor onbekende stoffen en
+een vooraf vastgelegde meting op het publieke klassement. De wedstrijd sluit op
+14 december; 3 december is een tussenmijlpaal, geen einddatum.
 
-Hoe groot is de opgave?
------------------------
+## Startpunt en eerlijke prognose
 
-Status van vroege uitvoering (21 november): de geplande 2x2-meting van
-fragmentbewijs bovenop R+fp en de PubChem-prior is al uitgevoerd op
-Kaggle CPU. De fragmentregel verlaagt de schone primaire DEV-proxy
-van 0,62712 naar 0,62605 en de verstoorde proxy van 0,60633 naar
-0,60360. Deze tak gaat niet naar de finale kandidaat; zie
-RFP_FRAGMENT_ATTRIBUTION_2026-11-21.rst. De prior blijft een
-DEV-kandidaat zonder onafhankelijke bevestiging of officiële score.
+| Versie | Publieke MRR@25 | Status |
+|---|---:|---|
+| Productie | 0,177 | Gescoord |
+| V4 | 0,263 | Gescoord |
+| V5 / V5b | 0,284 | Gescoord; V5b-vlaggen voegden niets toe |
+| V6 | 0,298 | Gescoord |
+| V7, R+fp zonder V4-poort | 0,303 | Gescoord; beste eigen score tot nu toe |
+| V8, R+fp+V4+eigen prior | Verwachting 0,315 (gevoeligheidswaarde 0,312) | Kaggle-ref 58691314 is COMPLETE, publieke MRR@25 0,294 |
+| V9-kandidaat, R+fp+eigen prior zonder V4-poort | Verwachting 0,317; vooraf vastgelegd venster 0,29–0,35 | Private Kaggle-kernel v1 geslaagd; niet ingediend |
 
-Op 21 november gaf de Kaggle-API voor V5 en V5b beide 0,284 (inzendingen 58657715 en 58657719). De eerste positie op het publieke klassement stond bij controle op 0,552. Om 0,600 te passeren is vanaf V5 meer dan 0,316 absolute MRR nodig, circa 111,3% relatieve winst. Twaalf keer 1% relatieve winst brengt V5 op 0,320. Een gelijkmatig samengesteld groeipad naar precies 0,600 zou 6,43% per dag vragen. Gebruik deze cijfers om de omvang van de opgave te beoordelen. Dagelijkse besluiten volgen uit de prestaties op vooraf gekozen moleculen.
+De scorevoorspelling gebruikt een voorlopig panel-naar-leaderboardfactor van
+0,64. De historische gemiddelde absolute fout voor V4–V7 is 0,00485, op slechts
+vier onderling verwante punten. Dit is nuttig als grove kalibratie, niet genoeg
+om Kaggle-metingen te vervangen of dagelijks modelgewichten bij te stellen. V8
+is de volgende prospectieve kalibratiecheck; de factor wordt pas later herzien.
+Zie ``LEADERBOARD_MODEL_CALIBRATION_2026-11-22.md``.
 
-Op ons ontwikkelpaneel kunnen we een hardere vraag beantwoorden. Neem voor elke combinatie van molecuul, klasse en conditie achteraf de beste reciproke rang uit V5, V5 met fragmentbewijs, V5 met margeregel en V5 met beide regels. Middel eerst binnen de identiteit en vervolgens over de 300 identiteiten. Zelfs met kennis van het antwoord bedraagt dit maximum **0,52250**, tegenover 0,51683 voor de beste vaste combinatie. Alleen kiezen tussen deze vier bestaande ranglijsten biedt hier hoogstens 0,00568 extra. Een nieuw model dat kandidaten binnen één lijst van positie laat wisselen, of een bron die ontbrekende structuren levert, kan boven dat maximum uitkomen. De rekensom is reproduceerbaar met de kolommen key, cls, cond, version en mrr in het opgeslagen bestand met de vier varianten [2]_.
+De huidige klasse-3-nulvertaling voorspelt geen winst voor niet-herkende
+structuren. Onder die aanname ligt de scorebovengrens rond 0,45. Dat is geen
+universele theoretische bovengrens: om 0,600 te halen moet het systeem klasse 3
+daadwerkelijk dekking en MRR geven. Daarom verschuift het plan van kleine
+rangschikkerswitches naar onafhankelijke kandidaatrecall en gecontroleerde
+fusie. Het oude identiteitsholdoutresultaat 0,609 is geen leaderboardvoorspeller
+en wordt niet voor promotiebesluiten gebruikt.
 
-Nog een maat voor de benodigde verbetering op dit paneel is de verdeling over rangen. Bij de gecombineerde variant is top-1 41,08% en recall@25 82,92%. Een juiste kandidaat op plaats 2–25 levert daar gemiddeld 0,2534 reciproke rang op. Bij dezelfde recall en hetzelfde gemiddelde voor plaats 2–25 vraagt 0,600 ongeveer **52,22% top-1**. Dit scenario helpt de prioriteit van een experiment bepalen. Het aandeel bekende stoffen en de kandidaatdekking van de verborgen wedstrijdset zijn onbekend.
+### Wat is al gedaan op dag 1
 
-Welk werk krijgt voorrang?
---------------------------
+* Scorekalibratie met verwachtingen en resultaten toegevoegd; V8-score opnieuw gecontroleerd: 0,294, onder V7 met 0,009.
+* V9-kandidaat: ``R+fp + 0.15 × eigen NCBI-prior``, zonder harde V4-poort.
+  Kaggle-v1-commit: 400 rijen, waarvan 24 volledige keten en 376 commit-fallback;
+  T4 gezien, eigen prior geladen, zero-trustchecks geslaagd, 1.358 s. Dit bewijst
+  de commitmodus en het uitvoerformaat, niet een volledige 400-query-keten.
+* Kaggle-v2 bevat alleen documentatie en prognose; de codecellen zijn gelijk aan
+  gevalideerde v1. V2 is niet opnieuw uitgevoerd. Er is geen officiële V9-
+  inzending gedaan.
+* Claude meldde een JEPA-voorfilter als nieuwe theorie. Nog geen recall- of
+  snelheidsevidence; het zit niet in de V9-scorer.
 
-1. **De juiste structuur in bereik brengen.** Op het bestaande NP-ontwikkelpaneel ontbreken 23 van 300 doelen geheel voor klasse 2 en 3. Zelfs als alle 23 direct op plaats één zouden komen, is hun maximale bijdrage 0,0767 per betreffende klasse. De selectie van het paneel bevoordeelt COCONUT-structuren. Gebruik daarom ook een bron die onafhankelijk van cataloguslidmaatschap is gekozen. Meet zowel gewonnen structuren als correcte antwoorden die door nieuwe afleiders zakken.
-2. **De juiste isomeer bovenaan zetten.** De getrainde rangschikker is de grootste gemeten bijdrage aan V5 boven de analoogreferentie (+0,0618 Shapley-MRR). De rangschikker met voorspelde vingerafdruk (R+fp) is de eerste sterkere vergelijkingsbasis. Claude rapporteerde op zijn eenmalig geopende NP-holdout tegenover V4 +0,154 voor klasse 2 en +0,146 voor klasse 3 op schone spectra. Op klasse 1 was het verschil +0,004 met een interval van −0,033 tot +0,040. De bijdrage van fragmentbewijs en de PubChem-prior moet opnieuw worden gemeten bovenop R+fp [3]_.
-3. **Bekende stoffen blijven herkennen.** Extra fragmentbewijs bij zwakke matches leverde op V5 +0,01175 ontwikkel-MRR. Een aanvullende margeregel bracht de totale winst op +0,01836, maar kostte bij schone bekende stoffen 0,01794 bovenop de fragmentvariant. De eerste kandidaat voor overdracht naar R+fp gebruikt daarom alleen de fragmentregel. Voor directe identificaties testen we vervolgens of een tweede onafhankelijke referentiemeting de zekerheid over een match verbetert [2]_.
+## Twaalf dagen
 
-Uitvoering en beslissingen
---------------------------
+| Dag | Datum | Hoofdwerk en eigenaar | Beslispunt / oplevering |
+|---:|---|---|---|
+| 1 | zo 22 nov | Codex: bevries V5–V8-resultaten, V8-status en V9-codehash. Claude: maak de publieke V7-baseline afzonderlijk en eerlijk, zonder V6–V9-kernels te wijzigen. | Scorekaart en nulmeting vastgelegd. Alleen Kaggle v1 geldt als uitgevoerde V9-versie. |
+| 2 | ma 23 nov | Codex: maak manifest voor nieuw validatiepaneel van minimaal 1.000, liefst 1.450 identiteiten. Sluit alle eerder gebruikte identiteiten uit; splits ook op scaffold, bron en waar mogelijk instrument. Registreer blootstelling aan fpnet/rankertraining. | Vastgelegd panel, SHA, selectiecode, gebruikte bronnen en effectieve steekproef. Bij n=1.000 is MDE ongeveer 0,006; effecten rond 0,005 blijven onbeslist. |
+| 3 | di 24 nov | Codex: voltooi de vooraf geregistreerde labelblinde botsingsenergie-confound-audit (A): CE versus adduct, massa, aantal spectra, modus en bron; verschillen tussen energie-reeksen en enkelvoudige spectra. | Pas de vooraf vastgelegde grens toe: bij correlatie >0,3 of materieel subgroepverschil alleen energiekenmerken met covariaatcorrectie testen. Anders geen T4-modelwijziging. |
+| 4 | wo 25 nov | Codex: toets op het verse paneel bevroren R+fp, R+fp+eigen prior en V5-basis. Geen gewichtzoektocht. Rapporteer MRR, top-1, recall@25, foutklassen, stress-MRR en fingerprint-RMSE afzonderlijk. | Prior promotie alleen bij positieve gepaarde MRR-ondergrens, geen klasseverlies <−0,01 en geen top-1/stressverlies >0,005. Oude DEV-resultaten gelden niet als bevestiging. |
+| 5 | do 26 nov | Codex: meet kandidaatrecall met een niet op COCONUT-lidmaatschap geselecteerde populatie. Vergelijk eigen NCBI/PubChem-laag, bibliotheek en fusiebron; beoordeel volledige kandidaatdekking en nieuwe afleiders samen. | Geen uitbreiding beoordelen op alleen de 23 bekende COCONUT-missers. Alleen doorgaan als extra juiste doelen ook na herordening niet worden verdrongen. |
+| 6 | vr 27 nov | Codex/Colab: train of herstel JEPA-wereldmodel op toegestane trainingsgroepen, met scaffold- en identiteitsuitsluiting. Log bron, licentie, blootstelling, hashes en GPU. | Geen wedstrijdcomponent totdat de artefacten en reproduceerbare inferentie bestaan. Geen Kaggle-GPU-uren voor lange training. |
+| 7 | za 28 nov | Codex: evalueer JEPA-prefilter op dezelfde verse panelen voor K=50/100/200/500. Meet target recall@K, MRR-verlies, top-1, latency en RAM/VRAM; vergelijk ook exacte volledige scorering. | Alleen promotie bij recall@200 ≥0,99 voor klasse 1/2, MRR-noninferioriteit ≥−0,005 en ≥5× gemeten versnelling. Anders blijft het een verworpen runtimehypothese. |
+| 8 | zo 29 nov | Codex: als dag 3 energie-informatie ondersteunt en er voldoende afzonderlijke spectra zijn, test uitsluitend de getemperde energiepoort. Is dat niet zo, gebruik de dag voor MIST/DreaMS of fragment-/fingerprintanalyse op dezelfde verse panelen. | Product-of-experts alleen als referentie, niet als finalist. Rapporteer MRR, top-1, RMSE waar van toepassing en stress per klasse. |
+| 9 | ma 30 nov | Claude + Codex: toets de gefuseerde route naast eigen R+fp+prior op dezelfde panelen. Verifieer eerst assetherkomst en toegestane licenties. Rapporteer kandidaat-overlap, unieke juiste structuren, decoys en verlies van bestaande top-1-treffers. | Fusie is een aparte finalist, geen veronderstelde scorewinst. Een gerapporteerde 0,496-baseline is pas vergelijkbaar na lokale pariteits- en provenancecontrole. |
+| 10 | di 1 dec | Team: sluit ontwikkelkeuzes en gewichten. Bevries maximaal twee finalisten en voer één bevestiging uit op het vooraf gemanifesteerde panel. Bootstrap gepaard over identiteit; clusterintervallen ook over scaffold. | CONFIRM één keer openen. Bij hergebruik of blootstelling vervalt de onafhankelijke claim; geen verdere tuning op CONFIRM. |
+| 11 | wo 2 dec | Codex: volledige offline/Kaggle-rerun van finalisten; test Colab/Kaggle-pariteit, echte 400-query-uitvoer, alle ID’s, ≤25 unieke antwoorden, determinisme, fouten, RAM/VRAM en tijd onder 9 uur. | Commit-fallback is niet genoeg: voor de gekozen versie moet de volledige queryketen eindigen. Archiveer exacte kernelversie, inputhashes, logs en outputhash. |
+| 12 | do 3 dec | Edwin kiest met het team één kandidaat voor een officiële meting; eigenaar geeft afzonderlijke toestemming voor de submit. Leg vóór indiening voorspelling en venster vast. | Alleen indienen na alle gates. Bij pending score status open laten. Bij score ≤0,600 tekort en foutgroep rapporteren; niet achteraf drempels tunen. |
 
-**Dag 1 · zo 22 november · Referentie en toetsgroepen.** Codex legt V5, Claude’s gekozen R+fp-configuratie, het besluit over de prior en de bronversies vast. Vergelijk op precies dezelfde NP-DEV-identiteiten en op één apart DEV-panel met een achtergehouden bron. Stel een manifest op voor een nieuwe eindtoets met identiteiten, skeletten, bronnen en bekende blootstelling aan training en eerdere evaluaties. De reeds geopende v4-holdout is historische evidentie. Lever ook per klasse het aantal ontbrekende doelen, de verdeling van ware rangen en het aandeel spectra met bruikbare lading, adduct en energiegegevens.
+## Gebruik van leaderboard en overfitbeheersing
 
-**Dag 2 · ma 23 november · Meet waar extra kandidaten vandaan kunnen komen.** Vergelijk de kandidaatlijsten van V5 en de door Claude voorbereide fusie. Tel correcte structuren die alleen links, alleen rechts, in beide of in geen van beide voorkomen. Bereken de volledige kandidaatdekking, recall@25 en het maximum bij achteraf kiezen van de beste bestaande lijst. Maak deze telling ook op de onafhankelijke bron en reken de klasseverdeling door voor drie scenario’s: veel bekende stoffen, gelijke verdeling en veel onbekende stoffen. Gebruik vooraf de klassegewichten (0,60 / 0,25 / 0,15), (⅓ / ⅓ / ⅓) en (0,15 / 0,25 / 0,60) voor respectievelijk klasse 1/2/3. Dit zijn gevoeligheidsscenario’s. Bij een kandidaatdekking van hoogstens 60% kan zelfs perfecte rangschikking op die populatie het doel niet doorbreken. Geef in dat geval de bronuitbreiding voorrang.
+1. Het publieke leaderboard is een **spaarzame externe meetbron**, geen ontwikkelset.
+   Gebruik een officieel slot alleen voor een vooraf vastgelegde, inhoudelijk nieuwe
+   kandidaat, maximaal eens per twee à drie dagen. Vijf slots per dag is een limiet,
+   geen doel. Geen kleine gewicht- of drempelwijziging kiezen op basis van de vorige
+   score.
+2. Houd per versie een voorspelling, venster, code- en assethash, benchmarkresultaat,
+   Kaggle-ref, publiek resultaat en later private score bij. Statussen
+   ``PENDING`` en lege scorevelden zijn geen score nul. De huidige API laat bij
+   enkele voltooide inzendingen eveneens lege scorevelden zien; gebruik de
+   gearchiveerde officiële scorebron en benoem die.
+3. Maak een nieuw panel los van de verbruikte v4-holdout en gebruikte NP-DEV. Splits
+   per molecuulidentiteit én scaffold; registreer querybron, instrument en model-
+   blootstelling. Als externe trainingsblootstelling niet controleerbaar is, label
+   die groep ``onbekend`` en rapporteer apart.
+4. Gebruik gepaarde bootstrap over identiteiten en scaffold-geclusterde onzekerheid.
+   Voor familiegewijze varianten corrigeer met Holm of behandel alle varianten als
+   exploratief; promotie vereist daarna één bevestiging op verse data.
+5. Houd de openbare 0,609 audit, de 0,591 NP-proxy, 0,51683 replay en publieke
+   Kaggle-MRR strikt gescheiden. MRR, top-1, recall@25, kandidaatrecall, fingerprint-
+   RMSE/Brier, robustness, latency en geheugen zijn aparte maten met aparte noemers.
+6. Volg vooraf geregistreerde promotiegrenzen: ondergrens van gepaarde MRR-winst >0;
+   top-1 en stress-MRR ondergrens ≥−0,005; geen beschermde klasse slechter dan −0,01;
+   voor JEPA de specifieke recall- en snelheidsgrenzen van dag 7. Een paneel met te
+   weinig power geeft ``onbeslist``, niet ``winst``.
 
-**Dag 3 · di 24 november · Selectieve uitbreiding.** Voeg op basis van precursormassa en plausibele adducten een begrensde tweede kandidatenlijst toe uit één toegestane openbare bron met aanvullende natuurproducten. Draai dezelfde regel op alle queries. Gebruik de 23 bekende missers alleen bij de evaluatie. Vergelijk de bestaande lijst, de tweede lijst en de selectieve combinatie op dekking, extra kandidaten per query, MRR en verloren top-1-treffers. Behoud een uitbreiding als de rangschikking de extra dekking ook benut. Onderzoek bij tegenvallende dekking eerst verkeerde adducten en ontbrekende structuurfamilies.
+## Realistische einddoelen
 
-**Dag 4 · wo 25 november · Fragmenten bovenop de sterkste rangschikker.** Gebruik Claude’s bevroren R+fp-scores en meet op DEV alle vier combinaties van PubChem-prior en fragmentbewijs. Neem voor de fragmentvariant de eerder gebruikte drempel 0,70 en het gewicht 0,25. Vergelijk ook met V5 op dezelfde kandidaten. Lever gepaarde verschillen per molecuul, klasse en conditie en de bijdrage van het ene onderdeel als het andere al aanwezig is. Ga door met de combinatie die bij onbekende identiteiten helpt en bekende treffers behoudt. Bij ontbrekende R+fp-uitvoer blijft deze vergelijking open en kan dag 5 zelfstandig doorgaan.
+* **Stretch:** publieke MRR@25 >0,600 op 3 december. Alleen claimen als een geldige
+  officiële inzending die score haalt; de huidige data geven hiervoor nog geen
+  geloofwaardige voorspelling.
+* **Primaire twaalfdaagse uitkomst:** een volledig reproduceerbare finalist die op
+  verse identiteiten/skeletten beter presteert dan V7 (0,303) in de vooraf bepaalde
+  ontwikkelvertaling, met aantoonbare kandidaatrecall voor klasse 3 en geen
+  robuustheidsregressie.
+* **Externe scoredoelstelling:** een aparte, geverifieerde officiële meting. Een
+  fusie-uitkomst rond de eerder gerapporteerde 0,496 kan een route richting
+  goudgrens geven, maar eerst provenance, pariteit en de scorestatus bevestigen.
+* **Doorloop 4–14 december:** bewaar twee finalisten voor de private leaderboard-run:
+  beste vers bevestigde fusie en beste eigen zero-trust-model als terugval. Bevries
+  de keuze uiterlijk 10 december; na de private uitslag geen modelwijzigingen.
 
-**Dag 5 · do 26 november · Bibliotheekherkenning.** Vergelijk de vaste directe match met een variant die overeenstemming tussen onafhankelijke acquisities meeweegt. Verwijder duplicaten via recordherkomst en piekvingerafdruk. Bewaar de toegestane brede bibliotheek voor herkenning. Test voor enkelvoudig geladen spectra de precursorfilter symmetrisch op query en referentie. Meet de invloed van de filter apart van de bevestiging door een tweede acquisitie. Rapporteer foutieve en behouden eerste treffers, ook bij weinig pieken, één referentie of onbekende lading.
+## Bronnen in dit project
 
-**Dag 6 · vr 27 november · Nieuwe rangschikking voor dezelfde formule.** Test op dezelfde moleculen welke kandidaat de onderscheidende pieken verklaart. Gebruik één vooraf geselecteerde voorwaartse spectrumvoorspeller, bijvoorbeeld GLACIER na verificatie van gewichten en licentie. Vergelijk met de goedkopere score voor één of twee bindingsbreuken op dezelfde shortlist. Meet de nettowinst tegen sterke isomere afleiders, inclusief gemiste doelen, rekentijd per query en kosten van het vullen van de cache. Gebruik energieprofielen alleen als er afzonderlijke vergelijkbare spectra bij verschillende energieën bestaan. Voor samengevoegde spectra blijft de energielijst acquisitiemetadata.
-
-**Dag 7 · za 28 november · Eigen model en openbare modellen.** Vergelijk de beschikbare MLP- en transformercheckpoints met dezelfde trainuitsluitingen en fingerprintdefinitie. Meet RMSE over bits per molecule, MRR en top-1 voor beide modellen en hun gemiddelde. Test één toegestane externe representatie (DreaMS of MIST) als derde bron op dezelfde kandidaten. Kies deze op gedocumenteerde invoerdekking en compatibiliteit vóór het scoren. Meet of ze nieuwe top-1-antwoorden oplevert. Voor lange training gebruikt Codex de beschikbare Colab- of eigen GPU-capaciteit na verificatie. Houd het gereserveerde Kaggle-GPU-slot beschikbaar voor Claude’s fusie en de eindcontrole.
-
-**Dag 8 · zo 29 november · Ontbrekende structuren of verkeerde rangorde.** Herhaal de telling van dag 2 op het beste systeem. Als een nieuwe toegestane bron nog veel doelen mist, test één formule- en valentiebehoudende variant die vanuit plausibele isomeren nieuwe kandidaten genereert. Beperk zoektijd en aantal nieuwe structuren vooraf. Selecteer queries met waarneembare spectrale onzekerheid. Als de doelen al binnen bereik liggen, besteed dit budget aan de foutklasse met het grootste gemeten verlies in reciproke rang, bijvoorbeeld positionele isomeren. Bereken opnieuw de achteraf haalbare bovengrens van de werkelijk beschikbare uitvoer en bepaal of een route naar 0,600 op het onafhankelijke DEV-panel zichtbaar is.
-
-**Dag 9 · ma 30 november · Assembleer maximaal twee finalisten.** Combineer nieuwe kandidaatgeneratie en herordening in een 2×2-vergelijking, met vaste bronnen en gewichten. Meet volledige MRR, interactie en verwijderingsverlies. Controleer bekende bibliotheekhits, onbekende identiteiten, ongeziene skeletten, bronverschuiving en stress afzonderlijk. Herhaal getrainde finalisten met seeds 17, 41 en 83 waar dit nieuwe trainingsvariatie meet. Kies één finalist op drie gegroepeerde ontwikkelfolds. Leg code, model, datasets, shortlist, preprocessing, fallback en beslisregels vast vóór de eindtoets.
-
-**Dag 10 · di 1 december · Eén onafhankelijke bevestiging.** Vergelijk de gekozen finalist met de sterkste vooraf bevroren beschikbare referentie op het nieuwe bevestigingspanel. Neem V5 als vaste extra referentie mee. Gebruik het volledige querymanifest. Laat alle spectra en canonieke aliassen van een molecule samen. Bootstrap 4.000 keer gepaard over identiteiten en bereken ook gevoeligheid voor clustering op molecuulskelet. Als blootstelling of herkomst een onafhankelijke toets verhindert, rapporteer ontwikkelstatus en reserveer de officiële vroege slotkeuze voor een al bevestigde versie.
-
-**Dag 11 · wo 2 december · Volledige Kaggle-run en officiële meting.** Claude beheert de uiteindelijke notebook. Codex controleert de offline-run met echte voorbewerking, kandidaatgeneratie en fragmenttijd vanuit ruwe pieken. Controleer alle vereiste ID’s, maximaal 25 unieke wedstrijdidentiteiten per regel, determinisme, piekgeheugen en looptijd. Streef naar maximaal 7,2 uur van de 9 beschikbare uren. Reserveer bij de teamafstemming één officieel slot voor de gekozen kandidaat. Leg na de afgesproken indiening referentie, versie, runstatus en publieke score vast. Zo resteert een volle dag voor een technisch herstel.
-
-**Dag 12 · do 3 december · Verifieer de doeluitkomst.** Lees het ontvangstbewijs en de door Kaggle getoonde publieke MRR uit. Herstel bij een uitvoerfout de concrete fout, controleer pariteit van de voorspellingen en herhaal binnen de afgesproken slotruimte. Bij een wachtende score blijft de status in behandeling. Is de score hoogstens 0,600, vermeld het absolute tekort en de grootste resterende foutgroep uit het onafhankelijke panel. Bij een hogere score archiveert Edwin de inzending als publieke mijlpaal. Leg in beide gevallen vast welke bijdrage al op nieuwe moleculen is bevestigd en welke verklaring nog onderzoek vraagt.
-
-Hoe toetsen we overfitting aan het publieke klassement?
--------------------------------------------------------
-
-Edwin wil kunnen vertrouwen op de prestatie op nieuwe spectra. We behandelen de publieke ranglijst als een tussenmeting van de wedstrijd. Het verschil tussen publieke en private scores van andere teams is op 21 november onbekend. Een publieke positie op zichzelf geeft geen schatting van overfitting per team.
-
-* Dag 1 legt Codex de ontwikkelfolds, bronnen, blootstelling aan voortraining en selectiecriteria vast. Houd een groep uit een andere bron of acquisitiecampagne apart en sluit trainidentiteiten en gedeelde skeletten uit voor de toets op nieuwe skeletten. Ontbreekt een controleerbare trainingslijst voor een extern model, rapporteer die groep met onbekende blootstelling apart. Archiveer wat al door iemand is bekeken.
-* Dag 9 leggen Edwin en het team hun keuze, de terugvalversie en de verwachte sterke en zwakke groepen vast voordat de score van de inzending bekend is. Houd per kandidaat een log bij van ingeziene panels en publieke scores. Kies gewichten, drempels en bronnen op gegroepeerde ontwikkeldata. Herhaalde inzendingen die alleen een drempel wijzigen op grond van een eerder publiek resultaat vervallen.
-* Dag 10 rapporteert Codex naast de gepaarde winst tegenover de referentie ook het verschil tussen de eerder geschatte ontwikkelwinst en de winst op de nieuwe bron. Geef aantallen en intervallen per skeletgroep, instrument en herkenningsklasse. De bevestigingsset is na deze ene vergelijking verbruikt. Een volgende modelkeuze vraagt een nieuw panel. Bij onvoldoende onafhankelijke voorbeelden blijft de generalisatieclaim open.
-* Dag 12 registreert Edwin de publieke mijlpaal. Na afloop voegen we de private eindscore toe en vergelijken die met onze vooraf vastgelegde keuze en verwachtingen. Een terugval is aanleiding voor onderzoek naar steekproefvariatie, bronverschillen en selectie op publieke feedback. Voor het beoordelen van onze methode is de prestatie op nieuwe moleculen doorslaggevend.
-
-Scorekaart, afstemming en promotie
-----------------------------------
-
-* Dagelijks registreren Codex en Claude op de Kafka-bus hun taak, gebruikte rekenruimte en resultaten. De eigenaar van de finale notebook beheert de integratie. Per nieuwe openbare bron leggen we URL, eigenaar, licentie, hashes, preprocessing en bekende of onbekende trainingsblootstelling vast. De dagelijkse scan omvat ook nieuwe gedeelde notebooks en modelgewichten. Gebruik RDKit 2026.03.3 en de wedstrijdsleutel na tautomeercanonisatie voor eindrangschikking en ontdubbeling. Nieuwe bronnen moeten op dezelfde vaste DEV-queries extra correcte antwoorden of betere rangen aantonen.
-* Rapporteer de volledige MRR@25, top-1, recall@25, dekking van de volledige kandidatenpool, aantallen verbeterd/verslechterd, stress-MRR en maximale RAM/VRAM. Een ontbrekende waarheid krijgt nul. Toon fingerprint-RMSE alleen wanneer de bijbehorende bitvoorspellingen beschikbaar zijn. Benoem de noemer per bron en testconditie. Leg uitkomsten en afgewezen varianten met hun hashes vast in VERSIONS en in de private repository.
-* Voor promotie moet de ondergrens van het gepaarde 95%-interval voor MRR-winst boven nul liggen. Voor top-1 en stress-MRR geldt een ondergrens van −0,005 voor het verschil. Bescherm ook de herkenningsroute met dezelfde tolerantie van −0,005 voor schone klasse-1-MRR tegen de primaire referentie. Dit is een vooraf gekozen werkgrens. Brede intervallen leveren een onbesliste vergelijking op. Een gezamenlijke claim van verbetering van MRR en fingerprint-RMSE vraagt daarnaast een negatieve bovengrens voor het RMSE-verschil.
-* De dagelijkse 1%-ambitie blijft een voortgangsindicator. De historische auditscore van 0,609, de NP-holdoutproxy van 0,591 en de huidige replay van 0,51683 horen bij verschillende evaluaties. Alleen een officiële Kaggle-uitkomst kan de competitiedoelstelling bevestigen.
-
-Bewijs
-------
-
-.. [1] `Kaggle-inzendingen <https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/submissions>`_ en `publiek klassement <https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard>`_, beide via de API gecontroleerd op 21 november 2026.
-.. [2] `Vier gepaarde varianten per identiteit <../reports/ensemble_contributions/interaction_per_identity.parquet>`_, `metriek en intervallen <../reports/ensemble_contributions/interaction_audit.json>`_ en `ensemble-attributie <../reports/ensemble_contributions/ensemble_audit.json>`_.
-.. [3] `V4-analyse van Claude op Kaggle <https://www.kaggle.com/code/develuse/casmi26-audit-v4-analysis>`_, busbericht 30 van 21 november. Zie ook de `kandidaatdekkingsaudit <PRIOR_REPLAY_AND_COVERAGE_2026-11-21.rst>`_.
+* ``AUDIT_2026-11-19.rst`` — voorafregistraties, scorevensters en de V8-registratie.
+* ``LEADERBOARD_MODEL_CALIBRATION_2026-11-22.md`` — voorspelling versus gemeten
+  leaderboardresultaten en V9-status.
+* ``REVIEW_CODEX_EXPERIMENTEN_EN_PLAN_2026-11-21.md`` — kritiek op MDE, kandidaatdekking,
+  fusieprioriteit en paneelhergebruik.
+* ``PREREG_LIGHT_ADAPTATIONS_2026-11-21.rst`` — CE-confound-, energiepoort- en
+  correlatiekortingsregels.
+* Claude-bus 22 november 00:04 UTC — publieke eerlijke V7-notebook als aparte
+  transparantie-activiteit; die verandert geen officiële inzending of V9-code.

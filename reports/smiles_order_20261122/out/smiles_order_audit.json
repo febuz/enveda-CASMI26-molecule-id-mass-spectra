@@ -1,0 +1,135 @@
+{
+  "sample_rule": "first 100 identity hashes among first 5000 lexically sorted training SMILES with 20-80 heavy atoms",
+  "sampled_structures": 100,
+  "randomized_variants": 800,
+  "rdkit": "2026.03.3",
+  "counts": {
+    "metric_key_changed": 8,
+    "canonical_smiles_changed": 0,
+    "morgan_fp_changed": 0,
+    "v1_raw_changed": 108,
+    "v2_raw_changed": 3,
+    "v3_raw_changed": 0,
+    "v1_canonical_changed": 0,
+    "v2_canonical_changed": 0,
+    "v3_canonical_changed": 0
+  },
+  "affected_key_identities": 1,
+  "key_mismatches": [
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "c1(c2=CC3=NC(C=c4[nH]c(c(CCC(O)=O)c4C)=Cc4[nH]c(c(c4C=CC(=O)O)C)C=c(c1C=C)[nH]2)=C(C)C3=CC)C",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "c1(c(C=C)c2[nH]c1=CC1=NC(=C(C1=CC)C)C=c1[nH]c(=Cc3[nH]c(C=2)c(c3C=CC(=O)O)C)c(c1C)CCC(=O)O)C",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "C12C=c3[nH]c(c(CCC(O)=O)c3C)=Cc3c(C=CC(=O)O)c(c(C=c4[nH]c(c(C)c4C=C)=CC(C(=CC)C=1C)=N2)[nH]3)C",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "C(=O)(CCc1c(C)c2[nH]c1=Cc1[nH]c(c(C)c1C=CC(O)=O)C=c1c(C=C)c(c([nH]1)=CC1C(C(=C(C=2)N=1)C)=CC)C)O",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "c1(c2[nH]c(=CC3=C(C(=CC)C(=N3)C=c3c(C)c(c(=Cc4c(c(C=CC(=O)O)c(C=2)[nH]4)C)[nH]3)C=C)C)c1C)CCC(O)=O",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "c1(C=C)c2=Cc3[nH]c(c(C=CC(=O)O)c3C)C=c3c(CCC(O)=O)c(C)c([nH]3)=CC3=C(C)C(C(=N3)C=c(c1C)[nH]2)=CC",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "[nH]1c2c(C)c(c1=Cc1[nH]c(C=c3c(c(c([nH]3)=CC3=NC(C=2)=C(C)C3=CC)C)C=C)c(c1C=CC(O)=O)C)CCC(=O)O",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    },
+    {
+      "expected_key": "WKMMPJQOPKCLCT",
+      "observed_key": "NJFRTSITEWVPCQ",
+      "canonical_smiles": "C=Cc1c(C)c2[nH]c1=Cc1[nH]c(c(C=CC(=O)O)c1C)C=c1[nH]c(c(C)c1CCC(=O)O)=CC1=C(C)C(=CC)C(=N1)C=2",
+      "random_smiles": "c1(C)c2[nH]c(C=c3[nH]c(=CC4=C(C)C(=CC)C(=N4)C=c4[nH]c(c(c4C)C=C)=C2)c(c3CCC(=O)O)C)c1C=CC(O)=O",
+      "raw_graph_key": "WKMMPJQOPKCLCT",
+      "canonical_graph_key": "WKMMPJQOPKCLCT"
+    }
+  ],
+  "examples": [
+    {
+      "key": "BECZKLVDCCIXRS",
+      "canonical": "CC(=O)CC(C)NC(CCC(=O)NC(CS)C(=O)O)C(=O)O",
+      "random_smiles": "O=C(CCC(NC(C)CC(C)=O)C(=O)O)NC(C(O)=O)CS",
+      "feature": "v1"
+    },
+    {
+      "key": "BECZKLVDCCIXRS",
+      "canonical": "CC(=O)CC(C)NC(CCC(=O)NC(CS)C(=O)O)C(=O)O",
+      "random_smiles": "O=C(C(NC(=O)CCC(NC(CC(=O)C)C)C(=O)O)CS)O",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(CCCCCCCCCCCCCCNC(CSCC=C)C(=O)O)C",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(C(NCCCCCCCCCCCCCCCC)CSCC=C)(O)=O",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(CCCCCCCCCCCCCCNC(CSCC=C)C(=O)O)C",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(CSCC=C)(C(O)=O)NCCCCCCCCCCCCCCCC",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(NC(C(O)=O)CSCC=C)CCCCCCCCCCCCCCC",
+      "feature": "v1"
+    },
+    {
+      "key": "SUWVLFFUYNLFTD",
+      "canonical": "C=CCSCC(NCCCCCCCCCCCCCCCC)C(=O)O",
+      "random_smiles": "C(CCCCCCCCCCCCCNC(C(=O)O)CSCC=C)CC",
+      "feature": "v1"
+    }
+  ],
+  "claim_limit": "label-blind feature invariance, not MRR improvement"
+}

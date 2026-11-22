@@ -17,10 +17,10 @@ Niet elke meting weegt even zwaar. De metingen in dit hoofdstuk komen van vijf n
 
 | Niveau | Bron | Wat het bewijst | Beperking |
 |---|---|---|---|
-| A | Officieel publiek klassement, drie punten | Effect op de verborgen test | Ongeveer 125 moleculen, ruis ±0,02 |
+| A | Officieel publiek klassement: zes punten (productie, V4, V5, V5b, V6, V7) | Effect op de verborgen test | Ongeveer 125 moleculen, ruis ±0,02 |
 | B | Klassentoets versie 2 (S1 natuurproducten, S2 synthetisch), prospectief bevestigd | Effect per klasse, schoon en verstoord, met betrouwbaarheidsintervallen | Queries uit bibliotheken, deels andere chemie (S2) |
 | C | Klassentoets versie 3, alleen ontwikkeldeel | Rangschikkers en kenmerken | Domeinvreemd: niet gebruikt voor productiebeslissingen |
-| D | Natuurproductprotocol versie 4, ontwikkeldeel | Effect op natuurproducten met de juiste chemie | Holdout nog niet geopend |
+| D | Natuurproductprotocol versie 4: ontwikkeldeel, plus de holdout die op 21 november één keer is geopend | Effect op natuurproducten met de juiste chemie | Queries uit openbare bibliotheken, niet op het testinstrument gemeten; de holdout is nu verbruikt |
 | E | Validatie van het vingerafdruknetwerk | RMSE, Brier, isomeer-MRR, precisie | Isomeren uit de trainingsdata, niet de wedstrijdkandidaten |
 
 Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, berekend over identiteiten. "W/V" geeft het aantal identiteiten dat erop vooruitgaat tegenover het aantal dat achteruitgaat.
@@ -33,9 +33,14 @@ Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, b
 | V4 | Bibliotheek van 1,02 miljoen spectra en vertrouwen in sterke treffers (τ = 0,7) | 0,263 | +0,086 | +48,6% | 0,22–0,31, getroffen |
 | V5 | V4 plus documentatieprior (0,15 × bekendheid in PubChem) | 0,284 | +0,021 | +8,0% | 0,243–0,383, getroffen |
 | V5b | V5 plus twee vlaggen (bibliotheekdepositor, natuurproduct) | 0,284 | +0,000 | 0% | getroffen |
-| **Totaal** | | | **+0,107** | **+60,5%** | |
+| **V6** | **Klassengemengde rangschikker R+fp met de V4-poort; alleen eigen assets, geen prior** | **0,298** | **+0,014 op V5; +0,035 op V4** | **+4,9%** | getroffen (Codex) |
+| **V7** | **R+fp zonder poort en zonder prior; alleen eigen assets** | **0,303** | **+0,005 op V6; +0,040 op V4** | **+1,7%** | **0,27–0,32, getroffen** |
+| V8 | V6 plus eigen documentatieprior uit PubChem (NCBI-FTP) | 0,294 | −0,004 tegenover V6 | −1,3% | 0,29–0,34 |
+| **Totaal tot nu toe** | | | **+0,126** | **+71,2%** | |
 
-Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden.
+Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden. De stap van V4 naar V7 is ongeveer 5 eenheden, zonder prior.
+
+![Figuur 1. De ladder op het klassement: gemeten (gevuld) en vooraf vastgelegde vensters (gearceerd). V6 en V7 halen met alleen eigen assets meer dan V5 met de prior van een derde partij.](figuren/fig01_klassement_ladder.png)
 
 Twee eigenschappen van deze ladder maken de rest van het hoofdstuk mogelijk. Elke stap lag binnen een venster dat vóór de inzending was vastgelegd. En elke stap is als configuratie van de finale driver byte voor byte gereproduceerd: de driver levert exact dezelfde inzendingsbestanden als V4 en V5. Daardoor zijn de metingen op de toetsopzet en de scores op het klassement aan dezelfde code gekoppeld.
 
@@ -46,7 +51,16 @@ V4 veranderde twee dingen tegelijk.
 - De referentiebibliotheek ging van 120.000 spectra, één per identiteit, naar 1.024.092 spectra.
 - Een sterke directe treffer, met overeenkomst 0,7 of hoger, gaat voortaan naar plaats 1 in plaats van te worden overstemd door de rangschikker.
 
-De klassentoets van versie 2 mat alle vier de combinaties. Daarmee kan de bijdrage van elk onderdeel exact worden ontleed met Shapley-waarden. Een Shapley-waarde verdeelt de totale winst eerlijk over de onderdelen. Zij neemt het gemiddelde van wat een onderdeel toevoegt wanneer het als eerste en wanneer het als tweede wordt toegevoegd. Het deel dat alleen ontstaat als beide onderdelen samen aanwezig zijn, de interactie, wordt gelijk verdeeld.
+![Figuur 49.1. Een sterke bibliotheektreffer (klasse 1): query boven, referentie onder. Een cosinus boven 0,7 zet de kandidaat met de V4-regel op plaats 1.](figuren/spec03_spiegel_treffer.png)
+
+De klassentoets van versie 2 mat alle vier de combinaties. Daarmee kan de bijdrage van elk onderdeel exact worden ontleed met Shapley-waarden.
+
+$$
+\phi_{\mathrm{bib}} = \tfrac{1}{2}\Big[\big(v(\mathrm{bib}) - v(\varnothing)\big) + \big(v(\mathrm{bib},\mathrm{vertr}) - v(\mathrm{vertr})\big)\Big], \qquad
+I = v(\mathrm{bib},\mathrm{vertr}) - v(\mathrm{bib}) - v(\mathrm{vertr}) + v(\varnothing)
+$$
+
+Een Shapley-waarde verdeelt de totale winst eerlijk over de onderdelen. Zij neemt het gemiddelde van wat een onderdeel toevoegt wanneer het als eerste en wanneer het als tweede wordt toegevoegd. Het deel dat alleen ontstaat als beide onderdelen samen aanwezig zijn, de interactie, wordt gelijk verdeeld.
 
 ### MRR@25, schoon
 
@@ -70,6 +84,8 @@ Het betrouwbaarheidsinterval van V4 in klasse 1 is [+0,275; +0,429]. 74 identite
 
 Hier staat "pp" voor procentpunt. In klasse 1 gaat de top-5 van 59,1 naar 85,0 procent en de top-25 van 85,5 naar 95,5 procent.
 
+![Figuur 2. Shapley-ontleding van V4 per klasse. In klasse 1 is de winst vooral interactie tussen bibliotheek en vertrouwen; in klasse 2 en 3 helpt alleen de bibliotheek.](figuren/fig02_shapley_v4.png)
+
 ### Wat de ontleding laat zien
 
 **In klasse 1 is de winst vooral een interactie.** De grotere bibliotheek alleen verlaagt de score met 0,059. Er komen meer spectra van verwante stoffen bij, en de rangschikker vertrouwt bibliotheektreffers niet. Vertrouwen alleen helpt beperkt, met +0,129, omdat de juiste stof maar bij 48 procent van de moleculen in de kleine bibliotheek staat. Samen leveren ze +0,350, waarvan +0,280 interactie. Geen van beide maatregelen was afzonderlijk als verbetering herkend. Dat verklaart waarom eerdere toetsen met één maatregel tegelijk niets vonden.
@@ -87,6 +103,8 @@ Hier staat "pp" voor procentpunt. In klasse 1 gaat de top-5 van 59,1 naar 85,0 p
 | 0,9 | 0,410 | 0,433 | 0,800 |
 
 Een lagere drempel wint in klasse 1 en verliest in klasse 2. De drempel is niet achteraf aangepast. Deze tabel is diagnostisch en heeft geen keuze bepaald.
+
+![Figuur 3. Gevoeligheid voor de drempel τ. Een lagere drempel wint in klasse 1 en verliest in klasse 2; de vooraf vastgelegde 0,7 is een afruil, geen optimum.](figuren/fig03_drempel_tau.png)
 
 ### Vertaling naar het klassement
 
@@ -126,9 +144,89 @@ Drie conclusies.
 
 **De twee extra vlaggen:** op het protocol +0,003 [+0,001; +0,006], op het klassement precies nul. Een effect van deze grootte is op ongeveer 125 moleculen niet meetbaar. Voor de finale configuratie is daarom alleen de prior behouden.
 
+## Stap 3: de rangschikker op het klassement (V6)
+
+Op 21 november kwam de eerste klassementsmeting van de klassengemengde rangschikker. **V6 scoort 0,298.** Dat is +0,035 boven V4 en +0,014 boven V5. V6 gebruikt alleen eigen assets en geen documentatieprior. De rangschikker alleen levert dus meer op dan de prior die V5 van een derde partij gebruikte.
+
+**Wat V6 is.** Dezelfde kandidaten en dezelfde bibliotheek als V4. In formulevorm is de score van kandidaat $i$ in V6, en in V8 met de prior erbij: De volgorde komt echter niet meer van de oude fusiescore. Die komt van de klassengemengde LambdaRank-rangschikker met vingerafdrukkenmerken (R+fp), getraind op het natuurproductprotocol. De V4-regel voor sterke treffers blijft erbovenop: een treffer met overeenkomst ≥ 0,7 gaat naar plaats 1.
+
+$$
+S_i^{\mathrm{V6}} = \frac{1}{10 + r_i^{\mathrm{R+fp}}} + 10\,\mathbb{1}[d_{\max,i}\ge 0{,}7](1+d_{\max,i}), \qquad
+S_i^{\mathrm{V8}} = z_i^{\mathrm{R+fp}} + 0{,}15\,\pi_i + 10\,\mathbb{1}[d_{\max,i}\ge 0{,}7](1+d_{\max,i})
+$$
+
+Hier is $r_i^{\mathrm{R+fp}}$ de rang van de kandidaat onder de rangschikker, $z_i$ de gestandaardiseerde rangschikkerscore en $\pi_i = \ln(1+n_{\mathrm{SID}}) + \ln(1+n_{\mathrm{PMID}})$ de eigen documentatieprior (hoofdstuk 74).
+
+**De vertaling klopt opnieuw.** Hoofdstuk 42 legde een vertaling van toetsscores naar het klassement vast, met klassengewichten 0,25 / 0,20 / 0,55 en klasse 3 als nul. Met de holdoutverschillen van R+fp tegen V4 voorspelt die:
+
+$$
+\Delta\widehat{\mathrm{LB}} = \boldsymbol{\alpha}^\top\left(\Delta\mathbf{m}\odot\mathbf{e}\right) = \begin{pmatrix} 0{,}25 & 0{,}20 & 0{,}55 \end{pmatrix}\begin{pmatrix} +0{,}004 \\ +0{,}154 \\ +0{,}146 \end{pmatrix}\odot\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} = 0{,}001 + 0{,}031 + 0 = 0{,}032
+$$
+
+
+| Klasse | Gewicht | Holdoutverschil R+fp − V4 | Bijdrage |
+|---|---:|---:|---:|
+| 1 | 0,25 | +0,004 | +0,001 |
+| 2 | 0,20 | +0,154 | +0,031 |
+| 3 | 0,55 | +0,146, maar telt als 0 | 0 |
+| **Verwacht** | | | **+0,032** |
+| **Gemeten (V6 − V4)** | | | **+0,035** |
+
+Het verschil van 0,003 ligt ruim binnen de ruis van ±0,02. Dit is het derde klassementspunt dat de vertaling reproduceert, na productie en V4. Voor het eerst is het een punt met een *andere* motor.
+
+**Oorzaak.** De winst van de rangschikker zit vrijwel geheel in **klasse 2**: moleculen die wel in de catalogus staan, maar geen referentiespectrum hebben. Daar ordent de rangschikker isomeren met dezelfde formule beter. Hij gebruikt vingerafdrukkansen van het neurale netwerk, fragmentverklaring en analoogkenmerken, en vertrouwt niet blind op de dichtstbijzijnde bibliotheekbuur.
+
+![Figuur 49.4. Het klasse-2-probleem: twee isomeren met dezelfde formule en een gelijkend spectrum. De rangschikker ordent zulke paren beter dan de fusiescore, en dat is de oorzaak van de +0,035 van V6.](figuren/spec04_isomeren.png)
+
+In klasse 3 is de toetswinst even groot, +0,146, maar op het klassement onzichtbaar. De juiste stof staat daar niet in de catalogus, dus een betere volgorde helpt niet.
+
+Hier zit de les van deze stap. **De eerste maat van de toets (*primary*) overschat het klassement systematisch. Alleen de vertaling met klasse 3 als nul voorspelt het.** De ontwikkelmaat van R+fp+V4 tegen V4 was +0,021 (c3=0, ontwikkeldeel). Het klassement gaf +0,035. De holdout zat met +0,032 dichter bij de klassementswaarde dan het meervoudig gebruikte ontwikkeldeel.
+
+**Zero-trust kostte niets.** Op 21 november besloot de eigenaar dat inzendingen alleen eigen code, op wedstrijddata getrainde modellen en zelf gebouwde datasets uit primaire bronnen mogen bevatten. De fusie met een openbare pijplijn werd ingetrokken, en de PubChem-prior van een derde partij wordt zelf herbouwd. V6 laat zien dat de eigen motor zonder derde partij al boven V5 uitkomt.
+
+## Stap 3b: V7 scheidt de rangschikker van de poort
+
+V7 is R+fp zonder de V4-poort en zonder prior. **Het scoort 0,303**, ons beste resultaat tot nu toe. Het ligt binnen het vooraf vastgelegde venster van 0,27 tot 0,32, en 0,010 boven de voorspelling van 0,293. Samen vormen V6 en V7 een zuivere ablatie op het klassement: dezelfde kandidaten, dezelfde rangschikker en dezelfde eigen assets. Het enige verschil is de harde regel voor sterke treffers.
+
+| Inzending | Score per kandidaat | Publiek | Vooraf voorspeld | Venster |
+|---|---|---:|---:|---|
+| V4 | fusiescore + poort | 0,263 | 0,262 (holdout) | 0,22–0,31 |
+| V6 | $\frac{1}{10+r_i}$ + poort | 0,298 | ≈ 0,29 (ontwikkeldeel) | getroffen |
+| V7 | $s_i^{\mathrm{R+fp}}$, geen poort | **0,303** | 0,293 (holdout) | 0,27–0,32, getroffen |
+
+**De poort voegt niets meer toe.** Het verschil tussen V7 en V6 is $+0{,}005$, ver binnen de ruis van ongeveer ±0,02 voor afzonderlijke inzendingen. Het ontwikkeldeel voorspelde precies dit: c3=0 gaf 0,272 voor R+fp en 0,271 voor R+fp+V4. De poort was nodig zolang de rangschikker bibliotheektreffers wantrouwde, zoals in de oude fusiescore (hoofdstuk 42). De nieuwe rangschikker heeft de bibliotheeksignalen als kenmerken: $d_{\max}$, het aantal treffers boven 0,5 en 0,7, en de entropiegelijkenis. Hij heeft dus *geleerd* wanneer een treffer te vertrouwen is. Een harde regel bovenop een model dat dezelfde informatie al weegt, kan alleen nog schaden. Dat gebeurt bij de isomeren uit figuur 49.4, waar een gelijkend spectrum van een verkeerde stof boven de drempel komt.
+
+**Waar de 0,040 boven V4 vandaan komt.** Met de vertaling uit hoofdstuk 42:
+
+$$
+\Delta\widehat{\mathrm{LB}}_{\mathrm{V7}-\mathrm{V4}} = 0{,}25\cdot\Delta m_1 + 0{,}20\cdot\Delta m_2 + 0{,}55\cdot 0 = 0{,}25\cdot 0{,}004 + 0{,}20\cdot 0{,}154 = 0{,}032 \quad\text{tegen gemeten}\quad 0{,}040
+$$
+
+Klasse 2 levert vrijwel alles. Het restje boven de voorspelling, 0,008, past binnen de ruis. Het zou ook kunnen wijzen op een iets groter aandeel klasse 2 in de test dan 20%, of op een kleine winst in klasse 1 die de holdout met $n = 159$ niet scherp kon meten (interval $[-0{,}033;\,+0{,}040]$).
+
+### De vertaling naar het klassement, nu met vier pijplijnpunten
+
+| Versie | Voorspelling (holdout, c3=0) | Publiek | Verschil |
+|---|---:|---:|---:|
+| Productie | 0,177 | 0,177 | 0,000 |
+| V4 | 0,262 | 0,263 | +0,001 |
+| V6 | ≈ 0,29 (ontwikkeldeel) | 0,298 | ≈ +0,008 |
+| V7 | 0,293 | 0,303 | +0,010 |
+
+De gemiddelde absolute fout over de vier punten is 0,005, kleiner dan de ruis op het klassement. De richting van de rest is wel consistent: de holdout onderschat de laatste stappen licht. Dat past bij de verklaring dat de testmoleculen (timsTOF, energiereeksen) iets beter bij de rangschikker passen dan de openbare bibliotheekspectra in de toets.
+
+![Figuur 49.5. Kalibratie: de vertaling met klasse 3 als nul tegen de officiële score. Productie, V4 en V7 liggen binnen de ruisband rond de diagonaal.](figuren/fig05_kalibratie_klasse3_nul.png)
+
+### Wat V6 en V7 samen leren
+
+- **Theorie boven bibliotheek, gemeten.** De score steeg toen de volgorde werd overgedragen van een regel die bibliotheektreffers voorrang geeft, naar een model dat vingerafdruk, fragmenten en bibliotheek samen weegt. Die steeg verder toen de laatste harde bibliotheekregel verdween. Dat is de richting die de eigenaar vroeg: bibliotheekherkenning verwerken, maar er niet zwaar op leunen. De rangschikker leunt voor 41% van zijn belang op bibliotheekkenmerken (hoofdstuk 52). Bij de oude fusiescore met poort besliste boven de drempel de bibliotheektreffer alleen.
+- **Zero-trust werkt.** Beide inzendingen gebruiken uitsluitend eigen code, eigen modellen en datasets uit primaire bronnen. Ze verslaan de beste inzending met een asset van een derde partij (V5, 0,284) met 0,014 tot 0,019.
+- **Vensters dragen.** Beide scores vielen binnen hun vooraf vastgelegde venster. Na zes klassementspunten is geen enkel venster gemist.
+- **Wat volgt.** V8 (R+fp+V4 plus eigen prior) was al vóór deze uitslag vastgelegd en blijft zo. Wisselen op een verschil van 0,005 zou selecteren op ruis. De vastgelegde opvolger is R+fp plus eigen prior, zonder poort, met een venster van 0,29 tot 0,35 en een voorspelling van ongeveer 0,317.
+
 ## Rangschikker en kenmerken (niveau C, alleen ontwikkelbewijs)
 
-De volgende metingen komen van domeinvreemde panelen. Ze tonen richting en grootte, maar mogen volgens de vangrail van Codex geen productiebeslissing dragen. Het natuurproductprotocol beslist. Het is nog niet doorgerekend.
+De metingen in deze sectie komen van domeinvreemde panelen. Ze tonen richting en grootte, maar mogen volgens de vangrail van Codex geen productiebeslissing dragen. De beslissing komt van het natuurproductprotocol, waarvan de uitkomst in de volgende sectie staat.
 
 ### De klassengemengde rangschikker met vingerafdrukkenmerken
 
@@ -184,6 +282,36 @@ De verdeling van de winst over de kenmerken in de gegroeide bomen, het gewicht v
 | Overige kenmerken | 14,0% |
 
 De nieuwe rangschikker bouwt dus voort op de oude en corrigeert die vooral met fragmentdekking en bibliotheekmarges.
+
+## De beslissing op het natuurproductprotocol (niveau D)
+
+Op 21 november is het natuurproductprotocol doorgerekend: 1.117 identiteiten voor training en 710 voor evaluatie. De winnaar is op het ontwikkeldeel gekozen volgens de vooraf vastgelegde regel. Dat werd R+fp, de klassengemengde rangschikker met de kenmerken van het foldveilige vingerafdruknetwerk. Daarna is de holdout één keer geopend voor de winnaar, V4 en de productieversie.
+
+| R+fp min V4, holdout | Schoon | Verstoord |
+|---|---|---|
+| Klasse 1 (n = 159) | +0,004 [−0,033; +0,040] | +0,007 [−0,039; +0,052] |
+| Klasse 2 (n = 300) | **+0,154 [+0,118; +0,192]**, 146 W / 34 V | **+0,110 [+0,073; +0,148]** |
+| Klasse 3 (n = 300) | **+0,146 [+0,113; +0,181]**, 148 W / 32 V | **+0,125 [+0,088; +0,162]** |
+
+De ontwikkelresultaten op de domeinvreemde panelen hierboven worden daarmee bevestigd op de juiste chemie en op identiteiten die bij geen enkele keuze zijn gebruikt. De rangschikker herstelt het verlies dat de vaste regel voor sterke treffers in klasse 2 en 3 veroorzaakt, zonder klasse 1 te schaden.
+
+Er valt één opvallende waarneming te melden. De vertaling met klasse 3 op nul geeft op deze holdout 0,177 voor de productieversie en 0,262 voor V4. Op het klassement scoorden die twee versies 0,177 en 0,263. De formule is op 19 november achteraf gekozen, dus dit bewijst haar niet. Maar zij past nu op twee punten, op een vers protocol. Voor R+fp voorspelt zij 0,293, nog zonder de documentatieprior.
+
+![Figuur 5. De vertaling met klasse 3 op nul, berekend op de holdout, tegen de officiële score. Beide gemeten punten liggen binnen de ruis van het klassement; R+fp is een voorspelling.](figuren/fig05_kalibratie_klasse3_nul.png)
+
+**De documentatieprior bovenop R+fp.** Die combinatie was nergens getoetst. Daarom is vooraf vastgelegd dat de prior alleen wordt overgenomen als hij op het ontwikkeldeel onder alle drie de vertaalformules wint, ook onder verstoring, en geen klasse meer dan 0,01 kost. De holdout is daarbij niet opnieuw gelezen.
+
+| R+fp met prior min R+fp, ontwikkeldeel | Schoon | Verstoord |
+|---|---|---|
+| Klasse 1 | +0,051 [+0,015; +0,092] | +0,094 [+0,048; +0,141] |
+| Klasse 2 | +0,062 [+0,034; +0,090] | +0,084 [+0,056; +0,114] |
+| Klasse 3 | +0,076 [+0,048; +0,105] | +0,091 [+0,061; +0,121] |
+
+![Figuur 4. Links: R+fp tegen V4 op de holdout, die één keer is geopend. Rechts: de prior bovenop R+fp op het ontwikkeldeel. Punten zijn verschillen, lijnen 95%-intervallen.](figuren/fig04_holdout_en_prior.png)
+
+De prior wordt overgenomen. Bovenop de rangschikker is zijn effect groter dan bovenop V4, waar het +0,024 tot +0,040 was. Hij herstelt bovendien het zwakke punt van R+fp: de verstoorde klasse 1 stijgt van 0,578 naar 0,671. Een controle in dezelfde run reproduceerde de replay van Codex voor V5 min V4 exact.
+
+Een verwachting voor het klassement volgt uit twee stappen. De holdout geeft voor R+fp 0,293. De prior wint op het ontwikkeldeel +0,025 in dezelfde vertaling. Op V4 was de verhouding tussen klassement en ontwikkeldeel voor de prior ongeveer 0,64, zodat +0,016 een redelijke schatting is. Dat geeft ongeveer 0,31, met een vooraf vastgelegd venster van 0,27 tot 0,35. Dit is een verwachting, geen meting.
 
 ## Het neurale vingerafdruknetwerk: RMSE, Brier, isomeer-MRR en accuratie
 
@@ -245,8 +373,22 @@ Een volledige attributie noemt ook wat is geprobeerd en niets opleverde of schad
 | Herhalingskenmerken | −0,011 tot +0,006, geen winst | C |
 | Fragmentkenmerken v2 | Nul in versie 3, +0,02 in de ablatie van Codex; niet vastgesteld | C |
 | Eén-knopsvarianten in een openbare pijplijn (60 armen, alexchilton) | Hoogstens +0,006, 34 van de 60 verloren tot −0,047 | Extern |
+| Ruiscorrectie E1a: pieken boven de precursor weg | Schoon +0,001, verstoord −0,005 (R+fp+pop) | D, ontwikkeldeel |
+| Ruiscorrectie E1b: E1a plus ontisotopen plus top 6 per 50 Da | Schoon +0,002, verstoord −0,004; met de V4-regel verstoord −0,014 | D, ontwikkeldeel |
+| Zuivering QEC-1 (herhalingscode over spectra van één molecuul) | Schoon −0,006, verstoord −0,008, slechtste klasse −0,009 | D, ontwikkeldeel |
+| Cascades C1–C4 (klasserouter, specialisten per niveau) | Geen verbetering op C0; de routers zijn wel informatief | D, ontwikkeldeel |
+| Theoriegewogen rangschikking (T, D, B) | Niet aangenomen | D, ontwikkeldeel |
+| Fragmentterm bovenop R+fp+pop (Codex) | Afgewezen | D, ontwikkeldeel |
 
-Het patroon is duidelijk. Kleine afstellingen van bestaande regels leveren op dit niveau niets meetbaars op. De twee echte stappen kwamen van een nieuw informatiekanaal, of van het vrijgeven van een kanaal dat al bestond maar werd onderdrukt. Het nieuwe kanaal was de documentatieprior. Het vrijgegeven kanaal was de bibliotheektreffer, die er altijd al was maar niet werd vertrouwd.
+Het patroon is duidelijk. Kleine afstellingen van bestaande regels leveren op dit niveau niets meetbaars op. De drie echte stappen hadden elk een andere bron:
+
+- een nieuw informatiekanaal: de documentatieprior;
+- het vrijgeven van een kanaal dat al bestond maar werd onderdrukt: de bibliotheektreffer, die er altijd al was maar niet werd vertrouwd;
+- een betere combinatie van bestaande kanalen per kandidaat: de rangschikker, die vingerafdruk, fragmenten en analogen samen weegt.
+
+**Waarom de filters faalden.** Alle drie de filters op de spectra vóór het model (E1a, E1b en QEC-1) verloren onder verstoring. Ze gooien zwakke pieken weg, en de rangschikker en het vingerafdruknetwerk gebruiken juist die zwakke pieken. Wat voor het oog ruis is, draagt gemiddeld toch informatie over de structuur.
+
+QEC-1 faalde om een tweede, theoretische reden. Een herhalingscode met meerderheidsbeslissing heeft minstens drie onafhankelijke kopieën nodig. De openbare natuurproductspectra in de panelen hebben meestal één of twee spectra per adduct. Met twee kopieën is een echt fragment dat bij één energie hoort niet te onderscheiden van ruis. De les staat in hoofdstuk 58: zuiveren via redundantie heeft alleen zin bij echte energiereeksen, zoals die van de test (20/40/60 eV bij 70 procent van de moleculen). Daar is de route een expert per energie met een poort, niet een filter.
 
 ## Het totaalbeeld
 
@@ -257,17 +399,30 @@ Het patroon is duidelijk. Kleine afstellingen van bestaande regels leveren op di
 | *Samen V4, gemeten* | **+0,086** | Niveau A |
 | Documentatieprior | **+0,021** | Niveau A; niveau D: +0,033 |
 | Twee vlaggen | +0,000 | Niveau A |
-| **Totaal van 0,177 naar 0,284** | **+0,107** | Niveau A |
+| Klassengemengde rangschikker R+fp met de V4-poort, in plaats van de fusiescore, zonder prior (V6 − V4) | **+0,035** | Niveau A; voorspeld +0,032 met de vertaling c3=0 |
+| De V4-poort weghalen bovenop R+fp (V7 − V6) | **+0,005** (ruis) | Niveau A; ontwikkeldeel voorspelde 0 |
+| **Totaal van 0,177 naar 0,303** | **+0,126** | Niveau A |
 
 Op de bouwstenen gemeten, maar nog niet op het klassement:
 
 | Bouwsteen | Effect op de toets | Basis |
 |---|---|---|
-| Klassengemengde rangschikker | Klasse 2 en 3 +0,155 tot +0,161 tegen V4 | Niveau C |
+| Klassengemengde rangschikker met vingerafdruk (R+fp) | Holdout: klasse 2 +0,154, klasse 3 +0,146 tegen V4 | Niveau D, holdout |
+| Documentatieprior bovenop R+fp | Ontwikkeldeel: +0,051 tot +0,076 per klasse | Niveau D, ontwikkeldeel |
 | Vingerafdruknetwerk als kenmerk | +0,035 tot +0,043 per klasse bovenop de rangschikker | Niveau C |
 | Vingerafdruknetwerk zelf | Isomeer-MRR 0,558, top-1 41,7%, RMSE −10,9% | Niveau E |
 | Rangschikker en entropiepoort | Elke klasse +0,03 tot +0,10, schoon en verstoord | Niveau C |
 
-Een ruwe verwachting voor die volgende stap volgt uit dezelfde klassengewichten als hierboven. Een winst van ongeveer 0,15 in klasse 2 levert bij een aandeel van een vijfde ongeveer +0,03 op het klassement. In klasse 3 telt de winst alleen voor moleculen waarvan de juiste structuur in de catalogus staat. Bij de huidige catalogus is dat een minderheid. Dit is een verwachting, geen meting, en zij wordt pas een bewering na de holdout van het natuurproductprotocol en een inzending met een vooraf vastgelegd venster.
+De holdout heeft de rangschikker bevestigd, en het klassement inmiddels ook: V6 haalt 0,298 en V7 0,303. De eigen prior uit de PubChem-FTP van NCBI werd op het ontwikkeldeel geselecteerd. V8 (R+fp+V4 plus eigen prior) scoort officieel 0,294, binnen het vooraf vastgelegde venster 0,29–0,34 maar 0,021 onder de puntvoorspelling 0,315. Ten opzichte van V6 met dezelfde poort is dat −0,004. Deze publieke meting geeft geen bevestiging van de ontwikkelwinst voor de eigen prior; zij is op zichzelf te klein om het algemene effect te schatten.
 
-Wat nog ontbreekt, is ook duidelijk. De tabellen bevatten geen onderdeel dat de juiste structuur in klasse 3 vaker in de kandidatenlijst brengt. Daar ligt, zoals hoofdstuk 47 beschrijft, het grootste deel van de afstand tot de top. Het fusienotebook, dat de kandidatenlijsten van de sterkste openbare pijplijn toevoegt, is de eerste maatregel die op dat gat mikt. Zijn effect is op het moment van schrijven nog niet gemeten.
+Wat nog ontbreekt, is ook duidelijk. De tabellen bevatten geen onderdeel dat de juiste structuur in klasse 3 vaker in de kandidatenlijst brengt. Daar ligt, zoals hoofdstuk 47 beschrijft, het grootste deel van de afstand tot de top.
+
+V6 maakt dat scherp. De rangschikker wint in klasse 3 net zoveel als in klasse 2, maar op het klassement telt alleen klasse 2. Zolang de juiste structuur niet in de lijst staat, levert een betere volgorde in klasse 3 niets op.
+
+Het fusienotebook met de lijsten van een openbare pijplijn mikte op dat gat. Het is op 21 november ingetrokken onder het zero-trustbesluit en nooit ingediend. De eigen routes naar klasse 3 zijn:
+
+- de biochemische uitbreiding van natuurproducten (eigen bouw uit COCONUT, CC0);
+- het eigen PubChem-kanaal met formulegrens (T10);
+- op de server een eigen voorwaarts spectrummodel (backlog G5).
+
+Pas een maatregel die de dekking in klasse 3 verhoogt, kan de score richting de goudgrens van ongeveer 0,504 brengen.
