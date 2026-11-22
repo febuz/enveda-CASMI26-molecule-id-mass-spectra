@@ -2,7 +2,7 @@
 
 **Snapshot:** 22 November 2026 (Europe/Amsterdam)
 **Purpose:** Track whether the class-panel model predicts the public leaderboard, using fixed rules rather than tuning against each result.
-**Status:** V8 completed at public MRR@25 0.294 (Kaggle CLI, 22 November).
+**Status:** V9 scored 0.313 public MRR@25. Submission 58699932 ran version 2 of develuse/casmi26-own-rfp-pop.
 
 ## Theoretical model
 
@@ -34,6 +34,7 @@ For the public score forecast, we retain the public-score noise allowance of abo
 | V6 / 58687075 | R+fp with V4 gate; own inputs | ≈0.290, window 0.25–0.32 | 0.298 | ≈+0.008 | Reconstructed c3=0 forecast; no sealed-holdout point |
 | V7 / 58687119 | R+fp, no gate or prior; own inputs | 0.293, window 0.27–0.32 | 0.303 | +0.010 | Prospective holdout forecast, matched |
 | V8 / 58691314 | R+fp + V4 gate + own NCBI prior, weight 0.15 | 0.315 primary; sensitivity 0.312 from rounded table effect; window 0.29–0.34 | **0.294** | **−0.021** | Prospective point forecast overpredicted; inside registered window |
+| V9 / 58699932 | R+fp, own prior v2, no gate | Original 0.317, updated before submission to 0.305 after V8, window 0.29–0.35 | **0.313** | +0.008 vs updated, −0.004 vs original | +0.010 over V7 (+3.30%) |
 
 Historical V1 and V2 (refs 58383900 and 58385027) failed in the hidden rerun before a valid score was available. They are excluded from forecast-error calculations. V5b is not treated as an independent model family. V6 and V7 are also correlated because they share the same ranker; their residuals are recorded but not treated as two independent calibration trials.
 
@@ -62,7 +63,7 @@ V8 follow-up:
 3. Keep the existing model unchanged for the next candidate. Use V8 as a prospective calibration check, not a tuning target.
 4. Only after more independent feature families accumulate, compare the fixed model against a predeclared hierarchical/shrinkage calibration. Keep the simple model if the new calibration does not improve leave-one-family-out absolute error.
 
-## Candidate prepared for the next window
+## Archived parallel implementation of the V9 candidate
 
 The prepared candidate removes the V4 hard gate and uses **R+fp + own-pop**. This follows the prior pre-registration (forecast ≈0.317, guardrail 0.29–0.35) and the observation that the R+fp ranker already contains library-hit features: V6 (with gate) scored 0.298 and V7 (without gate) scored 0.303, while their development c3=0 scores were essentially equal. Because their difference is within leaderboard noise, this is a parsimony decision supported by feature redundancy, not a claim that removing the gate caused a reliable +0.005 gain.
 

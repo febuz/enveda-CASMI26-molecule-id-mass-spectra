@@ -98,6 +98,24 @@
       "status": "scored",
       "forecast_residual": -0.021,
       "score_source": "Kaggle CLI submissions table 2026-11-22"
+    },
+    {
+      "label": "V9",
+      "ref": 58699932,
+      "kernel": "develuse/casmi26-own-rfp-pop",
+      "kernel_version": 2,
+      "forecast": 0.305,
+      "earlier_forecast": 0.317,
+      "window": [
+        0.29,
+        0.35
+      ],
+      "actual_public": 0.313,
+      "forecast_residual": 0.008,
+      "earlier_forecast_residual": -0.004,
+      "status": "scored",
+      "public_delta_vs_best_previous": 0.01,
+      "score_source": "Kaggle submissions API / daily_slots/2026-11-22.json"
     }
   ],
   "excluded": [
@@ -113,7 +131,17 @@
       "reason": "target-in-catalogue guarantee and selected panel make it non-comparable to hidden leaderboard"
     }
   ],
-  "next_candidate": {
+  "next_research_lead": {
+    "name": "JEPA embedding pre-filter",
+    "status": "theory only; excluded from the prepared candidate",
+    "promotion_gates": {
+      "recall_at_200_class_1_2_min": 0.99,
+      "mrr_noninferiority_delta_min": -0.005,
+      "fragment_stage_speedup_min": 5.0,
+      "evaluation": "fresh panel; end-to-end timing; no leaderboard tuning"
+    }
+  },
+  "parallel_unsubmitted_v9_notebook": {
     "label": "V9 candidate",
     "configuration": "R+fp + own NCBI prior (weight 0.15), no V4 hard gate",
     "forecast": 0.317,
@@ -141,15 +169,5 @@
     "status": "private v1 commit passed; v2 documentation-only update read back from Kaggle; not officially submitted",
     "code_cells_sha256": "8cb40cc95b3f256acc38648e836907bd7f2e455c7d85022659041c762f9466ea",
     "cross_provider_parity": "Colab not run in this session"
-  },
-  "next_research_lead": {
-    "name": "JEPA embedding pre-filter",
-    "status": "theory only; excluded from the prepared candidate",
-    "promotion_gates": {
-      "recall_at_200_class_1_2_min": 0.99,
-      "mrr_noninferiority_delta_min": -0.005,
-      "fragment_stage_speedup_min": 5.0,
-      "evaluation": "fresh panel; end-to-end timing; no leaderboard tuning"
-    }
   }
 }
