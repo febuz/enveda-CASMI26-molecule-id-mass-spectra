@@ -1,0 +1,157 @@
+# Biosynthetische kandidaatgeneratie voor de onbekende klasse: theorie, schatting en optimale inzet
+
+Dit hoofdstuk geeft een volledige theoretische en empirische behandeling van de route die klasse 3 voor het eerst bereikbaar maakt (toets T9, hoofdstuk 49, stap 5). Klasse 3 is ongeveer 55% van de test en telde tot nu toe als nul. We formaliseren drie dingen:
+
+1. de kandidaatgeneratie als bereikbaarheid in een transformatiegraaf;
+2. de afruil tussen dekking en verdunning, met een gesloten uitdrukking;
+3. de poort E1c als Bayesiaanse beslisregel.
+
+Daarna schatten we de parameters op onze eigen gegevens. Daaruit volgt een robuustheidsuitspraak: hoe ver mag de werkelijkheid van de test afwijken voordat de route verlies oplevert?
+
+## 1. Het identificeerbaarheidsprobleem
+
+Een ranglijst kan een structuur alleen goed plaatsen als die structuur in de kandidatenverzameling $\mathcal{C}$ zit. Voor een query $x$ met juiste structuur $s^\ast$ geldt
+
+$$
+\mathbb{E}\big[\mathrm{RR}(x)\big] = \Pr(s^\ast\in\mathcal{C})\cdot\mathbb{E}\big[\mathrm{RR}(x)\mid s^\ast\in\mathcal{C}\big]
+$$
+
+Voor klasse 3 is per definitie $\Pr(s^\ast\in\mathcal{C}_{\mathrm{cat}}) = 0$: de stof staat in geen catalogus. Hoe goed de rangschikker ook is, de bijdrage blijft nul. Dat is de formele inhoud van stelling 1 van deze monografie. Klasse 3 wordt alleen bereikbaar door $\mathcal{C}$ uit te breiden met structuren die niet in een database staan, maar wel **waarschijnlijk** zijn.
+
+## 2. Chemische ruimte als transformatiegraaf
+
+Laat $\mathcal{S}$ de verzameling bekende natuurproducten zijn (COCONUT, 479.361 ouders) en $\mathcal{R}$ een verzameling biochemische maatwerkreacties. Elke reactie is als SMARTS-herschrijfregel gecodeerd:
+
+$$
+\mathcal{R} = \{\text{O-methylering},\ \text{O-demethylering},\ \text{arom. hydroxylering},\ \text{O-glucosylering},\ \text{O-sulfatering},\ \text{O-acetylering}\}
+$$
+
+Elke $r\in\mathcal{R}$ beeldt een structuur af op een eindige verzameling producten $r(s)$. Dat definieert een gerichte graaf $G = (V, E)$ met $(s\to t)\in E \iff \exists r: t\in r(s)$. De expansie van orde $k$ is de verzameling knopen binnen $k$ stappen:
+
+$$
+\mathcal{E}_1(\mathcal{S}) = \bigcup_{s\in\mathcal{S}}\ \bigcup_{r\in\mathcal{R}} r(s)\setminus\mathcal{S}, \qquad \mathcal{E}_{k}(\mathcal{S}) = \mathcal{E}_1\big(\mathcal{S}\cup\mathcal{E}_{k-1}(\mathcal{S})\big)
+$$
+
+**Regeneratie is bereikbaarheid.** Een achtergehouden natuurproduct $x\notin\mathcal{S}$ wordt teruggevonden als er een ouder $s\in\mathcal{S}$ en een reactie $r$ bestaan met $x\in r(s)$. Dat gebeurt precies als $x$ een *biosynthetische buur* heeft in de bekende verzameling. De regeneratiekans is dan
+
+$$
+\rho_1 = \Pr\big(\exists\, s\in\mathcal{S}, r\in\mathcal{R}: x\in r(s)\big) = \Pr\big(\deg^{-}_{G}(x)\ \ge 1\ \text{binnen}\ \mathcal{S}\big)
+$$
+
+Dat is de kans dat $x$ minstens één binnenkomende kant heeft vanuit $\mathcal{S}$. Natuurproducten zijn in biosynthetische families georganiseerd. Methyleringsreeksen, glycosideseries en hydroxyleringsvarianten van één skelet komen veel voor. Daarom is de graaf sterk geclusterd en is $\rho_1$ voor "centrale" natuurproducten hoog.
+
+**Schatting.** De 324 NP-ontwikkelidentiteiten werden uit $\mathcal{S}$ gehaald en uit de verzameling "al bekend, verwerp" (fase 1, AUDIT). Daarna werden er 79 teruggevonden. De Wilson-schatter geeft
+
+$$
+\hat{\rho}_1 = \frac{79}{324} = 0{,}244, \qquad \mathrm{CI}_{95\%}^{\mathrm{Wilson}} = \left[\frac{\hat\rho + \frac{z^2}{2n} \mp z\sqrt{\frac{\hat\rho(1-\hat\rho)}{n} + \frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}\right] = [0{,}200;\ 0{,}293]
+$$
+
+Per reactie, waarbij één identiteit via meerdere reacties terug kan komen: O-demethylering 31, O-methylering 26, aromatische hydroxylering 19, O-acetylering 15, O-glucosylering 13. De volgorde past bij de biosynthese. Methyltransferasen en cytochroom-P450-hydroxylasen behoren tot de meest gebruikte maatwerkenzymen in de natuurproductchemie.
+
+![Figuur 81.1. Links: regeneratie per reactie met Wilson-betrouwbaarheidsintervallen (n = 324). Rechts: het verdunningsmodel; de verwachte bijdrage van een teruggevonden waarheid daalt met het aantal concurrerende kandidaten N, voor verschillende waarden van q. Het gemeten punt bepaalt q̂ ≈ 0,0046.](figuren/phd81_regeneratie_verdunning.png)
+
+## 3. Het verdunningsmodel
+
+Expansie voegt ook **valse** kandidaten toe. Neem aan dat de waarheid in de lijst staat, en dat er $N$ concurrenten zijn die elk onafhankelijk met kans $q$ boven de waarheid uitkomen. De rang is dan $R = 1 + X$ met $X\sim\mathrm{Bin}(N, q)$. Zonder afkapping geldt de gesloten vorm
+
+$$
+\mathbb{E}\!\left[\frac{1}{R}\right] = \sum_{j=0}^{N}\binom{N}{j}\frac{q^{j}(1-q)^{N-j}}{j+1} = \frac{1}{(N+1)q}\sum_{j=0}^{N}\binom{N+1}{j+1}q^{j+1}(1-q)^{N-j} = \frac{1-(1-q)^{N+1}}{(N+1)\,q}
+$$
+
+De middelste stap gebruikt $\binom{N}{j}\frac{1}{j+1} = \frac{1}{N+1}\binom{N+1}{j+1}$, en de som is $1 - (1-q)^{N+1}$ (binomium zonder de term $j' = 0$).
+
+Voor MRR@25 komt er een afkapping bij: $M(N, q) = \sum_{j=0}^{24}\binom{N}{j}q^j(1-q)^{N-j}/(j+1)$.
+
+**Schatting van $q$.** In fase 2 was de gemiddelde reciproque rang van de *teruggevonden* waarheden ongeveer $0{,}128/0{,}237\approx 0{,}54$, bij ongeveer 300 concurrenten (catalogus en expansie samen). Los $M(300, q) = 0{,}54$ op:
+
+$$
+\hat{q}\approx 0{,}0046
+$$
+
+Een willekeurige extra kandidaat verslaat de waarheid dus in ongeveer één op de 216 gevallen. Dat is de maat voor de onderscheidingskracht van de rangschikker tussen de echte stof en biosynthetische familieleden, die vaak isomeren zijn.
+
+**Gevolg voor een tweede expansiestap.** Een tweede stap vergroot de dekking: $\rho_2\ge\rho_1$. Ze vermenigvuldigt ook de kandidaten met de vertakkingsfactor $b\approx 5{,}8$ producten per ouder. Met $N\approx 1000$ geeft het model $M(1000, \hat q)\approx 0{,}21$, minder dan de helft van 0,54. Een tweede stap loont daarom alleen als
+
+$$
+\frac{\rho_2}{\rho_1} > \frac{M(N_1,\hat q)}{M(N_2,\hat q)} \approx \frac{0{,}54}{0{,}214}\approx 2{,}5
+$$
+
+De dekking moet dan bijna drievoudig worden. Dat is onwaarschijnlijk: de tweede stap voegt vooral verre familieleden toe. Daarom is een **geleide** tweede stap nodig, die alleen kandidaten met een hoge voorafkans toevoegt (paragraaf 7).
+
+## 4. De afweging tussen dekking en verdunning
+
+Neem de klassenaandelen $\pi = (\pi_1, \pi_2, \pi_3) = (0{,}25;\ 0{,}20;\ 0{,}55)$. Voegen we $K$ expansiekandidaten toe, dan is de verwachte verandering van de publieke score
+
+$$
+\Delta(K) = \underbrace{\pi_3\,\rho(K)\,M(N_3 + K, q_3)}_{\text{winst in klasse 3}} \;-\; \sum_{c\in\{1,2\}}\pi_c\Big[M(N_c, q_c) - M(N_c + K, q_c)\Big]
+$$
+
+De eerste term is de nieuwe dekking maal de kwaliteit van de rangschikking binnen die dekking. De tweede term is de verdunning van klassen die al bereikbaar waren. De optimale $K$ volgt uit $\partial\Delta/\partial K = 0$:
+
+$$
+\pi_3\Big[\rho'(K)\,M + \rho(K)\,\partial_N M\Big] = \sum_{c}\pi_c\,\big|\partial_N M(N_c+K, q_c)\big|
+$$
+
+Expansie is zinvol zolang de marginale dekking per toegevoegde kandidaat de marginale verdunning in de andere klassen overtreft.
+
+**Gemeten waarden.** Met $K\approx 245$ per molecuul was de verdunning $\Delta m_1 = -0{,}014$ en $\Delta m_2 = -0{,}001$. De winst in klasse 3 was $\mathrm{MRR}_{\mathrm{nieuw}} = 0{,}128$. Klasse 2 lijdt nauwelijks: daar staat de waarheid al met een sterk rangschikkersignaal in de lijst, en $q_2$ is klein. Klasse 1 verliest iets meer, omdat een deel van de bibliotheektreffers een expansiefamilielid met een gelijkend spectrum naast zich krijgt.
+
+## 5. De poort E1c als Bayesiaanse beslissing
+
+Voor één query $x$ is de verwachte winst van expansie
+
+$$
+g(x) = P(c_3\mid x)\,\rho\,M_3 - P(c_1\mid x)\,\delta_1 - P(c_2\mid x)\,\delta_2
+$$
+
+Daarin is $\delta_c$ het verwachte verdunningsverlies voor een query van klasse $c$. Voeg de expansie toe als $g(x) > 0$. Omdat $\delta_2\approx 0$ en $P(c_3\mid x)\approx 1 - P(c_1\mid x) - P(c_2\mid x)$, is dat bij benadering
+
+$$
+P(c_1\mid x) < \tau^\ast = \frac{\rho M_3}{\rho M_3 + \delta_1}\cdot\big(1 - P(c_2\mid x)\big)
+$$
+
+Een sterke bibliotheektreffer is een monotone aanwijzing voor $P(c_1\mid x)$. Een drempel op $d_{\max}$ (E1c: 0,5) is daarom een benadering van deze optimale regel. De meting volgt de theorie: E1c (+0,068) is iets beter dan E1 (+0,066), omdat het verdunningsverlies in klasse 1 halveert (−0,007 tegen −0,014). Het verschil is klein, omdat $\delta_1$ al klein was.
+
+## 6. Robuustheid: wanneer wordt de route nadelig?
+
+De grootste onzekerheid is de **overdracht**. Is de nieuwe klasse van de test even dicht bij COCONUT als natuurproducten uit openbare bibliotheken? Die zijn naar bekende families scheefgetrokken. Noem de onbekende regeneratiekans op de test $\rho_{\mathrm{test}}$. Uit paragraaf 4 volgt
+
+$$
+\Delta\widehat{\mathrm{LB}}(\rho_{\mathrm{test}}) \approx 0{,}55\cdot\rho_{\mathrm{test}}\cdot 0{,}54 - \underbrace{(0{,}25\cdot 0{,}014 + 0{,}20\cdot 0{,}001)}_{0{,}0037}
+$$
+
+Het omslagpunt is
+
+$$
+\rho_{\mathrm{test}}^{\ast} = \frac{0{,}0037}{0{,}55\cdot 0{,}54}\approx 0{,}012
+$$
+
+**De expansie is netto positief zolang op de test meer dan ongeveer 1,2% van de nieuwe moleculen terug te vinden is.** Op het ontwikkeldeel was dat 24,4%, twintig keer zoveel. Zelfs bij een tienvoudig slechtere overdracht ($\rho_{\mathrm{test}} = 0{,}024$) blijft er een kleine winst ($\approx +0{,}003$). Bij de helft ($\rho_{\mathrm{test}} = 0{,}12$) is de winst $\approx +0{,}032$. Dit is de wiskundige reden waarom T9 als inzending vooraf is vastgelegd, ondanks de onzekere overdracht. Het risico is asymmetrisch klein.
+
+## 7. Plaats in de literatuur en de volgende stap
+
+Regelgebaseerde voorspelling van metabolieten en biotransformaties heeft een lange geschiedenis:
+
+- BioTransformer voorspelt menselijke en microbiële metabolisme- en biotransformatieproducten met reactieregels en machine learning (Djoumbou-Feunang e.a., 2019).
+- De MINE-databases breiden metabolische databases uit met producten van enzympromiscuïteit, uitdrukkelijk om onbekenden in ongerichte metabolomics te kunnen benoemen (Jeffryes e.a., 2015).
+- De ouderverzamelingen komen uit open natuurproductdatabases: COCONUT (Sorokina e.a., 2021) en LOTUS (Rutz e.a., 2022).
+
+Wat dit hoofdstuk toevoegt, zijn drie onderdelen voor deze toepassing:
+
+1. een vooraf vastgelegde **regeneratietoets** met een echte "nieuwe" conditie, waarbij de waarheid uit de catalogus is gehaald;
+2. een **gesloten verdunningsmodel** waarmee de parameter $q$ uit één meting te schatten is;
+3. een **beslisregel** per query, met de bijbehorende robuustheidsgrens.
+
+**Volgende stap: een geleide tweede stap met reactievoorafkansen.**
+
+- Laat $P(r)$ de relatieve frequentie van reactie $r$ zijn onder de teruggevonden identiteiten. Geef elk product $t = r_2(r_1(s))$ een gewicht $P(r_1)P(r_2)\cdot\mathrm{pop}(s)$.
+- Neem alleen de producten met de hoogste gewichten op, zodat $N$ beperkt blijft terwijl $\rho$ stijgt.
+- Volgens paragraaf 3 is dat de enige manier waarop een tweede stap kan lonen. Dit is als vervolgtoets vastgelegd.
+
+*Bronnen:*
+
+- Djoumbou-Feunang, Y. et al. (2019). BioTransformer: a comprehensive computational tool for small molecule metabolism prediction and metabolite identification. *Journal of Cheminformatics* 11, 2.
+- Jeffryes, J.G. et al. (2015). MINEs: open access databases of computationally predicted enzyme promiscuity products for untargeted metabolomics. *Journal of Cheminformatics* 7, 44.
+- Sorokina, M. et al. (2021). COCONUT online: Collection of Open Natural Products database. *Journal of Cheminformatics* 13, 2.
+- Rutz, A. et al. (2022). The LOTUS initiative for open knowledge management in natural products research. *eLife* 11, e70780.
+- Wilson, E.B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association* 22, 209–212.

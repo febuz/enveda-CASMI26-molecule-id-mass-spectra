@@ -36,7 +36,8 @@ Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, b
 | **V6** | **Klassengemengde rangschikker R+fp met de V4-poort; alleen eigen assets, geen prior** | **0,298** | **+0,014 op V5; +0,035 op V4** | **+4,9%** | getroffen (Codex) |
 | **V7** | **R+fp zonder poort en zonder prior; alleen eigen assets** | **0,303** | **+0,005 op V6; +0,040 op V4** | **+1,7%** | **0,27–0,32, getroffen** |
 | V8 | V6 plus eigen documentatieprior uit PubChem (NCBI-FTP) | 0,294 | −0,004 tegenover V6 | −1,3% | 0,29–0,34 |
-| **Totaal tot nu toe** | | | **+0,126** | **+71,2%** | |
+| **V9** | **R+fp plus eigen prior v2, zonder poort** | **0,313** | **+0,010 op V7** | **+3,3%** | **0,29–0,35, getroffen** |
+| **Totaal tot nu toe** | | | **+0,136** | **+76,8%** | |
 
 Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden. De stap van V4 naar V7 is ongeveer 5 eenheden, zonder prior.
 
@@ -223,6 +224,45 @@ De gemiddelde absolute fout over de vier punten is 0,005, kleiner dan de ruis op
 - **Zero-trust werkt.** Beide inzendingen gebruiken uitsluitend eigen code, eigen modellen en datasets uit primaire bronnen. Ze verslaan de beste inzending met een asset van een derde partij (V5, 0,284) met 0,014 tot 0,019.
 - **Vensters dragen.** Beide scores vielen binnen hun vooraf vastgelegde venster. Na zes klassementspunten is geen enkel venster gemist.
 - **Wat volgt.** V8 (R+fp+V4 plus eigen prior) was al vóór deze uitslag vastgelegd en blijft zo. Wisselen op een verschil van 0,005 zou selecteren op ruis. De vastgelegde opvolger is R+fp plus eigen prior, zonder poort, met een venster van 0,29 tot 0,35 en een voorspelling van ongeveer 0,317.
+
+## Stap 4: de eigen prior, en waarom de poort haar blokkeerde
+
+De eigen documentatieprior is zelf herbouwd uit de PubChem-FTP van NCBI. Hij komt op rangniveau overeen met de prior van een derde partij: Spearman 0,985 en Pearson 0,990 op 695.390 gedeelde sleutels. Alleen het PubMed-deel wijkt af (Spearman 0,45).
+
+De prior is twee keer op het klassement gemeten (V8 hoort bij Codex, V9 bij Claude):
+
+| Paar | Zonder prior | Met eigen prior | Verschil |
+|---|---:|---:|---:|
+| met V4-poort (V6 → V8) | 0,298 | 0,294 | −0,004 |
+| zonder poort (V7 → V9) | 0,303 | **0,313** | **+0,010** |
+
+**Oorzaak.** Met de poort beslist bij een sterke treffer de bibliotheek, en daarvóór de prior niet. Zonder poort mag de prior de rangschikker bij twijfelgevallen overstemmen. Volgens het ontwikkeldeel zijn dat vooral klasse 2 en 3, waar het spectrum weinig zegt. Dezelfde laag levert dus alleen iets op als er geen harde regel bovenop ligt.
+
+**Kalibratie.** Het ontwikkeldeel voorspelde voor V9: 0,303 + 0,64 × 0,022 = 0,317. Het klassement gaf 0,313.
+
+## Stap 5: klasse 3 wordt bereikbaar (T9)
+
+Tot nu toe telde klasse 3, ongeveer 55% van de test, als nul. De juiste stof staat in geen enkele catalogus. T9 brengt het antwoord alsnog in de lijst.
+
+**Fase 1, de dekking.** Neem de 324 NP-ontwikkelidentiteiten uit de catalogus en uit de ouderverzameling. Pas daarna één biochemische maatwerkstap toe op de overige 479.361 COCONUT-natuurproducten. De stappen zijn hydroxylering, O-methylering en -demethylering, glucosylering, sulfatering en acetylering. Het resultaat zijn 2,76 miljoen nieuwe structuren. **24,4% van de achtergehouden identiteiten komt terug.**
+
+**Fase 2, de rangschikking.** Op 300 identiteiten draait een echte "nieuwe" conditie: de waarheid is uit de catalogus gehaald en de expansie is toegevoegd. De bevroren R+fp-rangschikker met eigen prior gaf dit:
+
+| | Klasse 1 | Klasse 2 | MRR nieuw (klasse 3) | Vertaald naar klassement |
+|---|---:|---:|---:|---:|
+| E1: ouderprior pop(ouder) − 1 | −0,014 | −0,001 | 0,128 | **+0,066** |
+| E1c: alleen zonder sterke treffer | −0,007 | −0,003 | 0,128 | **+0,068** |
+| E2: plus NP-vlag geërfd | −0,052 | −0,071 | 0,098 | +0,027 |
+
+$$
+\Delta\widehat{\mathrm{LB}}_{\mathrm{E1}} = 0{,}25\cdot(-0{,}014) + 0{,}20\cdot(-0{,}001) + 0{,}55\cdot 0{,}128 = +0{,}066
+$$
+
+Van de teruggevonden waarheden staat 41% op plaats 1. De verdunning in klasse 1 en 2 is klein, omdat de rangschikker bekende stoffen met een bibliotheektreffer bovenaan houdt.
+
+E2 faalt omdat de COCONUT-vlag voor de rangschikker een sterk signaal is. Expansieproducten met die vlag winnen het dan van de juiste catalogusstoffen.
+
+**Voorbehoud.** Is de nieuwe klasse van de test biosynthetisch even dicht bij COCONUT als de natuurproducten uit openbare bibliotheken? Bij half zoveel terugvinding halveert ook de winst. Het klassement van E1 en E1c, slots 2 en 3 op 22 november, moet het uitwijzen.
 
 ## Rangschikker en kenmerken (niveau C, alleen ontwikkelbewijs)
 

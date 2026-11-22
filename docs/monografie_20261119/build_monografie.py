@@ -12,15 +12,49 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+import latex_omml
+
 
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = ROOT / "hoofdstukken"
-OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-21_v10.docx"
+OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-22_v19.docx"
 
 
 def chapter_key(path: Path) -> tuple[int, str]:
     match = re.match(r"(\d+)_", path.name)
     return (int(match.group(1)) if match else 999, path.name)
+
+
+PARTS = [(1, 20, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
+         (30, 48, "Deel II", "Methode, validatie en systeem"),
+         (49, 58, "Deel III", "Resultaten en attributie"),
+         (59, 89, "Deel IV", "Theorie en verdieping"),
+         (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek")]
+FRONT = ROOT / "voorwerk"
+
+
+def number_of(path: Path):
+    n = chapter_key(path)[0]
+    return None if n in (0, 999) or path.parent == FRONT else n
+
+
+def part_of(n):
+    return next((p for p in PARTS if n is not None and p[0] <= n <= p[1]), None)
+
+
+def title_of(path: Path) -> str:
+    return next((line[2:].strip() for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), path.stem)
+
+
+def figures_of(paths: list[Path]):
+    out = []
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            t = line.strip()
+            if t.startswith("![") and "](" in t:
+                cap = t[2:].split("](", 1)[0]
+                out.append((number_of(path), cap.split(". ")[0] + ". " + cap.split(". ")[1].split(".")[0] if cap.count(". ") >= 1 else cap))
+    return out
 
 
 def word_count(paths: list[Path]) -> int:
@@ -43,9 +77,22 @@ def set_page_number(paragraph) -> None:
 
 
 def add_inline(paragraph, text: str) -> None:
-    parts = re.split(r"(\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))", text)
+    # inline LaTeX first (Claude 21-11): $...$ becomes a native Word equation between the text runs
+    pieces = latex_omml.INLINE.split(text)
+    if len(pieces) > 1:
+        for k, piece in enumerate(pieces):
+            if k % 2:
+                if not latex_omml.append_inline(paragraph, piece):
+                    paragraph.add_run(piece).italic = True
+            elif piece:
+                add_inline(paragraph, piece)
+        return
+    parts = re.split(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))", text)
     for part in parts:
         if not part:
+            continue
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            paragraph.add_run(part[2:-2]).bold = True
             continue
         if part.startswith("["):
             match = re.match(r"\[([^\]]+)\]\(([^)]+)\)", part)
@@ -70,14 +117,15 @@ def configure_document(document: Document) -> None:
     section.right_margin = Cm(2.45)
 
     normal = document.styles["Normal"]
-    normal.font.name = "Aptos"
+    normal.font.name = "Palatino Linotype"
     normal.font.size = Pt(11)
     normal.paragraph_format.space_after = Pt(8)
-    normal.paragraph_format.line_spacing = 1.18
+    normal.paragraph_format.line_spacing = 1.25
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
-    for name, size in [("Title", 25), ("Subtitle", 13), ("Heading 1", 18), ("Heading 2", 13)]:
+    for name, size in [("Title", 25), ("Subtitle", 13), ("Heading 1", 18), ("Heading 2", 13), ("Heading 3", 11.5)]:
         style = document.styles[name]
-        style.font.name = "Aptos Display" if name != "Normal" else "Aptos"
+        style.font.name = "Palatino Linotype"; style.font.bold = name.startswith("Heading")
         style.font.size = Pt(size)
         style.font.color.rgb = RGBColor(0, 0, 0)
         style.paragraph_format.space_before = Pt(18 if name.startswith("Heading") else 0)
@@ -120,8 +168,8 @@ def add_cover(document: Document, total_words: int) -> None:
     metadata = document.add_table(rows=4, cols=2)
     metadata.style = "Table Grid"
     entries = [
-        ("Versie", "Conceptmonografie 10"),
-        ("Datum", date(2026, 11, 21).isoformat()),
+        ("Versie", "Conceptmonografie 19 (proefschriftopmaak)"),
+        ("Datum", date(2026, 11, 22).isoformat()),
         ("Omvang", f"{total_words:,} woorden in deze versie".replace(",", ".")),
         ("Status", "Onderzoek in uitvoering; resultaten en voorstellen zijn gescheiden"),
     ]
@@ -137,19 +185,39 @@ def add_cover(document: Document, total_words: int) -> None:
 def add_contents(document: Document, paths: list[Path]) -> None:
     heading = document.add_paragraph("Inhoud", style="Heading 1")
     heading.paragraph_format.space_before = Pt(0)
+    seen = set()
     for path in paths:
-        title = next((line[2:].strip() for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), path.stem)
+        n = number_of(path); part = part_of(n)
+        if part and part[2] not in seen:
+            seen.add(part[2]); ph = document.add_paragraph(style="Normal"); ph.paragraph_format.space_before = Pt(8)
+            run = ph.add_run(f"{part[2]}  {part[3]}"); run.bold = True; run.font.size = Pt(10.5)
         paragraph = document.add_paragraph(style="Normal")
-        paragraph.paragraph_format.left_indent = Cm(0.4)
-        paragraph.paragraph_format.space_after = Pt(2)
+        paragraph.paragraph_format.left_indent = Cm(0.5)
+        paragraph.paragraph_format.space_after = Pt(1)
         paragraph.paragraph_format.line_spacing = 1.0
-        paragraph.add_run(title).font.size = Pt(10)
+        paragraph.add_run((f"{n}   " if n is not None else "") + title_of(path)).font.size = Pt(10)
+    document.add_page_break()
+    figs = figures_of(paths)
+    if figs:
+        document.add_paragraph("Lijst van figuren", style="Heading 1")
+        for n, cap in figs:
+            para = document.add_paragraph(style="Normal"); para.paragraph_format.space_after = Pt(1); para.paragraph_format.line_spacing = 1.0
+            para.add_run(cap).font.size = Pt(9)
+        document.add_page_break()
+
+
+def add_part_page(document: Document, part) -> None:
+    for _ in range(8):
+        document.add_paragraph()
+    p1 = document.add_paragraph(style="Title"); p1.alignment = WD_ALIGN_PARAGRAPH.CENTER; p1.add_run(part[2])
+    p2 = document.add_paragraph(style="Subtitle"); p2.alignment = WD_ALIGN_PARAGRAPH.CENTER; p2.add_run(part[3])
     document.add_page_break()
 
 
-def add_chapter(document: Document, path: Path) -> None:
+def add_chapter(document: Document, path: Path, number=None) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     first_content = True
+    section_no = 0; eq_no = 0
     index = 0
     while index < len(lines):
         raw = lines[index]
@@ -157,16 +225,43 @@ def add_chapter(document: Document, path: Path) -> None:
         index += 1
         if not text:
             continue
+        if text.startswith("$$"):   # display LaTeX (Claude 21-11): $$...$$ on one line or a $$ ... $$ block
+            if text == "$$":
+                block = []
+                while index < len(lines) and lines[index].strip() != "$$":
+                    block.append(lines[index]); index += 1
+                index += 1; formula = "\n".join(block).strip()
+            else:
+                formula = text[2:-2].strip()
+            eq_no += 1
+            if not latex_omml.add_display(document, formula, f"{number}.{eq_no}" if number is not None else None):
+                document.add_paragraph(formula, style="Normal")
+            continue
         if text.startswith("# "):
             if not first_content:
                 document.add_page_break()
-            paragraph = document.add_paragraph(text[2:].strip(), style="Heading 1")
+            paragraph = document.add_paragraph((f"{number}   " if number is not None else "") + text[2:].strip(), style="Heading 1")
             paragraph.paragraph_format.page_break_before = not first_content
             first_content = False
+        elif text.startswith("### "):   # subsections (Claude 22-11): previously rendered literally
+            paragraph = document.add_paragraph(text[4:].strip(), style="Heading 3")
         elif text.startswith("## "):
-            paragraph = document.add_paragraph(text[3:].strip(), style="Heading 2")
+            section_no += 1
+            paragraph = document.add_paragraph((f"{number}.{section_no}   " if number is not None else "") + text[3:].strip(), style="Heading 2")
             if text[3:].strip() == "Resultaten per foutklasse":
                 paragraph.paragraph_format.page_break_before = True
+        elif text.startswith("![") and "](" in text and text.endswith(")"):
+            # figure (Claude 21-11): ![caption](figuren/file.png), path relative to the chapter or the monograph folder
+            caption, source = text[2:-1].split("](", 1)
+            image = next((c for c in (path.parent / source, path.parent.parent / source) if c.exists()), None)
+            if image is not None:
+                document.add_picture(str(image), width=Cm(15.5))
+                document.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+                label = document.add_paragraph(style="Normal")
+                label.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                run = label.add_run(caption)
+                run.italic = True
+                run.font.size = Pt(9)
         elif text.startswith("- "):
             paragraph = document.add_paragraph(style="List Bullet")
             add_inline(paragraph, text[2:])
@@ -218,10 +313,23 @@ def main() -> None:
     document = Document()
     configure_document(document)
     total_words = word_count(paths)
+    print('formulas', latex_omml.prepare(paths))
+    front = sorted(FRONT.glob("*.md")) if FRONT.exists() else []
+    print('formulas (front)', latex_omml.prepare(front))
     add_cover(document, total_words)
+    for path in front:   # stellingen, summary, samenvatting (unnumbered, thesis front matter)
+        if "symbolen" not in path.name:
+            add_chapter(document, path); document.add_page_break()
     add_contents(document, paths)
+    for path in front:
+        if "symbolen" in path.name:
+            add_chapter(document, path); document.add_page_break()
+    current = None
     for path in paths:
-        add_chapter(document, path)
+        n = number_of(path); part = part_of(n)
+        if part and part is not current:
+            document.add_page_break(); add_part_page(document, part); current = part
+        add_chapter(document, path, n)
     document.core_properties.title = "Molecuulidentificatie uit tandemmassaspectra"
     document.core_properties.author = "Edwin Hauwert"
     document.core_properties.subject = "CASMI 2026 conceptmonografie"
