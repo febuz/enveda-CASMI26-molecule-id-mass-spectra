@@ -1,0 +1,1918 @@
+Audit of all CASMI26 work, 19 November 2026
+==========================================
+
+Question: what is wrong with the work so far, what can be done better, and
+which changes actually improve MRR@25, top-1 accuracy and robustness?
+
+Position: official public MRR@25 0.177, rank 4457 of 5503. The gold cut-off is
+0.504 (rank 21). Ranks 126 to 760 are tied at 0.492, almost all forks of one
+public lineage. Daily 1% gains from 0.177 reach about 0.23 by 14 December, so a
+step change is needed rather than steady small steps.
+
+Findings, ranked by likely leaderboard impact
+---------------------------------------------
+
+F1. Validation does not resemble the hidden test (root cause of the gap)
+  * ``make_validation.py`` and every later panel hide **all** spectra of the
+    truth. That simulates only class 2. Class 1, where the test compound has
+    a spectrum from another instrument in the training library, never
+    occurs. Forum estimates put class 1 at about 16–28% of the test.
+  * The truth is always in the candidate catalogue. That explains
+    the 0.609 audit and the 0.40 development MRR, against 0.177 on the LB.
+    The 15 November due diligence already flagged this as M2 and M7; neither
+    was fixed.
+  * The 332 MassBank panel and other library molecules overrate priors.
+    Their precursor m/z is often theoretical, with a median truth error of
+    0.04 ppm against 1.95 ppm on real data. The rejected ranker put 56% of its
+    gain on that feature.
+  * Most panels are 24–256 molecules. The noise floor is about ±0.007 MRR
+    from seed variance and about 0.0025 per molecule on the full test. The
+    FIORA "+2.71%" is +0.011 MRR, about three molecules. The ring router,
+    the quantum experts and the relative ranker showed no gain outside
+    noise.
+
+F2. The reference library drops most possible direct hits
+  * ``build_assets`` keeps **one** spectrum per (identity, polarity), then
+    takes a random sample of **120,000**. The catalogue has 275,810 training
+    identities. More than half of the compounds that could be matched
+    directly (class 1) have no reference spectrum at all.
+  * Keeping one spectrum per compound removes the collision-energy and
+    instrument diversity that cross-instrument matching needs.
+
+F3. A strong library match is not trusted
+  * The score is fusion = 0.25·RRF(analogue) + 0.75·RRF(LambdaRank). The ranker
+    was trained with the truth's spectra hidden, so the ``library`` feature
+    was always about 0 for positives. It never learned that an exact
+    library hit is the answer: a train/serve asymmetry. The public 0.49
+    lineage uses an explicit library-hit gate (``LIB_HIT_GATE``,
+    ``MASS_LIB_TAU=0.9``).
+
+F4. The ranker is underpowered and prior-driven
+  * The LambdaRank was trained on **156 identities**. Ten of its 23 features
+    are global descriptors (logP, TPSA, rings and similar) that encode the
+    candidate prior, not agreement between spectrum and structure.
+  * Spectral similarity is a 0.1 Da binned cosine on √intensity. There is no
+    entropy similarity and no ppm-tolerance peak matching.
+  * FIORA only re-ranks the first 20 candidates of this ranker, so a truth
+    ranked below 20 can never benefit.
+
+F5. Effort went into process, not score
+  * Many hours went into receipts, hashes, PySpark/SynapseML on a few thousand
+    rows, a 9-class ring router (34.8% accuracy, no MRR gain), xTB quantum
+    labels (size-confounded, no MRR gain) and a 100k-word monograph. None of
+    it moved the LB.
+  * The no-local-iteration rule makes every check a Kaggle round trip.
+  * Two official reruns failed (58383900, 58385027). Code reported
+    ``COMPLETE`` even though ``errorDescription`` was set, and this was caught
+    only later.
+
+F6. Metrics
+  * MRR@25 and top-k are ranking metrics. **RMSE does not apply** to them. It
+    is meaningful only for regression sub-tasks (fingerprint or
+    quantum-descriptor surrogates). Classifiers should report
+    log-loss, Brier and ECE. Top-1 is the "accuracy" for identification.
+
+Test design (``experiments/audit_20261119``)
+--------------------------------------------
+
+Kaggle CPU notebook ``develuse/casmi26-audit-class-harness``. It runs the
+frozen production ranker unchanged.
+
+* Identities: **S1** are enveda-np-examples, timsTOF natural products that
+  also have public spectra. **S2** are enveda-180 compounds that have no
+  spectrum in any other library (class-2-like). All 156 ranker-development
+  and 120 audit identities are excluded. Each query uses 1–n timsTOF
+  spectra; n is drawn from the test's spectra-per-molecule distribution and
+  adducts are limited to the test's adducts. S1 uses two draws.
+* Libraries follow the production rule. The evaluated identities'
+  timsTOF rows are removed first, as for real test compounds.
+  ``cap`` = 120k one-per (production), ``full`` = uncapped one-per,
+  ``multi`` = up to 3 spectra per (identity, polarity).
+* Classes: class 1 keeps the truth's public spectra (S1 only). Class 2
+  hides all spectra of the truth. Class 3 also hides every structure with
+  Tanimoto ≥ 0.7. Class 2 and 3 are also reported coverage-adjusted:
+  the truth counts only if it is in COCONUT, because hidden class-2/3
+  compounds are not training structures.
+* Scorings: ``prod`` (production fusion) and ``override``, a
+  pre-registered τ = 0.7 library-hit gate. Diagnostics: analogue-only,
+  ranker-only, and τ sensitivity, which is never used for selection.
+* Conditions: clean, and perturbed (20% peak dropout, 3 ppm jitter,
+  log-normal(0.3) intensity noise, +10% spurious peaks).
+* Statistics: identity-level MRR@25, top-1/5/25, and a 4,000-resample paired
+  bootstrap against production on the same identities. LB proxy =
+  0.28·class1(S1) + 0.20·class2(S2, adjusted) + 0.52·class3(S2, adjusted).
+  The proxy is uncalibrated; production's proxy is compared with its known
+  0.177.
+
+Results (Kaggle CPU v2, 3,197 s, 417 query groups x 2 conditions)
+------------------------------------------------------------------
+
+Library sizes are cap 120,000, full 371,640 and multi 1,024,092. S1 has 110
+identities with 2 draws each; S2 has 197. Values are identity-level MRR@25
+and top-1. The delta is the paired difference from V0, with its 95% bootstrap
+CI.
+
+**LB proxy: selection path disclosed.** The proxy written into the harness
+before results were known used class 2/3 from S2 (coverage-adjusted). It
+gave V0 = 0.110, against the official 0.177. Two alternatives were
+formulated **after** seeing the results:
+
+* class3=0: the class-3 truth is absent from the catalogue;
+* class3=S1: class 3 is taken from S1, coverage-adjusted.
+
+With one LB point and a free choice of formula, a match proves nothing.
+The levels are therefore **not calibrated**. What holds is the ranking:
+V4 is highest under every formula.
+
+=======================  ==============  ==========  ===========
+Variant (clean/pert.)    pre-registered  class3=0    class3=S1
+=======================  ==============  ==========  ===========
+V0 production cap+prod   0.110 / 0.109   0.190/0.183 0.384/0.360
+V1 cap + override 0.7    0.146 / 0.126   0.225/0.199 0.414/0.375
+V3 full + override 0.7   0.195 / 0.148   0.273/0.225 0.468/0.413
+V4a multi + prod         0.094 / 0.104   0.190/0.191 0.420/0.402
+V4 multi + override 0.7  0.208 / 0.167   0.289/0.244 0.489/0.440
+=======================  ==============  ==========  ===========
+
+V4 − V0 lies between +0.06 and +0.11 across all formulas and both conditions.
+V4a against V0 depends on the formula, so it is not robust.
+
+**Pre-registered LB window for V4** (recorded before any submission): public
+MRR@25 **0.22–0.31**. That is 0.177 + [0.06, 0.11], widened by ±0.02 for the
+noise of roughly 130 public molecules. If the result falls outside it, the
+harness does not resemble the test and must be repaired before gate tuning.
+
+**Class 1 (S1, truth has a public cross-instrument spectrum), clean:**
+
+* V0: MRR 0.394, top-1 23.6%. The truth is in the 120k library for
+  only 48% of molecules.
+* V2: the full library raises coverage to 100%, but MRR **falls** to
+  0.356, delta −0.038 [−0.096, +0.017]. The ranker distrusts library hits (F3)
+  and the extra spectra add decoys.
+* V3 full + override: 0.698, delta **+0.304** [+0.231, +0.380], top-1 +37.7 pp.
+* V4 multi + override: **0.744**, delta **+0.350** [+0.275, +0.429],
+  top-1 64.5% (+40.9 pp), wins/losses 74/15.
+* Diagnostics: analogue-only scores 0.517 and beats the fused production
+  score. Ranker-only scores 0.376.
+
+**Class 2/3 (truth spectra hidden), clean:**
+
+* A larger library helps through better analogues. V4a multi + prod scores
+  +0.080 [+0.035, +0.127] on S1 class 2, +0.093 [+0.053, +0.134] on S2
+  class 2, and +0.071 on S1 class 3. All intervals exclude 0.
+* The override hurts when the truth is hidden, because a same-formula
+  isomer with a similar library spectrum gets promoted. On S1 class 2,
+  multi + override (0.401) is 0.080 below multi + prod (0.480), and on S2
+  it is 0.17 lower. τ sensitivity on full: a higher τ reduces this harm,
+  but it also removes the class-1 gain (τ 0.9: class 1 0.410). This is
+  diagnostic only; τ stays 0.7 as pre-registered.
+* S2 coverage: none of the 197 enveda-180-only compounds are in COCONUT.
+  In-catalogue MRR is high (0.78), but the real test cannot reach such
+  structures without another database (training ∪ COCONUT only).
+
+**Robustness (perturbed):**
+
+* All variants lose some score. Multi + prod is the most stable (S1
+  class 2 0.443 against 0.489 clean).
+* The override is noise-sensitive. Class 1 multi + override drops from
+  0.744 to 0.598, because peak dropout and noise push true matches below
+  τ. It still stays +0.209 [+0.147, +0.272] above V0.
+* V0 class 1 only moves from 0.394 to 0.389. It barely uses the library
+  signal, so it has little to lose.
+
+**RMSE.** No RMSE is reported. Every endpoint here is a rank. Top-1 is the
+accuracy measure, and robustness is the perturbed condition.
+
+Conclusions and next steps
+--------------------------
+
+1. F2 and F3 are confirmed and are the largest levers found. Each needs the
+   other: the library fix alone is useless (V2), and the override alone
+   reaches only 48% of class-1 molecules (V1). Expected effect over V0:
+   +0.06 to +0.11, depending on class shares and noise (uncalibrated).
+2. Override harm in classes 2/3 must be gated better. Options:
+   (a) retrain the ranker on class-mixed training data, so class-1
+   positives teach it when a hit is the identity;
+   (b) a margin gate (best direct hit clearly above the second best,
+   or agreement over ≥ 2 spectra);
+   (c) choose τ on a dev split separate from these identities.
+3. Submission candidate V4 (multi library built from train.parquet at
+   runtime + τ 0.7 override). An official submission can calibrate the
+   expected gain against the leaderboard, subject to an explicit go-ahead.
+4. V4 execution check (Kaggle ``develuse/casmi26-v4-library-override`` v1,
+   visible test, **no leaderboard measurement**). The official submission is
+   tracked separately below:
+
+   * Parity: the new LT neighbour path gives the same top-25 as production
+     on 8/8 molecules.
+   * Run: 400 molecules / 1,213 spectra in 2,281 s, including 505 s for the
+     1,024,873-spectrum library. No degraded molecules, no chemistry repairs,
+     no pandas.
+   * Overrides fired for 332/400 molecules. The visible test is a placeholder
+     drawn from train, so this says nothing about the hidden test.
+   * This is execution evidence only. The test is a visible placeholder that
+     overlaps training; it cannot estimate the hidden leaderboard score.
+     The only verified completed public score remains 0.177 for submission
+     58510393 (18 November 2026).
+   * The internal class-1 MRR 0.744 versus production 0.394 is conditional on
+     a public cross-instrument reference spectrum being available. It must not
+     be presented as an overall MRR improvement. On hidden-spectrum classes,
+     the override decreases MRR; the class mixture in the real test is not
+     known from these data.
+5. Even at 0.24–0.29 the predicted score stays far from 0.49 (gold 0.504). The
+   remaining gap is coverage (class 3 / PubChem-only) and isomer ranking.
+   Re-validate the public 0.465/0.492 lineage component by component on
+   this harness, and take over only what holds.
+
+Status update, 19 November 2026
+------------------------------
+
+* The V4 code passed a fresh Kaggle execution check: 400/400 visible molecules,
+  1,213 spectra, 1,024,873 library rows, no degraded molecules, no pandas,
+  frozen model hash matched, and 8/8 sampled production top-25 lists matched.
+  Runtime was 2,281 seconds. This remains execution/parity evidence only.
+* Official submission 58563078 was made with owner authorization. Kaggle still
+  reports it as ``PENDING``; no V4 public score or measured leaderboard delta
+  is available yet. A 1% relative improvement requires a completed score of at
+  least 0.17877.
+* A fresh Kaggle CPU audit, ``develuse/casmi26-margin-consensus-audit`` v1,
+  is running on new hash-selected identities. Its pre-registered rule gates a
+  library override on agreement across spectra, or an exceptional single-hit
+  strength and margin. It has not produced a result and cannot establish a
+  leaderboard gain.
+
+Harness v3: pre-registration (Claude, 19 November 2026, before any v3 result)
+----------------------------------------------------------------------------
+
+The task split was agreed on the agentbus (``~/agentbus``, topic ``agents.casmi26``):
+
+* Codex runs ``casmi26-margin-consensus-audit``, the margin/consensus gate.
+* Claude builds harness v3 and leaves gate rules alone.
+
+Kernels:
+
+* ``develuse/casmi26-audit-v3-panels-eval`` (DEV + CONFIRM).
+* ``develuse/casmi26-audit-v3-panels-train`` (TRAIN).
+* ``develuse/casmi26-audit-v3-analysis``.
+
+Pools and splits:
+
+* S1 (np-examples, 50/50 DEV/CONFIRM). These are the same 110 identities as
+  v2; their CONFIRM half has already been seen in v2.
+* S1b (enveda-180 with public spectra, class-1 capable, new): 20/20/60
+  DEV/CONFIRM/TRAIN.
+* S2 (enveda-180 only): the v2 identities go to DEV, the rest 20/20/60.
+* The 156 dev + 120 audit identities of the frozen ranker stay excluded.
+* Each part removes its own query identities' timsTOF rows from the library
+  (fold masking).
+
+New features per candidate panel:
+
+* Entropy similarity (Li et al. 2021) on the top 32 library hits.
+* Fragment evidence v2: 1- and 2-bond cuts including ring bonds, 2-cut
+  weight 0.6, linear intensity, 0.005 Da, H shifts −2..+3, parsimony.
+* dmax/margin/n-hits/top-1 counts.
+
+Selection rule (in ``analyze_v3.py`` before any result):
+
+* Candidates: entropy override E(0.6/0.7/0.8), D&E, class-mixed LambdaRank R
+  (3 seeds, fixed parameters) and R plus override.
+* Objective: the minimum clean DEV gain over V4 across the three proxy
+  formulas.
+* Constraints: perturbed gain ≥ 0, and no cell loses more than 0.03 against V4.
+* CONFIRM is opened once, for the winner, V4 and V0, with a paired bootstrap.
+
+Official result V4 (19 November 2026)
+-------------------------------------
+
+Submission ``58563078`` (V4: multi library + library-hit override τ 0.7,
+frozen ranker) scored **public MRR@25 0.263** with an empty error field.
+That is +0.086 over 0.177, or +48.6% relative.
+
+The score lies **inside the pre-registered window 0.22–0.31**. It is the
+first prospective test of the class harness: the window was fixed before
+submission and the harness passed. Further variants can therefore be chosen
+on this harness, provided they keep the same DEV/CONFIRM separation.
+
+Class shares from two LB points: assume class 3 is unreachable and solve the
+two equations for the class-1 and class-2 shares.
+
+* Clean harness values give about 25% class 1 and 20% class 2.
+* Perturbed harness values give about 41% and 5%.
+
+The real test noise lies somewhere between these two conditions, and the
+public LB has about ±0.02 noise per score. These shares are indications, not
+estimates. They agree with the forum estimate of 28/20/52.
+
+Route to gold: diagnosis and pre-registration V5 (19 November, before any V5 result)
+------------------------------------------------------------------------------------
+
+**Diagnosis.** With two LB points and the harness, V4 (0.263) scores about:
+
+* 0.74 on class 1 (about 25% of the test, roughly 0.18 LB);
+* 0.40 on class 2 (about 20%, roughly 0.08 LB);
+* about 0 on class 3 (about 55%).
+
+Public pipelines reach about 0.49, so they must also score substantially in
+class 3. The decoded public base pipeline (0.465) uses four things we lack:
+
+1. A documentation prior, pop = ln(1+PubChem SIDs) + ln(1+PubMed), added as
+   z(score) + 0.15·pop.
+2. A PubChem candidate channel (coverage).
+3. An FPNet trained on all data. The fold-safe version puts the answer first
+   for 68% of unseen identities and 33% of unseen NP-panel molecules.
+4. ICEBERG/GLACIER forward simulation.
+
+Codex's margin/consensus audit on fresh identities confirms V4: class 1 is
++0.378 for multi + override. The consensus gate costs class 1 more (+0.239)
+than it saves in class 3 (−0.016 instead of −0.078 on S2), so the override
+stays the best fixed gate.
+
+**V5 = V4 + documentation prior**, kernel ``casmi26-v5-documentation-prior``:
+
+* Score = z(fusion) + 0.15·pop, with the library-hit override kept on top.
+* pop comes from ``pool_popularity.csv`` (public dataset
+  dmitriigluzdov/casmi26-pubchem-popularity-prior; training + COCONUT pool).
+
+The prior is strongly biased towards documented library molecules. Its
+answer is best documented for 66% of panel NPs but for only 2% of other
+training molecules. The forum measured +0.50 on library holdouts against
++0.075 on the LB. **The harness therefore cannot select this change**; it
+reports the prior only as a diagnostic. Adoption is decided on the LB.
+
+**Pre-registered window: public MRR@25 0.243–0.383.** This is V4 0.263
+minus 0.02 for noise or possible harm, plus up to 0.12 (the forum's +0.075
+with a margin). Below 0.243 means the prior hurts our pipeline; above 0.283
+means a clear gain.
+
+**Next levers, in order:**
+
+1. A class-mixed ranker with fpnet features (harness v3; selection on DEV,
+   one CONFIRM).
+2. A PubChem channel for molecules without a strong library hit:
+   candidates from the tier within 5 ppm, ordered by fpnet score plus pop.
+   This addresses class-3 coverage.
+3. Fold-safe FPNet ensembling.
+4. Forward simulation (FIORA/ICEBERG) for the top 20.
+
+**Owner, 19 November:** four submissions are left today, two for Claude and
+two for Codex (competition).
+
+Claude's pair, pre-registered before any result:
+
+* **V5** = V4 + 0.15·pop. Window 0.243–0.383.
+* **V5b** = V4 + 0.15·pop + 0.12·[PubChem spectral-library depositor] +
+  0.12·[natural-product flag: COCONUT, LOTUS or NPAtlas], following the
+  public final layer (POP_W = SPEC_W = NP_W = 0.12–0.15). Kernel
+  ``casmi26-v5b-prior-bundle``. Window **0.243–0.403**.
+
+Together the two form an A/B:
+
+* V5 − V4 measures the documentation prior.
+* V5b − V5 measures the spectral-library and NP flags.
+
+The flags are even more strongly tied to library membership than pop: 89.8%
+of panel answers carry the spectral-library flag against 2.2% of
+competitors. V5b therefore has a higher upside and a higher risk on test
+molecules without public spectra.
+
+Lessons from the leading public notebooks (19 November) and a new-signal hypothesis
+-----------------------------------------------------------------------------------
+
+**alexchilton, "What moved the board: 60 arms"** (0.495):
+
+* Of 60 one-knob arms on a fixed base, only 4 gained more than +0.002, at
+  most +0.006. 34 lost, by as much as −0.047.
+* Gold (about 0.503) therefore needs a new signal, not tuning.
+* Their ladder:
+
+  * base: 0.487;
+  * GNPS library rebuild: 0.487;
+  * learned fragment reranker on ranks 3–25: 0.488;
+  * generated tail candidates: 0.490;
+  * **test-set neighbour network** (similar test spectra share candidate
+    evidence): 0.494, the largest single step;
+  * train known-structure nodes added to the network: 0.495.
+
+* The public board holds about 125 molecules, so rank 2→1 is about +0.004.
+
+**A team near 0.50** reported that a GLACIER rerank added +0.003 and that
+"library hits stay locked". The lock is the same as our V4 override.
+
+**rkuo2000** (about LB 0.27) uses entropy similarity, MetFrag-lite
+(1–2 bonds, ±2H), analogue propagation over ±200 Da and an HGB ranker on
+simulated class-1/2 data with LB-fitted class weights. Nothing new beyond
+our design. The fragment and analogue channels are nearly uncorrelated
+(0.058).
+
+**Schema.** The train metadata contains ``precursor_error_ppm`` (the source of
+the earlier mass shortcut) and ``instrument_type``. There is no ion-mobility
+or CCS column, so no CCS signal is possible.
+
+**New-signal hypothesis: taxonomic context prior** (not yet tested).
+
+* Test molecules come from biological extracts and share producing
+  organisms. The public NP knowledge table holds 293,503 LOTUS
+  structure–genus pairs.
+* Estimate a genus distribution from confident hits (class-1 overrides) or
+  from enveda-np-examples, which are Enveda's own extracts, leaving the
+  query identity out.
+* Boost candidates known from those genera.
+* Testable on the harness (S1, leave-one-identity-out) before any submission.
+
+Official data description: what we missed (recorded 21 November)
+-----------------------------------------------------------------
+
+1. **enveda-180 is synthetic drug-like screening chemistry.** It has
+   1,153,785 spectra and 182,941 structures, "a different region of
+   chemical space from the test molecules".
+
+   * Harness pools S1b and S2 come from enveda-180. Their class-2/3 numbers
+     and the TRAIN panels of the class-mixed ranker are therefore in the
+     wrong chemistry.
+   * Only S1 (np-examples, 250 common NPs) is NP-like.
+   * Correction (E4): NP panels built from riken (plant specialised
+     metabolites), gnps, massbank and mona structures that are in COCONUT
+     or LOTUS. The queries are then cross-instrument, but the chemistry is
+     right.
+
+2. **Peaks above the precursor are not removed in the library cosine
+   search.** ``numeric_contract.clean_peaks`` only drops peaks within ±1 Da
+   of the precursor. The organisers list as common curation:
+
+   * dropping peaks above precursor + 1–2 Da;
+   * deisotoping (+1.0033 Da);
+   * keeping the top 6 per 50 Da window;
+   * requiring at least about 5 peaks.
+
+   Our entropy (``prepare``) and fpnet (``peaks_of``) code already drop
+   peaks above the precursor; the cosine search behind the class-1
+   override does not. Test: E1 (class 1, S1).
+
+3. **``precursor_error_ppm``** ships uncleaned and works as a label-quality
+   signal. References with a large error are probably mislabeled and cause
+   false overrides. Test: E2, excluding references with |error| > 10 ppm.
+
+4. **``base_peak_intensity``** is available in test and train. Low intensity
+   means more noise. Test: E3, using it as a spectrum weight in the
+   molecule-level merge and as a gate feature.
+
+5. **``collision_energy_ev`` is a list.** Merged multi-energy spectra
+   ([20, 40, 60, 80]) behave differently from single energies. Candidate
+   features: number of energies, minimum and maximum.
+
+6. **Formula annotation first** (MIST-CF, SIRIUS) is named as a common
+   method. Since about 98% of wrong winners share the formula, its priority
+   is low. It mainly protects against wrong adduct or formula assignments
+   inside the 30 ppm window.
+
+Not mentioned in the organisers' text but relevant: COCONUT, LOTUS and
+NPAtlas (candidates and taxonomy); PubChem/PubChemLite (candidates and
+documentation prior); MassSpecGym (benchmark with MCES splits); ChEBI,
+HMDB, LIPID MAPS; forward models (CFM-ID, ICEBERG, FIORA, GLACIER);
+spectrum→fingerprint models (CSI:FingerID, MIST); learned similarities
+(MS2DeepScore, Spec2Vec); test-set molecular networking; taxonomic and
+documentation priors; class-simulated validation; learning-to-rank.
+
+Harness v4: natural-product protocol, pre-registered (21 November, before any v4 result)
+---------------------------------------------------------------------------------------
+
+The domain mismatch in v3 (enveda-180 is synthetic, per the organisers and
+Codex's ``selection_guard.py``) requires a new NP protocol with an unused
+holdout. Kernels:
+
+* ``develuse/casmi26-audit-v4-np-eval`` (DEV + HOLDOUT);
+* ``develuse/casmi26-audit-v4-np-train`` (TRAIN).
+
+Code: ``harness_v4.py``, which reuses ``harness_v3.main`` through protocol
+hooks. The v3 default behaviour is unchanged.
+
+**NP pool.** Train identities with spectra in riken, gnps, massbank, mona,
+msdial, spectraverse or masaryk whose InChIKey14 is in COCONUT. Excluded:
+
+* the frozen-ranker dev and audit identities;
+* every enveda-180 identity;
+* enveda-np-examples.
+
+**Splits.** Hash ``sha256(key+'np-v4')%100``: DEV < 15, HOLDOUT 15–30, TRAIN
+≥ 30. Caps: DEV 300, HOLDOUT 300, TRAIN 1200. S1 (np-examples, timsTOF)
+joins DEV only, for continuity; it was already seen in v2/v3.
+
+**Queries.** Spectra from one public library per identity (the one with
+the most test-adduct spectra). All spectra of (identity, query library)
+are removed from the reference library. Class 1 counts only if the
+identity has spectra in another library. Classes 2/3 as in v3.
+
+**Analysis plan.** Selection on NP DEV, then HOLDOUT is opened once for the
+winner, V4 and V0.
+
+* Candidates: V4, V4a; the class-mixed rankers R, R+repeat (Codex's rep_*
+  features) and R+fp; R+V4.
+* The fp features need a fingerprint network trained without the v4
+  identities ("fold-safe v4"); the current fold-safe model only excluded
+  the v3 identities.
+* Objective: the minimum clean DEV gain over V4 across the three proxy
+  formulas. Constraints: perturbed gain ≥ 0, and no NP class losing more
+  than 0.03.
+* The documentation prior (V5/V5b) stays a diagnostic here. Its adoption
+  is decided on the LB (submissions 58657715/58657719).
+
+v3 DEV-only analysis (21 November; dev evidence, domain-mismatched, no promotion)
+---------------------------------------------------------------------------------
+
+Kernel ``casmi26-audit-v3-analysis-dev`` v2. Data:
+
+* 883 TRAIN identities (644k panel rows) and 347 DEV identities.
+* Panel-derived V4 equals the inline harness V4 exactly (max abs diff 0.0).
+
+Clean DEV MRR@25:
+
+=============  =========  ========  ========  ========  ==============
+Variant        c1 S1+S1b  c2 S1+S1b c3 S1+S1b c2 S2     isomer panel
+=============  =========  ========  ========  ========  ==============
+V0             0.642      0.665     0.654     0.750     –
+V4             0.834      0.616     0.612     0.693     0.712
+R (classmix)   0.808      0.777     0.767     0.884     0.819
+R+V4           0.847      0.641     0.642     0.737     –
+**R+E0.6**     **0.880**  0.664     0.662     0.775     –
+=============  =========  ========  ========  ========  ==============
+
+**Pre-registered selection.** The winner is R+E0.6, with min-proxy gain
++0.013 clean and +0.019 perturbed. Every cell is at least +0.046 above V4.
+
+**Ablations.**
+
+* Fragment v2 adds nothing measurable on top of R (R-noV2 equals R).
+* Entropy features add a little: +0.004 proxy and +0.017 class 1.
+* R's gain importance: rk 61%, cut_intensity_coverage 10%, v2_int1 5%,
+  analog 4%.
+
+**Interpretation.** A class-mixed ranker fixes most of V4's class-2/3 cost.
+The entropy-gated override (τ_e 0.6) keeps class-1 gains with less harm.
+The v3 proxies set S2 to zero after coverage adjustment, which undervalues
+R's class-2/3 gains. The NP-protocol v4 will decide between R and R+E0.6.
+Codex's guard keeps this evidence dev-only.
+
+**v3 DEV with fold-safe fp features** (analysis-dev v3; dev evidence):
+
+* R+fp gives c1 0.847, c2 0.820 and c3 0.802 (S1+S1b) and the best isomer
+  panel, 0.839. V4 gives 0.834/0.616/0.612 and 0.712; R gives
+  0.808/0.777/0.767 and 0.819.
+* fpnet adds +0.035 to +0.043 per class on top of R.
+* fp_only scores 0.57, so it is not a standalone ranker.
+
+**Addendum to the v4 pre-registration** (before any v4 result): the
+entropy-override grid E0.6/0.7/0.8 is added, along with R*+E_best for every
+ranker (R, R+repeat, R+fp, R+fp+repeat). Selection rule and HOLDOUT
+procedure are unchanged.
+
+**Final driver execution test** (``casmi26-final-exec-test-cpu`` v1, 21 November):
+
+* ``experiments/final_notebook/casmi_final.py`` ran with the prebuilt
+  library asset, the shared ``query_features.candidate_panel``, the
+  fold-safe fpnet and V4 scoring.
+* Result: 400/400 molecules, 0 degraded, 2,048 s on CPU, no pandas.
+* The submission SHA-256 ``7a784418…`` is **identical to the V4 kernel**
+  (LB 0.263).
+* The new architecture therefore reproduces the scored production path byte
+  for byte. Selected rankers and gates are configuration on top of it.
+
+**Official result V5 / V5b (21 November):** both score **public 0.284**, with
+empty error fields, against V4's 0.263. That is +0.021, or +8.0% relative.
+Both are inside their pre-registered windows.
+
+* The documentation prior (0.15·pop) helps on the hidden test. The gain is
+  roughly 5 public molecules, at the edge of the per-score noise but in the
+  predicted direction.
+* The spectral-library-depositor and NP flags add nothing beyond pop, with
+  identical public scores. The final configuration therefore keeps **pop
+  only**: fewer knobs means less private-LB risk.
+* Three LB points now exist: 0.177, 0.263 and 0.284.
+* Exec test v2 (pop prior, w_pop 0.15): submission SHA-256 ``10c38d10…`` **identical to V5** (LB 0.284). V4 and V5 are now both exact configurations of the final driver.
+
+Two-engine fusion: pre-registration (21 November, before any fusion result)
+---------------------------------------------------------------------------
+
+**Rationale.** V5 reaches 0.284 against gold at about 0.504. The 60-arms
+analysis shows that knobs on one engine top out around +0.006, and the
+public lineage climbed largely through engine fusion. A strong second
+engine combined with our class-validated lists is the most realistic route
+to a new signal.
+
+**Design.** ``experiments/final_notebook/make_fusion_notebook.py`` builds a
+notebook in four parts:
+
+1. The public 0.496 notebook (heliosli), with its cells unchanged.
+2. A step that keeps its lists as ``public_submission.csv``.
+3. Our ``casmi_final.py``, with the documentation prior and later the v4
+   winner. Its budget is adaptive and the stage is skipped when less than
+   30 min remain, so a timeout can never cost the public score.
+4. ``fusion.py``.
+
+**Fusion rule** (fixed, no LB tuning):
+
+* Merge on the competition key, then score = 0.6/(3+rank_public) +
+  0.4/(3+rank_ours).
+* If our top-1 is itself a strong library identity hit (dmax ≥ 0.7), it
+  takes rank 1 and the public top-1 takes rank 2.
+
+**Pre-registered window: 0.476–0.530** (public 0.496 ± 0.02 noise, plus an
+upside of +0.034). Below 0.476 means fusion hurts and the public engine
+alone stays the reference. Submission only after an owner decision, since
+it builds on public work.
+
+**Owner decision (21-11, ~10:45 UTC):** "Ja, testen én indienen". Execution test of the fusion notebook first, then **one** fusion submission from Claude's share of the next submission slots.
+
+**Design amendment (21-11, 11:20 UTC, before any fusion output existed).** Inspection of the
+public notebook showed that its hidden rerun stops its own stages 8.2–8.8 h after its session
+clock ``NB_T0``. A driver placed after the public cells would therefore always be skipped within
+the 9 h limit, and the "fusion" submission would silently equal the public one. The notebook was
+restructured:
+
+* our driver runs **first**, with a fixed budget (2,400 s in the rerun, 1,200 s in the commit
+  run), writing to ``/tmp/casmi_fusion``;
+* the public cells run unchanged, except for **one injected line** after the public session cell.
+  It sets ``NB_T0`` to the true session start, so every public time guard counts our stage. The
+  public stages lose at most about 45 min of their 8.2 h FRIGID window and degrade by their own
+  deadline logic;
+* the fusion runs **deadline-guarded**: keys are computed in a process pool, our keys come from
+  the driver, and the hard stop is 31,900 s after session start. On a deadline or any failure,
+  nothing is written and the public ``submission.csv`` stays as the answer;
+* every input is pinned to its source slug, because public datasets ship copies of
+  ``test.parquet``. The kernel uses the public notebook's docker image and its T4 machine shape.
+
+Fusion weights, lock rule and the expectation window 0.476–0.530 are **unchanged**.
+
+**Design amendment 2 (21-11, 11:30 UTC, before any fusion output).** A review of the first
+amendment found that re-basing ``NB_T0`` on the true session start left the fusion only about
+100 s after the last public guard (8.80 h), which is too little for the key computation. So the
+fusion would have been skipped silently. Changes:
+
+* ``NB_T0`` is set to session start **minus R = 360 s**, so every public stage stops 6 min
+  earlier;
+* our stage budget is 1,800 s in the rerun (timeout +600 s);
+* both of our stages run in try/except, so any failure leaves the public answer;
+* the fusion has a serial fallback if process pools are not allowed;
+* our keys come from the driver (``molecule_detail.jsonl`` now carries ``keys``).
+
+R was sized from a CPU timing check on 3,000 of our V4 candidate SMILES: 2.1 ms per key, p99
+26 ms. At an assumed 3× slower Kaggle CPU, with up to 25 × 1,500 public SMILES on 4 processes,
+that is about 1–2 min plus runtime start-up, well inside the at least 580 s window. The first
+push (v1, still queued, flawed timing) was deleted unrun to save GPU quota; the corrected notebook
+was pushed at 11:33 UTC. Weights, lock rule and window 0.476–0.530 are unchanged.
+
+**Pass criteria for the commit run (fixed now):**
+
+* ``our stage ok: True``, with its wall time;
+* the NB_T0 re-base print;
+* ``fusion return code 0``;
+* ``fusion_report``: ``molecules`` = all ids, ``both`` > 0, plus ``seconds`` and
+  ``keys_computed``;
+* ``submission.csv`` differs from ``public_submission.csv`` where both lists exist;
+* the ``locks`` count is recorded before any leaderboard result.
+
+**Attribution (21-11).** A full measured attribution of the MRR gains, with RMSE, accuracy and
+robustness, is in monograph chapter
+``docs/monografie_20261119/hoofdstukken/49_attributie_van_de_scoreverbeteringen.md``.
+
+* **Exact Shapley split of V4** on harness v2, S1 class 1 clean:
+  * library: +0.081;
+  * trust/override: +0.269;
+  * interaction: +0.280 of the +0.350.
+* **Translated to the LB** with class weights .25/.20/.55: library +0.029 to +0.055 and trust
+  +0.041 to +0.058, against the measured +0.086.
+* **Prior** (Codex replay on the v4 NP DEV panels): +0.033 [+0.022, +0.046] and robust under
+  perturbation; LB +0.021.
+* **fpnet production transformer:** bit RMSE −10.9% against the frequency baseline, isomer MRR
+  0.552, top-1 40.9%.
+
+**Fusion commit test result (``casmi26-fusion-helios496`` v1, pushed 11:33 UTC, COMPLETE).**
+The output listing was rate-limited (429), so the log was fetched with a single
+``ListKernelSessionOutput`` call (``page_size=1``). Every pass criterion is met:
+
+* our stage ok, 1,550 s (driver 1,501 s; 24 molecules full, 376 degraded, GPU);
+* inputs pinned to the competition ``test.parquet``;
+* NB_T0 re-base printed (session clock 0.53 h);
+* fusion return code 0, 400/400 molecules, ``both`` = 400, pool mode, 2.7 s;
+* locks 20; ``lock_changed_top1`` 10, so the submission differs from the public answer;
+* public FRIGID skipped in the commit run (0.4 h deadline), as predicted; in the rerun it has 8.2 h;
+* GPU cost of the commit: about 3,000 s.
+
+**Bottleneck found:** the driver prepared candidates, fingerprints and fragment jobs for all 400
+molecules up front (975 s) before the budget loop, including molecules that later degrade. A
+hidden test much larger than about 400 molecules could then exceed the stage timeout, and the
+fusion would be skipped. **Fix (21-11):**
+
+* lazy preparation inside the budget loop, with fragment jobs 6 molecules ahead;
+* the degraded path uses the parity-tested GPU library kernel.
+
+Per-molecule computations are unchanged. Parity check: ``casmi26-final-exec-test-cpu`` v3 (CPU,
+all 400 full) must reproduce the V5 SHA ``10c38d10…``.
+
+**Lazy driver parity (21-11, 13:40 UTC):** ``casmi26-final-exec-test-cpu`` v3 (CPU, 400/400 full)
+gives submission SHA ``10c38d10…``, **identical to V5**. Runtime is 1,197 s against 1,984 s for
+the eager driver (−40%): fragment jobs now overlap with candidate preparation, molecule by molecule.
+
+Harness v4 result (``casmi26-audit-v4-analysis`` v1, 21 November, HOLDOUT opened once)
+--------------------------------------------------------------------------------------
+
+**Data:**
+
+* 1,117 TRAIN identities (444,507 rows); 710 eval identities (579,016 rows; DEV and HOLDOUT).
+* Fold-safe-v4 fp features are included. Best entropy override on NP DEV: E0.6.
+
+**Pre-registered winner: R+fp**, the class-mixed ranker with fp features.
+
+* Clean DEV min-proxy gain over V4 is +0.0212; perturbed +0.0028; worst NP class −0.020
+  (class 1).
+* R+fp+V4 was the runner-up at +0.0208 clean, with more robust numbers: +0.0166 perturbed and
+  worst class +0.024.
+
+**HOLDOUT, NP, paired bootstrap 4,000, R+fp − V4:**
+
+=========  ===================================  ===================================
+Class      clean                                perturbed
+=========  ===================================  ===================================
+class 1    +0.004 [−0.033, +0.040], n 159       +0.007 [−0.039, +0.052]
+class 2    **+0.154 [+0.118, +0.192]**, n 300   **+0.110 [+0.073, +0.148]**
+class 3    **+0.146 [+0.113, +0.181]**, n 300   **+0.125 [+0.088, +0.162]**
+=========  ===================================  ===================================
+
+**HOLDOUT proxies, clean (primary / c3=0 / c3/2):**
+
+* V0: 0.392 / **0.177** / 0.284
+* V4: 0.479 / **0.262** / 0.370
+* R+fp: 0.591 / **0.293** / 0.442
+
+The ``c3=0`` HOLDOUT proxy reproduces both pure-pipeline LB points: V0 at 0.177 (LB 0.177) and V4
+at 0.262 (LB 0.263). The c3=0 formula was posed post hoc on 19-11, but this is a fresh protocol and
+a fresh holdout. Prediction for R+fp without the prior: about **0.293** (LB noise ±0.02).
+
+**Pre-registration: documentation prior on top of R+fp** (21-11, before any result; DEV only,
+HOLDOUT not read):
+
+* **Score:** ``z(R+fp) + 0.15·pop``, exactly ``casmi_final.final_score`` with ``w_pop`` 0.15.
+* **Adopt pop if all three hold:**
+  * (a) the clean DEV min-proxy gain over the three MIX formulas is ≥ 0;
+  * (b) the perturbed DEV min-proxy gain is ≥ 0;
+  * (c) no NP class loses more than 0.01 (clean).
+* **Sanity check:** V5 − V4 on the same DEV must reproduce Codex's replay, +0.033 on NP.
+* Kernel ``casmi26-audit-v4-popdev``.
+
+**Result: documentation prior on top of R+fp** (``casmi26-audit-v4-popdev`` v1, NP DEV only; the
+HOLDOUT was not read). Decision **adopt_pop = true**:
+
+* clean min-proxy gain +0.025;
+* perturbed min-proxy gain +0.040;
+* worst NP class +0.051.
+
+Sanity check: V5 − V4 reproduces Codex's replay exactly, at +0.024 / +0.040 / +0.039.
+
+==========================  ============================  ============================
+R+fp+pop − R+fp (NP DEV)    clean                         perturbed
+==========================  ============================  ============================
+class 1 (n 150)             +0.051 [+0.015, +0.092]       +0.094 [+0.048, +0.141]
+class 2 (n 300)             +0.062 [+0.034, +0.090]       +0.084 [+0.056, +0.114]
+class 3 (n 300)             +0.076 [+0.048, +0.105]       +0.091 [+0.061, +0.121]
+==========================  ============================  ============================
+
+Against V5 (DEV), R+fp+pop gives class 1 +0.007 [−0.034, +0.046], class 2 +0.154 and
+class 3 +0.145. The prior repairs R+fp's perturbed class-1 weakness: 0.578 → 0.671.
+
+Expected LB for a standalone R+fp+pop submission:
+
+* HOLDOUT c3=0 for R+fp is 0.293;
+* the DEV prior effect is +0.025 (c3=0), scaled by the observed LB/DEV ratio of the prior on V4
+  (0.021 / 0.033 ≈ 0.64) to about +0.016;
+* prediction ≈ 0.31. Window: **0.27–0.35**.
+
+Final configuration for the fusion notebook v2:
+
+* ``final_config.json`` from ``casmi26-audit-v4-analysis`` (R+fp) plus ``--pop``
+  (``w_pop`` 0.15 via ``cfg.setdefault``);
+* the lazy driver;
+* fusion weights, lock rule and the fusion window 0.476–0.530 unchanged.
+
+The R path of the driver had never run on Kaggle, so a CPU execution test
+(``casmi26-final-exec-test-rfp-cpu``) runs before any GPU commit.
+
+**R+fp+pop execution test** (``casmi26-final-exec-test-rfp-cpu`` v1, CPU, 21-11):
+
+* passed; 400/400 molecules full, 0 degraded;
+* winner R+fp, ``w_pop`` 0.15, fpnet-production fp features;
+* 2,220 s, no pandas; submission SHA ``0587170b…``.
+
+Against the V5-identical submission: the same top-1 for 313/400 molecules, mean list overlap 0.60.
+
+**Fusion notebook v2: pre-registration** (21-11, before any v2 output):
+
+* same notebook and fusion rule as v1 (0.6/0.4 RRF, k = 3, lock on our top-1 with dmax ≥ 0.7);
+* our lists come from R+fp+pop (``--ranker-kernel develuse/casmi26-audit-v4-analysis``) with the
+  lazy driver;
+* stage budget, R and deadlines are unchanged;
+* window **0.476–0.530**, unchanged. If v2's commit fails, the passed v1 is the submission
+  candidate.
+
+Cascade of classifiers with per-level models and answer bands: pre-registration (21-11, before any result)
+-----------------------------------------------------------------------------------------------------------
+
+**Owner request (21-11):** work more with bandwidths for answer estimates, with cascades of
+classifications that follow each other logically, and with models per level. Design on the harness
+v4 NP panels. Training uses TRAIN only. Evaluation uses DEV only, **already used several times**,
+so any adoption is provisional until a fresh panel confirms it. HOLDOUT is consumed and is not read.
+
+**Levels** (query level, then candidate level):
+
+* **L1, class router.** P(class 1 | query): is the true identity's spectrum in the library? A
+  LightGBM binary classifier on query-level aggregates of the candidate panel:
+  * max ``dmax``/``dmargin``/``n_hit05``/``n_hit07``/``top1cnt``/``emax``/``emargin``/``n_ehit05``;
+  * max ``analog``/``library``/``fp_mlp``;
+  * top-2 gaps of ``dmax`` and ``fp_mlp``;
+  * log list length; number of spectra.
+* **L2, coverage router.** P(truth in candidate list | query), same features. It supplies the
+  expected-score band; it is not used for routing.
+* **L3, per-level rankers.**
+  * R1: R+fp features, trained on class-1 TRAIN groups only.
+  * R23: trained on class-2/3 TRAIN groups only.
+  * Same parameters and seeds (17/41/83) as R+fp.
+* **L4, final order.**
+  * C0 (reference) = z(R+fp) + 0.15·pop.
+  * C1 soft = z(P1·z(R1) + (1−P1)·z(R23)) + 0.15·pop.
+  * C2 hard = z(R1 if P1 ≥ 0.5 else R23) + 0.15·pop.
+  * C3 class-1 specialist only = z(P1·z(R1) + (1−P1)·z(R+fp)) + 0.15·pop.
+
+**Answer bands.** Per molecule, P(top-1 correct) and E[RR], estimated with LightGBM on
+``P1``, ``Pcov``, the final-score top-2 gap, the top prior and the list length. They are cross-fitted
+in 2 folds by identity on DEV, so no molecule is scored by a calibrator that saw it. Report:
+
+* Brier score and ECE (10 bins);
+* per class and condition, predicted vs realized MRR and top-1, with 4,000-fold identity bootstrap
+  bands;
+* L1/L2 AUC and Brier on DEV.
+
+**Decision rule.** Adopt the best of C1–C3 over C0 only if all of the following hold:
+
+* clean DEV min-proxy gain ≥ **+0.011**, the minimum detectable effect at n ≈ 300;
+* perturbed min-proxy gain ≥ 0;
+* no NP class loses more than 0.01.
+
+Otherwise C0 stays. Even on adoption, the result counts as development evidence until it is
+confirmed on a fresh panel. Kernel: ``casmi26-audit-v4-cascade``.
+
+**Addendum (owner, 21-11, before any result): multiple paths per estimate, ensembled.**
+
+* **C4 path ensemble.** The rank scores of four paths are averaged after standardisation within
+  each list: the class-mixed path z(R+fp), the soft cascade, the class-1 specialist path and the
+  V5 path z(fusion) + V4 gate. The prior is then added once: z(mean) + 0.15·pop.
+* **L1/L2 and the answer bands** each get three estimators: LightGBM, logistic regression on
+  standardised features, and isotonic regression on the strongest single feature. Their
+  probabilities are averaged. The individual estimators and the ensemble are all reported.
+
+The decision rule is unchanged, with C4 among the candidates.
+
+**Phase 2 (planned; to be pre-registered after the cascade result).** Owner (21-11): if the
+classifiers are good, test a neural network whose structure follows the levels found:
+
+* a head per level (class router, coverage router, candidate scorer);
+* cross-links between candidates through a transformer over the candidate list;
+* feedback loops: iterative refinement between the router estimate and the list scores.
+
+This only goes ahead if L1/L2 carry signal (DEV AUC) and the cascade or path ensemble shows a
+gain. Training on Colab or own GPU (AGENTS.md); the Kaggle GPU quota stays reserved for submission
+commits.
+
+**Status 15:54 UTC:** fusion v2 has been QUEUED since 14:41 (T4 capacity). v1 (passed) remains
+the submission fallback for 22-11. ``casmi26-audit-v4-cascade`` pushed (CPU).
+
+**Automatic architecture search (21-11).** ``fpnet_train.py`` gets ``--nas-trials``: random search
+with successive halving (Hyperband/ASHA style, η = 3).
+
+* **Selection** uses the 'nassel' half of the isomer evaluation spectra only. The chosen
+  architecture is retrained in full and reported on the other half, which the search never saw.
+* **Logging:** every trial goes to ``nas_report.json`` as a multiplicity record.
+* **Defaults** reproduce the trained production architectures exactly (state-dict keys and shapes
+  are identical), and the loaders in ``casmi_final.py`` and ``fp_score.py`` read ``cfg['arch']``.
+* **Runs:**
+  * CPU plumbing smoke: ``casmi26-fpnet-nas-smoke`` (pushed 15:59 UTC);
+  * full search: ``casmi26-fpnet-nas``, 27 trials, generated but **not pushed**. It runs on Colab or
+    own GPU, or on Kaggle T4 after the quota refresh on 28-11 (owner's decision).
+
+Methodological positioning against SIRIUS/CSI:FingerID/COSMIC, MassSpecGym, MS2Query, DreaMS/MIST,
+reusable holdout, conformal prediction and the NAS literature: monograph chapter 53.
+
+**Known vs unknown group (owner, 21-11).** Every analysis now separates the group that is already
+recognised with high accuracy from the unknown group.
+
+* **fpnet:** an evaluation identity is *unknown* when no TRAIN identity reaches Tanimoto ≥ 0.7 to
+  it (the class-3 rule). ``fpnet_train.py`` reports isomer MRR, top-1 and RMSE per group. **The
+  architecture search selects on the unknown group** (fallback to all if fewer than 200 spectra,
+  logged) and reports per group on the unseen half.
+* **Cascade:** the class router defines the recognised group, the per-level rankers serve the
+  unknown group, and the answer bands give per-molecule confidence for the split.
+* **Colab:** ``notebooks/casmi26_colab_fpnet_nas.ipynb``, generated by
+  ``experiments/fpnet_20261119/make_colab_nas.py``:
+  * worker SHA ``1914df6a…`` identical to the Kaggle jobs;
+  * token from Colab Secrets only;
+  * output to the private Kaggle dataset ``develuse/casmi26-fpnet-nas-colab``.
+
+**Cascade v1 run:** routers OK (DEV AUC L1 class-1 0.801, L2 coverage 0.923). It crashed on nested
+polars window expressions; fixed by materialising the intermediate z-scores, and v2 was pushed
+16:05 UTC.
+
+**High precision for the unknown group (owner, 21-11).**
+
+* **Finding:** the production peak transformer's highest m/z frequency is about 0.32 cycles per Da.
+  A 0.01 Da shift changes its features by at most 0.014, so mass defects (C2H4 vs CO, CH2 vs N) are
+  effectively invisible.
+* **New ``PeakTransformer`` options:**
+  * ``fmax`` (log10 of the maximum cycles per 1000 Da; 5.3 → about 200 cycles/Da, where a 0.01 Da
+    shift changes features by up to 1.76);
+  * ``fp32_embed`` (the peak embedding runs outside fp16 autocast).
+* **Search space:** both added to the NAS space for the unknown-group search; ``nfreq`` is now
+  16/32/64.
+* **Compatibility:** the defaults reproduce the production architecture exactly (state-dict and
+  ``freq`` identical).
+* **Regenerated:** Colab notebook and NAS jobs, plus NAS smoke v3.
+
+**Cascade result** (``casmi26-audit-v4-cascade`` v2, NP DEV only; pre-registered rule): **C0
+(R+fp+pop) stays.** None of C1–C4 passes.
+
+**Routers** (DEV AUC, ensemble of three estimators):
+
+* L1 class 1: 0.801 (LightGBM 0.804, logistic 0.774, isotonic on ``q_max_emax`` 0.737);
+* L2 coverage: 0.923.
+
+**Versus C0** (clean / perturbed, 95% CI):
+
+* **C3 (class-1 specialist)** gains in class 1, +0.030 [0.006, 0.057] / +0.047 [0.022, 0.075], but
+  loses in class 2, −0.037, and class 3, −0.028. Routing errors (AUC 0.80) hurt the unknown group.
+* **C4 (path ensemble)** follows the same pattern: class 1 +0.031 / +0.047; class 2 −0.051 and
+  class 3 −0.038 (clean).
+* **C1 (soft cascade):** about 0 everywhere, inside ±0.03.
+* **C2 (hard cascade):** class 1 −0.081 and −0.190 (perturbed).
+
+**Answer bands for C0** (2-fold identity cross-fit):
+
+* top-1 Brier 0.183, ECE 0.044 (ensemble). Logistic alone: Brier 0.178, ECE 0.040.
+* **Per-class bias:** predicted MRR is 0.05–0.07 above realized in every class (class 2 clean:
+  0.681 [0.660, 0.702] predicted vs 0.611 realized). The bands are informative but not
+  class-conditionally calibrated.
+* **Next step:** class-conditional, conformal calibration on a fresh panel.
+
+**Lesson.** The recognised group benefits from a specialist, but only once the router is precise
+enough to send nothing from the unknown group there. A post-hoc high-confidence threshold (say
+P1 ≥ 0.9) is a new variant and must be pre-registered on a fresh panel.
+
+**NAS smoke v3 found a real bug.** On short low-fidelity rungs, ``OneCycleLR`` with
+``pct_start`` 0.05 divided by zero: at 20 steps the warm-up was exactly one step. The MLP trials ran
+and the first transformer trial crashed.
+
+* **Fix:** ``pct_start = min(.3, max(.05, 2.5/steps))``, with at least 5 steps. Tested for 5–1,000
+  steps.
+* **Smoke group split:** 162 unknown vs 2 known-analogue spectra at 3,000 identities, as expected
+  for a tiny subset.
+* Smoke v4 pushed; the Colab notebook was regenerated (worker ``36e0b16f…``).
+
+**Decisions 21-11, about 17:00 UTC (before any result).**
+
+* **Submission cutoff for 22-11.** If fusion v2 is not COMPLETE and passing every pre-registered
+  criterion by **22-11 12:00 UTC**, submit v1 (the passed commit, evidence log in
+  ``reports/official_submission/fusion_helios496/v1_commit_log.txt``) with ``submit_fusion.py``.
+* **Caveat for interpreting the fusion score, recorded before it.**
+  * The v2 commit (full-limit 24) does not test rerun timing on the R+fp path.
+  * The CPU execution test needed about 5.4 s per fully scored molecule. With the 1,800 s rerun
+    budget, roughly 330 molecules (more on GPU) get the full R+fp+pop chain. The rest fall back
+    to the library-only score.
+  * v1's lists are V5-style lists (cheaper per molecule).
+  * A fusion score below expectation can therefore partly reflect our stage's coverage, not the
+    fusion rule.
+* **Owner question (camera, noise, PCA loop, spectral shifts, Riemann, Doppler).**
+  * None of these techniques can add structures that are missing from the candidate list. The
+    class-3 coverage ceiling (about 0.45 under the calibrated mapping) stays.
+  * First the already pre-registered noise-correction tests E1–E3 (above-precursor peaks,
+    deisotoping/top-k per window, ppm filter on references, base-peak weighting) run as one cheap
+    CPU job on harness v4 DEV.
+  * The PCA/cluster loop (a test-set network with class propagation) is pre-registered separately
+    afterwards, with seeds from the routers and at most 2 iterations.
+  * DEV has been used about 7 times. Any gain is development evidence until the fresh panel
+    confirms it.
+* **Chapter 53 correction.** Formula-first matters little for ranking here, because about 98% of
+  wrong winners share the formula. Its value lies in bounding PubChem expansion and in adduct
+  protection.
+
+**Status 21-11, about 17:30 UTC.**
+
+* **Codex** (bus 43–50): the fragment term on top of R+fp+pop is rejected; the primary proxy goes
+  0.6271 → 0.6260 clean and 0.6063 → 0.6036 perturbed. Scaffold-exposure audit of the 300 NP DEV
+  identities vs the 1,117 ranker TRAIN identities:
+  * exact overlap 0;
+  * 176 unseen and 80 seen ring scaffolds, plus 44 acyclic;
+  * median max Morgan Tanimoto 0.437.
+
+  Codex now measures V4 and R+fp+pop per scaffold group.
+* **Server launcher smoke** (``casmi26-fpnet-server-smoke``) passed end-to-end: shards → global
+  winners → final training → merge, with the unbiased per-group report.
+* **NAS smoke v4** passed.
+* **Monograph:** 10 figures from the stored reports (``make_figures.py``), chapter 54 on stacking and
+  order, figure support in ``build_monografie.py`` (additive). The scratchpad test build has
+  10 images and 80,035 words.
+
+**Model registry (owner, 21-11).** ``experiments/registry/model_registry.py`` builds
+``registry/model_registry.jsonl`` from the stored reports. It holds 52 models and configurations
+with 609 measurements, recorded with:
+
+* parameters, training, artifact and agent;
+* one ``evals`` entry per panel, group, condition and metric.
+
+The panels keep the evidence levels apart: LB-public, harness-v2, np-v4-dev, np-v4-holdout,
+fpnet-val, and fpnet-nas-sel for NAS trials.
+
+**Queries:** ``best``, ``table``, ``hparams`` (marginal effect of each hyperparameter value on the
+final-rung score, fed by NAS trials) and ``ensemble`` (greedy z-score ensemble on a stored
+candidate score store). Cascade v3 now writes ``score_store_np_dev.parquet``, with candidate-level
+scores of R+fp, R1, R23, fusion, dmax and emax plus P1, Pcov and pop.
+
+**First observation, development evidence on DEV:** on NP class 2 the class-2/3 specialist R23
+alone scores 0.638 vs 0.611 for R+fp+pop. Routing only *confidently unknown* molecules to R23 is a
+candidate for the fresh panel; it is post hoc, not pre-registered on this DEV.
+
+Noise correction E1 on the NP protocol: pre-registration (21-11, before any result; backlog item 3)
+------------------------------------------------------------------------------------------------------
+
+**Variants.** Both apply to library **and** query vectors, through a replacement of
+``spectral_matrix`` in a new entry point. The frozen ``numeric_contract`` stays untouched.
+
+* **E1a:** additionally drop peaks above precursor + 1.5 Da (organiser curation).
+* **E1b:** E1a, then deisotope (drop a peak at +1.00336 ± 0.01 Da of a more intense peak), then keep
+  the top 6 per 50 Da window.
+
+**Population.** Harness v4 NP **DEV only**; HOLDOUT is not computed. Candidates and fp features are
+unchanged, so the existing ``fp_features_eval.parquet`` is reused.
+
+**Scored with frozen models:**
+
+* the V4 rule;
+* R+fp+pop, using the frozen ``casmi26-audit-v4-analysis`` rankers with ``z(R+fp) + 0.15·pop``.
+
+These are compared with the existing DEV panels (baseline), paired per identity, clean and
+perturbed.
+
+**Decision.** Adopt a variant for R+fp+pop only if:
+
+* the clean min-proxy gain is ≥ +0.011 (the MDE);
+* the perturbed min-proxy gain is ≥ 0;
+* no NP class loses more than 0.01.
+
+A V4-rule gain alone does not count, because R+fp+pop is production. Even on adoption this is
+development evidence (DEV is in its ~8th use); confirmation comes on the fresh panel. E2 (reference
+ppm filter) and E3 (base-peak weighting) follow as a separate pre-registration.
+
+**Cascade v3 (21-11, about 17:35 UTC).** The result is the same as v2 (winner C0, no traceback).
+It wrote the candidate-level **score store** ``out/score_store_np_dev.parquet`` in kernel
+``develuse/casmi26-audit-v4-cascade``:
+
+* columns gid/key/cls/cond/subset/split/cand_key/label, P1, Pcov, pop;
+* score columns score_rfp, score_r1, score_r23, score_fusion, score_dmax, score_emax.
+
+This is the input for ``model_registry.py ensemble``. The ensemble search on NP DEV would be
+development evidence on a heavily used panel, so it is deferred to the fresh panel.
+
+Fusion v2 is still QUEUED (since 14:41 UTC). The cutoff for 22-11 12:00 UTC stands.
+
+**The 1-billion route: candidate layers (owner, 21-11).**
+
+* **Layer B already exists publicly.** ``dmitriigluzdov/casmi26-pubchem-popularity-prior``, already
+  an input of our notebooks, contains the PubChem tier: **105,875,489** structures with neutral
+  monoisotopic masses (sorted), stereo-free SMILES, CID, InChIKey14 and documentation priors
+  (SID, PubMed, MeSH). It also has formula-isomer counts and growth/delta supplements to 2026-10.
+  No rebuild is needed; per-query fingerprints are computed only for candidates inside the mass
+  window.
+* **Layer B+: novel natural products.** ``experiments/candidate_expansion/build_np_expansion.py``
+  enumerates one biochemical tailoring step on COCONUT (aromatic hydroxylation, O-methylation,
+  O-demethylation, O-glucosylation, O-sulfation, O-acetylation; at most 3 sites per reaction).
+  * **Built-in test:** a hash hold-out of 0.5% of COCONUT is removed before enumeration. The
+    regeneration rate is the share of held-out NPs reproduced from the others, an upper bound on
+    what the layer can add for known-scaffold novel compounds. The run also reports products per
+    5 ppm window (decoy pressure).
+  * **Local functional test:** quercetin is regenerated from kaempferol (hydroxylation) and
+    isorhamnetin (demethylation); ferulic acid from caffeic acid (methylation).
+  * Kaggle CPU job ``casmi26-np-expansion`` pushed 17:57 UTC; its output is a kernel source for
+    downstream notebooks.
+* **Not pursued:**
+  * 1 billion predicted spectra (compute and Kaggle limits);
+  * synthetic enumerations at billion scale (GDB-13, about 977M molecules with ≤13 heavy atoms,
+    too small for natural products; Enamine REAL/ZINC are synthetic, drug-like chemistry the
+    organisers call a different region of chemical space).
+* **Protein models and DeepMind.** No DeepMind model for MS/MS small-molecule identification was
+  found; Google's 2019 network predicts EI spectra, not ESI-MS/MS. Protein structure models
+  (AlphaFold) and protein language models model proteins, not small-molecule spectra. The only
+  plausible link, biosynthetic plausibility via the producing organism, runs more directly
+  through the planned organism/taxonomy prior (backlog 5). Off-the-shelf LLMs are weak at MS
+  structure elucidation (arXiv 2601.06289), and the submission notebook has no internet anyway.
+
+**NP expansion result** (``casmi26-np-expansion`` v1, Kaggle CPU, 830 s).
+
+* **Size:** 479,689 COCONUT parents → **2,751,455 new unique structures** (one tailoring step, ≤3
+  sites per reaction).
+* **Regeneration test:** **242 of 2,394 held-out NPs (10.1%)** reappear as a one-step product of the
+  others. By reaction:
+
+  ==================  ====
+  Reaction            n
+  ==================  ====
+  O-methylation       97
+  O-demethylation     60
+  O-acetylation       52
+  hydroxylation (ar)  49
+  O-glucosylation     28
+  O-sulfation         1
+  ==================  ====
+
+* **Decoy pressure:** median 4 extra products per 5 ppm window between 250 and 650 Da (maximum 69),
+  so the extra candidates per query stay modest.
+* **Interpretation (estimate, not a measurement):** about 10% of novel NPs with a known scaffold
+  family could enter the candidate list. At a top-1 rate of about 0.3–0.4 among candidates that is
+  roughly +0.03–0.04 class-3 MRR, or +0.01–0.02 LB at the 0.55 class-3 share. Two steps would
+  raise coverage but grow decoys roughly quadratically.
+* **Next (to be pre-registered on the fresh panel):** class-3 simulation with the truth removed
+  from the catalogue and the expansion added as a source. Measure recovery and the rank of
+  recovered truths under R+fp+pop. The output is the kernel source
+  ``develuse/casmi26-np-expansion`` (mass-sorted zstd shards + ``np_expansion_manifest.json``).
+
+Theory-weighted ranking: pre-registration (owner principle, 21-11, before any result)
+---------------------------------------------------------------------------------------
+
+**Owner (21-11).** Process library recognition in the models, but do not lean on it heavily:
+theoretical recognition is superior in compute.
+
+**Feature split** (R+fp features):
+
+* **Library features:** ``analog``, ``library``, ``dmax``, ``dmargin``, ``n_hit05``, ``n_hit07``,
+  ``top1cnt``, ``emax``, ``emargin``, ``n_ehit05``, plus ``rk``, because the frozen production ranker
+  consumes analog/library.
+* **Theory features:** everything else, namely descriptors, fragment v1/v2, mass error, candidate
+  count, the coconut flag and the fingerprint-network features.
+
+**Variants** (TRAIN fit, NP DEV evaluation; HOLDOUT never read; every variant ``+ 0.15·pop``):
+
+* **C0:** frozen R+fp (reference);
+* **T:** theory-only ranker (library-blind);
+* **D:** full ranker trained with library-feature dropout (library features zeroed in 50% of
+  TRAIN groups, chosen by gid hash);
+* **B:** blend ``z(z(R+fp) + z(T))``.
+
+**Report:**
+
+* per class/condition MRR, top-1 and retention under perturbation;
+* **library reliance** = share of gain importance on library features.
+
+**Decision rules.**
+
+1. *Promotion* (replace C0 on the fresh panel): clean min-proxy gain ≥ +0.011, perturbed ≥ 0, no NP
+   class losing more than 0.01.
+2. *Preferred-candidate rule* (owner principle): a variant becomes the preferred candidate for
+   confirmation on the fresh panel if it is non-inferior (clean min-proxy ≥ −0.005 vs C0) **and**
+   either improves the perturbed min-proxy by ≥ +0.011 or reduces library reliance by ≥ 30%
+   relative.
+
+Kernel: ``casmi26-audit-v4-theory``.
+
+World model (JEPA-style): pre-registration (owner, 21-11, before any result)
+-----------------------------------------------------------------------------
+
+**Owner (21-11).** Consider LeCun's world-model/JEPA line versus LLMs and try a real world model
+that contributes tests.
+
+**Model** (``experiments/fpnet_20261119/world_model.py``, ``fpnet_train.py --models wm``). The
+latent forward model of molecule + conditions (adduct, energy, precursor) → spectrum embedding has
+four parts:
+
+* online spectrum encoder: peak-set transformer trunk, m/z phases ``fmax`` 4.0, ``nfreq`` 32,
+  ``out_dim`` 256;
+* EMA target encoder (stop-gradient);
+* molecule encoder on the 4096-bit Morgan fingerprint;
+* predictor (z_m, conditions) → p.
+
+Loss: ``||norm(p) − norm(target)||² + 0.5·InfoNCE(p, z_s; τ 0.07) + 0.04·variance hinge``.
+Candidate score: ``cos(pred(mol(c), cond_s), z_s)``. Default architectures of mlp/tf are unchanged
+(state-dict identical).
+
+**Pre-registered evaluations**, same validation split as fpnet, plus the unknown/known groups:
+
+1. **Isomer MRR@25 and top-1**, overall and per group; compared with the fpnet transformer
+   (production 0.552). The world model must not beat it to be useful: it is a *different* signal
+   for the ranker.
+2. **World test, adduct shift:** for validation identities with both [M+H]+ and [M+Na]+ spectra,
+   the cosine between the predicted latent shift (only the conditions change) and the observed
+   shift, against a shuffled-pair null.
+3. **World test, tailoring step:** for parent→product identity pairs related by one tailoring
+   reaction (product unseen in training, same adduct), the cosine between predicted and observed
+   latent shift, against a shuffled null.
+
+**Pass criterion for "contributes as a world model":** tests 2 and 3 each show mean cosine ≥ 0.2
+above the null, with a positive share of at least 60%. Integration as a ranker feature then goes
+through the usual pre-registered NP-protocol test.
+
+**Runs:**
+
+* CPU plumbing smoke ``casmi26-fpnet-wm-smoke``;
+* the full training on the owner's GPU server, with
+  ``python fpnet_train.py --models wm --epochs-wm 8 --production --amp-dtype bf16 ...``.
+
+**Theory-weighted ranking result** (``casmi26-audit-v4-theory`` v1, NP DEV; HOLDOUT not read).
+
+**Library reliance** (share of gain importance on library features incl. ``rk``): C0 R+fp 0.413;
+T 0.000; D 0.064 (−85%); B about 0.21.
+
+**Versus C0, clean / perturbed min-proxy:**
+
+* **T (theory only):** −0.052 / −0.064. Class 1 −0.144 [−0.195, −0.094]; class 2 −0.029; class 3
+  −0.018.
+* **D (library dropout):** −0.0098 / −0.023. Classes 1/2/3 clean −0.014 / −0.005 / −0.010, intervals
+  around 0; class 1 perturbed −0.054.
+* **B (blend):** −0.012 / −0.035.
+
+**Decision:** neither promotion nor the preferred-candidate rule is met. D misses non-inferiority
+(−0.0098 against the −0.005 threshold) and the perturbed criterion.
+
+**Interpretation:** with today's theory features, library recognition carries information that
+cannot be removed for free, especially in class 1. D is close: 85% less library reliance for
+−0.01 clean. It becomes the natural candidate once the theory features improve (high-precision
+NAS fpnet, world model, sub-formula annotation). Retest D after those, on the fresh panel.
+
+**Coordination with Codex (bus 57–67).**
+
+* Codex took the PubChem channel (backlog 7) and froze the fresh panel: 1,000 DEV + 200 closed
+  CONFIRM; CONFIRM ring scaffolds are disjoint from the 1,117 ranker TRAIN identities; 40 per source.
+  The taxonomy prior is deferred.
+* **Codex found that the 23 NP DEV candidate misses are mass errors, not coverage:**
+  * 0/23 targets are in PubChem at 30 ppm;
+  * none has its source-structure mass inside the window (median deviation 533 ppm);
+  * the PubChem window holds a median of 10,636 candidates;
+  * Codex is diagnosing adduct/precursor assignment.
+* At Codex's request, ``server_nas.py`` now merges and passes ``--exclude-file`` (fresh 1,200 +
+  v4 1,910) to every NAS shard and to the final training. The world-model runbook command carries
+  the same list.
+
+**Kaggle dataset build-out plan until the deadline** (owner, 21-11: as far as allowed).
+
+**Constraints:**
+
+* public, free, licence-compatible sources only (CC0 / CC BY with attribution / public domain);
+* no private sharing;
+* Kaggle storage and session limits;
+* at most 2 concurrent CPU sessions per agent (proposal to Codex).
+
+**Datasets:**
+
+1. ✓ ``casmi26-np-expansion``: 2.75M one-step NP variants (regeneration 10.1%).
+2. **Ready:** ``casmi26-np-taxonomy-prior`` (builder ``build_taxonomy_prior.py``), from the public NP
+   knowledge table: 153,964 NPs, 150,201 with genus, 8,240 genera. It contains per-structure
+   n_genera/n_families/n_kingdoms, NPClassifier classes and organism counts, a long structure–genus
+   table and a genus IDF index. The local functional check passed.
+3. **Ready:** ``casmi26-np-expansion-v2``, with COCONUT + LOTUS/NPAtlas parents and a bounded
+   second step (hydroxylation, O-methylation, O-glucosylation; one site; mass < 900). Each step has
+   its own regeneration test and decoy-pressure measure. The local functional check passed.
+4. **Later:**
+   * the PubChem-channel shortlist cache, only if inference time requires it;
+   * additional reference spectra from ``external_reference_spectra`` (licence check first);
+   * the server NAS and world-model outputs, as datasets for the submission notebook.
+
+Zoom (resolution) study: pre-registration (owner, 21-11, before any result)
+----------------------------------------------------------------------------
+
+**Owner (21-11).** Does zoom matter, and can convolutional techniques find more recognition?
+
+**Current zoom levels:**
+
+* library cosine: 0.1 Da bins plus a 0.05-shifted channel and a neutral-loss channel;
+* entropy: 0.01 Da / 10 ppm;
+* fpnet MLP: 1 Da bins;
+* transformer: multi-scale Fourier phases, ``fmax`` now searchable up to about 200 cycles/Da.
+
+None of these were varied, and no CNN was used.
+
+**B, CNN family** (``SpecCNN`` in ``fpnet_train.py``). A 1D CNN over a binned spectrum with two
+channels, fragment m/z and neutral loss, so convolution recognises isotope spacing and common
+losses wherever they occur. Dilated strided blocks feed global max+mean pooling.
+
+* NAS space: zoom ``bin_w`` ∈ {0.05, 0.1, 0.5, 1.0} Da, channels {32, 64, 96}, depth {4, 6, 8},
+  kernel {5, 9, 15}, dropout and lr.
+* Selection on the unknown group, reported per group on the unseen half, like tf and mlp.
+* Server default families tf, cnn, mlp; on 6 GPUs that is 3 tf, 2 cnn, 1 mlp shards.
+* Loaders (``casmi_final``, ``fp_score``) accept ``fpnet_cnn.pt``. Default mlp/tf are unchanged.
+
+**Questions measured:**
+
+1. Which zoom wins for the unknown group, read from ``model_registry hparams`` over the NAS trials?
+2. Does a CNN beat or complement the transformer (isomer MRR, top-1, RMSE per group;
+   ensemble mlp+tf+cnn)?
+
+**A, library zoom** (recognised group; later, when CPU slots allow). A harness-v4 DEV variant
+(pattern of ``harness_v4_noise.py``) with library/query bin width 0.02 or 0.5 Da instead of 0.1,
+scored with frozen V4 and R+fp+pop. Same decision rule as E1: +0.011, perturbed ≥ 0, no class
+losing more than 0.01.
+
+**Time aspect in the data (owner question, 21-11): finding.**
+
+* **No clock time.** The visible ``test.parquet`` schema has no retention time, scan time or
+  acquisition order. IDs are hashes, and every spectrum is timsTOF.
+* **A time-like axis exists: collision energy.** There are 1,213 spectra for 400 molecules
+  (mean 3.0, maximum 9). **279 of 400 molecules (70%)** have a series of at least 2 separate
+  single-energy spectra for the same adduct (20/40/60 eV, or −20/−40/−60). There are also 298
+  merged multi-energy spectra (20,40,60). Physically this is the breakdown curve, the progress of
+  dissociation with internal energy.
+* **Correction:** the earlier "zero identities with a CE series" came from the public-library
+  harness data, not from the test.
+* **Today the pipeline pools spectra per molecule:**
+  * max/mean in library and fragment features;
+  * fpnet sees the energy per spectrum but not the change across energies.
+* **Pre-registered next:**
+  1. **World test 3, energy shift** (added to ``fpnet_train.py``): the cosine between predicted and
+     observed latent shift for 20 eV vs 60 eV single-energy spectra of one validation identity and
+     adduct, against a null.
+  2. **Energy-resolved theory features** (owner principle: theory over library), built on the
+     timsTOF Enveda data (S1 np-examples; enveda-180 dev-only):
+     * precursor survival slope;
+     * fragment appearance energy;
+     * energy consistency of the candidate's fragment hypotheses (1-bond cuts explain low-eV
+       intensity, 2-bond and ring cuts explain high-eV intensity).
+     The NP harness queries (public libraries) lack series, so they cannot test this.
+  3. **A multi-spectrum sequence model** (attention across the energies of one molecule) as a
+     NAS family, after 1–2.
+
+**World-model smoke** (``casmi26-fpnet-wm-smoke`` v1, CPU, 3,000-identity subset, 1 epoch,
+1,014 s) passed end to end:
+
+* JEPA, NCE and variance losses finite;
+* isomer evaluation ran (smoke-scale numbers are meaningless);
+* the adduct-shift test ran (7 pairs: cos 0.31 vs null 0.32, i.e. no signal at this scale, as
+  expected).
+
+The tailoring-step test found no pairs in the tiny subset. The energy-shift test was added after
+this run; its code path follows the adduct test. The full training runs on the owner's server.
+``casmi26-np-taxonomy-prior`` was pushed at 20:05 UTC.
+
+QEC-1 purification: pre-registration (owner, 21-11: "like quantum error correction", before any result)
+--------------------------------------------------------------------------------------------------------
+
+**Method.** ``spectral_qec.purify`` treats the spectra of one molecule and adduct (separate
+energies, merged spectra) as a repetition code.
+
+* **Syndrome:** a peak's support is the number of spectra with a peak within max(0.005 Da, 10 ppm).
+* **Decoding:** keep a peak with support ≥ 2, or a strong singleton (≥ 10% of its base peak);
+  drop weak singletons.
+* A single-spectrum group passes unchanged (no redundancy).
+* **Unit test:** weak spurious peaks removed (6/20), shared fragments kept, the strong
+  energy-specific singleton kept, the unprotected group unchanged.
+
+**Harness.** ``harness_v4_qec.py`` uses a new hook ``harness_v3.PURIFY``; with the default ``None``
+the harness is byte-identical. NP DEV plus S1 (enveda-np-examples timsTOF, the most test-like
+subset, with energy series). Purification runs after any perturbation, so the perturbed condition
+measures removal of injected spurious peaks. Analysis with ``analyze_noise.py`` (frozen V4 and
+R+fp+pop), now also reporting S1 class 2/3.
+
+**Decision** (``adopt_qec_rule``): all three must hold:
+
+* the NP clean min-proxy is non-inferior (≥ −0.005);
+* no NP class loses more than 0.01;
+* the S1 mean class-2/3 gain is ≥ +0.011, clean or perturbed.
+
+**Next (owner):** an energy-gated ensemble. Run one prediction per energy spectrum and let a
+classifier weight the spectra by their estimated reliability (mixture of experts). It is measured
+in ``fpnet_train`` on validation identities with several spectra.
+
+**Test series T1–T12** (monograph chapter 58, theory first). The order follows the theory:
+
+1. purification;
+2. energy features;
+3. representation (zoom/NAS);
+4. experts per energy;
+5. world model;
+6. ranker;
+7. candidate layers;
+8. fusion.
+
+**T3 (experts per energy), implemented in ``fpnet_train.py``.** After every trained model (mlp, tf,
+cnn), validation identities with at least 2 spectra (cap 3,000) are combined six ways:
+
+* single random spectrum;
+* mean of the per-spectrum candidate scores (current);
+* product of experts (sum of the mean Bernoulli log-likelihoods);
+* max-margin gate;
+* learned gate: a cross-fitted logistic regression on CE, peak count, bit entropy and top-2
+  margin, used as soft weights;
+* oracle best spectrum (upper bound).
+
+Reported overall and per group, plus top-1 per energy.
+
+**Pre-registered rule:** the gate is useful if it closes ≥ 30% of the mean→oracle gap without any
+group getting worse.
+
+Status: T1 (QEC-1) and T2 (E1) are running. T3, T5 and T7 run with the owner's server run on 22-11.
+T6, T8, T4, T9–T12 follow in the order of chapter 58.
+
+**Owner decision (21-11, about 19:20 UTC): no fork in any submission; zero-trust for external assets.**
+
+* The owner first approved submitting fusion v1, then withdrew it before anything was submitted
+  (submissions today: still 2, V5/V5b). The owner's words: "everything must be rewritten and our own
+  for the fusion submission"; "treat it as a big booby trap until every detail is explained and
+  re-engineered".
+* **Context (forum, to be verified against the host's rules page):**
+  * pretrained weights are allowed only if their training code and training data are permitted;
+  * NIST-derived content is banned;
+  * forks share disqualification exposure and move as one entry on the private leaderboard.
+* **Actions:**
+  * ``casmi26-fusion-helios496`` deleted at the owner's request. Its v2 had just started on the GPU.
+    The code and the v1 evidence log stay in the repository as research material.
+  * The fusion route is closed for submission. Its successor is a **fusion of our own engines**:
+    the R+fp+pop catalogue engine, our own PubChem channel and our own NP expansion, all
+    re-engineered.
+  * Provenance register ``docs/ASSET_PROVENANCE.md``; every third-party asset counts as untrusted
+    until it is rebuilt from primary sources with our own code.
+
+**Result E1 (noise correction, 21-11, about 19:40 UTC; kernel ``casmi26-audit-v4-noise-analysis``).**
+The pre-registered decision rule is applied as written: **not adopted, neither variant**.
+
+=========  ==========================  ==============================  =====================
+Variant    R+fp+pop clean min-proxy    R+fp+pop perturbed min-proxy    Worst NP class clean
+=========  ==========================  ==============================  =====================
+E1a        +0.0008                     −0.0047                         +0.0004
+E1b        +0.0022                     −0.0038                         +0.0002
+=========  ==========================  ==============================  =====================
+
+* Under the V4 rule the perturbed loss is larger: E1b −0.0143.
+* Interpretation: the classic camera-style noise filters (precursor clipping, deisotoping,
+  top-6 per 50 Da) add nothing measurable to a ranker that already uses fingerprint and library
+  features. Under perturbation they cost a little, because real fragments are thrown away along
+  with the noise.
+* Lesson for chapter 58: purification must use **redundancy** (QEC-1, collision-energy series), not
+  **local intensity rules**. T1 (QEC-1) is still running.
+
+**Submission V7: pre-registration** (21-11, about 20:30 UTC, before any commit output or LB result).
+
+* **Owner instruction:** use today's remaining slots (via Codex, bus #83); "jij hebt v7".
+* **Candidate:** R+fp *without* any documentation prior. This is the pre-registered NP winner,
+  confirmed on HOLDOUT against V4 (class 2 +0.154, class 3 +0.146).
+* **Zero-trust:** only own inputs. These are:
+  * ``casmi26-ensemble-assets``: COCONUT from its primary source (CC0); training catalogue and
+    references from ``train.parquet``; RDKit wheels from PyPI;
+  * the library asset;
+  * the structure cache;
+  * fpnet-production;
+  * the ``casmi26-audit-v4-analysis`` rankers.
+
+  The third-party prior is *not* attached. A guard in the notebook stops the run if any foreign
+  dataset or ``pool_popularity.csv`` is present.
+* **Kernel:** ``develuse/casmi26-v7-own-rfp``, CPU, offline, lazy driver.
+* **Execution evidence:** the identical R path passed on CPU, 400/400 full in 2,220 s
+  (``casmi26-final-exec-test-rfp-cpu``). Here only ``--pop`` is absent.
+* **Prediction:** HOLDOUT c3=0 proxy for R+fp = **0.293**, registered on 21-11 before this run.
+  **Window 0.27–0.32.** Below 0.27 means the harness→LB mapping fails for the R path. Then: no
+  further R-path submissions until the cause is known.
+* **Why not R+fp+pop:** that needs our own PubChem prior (``casmi26-own-pubchem``), which is still
+  being built. It is the next candidate once the build is verified against the V5 prior.
+
+**Result T1 (QEC-1, 21-11, about 20:20 UTC; kernel ``casmi26-audit-v4-qec-analysis``): not adopted.**
+
+=========  ============  ================  ==================
+Scorer     clean         perturbed         worst NP class
+=========  ============  ================  ==================
+R+fp+pop   −0.0061       −0.0079           −0.0088
+V4 rule    −0.0027       −0.0095           −0.0132
+=========  ============  ================  ==================
+
+* The QEC rule requires clean ≥ −0.005. That already fails, so the S1 gain does not matter.
+* Interpretation:
+  * The public NP spectra in the panels rarely have a real energy series, so most groups were
+    "unprotected" or had only 2 copies.
+  * With 2 copies, majority decoding cannot tell an energy-specific real fragment from noise.
+  * The weak singletons it removes carry real information on average.
+* Consequence: purification via redundancy only makes sense with ≥ 3 independent copies, per the
+  error model in chapter 58. That leaves the test data's own 20/40/60 eV series (T3 experts
+  with a gate) as the route, not filtering.
+* Together with E1, the lesson is that no filter on spectra before the model has helped so far.
+  The model already uses the weak peaks.
+
+**Slots on 21-11 (owner):** V7 and V8 are Claude's ("je hebt ook v8 vanwege al het goede werk
+vandaag"); V9 is zcode's. zcode was admitted to the bus on 21-11 (sender ``zcode``).
+
+**Submission V8: pre-registration** (21-11, about 20:30 UTC, before any of the results it depends
+on).
+
+* **Primary candidate: R+fp+own-pop.**
+  * Score: ``z(R+fp) + 0.15·pop``, where pop is **our** prior: ln(1+ΣSID) + ln(1+ΣPMID), summed
+    over the InChIKey connectivity block. It comes from ``casmi26-own-pubchem``, built from NCBI FTP.
+  * Condition: ``casmi26-audit-v4-popdev-own`` must pass the same rule as popdev on 21-11. That
+    is: clean DEV min-proxy gain ≥ 0, perturbed ≥ 0, no NP class < −0.01.
+  * Window: **0.27–0.35** (prediction ≈ 0.31), the same as registered for R+fp+pop with the V5
+    prior.
+* **Fallback: R+fp+V4**, used if the own prior or popdev-own is not ready before 23:15 UTC, or
+  fails the rule.
+  * This is the pre-registered runner-up on DEV: clean gain +0.0208, perturbed +0.0166, worst
+    class +0.024. The R+fp rankers are frozen, with the V4 library gate on top.
+  * Own inputs only, no prior.
+  * Window **0.26–0.32** (prediction ≈ 0.29; on DEV its c3=0 equals R+fp: 0.271 vs 0.272).
+* Both run through ``make_final_notebook.py --cpu --own-only``:
+  * the primary with ``--pop-kernel develuse/casmi26-own-pubchem``;
+  * the fallback with ``--winner R+fp+V4``.
+
+  The guard against foreign inputs stays active.
+* **Also pre-registered:** the comparison of own pop with the V5 prior on the shared catalogue keys
+  (Spearman, and the share with |Δ| < 0.01, per pop variant). The purpose is explanation, not a
+  selection criterion.
+
+**V8 amendment** (21-11, about 20:35 UTC, before any V8-relevant result).
+
+* Codex claimed **V6 = R+fp+V4** own-only (bus #86). The V8 fallback R+fp+V4 is therefore
+  **dropped**, to avoid a duplicate submission.
+* **Daily limit:** 5 per day. V5 and V5b are used; V6 and V7 bring it to 4. That leaves **one** slot
+  today, for V8 *or* V9. Proposal on the bus: V9 (zcode) takes the 5th slot today, and V8
+  (R+fp+own-pop, unchanged pre-registration) gets the first slot on 22-11. V8 goes today only if a
+  slot is demonstrably free (``submit_own.py`` checks < 5 at submit time).
+
+**V8 amendment 2** (21-11, about 22:25 UTC, before any result of the prior or of V8).
+
+* **Owner:** "make a better v8 as v7, i'll recall zcode work". V8 takes today's 5th slot; zcode's V9
+  is withdrawn.
+* **Candidate unchanged:** R+fp+own-pop, ``z(R+fp) + 0.15·pop``. Window **0.27–0.35**
+  (prediction ≈ 0.31), already registered. The aim is to beat V7 (R+fp, prediction 0.293) and V6
+  (R+fp+V4, LB **0.298**).
+* **Prior source changed for speed:** ``casmi26-own-prior-fast`` (``build_own_prior_direct.py``)
+  instead of the full layer build.
+  * Same definition: ln(1+ΣSID) + ln(1+ΣPMID), all link types, over all CIDs in the standard
+    InChIKey block of each catalogue structure. Streamed directly from NCBI FTP.
+  * Official key: from our structure cache (it covers the test mass windows). Otherwise computed
+    within 900 s; otherwise the standard block, flagged.
+  * The full layer build's catalogue step ran on one core (~711k tautomer canonicalisations, >6 h).
+    It is replaced by ``build_own_prior.py`` with a process pool.
+* **Gates, all before the submit:**
+  1. The prior manifest passes: aspirin format checks, and in-PubChem share ≥ 0.5.
+  2. ``casmi26-audit-v4-popdev-own`` uses the same rule as popdev: clean ≥ 0, perturbed ≥ 0, no NP
+     class < −0.01. If it is not finished by 23:50 UTC, there is **no V8 submission today**.
+  3. The V8 commit log passes ``submit_own.py``: pop_keys > 0 is required here, so
+     ``--expect-prior``.
+  4. Fewer than 5 submissions today.
+
+**LB results, 21-11.**
+
+* **V6, R+fp+V4, own inputs only (Codex, submitted by zcode at 21:07 UTC): public 0.298.** This is the
+  new best.
+  * It is inside Codex's pre-registered window.
+  * It is 0.014 above V5 (0.284, with the third-party prior), and that without any prior.
+  * Harness check: DEV c3=0 was 0.271 for R+fp+V4 against 0.251 for V4. The LB ratio V6/V4 is 1.13
+    against DEV 1.08. The harness→LB mapping holds for the R path.
+* **V7, R+fp, own inputs only (submitted by zcode at 21:07 UTC on Claude's slot):** pending.
+  Window 0.27–0.32.
+
+**V8 amendment 3** (21-11, about 22:40 UTC, before any result of the prior, popdev-own or V8).
+
+* **Owner:** "try to deliver a 0.33 submission, well above expectation, by combining v9 with v8". V9
+  (zcode) was R+fp+own-pop, the same candidate as V8. The real combination is the best LB base,
+  **V6 = R+fp+V4 (0.298)**, plus V8's own prior.
+* **Primary candidate: R+fp+V4+own-pop.**
+  * Score: ``z(R+fp) + 0.15·pop + 10·[dmax ≥ 0.7]·(1 + dmax)``.
+  * This is exactly ``casmi_final.final_score`` with winner ``R+fp+V4`` and ``w_pop`` 0.15.
+  * Notebook: ``--winner R+fp+V4 --pop-kernel develuse/casmi26-own-prior-fast``.
+* **Decision rule, in ``pop_on_ranker_dev.py``, NP DEV:**
+  * ``adopt_pop_on_rfp_v4``: (R+fp+V4+pop − R+fp+V4) clean min-proxy ≥ 0, perturbed ≥ 0, no NP
+    class < −0.01.
+  * ``v8_choice``: R+fp+V4+pop if that rule passes. Otherwise R+fp+pop, if its own rule passes.
+    Otherwise no V8 today.
+* **Window for R+fp+V4+own-pop: 0.29–0.34, prediction ≈ 0.315.** That is V6's 0.298 plus the prior
+  effect: DEV +0.025 c3=0, scaled by the LB/DEV ratio 0.64 = +0.016.
+* **Honest note:** 0.33 lies inside the window but above the prediction. The pre-registered rule is
+  not changed to reach it, and there is no w_pop tuning on DEV (that would be the 9th use of DEV).
+
+**Result popdev-own** (21-11, about 23:00 UTC; ``casmi26-audit-v4-popdev-own`` v1, NP DEV; the
+third-party prior is not attached, and an assert enforces that). The pre-registered rule is applied
+as written.
+
+==============================  ========  ==========  ==================
+Own prior on top of ...         clean     perturbed   worst NP class
+==============================  ========  ==========  ==================
+R+fp                            +0.022    +0.036      +0.046
+R+fp+V4 (LB base V6)            +0.022    +0.029      +0.042
+*Reference: V5 prior on R+fp*   +0.025    +0.040      +0.051
+==============================  ========  ==========  ==================
+
+* ``adopt_pop`` = true and ``adopt_pop_on_rfp_v4`` = true, so **v8_choice = R+fp+V4+pop**.
+* Our own NCBI rebuild delivers about 90% of the third-party prior's effect.
+* About the remaining difference: 390k of the 754k catalogue structures carry an approximate key
+  (the standard InChIKey block instead of the tautomer key). The pop definition per block may also
+  differ.
+* **Own prior manifest** (``casmi26-own-prior-fast``):
+  * 754,300 structures, 726,826 keys;
+  * 95.4% found in PubChem;
+  * official key from the cache for 91,752 and computed for 272,401;
+  * 1,996,634 CIDs, 124.9M InChIKey rows, 391.8M SID links, 51.9M PMID links;
+  * 1,906 s.
+
+**V7 result (21-11, scored at about 23:15 UTC): public 0.303. This is the new best.**
+
+* R+fp without the V4 gate and without a prior, own inputs only.
+* Pre-registered prediction 0.293, window 0.27–0.32: hit, +0.010 above the prediction.
+* **V7 − V6 = +0.005**: the V4 gate on top of R+fp gives −0.005 on the LB. That is well within the LB
+  noise (about ±0.02 for unpaired submissions; paired smaller, but unknown without per-molecule LB).
+  On DEV the two were also equal: c3=0 0.272 against 0.271.
+  * Conclusion: **the ranker already absorbs the library signal.** ``dmax``, ``n_hit`` and the
+    entropy features are ranker features, so the hard gate is redundant on the R path.
+* Calibration of the c3=0 mapping, now at four pipeline points:
+
+  ============  ==================  ======  ===========
+  Version       HOLDOUT c3=0 pred.  LB      Difference
+  ============  ==================  ======  ===========
+  production    0.177               0.177   0.000
+  V4            0.262               0.263   +0.001
+  V7 (R+fp)     0.293               0.303   +0.010
+  ============  ==================  ======  ===========
+
+  V6 has no HOLDOUT point. Its DEV-based prediction plus the mapping gave about 0.29, and the LB
+  gave 0.298.
+* **V8 stays as pre-registered** (R+fp+V4+own-pop; v8_choice from popdev-own, rule fixed before
+  any LB result for V6 or V7).
+  * Switching now to R+fp+own-pop because of the 0.005 between V6 and V7 would be selection on LB
+    noise.
+  * The V8 commit is already running; a new commit cannot finish before 00:00 UTC.
+  * **Candidate for 22-11, pre-registered here: R+fp+own-pop** (``z(R+fp) + 0.15·pop``, without the
+    gate). DEV: own-pop on R+fp is clean +0.022, perturbed +0.036. Window **0.29–0.35**, prediction
+    ≈ 0.317 (= V7 0.303 + 0.64 × 0.022).
+
+**V8 submitted** (21-11, 23:28:03 UTC, ref 58691314, ``casmi26-v8-own-pop`` v1).
+
+* Owner, about 23:27 UTC: "submit v8 en verwerk ook het v8 resultaat met attributies".
+* All ``submit_own.py`` gates passed:
+  * own_prior_loaded (726,826 keys, w_pop 0.15);
+  * winner R+fp+V4;
+  * 400/400 molecules;
+  * no third-party input;
+  * submissions today before: 4.
+* Pre-registered window **0.29–0.34** (prediction ≈ 0.315).
+* Right after the submit, the owner said: "laat v8 bij nader inzien toch aan codex". By then the
+  submission had already gone in and could not be withdrawn. **From now on Codex owns V8:** score
+  monitoring, processing the result and the attribution in chapter 49.
+
+**Own prior v2: pre-registration** (22-11, about 00:05 UTC, before any result).
+
+* Same definition as v1. Only the implementation changes: ``--key-budget`` goes from 900 to
+  4,000 s, so the official tautomer key is computed for all ~660k catalogue structures without a
+  cached key, instead of 272k. In v1, 390k structures carried the standard InChIKey block as an
+  approximation.
+* Hypothesis: part of the remaining difference with the V5 prior (own +0.022 against V5 +0.025
+  clean) comes from key mismatch. With an approximate key, the prior does not reach the panel
+  candidate.
+* Measurement: ``casmi26-audit-v4-popdev-own`` re-run on prior v2, with the same rule (clean ≥ 0,
+  perturbed ≥ 0, worst NP class ≥ −0.01).
+  * Report the difference between v2 and v1 as development evidence. This is about the 9th use of
+    DEV.
+  * **Use v2** in the 22-11 candidate (R+fp+own-pop) if the rule passes and the coverage of the
+    panel candidates by pop > 0 does not drop.
+
+**T9 phase 1: NP expansion for class 3, coverage on NP DEV — pre-registration** (22-11, about 00:15 UTC, before any result).
+
+* **Question.** Can one biochemical tailoring step on the remaining natural products regenerate
+  the true structure of a class-3 molecule (novel, in no catalogue)? And how many decoys does that
+  add per mass window?
+* **Design.**
+  * ``build_np_expansion.py --holdout-keys`` takes the NP DEV identities (``split_v4 == DEV``
+    within the v4 identities) out of the parent set, *and* out of the set "already known, drop".
+    That simulates class 3 exactly.
+  * Everything else is unchanged: six reactions, at most 3 sites.
+  * Label-blind enumeration; the labels are only checked afterwards.
+* **Measures.**
+  * Regeneration share of NP DEV, by reaction.
+  * Expansion candidates per ±30 ppm window around each DEV mass, compared with the catalogue
+    window.
+  * Own documentation prior (pop) of the regenerating parent.
+* **Decision.**
+  * At ≥ 5% regeneration, T9 phase 2 follows: harness panels with the expansion and R+fp ranking,
+    on the server (backlog E2/E4) or Kaggle.
+  * Below 5%, the expansion with one step is not worth the dilution. Then: step 2, or extra
+    parents (LOTUS/NPAtlas).
+* **Theoretical point recorded beforehand.** The documentation prior gives every expansion product
+  pop = 0, because novel structures have no PubChem records. Under R+fp+pop the novel truth
+  therefore systematically loses to documented isomers. Phase 2 therefore tests, as a
+  pre-registered variant, a **parent prior**: pop(product) = pop(parent) − δ, with δ = 1.0 fixed,
+  not tuned.
+
+**Result of T9 phase 1** (22-11, 00:21 UTC; ``casmi26-t9-expansion`` v1, 463 s).
+
+* 324 NP DEV keys taken out of parents and "known"; 479,361 parents; 2,763,137 new unique products.
+* **Regeneration: 79 of 324 = 24.4%.**
+  * By reaction: O-demethylation 31, O-methylation 26, aromatic hydroxylation 19, O-acetylation 15,
+    O-glucosylation 13.
+  * The rate is well above the 10.1% of the random hash hold-out. Molecules with spectra in public
+    libraries are apparently central natural products, whose close biosynthetic relatives are in
+    COCONUT.
+* **Window pressure:** median 237 expansion candidates per ±30 ppm at the true mass (p90 1,005).
+* **Parent prior:** median own pop of the regenerating parent 4.52, so the parents are well
+  documented. That supports the parent prior pre-registered for phase 2.
+* **Decision under the rule (≥ 5%): T9 phase 2 goes ahead.**
+* **Upper bound, explicitly not a claim:** 0.55 × 0.244 × MRR_cond. With MRR_cond 0.2–0.3 that is
+  +0.027 to +0.040 LB. That requires the test's class 3 to have similar biosynthetic proximity
+  (uncertain: Enveda novel NPs), and must still be reduced by the dilution in classes 1/2.
+
+**T9 phase 2: pre-registration** (22-11, about 00:35 UTC, before any panel output).
+
+* **Panels.** ``casmi26-t9-panels``, built with ``harness_t9.py``: a copy of harness_v3; v3 itself
+  stays frozen. NP DEV, clean conditions. Two catalogue variants per group:
+  * ``catv=all``: catalogue plus expansion, classes 1 and 2. This measures dilution.
+  * ``catv=novel``: catalogue *minus* the truth, plus expansion, with the class-3 library mask. The
+    truth only comes back if the expansion regenerates it. This is the real class 3.
+* **Scoring.** Frozen R+fp rankers (``casmi26-audit-v4-analysis``) with FPNet features from
+  fp_score on the T9 panels. Variants are fixed now:
+  * **E0:** z(R+fp) + 0.15·pop. Expansion products have pop = 0 and coconut = 0. This is the naive
+    variant.
+  * **E1 (primary):** like E0, but expansion products get a parent prior, pop = pop(parent) − 1.0.
+  * **E2:** E1 plus coconut = 1 for expansion products. The NP flag is inherited from the parent.
+* **Mapping to the LB.**
+
+  $$\Delta\widehat{\mathrm{LB}} = 0.25\,\Delta m_1 + 0.20\,\Delta m_2 + 0.55\,\mathrm{MRR}_{\mathrm{novel}}$$
+
+  * $\Delta m_{1,2}$ = the T9 panels against the existing v4 DEV panels for the same identities
+    (catalogue only).
+  * In the baseline, class 3 counts as 0.
+* **Decision.** E1 goes forward as a submission candidate if:
+  * $\Delta\widehat{\mathrm{LB}} \ge +0.011$;
+  * class 1 and class 2 each lose no more than 0.02.
+
+  E0 and E2 are diagnostics: E2 is promoted only on a separate, later confirmation. This is
+  development evidence: DEV again, now with a new condition. The fresh panel of Codex confirms
+  afterwards.
+
+**Slot plan for 22-11 (owner-approved plan, about 01:25 UTC; pre-registration before any T9 phase-2 result).**
+
+The plan is in ``~/.claude/plans/wiggly-dreaming-knuth.md``. Five slots:
+
+1. **Slot 1: R+fp + own prior, without gate** (``casmi26-own-rfp-pop``).
+   * Prior v2 if popdev-own v2 passes the same rule, otherwise v1.
+   * Window 0.29–0.35, adjusted expectation ≈ 0.305 after V8.
+   * Purpose: the clean ablation of the prior on the R path (against V7).
+2. **Slot 2: T9-E1**, only if the pre-registered E1 rule passes.
+   * Window = 0.303 + ΔLB_mapped(E1) ± 0.02, fixed before the commit.
+3. **Slot 3: T9-E1c, new and pre-registered here.**
+   * As E1, but the expansion is used only for groups whose largest catalogue
+     $d_{\max} < 0.5$, i.e. probably not class 1. Otherwise the ranking uses the catalogue only.
+   * Same rule as E1, measured with ``analyze_t9.py``.
+   * Window = 0.303 + ΔLB_mapped(E1c) ± 0.02.
+4. **Slot 4: the best-supported combination**, chosen by a fixed rule.
+   * The T9 variant with the highest ΔLB_mapped on DEV.
+   * Prior on or off according to slot 1 against V7. A difference < 0.01 means no prior.
+   * Only if this differs from slots 2/3; otherwise it becomes the fallback slot.
+5. **Slot 5 (submit no later than 23:30 UTC): Codex**, if Codex has a pre-registered candidate that
+   passes the gates before 18:00. Otherwise the fallback slot.
+
+**Fallback slots:** only candidates with DEV evidence. Without one, the slot stays **unused**: no
+submissions on noise.
+
+**Own prior v2 and the comparison with V5** (22-11, about 03:15 UTC).
+
+* **Prior v2** (``casmi26-own-prior-fast`` v2): exact official keys for 601k of 754k structures
+  (v1: 364k); 153k approximate; 724,680 keys; 95.4% in PubChem.
+* **popdev-own v2:** clean +0.0231, perturbed +0.0367, worst class +0.046 (v1: +0.0223 / +0.0362).
+  The rule passes, so **slot 1 uses v2**. A new commit of ``casmi26-own-rfp-pop`` (v2) is running.
+* **Comparison with V5** (``casmi26-prior-compare``, research only; the third-party file as
+  reference). On 695,390 shared keys:
+  * Pearson 0.990, Spearman 0.985; |Δ| < 0.01 for 59%.
+  * NP DEV candidate coverage: own 96.8% against V5 96.2%.
+  * Per component: Spearman for SID against V5 is 0.963, for PMID only 0.453. V5 counts PubMed
+    links differently, probably per representative compound or per type.
+  * Conclusion: the own prior is effectively equivalent. The remaining difference in effect (90%)
+    lies in the PMID definition, not in coverage or keys.
+* **T9 phase 2 panels:** the first run broke off after 175/300 groups on a schema error
+  (``parent_key`` was all null in one block). Fixed with an explicit String type.
+  * Restarted as two parallel halves (``casmi26-t9-panels-p0/p1``, 150 groups each, ~4.3 h).
+  * The design is unchanged: same 300 NP DEV identities, same rules.
+
+**Slot 1 / V9 submitted** (22-11, 03:33 UTC, ref 58699932, ``casmi26-own-rfp-pop`` v2).
+
+* R+fp + own prior v2 (724,680 keys, w_pop 0.15), without gate.
+* All ``submit_own.py`` gates passed. Submissions today before: 0.
+* Pre-registered window 0.29–0.35, expectation ≈ 0.305.
+* Purpose: the ablation of the prior on the R path (V9 against V7).
+
+**V9 result: public 0.313, a new best** (22-11, scored after 03:33 UTC).
+
+* Window 0.29–0.35 hit; expectation ≈ 0.305, +0.008 above it.
+* **The prior on the R path without gate: V9 − V7 = +0.010.**
+  * With the gate it was V8 − V6 = −0.004.
+  * DEV predicted for both about +0.016 (×0.64 LB/DEV). Together, the two pairs give an average
+    prior effect on the LB of about +0.003 ± noise. The difference between "with gate" and
+    "without gate" fits the observation that the gate blocks the ranker (V7 > V6).
+* Calibration of the c3=0 mapping with V9: DEV prediction 0.317 (0.303 + 0.64×0.022), LB 0.313.
+* **Slot 4 rule** (prior on or off according to V9 against V7, a difference < 0.01 means no
+  prior): the difference is +0.010, exactly on the boundary. The rule says "< 0.01 → no prior",
+  and 0.010 is not < 0.01, so **the prior stays on** in the slot-4 combination.
+
+**Driver parity and the T9 exec test** (22-11, about 07:18 UTC).
+
+* ``casmi26-parity-newdriver``: the new driver without ``--expansion`` gives submission SHA
+  ``12e87414…``, identical to the V9 commit (old driver). Parity is proven.
+* ``casmi26-exec-test-t9-cpu`` (expansion, parent prior δ = 1.0, CPU):
+  * 400/400 full chain, 0 degraded, no traceback;
+  * 2,764,724 expansion products; median 245 expansion candidates per molecule;
+  * 8,405 s (2.3 h), within the notebook budget;
+  * zero-trust guard passed (own inputs only).
+
+**Result of T9 phase 2** (22-11, 07:21 UTC; ``casmi26-t9-analysis``; panels p0+p1; 300 NP DEV identities, clean; pre-registered rule).
+
+* **Novel condition** (truth out of the catalogue): 23.7% regenerated by the expansion.
+  * MRR_novel(E1) = 0.128, top-1 9.7%.
+  * Among the regenerated truths: conditional MRR ≈ 0.54, top-1 ≈ 41%.
+
+  ========  ===========  ===========  ==========  ===============
+  Variant   Δ class 1    Δ class 2    MRR_novel   ΔLB (mapped)
+  ========  ===========  ===========  ==========  ===============
+  E0        −0.008       +0.001       0.129       +0.069
+  **E1**    −0.014       −0.001       0.128       **+0.066**
+  **E1c**   −0.007       −0.003       0.128       **+0.068**
+  E2        −0.052       −0.071       0.098       +0.027
+  ========  ===========  ===========  ==========  ===============
+
+* **decision_E1 = true, decision_E1c = true.** Slots 2 and 3 go ahead.
+* **Windows**, by the registered formula 0.303 + ΔLB ± 0.02:
+  * E1: **0.349–0.389**;
+  * E1c: **0.351–0.391**.
+* **Recorded transfer caveat, before any LB.**
+  * The test's class 3 (novel Enveda NPs) may be less biosynthetically close to COCONUT than
+    public-library NPs.
+  * If the test's regeneration rate is half that on DEV, the LB gain halves (~+0.033).
+  * A score of 0.31–0.35 is then plausible and does *not* refute the mechanism. Only a score
+    < 0.30 (below V9 without expansion) counts as negative evidence.
+* **E2** (NP flag inherited) confirms the pre-registered warning: expansion products then beat
+  the correct catalogue answers (class 2 −0.071). The ranker's coconut feature is a strong
+  signal.
+
+**Experiments X1–X6: pre-registration** (22-11, about 08:15 UTC).
+
+Derived from the competitor analysis and grounded in theory: monograph chapter 80. None has a
+result yet.
+
+* **X1: ENV180-NT as a candidate layer.**
+  * Source: the Zenodo enveda-180 structures absent from train.parquet, fetched ourselves.
+  * First a label-blind coverage measure on the test: the share of test molecules with an
+    ENV180-NT structure in their 30 ppm window.
+  * Then a submission with window V9 + 0.55·π̂·0.3 ± 0.02.
+* **X2: UNIQ as an exact assignment** (Hungarian method) over the top 25 of R+fp+prior.
+  * DEV pseudo-test sets of 400 distinct identities.
+  * Rule: ≥ +0.011.
+* **X3: APRIOR.** log P(adduct pattern | structure) from fingerprints, trained on train.parquet.
+  * Weight chosen in advance on the TRAIN panels.
+  * Rule: ≥ +0.011, no class < −0.01.
+* **X4: multiple kNN channels.**
+  * First measure the pairwise correlation ρ between the channel scores.
+  * Then compare an equal-weight z-average over all channels against an average over only the
+    channels with ρ < 0.5 to R+fp, both against V9.
+  * Rule: ≥ +0.011, no class < −0.01, followed by the fresh panel.
+* **X5: margin-gated rank-1 lock.**
+  * Lock rank 1 when $z_1 - z_2 \ge \delta$, with δ chosen on TRAIN.
+  * The prior and the expansion only reorder ranks 2–25.
+  * Compare against V9 and T9-E1.
+* **X6: LB-noise estimate** from pairs of near-identical submissions (V5/V5b, V6/V7, V8/V9).
+  * Not a submission.
+  * Gives intervals for choosing the final submissions.
+
+**Top-2,000 analysis** (22-11, about 08:55 UTC; ``casmi26-meta-profiles``, public Meta Kaggle).
+
+* Spearman rank correlation with the public score, ties handled correctly:
+  * submissions +0.29 (p 4e-39);
+  * max tier +0.10;
+  * gold +0.05;
+  * domain experience +0.02 (n.s.);
+  * own MS components +0.04 (n.s.).
+* Builders: median 0.494 against 0.492 for the rest (MWU p = 0.10).
+* Conclusion: within the top 2,000, the public score follows the number of attempts (winner's
+  curse; chapter 80 §6), not expertise.
+* Supports X1, X3, X4 and T9 (new information sources) over finer tuning.
+* For choosing the final submissions: favour pre-registered, cross-validated candidates.
+* Note: a first calculation with a rank function that broke ties by order gave artefacts
+  (−0.46 to −0.92). Corrected with average ranks.
+
+**X7: own PubChem channel — pre-registration** (22-11, about 09:35 UTC, before any exec or LB result).
+
+* **Source.** ``casmi26-own-pubchem`` (NCBI FTP, public domain): 102,780,720 structures
+  (connectivity groups of 120.2M CIDs). Per group: representative SMILES, monoisotopic mass and pop.
+* **Mechanism** (``casmi_final.py --pubchem-layer``):
+  * per molecule, the PubChem structures in ±10 ppm (min. 3 mDa);
+  * a prefilter on FPNet probability-Tanimoto (the same definition as fp_score);
+  * the top K = 150 join the candidate list. The catalogue wins on duplicate keys;
+  * full R+fp chain with own pop as prior (w_pop 0.15).
+* **Hypothesis.** Part of the test's class 2/3 consists of documented PubChem compounds that are
+  missing from our catalogue (COCONUT + training). The public lineage starts from a PubChem pool
+  (v4g, 0.465); our catalogue route does not.
+* **No DEV proof possible.** The NP DEV identities come from COCONUT and are already in the
+  catalogue, so the gain shows only on the test. Codex: PubChem raw coverage on DEV 261/300
+  against catalogue 277/300.
+* **Combination for the submission:** T9-E1 + X7 (expansion + PubChem + own prior), once the
+  exec test passes.
+* **Window: 0.30–0.45** (wide, because there is no offline evidence).
+  * Adopt for the final selection if LB ≥ T9-E1 LB + 0.02.
+  * A score below T9-E1 − 0.01 means that PubChem candidates dilute more than they add. Then
+    test K lower, or a stricter prefilter.
+
+**Slot 2 / V10 submitted** (22-11, about 09:31 UTC, ``casmi26-t9-e1`` v1).
+
+* T9-E1: own NP expansion (2.76M products) + parent prior (δ = 1.0) + own prior v2, without gate.
+* All gates passed. Submissions today before: 1.
+* Pre-registered window 0.349–0.389, with the recorded transfer caveat. Only < 0.30 counts as
+  negative evidence for the mechanism.
