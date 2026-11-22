@@ -2006,3 +2006,24 @@ result yet.
   * Jobs:
     * ``casmi26-own-np-parents`` (internet on, primary sources);
     * ``casmi26-x8-expansion`` (internet off; guard against the third-party ``natural_products.parquet``).
+
+**X8 result** (22-11, about 15:25 UTC; ``casmi26-x8-expansion``): **rule not met, X8 rejected.**
+
+* Parents: 479,689 COCONUT plus 178,594 own LOTUS/NPAtlas (unique SMILES). Of the 324 NP DEV keys, 324 are held out,
+  and the canonical closure added 0 rows.
+* Regeneration:
+  * all parents: 81/324 = 0.250;
+  * COCONUT-only in the same run: 81/324 = 0.250;
+  * Δρ = 0.000, against the rule of ≥ +0.03.
+* Window pressure at the truth mass (±30 ppm): median 225 against 221.5 (+1.6%), p90 988.5 against 985.5.
+* By reaction (all parents): O-demethylation 32, O-methylation 28, aromatic hydroxylation 19, O-acetylation 15,
+  O-glucosylation 13.
+* **Interpretation.**
+  * LOTUS and NPAtlas add almost no parents one tailoring step away from a hidden NP that COCONUT does not already have.
+    COCONUT contains LOTUS.
+  * The missing 75% is not one of these six steps from any known NP. A larger reach needs other chemistry (more steps,
+    other reactions), not more parents.
+  * ``casmi26-x8-expansion-full`` is not used.
+* Candidate for 23-11 and later, to be pre-registered separately:
+  * a guided second step with a prior penalty (pop − 2δ), tested on panels and not on regeneration alone;
+  * the dilution model says that doubling N without a penalty needs about 1.5× the coverage to break even.
