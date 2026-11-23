@@ -170,6 +170,8 @@ def main():
     p.add_argument('--t2-two-step-top', type=int, default=20); p.add_argument('--t2-ppm', type=float, default=20.)
     p.add_argument('--pubchem-layer', type=Path, default=None, help='H1 (plan 23-11): own PubChem layer shards; adds the FPNet-prefiltered top-K window per group')
     p.add_argument('--pubchem-k', type=int, default=500); p.add_argument('--pubchem-ppm', type=float, default=10.)
+    p.add_argument('--pubchem-popw', type=float, default=0., help='H1 amendment: also add the top --pubchem-k2 by z(fp)+w*pop (union with the FP top-K); 0 = off')
+    p.add_argument('--pubchem-k2', type=int, default=0)
     a = p.parse_args(); a.out.mkdir(parents=True, exist_ok=True); (a.out/'panels').mkdir(exist_ok=True); start = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-start, 1), **k}), flush=True)
     log(stage='self_test', **self_test())
@@ -369,7 +371,7 @@ def main():
                         if r['key'] not in have:
                             r['expansion'] = True; r['parent_key'] = e['parent']; r['t2'] = tg; records.append(r); have.add(r['key'])
                     exp_truth = exp_truth or truth_src == 't2'
-                truth_pc_pop = None; truth_pc_rank = 0
+                truth_pc_pop = None; truth_pc_rank = 0; truth_pc_rank2 = 0
                 if a.pubchem_layer is not None:   # H1: own PubChem window (+-ppm), FPNet probability-Tanimoto prefilter, top-K; rank kept for K-subsampling
                     tolp = max(.003, mass*a.pubchem_ppm*1e-6); frames_ = []
                     for lo in sorted({int((mass-tolp)//50*50), int((mass+tolp)//50*50)}):
@@ -388,9 +390,14 @@ def main():
                             mm_ = Chem.MolFromSmiles(s_ or '')
                             if mm_ is not None:
                                 on_ = list(PCGEN.GetFingerprint(mm_).GetOnBits()); inter_ = float(pr_[on_].sum()); sc_[i_] = inter_/(psum+len(on_)-inter_+1e-6)
-                        top_ = np.argsort(-sc_, kind='stable')[:a.pubchem_k]
-                        sel_ = w_[top_.tolist()].with_columns(pl.Series('pc_rank', np.arange(1, len(top_)+1)), pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut'))
-                        pcinfo = {r_['smiles']: (r_['pc_rank'], r_['pop'], r_['ik14']) for r_ in sel_.iter_rows(named=True)}
+                        order_ = np.argsort(-sc_, kind='stable'); rk1_ = np.empty(len(sc_), np.int64); rk1_[order_] = np.arange(1, len(sc_)+1)
+                        idx_ = set(order_[:a.pubchem_k].tolist()); rk2_ = np.zeros(len(sc_), np.int64)
+                        if a.pubchem_popw > 0 and a.pubchem_k2 > 0:   # H1 amendment (M1): documentation-aware prefilter, union with the FP top-K
+                            s2_ = (sc_-sc_.mean())/(sc_.std()+1e-9)+a.pubchem_popw*w_['pop'].fill_null(0.).to_numpy().astype(float)
+                            o2_ = np.argsort(-s2_, kind='stable'); rk2_[o2_] = np.arange(1, len(sc_)+1); idx_ |= set(o2_[:a.pubchem_k2].tolist())
+                        top_ = np.asarray(sorted(idx_, key=lambda i_: rk1_[i_]), np.int64)
+                        sel_ = w_[top_.tolist()].with_columns(pl.Series('pc_rank', rk1_[top_]), pl.Series('pc_rank2', rk2_[top_]), pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut'))
+                        pcinfo = {r_['smiles']: (r_['pc_rank'], r_['pop'], r_['ik14'], r_['pc_rank2']) for r_ in sel_.iter_rows(named=True)}
                         try:
                             rec_pc = engine.candidates(sel_.select('smiles', 'mass', 'coconut').sort('mass'), mass)
                         except ValueError:
@@ -401,11 +408,11 @@ def main():
                             if inf_ is None:
                                 continue
                             if r['key'] == truth:
-                                truth_pc_pop = float(inf_[1]); truth_pc_rank = int(inf_[0])
+                                truth_pc_pop = float(inf_[1]); truth_pc_rank = int(inf_[0]); truth_pc_rank2 = int(inf_[3])
                                 if not exp_truth:
                                     truth_src = 'pubchem'
                             if r['key'] not in have:
-                                r['expansion'] = False; r['parent_key'] = None; r['pubchem'] = True; r['pc_rank'] = int(inf_[0]); r['pc_pop'] = float(inf_[1])
+                                r['expansion'] = False; r['parent_key'] = None; r['pubchem'] = True; r['pc_rank'] = int(inf_[0]); r['pc_pop'] = float(inf_[1]); r['pc_rank2'] = int(inf_[3])
                                 records.append(r); have.add(r['key'])
                         exp_truth = exp_truth or truth_src == 'pubchem'
                 if not records:
@@ -491,7 +498,7 @@ def main():
                                                     't2': [r.get('t2', '') for r in recs], 'truth_parent_key': pl.Series([truth_parent]*len(S), dtype=pl.String),
                                                     'truth_src': [truth_src]*len(S), 'pubchem': [bool(r.get('pubchem')) for r in recs],
                                                     'pc_rank': [int(r.get('pc_rank', 0)) for r in recs], 'pc_pop': [float(r.get('pc_pop', 0.)) for r in recs],
-                                                    'truth_pc_pop': [truth_pc_pop if truth_pc_pop is not None else float('nan')]*len(S), 'truth_pc_rank': [truth_pc_rank]*len(S), **panel}))
+                                                    'truth_pc_pop': [truth_pc_pop if truth_pc_pop is not None else float('nan')]*len(S), 'truth_pc_rank': [truth_pc_rank]*len(S), 'pc_rank2': [int(r.get('pc_rank2', 0)) for r in recs], 'truth_pc_rank2': [truth_pc_rank2]*len(S), **panel}))
                 del v1, v2, raws, records, cfp; gc.collect()
             if gi % 25 == 0:
                 flush(); log(stage='progress', groups=gi, of=len(groups), sec_per_group=round(time.monotonic()-t0, 2))

@@ -11,7 +11,7 @@ def cell(kind, text):
     return c
 
 
-def write(slug, worker, extra_files, args_code, inputs, timeout, title, packages='["scipy","lightgbm"]', file_paths=None, datasets=()):
+def write(slug, worker, extra_files, args_code, inputs, timeout, title, packages='["scipy","lightgbm"]', file_paths=None, datasets=(), also=()):
     setup = f"from pathlib import Path\nimport sys,subprocess,json,hashlib,gc\nPROJECT=Path('/tmp/{slug}');PROJECT.mkdir(exist_ok=True)\n"
     files = {n: OLD/n for n in ['numeric_contract.py', 'fragment_contract.py', 'polars_catalogue_inference.py', 'isolated_catalog_runtime.py']}
     files.update({n: BASE/n for n in extra_files}); files.update(file_paths or {})
@@ -25,6 +25,10 @@ OUT=Path('/kaggle/working/out');OUT.mkdir(exist_ok=True)
     run = (f"subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/{worker!r}),'--pinned',str(PINNED),"
            f"'--extra-packages-json',{packages!r},'--timeout-seconds','{timeout}','--args-json',json.dumps(args)],check=True,timeout={timeout+300})\n"
            "(OUT/'source_manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in PROJECT.glob('*.py')},indent=2))\n")
+    for w2, av, to2 in also:   # extra worker after the main one; its failure must not lose the main outputs
+        run += (f"r2=subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/{w2!r}),'--pinned',str(PINNED),"
+                f"'--extra-packages-json',{packages!r},'--timeout-seconds','{to2}','--args-json',json.dumps({av})],timeout={to2+300})\n"
+                f"(OUT/{w2+'.returncode'!r}).write_text(str(r2.returncode))\n")
     for s in (setup, run):
         ast.parse(s)
     folder = BASE/'kaggle'/slug; folder.mkdir(parents=True, exist_ok=True)
@@ -204,7 +208,7 @@ if 'h1-panels' in sys.argv[1:]:   # H1 (pre-registered 23-11): T9 NP DEV panels 
               "PART='eval'\n"+panel_args.replace("'--budget','39000'", "'--budget','40000'")+"EXPD=next(INPUT.rglob('t9_report.json')).parent\n"
               "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
               "LAYER=next(INPUT.rglob('pubchem_own_0300.parquet')).parent\n"
-              f"args+=['--expansion',str(EXPD),'--t9-cap','300','--fpnet',str(FPNET),'--t9-part','{part}','--t9-nparts','2','--pubchem-layer',str(LAYER),'--pubchem-k','500']\n",
+              f"args+=['--expansion',str(EXPD),'--t9-cap','300','--fpnet',str(FPNET),'--t9-part','{part}','--t9-nparts','2','--pubchem-layer',str(LAYER),'--pubchem-k','500','--pubchem-popw','0.3','--pubchem-k2','300']\n",
               inputs+['develuse/casmi26-t9-expansion', 'develuse/casmi26-fpnet-foldsafe-v4', 'develuse/casmi26-own-pubchem'], 41500,
               f'CASMI26 H1 part {part}/2: T9 NP DEV panels plus own PubChem channel (top-500, ranks kept), pre-registered 23-11',
               packages=TORCH, file_paths={'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py', 't2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
@@ -231,10 +235,18 @@ if 'h2a' in sys.argv[1:]:   # H2a (pre-registered 23-11): retrain on TRAIN panel
           "TRP=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-train' in str(p)})\n"
           "EVP=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-panels' in str(p)});RK=pin('final_config.json','v4-analysis')\n"
           "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
-          "args=[x for d in TRP for x in ('--train',d)]+[x for d in EVP for x in ('--eval',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          "args=[x for d in TRP for x in ('--train',d)]+[x for d in EVP for x in ('--eval',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n"
+          # HX-00 (hybrid campaign): corrected/exposure-checked panel contract on the same inputs, second worker, no change to analyze_h2a
+          "FIT=next(p.parent.parent for p in INPUT.rglob('panels/*.parquet') if 'v4-np-train' in str(p))\n"
+          "TRAIN=next((p for p in INPUT.rglob('train.parquet') if 'enveda' in str(p).lower()),None) or next(INPUT.rglob('train.parquet'))\n"
+          "EXCL=next(p for p in INPUT.rglob('fpnet_excluded_identities.json') if 'foldsafe-v4' in str(p));FRESH=next(p.parent for p in INPUT.rglob('fresh_np_manifest.parquet'))\n"
+          "args2=[x for d in TRP for x in ('--train',d)]+[x for d in EVP for x in ('--eval',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--fit-train',str(FIT),"
+          "'--comp-train',str(TRAIN),'--fpnet-excl',str(EXCL),'--fresh',str(FRESH),'--out',str(OUT/'hx00')]\n",
           ['develuse/casmi26-t2u-train-p0', 'develuse/casmi26-t2u-train-p1', 'develuse/casmi26-t2u-train-p2', 'develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1',
-           'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 20000,
-          'CASMI26 H2a: ranker retrain with generated candidates and novel truths (class-share weighted), evaluated on T2u DEV (pre-registered 23-11)')
+           'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-audit-v4-np-train', 'develuse/casmi26-fpnet-foldsafe-v4',
+           'develuse/casmi26-fresh-np-manifest'], 20000,
+          'CASMI26 H2a: ranker retrain with generated candidates and novel truths (class-share weighted), evaluated on T2u DEV (pre-registered 23-11)',
+          file_paths={'corrected_panels.py': ROOT/'experiments/hybrid_campaign_20261123/corrected_panels.py'}, also=[('corrected_panels.py', 'args2', 9000)])
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

@@ -16,6 +16,7 @@ from analyze_t9 import add_fp_gaps
 from analyze_t2u import rr_frame, W
 
 KS = [150, 300, 500]
+KP = [150, 300]
 
 
 def main():
@@ -41,6 +42,10 @@ def main():
     arms = {'E1': t.filter(~pl.col('pubchem') & ~(nt & (pl.col('truth_src') == 'pubchem')))}
     for k in KS:
         arms[f'PC{k}'] = t.filter((~pl.col('pubchem') | (pl.col('pc_rank') <= k)) & ~(nt & (pl.col('truth_src') == 'pubchem') & (pl.col('truth_pc_rank') > k)))
+    if 'pc_rank2' in t.columns and int(t['pc_rank2'].max() or 0) > 0:   # amendment 23-11 (before any H1 result): documentation-aware prefilter z(fp)+.3 pop
+        for k in KP:
+            arms[f'PCP{k}'] = t.filter((~pl.col('pubchem') | pl.col('pc_rank2').is_between(1, k)) & ~(nt & (pl.col('truth_src') == 'pubchem') & ~pl.col('truth_pc_rank2').is_between(1, k)))
+    ARMS = [n for n in arms if n != 'E1']
     R = None
     for name, x in arms.items():
         f = rr_frame(x, feats, models).rename({'rr': name}); R = f if R is None else R.join(f, on=['key', 'cls'], how='full', coalesce=True)
@@ -48,15 +53,16 @@ def main():
     dlb = lambda df, c: sum(W[k]*(df.filter(pl.col('cls') == k)[c].mean() - df.filter(pl.col('cls') == k)['E1'].mean()) for k in W if df.filter(pl.col('cls') == k).height)
     parts, chosen = [], {}
     for h in (0, 1):
-        best = max(KS, key=lambda k: dlb(R.filter(pl.col('half') == h), f'PC{k}')); chosen[f'half{h}'] = best
-        parts.append(R.filter(pl.col('half') == 1-h).with_columns(pl.col(f'PC{best}').alias('cf')))
+        best = max(ARMS, key=lambda n: dlb(R.filter(pl.col('half') == h), n)); chosen[f'half{h}'] = best
+        parts.append(R.filter(pl.col('half') == 1-h).with_columns(pl.col(best).alias('cf')))
     C = pl.concat(parts); rng = np.random.default_rng(20261123)
     byc = {k: C.filter(pl.col('cls') == k).select((pl.col('cf')-pl.col('E1')).alias('d'))['d'].to_numpy() for k in W}
     boots = [sum(W[k]*rng.choice(byc[k], len(byc[k])).mean() for k in W if len(byc[k])) for _ in range(2000)]
     dcls = {k: float(byc[k].mean()) if len(byc[k]) else 0. for k in W}; d_cf = sum(W[k]*dcls[k] for k in W)
-    nov = t.filter(nt).group_by('key').agg(pl.col('truth_src').first(), pl.col('truth_pc_rank').first())
+    nov = t.filter(nt).group_by('key').agg(pl.col('truth_src').first(), pl.col('truth_pc_rank').first(), *( [pl.col('truth_pc_rank2').first()] if 'truth_pc_rank2' in t.columns else []))
     rep = {'population': 'H1 panels NP DEV clean, corrected novel truth', 'novel_truth_src': dict(nov.group_by('truth_src').len().iter_rows()),
            'novel_truth_pc_rank_le': {k: int((nov['truth_pc_rank'].is_between(1, k)).sum()) for k in KS},
+           'novel_truth_pc_rank2_le': ({k: int((nov['truth_pc_rank2'].is_between(1, k)).sum()) for k in KP} if 'truth_pc_rank2' in nov.columns else None),
            'dlb_vs_E1': {name: float(dlb(R, name)) for name in arms if name != 'E1'}, 'class_mrr': {name: {k: float(R.filter(pl.col('cls') == k)[name].mean() or 0) for k in W} for name in arms},
            'chosen_K': chosen, 'crossfit': {'d_lb': d_cf, 'd_class': dcls, 'boot_lo90': float(np.quantile(boots, .10))},
            'adopt': bool(d_cf >= .011 and np.quantile(boots, .10) > 0 and dcls['class1'] >= -.01 and dcls['class2'] >= -.01),

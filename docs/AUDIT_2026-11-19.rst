@@ -2221,6 +2221,42 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
 * **Calibration gate (M2 for H1):** PC150 should come out of the order of the LB step V12 − V10 = +0.007. Measured DEV values far above +0.02 mean the harness is still optimistic.
 * **Rule:** cross-fitted dLB ≥ +0.011, 90% lower bound > 0, class 1/2 each ≥ −0.01. Then a driver change (K, the cap) with a submission.
 
+**H1 amendment** (23-11, about 15:00 UTC, before any H1 panel ran; motivated by the separate M1 measurement below, not by H1 data).
+
+* **Panels:** the FP top 500 (as registered) **united** with the top 300 by z(fp) + 0.3 · pop within the window (``--pubchem-popw 0.3 --pubchem-k2 300``). ``pc_rank`` (FP) and ``pc_rank2`` (fp+pop) are both kept, so every arm can be emulated.
+* **Analysis:** two extra arms, PCP150 and PCP300 (PubChem rows with ``pc_rank2`` ≤ K). The cross-fitted choice now runs over five arms (PC150/300/500, PCP150/300); the multiplicity is absorbed by the half-split selection.
+* **Rule:** unchanged.
+
+**M1 result** (23-11, ``casmi26-m1-pubchem``, own PubChem layer, NP DEV 324 identities, fold-safe FPNet): **coverage 98.1%** at ±10 ppm (median window 4,168; p90 13,417). Recall of the truth within the window:
+
+| prefilter | recall@25 | recall@150 | recall@500 | MRR@25 in window |
+|---|---|---|---|---|
+| documentation pop | 0.72 | 0.85 | 0.94 | 0.36 |
+| FPNet prob-Tanimoto (= X7 now) | 0.57 | 0.76 | 0.85 | 0.25 |
+| z(fp) + 0.15 pop | 0.75 | 0.88 | 0.92 | 0.44 |
+| z(fp) + 0.3 pop | 0.82 | 0.91 | 0.94 | 0.51 |
+| z(fp) + 0.15 pop, same formula | 0.80 | 0.92 | 0.95 | 0.48 |
+
+* The 30k pop cap never removes the truth (share 0.0).
+* **Caveat:** NP DEV truths are documented natural products, so the pop terms may be more favourable than for test class 3. That is why H1 measures the end-to-end effect on panels, not the recall alone.
+* **Consequence:** X7's FP-only prefilter loses ~12 pp recall at K = 150 against fp+pop. This gives the H1 amendment above.
+
+**HX-00 (hybrid campaign, Codex plan.json): corrected and exposure-checked panel contract** (23-11, Claude; bus #193).
+
+* **What:** ``experiments/hybrid_campaign_20261123/corrected_panels.py``, run as a second worker in ``casmi26-h2a``.
+* **It does:**
+  * one corrected loader (``analyze_h2a.prep``);
+  * hard asserts per novel-truth row (coconut 0, pop_e1 = pop(parent) − 1, expansion_f 1, regenerated);
+  * label-blind feature assert;
+  * pinned W 0.25/0.20/0.55 and one RR@25;
+  * tracks recognition / catalogue / new_identity / new_scaffold (Murcko against the 1,117 fitted R+fp TRAIN identities);
+  * a metadata-only shortcut probe;
+  * an exposure table against the FPNet exclusions, ranker TRAIN and Codex's frozen fresh DEV-1000/CONFIRM-200 (any overlap with a scored panel is a hard failure);
+  * sha256 of the panels, the generators and itself;
+  * the production-B reference on the contract.
+* **Stress gate:** not evaluable (the panels are clean-only), so it is reported as inconclusive.
+* **Blocker removed:** ``casmi26-fpnet-foldsafe-v5`` (GPU) is the v4 recipe with exclusion = v4 identities ∪ fresh 1,200. It gives an fp_mlp that is fold-safe on CONFIRM-200, the only untouched confirmation set.
+
 **T2u result** (23-11, 13:47 UTC, p0 + p1, ``casmi26-t2u-analysis``): **rule not met (corrected treatment), nothing submitted.**
 
 | treatment | dLB | 90% lower bound | Δ class 1 | Δ class 2 | Δ class 3 | class 3 E1 → E1+T2 |
