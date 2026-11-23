@@ -150,6 +150,12 @@ if 't9-r1' in sys.argv[1:]:   # R1/T4 (pre-registered 23-11): rank-1 protection 
           "args=[x for d in T9S for x in ('--t9',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
           ['develuse/casmi26-t9-panels-p0', 'develuse/casmi26-t9-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'],
           9000, 'CASMI26 R1/T4: rank-1 protection against expansion candidates and within-formula reordering on T9 NP DEV (pre-registered 23-11)')
+if 't2-regen' in sys.argv[1:]:   # T2 (pre-registered 23-11): query-conditioned bidirectional derivatization, regeneration on the 324 NP DEV identities
+    DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
+    write('casmi26-t2-regen', 't2_regen.py', [], "TRAIN=next(INPUT.rglob('train.parquet'))\nHK=OUT/'t9_np_dev_keys.json';HK.write_text(" + repr(DEVK) + ")\n"
+          "args=['--train',str(TRAIN),'--keys',str(HK),'--out',str(OUT),'--k','80','--workers','4']\n",
+          [], 30000, 'CASMI26 T2: query-conditioned bidirectional derivatization from spectral analogs, regeneration test on NP DEV (pre-registered 23-11)',
+          file_paths={'t2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

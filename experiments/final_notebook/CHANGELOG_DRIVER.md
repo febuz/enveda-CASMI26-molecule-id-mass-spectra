@@ -18,6 +18,7 @@ This file is the attribution record for every change to `casmi_final.py`, `make_
 | 2026-11-22 | Claude (Opus 5.5) | X7 OOM fix: probability-Tanimoto from on-bit indices without the dense fingerprint cache; shard LRU 4→2; windows > 30k capped to the best-documented 30k | Exec test X7 died with SIGKILL (`_fp4096` cache of tens of GB) | AUDIT "X7" | New exec test |
 | 2026-11-22 | Claude (Opus 5.5) | `make_final_notebook.py`: attribution cell with this changelog and the active flags in every notebook | Owner: clear attribution of notebook code changes | – | This file |
 
+| 2026-11-23 | Claude (Opus 5.5) | `--r1-theta`, `--formula-reorder`: R1 (expansion candidate takes rank 1 only if its score beats the catalogue leader by more than θ) and T4 (same-mass blocks in ranks 2–25 keep their slots; members re-sorted by 1/(3+r)+0.5/(3+r_fp); skipped when catalogue dmax ≥ 0.9) | Field techniques T5/T4 (chapters 88–89), owner "follow the proposal" | AUDIT "R1/T4" | DEV `casmi26-t9-r1`; parity without the flags: `casmi26-parity-r1t4` (SHA must equal V12) |
 **Rules.**
 
 - No change to the driver without a line here.

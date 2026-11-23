@@ -2078,3 +2078,23 @@ result yet.
 * **Next per the proposal:**
   * T2 (query-conditioned derivatization), the largest lever for class 3;
   * T1/T3 as independent isomer scorers, after which T4 becomes meaningful.
+
+**T2: query-conditioned bidirectional derivatization, regeneration test — pre-registration** (23-11, about 11:50 UTC, before any result; chapter 88 T2, priority 3).
+
+* **Population:** the 324 NP DEV identities (``t9_np_dev_keys.json``).
+* **Query spectra:** up to 3 per identity, from enveda-np-examples (timsTOF NP), with the matching ionisation mode.
+* **Library:** one spectrum per (identity, mode) for all train identities. The 324 DEV identities are left out entirely, and so are their stereo-free canonical twins. The truth can only come back through generation.
+* **Sources:** the top-k analogs by binned cosine (k ∈ {1, 5, 20, 80}), aggregated as the maximum over the query spectra.
+* **Transforms:** about 40 NP tailoring steps, forward and reverse, own SMARTS from tailoring chemistry:
+  * ±O (aromatic/aliphatic), O-/N-/aromatic C-(de)methylation;
+  * ±H₂ (C=C, keto/alcohol), ±H₂O;
+  * CH₂→C=O, CH₃→COOH;
+  * ±hexose/deoxyhexose/pentose/glucuronide, ±sulfate;
+  * ±acetyl/malonyl/prenyl/coumaroyl/caffeoyl/feruloyl/galloyl.
+* **Mass gate:** a transform (or a pair of transforms, 2 steps) is applied only if its Δ matches M_truth − M_source within 10 ppm. The truth mass comes from the structure, i.e. a perfect adduct assignment; this is a modest optimism.
+* **Measurement:**
+  * regeneration rate on the official key (identity() = scorer key) after 1 step and within 2 steps, for every k;
+  * candidates per molecule (median, p90);
+  * yield per transform.
+  * **Reference:** the broad COCONUT expansion reached 0.250 on the same 324 (X8).
+* **Rule to proceed to the panel/driver step:** 1-step rate at k = 80 ≥ 0.30, or rate within 2 steps ≥ 0.40, with median candidates per molecule ≤ 30. Otherwise T2 stops here.
