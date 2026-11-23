@@ -19,6 +19,10 @@ for node in ast.walk(ast.parse(''.join(nb['cells'][2]['source'])+'\n'+''.join(nb
             and isinstance(node.func.value.right, ast.Constant)):
         modules[node.func.value.right.value] = node.args[0].value
 assert 'casmi_final.py' in modules
+policy_tree=ast.parse(''.join(nb['cells'][4]['source']))
+registry_node=next(node for node in policy_tree.body if isinstance(node,ast.Assign)
+                   and any(isinstance(t,ast.Name) and t.id=='source_registry' for t in node.targets))
+modules['source_registry.json']=json.dumps(ast.literal_eval(registry_node.value),indent=2)+'\n'
 original = modules['casmi_final.py']
 hook = '''
 def _walk_trace(out, mid, spectra, m, panel, models, cfg, rank, pop, score, dmax):
@@ -164,23 +168,185 @@ pair('''
         raise RuntimeError('Selecteer T4 in Runtime-instellingen en voer opnieuw uit.')
 ''')
 md('''
-    ## 3 · De exacte rekenbron vastzetten
-    Hieronder schrijven we de modules uit de bevroren V14-notebook weg. Dit grote
-    technische blok bevat **geen gewichten, spectra of antwoorden**. Een kleine
-    observatiefunctie schrijft kandidaten en scores weg. De scoreformules blijven
-    gelijk: verwijderen van de observatie-toevoegingen geeft exact dezelfde Python
-    AST als het origineel. Dit is een broncontrole, nog geen numerieke pariteitstest.
-    De officiële, al draaiende notebooks worden hiermee niet gewijzigd.
+    ## 3 · De rekenbron begrijpen en in kleine delen klaarzetten
+    Dit hoofdstuk bevat nu **leesbare broncode per module**, verdeeld in stukken van
+    maximaal 55 bronregels. Er staan geen lange Python-strings met verborgen
+    `\\n`-tekens meer. Vóór ieder deel staat wat het doet en welke functies erbij horen.
+
+    **Wat gebeurt er bij uitvoeren?** `%%writefile` is een IPython/Colab-opdracht:
+    de tekst onder die regel wordt als `.py`-bestand opgeslagen. `-a` betekent
+    toevoegen aan het vorige deel. Daardoor kun je ook een deel van een lange
+    functie lezen, zonder dat Colab die halve functie probeert uit te voeren.
+    De eerste cel van een module overschrijft het bestand; volgende delen vullen
+    het aan. Voer dus de delen in volgorde uit. De broncontrole aan het eind
+    voorkomt dat onvolledige of gewijzigde bestanden stil worden gebruikt.
+
+    **Er wordt hier nog niets voorspeld of getraind.** De modules worden pas door
+    de aparte rekenwerker bij stap 6 geïmporteerd. Modelgewichten en spectra worden
+    pas in stap 4 opgehaald. De officiële Kaggle-notebooks blijven dezelfde versie.
+
+    ### De toepassingen en bibliotheken
+
+    | Toepassing | Technische rol | Geheugen / hardware | Wat het niet bewijst |
+    | --- | --- | --- | --- |
+    | Python + IPython/Colab | Orkestratie, leesbare cellen, bronbestanden en subprocessen | CPU | Geen chemische juistheid op zichzelf |
+    | NumPy | Numerieke vectoren, matrices, sorteren, standaardiseren | CPU-arrays; doorgaans float32/64 | Een getal is niet automatisch een gekalibreerde kans |
+    | SciPy sparse/CSR | Alleen niet-nulwaarden van spectrale matrices opslaan; matrixproducten | CPU; GPU-kopie waar ondersteund | Niet iedere piek is een unieke structuur |
+    | RDKit 2026.03.3 | SMILES parsen, massa's, bindingen, fingerprints, tautomeren en InChIKey | CPU; exacte metricversie vastgezet | Geen volledige fysische CID-simulatie |
+    | Polars + Arrow/Parquet | Kolomtabellen, filters, kandidaten en export; geen pandas in de werker | CPU/RAM; Parquet op schijf | Arrow maakt bewerkingen niet vanzelf GPU-versneld |
+    | PyTorch | Neurale architecturen en geladen checkpointgewichten; geen training in deze demo | FPNet hier CPU, bibliotheekkernel eventueel CUDA | Een willekeurig geïnitialiseerd model is niet het getrainde checkpoint |
+    | NVIDIA CUDA/T4 | Versnelt de expliciet geprogrammeerde GPU-bibliotheekzoekstap | GPU/VRAM | FPNet en LightGBM blijven hier CPU-code |
+    | LightGBM/LambdaRank | Drie getrainde bomenensembles geven kandidaat-rangscores | CPU | Rangscores zijn geen correctheidspercentages |
+    | Kaggle API | Geautoriseerde remote assets ophalen, apart van inferentie | Netwerk + schijf | Downloads zijn geen onafhankelijke modelvalidatie |
+    | Matplotlib | Alleen de latere spectrumfiguur tekenen | CPU; figuren worden gesloten | Afbeeldingen zijn hier geen vision-modelinput |
+    | SHA-256 + Python AST | Exacte bestanden en programmastructuur controleren | CPU, kleine metadata | Bronpariteit is nog geen numerieke GPU/CPU-pariteit |
+
+    PySpark, SynapseML en H2O worden in deze V14-inferentie **niet aangeroepen**.
+    Hun eerdere experimentele status maakt ze niet tot onderdelen van dit ensemble.
+    Ook een LLM of DreaMS wordt door deze V14-driver niet als extra scorekanaal gebruikt.
+
+    ### 3.0 · Bronmanifest: welke bestanden horen bij deze uitleg?
+    Een hash is een controlegetal van de bytes, geen modelprestatie. Het manifest
+    bevat de verwachte bestandsgrootte en SHA-256 van ieder bronbestand. Bij de
+    driver staat apart dat alleen een observatiefunctie is toegevoegd. Verwijderen
+    van die toevoeging herstelt dezelfde Python-AST als de bevroren productiebron.
 ''')
-write = 'FROZEN_NOTEBOOK_SHA = '+repr(hashlib.sha256(SOURCE.read_bytes()).hexdigest())+'\n'
-write += 'PRODUCTION_DRIVER_SHA = '+repr(hashlib.sha256(original.encode()).hexdigest())+'\n'
-write += '\n'.join(f'(PROJECT/{n!r}).write_text({s!r})' for n,s in modules.items())+'\n'
-write += "print({'source_modules':len(list(PROJECT.glob('*.py'))),'production_driver_sha':PRODUCTION_DRIVER_SHA})"
+source_manifest={name:{'bytes':len(src.encode()),'sha256':hashlib.sha256(src.encode()).hexdigest()}
+                 for name,src in modules.items()}
+code('FROZEN_NOTEBOOK_SHA = '+repr(hashlib.sha256(SOURCE.read_bytes()).hexdigest())+'\n'
+     +'PRODUCTION_DRIVER_SHA = '+repr(hashlib.sha256(original.encode()).hexdigest())+'\n'
+     +'SOURCE_MANIFEST = '+json.dumps(source_manifest,indent=2)+'\n'
+     +"print('Bronmanifest geladen:',len(SOURCE_MANIFEST),'bestanden; nog geen modellen geladen.')")
+guides = {
+ 'numeric_contract.py': ('Massa, chemische identiteit en gemeenschappelijke rekenregels',
+    'RDKit zet SMILES om naar molecuulobjecten en verwijdert stereochemie vóór de tautomeeridentiteit. '
+    '`adduct` en `neutral_mass` corrigeren de ionmassa voor adduct en lading. NumPy/SciPy zetten pieken '
+    'om naar een genormaliseerde sparse matrix. `fp` levert hier een **2.048-bit** descriptor voor de '
+    'oudere kandidaatkenmerken; dit is iets anders dan de **4.096-bit** neurale fingerprint verderop. '
+    'Caches voorkomen herhaald parsen. Let op: piekcuratie in dit bestaande pad verwijdert niet '
+    'automatisch alle pieken boven de precursor.'),
+ 'fragment_contract.py': ('Eenvoudige fragmenthypothesen uit bindingsbreuken',
+    'RDKit levert de atomen en bindingen van iedere kandidaat. De code knipt eenvoudige niet-ringbindingen '
+    'en vergelijkt berekende fragmentmassa’s en neutrale verliezen met de gemeten pieken. NumPy telt '
+    'dekking en matchsterkte. Invoer: SMILES en een gemeten spectrum; uitvoer: een vaste featurevector. '
+    'Dit is een ongefitte chemische heuristiek, geen kwantumchemische simulator of nieuw getraind model.'),
+ 'polars_catalogue_inference.py': ('Catalogus, cache en oorspronkelijke kandidaat-rangschikking',
+    'Polars leest catalogi en referenties; SciPy leest sparse referentiespectra; RDKit berekent '
+    'metric-identiteiten en chemische descriptoren. `FrozenEngine` laadt een bestaand LightGBM-model '
+    'en start een begrensde ProcessPoolExecutor voor onafhankelijk CPU-fragmentwerk. Methoden zoals '
+    '`candidates`, `neighbours` en `rank` zoeken kandidaatstructuren en leveren kenmerken/scores. '
+    'De latere V14-driver voegt daar de klassegemengde LambdaRank-rankers aan toe.'),
+ 'isolated_catalog_runtime.py': ('De aparte rekenwerker en pakketisolatie',
+    'Deze module is de processtarter. Hij stelt Python-zoekpaden samen, maakt uitsluitend de opgegeven '
+    'pakketten beschikbaar en start de worker met een timeout. Standaardbibliotheken zoals subprocess '
+    'regelen dat; dit is geen ML-model. Colab kan pandas geïnstalleerd hebben, terwijl de geïsoleerde '
+    'werker het niet kan importeren. Een GPU-vlag geeft CUDA-toegang, maar herschrijft geen CPU-algoritme.'),
+ 'competition_safe_inference.py': ('Invoercontrole en reparatie van chemische duplicaten',
+    '`prepare_queries` controleert verplichte kolommen, massa’s, polariteit en piekarrays. '
+    '`SafeEngine` herberekent de uiteindelijke metric-identiteit en verwijdert ongeldige of dubbele '
+    'kandidaten. Hiermee wordt het eerder ontdekte niet-idempotente tautomeerprobleem opgevangen. '
+    'De reparatielog verklaart wat is verwijderd. Dit verbetert de uitvoerveiligheid, maar bewijst '
+    'zonder labels geen hogere MRR.'),
+ 'fragment_contract_v2.py': ('Uitgebreidere fragmentkenmerken',
+    'Deze aanvullende CPU-module bouwt op RDKit en de fragmentcontracten. Hij voegt verdergaande '
+    'bindingsbreuk- en ringgerelateerde hypothesen toe. `fragment_chunk_v2` verwerkt een blok kandidaten '
+    'tegen dezelfde spectrumobservaties. De vaste featurevolgorde moet overeenkomen met het getrainde '
+    'model. Meer mogelijke fragmenten betekent niet vanzelf meer selectiviteit: verkeerde kandidaten '
+    'kunnen eveneens meer toevallige matches krijgen.'),
+ 'fragment_contract_v3.py': ('Herhaalde en aanvullende fragmentpatronen',
+    'Deze module bevat aanvullende fragment- en herhalingskenmerken. Het bestand wordt voorbereid, '
+    'maar V14 gebruikt de berekening alleen als de geselecteerde rankerconfiguratie `rep_`-kenmerken '
+    'vraagt (`NEED_V3`). De aanwezigheid van een module is dus geen bewijs dat elk onderdeel bij '
+    'de huidige voorspelling actief is. De featurelijst en de runtime-log tonen het daadwerkelijke pad.'),
+ 'entropy_similarity.py': ('Spectrale entropie als vergelijkingsmaat',
+    'NumPy vergelijkt de massapieken en intensiteitsverdelingen van query- en referentiespectrum. '
+    'De entropiemaat is een alternatief of aanvulling op cosinusgelijkenis. Invoer: twee spectra; '
+    'uitvoer: een numerieke gelijkenisfeature. Massatolerantie en normalisatie beïnvloeden het resultaat. '
+    'De waarde is geen posterior kans op dezelfde verbinding.'),
+ 'query_features.py': ('Alle bewijssoorten op dezelfde kandidaatrijnummering zetten',
+    '`LibraryContext` beheert referenties en identiteitssleutels. `candidate_panel` combineert '
+    'bibliotheekmatches, analoge fingerprints, chemische descriptoren en fragmentfeatures per kandidaat. '
+    'NumPy-arrayrij i moet overal dezelfde structuur blijven. De uitvoer bevat het featurepanel en '
+    'diagnostische scores zoals dmax. Daarna wordt exact de featurekolomvolgorde uit final_config.json '
+    'aan LightGBM aangeboden; een kolomverwisseling zou een andere voorspelling geven.'),
+ 'fpnet_train.py': ('PyTorch-architecturen: MLP, peak-transformer en optionele CNN',
+    'De bestandsnaam bevat `train`, maar bij deze inferentie importeert de driver uitsluitend de '
+    'architecturen en preprocessing en laadt hij bestaande .pt-checkpoints. `MLP` leert een niet-lineaire '
+    'mapping; `PeakTransformer` gebruikt attention over pieken; `SpecCNN` is een optioneel kanaal. '
+    'De uitvoer bestaat uit 4.096 logits, omgezet via sigmoid naar bitkansen. `peaks_of` verzorgt '
+    'dezelfde piekvoorbewerking als bij training. De trainings- en evaluatiefuncties hieronder staan '
+    'alleen in het gedeelde bronbestand en worden door de V14-inferentie niet gestart.'),
+ 'gpu_kernels.py': ('De expliciete CUDA-versnelling van bibliotheekzoeken',
+    'PyTorch zet de referentiematrix en polariteitsmaskers op het geselecteerde apparaat. '
+    '`GpuLibrary` berekent batches spectrum-bibliotheekproducten. GPU-versnelling komt hier uit '
+    'parallelle tensorbewerkingen; VRAM en sparse-ondersteuning begrenzen de batch. De CPU-route blijft '
+    'beschikbaar. Eerdere kernelpariteit is geen automatische pariteitsverklaring voor deze nog '
+    'niet uitgevoerde Colab.'),
+ 'casmi_final.py': ('De regisseur: kandidaten, neurale features, ensemble en uitvoer',
+    '`main` laadt de inputs, corrigeert massa’s, bouwt de catalogus/NP/PubChem-kandidaten en berekent '
+    'features. `fp_probabilities` laadt de neurale checkpoints. Drie bestaande LightGBM-rankers '
+    'worden gemiddeld en `final_score` past standaardisatie plus prior toe. De output wordt op '
+    'metric-identiteit ontdubbeld en als maximaal 25 SMILES geschreven. `_walk_trace` schrijft '
+    'uitsluitend extra observatietabellen voor de uitleg; hij verandert de score-arrays niet.'),
+ 'source_policy.py': ('Herkomstregels voor inputbronnen',
+    'Deze standaard-Python-module loopt afhankelijkheden uit het herkomstregister na. '
+    'Niet toegestane of onbekende inputbronnen laten de controle stoppen. De gerapporteerde '
+    'goedkeuring is gebaseerd op de vastgelegde documentatie: dit is geen onafhankelijke analyse '
+    'van alle bytes van een dataset en geen garantie tegen onbekende upstream-vervuiling.'),
+ 'source_registry.json': ('Het expliciete bronregister',
+    'JSON is configuratie, geen uitvoerbare Python. Dit register benoemt de eigen Kaggle-assets '
+    'en hun vastgelegde afhankelijkheden. Het wordt hier als apart bestand meegeschreven zodat '
+    'de controle het werkelijk kan lezen. De bronregels vervangen geen inhoudelijke licentie- '
+    'of contaminatiebeoordeling; de latere bestands-hashes leggen concrete geladen artefacten vast.')
+}
+for number,(name,source) in enumerate(modules.items(),1):
+    title,description=guides[name]
+    lines=source.splitlines(keepends=True)
+    chunks=[lines[i:i+55] for i in range(0,len(lines),55)]
+    definitions=[]
+    if name.endswith('.py'):
+        parsed=ast.parse(source)
+        definitions=sorted((node.lineno,getattr(node,'end_lineno',node.lineno),node.name)
+                           for node in ast.walk(parsed) if isinstance(node,(ast.FunctionDef,ast.ClassDef)))
+    for part,chunk in enumerate(chunks,1):
+        lo=(part-1)*55+1; hi=lo+len(chunk)-1
+        names=list(dict.fromkeys(n for a,b,n in definitions if a<=hi and b>=lo))
+        heading=f'### 3.{number} · {title}' if part==1 else f'#### 3.{number}.{part} · Vervolg {name}'
+        explanation=(heading+'\n\n'+(description+'\n\n' if part==1 else '')
+                     +f'**Bestand:** `{name}` · **deel {part}/{len(chunks)}** · bronregels {lo}–{hi}.\n\n'
+                     +('**Functies/klassen in dit deel:** '+', '.join('`'+n+'`' for n in names)+'.\n\n' if names else
+                        'Dit deel bevat imports, constante instellingen of het bronregister.\n\n')
+                     +('De cel schrijft het eerste deel; de module wordt nog niet geïmporteerd.' if part==1 else
+                        'Deze cel voegt de volgende bronregels toe. Een functie kan doorlopen uit de vorige cel; '
+                        'het complete bestand wordt pas na alle delen gecompileerd.'))
+        md(explanation)
+        magic='%%writefile '+('-a ' if part>1 else '')+'/content/casmi26_walkthrough/project/'+name+'\n'
+        cells.append({'cell_type':'code','metadata':{'casmi_source':{'file':name,'part':part,'line_start':lo,'line_end':hi}},
+                      'execution_count':None,'outputs':[], 'source':(magic+''.join(chunk)).splitlines(True)})
+md('''
+    ### 3.15 · Bronbestanden controleren vóór we modellen laden
+    Alle delen samen moeten exact de verwachte bytes opleveren. IPython kan aan het
+    laatste bestanddeel een afsluitende newline toevoegen; alleen zo'n extra newline
+    wordt teruggebracht tot de oorspronkelijke lengte. Een inhoudelijk verschil
+    faalt op SHA-256. `compile` controleert Python-syntaxis zonder de module te
+    importeren, checkpoint te laden of trainingscode te starten. JSON wordt apart
+    geparseerd. Daarna controleren we de gedeclareerde bronafhankelijkheden.
+''')
 meta=json.loads(SOURCE.with_name('kernel-metadata.json').read_text())
 refs=meta['dataset_sources']+meta['kernel_sources']+['competition:'+c for c in meta['competition_sources']]
-write += '\n_policy={}; exec((PROJECT/"source_policy.py").read_text(),_policy)\n'
-write += 'print(_policy["validate_sources"]('+repr(refs)+',json.loads((PROJECT/"source_registry.json").read_text())))\n'
-code(write, hidden=True)
+verification="""for name, expected in SOURCE_MANIFEST.items():
+    path=PROJECT/name; raw=path.read_bytes(); size=expected['bytes']
+    if len(raw)>size:
+        assert raw[size:] in (b'\\n',b'\\n\\n'), 'Onverwachte extra bronbytes: '+name
+        raw=raw[:size]; path.write_bytes(raw)
+    assert hashlib.sha256(raw).hexdigest()==expected['sha256'], 'Bron gewijzigd/onvolledig: '+name
+    if name.endswith('.py'): compile(raw.decode(),str(path),'exec')
+    else: json.loads(raw)
+print('Alle bronbestanden byte-identiek gereconstrueerd; syntaxis en JSON geldig.')
+_policy={}; exec((PROJECT/'source_policy.py').read_text(),_policy)
+"""
+verification+='print(_policy["validate_sources"]('+repr(refs)+',json.loads((PROJECT/"source_registry.json").read_text())))\n'
+code(verification)
 pair('''
     ## 4 · Alleen toegestane assets ophalen, met een downloadlimiet
     De assets komen uit onze eigen Kaggle-kernels en dataset plus de officiële
