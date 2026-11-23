@@ -128,6 +128,15 @@ if 't9-panels' in sys.argv[1:]:   # T9 phase 2a (pre-registered 22-11): NP DEV p
               inputs+['develuse/casmi26-t9-expansion', 'develuse/casmi26-fpnet-foldsafe-v4'], 41500,
               f'CASMI26 T9 phase 2a part {part}/2: NP DEV panels with NP expansion; novel condition; fold-safe FPNet in-line',
               packages=TORCH, file_paths={'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'})
+if 't2u-panels' in sys.argv[1:]:   # T2u (pre-registered 23-11): T9 panels + query-conditioned derivatization products; 2 parallel halves
+    for part in (0, 1):
+        write(f'casmi26-t2u-panels-p{part}', 'harness_t9_np.py', files+['harness_t9.py', 'harness_t9_np.py', 'fp_score.py'],
+              "PART='eval'\n"+panel_args.replace("'--budget','39000'", "'--budget','40000'")+"EXPD=next(INPUT.rglob('t9_report.json')).parent\n"
+              "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
+              f"args+=['--expansion',str(EXPD),'--t9-cap','300','--fpnet',str(FPNET),'--t9-part','{part}','--t9-nparts','2','--t2-k','80','--t2-two-step-top','20']\n",
+              inputs+['develuse/casmi26-t9-expansion', 'develuse/casmi26-fpnet-foldsafe-v4'], 41500,
+              f'CASMI26 T2u part {part}/2: T9 NP DEV panels plus query-conditioned derivatization products (pre-registered 23-11)',
+              packages=TORCH, file_paths={'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py', 't2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
 if 't9-analysis' in sys.argv[1:]:   # T9 phase 2 analysis (pre-registered 22-11)
     write('casmi26-t9-analysis', 'analyze_t9.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py'],
           "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"

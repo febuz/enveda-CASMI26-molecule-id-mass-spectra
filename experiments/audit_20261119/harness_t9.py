@@ -37,6 +37,31 @@ EXTRA = ['dmax', 'dmargin', 'n_hit05', 'n_hit07', 'top1cnt', 'emax', 'emargin', 
 ENT_ROWS = 32
 
 
+def t2_products(smi, mass, two_step, ppm=20.):
+    """T2 (chapter 88): mass-gated tailoring transforms (t2_regen), 1 step, plus 2 steps for top sources."""
+    import t2_regen as T
+    from rdkit.Chem.Descriptors import ExactMolWt
+    if T._R is None:
+        T._init()
+    m = Chem.MolFromSmiles(smi or '')
+    if m is None:
+        return []
+    need = mass-ExactMolWt(m); tol = max(.003, ppm*1e-6*mass); out = []
+    one = [T.NAMES[i] for i in np.flatnonzero(np.abs(T.DELTA-need) <= tol)]
+    out += T.apply(smi, one)
+    if two_step:
+        pairs = [(T.NAMES[i], T.NAMES[j]) for i in range(len(T.NAMES)) for j in range(len(T.NAMES)) if abs(T.DELTA[i]+T.DELTA[j]-need) <= tol]
+        for s1, n1 in T.apply(smi, sorted({x for x, _ in pairs}), max_sites=2):
+            out += T.apply(s1, [y for x, y in pairs if x == n1], max_sites=2)
+    return out
+
+
+def t2_mass(smi):
+    from rdkit.Chem.Descriptors import ExactMolWt
+    m = Chem.MolFromSmiles(smi)
+    return None if m is None else float(ExactMolWt(m))
+
+
 def self_test():
     m, v = es.prepare([50., 77.04, 105.07, 150.1], [10, 100, 40, 5], 200.)
     assert abs(es.similarity(m, v, m, v)-1) < 1e-5, 'entropy self-similarity'
@@ -140,6 +165,8 @@ def main():
     p.add_argument('--cap-train-s2', type=int, default=400); p.add_argument('--budget', type=float, default=39000)
     p.add_argument('--expansion', type=Path, required=True); p.add_argument('--t9-cap', type=int, default=300); p.add_argument('--fpnet', type=Path, required=True)
     p.add_argument('--t9-part', type=int, default=0); p.add_argument('--t9-nparts', type=int, default=1)
+    p.add_argument('--t2-k', type=int, default=0, help='T2u (pre-registered 23-11): add query-conditioned derivatization products from the top-k analogs (0 = off)')
+    p.add_argument('--t2-two-step-top', type=int, default=20); p.add_argument('--t2-ppm', type=float, default=20.)
     a = p.parse_args(); a.out.mkdir(parents=True, exist_ok=True); (a.out/'panels').mkdir(exist_ok=True); start = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-start, 1), **k}), flush=True)
     log(stage='self_test', **self_test())
@@ -285,7 +312,43 @@ def main():
                 for r in rec_exp:
                     r['expansion'] = True; r['parent_key'] = pk.get(r['output_smiles'])
                 exp_truth = any(r['key'] == truth for r in rec_exp)
+                truth_parent = next((r['parent_key'] for r in rec_exp if r['key'] == truth), None); truth_src = 'broad' if exp_truth else ''
                 records = rec_cat + [r for r in rec_exp if r['key'] not in catkeys]
+                if a.t2_k:   # T2u: products of mass-gated tailoring transforms on the query's top-k analogs, per library mask (class 1/2 vs class 3)
+                    Qt = spectral_matrix((s_['ms2_mzs'], s_['ms2_normalized_intensities'], s_['precursor_mz']) for s_ in spectra)
+                    rawt = [(Qt[i]@LT).toarray().ravel() for i in range(len(spectra))]; t2p = {}
+                    for tag, mask in (('c2', hide['class2']), ('c3', hide['class3'])):
+                        best = {}
+                        for raw, s_ in zip(rawt, spectra):
+                            pm_ = polmask.get(s_['ionization_mode'])
+                            if pm_ is None:
+                                continue
+                            sc = np.where(~mask & pm_, raw, 0.); kk = min(4*a.t2_k, len(sc)); ix = np.argpartition(sc, -kk)[-kk:]
+                            for j in ix:
+                                if sc[j] > 0 and sc[j] > best.get(ref_key14[j], (0., 0))[0]:
+                                    best[ref_key14[j]] = (float(sc[j]), int(j))
+                        for rank, (_, j) in enumerate(sorted(best.values(), reverse=True)[:a.t2_k]):
+                            for smi_, how in t2_products(ref_smiles[j], mass, rank < a.t2_two_step_top):
+                                e = t2p.setdefault(smi_, {'tags': set(), 'parent': ref_key14[j], 'rank': rank})
+                                e['tags'].add(tag)
+                    rec_t2 = []
+                    if t2p:
+                        tdf = pl.DataFrame({'smiles': list(t2p), 'mass': [t2_mass(x) for x in t2p], 'coconut': [False]*len(t2p)}).drop_nulls('mass').sort('mass')
+                        try:
+                            rec_t2 = engine.candidates(tdf, mass)
+                        except ValueError:
+                            rec_t2 = []
+                    have = {r['key'] for r in records}
+                    for r in rec_t2:
+                        e = t2p.get(r['output_smiles']) or t2p.get(r['smiles'])
+                        if e is None:
+                            continue
+                        tg = 'both' if len(e['tags']) == 2 else next(iter(e['tags']))
+                        if r['key'] == truth and tg in ('c3', 'both') and not exp_truth:
+                            truth_parent, truth_src = e['parent'], 't2'
+                        if r['key'] not in have:
+                            r['expansion'] = True; r['parent_key'] = e['parent']; r['t2'] = tg; records.append(r); have.add(r['key'])
+                    exp_truth = exp_truth or truth_src == 't2'
                 if not records:
                     continue
                 cfp = []
@@ -295,7 +358,9 @@ def main():
                     except Exception:
                         r['smiles'] = r['output_smiles']; cfp.append(fp(r['smiles']))
                 keys = [r['key'] for r in records]; keypos = {k: i for i, k in enumerate(keys)}; nc = len(records)
-                all_idx = np.arange(nc); novel_idx = np.asarray([i for i, k in enumerate(keys) if k != truth or exp_truth], int)
+                t2tag = [r.get('t2', '') for r in records]
+                all_idx = np.asarray([i for i in range(nc) if t2tag[i] != 'c3'], int)
+                novel_idx = np.asarray([i for i, k in enumerate(keys) if (k != truth or exp_truth) and t2tag[i] != 'c2'], int)
                 T9PLAN = [('all', c, hide[c], all_idx) for c in ('class1', 'class2') if c in hide] + [('novel', 'class3', hide['class3'], novel_idx)]
                 in_cands = truth in keypos; truth_coconut = bool(in_cands and records[keypos[truth]]['coconut'])
                 strings = [r['smiles'] for r in records]; chunks = [(strings[i:i+128], spectra) for i in range(0, nc, 128)]
@@ -363,7 +428,9 @@ def main():
                                      emargin=margins(emax).astype(np.float32), n_ehit05=ne05.astype(np.float32),
                                      rk=np.asarray(rk, np.float32), fusion=np.asarray(fusion, np.float32))
                         frames.append(pl.DataFrame({**{k: [v]*len(S) for k, v in row.items()}, 'cand_key': keys_s, 'expansion': [r['expansion'] for r in recs],
-                                                    'parent_key': pl.Series([r['parent_key'] for r in recs], dtype=pl.String), 'label': [k == truth for k in keys_s], **panel}))
+                                                    'parent_key': pl.Series([r['parent_key'] for r in recs], dtype=pl.String), 'label': [k == truth for k in keys_s],
+                                                    't2': [r.get('t2', '') for r in recs], 'truth_parent_key': pl.Series([truth_parent]*len(S), dtype=pl.String),
+                                                    'truth_src': [truth_src]*len(S), **panel}))
                 del v1, v2, raws, records, cfp; gc.collect()
             if gi % 25 == 0:
                 flush(); log(stage='progress', groups=gi, of=len(groups), sec_per_group=round(time.monotonic()-t0, 2))

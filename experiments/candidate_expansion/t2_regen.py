@@ -150,7 +150,9 @@ def main():
     dev = set(json.loads(a.keys.read_text()))
     meta = pl.read_parquet(a.train, columns=['inchikey14', 'normalized_smiles', 'ionization_mode', 'ingest_lib']).with_row_index('row_id')
     truth_smiles = dict(meta.filter(pl.col('inchikey14').is_in(list(dev))).group_by('inchikey14').agg(pl.col('normalized_smiles').first()).iter_rows())
-    q = meta.filter(pl.col('inchikey14').is_in(list(dev)) & (pl.col('ingest_lib') == 'enveda-np-examples')).group_by(['inchikey14', 'ionization_mode']).head(3)
+    pri = pl.when(pl.col('ingest_lib') == 'enveda-np-examples').then(0).when(pl.col('ingest_lib') == 'enveda-180').then(1).otherwise(2)
+    q = (meta.filter(pl.col('inchikey14').is_in(list(dev))).with_columns(pri.alias('_p')).sort(['_p', 'row_id'])   # any library (the DEV identities are absent from the search library)
+             .group_by(['inchikey14', 'ionization_mode'], maintain_order=True).head(3).drop('_p'))
     lib = meta.filter(~pl.col('inchikey14').is_in(list(dev))).group_by(['inchikey14', 'ionization_mode'], maintain_order=True).head(1)
     twins = {canon(s) for s in truth_smiles.values()} - {None}
     uniq = lib['normalized_smiles'].unique().to_list()

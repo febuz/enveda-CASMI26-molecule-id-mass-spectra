@@ -2098,3 +2098,56 @@ result yet.
   * yield per transform.
   * **Reference:** the broad COCONUT expansion reached 0.250 on the same 324 (X8).
 * **Rule to proceed to the panel/driver step:** 1-step rate at k = 80 ≥ 0.30, or rate within 2 steps ≥ 0.40, with median candidates per molecule ≤ 30. Otherwise T2 stops here.
+
+**T2 run 1 is invalid for the pre-registered population** (23-11, 11:35 UTC).
+
+* The query selection took only enveda-np-examples rows, so just **24 of the 324** identities were evaluated.
+* Results on those 24, reported but not used for the decision:
+  * k = 80: 1-step 0.29, ≤ 2 steps 0.33;
+  * median candidates 2 (1-step) and 11.5 (≤ 2 steps).
+* **Correction:** query spectra are taken from every library, in the order enveda-np-examples > enveda-180 > public, up to 3 per (identity, mode). This does not leak, because the search library contains no DEV identity at all.
+* The rule is unchanged. **Run 2** decides.
+
+**T2 result, run 2** (23-11, 11:47 UTC, all 324 NP DEV identities, 1,176 query spectra, library of 371,463 spectra without any DEV identity): **rule not met, T2 stops as a stand-alone route.**
+
+| k | regeneration, 1 step | regeneration, ≤ 2 steps | candidates per molecule (median / p90, ≤ 2 steps) |
+|---|---|---|---|
+| 1 | 0.019 | 0.049 | – |
+| 5 | 0.059 | 0.114 | – |
+| 20 | 0.120 | 0.185 | – |
+| 80 | **0.167** | **0.222** | 5 / 47 (1 step: 0 / 13) |
+
+* Rule: ≥ 0.30 after 1 step, or ≥ 0.40 within 2 steps. Not met.
+* Best transforms: hydrogenation (14), ±hexose (11), O-(de)methylation (7), ±pentose (3), N-(de)methylation (5).
+* Possible underestimate: T2 compares the scorer key (identity, tautomer-canonical) with the raw DEV key.
+
+**Exploratory, after the result; not used for any decision.** Overlap with the broad COCONUT expansion (T9 phase 1, the same 324):
+
+| | identities |
+|---|---|
+| broad | 79 (0.244) |
+| T2, 1 step | 54, of which 32 not in broad |
+| union, 1 step | 111 (**0.343**) |
+| union, ≤ 2 steps | 123 (0.380) |
+
+T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra candidates.
+
+**T2u: broad + T2 on panels — pre-registration** (23-11, about 12:05 UTC, before any panel result).
+
+* **Design:** the T9 harness, with T2 products added per group. ``--t2-k 80`` with 2 steps for the top-20 sources.
+* **Analogs respect the library mask of the condition:**
+  * class 1/2 = the class-2 mask (truth rows hidden);
+  * novel class 3 = the class-3 mask (all library spectra with Tanimoto ≥ 0.70 to the truth hidden).
+  * This is stricter than the regeneration test and fits the T9 definition. T2 regeneration in class 3 will be lower.
+* **Treatment of T2 products:** as expansion candidates, with parent prior pop(source analog) − 1.0 and their own ``t2`` column.
+* **Analysis:** paired on the same panels. E1+T2 against E1 (= the same panels with the T2 rows removed).
+* **Rule:** dLB ≥ +0.011 (the T9 rule), class 1 and class 2 each ≥ −0.01, and a 90% bootstrap lower bound > 0. Only then the driver and a submission.
+
+* **T2u addendum** (23-11, about 12:30 UTC, before any panel result). A newly found **optimism in T9 DEV** is corrected in both arms.
+  * In the novel class, the truth kept its own catalogue row: its own documentation prior and its COCONUT flag. A truly new compound has neither. This probably explains part of the transfer DEV 0.244 → test ≈ 0.083.
+  * The T2u analysis reports two treatments:
+    * "raw": as in T9;
+    * "corr": novel truth with coconut 0 and pop = pop(generating parent) − 1.
+  * **"corr" decides.** The rule is unchanged.
+  * The E1 arm drops the T2 rows and, in class 3, the truth when only T2 regenerated it.
+  * Script: ``analyze_t2u.py``.
