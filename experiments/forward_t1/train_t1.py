@@ -20,12 +20,20 @@ from t1_model import T1, to_tensors, peak_match
 RDLogger.DisableLog('rdApp.*'); MH = '[M+H]+'
 
 
-def tokens(inst, ce):
-    t1 = hash(str(inst)) % 40
+def ce_value(x):   # collision energy can be a scalar or a list (ramp): use the mean of the finite values
     try:
-        c = float(ce); t2 = 40 + min(int(c//10), 20) if np.isfinite(c) else 61
+        if isinstance(x, (list, tuple)) or hasattr(x, '__len__') and not isinstance(x, (str, bytes)):
+            v = [float(y) for y in x if y is not None]
+            v = [y for y in v if np.isfinite(y)]
+            return float(np.mean(v)) if v else np.nan
+        return float(x) if x is not None and np.isfinite(float(x)) else np.nan
     except (TypeError, ValueError):
-        t2 = 61
+        return np.nan
+
+
+def tokens(inst, ce):
+    t1 = hash(str(inst)) % 40; c = ce_value(ce)
+    t2 = 40 + min(int(c//10), 20) if np.isfinite(c) else 61
     return torch.tensor([t1, t2])
 
 
@@ -160,7 +168,7 @@ def fpnet_scores(F, r, smis, dev):
     cfg = F['cfg']; pm, pv = F['peaks_of'](r['ms2_mzs'] or [], r['ms2_normalized_intensities'] or [], r['precursor_mz'])
     M = np.zeros((1, F['NPEAK']), np.float32); V = np.zeros_like(M); M[0, :len(pm)] = pm; V[0, :len(pv)] = pv
     P = np.asarray([r['precursor_mz']], np.float32); MT = np.zeros((1, cfg['meta_dim']), np.float32)
-    ce = r.get('collision_energy_ev'); ce = float(ce) if ce is not None and np.isfinite(float(ce)) else np.nan
+    ce = ce_value(r.get('collision_energy_ev'))
     MT[0, :4] = [P[0]/1000., 1., 0. if np.isnan(ce) else ce/100., float(np.isnan(ce))]; MT[0, 4+F['ad'].get(MH, len(cfg['adducts']))] = 1.
     with torch.no_grad():
         pr = np.mean([torch.sigmoid(m(*(torch.from_numpy(x).to(dev) for x in (M, V, MT, P)))).cpu().numpy()[0] for m in F['mods'].values()], 0)

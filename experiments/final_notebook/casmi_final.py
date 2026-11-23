@@ -48,7 +48,7 @@ def fp_probabilities(fpnet_dir, spectra_by_mol):
             if keep.any() and models:
                 t = [torch.from_numpy(x[keep]) for x in (M, V, X, P)]
                 per = {name: torch.sigmoid(m(*t)).mean(0).numpy() for name, m in models}
-                if len(per) == 2:
+                if 'mlp' in per and 'tf' in per:
                     per['ens'] = (per['mlp']+per['tf'])/2
                 out[mid] = per
     return out
@@ -66,6 +66,10 @@ def main():
     ap.add_argument('--parent-prior', type=Path, default=None, help='T9-E1: own_pool_popularity.parquet (std_ik14, pop) for pop(parent) - delta')
     ap.add_argument('--pubchem-layer', type=Path, default=None, help='X7: own PubChem layer shards (pubchem_own_*.parquet: cid, smiles, mono_mass, pop)')
     ap.add_argument('--pubchem-k', type=int, default=150); ap.add_argument('--pubchem-ppm', type=float, default=10.)
+    ap.add_argument('--r1-theta', type=float, default=None, help='R1 (pre-registered 23-11): an expansion candidate may take rank 1 only if its score beats the best catalogue score by more than theta (inf = never)')
+    ap.add_argument('--t2-k', type=int, default=0, help='T2 (pre-registered 23-11, T2u): query-conditioned bidirectional derivatization from the top-k library analogs (0 = off)')
+    ap.add_argument('--t2-two-step-top', type=int, default=20); ap.add_argument('--t2-ppm', type=float, default=20.)
+    ap.add_argument('--formula-reorder', action='store_true', help='T4 (pre-registered 23-11): slot-preserving reorder inside same-mass blocks of ranks 2-25 by 1/(3+r)+0.5/(3+r_fp)')
     ap.add_argument('--parent-prior-delta', type=float, default=1.0); ap.add_argument('--expansion-gate', type=float, default=None,
                     help='T9-E1c: rank expansion candidates only if the catalogue max dmax is below this value')
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
@@ -167,6 +171,34 @@ def main():
                         if r['key'] not in have:
                             r['pubchem'] = True; r['pc_pop'] = float(pcpop.get(r['output_smiles'], 0.)); records.append(r); have.add(r['key'])
                     npc.append(sum(1 for r in records if r.get('pubchem')))
+            if a.t2_k:   # T2: mass-gated tailoring transforms (t2_regen) on the query's top-k library analogs; parent prior = pop(analog) - delta
+                raws_t2 = ctx.raw_scores(spectra_by_mol[mid]); best = {}
+                for raw, s_ in zip(raws_t2, spectra_by_mol[mid]):
+                    pm_ = ctx.polmask.get(s_['ionization_mode'])
+                    if pm_ is None:
+                        continue
+                    sc = np.where(pm_, raw, 0.); kk = min(4*a.t2_k, len(sc))
+                    for j in np.argpartition(sc, -kk)[-kk:]:
+                        idt = ctx.ref_key(int(j)) if sc[j] > 0 else None
+                        if idt and sc[j] > best.get(idt[0], (0., None))[0]:
+                            best[idt[0]] = (float(sc[j]), idt[1])
+                t2p = {}
+                for rank, (_, smi_) in enumerate(sorted(best.values(), reverse=True)[:a.t2_k]):
+                    srckey = next((k for k, v in best.items() if v[1] == smi_), None)
+                    for s2, _ in t2_products(smi_, mass, rank < a.t2_two_step_top, a.t2_ppm):
+                        t2p.setdefault(s2, srckey)
+                if t2p:
+                    tdf = pl.DataFrame({'smiles': list(t2p), 'mass': [t2_mass(x) for x in t2p], 'coconut': [False]*len(t2p)}).drop_nulls('mass').sort('mass')
+                    try:
+                        extra = engine.candidates(tdf, mass)
+                    except ValueError:
+                        extra = []
+                    have = {r['key'] for r in records}
+                    for r in extra:
+                        sk = t2p.get(r['output_smiles']) or t2p.get(r['smiles'])
+                        if r['key'] not in have:
+                            r['expansion'] = True; r['t2'] = True; r['parent_pop'] = PPOP.get(sk, 0.); records.append(r); have.add(r['key'])
+                    nt2.append(sum(1 for r in records if r.get('t2')))
             mol[mid] = {'mass': mass, 'records': records}
         return mol[mid]
 
@@ -191,7 +223,7 @@ def main():
         import lightgbm as lgb
         models = [lgb.Booster(model_file=str(p)) for p in sorted((a.ranker_dir/'rankers'/cfg['ranker_subdir']).glob('classmixed_ranker_seed*.txt'))]
         assert len(models) == 3, 'expected 3 seed models'
-    tmp = a.out/'submission.pending.csv'; written = 0; degraded = 0; gated = 0; nexp = []; npc = []
+    tmp = a.out/'submission.pending.csv'; written = 0; degraded = 0; gated = 0; nexp = []; npc = []; nt2 = []
     detail = (a.out/'molecule_detail.jsonl').open('w')   # per-molecule ordered list + class-1 library-lock flag (fusion input)
     with tmp.open('w', newline='') as stream:
         w = csv.DictWriter(stream, fieldnames=['molecule_id', 'smiles']); w.writeheader()
@@ -235,14 +267,33 @@ def main():
                 else:
                     score = final_score(cfg['winner'], fusion, rank, dmax, panel['emax'], pop, float(cfg.get('w_pop', 0.)))
                 nexp.append(int(isexp.sum()))
-            out = []; keys = []; seen = set(); first = None
+                if a.r1_theta is not None and isexp.any() and (~isexp).any():   # R1: protect the catalogue leader against expansion candidates
+                    sc_ = np.asarray(score, float); ct = int(np.flatnonzero(~isexp)[np.argmax(sc_[~isexp])]); et = int(np.flatnonzero(isexp)[np.argmax(sc_[isexp])])
+                    if not sc_[et]-sc_[ct] > a.r1_theta:
+                        score = sc_.copy(); score[ct] = sc_.max()+1.
+            out = []; keys = []; seen = set(); first = None; idx = []
             for i in np.argsort(-np.asarray(score), kind='stable'):
                 k = official_key(records[int(i)]['output_smiles'])
                 if k is None or k in seen:
                     continue
-                seen.add(k); out.append(records[int(i)]['output_smiles']); keys.append(k); first = int(i) if first is None else first
-                if len(out) == 25:
+                seen.add(k); idx.append(int(i)); first = int(i) if first is None else first
+                if len(idx) == 25:
                     break
+            if a.formula_reorder and not over and len(idx) > 2:   # T4: same-mass blocks keep their slots; members re-sorted by pipeline+FP rank; rank 1 fixed
+                catmax = float(np.max(np.asarray(dmax)[~isexp])) if (~isexp).any() else 0.
+                fpc = 'fp_ens' if 'fp_ens' in panel else next((c for c in panel if c.startswith('fp_') and not c.endswith('_gap')), None)
+                if catmax < .9 and fpc is not None:
+                    fpv = np.asarray(panel[fpc]); fr = {int(j): r for r, j in enumerate(np.argsort(-fpv, kind='stable'))}; pr = {j: r for r, j in enumerate(idx)}
+                    mass = np.round(np.asarray(panel['mass'], float), 4); blocks = {}
+                    for pos, j in enumerate(idx[1:], 1):
+                        blocks.setdefault(mass[j], []).append(pos)
+                    for poss in blocks.values():
+                        if len(poss) > 1:
+                            mem = sorted((idx[q] for q in poss), key=lambda j: -(1/(3+pr[j])+.5/(3+fr[j])))
+                            for q, j in zip(poss, mem):
+                                idx[q] = j
+            for i in idx:
+                out.append(records[i]['output_smiles']); keys.append(official_key(records[i]['output_smiles']))
             w.writerow({'molecule_id': mid, 'smiles': ';'.join(out)}); written += 1
             lock = bool(dm is not None and first is not None and dm[first] >= .7)   # our top-1 itself is a strong library identity hit
             detail.write(json.dumps({'molecule_id': mid, 'smiles': out, 'keys': keys, 'library_lock': lock}) + '\n')
@@ -250,10 +301,37 @@ def main():
     reread = pl.read_csv(tmp, schema_overrides={'molecule_id': pl.String, 'smiles': pl.String})
     assert reread.height == len(spectra_by_mol) and set(reread['molecule_id']) == set(spectra_by_mol) and not reread['smiles'].null_count()
     tmp.replace(a.out/'submission.csv')
-    report = {'status': 'passed', 'molecules': written, 'degraded': degraded, 'full_limit': a.full_limit, 'winner': cfg['winner'], 'w_pop': cfg.get('w_pop', 0.), 'pop_keys': len(POP), 'expansion_products': 0 if EXP is None else EXP.height, 'expansion_median_per_molecule': float(np.median(nexp)) if nexp else 0., 'expansion_gated_molecules': gated, 'pubchem_median_per_molecule': float(np.median(npc)) if npc else 0., 'gpu': gpu is not None,
+    report = {'status': 'passed', 'molecules': written, 'degraded': degraded, 'full_limit': a.full_limit, 'winner': cfg['winner'], 'w_pop': cfg.get('w_pop', 0.), 'pop_keys': len(POP), 'expansion_products': 0 if EXP is None else EXP.height, 'expansion_median_per_molecule': float(np.median(nexp)) if nexp else 0., 'expansion_gated_molecules': gated, 'pubchem_median_per_molecule': float(np.median(npc)) if npc else 0., 't2_median_per_molecule': float(np.median(nt2)) if nt2 else 0., 'gpu': gpu is not None,
               'input_repairs': len(input_repairs), 'submission_sha256': digest(a.out/'submission.csv'), 'seconds': time.monotonic()-t0,
               'pandas_imported': 'pandas' in sys.modules}
     (a.out/'submission_audit.json').write_text(json.dumps(report, indent=2)); log(stage='done', **report)
+
+
+def t2_products(smi, mass, two_step, ppm=20.):
+    """T2 (chapter 88; same definition as harness_t9.t2_products): 1-step mass-gated transforms, plus 2 steps for top sources."""
+    import t2_regen as T
+    from rdkit import Chem
+    from rdkit.Chem.Descriptors import ExactMolWt
+    if T._R is None:
+        T._init()
+    m = Chem.MolFromSmiles(smi or '')
+    if m is None:
+        return []
+    need = mass-ExactMolWt(m); tol = max(.003, ppm*1e-6*mass); out = []
+    one = [T.NAMES[i] for i in np.flatnonzero(np.abs(T.DELTA-need) <= tol)]
+    out += T.apply(smi, one)
+    if two_step:
+        pairs = [(T.NAMES[i], T.NAMES[j]) for i in range(len(T.NAMES)) for j in range(len(T.NAMES)) if abs(T.DELTA[i]+T.DELTA[j]-need) <= tol]
+        for s1, n1 in T.apply(smi, sorted({x for x, _ in pairs}), max_sites=2):
+            out += T.apply(s1, [y for x, y in pairs if x == n1], max_sites=2)
+    return out
+
+
+def t2_mass(smi):
+    from rdkit import Chem
+    from rdkit.Chem.Descriptors import ExactMolWt
+    m = Chem.MolFromSmiles(smi)
+    return None if m is None else float(ExactMolWt(m))
 
 
 def final_score(winner, fusion, rank, dmax, emax, pop=None, w_pop=0.):

@@ -7,6 +7,7 @@ Usage: python make_final_notebook.py <slug>   (inputs: library asset, fpnet, v3 
 """
 from pathlib import Path
 import ast, hashlib, json
+from source_policy import validate_sources
 BASE = Path(__file__).parent; ROOT = BASE.parents[1]
 OLD, AUD, FPN = ROOT/'experiments/campaign_20261117', ROOT/'experiments/audit_20261119', ROOT/'experiments/fpnet_20261119'
 GEN = ROOT/'experiments/generalization_20261118'
@@ -24,10 +25,11 @@ def cell(kind, text):
     return c
 
 
-def main(slug, fpnet_kernel='develuse/casmi26-fpnet-production', ranker_kernel='develuse/casmi26-audit-v4-analysis', gpu=True, full_limit_commit=24, own_only=False, pop_kernel=None, winner=None, expansion_kernel=None, expansion_gate=None, pubchem_kernel=None, pubchem_k=150):
+def main(slug, fpnet_kernel='develuse/casmi26-fpnet-production', ranker_kernel='develuse/casmi26-audit-v4-analysis', gpu=True, full_limit_commit=24, own_only=False, pop_kernel=None, winner=None, expansion_kernel=None, expansion_gate=None, pubchem_kernel=None, pubchem_k=150, r1_theta=None, formula_reorder=False, t2_k=0):
     sources = "from pathlib import Path\nimport sys,os,subprocess,json,hashlib,time\nPROJECT=Path('/tmp/casmi_final');PROJECT.mkdir(exist_ok=True)\n"
     manifest = {}
-    for name, folder in FILES.items():
+    files = dict(FILES, **({'t2_regen.py': ROOT/'experiments/candidate_expansion'} if t2_k else {}))
+    for name, folder in files.items():
         text = (folder/name).read_text(); ast.parse(text); manifest[name] = hashlib.sha256(text.encode()).hexdigest()
         sources += f"(PROJECT/{name!r}).write_text({text!r})\n"
     block0 = f'''# Block 0: configuration and mode detection
@@ -67,7 +69,7 @@ print(json.dumps({'library_rows':lib_manifest['rows'],'fpnet':sorted(p.name for 
 '''
     run = f'''# Blocks 2-10: casmi_final.py (one isolated, pandas-free worker; CUDA visible)
 args=['--test',str(TEST),'--assets',str(ASSETS),'--model',str(MODEL),'--cache',str(CACHE),'--library',str(LIB),
-      '--fpnet',str(FPNET),'--out',str(WORK),'--budget','27000','--full-limit',str(FULL_LIMIT)]+(['--ranker-dir',str(RANKER)] if RANKER else [])+(['--pop',str(POPF[0])] if POPF else ['--pop',str(OWN_POPF[0])] if OWN_POPF else [])+__WINNER__+((['--expansion',EXPS[0]]+(['--parent-prior',str(PPF[0])] if PPF else [])) if EXPS else [])+__GATE__+((['--pubchem-layer',PCLD[0]]+__PCK__) if PCLD else [])
+      '--fpnet',str(FPNET),'--out',str(WORK),'--budget','27000','--full-limit',str(FULL_LIMIT)]+(['--ranker-dir',str(RANKER)] if RANKER else [])+(['--pop',str(POPF[0])] if POPF else ['--pop',str(OWN_POPF[0])] if OWN_POPF else [])+__WINNER__+((['--expansion',EXPS[0]]+(['--parent-prior',str(PPF[0])] if PPF else [])) if EXPS else [])+__GATE__+((['--pubchem-layer',PCLD[0]]+__PCK__) if PCLD else [])+__R1T4__
 t=time.time()
 subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/'casmi_final.py'),'--pinned',str(PINNED),*GPU_FLAG,
     '--extra-packages-json',{json.dumps(json.dumps(TORCH))},'--timeout-seconds','30000','--args-json',json.dumps(args)],check=True,timeout=30600)
@@ -78,6 +80,7 @@ assert (WORK/'submission.csv').exists()
 '''
     block1 = block1.replace('__OWN_ONLY__', repr(bool(own_only)))
     run = run.replace('__PCK__', repr(['--pubchem-k', str(pubchem_k)]))
+    run = run.replace('__R1T4__', repr((['--r1-theta', str(r1_theta)] if r1_theta is not None else [])+(['--formula-reorder'] if formula_reorder else [])+(['--t2-k', str(t2_k)] if t2_k else [])))
     run = run.replace('__WINNER__', repr(['--winner', winner] if winner else [])).replace('__GATE__', repr(['--expansion-gate', str(expansion_gate)] if expansion_gate is not None else []))
     for s in (sources, block0, block1, run):
         ast.parse(s)
@@ -87,7 +90,7 @@ assert (WORK/'submission.csv').exists()
     chlog = (BASE/'CHANGELOG_DRIVER.md').read_text() if (BASE/'CHANGELOG_DRIVER.md').exists() else ''
     rows = [l for l in chlog.splitlines() if l.startswith('| 20')]
     flags = {'own_only': own_only, 'winner': winner, 'pop_kernel': pop_kernel, 'expansion_kernel': expansion_kernel, 'expansion_gate': expansion_gate,
-             'pubchem_kernel': pubchem_kernel, 'pubchem_k': pubchem_k if pubchem_kernel else None, 'gpu': gpu, 'full_limit_commit': full_limit_commit}
+             'pubchem_kernel': pubchem_kernel, 'pubchem_k': pubchem_k if pubchem_kernel else None, 'r1_theta': r1_theta, 'formula_reorder': formula_reorder, 't2_k': t2_k, 'gpu': gpu, 'full_limit_commit': full_limit_commit}
     attrib = ('## Attributie en wijzigingslog\n\nGegenereerd door `make_final_notebook.py`. Volledige bron: `experiments/final_notebook/CHANGELOG_DRIVER.md` '
               '(git). Actieve configuratie van dit notebook:\n\n' + '\n'.join(f'- `{k}` = `{v}`' for k, v in flags.items() if v not in (None, False)) +
               '\n\n| Datum | Auteur/agent | Wijziging | Waarom | Prereg | Bewijs |\n|---|---|---|---|---|---|\n' + '\n'.join(rows[-12:]) +
@@ -101,6 +104,24 @@ assert (WORK/'submission.csv').exists()
         'dataset_sources': ['develuse/casmi26-ensemble-assets']+([] if own_only else ['dmitriigluzdov/casmi26-pubchem-popularity-prior']), 'competition_sources': ['enveda-CASMI26-molecule-id-mass-spectra'],
         'kernel_sources': ['develuse/casmi26-fragment-ablation-and-audit', 'develuse/casmi26-canonical-structure-cache', 'develuse/casmi26-library-asset',
                            fpnet_kernel]+([ranker_kernel] if ranker_kernel else [])+([pop_kernel] if pop_kernel else [])+([expansion_kernel] if expansion_kernel else [])+([pubchem_kernel] if pubchem_kernel else [])}, indent=2))
+    metadata = json.loads((folder/'kernel-metadata.json').read_text())
+    registry = json.loads((BASE/'source_registry.json').read_text())
+    refs = metadata['dataset_sources'] + metadata['kernel_sources'] + ['competition:'+c for c in metadata['competition_sources']]
+    policy_report = validate_sources(refs, registry)
+    policy_code = (BASE/'source_policy.py').read_text()
+    policy_cell = "(PROJECT/'source_policy.py').write_text("+repr(policy_code)+")\n"
+    policy_cell += "sys.path.insert(0,str(PROJECT))\nfrom source_policy import validate_sources\n"
+    policy_cell += 'source_registry = '+repr(registry)+'\n'
+    policy_cell += 'source_policy_report = validate_sources('+repr(refs)+', source_registry)\n'
+    policy_cell += "print(json.dumps(source_policy_report))\n"
+    policy_cell += "(WORK/'source_policy_audit.json').write_text(json.dumps(source_policy_report,indent=2))\n"
+    ast.parse(policy_cell)
+    notebook_path = folder/'notebook.ipynb'
+    notebook = json.loads(notebook_path.read_text())
+    notebook['cells'].insert(4, cell('code', policy_cell))
+    notebook['cells'][0]['source'].append('\nDeclared input lineage is checked before inference. NIST-derived or unreviewed inputs are blocked. CASMI2022 is not enabled as a training or candidate source. Public data release receipts and source licenses are maintained separately.\n')
+    notebook_path.write_text(json.dumps(notebook,indent=1))
+    (folder/'source_policy_audit.json').write_text(json.dumps(policy_report,indent=2))
     print(folder)
 
 
@@ -112,6 +133,7 @@ if __name__ == '__main__':
     ap.add_argument('--pop-kernel', default=None, help='own prior kernel, e.g. develuse/casmi26-own-pubchem'); ap.add_argument('--winner', default=None)
     ap.add_argument('--expansion-kernel', default=None); ap.add_argument('--expansion-gate', type=float, default=None)
     ap.add_argument('--pubchem-kernel', default=None); ap.add_argument('--pubchem-k', type=int, default=150)
+    ap.add_argument('--r1-theta', type=float, default=None); ap.add_argument('--formula-reorder', action='store_true'); ap.add_argument('--t2-k', type=int, default=0)
     ap.add_argument('--own-only', action='store_true', help='zero-trust: no third-party inputs (no documentation prior)')
     a = ap.parse_args()
-    main(a.slug, a.fpnet_kernel, None if a.no_ranker else a.ranker_kernel, not a.cpu, a.full_limit_commit, a.own_only, a.pop_kernel, a.winner, a.expansion_kernel, a.expansion_gate, a.pubchem_kernel, a.pubchem_k)
+    main(a.slug, a.fpnet_kernel, None if a.no_ranker else a.ranker_kernel, not a.cpu, a.full_limit_commit, a.own_only, a.pop_kernel, a.winner, a.expansion_kernel, a.expansion_gate, a.pubchem_kernel, a.pubchem_k, a.r1_theta, a.formula_reorder, a.t2_k)

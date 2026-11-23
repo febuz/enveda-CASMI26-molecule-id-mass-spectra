@@ -20,6 +20,17 @@ RDLogger.DisableLog('rdApp.*'); KS = (1, 25, 150, 500, 1000, 3000)
 GEN = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)
 
 
+def ce_value(x):   # collision energy can be a scalar or a list (ramp): use the mean of the finite values
+    try:
+        if isinstance(x, (list, tuple)) or hasattr(x, '__len__') and not isinstance(x, (str, bytes)):
+            v = [float(y) for y in x if y is not None]
+            v = [y for y in v if np.isfinite(y)]
+            return float(np.mean(v)) if v else np.nan
+        return float(x) if x is not None and np.isfinite(float(x)) else np.nan
+    except (TypeError, ValueError):
+        return np.nan
+
+
 def fpnet(fpdir):
     from fpnet_train import MLP, PeakTransformer, peaks_of, NPEAK
     cfg = json.loads((fpdir/'fpnet_config.json').read_text()); mods = []
@@ -33,7 +44,7 @@ def fpnet(fpdir):
         M = np.zeros((len(rows), NPEAK), np.float32); V = np.zeros_like(M); P = np.zeros(len(rows), np.float32); MT = np.zeros((len(rows), cfg['meta_dim']), np.float32)
         for i, r in enumerate(rows):
             pm, pv = peaks_of(r['ms2_mzs'] or [], r['ms2_normalized_intensities'] or [], r['precursor_mz']); M[i, :len(pm)] = pm; V[i, :len(pv)] = pv; P[i] = r['precursor_mz']
-            ce = r.get('collision_energy_ev'); ce = float(ce) if ce is not None and np.isfinite(float(ce)) else np.nan
+            ce = ce_value(r.get('collision_energy_ev'))
             MT[i, :4] = [P[i]/1000., 1. if str(r['ionization_mode']).lower() == 'positive' else -1., 0. if np.isnan(ce) else ce/100., float(np.isnan(ce))]
             MT[i, 4+ad.get(r['adduct'], len(cfg['adducts']))] = 1.
         keep = V.max(1) > 0
