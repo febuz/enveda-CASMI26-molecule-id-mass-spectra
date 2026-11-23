@@ -9,10 +9,10 @@ In de 2.046 openbare notebooks van CASMI 2026 komen 43 methodecomponenten voor (
 
 De getallen tussen haakjes zijn aantallen notebooks die de component noemen. Noemen is nog geen gebruiken: een notebook dat MetFrag als literatuur aanhaalt, telt ook mee. De scoreclaims komen van slechts 82 notebooks met een getal in de tekst. Ze zijn wat de auteurs zelf zeggen, niet geverifieerd.
 
-Het rekenkundige kader is overal hetzelfde. Een testspectrum $x$ met precursormassa $m$ krijgt een kandidatenverzameling $C(m)$ uit één of meer bronnen. Een scorefunctie $s(x,c)$ ordent die kandidaten, en de MRR@25 meet de rang van de juiste structuur $c^\*$:
+Het rekenkundige kader is overal hetzelfde. Een testspectrum $x$ met precursormassa $m$ krijgt een kandidatenverzameling $C(m)$ uit één of meer bronnen. Een scorefunctie $s(x,c)$ ordent die kandidaten, en de MRR@25 meet de rang van de juiste structuur $c^{\ast}$:
 
 $$
-\mathrm{MRR@25} = \frac{1}{|T|}\sum_{x\in T}\frac{\mathbb 1[r(c^\*)\le 25]}{r(c^\*)}
+\mathrm{MRR@25} = \frac{1}{|T|}\sum_{x\in T}\frac{\mathbb 1[r(c^{\ast})\le 25]}{r(c^{\ast})}
 $$
 
 Elke familie werkt op één van drie plaatsen: op $C(m)$ (welke kandidaten er zijn), op $s$ (hoe ze vergeleken worden), of op de combinatie en toewijzing (hoe scores samengaan en over moleculen verdeeld worden).
@@ -40,7 +40,7 @@ Deze maat is robuuster voor ruispieken dan de cosinus. Netwerkpropagatie zet de 
 
 **Componenten:** PubChem (1.309), COCONUT (1.288), LOTUS (739), NPAtlas (729), BRICS/generatie (1.433).
 
-**Principe.** De juiste structuur moet in $C(m)$ zitten, anders is de score voor dat molecuul 0. De dekking $\Pr[c^\*\in C(m)]$ is de bovengrens van alles wat volgt. Grotere bronnen verhogen de dekking, maar ook de verdunning: het aantal concurrerende kandidaten $N$ (hoofdstuk 83, paragraaf 3).
+**Principe.** De juiste structuur moet in $C(m)$ zitten, anders is de score voor dat molecuul 0. De dekking $\Pr[c^{\ast}\in C(m)]$ is de bovengrens van alles wat volgt. Grotere bronnen verhogen de dekking, maar ook de verdunning: het aantal concurrerende kandidaten $N$ (hoofdstuk 83, paragraaf 3).
 
 $$
 E[1/R] = \frac{1-(1-q)^{N+1}}{(N+1)\,q}
@@ -119,7 +119,7 @@ Paren waarvan een verwisseling de maat sterk verandert, krijgen zo het meeste ge
 
 **Wat het veld doet.** Een LightGBM-rangschikker staat in de helft van de notebooks. LambdaRank is zeldzamer (112), maar komt het sterkst verrijkt voor in de groepen 11–500.
 
-**Bij ons.** De klassegemengde LightGBM-rangschikker R+fp is de motor van al onze inzendingen sinds V6. Hij is getraind op foldveilige panelen met R-, fp- en V4-kenmerken.
+**Bij ons.** De klassegemengde LightGBM-rangschikker R+fp gebruikt al de LambdaRank-doelstelling. `analyze_v3.py` specificeert `objective=lambdarank`; de productiecode combineert drie seedmodellen (17, 41 en 83). LambdaRank is dus geen nog ontbrekend ensemblelid. De R-, fp- en V4-kenmerken worden samen gebruikt. De panel- en encoderuitsluitingen moeten afzonderlijk worden gecontroleerd; het op 23 november gemelde catalogusmetadata-probleem verhindert een algemene claim van onafhankelijke validatie. Een nieuwe vaste proef combineert deze LambdaRank-modellen met drie modellen met doelstelling `rank_xendcg`, met een vooraf gekozen genormaliseerde 50:50-menging. Deze proef is ontwikkeldiagnostiek en nog geen bewezen productieverbetering.
 
 ## 7. Fusie en toewijzing
 
