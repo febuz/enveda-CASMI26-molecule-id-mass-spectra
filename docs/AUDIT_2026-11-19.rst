@@ -2234,3 +2234,28 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * In the realistic world, generated candidates are ranked poorly: MRR|found ≈ 0.17. A novel truth only gets pop(parent) − δ and lands below documented candidates.
 * **Next lever:** the ranking of generated candidates (PPD δ, running), and later H2 (isomer scorer, ranker retrain with class-3 rows).
 * T2 stays in the driver as a flag. It is a candidate again once the ranking is improved.
+
+**PPD result** (23-11, 13:49 UTC, ``casmi26-ppd``): **rule not met.**
+
+| δ | dLB vs δ = 1 | class 3 MRR |
+|---|---|---|
+| 0 | +0.0006 | 0.054 |
+| 0.5 | −0.0002 | 0.052 |
+| 1 | 0 | 0.051 |
+| 2 | −0.0009 | 0.047 |
+
+* Cross-fitted (δ = 0 chosen on both halves): +0.0006, 90% lower bound −0.001.
+* **Lesson:** the offset of the parent prior is not the bottleneck. The ranker does not recognise generated truths.
+
+**H2a: ranker retrain with generated candidates, novel truths and provenance — pre-registration** (23-11, about 14:15 UTC, before any H2a result).
+
+* **Why:** for a novel molecule every catalogue candidate is wrong. A ranker trained in test proportions (25/20/55) can learn when that is the case, from provenance and group signals.
+* **Training panels:** the T9 harness with ``--t9-split TRAIN`` and broad expansion + T2 (``--t2-k 80``). Built the same way as the T2u DEV panels; fold-safe FPNet in-line.
+* **Training:** a LambdaRank class-mixed ranker as in ``analyze_v4.train_ranker``, 3 seeds.
+  * Group weights per class 0.25/0.20/0.55.
+  * Corrected novel truth: coconut 0, pop = pop(parent) − 1.
+* **Features, two variants:**
+  * **R+fp+prov:** the existing R+fp features plus expansion, t2, pop_e1, parent_pop and the group maximum of catalogue dmax;
+  * **R+fp+novel:** R+fp only, retrained on the new panels.
+* **Evaluation:** on the T2u DEV panels (corrected) against the current R+fp ranker (E1+T2 arm).
+* **Rule:** dLB ≥ +0.011, 90% lower bound > 0, class 1/2 each ≥ −0.01. Shortcut check: permutation importance of the provenance features is reported, and a blank control is run with every provenance feature set to 0.

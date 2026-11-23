@@ -165,6 +165,7 @@ def main():
     p.add_argument('--cap-train-s2', type=int, default=400); p.add_argument('--budget', type=float, default=39000)
     p.add_argument('--expansion', type=Path, required=True); p.add_argument('--t9-cap', type=int, default=300); p.add_argument('--fpnet', type=Path, required=True)
     p.add_argument('--t9-part', type=int, default=0); p.add_argument('--t9-nparts', type=int, default=1)
+    p.add_argument('--t9-split', default='DEV', help='DEV (evaluation) or TRAIN (panels for a ranker retrain with generated/PubChem candidates, H2)')
     p.add_argument('--t2-k', type=int, default=0, help='T2u (pre-registered 23-11): add query-conditioned derivatization products from the top-k analogs (0 = off)')
     p.add_argument('--t2-two-step-top', type=int, default=20); p.add_argument('--t2-ppm', type=float, default=20.)
     p.add_argument('--pubchem-layer', type=Path, default=None, help='H1 (plan 23-11): own PubChem layer shards; adds the FPNet-prefiltered top-K window per group')
@@ -174,7 +175,7 @@ def main():
     log(stage='self_test', **self_test())
 
     G = (PROTOCOL or build_groups)(a, log); meta, groups, evaluated, has_ce = G['meta'], G['groups'], G['evaluated'], G['has_ce']
-    groups = [g for g in groups if g['subset'] == 'NP' and g['split'] == 'DEV'][:a.t9_cap][a.t9_part::a.t9_nparts]   # T9: NP DEV only; split over parallel kernels
+    groups = [g for g in groups if g['subset'] == 'NP' and g['split'] == a.t9_split][:a.t9_cap][a.t9_part::a.t9_nparts]   # T9: NP DEV (default) or TRAIN (ranker retrain, H2); split over parallel kernels
     EXP = pl.concat([pl.read_parquet(f, columns=['smiles', 'mass', 'parent_key']) for f in sorted(a.expansion.rglob('np_expansion_*.parquet'))]).sort('mass').with_columns(pl.lit(False).alias('coconut'))
     EXPM = EXP['mass'].to_numpy(); log(stage='t9_expansion', products=EXP.height, groups=len(groups))
 
