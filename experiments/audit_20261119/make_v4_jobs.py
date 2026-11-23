@@ -190,6 +190,14 @@ for _tag, _parts in (('t2u-analysis', ['p0', 'p1']), ('t2u-interim', ['p0'])):
               "args=[x for d in PAN for x in ('--panels',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
               [f'develuse/casmi26-t2u-panels-{q}' for q in _parts]+['develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 9000,
               f'CASMI26 T2u analysis ({"+".join(_parts)}): E1+T2 vs E1, raw and corrected novel truth (pre-registered 23-11)')
+if 'ppd' in sys.argv[1:]:   # PPD (pre-registered 23-11): parent-prior delta, corrected treatment, T2u panels p0+p1
+    write('casmi26-ppd', 'analyze_ppd.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py', 'analyze_t2u.py', 'analyze_ppd.py'],
+          "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
+          "PAN=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-panels' in str(p)});RK=pin('final_config.json','v4-analysis')\n"
+          "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "args=[x for d in PAN for x in ('--panels',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          ['develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 9000,
+          'CASMI26 PPD: parent-prior delta for generated candidates, corrected novel truth, cross-fitted (pre-registered 23-11)')
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

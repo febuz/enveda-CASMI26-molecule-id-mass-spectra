@@ -2178,3 +2178,20 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
 
 * **M1:** ``casmi26-m1-pubchem`` measures PubChem coverage, recall@K and the effect of a formula filter for NP DEV and the NP examples.
 * **H3 finding:** train.parquet already contains riken, gnps, massbank, mona, msdial, spectraverse and masaryk (``harness_v4.PUBLIC``). An own rebuild of MassBank/GNPS/MoNA therefore only adds spectra that are newer or missing. The expected H3 gain moves to the low end (+0.005) until a dedup/coverage measurement shows otherwise.
+
+**T2u interim (p0 only, exploratory; not a decision)** (23-11, 13:40 UTC).
+
+| treatment | dLB | 90% lower bound | Δ class 2 | Δ class 3 | E1 class 3 |
+|---|---|---|---|---|---|
+| raw | +0.026 | +0.015 | −0.003 | +0.049 | 0.126 |
+| **corr** | **+0.008** | +0.001 | −0.003 | +0.015 | **0.038** |
+
+* Novel truths regenerated: broad 37, T2 8.
+* **Calibration finding:** the corrected class-3 MRR of E1 (0.038) is close to what the LB implies for the test (≈ 0.083 × 0.54 ≈ 0.045). The corrected harness is the first DEV measure calibrated to the LB for class 3. The raw T9 numbers were about 3× too optimistic.
+
+**PPD: parent-prior delta for generated candidates — pre-registration** (23-11, about 13:45 UTC, before the full T2u result and before any δ result).
+
+* **Question.** In the corrected world, generated candidates (broad + T2) with pop = pop(parent) − δ rank low. Is δ = 1.0 (E1, set in advance on 22-11) too strict?
+* **Population.** T2u panels p0 + p1, corrected treatment, arm E1 + T2.
+* **Grid.** δ ∈ {0, 0.5, 1.0, 2.0}, chosen on one half (sha256(key) % 2) and applied to the other (cross-fitted). Comparison against δ = 1.0.
+* **Rule.** Cross-fitted dLB ≥ +0.005, 90% bootstrap lower bound > 0, class 1/2 each ≥ −0.01. Then a submission of the V12 configuration with T2 (if T2u passes) and/or the new δ. ``--parent-prior-delta`` already exists in the driver.
