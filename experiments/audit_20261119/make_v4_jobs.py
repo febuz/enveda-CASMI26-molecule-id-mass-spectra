@@ -198,6 +198,24 @@ if 'ppd' in sys.argv[1:]:   # PPD (pre-registered 23-11): parent-prior delta, co
           "args=[x for d in PAN for x in ('--panels',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
           ['develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 9000,
           'CASMI26 PPD: parent-prior delta for generated candidates, corrected novel truth, cross-fitted (pre-registered 23-11)')
+if 'h1-panels' in sys.argv[1:]:   # H1 (pre-registered 23-11): T9 NP DEV panels + own PubChem channel top-500 (pc_rank kept), no T2
+    for part in (0, 1):
+        write(f'casmi26-h1-panels-p{part}', 'harness_t9_np.py', files+['harness_t9.py', 'harness_t9_np.py', 'fp_score.py'],
+              "PART='eval'\n"+panel_args.replace("'--budget','39000'", "'--budget','40000'")+"EXPD=next(INPUT.rglob('t9_report.json')).parent\n"
+              "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
+              "LAYER=next(INPUT.rglob('pubchem_own_0300.parquet')).parent\n"
+              f"args+=['--expansion',str(EXPD),'--t9-cap','300','--fpnet',str(FPNET),'--t9-part','{part}','--t9-nparts','2','--pubchem-layer',str(LAYER),'--pubchem-k','500']\n",
+              inputs+['develuse/casmi26-t9-expansion', 'develuse/casmi26-fpnet-foldsafe-v4', 'develuse/casmi26-own-pubchem'], 41500,
+              f'CASMI26 H1 part {part}/2: T9 NP DEV panels plus own PubChem channel (top-500, ranks kept), pre-registered 23-11',
+              packages=TORCH, file_paths={'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py', 't2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
+if 'h1-analysis' in sys.argv[1:]:
+    write('casmi26-h1-analysis', 'analyze_h1.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py', 'analyze_t2u.py', 'analyze_h1.py'],
+          "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
+          "PAN=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 'h1-panels' in str(p)});RK=pin('final_config.json','v4-analysis')\n"
+          "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "args=[x for d in PAN for x in ('--panels',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          ['develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 9000,
+          'CASMI26 H1 analysis: own PubChem channel K=150/300/500 vs E1, corrected novel truth, cross-fitted (pre-registered 23-11)')
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

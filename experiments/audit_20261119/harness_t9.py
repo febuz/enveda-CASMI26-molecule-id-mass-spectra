@@ -167,6 +167,8 @@ def main():
     p.add_argument('--t9-part', type=int, default=0); p.add_argument('--t9-nparts', type=int, default=1)
     p.add_argument('--t2-k', type=int, default=0, help='T2u (pre-registered 23-11): add query-conditioned derivatization products from the top-k analogs (0 = off)')
     p.add_argument('--t2-two-step-top', type=int, default=20); p.add_argument('--t2-ppm', type=float, default=20.)
+    p.add_argument('--pubchem-layer', type=Path, default=None, help='H1 (plan 23-11): own PubChem layer shards; adds the FPNet-prefiltered top-K window per group')
+    p.add_argument('--pubchem-k', type=int, default=500); p.add_argument('--pubchem-ppm', type=float, default=10.)
     a = p.parse_args(); a.out.mkdir(parents=True, exist_ok=True); (a.out/'panels').mkdir(exist_ok=True); start = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-start, 1), **k}), flush=True)
     log(stage='self_test', **self_test())
@@ -264,6 +266,23 @@ def main():
             inter = C@pr; out['fp_'+n] = (inter/(pr.sum()+C.sum(1)-inter+1e-6)).astype(np.float32)
         return out
 
+    PCL = {}; from rdkit.Chem import rdFingerprintGenerator as _rfg
+    PCGEN = _rfg.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)   # same definition as the driver's X7 channel
+
+    def fp_probs(spectra):
+        M = np.zeros((len(spectra), NPEAK), np.float32); V = np.zeros_like(M); P = np.zeros(len(spectra), np.float32); MT = np.zeros((len(spectra), cfg['meta_dim']), np.float32)
+        for i, s in enumerate(spectra):
+            pm, pv = peaks_of(s['ms2_mzs'], s['ms2_normalized_intensities'], s['precursor_mz']); M[i, :len(pm)] = pm; V[i, :len(pv)] = pv
+            P[i] = s['precursor_mz']; ce = s.get('ce'); ce = float(ce) if ce is not None and np.isfinite(ce) else np.nan
+            MT[i, :4] = [P[i]/1000., 1. if str(s['ionization_mode']).lower() == 'positive' else -1., 0. if np.isnan(ce) else ce/100., float(np.isnan(ce))]
+            MT[i, 4+ad_index.get(s['adduct'], len(cfg['adducts']))] = 1.
+        keep = V.max(1) > 0
+        if not keep.any():
+            return None
+        with torch.no_grad():
+            pr = [torch.sigmoid(mdl(*(torch.from_numpy(x[keep]) for x in (M, V, MT, P)))).mean(0).numpy() for n, mdl in fpmodels.items() if n in ('mlp', 'tf')]
+        return np.mean(pr, 0) if pr else None
+
     def ref_key(j):
         if j not in keycache:
             keycache[j] = identity(ref_smiles[j])
@@ -349,6 +368,45 @@ def main():
                         if r['key'] not in have:
                             r['expansion'] = True; r['parent_key'] = e['parent']; r['t2'] = tg; records.append(r); have.add(r['key'])
                     exp_truth = exp_truth or truth_src == 't2'
+                truth_pc_pop = None; truth_pc_rank = 0
+                if a.pubchem_layer is not None:   # H1: own PubChem window (+-ppm), FPNet probability-Tanimoto prefilter, top-K; rank kept for K-subsampling
+                    tolp = max(.003, mass*a.pubchem_ppm*1e-6); frames_ = []
+                    for lo in sorted({int((mass-tolp)//50*50), int((mass+tolp)//50*50)}):
+                        if lo not in PCL:
+                            f_ = a.pubchem_layer/f'pubchem_own_{lo:04d}.parquet'
+                            if len(PCL) > 1:
+                                PCL.pop(next(iter(PCL)))
+                            PCL[lo] = pl.read_parquet(f_, columns=['ik14', 'mono_mass', 'pop', 'smiles']) if f_.exists() else None
+                        if PCL[lo] is not None:
+                            frames_.append(PCL[lo].filter((pl.col('mono_mass')-mass).abs() <= tolp))
+                    w_ = pl.concat(frames_) if frames_ else None
+                    pr_ = fp_probs(spectra)
+                    if w_ is not None and w_.height and pr_ is not None:
+                        psum = float(pr_.sum()); sc_ = np.full(w_.height, -1.)
+                        for i_, s_ in enumerate(w_['smiles'].to_list()):
+                            mm_ = Chem.MolFromSmiles(s_ or '')
+                            if mm_ is not None:
+                                on_ = list(PCGEN.GetFingerprint(mm_).GetOnBits()); inter_ = float(pr_[on_].sum()); sc_[i_] = inter_/(psum+len(on_)-inter_+1e-6)
+                        top_ = np.argsort(-sc_, kind='stable')[:a.pubchem_k]
+                        sel_ = w_[top_.tolist()].with_columns(pl.Series('pc_rank', np.arange(1, len(top_)+1)), pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut'))
+                        pcinfo = {r_['smiles']: (r_['pc_rank'], r_['pop'], r_['ik14']) for r_ in sel_.iter_rows(named=True)}
+                        try:
+                            rec_pc = engine.candidates(sel_.select('smiles', 'mass', 'coconut').sort('mass'), mass)
+                        except ValueError:
+                            rec_pc = []
+                        have = {r['key'] for r in records}
+                        for r in rec_pc:
+                            inf_ = pcinfo.get(r['output_smiles']) or pcinfo.get(r['smiles'])
+                            if inf_ is None:
+                                continue
+                            if r['key'] == truth:
+                                truth_pc_pop = float(inf_[1]); truth_pc_rank = int(inf_[0])
+                                if not exp_truth:
+                                    truth_src = 'pubchem'
+                            if r['key'] not in have:
+                                r['expansion'] = False; r['parent_key'] = None; r['pubchem'] = True; r['pc_rank'] = int(inf_[0]); r['pc_pop'] = float(inf_[1])
+                                records.append(r); have.add(r['key'])
+                        exp_truth = exp_truth or truth_src == 'pubchem'
                 if not records:
                     continue
                 cfp = []
@@ -430,7 +488,9 @@ def main():
                         frames.append(pl.DataFrame({**{k: [v]*len(S) for k, v in row.items()}, 'cand_key': keys_s, 'expansion': [r['expansion'] for r in recs],
                                                     'parent_key': pl.Series([r['parent_key'] for r in recs], dtype=pl.String), 'label': [k == truth for k in keys_s],
                                                     't2': [r.get('t2', '') for r in recs], 'truth_parent_key': pl.Series([truth_parent]*len(S), dtype=pl.String),
-                                                    'truth_src': [truth_src]*len(S), **panel}))
+                                                    'truth_src': [truth_src]*len(S), 'pubchem': [bool(r.get('pubchem')) for r in recs],
+                                                    'pc_rank': [int(r.get('pc_rank', 0)) for r in recs], 'pc_pop': [float(r.get('pc_pop', 0.)) for r in recs],
+                                                    'truth_pc_pop': [truth_pc_pop if truth_pc_pop is not None else float('nan')]*len(S), 'truth_pc_rank': [truth_pc_rank]*len(S), **panel}))
                 del v1, v2, raws, records, cfp; gc.collect()
             if gi % 25 == 0:
                 flush(); log(stage='progress', groups=gi, of=len(groups), sec_per_group=round(time.monotonic()-t0, 2))

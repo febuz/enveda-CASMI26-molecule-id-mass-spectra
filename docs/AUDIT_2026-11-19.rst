@@ -2207,3 +2207,16 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * our stage strictly own assets: own prior, own expansion, own ranker and FPNet, a hard path guard, a 1 h rerun budget;
   * the public part unchanged except reserve R = 900 s instead of 360 s, so all public time guards stop 15 min earlier;
   * pre-registered window 0.476–0.530.
+
+**H1: own PubChem channel on DEV panels — pre-registration** (23-11, about 14:05 UTC, plan step 4, before any H1 result).
+
+* **Design:** the T9 harness with ``--pubchem-layer``. Per group:
+  * the own PubChem window ±10 ppm;
+  * FPNet probability-Tanimoto (fold-safe in-line FPNet), with **no** 30k pop cap;
+  * the top 500 added as candidates, with ``pc_rank`` kept;
+  * broad expansion included, no T2.
+* **Analysis** (``analyze_h1.py``): E1 against E1+PC@K for K ∈ {150, 300, 500}, with K cross-fitted. Corrected novel truth:
+  * coconut 0;
+  * pop = its own PubChem documentation if it comes in via PubChem, else pop(parent) − 1.
+* **Calibration gate (M2 for H1):** PC150 should come out of the order of the LB step V12 − V10 = +0.007. Measured DEV values far above +0.02 mean the harness is still optimistic.
+* **Rule:** cross-fitted dLB ≥ +0.011, 90% lower bound > 0, class 1/2 each ≥ −0.01. Then a driver change (K, the cap) with a submission.
