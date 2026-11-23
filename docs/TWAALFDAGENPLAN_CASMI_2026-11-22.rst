@@ -33,8 +33,24 @@ beperking van NP DEV blokkeert promotie ongeacht een eventuele gunstige score.
 **Bestaand versus voorgesteld.** OOF-student MLP64/32, acht epochs en vaste
 80/20-menging is als diagnostische Kaggle-GPU-proef aangevraagd. Dit is geen
 nieuwe onafhankelijke bevestiging. CASMI2022-Colab is voorbereid onder
- ehhauwert@gmail.com en nog niet uitgevoerd. Spektra-ingestie, productieadapter,
+ ehhauwert@gmail.com en nog niet uitgevoerd. Spectra-ingestie, productieadapter,
 toegestaan LLM-checkpoint en actieve runtime zijn open voorwaarden.
+
+**Nieuwe panelcorrectie.** Claude meldde op 23 november in busbericht 187 dat
+``analyze_t2u.py`` met modus ``corr`` de eigen documentatieprior en COCONUT-vlag
+van de novel-waarheid verwijdert. De eerste gecorrigeerde p0-uitkomst is
+exploratief. HX-00 neemt deze semantiek over in alle armen en controleert de
+volledige generator; een betere retrospectieve kalibratie vervangt geen verse
+bevestiging.
+
+**Rekenbudget.** Reserveer aanvankelijk maximaal vier GPU-uren op Colab voor
+de hybride ontwikkelarmen samen: per arm een bovengrens, geen verplichte
+verbruiksdoelstelling. Kappen: student 40 min, combinatie 10 min, router 20 min,
+CNN 60 min, historische LLM-toets 60 min, specialist 50 min. De gezamenlijke
+reservering blijft 240 min; niet alle armen hoeven te draaien. Maximaal twee
+gecoördineerde ontwikkelruns tegelijk, quota vooraf verifiëren. Kaggle houdt
+korte compatibiliteitstoetsen en officiële reruns; historische GPU-proeven horen
+op Colab. Een wachtrij is geen actieve runtime.
 
 ### Experimenten en geplande externe toetsen
 
