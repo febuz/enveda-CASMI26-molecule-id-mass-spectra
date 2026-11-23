@@ -2035,3 +2035,16 @@ result yet.
   ``casmi26-own-pubchem``.
 * Pre-registered window 0.30–0.45. Adopt if LB ≥ V10 + 0.02 = 0.354.
 * 4/5 slots used. Slot 5 is Codex's if it has a pre-registered gated candidate; otherwise it stays unused.
+
+**Scores of slots 3 and 4** (recorded 23-11, 08:20 UTC).
+
+* **V11** (T9-E1c, gate dmax < 0.5) = **0.328**.
+  * Pre-registered window 0.351–0.391: **missed low**.
+  * Updated expectation after V10 was ≈ 0.335; the result is −0.006 against V10.
+  * The gate costs more class-3 hits than it saves in class-1 dilution. Not adopted.
+* **V12** (T9-E1 + our own PubChem channel X7) = **0.341**, the **new best public score**.
+  * Pre-registered window 0.30–0.45: **hit**.
+  * Adoption rule LB ≥ V10 + 0.02 = 0.354: **not met** (+0.007).
+  * X7 is positive but small; implied extra coverage on the test ≈ 0.007/(0.55·0.54) ≈ 1.2 percentage points (class 2/3 via PubChem).
+  * Candidate for the final two, under the selection rule in chapter 84 (highest posterior μ̂).
+* **V13** (Codex, E0 parent-prior ablation) = 0.335. See Codex's record.
