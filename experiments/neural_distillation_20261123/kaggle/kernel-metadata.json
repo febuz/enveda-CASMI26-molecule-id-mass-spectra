@@ -1,0 +1,24 @@
+{
+  "id": "develuse/casmi26-neural-distillation",
+  "title": "casmi26 neural distillation",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-audit-v4-fpscore",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-prior-fast"
+  ]
+}
