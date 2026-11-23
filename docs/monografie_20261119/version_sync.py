@@ -51,7 +51,7 @@ def figure(r):
   v=x['public_mrr25'];y=len(rows)-i-1
   if v is None:ax.text(.008,y,'Nog geen score — lopende proef',va='center',fontsize=9,color='#8b6600');continue
   ax.barh(y,v,height=.64,color='#1b987b' if v==best else '#357ec0');ax.text(v+.003,y,f'{v:.3f}'.replace('.',','),va='center',fontsize=9)
- ax.set_yticks(range(len(rows)),[x['version'] for x in rows][::-1]);ax.set_xlim(0,.385);ax.set_xlabel('Officiële publieke MRR@25');ax.set_title('Officieel gemeten versies · ongescoorde proeven apart',loc='left',fontweight='bold');ax.spines[['top','right']].set_visible(False);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
+ ax.set_yticks(range(len(rows)),[x['version'] for x in rows][::-1]);ax.set_xlim(0,.385);ax.set_ylim(-.75,len(rows)-.25);ax.set_xlabel('Officiële publieke MRR@25');ax.set_title('Officieel gemeten versies · ongescoorde proeven apart',loc='left',fontweight='bold');ax.spines[['top','right']].set_visible(False);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
  fig.text(.13,.015,'Bron: officiële Kaggle-inzendingsreferenties · '+r['score_snapshot_utc'][:10]+'\nBalken zijn totaalscores; geen afzonderlijke causale attributie of betrouwbaarheidsintervallen.',fontsize=8,color='#555');fig.tight_layout(rect=[0,.05,1,1])
  for ext in ['png','svg']:fig.savefig(PAPER/f'figuren/fig01_klassement_ladder.{ext}',dpi=210)
  plt.close(fig)

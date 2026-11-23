@@ -22,8 +22,20 @@ with (OUT/'controller.lock').open('a+') as lock:
    api.kernels_output('develuse/casmi26-h1-incumbent',path=str(OUT/'incumbent'),file_pattern=r'(^|/)h1_incumbent.json$',quiet=True)
    r=json.loads(next((OUT/'incumbent').rglob('h1_incumbent.json')).read_text());arm=r['arms']['PCP300']
    if arm.get('tier')!='A_improvement':state(state='incumbent_gate_failed',incumbent=arm);post('V14 not submitted: fixed PCP300 incumbent gate not tier A. No threshold changes.');break
+   parity_dir=OUT/'parity';api.kernels_output('develuse/casmi26-parity-h1',path=str(parity_dir),file_pattern=r'(^|/)(submission_audit.json|source_manifest.json)$',quiet=True)
+   parity=json.loads(next(parity_dir.rglob('submission_audit.json')).read_text())
+   if parity.get('submission_sha256')!='0b8ac104e7f44b2e6e41eebed10da191c865a6d69c9c884b9ce52bccd7a5978c':
+    state(state='baseline_parity_hash_failed',observed=parity.get('submission_sha256'));post('V14 stopped: baseline parity SHA does not match V12.');break
+   import ast
+   nb=json.loads(N.read_text());embedded={}
+   for cell in nb['cells']:
+    if cell['cell_type']!='code':continue
+    for node in ast.walk(ast.parse(''.join(cell['source']))):
+     if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and node.func.attr=='write_text' and isinstance(node.func.value,ast.BinOp) and isinstance(node.func.value.right,ast.Constant) and node.func.value.right.value=='casmi_final.py':embedded['driver_sha']=hashlib.sha256(ast.literal_eval(node.args[0]).encode()).hexdigest()
+   manifest=json.loads(next(parity_dir.rglob('source_manifest.json')).read_text())
+   if manifest.get('casmi_final.py')!=embedded.get('driver_sha'):state(state='driver_parity_source_mismatch');post('V14 stopped: tested baseline driver differs from frozen product driver.');break
    assert hashlib.sha256(N.read_bytes()).hexdigest()==FROZEN,'Notebook changed after preregistration'
-   cmd=[sys.executable,str(ROOT/'experiments/final_notebook/submit_own.py'),'--kernel',K,'--version','1','--winner','R+fp','--window','0,1','--authorization','Owner 23Nov: schiet op met de eerste inzending; daily submissions authorized','--label',LABEL,'--expect-prior']
+   cmd=[sys.executable,str(ROOT/'experiments/final_notebook/submit_own.py'),'--kernel',K,'--version','1','--winner','R+fp','--window','0.325,0.361','--authorization','Owner 23Nov: schiet op met de eerste inzending; daily submissions authorized','--label',LABEL,'--expect-prior']
    dry=subprocess.run([*cmd,'--dry-run'],cwd=ROOT,text=True,capture_output=True);(OUT/'dry_run.txt').write_text(dry.stdout+'\n'+dry.stderr)
    if dry.returncode:state(state='preflight_failed',returncode=dry.returncode);post('V14 not submitted: existing runtime/source preflight failed, report saved.');break
    (OUT/'api_attempted.json').write_text(json.dumps({'utc':now().isoformat(),'kernel':K,'version':1,'label':LABEL,'hash':FROZEN,'preregistered_incumbent':arm},indent=2))
