@@ -2195,3 +2195,15 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
 * **Population.** T2u panels p0 + p1, corrected treatment, arm E1 + T2.
 * **Grid.** δ ∈ {0, 0.5, 1.0, 2.0}, chosen on one half (sha256(key) % 2) and applied to the other (cross-fitted). Comparison against δ = 1.0.
 * **Rule.** Cross-fitted dLB ≥ +0.005, 90% bootstrap lower bound > 0, class 1/2 each ≥ −0.01. Then a submission of the V12 configuration with T2 (if T2u passes) and/or the new δ. ``--parent-prior-delta`` already exists in the driver.
+
+**Owner decision fusion (23-11, about 14:00 UTC).** The owner first asked for a fusion test, with zero trust for our own developments and an optimised public part. A few minutes later: "laten we de fusieroute nog even buiten beschouwing tot de laatste dag als we gpu bandbreedte over houden en ontwikkel verder".
+
+* Status: **on hold until 14-12**, and only if GPU capacity is left over.
+* **Preparation already done, not built or submitted:**
+  * the public cells of the 0.496 notebook are extracted unchanged (30 cells) and stored with their metadata;
+  * NIST check on the metadata of all 13 public datasets: no NIST mention. This is necessary but not conclusive, because the training data of the e1/DLM checkpoints are unknown;
+  * two datasets carry a CC-BY-NC-SA licence, which matters for any final submission.
+* **Design when the route reopens:**
+  * our stage strictly own assets: own prior, own expansion, own ranker and FPNet, a hard path guard, a 1 h rerun budget;
+  * the public part unchanged except reserve R = 900 s instead of 360 s, so all public time guards stop 15 min earlier;
+  * pre-registered window 0.476–0.530.
