@@ -216,6 +216,25 @@ if 'h1-analysis' in sys.argv[1:]:
           "args=[x for d in PAN for x in ('--panels',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
           ['develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 9000,
           'CASMI26 H1 analysis: own PubChem channel K=150/300/500 vs E1, corrected novel truth, cross-fitted (pre-registered 23-11)')
+if 't2u-train-panels' in sys.argv[1:]:   # H2a (pre-registered 23-11): TRAIN panels with broad expansion + T2 for a ranker retrain; 3 parallel parts
+    for part in (0, 1, 2):
+        write(f'casmi26-t2u-train-p{part}', 'harness_t9_np.py', files+['harness_t9.py', 'harness_t9_np.py', 'fp_score.py'],
+              "PART='train'\n"+panel_args.replace("'--budget','39000'", "'--budget','40000'")+"EXPD=next(INPUT.rglob('t9_report.json')).parent\n"
+              "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
+              f"args+=['--expansion',str(EXPD),'--t9-cap','450','--fpnet',str(FPNET),'--t9-part','{part}','--t9-nparts','3','--t9-split','TRAIN','--t2-k','80','--t2-two-step-top','20']\n",
+              inputs+['develuse/casmi26-t9-expansion', 'develuse/casmi26-fpnet-foldsafe-v4'], 41500,
+              f'CASMI26 H2a TRAIN part {part}/3: NP TRAIN panels with expansion + T2 (novel condition) for a ranker retrain (pre-registered 23-11)',
+              packages=TORCH, file_paths={'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py', 't2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
+if 'h2a' in sys.argv[1:]:   # H2a (pre-registered 23-11): retrain on TRAIN panels with generated/novel rows, evaluate on T2u DEV panels
+    write('casmi26-h2a', 'analyze_h2a.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py', 'analyze_h2a.py'],
+          "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
+          "TRP=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-train' in str(p)})\n"
+          "EVP=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-panels' in str(p)});RK=pin('final_config.json','v4-analysis')\n"
+          "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "args=[x for d in TRP for x in ('--train',d)]+[x for d in EVP for x in ('--eval',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          ['develuse/casmi26-t2u-train-p0', 'develuse/casmi26-t2u-train-p1', 'develuse/casmi26-t2u-train-p2', 'develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1',
+           'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'], 20000,
+          'CASMI26 H2a: ranker retrain with generated candidates and novel truths (class-share weighted), evaluated on T2u DEV (pre-registered 23-11)')
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
