@@ -29,7 +29,8 @@ PARTS = [(1, 20, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (30, 48, "Deel II", "Methode, validatie en systeem"),
          (49, 58, "Deel III", "Resultaten en attributie"),
          (59, 89, "Deel IV", "Theorie en verdieping"),
-         (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek")]
+         (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek"),
+         (100, 109, "Deel VI", "Causaliteit en technische procesuitwerking")]
 FRONT = ROOT / "voorwerk"
 
 
@@ -121,7 +122,7 @@ def configure_document(document: Document) -> None:
     normal.font.size = Pt(11)
     normal.paragraph_format.space_after = Pt(8)
     normal.paragraph_format.line_spacing = 1.25
-    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     for name, size in [("Title", 25), ("Subtitle", 13), ("Heading 1", 18), ("Heading 2", 13), ("Heading 3", 11.5)]:
         style = document.styles[name]
@@ -168,7 +169,7 @@ def add_cover(document: Document, total_words: int) -> None:
     metadata = document.add_table(rows=4, cols=2)
     metadata.style = "Table Grid"
     entries = [
-        ("Versie", "Conceptmonografie 19 (proefschriftopmaak)"),
+        ("Versie", "Conceptmonografie 30 (proefschriftopmaak)"),
         ("Datum", date(2026, 11, 22).isoformat()),
         ("Omvang", f"{total_words:,} woorden in deze versie".replace(",", ".")),
         ("Status", "Onderzoek in uitvoering; resultaten en voorstellen zijn gescheiden"),
@@ -223,7 +224,7 @@ def add_chapter(document: Document, path: Path, number=None) -> None:
         raw = lines[index]
         text = raw.strip()
         index += 1
-        if not text:
+        if not text or text.startswith("<!--"):
             continue
         if text.startswith("$$"):   # display LaTeX (Claude 21-11): $$...$$ on one line or a $$ ... $$ block
             if text == "$$":
@@ -244,10 +245,14 @@ def add_chapter(document: Document, path: Path, number=None) -> None:
             paragraph.paragraph_format.page_break_before = not first_content
             first_content = False
         elif text.startswith("### "):   # subsections (Claude 22-11): previously rendered literally
-            paragraph = document.add_paragraph(text[4:].strip(), style="Heading 3")
+            sub = text[4:].strip()
+            if number is not None and re.match(r"^\d+\.\d+\s", sub):   # '### 8.1 Titel' -> '89.8.1 Titel' (Claude 23-11)
+                sub = f"{number}." + sub
+            paragraph = document.add_paragraph(sub, style="Heading 3")
         elif text.startswith("## "):
             section_no += 1
-            paragraph = document.add_paragraph((f"{number}.{section_no}   " if number is not None else "") + text[3:].strip(), style="Heading 2")
+            title = re.sub(r"^\d+[a-z]?\.\s+", "", text[3:].strip()) if number is not None else text[3:].strip()   # no double numbering (Claude 22-11)
+            paragraph = document.add_paragraph((f"{number}.{section_no}   " if number is not None else "") + title, style="Heading 2")
             if text[3:].strip() == "Resultaten per foutklasse":
                 paragraph.paragraph_format.page_break_before = True
         elif text.startswith("![") and "](" in text and text.endswith(")"):
@@ -317,8 +322,9 @@ def main() -> None:
     front = sorted(FRONT.glob("*.md")) if FRONT.exists() else []
     print('formulas (front)', latex_omml.prepare(front))
     add_cover(document, total_words)
-    for path in front:   # stellingen, summary, samenvatting (unnumbered, thesis front matter)
-        if "symbolen" not in path.name:
+    statements = [path for path in front if 'stellingen' in path.name]
+    for path in front:
+        if "symbolen" not in path.name and path not in statements:
             add_chapter(document, path); document.add_page_break()
     add_contents(document, paths)
     for path in front:
@@ -330,6 +336,9 @@ def main() -> None:
         if part and part is not current:
             document.add_page_break(); add_part_page(document, part); current = part
         add_chapter(document, path, n)
+    for path in statements:
+        document.add_page_break()
+        add_chapter(document, path)
     document.core_properties.title = "Molecuulidentificatie uit tandemmassaspectra"
     document.core_properties.author = "Edwin Hauwert"
     document.core_properties.subject = "CASMI 2026 conceptmonografie"

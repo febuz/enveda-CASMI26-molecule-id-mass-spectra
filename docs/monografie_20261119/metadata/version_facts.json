@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "score_snapshot_utc": "2026-11-23T17:33:22.957213+00:00",
+  "source_snapshot_sha256": "600932ea8cdad842607fd81ef6d49bf172ce66378d9a41aaa78d91b5382fe2f8",
+  "versions": [
+    {
+      "version": "Productie",
+      "label": "Productie",
+      "public_mrr25": 0.177,
+      "source_ref": "58510393",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V4",
+      "label": "Bibliotheek + override",
+      "public_mrr25": 0.263,
+      "source_ref": "58563078",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V5",
+      "label": "Documentatieprior",
+      "public_mrr25": 0.284,
+      "source_ref": "58657715",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V5b",
+      "label": "Prior + twee vlaggen",
+      "public_mrr25": 0.284,
+      "source_ref": "58657719",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V6",
+      "label": "R+fp + V4-poort",
+      "public_mrr25": 0.298,
+      "source_ref": "58687075",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V7",
+      "label": "R+fp zonder poort",
+      "public_mrr25": 0.303,
+      "source_ref": "58687119",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V8",
+      "label": "R+fp + poort + eigen prior",
+      "public_mrr25": 0.294,
+      "source_ref": "58691314",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V9",
+      "label": "R+fp + eigen prior",
+      "public_mrr25": 0.313,
+      "source_ref": "58699932",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V10",
+      "label": "Eenstaps uitbreiding + ouderprior",
+      "public_mrr25": 0.334,
+      "source_ref": "58714147",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V11",
+      "label": "Harde uitbreidingspoort",
+      "public_mrr25": 0.328,
+      "source_ref": "58726472",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V12",
+      "label": "Eigen PubChem-kanaal",
+      "public_mrr25": 0.341,
+      "source_ref": "58734466",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V13",
+      "label": "Nulprior voor uitbreiding",
+      "public_mrr25": 0.335,
+      "source_ref": "58745805",
+      "scope": "official_public",
+      "status": "SubmissionStatus.COMPLETE",
+      "observed_at": "2026-11-23T17:33:22.957213+00:00"
+    },
+    {
+      "version": "V14",
+      "label": "H1-PCP300: priorbewust prefilter",
+      "public_mrr25": null,
+      "source_ref": null,
+      "scope": "not_yet_scored",
+      "status": "waiting",
+      "observed_at": "2026-11-23T17:36:02.372851+00:00",
+      "note": "Geen officiële score; productierun/controles kunnen nog lopen. Controleer de receipt voor definitieve indiening."
+    }
+  ],
+  "policy": {
+    "null_is_not_zero": true,
+    "public_dev_forecast_distinct": true,
+    "historical_prose_immutable_by_automation": true
+  }
+}

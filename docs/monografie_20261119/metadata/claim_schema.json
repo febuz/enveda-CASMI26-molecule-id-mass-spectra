@@ -1,0 +1,22 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"Version-linked manuscript claim",
+ "type":"object",
+ "required":["claim_id","chapter","version_id","scope","metric_definition","source_ref","observed_at","review_status"],
+ "properties":{
+  "claim_id":{"type":"string"},
+  "chapter":{"type":"string"},
+  "section":{"type":["string","null"]},
+  "version_id":{"type":"string"},
+  "baseline_id":{"type":["string","null"]},
+  "scope":{"enum":["official_public","development","historical_forecast","runtime","theory"]},
+  "metric_definition":{"type":"string"},
+  "value":{"type":["number","null"]},
+  "missing_reason":{"type":["string","null"]},
+  "denominator":{"type":["integer","null"],"minimum":0},
+  "source_ref":{"type":"string"},
+  "observed_at":{"type":"string"},
+  "review_status":{"enum":["unreviewed","reviewed_with_limits","confirmed_within_scope","superseded"]}
+ },
+ "allOf":[{"if":{"properties":{"value":{"type":"null"}},"required":["value"]},"then":{"required":["missing_reason"],"properties":{"missing_reason":{"type":"string","minLength":1}}}}]
+}

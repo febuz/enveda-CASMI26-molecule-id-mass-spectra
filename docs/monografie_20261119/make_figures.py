@@ -32,22 +32,8 @@ def lb(version_dir):
 
 
 def fig01_ladder():
-    rows = [('Productie', 0.177, None), ('V4: grote bibliotheek + vertrouwen', lb('v4_library_override'), None),
-            ('V5: + prior (derde partij)', lb('v5_documentation_prior'), None),
-            ('V6: R+fp+V4, alleen eigen assets', 0.298, None),
-            ('V7: R+fp zonder poort, eigen assets', 0.303, None),
-            ('V8: R+fp+V4 + eigen prior (verwacht)', None, (0.29, 0.34))]
-    fig, ax = plt.subplots(figsize=(7.6, 3.6)); y = np.arange(len(rows))[::-1]
-    for yi, (name, val, band) in zip(y, rows):
-        if val is not None:
-            ax.barh(yi, val, height=.5, color=BLUE); ax.text(val+.006, yi, f'{val:.3f}'.replace('.', ','), va='center', color=INK)
-        else:
-            ax.barh(yi, band[1]-band[0], left=band[0], height=.5, color='none', edgecolor=INK2, hatch='////', linewidth=.8)
-            ax.text(band[1]+.006, yi, f'{band[0]:.2f}–{band[1]:.2f}'.replace('.', ','), va='center', color=INK2)
-    ax.axvline(.504, color=YELLOW, lw=1.6, ls='--'); ax.text(.51, y[1], 'goudgrens ≈ 0,504', color=INK2, fontsize=8, va='center')
-    ax.set_yticks(y, [r[0] for r in rows]); ax.set_xlim(0, .80); ax.set_xlabel('publieke MRR@25'); ax.grid(axis='y', visible=False)
-    ax.set_title('Klassement: gemeten (gevuld) en verwacht (gearceerd)')
-    save(fig, 'fig01_klassement_ladder.png')
+    from version_sync import registry, figure
+    figure(registry())
 
 
 def harness():

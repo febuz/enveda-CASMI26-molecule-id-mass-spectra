@@ -42,7 +42,7 @@ Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, b
 
 Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden. De stap van V4 naar V7 is ongeveer 5 eenheden, zonder prior.
 
-![Figuur 1. De ladder op het klassement: gemeten (gevuld) en vooraf vastgelegde vensters (gearceerd). V6 en V7 halen met alleen eigen assets meer dan V5 met de prior van een derde partij.](figuren/fig01_klassement_ladder.png)
+![Figuur 1. Actuele officiële scoreladder uit hetzelfde versieregister als paragraaf 47.5. V14 heeft nog geen score; totaalscoreverschillen zijn geen afzonderlijke causale componentattributie.](figuren/fig01_klassement_ladder.png)
 
 Twee eigenschappen van deze ladder maken de rest van het hoofdstuk mogelijk. Elke stap lag binnen een venster dat vóór de inzending was vastgelegd. En elke stap is als configuratie van de finale driver byte voor byte gereproduceerd: de driver levert exact dezelfde inzendingsbestanden als V4 en V5. Daardoor zijn de metingen op de toetsopzet en de scores op het klassement aan dezelfde code gekoppeld.
 

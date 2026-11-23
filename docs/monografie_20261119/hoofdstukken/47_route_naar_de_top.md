@@ -18,11 +18,13 @@ De openbare notebooks die rond 0,49 scoren, zijn omhulsels rond een bevroren bas
 
 **Een PubChem-kanaal.** Naast de kandidaten uit de trainingsset en COCONUT doorzoekt de pijplijn een PubChem-laag van ruim 105 miljoen structuren op massa, en ordent de structuren met de juiste formule op een combinatie van vingerafdrukovereenkomst en documentatieprior. Een sterk kandidaat uit dit kanaal kan onder strikte voorwaarden naar de eerste plaats worden verplaatst. Dit is de route waarlangs stoffen buiten onze catalogus kunnen worden gevonden.
 
-**Een vingerafdruknetwerk op alle data.** De openbare FPNet is op de volledige trainingsset getraind. Een openbare, foldveilige versie laat zien wat zo'n netwerk werkelijk kan. Op identiteiten die het nooit heeft gezien, plaatst het de juiste structuur bij 68 procent van de moleculen op de eerste plaats binnen de kandidaten van de juiste massa. Op ongeziene natuurproducten uit het panel is dat 33 procent. Op structuren die het wel heeft gezien, is het 97 procent. Dat laatste getal illustreert waarom een score op geziene moleculen weinig zegt.
+**Een vingerafdruknetwerk op alle data.** De openbare FPNet is op de volledige trainingsset getraind. Een foldveilige versie, getraind zonder de toetsidentiteiten, haalt op haar eigen validatie vrijwel dezelfde isomeer-MRR als de productieversie (0,530 tegen 0,520 voor het perceptron), maar dat zegt niets over structuuren die het netwerk wél heeft gezien. Een exacte top-1-vergelijking van geziene tegen ongeziene structuren is niet in de projectartefacten vastgelegd. De blootstellingsinventaris uit hoofdstuk 42 — slechts 253 van 22.794 kandidaat-natuurproducten expliciet buiten de oorspronkelijke training — illustreert waarom een score op geziene moleculen weinig zegt. *(Correctie 21-11: eerder stonden hier 97/68/33 procent; die getallen waren tot geen enkel artefact herleidbaar en de twee hoofdstukken noemden verschillende companion-getallen. Zie docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt A1.)*
 
 **Voorwaartse simulatie.** De voorspelde spectra van de beste kandidaten, met ICEBERG en GLACIER, worden vergeleken met het gemeten spectrum om de bovenste plaatsen te herschikken.
 
 ## De afweging tussen overnemen en zelf bouwen
+
+> **Status 21-11 (eigenaarsbesluit, zero-trust):** de onderstaande route — openbare pijplijnonderdelen (ICEBERG/GLACIER, foldveilige openbare netwerken, fusie met de publieke 0,496-lijn) overnemen of fuseren — is op 21-11 door de eigenaar **teruggetrokken voor inzendingen** ("beschouw het als grote boobytrap totdat elk detail verklaard is en herengineerd"); de fusiekernel is verwijderd en niets is ingediend. De officiële route is uitsluitend eigen inputs (zie docs/ASSET_PROVENANCE.md). De tekst hieronder blijft staan als beschrijving van de overweging van vóór dat besluit en als leermateriaal; de opvolger is een fusie van eigen motoren, die nog niet is getoetst. *(Correctie 21-11, zie docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt B4.)*
 
 Er zijn twee manieren om deze onderdelen te benutten. De eerste is de openbare pijplijn integraal overnemen en daarop verder bouwen. Veel teams doen dat: honderden teams staan op precies dezelfde publieke score van 0,492. De tweede is de onderdelen afzonderlijk in het eigen systeem opnemen en elk ervan toetsen.
 
@@ -38,7 +40,7 @@ De keuze is daarom de onderdelen van de openbare lijn één voor één op te nem
 
 **Stap één: de documentatieprior.** Dit is de goedkoopste toevoeging, omdat de prior voor de bestaande kandidatencatalogus al als openbare tabel beschikbaar is. V5 is daarom gedefinieerd als V4 met de prior toegevoegd: een gestandaardiseerde fusiescore plus 0,15 maal de prior, met de regel voor sterke bibliotheektreffers ongewijzigd bovenaan. De toetsopzet kan deze stap niet beoordelen, omdat haar moleculen uit bibliotheken komen en daardoor juist goed gedocumenteerd zijn. Een prior die met bekendheid samenhangt, zou er onterecht sterk uitzien. Het oordeel komt daarom van het klassement. Vóór de inzending is een verwachtingsvenster van 0,243 tot 0,383 vastgelegd.
 
-**Stap twee: de klassengemengde rangschikker met vingerafdrukkenmerken.** Dit is de stap die de toetsopzet wel kan beoordelen, omdat zij de ordening binnen een gegeven kandidatenlijst betreft. Een rangschikker die op alle drie de klassen is getraind, kan leren wanneer een sterke bibliotheektreffer de juiste identiteit is en wanneer een isomeer met een gelijkend spectrum. De vaste regel van V4 kan dat onderscheid niet maken: in de trainingsdata van de toetsopzet kost zij in klasse 2 en 3 ongeveer 0,17 aan reciproke rang, tegenover een winst van 0,17 in klasse 1.
+**Stap twee: de klassengemengde rangschikker met vingerafdrukkenmerken.** Dit is de stap die de toetsopzet wel kan beoordelen, omdat zij de ordening binnen een gegeven kandidatenlijst betreft. Een rangschikker die op alle drie de klassen is getraind, kan leren wanneer een sterke bibliotheektreffer de juiste identiteit is en wanneer een isomeer met een gelijkend spectrum. De vaste regel van V4 kan dat onderscheid niet maken: in de toetsopzet kost de bibliotheekoverride in klasse 2 op paneel S1 0,080 en op paneel S2 0,17 aan reciproke rang, tegenover een klasse-1-winst van ongeveer +0,30 tot +0,38. *(Correctie 21-11: de eerder genoemde symmetrie "0,17 verlies in klasse 2 en 3, 0,17 winst in klasse 1" klopte niet met de AUDIT; de 0,17 gold alleen voor S2-klasse-2 en de klasse-1-winst is aanzienlijk groter. Zie docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt A2.)*
 
 **Stap drie: het PubChem-kanaal.** Voor moleculen zonder sterke bibliotheektreffer worden kandidaten uit de PubChem-laag gehaald, binnen 5 ppm, geordend op de vingerafdrukovereenkomst van het eigen netwerk plus de documentatieprior. De beste van deze kandidaten doorlopen dezelfde kenmerkberekening en rangschikker als de overige kandidaten. Dit is de stap die klasse 3 bereikbaar moet maken.
 
@@ -46,13 +48,39 @@ De keuze is daarom de onderdelen van de openbare lijn één voor één op te nem
 
 Elke stap krijgt dezelfde behandeling: een vooraf vastgelegde verwachting, een meting op de toetsopzet waar die zinvol is, en een inzending als de verwachting dat rechtvaardigt. Zo wordt de afstand tot de top niet door gokken overbrugd, maar door een reeks gecontroleerde stappen, elk met een meetbare bijdrage.
 
-## De eerste stap gemeten: de documentatieprior
+## De gemeten ontwikkeling van V5 tot de actuele kandidaat
 
-Stap één is inmiddels op het klassement getoetst, in twee varianten tegelijk. V5 voegde alleen de documentatieprior toe aan V4: een gestandaardiseerde fusiescore plus 0,15 maal de prior. V5b voegde daar twee vlaggen aan toe, elk met gewicht 0,12. De eerste vlag geeft aan dat een spectrale bibliotheek de stof in PubChem heeft gedeponeerd, de tweede dat het een natuurproduct is. Beide inzendingen scoorden 0,284 op het publieke klassement, tegenover 0,263 voor V4. Dat is een stijging van 0,021, ongeveer acht procent relatief. Beide scores lagen binnen het vooraf vastgelegde verwachtingsvenster.
+De documentatieprior was de eerste gemeten stap: V5 en V5b scoorden beide 0,284 tegenover 0,263 voor V4. Dat is een waargenomen totaalverschil van +0,021 publieke MRR. De gelijke afgeronde score levert geen aantoonbaar extra voordeel van de twee V5b-vlaggen; zij bewijst niet dat iedere voorspelling identiek bleef. Deze cijfers beschrijven samengestelde versies op het openbare beoordelingsdeel, geen geïsoleerde causale bijdrage van iedere interne stap.
 
-Twee conclusies volgen hieruit. De documentatieprior helpt ook op de verborgen test, al is de winst kleiner dan de 0,075 die een forumdeelnemer rapporteerde. Dat verschil is verklaarbaar: in V4 worden de stoffen met een directe bibliotheektreffer al door de regel voor sterke treffers bovenaan gezet, en juist voor die goed gedocumenteerde stoffen zou de prior anders het meest opleveren. De twee extra vlaggen voegden niets toe, want beide varianten scoorden exact gelijk. Voor de finale configuratie wordt daarom alleen de documentatieprior behouden. Elke extra instelling die op het publieke klassement geen meetbaar verschil maakt, is op het private klassement een risico zonder aangetoonde opbrengst.
+<!-- VERSION_FACTS:START official_ladder -->
+Peildatum officiële scores: 2026-11-23T17:33:22.957213+00:00. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.
 
-Met drie punten op het klassement, 0,177, 0,263 en 0,284, is de reeks tot nu toe consistent met de verwachtingen die vooraf zijn vastgelegd. Dat is de basis waarop de volgende, grotere stap kan worden gezet: de klassengemengde rangschikker met de kenmerken van het vingerafdruknetwerk, die in de ontwikkelresultaten in klasse 2 en 3 ongeveer 0,2 aan reciproke rang toevoegde.
+| Versie | Configuratie | Publieke MRR@25 | Bewijs |
+|---|---|---:|---|
+| Productie | Productie | 0,177 | Kaggle-ref 58510393 |
+| V4 | Bibliotheek + override | 0,263 | Kaggle-ref 58563078 |
+| V5 | Documentatieprior | 0,284 | Kaggle-ref 58657715 |
+| V5b | Prior + twee vlaggen | 0,284 | Kaggle-ref 58657719 |
+| V6 | R+fp + V4-poort | 0,298 | Kaggle-ref 58687075 |
+| V7 | R+fp zonder poort | 0,303 | Kaggle-ref 58687119 |
+| V8 | R+fp + poort + eigen prior | 0,294 | Kaggle-ref 58691314 |
+| V9 | R+fp + eigen prior | 0,313 | Kaggle-ref 58699932 |
+| V10 | Eenstaps uitbreiding + ouderprior | 0,334 | Kaggle-ref 58714147 |
+| V11 | Harde uitbreidingspoort | 0,328 | Kaggle-ref 58726472 |
+| V12 | Eigen PubChem-kanaal | 0,341 | Kaggle-ref 58734466 |
+| V13 | Nulprior voor uitbreiding | 0,335 | Kaggle-ref 58745805 |
+| V14 | H1-PCP300: priorbewust prefilter | Nog geen score | Lopende proef; geen scorebewijs |
+<!-- VERSION_FACTS:END official_ladder -->
+
+**Duiding bij de momentopname van 23 november 2026.** De reeks bevat ook regressies. V8 haalde 0,294 en bleef onder V7 met 0,009. Zonder de V4-poort kwam V9 op 0,313. V10 voegde kandidaatuitbreiding en een ouderprior toe en bereikte 0,334. De hardere uitbreidingspoort van V11 kostte tegenover V10 0,006. V12 met het eigen PubChem-kanaal staat op 0,341, de hoogste officiële score van deze momentopname. V13 met nulprior voor uitbreidingskandidaten haalde 0,335: +0,001 tegenover V10 en −0,006 tegenover V12. Verschillende ingrepen en referentieversies mogen niet als één gecontroleerde groeireeks worden geïnterpreteerd.
+
+De vernieuwde ontwikkelmetingen maken bovendien duidelijk waarom de oude proxywaarden te optimistisch waren. In de novel-conditie kon de waarheidsrij eigen catalogusmetadata behouden. De gecorrigeerde HX-00-behandeling verwijdert die voordelen, houdt de klasseweging op 0,25/0,20/0,55 en registreert identiteit-/modelblootstelling. Het schone ontwikkelpaneel levert nog geen stressbevestiging. Hogere ontwikkelscores worden daarom niet rechtstreeks naar een voorspeld leaderboardgetal vertaald.
+
+V14-H1-PCP300 onderzoekt een vast, priorbewust PubChem-prefilter: eerst 500 kandidaten op fingerprintscore, daarna 300 op z(fp) plus 0,3 maal de prior. De finale rangschikkingsprior blijft 0,15. De gecorrigeerde vergelijking met de PC150-ontwikkelbaseline gaf +0,01586 gewogen MRR-proxy; de vooraf gebruikte bootstrapondergrens was +0,00956. Deze cijfers zijn ontwikkeldiagnostiek. De officiële V14-score is nog onbekend; de productierun en automatische inzendingscontrole worden afzonderlijk gelogd. Een geslaagde ontwikkelgrens is geen reeds behaalde leaderboardwinst.
+
+De negatieve proeven blijven eveneens onderdeel van de onderbouwing. De vaste LambdaRank/XE-NDCG-menging verloor op de conservatiefste ontwikkelproxy 0,02180 schoon en 0,01584 onder verstoring. R+fp gebruikte al drie LambdaRank-seeds. Meer modellen combineren bleek in die proef dus geen verbetering. De neurale student, de conditionele route en de historische LLM-vergelijking uit hoofdstukken 106–107 blijven afzonderlijke onderzoekslijnen totdat hun uitvoer en effectmetingen beschikbaar zijn.
+
+![Figuur 47.1. Officiële publieke MRR@25 tot en met V13, uit het centrale versieregister. V14 is apart vermeld zonder balk of fictieve score. De figuur bevat geen goudgrens of ontwikkelproxies.](figuren/fig01_klassement_ladder.png)
 
 ## Een tussenstap: twee systemen samenvoegen
 
