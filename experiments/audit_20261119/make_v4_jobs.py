@@ -141,6 +141,15 @@ if 'np-expansion-full' in sys.argv[1:]:   # test-time expansion (22-11 slot plan
     write('casmi26-np-expansion-full', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'))\nargs=['--catalog',str(CAT),'--out',str(OUT),'--holdout-permille','0','--max-sites','3','--workers','4']\n",
           [], 12000, 'CASMI26 NP expansion for test-time candidates: one tailoring step on all COCONUT parents, parent_key per product',
           file_paths={'build_np_expansion.py': ROOT/'experiments/candidate_expansion/build_np_expansion.py'})
+if 't9-r1' in sys.argv[1:]:   # R1/T4 (pre-registered 23-11): rank-1 protection vs new sources + within-formula reorder, T9 NP DEV
+    write('casmi26-t9-r1', 'analyze_t9_r1.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py', 'analyze_t9_r1.py'],
+          "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
+          "T9S=[str(p.parent) for p in INPUT.rglob('t9_report_eval.json')];RK=pin('final_config.json','v4-analysis')\n"
+          "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "assert not list(INPUT.rglob('pool_popularity.csv')),'third-party prior attached'\n"
+          "args=[x for d in T9S for x in ('--t9',d)]+['--rankers',str(RK),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          ['develuse/casmi26-t9-panels-p0', 'develuse/casmi26-t9-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast'],
+          9000, 'CASMI26 R1/T4: rank-1 protection against expansion candidates and within-formula reordering on T9 NP DEV (pre-registered 23-11)')
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

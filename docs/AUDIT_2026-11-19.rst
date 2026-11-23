@@ -2048,3 +2048,33 @@ result yet.
   * X7 is positive but small; implied extra coverage on the test ≈ 0.007/(0.55·0.54) ≈ 1.2 percentage points (class 2/3 via PubChem).
   * Candidate for the final two, under the selection rule in chapter 84 (highest posterior μ̂).
 * **V13** (Codex, E0 parent-prior ablation) = 0.335. See Codex's record.
+
+**R1/T4: rank-1 protection against new sources and within-formula reordering — pre-registration** (23-11, about 11:40 UTC, before any result; chapters 88–89, owner's "follow the proposal").
+
+* **Population.** T9 NP DEV panels (``casmi26-t9-panels-p0/p1``), clean condition. Real novel class (catv novel). Same rankers and prior as E1.
+* **Variants, all against E1** (= the V10/V12 configuration on DEV):
+  * **R1:** the catalogue candidate with the highest E1 score is fixed at rank 1. Expansion candidates fill ranks 2–25 by E1 score.
+  * **R1θ:** an expansion candidate may take rank 1 only if s(exp, top) − s(cat, top) > θ, with θ ∈ {0.25, 0.5, 1.0, 2.0} (z units). θ is chosen on one DEV half (sha256(key) % 2) and applied to the other half (cross-fitted).
+  * **T4:** formula blocks = candidates with the same monoisotopic mass (rounded to 1e-4 Da) inside the E1 top 25.
+    * Rank 1 is fixed. Lists with catalogue dmax ≥ 0.9 are not touched.
+    * Inside each block (ranks ≥ 2), members are re-sorted by 1/(3 + r_E1) + 0.5/(3 + r_fp), **within the positions the block already holds**.
+    * r_fp is the rank by the FPNet score (fp_ens, otherwise the first fp column).
+  * **T4+R1θ:** the combination, with θ cross-fitted.
+* **Metric.** dLB = 0.25 Δm1 + 0.20 Δm2 + 0.55 ΔMRR_novel against E1, plus a paired bootstrap over identities per class (2000×).
+* **Rule.** Submission candidate only if dLB vs E1 ≥ +0.005, the 90% bootstrap lower bound is > 0, and no class goes below −0.01 vs E1. Otherwise not submitted.
+
+**R1/T4 result** (23-11, 11:30 UTC, ``casmi26-t9-r1``; T9 NP DEV clean, identity level, paired against E1): **rule not met, nothing submitted.**
+
+* **R1** (catalogue leader protected against expansion candidates):
+  * dLB +0.0008, 90% lower bound +0.0003, class 1 +0.0033, classes 2 and 3 0.0000.
+  * Identical for every θ ∈ {0.25, 0.5, 1, 2} and for θ = ∞.
+  * On DEV, expansion candidates almost never take rank 1 from a correct catalogue answer. R1 is safe but brings ≈ 0 (rule ≥ +0.005).
+* **T4** (slot-preserving same-mass reorder by pipeline + FP rank): dLB −0.0002 (class 1 −0.0008). Not adopted.
+  * FPNet is already a ranker feature. Re-sorting the isomers by the same signal adds nothing.
+  * T4 only makes sense with an *independent* isomer scorer (T1/T3).
+* **T4 + R1θ:** dLB +0.0006 for every θ. Not adopted.
+* **Analysis defect, not used:** the cross-fitted value "T4R1_cf" (+0.077) is invalid. A join on key alone mixes classes, because the same identity appears in class 1, 2 and 3.
+* **Lesson (chapters 88/89):** the field's T5 evidence (losses when a new channel moves rank 1) concerns channels with a *different* score. Our expansion candidates are scored by the same ranker, so there is no fusion conflict to protect against.
+* **Next per the proposal:**
+  * T2 (query-conditioned derivatization), the largest lever for class 3;
+  * T1/T3 as independent isomer scorers, after which T4 becomes meaningful.
