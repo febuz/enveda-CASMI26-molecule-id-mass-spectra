@@ -93,16 +93,16 @@ Aandeel van de notebooks dat minstens één component van de familie noemt:
 - G2 en G3 noemen priors in 62–67% van hun notebooks.
 - G6 doet dat maar in 35%.
 
-Teams zonder prior blijven onder de publieke lijn. Dat bevestigt de theorie van hoofdstuk 86, paragraaf 5: de documentatieprior is de sterkste afzonderlijke component. Het stemt ook overeen met onze eigen ervaring: V9 tegen V7 leverde +0,010.
+Deze groepsassociatie bewijst niet dat teams zonder prior noodzakelijk onder de publieke lijn blijven. Zij motiveert een gecontroleerde toets van priorinformatie; de teksttelling stelt geen sterkste afzonderlijk causaal effect vast. Het stemt ook overeen met onze eigen ervaring: V9 tegen V7 leverde +0,010.
 
 **Patroon 3: de sterke groepen zijn selectiever.**
 
 - **Oververtegenwoordigd in de notebooks van rang 11–500:** LambdaRank (1,48×), NP-prior (1,43×), rang 1 vastzetten (1,34×), LOTUS, externe bibliotheek en FIORA (1,26–1,27×).
 - **Ondervertegenwoordigd:** de academische modellen MAGMa (0,08×), CFM-ID, SIRIUS/CSI:FingerID en MIST (0,37–0,39×), MassSpecGym (0,55×) en, opvallend, entropiegelijkenis (0,68×).
 
-De sterke groepen kiezen dus **specifieke verfijningen van de publieke lijn**: herordening, een NP-prior en het beschermen van rang 1. Ze gebruiken geen academische modellen.
+De openbare teksten van deze groepen noemen **specifieke verfijningen van de publieke lijn** relatief vaak: herordening, een NP-prior en het beschermen van rang 1. De lage vermelding van academische modellen bewijst niet dat deze teams zulke modellen niet gebruiken. Privénotebooks en de niet-publicerende topgroep ontbreken.
 
-**Achtergrond en tier.** De groepsknopen dragen ook de geaggregeerde achtergrond en Kaggle-tier van hun teams (hoofdstuk 85, figuur 85.1). In de graaf zijn dat de verbindingen `groupBackground` en `groupKaggleTier`. Zo zie je in één doorgang dat dezelfde groepen die de verfijningen kiezen, ook de groepen zijn met de meeste Masters. Wedstrijdervaring vertaalt zich in selectie van componenten, niet in nieuwe componenten.
+**Achtergrond en tier.** De groepsknopen dragen ook de geaggregeerde achtergrond en Kaggle-tier van hun teams (hoofdstuk 85, figuur 85.1). In de graaf zijn dat de verbindingen `groupBackground` en `groupKaggleTier`. Zo zie je in één doorgang dat dezelfde groepen die de verfijningen kiezen, ook de groepen zijn met de meeste Masters. Deze beschrijvende samenhang kan door ervaring, publicatieselectie en gedeelde forklijnen worden verklaard; een causaal effect van wedstrijdervaring is hier niet geïdentificeerd.
 
 ## 4. Validiteit en beperkingen
 
@@ -116,8 +116,21 @@ De sterke groepen kiezen dus **specifieke verfijningen van de publieke lijn**: h
 De graaf geeft een geordende lijst van wat ontbreekt in onze zero-trust-pijplijn, gerangschikt naar onderscheidend vermogen tussen de groepen:
 
 1. **NP-prior** (1,43×). Een eigen versie volgt direct uit COCONUT, LOTUS en NPAtlas, die we al zelf herbouwd hebben. Toets X3/X9.
-2. **LambdaRank-herordening** (1,48×). Onze LightGBM-rangschikker kan een lambdarank-doel krijgen op dezelfde panelen. Dat kost weinig en is foldveilig te toetsen.
+2. **Diversiteit van rangschikkingsdoelen**. Onze R+fp gebruikt al LambdaRank en drie seeds. Een andere doelstelling is een nieuwe kandidaat, maar de vermeldingratio van LambdaRank bewijst geen extra ensemblewinst.
 3. **Rang 1 vastzetten** (1,34×). Vooraf vastgelegd als X5 en klaar voor Colab.
 4. **FIORA** (1,26×), en voorwaartse modellen in het algemeen. Een eigen training is nodig voor zero-trust. Dat is het grootste werk (G5 in de serverbacklog).
 
 Deze lijst is geen bewijs van effect. Hij geeft de volgorde waarin we de vooraf vastgelegde toetsen het beste kunnen uitvoeren. De graaf zelf blijft openbaar en groeit mee: elke nieuwe toets en elke nieuwe versie van het klassement wordt een nieuw ondertekend record in hetzelfde ChemField-deelgebied.
+
+
+## 6. Van netwerkvorm naar toetsbare nieuwe methoden
+
+Een dichte kern geeft vooral aan welke componenten samen in de publieke teksten voorkomen. De hoge lift aan de rand kan een gespecialiseerde werkwijze tonen, maar ook één overgenomen recept met een kleine noemer. Zo zijn vier APRIOR/UNIQ-vermeldingen geen vier onafhankelijke effectmetingen. We gebruiken de graaf om ontbrekende verbindingen en meetbare foutoorzaken te zoeken. De actuele hypotheselijst met vaste IDs LAND-01 tot LAND-06 staat in `reports/method_landscape_20261123/selection.json`.
+
+Een bruikbare toevoeging vormt een brug tussen verschillende soorten bewijs. Kandidaatgeneratie moet aansluiten op gemeten ontbrekende waarheden, niet alleen op catalogusomvang. Een voorwaarts fragmentmodel moet vooral inverse fingerprintfouten corrigeren. Energie- en polariteitspecifieke kenmerken moeten informatie behouden die de bestaande aggregatie verliest. Een rekentoewijzingsbeleid moet de bespaarde rekentijd afwegen tegen verloren rangbijdrage op dezelfde queries.
+
+Het criterium voor complementariteit is daarom geen lage correlatie tussen ruwe scores. Op gepaarde, geldige evaluatie-identiteiten tellen we waar de nieuwe methode een oude fout herstelt, waar zij een oude juiste voorspelling beschadigt en wat de netto rangbijdrage is. De resultaten worden per scaffold, bron en verstoringsconditie uitgesplitst. Ontbrekende strata krijgen een reden. Honderd gekopieerde notebooks leveren geen honderd onafhankelijke aanwijzingen voor winst.
+
+De vaste LambdaRank plus XE-NDCG-proef voltooide op 23 november. Alle drie geladen basismodellen bevestigden de doelstelling LambdaRank. De vaste gemengde variant verloor op de conservatiefste mengselproxy ongeveer 0,02180 MRR schoon en 0,01584 onder verstoring tegenover LambdaRank. De inferencekosten omvatten bovendien beide families. De gebruikte ontwikkelpanelen hebben de gemelde metadata- en blootstellingsbeperkingen: dit is geen bevestigde generalisatieschatting. De uitkomst blokkeert promotie en motiveert geen nieuwe zoektocht naar gunstige menggewichten op hetzelfde panel.
+
+In eenvoudige woorden leren we van het landschap waar we moeten kijken. Daarna beslist een eigen gecontroleerde vergelijking of de nieuwe verbinding daadwerkelijk helpt. Een minder populaire methode kan waardevol zijn als zij aantoonbaar andere fouten corrigeert; een populaire methode kan al in ons bestaande model zitten.
