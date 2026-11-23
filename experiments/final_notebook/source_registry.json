@@ -1,0 +1,91 @@
+{
+  "competition:enveda-CASMI26-molecule-id-mass-spectra": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [],
+    "evidence": "Official host-provided data; competition-source exception in ASSET_PROVENANCE.md"
+  },
+  "source:coconut": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [],
+    "evidence": "Primary COCONUT CC0 release; source manifest ASSET_PROVENANCE.md"
+  },
+  "source:pubchem": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [],
+    "evidence": "NCBI PubChem FTP own rebuild; build_pubchem source and output manifest"
+  },
+  "develuse/casmi26-ensemble-assets": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-fragment-ablation-and-audit": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-canonical-structure-cache": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-library-asset": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-fpnet-production": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-audit-v4-analysis": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-fpnet-nas-colab": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+  },
+  "develuse/casmi26-own-prior-fast": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "source:pubchem",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+  },
+  "develuse/casmi26-own-pubchem": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "source:pubchem"
+    ],
+    "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+  },
+  "develuse/casmi26-np-expansion-full": {
+    "nist_status": "excluded_by_documented_lineage",
+    "dependencies": [
+      "source:coconut"
+    ],
+    "evidence": "Own reaction enumeration; experiments/candidate_expansion/build_np_expansion.py"
+  }
+}

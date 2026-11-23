@@ -1,0 +1,75 @@
+{
+  "status": "passed_functional_session",
+  "gpu_used": false,
+  "models_trained": 0,
+  "competition_data_read": false,
+  "pandas_importable": false,
+  "steps": {
+    "start": {
+      "status": "passed",
+      "seconds": 16.29540375199997,
+      "spark_version": "3.5.3",
+      "application_id": "local-1795466182780",
+      "master": "local[2]",
+      "parallelism": 2,
+      "java_version": "17.0.9",
+      "session_live": true
+    },
+    "sql_check": {
+      "status": "passed",
+      "seconds": 4.5552062709999745,
+      "rows": 10000,
+      "groups": 37,
+      "window_winners": 37,
+      "table": "casmi_fixture",
+      "schema": "struct<id:bigint,bucket:bigint,value:double>"
+    },
+    "sql": {
+      "status": "passed",
+      "seconds": 0.8156327780000083,
+      "schema": "struct<bucket:bigint,n:bigint>",
+      "rows": [
+        {
+          "bucket": 0,
+          "n": 271
+        },
+        {
+          "bucket": 1,
+          "n": 271
+        },
+        {
+          "bucket": 2,
+          "n": 271
+        },
+        {
+          "bucket": 3,
+          "n": 271
+        },
+        {
+          "bucket": 4,
+          "n": 271
+        }
+      ],
+      "truncated": false
+    },
+    "arrow_parquet_check": {
+      "status": "passed",
+      "seconds": 2.2386055860000056,
+      "rows": 10000,
+      "id_sum": 49995000,
+      "polars_arrow_values_equal": true,
+      "spark_polars_spark_rows_equal": true,
+      "arrow_bytes": 241250,
+      "bridge": "Spark \u2192 Parquet \u2192 PyArrow/Polars \u2192 Parquet \u2192 Spark; not zero-copy Spark IPC"
+    },
+    "status": {
+      "status": "passed",
+      "seconds": 0.001178152000022692,
+      "session_live": true,
+      "application_id": "local-1795466182780"
+    }
+  },
+  "scope": "Functional generated-data session check, not predictive validation",
+  "seconds": 23.941149467999992,
+  "pandas_imported": false
+}

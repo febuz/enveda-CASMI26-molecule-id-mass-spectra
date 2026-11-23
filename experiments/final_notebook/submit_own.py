@@ -48,13 +48,30 @@ def main():
     assert status == 'COMPLETE', f'kernel not complete ({status})'
     text = kernel_log(api, a.kernel); (out/f'v{a.version}_commit_log.txt').write_text(text)
     checks, done = pass_criteria(text, a.winner, a.molecules, a.expect_prior)
-    meta = json.loads(next((ROOT/'experiments').rglob(f'kaggle/{slug}/kernel-metadata.json')).read_text())
+    policy_lines = [line for line in text.splitlines() if line.startswith('{') and '"source_policy"' in line]
+    policies = [json.loads(line) for line in policy_lines]
+    checks['source_policy_passed'] = bool(policies) and policies[-1].get('source_policy') == 'passed'
+    metadata_path=next((ROOT/'experiments').rglob(f'kaggle/{slug}/kernel-metadata.json'))
+    meta = json.loads(metadata_path.read_text())
     checks['no_third_party_dataset'] = all(d.startswith('develuse/') for d in meta['dataset_sources'] + meta['kernel_sources'])
+    from source_policy import validate_sources
+    registry = json.loads((Path(__file__).parent/'source_registry.json').read_text())
+    references = meta['dataset_sources'] + meta['kernel_sources'] + ['competition:'+c for c in meta['competition_sources']]
+    expected_policy = validate_sources(references, registry)
+    snapshot_policy=None
+    if policies and policies[-1] != expected_policy:
+        from submission_policy_snapshot import validate_snapshot_policy
+        snapshot_policy=validate_snapshot_policy(metadata_path.parent/meta['code_file'],references,registry,policies[-1])
+        checks['source_policy_matches_inputs']=snapshot_policy['matches_logged_snapshot']
+        checks['source_policy_approvals_unchanged']=snapshot_policy['reachable_approvals_unchanged']
+    else:
+        checks['source_policy_matches_inputs'] = bool(policies) and policies[-1] == expected_policy
     today = [s for s in api.competition_submissions(COMP) if getattr(s, 'date', None) and s.date.date() == now().date()]
     lo, hi = (float(x) for x in a.window.split(','))
     pre = {'utc': now().isoformat(), 'label': a.label, 'kernel': a.kernel, 'kernel_version': a.version, 'checks': checks, 'done_report': done,
            'inputs': meta['dataset_sources'] + meta['kernel_sources'], 'submissions_today_before': len(today),
-           'predicted_public_lb_window': [lo, hi], 'authorized_by': a.authorization, 'award_claim': False}
+           'predicted_public_lb_window': [lo, hi], 'authorized_by': a.authorization, 'award_claim': False,
+           'source_policy_snapshot_comparison':snapshot_policy}
     print(json.dumps(pre, indent=1, default=str))
     if not all(checks.values()):
         sys.exit('pre-checks failed: nothing submitted')

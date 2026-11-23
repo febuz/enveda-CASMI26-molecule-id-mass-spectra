@@ -1,0 +1,52 @@
+[
+  {
+    "cell": 4,
+    "execution_count": 2,
+    "text": "Writing /tmp/casmi26_spark_source/bootstrap.py\n"
+  },
+  {
+    "cell": 6,
+    "execution_count": 3,
+    "text": "Writing /tmp/casmi26_spark_source/session_worker.py\n"
+  },
+  {
+    "cell": 8,
+    "execution_count": 4,
+    "text": "Appending to /tmp/casmi26_spark_source/session_worker.py\n"
+  },
+  {
+    "cell": 10,
+    "execution_count": 5,
+    "text": "Appending to /tmp/casmi26_spark_source/session_worker.py\n"
+  },
+  {
+    "cell": 12,
+    "execution_count": 6,
+    "text": "{\"packages\": [\"setuptools==70.3.0\", \"jdk4py==17.0.9.2\", \"numpy==1.26.4\", \"polars==1.35.2\", \"pyarrow==19.0.1\", \"pyspark==3.5.3\"], \"bootstrap_seconds\": 61.236753093000004, \"python\": \"/tmp/casmi26_spark_dependencies/venv/bin/python\", \"java_home\": \"/tmp/casmi26_spark_dependencies/venv/lib/python3.11/site-packages/jdk4py/java-runtime\", \"pandas_allowed_in_worker\": false, \"gpu_requested\": false}\nSchone werker gereed; volgende cel start de SparkSession.\n"
+  },
+  {
+    "cell": 14,
+    "execution_count": 7,
+    "text": "{\n  \"ok\": true,\n  \"op\": \"start\",\n  \"status\": \"passed\",\n  \"seconds\": 16.29540375199997,\n  \"spark_version\": \"3.5.3\",\n  \"application_id\": \"local-1795466182780\",\n  \"master\": \"local[2]\",\n  \"parallelism\": 2,\n  \"java_version\": \"17.0.9\",\n  \"session_live\": true\n}\n"
+  },
+  {
+    "cell": 16,
+    "execution_count": 8,
+    "text": "{\n  \"ok\": true,\n  \"op\": \"sql_check\",\n  \"status\": \"passed\",\n  \"seconds\": 4.5552062709999745,\n  \"rows\": 10000,\n  \"groups\": 37,\n  \"window_winners\": 37,\n  \"table\": \"casmi_fixture\",\n  \"schema\": \"struct<id:bigint,bucket:bigint,value:double>\"\n}\n{\n  \"ok\": true,\n  \"op\": \"sql\",\n  \"status\": \"passed\",\n  \"seconds\": 0.8156327780000083,\n  \"schema\": \"struct<bucket:bigint,n:bigint>\",\n  \"rows\": [\n    {\n      \"bucket\": 0,\n      \"n\": 271\n    },\n    {\n      \"bucket\": 1,\n      \"n\": 271\n    },\n    {\n      \"bucket\": 2,\n      \"n\": 271\n    },\n    {\n      \"bucket\": 3,\n      \"n\": 271\n    },\n    {\n      \"bucket\": 4,\n      \"n\": 271\n    }\n  ],\n  \"truncated\": false\n}\n"
+  },
+  {
+    "cell": 18,
+    "execution_count": 9,
+    "text": "{\n  \"ok\": true,\n  \"op\": \"arrow_parquet_check\",\n  \"status\": \"passed\",\n  \"seconds\": 2.2386055860000056,\n  \"rows\": 10000,\n  \"id_sum\": 49995000,\n  \"polars_arrow_values_equal\": true,\n  \"spark_polars_spark_rows_equal\": true,\n  \"arrow_bytes\": 241250,\n  \"bridge\": \"Spark \\u2192 Parquet \\u2192 PyArrow/Polars \\u2192 Parquet \\u2192 Spark; not zero-copy Spark IPC\"\n}\n{\n  \"ok\": true,\n  \"op\": \"status\",\n  \"status\": \"passed\",\n  \"seconds\": 0.001178152000022692,\n  \"session_live\": true,\n  \"application_id\": \"local-1795466182780\"\n}\n"
+  },
+  {
+    "cell": 20,
+    "execution_count": 10,
+    "text": "{\n  \"status\": \"passed_functional_session\",\n  \"gpu_used\": false,\n  \"models_trained\": 0,\n  \"competition_data_read\": false,\n  \"pandas_importable\": false,\n  \"steps\": {\n    \"start\": {\n      \"status\": \"passed\",\n      \"seconds\": 16.29540375199997,\n      \"spark_version\": \"3.5.3\",\n      \"application_id\": \"local-1795466182780\",\n      \"master\": \"local[2]\",\n      \"parallelism\": 2,\n      \"java_version\": \"17.0.9\",\n      \"session_live\": true\n    },\n    \"sql_check\": {\n      \"status\": \"passed\",\n      \"seconds\": 4.5552062709999745,\n      \"rows\": 10000,\n      \"groups\": 37,\n      \"window_winners\": 37,\n      \"table\": \"casmi_fixture\",\n      \"schema\": \"struct<id:bigint,bucket:bigint,value:double>\"\n    },\n    \"sql\": {\n      \"status\": \"passed\",\n      \"seconds\": 0.8156327780000083,\n      \"schema\": \"struct<bucket:bigint,n:bigint>\",\n      \"rows\": [\n        {\n          \"bucket\": 0,\n          \"n\": 271\n        },\n        {\n          \"bucket\": 1,\n          \"n\": 271\n        },\n        {\n          \"bucket\": 2,\n          \"n\": 271\n        },\n        {\n          \"bucket\": 3,\n          \"n\": 271\n        },\n        {\n          \"bucket\": 4,\n          \"n\": 271\n        }\n      ],\n      \"truncated\": false\n    },\n    \"arrow_parquet_check\": {\n      \"status\": \"passed\",\n      \"seconds\": 2.2386055860000056,\n      \"rows\": 10000,\n      \"id_sum\": 49995000,\n      \"polars_arrow_values_equal\": true,\n      \"spark_polars_spark_rows_equal\": true,\n      \"arrow_bytes\": 241250,\n      \"bridge\": \"Spark \\u2192 Parquet \\u2192 PyArrow/Polars \\u2192 Parquet \\u2192 Spark; not zero-copy Spark IPC\"\n    },\n    \"status\": {\n      \"status\": \"passed\",\n      \"seconds\": 0.001178152000022692,\n      \"session_live\": true,\n      \"application_id\": \"local-1795466182780\"\n    }\n  },\n  \"scope\": \"Functional generated-data session check, not predictive validation\",\n  \"seconds\": 23.941149467999992,\n  \"pandas_imported\": false\n}\nLevende sessie blijft beschikbaar voor extra spark_session.sql(...)-cellen.\n"
+  },
+  {
+    "cell": 22,
+    "execution_count": 11,
+    "text": "Colab SparkSession blijft actief. Sluit later met spark_session.stop().\n"
+  }
+]

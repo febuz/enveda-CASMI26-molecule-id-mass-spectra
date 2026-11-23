@@ -42,14 +42,20 @@ Python/JDK/cache tree as notebook output. V2 application ID: `local-179546163873
 
 Installation and provider queue/startup are additional. These are single-run
 functional timings, not a controlled speedup comparison or GPU/ML benchmark.
-Colab remains **NOT EXECUTED** until its own runtime report is obtained.
+Saved Colab execution was subsequently read back and verified: the code cells
+match Kaggle v2 exactly. Its separate application ID is `local-1795466182780`.
+All session/SQL/Window/Parquet/Polars/Arrow checks passed without pandas. Worker
+time was 23.9411 s and bootstrap 61.2368 s. Colab reported the session still live
+at that observation; this is not a perpetual availability guarantee. Different
+hardware and single runs preclude a controlled performance comparison.
 
 ## Evidence
 
 `reports/spark_session_20261123/` contains schema/syntax checks, Drive byte
 readback, Kaggle status and, once available, the actual worker report.
-Colab is NOT EXECUTED until its runtime report is observed. Current tools can
-publish the notebook and open its URL but cannot click Run all in Colab.
+`colab_result.json` and `colab/observed_notebook.ipynb` preserve its actual saved
+execution, not invented output cells. Current tools can publish the notebook,
+open its URL and inspect saved execution through Drive, but cannot click Run all.
 
 ## Next gates, after foundation passes on each platform
 

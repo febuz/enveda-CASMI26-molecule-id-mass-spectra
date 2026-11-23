@@ -1,0 +1,63 @@
+{
+ "utc": "2026-11-23T20:37:48.983092+00:00",
+ "label": "V14-H1-PCP300",
+ "kernel": "develuse/casmi26-h1-pcp300",
+ "kernel_version": 1,
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "own_prior_loaded": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "source_policy_passed": true,
+  "no_third_party_dataset": true,
+  "source_policy_matches_inputs": true
+ },
+ "done_report": {
+  "t": 10272,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 399,
+  "full_limit": 1,
+  "winner": "R+fp",
+  "w_pop": 0.15,
+  "pop_keys": 724680,
+  "expansion_products": 2764724,
+  "expansion_median_per_molecule": 484.0,
+  "expansion_gated_molecules": 0,
+  "pubchem_median_per_molecule": 290.0,
+  "t2_median_per_molecule": 0.0,
+  "gpu": false,
+  "input_repairs": 0,
+  "submission_sha256": "07fcd8998bf7d7fdb9670b2cbdd89b65276a615c1a10b61f41572a70381d4ed2",
+  "seconds": 10272.226001358,
+  "pandas_imported": false
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-fpnet-production",
+  "develuse/casmi26-audit-v4-analysis",
+  "develuse/casmi26-own-prior-fast",
+  "develuse/casmi26-np-expansion-full",
+  "develuse/casmi26-own-pubchem"
+ ],
+ "submissions_today_before": 0,
+ "predicted_public_lb_window": [
+  0.325,
+  0.361
+ ],
+ "authorized_by": "Owner23Nov: nog steeds geen submissie gemaakt doe er2tegelijk; authorized two exploratory fixedH1 code submissions",
+ "award_claim": false,
+ "source_policy_snapshot_comparison": null,
+ "requested_utc": "2026-11-23T20:37:54.795551+00:00",
+ "message": "V14-H1-PCP300: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.325-0.361",
+ "submission_ref": 58794398,
+ "response": "{\"message\": \"\", \"ref\": 58794398}"
+}
