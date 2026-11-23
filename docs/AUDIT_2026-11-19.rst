@@ -2173,3 +2173,8 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * **Structure-disjoint subset:** identities with a nearest train neighbour Tanimoto < 0.70, reported separately.
   * **Rule:** unchanged (≥ 0.60 / swap ≥ 0.60 / margin ≥ 0.04; stop < 0.56). The main population decides; the disjoint subset is reported.
   * **Run:** ``casmi26-t1-train``, Kaggle GPU, bounded, budget 5 h.
+
+**Plan 23-11 (0.341 → 0.56), step 1 started.**
+
+* **M1:** ``casmi26-m1-pubchem`` measures PubChem coverage, recall@K and the effect of a formula filter for NP DEV and the NP examples.
+* **H3 finding:** train.parquet already contains riken, gnps, massbank, mona, msdial, spectraverse and masaryk (``harness_v4.PUBLIC``). An own rebuild of MassBank/GNPS/MoNA therefore only adds spectra that are newer or missing. The expected H3 gain moves to the low end (+0.005) until a dedup/coverage measurement shows otherwise.

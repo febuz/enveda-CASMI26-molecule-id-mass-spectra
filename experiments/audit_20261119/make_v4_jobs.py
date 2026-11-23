@@ -172,6 +172,14 @@ if 't1-train' in sys.argv[1:]:   # T1 (pre-registered 23-11): generative forward
           ['develuse/casmi26-fpnet-foldsafe-v4'], 19000, 'CASMI26 T1: own generative forward fragmentation model (D-MPNN, protonation-site mixture), train + pre-registered isomer-pair evaluation',
           packages=TORCH, file_paths={'train_t1.py': ROOT/'experiments/forward_t1/train_t1.py', 't1_fragments.py': ROOT/'experiments/forward_t1/t1_fragments.py',
                                       't1_model.py': ROOT/'experiments/forward_t1/t1_model.py', 'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'})
+if 'm1-pubchem' in sys.argv[1:]:   # plan 23-11 step 1 (H1): PubChem coverage / recall@K / formula-filter effect for NP DEV + NP examples
+    DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
+    write('casmi26-m1-pubchem', 'm1_pubchem_coverage.py', [], "TRAIN=next(INPUT.rglob('train.parquet'));LAYER=next(INPUT.rglob('pubchem_own_0300.parquet')).parent\n"
+          "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
+          "HK=OUT/'t9_np_dev_keys.json';HK.write_text(" + repr(DEVK) + ")\n"
+          "args=['--layer',str(LAYER),'--train',str(TRAIN),'--fpnet',str(FPNET),'--keys',str(HK),'--out',str(OUT)]\n",
+          ['develuse/casmi26-own-pubchem', 'develuse/casmi26-fpnet-foldsafe-v4'], 30000, 'CASMI26 M1: own PubChem coverage and pre-ranking recall for novel-class truths (plan 23-11)',
+          packages=TORCH, file_paths={'m1_pubchem_coverage.py': ROOT/'experiments/own_assets/m1_pubchem_coverage.py', 'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'})
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
