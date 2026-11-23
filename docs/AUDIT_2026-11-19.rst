@@ -2220,3 +2220,17 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * pop = its own PubChem documentation if it comes in via PubChem, else pop(parent) − 1.
 * **Calibration gate (M2 for H1):** PC150 should come out of the order of the LB step V12 − V10 = +0.007. Measured DEV values far above +0.02 mean the harness is still optimistic.
 * **Rule:** cross-fitted dLB ≥ +0.011, 90% lower bound > 0, class 1/2 each ≥ −0.01. Then a driver change (K, the cap) with a submission.
+
+**T2u result** (23-11, 13:47 UTC, p0 + p1, ``casmi26-t2u-analysis``): **rule not met (corrected treatment), nothing submitted.**
+
+| treatment | dLB | 90% lower bound | Δ class 1 | Δ class 2 | Δ class 3 | class 3 E1 → E1+T2 |
+|---|---|---|---|---|---|---|
+| raw | +0.026 | +0.017 | −0.004 | −0.008 | +0.052 | 0.128 → 0.179 |
+| **corr (decides)** | **+0.005** | +0.001 | −0.004 | −0.008 | **+0.014** | **0.037 → 0.051** |
+
+* Novel truths regenerated: broad 71, T2 19.
+* **Lesson:**
+  * T2 raises coverage by about +27% relative.
+  * In the realistic world, generated candidates are ranked poorly: MRR|found ≈ 0.17. A novel truth only gets pop(parent) − δ and lands below documented candidates.
+* **Next lever:** the ranking of generated candidates (PPD δ, running), and later H2 (isomer scorer, ranker retrain with class-3 rows).
+* T2 stays in the driver as a flag. It is a candidate again once the ranking is improved.
