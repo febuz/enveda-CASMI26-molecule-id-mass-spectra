@@ -39,6 +39,18 @@ def name_style(display, user):
     return 'handle/pseudoniem', 'p'
 
 
+def _ctx():   # python.org builds on macOS ship without a CA bundle; use certifi when present
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+CTX = _ctx()
+
+
 def s2_lookup(cache_path, names, pause):
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     todo = [n for n in names if n not in cache]; print(json.dumps({'s2_todo': len(todo), 'cached': len(cache)}), flush=True)
@@ -47,14 +59,14 @@ def s2_lookup(cache_path, names, pause):
             {'query': n, 'limit': 5, 'fields': 'name,affiliations,paperCount,citationCount,hIndex,papers.fieldsOfStudy,papers.year'})
         for attempt in range(6):   # polite exponential back-off on 429; never parallel, never rotated identities
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'research-client'}), timeout=30) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'research-client'}), timeout=30, context=CTX) as r:
                     d = json.loads(r.read()); break
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     time.sleep(45*(attempt+1)); continue
                 d = {'error': e.code}; break
-            except Exception as e:
-                d = {'error': str(e)[:80]}; time.sleep(10)
+            except Exception as e:   # network/SSL: record and move on (no silent retries of a broken setup)
+                d = {'error': str(e)[:80]}; print(json.dumps({'error': d['error']}), flush=True); break
         else:
             print(json.dumps({'stop': 'rate limit persists', 'done': k}), flush=True); break
         res = []
@@ -194,7 +206,7 @@ def report(rows, bg):
     for r in rows:
         x = lb.get(r['tok']) or {}; r['rank'] = x.get('rank'); r['score'] = x.get('score'); r['subs'] = x.get('subs') or r['subs']
     rows = [r for r in rows if r['score'] is not None]
-    L = ['# Achtergrond top-2000 (aggregaat; privé-bronnen in ~/.casmi26_private)', '',
+    L = ['# Achtergrond van de teams met profiel (aggregaat; privé-bronnen in ~/.casmi26_private)', '',
          f"Teams met achtergronddata: {len(rows)}. Categorie = sterkste signaal per team (volgorde: academisch > competitieprofessional > data scientist > domein > nieuw).", '',
          '| categorie | teams | top 100 | verrijking top 100 | top 500 | verrijking top 500 | mediaan score | mediaan inzendingen |', '|---|---|---|---|---|---|---|---|']
     for c in PRIO:
