@@ -2151,3 +2151,25 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * **"corr" decides.** The rule is unchanged.
   * The E1 arm drops the T2 rows and, in class 3, the truth when only T2 regenerated it.
   * Script: ``analyze_t2u.py``.
+
+**T1: own forward fragmentation model (D-MPNN, generative, latent protonation site) — pre-registration** (23-11, about 12:10 UTC; chapter 88 T1, priority 6; clean-room, own code and only train.parquet).
+
+* **Model:**
+  * channels = connected fragments after 1–2 bond cuts (≥ 2 heavy atoms, ≤ 60 heavy atoms per molecule), each with H shifts k ∈ {−2…+2}, plus the precursor;
+  * a directed-edge MPNN with an own basic-site SMARTS list (≤ 4 sites) as a mixture;
+  * score S(G|x) = Σ_p y_p log(q̃_p + 1e-3);
+  * **generative** training: maximise S of the true structure only. [M+H]+ first.
+* **Splits:** 5 folds, clustered at ECFP4 Tanimoto ≥ 0.70. Every DEV/HOLDOUT/NP-DEV identity is excluded from training (fold-safe, as for FPNet).
+* **Evaluation:** pair accuracy on the test fold — truth against a real same-formula train isomer that is never an answer, with swap consistency. Comparator: our FPNet log-likelihood on the same pairs.
+* **Rule:**
+  * proceed if pair accuracy ≥ 0.60, swap consistency ≥ 0.60 and the margin over FPNet is ≥ 0.04;
+  * stop if pair accuracy < 0.56.
+* **After passing:** ΔS as a ranker feature or T4 scorer, with its own panel test (≥ +0.005 on lists with lib_max < 0.9).
+
+* **T1 design deviation** (23-11, about 12:25 UTC, before any result).
+  * **Why:** a fair comparator needs a population that neither model has seen. T1 is therefore not split into 5 own folds. It trains on all train identities **outside** the FPNet-excluded (DEV/HOLDOUT) set, at most 40,000 structures and 3 [M+H]+ spectra each, for 2 epochs. It is evaluated on the FPNet-excluded identities with [M+H]+ spectra.
+  * **Pairs:** truth against up to 5 same-formula train structures, under the truth spectrum. Pair accuracy per identity for T1 and for the fold-safe FPNet (probability-Tanimoto, mlp/tf ensemble).
+  * **Swap:** same-formula pairs of eval identities that both have spectra.
+  * **Structure-disjoint subset:** identities with a nearest train neighbour Tanimoto < 0.70, reported separately.
+  * **Rule:** unchanged (≥ 0.60 / swap ≥ 0.60 / margin ≥ 0.04; stop < 0.56). The main population decides; the disjoint subset is reported.
+  * **Run:** ``casmi26-t1-train``, Kaggle GPU, bounded, budget 5 h.

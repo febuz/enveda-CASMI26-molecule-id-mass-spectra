@@ -165,6 +165,13 @@ if 't2-regen' in sys.argv[1:]:   # T2 (pre-registered 23-11): query-conditioned 
           "args=['--train',str(TRAIN),'--keys',str(HK),'--out',str(OUT),'--k','80','--workers','4']\n",
           [], 30000, 'CASMI26 T2: query-conditioned bidirectional derivatization from spectral analogs, regeneration test on NP DEV (pre-registered 23-11)',
           file_paths={'t2_regen.py': ROOT/'experiments/candidate_expansion/t2_regen.py'})
+if 't1-train' in sys.argv[1:]:   # T1 (pre-registered 23-11): generative forward fragmentation D-MPNN, Kaggle GPU (bounded)
+    write('casmi26-t1-train', 'train_t1.py', [], "TRAIN=next(INPUT.rglob('train.parquet'))\n"
+          "FPNET=next(p.parent for p in INPUT.rglob('fpnet_config.json') if (p.parent/'fpnet_excluded_identities.json').exists())\n"
+          "args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--out',str(OUT),'--max-structures','40000','--epochs','2','--budget','18000','--workers','4']\n",
+          ['develuse/casmi26-fpnet-foldsafe-v4'], 19000, 'CASMI26 T1: own generative forward fragmentation model (D-MPNN, protonation-site mixture), train + pre-registered isomer-pair evaluation',
+          packages=TORCH, file_paths={'train_t1.py': ROOT/'experiments/forward_t1/train_t1.py', 't1_fragments.py': ROOT/'experiments/forward_t1/t1_fragments.py',
+                                      't1_model.py': ROOT/'experiments/forward_t1/t1_model.py', 'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'})
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
