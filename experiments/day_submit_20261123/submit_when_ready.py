@@ -5,7 +5,7 @@ from pathlib import Path
 import json,subprocess,sys,datetime,time,hashlib,fcntl
 from kaggle.api.kaggle_api_extended import KaggleApi
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'reports/official_submission/v14_h1_pcp300';OUT.mkdir(parents=True,exist_ok=True)
-K='develuse/casmi26-h1-pcp300';LABEL='V14-H1-PCP300';N=ROOT/'experiments/final_notebook/kaggle/casmi26-h1-pcp300/notebook.ipynb';FROZEN=hashlib.sha256(N.read_bytes()).hexdigest();api=KaggleApi();api.authenticate()
+K='develuse/casmi26-h1-pcp300';LABEL='V14-H1-PCP300';N=ROOT/'experiments/final_notebook/kaggle/casmi26-h1-pcp300/notebook.ipynb';FROZEN=json.loads((OUT/'freeze.json').read_text())['notebook_sha256'];assert hashlib.sha256(N.read_bytes()).hexdigest()==FROZEN,'Frozen notebook mismatch';api=KaggleApi();api.authenticate()
 def now():return datetime.datetime.now(datetime.timezone.utc)
 def post(msg):subprocess.run(['/Users/develuse/agentbus/agentbus','post','-p','casmi26','-f','codex','-t','status','-k','V14-first-submission','-m',msg],check=True)
 def state(**kw):r={'utc':now().isoformat(),'kernel':K,'version':1,'label':LABEL,'notebook_sha256':FROZEN,**kw};(OUT/'controller_status.json').write_text(json.dumps(r,indent=2));print(json.dumps(r),flush=True)
