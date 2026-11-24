@@ -2496,3 +2496,26 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
 * **Transfer point:** V16 − V14 = +0.005 (rounding range +0.004 … +0.006) against DEV +0.041 on the matched H1-PCP300 panel → t ≈ 0.12 (0.10 … 0.15). This is inside the pre-registered band [0.07, 0.33], below its centre 0.19, and a second single point next to the V14 point (t ≈ 0.19); it is not a general conversion factor.
 * **What it does not show:** V16 − V14 is still below the LB noise floor (SE about 0.02 on about 125 molecules), so the sign is supported by the pre-registered direction, not by the LB alone. CONFIRM-200 remains the only independent test; V16 is not fold-safe for it (FPNet production bundle, see Codex bus #290).
 * **Consequence:** neither the negative branch (≤ 0.334) nor the ranker-first branch (≥ 0.365) is triggered. Ranker and prefilter work stay on equal footing; the V16–V17 comparison follows the rule fixed at 05:45 (a difference below 0.01 is not read as an H1b effect).
+
+**M3 reading corrected + M3b pre-registration** (24-11, 07:40 UTC, Claude; written and committed before the M3b job is pushed).
+
+* **Correction of the M3 reading (06:11 UTC entry).** Q1 was built on the 250 ``enveda-np-examples`` identities. The host left those in train on purpose, so Q1 = 0 cannot detect the mechanism that matters most: that the host removed the hidden-test identities from train while public libraries still carry them. "H3 closed" therefore holds only for the mechanism "train misses random public identities". It does not hold for removal. Three facts keep removal open:
+
+  * 194 of the 250 examples (78%) have a usable MassBank 2026.11 record.
+  * There are 358 MassBank holes.
+  * Strong public forks claim gains from external libraries (about 0.487, chapter 88). That gain should not exist if train already held essentially all public identities.
+
+  Removal is the simplest explanation for these facts, but it is not proven. The Zenodo/GNPS question to the owner is open again.
+* **M3b question.** Are the 358 MassBank holes compatible with deliberate removal, or are they explained by (a) records newer than the host's snapshot or (b) a host ingestion filter? Metadata only. Inputs are the M3 v2 output (``external_records_meta.parquet``, ``holes.parquet``), the MassBank 2026.11 JSON/MSP for record dates and contributors, train.parquet for the example profile and precursor range, and the own COCONUT catalogue. No peaks, no test spectra, no labels, no LB.
+* **Definitions, all on usable MassBank records/identities as in M3.** An "eligible stratum" has at least 30 identities; the in-train share is computed over identities.
+
+  * **F, filter-explained.** The hole's mass band (0–200, 200–480, 480–800, 800–1200, > 1200 Da) has an in-train share below 0.80, or every record of the hole falls in adduct or instrument-type strata with an in-train share below 0.80.
+  * **N, newer than the snapshot.** If dates parse for at least 90% of records: the earliest record date of the identity is after 2025-12-31. Otherwise: every contributor (accession prefix ``MSBNK-<X>-``) of the hole has an in-train share below 0.80.
+  * **R, removal-compatible** = holes − F − N.
+  * **Profile.** R against the 250 examples against the control (all in-train usable MassBank identities): median exact mass, COCONUT share, and share containing nitrogen. R counts as "closer to the examples" on a statistic if |R − examples| < |R − control|.
+* **Rule.**
+
+  * **R ≥ 60 and closer to the examples on at least 2 of the 3 statistics:** removal-compatible. A separate pre-registered LB test is then proposed: V16 plus the open-licence MassBank spectra of the holes as extra class-1 references behind a strict cosine gate. Owner decision; Codex dispatches.
+  * **R < 20:** removal not supported in MassBank; H3-MassBank stays closed (GNPS stays unmeasured).
+  * **Anything else:** inconclusive. Report it; no LB test without an owner call.
+* **Limits stated in advance.** The threshold 60 corresponds to about half of what removal would predict (about 0.78 × 125 hidden LB molecules ≈ 100). A count alone neither confirms nor refutes removal; the date and contributor test is the discriminator. Even R ≥ 60 only shows availability, not that hole spectra match hidden-test spectra from another instrument.
