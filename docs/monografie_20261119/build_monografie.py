@@ -25,7 +25,7 @@ def chapter_key(path: Path) -> tuple[int, str]:
     return (int(match.group(1)) if match else 999, path.name)
 
 
-PARTS = [(1, 20, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
+PARTS = [(1, 29, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (30, 48, "Deel II", "Methode, validatie en systeem"),
          (49, 58, "Deel III", "Resultaten en attributie"),
          (59, 89, "Deel IV", "Theorie en verdieping"),

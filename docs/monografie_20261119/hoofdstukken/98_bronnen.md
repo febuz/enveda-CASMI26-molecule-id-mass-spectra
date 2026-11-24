@@ -43,6 +43,10 @@
 - *Energy Resolved Mass Spectrometry for Interoperable Non-resonant Collisional Spectra in Metabolomics*. Journal of the American Society for Mass Spectrometry, 2024. https://doi.org/10.1021/jasms.3c00410. Gebruikt voor acquisitie en interpretatie van energie-resolved spectra; geen CASMI-scorebewijs.
 - Böcker, S. & Dührkop, K. *Fragmentation trees reloaded*. Journal of Cheminformatics 8, artikel 5, 2016. https://doi.org/10.1186/s13321-016-0116-8. Gebruikt voor fragmentformules als knopen en formule-toegewezen neutrale verliezen als kanten. *(Correctie 21-11: auteurs en artikelnummer/DOI aangepast; de oude DOI wees naar een ander artikel.)*
 - Böcker, S. & Rasche, F. *Towards de novo identification of metabolites by analyzing tandem mass spectra*. Bioinformatics 24(16), i49–i55, 2008. https://doi.org/10.1093/bioinformatics/btn270. Gebruikt voor neutral-loss-gebaseerde fragmentatiebomen; algemene methode, geen resultaat voor het huidige model.
+- Schymanski, E. L. & Neumann, S. *The Critical Assessment of Small Molecule Identification (CASMI): Challenges and Solutions*. Metabolites 3(3), 517–538, 2013. https://doi.org/10.3390/metabo3030517. Gebruikt in hoofdstuk 21 voor opzet, maat en uitkomsten van CASMI 2012.
+- Schymanski, E. L. & Neumann, S. *CASMI: And the Winner is ...*. Metabolites 3(2), 412–439, 2013. https://doi.org/10.3390/metabo3020412. Gebruikt in hoofdstuk 21 voor winnaars en conclusies van CASMI 2012.
+- Schymanski, E. L. et al. *Critical Assessment of Small Molecule Identification 2016: automated methods*. Journal of Cheminformatics 9, 22, 2017. https://doi.org/10.1186/s13321-017-0207-1. Gebruikt in hoofdstuk 21 voor kandidatenlijsten, metadata-effect en complementariteit van methoden.
+- McEachran, A. D. et al. *Revisiting Five Years of CASMI Contests with EPA Identification Tools*. Metabolites 10(6), 260, 2020. https://doi.org/10.3390/metabo10060260. Gebruikt in hoofdstuk 21 voor het effect van documentatietellingen per editie, inclusief de daling bij de natuurstofeditie van 2017.
 
 ## Wedstrijdregels en projectartefacten
 
