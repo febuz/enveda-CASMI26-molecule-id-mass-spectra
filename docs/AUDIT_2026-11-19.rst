@@ -2608,3 +2608,10 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * The PubChem prefilter uses the MLP alone instead of the MLP+TF average, so the K=150/300 PubChem shortlists can differ.
 * **Disclosed lineage detail.** The ``casmi26-fresh-np-manifest`` notebook mounts the third-party ``dmitriigluzdov/casmi26-pubchem-popularity-prior`` (inherited from its template). ``select.py`` does not read it. Its output enters V21-FS-MLP only as exclusion keys of the FPNet training.
 * **Not a submission.** The existing gates stay: a paired DEV-1000 pre-screen against V16-FS-MLP before CONFIRM-200 is unlocked, then the evidence file and an independent review. Claude built this candidate and therefore cannot be its independent reviewer; this is flagged to the owner and Codex.
+
+**V21-FS-MLP-CPU pushed** (24-11, 17:50 UTC, Claude; kernel ``develuse/casmi26-v21-fs-mlp-cpu`` v1, notebook sha ``a6267dfc…a9a2``; RUNNING at 17:51).
+
+* **Why.** Both GPU jobs (v5-TF since 16:07, V21-FS-MLP since 16:55) stayed QUEUED and had used no GPU time. A re-push of V21-FS-MLP with an explicit T4 was refused: "Maximum batch GPU session count of 2 reached". The owner asked for another route ("via Colab als dat mogelijk is"). Colab cannot produce a Kaggle notebook version, so it cannot replace the commit run of a submission. The CPU route can, and it starts at once.
+* **Difference from V21-FS-MLP.** ``GPU=False`` and no accelerator, the same pattern as the V16/V17 CPU runs. The driver's CPU library scoring is its reference path; the GPU kernel is a parity-tested accelerator. The source-policy cell carries registry sha ``49c41176…``: another agent added the ``bio5-m234-evidence`` and ``h2e-rkfix`` entries after the GPU build, and no existing entry changed.
+* **Runtime risk (not resolved by the commit run).** The V21 v4 GPU commit took 8,798 s with 24 full and 376 degraded routes. The CPU commit can be slower. In the hidden rerun the driver's budget (``--budget 27000``) degrades molecules to stay inside the limit.
+* **Same gates as V21-FS-MLP.** Whichever variant completes first can be frozen by Codex; no submission without evidence and an independent review.

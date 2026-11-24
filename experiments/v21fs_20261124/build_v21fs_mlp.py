@@ -12,9 +12,12 @@ Attribution: Claude (Opus 5.5)."""
 from pathlib import Path
 import hashlib, json, sys
 
+CPU = '--cpu' in sys.argv   # owner 24-11 ~17:50 UTC: GPU queue blocked -> CPU variant (GPU=False, no accelerator), as V16/V17 ran
+
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT/'experiments/taxonomy_strategy_20261124/kaggle/casmi26-v21-catnet-bio3-h2b'
-OUT = Path(__file__).resolve().parent/'kaggle/casmi26-v21-fs-mlp'
+SLUG = 'casmi26-v21-fs-mlp-cpu' if CPU else 'casmi26-v21-fs-mlp'
+OUT = Path(__file__).resolve().parent/'kaggle'/SLUG
 REG = ROOT/'experiments/final_notebook/source_registry.json'
 MAN = json.loads((ROOT/'experiments/checkpoint_guard_20261124/foldsafe_v5_manifest.json').read_text())
 sys.path.insert(0, str(ROOT/'experiments/final_notebook'))
@@ -27,7 +30,7 @@ OLD, NEW = 'develuse/casmi26-fpnet-production', 'develuse/casmi26-fpnet-foldsafe
 
 # 1. inputs
 assert meta['kernel_sources'].count(OLD) == 1 and NEW not in meta['kernel_sources']
-meta.update(id='develuse/casmi26-v21-fs-mlp', title='casmi26 v21 fs mlp',
+meta.update(id='develuse/'+SLUG, title=SLUG.replace('-', ' '), enable_gpu=not CPU,
             kernel_sources=[NEW if k == OLD else k for k in meta['kernel_sources']])
 
 # 3. registry (declared lineage of the new input; documentary, see source_policy.py)
@@ -70,9 +73,15 @@ check = (f"_FPPIN={pin!r}\n"
          "print(json.dumps({'fpnet_bundle':'fpnet-foldsafe-v5-mlp-only-v1','fpnet_dir':str(FPNET),'fpnet_sha256':_fph,"
          "'excluded_identities':len(set(json.loads((FPNET/'fpnet_excluded_identities.json').read_text())))}))\n")
 put(3, s3.replace(anchor, anchor+check))
-put(2, get(2).replace('V21-CatNet-Bio3-H2b', 'V21-FS-MLP'))
-put(0, '# CASMI26 V21-FS-MLP (GPU T4, zero-trust)\n\nV21-CatNet-Bio3-H2b v4 with the FPNet input replaced by the fold-safe v5 MLP '
-       '(3,110 identities excluded, incl. DEV-1000 + CONFIRM-200). All other code, inputs and arguments unchanged.\n')
+LABEL = 'V21-FS-MLP-CPU' if CPU else 'V21-FS-MLP'
+s2 = get(2).replace('V21-CatNet-Bio3-H2b', LABEL)
+if CPU:
+    assert s2.count('GPU=True;') == 1 and s2.count('GPU T4') == 1
+    s2 = s2.replace('GPU=True;', 'GPU=False;').replace('GPU T4', 'CPU')
+    nb['metadata'].pop('accelerator', None)
+put(2, s2)
+put(0, f'# CASMI26 {LABEL} ({"CPU" if CPU else "GPU T4"}, zero-trust)\n\nV21-CatNet-Bio3-H2b v4 with the FPNet input replaced by the fold-safe v5 MLP '
+       '(3,110 identities excluded, incl. DEV-1000 + CONFIRM-200).' + (' Runs on CPU (GPU=False), the reference path of the driver.' if CPU else '') + ' All other code, inputs and arguments unchanged.\n')
 for c in cells:
     if c['cell_type'] == 'code':
         c['outputs'], c['execution_count'] = [], None
