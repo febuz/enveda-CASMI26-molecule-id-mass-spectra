@@ -278,6 +278,22 @@ if 'hx00b' in sys.argv[1:]:   # HX-00b (24-11): rk/fusion carry the novel truth'
            'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker', 'develuse/casmi26-h2c-modelg'], 9000,
           'CASMI26 HX-00b: rk/fusion truth-row COCONUT leak, recomputed with the frozen engine; PROD/H2b/H2c re-evaluated (24-11)',
           file_paths={'hx00b_rk_leak.py': ROOT/'experiments/hybrid_campaign_20261123/hx00b_rk_leak.py', 'analyze_h2b.py': BT/'analyze_h2b.py', 'analyze_h2c.py': BT/'analyze_h2c.py'})
+if 'h2e' in sys.argv[1:]:   # H2e (24-11): H2b recipe retrained/evaluated with rk/fusion free of the truth-row COCONUT leak
+    BT = ROOT/'experiments/breakthrough_20261123'; HC = ROOT/'experiments/hybrid_campaign_20261123'
+    write('casmi26-h2e-rkfix', 'h2e_rkfix.py', ['analyze_v3.py', 'analyze_v4.py', 'selection_guard.py', 'analyze_t9.py', 'analyze_h2a.py'],
+          "pin=lambda name,slug: next(p.parent for p in INPUT.rglob(name) if slug in str(p))\n"
+          "TRP=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-train' in str(p)})\n"
+          "T2U=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 't2u-panels' in str(p)})\n"
+          "H1=sorted({str(p.parent.parent) for p in INPUT.rglob('panels/*.parquet') if 'h1-panels' in str(p)});RK=pin('final_config.json','v4-analysis')\n"
+          "ENG=next(p for p in INPUT.rglob('experimental_ranker.txt') if hashlib.file_digest(p.open('rb'),'sha256').hexdigest()=='e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff')\n"
+          "H2B=next(p.parent.parent for p in INPUT.rglob('H2b_nococo/features.json'))\n"
+          "POP=next(INPUT.rglob('own_pool_popularity.csv'));POPF=next(INPUT.rglob('own_pool_popularity.parquet'))\n"
+          "assert len(TRP)==3 and len(T2U)==2 and len(H1)==2,(TRP,T2U,H1)\n"
+          "args=[x for d in TRP for x in ('--train',d)]+[x for d in T2U for x in ('--t2u',d)]+[x for d in H1 for x in ('--h1',d)]+['--rankers',str(RK),'--h2b',str(H2B),'--engine',str(ENG),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
+          ['develuse/casmi26-t2u-train-p0', 'develuse/casmi26-t2u-train-p1', 'develuse/casmi26-t2u-train-p2', 'develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1',
+           'develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker'], 20000,
+          'CASMI26 H2e: H2b recipe with rk/fusion free of the truth-row COCONUT leak (train+eval), pre-registered 24-11',
+          file_paths={'h2e_rkfix.py': HC/'h2e_rkfix.py', 'corrected_panels.py': HC/'corrected_panels.py', 'hx00b_rk_leak.py': HC/'hx00b_rk_leak.py', 'analyze_h2b.py': BT/'analyze_h2b.py'})
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
     DEVK = (ROOT/'experiments/candidate_expansion/t9_np_dev_keys.json').read_text()
     write('casmi26-x8-expansion', 'build_np_expansion.py', [], "CAT=next(INPUT.rglob('coconut_catalog.parquet'));PRI=next(INPUT.rglob('own_pool_popularity.parquet'))\n"

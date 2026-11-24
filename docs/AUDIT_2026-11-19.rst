@@ -2396,3 +2396,24 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
 * **Not affected:** H2c_spec_only (no rk/fusion). It shows similar class-3 gains, so the coconut-blind gain is not mainly this leak.
 * **HX-00b** (``casmi26-hx00b-rk-leak``, CPU) recomputes rk/fusion exactly with the frozen engine. Sanity: it must reproduce the stored rk to < 1e-4. It then re-evaluates PROD/H2b/H2c on T2u and H1-PCP300 with coconut = 0 for the novel truths.
 * **Decision rule, fixed before the result:** a ranker for tonight's slots is eligible only if its rk-corrected dLB vs PROD-rkcorr is ≥ +0.011 with 90% lower bound > 0 on both suites, and class 1/2 each ≥ −0.01.
+
+**H2e: H2b recipe free of the rk leak — pre-registration** (24-11, about 01:25 UTC, before any HX-00b or H2e result).
+
+* **Design:**
+  * the same TRAIN panels (t2u-train p0–p2), the same prep (``analyze_h2b.prep_panel``, st_* features), the same weights 0.25/0.35/0.40, the same 3 seeds and the same blend as V16/V17;
+  * the **only** change: ``fix_rk()`` on TRAIN and DEV before prep.
+* **Experts:**
+  * E_bal;
+  * E_nococo;
+  * E_spec (also without rk/fusion and their st_ derivatives).
+* **Arms vs PROD-rkcorr:**
+  * H2b_ens_all3 (old models);
+  * H2e_ens_all3;
+  * H2e_ens_spec;
+  * H2e_spec;
+  * H2e_nococo.
+* **Suites:** T2u DEV and H1-PCP300 DEV (corrected).
+* **Rule:**
+  * **eligible** if on both suites dLB ≥ +0.011, 90% lower bound > 0, class 1 and class 2 ≥ −0.01;
+  * **replaces the V16/V17 ranker** only if it is also ≥ H2b_ens_all3 (point) on both suites.
+* **Kernel:** ``casmi26-h2e-rkfix``.
