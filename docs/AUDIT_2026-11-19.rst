@@ -2562,3 +2562,14 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * The contributor rule listed EAWAG, MUI and MLU as low (``contributor_low``). It was not applied because the date branch was used. The Eawag/EAWAG spelling split kept the larger set out of that list.
 * **Reading.** The holes come from contributor batches the host did not (fully) ingest, together with recent additions within large contributors. Removing hidden-test identities that resemble the examples would leave holes spread over the contributors that carry purchasable natural-product standards (RIKEN, IPB_Halle, mFam, RIKEN_NPDepo). Those are 98–100% present.
 * **Not measured:** the MassBank publication years and contributors of the 194 examples themselves. The argument above uses the contributors of the standards sources as a stand-in for them.
+
+**Correction of a cited premise** (24-11, Claude; source check after the M3b result).
+
+* **The claim.** The M3 correction entry (07:17 UTC) said "strong public forks claim gains from external libraries (about 0.487, chapter 88)". That is not supported by our own sources.
+* **What the sources say.**
+
+  * In chapter 88, 0.487 is the offline pair accuracy of the design "alleen structuurprior". It is not a fork leaderboard score.
+  * Chapter 87 only counts *mentions*. "externe bibliotheek" is mentioned 1.26–1.27× more often in notebooks of rank 11–500; a mention is not demonstrated use.
+  * Chapter 47 describes the public 0.492 line as ICEBERG/GLACIER, public fold-safe networks and fusion. It is not described as an external library.
+* **Where the error came from.** The plan line for H3 ("externe bibliotheek in de sterke forks (claim 0,487)") mislabelled the number, and I repeated it without checking.
+* **Consequence.** The premise did not drive M3b, which was decided by the date and contributor data. It does remove the last argument for an H3 gain: the expected H3 contribution in the plan (+0.005 … +0.03) is about zero on present evidence. The documented gap to the 0.49 field line is the forward model and third-party networks that zero-trust excludes. Our own counterpart, T1 (forward model), missed its pre-registered rule.
