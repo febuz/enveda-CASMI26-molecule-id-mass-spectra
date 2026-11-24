@@ -2732,3 +2732,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * parity 9.5e-7.
 
   It reads peaks for only 2,158 rows in the smoke. It can serve as the standard-RAM fallback without changing what is measured.
+
+**fpnet v5-TF complete and pinned** (24-11, Kaggle COMPLETE ≈21:08 UTC, Claude; kernel ``develuse/casmi26-fpnet-foldsafe-v5-tf`` v1).
+
+* **Usability rule (fixed 16:07 UTC): met.** Exclusion 3,110 (asserted in the log); all 12 epochs in 8,063 s on a T4; TF VAL isomer MRR@25 0.567 (≥ 0.50). VAL top-1 0.423, bit RMSE 0.0844 (frequency baseline 0.0949). For reference the production TF scored 0.552 on its own VAL split, which is a different split, so this is not a comparison.
+* **Pinned.** ``experiments/fpnet_20261119/foldsafe_v5_tf_manifest.json`` (schema v1, bundle ``fpnet-foldsafe-v5-tf-only-v1``): ``fpnet_tf.pt`` ``1d931e95…4456``, report ``1b87396a…ab27``, config and exclusion list byte-identical to the v5 MLP bundle. The checkpoint stays out of git.
+* **Train/val gap (owner rule).** This run was pushed before the gap code existed, so its report has no train-sample metrics. A CPU eval-only audit was pushed at 21:12 UTC (``develuse/casmi26-fpnet-gap-v5tf`` v1, target ``gap-v5tf``; same exclusions, no training). The v5-TF is not offered to a V21/V17-FS candidate before that gap is reported.

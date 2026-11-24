@@ -80,6 +80,9 @@ if 'gap-prod' in targets:   # owner 24-11: train vs validation MRR/top-1/RMSE + 
 if 'gap-v5' in targets:   # same audit for the fold-safe v5 MLP (same 3,110 exclusions as its training)
     write('casmi26-fpnet-gap-v5', False, ['--eval-only'], 9000,
           ['develuse/casmi26-fpnet-foldsafe-v5', 'develuse/casmi26-v4-identity-list', 'develuse/casmi26-fresh-np-manifest'], exclude_fresh=True, ckpt=True)
+if 'gap-v5tf' in targets:   # same audit for the fold-safe v5 TF (trained before the gap code existed; pinned in foldsafe_v5_tf_manifest.json)
+    write('casmi26-fpnet-gap-v5tf', False, ['--eval-only'], 12000,
+          ['develuse/casmi26-fpnet-foldsafe-v5-tf', 'develuse/casmi26-v4-identity-list', 'develuse/casmi26-fresh-np-manifest'], exclude_fresh=True, ckpt=True)
 if 'production' in targets:
     write('casmi26-fpnet-production', True, ['--production', '--models', 'mlp,tf', '--epochs-mlp', '14', '--epochs-tf', '12', '--budget-min', '235'], 15500)
 if 'train' in targets:
