@@ -2497,7 +2497,7 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
 * **What it does not show:** V16 − V14 is still below the LB noise floor (SE about 0.02 on about 125 molecules), so the sign is supported by the pre-registered direction, not by the LB alone. CONFIRM-200 remains the only independent test; V16 is not fold-safe for it (FPNet production bundle, see Codex bus #290).
 * **Consequence:** neither the negative branch (≤ 0.334) nor the ranker-first branch (≥ 0.365) is triggered. Ranker and prefilter work stay on equal footing; the V16–V17 comparison follows the rule fixed at 05:45 (a difference below 0.01 is not read as an H1b effect).
 
-**M3 reading corrected + M3b pre-registration** (24-11, 07:40 UTC, Claude; written and committed before the M3b job is pushed).
+**M3 reading corrected + M3b pre-registration** (24-11, 07:17 UTC, commit d19ed60, Claude; committed before the M3b job was pushed at 07:19 UTC).
 
 * **Correction of the M3 reading (06:11 UTC entry).** Q1 was built on the 250 ``enveda-np-examples`` identities. The host left those in train on purpose, so Q1 = 0 cannot detect the mechanism that matters most: that the host removed the hidden-test identities from train while public libraries still carry them. "H3 closed" therefore holds only for the mechanism "train misses random public identities". It does not hold for removal. Three facts keep removal open:
 
@@ -2519,4 +2519,4 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * **R < 20:** removal not supported in MassBank; H3-MassBank stays closed (GNPS stays unmeasured).
   * **Anything else:** inconclusive. Report it; no LB test without an owner call.
 * **Limits stated in advance.** The threshold 60 corresponds to about half of what removal would predict (about 0.78 × 125 hidden LB molecules ≈ 100). A count alone neither confirms nor refutes removal; the date and contributor test is the discriminator. Even R ≥ 60 only shows availability, not that hole spectra match hidden-test spectra from another instrument.
-* **Amendment before push (07:55 UTC).** Release or modification dates are not creation dates. If more than 50% of in-train identities have their earliest parsed date after the cutoff, record dates cannot separate new from old records. N then falls back to the contributor rule, as for low date coverage. The job logs both.
+* **Amendment before push (07:18 UTC, commit 37b89f0).** Release or modification dates are not creation dates. If more than 50% of in-train identities have their earliest parsed date after the cutoff, record dates cannot separate new from old records. N then falls back to the contributor rule, as for low date coverage. The job logs both.
