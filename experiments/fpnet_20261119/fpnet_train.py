@@ -178,6 +178,8 @@ def main():
     ap.add_argument('--arch-json', default=None, help='final training with given architectures, e.g. {"tf": {"d": 256, ..., "lr": 3e-4}}')
     ap.add_argument('--amp-dtype', choices=['fp16', 'bf16'], default='fp16', help='bf16 on Ampere/Ada GPUs (no GradScaler needed)')
     ap.add_argument('--epochs-wm', type=int, default=8, help='epochs of the JEPA-style world model (--models ...,wm)')
+    ap.add_argument('--eval-only', action='store_true', help='no training: train-sample vs validation metrics of the checkpoints in --ckpt-dir')
+    ap.add_argument('--ckpt-dir', type=Path, default=None)
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     dev = 'cuda' if torch.cuda.is_available() and not a.smoke else 'cpu'
     AMP = torch.bfloat16 if a.amp_dtype == 'bf16' else torch.float16   # master weights and checkpoints stay fp32
@@ -244,6 +246,11 @@ def main():
             groups.setdefault(f, []).append(i)
     rng = np.random.default_rng(17); ev = rng.choice(va_idx, min(6000, len(va_idx)), replace=False)
     ev = np.array([e for e in ev if len(groups.get(formula[target[e]], [])) >= 2])
+    # train-vs-validation gap (owner 24-11): the same isomer metrics on a fixed sample of TRAIN spectra (seen in training), same size
+    # and isomer rule as ev. A growing gap means memorisation/overfitting; a gap near zero or negative means validation is not
+    # independent of training (leakage) or not comparable. Reported per epoch and at the selected checkpoint.
+    ev_tr = np.random.default_rng(18).choice(tr_idx, min(6000, len(tr_idx)), replace=False)
+    ev_tr = np.array([e for e in ev_tr if len(groups.get(formula[target[e]], [])) >= 2])
     random_mrr = float(np.mean([np.mean([1/r for r in range(1, min(25, len(groups[formula[target[e]]]))+1)])*min(25, len(groups[formula[target[e]]]))/len(groups[formula[target[e]]]) for e in ev]))
     log(stage='isomer_eval_set', spectra=len(ev), median_group=float(np.median([len(groups[formula[target[e]]]) for e in ev])), random_mrr=random_mrr)
 
@@ -356,6 +363,32 @@ def main():
         return {'isomer_mrr25': float(np.mean(rr)), 'isomer_top1': float(np.mean([r == 1 for r in rr])), 'bit_rmse': rmse,
                 'bit_rmse_freq_baseline': rmse0, 'brier': rmse**2, 'tanimoto_at_0.5': tani}, p
 
+    def gap(tr, va):   # relative generalisation gap in %; positive = validation worse than train
+        out = {k: {'train': tr[k], 'val': va[k], 'abs': tr[k]-va[k], 'rel_pct': 100*(tr[k]-va[k])/tr[k] if tr[k] else None}
+               for k in ('isomer_mrr25', 'isomer_top1')}
+        out['bit_rmse'] = {'train': tr['bit_rmse'], 'val': va['bit_rmse'], 'abs': va['bit_rmse']-tr['bit_rmse'],
+                           'rel_pct': 100*(va['bit_rmse']-tr['bit_rmse'])/tr['bit_rmse'] if tr['bit_rmse'] else None}
+        return out
+
+    if a.eval_only:   # audit existing checkpoints (owner 24-11): train-sample vs validation metrics, no training
+        cfg0 = json.loads((a.ckpt_dir/'fpnet_config.json').read_text()); arch0 = cfg0.get('arch') or {}
+        assert cfg0['meta_dim'] == META.shape[1], (cfg0['meta_dim'], META.shape[1])
+        res = {}
+        for name, cls in (('mlp', MLP), ('tf', PeakTransformer), ('cnn', SpecCNN)):
+            f = a.ckpt_dir/f'fpnet_{name}.pt'
+            if not f.exists():
+                continue
+            mdl = cls(META.shape[1], **arch0.get(name, {})).to(dev); mdl.load_state_dict(torch.load(f, map_location=dev, weights_only=True)); mdl.eval()
+            va, _ = evaluate(mdl); tr, _ = evaluate(mdl, eset=ev_tr)
+            res[name] = {'sha256': hashlib.sha256(f.read_bytes()).hexdigest(), 'val': va, 'train_sample': tr, 'generalisation_gap': gap(tr, va)}
+            log(stage='gap_audit', model=name, **{k: v['rel_pct'] for k, v in res[name]['generalisation_gap'].items()})
+            del mdl; gc.collect()
+        (a.out/'fpnet_gap_audit.json').write_text(json.dumps({'ckpt_dir': str(a.ckpt_dir), 'production_split': a.production,
+            'exclude_file': str(a.exclude_file) if a.exclude_file else None, 'eval_spectra': len(ev), 'train_eval_spectra': len(ev_tr),
+            'random_isomer_mrr': random_mrr, 'results': res, 'device': dev, 'seconds': round(time.monotonic()-t0),
+            'definition': 'rel_pct = 100*(train-val)/train for MRR/top-1, 100*(val-train)/train for bit RMSE; train = fixed sample of TRAIN spectra'}, indent=1))
+        log(stage='done', eval_only=True); return
+
     # ---- automatic architecture search (21-11): random search + successive halving (Hyperband/ASHA style) ----
     # Selection uses only the 'nassel' half of the isomer evaluation spectra; the other half ('rep') is never seen by the
     # search and gives the unbiased number for the chosen architecture. Every trial is logged (multiplicity record).
@@ -456,8 +489,10 @@ def main():
                 nn.utils.clip_grad_norm_(model.parameters(), 1.); scaler.step(opt); scaler.update(); sched.step(); losses.append(float(loss.detach()))
                 if time.monotonic() > budget_end:
                     break
-            metrics, _ = evaluate(model)
-            hist.append({'epoch': epoch, 'train_bce': float(np.mean(losses)), 'seconds': round(time.monotonic()-te), **metrics})
+            metrics, _ = evaluate(model); trm, _ = evaluate(model, eset=ev_tr); g_ = gap(trm, metrics)
+            hist.append({'epoch': epoch, 'train_bce': float(np.mean(losses)), 'seconds': round(time.monotonic()-te), **metrics,
+                         **{'train_'+k: trm[k] for k in ('isomer_mrr25', 'isomer_top1', 'bit_rmse')},
+                         **{'gap_rel_pct_'+k: v['rel_pct'] for k, v in g_.items()}})
             log(stage='epoch', model=name, **hist[-1])
             if metrics['isomer_mrr25'] > best:
                 best = metrics['isomer_mrr25']; torch.save({k: v.detach().float().cpu() for k, v in model.state_dict().items()}, a.out/f'fpnet_{name}.pt')
@@ -470,6 +505,7 @@ def main():
             m16, p16 = evaluate(model, half=True)
             parity = {'max_abs_prob_diff_fp16_vs_fp32': float((p16-p32).abs().max()), 'isomer_mrr_fp16': m16['isomer_mrr25'], 'isomer_mrr_fp32': m32['isomer_mrr25']}
         results[name] = {'parameters': params, 'best_val': m32, 'history': hist, 'precision_parity': parity, 'arch': ARCH.get(name)}
+        results[name]['train_sample'] = evaluate(model, eset=ev_tr)[0]; results[name]['generalisation_gap'] = gap(results[name]['train_sample'], m32)
         results[name]['groups'] = {g: evaluate(model, eset=es)[0] for g, es in (('unknown', ev_unknown), ('known_analogue', ev_known)) if len(es)}
         results[name]['energy_experts'] = energy_experts(model)   # T3 (owner 21-11): experts per spectrum/energy + gate
         if nas is not None:   # unbiased numbers for the searched architecture: the half the search never saw, per group
@@ -494,7 +530,7 @@ def main():
            'arch': ARCH}
     (a.out/'fpnet_config.json').write_text(json.dumps(cfg, indent=1))
     report = {'production': a.production, 'device': dev, 'gpu': torch.cuda.get_device_name(0) if dev == 'cuda' else None, 'smoke': a.smoke,
-              'random_isomer_mrr': random_mrr, 'eval_spectra': len(ev), 'eval_unknown_spectra': len(ev_unknown), 'eval_known_analogue_spectra': len(ev_known), 'results': results, 'seconds': time.monotonic()-t0,
+              'random_isomer_mrr': random_mrr, 'eval_spectra': len(ev), 'eval_unknown_spectra': len(ev_unknown), 'eval_known_analogue_spectra': len(ev_known), 'train_eval_spectra': len(ev_tr), 'results': results, 'seconds': time.monotonic()-t0,
               'pandas_in_sys_modules': 'pandas' in sys.modules, 'torch': torch.__version__}
     (a.out/'fpnet_report.json').write_text(json.dumps(report, indent=1)); log(stage='done', **{k: v['best_val'] if 'best_val' in v else v for k, v in results.items()})
 
