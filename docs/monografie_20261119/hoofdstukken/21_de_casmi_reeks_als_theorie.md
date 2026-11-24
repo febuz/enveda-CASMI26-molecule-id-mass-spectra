@@ -29,6 +29,14 @@ Het overzicht van 2012 is daar ondubbelzinnig over: geen geautomatiseerde method
 
 Voor ons is dit de theorie achter klasse 1. Een molecuul met een referentiespectrum is vrijwel opgelost (klasse 1 in hoofdstuk 49). De vraag die overblijft is hoeveel testmoleculen in een openbare bibliotheek staan maar niet in de trainingsdata. M3 (AUDIT, 24 november) mat dat voor MassBank 2026.11: 95% van de bruikbare identiteiten staat al in `train.parquet`. Alle 250 voorbeeldnatuurstoffen van de organisator, gemeten op het testinstrument, hebben al een openbaar spectrum in de trainingsdata. De organisator heeft de openbare bibliotheken dus vrijwel volledig opgenomen; meer referenties toevoegen is hier geen verborgen hefboom. GNPS kon vanaf Kaggle niet worden opgehaald en is niet gemeten.
 
+*(Correctie 24-11, M3b.)* De voorbeeldnatuurstoffen staan met opzet in de trainingsdata. Daarom kan die meting niet zien of de organisator juist de verborgen testmoleculen uit de trainingsdata heeft gehaald. Een tweede meting (M3b, vooraf vastgelegd) keek daarom naar de 358 MassBank-identiteiten die ontbreken, en naar het jaar waarin hun spectra zijn gepubliceerd:
+
+- **Tot en met 2022:** 4.130 identiteiten staan in de trainingsdata, 8 ontbreken.
+- **2023:** 99,5% staat erin.
+- **2024 en later:** de gaten zitten vrijwel allemaal in deze recente publicaties, vooral zware natuurstoffen rond 740 Da.
+
+Dat patroon past bij een momentopname van MassBank uit ongeveer 2023, niet bij het gericht weghalen van testmoleculen. Haalt een organisator testmoleculen weg die op de voorbeelden lijken, dan ontstaan er ook gaten tussen oudere spectra, en die zijn er nauwelijks. De vooraf vastgelegde regel sloeg formeel wel aan (153 gaten bleven over na aftrek van filter en nieuwe records), maar alleen omdat de grensdatum te laat was gekozen.
+
 ### 2. Documentatie wint bij "bekende onbekenden"
 
 In 2016 kregen deelnemers een kandidatenlijst en mochten ze in categorie 3 alles gebruiken, inclusief literatuur- en referentietellingen. Het verschil was groot: ruim 30% eerste plaatsen voor de beste methoden op basis van fragmentatie alleen, 70% met metadata. De organisatoren schrijven dat referentietellingen "outperformed all individual metadata categories". Na de wedstrijd haalde een combinatie van MetFrag, CFM-ID, retentietijd en referenties 163 eerste plaatsen en 199 top-10-plaatsen op 208 uitdagingen.
@@ -111,7 +119,7 @@ met $c$ de dekking van de catalogus, $r_K$ de kans dat de voorselectie de waarhe
 
 Uit de vier wetmatigheden volgen verwachtingen die we met eigen metingen kunnen toetsen. Elk heeft al een plek in het programma.
 
-1. **Bibliotheken.** Als openbare bibliotheken testmoleculen bevatten die in de trainingsdata ontbreken, is dat de goedkoopste winst (wetmatigheid 1). M3 vond voor MassBank vrijwel geen ontbrekende identiteiten; de vooraf vastgelegde regel sluit die route voor het gemeten deel. Winst in klasse 1 moet dus uit betere matching komen, niet uit meer referenties.
+1. **Bibliotheken.** Als openbare bibliotheken testmoleculen bevatten die in de trainingsdata ontbreken, is dat de goedkoopste winst (wetmatigheid 1). M3 vond voor MassBank vrijwel geen ontbrekende identiteiten. M3b laat zien dat de gaten die er zijn bij recente publicaties horen, niet bij weggehaalde testmoleculen. Een klassementstoets met die spectra als extra referenties is voorgesteld, maar heeft een lage verwachte waarde. Winst in klasse 1 moet dus uit betere matching komen, niet uit meer referenties.
 2. **Prior per route.** Een documentatieprior met één vast gewicht verliest in klasse 3 wat ze in klasse 2 wint (wetmatigheid 3 en het model). Een rangschikker die per route een ander gewicht gebruikt, moet op CONFIRM-200 klasse 3 verbeteren zonder klasse 2 te verliezen.
 3. **Ensembles.** Een ensemble van rangschikkers met verschillende informatiekanalen moet elk afzonderlijk lid verslaan (wetmatigheid 4). H2b en H2e zijn daar de eerste ontwikkelbewijzen van; V16 is de eerste toets op het klassement.
 4. **Geen overdracht van absolute getallen.** We nemen geen percentage uit een eerdere editie over als verwachting voor het klassement. Vensters blijven gebaseerd op onze eigen gepaarde metingen.
