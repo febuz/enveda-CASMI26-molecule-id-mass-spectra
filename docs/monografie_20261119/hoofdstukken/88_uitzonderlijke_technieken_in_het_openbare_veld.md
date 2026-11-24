@@ -456,12 +456,12 @@ Dat geeft deze volgorde van toetsen. Allemaal worden ze vooraf vastgelegd in de 
 
 | prioriteit | toets | kosten | waarom eerst |
 |---|---|---|---|
-| 1 | T5 + T4: rang 1 met twee gewichten afschermen, en herordenen binnen een formuleblok met FPNet-log-likelihood | uren | goedkoop; beschermt alles wat volgt; sterkste bewijs (T5) |
+| 1 | T5 + T4: rang 1 met twee gewichten afschermen, en herordenen binnen een formuleblok met FPNet-log-likelihood | uren | goedkoop; beschermt alles wat volgt; sterkste bewijs (T5). *Stand 23-11: getest als R1/T4. R1 +0,0008 en T4 −0,0002 op het natuurproductpaneel, regel niet gehaald; de staart-herordening van Codex was eveneens negatief. Verklaring in het dossier: onze uitbreidingskandidaten worden door dezelfde rangschikker gescoord, dus er is geen fusieconflict om tegen te beschermen (AUDIT, "R1/T4 result").* |
 | 2 | gelijke scores structureel beslissen; panel kalibreren (§ 6) | uren | anders zijn alle volgende metingen ruis |
 | 3 | T2: gerichte derivatisering in twee richtingen | ≈ 2 dagen | grootste hefboom op klasse 3; past op X8 |
 | 4 | T7 + T8 + T14: fragmentverklaring zonder grootte-bias | ≈ 1 dag | onze glycosiden zijn het risico |
-| 5 | T9: training zonder kortsluiting | 1–2 CPU-dagen | voorwaarde voor elke rangschikker met gegenereerde kandidaten |
-| 6 | T1: generatief voorwaarts model met protonatieplaatsen | ≈ 1 week, plus een GPU | de enige echte isomeerscheider; ontbreekt bij ons |
+| 5 | T9: training zonder kortsluiting | 1–2 CPU-dagen | voorwaarde voor elke rangschikker met gegenereerde kandidaten. *Correctie 24-11: HX-00 vond een concrete kortsluiting van dit type. De kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. Volgens de herberekening in HX-00b is het effect klein: klasse 3 verandert hoogstens 0,003, de H2b/H2c-delta's hoogstens 0,002 (AUDIT, "HX-00 result"; bus #282).* |
+| 6 | T1: generatief voorwaarts model met protonatieplaatsen | ≈ 1 week, plus een GPU | de enige echte isomeerscheider; ontbreekt bij ons. *Correctie 24-11: inmiddels zelf getraind als T1-v2 (Kaggle-GPU). Paarnauwkeurigheid 0,775 tegen 0,7575 voor FPNet (+0,0175) en wisselconsistentie 0,597; de vooraf vastgelegde regel (≥ 0,60 / ≥ 0,60 / marge ≥ 0,04) is niet gehaald. De +0,045 op de disjuncte deelverzameling is verkennend (bus #228, #238).* |
 | 7 | T3: contrastieve encoder met lokvogels uit de eigen pool | 2–3 dagen, plus een GPU | rangschikdoel; de valkuil is bekend |
 | 8 | T10 en T11: gok op rang 2, netwerkgeleide expansie | uren tot dagen | goedkoop, maar het bewijs is het zwakst |
 

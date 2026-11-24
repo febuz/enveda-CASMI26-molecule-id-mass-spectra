@@ -20,6 +20,8 @@ De trainingsset is een samenvoeging van een aantal bronbibliotheken, aangegeven 
 
 **enveda-180** werd in de eerste analyses van dit project, op basis van de naam, voor een kleine bibliotheek gehouden. Een meting tijdens het bouwen van het vingerafdruknetwerk liet zien dat de twee enveda-bibliotheken samen 183.191 verschillende structuren bevatten, twee derde van alle structuren in de trainingsset. Een groot deel daarvan heeft geen spectrum in enige andere bibliotheek. Voor de toetsing is dit van groot belang: deze structuren zijn de beste beschikbare benadering van testmoleculen zonder openbaar spectrum.
 
+Een volledige taxonomische uitsplitsing van deze 275.810 trainingsidentiteiten, alle validatiesets en de daarop herkende moleculen (gekoppeld aan LOTUS, NPAtlas, COCONUT en `enveda-180`) is opgenomen in hoofdstuk 110, inclusief de gevolgen voor vervolgdata-uitbreidingen en methodiekkeuze.
+
 De overige bronnen zijn openbare spectrale bibliotheken, waaronder MassBank, GNPS, MoNA en de bibliotheek van Pluskal en collega's. Een controle tijdens het samenstellen van een onafhankelijke toetsset liet zien hoe sterk die overlap is: van 144.692 doorzochte MassBank-records hadden er 89.798 een structuur die ook in de trainingsset voorkomt.
 
 ### De zichtbare testset

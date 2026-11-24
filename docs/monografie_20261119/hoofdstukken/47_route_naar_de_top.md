@@ -24,7 +24,7 @@ De openbare notebooks die rond 0,49 scoren, zijn omhulsels rond een bevroren bas
 
 ## De afweging tussen overnemen en zelf bouwen
 
-> **Status 21-11 (eigenaarsbesluit, zero-trust):** de onderstaande route — openbare pijplijnonderdelen (ICEBERG/GLACIER, foldveilige openbare netwerken, fusie met de publieke 0,496-lijn) overnemen of fuseren — is op 21-11 door de eigenaar **teruggetrokken voor inzendingen** ("beschouw het als grote boobytrap totdat elk detail verklaard is en herengineerd"); de fusiekernel is verwijderd en niets is ingediend. De officiële route is uitsluitend eigen inputs (zie docs/ASSET_PROVENANCE.md). De tekst hieronder blijft staan als beschrijving van de overweging van vóór dat besluit en als leermateriaal; de opvolger is een fusie van eigen motoren, die nog niet is getoetst. *(Correctie 21-11, zie docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt B4.)*
+> **Status 21-11 (eigenaarsbesluit, zero-trust):** de onderstaande route — openbare pijplijnonderdelen (ICEBERG/GLACIER, foldveilige openbare netwerken, fusie met de publieke 0,496-lijn) overnemen of fuseren — is op 21-11 door de eigenaar **teruggetrokken voor inzendingen** ("beschouw het als grote boobytrap totdat elk detail verklaard is en herengineerd"); de fusiekernel is verwijderd en niets is ingediend. De officiële route is uitsluitend eigen inputs (zie docs/ASSET_PROVENANCE.md). De tekst hieronder blijft staan als beschrijving van de overweging van vóór dat besluit en als leermateriaal; de opvolger is een fusie van eigen motoren, die nog niet is getoetst. *(Correctie 21-11, zie docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt B4. Status 23-11, eigenaar 14:00 UTC: de fusieroute staat buiten beschouwing tot de laatste dag (14-12), alleen als dan GPU-capaciteit overblijft; zie ook hoofdstukken 45, 54, 55 en 58.)*
 
 Er zijn twee manieren om deze onderdelen te benutten. De eerste is de openbare pijplijn integraal overnemen en daarop verder bouwen. Veel teams doen dat: honderden teams staan op precies dezelfde publieke score van 0,492. De tweede is de onderdelen afzonderlijk in het eigen systeem opnemen en elk ervan toetsen.
 
@@ -53,7 +53,7 @@ Elke stap krijgt dezelfde behandeling: een vooraf vastgelegde verwachting, een m
 De documentatieprior was de eerste gemeten stap: V5 en V5b scoorden beide 0,284 tegenover 0,263 voor V4. Dat is een waargenomen totaalverschil van +0,021 publieke MRR. De gelijke afgeronde score levert geen aantoonbaar extra voordeel van de twee V5b-vlaggen; zij bewijst niet dat iedere voorspelling identiek bleef. Deze cijfers beschrijven samengestelde versies op het openbare beoordelingsdeel, geen geïsoleerde causale bijdrage van iedere interne stap.
 
 <!-- VERSION_FACTS:START official_ladder -->
-Peildatum officiële scores: 2026-11-23T17:33:22.957213+00:00. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.
+Peildatum officiële scores: 2026-11-24T00:05:22.177584+00:00. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.
 
 | Versie | Configuratie | Publieke MRR@25 | Bewijs |
 |---|---|---:|---|
@@ -69,18 +69,21 @@ Peildatum officiële scores: 2026-11-23T17:33:22.957213+00:00. De tabel bevat pu
 | V11 | Harde uitbreidingspoort | 0,328 | Kaggle-ref 58726472 |
 | V12 | Eigen PubChem-kanaal | 0,341 | Kaggle-ref 58734466 |
 | V13 | Nulprior voor uitbreiding | 0,335 | Kaggle-ref 58745805 |
-| V14 | H1-PCP300: priorbewust prefilter | Nog geen score | Lopende proef; geen scorebewijs |
+| V14 | H1-PCP300: priorbewust prefilter (300) | Nog geen score | Kaggle-ref 58794398 (in beoordeling) |
+| V15 | H1-PCP150: priorbewust prefilter (150) | Nog geen score | Kaggle-ref 58795195 (in beoordeling) |
+| V16 | H2b_ens_all3 + PCP300 | Nog geen score | Kaggle-ref 58801148 (in beoordeling) |
+| V17 | H2b_ens_all3 + H1b LLR/NP-Likeness | Nog geen score | Kaggle-ref 58801152 (in beoordeling) |
 <!-- VERSION_FACTS:END official_ladder -->
 
 **Duiding bij de momentopname van 23 november 2026.** De reeks bevat ook regressies. V8 haalde 0,294 en bleef onder V7 met 0,009. Zonder de V4-poort kwam V9 op 0,313. V10 voegde kandidaatuitbreiding en een ouderprior toe en bereikte 0,334. De hardere uitbreidingspoort van V11 kostte tegenover V10 0,006. V12 met het eigen PubChem-kanaal staat op 0,341, de hoogste officiële score van deze momentopname. V13 met nulprior voor uitbreidingskandidaten haalde 0,335: +0,001 tegenover V10 en −0,006 tegenover V12. Verschillende ingrepen en referentieversies mogen niet als één gecontroleerde groeireeks worden geïnterpreteerd.
 
-De vernieuwde ontwikkelmetingen maken bovendien duidelijk waarom de oude proxywaarden te optimistisch waren. In de novel-conditie kon de waarheidsrij eigen catalogusmetadata behouden. De gecorrigeerde HX-00-behandeling verwijdert die voordelen, houdt de klasseweging op 0,25/0,20/0,55 en registreert identiteit-/modelblootstelling. Het schone ontwikkelpaneel levert nog geen stressbevestiging. Hogere ontwikkelscores worden daarom niet rechtstreeks naar een voorspeld leaderboardgetal vertaald.
+De vernieuwde ontwikkelmetingen maken bovendien duidelijk waarom de oude proxywaarden te optimistisch waren. In de novel-conditie kon de waarheidsrij eigen catalogusmetadata behouden. De gecorrigeerde HX-00-behandeling verwijdert die voordelen, houdt de klasseweging op 0,25/0,20/0,55 en registreert identiteit-/modelblootstelling. Het schone ontwikkelpaneel levert nog geen stressbevestiging. Hogere ontwikkelscores worden daarom niet rechtstreeks naar een voorspeld leaderboardgetal vertaald. *(Correctie 24-11: de gecorrigeerde behandeling verwijderde die voordelen niet helemaal. De kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De productierangschikker scoort in klasse 3 0,0508 → 0,0498 op T2u en 0,243 → 0,241 op H1-PCP300. De conclusies blijven staan, maar het blijven hergebruikte DEV-panelen zonder onafhankelijke bevestiging. Bron: AUDIT, "HX-00 result"; bus #282.)*
 
-V14-H1-PCP300 onderzoekt een vast, priorbewust PubChem-prefilter: 300 kandidaten uit het volledige massavenster op z(fp) plus 0,3 maal de prior. De finale rangschikkingsprior blijft 0,15. De gecorrigeerde vergelijking met de PC150-ontwikkelbaseline gaf +0,01586 gewogen MRR-proxy; de vooraf gebruikte bootstrapondergrens was +0,00956. Deze cijfers zijn ontwikkeldiagnostiek. De officiële V14-score is nog onbekend; de productierun en automatische inzendingscontrole worden afzonderlijk gelogd. Een geslaagde ontwikkelgrens is geen reeds behaalde leaderboardwinst.
+V14-H1-PCP300 (Kaggle-ref 58794398) en de zusterproef V15-H1-PCP150 (Kaggle-ref 58795195) onderzoeken een vast, priorbewust PubChem-prefilter: respectievelijk 300 en 150 kandidaten uit het volledige massavenster op z(fp) plus 0,3 maal de prior. De finale rangschikkingsprior blijft 0,15. De gecorrigeerde vergelijking van PCP300 met de PC150-ontwikkelbaseline gaf +0,01586 gewogen MRR-proxy; de vooraf gebruikte bootstrapondergrens was +0,00956. Deze cijfers zijn ontwikkeldiagnostiek. De officiële scores van V14 en V15 zijn nog in beoordeling (`PENDING`); een geslaagde ontwikkelgrens is geen reeds behaalde leaderboardwinst.
 
 De negatieve proeven blijven eveneens onderdeel van de onderbouwing. De vaste LambdaRank/XE-NDCG-menging verloor op de conservatiefste ontwikkelproxy 0,02180 schoon en 0,01584 onder verstoring. R+fp gebruikte al drie LambdaRank-seeds. Meer modellen combineren bleek in die proef dus geen verbetering. De neurale student, de conditionele route en de historische LLM-vergelijking uit hoofdstukken 106–107 blijven afzonderlijke onderzoekslijnen totdat hun uitvoer en effectmetingen beschikbaar zijn.
 
-![Figuur 47.1. Officiële publieke MRR@25 tot en met V13, uit het centrale versieregister. V14 is apart vermeld zonder balk of fictieve score. De figuur bevat geen goudgrens of ontwikkelproxies.](figuren/fig01_klassement_ladder.png)
+![Figuur 47.1. Officiële publieke MRR@25 tot en met V13, uit het centrale versieregister. V14 en V15 zijn apart vermeld zonder balk of fictieve score zolang hun beoordeling loopt. De figuur bevat geen goudgrens of ontwikkelproxies.](figuren/fig01_klassement_ladder.png)
 
 ## Een tussenstap: twee systemen samenvoegen
 

@@ -91,3 +91,53 @@ Uit deze overwegingen volgt een concreet onderzoeksprogramma in vier stappen, op
 **Stap vier: quantumcomputing voor de actieve ruimte.** Alleen als stap drie een aantoonbare winst oplevert, heeft het zin de nauwkeurigheid van de energetica voor de moeilijkste gevallen verder op te voeren, en daarvoor kan een hybride quantum-klassieke berekening van de actieve ruimte worden onderzocht. Begin op een klassieke simulator om de code te controleren, en vergelijk op hardware met de klassieke referentie op dezelfde actieve ruimte.
 
 Deze volgorde is niet ingegeven door scepsis tegenover quantumcomputing. Zij volgt uit de eis dat elke stap een meetbare bijdrage moet leveren aan de vraag die er werkelijk toe doet: staat het juiste molecuul bovenaan? De microscopische wereld is de bron van al het onderscheidende signaal in een spectrum. Hoe nauwkeuriger we haar begrijpen en hoe beter we haar in een model brengen, hoe meer van dat signaal we benutten. Maar elke verfijning moet haar waarde bewijzen op spectra die het model nog niet gezien heeft.
+
+## Omkeren of raden: een vergelijking met SHA-256, en wat dat zegt over 100 procent
+
+Molecuulidentificatie lijkt op het omkeren van een functie. Uit de uitkomst, het spectrum, moet de invoer, de structuur, worden teruggevonden. Een vergelijking met de cryptografische hashfunctie SHA-256 maakt duidelijk waarom dat bij spectra wél stap voor stap kan, en waarom 100 procent toch buiten bereik blijft.
+
+**SHA-256 is ontworpen om niet om te keren.**
+
+- **Klassiek raden:** een invoer zoeken die een gegeven uitkomst van 256 bits oplevert, vraagt ongeveer 2^256 pogingen. Dat is meer dan 10^77.
+- **Grover:** een kwantumcomputer met het zoekalgoritme van Grover brengt dat terug tot ongeveer 2^128 opeenvolgende evaluaties van een omkeerbare SHA-256-schakeling, rond 3 × 10^38. Schattingen in de literatuur noemen ruwweg 2.400 logische qubits voor zo'n schakeling, en vele miljoenen fysieke qubits met foutcorrectie.
+- **Het knelpunt is de duur, niet het aantal qubits.** Zelfs met een miljard Grover-iteraties per seconde duurt het ongeveer 10^22 jaar, en parallelle machines helpen alleen met de wortel van hun aantal.
+- **Stap voor stap meten helpt niet.** Wie elke ronde van SHA-256 apart uitrekent en de tussenantwoorden meet, laat de superpositie instorten en valt terug op klassiek raden. Met slimme uncomputation kun je qubits besparen, maar dat kost meer rekendiepte, en nooit minder evaluaties.
+- **Een wiskundige ondergrens.** Voor ongestructureerd zoeken is bewezen dat geen kwantumalgoritme minder dan ongeveer 2^128 evaluaties nodig heeft. Een kortere weg zou alleen bestaan als SHA-256 een uitbuitbare structuur heeft, en die is niet bekend.
+- **Hashes zijn geen sleutels.** Digitale handtekeningen op elliptische krommen (ECDSA, secp256k1) zijn wél kwetsbaar voor een kwantumcomputer. Het algoritme van Shor lost het onderliggende discrete-logaritmeprobleem in polynomiale tijd op, met schattingen rond enkele duizenden logische qubits. De dreiging voor sleutels en die voor hashes zijn dus wezenlijk verschillend.
+
+**Fragmentatie is niet ontworpen om niet om te keren.** Het verschil met massaspectrometrie is fundamenteel. Een molecuul breekt volgens chemische regels: zwakke bindingen eerst, stabiele ionen en neutrale verliezen met bekende massa's. Daarom werkt stapsgewijs terugredeneren, met fragmentatiebomen, toegekende subformules en de fragmentkenmerken uit hoofdstuk 52, wél. Het spectrum is geen cryptografische hash, maar een samenvatting met structuur.
+
+Die samenvatting is wel verliesgevend. Verschillende isomeren kunnen een vrijwel identiek spectrum geven, zoals positie-isomeren van een substituent op een ring. Dat zijn botsingen die geen rekenkracht oplost, want de informatie zit niet in de meting. Daarnaast spelen meetruis, fouten in de referentielabels en structuren die in geen enkele kandidatenlijst staan. Er bestaat dus een onherleidbare foutvloer, de Bayes-grens van deze taak. 100 procent is in principe onbereikbaar. Het realistische doel is die vloer zo dicht mogelijk naderen.
+
+**Waar kwantumrekenen wel helpt.** Kandidaten zoeken is geen knelpunt: een massavenster in 10^8 structuren doorzoeken kost klassiek milliseconden. De mogelijke winst zit in de natuurkunde van de fragmentatie zelf. Spectra rechtstreeks uit de kwantumchemie voorspellen kan nu al op klassieke computers, maar kost per molecuul uren tot dagen. Foutgecorrigeerde kwantumcomputers zouden de elektronenstructuur van fragmenten en overgangstoestanden goedkoper kunnen berekenen. De openbare routekaarten noemen de eerste nuttige foutgecorrigeerde systemen rond 2029–2030. Voor bibliotheken van miljoenen kandidaten is dat eerder een kwestie van de jaren dertig.
+
+**De les van handschriftherkenning.** De herkenning van handgeschreven cijfers (MNIST) laat zien hoe zo'n curve verloopt:
+
+| Jaar | Fout op MNIST | Methode |
+|---|---|---|
+| ~1989 | ~5% | vroege neurale netwerken |
+| 1998 | 0,95% | LeNet-5 |
+| 2012 | 0,23% | ensemble van convolutionele netwerken |
+| 2020+ | ~0,15–0,2% | moderne netwerken |
+
+Eerst halveert de fout om de paar jaar. Daarna vlakt de curve af bij een vloer van onduidelijke en verkeerd gelabelde cijfers. 100 procent is nooit gehaald, omdat sommige cijfers ook voor mensen dubbelzinnig zijn.
+
+**Een schatting voor deze taak.** De beste publieke MRR@25 in deze wedstrijd is in november 2026 0,552, dus een fout van 0,45. *(Correctie 24-11: op 23-11 stond de top van het publieke klassement op ongeveer 0,554. De afgeronde fout van 0,45 en de rekensom hieronder veranderen daardoor niet wezenlijk.)* Neem aan dat de fout, net als bij MNIST in zijn snelle fase, elke drie jaar halveert, met een onherleidbare vloer van 2 tot 5 procent. Dan volgt:
+
+| Scenario (halveringstijd) | MRR ≈ 0,90 | MRR ≈ 0,95 |
+|---|---|---|
+| Snel (2 jaar) | ca. maart 2031 | ca. maart 2033 |
+| Midden (3 jaar) | ca. mei 2033 | ca. mei 2036 |
+| Traag (5 jaar) | ca. september 2037 | ca. september 2042 |
+
+Daarna stagneert de curve op de vloer. Dit zijn scenario's, geen voorspellingen.
+
+De drijvende kracht is waarschijnlijk niet rekenkracht alleen. Ook nodig zijn:
+
+- meer geannoteerde spectra van natuurproducten;
+- betere dekking van kandidaten voor nieuwe stoffen;
+- betere voorwaartse modellen, en later kwantumchemische fragmentatiemodellen.
+
+Rekenkracht is voor de klassieke stappen al grotendeels beschikbaar. Een bibliotheek van een miljard voorspelde spectra kost met een snel voorwaarts model op een GPU ongeveer 10 milliseconden per spectrum, ofwel ruwweg 10^7 GPU-seconden. Dat is enkele weken op een eigen server met zes GPU's. Het past niet binnen een Kaggle-sessie, maar is als vervolgonderzoek nu al uitvoerbaar.
+
+De werkwijze van deze monografie volgt daaruit: nu een resultaat vastleggen met de beschikbare rekenkracht en data, en de weg naar de foutvloer expliciet maken als toekomstig werk. Elke stap blijft meetbaar, met een vooraf vastgelegde verwachting.

@@ -20,7 +20,7 @@ De methoden hangen samen. Een spectrum is de uitkomst van een fysisch proces, ee
 
 met ν een trillingsfrequentie en *s* het aantal effectieve vrijheidsgraden van het ion. De nauwkeuriger RRKM-theorie verfijnt dit met de toestandsdichtheden van het ion en de overgangstoestand, maar de kwalitatieve les is dezelfde. Het instrument kijkt binnen een vast tijdvenster. Een hogere botsingsenergie geeft een hogere interne energie, dus snellere en meer opeenvolgende breuken binnen dat venster.
 
-Een reeks spectra bij 20, 40 en 60 eV is daarom een momentopname van dezelfde reactie op drie "tijdstippen" van de fragmentatie. De energie speelt de rol van tijd. *(Nuance 21-11: dit is een bruikbare analogie, geen fysische gelijkstelling — de scherpste formulering is die van hoofdstuk 59 ("energie is een interventie, geen klok") en hoofdstuk 70: de laboratoriumenergie is niet de interne energie, en in beam-CID verandert zij de verdeling P(E) terwijl het observatievenster vast blijft. Zie ook docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt B1 en D2.)*
+Een reeks spectra bij 20, 40 en 60 eV is daarom een momentopname van dezelfde reactie op drie "tijdstippen" van de fragmentatie. In een analogie speelt de energie de rol van tijd: zij markeert drie momentopnamen, maar is zelf geen klok. *(Nuance 21-11: dit is een bruikbare analogie, geen fysische gelijkstelling — de scherpste formulering is die van hoofdstuk 59 ("energie is een interventie, geen klok") en hoofdstuk 70: de laboratoriumenergie is niet de interne energie, en in beam-CID verandert zij de verdeling P(E) terwijl het observatievenster vast blijft. Zie ook docs/BETWISTING_MONOGRAFIE_ZCODE_2026-11-21.md, punt B1 en D2.)*
 
 **Breakdown-curves.** Uit die reeks volgen voorspelbare patronen:
 
@@ -174,7 +174,7 @@ Uit de theorie volgt een vaste volgorde. Elke stap gebruikt de uitvoer van de vo
 5. **Wereldmodel:** latente voorwaartse score als extra signaal, met wereldtoetsen als kwaliteitsbewijs.
 6. **Rangschikker:** klassengemengd, met documentatieprior, minder leunend op de bibliotheek naarmate de theorie sterker wordt.
 7. **Kandidaatlagen:** PubChem en de biochemische uitbreiding, met de rangschikker als filter.
-8. **Fusie** met de openbare pijplijn, eventueel met gewichten per molecuul uit gekalibreerde banden. *(Status 21-11: teruggetrokken door eigenaarsbesluit — zero-trust; de fusiekernel is verwijderd en deze stap is voor inzendingen gesloten. Opvolger: fusie van eigen motoren, na de fresh-panel-toets.)*
+8. **Fusie** met de openbare pijplijn, eventueel met gewichten per molecuul uit gekalibreerde banden. *(Status 21-11: teruggetrokken door eigenaarsbesluit — zero-trust; de fusiekernel is verwijderd en deze stap is voor inzendingen gesloten. Opvolger: fusie van eigen motoren, na de fresh-panel-toets. Status 23-11: buiten beschouwing tot de laatste dag (14-12), alleen als GPU-capaciteit overblijft; de voorbereiding is vastgelegd in het AUDIT-dossier ("Owner decision fusion").)*
 
 ## 8. De testreeks
 
@@ -191,8 +191,8 @@ Elke methode krijgt een vooraf vastgelegde toets met een beslisregel, een panel 
 | T7 | Wereldmodel en drie wereldtoetsen | Validatie, per groep | Elke wereldtoets ≥ 0,2 boven het nulmodel, ≥ 60% in de goede richting | eigen server | Claude | klaar voor 22-11 |
 | T8 | Kruissyndroom voor contaminanten (QEC-2) | S1 + test, zonder labels | Aandeel verwijderde terugkerende pieken; effect als T1 | Kaggle-CPU | Claude | na T1 |
 | T9 | Biochemische uitbreiding: terugvinden en rang van nieuwe stoffen | Vers panel (waarheid uit de catalogus) | Gewonnen juiste eerste antwoorden > verloren | Kaggle-CPU | Claude | na het verse panel |
-| T10 | PubChem-kanaal met formulegrens en voorselectie | Vers panel | Als T9 | Kaggle-CPU | Codex | loopt (dekking) |
+| T10 | PubChem-kanaal met formulegrens en voorselectie | Vers panel | Als T9 | Kaggle-CPU | Claude | ingediend als V12: publiek +0,007 tegen V10, adoptieregel (≥ +0,020) niet gehaald; dekking 98,1% (M1); voorselectie onderzocht in H1 *(correctie 23-11, zcode: hier stond "Codex, loopt (dekking)")* |
 | T11 | Opnieuw: rangschikker met bibliotheek-dropout, na T3–T7 | Vers panel | Niet-inferieur en ≥ 30% minder bibliotheekafhankelijk | Kaggle-CPU | Claude | na T3–T7 |
 | T12 | Zekere routering (≥ 0,9 / ≤ 0,1) naar specialisten | Vers panel | ≥ +0,011, geen groep slechter | Kaggle-CPU | Claude | na het verse panel |
 
-**Bevestiging.** De winnaars van T1–T12 gaan samen naar het verse bevestigingspaneel van Codex: 1.000 ontwikkel- en 200 afgesloten controle-identiteiten, met ringskeletten die disjunct zijn van de training. Pas na die ene bevestiging komen ze in het inzendnotebook, met een vooraf vastgelegd venster op het klassement.
+**Bevestiging.** De winnaars van T1–T12 gaan samen naar het verse bevestigingspaneel van Codex: 1.000 ontwikkel- en 200 afgesloten controle-identiteiten, met ringskeletten die disjunct zijn van de training. Pas na die ene bevestiging komen ze in het inzendnotebook, met een vooraf vastgelegd venster op het klassement. *(Correctie 24-11: in de praktijk is van deze volgorde afgeweken. V14 en V15 (23-11) en V16 en V17 (24-11) zijn op besluit van de eigenaar als verkennende externe toetsen ingediend, zonder deze bevestiging. Bij V14 en V15 was de kalibratiepoort niet gehaald. Alle vier staan nog op PENDING. CONFIRM-200 is pas sinds de voltooiing van FPNet-foldsafe-v5 (23-11, rond 22:04 UTC) bruikbaar en is nog niet gescoord. Bron: AUDIT, "Z1 outcome"; bus #259, #264 en #265.)*

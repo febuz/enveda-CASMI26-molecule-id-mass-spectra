@@ -1,5 +1,11 @@
 # Waarom hybride identificatie nauwkeuriger en efficiënter kan worden
 
+**Waarom meerdere modellen soms helpen**
+
+Denk aan twee onderzoekers die dezelfde moeilijke spectra beoordelen. Hun samenwerking helpt vooral als zij verschillende fouten maken. Twee modellen die telkens hetzelfde verkeerde molecuul kiezen, leveren samen weinig nieuwe informatie. Een extra model kan ook trager zijn dan zijn kleine winst rechtvaardigt.
+
+We onderzoeken daarom drie afzonderlijke mogelijkheden: voorspellingen combineren, een goedkoper model van een duurder model laten leren, of alleen moeilijke queries extra laten berekenen. De theorie hieronder geeft voorwaarden voor mogelijke winst. De winst en de totale rekentijd moeten vervolgens op dezelfde bevroren queries worden gemeten.
+
 ## Centrale onderzoekshypothese
 
 De onderzoekshypothese is dat een systeem met chemische kandidaatgeneratie, gespecialiseerde voorspellers, een compacte neurale student en een gemeten beslisbeleid een gunstiger verhouding tussen identificatiekwaliteit en rekentijd kan bereiken dan één onveranderlijke scoringsroute. Het mechanisme is niet uitsluitend meer modelcapaciteit. De verwachte meerwaarde ontstaat wanneer verschillende componenten aanvullende informatie benutten, fouten op andere moleculen maken en alleen worden aangeroepen wanneer hun verwachte rangwinst hun kosten rechtvaardigt.

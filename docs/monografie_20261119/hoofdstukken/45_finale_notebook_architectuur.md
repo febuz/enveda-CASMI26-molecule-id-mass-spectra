@@ -186,6 +186,8 @@ De opdrachtgever formuleerde voor de rekenplaatsing een eenvoudig principe: zwar
 
 ## Het fusienotebook: twee pijplijnen in één sessie
 
+> **Status 21-11 (eigenaarsbesluit, zero-trust):** het fusienotebook is teruggetrokken vóór enige inzending; de kernel `casmi26-fusion-helios496` is verwijderd. Niets uit deze sectie is ooit ingediend. De tekst blijft staan als technische documentatie van het ontwerp en als leermateriaal (deadline-architectuur, terugvalgedrag); de opvolger is een fusie van eigen motoren. *Status 23-11 (eigenaar, 14:00 UTC):* de route staat niet langer afgesloten, maar buiten beschouwing tot de laatste dag (14-12), en alleen als dan GPU-capaciteit overblijft. De voorbereiding is vastgelegd in het AUDIT-dossier ("Owner decision fusion"): openbare cellen ongewijzigd, bronnen- en licentiecontrole, een ontwerp met een strikt eigen fase en een reserve van 900 s, venster 0,476–0,530. Er is nog niets gebouwd of ingediend.
+
 Naast het eigen notebook is een tweede inzendingsvorm gebouwd: het fusienotebook. Het voert het sterkste openbare notebook ongewijzigd uit en daarnaast het eigen systeem, en voegt hun antwoordlijsten samen volgens de regel uit hoofdstuk 47. De opbouw volgt uit één harde randvoorwaarde: de hele sessie, met beide systemen, moet binnen negen uur klaar zijn.
 
 **Cel 0: de sessieklok.** De eerste cel schrijft het starttijdstip van de sessie naar een bestand. Elke latere tijdsbeslissing rekent vanaf dat ene tijdstip, ook die van de openbare pijplijn.
@@ -201,3 +203,5 @@ Naast het eigen notebook is een tweede inzendingsvorm gebouwd: het fusienotebook
 **De fusiecel.** De laatste cel voegt de twee lijsten samen. De officiële sleutels van de eigen kandidaten komen al uit het eigen systeem. Alleen de openbare kandidaten moeten nog worden genormaliseerd. Dat gebeurt parallel over de beschikbare processorkernen en, als dat in de afgeschermde omgeving niet mag, serieel. De cel heeft een harde deadline van 31.900 seconden na de start van de sessie. Is die deadline bereikt voordat alles klaar is, dan schrijft de cel niets en blijft het openbare antwoord staan. Een fusie die slaagt, schrijft eerst een tijdelijk bestand, controleert dat elke testmolecule precies één regel heeft, en vervangt pas daarna het antwoord.
 
 Het ontwerpprincipe is dat het fusienotebook in het slechtste geval het openbare notebook is, met iets minder rekentijd. Elke stap die kan falen, valt terug op het openbare antwoord in plaats van de inzending te breken. Die eigenschap is niet vanzelf ontstaan. De eerste versie liet het eigen systeem na de openbare pijplijn draaien en zou in de echte herberekening nooit aan bod zijn gekomen, zoals hoofdstuk 47 beschrijft.
+
+![Figuur 8. Tijdsverdeling van het fusienotebook in de verborgen herberekening: eerst het eigen systeem, dan de ongewijzigde openbare pijplijn, waarvan de tijdsgrenzen zes minuten zijn vervroegd, en tot slot de fusie vóór de harde deadline.](figuren/fig08_fusie_tijdlijn.png)

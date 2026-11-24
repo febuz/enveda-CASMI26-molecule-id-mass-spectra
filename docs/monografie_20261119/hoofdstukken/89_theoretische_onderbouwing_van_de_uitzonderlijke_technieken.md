@@ -1,5 +1,11 @@
 # Theoretische onderbouwing van de uitzonderlijke technieken
 
+**Zo leest u de technische afleidingen**
+
+Elke techniek probeert één concreet probleem op te lossen. Een voorwaarts model vraagt of een structuur het gemeten spectrum kan verklaren. Een contrastief model leert welke spectra en structuren bij elkaar horen. Een kandidaatgenerator zoekt mogelijke antwoorden die nog niet in de lijst staan. Een validatieproef onderzoekt of een verbetering ook op andere moleculen standhoudt.
+
+De volgende formules beschrijven deze taken precies. Zij maken ook zichtbaar waar een methode kan falen. Een model dat oefenlokvogels herkent aan hun herkomst kan bijvoorbeeld goed scoren zonder de moeilijke verschillen tussen echte moleculen te leren. Daarom koppelen we iedere afleiding aan de benodigde controle.
+
 Hoofdstuk 88 catalogiseerde zestien technieken uit het openbare veld die wezenlijk anders zijn dan wat de publieke lijn doet en dan wat wij doen. Dit hoofdstuk geeft hun theoretische onderbouwing. Per techniek beantwoorden we drie vragen:
 
 - **Werking:** waarom zou dit werken, en onder welke aannames?
@@ -34,7 +40,9 @@ $$
 R=1+\mathrm{Bin}(N,q),\qquad \mathbb E[1/R]=\frac{1-(1-q)^{N+1}}{(N+1)\,q}
 $$
 
-met $\hat q\approx 0{,}0046$ voor onze brede expansie.
+met $\hat q\approx 0{,}0046$ voor het ongecorrigeerde T9-paneel (en $\hat q_{\mathrm{corr}}\approx 0{,}0219$ onder de productietrouwe herijking zonder COCONUT-vlag; zie de correctienoot in hoofdstuk 83, § 3).
+
+*(Correctie 24-11: drie voorbehouden gelden voor alle verdere toepassingen van dit model in dit hoofdstuk. Ten eerste is $\mathbb E[1/R]$ hier de onafgekapte verwachte reciproque rang; MRR@25 telt een waarheid buiten rang 25 als nul, dus beide maten vallen alleen samen als $R\le 25$ vrijwel zeker is (voorbehoud Codex, bus #257). Ten tweede is de verhouding $\hat q_{\mathrm{corr}}/\hat q\approx 4{,}7$ geen causaal kenmerkeffect. Ten derde droegen de kenmerken rk en fusion nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De conclusies blijven staan, maar het gaat om hergebruikte DEV-panelen zonder onafhankelijke bevestiging. Bron: AUDIT, "HX-00 result"; bus #257 en #282.)*
 
 ## 2. Generatieve tegenover discriminatieve training van een voorwaarts model (T1)
 
@@ -48,25 +56,25 @@ $$
 
 Er zijn twee manieren om het model te trainen.
 
-**Generatief** maximaliseert het $\log p(x\mid G^\*)$ voor de *ware* structuur $G^\*$. Dat is precies de keuze in notebook 143220803. Het model leert dan alleen de spectrale term. Priors (documentatie, ouder, natuurproduct) kunnen er expliciet en afzonderlijk bij worden opgeteld.
+**Generatief** maximaliseert het $\log p(x\mid G^{\ast})$ voor de *ware* structuur $G^{\ast}$. Dat is precies de keuze in notebook 143220803. Het model leert dan alleen de spectrale term. Priors (documentatie, ouder, natuurproduct) kunnen er expliciet en afzonderlijk bij worden opgeteld.
 
-**Discriminatief** traint het een softmax over de waarheid en een verzameling opgesomde isomeren $\mathcal E(G^\*)$:
+**Discriminatief** traint het een softmax over de waarheid en een verzameling opgesomde isomeren $\mathcal E(G^{\ast})$:
 
 $$
-\mathcal L_{\mathrm{disc}}=-\log\frac{\exp s(x,G^\*)}{\sum_{G\in\{G^\*\}\cup\mathcal E(G^\*)}\exp s(x,G)} .
+\mathcal L_{\mathrm{disc}}=-\log\frac{\exp s(x,G^{\ast})}{\sum_{G\in\{G^{\ast}\}\cup\mathcal E(G^{\ast})}\exp s(x,G)} .
 $$
 
 De optimale score van dit verlies is, op een constante na (eigen afleiding),
 
 $$
-s^\*(x,G)=\log p(x\mid G)+\log\pi_{\mathcal E}(G)
+s^{\ast}(x,G)=\log p(x\mid G)+\log\pi_{\mathcal E}(G)
 $$
 
 Hier is $\pi_{\mathcal E}(G)$ de kans dat $G$ de waarheid is *binnen de opgesomde verzameling*. Opgesomde isomeren zijn grotendeels onnatuurlijk: substituenten op posities waar enzymen ze zelden zetten. Dan is $\log\pi_{\mathcal E}(G)$ in wezen een **"lijkt-echt"-prior**. Het netwerk kan zijn verlies verlagen zonder het spectrum te gebruiken, door te leren welke structuren er echt uitzien.
 
 Precies dat zag de auteur. Na de overstap naar generatieve training daalde de top-1 tussen *alle* opgesomde kandidaten van 0,46 naar 0,26. Tegelijk steeg de nauwkeurigheid tussen *echte* paren van 0,598 naar 0,640. De eerste maat beloont de echtheidsprior, de tweede alleen spectraal bewijs.
 
-**Waarom de echtheidsprior bij ons misplaatst is.** In onze pijplijn komen de kandidaten uit drie bronnen: PubChem, COCONUT en biosynthetische expansie. Bij ontwerp zijn dat allemaal "echte" of biosynthetisch plausibele structuren. Een prior die geleerd is op de verdeling van de opsomming $\pi_{\mathcal E}$, past dus niet op de verdeling bij inferentie. Hij zou bovendien dubbel tellen met onze eigen documentatie- en ouderprior. Generatieve training houdt de termen gescheiden. Dat is in feite de bekende scheiding tussen **likelihood en prior** die ook de fragmentatiebomen van SIRIUS formaliseren als MAP-schatting, $T^\*=\arg\max_T P(T)\,P(\mathcal D\mid T)$ [29].
+**Waarom de echtheidsprior bij ons misplaatst is.** In onze pijplijn komen de kandidaten uit drie bronnen: PubChem, COCONUT en biosynthetische expansie. Bij ontwerp zijn dat allemaal "echte" of biosynthetisch plausibele structuren. Een prior die geleerd is op de verdeling van de opsomming $\pi_{\mathcal E}$, past dus niet op de verdeling bij inferentie. Hij zou bovendien dubbel tellen met onze eigen documentatie- en ouderprior. Generatieve training houdt de termen gescheiden. Dat is in feite de bekende scheiding tussen **likelihood en prior** die ook de fragmentatiebomen van SIRIUS formaliseren als MAP-schatting, $T^{\ast}=\arg\max_T P(T)\,P(\mathcal D\mid T)$ [29].
 
 ### 2.2 Waarom positie-isomeren moeilijk zijn, en waarom de protonatieplaats helpt
 
@@ -134,12 +142,12 @@ De sterkste bevinding uit het veld was een negatief resultaat (hoofdstuk 88, T3)
 Laat de negatieven getrokken worden uit een verdeling $q(m)$ en de positieven uit $p_{\mathrm{train}}(m)$. De optimale criticus van InfoNCE is dan (eigen afleiding, naar [1])
 
 $$
-s^\*(x,m)=\log\frac{p(m\mid x)}{q(m)}+c(x)=\log p(x\mid m)+\log p_{\mathrm{train}}(m)-\log q(m)+c'(x).
+s^{\ast}(x,m)=\log\frac{p(m\mid x)}{q(m)}+c(x)=\log p(x\mid m)+\log p_{\mathrm{train}}(m)-\log q(m)+c'(x).
 $$
 
 Er zijn twee gevallen.
 
-**$q=p_{\mathrm{train}}$** (negatieven uit dezelfde verdeling als de positieven). De twee priortermen vallen weg en $s^\*=\log p(x\mid m)$. Het model leert dan de zuivere likelihood. Dat is de gewenste situatie.
+**$q=p_{\mathrm{train}}$** (negatieven uit dezelfde verdeling als de positieven). De twee priortermen vallen weg en $s^{\ast}=\log p(x\mid m)$. Het model leert dan de zuivere likelihood. Dat is de gewenste situatie.
 
 **$q\ne p_{\mathrm{train}}$.** Dan bevat de score de term $\log p_{\mathrm{train}}(m)-\log q(m)$. Dat is een **herkomstterm**: hij beloont structuren die vaak als waarheid en zelden als lokvogel voorkomen.
 
@@ -147,8 +155,8 @@ In het notebook was $q$ geconcentreerd op de bibliotheek. Bij inferentie liggen 
 
 De oplossing van de auteur volgt direct uit deze afleiding:
 
-- trek negatieven uit **de verdeling van de kandidaten bij inferentie** (de pool), zodat $q\approx r$ (de poolverdeling) en de herkomstterm constant wordt binnen een lijst;
-- controleer met een **leeg spectrum**: als $f(x)$ geen informatie draagt, moet $s^\*$ alleen nog de herkomstterm meten, en die moet binnen de pool vlak zijn.
+- trek negatieven uit **de verdeling van de kandidaten bij inferentie** (de pool), zodat $q\approx r$ (de poolverdeling). Dit kan de mismatch verkleinen, maar maakt de herkomstterm niet vanzelf constant. Daarvoor is aanvullend nodig dat de verhouding van de positieve trainingsprior tot de negatieve samplingprior binnen die lijst constant is;
+- controleer met een **leeg spectrum**: als $f(x)$ geen informatie draagt, moet $s^{\ast}$ alleen nog de herkomstterm meten, en die moet binnen de pool vlak zijn.
 
 **De algemene les.** Dezelfde mechaniek geldt voor elke discriminatief getrainde rangschikker, ook voor onze boomrangschikker (T9, paragraaf 9). Elk kenmerk dat met de herkomst van de waarheid correleert, wordt geleerd als die herkomst in de training anders verdeeld is dan bij inferentie.
 
@@ -248,7 +256,7 @@ $$
 
 Dit is de doel-lokvogellogica van de proteomica [31] toegepast *binnen* één kandidaat in plaats van over een database. Dezelfde logica zit in de lokvogelspectrabibliotheken van *passatutto*, waarvan de methode met opnieuw gewortelde fragmentatiebomen in GNPS is opgenomen [32]. METASPACE gebruikt onwaarschijnlijke adducten als lokvogels [33].
 
-De literatuur voegt een waarschuwing toe die ook voor T7 geldt. Alle lokvogelmethoden van *passatutto* "overschatten de significantie", omdat structureel gelijke isomeren met gelijke spectra hoog scorende foute doeltreffers opleveren [32]. Bij ons is het doel bescheidener dan een foutontdekkingskans: alleen de groottebias verwijderen. Daarvoor is de correctie voldoende zolang de verschuivingen $D$ geen echte massaverschillen raken. Met $\pm 0{,}14$–$0{,}38$ Da liggen ze ver van elke elementaire massa.
+De literatuur voegt een waarschuwing toe die ook voor T7 geldt. Alle lokvogelmethoden van *passatutto* "overschatten de significantie", omdat structureel gelijke isomeren met gelijke spectra hoog scorende foute doeltreffers opleveren [32]. Bij ons is het doel bescheidener dan een foutontdekkingskans: alleen de groottebias verwijderen. Daarvoor is de correctie voldoende zolang de verschuivingen $D$ geen echte massaverschillen raken. De verschuivingen van ongeveer 0,14–0,38 Da vormen een empirische nulcontrole. Ze garanderen niet dat iedere verschoven piek buiten alle mogelijke fragmentmatches valt. Toets daarom toevallige treffers en de gevoeligheid voor verschillende verschuivingen.
 
 **Formulebomen zijn specifieker.** De fragmentatiebomen van SIRIUS werken met formules in plaats van substructuren. Bij hoge massanauwkeurigheid kan "vrijwel elke theoretische molecuulformule hoogstens één piek verklaren" [29]. Verklaringen op formuleniveau zijn dus veel specifieker dan op substructuurniveau. Dat is een argument om T7 eerst op formuleniveau toe te passen (D4) en daarna op bindingsbreuken (D5).
 
@@ -320,9 +328,9 @@ $$
 \frac{1-(1-q')^{11}}{11\,q'}=0{,}62\ \Longrightarrow\ 11q'\approx 1{,}04\ \Longrightarrow\ q'\approx 0{,}095\approx 20\,\hat q .
 $$
 
-**Gerichte generatie wint dus per teruggevonden waarheid zolang een gericht product de waarheid minder dan ongeveer twintig keer zo vaak verslaat als een breed product.** Bij $q'=5\hat q$ is $\mathbb E[1/R]\approx 0{,}89$, bij $q'=10\hat q$ ongeveer 0,80.
+**Gerichte generatie wint dus per teruggevonden waarheid zolang een gericht product de waarheid minder dan ongeveer twintig keer zo vaak verslaat als een breed product.** Bij $q'=5\hat q$ is $\mathbb E[1/R]\approx 0{,}89$, bij $q'=10\hat q$ ongeveer 0,80. *(Opmerking 23-11: bij de productietrouwe herijking $\hat q_{\mathrm{corr}}\approx 0{,}0219$ en $M_{3,\mathrm{corr}}\approx 0{,}152$ uit hoofdstuk 83 is het omslagpunt bij $N=10$ nog ruimer: $q'\approx 0{,}50\approx 23\,\hat q_{\mathrm{corr}}$.)* *(Correctie 24-11: zie de noot van 24-11 in § 1. Met dezelfde formule geeft $N\approx 225$ en $\hat q_{\mathrm{corr}}=0{,}0219$ een $\mathbb E[1/R]\approx 0{,}20$ en daarmee $q'\approx 0{,}45\approx 21\,\hat q_{\mathrm{corr}}$; met $M_{3,\mathrm{corr}}=0{,}152$ als doel wordt het $q'\approx 0{,}60$. De kwalitatieve conclusie verandert niet.)*
 
-**Bereik.** Gerichte generatie bereikt offline ongeveer 39% van de verborgen natuurproducten. De brede COCONUT-expansie bereikt 24,4% van onze ontwikkelidentiteiten (hoofdstuk 83). De populaties verschillen, dus de vergelijking is indicatief, maar ze wijzen dezelfde kant op. Een onafhankelijke claim zegt dat ongeveer 57% van de waarheden binnen één of twee gangbare stappen van hun beste analoog ligt (hoofdstuk 88, § 6). Dat is consistent met een plafond boven de 39% bij twee stappen.
+**Bereik.** Gerichte generatie bereikt offline 16,7% van de ontwikkelidentiteiten in één stap en 22,2% binnen twee stappen; verenigd met de brede expansie komt dat op 34% en 38%. De brede COCONUT-expansie bereikt 24,4% van onze ontwikkelidentiteiten (hoofdstuk 83). *(Correctie 23-11, zcode: hier stond "ongeveer 39%" voor gerichte generatie alleen. Dat getal is de verkennende unie met de brede expansie, van ná de meting. De vooraf vastgelegde regel voor T2 als eigen route, 0,30 of 0,40, is niet gehaald; zie het AUDIT-dossier, "T2 result, run 2".)* De populaties verschillen, dus de vergelijking is indicatief, maar ze wijzen dezelfde kant op. Een onafhankelijke claim zegt dat ongeveer 57% van de waarheden binnen één of twee gangbare stappen van hun beste analoog ligt (hoofdstuk 88, § 6). Dat is consistent met een plafond boven de ongeveer 38% van de unie bij twee stappen.
 
 **Waarom méér ouders bij ons niets opleverden (X8, hoofdstuk 83) en betere ouders wel iets zouden opleveren.** X8 voegde ouders toe die COCONUT al bevatte, in de brede zin. T2 kiest ouders die *dicht bij deze specifieke vraag* liggen. Formeel: X8 vergroot de verzameling bronnen zonder de kans te vergroten dat de waarheid één stap van een bron ligt. T2 conditioneert de bronnen op het spectrum, en die kans stijgt precies door die conditionering.
 
@@ -398,7 +406,7 @@ Bij $a\approx 0{,}7$ en $h\approx 0{,}22$ is dat $f>0{,}76$, het getal uit het n
 **Een illustratie voor onze pijplijn.** De aannames zijn ruw:
 
 - $f\approx 0{,}55$ (het aandeel klasse 3);
-- $h\approx\hat\rho_{\mathrm{test}}\times 0{,}5\approx 0{,}04$, met $\hat\rho_{\mathrm{test}}\approx 0{,}083$ uit hoofdstuk 83 en de veronderstelling dat de beste expansiekandidaat in de helft van de teruggevonden gevallen de waarheid is;
+- $h\approx 0{,}04$: zowel onder de oorspronkelijke (ongecorrigeerde) schatting $\hat\rho_{\mathrm{test}}\approx 0{,}083$ met $50\%$ top-1 als onder de productietrouwe herijking $\hat\rho_{\mathrm{test,corr}}\approx 0{,}24\text{--}0{,}30$ met $M_{3,\mathrm{corr}}\approx 0{,}15\text{--}0{,}17$ (hoofdstuk 83, § 6b) ligt het product $\rho\cdot M_3$ rond $0{,}04$ *(correctie 24-11: het rk/fusion-lek verandert deze waarden volgens HX-00b hoogstens 0,003; het zijn wel ongevalideerde DEV-waarden, zie de noot van 24-11 in § 1)*;
 - $P_2\approx 0{,}10$ en $P_3\approx 0{,}05$.
 
 Dan:
@@ -429,7 +437,7 @@ $$
 \lambda_{ij}=\frac{-\sigma}{1+e^{\sigma(s_i-s_j)}}\bigl|\Delta Z_{ij}\bigr| .
 $$
 
-LambdaMART past gradiënt-geboostte bomen toe op deze $\lambda$'s [55]. De oorspronkelijke auteurs schrijven dat de aanpak "kan worden uitgebreid naar elke niet-gladde en multivariate kostenfunctie" [54]. Met $Z=\mathrm{MRR@25}$ traint de rangschikker dus waar de maat beloont.
+LambdaMART past gradiënt-geboostte bomen toe op deze $\lambda$'s [55]. De oorspronkelijke auteurs schrijven dat de aanpak "kan worden uitgebreid naar elke niet-gladde en multivariate kostenfunctie" [54]. Een expliciete implementatie met $Z=\mathrm{MRR@25}$ zou de ranggewichten op die maat richten. Onze huidige LightGBM-configuratie gebruikt echter `objective=lambdarank` en `metric=ndcg`. De afleiding motiveert een toekomstige proef; de huidige scorer is hiermee niet bewezen rechtstreeks op MRR getraind.
 
 Twee grenzen gelden:
 
@@ -454,7 +462,7 @@ Met exacte posteriors reduceert dit tot "sorteer op $p$". Met ruizige $\hat p$ i
 
 **Een poort met meerdere getuigen.** T6 eist dat fragmenten, stemmen per energie, de neurale marge en een tweede zoekmachine het allemaal eens zijn. Dat is een **conjunctie van onafhankelijke getuigen**. Als de getuigen voorwaardelijk onafhankelijk zijn, daalt de kans op een valse wissel multiplicatief, terwijl de kans op een terechte wissel maar matig daalt (eigen afleiding). De poort ruilt dus dekking (minder wissels) in voor precisie.
 
-**De selectieve classificator.** Formeel is dit een selectieve classificator $(f,g)$ met dekking $\phi(g)=\mathbb E[g(x)]$ en selectief risico $R(f,g)=\mathbb E[\ell(f(x),y)\,g(x)]/\phi(g)$ [59]. Hierin is "wisselen" de voorspelling en "de basis houden" de weigering. Chow gaf de optimale afweging tussen fout en weigering voor bekende posteriors [58]. Geifman en El-Yaniv geven een algoritme dat een drempel kiest die $R\le r^\*$ met kans $1-\delta$ garandeert [59].
+**De selectieve classificator.** Formeel is dit een selectieve classificator $(f,g)$ met dekking $\phi(g)=\mathbb E[g(x)]$ en selectief risico $R(f,g)=\mathbb E[\ell(f(x),y)\,g(x)]/\phi(g)$ [59]. Hierin is "wisselen" de voorspelling en "de basis houden" de weigering. Chow gaf de optimale afweging tussen fout en weigering voor bekende posteriors [58]. Geifman en El-Yaniv geven een algoritme dat een drempel kiest die $R\le r^{\ast}$ met kans $1-\delta$ garandeert [59].
 
 Hun garanties gelden echter alleen voor i.i.d.-validatiedata. Ze zijn **ongeldig** onder de verschuiving van training naar nieuwe natuurproducten, en drempels die op het klassement zijn afgesteld, zijn zelf onderhevig aan adaptieve overfitting (paragraaf 9). Daarom eist onze toets voor T6 dat de drempels **alleen op het panel** worden vastgelegd.
 
@@ -566,7 +574,7 @@ Formulebepaling somt elementvectoren op met $|\sum_e n_em_e-M_q|\le\epsilon$, en
 - **MIST-CF** leert een energie over paren (formule, adduct), met een softmax tegen tot 32 harde lokvogelformules [79]:
 
 $$
-\mathcal L=-\log\frac{e^{G_\theta(F^\*,A^\*,S)}}{e^{G_\theta(F^\*,A^\*,S)}+\sum_{k=1}^{K}e^{G_\theta(F^{(k)},A^{(k)},S)}} .
+\mathcal L=-\log\frac{e^{G_\theta(F^{\ast},A^{\ast},S)}}{e^{G_\theta(F^{\ast},A^{\ast},S)}+\sum_{k=1}^{K}e^{G_\theta(F^{(k)},A^{(k)},S)}} .
 $$
 
 Dat is opnieuw InfoNCE, nu in de formuleruimte. Het evenaart de winnende SIRIUS-inzending op CASMI 2022 en verslaat SIRIUS zonder afstelling met 18% [79].

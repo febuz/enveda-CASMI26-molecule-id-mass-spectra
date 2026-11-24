@@ -28,7 +28,7 @@ Het woord "bibliotheek" heeft in dit project twee betekenissen die uit elkaar ge
 
 ## Laag B bestond al
 
-Bij het voorbereiden van laag B bleek dat zij niet gebouwd hoeft te worden. Een openbare dataset die dit project al gebruikte voor de documentatieprior, bevat de volledige PubChem-laag:
+Bij het voorbereiden van laag B bleek dat zij niet gebouwd hoeft te worden. Een openbare dataset die dit project al gebruikte voor de documentatieprior, bevat de volledige PubChem-laag *(status 23-11, zero-trust: deze derdepartij-tabel van 105,9 miljoen rijen is onder het zero-trustbesluit niet ingediend maar zelf opnieuw opgebouwd uit de primaire NCBI PubChem-FTP als eigen laag van 102,8 miljoen structuren, ingediend in V12 = 0,341; zie `03_samenvatting.md` en hoofdstuk 97)*:
 
 - 105.875.489 structuren, met neutrale monoisotopische massa's in gesorteerde volgorde;
 - stereovrije SMILES, de PubChem-identificatie en het verbindingsblok van de InChIKey;
@@ -97,7 +97,7 @@ Een toets van kandidaatlagen vraagt een andere opzet dan een toets van ordening.
 1. **Een populatie die niet op cataloguslidmaatschap is gekozen.** Gebruik bijvoorbeeld identiteiten uit openbare bibliotheken die niet in COCONUT staan, of haal de juiste structuur uit de catalogus voordat de kandidaten worden gegenereerd.
 2. **Meten wat er gewonnen en wat er verloren wordt.** Hoeveel juiste structuren komen nieuw in de lijst? Op welke plaats komen ze? En hoeveel eerder juiste eerste antwoorden zakken weg door de nieuwe lokvogels?
 
-Die toets is vooraf vastgelegd voor het verse bevestigingspaneel. Het PubChem-kanaal toetst Codex (dag 3 van zijn plan); de inbouw in het notebook volgt daarna. *(Status 21-11: de fusie met de openbare pijplijn is door de eigenaar teruggetrokken (zero-trust); dit traject geldt niet meer voor inzendingen.)* ~~Tot die tijd brengt de fusie met de openbare pijplijn het PubChem-kanaal indirect binnen, omdat die pijplijn zo'n kanaal al heeft.~~
+Die toets is vooraf vastgelegd voor het verse bevestigingspaneel. Het PubChem-kanaal wordt door Claude gebouwd en getest; de inbouw in het notebook volgt daarna. *(Correctie 23-11, zcode: hier stond "toetst Codex"; het kanaal is als X7 door Claude gebouwd (bus #141) en in V12 ingediend.)* *(Status 21-11: de fusie met de openbare pijplijn is door de eigenaar teruggetrokken (zero-trust); dit traject geldt niet meer voor inzendingen. Status 23-11: buiten beschouwing tot de laatste dag (14-12), alleen als GPU-capaciteit overblijft; de voorbereiding is vastgelegd in het AUDIT-dossier ("Owner decision fusion").)* ~~Tot die tijd brengt de fusie met de openbare pijplijn het PubChem-kanaal indirect binnen, omdat die pijplijn zo'n kanaal al heeft.~~
 
 ## Wat dit hoofdstuk vastlegt
 

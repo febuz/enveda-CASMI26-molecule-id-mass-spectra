@@ -42,7 +42,7 @@ Betrouwbaarheidsintervallen zijn gepaarde bootstrapintervallen van 95 procent, b
 
 Het publieke klassement telt ongeveer 125 moleculen. Een verschil van 0,001 komt dus overeen met 0,125 eenheid reciproque rang. De stap naar V4 is ongeveer elf eenheden. Dat is bijvoorbeeld elf moleculen die van "niet gevonden" naar plaats 1 gaan, of een groter aantal kleinere verschuivingen. De stap naar V5 is ongeveer 2,6 eenheden. De stap van V4 naar V7 is ongeveer 5 eenheden, zonder prior.
 
-![Figuur 1. Actuele officiële scoreladder uit hetzelfde versieregister als paragraaf 47.5. V14 heeft nog geen score; totaalscoreverschillen zijn geen afzonderlijke causale componentattributie.](figuren/fig01_klassement_ladder.png)
+![Figuur 1. Actuele officiële scoreladder uit hetzelfde versieregister als paragraaf 47.5. V14 en V15 zijn in beoordeling zonder score; totaalscoreverschillen zijn geen afzonderlijke causale componentattributie.](figuren/fig01_klassement_ladder.png)
 
 Twee eigenschappen van deze ladder maken de rest van het hoofdstuk mogelijk. Elke stap lag binnen een venster dat vóór de inzending was vastgelegd. En elke stap is als configuratie van de finale driver byte voor byte gereproduceerd: de driver levert exact dezelfde inzendingsbestanden als V4 en V5. Daardoor zijn de metingen op de toetsopzet en de scores op het klassement aan dezelfde code gekoppeld.
 
@@ -188,7 +188,7 @@ Hier zit de les van deze stap. **De eerste maat van de toets (*primary*) oversch
 
 ## Stap 3b: V7 scheidt de rangschikker van de poort
 
-V7 is R+fp zonder de V4-poort en zonder prior. **Het scoort 0,303**, ons beste resultaat tot nu toe. Het ligt binnen het vooraf vastgelegde venster van 0,27 tot 0,32, en 0,010 boven de voorspelling van 0,293. Samen vormen V6 en V7 een zuivere ablatie op het klassement: dezelfde kandidaten, dezelfde rangschikker en dezelfde eigen assets. Het enige verschil is de harde regel voor sterke treffers.
+V7 is R+fp zonder de V4-poort en zonder prior. **Het scoort 0,303**, het beste resultaat op dat moment (21 november; actuele hoogste voltooide score per 23 november is V12 met 0,341, zie `06_actuele_modelversies.md` en hoofdstukken 94 en 97). Het ligt binnen het vooraf vastgelegde venster van 0,27 tot 0,32, en 0,010 boven de voorspelling van 0,293. Samen vormen V6 en V7 een zuivere ablatie op het klassement: dezelfde kandidaten, dezelfde rangschikker en dezelfde eigen assets. Het enige verschil is de harde regel voor sterke treffers.
 
 | Inzending | Score per kandidaat | Publiek | Vooraf voorspeld | Venster |
 |---|---|---:|---:|---|
@@ -223,7 +223,7 @@ De gemiddelde absolute fout over de vier punten is 0,005, kleiner dan de ruis op
 
 - **Theorie boven bibliotheek, gemeten.** De score steeg toen de volgorde werd overgedragen van een regel die bibliotheektreffers voorrang geeft, naar een model dat vingerafdruk, fragmenten en bibliotheek samen weegt. Die steeg verder toen de laatste harde bibliotheekregel verdween. Dat is de richting die de eigenaar vroeg: bibliotheekherkenning verwerken, maar er niet zwaar op leunen. De rangschikker leunt voor 41% van zijn belang op bibliotheekkenmerken (hoofdstuk 52). Bij de oude fusiescore met poort besliste boven de drempel de bibliotheektreffer alleen.
 - **Zero-trust werkt.** Beide inzendingen gebruiken uitsluitend eigen code, eigen modellen en datasets uit primaire bronnen. Ze verslaan de beste inzending met een asset van een derde partij (V5, 0,284) met 0,014 tot 0,019.
-- **Vensters dragen.** Beide scores vielen binnen hun vooraf vastgelegde venster. Na zes klassementspunten is geen enkel venster gemist.
+- **Vensters dragen (tot en met V7).** Beide scores vielen binnen hun vooraf vastgelegde venster. Na de eerste zes klassementspunten was geen enkel venster gemist *(bij de latere uitbreidingsstappen V10 en V11 werden de vensters wel aan de onderkant gemist; zie hoofdstuk 83 en 97)*.
 - **Wat volgt.** V8 (R+fp+V4 plus eigen prior) was al vóór deze uitslag vastgelegd en blijft zo. Wisselen op een verschil van 0,005 zou selecteren op ruis. De vastgelegde opvolger is R+fp plus eigen prior, zonder poort, met een venster van 0,29 tot 0,35 en een voorspelling van ongeveer 0,317.
 
 ## Stap 4: de eigen prior, en waarom de poort haar blokkeerde
@@ -260,6 +260,10 @@ $$
 $$
 
 Van de teruggevonden waarheden staat 41% op plaats 1. De verdunning in klasse 1 en 2 is klein, omdat de rangschikker bekende stoffen met een bibliotheektreffer bovenaan houdt.
+
+*Correctie 23-11, zcode.* De klasse-3-getallen in deze tabel komen uit de eerste T9-panelen. Daarin hield de teruggevonden waarheid haar eigen catalogusrij: eigen documentatieprior en COCONUT-vlag. De productie-code doet dat niet; zij behandelt een gegenereerde kandidaat als ongedocumenteerd. Met die behandeling is de klasse-3-MRR van E1 0,037 in plaats van 0,128 en de vertaalde winst ongeveer +0,017, precies wat het klassement gaf (+0,021, V10 tegen V9). Ook de "41% op plaats 1" is het ongecorrigeerde getal. Zie het AUDIT-dossier, "T2u addendum" en "T2u result".
+
+*(Correctie 24-11: de kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De conclusies blijven staan. Het gaat wel om hergebruikte DEV-panelen, zonder onafhankelijke bevestiging. Bron: AUDIT, "HX-00 result"; bus #282.)*
 
 E2 faalt omdat de COCONUT-vlag voor de rangschikker een sterk signaal is. Expansieproducten met die vlag winnen het dan van de juiste catalogusstoffen.
 
@@ -442,7 +446,7 @@ QEC-1 faalde om een tweede, theoretische reden. Een herhalingscode met meerderhe
 | Twee vlaggen | +0,000 | Niveau A |
 | Klassengemengde rangschikker R+fp met de V4-poort, in plaats van de fusiescore, zonder prior (V6 − V4) | **+0,035** | Niveau A; voorspeld +0,032 met de vertaling c3=0 |
 | De V4-poort weghalen bovenop R+fp (V7 − V6) | **+0,005** (ruis) | Niveau A; ontwikkeldeel voorspelde 0 |
-| **Totaal van 0,177 naar 0,303** | **+0,126** | Niveau A |
+| **Totaal van 0,177 naar 0,303 (t/m V7, 21-11)** | **+0,126** | Niveau A (latere stappen V9–V15: zie hoofdstukken 94 en 97) |
 
 Op de bouwstenen gemeten, maar nog niet op het klassement:
 
@@ -460,7 +464,7 @@ Wat nog ontbreekt, is ook duidelijk. De tabellen bevatten geen onderdeel dat de 
 
 V6 maakt dat scherp. De rangschikker wint in klasse 3 net zoveel als in klasse 2, maar op het klassement telt alleen klasse 2. Zolang de juiste structuur niet in de lijst staat, levert een betere volgorde in klasse 3 niets op.
 
-Het fusienotebook met de lijsten van een openbare pijplijn mikte op dat gat. Het is op 21 november ingetrokken onder het zero-trustbesluit en nooit ingediend. De eigen routes naar klasse 3 zijn:
+Het fusienotebook met de lijsten van een openbare pijplijn mikte op dat gat. Het is op 21 november ingetrokken onder het zero-trustbesluit en nooit ingediend *(status 23-11, eigenaar 14:00 UTC: buiten beschouwing tot de laatste dag, 14-12, alleen als GPU-capaciteit overblijft; zie hoofdstukken 45, 54, 55 en 58)*. De eigen routes naar klasse 3 zijn:
 
 - de biochemische uitbreiding van natuurproducten (eigen bouw uit COCONUT, CC0);
 - het eigen PubChem-kanaal met formulegrens (T10);

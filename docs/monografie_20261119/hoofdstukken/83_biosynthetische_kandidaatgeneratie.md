@@ -1,6 +1,12 @@
 # Biosynthetische kandidaatgeneratie voor de onbekende klasse: theorie, schatting en optimale inzet
 
-Dit hoofdstuk geeft een volledige theoretische en empirische behandeling van de route die klasse 3 voor het eerst bereikbaar maakt (toets T9, hoofdstuk 49, stap 5). Klasse 3 is ongeveer 55% van de test en telde tot nu toe als nul. We formaliseren drie dingen:
+**De kern voordat we gaan rekenen**
+
+Stel dat we de juiste structuur voor ongeveer één op vier onbekende moleculen kunnen terugmaken uit een bekende ouderstructuur. Dat is nuttige dekking, maar nog geen goede voorspelling. Als de rangschikker zo'n teruggevonden antwoord meestal laag zet, blijft de gemiddelde score klein. Meer gegenereerde structuren kunnen beide effecten versterken: we vinden meer juiste antwoorden én voegen meer concurrenten toe.
+
+Dit hoofdstuk houdt daarom twee getallen uit elkaar: de kans dat we het antwoord terugmaken en de kwaliteit van de plaats die het daarna krijgt. De menggewichten voor het vertalen naar de wedstrijd zijn scenarioaannamen. De verborgen testverdeling is niet rechtstreeks waargenomen. De herijkte foutkans in het verdunningsmodel is bovendien een samenvatting onder aannamen, geen afzonderlijk gemeten causaal effect van een catalogusvlag.
+
+Dit hoofdstuk geeft een volledige theoretische en empirische behandeling van de route die klasse 3 voor het eerst bereikbaar maakt (toets T9, hoofdstuk 49, stap 5). In de gebruikte wedstrijdproxy krijgt klasse 3 een gewicht van 55 procent; dit is geen vastgestelde fractie van de verborgen test. Zonder kandidaatdekking draagt deze groep nul bij. We formaliseren drie dingen:
 
 1. de kandidaatgeneratie als bereikbaarheid in een transformatiegraaf;
 2. de afruil tussen dekking en verdunning, met een gesloten uitdrukking;
@@ -70,6 +76,10 @@ $$
 
 Een willekeurige extra kandidaat verslaat de waarheid dus in ongeveer één op de 216 gevallen. Dat is de maat voor de onderscheidingskracht van de rangschikker tussen de echte stof en biosynthetische familieleden, die vaak isomeren zijn.
 
+*(Correctie 23-11, productietrouwe herijking: de waarde $0{,}128$ en daarmee $M_3 \approx 0{,}54$ en $\hat{q}\approx 0{,}0046$ kwamen uit het oorspronkelijke T9-paneel waarin een teruggevonden waarheid haar eigen catalogusdocumentatie en COCONUT-vlag behield; zie hoofdstuk 49 en 97. Onder de productietrouwe behandeling — gegenereerde kandidaten krijgen geen COCONUT-vlag en $\mathrm{pop}(\text{ouder})-1$ — is de klasse-3-MRR $0{,}037$ bij $\hat\rho_1 = 0{,}244$, dus $M_{3,\mathrm{corr}} \approx 0{,}152$ tot $0{,}17$. Oplossen van $M(300, q) = 0{,}152$ geeft $\hat{q}_{\mathrm{corr}} \approx 0{,}0219$ — ongeveer één op de 46 concurrenten verslaat de waarheid, bijna vijf keer zo vaak als in het ongecorrigeerde paneel. De verhouding $M(300, \hat{q}_{\mathrm{corr}})/M(1000, \hat{q}_{\mathrm{corr}}) \approx 3{,}3$ wordt daarmee nog ongunstiger voor een ongeleide tweede stap.)*
+
+*(Correctie 24-11: de kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De conclusies blijven staan, maar het gaat om hergebruikte DEV-panelen zonder onafhankelijke bevestiging. Daarnaast geldt het voorbehoud van Codex (bus #257): de verhouding "bijna vijf keer" (≈ 4,7×) tussen $\hat q_{\mathrm{corr}}$ en $\hat q$ is een verschil tussen twee paneelbehandelingen, geen gemeten causaal effect van één kenmerk. Bovendien is $M(N,q)$ de onafgekapte verwachte reciproque rang, niet MRR@25. Bron: AUDIT, "HX-00 result"; bus #257 en #282.)*
+
 **Gevolg voor een tweede expansiestap.** Een tweede stap vergroot de dekking: $\rho_2\ge\rho_1$. Ze vermenigvuldigt ook de kandidaten met de vertakkingsfactor $b\approx 5{,}8$ producten per ouder. Met $N\approx 1000$ geeft het model $M(1000, \hat q)\approx 0{,}21$, minder dan de helft van 0,54. Een tweede stap loont daarom alleen als
 
 $$
@@ -126,17 +136,21 @@ $$
 \rho_{\mathrm{test}}^{\ast} = \frac{0{,}0037}{0{,}55\cdot 0{,}54}\approx 0{,}012
 $$
 
-**De expansie is netto positief zolang op de test meer dan ongeveer 1,2% van de nieuwe moleculen terug te vinden is.** Op het ontwikkeldeel was dat 24,4%, twintig keer zoveel. Zelfs bij een tienvoudig slechtere overdracht ($\rho_{\mathrm{test}} = 0{,}024$) blijft er een kleine winst ($\approx +0{,}003$). Bij de helft ($\rho_{\mathrm{test}} = 0{,}12$) is de winst $\approx +0{,}032$. Dit is de wiskundige reden waarom T9 als inzending vooraf is vastgelegd, ondanks de onzekere overdracht. Het risico is asymmetrisch klein.
+**Onder de oorspronkelijke, ongecorrigeerde parameterisering is de expansie in dit model netto positief zolang op de test meer dan ongeveer 1,2% van de nieuwe moleculen terug te vinden is.** Op het ontwikkeldeel was dat 24,4%, twintig keer zoveel. Zelfs bij een tienvoudig slechtere overdracht ($\rho_{\mathrm{test}} = 0{,}024$) blijft er een kleine winst ($\approx +0{,}003$). Bij de helft ($\rho_{\mathrm{test}} = 0{,}12$) is de winst $\approx +0{,}032$. Dit is de wiskundige reden waarom T9 als inzending vooraf is vastgelegd, ondanks de onzekere overdracht. Deze risicoschatting geldt alleen onder de genoemde aannamen en gebruikt de oorspronkelijke parameterisering; de productietrouwe herijking hieronder verandert het omslagpunt.
 
 ### 6b. De toets op het klassement (V10, 22 november)
 
-De expansie werd als V10 ingediend (T9-E1: expansie, ouderprior en eigen prior, zonder poort). Het **publieke klassement gaf 0,334**, tegen 0,313 voor dezelfde configuratie zonder expansie (V9). Het vooraf vastgelegde venster was $0{,}303 + 0{,}066 \pm 0{,}02 = [0{,}349;\ 0{,}389]$ en is aan de onderkant **gemist**. Het vooraf vastgelegde voorbehoud wordt wel bevestigd: de route is positief, maar de overdracht is zwakker. Met de formule uit paragraaf 6 kunnen we de werkelijke regeneratiekans op de test terugrekenen:
+De expansie werd als V10 ingediend (T9-E1: expansie, ouderprior en eigen prior, zonder poort). Het **publieke klassement gaf 0,334**, tegen 0,313 voor dezelfde configuratie zonder expansie (V9). Het vooraf vastgelegde venster was $0{,}303 + 0{,}066 \pm 0{,}02 = [0{,}349;\ 0{,}389]$ en is aan de onderkant **gemist**. De openbare scoreverandering is positief. Zij identificeert de overdracht niet afzonderlijk: regeneratie, conditionele rangschikking en groepsmix zijn niet los waargenomen. Met de formule uit paragraaf 6 kunnen we onder de gekozen aannamen een geïmpliceerde regeneratiekans berekenen:
 
 $$
 \hat{\rho}_{\mathrm{test}} = \frac{\Delta\mathrm{LB} + 0{,}0037}{0{,}55\cdot 0{,}54} = \frac{0{,}021 + 0{,}0037}{0{,}297}\approx 0{,}083
 $$
 
 Dat is ongeveer een derde van $\hat\rho_{\mathrm{DEV}} = 0{,}244$. Het ligt ruim boven het omslagpunt van 0,012. De nieuwe natuurproducten van de test liggen biosynthetisch dus verder van COCONUT dan de goed bestudeerde families uit openbare bibliotheken. Toch heeft ruim een op de twaalf een directe buur via één maatwerkstap.
+
+*(Correctie 23-11, herijking met gecorrigeerd paneel: met het productietrouwe $M_{3,\mathrm{corr}} \approx 0{,}152$ uit paragraaf 3 verschuift het omslagpunt naar $\rho_{\mathrm{test,corr}}^\ast = 0{,}0037/(0{,}55\cdot 0{,}152)\approx 0{,}044$ (4,4%), en geeft terugrekenen uit $\Delta\mathrm{LB} = +0{,}021$ een geïmpliceerde $\hat{\rho}_{\mathrm{test,corr}} = (0{,}021+0{,}0037)/(0{,}55\cdot 0{,}152)\approx 0{,}296$ — binnen de klassementsruis verenigbaar met $\hat\rho_{\mathrm{DEV}} = 0{,}244$. De eerdere interpretatie als een factor drie minder overdracht is daarmee niet uniek. De productietrouwe herijking maakt een andere verklaring verenigbaar met dezelfde openbare score. De lage conditionele rangschikking verdient vervolgonderzoek. Deze terugrekening bewijst niet dat de catalogusvlag het volledige verlies veroorzaakt; daarvoor is een gecontroleerde gepaarde ingreep nodig.)*
+
+*(Correctie 24-11: de kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De conclusies blijven staan, maar het gaat om hergebruikte DEV-panelen zonder onafhankelijke bevestiging. Bron: bus #282.)*
 
 **Wat dit voor de volgende stap betekent.** Het model zegt welke knop het meest oplevert. Bij $\hat\rho_{\mathrm{test}} = 0{,}083$ levert elk procentpunt extra dekking op de test ongeveer $0{,}55\cdot 0{,}54\cdot 0{,}01\approx +0{,}003$ op. Twee wegen vergroten de dekking:
 

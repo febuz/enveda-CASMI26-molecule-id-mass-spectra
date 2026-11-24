@@ -1,10 +1,16 @@
 # Statistiek van het klassement: de vloek van de winnaar, adaptieve overfitting en de keuze van de finale inzendingen
 
+**Eerst de betekenis van een scoreverschil**
+
+Een openbare score is een meting op een beperkt, verborgen deel van de wedstrijd. Twee verwante notebooks kunnen daar anders uitkomen zonder dat hun verschil op alle nieuwe moleculen even groot is. Wie vaak probeert, vergroot bovendien de kans een toevallig gunstige uitslag te vinden.
+
+De berekeningen hieronder laten zien hoe steekproefgrootte, spreiding en het aantal pogingen zo'n uitslag kunnen beïnvloeden. Wanneer het aantal openbare moleculen of hun scoreverdeling onbekend is, blijven de bijbehorende onzekerheidsgetallen schattingen onder expliciete aannamen. De officiële score zelf is wel waargenomen; de verborgen oorzaken van het verschil zijn dat niet.
+
 Het publieke klassement is een meetinstrument met ruis. Het wordt bovendien gebruikt door duizenden deelnemers die er hun keuzes op afstemmen. Dit hoofdstuk modelleert beide effecten formeel. We toetsen dat model aan de top 2.000 en aan onze eigen kalibratiepunten. Daaruit leiden we een beslisregel af voor de twee inzendingen die op het private klassement tellen.
 
 ## 1. Het meetmodel
 
-Neem een inzending $i$ met werkelijk vermogen $\mu_i$: de verwachte MRR@25 op de volledige verborgen test. Haar publieke score is een gemiddelde over $n\approx 125$ moleculen:
+Neem een inzending $i$ met werkelijk vermogen $\mu_i$: de verwachte MRR@25 op de volledige verborgen test. Haar publieke score is een gemiddelde over $n\approx 125$ moleculen *(een schatting, geen bekend getal: het werkelijke aandeel publiek tegen privé is niet gepubliceerd, en de samenvatting noemt 132; aanvulling 23-11, zcode)*:
 
 $$
 S_i = \frac{1}{n}\sum_{m=1}^{n}\mathrm{rr}_{i,m} = \mu_i + \varepsilon_i, \qquad \operatorname{Var}(\varepsilon_i) = \frac{\sigma_{\mathrm{rr}}^2}{n}
@@ -28,7 +34,7 @@ $$
 \mathrm{SE}(\Delta)\approx\sqrt{0{,}2\cdot 0{,}09/125}\approx 0{,}012
 $$
 
-**Empirische controle.** Onze zes vooraf vastgelegde voorspellingen (productie, V4, V6, V7, V8, V9) wijken gemiddeld $-0{,}001$ af van de publieke score, met standaardafwijking $0{,}011$. Dat komt overeen met $\mathrm{SE}(\Delta)$ hierboven. Onze vertaling van de toetsopzet naar het klassement is dus zuiver, en de spreiding wordt gedomineerd door ruis op het klassement.
+**Empirische controle.** Onze zes vooraf vastgelegde voorspellingen (productie, V4, V6, V7, V8, V9) wijken gemiddeld $-0{,}001$ af van de publieke score, met standaardafwijking $0{,}011$. Dat komt overeen met $\mathrm{SE}(\Delta)$ hierboven. Onze vertaling van de toetsopzet naar het klassement is dus zuiver, en de spreiding wordt gedomineerd door ruis op het klassement. *(Aanvulling 23-11, zcode: dit is de stand van 22-11, 11:19 UTC. V10 week −0,035 en V11 −0,043 af van het middelpunt van hun venster, drie tot vier standaardafwijkingen. Met die twee erbij is "zuiver" niet langer houdbaar: de afwijking van V10 was een systematische overschatting van de overdracht, doordat het ontwikkelpaneel de teruggevonden waarheid haar eigen documentatie gaf. Zie hoofdstuk 97.)*
 
 ![Figuur 84.1. Links: de verwachte opwaartse vertekening van de beste van N pogingen, in eenheden van σ, met de exacte integraal en de asymptotiek √(2 ln N). Midden: in de top 2.000 stijgen het gemiddelde en vooral het 90e percentiel van de publieke score met het aantal inzendingen. Rechts: onze vooraf vastgelegde voorspellingen tegen de publieke score (grijs: ±0,02).](figuren/phd82_klassement_statistiek.png)
 
@@ -68,7 +74,7 @@ De vloek van de winnaar gaat uit van een vaste set varianten. In werkelijkheid k
 | 200–399 | 46 | 0,500 | 0,517 |
 
 1. De score stijgt monotoon met het aantal pogingen (Spearman +0,29). Vakkennis (+0,02) en eigen MS-componenten (+0,04) dragen niet significant bij (hoofdstuk 80).
-2. Het 90e percentiel stijgt veel sterker dan het gemiddelde: +0,022 tegen +0,012. Dat is de signatuur van een maximum over pogingen, niet van systematisch betere methoden.
+2. Het 90e percentiel stijgt veel sterker dan het gemiddelde: +0,022 tegen +0,012. Dat is wat een maximum over pogingen voorspelt. Het sluit niet uit dat teams die vaker inzenden ook beter zijn of meer moeite doen; uit deze tabel volgt het verband, niet de oorzaak. *(Nuance 23-11, zcode: hier stond "niet van systematisch betere methoden".)*
 
 ## 4. Krimpschatting voor het werkelijke niveau
 
@@ -80,7 +86,7 @@ $$
 
 Hier is $\bar{m}$ het populatiegemiddelde en $\tau^2$ de werkelijke spreiding tussen teams. Hoe meer pogingen en hoe groter de ruis ten opzichte van de echte spreiding, hoe sterker de publieke score terug moet naar het gemiddelde.
 
-**Wat dit voor ons betekent.** Onze inzendingen zijn **vooraf vastgelegd**. De variant lag vast vóór de publieke score bekend was, dus er is geen selectie over pogingen: $e(N_i)$ vervalt. Onze publieke scores zijn daardoor zuivere schatters van ons werkelijke niveau. Bij teams met honderden pogingen moet je er 0,01 à 0,03 van aftrekken. De vooraf vastgelegde werkwijze is dus niet alleen wetenschappelijk eerlijker. Ze is ook een **voordeel bij de verschuiving** van publiek naar privé.
+**Wat dit voor ons betekent.** Onze inzendingen zijn **vooraf vastgelegd**. De variant en het venster stonden vast vóór de publieke score. Dat begrenst selectie, maar schakelt haar niet uit. Er zijn adaptieve keuzes geweest: de laatste inzending van 22-11 ging naar E0 nadat V10 en V11 waren gescoord, de regel voor het vierde slot gebruikte het klassementsverschil V9 tegen V7, en de vorm van V8 werd gekozen met de klassementsuitslag van V6 als aanleiding (hoofdstuk 94). Daarom is $e(N_i)$ voor ons klein, niet nul, en zijn onze publieke scores geen zuivere schatters van het privé-niveau. Bij teams met honderden pogingen moet je er 0,01 à 0,03 van aftrekken. Vooraf vastleggen blijft wetenschappelijk eerlijker; het is geen bewijs van een voordeel bij de verschuiving van publiek naar privé. *(Correctie 23-11, zcode: de eerdere tekst claimde "geen selectie over pogingen" en "zuivere schatters", in strijd met hoofdstuk 94.)*
 
 ## 5. De keuze van de twee finale inzendingen
 
@@ -98,11 +104,11 @@ $$
 \theta = 0{,}0253,\quad \frac{\delta}{\theta} = 1{,}07 \;\Rightarrow\; \mathbb{E}[\max] = 0{,}34\cdot 0{,}857 + 0{,}313\cdot 0{,}143 + 0{,}0253\cdot 0{,}226 \approx 0{,}342
 $$
 
-Dat is 0,002 boven $\mu_1$. Het is klein, maar positief, en het beschermt tegen het scenario waarin de overdracht tegenvalt.
+Dat is 0,002 boven $\mu_1$. Het is klein, maar positief, en het beschermt tegen het scenario waarin de overdracht tegenvalt. Het voorbeeld gebruikt de kandidaten van 22 november. Met de stand van 23-11 (V12 met $\mu_1 = 0{,}341$, $\sigma_1 = 0{,}01$; V10 met $\mu_2 = 0{,}334$, $\sigma_2 = 0{,}03$; $r = 0{,}6$) geeft dezelfde formule $\theta = 0{,}0253$, $\delta/\theta = 0{,}28$ en $\mathbb{E}[\max] \approx 0{,}348$. Voor V12, V14 en V15, die alleen in het PubChem-voorschot verschillen, nadert $r$ tot 1 en verdwijnt de diversificatieterm: voor de finale twee tellen ze als één kandidaat. *(Aanvulling 23-11, zcode.)*
 
 **Beslisregel, vooraf vastgelegd voor het einde van de competitie.**
 
-1. Rangschik de kandidaten op $\hat\mu$: de vooraf vastgelegde voorspelling, verfijnd met de publieke score via empirische Bayes, zonder selectiecorrectie voor onze eigen vooraf vastgelegde inzendingen.
+1. Rangschik de kandidaten op $\hat\mu$: de vooraf vastgelegde voorspelling, verfijnd met de publieke score via empirische Bayes, met een kleine maar niet-nul selectiecorrectie voor adaptief gekozen vervolgstappen (paragraaf 4 en hoofdstuk 94).
 2. Kies als eerste de hoogste $\hat\mu$.
 3. Kies als tweede de kandidaat die $\mathbb{E}[\max]$ maximaliseert. Dat is meestal de beste **structureel andere** kandidaat, bijvoorbeeld met en zonder expansie, of met en zonder PubChem-kanaal.
 

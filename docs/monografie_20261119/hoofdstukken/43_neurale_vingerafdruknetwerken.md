@@ -107,8 +107,28 @@ De **foldveilige versie** dient de toetsing op het natuurproductprotocol uit hoo
 | Productie | **Gemiddelde** | **0,558** | **41,7%** | – |
 | Foldveilig v4 | Perceptron | 0,530 | 38,8% | 0,0861 (0,0950) |
 
+![Figuur 6. Leercurven van de productieversie. De transformer haalt het perceptron na zes tijdperken in en vlakt daarna af; de gestippelde lijn is willekeurige ordening.](figuren/fig06_fpnet_leercurven.png)
+
 Willekeurige ordening geeft in deze validatiegroepen een MRR van 0,244 tot 0,254.
 
 Twee punten vallen op. Ten eerste bevestigt de transformer de verwachting uit de eerste training. Met twee keer zoveel tijdperken steeg hij van 0,509 naar 0,552 en werd hij duidelijk sterker dan het perceptron. Zijn validatiescore steeg ook in het twaalfde tijdperk nog licht, van 0,5507 naar 0,5516. Verdere training levert dus waarschijnlijk alleen nog weinig op. Ten tweede liggen de foldveilige en de productieversie van het perceptron dicht bij elkaar. Het verwijderen van de 1.910 protocolidentiteiten kost het netwerk geen meetbare kwaliteit. Een kenmerk dat op het protocol helpt, mag daarom ook in de productieversie worden verwacht.
 
 De precisietest gaf hetzelfde beeld als eerder. In 16-bit inferentie week de bitkans van de transformer hoogstens 0,013 af van de 32-bit waarde, maar de isomeer-MRR veranderde pas in de vierde decimaal: 0,5515 tegen 0,5516.
+
+## Precisie voor de onbekende groep en automatische architectuurzoektocht
+
+Voor stoffen die het systeem al goed herkent, telt vooral de bibliotheek. Voor de onbekende groep moet het netwerk elk spoor uit het spectrum halen. Daarom is de vraag naar precisie op twee niveaus opnieuw bekeken.
+
+**Rekenprecisie.** Training in 16-bit gemengde precisie met 32-bit hoofdgewichten kostte geen meetbare kwaliteit. Op de eigen GPU-server wordt bfloat16 gebruikt: dat heeft hetzelfde bereik als 32-bit en vraagt geen schaling van de gradiënten. De inzending rekent de voorspellingen in 32-bit.
+
+**Precisie van de invoer.** Hier zat wel een verlies. De transformer codeert de massa van elke piek met sinus- en cosinusfuncties. De hoogste frequentie was ongeveer 0,3 cyclus per dalton. Een verschuiving van 0,01 dalton veranderde de invoer daardoor hoogstens 0,014 op een schaal van −1 tot 1. Juist zulke kleine verschillen dragen chemische informatie. Het massadefect onderscheidt bijvoorbeeld C₂H₄ (28,031) van CO (27,995), en CH₂ (14,016) van N (14,003). Ook atomen als zwavel, chloor en fosfor laten een kenmerkend defect achter. Het netwerk zag die verschillen dus niet. Er zijn daarom twee opties toegevoegd: een massacodering tot ongeveer 200 cycli per dalton, waarbij dezelfde 0,01 dalton de invoer tot 1,76 verandert, en een ingangslaag die volledig in 32-bit rekent. Of het netwerk die extra informatie benut, beslist de architectuurzoektocht.
+
+**Automatische architectuurzoektocht.** Die zoektocht is ingebouwd volgens de lessen uit de literatuur, zoals hoofdstuk 53 beschrijft: willekeurig zoeken met *successive halving*, een selectie die gescheiden is van de rapportage, en een log van elke proef. Twee keuzes zijn specifiek voor dit project.
+
+- De selectie gebeurt op de **onbekende groep**: validatie-identiteiten waarvoor geen enkele trainingsstof een Tanimoto-overeenkomst van 0,7 of meer heeft. Dat is dezelfde regel als voor klasse 3 in de toetsopzet. De zoektocht optimaliseert dus voor de stoffen waar het netwerk het verschil moet maken.
+- Elke training rapporteert sindsdien zijn scores apart voor de onbekende en de bekend-analoge groep.
+
+Een functionele proef op een kleine deelverzameling vond een echte fout voordat er GPU-tijd werd gebruikt. In korte zoekrondes besloeg de opwarmfase van de leersnelheid minder dan twee stappen, waardoor de planner door nul deelde. De volledige zoektocht staat klaar voor twee omgevingen:
+
+- Colab met een GPU;
+- de eigen server van de opdrachtgever, met zes GPU's. Daar zoeken vier kaarten transformerarchitecturen en twee perceptronarchitecturen, elk met een eigen deel van de zoekruimte. Daarna worden de winnaars parallel volledig getraind.

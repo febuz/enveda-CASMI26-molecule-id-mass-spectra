@@ -70,7 +70,7 @@ De score is een likelihood of gelijkenis $s_{\mathrm{fwd}}(x,c) = \mathrm{sim}(x
 
 **Wat het veld doet.** De publieke lijn mengt ICEBERG- en GLACIER-scores als extra termen. FIORA staat in de sterkere varianten: mediane claim 0,487, en 1,26× vaker in de notebooks van rang 11–500 dan in alle notebooks. De klassieke modellen CFM-ID en MAGMa noemt het veld zelden (32 en 35), en vooral in notebooks met lagere scores: in rang 11–500 is het 0,37× en 0,08× hun gemiddelde aandeel.
 
-**Bij ons.** Fragmentkenmerken zitten in de rangschikker (fragmentcontract, hoofdstuk 36). Neurale voorwaartse modellen hebben we niet ingezet (zero-trust vereist eigen training), en ze staan op de lijst van eigen ontwikkelingen (G5 in de serverbacklog).
+**Bij ons.** Fragmentkenmerken zitten in de rangschikker (fragmentcontract, hoofdstukken 45 en 79). Neurale voorwaartse modellen hebben we niet in productie ingezet (zero-trust vereist eigen training); ze staan op de lijst van eigen ontwikkelingen (G5 in de serverbacklog en de eerste eigen voorwaartse T1-v2-proef).
 
 ## 4. Inverse modellen en embeddings: van spectrum naar structuur
 
