@@ -1,0 +1,42 @@
+{
+  "status": "passed_checkpoint_preflight_only",
+  "checks": {
+    "v5_passes": true,
+    "mlp_only": true,
+    "production_rejected": true,
+    "old_transformer_mixture_rejected": true,
+    "wrong_weight_hash_rejected": true,
+    "ambiguous_directories_rejected": true,
+    "no_pandas": true
+  },
+  "approved_bundle": {
+    "status": "passed_checkpoint_identity_and_declared_exclusions",
+    "bundle_id": "fpnet-foldsafe-v5-mlp-only-v1",
+    "source": {
+      "kernel": "develuse/casmi26-fpnet-foldsafe-v5",
+      "version": 1
+    },
+    "models": [
+      "fpnet_mlp.pt"
+    ],
+    "files_sha256": {
+      "fpnet_config.json": "a0661c92d9dacf73cf87b19220c90601c8a0767c89776170720a9cf39605161b",
+      "fpnet_excluded_identities.json": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+      "fpnet_report.json": "622d1b160889b866940ed2defba605a7efdc56f91f6526f9ce132cc316310978",
+      "fpnet_mlp.pt": "1ee92a00636ec86605adfe139d89c3ba71fb18fea879a8b2282ee01a2dc226e9"
+    },
+    "required_identities": 1200,
+    "excluded_identities": 3110,
+    "required_missing": 0,
+    "ensemble_permitted": false,
+    "complete_pipeline_independence_certified": false,
+    "model_inference_executed": false
+  },
+  "production_excluded_count": 0,
+  "production_rejection": "Unexpected or missing checkpoint names: expected ['fpnet_mlp.pt'], got ['fpnet_mlp.pt', 'fpnet_tf.pt']",
+  "mixed_bundle_rejection": "Unexpected or missing checkpoint names: expected ['fpnet_mlp.pt'], got ['fpnet_mlp.pt', 'fpnet_tf.pt']",
+  "wrong_hash_rejection": "Artifact SHA mismatch: fpnet_mlp.pt",
+  "ambiguity_rejection": "Expected exactly one pinned bundle; found 2",
+  "whole_pipeline_confirmation_run": false,
+  "official_submission_dispatched": false
+}

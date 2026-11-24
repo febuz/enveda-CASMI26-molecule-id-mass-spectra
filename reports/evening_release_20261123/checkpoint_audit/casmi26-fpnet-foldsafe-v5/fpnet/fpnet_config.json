@@ -1,0 +1,34 @@
+{
+ "nbits": 4096,
+ "npeak": 64,
+ "frag_bins": 1500,
+ "loss_bins": 500,
+ "adducts": [
+  "[M+H]+",
+  "[M-H]-",
+  "[2M+Na]+",
+  "[M+Na]+",
+  "[2M+H]+",
+  "[M+CH2O2-H]-",
+  "[2M-H]-",
+  "[M+NH4]+",
+  "[M+Cl]-",
+  "[M-H2O+H]+",
+  "[M+K]+",
+  "[M]+"
+ ],
+ "meta_dim": 17,
+ "morgan": {
+  "radius": 2,
+  "fpSize": 4096,
+  "includeChirality": false
+ },
+ "peaks": "m<p-0.5, top64 by intensity, sqrt(v/max)",
+ "excluded_identity_libraries": [
+  "enveda-np-examples",
+  "enveda-180"
+ ],
+ "val_rule": "sha256(inchikey14+'fpval')%100<3",
+ "precision": "train AMP fp16+GradScaler (CUDA) with fp32 master weights; checkpoints fp32; inference fp32 recommended",
+ "arch": {}
+}

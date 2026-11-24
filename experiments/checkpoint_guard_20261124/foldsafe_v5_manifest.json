@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "bundle_id": "fpnet-foldsafe-v5-mlp-only-v1",
+  "source": {
+    "kernel": "develuse/casmi26-fpnet-foldsafe-v5",
+    "version": 1
+  },
+  "models": [
+    "fpnet_mlp.pt"
+  ],
+  "files": {
+    "fpnet_config.json": "a0661c92d9dacf73cf87b19220c90601c8a0767c89776170720a9cf39605161b",
+    "fpnet_excluded_identities.json": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+    "fpnet_report.json": "622d1b160889b866940ed2defba605a7efdc56f91f6526f9ce132cc316310978",
+    "fpnet_mlp.pt": "1ee92a00636ec86605adfe139d89c3ba71fb18fea879a8b2282ee01a2dc226e9"
+  },
+  "required_keys_sha256": "d8b9f5239f2d5a35bc74a80394bd7c7db260b4cbb812c7c7e243d3e347f935d7",
+  "required_identity_count": 1200,
+  "scope": "Checkpoint identity and declared exclusion coverage; no whole-pipeline independence guarantee"
+}

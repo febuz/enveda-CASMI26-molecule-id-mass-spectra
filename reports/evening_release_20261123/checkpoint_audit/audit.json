@@ -1,0 +1,80 @@
+{
+  "utc": "2026-11-24T05:46:11.239906+00:00",
+  "auditor": "Codex takeover after zcode quota exhaustion",
+  "required_list_sha256": "d8b9f5239f2d5a35bc74a80394bd7c7db260b4cbb812c7c7e243d3e347f935d7",
+  "bundles": [
+    {
+      "kernel": "develuse/casmi26-fpnet-foldsafe-v5",
+      "excluded_count": 3110,
+      "required_count": 1200,
+      "required_covered": 1200,
+      "required_missing": 0,
+      "production": false,
+      "trained_models": [
+        "mlp"
+      ],
+      "excluded_sha256": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+      "report_sha256": "622d1b160889b866940ed2defba605a7efdc56f91f6526f9ce132cc316310978",
+      "pandas_in_training_process": true
+    },
+    {
+      "kernel": "develuse/casmi26-fpnet-production",
+      "excluded_count": 0,
+      "required_count": 1200,
+      "required_covered": 0,
+      "required_missing": 1200,
+      "production": true,
+      "trained_models": [
+        "mlp",
+        "tf",
+        "ensemble"
+      ],
+      "excluded_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "report_sha256": "62e7f55d0ee68cf974197efc7bc33362f01156f00acebc4ac37423cfd3677783",
+      "pandas_in_training_process": true
+    }
+  ],
+  "runtime_versions": [
+    {
+      "kernel": "develuse/casmi26-v16-h2b-pcp300",
+      "checkpoint_names_from_actual_log": [
+        "fpnet_mlp.pt",
+        "fpnet_tf.pt"
+      ],
+      "runtime_status": "passed",
+      "molecules": 400,
+      "full_path": 24,
+      "fallback": 376,
+      "seconds": 10496.39508474,
+      "submission_sha256": "3ec08c884ca46f8eda8f1ce1707a9b779e8a88182034a86847fca666e5ea8dd8",
+      "runtime_log_sha256": "09602c3bfcdad253bb954ccde91781eae8340470240554d4f29c96956849aec9",
+      "fresh_confirmation_checkpoint_gate": "failed_for_unchanged_production_bundle",
+      "interpretation": "Runtime pass does not certify independent confirmation; full-path24/fallback376.",
+      "transformer_averaged_with_mlp": true
+    },
+    {
+      "kernel": "develuse/casmi26-v17-h2b-h1b-llr-nplike",
+      "checkpoint_names_from_actual_log": [
+        "fpnet_mlp.pt",
+        "fpnet_tf.pt"
+      ],
+      "runtime_status": "passed",
+      "molecules": 400,
+      "full_path": 24,
+      "fallback": 376,
+      "seconds": 10760.923658455,
+      "submission_sha256": "494d12a5789fea135fe158156a6c35d3c3f556666806381916448e67855aca4a",
+      "runtime_log_sha256": "7621caaa7420cd5ac7adc51ca8ce4eb3d8b07974f289163ec451df291962d957",
+      "fresh_confirmation_checkpoint_gate": "failed_for_unchanged_production_bundle",
+      "interpretation": "Runtime pass does not certify independent confirmation; full-path24/fallback376.",
+      "transformer_averaged_with_mlp": true
+    }
+  ],
+  "v5_mlp_sha256": "1ee92a00636ec86605adfe139d89c3ba71fb18fea879a8b2282ee01a2dc226e9",
+  "fresh_confirmation_labels_or_ranks_opened_by_this_audit": false,
+  "model_inference_executed_locally": false,
+  "whole_pipeline_independence_certified": false,
+  "approved_checkpoint_scope": "v5 pinned MLP only",
+  "other_pretrained_components_require_separate_audit": true,
+  "official_submission_dispatched": false
+}
