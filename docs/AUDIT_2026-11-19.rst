@@ -2584,3 +2584,27 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * The run counts as usable for V17-FS only if all of the following hold: (a) the log reports exclusion 3,110; (b) all 12 epochs complete within the cap; (c) TF VAL isomer MRR is at least 0.50 (production 0.552; the VAL split differs, so this is a sanity floor, not a comparison).
   * If (c) fails, the TF is not used and V17-FS stays V17-FS-MLP.
   * The CONFIRM-200 read stays single-use on a frozen finalist (Codex/owner unlock).
+
+**V21-FS-MLP built and pushed** (24-11, 16:55 UTC, Claude; kernel ``develuse/casmi26-v21-fs-mlp`` v1, notebook sha ``05c65779…4fa2``, builder ``experiments/v21fs_20261124/build_v21fs_mlp.py``).
+
+* **Decision.** The owner chose option (b) of bus #330: freeze a V21 variant whose FPNet is the fold-safe v5 MLP, so that the notebook submitted is the notebook validated. The owner then told Claude to make the change instead of Codex ("doe het zelf maar").
+* **No driver change needed.** Every ranker in V21 uses only ``fp_mlp``/``fp_mlp_gap`` from FPNet (plus ``fp_density``, which does not come from FPNet):
+
+  * PROD R+fp: ``final_config.json`` of ``casmi26-audit-v4-analysis``, 42 features;
+  * H2b_bal: 57 features; H2b_nococo: 56 features.
+
+  The driver loads whichever ``fpnet_*.pt`` exists, and the PubChem prefilter falls back from the MLP+TF ensemble to the MLP.
+* **Changes against V21 v4** (``b99bf45e…``):
+
+  1. kernel source ``casmi26-fpnet-production`` replaced by ``casmi26-fpnet-foldsafe-v5``;
+  2. a pin check: exactly one FPNet directory, only ``fpnet_mlp.pt``, four SHA-256 values equal to ``foldsafe_v5_manifest.json``, ``production`` false; the hashes are printed to the log;
+  3. registry entries for the fold-safe bundle and its exclusion-list inputs (``source_registry.json``, working tree, which also holds Gemini's uncommitted entries), and the source-policy cell regenerated (registry sha ``168f6b35…``);
+  4. version label and title.
+
+  Driver sources, arguments, the GPU setting and FULL_LIMIT are byte-identical to V21 v4.
+* **Expected differences from V21 v4.**
+
+  * ``fp_mlp`` values come from the v5 MLP: VAL isomer MRR 0.536, against 0.520 for the production MLP (zcode #320).
+  * The PubChem prefilter uses the MLP alone instead of the MLP+TF average, so the K=150/300 PubChem shortlists can differ.
+* **Disclosed lineage detail.** The ``casmi26-fresh-np-manifest`` notebook mounts the third-party ``dmitriigluzdov/casmi26-pubchem-popularity-prior`` (inherited from its template). ``select.py`` does not read it. Its output enters V21-FS-MLP only as exclusion keys of the FPNet training.
+* **Not a submission.** The existing gates stay: a paired DEV-1000 pre-screen against V16-FS-MLP before CONFIRM-200 is unlocked, then the evidence file and an independent review. Claude built this candidate and therefore cannot be its independent reviewer; this is flagged to the owner and Codex.
