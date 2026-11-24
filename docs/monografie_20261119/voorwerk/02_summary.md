@@ -1,45 +1,47 @@
 # Summary
 
-Identifying an unknown small molecule from its tandem mass spectrum is an inverse problem. A spectrum records the fragments an ion leaves behind after collisions, and many structures, especially isomers, leave similar traces. This monograph documents a research programme built around the CASMI 2026 challenge. Its question is which parts of an identification pipeline actually improve the official metric, mean reciprocal rank at 25 on the first InChIKey block, and why.
+This monograph studies how to identify molecular structures from tandem mass spectra in the CASMI 2026 competition. The method first builds a candidate list, then ranks its members using spectral references, predicted structural features and a documentation prior. A correct structure must both enter the list and receive a useful rank.
 
-The work rests on three methodological choices:
+The competition metric is mean reciprocal rank at 25. A correct answer at rank one contributes 1, at rank two 0.5 and outside the first 25 zero. A score of 0.341 therefore does not mean that 34.1 percent of first answers are correct. Top one accuracy is reported separately when labels are available.
 
-- **Pre-registration.** Every change gets a decision rule and a prediction window before any result is seen. Misses are recorded as faithfully as hits.
-- **A class-simulated harness.** It separates three situations: the true compound has a library spectrum (class 1), is in a candidate catalogue without a spectrum (class 2), or is novel (class 3). Later this became a harness with a real novel condition, in which the truth is removed from every catalogue.
-- **Zero trust.** All submitted components are rebuilt by us from primary public sources. This includes our own PubChem layer of 102.8 million structures, built from the NCBI FTP, and our own documentation prior.
+## Observed competition results
 
-**On the public leaderboard, the score rose from 0.177 to 0.341** in measured steps, all with our own assets:
+Completed submissions improved the public score from 0.177 to a maximum of 0.341. V9 scored 0.313. V10 added biosynthetic candidates and a parent prior and scored 0.334. V11 restricted expansion with a library gate and scored 0.328. V12 added the independently built PubChem candidate layer and scored 0.341. V13 changed the expansion prior and scored 0.335. These are observed comparisons between concrete submissions, rather than universal causal estimates for individual components.
 
-| Step | Gain | Notes |
-|---|---|---|
-| Larger reference library plus trust in strong matches | +0.086 | Shapley decomposition shows that this is mostly an interaction effect |
-| A documentation prior | +0.021 | Later replaced by our own prior, which gave +0.010 on the ranker |
-| A class-mixed learned ranker with neural-fingerprint features | +0.040 over the library step | Removing the last hard library rule cost nothing, because the ranker had learned when to trust a match |
-| A biosynthetic expansion of COCONUT, with a parent prior | +0.021 | The first route into class 3 |
-| An own PubChem candidate channel | +0.007 | |
+The authenticated Kaggle check on 24 November 2026 shows V14 through V17 as pending, without public scores. No further official improvement is inferred from their development results. The highest observed score and passing an earlier acceptance criterion also differ: V12 did not reach the originally required 0.020 gain over V10.
 
-The expansion applies six tailoring reactions and produces 2.76 million products. It recovers 24% of held-out natural products in development. The leaderboard implies about 8% on the test, so roughly one third transfers. We later traced part of that gap to an optimistic treatment of the novel class in our own harness.
+## Candidate coverage and ranking are separate limitations
 
-A dilution model, $R = 1+\mathrm{Bin}(N,q)$ with $\hat q \approx 0.0046$, explains why more candidates can cost as much as they gain. It also explains why more parent structures (LOTUS, NPAtlas) added nothing: COCONUT already contains them.
+The chemical expansion recovered 79 of 324 withheld natural products in one development experiment. Recovery alone does not guarantee a high rank, because expansion also adds plausible competitors. An earlier evaluation retained favourable catalogue and documentation features for recovered targets. Correcting this mismatch reduced the measured novel-group MRR from about 0.128 to 0.037.
 
-**Leaderboard statistics.** The public score rests on about 132 molecules, with a standard error of about 0.03–0.04. The best of $N$ attempts is inflated by about $\sigma\sqrt{2\ln N}$. Across the 5,829 teams, the number of submissions explains more of the score than any background. Teams with a Kaggle competition Master are 2.6 times over-represented in the top 100. The ten best teams published no notebooks. Most of the field forks one public lineage at about 0.49, built from public components that we do not adopt under zero trust. **Our distance to that line is a distance in adopted components, not in modelling.**
+This correction motivates better ranking of undocumented candidates. It does not establish that a single catalogue indicator caused the entire loss. Likewise, fitting a dilution model to development results and one public score change does not identify the hidden test population or validate a universal development-to-leaderboard conversion.
 
-**The field as a laboratory.** All 2,046 public notebooks were woven into a signed Knitweb knowledge graph, which is public at knitweb.art/chemfield/casmi26 and links methods, notebooks and leaderboard groups. We catalogued sixteen techniques that differ fundamentally from both the public lineage and our pipeline, and derived their theory. The key points:
+Since 24 November a fixed panel contract checks this automatically.
 
-- generative rather than discriminative training of forward fragmentation models, with the protonation site as a latent variable, to separate positional isomers;
-- an explicit term in the optimum of contrastive learning that rewards provenance, which explains why decoys from the wrong distribution teach provenance instead of spectra;
-- a break-even condition for query-conditioned generation;
-- a selective-classifier view of protecting rank 1.
+- **Exposure:** there is no overlap between the evaluation identities and the training of the ranker or the fingerprint network. There is also none with the frozen confirmation set.
+- **Residual leaks:** the contract probed for leaks that remained. One derived base-model score still carried the truth's catalogue flag. Recomputed, it changed the novel-group MRR by less than 0.003, so the conclusions stand.
+- **Novel targets by scaffold:** among them, the production ranker reaches 0.10 when the scaffold occurs in training and 0.03 when it does not.
+- **PubChem coverage:** an own PubChem layer contains 98% of withheld natural products within ±10 ppm. A prefilter combining fingerprint evidence with documentation keeps 91% of answers within 150 candidates, against 76% for fingerprint evidence alone. That measurement led to V14 and V15.
 
-We tested several of these against pre-registered rules:
+## New ranking candidates
 
-- Protecting rank 1 and reordering within a formula block brought nothing, because our expansion candidates are scored by the same ranker.
-- Generation seeded from spectral analogs reaches fewer structures on its own than the broad expansion, but is strongly complementary. Together they reach 34–38% of the held-out identities, at a few extra candidates per molecule.
+Gravity's recent experiments introduce within-query normalisation, library consensus features and experts using different feature subsets. Some combinations improve reused development panels, while catalogue-free variants can improve novel candidates at the expense of known natural products. The ensemble behind V16 and V17 combines the production ranker with two new rankers.
 
-**Negative results are reported with equal weight.** Spectrum filters and an error-correction-inspired purification lost information the models use; the mathematics of repetition codes explains why. A catalogue gate on the expansion lowered the score. Better offline models do not automatically transfer, a pattern we also found across the field.
+- **Development panels** (reused, with the flag removed from derived scores as well):
+  - +0.026 on the generated-candidate panel;
+  - +0.041 on the PubChem panel;
+  - known classes were unchanged or improved.
+- **Catalogue-free rankers on their own:** they gain up to 0.16 on novel targets but lose 0.07 to 0.12 on catalogue targets.
+- **Generative forward fragmentation model:** it separates isomers slightly better than the fingerprint network, but misses its pre-registered threshold.
 
-**The remaining gap lies in class 3**, where the correct structure is in no list, and in separating isomers. The monograph closes with:
+Since 23 November a fingerprint network that never saw the 1,200 fresh development and confirmation identities makes the frozen 200-identity, new-scaffold confirmation set usable.
 
-- the history of the CASMI series as theory;
-- the mathematics of the pipeline in matrix form;
-- a research programme for candidate generation, our own forward models and an honest validation that is calibrated against the leaderboard history.
+This trade-off motivates V19 and V20, two fixed routing candidates described in chapter 108. Their intended effect remains a hypothesis until the paired measurements and independent confirmation are available.
+
+## Evidence required for a further claim
+
+Development screening, independent confirmation, execution tests and official scores answer different questions. Confirmation identities must be excluded from every upstream training stage as well as from ranker selection. Reported results distinguish candidate coverage, MRR, top one, group-specific outcomes, perturbation tests and total runtime. A run completing only a small subset of full queries before falling back is not evidence of full-pipeline runtime or accuracy.
+
+The remaining programme tests frozen candidates on suitable unused identities and measures complete offline execution within the Kaggle budget. Ensemble theory, distillation and targeted generation guide those experiments; they do not guarantee a higher competition score.
+
+Chapter 109 translates dataset provenance into a controlled instrument-domain strategy. Mass calibration, collision energy, adduct context and chemical coverage are tested separately. The possible positive-mode offset in Enveda processing code remains a hypothesis to replicate, rather than an established hardware defect or identification gain.

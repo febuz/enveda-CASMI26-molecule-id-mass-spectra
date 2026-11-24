@@ -1,45 +1,53 @@
 # Samenvatting
 
-Een onbekende kleine molecule herkennen aan haar tandemmassaspectrum is een omgekeerd probleem. Het spectrum toont de brokstukken die een ion na botsingen achterlaat, en veel structuren laten gelijkende sporen na, vooral isomeren. Deze monografie beschrijft een onderzoeksprogramma rond de CASMI 2026-wedstrijd. De vraag is welke onderdelen van een identificatiepijplijn de officiële maat werkelijk verbeteren, en waarom. Die maat is de gemiddelde reciproque rang over 25 plaatsen, op het eerste blok van de InChIKey.
+Uit een tandemmassaspectrum leiden we af welke molecuulstructuur het gemeten fragmentpatroon kan verklaren. Meerdere structuren kunnen op elkaar lijken. De CASMI 2026 competitie vraagt daarom om een gerangschikte lijst van maximaal 25 antwoorden. Deze monografie onderzoekt welke stappen die lijst aantoonbaar verbeteren.
 
-Drie keuzes dragen het werk:
+## Wat de methode doet
 
-- **Vooraf vastleggen.** Elke wijziging krijgt vooraf een beslisregel en een verwachtingsvenster, vóórdat er een uitkomst is. Missers worden even zorgvuldig vastgelegd als treffers.
-- **Een klassengesimuleerde toets.** Die onderscheidt drie situaties. In klasse 1 heeft de juiste stof een bibliotheekspectrum. In klasse 2 staat ze in een catalogus zonder spectrum. In klasse 3 is ze nieuw. Later kwam daar een toets met een echte nieuwe klasse bij, waarin de waarheid uit elke catalogus is verwijderd.
-- **Zero-trust.** Alles wat wordt ingediend, bouwen we zelf uit primaire, openbare bronnen. Daaronder vallen een eigen PubChem-laag van 102,8 miljoen structuren uit de NCBI-FTP en een eigen documentatieprior.
+De methode zoekt eerst structuren die bij de massa passen. Zij gebruikt een eigen spectrale referentiebibliotheek, een eigen PubChem-laag en een chemische uitbreiding van bekende natuurproducten. Daarna combineren modellen de gemeten fragmenten, voorspelde structurele kenmerken en documentatie tot een rangorde. De gebruikte onderdelen worden uit primaire bronnen opgebouwd en met bronverwijzingen en hashes geregistreerd.
 
-**Op het publieke klassement steeg de score in gemeten stappen van 0,177 naar 0,341**, steeds met eigen middelen:
+We onderscheiden drie onderzoekssituaties: een stof met een bruikbaar referentiespectrum, een stof die alleen als structuur bekend is en een stof die in de onderzochte catalogus ontbreekt. Deze eigen proefgroepen helpen fouten begrijpen. Hun aandeel in de verborgen wedstrijdtest is niet rechtstreeks bekend.
 
-| Stap | Winst | Toelichting |
-|---|---|---|
-| Een grotere referentiebibliotheek, samen met vertrouwen in sterke treffers | +0,086 | Volgens de Shapley-ontleding vooral interactie |
-| Een documentatieprior | +0,021 | Later vervangen door een eigen prior, die op de rangschikker +0,010 gaf |
-| Een klassengemengde, geleerde rangschikker met neurale vingerafdrukkenmerken | +0,040 boven de bibliotheekstap | De laatste harde bibliotheekregel weghalen kostte niets: de rangschikker had geleerd wanneer een treffer te vertrouwen is |
-| Een biosynthetische uitbreiding van COCONUT, met een ouderprior | +0,021 | De eerste route naar klasse 3 |
-| Een eigen PubChem-kandidatenkanaal | +0,007 | |
+## Wat officieel is gemeten
 
-De uitbreiding past zes maatwerkreacties toe en levert 2,76 miljoen producten op. In de ontwikkeltoets vindt ze 24% van de achtergehouden natuurproducten terug. Op de test is dat volgens het klassement ongeveer 8%; ongeveer een derde draagt dus over. Een deel van dat verschil herleidden we later tot een optimistische behandeling van de nieuwe klasse in onze eigen toets.
+De openbare MRR@25 steeg in de voltooide inzendingsreeks van 0,177 naar maximaal 0,341. Een juiste eerste keuze levert 1 op, een juiste tweede keuze 0,5 en een antwoord buiten de eerste 25 nul. De score is dus geen percentage juiste eerste antwoorden.
 
-Een verdunningsmodel, $R = 1+\mathrm{Bin}(N,q)$ met $\hat q \approx 0{,}0046$, verklaart waarom meer kandidaten evenveel kunnen kosten als ze opleveren. Het verklaart ook waarom meer ouderstructuren (LOTUS, NPAtlas) niets toevoegden: COCONUT bevat ze al.
+Enkele opeenvolgende stappen zijn goed te volgen. V9 behaalde 0,313. V10 voegde biosynthetisch gegenereerde kandidaten met een ouderprior toe en behaalde 0,334. V11 beperkte die uitbreiding via een bibliotheekpoort en daalde naar 0,328. V12 voegde de eigen PubChem-kandidatenlaag toe en behaalde 0,341. V13 met een andere prior behaalde 0,335. Deze vergelijkingen beschrijven concrete inzendingen; zij isoleren niet automatisch één universeel causaal mechanisme.
 
-**Klassementsstatistiek.** De publieke score rust op ongeveer 132 moleculen, met een standaardfout van ongeveer 0,03 tot 0,04. Het beste van $N$ pogingen ligt ongeveer $\sigma\sqrt{2\ln N}$ te hoog. Over de 5.829 teams verklaart het aantal inzendingen de score beter dan welke achtergrond ook. Teams met een Kaggle-competitiemaster staan 2,6 keer zo vaak in de top 100. De tien beste teams publiceerden geen enkel notebook. Het grootste deel van het veld forkt één publieke lijn van ongeveer 0,49, gebouwd uit openbare onderdelen die wij onder zero-trust niet overnemen. **Onze afstand tot die lijn is een afstand in overgenomen onderdelen, niet in modelleerkunst.**
+Op 24 november 2026 wachten V14 tot en met V17 nog op beoordeling. Daarvoor is geen hogere openbare score vastgesteld. De hoogste waargenomen score en het halen van een vooraf vastgelegde doorgangsdrempel zijn bovendien verschillende zaken: V12 haalde de oorspronkelijke vereiste winst van 0,020 tegenover V10 niet.
 
-**Het veld als laboratorium.** Alle 2.046 openbare notebooks zijn verwerkt tot een ondertekende Knitweb-kennisgraaf, die openbaar staat op knitweb.art/chemfield/casmi26 en methoden, notebooks en klassementsgroepen verbindt. We beschreven zestien technieken die wezenlijk anders zijn dan de publieke lijn én dan onze pijplijn, en leidden hun theorie af. De kern:
+## Waarom meer kandidaten niet genoeg zijn
 
-- generatieve in plaats van discriminatieve training van voorwaartse fragmentatiemodellen, met de protonatieplaats als latente variabele, om positie-isomeren te scheiden;
-- een expliciete term in het optimum van contrastief leren die herkomst beloont. Die verklaart waarom lokvogels uit de verkeerde verdeling herkomst aanleren in plaats van spectra;
-- een omslagpunt voor gerichte generatie;
-- een kijk op het beschermen van rang 1 als selectieve classificatie.
+Een rangschikker kan een ontbrekend antwoord niet terugvinden. De chemische uitbreiding probeert dat antwoord eerst te genereren. In een ontwikkelproef werden 79 van 324 achtergehouden natuurproducten teruggevonden. Ook na het terugvinden moet het juiste product hoger komen dan de toegevoegde concurrenten.
 
-Een aantal hiervan toetsten we tegen vooraf vastgelegde regels:
+Een eerdere ontwikkelmeting behandelde de teruggevonden waarheid gunstiger dan de productiecode: zij behield catalogus- en documentatiekenmerken. Na correctie daalde de gemeten MRR in die proef van ongeveer 0,128 naar 0,037. Dat maakt de rangschikking van ongedocumenteerde kandidaten een belangrijke onderzoeksvraag. Het bewijst nog niet dat één catalogusvlag de oorzaak van het hele verlies is.
 
-- Rang 1 beschermen en herordenen binnen een formuleblok leverden niets op, omdat onze uitbreidingskandidaten door dezelfde rangschikker worden gescoord.
-- Generatie vanuit spectrale buren bereikt alleen minder dan de brede uitbreiding, maar vult haar sterk aan. Samen bereiken ze 34 tot 38% van de achtergehouden identiteiten, met maar enkele extra kandidaten per molecuul.
+Een vast panelcontract (24 november) controleert dit nu automatisch:
 
-**Negatieve uitkomsten krijgen evenveel ruimte.** Spectrumfilters en een zuivering naar het voorbeeld van foutcorrectie gooiden informatie weg die de modellen gebruiken; de wiskunde van herhalingscodes verklaart dat. Een cataloguspoort op de uitbreiding verlaagde de score. Een offline beter model draagt niet vanzelf over naar het klassement; dat patroon vonden we ook in het hele veld.
+- **Blootstelling:** geen overlap tussen de proefmoleculen en de training van rangschikker en vingerafdruknetwerk, en ook geen overlap met de bevroren bevestigingsset.
+- **Stille lekken:** de controle zocht ook naar lekken die achterbleven. Eén afgeleide score van het basismodel droeg nog de catalogusvlag van de waarheid. Herberekend veranderde dat de klasse-3-MRR met minder dan 0,003; de conclusies blijven staan.
+- **Klasse 3 per soort:** binnen de nieuwe moleculen haalt de productierangschikker 0,10 als het skelet bekend is uit de training, en 0,03 als het skelet nieuw is.
+- **PubChem-dekking:** een eigen PubChem-laag bevat 98% van de achtergehouden natuurproducten binnen ±10 ppm. Een voorselectie die vingerafdruk en documentatie combineert, haalt binnen de 150 kandidaten 91% van de antwoorden, tegen 76% met de vingerafdruk alleen. Die meting leidde tot V14 en V15.
 
-**De resterende afstand zit in klasse 3**, waar de juiste structuur in geen enkele lijst staat, en in het scheiden van isomeren. De monografie sluit af met:
+## Wat de nieuwe ontwikkelproeven toevoegen
 
-- de geschiedenis van de CASMI-reeks als theorie;
-- de wiskunde van de pijplijn in matrixvorm;
-- een onderzoeksprogramma voor het genereren van kandidaten, eigen voorwaartse modellen en een eerlijke validatie, geijkt aan de eigen klassementsgeschiedenis.
+Gravity ontwikkelde onder meer normalisatie binnen één kandidatenlijst, aanvullende bibliotheekkenmerken en rangschikkers met verschillende informatiekanalen. Sommige combinaties verbeteren de hergebruikte ontwikkelpanelen. Varianten zonder catalogusvlag winnen bij nieuwe kandidaten maar kunnen tegelijk bekende natuurproducten slechter rangschikken. Een gemiddelde winst is daarom onvoldoende voor vrijgave.
+
+Het ensemble achter V16 en V17 combineert de productierangschikker met twee nieuwe rangschikkers.
+
+- **Ontwikkelpanelen** (hergebruikt, met de vlag ook uit de afgeleide scores verwijderd):
+  - +0,026 op het panel met gegenereerde kandidaten;
+  - +0,041 op het PubChem-panel;
+  - de klassen 1 en 2 bleven daarbij gelijk of verbeterden.
+- **Rangschikkers zonder catalogusvlag:** zij winnen in klasse 3 tot +0,16, maar verliezen 0,07 tot 0,12 in klasse 2.
+- **Voorwaarts fragmentatiemodel:** het onderscheidt isomeren iets beter dan het vingerafdruknetwerk, maar haalt de vooraf vastgelegde drempel niet.
+
+Sinds 23 november is een vingerafdruknetwerk beschikbaar dat de 1.200 nieuwe ontwikkel- en bevestigingsmoleculen nooit zag. Daarmee is de bevroren set van 200 moleculen met nieuwe skeletten bruikbaar als eerste onafhankelijke bevestiging.
+
+Nieuwe modellen worden vergeleken op dezelfde moleculen en kandidaatsets. We rapporteren MRR, juiste eerste antwoorden, kandidaatdekking, resultaten per proefgroep, verstoringstests en totale rekentijd. Voor onafhankelijke bevestiging moeten de toetsmoleculen ook uit de training van alle bronmodellen zijn uitgesloten. Een afzonderlijke rangschikkertest herstelt eerdere blootstelling niet.
+
+## Wat nog moet worden aangetoond
+
+De volgende stap is een bevroren vergelijking op geschikte nieuwe identiteiten en een volledige offline uitvoering binnen het Kaggle-budget. Een notebook dat slechts een klein deel volledig verwerkt en de rest via een terugvalroute afhandelt, bewijst geen volledige modelvalidatie. Theorie over ensembles, distillatie en gerichte kandidaatgeneratie helpt de volgende proef ontwerpen, maar garandeert geen hogere wedstrijdscore.
+
+Hoofdstuk 109 vertaalt de datasetherkomst naar een instrumentgerichte onderzoeksstrategie. We toetsen afzonderlijk massakalibratie, botsingsenergie, adducten en chemische dekking. De mogelijke positieve-massabias uit de Enveda-verwerkingscode is een te repliceren aanwijzing; een algemene Bruker-fout of bewezen identificatiewinst is niet vastgesteld.
