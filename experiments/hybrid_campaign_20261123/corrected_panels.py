@@ -12,6 +12,7 @@ One loader for all arms (Claude H2a/H1 and Codex HX-01..04), so that dLB numbers
   * exposure table: panel identities vs FPNet fold-safe exclusions, vs fitted ranker TRAIN, vs Codex's frozen fresh
     DEV-1000 / CONFIRM-200 manifest (which must stay closed: any overlap with a scored panel is a hard failure);
   * manifest: sha256 of every panel file, of the panel generators' source manifests and of this file.
+v2 (24-11): fix_rk() also removes the truth-row COCONUT flag from rk/fusion (pass engine=...).
 Stress: the T2u/H1 panels are clean-only -> the HX stress gate is NOT evaluable here (reported as inconclusive).
 Kaggle CPU, no pandas. Attribution: Claude (Opus 5.5), 23-11.
 """
@@ -36,9 +37,19 @@ def assert_label_blind(feats):
     return True
 
 
-def corrected(t, pop, ppop):
+def fix_rk(t, engine):
+    """HX-00 v2 (24-11): recompute the frozen-engine score rk and fusion with coconut = 0 for every novel-truth row.
+    Call on the RAW panel (before any prep). engine = lgb.Booster of experimental_ranker.txt (sha e82e3775...).
+    The stored rk/fusion were computed with the truth's own catalogue COCONUT flag (truth-row leak, see AUDIT HX-00 result)."""
+    from hx00b_rk_leak import recompute
+    raw = recompute(t, engine, fix_truth=False); assert float((raw['_rk']-raw['rk']).abs().max()) < 1e-4, 'stored rk not reproduced'
+    c = recompute(t, engine, fix_truth=True)
+    return c.with_columns(pl.col('_rk').cast(pl.Float32).alias('rk'), pl.col('_fusion').cast(pl.Float32).alias('fusion')).drop(['_rk', '_fusion', '_row'])
+
+
+def corrected(t, pop, ppop, engine=None):
     from analyze_h2a import prep   # the single definition of the corrected treatment
-    return prep(t, pop, ppop)
+    return prep(fix_rk(t, engine) if engine is not None else t, pop, ppop)
 
 
 def assert_corrected(t):
