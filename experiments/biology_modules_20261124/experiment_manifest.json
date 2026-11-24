@@ -1,0 +1,429 @@
+{
+  "campaign": "V18-BIO5 research protocol; not an official submission version",
+  "baseline_production": {
+    "kernel": "develuse/casmi26-v17-h2b-h1b-llr-nplike",
+    "version": 1,
+    "commit_output_sha256": "494d12a5789fea135fe158156a6c35d3c3f556666806381916448e67855aca4a",
+    "immutable": true
+  },
+  "validation_baseline": "V17-FS separately frozen; v5-MLP-only must be named V17-FS-MLP",
+  "module_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "modules": [
+    {
+      "id": "M1",
+      "name": "Taxonomic Intelligence",
+      "runtime_module_dependencies": [],
+      "worker_artifact": null,
+      "quality_validated": false
+    },
+    {
+      "id": "M2",
+      "name": "Enzyme and Orthology Intelligence",
+      "runtime_module_dependencies": [],
+      "worker_artifact": null,
+      "quality_validated": false
+    },
+    {
+      "id": "M3",
+      "name": "AlphaFold Structural Intelligence",
+      "runtime_module_dependencies": [],
+      "worker_artifact": null,
+      "quality_validated": false
+    },
+    {
+      "id": "M4",
+      "name": "Metabolic Network Intelligence",
+      "runtime_module_dependencies": [],
+      "worker_artifact": null,
+      "quality_validated": false
+    },
+    {
+      "id": "M5",
+      "name": "Cross Scale Molecular Intelligence",
+      "runtime_module_dependencies": [],
+      "worker_artifact": null,
+      "quality_validated": false
+    }
+  ],
+  "frozen_weights": null,
+  "arms": [
+    {
+      "experiment_id": "BIO5-00000",
+      "mask": "00000",
+      "active": [],
+      "stage": "baseline",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00001",
+      "mask": "00001",
+      "active": [
+        "M5"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00010",
+      "mask": "00010",
+      "active": [
+        "M4"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00011",
+      "mask": "00011",
+      "active": [
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00100",
+      "mask": "00100",
+      "active": [
+        "M3"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00101",
+      "mask": "00101",
+      "active": [
+        "M3",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00110",
+      "mask": "00110",
+      "active": [
+        "M3",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-00111",
+      "mask": "00111",
+      "active": [
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01000",
+      "mask": "01000",
+      "active": [
+        "M2"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01001",
+      "mask": "01001",
+      "active": [
+        "M2",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01010",
+      "mask": "01010",
+      "active": [
+        "M2",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01011",
+      "mask": "01011",
+      "active": [
+        "M2",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01100",
+      "mask": "01100",
+      "active": [
+        "M2",
+        "M3"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01101",
+      "mask": "01101",
+      "active": [
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01110",
+      "mask": "01110",
+      "active": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-01111",
+      "mask": "01111",
+      "active": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10000",
+      "mask": "10000",
+      "active": [
+        "M1"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10001",
+      "mask": "10001",
+      "active": [
+        "M1",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10010",
+      "mask": "10010",
+      "active": [
+        "M1",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10011",
+      "mask": "10011",
+      "active": [
+        "M1",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10100",
+      "mask": "10100",
+      "active": [
+        "M1",
+        "M3"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10101",
+      "mask": "10101",
+      "active": [
+        "M1",
+        "M3",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10110",
+      "mask": "10110",
+      "active": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-10111",
+      "mask": "10111",
+      "active": [
+        "M1",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11000",
+      "mask": "11000",
+      "active": [
+        "M1",
+        "M2"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11001",
+      "mask": "11001",
+      "active": [
+        "M1",
+        "M2",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11010",
+      "mask": "11010",
+      "active": [
+        "M1",
+        "M2",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11011",
+      "mask": "11011",
+      "active": [
+        "M1",
+        "M2",
+        "M4",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11100",
+      "mask": "11100",
+      "active": [
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11101",
+      "mask": "11101",
+      "active": [
+        "M1",
+        "M2",
+        "M3",
+        "M5"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11110",
+      "mask": "11110",
+      "active": [
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "stage": "factorial_combinations",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    },
+    {
+      "experiment_id": "BIO5-11111",
+      "mask": "11111",
+      "active": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "stage": "initial_single_or_full",
+      "candidate_pool": "fixed_v17",
+      "status": "planned_not_quality_scored"
+    }
+  ],
+  "confirm_opened": false,
+  "official_submission_requested": false,
+  "source_sha256": "d6a2bcdec005f72abe37a7b42e7197e4ff788186c29ebe3641da5106ebff97e8",
+  "deduplication": "shared original evidence family averaged across active modules; not independent evidence count",
+  "weights_selection": "TRAIN OOF only, fixed across all32 arms"
+}
