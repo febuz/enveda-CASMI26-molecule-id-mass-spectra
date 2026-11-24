@@ -27,7 +27,7 @@ Drie verschuivingen springen eruit. De taak ging van een handvol zorgvuldig geko
 
 Het overzicht van 2012 is daar ondubbelzinnig over: geen geautomatiseerde methode kon in de structuurcategorie op tegen spectraal zoeken, "if the challenge was present in a spectral library". De winnaar van die categorie zocht in vier spectrale bibliotheken. De auteurs vatten het samen als "database searching is unbeatable for structure identification". Tegelijk gold: "Automated methods alone are still unlikely to rank the correct structure among the top candidates". Twee in-silico-inzendingen van de organisatoren zelf, MetFrag en MetFusion, hadden in de structuurcategorie een gemiddelde rang rond 300.
 
-Voor ons is dit de theorie achter klasse 1. Een molecuul met een referentiespectrum is vrijwel opgelost (klasse 1 in hoofdstuk 49). De vraag die overblijft is hoeveel testmoleculen in een openbare bibliotheek staan maar niet in de trainingsdata. Dat meet M3 (AUDIT, 24 november).
+Voor ons is dit de theorie achter klasse 1. Een molecuul met een referentiespectrum is vrijwel opgelost (klasse 1 in hoofdstuk 49). De vraag die overblijft is hoeveel testmoleculen in een openbare bibliotheek staan maar niet in de trainingsdata. M3 (AUDIT, 24 november) mat dat voor MassBank 2026.11: 95% van de bruikbare identiteiten staat al in `train.parquet`. Alle 250 voorbeeldnatuurstoffen van de organisator, gemeten op het testinstrument, hebben al een openbaar spectrum in de trainingsdata. De organisator heeft de openbare bibliotheken dus vrijwel volledig opgenomen; meer referenties toevoegen is hier geen verborgen hefboom. GNPS kon vanaf Kaggle niet worden opgehaald en is niet gemeten.
 
 ### 2. Documentatie wint bij "bekende onbekenden"
 
@@ -111,7 +111,7 @@ met $c$ de dekking van de catalogus, $r_K$ de kans dat de voorselectie de waarhe
 
 Uit de vier wetmatigheden volgen verwachtingen die we met eigen metingen kunnen toetsen. Elk heeft al een plek in het programma.
 
-1. **Bibliotheken.** Als openbare bibliotheken testmoleculen bevatten die in de trainingsdata ontbreken, is dat de goedkoopste winst (wetmatigheid 1). M3 meet dat zonder testlabels; de beslisregel staat vooraf vast.
+1. **Bibliotheken.** Als openbare bibliotheken testmoleculen bevatten die in de trainingsdata ontbreken, is dat de goedkoopste winst (wetmatigheid 1). M3 vond voor MassBank vrijwel geen ontbrekende identiteiten; de vooraf vastgelegde regel sluit die route voor het gemeten deel. Winst in klasse 1 moet dus uit betere matching komen, niet uit meer referenties.
 2. **Prior per route.** Een documentatieprior met één vast gewicht verliest in klasse 3 wat ze in klasse 2 wint (wetmatigheid 3 en het model). Een rangschikker die per route een ander gewicht gebruikt, moet op CONFIRM-200 klasse 3 verbeteren zonder klasse 2 te verliezen.
 3. **Ensembles.** Een ensemble van rangschikkers met verschillende informatiekanalen moet elk afzonderlijk lid verslaan (wetmatigheid 4). H2b en H2e zijn daar de eerste ontwikkelbewijzen van; V16 is de eerste toets op het klassement.
 4. **Geen overdracht van absolute getallen.** We nemen geen percentage uit een eerdere editie over als verwachting voor het klassement. Vensters blijven gebaseerd op onze eigen gepaarde metingen.
