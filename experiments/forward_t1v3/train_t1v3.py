@@ -182,7 +182,7 @@ def main():
             for i in range(0, len(rows), a.batch):
                 chunk = [(REC[s], np.asarray(t), pk) for s, t, pk in rows[i:i+a.batch]]
                 loss = -model.score_batch(collate(chunk, dev)).mean(); opt.zero_grad(); loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 5.); opt.step(); tot += float(loss)*len(chunk); n += len(chunk)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 5.); opt.step(); tot += float(loss.detach())*len(chunk); n += len(chunk)
                 if time.monotonic()-t0 > a.budget*(0.35 if kk == 0 else 0.7):
                     break
             model.eval()

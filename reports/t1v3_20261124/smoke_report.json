@@ -1,0 +1,67 @@
+{
+ "score": "raw",
+ "pairs": 85,
+ "identities": 17,
+ "pair_acc": {
+  "raw": 0.5647058823529413,
+  "cc": 0.7294117647058823,
+  "fpnet_v5": 0.7176470588235294
+ },
+ "disjoint_lt07": {
+  "identities": 10,
+  "raw": 0.5,
+  "cc": 0.6599999999999999,
+  "fpnet_v5": 0.5800000000000001
+ },
+ "swap": {
+  "pairs": 0,
+  "raw": null,
+  "cc": null
+ },
+ "error_correlation_with_fpnet": {
+  "pearson_margin": -0.11339044863445473,
+  "agreement_counts": {
+   "True_True": 41,
+   "True_False": 7,
+   "False_True": 20,
+   "False_False": 17
+  }
+ },
+ "train_val_gap": {
+  "0": [
+   {
+    "epoch": 0,
+    "mean_negS": 6.1216761574931295,
+    "items": 743,
+    "seconds": 10,
+    "train_pair_acc": 0.85625,
+    "val_pair_acc": 0.6239316239316239,
+    "gap_rel_pct": 27.132073117474572
+   }
+  ],
+  "1": [
+   {
+    "epoch": 0,
+    "mean_negS": 6.06545465718145,
+    "items": 920,
+    "seconds": 13,
+    "train_pair_acc": 0.9550000000000001,
+    "val_pair_acc": 0.6222222222222222,
+    "gap_rel_pct": 34.84584060500291
+   }
+  ]
+ },
+ "smoke": 600,
+ "train_identities": 600,
+ "items": {
+  "0": 743,
+  "1": 920
+ },
+ "rule": {
+  "proceed": false,
+  "stop": false,
+  "definition": "disjoint (nn<0.70) DEV pair acc T1 - FPNet v5 >= 0.04; swap >= 0.65; all-pairs T1 >= FPNet - 0.01; stop if disjoint T1 < FPNet"
+ },
+ "seconds": 165,
+ "pandas_imported": false
+}
