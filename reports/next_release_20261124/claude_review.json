@@ -1,0 +1,42 @@
+{
+  "reviewer": "claude",
+  "role": "independent_reviewer",
+  "decision": "HOLD",
+  "candidate": "V21-CatNet-Bio3-H2b",
+  "candidate_notebook_sha256": "b99bf45eda2e4a1856be28ed9f2e50e7e4df0217d4782750a9d4060f3af755a0",
+  "evidence_sha256": null,
+  "evidence_present": false,
+  "bus_offset": 331,
+  "reviewed_utc": "2026-11-24T16:48:11+00:00",
+  "scope": "HOLD on the current state (no evidence file); not a FAIL on model quality",
+  "reasons": [
+    "R1 no evidence file reports/next_release_20261124/V21_release_evidence.json",
+    "R2 frozen notebook mounts casmi26-fpnet-production (exclusions []): cannot be exact_excluded_checkpoint_candidate; a new freeze (V21-FS) with a new SHA is required",
+    "R3 no measured V21-vs-V16 DEV delta; available signals (V17-V16 -0.002 LB, Bio-3 band +0.009..+0.018, BIO5 best mask +0.0006) are below the 0.020 gate; paired DEV-1000 pre-screen with fold-safe reference required before CONFIRM unlock",
+    "R4 upstream exclusions: H1b does not exclude the fresh 1200 by construction (experiments/breakthrough_20261123/h1b_nplike_llr.py lines 9/162/174/183); fitted-key lists missing for H2b (bal/nococo/PROD), CatNet, Bio-3",
+    "R5 CONFIRM panel was built with the v4 panel engine, not the V21 driver: feature lineage of the exact notebook not shown",
+    "R6 CONFIRM-truth Bio-3 coverage was inspected before the V21 freeze (bus #272): must be disclosed in the evidence",
+    "R7 runtime: commit run 24 full / 376 degraded routes in 8798 s; no proof that a full rerun with CatNet+Bio-3 fits 9 h"
+  ],
+  "pass_criteria": [
+    "evidence candidate_notebook_sha256 equals the (new) freeze",
+    "resolve_fpnet_ensemble paths for v5-MLP and v5-TF visible in the run log",
+    "reference V16 and attribution V17 computed on the same v5 fingerprint predictions",
+    "paired DEV-1000 pre-screen reported before unlock",
+    "CONFIRM-200: 200 unique identities, single use, freeze time before unlock time",
+    "delta_mrr >= 0.020 with Bonferroni-3 corrected lower bound > 0",
+    "every class delta and stress delta >= -0.005",
+    "per-component exclusion proof (FPNet, H1b, H2b, CatNet, Bio-3) or explicit recognition-scope label",
+    "runtime gate as passed by V16"
+  ],
+  "contributions_disclosed": true,
+  "own_contributions": [
+    "casmi_final.py driver base, documentation prior (--pop), submit_own.py",
+    "FPNet code (fpnet_train.py), production checkpoints, v5-TF training job and build_v5tf_manifest.py",
+    "own PubChem layer and NCBI documentation prior",
+    "T9 harness and fix_rk (corrected panels)",
+    "NP expansion candidates",
+    "M3/M3b library-hole audits"
+  ],
+  "independence_note": "Internal cross-check, not external peer review; independence is limited for the components listed above. v5-TF hashes to be re-verified by zcode."
+}
