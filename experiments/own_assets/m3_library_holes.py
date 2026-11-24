@@ -98,7 +98,7 @@ def download(url, target, log):
             return h.hexdigest(), n
         except Exception as e:  # retry from scratch
             log(stage='download_retry', attempt=attempt, error=str(e)[:200]); h = hashlib.sha256(); n = 0; time.sleep(20)
-    raise RuntimeError('download failed: ' + url)
+    return None, 0
 
 
 def parse_mgf(path):
@@ -157,14 +157,14 @@ def main():
     log(stage='massbank', records=sum(r['lib'] == 'massbank2026.11' for r in rows))
     gpath = Path('/tmp/gnps_all_no_propagated.mgf'); sha, size = download(a.gnps_url, gpath, log)
     log(stage='gnps_downloaded', sha256=sha, bytes=size)
-    for m in parse_mgf(gpath):
+    for m in (parse_mgf(gpath) if sha else ()):
         ik, mass, smi = identity(m.get('SMILES'), m.get('INCHI'))
         add = norm_adduct(m.get('ADDUCT') or m.get('NAME', ''))
         inst = m.get('SOURCE_INSTRUMENT', '')
         rows.append({'lib': 'gnps', 'sublib': m.get('ORGANISM', ''), 'acc': m.get('SPECTRUMID'), 'ik14': ik, 'mass': mass, 'smiles': smi,
                      'adduct': add, 'ms2': m.get('MSLEVEL', '2') == '2', 'esi': ('ESI' in inst.upper()) or ('ESI' in m.get('IONSOURCE', '').upper()) or inst.upper() in ('', 'N/A', 'NA', 'UNKNOWN'),
                      'instrument': inst, 'open_licence': None, 'quality': m.get('LIBRARYQUALITY')})
-    gpath.unlink()
+    gpath.unlink(missing_ok=True)
     ext = pl.DataFrame(rows, infer_schema_length=None); del rows
     log(stage='external', records=ext.height, parsed_identity=int(ext['ik14'].is_not_null().sum()))
     ext = ext.with_columns(
@@ -222,6 +222,7 @@ def main():
                  'in_external_usable': len(in_ext), 'external_not_train_public': len(gain),
                  'Q1_share': round(len(gain)/max(len(env), 1), 4), 'Q1_wilson90': wilson(len(gain), len(env)),
                  'train_public_share': round(len(env_pub_train)/max(len(env), 1), 4)}
+    rep['sources_used'] = ['massbank2026.11'] + (['gnps'] if sha else [])
     rep['decision_rule'] = 'H3 build if Q1_share >= 0.02 or Q2_share >= 0.08; else H3 closed (pre-registered, AUDIT M3)'
     rep['decision'] = 'build' if (rep['Q1']['Q1_share'] >= 0.02 or rep['Q2_share'] >= 0.08) else 'close'
     rep['pandas_imported'] = 'pandas' in sys.modules; rep['seconds'] = round(time.monotonic()-t0, 1)
