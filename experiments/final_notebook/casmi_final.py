@@ -66,6 +66,8 @@ def main():
     ap.add_argument('--parent-prior', type=Path, default=None, help='T9-E1: own_pool_popularity.parquet (std_ik14, pop) for pop(parent) - delta')
     ap.add_argument('--pubchem-layer', type=Path, default=None, help='X7: own PubChem layer shards (pubchem_own_*.parquet: cid, smiles, mono_mass, pop)')
     ap.add_argument('--pubchem-k', type=int, default=150); ap.add_argument('--pubchem-ppm', type=float, default=10.)
+    ap.add_argument('--pubchem-popw', type=float, default=0., help='H1 amendment (pre-registered 23-11): documentation-aware prefilter z(fp) + popw*pop, top --pubchem-k2 (0 = FP-only top K, as X7)')
+    ap.add_argument('--pubchem-k2', type=int, default=0)
     ap.add_argument('--r1-theta', type=float, default=None, help='R1 (pre-registered 23-11): an expansion candidate may take rank 1 only if its score beats the best catalogue score by more than theta (inf = never)')
     ap.add_argument('--t2-k', type=int, default=0, help='T2 (pre-registered 23-11, T2u): query-conditioned bidirectional derivatization from the top-k library analogs (0 = off)')
     ap.add_argument('--t2-two-step-top', type=int, default=20); ap.add_argument('--t2-ppm', type=float, default=20.)
@@ -156,11 +158,19 @@ def main():
                     if w.height > 30000:   # memory/time bound for extreme windows: keep the best-documented 30k
                         w = w.sort('pop', descending=True).head(30000)
                     sc = np.zeros(w.height, np.float32)   # probability-Tanimoto from on-bit indices: no dense matrix, no cache (OOM fix 22-11)
+                    unparsable = []
                     for i, s in enumerate(w['smiles'].to_list()):
                         mm = Chem.MolFromSmiles(s)
                         if mm is not None:
                             on = list(PCGEN.GetFingerprint(mm).GetOnBits()); inter = float(pr[on].sum()); sc[i] = inter/(psum+len(on)-inter+1e-6)
-                    top = np.argsort(-sc)[:a.pubchem_k]; sel = w[top.tolist()].with_columns(pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut')).sort('mass')
+                        else:
+                            unparsable.append(i)
+                    if a.pubchem_popw > 0 and a.pubchem_k2 > 0:   # H1 amendment: top K2 by z(fp) + popw*pop, the same rule as harness_t9 --pubchem-popw
+                        s64 = sc.astype(np.float64); s64[unparsable] = -1.   # no fingerprint -> lowest fp score, as in the harness
+                        sc = (s64-s64.mean())/(s64.std()+1e-9)+a.pubchem_popw*w['pop'].fill_null(0.).to_numpy().astype(np.float64); pc_k = a.pubchem_k2
+                    else:
+                        pc_k = a.pubchem_k
+                    top = np.argsort(-sc)[:pc_k]; sel = w[top.tolist()].with_columns(pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut')).sort('mass')
                     pcpop = dict(zip(sel['smiles'].to_list(), sel['pop'].to_list()))
                     try:
                         extra = engine.candidates(sel.select('smiles', 'mass', 'coconut'), mass)

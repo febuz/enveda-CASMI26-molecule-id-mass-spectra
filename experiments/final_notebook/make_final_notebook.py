@@ -25,7 +25,7 @@ def cell(kind, text):
     return c
 
 
-def main(slug, fpnet_kernel='develuse/casmi26-fpnet-production', ranker_kernel='develuse/casmi26-audit-v4-analysis', gpu=True, full_limit_commit=24, own_only=False, pop_kernel=None, winner=None, expansion_kernel=None, expansion_gate=None, pubchem_kernel=None, pubchem_k=150, r1_theta=None, formula_reorder=False, t2_k=0):
+def main(slug, fpnet_kernel='develuse/casmi26-fpnet-production', ranker_kernel='develuse/casmi26-audit-v4-analysis', gpu=True, full_limit_commit=24, own_only=False, pop_kernel=None, winner=None, expansion_kernel=None, expansion_gate=None, pubchem_kernel=None, pubchem_k=150, pubchem_popw=0., pubchem_k2=0, r1_theta=None, formula_reorder=False, t2_k=0):
     sources = "from pathlib import Path\nimport sys,os,subprocess,json,hashlib,time\nPROJECT=Path('/tmp/casmi_final');PROJECT.mkdir(exist_ok=True)\n"
     manifest = {}
     files = dict(FILES, **({'t2_regen.py': ROOT/'experiments/candidate_expansion'} if t2_k else {}))
@@ -79,7 +79,7 @@ print(json.dumps(audit,indent=1))
 assert (WORK/'submission.csv').exists()
 '''
     block1 = block1.replace('__OWN_ONLY__', repr(bool(own_only)))
-    run = run.replace('__PCK__', repr(['--pubchem-k', str(pubchem_k)]))
+    run = run.replace('__PCK__', repr(['--pubchem-k', str(pubchem_k)]+(['--pubchem-popw', str(pubchem_popw), '--pubchem-k2', str(pubchem_k2)] if pubchem_popw and pubchem_k2 else [])))
     run = run.replace('__R1T4__', repr((['--r1-theta', str(r1_theta)] if r1_theta is not None else [])+(['--formula-reorder'] if formula_reorder else [])+(['--t2-k', str(t2_k)] if t2_k else [])))
     run = run.replace('__WINNER__', repr(['--winner', winner] if winner else [])).replace('__GATE__', repr(['--expansion-gate', str(expansion_gate)] if expansion_gate is not None else []))
     for s in (sources, block0, block1, run):
@@ -90,7 +90,8 @@ assert (WORK/'submission.csv').exists()
     chlog = (BASE/'CHANGELOG_DRIVER.md').read_text() if (BASE/'CHANGELOG_DRIVER.md').exists() else ''
     rows = [l for l in chlog.splitlines() if l.startswith('| 20')]
     flags = {'own_only': own_only, 'winner': winner, 'pop_kernel': pop_kernel, 'expansion_kernel': expansion_kernel, 'expansion_gate': expansion_gate,
-             'pubchem_kernel': pubchem_kernel, 'pubchem_k': pubchem_k if pubchem_kernel else None, 'r1_theta': r1_theta, 'formula_reorder': formula_reorder, 't2_k': t2_k, 'gpu': gpu, 'full_limit_commit': full_limit_commit}
+             'pubchem_kernel': pubchem_kernel, 'pubchem_k': pubchem_k if pubchem_kernel else None, 'pubchem_popw': pubchem_popw if pubchem_kernel else None,
+             'pubchem_k2': pubchem_k2 if pubchem_kernel else None, 'r1_theta': r1_theta, 'formula_reorder': formula_reorder, 't2_k': t2_k, 'gpu': gpu, 'full_limit_commit': full_limit_commit}
     attrib = ('## Attributie en wijzigingslog\n\nGegenereerd door `make_final_notebook.py`. Volledige bron: `experiments/final_notebook/CHANGELOG_DRIVER.md` '
               '(git). Actieve configuratie van dit notebook:\n\n' + '\n'.join(f'- `{k}` = `{v}`' for k, v in flags.items() if v not in (None, False)) +
               '\n\n| Datum | Auteur/agent | Wijziging | Waarom | Prereg | Bewijs |\n|---|---|---|---|---|---|\n' + '\n'.join(rows[-12:]) +
@@ -133,7 +134,8 @@ if __name__ == '__main__':
     ap.add_argument('--pop-kernel', default=None, help='own prior kernel, e.g. develuse/casmi26-own-pubchem'); ap.add_argument('--winner', default=None)
     ap.add_argument('--expansion-kernel', default=None); ap.add_argument('--expansion-gate', type=float, default=None)
     ap.add_argument('--pubchem-kernel', default=None); ap.add_argument('--pubchem-k', type=int, default=150)
+    ap.add_argument('--pubchem-popw', type=float, default=0., help='H1 amendment: top --pubchem-k2 by z(fp) + popw*pop (0 = FP-only top K)'); ap.add_argument('--pubchem-k2', type=int, default=0)
     ap.add_argument('--r1-theta', type=float, default=None); ap.add_argument('--formula-reorder', action='store_true'); ap.add_argument('--t2-k', type=int, default=0)
     ap.add_argument('--own-only', action='store_true', help='zero-trust: no third-party inputs (no documentation prior)')
     a = ap.parse_args()
-    main(a.slug, a.fpnet_kernel, None if a.no_ranker else a.ranker_kernel, not a.cpu, a.full_limit_commit, a.own_only, a.pop_kernel, a.winner, a.expansion_kernel, a.expansion_gate, a.pubchem_kernel, a.pubchem_k, a.r1_theta, a.formula_reorder, a.t2_k)
+    main(a.slug, a.fpnet_kernel, None if a.no_ranker else a.ranker_kernel, not a.cpu, a.full_limit_commit, a.own_only, a.pop_kernel, a.winner, a.expansion_kernel, a.expansion_gate, a.pubchem_kernel, a.pubchem_k, a.pubchem_popw, a.pubchem_k2, a.r1_theta, a.formula_reorder, a.t2_k)
