@@ -35,7 +35,9 @@ Voor ons is dit de theorie achter klasse 1. Een molecuul met een referentiespect
 - **2023:** 99,5% staat erin.
 - **2024 en later:** de gaten zitten vrijwel allemaal in deze recente publicaties, vooral zware natuurstoffen rond 740 Da.
 
-Dat patroon past bij een momentopname van MassBank uit ongeveer 2023, niet bij het gericht weghalen van testmoleculen. Haalt een organisator testmoleculen weg die op de voorbeelden lijken, dan ontstaan er ook gaten tussen oudere spectra, en die zijn er nauwelijks. De vooraf vastgelegde regel sloeg formeel wel aan (153 gaten bleven over na aftrek van filter en nieuwe records), maar alleen omdat de grensdatum te laat was gekozen.
+De gaten komen uit een paar bijdragers die de organisator grotendeels niet opnam: EAWAG voor 21%, MUI voor 30%, MLU voor 33% en Qingdao voor 7%. Daarnaast ontbreken recente aanvullingen binnen de grote Eawag-collectie.
+
+De bronnen van natuurstofstandaarden staan wél vrijwel volledig in de trainingsdata: RIKEN, IPB Halle en mFam voor 98 tot 100%. Haalt een organisator testmoleculen weg die op de voorbeelden lijken, dan verwacht je juist bij die bronnen gaten, en die zijn er nauwelijks. Het patroon past dus bij onvolledig opgenomen bijdragers, niet bij het gericht weghalen van testmoleculen. Niet gemeten is uit welke jaren en van welke bijdragers de MassBank-spectra van de voorbeelden zelf komen. De vooraf vastgelegde regel sloeg formeel wel aan (153 gaten bleven over na aftrek van filter en nieuwe records), maar alleen omdat de grensdatum te laat was gekozen.
 
 ### 2. Documentatie wint bij "bekende onbekenden"
 

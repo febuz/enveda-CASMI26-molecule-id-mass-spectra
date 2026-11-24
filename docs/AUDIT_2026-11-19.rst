@@ -2552,3 +2552,13 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
 * **Against the prediction of 05:45 UTC:** inside [0.346, 0.367]; V17 − V16 = −0.002, inside the predicted [−0.005, +0.009].
 * **Reading fixed in advance:** a V16–V17 difference below 0.01 is not read as an effect of H1b. The H1b prefilter (LLR + NP-likeness) is therefore neither confirmed nor refuted on the LB; V16 stays the best own submission.
 * **Both predictions hit their windows.** The transfer model (DEV gain × t, t in [0.07, 0.33]) now holds for four matched changes (V14, V15, V16, V17). All four changes are below the LB noise floor. So the windows check the size of the effects, not their sign.
+
+**M3b mechanism corrected** (24-11, 07:55 UTC, Claude; reading of the downloaded ``m3b_report.json``, no new job). The conclusion stands: no targeted removal, and the LB test has low value. The mechanism I stated, "host snapshot around 2023", is wrong. A single snapshot date would make the in-train share fall steadily after the cutoff. It cannot recover to 94% in 2025 after 73% in 2024.
+
+* **Contributor table (identity-level in-train share).**
+
+  * Most contributors are fully ingested, including the natural-product and standards sources: RIKEN 479 identities at 100%, CASMI_2016 481 at 100%, IPB_Halle 130 at 100%, mFam 1,733 at 99.6% (7 holes), RIKEN_NPDepo 334 at 97.9% (7 holes).
+  * The holes sit in a few batches: EAWAG (upper-case accession prefix) 110 identities at 21% (87 holes), MUI 69 at 30% (48), MLU 52 at 33% (35), Qingdao_University 14 at 7% (13), plus 133 holes in the large mixed-case Eawag set (1,607 at 91.7%) and 24 in BAFG (97.9%).
+  * The contributor rule listed EAWAG, MUI and MLU as low (``contributor_low``). It was not applied because the date branch was used. The Eawag/EAWAG spelling split kept the larger set out of that list.
+* **Reading.** The holes come from contributor batches the host did not (fully) ingest, together with recent additions within large contributors. Removing hidden-test identities that resemble the examples would leave holes spread over the contributors that carry purchasable natural-product standards (RIKEN, IPB_Halle, mFam, RIKEN_NPDepo). Those are 98–100% present.
+* **Not measured:** the MassBank publication years and contributors of the 194 examples themselves. The argument above uses the contributors of the standards sources as a stand-in for them.
