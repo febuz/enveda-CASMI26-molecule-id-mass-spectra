@@ -100,7 +100,9 @@ L(A\mid x_A)-L(B\mid x_A)+(\beta_A-\beta_B)>0
 L(B\mid x_B)-L(A\mid x_B)+(\beta_B-\beta_A)>0 .
 $$
 
-Het verschil $\beta_A-\beta_B$ helpt de ene ongelijkheid en schaadt de andere. Zodra $|\beta_A-\beta_B|$ groter is dan de spectrale marge, faalt de wisseltoets, hoe goed $L$ ook is. **Een lage wisselconsistentie is dus precies het symptoom van een additief vooroordeel per kandidaat** (eigen afleiding). T1-v2 haalde 0,597 (201 paren).
+Het verschil $\beta_A-\beta_B$ helpt de ene ongelijkheid en schaadt de andere. Zodra $|\beta_A-\beta_B|$ groter is dan de spectrale marge, faalt de wisseltoets, hoe goed $L$ ook is (eigen afleiding). T1-v2 haalde 0,597 (201 paren).
+
+*Correctie 24-11, na de T1-cc-toets:* een lage wisselconsistentie is niet vanzelf het symptoom van zo'n vooroordeel. Ook zonder vooroordeel moeten beide richtingen goed zijn. Bij onafhankelijke fouten is de wisselconsistentie ongeveer het product van de twee richtingsnauwkeurigheden: bij $p\approx0{,}81$ is dat $p^2\approx0{,}66$. Alleen een tekort ten opzichte van $p^2$ wijst op een vooroordeel. De gemeten 0,60–0,62 ligt daar maar weinig onder.
 
 ### 4.3 De kanscorrectie
 
@@ -113,7 +115,17 @@ $$
 
 $\beta_G$ valt weg. Wat overblijft is een likelihoodverhouding: hoeveel beter verklaart $G$ dit spectrum dan een willekeurig spectrum van zijn eigen formule. Dat is dezelfde gedachte als de kanscorrectie voor fragmentverklaring (hoofdstuk 88, T7), nu toegepast op een geleerd model. Het is ook het spiegelbeeld van de E-waarde van COSMIC (hoofdstuk 89, § 4.2): COSMIC ijkt de score van één spectrum tegen lokvogel*kandidaten* uit PubChem, $S_{cc}$ ijkt de score van één kandidaat tegen lokvogel*spectra* van dezelfde formule.
 
-Deze correctie is vooraf vastgelegd en wordt getoetst op het bewaarde T1-v2-model (T1-cc, auditlog 24-11). Regel: wisselconsistentie met $S_{cc}$ ten minste 0,60 én ten minste 0,03 hoger dan met $S$, zonder dat de paarnauwkeurigheid meer dan 0,01 daalt. Slaagt de toets, dan gebruikt T1-v3 $S_{cc}$.
+Deze correctie is vooraf vastgelegd en getoetst op het bewaarde T1-v2-model (T1-cc, auditlog 24-11). Regel: wisselconsistentie met $S_{cc}$ ten minste 0,60 én ten minste 0,03 hoger dan met $S$, zonder dat de paarnauwkeurigheid meer dan 0,01 daalt. Slaagt de toets, dan gebruikt T1-v3 $S_{cc}$.
+
+**Uitkomst T1-cc** (528 identiteiten, 2.634 paren, 189 wisselparen):
+
+| maat | $S$ | $S_{cc}$ | FPNet v4 |
+|---|---|---|---|
+| paarnauwkeurigheid, alle paren | 0,810 | 0,821 | 0,793 |
+| structuurvreemd (250 identiteiten) | 0,803 | 0,822 | 0,727 |
+| wisselconsistentie | 0,603 | 0,619 | |
+
+De correctie helpt, maar te weinig: de wisselconsistentie stijgt met +0,016 in plaats van de vereiste +0,03. Volgens de regel blijft T1-v3 bij $S$. Het vooroordeel per kandidaat verklaart de wisselconsistentie dus maar voor een klein deel; het grootste deel volgt uit de richtingsnauwkeurigheid zelf (zie de correctie hierboven). Buiten de beslisregel valt op dat het oude T1-v2 op structuurvreemde moleculen 0,08 tot 0,09 boven FPNet v4 uitkomt.
 
 ### 4.4 Generatief blijft de standaard
 
@@ -145,7 +157,7 @@ T1-v3 houdt de architectuur van T1 (gerichte-randen-GNN, fragmentkanalen, latent
 | trainingsdata | 40.000 structuren, ≤ 3 spectra, 2 epochs | alle trainingsidentiteiten buiten de 3.110 uitsluitingen, ≤ 5 spectra, 6–8 epochs |
 | adducten | [M+H]+ | [M+H]+; [M−H]− als aparte arm met zure plaatsen |
 | botsingsenergie en instrument | tokens, instrument via `hash()` | tokens via een vaste SHA-256-afbeelding |
-| score | $S$ | $S_{cc}$ als T1-cc slaagt, anders $S$ |
+| score | $S$ | $S$ (T1-cc haalde de regel niet; $S_{cc}$ wordt ook gerapporteerd) |
 | folds | geen | twee identiteitsgeclusterde folds (OOF-scores voor de rangschikker) plus één model op de v5-uitsluitingen voor DEV |
 | doorvoer | één spectrum per stap | meerdere moleculen per stap (pakketten met indexverschuiving) |
 | rapportage | paarnauwkeurigheid | ook wisselconsistentie, foutcorrelatie met FPNet, en het verschil tussen trainings- en validatiegegevens |

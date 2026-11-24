@@ -2705,3 +2705,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Where it runs.** The owner chose Colab GPU ("je kan de colab gpu gebruiken"). The notebook ``CASMI26_Colab/casmi26_colab_t1v3_forward_model.ipynb`` (generator ``make_colab.py``, sha ``0d5989c6…``) was placed on Drive at 18:38 UTC; the owner presses Run all.
   * **Why the score is not yet fixed.** T1-cc was still running. The report therefore computes the decision rule for both scores (``rule_by_score``). The ``--score raw`` flag in this run is only a label.
   * **How the score is fixed.** The decision uses the score fixed by T1-cc. The T1-cc result is recorded in this log before the T1-v3 report is opened.
+
+**T1-cc result** (24-11, 18:41 UTC, Claude; ``casmi26-t1-cc-check`` v1, CPU, 1,025 s; report ``reports/t1v3_20261124/t1_cc_report.json``). Recorded before any T1-v3 result exists.
+
+| measure (528 identities, 2,634 pairs; 189 swap pairs) | S | S_cc | FPNet v4 |
+|---|---|---|---|
+| pair accuracy, all | 0.810 | 0.821 | 0.793 |
+| pair accuracy, structure-disjoint (250 identities) | 0.803 | 0.822 | 0.727 |
+| swap consistency | 0.603 | 0.619 | |
+
+* **Rule.** Swap with S_cc is 0.619 (≥ 0.60), but the gain is +0.016, short of the required +0.03. Pair accuracy is not lower. **adopt_cc = false. The T1-v3 decision score is S (raw).** The Colab run's ``--score raw`` label therefore matches the decision.
+* **Instrument recovery.** Margins between the best and second-best row are small (often < 0.01), and many instruments map to the same rows (21, 36, 39). The recovery probably picks well-trained rows rather than the true mapping. The raw-versus-corrected comparison is paired and unaffected. The absolute numbers are not comparable with T1-v2's own report (first spectrum per identity, deterministic decoys).
+* **Theory correction** (chapter 115 § 4.2). If errors in the two directions are independent, swap consistency is about the product of the two directional accuracies (0.81² ≈ 0.66). The observed 0.60–0.62 is only a little below that. So a low swap value is not by itself the symptom of a per-candidate bias, as § 4.2 stated. Only the shortfall below p² can indicate one. The chance correction narrowed that shortfall only slightly. Chapter 115 is corrected.
+* **Exploratory note** (not a pre-registered decision). On the structure-disjoint subset the saved T1-v2 is ahead of FPNet v4 by +0.08 (S) and +0.09 (S_cc). The T1-v3 rule requires +0.04 against FPNet v5 on fresh DEV identities.
