@@ -2295,3 +2295,104 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * **R+fp+novel:** R+fp only, retrained on the new panels.
 * **Evaluation:** on the T2u DEV panels (corrected) against the current R+fp ranker (E1+T2 arm).
 * **Rule:** dLB ≥ +0.011, 90% lower bound > 0, class 1/2 each ≥ −0.01. Shortcut check: permutation importance of the provenance features is reported, and a blank control is run with every provenance feature set to 0.
+
+**Z1: official submission from the H1 result — pre-registration** (23-11, about 17:20 UTC, zcode; takeover of Claude's H1 chain per owner, bus #196; written before any H1 analysis output was read).
+
+* **Context.** Claude Code (weekly limit, back 26-11) and Codex (usage limit, back 18:15 UTC) are both out. Kaggle live: 0 of 5 slots used on 23-11; V12 = 0.341 is the incumbent. The H1 panels (``casmi26-h1-panels-p0/p1``) are COMPLETE; ``casmi26-h1-analysis`` was pushed by zcode at 17:18 UTC.
+* **Candidate.** V14 = the V12 configuration with the H1 prefilter change in the own PubChem channel: the arm chosen by the H1 rule.
+  * **Trigger, the H1 rule unchanged:** ``adopt == true`` in ``h1_analysis.json`` (cross-fitted dLB ≥ +0.011 against E1, 90% bootstrap lower bound > 0, class 1 and class 2 each ≥ −0.01).
+  * **Arm to submit:** if both DEV halves choose the same arm, that arm (PC150 / PC300 / PC500 / PCP150 / PCP300). If they differ, the arm with the higher dLB against E1 on the full panels, among the two half-choices. PC150 is not submitted again: it is V12.
+  * **Calibration gate (M2, from the H1 pre-registration):** the dLB of PC150 against E1 should be of the order of the LB step V12 − V10 = +0.007. Above +0.020 the harness is still optimistic; then nothing is submitted today and the result is recorded only.
+* **Incumbent comparison (new, fixed here before any H1 output).** The H1 rule compares against E1, which is the V10 configuration without the PubChem channel. That is not the incumbent. zcode therefore also runs ``casmi26-h1-incumbent`` (``analyze_h1_incumbent.py``): every arm against PC150 (= the V12 configuration) on the same panels, the same corrected novel truth, paired per identity and class with W 0.25/0.20/0.55, identity bootstrap 2,000× (seed 20261123), class 1 and class 2 each ≥ −0.01.
+  * **Tier A, improvement:** dLB against PC150 ≥ +0.011 and 90% lower bound > 0.
+  * **Tier B, banked alternative:** dLB against PC150 > 0 and 90% lower bound > 0, but below +0.011. The public LB cannot resolve a difference of this size (noise about ±0.02 on about 125 molecules). The submission exists only so that V14 can be chosen for the final two.
+  * **Tier C:** 90% lower bound ≤ 0, or a class-1/2 loss below −0.01. **No submission**: a candidate that cannot be told apart from V12 on DEV does not justify a slot.
+* **Driver.** ``--pubchem-popw`` and ``--pubchem-k2`` (``CHANGELOG_DRIVER.md``, 23-11, zcode): additive, default 0 = X7 unchanged; the same selection rule as ``harness_t9.py --pubchem-popw`` (top K2 by z(fp) + popw·pop; unparsable SMILES get fp −1). Local synthetic check: flags off gives the old FP top-K; flags on gives scores identical to the harness formula.
+* **Parity.** ``casmi26-parity-h1`` (V12 configuration, flags off, pushed 17:18 UTC) must give submission SHA ``0b8ac104…`` of the V12 commit. No submission if parity fails. Reference: Claude's ``casmi26-parity-r1t4`` already reproduced that SHA today (24 full / 376 fallback, 146.0 PubChem candidates per molecule).
+* **Commit.** One new CPU kernel ``casmi26-t9-x7-h1-<arm>`` with exactly the kernel and data sources of V12 (own inputs only, source-policy guard), commit mode 24 full molecules. Gates through ``submit_own.py``: COMPLETE, commit log, 400 molecules, status passed, winner R+fp, w_pop 0.15, pop_keys 724,680, no third-party input, source policy passed and matching, fewer than 5 submissions today.
+* **Window (registered before the commit and before the LB):** V12 = 0.341. The whole PubChem channel was worth +0.007 on the public LB; the prefilter change can only recover part of the recall it loses (M1: 0.76 → 0.91 at K = 150 on documented NP DEV), and DEV class-3 gains transfer at about one third. **Window 0.325–0.361, expected about 0.345.**
+  * LB ≥ 0.361 (≥ V12 + 0.02): promoted to best candidate.
+  * 0.325–0.361: window hit. V14 stays what its DEV tier says (A or B); the final-two choice between V12 and V14 follows the rule of chapter 84, on DEV evidence, not on the public LB.
+  * LB < 0.325: window missed low. V14 is withdrawn from the final selection, and the pop-weighted prefilter is questioned for the test (test truths are less documented than NP DEV).
+* **Slot and time.** Exactly one slot on 23-11, and only if trigger, calibration, tier A or B, parity and all commit gates pass, with the commit COMPLETE before 22:30 UTC. Otherwise no submission today; the kernel and this window stay valid for 24-11.
+* **Owner decision.** Required before the submission itself (working agreement of the bus, rule 4).
+* **Not touched.** CONFIRM-200, HOLDOUT, the fusion route (on hold until the last day), the T2 and R1/T4 flags (default off), every kernel of Claude and Codex.
+
+**H1 result** (23-11, 17:20 UTC, ``casmi26-h1-analysis`` on ``casmi26-h1-panels-p0/p1``; analysis pushed and read by zcode during the takeover, bus #196): **rule met, calibration gate failed.**
+
+| arm | dLB against E1 | class 1 MRR | class 2 MRR | class 3 MRR |
+|---|---|---|---|---|
+| E1 (V10 configuration) | – | 0.6754 | 0.5993 | 0.0361 |
+| PC150 (V12 configuration) | +0.0970 | 0.6732 | 0.5980 | 0.2139 |
+| PC300 | +0.0972 | 0.6723 | 0.5973 | 0.2150 |
+| PC500 | +0.0961 | 0.6696 | 0.5932 | 0.2156 |
+| PCP150 | +0.1113 | 0.6729 | 0.5985 | 0.2399 |
+| **PCP300** | **+0.1129** | 0.6720 | 0.5983 | 0.2432 |
+
+* **H1 rule:** both halves choose PCP300. Cross-fitted dLB +0.1129, 90% lower bound +0.0993; class 1 −0.0035, class 2 −0.0009, class 3 +0.2071. ``adopt = true``.
+* **Calibration gate (M2): failed.** PC150 against E1 is +0.097 on these panels. The same step is +0.007 on the public LB (V12 − V10). The gate was +0.020.
+* **Why:** 252 of the 300 novel truths are delivered; 181 through PubChem and 71 through the broad expansion. NP DEV truths are documented natural products, so they are in PubChem. The novel class of the test is mostly not.
+* **Incumbent comparison** (``casmi26-h1-incumbent``, zcode, paired against PC150, 150 / 300 / 300 identities):
+
+| arm | dLB against PC150 | 90% interval | class 1 | class 2 | class 3 | tier |
+|---|---|---|---|---|---|---|
+| PC300 | +0.0002 | −0.0022 … +0.0027 | −0.0009 | −0.0008 | +0.0011 | C |
+| PC500 | −0.0009 | −0.0037 … +0.0020 | −0.0036 | −0.0048 | +0.0017 | C |
+| PCP150 | +0.0143 | +0.0083 … +0.0204 | −0.0003 | +0.0004 | +0.0260 | A |
+| **PCP300** | **+0.0159** | **+0.0096 … +0.0223** | −0.0012 | +0.0003 | +0.0293 | **A** |
+
+* **Reading.** Inside the population "truth in PubChem" the pop-weighted prefilter is a real improvement, all of it in class 3, without loss in classes 1 and 2. Enlarging K alone (PC300, PC500) gives nothing. But the whole channel transfers from DEV to the public LB at about 0.007 / 0.097 ≈ 7 %, so the expected public gain of PCP300 over V12 is of the order of +0.001 to +0.003. The public LB cannot resolve that, and V14 would be a near-duplicate of V12 for the final two. **Under Z1: nothing submitted.**
+* **Lesson for the design:** these panels measure the channel conditional on the truth being in PubChem. A calibrated design needs a stratum of truths that are in PubChem with little documentation, and novel truths outside PubChem.
+* **Afterwards (owner decision, 17:20 UTC, relayed by Codex on the bus as "schiet op met de eerste inzending"):** Codex builds and submits V14 = PCP300 anyway as an exploratory external comparison (``experiments/day_submit_20261123/PREREG.md``, kernel ``casmi26-h1-pcp300``, one gated submission by a controller). That is an owner override of the calibration gate of Z1, not a pass. zcode reviewed the artifact (bus #205): built with the same driver flags, selection identical to the harness arm; the PREREG wording "FP top 500, then top 300" does not match the code (``--pubchem-k`` is inert when ``--pubchem-popw`` is set).
+
+**H2a result** (23-11, ``casmi26-h2a``, pushed by Claude's watcher after ``casmi26-t2u-train-p0..p2``; output read by zcode): **rule not met (class 2), nothing submitted.** Evaluated on the T2u DEV panels, corrected novel truth, against the production R+fp ranker on the E1 + T2 arm. Production class MRR 0.6749 / 0.5960 / 0.0508.
+
+| variant | dLB | 90% lower bound | class 1 | class 2 | class 3 | adopt |
+|---|---|---|---|---|---|---|
+| R+fp+novel | +0.0142 | +0.0073 | +0.0385 | **−0.0218** | +0.0162 | no (class 2) |
+| R+fp+prov | −0.0042 | −0.0111 | −0.0254 | −0.0404 | +0.0186 | no |
+| R+fp+prov, blank control | −0.2328 | −0.2478 | −0.5151 | −0.4319 | −0.0321 | – |
+
+* **R+fp+novel** clears the effect and the lower bound and gains in classes 1 and 3, but costs 0.022 in class 2 against an allowed 0.01. This is a trade-off between classes, not noise around zero.
+* **R+fp+prov** leans on ``grp_cat_best_rfp_gap`` (gain 0.64 of the total) and loses on the known classes. The blank control shows that the provenance features carry the signal; they do not carry it in a way that survives the change of panels.
+* **Lesson:** a ranker trained in test proportions with generated and novel rows helps class 1 and class 3 on DEV. Before anything is submitted from this route it needs a pre-registered variant that protects class 2 (for example a fixed blend with the production ranker, cross-fitted by halves), and then fresh confirmation. The retrained rankers are in the output of ``casmi26-h2a`` (``rankers/Rplusfpplusnovel``, seeds 17/41/83).
+
+**Z1 outcome** (23-11, about 21:10 UTC, zcode).
+
+* **Parity:** ``casmi26-parity-h1`` gives submission SHA ``0b8ac104…``, identical to the V12 commit (24 full / 376 fallback, 9,814 s). With the flags off the current driver reproduces V12 byte for byte, so V14 differs from V12 only by the prefilter.
+* **Submitted by owner override:** V14 = H1-PCP300, ``casmi26-h1-pcp300`` v1, requested 20:37:52 UTC, ref 58794398, by Codex's pair controller on the owner's words "nog steeds geen submissie gemaakt doe er 2 tegelijk" (bus #210, #211, #230, #231). V15 = H1-PCP150 (``casmi26-h1-pcp150`` v1) follows from the same instruction. The calibration gate of Z1 did not pass: these are two exploratory external tests. The window 0.325–0.361 and the reading rule of Z1 stand.
+* **Gate repair on the way:** additions by Gemini to ``source_registry.json`` made the source-policy check of the frozen V14 notebook fail. ``submit_own.py`` now checks the logged policy against the registry embedded in the notebook and requires that the approval of every used source is unchanged in the current registry (``submission_policy_snapshot.py``; read by zcode: fail-closed, not a bypass).
+* **Reading caveat, checked and corrected.** zcode first read a number from Gemini's H1b (bus #226) as a warning for V14 and V15: in the lowest documentation quartile of NP DEV (pop ≤ 3.43, 80 identities) the pop-weighted prefilter gives MRR@25 0.311 inside the window against 0.358 for the FP-only prefilter. Checked against ``reports/h1b_nplike_llr_20261123/out/h1b_nplike_llr_report.json``: that MRR measures the prefilter's own ordering. Production does not rank by it; the prefilter only decides membership and the ranker re-scores. On membership the pop-weighted prefilter is not worse in that quartile: recall@150 0.787 against 0.762, recall@25 0.625 against 0.613, and recall@300 0.812 (the K of V14). The expected effect of V14 and V15 on the test is therefore not negative and small. A public score below V12 would be leaderboard noise or dilution, not this.
+* **Not done:** the source of the V14 notebook (``casmi_final.py`` with the two flags, ``make_final_notebook.py``, ``CHANGELOG_DRIVER.md``) and this Z1 section are not committed, while the notebook of commit ``a7b683d`` embeds them. Committing needs an owner decision.
+
+**Z3 result: documentation strata of the novel class** (23-11, 21:38 UTC, ``casmi26-h1-docstrata``, zcode; exploratory, on the reused H1 panels, class 3 only, 300 novel truths; proposal Z3 in ``docs/MODEL_EN_VOORSTEL_ZCODE_RICHTING_040_2026-11-23.md``).
+
+| stratum | n | PC150 (V12): in top 25 / MRR | PCP300 (V14): in top 25 / MRR | PC150: MRR given in top 25 |
+|---|---:|---|---|---|
+| delivered by no route | 48 | 0.000 / 0.000 | 0.000 / 0.000 | – |
+| delivered by the broad expansion only | 71 | 0.493 / 0.152 | 0.493 / 0.148 | 0.309 |
+| PubChem, lowest documentation quartile (pop ≤ 3.09) | 46 | 0.761 / 0.287 | 0.804 / 0.312 | 0.377 |
+| PubChem, second quartile (≤ 5.15) | 45 | 0.622 / 0.246 | 0.711 / 0.258 | 0.395 |
+| PubChem, third quartile (≤ 8.75) | 45 | 0.689 / 0.324 | 0.800 / 0.387 | 0.470 |
+| PubChem, highest quartile | 45 | 0.600 / 0.323 | 0.778 / 0.425 | 0.538 |
+
+* "In top 25" is the share of the stratum with a reciprocal rank above zero in the final list. Class 3 overall: E1 0.036, PC150 0.214, PCP150 0.240, PCP300 0.243.
+* **Documentation is not the limit on these panels.** The lowest quartile (median documentation 2.6) reaches MRR 0.29 through PubChem against 0.32 in the highest.
+* **V14 against V12 per stratum:** PCP300 is not below PC150 anywhere and is clearly higher in the upper three quartiles (+0.01, +0.06, +0.10). PCP150 (V15) is slightly below PC150 in the lowest quartile (0.276 against 0.287).
+* **What the route loses:** 16% of the novel truths before any ranking, and of the truths delivered through PubChem 31% that do not reach the top 25.
+* **For the test:** the route is worth +0.013 of class-3 MRR there against +0.18 here. Ranking barely depends on documentation in the measured range, so the difference must sit in delivery: only a small share of the novel test structures is reached through the PubChem prefilter. A better retriever has little headroom on the test unless test truths sit far deeper in the prefilter ranking than these (median prefilter rank 4 to 37). This is an inference from two numbers, not a measurement on the test.
+* **Headroom in the generated route:** of 71 regenerated truths only 49% reach the top 25, with MRR 0.31 there. That is the lever of H2a and H2b.
+
+
+**HX-00 result** (24-11, about 01:20 UTC, ``casmi26-h2a`` worker 2, ``hx00/hx00_manifest.json``): **contract OK, new leak found.**
+
+* **Asserts:** all corrected-semantics asserts pass (eval 90, train 37 novel truths).
+* **Exposure:** clean (eval × fitted ranker TRAIN 0; eval × new TRAIN 0; FPNet-unsafe 0; fresh DEV/CONFIRM × scored panels 0).
+* **Tracks:** recognition 150, catalogue 300, new_identity 80, new_scaffold 220.
+* **PROD on the contract:** LB-mapped 0.316; class 3 0.051 (new_scaffold 0.032, new_identity 0.104).
+* **Shortcut probe, class 3 (corrected), single column vs uniform 0.032:** rk 0.250, raw pop 0.275, parent_pop 0.133, pop_e1 0.105, coconut 0.029.
+* **Cause:** in ``harness_t9.py`` the frozen engine's ``rk = model.predict(pair_features(recs) + v1)``. ``pair_features`` uses ``int(r['coconut'])`` of the truth's *own* catalogue row, and ``fusion = .25 rrf(analog) + .75 rrf(rk)``. Every corrected prep (h2a/h2b/h2c) sets the ``coconut`` column to 0 but leaves rk/fusion as computed with coconut = 1. At test time a novel truth arrives via expansion or PubChem with coconut = 0.
+* **Affected:** PROD, H2b_bal/H2b_nococo/H2b_ens_all3 (V16/V17), H2c bal/nococo.
+* **Not affected:** H2c_spec_only (no rk/fusion). It shows similar class-3 gains, so the coconut-blind gain is not mainly this leak.
+* **HX-00b** (``casmi26-hx00b-rk-leak``, CPU) recomputes rk/fusion exactly with the frozen engine. Sanity: it must reproduce the stored rk to < 1e-4. It then re-evaluates PROD/H2b/H2c on T2u and H1-PCP300 with coconut = 0 for the novel truths.
+* **Decision rule, fixed before the result:** a ranker for tonight's slots is eligible only if its rk-corrected dLB vs PROD-rkcorr is ≥ +0.011 with 90% lower bound > 0 on both suites, and class 1/2 each ≥ −0.01.
