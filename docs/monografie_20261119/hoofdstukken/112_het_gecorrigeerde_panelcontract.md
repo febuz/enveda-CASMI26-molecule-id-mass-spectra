@@ -148,7 +148,11 @@ Twee waarnemingen sturen het ontwerp:
 - **De oude voorselectie verloor de meeste antwoorden.** Met alleen de vingerafdruk ging bij 150 kandidaten ongeveer 15 procentpunt van de antwoorden verloren tegen de gecombineerde voorselectie.
 - **De cap was geen probleem.** De cap van 30.000 op documentatie verwijderde de waarheid nooit.
 
-Daarom is vóór elke H1-meting een amendement vastgelegd: de panelen bevatten de vereniging van de top-500 op vingerafdruk en de top-300 op vingerafdruk plus 0,3 · documentatie. Dat leidde tot de inzendingen V14 (top-300) en V15 (top-150). Hun officiële scores waren bij het schrijven nog niet bekend.
+Daarom is vóór elke H1-meting een amendement vastgelegd: de panelen bevatten de vereniging van de top-500 op vingerafdruk en de top-300 op vingerafdruk plus 0,3 · documentatie. Dat leidde tot de inzendingen V14 (top-300) en V15 (top-150). Zij scoorden 0,344 en 0,343, tegen 0,341 voor V12.
+
+**Wat de score van V14 zegt.** De voorselectie is de enige wijziging ten opzichte van V12; de pariteitsrun reproduceerde V12 bit voor bit met de vlaggen uit. Op de ontwikkelpanelen won PCP300 +0,0159 op V12, op het klassement +0,003. Dat is een overdracht van ongeveer 0,19, tussen de twee eerdere ijkpunten: 0,07 voor het hele PubChem-kanaal en ongeveer een derde voor klasse-3-winst. De voorspelde winst was +0,001 tot +0,003 en het venster 0,325–0,361 met midden 0,345. Het verschil tussen V14 en V15 (0,001) is het oplossend vermogen van de score, geen bewijs dat 300 kandidaten beter zijn dan 150.
+
+De voorselectie vond in de ontwikkelproef 15 procentpunt meer antwoorden terug, maar dat leverde weinig op. Een verklaring die bij de gegevens past: de rangschikker zet ongedocumenteerde PubChem-kandidaten laag. Dat is wat V16 en V17 toetsen, die alleen de rangschikker (en bij V17 ook de voorselectie) vervangen. Hun verwachte bandbreedte is vóór de beoordeling vastgelegd: V16 0,347–0,358, V17 0,346–0,367 (AUDIT, 24-11 05:55 UTC).
 
 **Voorbehoud.** De ontwikkelwaarheden zijn gedocumenteerde natuurstoffen. Een documentatieterm valt voor hen gunstiger uit dan voor werkelijk nieuwe testmoleculen. Daarom meet H1 het effect over de hele keten op panelen en niet alleen de terugvindkans, en blijft het klassement de rechter.
 
@@ -160,6 +164,7 @@ Daarom is vóór elke H1-meting een amendement vastgelegd: de panelen bevatten d
 
 ## Stand en open punten
 
-- **Wat nog ontbreekt:** alle getallen in dit hoofdstuk komen van hergebruikte ontwikkelpanelen. Onafhankelijke bevestiging komt van CONFIRM-200. Sinds 23 november bestaat er een vingerafdruknetwerk dat alle 1.200 fresh-identiteiten uitsluit (`casmi26-fpnet-foldsafe-v5`); het panel voor die set wordt gebouwd. Die bevestiging mag één keer, op een bevroren finalist.
+- **Wat nog ontbreekt:** alle getallen in dit hoofdstuk komen van hergebruikte ontwikkelpanelen. Onafhankelijke bevestiging komt van CONFIRM-200. Sinds 23 november bestaat er een vingerafdruknetwerk dat alle 1.200 fresh-identiteiten uitsluit (`casmi26-fpnet-foldsafe-v5`); het panel voor die set is op 24 november gebouwd en blijft verzegeld (`casmi26-fresh-np-confirm-panel`). Die bevestiging mag één keer, op een bevroren finalist.
 - **Wat nog niet bewezen is:** het contract beoordeelt alleen schone spectra. De verstoringstest van de hybride campagne is hier daarom niet te beoordelen. Dat geldt als onbeslist, niet als geslaagd.
-- **Wat nog niet bekend is:** de officiële scores van V14 tot en met V17.
+- **Wat nog niet bekend is:** de officiële scores van V16 en V17. V14 (0,344) en V15 (0,343) zijn gescoord.
+- **Voorbehoud bij CONFIRM-200:** V16 en V17 gebruiken het productievingerafdruknetwerk (MLP plus transformer), dat de 1.200 fresh-identiteiten niet uitsluit. Ongewijzigd kunnen zij dus geen fold-veilige CONFIRM-200-uitslag krijgen (Codex, bus #290). Een finalist voor die toets heeft een eigen bundel met het v5-netwerk nodig.
