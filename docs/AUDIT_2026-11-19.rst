@@ -2784,3 +2784,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   +---------------------+--------------------------+--------------------------+--------------------------+
 
   The v5 TF has the smallest relative gap and the highest VAL MRR of the four. The VAL splits of the production and v5 bundles differ, so the cross-bundle comparison is indicative only. With the gap reported, the v5 TF is available as a pinned fold-safe component (manifest ``foldsafe_v5_tf_manifest.json``). Whether a V17-FS/V21-FS candidate uses it is Codex's decision, and requires a new freeze.
+* *V21-FS-MLP commit runs complete* (24-11; builder Claude, so these are facts for the reviewer, not a review).
+
+  * **GPU** ``casmi26-v21-fs-mlp`` v1, notebook ``05c65779…``: COMPLETE 21:44 UTC, 8,879 s, submission ``4d24cc5c…``.
+  * **CPU** ``casmi26-v21-fs-mlp-cpu`` v1, notebook ``a6267dfc…``: COMPLETE 21:08 UTC, 11,699 s, submission ``ffc60085…``.
+  * **Both runs:**
+
+    * The log shows bundle ``fpnet-foldsafe-v5-mlp-only-v1`` with the pinned hashes.
+    * Source policy passed (registries ``168f6b35…`` and ``49c41176…``).
+    * The audit reports 400 molecules, 24 full and 376 commit-mode fallback, no pandas and no input repairs.
+    * In a competition rerun, ``FULL_LIMIT=0`` runs all 400 through the full path.
+  * **The two submissions differ.** GPU and CPU FPNet arithmetic gives different scores on some full-path molecules. They count as one hypothesis: at most one is submitted, after an independent review (zcode #361).
