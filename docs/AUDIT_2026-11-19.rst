@@ -2738,3 +2738,26 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **Usability rule (fixed 16:07 UTC): met.** Exclusion 3,110 (asserted in the log); all 12 epochs in 8,063 s on a T4; TF VAL isomer MRR@25 0.567 (≥ 0.50). VAL top-1 0.423, bit RMSE 0.0844 (frequency baseline 0.0949). For reference the production TF scored 0.552 on its own VAL split, which is a different split, so this is not a comparison.
 * **Pinned.** ``experiments/fpnet_20261119/foldsafe_v5_tf_manifest.json`` (schema v1, bundle ``fpnet-foldsafe-v5-tf-only-v1``): ``fpnet_tf.pt`` ``1d931e95…4456``, report ``1b87396a…ab27``, config and exclusion list byte-identical to the v5 MLP bundle. The checkpoint stays out of git.
 * **Train/val gap (owner rule).** This run was pushed before the gap code existed, so its report has no train-sample metrics. A CPU eval-only audit was pushed at 21:12 UTC (``develuse/casmi26-fpnet-gap-v5tf`` v1, target ``gap-v5tf``; same exclusions, no training). The v5-TF is not offered to a V21/V17-FS candidate before that gap is reported.
+
+**T1-v3 amendment 2 — evaluation (zcode #350/#352)** (24-11, 21:20 UTC, Claude; written while the Colab training run is still running and before any T1-v3 result has been read; ``experiments/forward_t1v3/train_t1v3.py`` sha256 ``8912d4f3820c41b91b9f2e72893981b5aca0d71d94b6934174e3336539a3e932``, ``t1v3_model.py`` unchanged ``fddc6cee…d4f1``).
+
+* **Status of the running Colab run.** Its notebook (sha ``0d5989c6…``) trains with the pre-registered recipe and evaluates with the old code. Its ``t1v3_report.json`` is **not decisive**. Colab cell 5 prints that report on the owner's screen, so the owner may see it first; that is disclosed here. The decisive evaluation is a re-evaluation of its saved fold models (``t1v3_fold0.pt``, ``t1v3_fold1.pt``) with the code pinned above, on Kaggle CPU (target ``t1v3-eval``, budget 27,000 s).
+* **Training is unchanged.** Recipe, data, folds and models are those of the pre-registration. The eval-only mode asserts that the rebuilt training keys and fold map equal the saved ``t1v3_train_keys.json`` and ``t1v3_folds.json`` (150,000 structures), and records the SHA-256 of both checkpoints.
+* **(A) Swap population.** Swap consistency is decided on the 1,910 v4-excluded identities (``v5 exclusions − DEV − CONFIRM``, asserted). T1-v3 never trained on them; T1-v2 reached 0.603 there on 189 pairs (T1-cc). The pair rule is unchanged: same formula, at most 3 partners, distinct structures. DEV swaps are reported separately. The rule needs at least 30 evaluable v4 swap pairs; with fewer the outcome is "not decidable", and the threshold is not lowered.
+* **(B) Raw score.** Under S a truth needs one same-formula decoy and no S_cc pool. S_cc is reported on the subset that has at least two scored pool spectra.
+* **Like for like.** T1 and FPNet v5 are compared on the same rows (pairs where both scores exist). Each is averaged per identity, then over identities, for all pairs and for the structure-disjoint subset. The thresholds are unchanged: disjoint ≥ +0.04, all pairs ≥ −0.01, swap ≥ 0.65; stop if the disjoint difference is below 0.
+* **(E) Intervals.** 90% percentile bootstrap, B = 2,000, seed 20261124.
+
+  * Accuracy differences are paired per identity.
+  * Swap consistency resamples whole formula groups, because the pairs in a group share identities.
+  * A proceed whose disjoint interval includes 0 is flagged ``weak_evidence`` and enters stage 2 only as weak evidence.
+* **(D) Plan count first.** The CPU job ``casmi26-t1v3-amend-check`` runs three steps:
+
+  * the plan count on full data (150,000 structures; truths with decoys, truths with an S_cc pool, DEV and v4 swaps, expected disjoint count);
+  * a 600-structure smoke of the amended evaluation;
+  * ``--eval-only`` on that smoke's own checkpoints.
+
+  The counts are recorded here before the decisive evaluation runs.
+* **(G)** The Kaggle jobs assert the v5 bundle against ``foldsafe_v5_manifest.json`` by hash.
+* **Gap (owner rule).** Train-vs-DEV pair accuracy and the relative gap per fold model at the evaluated checkpoint, in addition to the per-epoch history of the training run.
+* **Unchanged.** The decision score is S (fixed by T1-cc). DEV pairs and their S_cc pools are identical to the pre-registration. CONFIRM is filtered out at load. The chapter 115 title was already made conditional (Codex).
