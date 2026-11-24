@@ -1,0 +1,91 @@
+{
+ "ckpt_dir": "/kaggle/input/notebooks/develuse/casmi26-fpnet-production/fpnet",
+ "production_split": true,
+ "exclude_file": null,
+ "eval_spectra": 5300,
+ "train_eval_spectra": 5235,
+ "random_isomer_mrr": 0.24409145224343126,
+ "results": {
+  "mlp": {
+   "sha256": "2170cde21892b1fd4dcd9e043788a0f24c92d2b300eb53d91355e7a0e1cfc8d8",
+   "val": {
+    "isomer_mrr25": 0.519237824353685,
+    "isomer_top1": 0.3767924528301887,
+    "bit_rmse": 0.08570291101932526,
+    "bit_rmse_freq_baseline": 0.0948333591222763,
+    "brier": 0.0073449889571863825,
+    "tanimoto_at_0.5": 0.30423596501350403
+   },
+   "train_sample": {
+    "isomer_mrr25": 0.6932781061890774,
+    "isomer_top1": 0.5984718242597898,
+    "bit_rmse": 0.0766809806227684,
+    "bit_rmse_freq_baseline": 0.09497629851102829,
+    "brier": 0.005879972789269383,
+    "tanimoto_at_0.5": 0.41516953706741333
+   },
+   "generalisation_gap": {
+    "isomer_mrr25": {
+     "train": 0.6932781061890774,
+     "val": 0.519237824353685,
+     "abs": 0.17404028183539233,
+     "rel_pct": 25.103963370787078
+    },
+    "isomer_top1": {
+     "train": 0.5984718242597898,
+     "val": 0.3767924528301887,
+     "abs": 0.22167937142960115,
+     "rel_pct": 37.04090358869971
+    },
+    "bit_rmse": {
+     "train": 0.0766809806227684,
+     "val": 0.08570291101932526,
+     "abs": 0.009021930396556854,
+     "rel_pct": 11.765538629376929
+    }
+   }
+  },
+  "tf": {
+   "sha256": "ab6b440d04ebdcd36b76b80e91b82a883aa966e275b41cb9417d19573eade187",
+   "val": {
+    "isomer_mrr25": 0.5510502814497003,
+    "isomer_top1": 0.4079245283018868,
+    "bit_rmse": 0.08445066213607788,
+    "bit_rmse_freq_baseline": 0.0948333591222763,
+    "brier": 0.007131914335221978,
+    "tanimoto_at_0.5": 0.3320704996585846
+   },
+   "train_sample": {
+    "isomer_mrr25": 0.6726117416773326,
+    "isomer_top1": 0.5623686723973257,
+    "bit_rmse": 0.07774338126182556,
+    "bit_rmse_freq_baseline": 0.09497629851102829,
+    "brier": 0.00604403333002157,
+    "tanimoto_at_0.5": 0.4157598614692688
+   },
+   "generalisation_gap": {
+    "isomer_mrr25": {
+     "train": 0.6726117416773326,
+     "val": 0.5510502814497003,
+     "abs": 0.12156146022763237,
+     "rel_pct": 18.073050572160277
+    },
+    "isomer_top1": {
+     "train": 0.5623686723973257,
+     "val": 0.4079245283018868,
+     "abs": 0.15444414409543888,
+     "rel_pct": 27.463148584905657
+    },
+    "bit_rmse": {
+     "train": 0.07774338126182556,
+     "val": 0.08445066213607788,
+     "abs": 0.006707280874252319,
+     "rel_pct": 8.6274622551641
+    }
+   }
+  }
+ },
+ "device": "cpu",
+ "seconds": 817,
+ "definition": "rel_pct = 100*(train-val)/train for MRR/top-1, 100*(val-train)/train for bit RMSE; train = fixed sample of TRAIN spectra"
+}

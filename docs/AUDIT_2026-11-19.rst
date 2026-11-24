@@ -2615,3 +2615,20 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
 * **Difference from V21-FS-MLP.** ``GPU=False`` and no accelerator, the same pattern as the V16/V17 CPU runs. The driver's CPU library scoring is its reference path; the GPU kernel is a parity-tested accelerator. The source-policy cell carries registry sha ``49c41176…``: another agent added the ``bio5-m234-evidence`` and ``h2e-rkfix`` entries after the GPU build, and no existing entry changed.
 * **Runtime risk (not resolved by the commit run).** The V21 v4 GPU commit took 8,798 s with 24 full and 376 degraded routes. The CPU commit can be slower. In the hidden rerun the driver's budget (``--budget 27000``) degrades molecules to stay inside the limit.
 * **Same gates as V21-FS-MLP.** Whichever variant completes first can be frozen by Codex; no submission without evidence and an independent review.
+
+**FPNet train-vs-validation gap, first measurement** (24-11, 18:15 UTC, Claude; owner rule 24-11; kernels ``casmi26-fpnet-gap-production`` and ``casmi26-fpnet-gap-v5``, CPU, ``--eval-only``; reports in ``reports/fpnet_gap_audit_20261124/``).
+
+Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer rule); val is the identity-disjoint VAL isomer set (about 5,300). The VAL values reproduce the training reports within 0.001 (production MLP 0.5197 → 0.5192, v5 MLP 0.5355 → 0.5354, production TF 0.552 → 0.551).
+
+| model | isomer MRR@25 train / val (gap) | top-1 train / val (gap) | bit RMSE train / val (gap) |
+|---|---|---|---|
+| production MLP | 0.693 / 0.519 (25.1%) | 0.599 / 0.377 (37.0%) | 0.0767 / 0.0857 (11.8%) |
+| production TF | 0.673 / 0.551 (18.1%) | 0.562 / 0.408 (27.5%) | 0.0777 / 0.0845 (8.6%) |
+| fold-safe v5 MLP | 0.683 / 0.535 (21.6%) | 0.583 / 0.394 (32.3%) | 0.0784 / 0.0857 (9.3%) |
+
+* **Reading.**
+
+  * All gaps are positive. No sign of validation leakage: validation is not as good as train.
+  * The transformer memorises less than the MLP.
+  * The v5 MLP has a smaller gap and a higher validation score than the production MLP.
+* **Baseline for later versions.** These rows are the baseline for later versions: a jump in the gap of a new version of the same model is flagged.

@@ -1,0 +1,52 @@
+{
+ "ckpt_dir": "/kaggle/input/notebooks/develuse/casmi26-fpnet-foldsafe-v5/fpnet",
+ "production_split": false,
+ "exclude_file": "/tmp/fpnet/v5_excl.json",
+ "eval_spectra": 5289,
+ "train_eval_spectra": 5219,
+ "random_isomer_mrr": 0.2505101093543926,
+ "results": {
+  "mlp": {
+   "sha256": "1ee92a00636ec86605adfe139d89c3ba71fb18fea879a8b2282ee01a2dc226e9",
+   "val": {
+    "isomer_mrr25": 0.5354270631769295,
+    "isomer_top1": 0.39440347891851013,
+    "bit_rmse": 0.08568467199802399,
+    "bit_rmse_freq_baseline": 0.09488341957330704,
+    "brier": 0.007341863015408956,
+    "tanimoto_at_0.5": 0.3065081834793091
+   },
+   "train_sample": {
+    "isomer_mrr25": 0.6831486513681799,
+    "isomer_top1": 0.5824870664878329,
+    "bit_rmse": 0.0783727765083313,
+    "bit_rmse_freq_baseline": 0.09476280957460403,
+    "brier": 0.006142292097624846,
+    "tanimoto_at_0.5": 0.3922748565673828
+   },
+   "generalisation_gap": {
+    "isomer_mrr25": {
+     "train": 0.6831486513681799,
+     "val": 0.5354270631769295,
+     "abs": 0.14772158819125047,
+     "rel_pct": 21.62363753414432
+    },
+    "isomer_top1": {
+     "train": 0.5824870664878329,
+     "val": 0.39440347891851013,
+     "abs": 0.18808358756932275,
+     "rel_pct": 32.28974485277288
+    },
+    "bit_rmse": {
+     "train": 0.0783727765083313,
+     "val": 0.08568467199802399,
+     "abs": 0.007311895489692688,
+     "rel_pct": 9.32963691660893
+    }
+   }
+  }
+ },
+ "device": "cpu",
+ "seconds": 1047,
+ "definition": "rel_pct = 100*(train-val)/train for MRR/top-1, 100*(val-train)/train for bit RMSE; train = fixed sample of TRAIN spectra"
+}
