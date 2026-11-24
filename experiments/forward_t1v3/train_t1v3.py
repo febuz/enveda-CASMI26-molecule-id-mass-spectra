@@ -231,18 +231,23 @@ def main():
         sw.append({'raw': float(v[0][0] > v[1][0] and v[3][0] > v[2][0]), 'cc': float(v[0][1] > v[1][1] and v[3][1] > v[2][1])})
     W = pl.DataFrame(sw) if sw else pl.DataFrame({'raw': [], 'cc': []})
     Rf = R.filter(pl.col('m_fp').is_not_null())
-    corr = float(np.corrcoef(Rf['m_'+sc].to_numpy(), Rf['m_fp'].to_numpy())[0, 1]) if Rf.height > 2 else None
-    agree = {f'{t}_{f}': int(((Rf[sc] == t) & (Rf['fp'] == f)).sum()) for t in (True, False) for f in (True, False)} if Rf.height else {}
+    corr = {c: (float(np.corrcoef(Rf['m_'+c].to_numpy(), Rf['m_fp'].to_numpy())[0, 1]) if Rf.height > 2 else None) for c in ('raw', 'cc')}
+    agree = {c: ({f'{t}_{f}': int(((Rf[c] == t) & (Rf['fp'] == f)).sum()) for t in (True, False) for f in (True, False)} if Rf.height else {}) for c in ('raw', 'cc')}
     rep = {'score': sc, 'pairs': R.height, 'identities': ident.height,
            'pair_acc': {'raw': acc(ident, 'raw'), 'cc': acc(ident, 'cc'), 'fpnet_v5': acc(ident, 'fp')},
            'disjoint_lt07': {'identities': dis.height, 'raw': acc(dis, 'raw'), 'cc': acc(dis, 'cc'), 'fpnet_v5': acc(dis, 'fp')},
            'swap': {'pairs': W.height, 'raw': acc(W, 'raw'), 'cc': acc(W, 'cc')},
            'error_correlation_with_fpnet': {'pearson_margin': corr, 'agreement_counts': agree},
            'train_val_gap': hist, 'smoke': a.smoke, 'train_identities': len(keys), 'items': {k: len(v) for k, v in items.items()}}
-    t_all, t_dis, f_all, f_dis, swp = acc(ident, sc), acc(dis, sc), acc(ident, 'fp'), acc(dis, 'fp'), acc(W, sc)
-    ok = None not in (t_all, t_dis, f_all, f_dis, swp)
-    rep['rule'] = {'proceed': bool(ok and t_dis - f_dis >= .04 and swp >= .65 and t_all >= f_all - .01), 'stop': bool(ok and t_dis < f_dis),
-                   'definition': 'disjoint (nn<0.70) DEV pair acc T1 - FPNet v5 >= 0.04; swap >= 0.65; all-pairs T1 >= FPNet - 0.01; stop if disjoint T1 < FPNet'}
+
+    def rule(c):
+        t_all, t_dis, f_all, f_dis, swp = acc(ident, c), acc(dis, c), acc(ident, 'fp'), acc(dis, 'fp'), acc(W, c)
+        ok = None not in (t_all, t_dis, f_all, f_dis, swp)
+        return {'proceed': bool(ok and t_dis - f_dis >= .04 and swp >= .65 and t_all >= f_all - .01), 'stop': bool(ok and t_dis < f_dis)}
+    rep['rule_by_score'] = {c: rule(c) for c in ('raw', 'cc')}
+    rep['rule'] = {**rep['rule_by_score'][sc], 'score': sc,
+                   'definition': 'disjoint (nn<0.70) DEV pair acc T1 - FPNet v5 >= 0.04; swap >= 0.65; all-pairs T1 >= FPNet - 0.01; stop if disjoint T1 < FPNet. '
+                                 'The decision score is the one fixed by T1-cc (AUDIT), recorded before this report is read.'}
     rep['seconds'] = round(time.monotonic()-t0); rep['pandas_imported'] = 'pandas' in sys.modules
     (a.out/'t1v3_config.json').write_text(json.dumps({k: str(v) for k, v in vars(a).items()}, indent=1))
     (a.out/'t1v3_report.json').write_text(json.dumps(rep, indent=1)); log(stage='done', **{k: v for k, v in rep.items() if k != 'train_val_gap'})

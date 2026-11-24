@@ -2699,3 +2699,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Error correlation of the T1 and FPNet margins, and agreement counts.
 * **Stage 2 (only after proceed).** A separate pre-registration with panels: the ranker retrained with out-of-fold T1 features inside same-formula groups, on DEV-1000 class 3 including generated candidates. Rule: ≥ +0.005 dLB, 90% lower bound > 0, classes 1 and 2 each ≥ −0.005. CONFIRM-200 is not used for T1.
 * **Review.** zcode, because T1 is Claude's work.
+
+* *T1-v3 amendment (24-11, 18:40 UTC, before any T1-v3 training result).*
+
+  * **Where it runs.** The owner chose Colab GPU ("je kan de colab gpu gebruiken"). The notebook ``CASMI26_Colab/casmi26_colab_t1v3_forward_model.ipynb`` (generator ``make_colab.py``, sha ``0d5989c6…``) was placed on Drive at 18:38 UTC; the owner presses Run all.
+  * **Why the score is not yet fixed.** T1-cc was still running. The report therefore computes the decision rule for both scores (``rule_by_score``). The ``--score raw`` flag in this run is only a label.
+  * **How the score is fixed.** The decision uses the score fixed by T1-cc. The T1-cc result is recorded in this log before the T1-v3 report is opened.
