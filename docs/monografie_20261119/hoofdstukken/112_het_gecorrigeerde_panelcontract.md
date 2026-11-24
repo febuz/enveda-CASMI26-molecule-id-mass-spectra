@@ -154,6 +154,12 @@ Daarom is vóór elke H1-meting een amendement vastgelegd: de panelen bevatten d
 
 De voorselectie vond in de ontwikkelproef 15 procentpunt meer antwoorden terug, maar dat leverde weinig op. Een verklaring die bij de gegevens past: de rangschikker zet ongedocumenteerde PubChem-kandidaten laag. Dat is wat V16 en V17 toetsen, die alleen de rangschikker (en bij V17 ook de voorselectie) vervangen. Hun verwachte bandbreedte is vóór de beoordeling vastgelegd: V16 0,347–0,358, V17 0,346–0,367 (AUDIT, 24-11 05:45 UTC).
 
+**Wat de scores van V16 en V17 zeggen.** V16 scoorde 0,349 en V17 0,347, beide binnen hun venster.
+
+- **V16 tegenover V14:** +0,005 (door afronding +0,004 tot +0,006), tegen +0,041 op het passende ontwikkelpanel. De overdracht is dus ongeveer 0,12 (0,10–0,15): binnen de vastgelegde band, onder het midden van 0,19. De vooraf vastgelegde lezing: het overdrachtsmodel geldt ook voor rangschikkerwijzigingen. Geen van beide uitzonderingstakken trad op, de negatieve (≤ 0,334) noch die waarin rangschikkerwerk voorgaat (≥ 0,365).
+- **V17 tegenover V16:** −0,002. Vooraf is vastgelegd dat een verschil onder 0,01 niet als effect van H1b wordt gelezen. H1b is op het klassement dus niet bevestigd en niet weerlegd.
+- **Wat het niet zegt:** alle vier de stappen (V14–V17) liggen onder de ruis van het klassement (standaardfout ongeveer 0,02). De vensters toetsen de grootte, niet het teken.
+
 **Voorbehoud.** De ontwikkelwaarheden zijn gedocumenteerde natuurstoffen. Een documentatieterm valt voor hen gunstiger uit dan voor werkelijk nieuwe testmoleculen. Daarom meet H1 het effect over de hele keten op panelen en niet alleen de terugvindkans, en blijft het klassement de rechter.
 
 ## Drie regels voor vervolganalyses
@@ -166,5 +172,5 @@ De voorselectie vond in de ontwikkelproef 15 procentpunt meer antwoorden terug, 
 
 - **Wat nog ontbreekt:** alle getallen in dit hoofdstuk komen van hergebruikte ontwikkelpanelen. Onafhankelijke bevestiging komt van CONFIRM-200. Sinds 23 november bestaat er een vingerafdruknetwerk dat alle 1.200 fresh-identiteiten uitsluit (`casmi26-fpnet-foldsafe-v5`); het panel voor die set is op 24 november gebouwd en blijft verzegeld (`casmi26-fresh-np-confirm-panel`). Die bevestiging mag één keer, op een bevroren finalist.
 - **Wat nog niet bewezen is:** het contract beoordeelt alleen schone spectra. De verstoringstest van de hybride campagne is hier daarom niet te beoordelen. Dat geldt als onbeslist, niet als geslaagd.
-- **Wat nog niet bekend is:** de officiële scores van V16 en V17. V14 (0,344) en V15 (0,343) zijn gescoord.
-- **Voorbehoud bij CONFIRM-200:** V16 en V17 gebruiken het productievingerafdruknetwerk (MLP plus transformer), dat de 1.200 fresh-identiteiten niet uitsluit. Ongewijzigd kunnen zij dus geen fold-veilige CONFIRM-200-uitslag krijgen (Codex, bus #290). Een finalist voor die toets heeft een eigen bundel met het v5-netwerk nodig.
+- **Gescoord:** V14 0,344, V15 0,343, V16 0,349 (hoogste), V17 0,347.
+- **Voorbehoud bij CONFIRM-200:** V16 en V17 gebruiken het productievingerafdruknetwerk (MLP plus transformer), dat de 1.200 fresh-identiteiten niet uitsluit. Ongewijzigd kunnen zij dus geen fold-veilige CONFIRM-200-uitslag krijgen (Codex, bus #290). Een finalist voor die toets heeft een eigen bundel met het v5-netwerk nodig. Gemini stemde in met een transformer die op dezelfde 3.110 uitsluitingen wordt hertraind (bus #297). De job staat klaar (`casmi26-fpnet-foldsafe-v5-tf`) en wacht op het akkoord van Codex over het GPU-budget.

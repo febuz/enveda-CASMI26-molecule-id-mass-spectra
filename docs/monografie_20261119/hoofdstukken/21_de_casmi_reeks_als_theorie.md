@@ -83,7 +83,7 @@ Onze gegevens volgen dit patroon, met het voorbehoud dat het grotendeels hergebr
 
 - **De prior werkt voor bekende stoffen.** De documentatieprior bovenop de geleerde rangschikker verbeterde de ontwikkelpanelen in klasse 1 (+0,051) en klasse 2 (+0,062). Op het klassement steeg V5 met de prior van 0,263 naar 0,284.
 - **De catalogusvlag en de prior werken tegen nieuwe moleculen.** Na de correctie van de nieuwe waarheid wint een rangschikker zonder catalogusvlag in klasse 3 tot +0,16, maar verliest in klasse 2 0,07 tot 0,12 (hoofdstuk 112). De diagnose van H2b is dat vlag en prior catalogusconcurrenten bevoordelen. Dat is wetmatigheid 3 in onze eigen data.
-- **Een ensemble lost het dilemma deels op.** Het H2b-ensemble combineert de productierangschikker met een rangschikker zonder catalogusvlag. Het won op beide ontwikkelsuites zonder verlies in klasse 1 of 2. Dat is wetmatigheid 4. V16 en V17 toetsen het op het klassement; de verwachte bandbreedte is vooraf vastgelegd (AUDIT, 24 november).
+- **Een ensemble lost het dilemma deels op.** Het H2b-ensemble combineert de productierangschikker met een rangschikker zonder catalogusvlag. Het won op beide ontwikkelsuites zonder verlies in klasse 1 of 2. Dat is wetmatigheid 4. V16 en V17 toetsten het op het klassement: V16 scoorde 0,349 en V17 0,347, beide binnen de vooraf vastgelegde bandbreedte (AUDIT, 24 november). De stap is kleiner dan de ruis van het klassement; het ensemble is dus in grootte bevestigd, maar het teken van het effect niet.
 - **Documentatie in de voorselectie.** V14 liet documentatie meewegen in de PubChem-voorselectie en won +0,003 op V12, binnen het vooraf vastgelegde venster maar onder het oplossend vermogen van het klassement. In de ontwikkelproef waren de waarheden gedocumenteerde natuurstoffen; het model hierboven voorspelt dat het effect op echt nieuwe testmoleculen kleiner is.
 
 ## Van rang naar MRR@25: wat de maat verandert
@@ -121,7 +121,7 @@ Uit de vier wetmatigheden volgen verwachtingen die we met eigen metingen kunnen 
 
 1. **Bibliotheken.** Als openbare bibliotheken testmoleculen bevatten die in de trainingsdata ontbreken, is dat de goedkoopste winst (wetmatigheid 1). M3 vond voor MassBank vrijwel geen ontbrekende identiteiten. M3b laat zien dat de gaten die er zijn bij recente publicaties horen, niet bij weggehaalde testmoleculen. Een klassementstoets met die spectra als extra referenties is voorgesteld, maar heeft een lage verwachte waarde. Winst in klasse 1 moet dus uit betere matching komen, niet uit meer referenties.
 2. **Prior per route.** Een documentatieprior met één vast gewicht verliest in klasse 3 wat ze in klasse 2 wint (wetmatigheid 3 en het model). Een rangschikker die per route een ander gewicht gebruikt, moet op CONFIRM-200 klasse 3 verbeteren zonder klasse 2 te verliezen.
-3. **Ensembles.** Een ensemble van rangschikkers met verschillende informatiekanalen moet elk afzonderlijk lid verslaan (wetmatigheid 4). H2b en H2e zijn daar de eerste ontwikkelbewijzen van; V16 is de eerste toets op het klassement.
+3. **Ensembles.** Een ensemble van rangschikkers met verschillende informatiekanalen moet elk afzonderlijk lid verslaan (wetmatigheid 4). H2b en H2e zijn daar de eerste ontwikkelbewijzen van. V16 (0,349) is de eerste toets op het klassement en de hoogste eigen score tot nu toe.
 4. **Geen overdracht van absolute getallen.** We nemen geen percentage uit een eerdere editie over als verwachting voor het klassement. Vensters blijven gebaseerd op onze eigen gepaarde metingen.
 
 ## Bronnen bij dit hoofdstuk
