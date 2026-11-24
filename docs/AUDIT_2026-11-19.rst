@@ -2453,7 +2453,7 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * It is banked as the ranker component for the CONFIRM-200 finalist: a structurally cleaner ensemble, because the spec expert uses no coconut and no rk/fusion.
 * **Models:** ``casmi26-h2e-rkfix/out/rankers/{E_bal,E_nococo,E_spec}``.
 
-**V14/V15 scored + prediction for V16/V17, registered before their scores** (24-11, 05:55 UTC, Claude; V16 58801148 and V17 58801152 still PENDING on the authenticated Kaggle check at 05:45 UTC).
+**V14/V15 scored + prediction for V16/V17, registered before their scores** (24-11, 05:45 UTC, Claude; V16 58801148 and V17 58801152 still PENDING on the authenticated Kaggle check at 05:45 UTC).
 
 * **Scored:** V14 = H1-PCP300 **0.344**, V15 = H1-PCP150 **0.343** (V12 = 0.341). V14 hits the Z1 window 0.325–0.361 at its stated centre (about 0.345) and inside the predicted gain "+0.001 to +0.003" over V12. The V14–V15 difference (0.001) is the score resolution, not evidence that K = 300 beats K = 150.
 * **New calibration point (matched change, same panels):** DEV dLB PCP300 vs PC150 on H1 = +0.0159; public +0.003. Transfer t ≈ 0.19, between the two earlier points: the whole PubChem channel ≈ 0.07 (V12 − V10 against DEV +0.097) and DEV class-3 gains ≈ 1/3 (Z1 window).
@@ -2466,7 +2466,7 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * A V16–V17 difference below 0.01 is not read as an effect of H1b.
 * **Not touched:** no slot, no kernel; CONFIRM-200 stays sealed.
 
-**M3: marginal coverage of public spectral libraries (H3 gate) — pre-registration** (24-11, about 06:40 UTC, Claude; written before any M3 output exists).
+**M3: marginal coverage of public spectral libraries (H3 gate) — pre-registration** (24-11, 05:54 UTC, Claude; committed before the job was pushed, 05:55 UTC).
 
 * **Why now.** The owner approved an own rebuild of public non-NIST spectral libraries (23-11); the competition rules allow public external data (chapter 46). The visible test set is a placeholder drawn from train, so a label-free test probe (as on 16-11) says nothing about the hidden test. Before building anything, M3 measures whether public libraries add identities that train.parquet lacks.
 * **Job.** ``casmi26-m3-library-holes`` (CPU, internet on, metadata only: no peaks compared, no test spectra, no labels). Code ``experiments/own_assets/m3_library_holes.py``.
