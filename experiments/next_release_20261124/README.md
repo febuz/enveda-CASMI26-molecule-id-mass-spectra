@@ -34,3 +34,14 @@ not a guaranteed forecast or a validation result.
 State is recorded under `reports/next_release_20261124/status.json`. No model or
 hidden-label experiment executes on the laptop. The control-plane regression
 checks exercise missing/invalid evidence rejection without sending a submission.
+
+## Independent review assigned by owner
+
+Claude is the independent release reviewer; Codex builds and dispatches. A
+separate `reports/next_release_20261124/claude_review.json` is mandatory. It must
+contain reviewer `claude`, role `independent_reviewer`, decision `PASS`, exact
+candidate name/notebook SHA, evidence-report SHA, a positive integer bus offset,
+`contributions_disclosed: true` and an `own_contributions` list. HOLD, FAIL,
+missing or stale review blocks dispatch. Claude should disclose prior TF/model
+contributions; this is an internal review role, not independent human peer review.
+The evidence hash is rechecked immediately before a submission request.

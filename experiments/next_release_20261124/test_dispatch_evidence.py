@@ -13,3 +13,13 @@ with tempfile.TemporaryDirectory() as tmp:
   checks+=1
  assert not all(dispatch.evidence_checks(p,{}).values());checks+=1
  print('PASS',checks,'control-plane fixtures; no model or official submission')
+with tempfile.TemporaryDirectory() as tmp:
+ root=Path(tmp);evidence=root/'evidence.json';evidence.write_text('{"fixture":true}')
+ p={'candidate':'V21-CatNet-Bio3-H2b','notebook_sha256':'a'*64}
+ review={'reviewer':'claude','role':'independent_reviewer','decision':'PASS','candidate':p['candidate'],'candidate_notebook_sha256':p['notebook_sha256'],'evidence_sha256':dispatch.sha(evidence),'contributions_disclosed':True,'own_contributions':['TF training fixture disclosure'],'bus_offset':326}
+ assert all(dispatch.review_checks(p,evidence,review).values());n=1
+ for field,value in [('reviewer','codex'),('decision','HOLD'),('decision','FAIL'),('candidate_notebook_sha256','b'*64),('evidence_sha256','0'*64),('contributions_disclosed',False),('bus_offset',True)]:
+  assert not all(dispatch.review_checks(p,evidence,{**review,field:value}).values()),field;n+=1
+ evidence.write_text('{"fixture":"changed after review"}')
+ assert not all(dispatch.review_checks(p,evidence,review).values());n+=1
+ print('PASS',n,'independent-review controls; no model or official submission')

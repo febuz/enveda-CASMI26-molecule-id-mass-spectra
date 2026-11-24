@@ -5,6 +5,15 @@ ROOT=Path(__file__).resolve().parents[2];B=Path(__file__).parent;OUT=ROOT/'repor
 def now():return datetime.datetime.now(datetime.timezone.utc)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def number(x):return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
+def review_checks(plan,evidence_path,review):
+ return {'independent_reviewer_is_claude':review.get('reviewer')=='claude',
+         'independent_review_role':review.get('role')=='independent_reviewer',
+         'review_pass':review.get('decision')=='PASS',
+         'review_candidate_matches':review.get('candidate')==plan['candidate'],
+         'review_notebook_matches':review.get('candidate_notebook_sha256')==plan['notebook_sha256'],
+         'review_evidence_matches':review.get('evidence_sha256')==sha(evidence_path),
+         'review_contributions_disclosed':review.get('contributions_disclosed') is True and isinstance(review.get('own_contributions'),list),
+         'review_bus_recorded':isinstance(review.get('bus_offset'),int) and not isinstance(review.get('bus_offset'),bool) and review['bus_offset']>0}
 def evidence_checks(plan,e):
  c={'candidate_matches':e.get('candidate')==plan['candidate'],
     'frozen_notebook_matches':e.get('candidate_notebook_sha256')==plan['notebook_sha256'],
@@ -44,6 +53,12 @@ def run(watch=False):
     try:
      evidence=json.loads(ep.read_text());checks=evidence_checks(plan,evidence)
      state='evidence_passed' if all(checks.values()) else 'evidence_gate_failed'
+     if state=='evidence_passed':
+      rp=ROOT/plan.get('independent_review','reports/next_release_20261124/claude_review.json')
+      if not rp.is_file():state='awaiting_claude_independent_review'
+      else:
+       review=json.loads(rp.read_text());checks.update(review_checks(plan,ep,review))
+       if not all(checks.values()):state='independent_review_not_passed'
     except (ValueError,KeyError,TypeError,OSError) as error:
      state='invalid_or_incomplete_evidence';checks={'parse_and_schema_valid':False}
    record={'utc':now().isoformat(),'candidate':plan['candidate'],'state':state,'checks':checks,
@@ -58,6 +73,12 @@ def run(watch=False):
      (OUT/'runtime_policy_dryrun.log').write_text(dry.stdout+'\n'+dry.stderr)
      if dry.returncode:record['state']='runtime_or_source_gate_failed'
      else:
+      # A review must still match immediately before the external mutation.
+      fresh_review=json.loads(rp.read_text())
+      if not all(review_checks(plan,ep,fresh_review).values()):
+       record['state']='review_changed_before_dispatch'
+       (OUT/'status.json').write_text(json.dumps(record,indent=2)+'\n')
+       return
       (OUT/'dispatch_attempt.json').write_text(json.dumps({'utc':now().isoformat(),'plan':plan,'evidence_sha256':sha(ep)},indent=2))
       result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True)
       (OUT/'dispatch_result.log').write_text(result.stdout+'\n'+result.stderr)
