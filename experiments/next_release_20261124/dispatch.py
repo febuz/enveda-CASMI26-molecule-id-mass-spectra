@@ -21,7 +21,7 @@ def evidence_checks(plan,e):
     'class_floor':number(e.get('minimum_class_delta')) and -.005<=e['minimum_class_delta']<=1,
     'stress_floor':number(e.get('minimum_perturbed_delta')) and -.005<=e['minimum_perturbed_delta']<=1,
     'accuracy_reported':number(e.get('top1_accuracy')) and 0<=e['top1_accuracy']<=1,
-    'validation_regime_documented':e.get('validation_regime') in ('exact_excluded_checkpoint_candidate','architecture_matched_foldsafe_refit') and bool(e.get('production_mapping_audit')),
+    'validation_regime_documented':e.get('validation_regime') == 'exact_excluded_checkpoint_candidate' and bool(e.get('production_mapping_audit')),
     'RMSE_explicit':isinstance(e.get('rmse'),dict) and bool(e['rmse'].get('definition')) and ('value' in e['rmse'] or 'unavailable_reason' in e['rmse'])}
  arts=e.get('artifacts',[])
  c['evidence_artifacts_pinned']=bool(arts) and all((ROOT/a['path']).is_file() and sha(ROOT/a['path'])==a['sha256'] for a in arts)
@@ -41,8 +41,11 @@ def run(watch=False):
    elif now()>=datetime.datetime.fromisoformat(plan['expires_utc']):state='expired_without_waiving_evidence'
    elif sha(ROOT/plan['notebook'])!=plan['notebook_sha256']:state='frozen_notebook_changed'
    elif ep.exists():
-    evidence=json.loads(ep.read_text());checks=evidence_checks(plan,evidence)
-    state='evidence_passed' if all(checks.values()) else 'evidence_gate_failed'
+    try:
+     evidence=json.loads(ep.read_text());checks=evidence_checks(plan,evidence)
+     state='evidence_passed' if all(checks.values()) else 'evidence_gate_failed'
+    except (ValueError,KeyError,TypeError,OSError) as error:
+     state='invalid_or_incomplete_evidence';checks={'parse_and_schema_valid':False}
    record={'utc':now().isoformat(),'candidate':plan['candidate'],'state':state,'checks':checks,
            'used_today':sum(r.date.date()==now().date() for r in rows),'existing_refs':[r.ref for r in existing],
            'official_submission_dispatched':False,'policy':'Evidence first; no placeholder or automatic substitution'}

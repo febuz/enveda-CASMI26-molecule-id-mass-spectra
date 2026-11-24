@@ -24,9 +24,11 @@ never be populated as optimistic placeholders. This is a release control, not a
 replacement for scientific review.
 
 Architecture-matched fold-safe validation describes a refitted recipe, not an
-independent score of the identical full-training production weights. The mapping
-must document all differences before confirmation. New checkpoint variants get
-new source manifests. The score window is an explicitly uncalibrated scenario,
+independent score of the identical full-training production weights. It is NOT
+accepted by this dispatcher as confirmation of an unchanged production notebook.
+The exact excluded-checkpoint candidate must be frozen and tested before release.
+Until a new fold-safe notebook is available, the current V21 freeze stays on HOLD.
+New checkpoint variants get new source manifests. The score window is an explicitly uncalibrated scenario,
 not a guaranteed forecast or a validation result.
 
 State is recorded under `reports/next_release_20261124/status.json`. No model or
