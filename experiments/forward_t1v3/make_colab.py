@@ -53,6 +53,7 @@ if tok.strip().startswith('{'):
     Path('/root/.kaggle/kaggle.json').write_text(tok.strip())
 else:
     Path('/root/.kaggle/kaggle.json').write_text(json.dumps({'username': 'develuse', 'key': tok.strip()}))
+    Path('/root/.kaggle/access_token').write_text(tok.strip()); os.chmod('/root/.kaggle/access_token', 0o600)   # newer CLI reads this file
 os.chmod('/root/.kaggle/kaggle.json', 0o600); del tok
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'polars', 'pyarrow', 'kaggle'], check=True)
 PROJECT = Path('/content/t1v3'); PINNED = PROJECT/'pinned'; DATA = PROJECT/'data'; OUT = PROJECT/'out'
@@ -90,22 +91,24 @@ print(open(OUT/'worker.log').read()[-8000:]); print('seconds', round(time.time()
 (OUT/'source_manifest.json').write_text(json.dumps({{q.name: hashlib.sha256(q.read_bytes()).hexdigest() for q in PROJECT.glob('*.py')}}, indent=2))
 assert p.returncode == 0, 'worker failed'
 """
-c5 = """from google.colab import drive
-drive.mount('/content/drive')
-import shutil
-stamp = time.strftime('%Y%m%dT%H%MZ', time.gmtime()); dest = Path('/content/drive/MyDrive/CASMI26_Colab/results')/f't1v3_{stamp}'
-shutil.copytree(OUT, dest); print('Drive:', dest)
+c5 = """import shutil
+stamp = time.strftime('%Y%m%dT%H%MZ', time.gmtime())
 pub = PROJECT/'publish'; shutil.copytree(OUT, pub, dirs_exist_ok=True)
 (pub/'dataset-metadata.json').write_text(json.dumps({'title': 'casmi26-t1v3-colab', 'id': 'develuse/casmi26-t1v3-colab', 'licenses': [{'name': 'CC-BY-4.0'}]}))
 r = subprocess.run(['kaggle', 'datasets', 'create', '-p', str(pub), '-r', 'zip'], capture_output=True, text=True)
 if r.returncode != 0 or 'already' in (r.stdout + r.stderr).lower():
     r = subprocess.run(['kaggle', 'datasets', 'version', '-p', str(pub), '-m', f't1v3 {stamp}', '-r', 'zip'], capture_output=True, text=True)
-print(r.stdout[-1500:], r.stderr[-1500:])
+print(r.stdout[-1500:], r.stderr[-1500:]); print(open(OUT/'t1v3_report.json').read()[:3000])
 """
-for s in (c1, c2, c3, c4, c5):
+c6 = """# Optional: copy to Drive (asks for Drive permission once)
+from google.colab import drive
+drive.mount('/content/drive')
+dest = Path('/content/drive/MyDrive/CASMI26_Colab/results')/f't1v3_{stamp}'; shutil.copytree(OUT, dest); print('Drive:', dest)
+"""
+for s in (c1, c2, c3, c4, c5, c6):
     ast.parse(s)
 nb = {'nbformat': 4, 'nbformat_minor': 5, 'metadata': {'kernelspec': {'name': 'python3', 'display_name': 'Python 3'}, 'accelerator': 'GPU',
       'colab': {'provenance': [], 'gpuType': 'A100'}},
-      'cells': [cell('markdown', md), cell('code', c1), cell('code', c2), cell('code', c3), cell('code', c4), cell('code', c5)]}
+      'cells': [cell('markdown', md), cell('code', c1), cell('code', c2), cell('code', c3), cell('code', c4), cell('code', c5), cell('code', c6)]}
 OUTNB.write_text(json.dumps(nb, indent=1))
 print(OUTNB, hashlib.sha256(OUTNB.read_bytes()).hexdigest())

@@ -30,7 +30,7 @@ PARTS = [(1, 29, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (49, 58, "Deel III", "Resultaten en attributie"),
          (59, 89, "Deel IV", "Theorie en verdieping"),
          (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek"),
-         (100, 112, "Deel VI", "Causaliteit en technische procesuitwerking")]
+         (100, 115, "Deel VI", "Causaliteit en technische procesuitwerking")]
 FRONT = ROOT / "voorwerk"
 
 
