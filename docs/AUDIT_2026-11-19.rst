@@ -2769,3 +2769,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Expected structure-disjoint truths (nearest pool Tanimoto < 0.70): 312.
     * Swaps: 75 on DEV (reported); 205 on the v4-excluded identities in 151 formula groups (1,621 v4 identities with [M+H]+). 205 is above the minimum of 30, so the swap term is decidable.
   * **Plumbing.** The 600-structure smoke trained, saved and evaluated; ``--eval-only`` on its own checkpoints passed the key, fold and hash checks and reproduced every metric exactly. No pandas. The smoke numbers (41 identities, 3 v4 swaps, 1 epoch) are plumbing, not an outcome.
+* *v5-TF train/val gap* (24-11, 21:34 UTC; ``casmi26-fpnet-gap-v5tf`` v1, CPU, 1,271 s; checkpoint sha ``1d931e95…`` equals the pinned manifest; report ``reports/fpnet_gap_audit_20261124/foldsafe_v5_tf.json``). Train = a fixed sample of 5,219 TRAIN spectra; val = 5,289 identity-disjoint VAL spectra.
+
+  +---------------------+--------------------------+--------------------------+--------------------------+
+  | bundle / model      | isomer MRR@25 tr/val (gap)| top-1 tr/val (gap)       | bit RMSE tr/val (gap)    |
+  +=====================+==========================+==========================+==========================+
+  | production MLP      | 0.693 / 0.519 (25.1%)    | 0.598 / 0.377 (37.0%)    | 0.077 / 0.086 (11.8%)    |
+  +---------------------+--------------------------+--------------------------+--------------------------+
+  | production TF       | 0.673 / 0.551 (18.1%)    | 0.562 / 0.408 (27.5%)    | 0.078 / 0.084 (8.6%)     |
+  +---------------------+--------------------------+--------------------------+--------------------------+
+  | fold-safe v5 MLP    | 0.683 / 0.535 (21.6%)    | 0.582 / 0.394 (32.3%)    | 0.078 / 0.086 (9.3%)     |
+  +---------------------+--------------------------+--------------------------+--------------------------+
+  | fold-safe v5 TF     | 0.677 / 0.567 (16.3%)    | 0.565 / 0.423 (25.2%)    | 0.079 / 0.084 (7.0%)     |
+  +---------------------+--------------------------+--------------------------+--------------------------+
+
+  The v5 TF has the smallest relative gap and the highest VAL MRR of the four. The VAL splits of the production and v5 bundles differ, so the cross-bundle comparison is indicative only. With the gap reported, the v5 TF is available as a pinned fold-safe component (manifest ``foldsafe_v5_tf_manifest.json``). Whether a V17-FS/V21-FS candidate uses it is Codex's decision, and requires a new freeze.
