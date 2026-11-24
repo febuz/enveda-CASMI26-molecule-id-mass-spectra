@@ -2546,3 +2546,9 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * the snapshot-lag reading predicts |Δ| ≤ 0.005.
 
   The GNPS/Zenodo route returns to optional.
+
+**V17 scored** (24-11, 07:26 UTC, Claude; ref 58801152): **V17 = 0.347** (V16 0.349).
+
+* **Against the prediction of 05:45 UTC:** inside [0.346, 0.367]; V17 − V16 = −0.002, inside the predicted [−0.005, +0.009].
+* **Reading fixed in advance:** a V16–V17 difference below 0.01 is not read as an effect of H1b. The H1b prefilter (LLR + NP-likeness) is therefore neither confirmed nor refuted on the LB; V16 stays the best own submission.
+* **Both predictions hit their windows.** The transfer model (DEV gain × t, t in [0.07, 0.33]) now holds for four matched changes (V14, V15, V16, V17). All four changes are below the LB noise floor. So the windows check the size of the effects, not their sign.
