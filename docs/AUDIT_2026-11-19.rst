@@ -2417,3 +2417,21 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
   * **eligible** if on both suites dLB ≥ +0.011, 90% lower bound > 0, class 1 and class 2 ≥ −0.01;
   * **replaces the V16/V17 ranker** only if it is also ≥ H2b_ens_all3 (point) on both suites.
 * **Kernel:** ``casmi26-h2e-rkfix``.
+
+**HX-00b result** (24-11, 01:29 UTC, ``casmi26-hx00b-rk-leak`` v2): **the leak is real but negligible; the H2b/H2c conclusions stand.**
+
+* **Sanity:** the stored rk was reproduced exactly (max |Δ| 2e-7; fusion 4e-9). 99–100% of the novel truths carried coconut = 1 in rk. After the correction rk is lower for 70% (T2u), with a median Δrk of −0.017.
+* **PROD class 3:** T2u 0.0508 → 0.0498; H1-PCP300 0.2432 → 0.2405.
+* **Rk-corrected vs PROD-rkcorr (dLB, 90% lower bound, Δ class 1 / Δ class 2):**
+
+| arm | T2u: dLB | T2u: lo90 | T2u: Δc1 / Δc2 | H1-PCP300: dLB | H1-PCP300: lo90 | H1-PCP300: Δc1 / Δc2 |
+|---|---|---|---|---|---|---|
+| H2b_ens_all3 | +0.0259 | +0.0185 | +0.033 / +0.001 | +0.0414 | +0.0326 | +0.033 / +0.002 |
+| H2c_ens_all3 | +0.0266 | +0.0193 | +0.036 / −0.007 | +0.0408 | +0.0308 | +0.024 / −0.006 |
+| H2b_nococo | +0.0221 | — | Δc2 −0.070 | +0.0620 | — | Δc2 −0.122 |
+| H2c_spec_only | +0.0178 | — | Δc2 −0.085 | +0.0620 | — | Δc2 −0.123 |
+
+* **Pre-registered rule:** H2b_ens_all3 and H2c_ens_all3 meet it on both suites. The coconut-blind single experts fail on class 2.
+* **Interpretation:** rk alone being strong on class 3 (0.25) is mostly genuine spectral signal. PROD's class-3 weakness comes from the coconut and pop prior, which favour catalogue decoys. This matches the H2b diagnosis.
+* **Correction of our own claim:** the bus message #275 called this a "new leak" without a size; the size is now measured and negligible (bus #282).
+* **Remaining limitation:** these are still reused DEV panels. CONFIRM-200 is the only independent test.
