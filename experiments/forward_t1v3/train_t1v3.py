@@ -66,34 +66,48 @@ def main():
     man = pl.read_parquet(next(a.fresh.rglob('fresh_np_manifest.parquet')))
     dev_keys = set(man.filter(pl.col('cohort') == 'DEV')['key'].to_list()); conf_keys = set(man.filter(pl.col('cohort') == 'CONFIRM')['key'].to_list())
     assert len(dev_keys) == 1000 and len(conf_keys) == 200 and (dev_keys | conf_keys) <= excl, 'fresh cohorts must be inside the v5 exclusions'
-    cols = ['inchikey14', 'normalized_smiles', 'molecular_formula', 'adduct', 'instrument_type', 'collision_energy_ev', 'ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz']
-    sch = pl.read_parquet_schema(a.train); cols = [c for c in cols if c in sch]
-    df = pl.read_parquet(a.train, columns=cols).filter(pl.col('adduct') == MH).filter(~pl.col('inchikey14').is_in(list(conf_keys)))   # CONFIRM never loaded further
-    if 'instrument_type' not in df.columns:
-        df = df.with_columns(pl.lit('unknown').alias('instrument_type'))
-    if 'collision_energy_ev' not in df.columns:
-        df = df.with_columns(pl.lit(None, pl.Float64).alias('collision_energy_ev'))
-    df = df.with_columns(pl.col('instrument_type').cast(pl.String).fill_null('unknown')).sort('inchikey14', maintain_order=True)
-    pool_df = df.filter(~pl.col('inchikey14').is_in(list(excl))); dev_df = df.filter(pl.col('inchikey14').is_in(list(dev_keys)))
-    smi_of = dict(pool_df.group_by('inchikey14', maintain_order=True).agg(pl.col('normalized_smiles').first()).iter_rows())
-    form_of = dict(pool_df.group_by('inchikey14', maintain_order=True).agg(pl.col('molecular_formula').first()).iter_rows())
+    # two-pass loading (24-11, Colab 12.7 GB): pass 1 reads metadata with the parquet row index; pass 2 reads peaks only for the rows used.
+    # Selection is identical to a full read sorted by inchikey14 with the file order kept inside each identity.
+    sch = pl.read_parquet_schema(a.train)
+    meta = (pl.scan_parquet(a.train).with_row_index('rid').select(['rid', 'inchikey14', 'normalized_smiles', 'molecular_formula', 'adduct'])
+            .filter(pl.col('adduct') == MH).filter(~pl.col('inchikey14').is_in(list(conf_keys))).collect().sort(['inchikey14', 'rid']))   # CONFIRM never loaded further
+    pool_m = meta.filter(~pl.col('inchikey14').is_in(list(excl))); dev_m = meta.filter(pl.col('inchikey14').is_in(list(dev_keys)))
+    firsts = pool_m.group_by('inchikey14', maintain_order=True).agg(pl.col('normalized_smiles').first(), pl.col('molecular_formula').first())
+    smi_of = dict(zip(firsts['inchikey14'].to_list(), firsts['normalized_smiles'].to_list())); form_of = dict(zip(firsts['inchikey14'].to_list(), firsts['molecular_formula'].to_list()))
     keys = sorted(smi_of, key=lambda k: H(k+'t1v3'))[:a.max_structures]
     fold = {k: H(scaffold_key(smi_of[k], k)) % 2 for k in keys}
     (a.out/'t1v3_train_keys.json').write_text(json.dumps(sorted(keys))); (a.out/'t1v3_folds.json').write_text(json.dumps(fold))
-    tr = pool_df.filter(pl.col('inchikey14').is_in(keys)).group_by('inchikey14', maintain_order=True).head(a.spectra_per)
+    tr_m = pool_m.filter(pl.col('inchikey14').is_in(keys)).group_by('inchikey14', maintain_order=True).head(a.spectra_per)
+    dev1_m = dev_m.group_by('inchikey14', maintain_order=True).head(1)
+    if a.smoke:
+        dev1_m = dev1_m.head(60)
+    dev_forms = set(dev1_m['molecular_formula'].to_list())
+    pool1_m = pool_m.filter(pl.col('molecular_formula').is_in(list(dev_forms))).group_by('inchikey14', maintain_order=True).head(1)
+    rids = sorted(set(tr_m['rid'].to_list()) | set(dev1_m['rid'].to_list()) | set(pool1_m['rid'].to_list()))
+    pcols = [c for c in ['instrument_type', 'collision_energy_ev', 'ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz'] if c in sch]
+    q = pl.scan_parquet(a.train).with_row_index('rid').select(['rid', *pcols]).filter(pl.col('rid').is_in(rids))
+    try:
+        peaks = q.collect(engine='streaming')
+    except TypeError:
+        peaks = q.collect(streaming=True)
+    if 'instrument_type' not in peaks.columns:
+        peaks = peaks.with_columns(pl.lit('unknown').alias('instrument_type'))
+    if 'collision_energy_ev' not in peaks.columns:
+        peaks = peaks.with_columns(pl.lit(None, pl.Float64).alias('collision_energy_ev'))
+    peaks = peaks.with_columns(pl.col('instrument_type').cast(pl.String).fill_null('unknown'))
+    J = lambda m: m.join(peaks, on='rid', how='left').sort(['inchikey14', 'rid'])
+    tr, dev_df, pool1_df = J(tr_m), J(dev1_m), J(pool1_m); del peaks, meta
     log(stage='data', pool_identities=len(smi_of), train_identities=len(keys), fold1_share=float(np.mean(list(fold.values()))), train_spectra=tr.height,
-        dev_identities_mh=dev_df['inchikey14'].n_unique(), device=dev, gpu=torch.cuda.get_device_name(0) if dev == 'cuda' else None)
+        dev_identities_mh=dev_m['inchikey14'].n_unique(), rows_with_peaks=len(rids), device=dev, gpu=torch.cuda.get_device_name(0) if dev == 'cuda' else None)
     # ---------- evaluation design (DEV only) ----------
     by_f = {}
     for k in sorted(smi_of):
         by_f.setdefault(form_of[k], []).append(k)
-    dev1 = {r['inchikey14']: r for r in dev_df.group_by('inchikey14', maintain_order=True).head(1).iter_rows(named=True)}
-    if a.smoke:
-        dev1 = dict(list(dev1.items())[:60])
+    dev1 = {r['inchikey14']: r for r in dev_df.iter_rows(named=True)}
     dev_by_f = {}
     for k, r in sorted(dev1.items()):
         dev_by_f.setdefault(r['molecular_formula'], []).append(k)
-    pool1 = {r['inchikey14']: r for r in pool_df.filter(pl.col('molecular_formula').is_in(list(dev_by_f))).group_by('inchikey14', maintain_order=True).head(1).iter_rows(named=True)}
+    pool1 = {r['inchikey14']: r for r in pool1_df.iter_rows(named=True)}
     allrow = {**pool1, **dev1}
     pairs, swaps = [], []
     for k, r in sorted(dev1.items()):

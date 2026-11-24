@@ -81,7 +81,7 @@ c3 = "".join(f"(PROJECT/{n!r}).write_text({p.read_text()!r})\n" for n, p in SRC.
 for p in SRC.values():
     ast.parse(p.read_text())
 c4 = f"""args = ['--train', str(TRAIN), '--fpnet', str(V5), '--fresh', str(FRESH), '--out', str(OUT), '--score', {SCORE!r},
-        '--max-structures', '150000', '--epochs', '6', '--workers', str(min(8, os.cpu_count() or 4)), '--budget', '21600']
+        '--max-structures', '120000', '--epochs', '6', '--workers', str(min(8, os.cpu_count() or 4)), '--budget', '21600']
 t0 = time.time()
 with open(OUT/'worker.log', 'w') as log:
     p = subprocess.run([sys.executable, str(PROJECT/'isolated_catalog_runtime.py'), '--worker', str(PROJECT/'train_t1v3.py'), '--pinned', str(PINNED),

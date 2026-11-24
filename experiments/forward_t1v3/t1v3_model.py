@@ -9,6 +9,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F_
 from t1_model import T1, EPS, to_tensors
+from t1_fragments import KS as KSHIFT, M_H, M_PROTON
 
 KS = 5
 
@@ -37,11 +38,11 @@ def compact(ch):
             cf.append(fi); cb.append(b)
     S = len(ch['sites'])
     return {'n': n, 'af': ch['atom_feat'].astype(np.float32), 'bf': ch['bond_feat'].astype(np.float32), 'ei': ch['edge_index'].astype(np.int32),
-            'mask': masks, 'count': am.sum(1).astype(np.int16), 'mass': ch['frag_mass'].astype(np.float32), 'ncut': np.asarray([len(c) for c in ch['frag_cuts']], np.int8),
+            'mask': masks, 'count': am.sum(1).astype(np.int16), 'mass': ch['frag_mass'].astype(np.float64), 'ncut': np.asarray([len(c) for c in ch['frag_cuts']], np.int8),
             'cf': np.asarray(cf, np.int32), 'cb': np.asarray(cb, np.int32), 'sites': np.asarray(ch['sites'], np.int32),
             'ins': ch['site_inside'][:, :S].astype(np.bool_) if S else np.zeros((F, 0), np.bool_),
             'dist': ch['site_dist'][:, :S].astype(np.int8) if S else np.zeros((F, 0), np.int8),
-            'mz': ch['channel_mz'].astype(np.float64)}
+            }   # channel m/z is derived from the float64 fragment mass in match_peaks (same formula as t1_fragments)
 
 
 def match_peaks(rec, mzs, ints, precursor_mz, ppm=20., min_da=.003, top=50):
@@ -51,7 +52,7 @@ def match_peaks(rec, mzs, ints, precursor_mz, ppm=20., min_da=.003, top=50):
     if len(mz) == 0:
         return None
     o = np.argsort(-it)[:top]; mz, it = mz[o], it[o]; y = np.sqrt(it); y = y/y.sum()
-    cm = rec['mz'].reshape(-1); order = np.argsort(cm); cs = cm[order]; pidx, cidx = [], []
+    cm = (rec['mass'][:, None] + np.asarray(KSHIFT, np.float64)[None, :]*M_H + M_PROTON).reshape(-1); order = np.argsort(cm); cs = cm[order]; pidx, cidx = [], []
     for p, m in enumerate(mz):
         tol = max(min_da, ppm*1e-6*m); lo, hi = np.searchsorted(cs, m-tol), np.searchsorted(cs, m+tol, side='right')
         for j in order[lo:hi]:
