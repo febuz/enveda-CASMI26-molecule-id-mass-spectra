@@ -1,0 +1,61 @@
+"""Kaggle jobs for the T1-v3 forward-model programme (owner 24-11). Job pattern follows experiments/breakthrough_20261123/make_breakthrough_jobs.py
+(Gemini): embedded sources, pinned RDKit wheel, isolated no-pandas runtime, AST-checked cells. Attribution: Claude (Opus 5.5), 24-11."""
+from pathlib import Path
+import ast, hashlib, json, sys
+
+BASE = Path(__file__).resolve().parent
+ROOT = BASE.parents[1]
+OLD = ROOT/'experiments/campaign_20261117'
+TORCH = '["scipy","lightgbm","torch","sympy","mpmath","networkx","jinja2","markupsafe","filelock","fsspec","nvidia","triton","functorch","torchgen"]'
+T1F = {'t1_fragments.py': ROOT/'experiments/forward_t1/t1_fragments.py', 't1_model.py': ROOT/'experiments/forward_t1/t1_model.py',
+       'train_t1_v2.py': ROOT/'experiments/breakthrough_20261123/train_t1_v2.py', 'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'}
+
+
+def cell(kind, text):
+    c = {'cell_type': kind, 'metadata': {}, 'source': text.splitlines(True), 'id': hashlib.sha256(text.encode()).hexdigest()[:12]}
+    if kind == 'code':
+        c.update(execution_count=None, outputs=[])
+    return c
+
+
+def write_job(slug, worker, file_paths, args_code, kernel_sources, timeout, title, gpu=False):
+    setup = f"from pathlib import Path\nimport sys,subprocess,json,hashlib,gc\nPROJECT=Path('/tmp/{slug}');PROJECT.mkdir(exist_ok=True)\n"
+    files = {n: OLD/n for n in ['numeric_contract.py', 'fragment_contract.py', 'polars_catalogue_inference.py', 'isolated_catalog_runtime.py']}
+    files.update(file_paths)
+    for n, p in files.items():
+        t = p.read_text(); ast.parse(t)
+        setup += f"(PROJECT/{n!r}).write_text({t!r})\n"
+    setup += '''INPUT=Path('/kaggle/input');PINNED=PROJECT/'pinned'
+dirs=sorted({str(p.parent) for p in INPUT.rglob('rdkit-2026.3.3-*.whl')});assert dirs
+subprocess.run([sys.executable,'-m','pip','install','--no-index','--no-deps',*[x for d in dirs for x in ['--find-links',d]],'--target',str(PINNED),'rdkit==2026.3.3'],check=True)
+OUT=Path('/kaggle/working/out');OUT.mkdir(exist_ok=True)
+''' + args_code
+    gpu_flag = ",'--gpu'" if gpu else ""
+    run = (f"subprocess.run([sys.executable,str(PROJECT/'isolated_catalog_runtime.py'),'--worker',str(PROJECT/{worker!r}),"
+           f"'--pinned',str(PINNED),'--extra-packages-json',{TORCH!r},'--timeout-seconds','{timeout}'{gpu_flag},"
+           f"'--args-json',json.dumps(args)],check=True,timeout={timeout+300})\n"
+           "(OUT/'source_manifest.json').write_text(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in PROJECT.glob('*.py')},indent=2))\n")
+    for s in (setup, run):
+        ast.parse(s)
+    folder = BASE/'kaggle'/slug; folder.mkdir(parents=True, exist_ok=True)
+    md = {'kernelspec': {'name': 'python3', 'language': 'python', 'display_name': 'Python 3'}}
+    if gpu:
+        md['accelerator'] = 'GPU'
+    (folder/'notebook.ipynb').write_text(json.dumps({'nbformat': 4, 'nbformat_minor': 5, 'metadata': md,
+        'cells': [cell('markdown', f'# {title}\n'), cell('code', setup), cell('code', run)]}, indent=1))
+    (folder/'kernel-metadata.json').write_text(json.dumps({'id': f'develuse/{slug}', 'title': slug.replace('-', ' '), 'code_file': 'notebook.ipynb',
+        'language': 'python', 'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': gpu, 'enable_tpu': False, 'enable_internet': False,
+        'dataset_sources': ['develuse/casmi26-ensemble-assets'], 'competition_sources': ['enveda-CASMI26-molecule-id-mass-spectra'],
+        'kernel_sources': list(kernel_sources)}, indent=2))
+    print(folder)
+
+
+targets = set(sys.argv[1:])
+if 't1-cc' in targets:   # pre-registered 24-11 18:21 UTC (AUDIT): mechanism check of the chance-corrected score on the saved T1-v2 model
+    write_job('casmi26-t1-cc-check', 't1_cc_check.py', {'t1_cc_check.py': BASE/'t1_cc_check.py', **T1F},
+              "TRAIN=next(INPUT.rglob('train.parquet'))\n"
+              "F=[p.parent for p in INPUT.rglob('fpnet_config.json')];assert len(F)==1,F;FPNET=F[0]\n"
+              "T=[p.parent for p in INPUT.rglob('t1_model.pt')];assert len(T)==1,T;T1D=T[0]\n"
+              "args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--t1',str(T1D),'--out',str(OUT),'--workers','4','--budget','30000']\n",
+              ['develuse/casmi26-fpnet-foldsafe-v4', 'develuse/casmi26-t1-train-v2'], 31000,
+              'CASMI26 T1-cc: chance-corrected forward score on the saved T1-v2 model (CPU mechanism check, pre-registered 24-11)')

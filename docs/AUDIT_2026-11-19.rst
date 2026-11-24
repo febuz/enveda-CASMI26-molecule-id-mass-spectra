@@ -2633,7 +2633,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * The v5 MLP has a smaller gap and a higher validation score than the production MLP.
 * **Baseline for later versions.** These rows are the baseline for later versions: a jump in the gap of a new version of the same model is flagged.
 
-**T1-cc: chance-corrected forward score, mechanism check on the saved T1-v2 model — pre-registration** (24-11, 18:35 UTC, Claude; before any run; owner 24-11: "werk het uit theoretisch … bouw de experimenten en bij geslaagde experimenten bouw het volledig").
+**T1-cc: chance-corrected forward score, mechanism check on the saved T1-v2 model — pre-registration** (24-11, 18:21 UTC, commit 95d4fa9, Claude; before any run; owner 24-11: "werk het uit theoretisch … bouw de experimenten en bij geslaagde experimenten bouw het volledig").
 
 * **Question.** T1-v2 had a swap consistency of 0.597. Is that caused by a bias that depends on the candidate? A candidate with more fragment channels matches more peaks by chance. Chapter 88 T7 already notes that our fragment score favours large candidates. The proposed fix subtracts each candidate's expected score under spectra of *other* molecules with the same formula:
 
@@ -2660,3 +2660,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   Otherwise T1-v3 keeps S, and the cause of the bias stays open. Reported but not deciding: the subset with nearest-TRAIN Tanimoto < 0.70, and the FPNet-v4 comparator on the same pairs.
 * **Fold-safety finding.** T1-v2's training sample cannot be reconstructed: ``unique()`` without a fixed order, and the keys were not saved. About 15% of the fresh 1,200 identities are expected to be in its training. T1-v2 is therefore not used on DEV-1000 or CONFIRM-200. T1-v3 saves its training keys and fold assignment.
 * **Run.** Kaggle CPU; no GPU quota, no submission slot, no CONFIRM read.
+
+* *T1-cc run:* ``casmi26-t1-cc-check`` v1 pushed at 18:22 UTC (CPU), after the pre-registration commit at 18:21 UTC. The worker docstring in that version says "18:35 UTC"; that label is wrong and the commit time is authoritative.
