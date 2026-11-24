@@ -2520,3 +2520,29 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * **Anything else:** inconclusive. Report it; no LB test without an owner call.
 * **Limits stated in advance.** The threshold 60 corresponds to about half of what removal would predict (about 0.78 × 125 hidden LB molecules ≈ 100). A count alone neither confirms nor refutes removal; the date and contributor test is the discriminator. Even R ≥ 60 only shows availability, not that hole spectra match hidden-test spectra from another instrument.
 * **Amendment before push (07:18 UTC, commit 37b89f0).** Release or modification dates are not creation dates. If more than 50% of in-train identities have their earliest parsed date after the cutoff, record dates cannot separate new from old records. N then falls back to the contributor rule, as for low date coverage. The job logs both.
+
+**M3b result** (24-11, 07:30 UTC, ``casmi26-m3b-hole-profile`` v1, 110 s, metadata only, pandas not imported). **The rule fires formally; the discriminator it named points to a snapshot lag, not removal.**
+
+* **Dates.** MassBank JSON-LD ``datePublished`` is present for all 144,692 records (coverage 1.0). Guard: 5.0% of in-train identities have their first publication after the cutoff, so record dates were used.
+* **Counts.** Holes 358. F (ingestion filter) = 0: no mass, adduct or instrument stratum falls below a 0.80 in-train share; the lowest is 800–1200 Da at 0.87. N (first published after 2025-12-31) = 205. **R = 153.**
+* **Profile.**
+
+  | Group | Median mass | COCONUT share | N share |
+  |---|---|---|---|
+  | R | 738 Da | 0.86 | 0.73 |
+  | examples | 354 Da | 1.00 | 0.47 |
+  | control | 312 Da | 0.66 | 0.63 |
+
+  R is "closer to the examples" on mass and COCONUT share (2 of 3) → by the pre-registered rule: **removal-compatible; propose an LB test.**
+* **Diagnostics in the same report (not part of the rule):**
+
+  * **Year of first publication.** For records published up to 2022, train holds 4,130 identities and there are 8 holes (99.8% in train). 2023: 99.5%. 2024: 73% (92 holes). 2025: 94% (43 holes). 2026: 64% (205 holes). The holes sit almost entirely in records published from 2024 on. Removal of hidden-test identities that resemble the examples (typical purchasable standards) would also leave holes among older records. There are almost none.
+  * **Mass.** The mass criterion passed only because R is far from both comparison groups (|738 − 354| = 384 against |738 − 312| = 426). In substance, R (glycoside/saponin-sized natural products) does not resemble the examples.
+  * **Contributors.** Eawag (220 across two spellings), MUI 48, MLU 35, BAFG 24, Qingdao University 13.
+* **Reading.** The pre-registered discriminator (date and contributor) points to a snapshot lag: the host's MassBank material effectively stops around 2023, and 2024 records are only partly present. My cutoff of 2025-12-31 was set too late. The 153 R holes are mostly 2024–2025 publications of heavy natural products. Removal of hidden-test identities is not supported by this pattern. It is not excluded for a test set drawn from recent publications.
+* **Consequence.** As pre-registered, an LB test is proposed to the owner and Codex: V16 plus the open-licence spectra of the 358 holes as extra references. Claude's recommendation is to spend a slot on it only if one would otherwise go unused. The expected value is low. If run, the window is fixed in advance:
+
+  * removal predicts ≥ +0.02 over V16;
+  * the snapshot-lag reading predicts |Δ| ≤ 0.005.
+
+  The GNPS/Zenodo route returns to optional.
