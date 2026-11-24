@@ -2724,3 +2724,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *T1-v3 run, memory* (19:22 UTC). The first Colab T4 attempt died with SIGKILL after 44 s; a standard T4 has 12.7 GB RAM and the full read of all [M+H]+ spectra did not fit. The owner switched to High-RAM, and the run now uses the unchanged notebook (sha 0d5989c6…, 150,000 identities).
 
   A leaner two-pass loader (metadata first, then peaks for the used rows only; the same rows are selected; channel m/z derived from the float64 fragment mass) is in the working code as a fallback for standard RAM. It is being checked in a CPU smoke and is **not** used by this run.
+* *Lean loader verified* (24-11, 19:22 UTC, CPU smoke v2). The two-pass loader reproduces smoke v1 exactly:
+
+  * the same 1,689 training spectra and 743/920 items per fold;
+  * identical epoch losses and gap metrics;
+  * identical evaluation numbers (pair accuracy raw 0.5647, cc 0.7294, FPNet 0.7176);
+  * parity 9.5e-7.
+
+  It reads peaks for only 2,158 rows in the smoke. It can serve as the standard-RAM fallback without changing what is measured.
