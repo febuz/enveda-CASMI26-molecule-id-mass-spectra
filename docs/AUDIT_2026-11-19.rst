@@ -2519,3 +2519,4 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * **R < 20:** removal not supported in MassBank; H3-MassBank stays closed (GNPS stays unmeasured).
   * **Anything else:** inconclusive. Report it; no LB test without an owner call.
 * **Limits stated in advance.** The threshold 60 corresponds to about half of what removal would predict (about 0.78 × 125 hidden LB molecules ≈ 100). A count alone neither confirms nor refutes removal; the date and contributor test is the discriminator. Even R ≥ 60 only shows availability, not that hole spectra match hidden-test spectra from another instrument.
+* **Amendment before push (07:55 UTC).** Release or modification dates are not creation dates. If more than 50% of in-train identities have their earliest parsed date after the cutoff, record dates cannot separate new from old records. N then falls back to the contributor rule, as for low date coverage. The job logs both.
