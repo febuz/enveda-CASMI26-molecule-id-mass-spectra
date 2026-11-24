@@ -2632,3 +2632,31 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * The transformer memorises less than the MLP.
   * The v5 MLP has a smaller gap and a higher validation score than the production MLP.
 * **Baseline for later versions.** These rows are the baseline for later versions: a jump in the gap of a new version of the same model is flagged.
+
+**T1-cc: chance-corrected forward score, mechanism check on the saved T1-v2 model — pre-registration** (24-11, 18:35 UTC, Claude; before any run; owner 24-11: "werk het uit theoretisch … bouw de experimenten en bij geslaagde experimenten bouw het volledig").
+
+* **Question.** T1-v2 had a swap consistency of 0.597. Is that caused by a bias that depends on the candidate? A candidate with more fragment channels matches more peaks by chance. Chapter 88 T7 already notes that our fragment score favours large candidates. The proposed fix subtracts each candidate's expected score under spectra of *other* molecules with the same formula:
+
+  $$S_{cc}(G\mid x)=S(G\mid x)-\frac{1}{|N|}\sum_{x'\in N}S(G\mid x')$$
+
+* **Model.** The saved T1-v2 (``casmi26-t1-train-v2``), with no retraining.
+* **Instrument-token recovery** (train data only).
+
+  * T1 maps instrument strings with Python ``hash()`` modulo 40. ``PYTHONHASHSEED`` was not fixed, so the mapping differs per process.
+  * For each instrument string, the embedding row is chosen as the argmax over the 40 rows of the mean S(truth | x), on at most 60 TRAIN spectra of that instrument from identities outside the evaluation set.
+  * The mapping and the margin to the second-best row are reported. The bug is fixed in T1-v3 with a deterministic hash.
+* **Population.**
+
+  * Identities in the ``casmi26-fpnet-foldsafe-v4`` exclusion list with [M+H]+ spectra; these were excluded from T1-v2 training by construction. The first spectrum per identity is used.
+  * **Pairs:** truth against at most 5 TRAIN structures with the same formula (deterministic order), under the truth spectrum.
+  * **Swap pairs:** same-formula pairs of evaluation identities that both have a spectrum, at most 3 partners each.
+  * **Null pool N:** the first spectrum of at most 8 other identities with the same formula (train or evaluation), excluding the truth and all of its decoys (for a swap pair: both members). Pairs with fewer than 2 pool spectra are dropped from both scores.
+* **Rule.** This is a mechanism check, and it decides the T1-v3 score. Adopt S_cc if all three hold, on the same pairs:
+
+  * swap consistency with S_cc ≥ 0.60;
+  * swap(S_cc) − swap(S) ≥ +0.03;
+  * identity-mean pair accuracy with S_cc ≥ pair accuracy with S − 0.01.
+
+  Otherwise T1-v3 keeps S, and the cause of the bias stays open. Reported but not deciding: the subset with nearest-TRAIN Tanimoto < 0.70, and the FPNet-v4 comparator on the same pairs.
+* **Fold-safety finding.** T1-v2's training sample cannot be reconstructed: ``unique()`` without a fixed order, and the keys were not saved. About 15% of the fresh 1,200 identities are expected to be in its training. T1-v2 is therefore not used on DEV-1000 or CONFIRM-200. T1-v3 saves its training keys and fold assignment.
+* **Run.** Kaggle CPU; no GPU quota, no submission slot, no CONFIRM read.
