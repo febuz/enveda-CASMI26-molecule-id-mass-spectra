@@ -66,6 +66,9 @@ if 'v4' in targets:   # fold-safe for harness v4: MLP only (fast), exclusion lis
 if 'v5' in targets:   # HX-00 (23-11): same recipe as v4, exclusion = v4 identities + fresh DEV/CONFIRM -> fp_mlp fold-safe on the frozen CONFIRM set
     write('casmi26-fpnet-foldsafe-v5', True, ['--models', 'mlp', '--epochs-mlp', '12', '--budget-min', '60'], 5000,
           ['develuse/casmi26-v4-identity-list', 'develuse/casmi26-fresh-np-manifest'], exclude_fresh=True)
+if 'v5tf' in targets:   # 24-11 (bus #293/#297): TF partner of v5 MLP, same 3110 exclusions; production TF recipe (default arch, 12 epochs, ~628 s/epoch on T4)
+    write('casmi26-fpnet-foldsafe-v5-tf', True, ['--models', 'tf', '--epochs-tf', '12', '--budget-min', '170'], 11500,
+          ['develuse/casmi26-v4-identity-list', 'develuse/casmi26-fresh-np-manifest'], exclude_fresh=True)
 if 'production' in targets:
     write('casmi26-fpnet-production', True, ['--production', '--models', 'mlp,tf', '--epochs-mlp', '14', '--epochs-tf', '12', '--budget-min', '235'], 15500)
 if 'train' in targets:
