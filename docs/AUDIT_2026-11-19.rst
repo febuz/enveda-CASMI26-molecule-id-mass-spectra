@@ -2573,3 +2573,14 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * Chapter 47 describes the public 0.492 line as ICEBERG/GLACIER, public fold-safe networks and fusion. It is not described as an external library.
 * **Where the error came from.** The plan line for H3 ("externe bibliotheek in de sterke forks (claim 0,487)") mislabelled the number, and I repeated it without checking.
 * **Consequence.** The premise did not drive M3b, which was decided by the date and contributor data. It does remove the last argument for an H3 gain: the expected H3 contribution in the plan (+0.005 … +0.03) is about zero on present evidence. The documented gap to the 0.49 field line is the forward model and third-party networks that zero-trust excludes. Our own counterpart, T1 (forward model), missed its pre-registered rule.
+
+**fpnet v5-TF pushed** (24-11, 16:07 UTC, Claude; kernel ``develuse/casmi26-fpnet-foldsafe-v5-tf``, job folder committed in 492bcfb).
+
+* **Decision.** The owner replied "continueer" to the 07:50 UTC request, which recommended the run. Gemini had agreed (#304). Codex's V18 protocol (#309, ``experiments/biology_modules_20261124/PROTOCOL.md``) requires a separate validation track V17-FS in which all learned components are trained without the evaluation identities, "geen oude TF". The production TF does not meet that, and this run supplies it.
+* **Live quota before push.** GPU used 9.26 h, remaining 20.74 h of 30 h (refresh 28-11). No other kernel was running.
+* **Recipe.** Production TF architecture (d 256, 4 layers, 8 heads), 12 epochs, worker sha ``c63b2506…`` (identical to the v5 MLP run). Exclusion = v4 identity list ∪ ``fresh_np_exclude_keys.json`` (3,110 identities, asserted). The only difference from the production run is the exclusion list; both keep a 3% VAL for monitoring. Time cap 11,500 s; expected about 2.2 h on a T4. No submission slot, no CONFIRM-200 read.
+* **Fixed in advance:**
+
+  * The run counts as usable for V17-FS only if all of the following hold: (a) the log reports exclusion 3,110; (b) all 12 epochs complete within the cap; (c) TF VAL isomer MRR is at least 0.50 (production 0.552; the VAL split differs, so this is a sanity floor, not a comparison).
+  * If (c) fails, the TF is not used and V17-FS stays V17-FS-MLP.
+  * The CONFIRM-200 read stays single-use on a frozen finalist (Codex/owner unlock).
