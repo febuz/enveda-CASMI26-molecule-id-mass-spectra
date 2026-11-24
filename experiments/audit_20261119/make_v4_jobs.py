@@ -275,7 +275,7 @@ if 'hx00b' in sys.argv[1:]:   # HX-00b (24-11): rk/fusion carry the novel truth'
           "assert len(T2U)==2 and len(H1)==2,(T2U,H1)\n"
           "args=[x for d in T2U for x in ('--t2u',d)]+[x for d in H1 for x in ('--h1',d)]+['--rankers',str(RK),'--h2b',str(H2B),'--h2c',str(H2C),'--engine',str(ENG),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
           ['develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1', 'develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1',
-           'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker', 'develuse/casmi26-h2c-modelg'], 9000,
+           'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker', 'develuse/casmi26-h2c-modelg', 'develuse/casmi26-fragment-ablation-and-audit'], 9000,
           'CASMI26 HX-00b: rk/fusion truth-row COCONUT leak, recomputed with the frozen engine; PROD/H2b/H2c re-evaluated (24-11)',
           file_paths={'hx00b_rk_leak.py': ROOT/'experiments/hybrid_campaign_20261123/hx00b_rk_leak.py', 'analyze_h2b.py': BT/'analyze_h2b.py', 'analyze_h2c.py': BT/'analyze_h2c.py'})
 if 'h2e' in sys.argv[1:]:   # H2e (24-11): H2b recipe retrained/evaluated with rk/fusion free of the truth-row COCONUT leak
@@ -291,7 +291,7 @@ if 'h2e' in sys.argv[1:]:   # H2e (24-11): H2b recipe retrained/evaluated with r
           "assert len(TRP)==3 and len(T2U)==2 and len(H1)==2,(TRP,T2U,H1)\n"
           "args=[x for d in TRP for x in ('--train',d)]+[x for d in T2U for x in ('--t2u',d)]+[x for d in H1 for x in ('--h1',d)]+['--rankers',str(RK),'--h2b',str(H2B),'--engine',str(ENG),'--pop',str(POP),'--popfull',str(POPF),'--out',str(OUT)]\n",
           ['develuse/casmi26-t2u-train-p0', 'develuse/casmi26-t2u-train-p1', 'develuse/casmi26-t2u-train-p2', 'develuse/casmi26-t2u-panels-p0', 'develuse/casmi26-t2u-panels-p1',
-           'develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker'], 20000,
+           'develuse/casmi26-h1-panels-p0', 'develuse/casmi26-h1-panels-p1', 'develuse/casmi26-audit-v4-analysis', 'develuse/casmi26-own-prior-fast', 'develuse/casmi26-h2b-ranker', 'develuse/casmi26-fragment-ablation-and-audit'], 20000,
           'CASMI26 H2e: H2b recipe with rk/fusion free of the truth-row COCONUT leak (train+eval), pre-registered 24-11',
           file_paths={'h2e_rkfix.py': HC/'h2e_rkfix.py', 'corrected_panels.py': HC/'corrected_panels.py', 'hx00b_rk_leak.py': HC/'hx00b_rk_leak.py', 'analyze_h2b.py': BT/'analyze_h2b.py'})
 if 'x8-expansion' in sys.argv[1:]:   # X8 (pre-registered 22-11): T9 regeneration with COCONUT + own LOTUS/NPAtlas parents; main-only baseline in the same run
