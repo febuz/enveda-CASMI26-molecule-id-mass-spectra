@@ -2662,3 +2662,40 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **Run.** Kaggle CPU; no GPU quota, no submission slot, no CONFIRM read.
 
 * *T1-cc run:* ``casmi26-t1-cc-check`` v1 pushed at 18:22 UTC (CPU), after the pre-registration commit at 18:21 UTC. The worker docstring in that version says "18:35 UTC"; that label is wrong and the commit time is authoritative.
+
+**T1-v3: fold-safe generative forward model — pre-registration** (24-11, Claude; written before any T1-v3 training result; code ``experiments/forward_t1v3/`` commit 7b3bece; design in chapter 115 § 6). The CPU smoke ``casmi26-t1v3-smoke`` only checks the plumbing (parity, folds, one epoch, 60 DEV identities). It is not an outcome.
+
+* **Model.** The T1 architecture and generative score, evaluated in batches (``T1B``).
+
+  * A parity test against the reference ``T1.logq`` must give a maximum absolute difference < 1e-4 before any training.
+  * Instrument tokens use SHA-256 instead of Python ``hash()``.
+* **Data.**
+
+  * [M+H]+ spectra of train.parquet outside the 3,110 v5 exclusions. CONFIRM-200 keys are filtered out at load and never scored.
+  * Up to 150,000 identities, ordered by sha256(key + "t1v3"), at most 3 spectra each.
+  * Two folds by hash of the generic Murcko scaffold; model k trains on fold k. Training keys and fold map are saved.
+  * Size and epochs are set from the smoke throughput before the GPU push. The rules below do not change.
+* **Evaluation.** Fresh DEV cohort only, first [M+H]+ spectrum per identity.
+
+  * **Pairs:** truth against at most 5 same-formula pool structures (by key order), scored with the fold-average S.
+  * **S_cc pool:** at most 8 same-formula spectra from the pool and DEV, excluding the truth and its decoys.
+  * **Swap pairs:** among DEV identities, at most 3 partners each.
+  * **Comparator:** the fold-safe v5 FPNet MLP on the same pairs.
+  * **Structure-disjoint subset:** nearest pool-structure Tanimoto < 0.70 (Morgan r2, 2048 bits).
+* **Decision score.** Fixed by the T1-cc result before the GPU push: S_cc if T1-cc adopts it, otherwise S. Both are reported.
+* **Rule (model stage).**
+
+  * **Proceed** only if all three hold:
+
+    * pair accuracy on the structure-disjoint DEV subset is at least 0.04 above FPNet v5;
+    * swap consistency ≥ 0.65;
+    * all-pairs pair accuracy ≥ FPNet v5 − 0.01.
+  * **Stop** if disjoint pair accuracy is below FPNet v5.
+  * Otherwise inconclusive, with no integration.
+  * The disjoint subset is the primary population. That choice was informed by T1-v2 (+0.045 there, an already-seen "report separately" subset), and it is stated here for that reason.
+* **Always reported.**
+
+  * Train-vs-validation gap per fold model and epoch (in-fold TRAIN pair accuracy against DEV, relative %; owner rule 24-11).
+  * Error correlation of the T1 and FPNet margins, and agreement counts.
+* **Stage 2 (only after proceed).** A separate pre-registration with panels: the ranker retrained with out-of-fold T1 features inside same-formula groups, on DEV-1000 class 3 including generated candidates. Rule: ≥ +0.005 dLB, 90% lower bound > 0, classes 1 and 2 each ≥ −0.005. CONFIRM-200 is not used for T1.
+* **Review.** zcode, because T1 is Claude's work.
