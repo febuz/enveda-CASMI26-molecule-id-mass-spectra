@@ -2465,3 +2465,17 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * V16 ≥ 0.365: ranker changes transfer clearly better than candidate-channel changes. Then ranker work (H2e/H2d) gets priority over prefilter work.
   * A V16–V17 difference below 0.01 is not read as an effect of H1b.
 * **Not touched:** no slot, no kernel; CONFIRM-200 stays sealed.
+
+**M3: marginal coverage of public spectral libraries (H3 gate) — pre-registration** (24-11, about 06:40 UTC, Claude; written before any M3 output exists).
+
+* **Why now.** The owner approved an own rebuild of public non-NIST spectral libraries (23-11); the competition rules allow public external data (chapter 46). The visible test set is a placeholder drawn from train, so a label-free test probe (as on 16-11) says nothing about the hidden test. Before building anything, M3 measures whether public libraries add identities that train.parquet lacks.
+* **Job.** ``casmi26-m3-library-holes`` (CPU, internet on, metadata only: no peaks compared, no test spectra, no labels). Code ``experiments/own_assets/m3_library_holes.py``.
+  * Sources: MassBank 2026.11 with a record-level open licence (same filter and files as ``public_library_probe.py``), GNPS ``ALL_GNPS_NO_PROPOGATED.mgf`` (29-03-2026, sha256 logged). MoNA is not in this phase.
+  * Usable record: MS2, ESI or unknown source, one of the 7 competition adducts, parsable structure.
+  * Identity: first InChIKey block; a hole candidate gets a second chance with the competition-style metric key (stereo removed, canonical tautomer) before it counts as a hole.
+* **Quantities.**
+  * Q1, instrument-matched NP proxy: share of ``enveda-np-examples`` identities with a usable public record whose identity has no spectrum in train's public libraries (Wilson 90% interval).
+  * Q2: NP identities (COCONUT) with a usable public record and no spectrum anywhere in train, as a share of all NP identities with any public spectrum (train-public ∪ external). Reported by mass band, documentation quartile and sub-library.
+  * Sanity: per sub-library, the share of its identities present in train (expected high for libraries train ingested; a low value means key mismatch).
+* **Rule.** H3 build (external references in the pipeline) only if **Q1 ≥ 0.02 or Q2 ≥ 0.08**. Rationale: 2 percentage points of hidden-test molecules moving from class 3 (MRR about 0.05) to class 1 (about 0.6) is worth about +0.01 LB. Otherwise **H3 is closed** as about zero.
+* **Limits stated in advance.** A hole means availability, not a correct match. GNPS sub-library licences are not checked in M3 and must be checked before any production use. The enveda NP examples are a proxy, not the hidden test.
