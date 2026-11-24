@@ -1,0 +1,191 @@
+{
+ "score": "raw",
+ "eval_only": true,
+ "checkpoints_sha256": {
+  "t1v3_fold0.pt": "82b30633381f4760858ae34bd1da987f60a554593bfecfc0e16948c833f9f5e3",
+  "t1v3_fold1.pt": "a407eba78d21ec9aeab429e688a52cc8f61e2303e189bd3cb7f3bddb25a4e6fc"
+ },
+ "plan": {
+  "dev_identities_mh": 60,
+  "dev_truths_with_decoy": 44,
+  "dev_decoy_pairs": 153,
+  "dev_truths_with_cc_pool_ge2": 17,
+  "swaps_dev": 0,
+  "v4_identities_mh": 200,
+  "swaps_v4": 3,
+  "swaps_v4_formula_groups": 3,
+  "gap_identities": {
+   "0": 40,
+   "1": 40
+  },
+  "structures": 679,
+  "pool_structures": 241328
+ },
+ "pairs": 149,
+ "identities": 41,
+ "paired_vs_fpnet_v5": {
+  "raw": {
+   "all": {
+    "identities": 41,
+    "rows": 149,
+    "t1": 0.6276422764227643,
+    "fpnet_v5": 0.651219512195122,
+    "diff": -0.023577235772357708,
+    "ci90": [
+     -0.17479674796747968,
+     0.1252439024390244
+    ]
+   },
+   "disjoint_lt07": {
+    "identities": 26,
+    "rows": 89,
+    "t1": 0.6076923076923078,
+    "fpnet_v5": 0.5307692307692308,
+    "diff": 0.07692307692307698,
+    "ci90": [
+     -0.1218589743589743,
+     0.27826923076923077
+    ]
+   }
+  },
+  "cc": {
+   "all": {
+    "identities": 17,
+    "rows": 85,
+    "t1": 0.7294117647058824,
+    "fpnet_v5": 0.7176470588235294,
+    "diff": 0.01176470588235301,
+    "ci90": [
+     -0.18823529411764695,
+     0.21176470588235274
+    ]
+   },
+   "disjoint_lt07": {
+    "identities": 10,
+    "rows": 50,
+    "t1": 0.6599999999999999,
+    "fpnet_v5": 0.5800000000000001,
+    "diff": 0.07999999999999985,
+    "ci90": [
+     -0.20000000000000007,
+     0.3999999999999998
+    ]
+   }
+  }
+ },
+ "swap": {
+  "v4_decides": {
+   "raw": {
+    "pairs": 3,
+    "formula_groups": 3,
+    "acc": 0.0,
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "cc": {
+    "pairs": 3,
+    "formula_groups": 3,
+    "acc": 0.3333333333333333,
+    "ci90": [
+     0.0,
+     0.6666666666666666
+    ]
+   }
+  },
+  "dev_reported": {
+   "raw": {
+    "pairs": 0,
+    "formula_groups": 0,
+    "acc": null,
+    "ci90": null
+   },
+   "cc": {
+    "pairs": 0,
+    "formula_groups": 0,
+    "acc": null,
+    "ci90": null
+   }
+  }
+ },
+ "error_correlation_with_fpnet": {
+  "raw": {
+   "rows": 149,
+   "pearson_margin": -0.0883240166282769,
+   "agreement_counts": {
+    "True_True": 69,
+    "True_False": 23,
+    "False_True": 35,
+    "False_False": 22
+   }
+  },
+  "cc": {
+   "rows": 85,
+   "pearson_margin": -0.06512609528563544,
+   "agreement_counts": {
+    "True_True": 45,
+    "True_False": 17,
+    "False_True": 16,
+    "False_False": 7
+   }
+  }
+ },
+ "train_val_gap_per_epoch": {
+  "0": [],
+  "1": []
+ },
+ "train_val_gap_at_checkpoint": {
+  "0": {
+   "train_pair_acc": 0.85625,
+   "train_identities": 40,
+   "val_pair_acc": 0.6239316239316239,
+   "val_identities": 39,
+   "gap_rel_pct": 27.132073117474572
+  },
+  "1": {
+   "train_pair_acc": 0.9550000000000001,
+   "train_identities": 40,
+   "val_pair_acc": 0.6222222222222222,
+   "val_identities": 39,
+   "gap_rel_pct": 34.84584060500291
+  }
+ },
+ "bootstrap": {
+  "B": 2000,
+  "seed": 20261124,
+  "interval": "90% percentile",
+  "unit_accuracy": "identity (paired T1-FPNet)",
+  "unit_swap": "formula group"
+ },
+ "smoke": 600,
+ "train_identities": 600,
+ "items": {
+  "0": 0,
+  "1": 0
+ },
+ "rule_by_score": {
+  "raw": {
+   "proceed": false,
+   "stop": false,
+   "decidable": false,
+   "weak_evidence": false
+  },
+  "cc": {
+   "proceed": false,
+   "stop": false,
+   "decidable": false,
+   "weak_evidence": false
+  }
+ },
+ "rule": {
+  "proceed": false,
+  "stop": false,
+  "decidable": false,
+  "weak_evidence": false,
+  "score": "raw",
+  "definition": "paired on the same rows: disjoint (nn<0.70) DEV pair acc T1 - FPNet v5 >= 0.04; swap consistency on the v4-excluded identities >= 0.65 with >= 30 pairs; all-pairs T1 - FPNet >= -0.01; stop if disjoint T1 < FPNet. weak_evidence = proceed whose disjoint 90% interval includes 0. Decision score fixed by T1-cc (S)."
+ },
+ "seconds": 92,
+ "pandas_imported": false
+}

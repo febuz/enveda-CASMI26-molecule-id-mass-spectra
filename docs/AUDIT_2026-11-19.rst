@@ -2761,3 +2761,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **(G)** The Kaggle jobs assert the v5 bundle against ``foldsafe_v5_manifest.json`` by hash.
 * **Gap (owner rule).** Train-vs-DEV pair accuracy and the relative gap per fold model at the evaluated checkpoint, in addition to the per-epoch history of the training run.
 * **Unchanged.** The decision score is S (fixed by T1-cc). DEV pairs and their S_cc pools are identical to the pre-registration. CONFIRM is filtered out at load. The chapter 115 title was already made conditional (Codex).
+* *T1-v3 amendment 2, plan count and plumbing* (24-11, 21:29 UTC; ``casmi26-t1v3-amend-check`` v1, CPU, about 10 min; reports ``reports/t1v3_20261124/amend_plan_counts.json``, ``amend_smoke_report.json``, ``amend_smoke_eval_report.json``). Recorded before the decisive evaluation runs and before any Colab result was read.
+
+  * **Plan, full data** (150,000 training structures, 241,328 pool structures):
+
+    * DEV: 845 identities have an [M+H]+ spectrum; 630 truths have at least one same-formula decoy (2,244 decoy pairs). Only 248 of them have an S_cc pool of at least 2 spectra, so amendment B keeps 382 truths that the old code would have dropped.
+    * Expected structure-disjoint truths (nearest pool Tanimoto < 0.70): 312.
+    * Swaps: 75 on DEV (reported); 205 on the v4-excluded identities in 151 formula groups (1,621 v4 identities with [M+H]+). 205 is above the minimum of 30, so the swap term is decidable.
+  * **Plumbing.** The 600-structure smoke trained, saved and evaluated; ``--eval-only`` on its own checkpoints passed the key, fold and hash checks and reproduced every metric exactly. No pandas. The smoke numbers (41 identities, 3 v4 swaps, 1 epoch) are plumbing, not an outcome.
