@@ -2479,3 +2479,13 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
   * Sanity: per sub-library, the share of its identities present in train (expected high for libraries train ingested; a low value means key mismatch).
 * **Rule.** H3 build (external references in the pipeline) only if **Q1 ≥ 0.02 or Q2 ≥ 0.08**. Rationale: 2 percentage points of hidden-test molecules moving from class 3 (MRR about 0.05) to class 1 (about 0.6) is worth about +0.01 LB. Otherwise **H3 is closed** as about zero.
 * **Limits stated in advance.** A hole means availability, not a correct match. GNPS sub-library licences are not checked in M3 and must be checked before any production use. The enveda NP examples are a proxy, not the hidden test.
+
+**M3 result** (24-11, 06:11 UTC, ``casmi26-m3-library-holes`` v2, 334 s, metadata only, pandas not imported): **H3 closed on the measured part; GNPS unmeasured.**
+
+* **Deviation from the pre-registration:** GNPS (``external.gnps2.org``) returned HTTP 403 to the Kaggle client in v1. It was not circumvented; v2 ran on MassBank 2026.11 only (``sources_used = [massbank2026.11]``).
+* **MassBank 2026.11 vs train.parquet:** 91,338 usable records, 7,858 usable identities, of which 7,500 (95.4%) already have a spectrum in train. The sanity check passes (keys match; the metric-key recheck rescued 1). Holes: 358, of which 156 are COCONUT natural products; 113 of those are heavier than 480 Da.
+* **Q1 = 0** (Wilson 90% upper bound 0.011). All 250 ``enveda-np-examples`` identities already have a spectrum in train's public libraries (``train_public_share = 1.0``). Because that share is 1.0, no external library of any kind can raise Q1. This branch of the rule is closed for every source, GNPS included.
+* **Q2 = 0.006** (156 NP holes / 26,224 NP identities with any public spectrum), far below 0.08.
+* **Decision under the pre-registered rule:** H3 build not justified on the measured part. Only a GNPS hole rate of about 2,100 NP identities or more (8% of the NP public universe) could still trigger the Q2 branch. MassBank shows that train ingested its source library almost completely (95%), so this is unlikely, but it is not measured. A GNPS check is only possible through a legitimate channel (e.g. a Zenodo snapshot); that needs an owner decision.
+* **Reading:** the host built train.parquet from essentially complete public libraries and did not leave a large reservoir of public identities out. Public-library expansion is not a hidden lever for this competition. Class-1 work stays on matching quality, not on more references.
+* **Artifacts:** ``reports/m3_library_holes_20261124/out/m3_report.json``; holes and record metadata stay on Kaggle (``holes.parquet``, ``external_records_meta.parquet``).
