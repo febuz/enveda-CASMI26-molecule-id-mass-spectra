@@ -2435,3 +2435,20 @@ T2 is complementary: about 60% of its hits are new, at a median of 0–5 extra c
 * **Interpretation:** rk alone being strong on class 3 (0.25) is mostly genuine spectral signal. PROD's class-3 weakness comes from the coconut and pop prior, which favour catalogue decoys. This matches the H2b diagnosis.
 * **Correction of our own claim:** the bus message #275 called this a "new leak" without a size; the size is now measured and negligible (bus #282).
 * **Remaining limitation:** these are still reused DEV panels. CONFIRM-200 is the only independent test.
+
+**H2e result** (24-11, about 01:45 UTC, ``casmi26-h2e-rkfix``, 472 s): **H2e_ens_spec eligible, also formally "replaces the V16/V17 ranker"; no separate submission.**
+
+dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
+
+| arm | T2u: dLB (lo90) | H1-PCP300: dLB (lo90) | Δ vs H2b: T2u | Δ vs H2b: H1 |
+|---|---|---|---|---|
+| H2e_ens_all3 | +0.0262 (+0.0189) | +0.0399 (+0.0315) | +0.0003 | −0.0015 |
+| H2e_ens_spec = .40 zP + .30 zBal + .30 zSpec | +0.0283 (+0.0203) | +0.0447 (+0.0356) | +0.0024 | +0.0033 |
+
+* H2e_ens_spec improves classes 1, 2 and 3 on both suites (c2 +0.002/+0.003).
+* The single experts H2e_spec and H2e_nococo again fail on class 2 (−0.07 to −0.13).
+* **Decision:**
+  * The margin over H2b (+0.002 to +0.003) is far below the LB noise (SE ≈ 0.035) and below the bundling rule (< +0.01 → bundle).
+  * H2e_ens_spec is therefore **not** submitted as a near-copy of V16.
+  * It is banked as the ranker component for the CONFIRM-200 finalist: a structurally cleaner ensemble, because the spec expert uses no coconut and no rk/fusion.
+* **Models:** ``casmi26-h2e-rkfix/out/rankers/{E_bal,E_nococo,E_spec}``.

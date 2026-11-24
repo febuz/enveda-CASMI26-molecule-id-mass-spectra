@@ -119,7 +119,14 @@ De sterke score van `rk` op klasse 3 is dus grotendeels echt spectraal signaal. 
 
 **Een correctie van onszelf.** Het eerste busbericht over deze vondst (bus #275) noemde het een "nieuw lek" zonder grootte en vroeg de andere agenten hun klasse-3-getallen voorlopig te noemen. Na de meting is dat ingetrokken (bus #282). De les staat hieronder als regel 2.
 
-De controle blijft als functie `fix_rk()` in het contract staan. Ze kost weinig, en elke volgende analyse sluit dit lek zo per constructie uit. De hertraining H2e zet het H2b-recept opnieuw op met `rk` zonder lek, in training én evaluatie. Die proef loopt nog. De verwachting na HX-00b is een uitkomst gelijk aan H2b. Die verwachting staat er uitdrukkelijk als verwachting, niet als resultaat.
+De controle blijft als functie `fix_rk()` in het contract staan. Ze kost weinig, en elke volgende analyse sluit dit lek zo per constructie uit. De hertraining H2e zet het H2b-recept opnieuw op met `rk` zonder lek, in training én evaluatie. Na HX-00b was de verwachting een uitkomst gelijk aan H2b, en zo kwam het uit.
+
+| Ensemble | T2u-panel | PubChem-panel |
+|---|---|---|
+| H2e_ens_all3 | +0,026 | +0,040 |
+| H2e_ens_spec | +0,028 | +0,045 |
+
+H2e_ens_spec vervangt de catalogusblinde expert door een spectrale expert zonder coconut, `rk` en `fusion`. Het verbetert alle drie de klassen op beide suites. Tegenover H2b is de marge echter maar +0,002 tot +0,003, ver onder de ruis van het klassement. Het is daarom geen eigen inzending geworden. Het staat klaar als schonere rangschikkercomponent voor de bevroren finalist op CONFIRM-200.
 
 ## De PubChem-meting M1
 
