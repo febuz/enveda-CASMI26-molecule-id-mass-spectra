@@ -8,7 +8,7 @@ The competition metric is mean reciprocal rank at 25. A correct answer at rank o
 
 Completed submissions improved the public score from 0.177 to a maximum of 0.344. V9 scored 0.313. V10 added biosynthetic candidates and a parent prior and scored 0.334. V11 restricted expansion with a library gate and scored 0.328. V12 added the independently built PubChem candidate layer and scored 0.341. V13 changed the expansion prior and scored 0.335. V14 and V15 added documentation to the PubChem prefilter and scored 0.344 and 0.343. These are observed comparisons between concrete submissions, rather than universal causal estimates for individual components.
 
-The gain of V14 over V12 (+0.003) lies inside its pre-registered window and matches the predicted size, but it is below the resolution of the public leaderboard. Matched against its development gain, it suggests that roughly one fifth of a development improvement reaches the leaderboard. On 24 November V16 and V17 were still awaiting scores; their predicted range was registered before scoring. The highest observed score and passing an earlier acceptance criterion also differ: V12 did not reach the originally required 0.020 gain over V10.
+The gain of V14 over V12 (+0.003) lies inside its pre-registered window and matches the predicted size, but it is below the resolution of the public leaderboard. On 24 November V16 and V17 were still awaiting scores; their predicted range was registered before scoring. The highest observed score and passing an earlier acceptance criterion also differ: V12 did not reach the originally required 0.020 gain over V10.
 
 ## Candidate coverage and ranking are separate limitations
 

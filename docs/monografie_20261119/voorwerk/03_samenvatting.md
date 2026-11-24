@@ -14,7 +14,7 @@ De openbare MRR@25 steeg in de voltooide inzendingsreeks van 0,177 naar maximaal
 
 Enkele opeenvolgende stappen zijn goed te volgen. V9 behaalde 0,313. V10 voegde biosynthetisch gegenereerde kandidaten met een ouderprior toe en behaalde 0,334. V11 beperkte die uitbreiding via een bibliotheekpoort en daalde naar 0,328. V12 voegde de eigen PubChem-kandidatenlaag toe en behaalde 0,341. V13 met een andere prior behaalde 0,335. V14 en V15 lieten documentatie meewegen in de PubChem-voorselectie en behaalden 0,344 en 0,343. Deze vergelijkingen beschrijven concrete inzendingen; zij isoleren niet automatisch één universeel causaal mechanisme.
 
-De winst van V14 op V12 (+0,003) valt binnen het vooraf vastgelegde venster en heeft de voorspelde grootte, maar ligt onder het oplossend vermogen van het klassement. Afgezet tegen de ontwikkelwinst bereikt ongeveer een vijfde van een ontwikkelverbetering het klassement. Op 24 november wachtten V16 en V17 nog op score; hun verwachte bandbreedte is vóór de beoordeling vastgelegd. De hoogste waargenomen score en het halen van een vooraf vastgelegde doorgangsdrempel zijn bovendien verschillende zaken: V12 haalde de oorspronkelijke vereiste winst van 0,020 tegenover V10 niet.
+De winst van V14 op V12 (+0,003) valt binnen het vooraf vastgelegde venster en heeft de voorspelde grootte, maar ligt onder het oplossend vermogen van het klassement. Op 24 november wachtten V16 en V17 nog op score; hun verwachte bandbreedte is vóór de beoordeling vastgelegd. De hoogste waargenomen score en het halen van een vooraf vastgelegde doorgangsdrempel zijn bovendien verschillende zaken: V12 haalde de oorspronkelijke vereiste winst van 0,020 tegenover V10 niet.
 
 ## Waarom meer kandidaten niet genoeg zijn
 
