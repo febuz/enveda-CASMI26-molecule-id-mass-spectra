@@ -2521,7 +2521,7 @@ dLB vs PROD-rkcorr (90% lower bound), and Δ vs H2b_ens_all3:
 * **Limits stated in advance.** The threshold 60 corresponds to about half of what removal would predict (about 0.78 × 125 hidden LB molecules ≈ 100). A count alone neither confirms nor refutes removal; the date and contributor test is the discriminator. Even R ≥ 60 only shows availability, not that hole spectra match hidden-test spectra from another instrument.
 * **Amendment before push (07:18 UTC, commit 37b89f0).** Release or modification dates are not creation dates. If more than 50% of in-train identities have their earliest parsed date after the cutoff, record dates cannot separate new from old records. N then falls back to the contributor rule, as for low date coverage. The job logs both.
 
-**M3b result** (24-11, 07:30 UTC, ``casmi26-m3b-hole-profile`` v1, 110 s, metadata only, pandas not imported). **The rule fires formally; the discriminator it named points to a snapshot lag, not removal.**
+**M3b result** (24-11, 07:24 UTC, ``casmi26-m3b-hole-profile`` v1, 110 s, metadata only, pandas not imported). **The rule fires formally; the discriminator it named points to a snapshot lag, not removal.**
 
 * **Dates.** MassBank JSON-LD ``datePublished`` is present for all 144,692 records (coverage 1.0). Guard: 5.0% of in-train identities have their first publication after the cutoff, so record dates were used.
 * **Counts.** Holes 358. F (ingestion filter) = 0: no mass, adduct or instrument stratum falls below a 0.80 in-train share; the lowest is 800–1200 Da at 0.87. N (first published after 2025-12-31) = 205. **R = 153.**
