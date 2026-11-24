@@ -37,3 +37,14 @@ bundle, audit = resolve_bundle(INPUT_ROOT, REQUIRED_KEYS_JSON, PINNED_MANIFEST)
 ```
 
 Audit evidence: `reports/evening_release_20261123/checkpoint_audit/audit.json`.
+
+## Version2 directory discrimination and separate ensemble
+
+MLP/TF runs can share identical config and exclusion bytes. Resolution now
+matches pinned config AND pinned training-report digest AND exact checkpoint
+inventory. Genuine duplicate identical bundles still fail.
+`resolve_fpnet_ensemble` verifies two separate bundles and returns explicit MLP
+and TF paths with the original50/50 probability policy; model folders are never
+merged. Ten remote regression checks passed in kernelversion2. The TF-positive
+regression uses a synthetic metadata twin, not actual trained v5 TF weights; the
+real TF checkpoint still requires separate verification after training.

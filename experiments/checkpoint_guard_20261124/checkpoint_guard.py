@@ -52,7 +52,35 @@ def verify_bundle(bundle,required_keys,manifest):
 def resolve_bundle(input_root,required_keys,manifest):
     if isinstance(manifest,(str,Path)):manifest=json.loads(Path(manifest).read_text())
     pinned=manifest['files']['fpnet_config.json']
-    matches=[p.parent for p in Path(input_root).rglob('fpnet_config.json') if digest(p)==pinned]
+    report_hash=manifest['files']['fpnet_report.json']
+    models=set(manifest['models'])
+    matches=[]
+    for p in Path(input_root).rglob('fpnet_config.json'):
+        report=p.parent/'fpnet_report.json'
+        if (digest(p)==pinned and report.is_file() and digest(report)==report_hash
+                and {q.name for q in p.parent.glob('fpnet_*.pt')}==models):
+            matches.append(p.parent)
     if len(matches)!=1:raise CheckpointSafetyError(f'Expected exactly one pinned bundle; found {len(matches)}')
     report=verify_bundle(matches[0],required_keys,manifest)
     return matches[0],report
+
+def resolve_fpnet_ensemble(input_root,required_keys,manifests):
+    """Resolve MLP and TF independently; never merge or mutate model folders."""
+    if len(manifests)!=2:raise CheckpointSafetyError('V17-FS requires exactly two independently pinned bundles')
+    resolved=[];paths={};config_hashes=set();exclusion_hashes=set()
+    for manifest in manifests:
+        if isinstance(manifest,(str,Path)):manifest=json.loads(Path(manifest).read_text())
+        folder,report=resolve_bundle(input_root,required_keys,manifest)
+        if len(manifest['models'])!=1:raise CheckpointSafetyError('Each V17-FS bundle must pin one model')
+        name=manifest['models'][0]
+        if name in paths:raise CheckpointSafetyError('Duplicate ensemble model')
+        paths[name]=str(folder/name);resolved.append(report)
+        config_hashes.add(manifest['files']['fpnet_config.json'])
+        exclusion_hashes.add(manifest['files']['fpnet_excluded_identities.json'])
+    if set(paths)!={'fpnet_mlp.pt','fpnet_tf.pt'}:raise CheckpointSafetyError('V17-FS requires one MLP and one TF')
+    if len(config_hashes)!=1 or len(exclusion_hashes)!=1:
+        raise CheckpointSafetyError('Ensemble config and exclusion lists must match exactly')
+    return paths,{'status':'passed_two_bundle_checkpoint_preflight','bundles':resolved,
+                  'weights':{'mlp':0.5,'tf':0.5},
+                  'inference_policy':'per-model sigmoid probabilities averaged across spectra, then arithmetic MLP/TF mean in FP32',
+                  'model_inference_executed':False,'complete_pipeline_independence_certified':False}
