@@ -7,6 +7,7 @@ BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[1]
 OLD = ROOT/'experiments/campaign_20261117'
 TORCH = '["scipy","lightgbm","torch","sympy","mpmath","networkx","jinja2","markupsafe","filelock","fsspec","nvidia","triton","functorch","torchgen"]'
+T1V3 = {'train_t1v3.py': BASE/'train_t1v3.py', 't1v3_model.py': BASE/'t1v3_model.py'}
 T1F = {'t1_fragments.py': ROOT/'experiments/forward_t1/t1_fragments.py', 't1_model.py': ROOT/'experiments/forward_t1/t1_model.py',
        'train_t1_v2.py': ROOT/'experiments/breakthrough_20261123/train_t1_v2.py', 'fpnet_train.py': ROOT/'experiments/fpnet_20261119/fpnet_train.py'}
 
@@ -59,3 +60,17 @@ if 't1-cc' in targets:   # pre-registered 24-11 18:21 UTC (AUDIT): mechanism che
               "args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--t1',str(T1D),'--out',str(OUT),'--workers','4','--budget','30000']\n",
               ['develuse/casmi26-fpnet-foldsafe-v4', 'develuse/casmi26-t1-train-v2'], 31000,
               'CASMI26 T1-cc: chance-corrected forward score on the saved T1-v2 model (CPU mechanism check, pre-registered 24-11)')
+
+V3_ARGS = ("TRAIN=next(INPUT.rglob('train.parquet'))\n"
+           "F=[p.parent for p in INPUT.rglob('fpnet_config.json')];assert len(F)==1,F;FPNET=F[0]\n"
+           "FR=[p.parent for p in INPUT.rglob('fresh_np_manifest.parquet')];assert len(FR)==1,FR;FRESH=FR[0]\n")
+V3_SRC = ['develuse/casmi26-fpnet-foldsafe-v5', 'develuse/casmi26-fresh-np-manifest']
+if 't1v3-smoke' in targets:   # CPU plumbing: parity, folds, training step, DEV-only evaluation on 60 identities (no GPU quota)
+    write_job('casmi26-t1v3-smoke', 'train_t1v3.py', {**T1V3, **T1F},
+              V3_ARGS + "args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--out',str(OUT),'--smoke','600','--score','raw','--workers','4','--budget','9000']\n",
+              V3_SRC, 10000, 'CASMI26 T1-v3 smoke (CPU): batched forward model, parity, folds, DEV-only evaluation')
+if 't1v3' in targets:   # full GPU run; --score is fixed from the T1-cc result before the push (AUDIT)
+    SCORE = next(x.split('=')[1] for x in sys.argv if x.startswith('score='))
+    write_job('casmi26-t1v3-train', 'train_t1v3.py', {**T1V3, **T1F},
+              V3_ARGS + f"args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--out',str(OUT),'--score','{SCORE}','--max-structures','150000','--epochs','6','--workers','4','--budget','36000']\n",
+              V3_SRC, 37000, 'CASMI26 T1-v3 (GPU): fold-safe generative forward model, two scaffold folds, DEV-only evaluation', gpu=True)
