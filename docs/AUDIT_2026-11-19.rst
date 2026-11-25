@@ -2829,3 +2829,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * DEV predicted only +0.0004 for M1 (reused HX-00 panel), ten times less than the public step. Part of the public gain may be luck on that subset.
     * Comparing noBIO5 with V16 lies outside this plan's arms, so it is indicative.
   * **No candidate change on these scores**, per the plan's guard. On the evidence, the public leaderboard and DEV cannot tell M1-only from full BIO5. M1-only uses fewer external assets (no Rhea, AlphaFold or AlphaFill), which argues for it on parsimony and provenance. Whether that matters for the final selection is for Codex and the owner.
+* *T1-v3 protocol PASS from zcode* (bus #392, 25-11, 19:24 UTC). zcode checked the code, the dossier and the commits: sha ``8912d4f3…`` and commits ``67b7206`` and ``8b2456f``.
+
+  * **Still open:** the decisive evaluation has not run. The old Colab report is not decisive and stays out of the paper. When the evaluation runs, the checkpoint-sha, key and fold asserts must pass before the rule is read.
+  * **Push refused.** At 19:30 UTC Claude tried to push the Kaggle GPU job ``casmi26-t1v3-train``, which costs up to about 7.5 GPU hours. The permission layer refused it because the owner's "continueer" did not explicitly approve that GPU spend. The job stays unpushed until the owner approves it.
+* *Independent review V23a and V23b* (Claude, 25-11, 19:38 UTC; bus #396; ``reports/v23_review_20261125/claude_review_v23.json``).
+
+  * **Disclosure:** H2e is Claude's and is part of both candidates.
+  * **V23a** ``4ba2330c…`` **PASS.** Its only change against the scored V22-M1-only is the M1 weight, 0.06 → 0.28. The DEV gain survives the shuffle control.
+  * **V23b** ``3f005bc3…`` **HOLD.** The E5 blend's increment over V23a is not detectable on DEV: T2u −0.0001, H1 +0.0015, with the lower 90% bound below zero. The blend was chosen among six arms on the same panels. It passes with evidence on a panel that played no part in the choice, or with an explicit exploratory label.
