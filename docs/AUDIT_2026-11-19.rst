@@ -2795,3 +2795,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The audit reports 400 molecules, 24 full and 376 commit-mode fallback, no pandas and no input repairs.
     * In a competition rerun, ``FULL_LIMIT=0`` runs all 400 through the full path.
   * **The two submissions differ.** GPU and CPU FPNet arithmetic gives different scores on some full-path molecules. They count as one hypothesis: at most one is submitted, after an independent review (zcode #361).
+* *T1-v3 Colab run, status* (25-11, 03:30 UTC, Claude). The private dataset ``develuse/casmi26-t1v3-colab`` does not exist. The notebook on Drive was last saved at 19:21 UTC, when cell 4 started. The worker's hard limit is 23,000 s, so the run had to end by about 01:45 UTC. Either the session was lost or the publish step (cell 5) failed; this cannot be seen from here. No T1-v3 result has been read.
+
+  * **Fallback, prepared but not pushed.** Kaggle GPU job ``casmi26-t1v3-train`` uses the same pre-registered training recipe (150,000 structures, 6 epochs, two scaffold folds, score S) with the amended evaluation at sha ``8912d4f3…``.
+  * **Budget.** 27,000 s (zcode C); worker limit 30,000 s, inside the 9 h session limit. The v5 bundle is pinned by hash.
+  * **Quota.** The run costs up to about 7.5 of the roughly 16 GPU hours left this week (refresh 28-11). It waits for the owner, who first checks the Colab tab.

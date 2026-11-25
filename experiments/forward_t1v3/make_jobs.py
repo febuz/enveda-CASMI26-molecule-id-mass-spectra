@@ -65,6 +65,10 @@ V3_ARGS = ("TRAIN=next(INPUT.rglob('train.parquet'))\n"
            "F=[p.parent for p in INPUT.rglob('fpnet_config.json')];assert len(F)==1,F;FPNET=F[0]\n"
            "FR=[p.parent for p in INPUT.rglob('fresh_np_manifest.parquet')];assert len(FR)==1,FR;FRESH=FR[0]\n")
 V3_SRC = ['develuse/casmi26-fpnet-foldsafe-v5', 'develuse/casmi26-fresh-np-manifest']
+PIN = json.loads((ROOT/'experiments/checkpoint_guard_20261124/foldsafe_v5_manifest.json').read_text())['files']
+PIN_CODE = (f"PIN={PIN!r}\n"
+            "got={n:hashlib.sha256((FPNET/n).read_bytes()).hexdigest() for n in PIN};assert got==PIN,('v5 bundle differs from the pinned manifest',got)\n"
+            "assert sorted(p.name for p in FPNET.glob('fpnet_*.pt'))==['fpnet_mlp.pt']\n")
 if 't1v3-smoke' in targets:   # CPU plumbing: parity, folds, training step, DEV-only evaluation on 60 identities (no GPU quota)
     write_job('casmi26-t1v3-smoke', 'train_t1v3.py', {**T1V3, **T1F},
               V3_ARGS + "args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--out',str(OUT),'--smoke','600','--score','raw','--workers','4','--budget','9000']\n",
@@ -72,15 +76,11 @@ if 't1v3-smoke' in targets:   # CPU plumbing: parity, folds, training step, DEV-
 if 't1v3' in targets:   # full GPU run; --score is fixed from the T1-cc result before the push (AUDIT)
     SCORE = next(x.split('=')[1] for x in sys.argv if x.startswith('score='))
     write_job('casmi26-t1v3-train', 'train_t1v3.py', {**T1V3, **T1F},
-              V3_ARGS + f"args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--out',str(OUT),'--score','{SCORE}','--max-structures','150000','--epochs','6','--workers','4','--budget','36000']\n",
-              V3_SRC, 37000, 'CASMI26 T1-v3 (GPU): fold-safe generative forward model, two scaffold folds, DEV-only evaluation', gpu=True)
+              V3_ARGS + f"args=['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--out',str(OUT),'--score','{SCORE}','--max-structures','150000','--epochs','6','--workers','4','--budget','27000']\n" + PIN_CODE,
+              V3_SRC, 30000, 'CASMI26 T1-v3 (GPU): fold-safe generative forward model, two scaffold folds, DEV-only evaluation', gpu=True)
 
 # Amendment 24-11 (zcode #350/#352): v5 bundle pinned by hash (G), plan count on full data (D), and a CPU smoke of the amended evaluation in
 # training mode followed by --eval-only on the smoke's own checkpoints (keys/folds/sha asserts). Kaggle budget <= 27,000 s (C).
-PIN = json.loads((ROOT/'experiments/checkpoint_guard_20261124/foldsafe_v5_manifest.json').read_text())['files']
-PIN_CODE = (f"PIN={PIN!r}\n"
-            "got={n:hashlib.sha256((FPNET/n).read_bytes()).hexdigest() for n in PIN};assert got==PIN,('v5 bundle differs from the pinned manifest',got)\n"
-            "assert sorted(p.name for p in FPNET.glob('fpnet_*.pt'))==['fpnet_mlp.pt']\n")
 BASE_ARGS = "['--train',str(TRAIN),'--fpnet',str(FPNET),'--fresh',str(FRESH),'--score','raw','--workers','4'"
 if 't1v3-amend-check' in targets:
     write_job('casmi26-t1v3-amend-check', 'train_t1v3.py', {**T1V3, **T1F},
