@@ -1,0 +1,54 @@
+{
+ "reviewer": "claude",
+ "role": "independent_reviewer (#326/#327)",
+ "reviewed_utc": "2026-11-25T19:37:59Z",
+ "request": "gemini #390/#391",
+ "disclosure": "Claude built H2e (experiments/hybrid_campaign_20261123/h2e_rkfix.py): it is the V23a ranker and 35% of the V23b blend (H2e_bal 0.20 + H2e_spec 0.15), so Claude is not independent for H2e. No contribution to M1, the w curve, R4_extratrees or E5.",
+ "scope": "code, lineage and DEV evidence; no CONFIRM, no data download, no model run",
+ "candidates": [
+  {
+   "candidate": "V23a-H2eSpec-PCP300-M1-w28",
+   "kernel": "develuse/casmi26-v23a-h2espec-pcp300-m1-w28",
+   "notebook_sha256": "4ba2330cc0316ec6cff93325408acd05f850537da201bf21a42cc91af535f50f",
+   "submission_sha256": "d908b82aeeed0f05df35868422e407795edd60efc1efae6e7de7eeb888d25e36",
+   "decision": "PASS",
+   "checks": [
+    "only change vs V22-M1-only (f71ce661, scored 0.353 in a full rerun): --bio5-w 0.06 -> 0.28 plus labels; embedded driver cell and kernel sources identical",
+    "log: bio5_11100_loaded m1_keys 151383, m2 0, m3 0, w 0.28; status passed; 400 molecules (24 full / 376 commit fallback); pandas false; input_repairs 0; source policy passed (registry 49c41176, same as V22)",
+    "runtime: same code path as V22-M1-only, whose competition rerun completed and scored",
+    "DEV (m1h_multisuite): w28 vs w06 H1_PCP300 +0.0019 (CI95 +0.0003..+0.0036, 44W/20L), T2u +0.0027; vs H2e baseline H1 +0.0045, T2u +0.0031; shuffle-all control at w28 negative (H1 -0.0013, T2u -0.0021), so the gain is taxonomy and not a weight artifact"
+   ],
+   "caveats": [
+    "w chosen over 6 weights on the same reused HX-00 panels (selection optimism); T2u still rises at w36, so 0.28 is a compromise, not an argmax on both",
+    "shuffle-fine control at w20 on H1 (0.46874) >= real w20 (0.46806): the finer levels carry no information; the gain is kingdom-level",
+    "TRAIN suite falls with w (0.4568 -> 0.4551): the smaller train/val gap partly comes from lower train, not only higher val",
+    "the M1 direction was prompted by the public V22 ablation, so V23a's public score is not an independent confirmation of M1"
+   ]
+  },
+  {
+   "candidate": "V23b-E5SpecR4-PCP300-M1-w28",
+   "kernel": "develuse/casmi26-v23b-e5specr4-pcp300-m1-w28",
+   "notebook_sha256": "3f005bc30c2daff82ba7159fe9b50ebe9f8fa7bcd320e9a81e7864173f0ce1c9",
+   "submission_sha256": "5fb35983bbb05b3ff41f033dca0267b79a1c9ab2fc94a21a64c5b3fa683aea85",
+   "decision": "HOLD",
+   "scope": "HOLD as a release candidate; no code defect found (not FAIL)",
+   "checks": [
+    "vs V23a: E5 blend added (0.40 PROD + 0.20 H2e_bal + 0.15 H2e_spec + 0.10 R4_bal + 0.15 R4_spec); new kernel source casmi26-h2g-regularized-ranker; source policy passed (registry 70b1f35e, 16 sources)",
+    "inactive paths: H2f and M1h code added, but --h2f-ranker-dir and --bio5-m1h-lotus are not passed; the elif branch reproduces V22's M1 arithmetic exactly",
+    "log: e5_r4_loaded r4b 57 / r4s 55 features, ranker_mode E5_specR4; status passed; 400 molecules; pandas false",
+    "runtime: E5 adds 6 LightGBM predictions per full molecule; the commit +900 s vs V23a is within run-to-run spread (V22-BIO5 11106 s vs V23a 10225 s on near-identical code)"
+   ],
+   "reasons": [
+    "R1 the increment over V23a is not detectable on DEV (h2g_blend_report, E5_specR4_M1w28 vs H2e_V22_M1w28): T2u -0.0001 (lo90 -0.0026); H1_PCP300 +0.0015 (lo90 -0.0028); H1 class 2 -0.0039",
+    "R2 E5 is the best of 6 blend arms with ad-hoc weights, chosen on the same panels that give the evidence (winner's curse)",
+    "R3 the bus claim 'H1 record +0.00593 vs V22' includes the M1-w28 step (+0.0045) that V23a already carries; E5's own share is +0.0015, not significant",
+    "R4 it changes all 24/24 full commit molecules versus V23a, for an unsupported gain"
+   ],
+   "pass_criteria": [
+    "E5 vs H2e (both with M1 w28) >= 0 with lo90 > 0 on a panel not used to choose the blend (e.g. the 1,910 v4-excluded identities or a fresh split), with fixed weights",
+    "or Codex/owner explicitly label it an exploratory public probe, excluded from final selection unless confirmed on such a panel"
+   ],
+   "note": "R4 trains on TRAIN with production fp features (in-sample fp); this already holds for H2e, so it is not new to V23b"
+  }
+ ]
+}
