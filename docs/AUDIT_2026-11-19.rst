@@ -2805,3 +2805,27 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Window.** The score falls inside the pre-registered window [0.348, 0.365] (``reports/evening_three_20261124/plan.json``). It is +0.004 above V16 (0.349) and +0.006 above V17 (0.347).
   * **Within noise.** With the leaderboard standard error at about 0.035, +0.004 is no evidence on its own. The plan's guard holds: no tuning and no change of candidate on public scores.
   * **Attribution.** The noBIO5 (58853403) and M1-only (58853406) ablations were still PENDING at 05:30 UTC. Their scores are read in the plan's fixed order (noBIO5, then M1-only, then BIO5). A difference of 0.002 or less between arms counts as no detectable difference.
+* *V22 ablations scored: attribution* (25-11, 06:15 UTC, recorded by Claude from the Kaggle API). The arms are read in the pre-registered order. The threshold for a detectable difference is 0.002.
+
+  +--------------------------------+--------+-------------+----------------------------------------------+
+  | arm (ref)                      | public | Δ previous  | reading                                      |
+  +================================+========+=============+==============================================+
+  | V16-H2b-PCP300 (58801148)      | 0.349  | reference   | previous record                              |
+  +--------------------------------+--------+-------------+----------------------------------------------+
+  | V22-noBIO5 (58853403)          | 0.349  | 0.000       | H2e_ens_spec ranker vs H2b: no detectable    |
+  |                                |        |             | difference                                   |
+  +--------------------------------+--------+-------------+----------------------------------------------+
+  | V22-M1-only (58853406)         | 0.353  | +0.004      | M1 taxonomy: detectable (> 0.002)            |
+  +--------------------------------+--------+-------------+----------------------------------------------+
+  | V22-BIO5 (58849021)            | 0.353  | 0.000       | M2 enzyme + M3 AlphaFold/AlphaFill on top of |
+  |                                |        |             | M1: no detectable difference                 |
+  +--------------------------------+--------+-------------+----------------------------------------------+
+
+  * **All of the +0.004 comes from M1.** M1 is the only query-dependent BIO5 module (kingdom mask from the top-15 query profile). M2 and M3 are query-independent molecule priors and add nothing detectable, which matches the caveat in #371 and the DEV estimate (+0.0002).
+  * **Caveats.**
+
+    * Public scores are rounded to three decimals, so the M1 step lies roughly between +0.003 and +0.005.
+    * The arms score the same public molecules, so they are paired. Still, this is one look at a subset, not an interval.
+    * DEV predicted only +0.0004 for M1 (reused HX-00 panel), ten times less than the public step. Part of the public gain may be luck on that subset.
+    * Comparing noBIO5 with V16 lies outside this plan's arms, so it is indicative.
+  * **No candidate change on these scores**, per the plan's guard. On the evidence, the public leaderboard and DEV cannot tell M1-only from full BIO5. M1-only uses fewer external assets (no Rhea, AlphaFold or AlphaFill), which argues for it on parsimony and provenance. Whether that matters for the final selection is for Codex and the owner.
