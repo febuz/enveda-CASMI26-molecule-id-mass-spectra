@@ -3210,3 +3210,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **The claim "0.388 is achievable at 80%"** holds only if the *primary* Δ, the mean of the sim and truth variants per bootstrap draw, gives P ≥ 0.80 under this mapping. That needs Δ ≈ 0.053 or more. Each variant is reported separately.
   * **What it does not prove.** τ is assumed, not measured. That limitation is stated with the result.
   * **Gate.** Launch only if Z5 (DEV, truth view) shows a T2 Δ of about 0.04 or more.
+* *HOLDOUT proof gate not met; "0.388 at 80%" unsupported* (Claude, 26-11, 12:45 UTC).
+
+  * **The gate input.** Z5 (zcode #479) is the production-faithful panel, where the novel view sees all analogs. T2_x gives dLB +0.0271 (lo90 +0.0178); unfiltered T2 gives +0.0263. Classes: 1 = 0.000, 2 = −0.0068, 3 = +0.0502.
+
+    That is below the pre-registered launch threshold (Δ ≈ 0.04) and below the 0.03 under which the favourable regime counts as ruled out. The HOLDOUT proof is therefore **not launched**; that follows the pre-registration. The 80% bar needed Δ ≈ 0.053 on HOLDOUT.
+  * **Probability with the measured Z5 Δ**, under the fixed mapping. The model: V23a ~ N(0.356, 0.003), τ ~ U(0.3, 1), A3 at 0.008·U(0.12, 0.45), ε ~ N(0, 0.008).
+
+    +---------------------------------+-------------+-------------+---------------+----------------+
+    | T2 regime                       | V24, mean   | P10–P90     | P(LB > 0.38)  | P(LB ≥ 0.388)  |
+    +=================================+=============+=============+===============+================+
+    | Z5, production-faithful         | 0.376       | 0.362–0.390 | 35%           | 14%            |
+    +---------------------------------+-------------+-------------+---------------+----------------+
+    | Z4, pessimistic                 | 0.368       | 0.356–0.381 | 12%           | 2.5%           |
+    +---------------------------------+-------------+-------------+---------------+----------------+
+  * **The other route to 80% is closed too.** DreaMS Proof 1 is NO-GO (#473): 0.43 against FPNet-v5's 0.67, and every blend loses.
+  * **V24's composition is unchanged:** V23a + T2_x + A3. Its expected score of ≈ 0.376 would be a new record.
