@@ -1,0 +1,304 @@
+{
+ "score": "raw",
+ "eval_only": false,
+ "checkpoints_sha256": {},
+ "plan": {
+  "dev_identities_mh": 845,
+  "dev_truths_with_decoy": 630,
+  "dev_decoy_pairs": 2244,
+  "dev_truths_with_cc_pool_ge2": 248,
+  "swaps_dev": 75,
+  "v4_identities_mh": 1621,
+  "swaps_v4": 205,
+  "swaps_v4_formula_groups": 151,
+  "gap_identities": {
+   "0": 300,
+   "1": 300
+  },
+  "structures": 153176,
+  "pool_structures": 241328
+ },
+ "pairs": 2208,
+ "identities": 615,
+ "paired_vs_fpnet_v5": {
+  "raw": {
+   "all": {
+    "identities": 615,
+    "rows": 2208,
+    "t1": 0.7307317073170732,
+    "fpnet_v5": 0.6927642276422765,
+    "diff": 0.037967479674796634,
+    "ci90": [
+     0.0041978319783198105,
+     0.07116802168021673
+    ]
+   },
+   "disjoint_lt07": {
+    "identities": 311,
+    "rows": 1140,
+    "t1": 0.7260986066452304,
+    "fpnet_v5": 0.6740621650589497,
+    "diff": 0.052036441586280735,
+    "ci90": [
+     0.0031564844587352705,
+     0.09882904608788841
+    ]
+   }
+  },
+  "cc": {
+   "all": {
+    "identities": 247,
+    "rows": 1235,
+    "t1": 0.85668016194332,
+    "fpnet_v5": 0.7441295546558704,
+    "diff": 0.11255060728744959,
+    "ci90": [
+     0.07449392712550607,
+     0.15222672064777343
+    ]
+   },
+   "disjoint_lt07": {
+    "identities": 135,
+    "rows": 675,
+    "t1": 0.8548148148148148,
+    "fpnet_v5": 0.674074074074074,
+    "diff": 0.18074074074074076,
+    "ci90": [
+     0.12444444444444436,
+     0.234074074074074
+    ]
+   }
+  }
+ },
+ "swap": {
+  "v4_decides": {
+   "raw": {
+    "pairs": 201,
+    "formula_groups": 149,
+    "acc": 0.6218905472636815,
+    "ci90": [
+     0.5510094947069737,
+     0.6894977168949772
+    ]
+   },
+   "cc": {
+    "pairs": 187,
+    "formula_groups": 135,
+    "acc": 0.6577540106951871,
+    "ci90": [
+     0.5942857142857143,
+     0.7177156177156176
+    ]
+   }
+  },
+  "dev_reported": {
+   "raw": {
+    "pairs": 74,
+    "formula_groups": 52,
+    "acc": 0.4864864864864865,
+    "ci90": [
+     0.36764705882352944,
+     0.5952634245187436
+    ]
+   },
+   "cc": {
+    "pairs": 65,
+    "formula_groups": 43,
+    "acc": 0.5384615384615384,
+    "ci90": [
+     0.3877551020408163,
+     0.6666666666666666
+    ]
+   }
+  }
+ },
+ "error_correlation_with_fpnet": {
+  "raw": {
+   "rows": 2208,
+   "pearson_margin": 0.28897344146722453,
+   "agreement_counts": {
+    "True_True": 1276,
+    "True_False": 379,
+    "False_True": 308,
+    "False_False": 245
+   }
+  },
+  "cc": {
+   "rows": 1235,
+   "pearson_margin": 0.23117646765856947,
+   "agreement_counts": {
+    "True_True": 813,
+    "True_False": 245,
+    "False_True": 106,
+    "False_False": 71
+   }
+  }
+ },
+ "train_val_gap_per_epoch": {
+  "0": [
+   {
+    "epoch": 0,
+    "mean_negS": 4.9733409776565844,
+    "items": 192413,
+    "seconds": 116,
+    "train_pair_acc": 0.941387024608501,
+    "val_pair_acc": 0.7095804988662132,
+    "gap_rel_pct": 24.62393464990557
+   },
+   {
+    "epoch": 1,
+    "mean_negS": 4.841832720429751,
+    "items": 192413,
+    "seconds": 116,
+    "train_pair_acc": 0.9481543624161074,
+    "val_pair_acc": 0.720124716553288,
+    "gap_rel_pct": 24.04984408675285
+   },
+   {
+    "epoch": 2,
+    "mean_negS": 4.805586674592164,
+    "items": 192413,
+    "seconds": 117,
+    "train_pair_acc": 0.9472035794183444,
+    "val_pair_acc": 0.7375283446712018,
+    "gap_rel_pct": 22.136237584311
+   },
+   {
+    "epoch": 3,
+    "mean_negS": 4.7822817981072445,
+    "items": 192413,
+    "seconds": 116,
+    "train_pair_acc": 0.9468680089485457,
+    "val_pair_acc": 0.720748299319728,
+    "gap_rel_pct": 23.880805718625293
+   },
+   {
+    "epoch": 4,
+    "mean_negS": 4.765520057601497,
+    "items": 192413,
+    "seconds": 116,
+    "train_pair_acc": 0.9519015659955256,
+    "val_pair_acc": 0.7324263038548752,
+    "gap_rel_pct": 23.05650814967585
+   },
+   {
+    "epoch": 5,
+    "mean_negS": 4.7513457841063245,
+    "items": 192413,
+    "seconds": 117,
+    "train_pair_acc": 0.9512304250559285,
+    "val_pair_acc": 0.7328798185941043,
+    "gap_rel_pct": 22.954544000102395
+   }
+  ],
+  "1": [
+   {
+    "epoch": 0,
+    "mean_negS": 4.961817864070717,
+    "items": 221649,
+    "seconds": 135,
+    "train_pair_acc": 0.9754474272930649,
+    "val_pair_acc": 0.7256802721088436,
+    "gap_rel_pct": 25.60539381167294
+   },
+   {
+    "epoch": 1,
+    "mean_negS": 4.82541392659908,
+    "items": 221649,
+    "seconds": 136,
+    "train_pair_acc": 0.9758948545861298,
+    "val_pair_acc": 0.7189909297052154,
+    "gap_rel_pct": 26.32495946398504
+   },
+   {
+    "epoch": 2,
+    "mean_negS": 4.789778687532732,
+    "items": 221649,
+    "seconds": 135,
+    "train_pair_acc": 0.97913870246085,
+    "val_pair_acc": 0.7311224489795919,
+    "gap_rel_pct": 25.330042909949707
+   },
+   {
+    "epoch": 3,
+    "mean_negS": 4.766991072001933,
+    "items": 221649,
+    "seconds": 135,
+    "train_pair_acc": 0.9759507829977628,
+    "val_pair_acc": 0.7496598639455783,
+    "gap_rel_pct": 23.186714227238166
+   },
+   {
+    "epoch": 4,
+    "mean_negS": 4.752027198108986,
+    "items": 221649,
+    "seconds": 134,
+    "train_pair_acc": 0.9729865771812081,
+    "val_pair_acc": 0.7430272108843538,
+    "gap_rel_pct": 23.634382188812754
+   },
+   {
+    "epoch": 5,
+    "mean_negS": 4.740289903072051,
+    "items": 221649,
+    "seconds": 133,
+    "train_pair_acc": 0.9694630872483221,
+    "val_pair_acc": 0.754591836734694,
+    "gap_rel_pct": 22.163943459003523
+   }
+  ]
+ },
+ "train_val_gap_at_checkpoint": {
+  "0": {
+   "train_pair_acc": 0.9505592841163313,
+   "train_identities": 298,
+   "val_pair_acc": 0.7327097505668935,
+   "val_identities": 294,
+   "gap_rel_pct": 22.918037537443794
+  },
+  "1": {
+   "train_pair_acc": 0.9694630872483221,
+   "train_identities": 298,
+   "val_pair_acc": 0.754591836734694,
+   "val_identities": 294,
+   "gap_rel_pct": 22.163943459003523
+  }
+ },
+ "bootstrap": {
+  "B": 2000,
+  "seed": 20261124,
+  "interval": "90% percentile",
+  "unit_accuracy": "identity (paired T1-FPNet)",
+  "unit_swap": "formula group"
+ },
+ "smoke": 0,
+ "train_identities": 150000,
+ "items": {
+  "0": 192413,
+  "1": 221649
+ },
+ "rule_by_score": {
+  "raw": {
+   "proceed": false,
+   "stop": false,
+   "decidable": true,
+   "weak_evidence": false
+  },
+  "cc": {
+   "proceed": true,
+   "stop": false,
+   "decidable": true,
+   "weak_evidence": false
+  }
+ },
+ "rule": {
+  "proceed": false,
+  "stop": false,
+  "decidable": true,
+  "weak_evidence": false,
+  "score": "raw",
+  "definition": "paired on the same rows: disjoint (nn<0.70) DEV pair acc T1 - FPNet v5 >= 0.04; swap consistency on the v4-excluded identities >= 0.65 with >= 30 pairs; all-pairs T1 - FPNet >= -0.01; stop if disjoint T1 < FPNet. weak_evidence = proceed whose disjoint 90% interval includes 0. Decision score fixed by T1-cc (S)."
+ },
+ "seconds": 2792,
+ "pandas_imported": false
+}

@@ -2997,3 +2997,44 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * the time per candidate for ``channels()`` plus ``score_batch``;
     * the share of test spectra that are positive-mode [M+H]+, from the inputs only, no labels. That share caps T1's possible gain on the leaderboard.
   * **Review.** zcode is asked to check this amendment, as with #350/#352.
+* *T1-v3 result* (Claude, 26-11, 11:21 UTC; ``develuse/casmi26-t1v3-train`` v1; ``reports/t1v3_kaggle_20261126/out/t1v3_report.json``).
+
+  * **Checks first.** All pass:
+
+    * 150,000 training keys, identical to the fold map;
+    * 6 epochs per fold with no budget stop (2,792 s on the GPU);
+    * smoke 0; no pandas;
+    * fold checkpoints fold0 ``96fecbb0…`` and fold1 ``29b4aa7c…`` (sha256, recorded here).
+  * **The rule on the pre-registered score raw: proceed = false, stop = false.**
+
+    +---------------------------------+---------------------+--------------------+--------------+
+    | Criterion                       | T1 vs FPNet v5      | 90% interval       | Threshold    |
+    +=================================+=====================+====================+==============+
+    | Disjoint pairs (nn < 0.70)      | +0.052              | [+0.003, +0.099]   | ≥ 0.04: met  |
+    |                                 | (0.726 vs 0.674)    |                    |              |
+    +---------------------------------+---------------------+--------------------+--------------+
+    | All pairs                       | +0.038              | [+0.004, +0.071]   | ≥ −0.01: met |
+    +---------------------------------+---------------------+--------------------+--------------+
+    | Swap consistency on 201 v4      | 0.622               | [0.551, 0.689]     | ≥ 0.65:      |
+    | pairs (149 formula groups)      |                     |                    | NOT met      |
+    +---------------------------------+---------------------+--------------------+--------------+
+
+    DEV swaps are reported only: 0.486 over 74 pairs.
+  * **Secondary score cc, reported but not deciding:** it would pass. Disjoint +0.181 (interval [+0.124, +0.234]), all pairs +0.113, swap consistency 0.658. The decision score was fixed as raw by T1-cc before this run, so this is no reason to proceed. It is a hypothesis for a new, separately pre-registered test.
+  * **Train/val gap** (owner rule). The training figure is the in-fold pair accuracy.
+
+    +-------+--------------------+------------------+-------+
+    | Fold  | Train pair acc     | DEV pair acc     | Gap   |
+    +=======+====================+==================+=======+
+    | 0     | 0.951              | 0.733            | 22.9% |
+    +-------+--------------------+------------------+-------+
+    | 1     | 0.969              | 0.755            | 22.2% |
+    +-------+--------------------+------------------+-------+
+
+    DEV accuracy kept rising until epoch 5 (fold 1: 0.726 → 0.755), so there is no sign of late overfitting.
+  * **Error correlation with FPNet:** a Pearson margin of 0.29. T1 is right while FPNet is wrong in 379 rows, and the reverse in 308. The two models are complementary.
+  * **Consequence.** Rule 2 (B5, amended above) is not executed. The forward line does not stop either.
+  * **Possible follow-up**, only after a new pre-registration with zcode's check: a cc confirmation in eval-only mode.
+
+    * It would run on pool identities that T1-v3 never saw: 241,328 pool structures, of which 150,000 were in training.
+    * Caveat: FPNet v5 is in-sample on that population, so the comparison with FPNet is conservative for T1. The swap test does not depend on FPNet.

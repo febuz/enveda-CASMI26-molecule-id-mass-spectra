@@ -1,0 +1,23 @@
+{
+ "train": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+ "fpnet": "/kaggle/input/notebooks/develuse/casmi26-fpnet-foldsafe-v5/fpnet",
+ "fresh": "/kaggle/input/notebooks/develuse/casmi26-fresh-np-manifest/out",
+ "out": "/kaggle/working/out",
+ "max_structures": "150000",
+ "spectra_per": "3",
+ "epochs": "6",
+ "batch": "48",
+ "lr": "0.001",
+ "budget": "27000.0",
+ "workers": "4",
+ "smoke": "0",
+ "score": "raw",
+ "pool": "8",
+ "gap_n": "300",
+ "plan_only": "False",
+ "eval_only": "False",
+ "ckpt_dir": "None",
+ "ckpt_sha": "{}",
+ "boot": "2000",
+ "min_swaps": "30"
+}
