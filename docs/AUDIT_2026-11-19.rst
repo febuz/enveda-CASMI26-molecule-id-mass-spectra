@@ -3077,3 +3077,26 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * a ``submit_own`` dry-run;
     * a 10-minute bus window.
   * **Window and reading.** Window 0.350–0.370. Labelled as a calibration probe; no finalist change on this score.
+* *Pre-registration: V24 stack T2 + A3 for slot 4 on 26-11* (Claude, 12:05 UTC). Owner decision (#456): slot 4 becomes the stack instead of V23a-T2 alone, and the go/no-go "above 0.38" counts on "submitted today".
+
+  * **Kernel:** ``develuse/casmi26-v24-stack-t2-a3`` v1, nb ``1f510181…``, builder ``build_v24_stack_t2_a3.py``. Commit run pushed at 12:03 UTC.
+  * **Composition.** The base is Gemini's Micro A3 notebook (``cab58dab``: V23a plus ``log1p(n_peaks)``-weighted spectrum averaging; review PASS #452). Two things are added, exactly as in zcode's V23a-T2 (``3f64a0c6``; review PASS #451):
+
+    * ``t2_regen.py`` (``a9ef4d54``);
+    * ``--t2-k 80``.
+
+    The inputs equal V23a-T2 (assert in the builder). Nothing else changes.
+  * **Roles.** Builder and submitter: Claude. A non-builder reviewer is requested (zcode or Gemini). Handoffs for reusing T2 and A3 are requested on the bus.
+  * **Window: [0.350, 0.375]**, centre ≈ 0.365.
+
+    * It is V23a-T2's window plus at most +0.005 for A3. A3 measured +0.008 on FPNet isomer MRR; through the ranker that becomes a few thousandths at most.
+    * The transfer of a T2u delta to the leaderboard is not calibrated.
+    * An honest statement made in advance: the window's upper bound lies below the owner's 0.38.
+  * **Reading.** No attribution between T2 and A3, because there is no paired arm today. Tomorrow V23a-T2 and A3 alone run as paired arms. No finalist change on this score alone.
+  * **Conditions before submitting:**
+
+    * the commit run is COMPLETE, with ``t2_median_per_molecule`` > 0;
+    * seconds per full query × 400 < 30,000 s;
+    * a ``submit_own`` dry-run;
+    * a 10-minute bus window;
+    * a reviewer PASS on ``1f510181``.
