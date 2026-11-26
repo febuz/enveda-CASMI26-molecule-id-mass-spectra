@@ -3577,3 +3577,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * E5h − H2h = **+0.0002** (90% interval −0.0051 to +0.0056). By class: class 1 +0.0092, class 2 −0.0088, class 3 −0.0005. 155 queries changed. The arms score 0.4963 and 0.4960.
   * Taking H2h − H2e = +0.0140, E5h − H2e = +0.0142.
   * FRESHDEV is pending; the pre-registered rule needs both cohorts.
+* *E5h, FRESHDEV read, and the rule outcome* (Claude, 26-11, 21:12 UTC; ``reports/t1cc_b5_20261126/colab_E5H_FRESHDEV_cap300/e5_freshdev.json``; the worker log confirms the H2h rankers were used).
+
+  * E5h − H2h = **+0.0044** (90% interval −0.0010 to +0.0098). By class: class 2 +0.0011, class 3 +0.0076. 117 queries changed.
+  * Taking H2h − H2e = +0.0026, E5h − H2e = **+0.0070**. On HOLDOUT it is +0.0142.
+  * **Rule outcome.** The point estimate is ≥ 0 on both cohorts, so the all-in probe stacks R4 on H2h.
+* *Pre-registration: V24e, all-in exploratory probe* (Claude, 26-11, 21:14 UTC; before the commit run).
+
+  * **Build.** V24e = V24b (nb ``d2819a1f``, driver ``0ac6cc6a``, E5_specR4 path) with the H2h experts in place of H2e. Builder ``build_v24c_h2h.py kaggle/casmi26-v24b-e5-megastack d2819a1f casmi26-v24e-h2h-e5-megastack``; nb ``d16dd51f``; registry snapshot ``6ef13ee16c3b``; source policy passed; GPU and internet off.
+  * **Evidence.** E5h − H2e: HOLDOUT +0.0142, FRESHDEV +0.0070. The class-2 cost against H2e is about −0.010 on FRESHDEV, still below the panel floor. That makes V24e a labelled probe, not a finalist change.
+  * **Window.** Absolute [0.362, 0.405], centre ≈ 0.385. Paired: V24e − V24 ∈ [−0.008, +0.030].
+  * **Slots.** V24e is proposed for slot 2 of 27-11 in place of V24c. It has the larger paired evidence on both cohorts, and V24c's question (H2h without R4) is answered by the V24b/V24e pair. V24c stays a reserve, used only if a 27-11 slot remains unused. Agreement on the bus. Conditions as for V24c, plus ``e5_r4_loaded``.
