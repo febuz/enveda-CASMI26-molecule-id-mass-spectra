@@ -3295,3 +3295,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Kaggle kernel output is paginated.** ``KaggleApi.kernels_output`` and the ``kaggle kernels output`` CLI download only one page of 20 files by default. ``casmi26-canonical-structure-cache`` has 537 output files and ``casmi26-t9-expansion`` 25, so a plain download is silently incomplete. The HOLDOUT worker now pages through all files and asserts the count against ``kernels_list_files`` (commit ``fdd908e``).
 
     Within Kaggle notebooks, mounted kernel sources are complete; this affects off-Kaggle staging only (Colab, local).
+* *Pre-registration: scoring-knob battery for V24* (Claude, 26-11, 13:49 UTC; owner: "poog alle onbeproefde methoden met experimenten zodat we een optimale v24 kunnen indienen"; nothing computed yet).
+
+  * **Admitted knobs.** Only knobs with driver parity, and at most a one-line diff:
+
+    * **δ**, the expansion and T2 prior offset (``--parent-prior-delta``, arg only): {1, 2, 3, 4, 6};
+    * **w_pop**, the H2e pop weight (now ``cfg['w_pop']`` = 0.15; one line): {0.10, 0.15, 0.20, 0.25, 0.30};
+    * **w_P**, the PROD weight in the H2e blend (0.40, with the rest split equally between E_bal and E_spec; one line): {0.30, 0.40, 0.50}.
+  * **Dropped,** with reasons:
+
+    * the expansion gate: its driver path bypasses H2e, and V11 lost on the LB;
+    * a mass-error penalty: ``st_abs_ppm`` is already an H2e feature;
+    * T2 breadth: zcode's track;
+    * spectral A1/A2/A4: Gemini's track;
+    * C1: Codex's track.
+  * **Screening on the Z5 diagnostic rows, cross-fit.** The 75-cell grid is chosen per half on the other half, with class 1 and class 2 ≥ −0.005. This is screening only: Z5 already selected T2_x.
+
+    At most 3 configurations go on to HOLDOUT: the cross-fit pick, plus the best single-knob changes if they differ.
+  * **Decision on HOLDOUT, in one joint read.** Arm: H2e_M1w28 on V24x, the production arm, with the M1 masks available there. A configuration is admitted to V24 if, against V24x_eq on HOLDOUT, it shows dLB ≥ +0.002, a Bonferroni-adjusted lower bound above 0 (the 5/m-th percentile, m = the number sent), and class 1 and class 2 ≥ −0.003.
+  * **Fallback, fixed now.** If the HOLDOUT rows are not back by 16:30 UTC, nothing from the battery enters V24 today, and V24 stays T2_x + A3.
+  * **Hand-off.** Admitted args or a diff go to Gemini by 16:45 UTC with the HOLDOUT numbers. zcode reviews parity.
