@@ -44,7 +44,7 @@ FILES = {FILES!r}
 for n, t in FILES.items():
     (W/n).write_text(t)
 log(stage='sources', n=len(FILES), sha={{n: hashlib.sha256(t.encode()).hexdigest()[:12] for n, t in FILES.items()}})
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'kaggle', 'polars', 'pyarrow', 'lightgbm'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'kaggle==2.2.5', 'kagglesdk==0.1.38', 'polars', 'pyarrow', 'lightgbm'], check=True)
 KG = shutil.which('kaggle') or str(Path(sys.executable).parent/'kaggle')
 def sh(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
