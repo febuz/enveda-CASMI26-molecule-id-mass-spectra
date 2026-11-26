@@ -3227,3 +3227,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     +---------------------------------+-------------+-------------+---------------+----------------+
   * **The other route to 80% is closed too.** DreaMS Proof 1 is NO-GO (#473): 0.43 against FPNet-v5's 0.67, and every blend loses.
   * **V24's composition is unchanged:** V23a + T2_x + A3. Its expected score of ≈ 0.376 would be a new record.
+* *Pre-registration: parent-prior offset knob on the Z5 panels* (Claude, 26-11, 12:54 UTC; before any knob number is computed). The owner asked for another development line toward > 0.38 (bus #484). Code: ``experiments/v24_holdout_proof/knob_parent_delta.py``, which runs on Colab.
+
+  * **Data.** zcode's per-candidate Z5 diagnostic rows (``reports/z5_t2p_20261126/z5_diag_rows.parquet``), H2e_ens_spec, DEV only. Rows are rescored with s = core + 0.15·pop′, where pop′ shifts the parent-prior offset of expansion and T2 rows.
+  * **Parity.** At δ = 1 the scorer must reproduce zcode's stored h2e score, up to a per-query constant below 1e-4, with the same LB. If it does not, nothing is read.
+  * **Two arms:**
+
+    * *joint:* one δ for expansion and T2 together. This is the driver's existing ``--parent-prior-delta``, so no code change.
+    * *t2only:* δ for T2 rows only. This needs a one-line driver change.
+
+    Grid δ ∈ {1, 0.5, 0, −0.5, −1, 1.5, 2}.
+  * **Selection by cross-fit** over the two Z5 DEV halves (gid hash parity). Each half's δ is chosen on the other half, subject to class 1 and class 2 ≥ −0.005 there.
+  * **Admission to V24.** All of the following must hold:
+
+    * both halves pick the same δ;
+    * cross-fitted dLB ≥ +0.006, the DEV equivalent of +0.004 LB at mean τ, which moves P(> 0.38) from about 35% to 49%;
+    * cross-fitted class 1 and class 2 ≥ −0.005;
+    * the lower bound of the 90% interval (per class, 2,000 draws) above 0.
+  * **Disclosure.** Z5 DEV already chose T2_x, so even the cross-fitted estimate is optimistic. A pass is confirmed on the independent HOLDOUT cohort (worker ready, AUDIT above) before it counts beyond today's V24.
