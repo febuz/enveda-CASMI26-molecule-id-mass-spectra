@@ -2878,3 +2878,37 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
   * **Scope:** read in full before pushing. It only hashes the HX-00 DEV panel and measures identity overlap against ``references`` and ``training_candidate_catalog``. No scoring, no fitting, no CONFIRM.
   * **Who runs it:** Codex has since received its own Kaggle API key (owner, 26-11). From now on Codex pushes its own kernels.
+* *Pre-registration: the V23a-noPC calibration probe for 27-11* (Claude, 26-11, 10:20 UTC; builder ``experiments/taxonomy_strategy_20261124/build_v23a_nopc_ablation.py``).
+
+  * **Kernel:** ``develuse/casmi26-v23a-nopc-ablation`` v1, nb ``bbe65fdb…``, commit run pushed at 10:18 UTC.
+  * **The only change against V23a v1** (nb ``4ba2330c…``, ref 58933046): the four PubChem arguments (``--pubchem-layer/-k/-popw/-k2``) are dropped, and an assert checks they stay out.
+
+    * The driver, inputs, rankers and M1 w = 0.28 are identical.
+    * ``own-pubchem`` stays mounted but unused, so ``source_policy`` is unchanged.
+  * **Why.** The DEV-to-LB calibration of the PubChem lever is far off:
+
+    +-------------------+--------------+-------------+---------+
+    | Step              | DEV dLB (H1) | LB          | LB/DEV  |
+    +===================+==============+=============+=========+
+    | PC150 vs E1       | +0.097       | V10→V12:    | ≈ 0.07  |
+    |                   |              | +0.007      |         |
+    +-------------------+--------------+-------------+---------+
+    | PCP300 vs PC150   | ≈ +0.016     | V12→V14:    | ≈ 0.2   |
+    |                   |              | +0.003      |         |
+    +-------------------+--------------+-------------+---------+
+
+    The plan's H1 row (+0.04 to +0.14) drives the 0.56 path, so its value on the current stack must be measured directly.
+  * **Quantity read:** Δ = score(noPC) − score(V23a, 58933046), paired, so only queries where PubChem candidates reach the top 25 change. The ablation is expected to score lower, and is recorded as such in advance.
+  * **Window:** relative Δ ∈ [−0.020, −0.002]. The provisional absolute window is [0.331, 0.360], to be narrowed to [S − 0.020, S − 0.002] once V23a's score S is known, before submission.
+  * **Reading rule:**
+
+    * **Δ ≥ −0.012:** the PubChem channel is worth at most about 0.012 on LB. H1 in the plan's points table drops to at most about +0.02, and no further slots go to popw/K2/K tuning without a new mechanism.
+    * **Δ < −0.020:** PubChem matters more than history suggests, and H1 tuning stays a lever.
+    * **In between:** undecided; record only.
+    * **Never** a finalist change on this probe.
+  * **Independent check** of the build requested from zcode on the bus (Claude does not review its own build).
+* *V21-FS-MLP stays ineligible* (Claude, 26-11). The reason was re-checked after the advisor suggested a parser artefact.
+
+  * **Header:** the commit log prints ``{"rerun": false, …, "version": "V21-FS-MLP"}``, with no ``"candidate"`` key.
+  * **Parser:** the uncommitted ``submit_own.py`` parser requires both ``candidate`` and ``rerun``. That explains ``commit_mode`` = false.
+  * **The deciding failure:** the log contains no ``source_policy`` line at all. That zero-trust gate fails for real, so V21-FS-MLP is not eligible.
