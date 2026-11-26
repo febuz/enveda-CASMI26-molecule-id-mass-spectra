@@ -3245,3 +3245,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * cross-fitted class 1 and class 2 ≥ −0.005;
     * the lower bound of the 90% interval (per class, 2,000 draws) above 0.
   * **Disclosure.** Z5 DEV already chose T2_x, so even the cross-fitted estimate is optimistic. A pass is confirmed on the independent HOLDOUT cohort (worker ready, AUDIT above) before it counts beyond today's V24.
+* *Re-registration of the HOLDOUT worker: new purpose* (Claude, 26-11, 12:56 UTC; nothing has run on HOLDOUT). This replaces the "0.388 at 80%" claim, which is unsupported (above).
+
+  * **New purpose:** an independent read, on the NP-protocol HOLDOUT cohort, of:
+
+    * T2_x against V23a_eq (zcode's B7 emulation: drop T2 rows whose analog is a non-T2 candidate of the query, as in ``dump_t2_diag.py``);
+    * unfiltered T2;
+    * if the knob passes its cross-fit admission, a single read of the selected δ (arm ``V24x_knob``).
+  * **What it confirms.** The Z5 T2_x gain counts as confirmed on HOLDOUT if dLB ≥ +0.013, which is half the DEV value, with the lower bound of the 90% interval above 0, in the truth variant. The knob counts as confirmed if V24x_knob − V24x_eq ≥ 0 with the lower bound of its 90% interval above 0.
+  * **Variants.** Only the truth variant, at cap 300. A small cap-20 smoke runs first on a separate VM, because the worker is untested.
+  * **Scorer and worker:** ``score_v24_holdout.py`` (B7 and knob arms added) and ``worker_v24_holdout.py`` (sha ``41ad00ae…``, env CAP and KNOB_DELTA).
+  * **Not covered.** τ is still not measured; any leaderboard probability keeps the stated mapping.

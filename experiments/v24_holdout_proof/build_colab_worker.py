@@ -34,6 +34,7 @@ import os, sys, json, hashlib, subprocess, time, shutil, zipfile
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 T0 = time.time(); VAR = os.environ.get('VARIANT', 'sim'); assert VAR in ('sim', 'truth'), VAR
+CAP = os.environ.get('CAP', '300'); KNOB = os.environ.get('KNOB_DELTA', '')
 BASE = Path('/content/v24_holdout'); DATA = BASE/'data'; OUT = BASE/'out'; W = BASE/'src'
 for d in (DATA, OUT, W):
     d.mkdir(parents=True, exist_ok=True)
@@ -100,7 +101,7 @@ def run_part(p):
     o = BASE/f'panels_{{VAR}}_p{{p}}'; o.mkdir(exist_ok=True)
     args = ['--train', str(TRAIN), '--test', str(TEST), '--assets', str(ASSETS), '--model', str(MODEL), '--cache', str(CACHE), '--out', str(o),
             '--validation-manifest', str(VAL), '--audit-keys-json', KEYS, '--part', 'eval', '--budget', '40000',
-            '--expansion', str(EXPD), '--t9-cap', '300', '--fpnet', str(FPNET), '--t9-part', str(p), '--t9-nparts', '2', '--t9-split', 'HOLDOUT',
+            '--expansion', str(EXPD), '--t9-cap', CAP, '--fpnet', str(FPNET), '--t9-part', str(p), '--t9-nparts', '2', '--t9-split', 'HOLDOUT',
             '--t2-k', '80', '--t2-two-step-top', '20', '--novel-hide', VAR,
             '--pubchem-layer', str(LAYER), '--pubchem-k', '500', '--pubchem-popw', '0.3', '--pubchem-k2', '300']
     with open(OUT/f'harness_{{VAR}}_p{{p}}.log', 'w') as fh:
@@ -128,10 +129,10 @@ H2E = next(p.parents[1] for p in (DATA/'casmi26-h2e-rkfix').rglob('E_spec/featur
 POP = next(INPUT.rglob('own_pool_popularity.csv')); POPF = next(INPUT.rglob('own_pool_popularity.parquet'))
 QNP = next(p.parent for p in INPUT.rglob('kingdom_mask.npy'))
 cmd = [sys.executable, str(W/'score_v24_holdout.py'), '--rankers', str(RK), '--h2e', str(H2E), '--engine', str(MODEL), '--pop', str(POP),
-       '--popfull', str(POPF), '--qnp', str(QNP), '--out', str(OUT), '--split', 'HOLDOUT', '--tag', VAR]
+       '--popfull', str(POPF), '--qnp', str(QNP), '--out', str(OUT), '--split', 'HOLDOUT', '--tag', VAR+'_cap'+CAP] + (['--knob-delta', KNOB] if KNOB else [])
 for _, _, o in res:
     cmd += ['--panels', str(o)]
-if VAR == 'sim':
+if VAR == 'sim' and CAP == '300':
     cmd += ['--validate'] + [x for s in ('casmi26-t2u-panels-p0', 'casmi26-t2u-panels-p1') for x in ('--t2u', str(DATA/s))] \\
            + [x for s in ('casmi26-h1-panels-p0', 'casmi26-h1-panels-p1') for x in ('--h1', str(DATA/s))]
 env = {{**os.environ, 'PYTHONPATH': str(W), 'PYTHONUNBUFFERED': '1'}}

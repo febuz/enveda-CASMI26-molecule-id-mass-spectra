@@ -58,7 +58,7 @@ def main():
         ap.add_argument('--'+n, type=Path, required=True)
     ap.add_argument('--panels', type=Path, action='append', default=[]); ap.add_argument('--split', default='HOLDOUT')
     ap.add_argument('--t2u', type=Path, action='append', default=[]); ap.add_argument('--h1', type=Path, action='append', default=[])
-    ap.add_argument('--validate', action='store_true'); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--tag', default='default')
+    ap.add_argument('--validate', action='store_true'); ap.add_argument('--knob-delta', type=float, default=None); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--tag', default='default')
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     from analyze_v3 import with_gid
@@ -121,7 +121,19 @@ def main():
     keys = sorted(set(df['key'].to_list())); rep['population'] = {'split': a.split, 'identities': len(keys), 'groups': int(df['gid'].n_unique()),
         'rows_full': df.height, 'rows_noT2': no_t2.height, 't2_rows': int(df.filter(t2row).height)}
     log(stage='data', **rep['population'])
-    A, A0 = score(df), score(no_t2); rng = np.random.default_rng(SEED); rep['arms'] = {}
+    # B7 emulation (zcode dump_t2_diag): drop T2 rows whose analog (parent_key) is itself a non-T2 candidate of the same query
+    base_c = df.filter(~t2row).select('gid', 'cand_key').unique().with_columns(pl.lit(True).alias('_pic'))
+    df = df.join(base_c, left_on=['gid', 'parent_key'], right_on=['gid', 'cand_key'], how='left').with_columns(pl.col('_pic').fill_null(False))
+    t2x = df.filter(~(t2row & pl.col('_pic')))
+    rep['population']['t2_rows_dropped_by_b7'] = int(df.filter(t2row & pl.col('_pic')).height)
+    VARS = {'V24_eq': df, 'V24x_eq': t2x}
+    if a.knob_delta is not None:   # parent-prior offset knob (AUDIT 'parent-prior offset knob'): shift expansion/T2 rows by (1 - delta)
+        is_exp_any = pl.col('expansion').fill_null(False) | t2row
+        VARS['V24x_knob'] = t2x.with_columns(pl.when(is_exp_any).then(pl.col('pop_e1')+(1.0-a.knob_delta)).otherwise(pl.col('pop_e1')).alias('pop_e1'))
+    A0 = score(no_t2); rng = np.random.default_rng(SEED); rep['arms'] = {}
+    ALL = {vn: score(vd) for vn, vd in VARS.items()}
+    A = {f'{arm}|{vn}': ALL[vn][arm] for vn in ALL for arm in ALL[vn]}
+    A0 = {f'{arm}|{vn}': A0[arm] for vn in ALL for arm in A0}
     for arm in A:
         J = A0[arm].rename({'rr': 'V23a_eq'}).join(A[arm].rename({'rr': 'V24_eq'}), on=['key', 'cls'], how='full', coalesce=True).fill_null(0.)
         mrr = {c: {x: float(J.filter(pl.col('cls') == c)[x].mean()) for x in ('V23a_eq', 'V24_eq')} for c in W}
