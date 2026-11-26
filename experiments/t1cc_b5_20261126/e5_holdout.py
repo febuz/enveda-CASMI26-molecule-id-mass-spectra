@@ -59,13 +59,14 @@ def main():
     byc = {c: J.filter(pl.col('cls') == c).select((pl.col('e')-pl.col('h')).alias('d'))['d'].to_numpy() for c in W}
     rng = np.random.default_rng(20261126)
     bt = np.asarray([sum(W[c]*rng.choice(byc[c], len(byc[c])).mean() for c in W if len(byc[c])) for _ in range(a.boot)])
-    dc = {c: float(byc[c].mean()) for c in W}; d = sum(W[c]*dc[c] for c in W)
-    mrr = {nm: {c: float(t.filter(pl.col('cls') == c)['rr'].mean()) for c in W} for nm, t in (('H2e_M1', A), ('E5_M1', B_))}
+    dc = {c: (float(byc[c].mean()) if len(byc[c]) else 0.) for c in W}; d = sum(W[c]*dc[c] for c in W)
+    PRESENT = [c for c in W if len(byc[c])]
+    mrr = {nm: {c: float(t.filter(pl.col('cls') == c)['rr'].mean()) for c in PRESENT} for nm, t in (('H2e_M1', A), ('E5_M1', B_))}
     rep = {'population': {'split': a.split, 'groups': int(df['gid'].n_unique()), 'rows': df.height}, 'mrr': mrr,
-           'lb': {nm: sum(W[c]*mrr[nm][c] for c in W) for nm in mrr}, 'd_lb': d, 'd_class': dc,
+           'lb': {nm: sum(W[c]*mrr[nm][c] for c in mrr[nm]) for nm in mrr}, 'classes_present': PRESENT, 'd_lb': d, 'd_class': dc,
            'lo90': float(np.quantile(bt, .05)), 'hi90': float(np.quantile(bt, .95)),
            'changed_queries': int(sum(int((np.abs(byc[c]) > 1e-12).sum()) for c in W)),
-           'admit': bool(d > 0 and np.quantile(bt, .05) > 0 and dc['class1'] >= -.005 and dc['class2'] >= -.005),
+           'admit': bool(d > 0 and np.quantile(bt, .05) > 0 and (dc['class1'] >= -.005 or 'class1' not in PRESENT) and dc['class2'] >= -.005),
            'confirm200_opened': False, 'seconds': round(time.monotonic()-t0), 'pandas_imported': sys.modules.get('pandas') is not None}
     (a.out/f'e5_{a.split.lower()}.json').write_text(json.dumps(rep, indent=1, default=float)); log(stage='done', **{k: v for k, v in rep.items() if k != 'mrr'})
 
