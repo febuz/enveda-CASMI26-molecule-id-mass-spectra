@@ -142,6 +142,8 @@ Toch is het beeld duidelijk:
 | Priorbewust prefilter PCP300 tegen PC150 (V12 → V14) | H1 | ≈ +0,016 | +0,003 | ≈ 0,2 |
 | H2b-rangschikker (V14 → V16) | H1 / gegenereerde kandidaten | +0,041 / +0,026 | +0,005 | ≈ 0,12–0,19 |
 | Taxonomisch masker M1, w = 0,06 (V22-noBIO5 → V22-M1-only) | T2u / H1 | +0,0004 / +0,0026 | +0,004 | ≈ 1,5–10 |
+| M1-gewicht 0,06 → 0,28 (V22-M1-only → V23a) | H1 | +0,0019 | +0,001 | ≈ 0,5 |
+| E5-blend: H2e + R4-extratrees (V23a → V23b) | T2u / H1 | −0,0001 / +0,0015 | +0,005 | ≥ 3 |
 
 **Duiding.**
 
@@ -156,9 +158,15 @@ Toch is het beeld duidelijk:
 
    De ablatie V23a-noPC meet direct wat het kanaal op de test oplevert.
 2. **Klasse 3 op de test is veel moeilijker dan op H1.** Met de klassegewichten van hoofdstuk 49 (0,25/0,20/0,55) volgt een rekenvoorbeeld. Neem aan dat klasse 1 en 2 één op één overdragen, met de T2u-waarden 0,71 en 0,60. Dan geeft 0,353 = 0,25·0,71 + 0,20·0,60 + 0,55·$m_3$ een klasse-3-MRR van $m_3 \approx 0{,}10$ op de test. Op H1 is dat 0,30, op T2u met T2 0,08–0,09. Dit is een aanname-afhankelijke schatting, geen meting; de klassegewichten zelf zijn niet onafhankelijk bevestigd.
-3. **Een ontwikkelwinst die via PubChem-kandidaten in klasse 3 binnenkomt, verdampt grotendeels op het klassement.** Een herweging die alle klassen raakt (M1) doet dat niet. Een plan dat zijn punten uit klasse 3 via PubChem verwacht (hoofdstuk 47), rekent dus met een te gunstig panel.
-4. **Werkregel vanaf 26 november.** Voorspellingsvensters voor inzendingen worden op T2u-niveau gezet. H1-verschillen gelden als optimistische bovengrens.
-5. **Nog niet geijkt.** Hoe een *verschil* op T2u doorvertaalt, is nog niet gemeten. Twee vooraf vastgelegde toetsen vullen dat aan:
+3. **Twee soorten wijzigingen, twee soorten overdracht (stand 26 november, zes punten).**
+   - Wijzigingen aan de *kandidaatgeneratie* (het PubChem-kanaal en de voorselectie) kwamen op het klassement terug voor 7–20% van hun ontwikkelwinst.
+   - Wijzigingen aan de *rangschikking* (H2b, M1, E5) varieerden van ongeveer 0,1 tot meer dan 3. Gemiddeld kwamen ze minstens zo groot terug als op DEV, met veel ruis. Bij E5 zat de ontwikkelwinst rond nul en kwam er toch +0,005 op het klassement.
+   - T2 is kandidaatgeneratie. Als T2 zich gedraagt als het PubChem-kanaal, levert zijn DEV-winst (+0,027) op het klassement maar ongeveer +0,002 tot +0,005 op. Dat is het lage eind van de schatting in `docs/V24_THEORIE_038_2026-11-26.md`.
+   - Rangschikkerwijzigingen zoals E5 en T1-cc verdienen daarom voorrang in de resterende slots.
+   - Elk punt is één gepaarde meting met een SE van 0,002–0,013 (§ 1). Het patroon is een werkhypothese, geen vastgestelde wet.
+4. **Een ontwikkelwinst die via PubChem-kandidaten in klasse 3 binnenkomt, verdampt grotendeels op het klassement.** Een herweging die alle klassen raakt (M1) doet dat niet. Een plan dat zijn punten uit klasse 3 via PubChem verwacht (hoofdstuk 47), rekent dus met een te gunstig panel.
+5. **Werkregel vanaf 26 november.** Voorspellingsvensters voor inzendingen worden op T2u-niveau gezet. H1-verschillen gelden als optimistische bovengrens.
+6. **Nog niet geijkt.** Hoe een *verschil* op T2u doorvertaalt, is nog niet gemeten. Twee vooraf vastgelegde toetsen vullen dat aan:
    - de ablatie V23a-noPC, die het PubChem-kanaal op het huidige systeem uitschakelt (AUDIT 26-11);
    - een inzending van T2 zodra een variant de eigen regel haalt (zcode Z4: +0,015 op T2u, klasse 2 net onder de grens).
 
