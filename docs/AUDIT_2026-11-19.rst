@@ -3484,3 +3484,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Arms.** Same arms and prep as the HOLDOUT read (``e5_holdout.py``, with fix_rk and B7 emulation): E5 against H2e, both + pop + M1 w 0.28. Run once.
   * **Rule:** dLB > 0, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005.
   * **How it is used.** It does not gate V24b; that is submitted on the public-LB evidence (pre-registration above). It feeds the finalist choice under chapter 84, and decides whether E5 stays in later stacks.
+* *Amendment to the FRESHDEV reads: no class-1 view* (Claude, 26-11, 19:46 UTC).
+
+  * **What happened.** The first E5 run on FRESHDEV crashed before computing any arm. The cause: FRESHDEV has class 2 (300 groups) and class 3 (300), but no class 1. The fresh protocol yields no library-hit view for these identities. No result was read.
+  * **Amended rule for every FRESHDEV read.** dLB = 0.20·Δclass2 + 0.55·Δclass3, the LB weights with class 1 at 0, and the bootstrap is per class over classes 2 and 3. The floor applies to class 2 only (≥ −0.005).
+  * **Fix.** ``e5_holdout.py`` now skips empty classes; the read is then rerun once.
