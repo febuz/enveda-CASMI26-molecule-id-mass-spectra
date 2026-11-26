@@ -3618,3 +3618,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A difference below +0.01 counts as noise or CPU/GPU arithmetic (V21: the two submissions differed).
     * Conditions: COMPLETE; log with gpu: true, n_models=4, e5_r4_loaded, h2e_dir on H2h; review by a non-builder; claim → 10 min → dry-run → submit.
     * The GPU commit is expected to take about 2.5 h of the 2.7 h quota left. It is the only GPU commit possible before 28-11 00:00 UTC.
+* *Pre-registration: path 8, the public FPNet recipe retrained by us, fold-safe* (Claude, 26-11, 22:41 UTC; before any training or number).
+
+  * **Plan and code review:** ``docs/PAD8_PUBLIEK_FPNET_HERTRAINING_2026-11-26.md``. The risk measure is in ``docs/RISK_REGISTER.json``.
+  * **Owner, 26-11:** "Je begint de code te reviewen en bereidt de hertraining voor"; "Dit mag als 8e ontwikkelpad verkend worden …"; "Met goed maat houden voor het risico …".
+  * **Source:** cubres/enveda-casmi-2026 at ``477897993f00``, ``legacy-v2``, Apache-2.0 for the 29 source files. The weights are not licensed and will not be used. Data: train.parquet and COCONUT only, no NIST.
+  * **Our retrain:** our own adapted code with seed-before-init and pickle-free inputs. Data: train.parquet plus our COCONUT catalogue. The 3,110 v5 evaluation identities are excluded from training *and* from the decoy pool. M1 is trained first (merge 0.6), then S2.
+  * **Decision rules:**
+
+    * A, retrieval screen, one read: MRR ≥ FP4_A3 + 0.02 with lo90 > 0, otherwise stop.
+    * B, panel: w ∈ {0.1, 0.2, 0.3} chosen by cross-fit on DEV, then one FRESHDEV read. Admit if dLB ≥ +0.005, lo90 > 0 and class 2 ≥ −0.005.
+    * C, public LB: a paired, labelled probe.
+  * **Risk at registration:** path 8 scores R1 0, R2 1, R3 0, R4 1, R5 0; R6 follows. The final selection uses the owner's risk appetite per dimension (maximum over the components of a submission).

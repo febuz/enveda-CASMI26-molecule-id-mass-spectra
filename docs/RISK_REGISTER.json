@@ -1,0 +1,19 @@
+{
+  "version": "2026-11-26T23:20Z",
+  "owner_instruction": "Met goed maat houden voor het risico gelopen zodat we uiteindelijk enkel onze risicobereidheid hoeven te delen (26-11)",
+  "rule": "risk of a submission = per-dimension maximum over its components; final selection = best public/panel evidence among submissions whose risk <= owner appetite per dimension",
+  "dimensions": {
+    "R1_data_nist": ["competition data + primary open sources fetched by us", "public source, documented permitted data, verified by us", "documented, not verified", "training data unknown"],
+    "R2_reproducibility": ["own code and pipeline, re-run by us", "licensed public code, re-run by us", "public code, not re-run", "code or data missing"],
+    "R3_licence": ["own / CC0 / MIT / Apache", "CC-BY / CC-BY-SA", "non-commercial (now permitted by host)", "none / unclear"],
+    "R4_shared_fate": ["own", "public idea/method, own implementation and weights", "public artefacts used by many teams", "fork"],
+    "R5_eval_leak": ["fold-safe shown", "fold-safe plausible", "partial", "trained on our evaluation identities"],
+    "R6_runtime": ["< 6 h measured", "6-7 h", "7-8.5 h or not measured", "> 8.5 h"]
+  },
+  "components": {
+    "v24_line_own": {"R1": 0, "R2": 0, "R3": 0, "R4": 0, "R5": 0, "R6": 2, "note": "R6 pending V0 rerun simulation (casmi26-v0-rerunsim-v24e-cpu)"},
+    "path8_ctr_fpnet_own_retrain": {"R1": 0, "R2": 1, "R3": 0, "R4": 1, "R5": 0, "R6": null, "note": "adapted Apache-2.0 code (cubres legacy-v2, commit 477897993f00), train.parquet + own COCONUT, 3,110 eval identities excluded"},
+    "prvsiyan_fp_models_v2_direct": {"R1": 1, "R2": 2, "R3": 3, "R4": 2, "R5": 3, "R6": null, "note": "weights not licensed (LICENSE_SCOPE.md); trained on all train structures incl. our eval identities"},
+    "public_fusion_0496": {"R1": 2, "R2": 3, "R3": 2, "R4": 3, "R5": 3, "R6": 3, "note": "e1/DLM checkpoint data unknown; FP-logit producer unresolved; 8.2-8.8 h own runtime"}
+  }
+}
