@@ -192,6 +192,104 @@ Zcode controleerde code, dossier en commits (sha `8912d4f3…`, commits `67b7206
 
 Bij de uitslag worden eerst de checkpoint-hash, de sleutels en de foldtoewijzing gecontroleerd. Pas daarna wordt de regel gelezen, met train/val-gap. Een uitkomst staat hier pas wanneer die er is; tot dan bestaat er geen T1-v3-resultaat of winstclaim.
 
+### 6.2 Uitslag van T1-v3 (26 november)
+
+**De controles slagen.**
+
+- 150.000 trainingsstructuren, gelijk aan de foldtoewijzing.
+- Zes epochs per fold zonder budgetstop, in 2.792 s GPU-tijd.
+- Checkpoints vastgelegd (fold 0 `96fecbb0…`, fold 1 `29b4aa7c…`).
+
+**De regel op de vooraf vastgelegde score $S$ (raw) haalt het niet:** *proceed* is onwaar, *stop* ook. Twee criteria slagen, één niet:
+
+| Criterium | T1 | FPNet-v5 | Verschil | 90%-interval | Drempel |
+|---|---:|---:|---:|---|---|
+| Structuurvreemde paren | 0,726 | 0,674 | +0,052 | [+0,003, +0,099] | ≥ +0,04: gehaald |
+| Alle paren | 0,731 | 0,693 | +0,038 | [+0,004, +0,071] | ≥ −0,01: gehaald |
+| Wisselconsistentie (201 v4-paren) | 0,622 | — | — | [0,551, 0,689] | ≥ 0,65: **niet gehaald** |
+
+**De secundaire score $S_{cc}$ zou wél slagen.** Op de subset met een pool van minstens twee referentiespectra:
+
+- structuurvreemde paren +0,181 (0,855 tegen 0,674);
+- alle paren +0,113;
+- wisselconsistentie 0,658.
+
+Omdat $S$ vooraf vastlag, telt dat niet als bewijs. Het is een nieuwe hypothese die een eigen, vooraf vastgelegde toets nodig heeft (§ 6.3).
+
+**Train- en validatiegedrag.** De paarnauwkeurigheid in de eigen fold ligt op 0,95–0,97 en op DEV op 0,73–0,75: een kloof van ongeveer 22%. De DEV-waarde steeg tot de laatste epoch, dus er is geen teken van late overfitting.
+
+**Correlatie met FPNet.** De foutmarges van T1 en FPNet correleren 0,29 ($S$) en 0,23 ($S_{cc}$). De twee modellen maken grotendeels verschillende fouten.
+
+### 6.3 B5 end-to-end: theorie, verwachte winst en proefopzet
+
+**Waarom de combinatie meer belooft dan elk model apart.**
+
+*Het model.* Neem voor een paar (waarheid, lokkandidaat met dezelfde formule) de scoremarge van model $i$ als normaal verdeeld, met gemiddelde $\mu_i$ en eenheidsvariantie. De paarnauwkeurigheid is dan $p_i=\Phi(d_i)$ met $d_i=\mu_i$. Twee modellen met margecorrelatie $\rho$, optimaal lineair gecombineerd, halen
+
+$$
+d^{*}=\sqrt{\frac{d_1^{2}+d_2^{2}-2\rho\, d_1 d_2}{1-\rho^{2}}},\qquad p^{*}=\Phi(d^{*}).
+$$
+
+*De gemeten waarden ingevuld:*
+
+| Combinatie | $d_{\text{FPNet}}$ | $d_{\text{T1}}$ | $\rho$ | $p^{*}$ | Alleen FPNet |
+|---|---:|---:|---:|---:|---:|
+| $S$, alle paren | 0,504 | 0,615 | 0,29 | 0,759 | 0,693 |
+| $S_{cc}$, subset met pool | 0,656 | 1,066 | 0,23 | 0,874 | 0,744 |
+
+Dit is een bovengrens voor een combinatie *met FPNet alleen*. De productierangschikker H2e weegt FPNet al samen met bibliotheek-, documentatie- en fragmentbewijs. De extra bijdrage van T1 is daarom kleiner dan dit verschil.
+
+**Van paarnauwkeurigheid naar MRR.** Model de rang van een aanwezige waarheid als $R=1+X$, met $X$ Poisson-verdeeld met parameter $\lambda$ (het verwachte aantal kandidaten erboven). Dan geldt
+
+$$
+\mathrm{MRR}\mid\text{aanwezig}=\frac{1-e^{-\lambda}}{\lambda}.
+$$
+
+*Kalibratie* op de Z5-diagnose (H2e met T2), met MRR bij aanwezigheid en recall vóór het rangschikken:
+
+| Klasse | MRR bij aanwezigheid | Recall | $\lambda$ |
+|---|---:|---:|---:|
+| 1 | 0,835 | 0,853 | ≈ 0,37 |
+| 2 | 0,648 | 0,923 | ≈ 0,95 |
+| 3 | 0,306 | 0,360 | ≈ 3,1 |
+
+*Effect.* Verlaagt T1 het aantal hogere lokkandidaten met een factor $f$, dan wordt $\lambda$ gelijk aan $f\lambda$. De verwachte ontwikkelwinst (gewichten 0,25 / 0,20 / 0,55):
+
+| $f$ | Klasse 1 | Klasse 2 | Klasse 3 | ΔLB (DEV) |
+|---:|---:|---:|---:|---:|
+| 0,95 | +0,006 | +0,012 | +0,005 | **+0,007** |
+| 0,90 | +0,013 | +0,025 | +0,010 | **+0,014** |
+| 0,85 | +0,019 | +0,037 | +0,016 | **+0,021** |
+
+*Waarom $f$ waarschijnlijk tussen 0,85 en 0,95 ligt.* Met FPNet alleen reduceert $S_{cc}$ de foutkans van 0,256 naar 0,126, een factor 0,49. Drie redenen maken de factor naast H2e veel kleiner:
+
+- H2e corrigeert al een deel van die fouten;
+- alleen de top-50 per query krijgt een T1-score;
+- $S_{cc}$ bestaat alleen voor kandidaten met minstens twee referentiespectra van dezelfde formule. In T1-v3 was dat 40% van de DEV-identiteiten.
+
+**Wat dat op het klassement betekent.** Met de overdracht $\tau\in[0{,}3;\,1]$ uit hoofdstuk 84 (§ 6) is dat +0,002 tot +0,021 op het klassement. Boven op V24 (verwacht ≈ 0,376) zou de kans op meer dan 0,38 stijgen van ongeveer 35% naar 45–80%. Dit is een modelberekening, geen meting. De proef hieronder meet het echte $f$.
+
+**Proefopzet** (vooraf vastgelegd in de auditlog, 26 november):
+
+1. *Panelen.* Productiegetrouwe T9-panelen, met PubChem PCP300, T2 k80 en een nieuwe-view die alleen de eigen rijen van de waarheid verbergt. Ze worden gebouwd voor de NP-DEV-split (screening) en voor de nooit voor selectie gebruikte HOLDOUT-split (beslissing).
+
+   De harness krijgt twee kolommen erbij:
+   - de SMILES van elke kandidaat, zodat T1 ook gegenereerde kandidaten scoort;
+   - de spectrumrijen per query.
+2. *Scoring.* Per query worden de 50 hoogste kandidaten op de labelvrije FPNet-score gescoord. Voor elke kandidaat:
+   - $S$: het gemiddelde over beide foldmodellen en over de positieve [M+H]+-spectra van de query;
+   - $S_{cc}$: $S$ min het gemiddelde over maximaal vier referentiespectra met dezelfde formule van andere identiteiten.
+
+   Een assert controleert dat geen panelidentiteit in de T1-v3-training zat.
+3. *Combinatie.* De basis is V24x: H2e + 0,15·pop + M1 (w 0,28), met T2_x. Daarbij komt $w\cdot z_q(S_{cc})$, met $z_q$ binnen de query; ongescoorde kandidaten blijven ongewijzigd. $w\in\{0{,}05;\,0{,}1;\,0{,}2;\,0{,}3;\,0{,}5\}$ wordt gekozen met een cross-fit over de DEV-helften.
+4. *Beslisregel op HOLDOUT.* ΔLB ≥ +0,005; ondergrens van het 90%-interval boven nul; klasse 1 en 2 elk ≥ −0,005. Het gat tussen DEV en HOLDOUT wordt erbij gerapporteerd.
+5. *Rekentijd.* De scoringsjob meet seconden per kandidaat. De projectie voor 400 testmoleculen moet samen met V24 (±17.200 s) binnen 30.000 s blijven.
+
+**Twee valkuilen die de opzet uitsluit:**
+
+- *Labellek.* In de T9- en Z5-panelen staat een nieuwe waarheid nooit als gegenereerd gemarkeerd, terwijl ze in productie een gegenereerde rij is (auditlog, 26 november). De combinatie hierboven gebruikt die vlag niet. Ze voegt een score toe die voor elke kandidaat op dezelfde manier wordt berekend, uit spectrum en structuur.
+- *Blootstelling.* T1-v3 zag geen enkele DEV-, HOLDOUT- of CONFIRM-identiteit: alle 3.110 v5-uitsluitingen zitten buiten de 150.000 trainingsstructuren, en dat wordt per job gecontroleerd. Wel zag T1 veel lokkandidaten als trainingsstructuur. Dat geldt in productie ook en is dus geen vertekening ten opzichte van de test.
+
 ## 7. Integratie bij succes
 
 Slaagt T1-v3 op beide regels, dan wordt het volledig ingebouwd:
