@@ -88,8 +88,12 @@ def run_part(p):
             '--expansion', str(EXPD), '--t9-cap', CAP, '--fpnet', str(FPNET), '--t9-part', str(p), '--t9-nparts', '2', '--t9-split', 'HOLDOUT',
             '--t2-k', '80', '--t2-two-step-top', '20', '--novel-hide', VAR,
             '--pubchem-layer', str(LAYER), '--pubchem-k', '500', '--pubchem-popw', '0.3', '--pubchem-k2', '300']
+    Wp = BASE/f'src_p{p}'   # one source copy per part: the runtime creates allowed_packages/ next to its script, so parallel parts must not share it
+    if Wp.exists():
+        shutil.rmtree(Wp)
+    shutil.copytree(W, Wp, ignore=shutil.ignore_patterns('allowed_packages', '__pycache__'))
     with open(OUT/f'harness_{VAR}_p{p}.log', 'w') as fh:
-        r = subprocess.run([sys.executable, str(W/'isolated_catalog_runtime.py'), '--worker', str(W/'harness_t9_np.py'), '--pinned', str(PINNED),
+        r = subprocess.run([sys.executable, str(Wp/'isolated_catalog_runtime.py'), '--worker', str(Wp/'harness_t9_np.py'), '--pinned', str(PINNED),
                             '--extra-packages-json', json.dumps(["scipy", "lightgbm", "torch", "sympy", "mpmath", "networkx", "jinja2", "markupsafe", "filelock",
                                                                  "fsspec", "nvidia", "triton", "functorch", "torchgen"]),
                             '--timeout-seconds', '30000', '--args-json', json.dumps(args)], stdout=fh, stderr=subprocess.STDOUT)
