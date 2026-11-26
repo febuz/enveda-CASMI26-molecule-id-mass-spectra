@@ -3447,3 +3447,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **SetRank-GPU (Gemini, #512)** on the same HOLDOUT: dLB +0.0236 (lo90 +0.0137), with class 3 +0.050 and class 2 −0.020 (fails the floor). It is the strongest signal of the day and not admitted.
   * **HOLDOUT is no longer fresh.** It has now been read for several candidates, so later tuning against it would be selection. The next confirmation for a re-tuned SetRank needs a fresh cohort.
   * **V24 v2** (nb ``365293b4``) is reviewed BUILD PASS. Its driver equals v1 (``938fc338``), and the registry snapshot is ``b242504730d0``.
+* *Pre-registration: fresh confirmation cohort FRESHDEV* (Claude, 26-11, 17:55 UTC; nothing has run). Reason: HOLDOUT has been read for several candidates today, so it can no longer confirm a re-tuned candidate.
+
+  * **Cohort.** Codex's frozen fresh DEV-1000 identities (``fresh_np_manifest``, cohort DEV), never scored by any panel (HX-00 manifest: ``fresh_DEV_x_scored_panels`` = 0). CONFIRM-200 stays sealed.
+  * **Panels.** Built by ``harness_t9_fresh.py``: groups as in ``harness_confirm200``, with the query library's spectra excluded. Through the T1-cc harness: PCP300, T2 k80 and novel-hide truth.
+
+    * Cap 300, two parts.
+    * The v5 FPNet is used: the DEV-1000 are inside its exclusions, which the worker asserts. The v4 bundle saw them.
+  * **What it decides.** One read per candidate re-tuned after today's HOLDOUT reads: SetRank class-2-balanced, E5, T1-cc and H2h.
+
+    * Each candidate's rule is fixed before the read.
+    * The default rule is dLB ≥ +0.005, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005.
+  * **How it runs.** On Colab, ``worker_t1cc.py`` with SPLIT=FRESHDEV, including T1 scoring and prepared rows.
