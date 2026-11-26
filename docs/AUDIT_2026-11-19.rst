@@ -3478,3 +3478,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * a 10-minute claim.
 
     Builder and submitter: Claude, unless the owner or the bus hands it to Gemini.
+* *Pre-registration: E5 read on FRESHDEV* (Claude, 26-11, 19:41 UTC; the FRESHDEV panels exist, nothing has been scored on them).
+
+  * **Panels.** 600 groups and 523 truths, fold-safe: all 1,000 identities are inside the v5 FPNet exclusions of 3,110.
+  * **Arms.** Same arms and prep as the HOLDOUT read (``e5_holdout.py``, with fix_rk and B7 emulation): E5 against H2e, both + pop + M1 w 0.28. Run once.
+  * **Rule:** dLB > 0, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005.
+  * **How it is used.** It does not gate V24b; that is submitted on the public-LB evidence (pre-registration above). It feeds the finalist choice under chapter 84, and decides whether E5 stays in later stacks.
