@@ -40,10 +40,12 @@ def lb(t):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rows', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--boot', type=int, default=2000); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
-    df = pl.read_parquet(a.rows, columns=['gid', 'key', 'cls', 'cand_key', 'label', 't2', 'expansion', 'pop_e1', 'sP', 'sB', 'sS', 'h2e'])
+    df = pl.read_parquet(a.rows, columns=['gid', 'key', 'cls', 'catv', 'cand_key', 'label', 't2', 'expansion', 'pop_e1', 'sP', 'sB', 'sS', 'h2e'])
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
     is_t2 = pl.col('t2').cast(pl.String).fill_null('') != ''
-    is_exp = pl.col('expansion').fill_null(False) & ~is_t2
+    nov_truth = (pl.col('catv') == 'novel') & pl.col('label')   # production flags a generated novel truth; the panels do not
+    is_t2 = is_t2 | (nov_truth & (pl.col('t2').cast(pl.String).fill_null('') != '')) 
+    is_exp = (pl.col('expansion').fill_null(False) | nov_truth) & ~is_t2
     df = df.with_columns((.40*z('sP')+.30*z('sB')+.30*z('sS')).alias('core'), is_t2.alias('_t2'), is_exp.alias('_exp'))
     # parity: delta = 1 must reproduce zcode's stored h2e score up to a per-query constant
     chk = df.with_columns((pl.col('core')+.15*pl.col('pop_e1')).alias('s1'))

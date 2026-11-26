@@ -20,10 +20,10 @@ BASE = (1.0, 0.15, 0.40)
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--rows', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--boot', type=int, default=2000); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
-    df = pl.read_parquet(a.rows, columns=['gid', 'key', 'cls', 'label', 't2', 'expansion', 'pop_e1', 'sP', 'sB', 'sS', 'h2e'])
+    df = pl.read_parquet(a.rows, columns=['gid', 'key', 'cls', 'catv', 'label', 't2', 'expansion', 'pop_e1', 'sP', 'sB', 'sS', 'h2e'])
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
     is_t2 = pl.col('t2').cast(pl.String).fill_null('') != ''
-    df = df.with_columns(z('sP').alias('zP'), z('sB').alias('zB'), z('sS').alias('zS'), (pl.col('expansion').fill_null(False) | is_t2).alias('_gen'))
+    df = df.with_columns(z('sP').alias('zP'), z('sB').alias('zB'), z('sS').alias('zS'), (pl.col('expansion').fill_null(False) | is_t2 | ((pl.col('catv') == 'novel') & pl.col('label'))).alias('_gen'))   # a novel truth only enters by generation: in production it carries the generated flag (panels leave it unflagged)
     half = {g: int(hashlib.sha256(str(g).encode()).hexdigest(), 16) % 2 for g in df['gid'].unique().to_list()}
     df = df.with_columns(pl.col('gid').replace_strict(half, return_dtype=pl.Int8).alias('_half'))
     keys = df.select(['gid', 'key', 'cls', '_half']).unique()

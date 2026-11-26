@@ -134,7 +134,7 @@ def main():
     t2x = df.filter(~(t2row & pl.col('_pic')))
     rep['population']['t2_rows_dropped_by_b7'] = int(df.filter(t2row & pl.col('_pic')).height)
     VARS = {'V24_eq': df, 'V24x_eq': t2x}
-    is_exp_any = pl.col('expansion').fill_null(False) | t2row
+    is_exp_any = pl.col('expansion').fill_null(False) | t2row | ((pl.col('catv') == 'novel') & pl.col('label'))   # novel truth is generated in production
     for kd in [float(x) for x in (a.knob_delta or '').split(',') if x.strip()]:   # AUDIT 'HOLDOUT test of the expansion/T2 prior penalty'
         VARS[f'V24x_d{kd:g}'] = t2x.with_columns(pl.when(is_exp_any).then(pl.col('pop_e1')+(1.0-kd)).otherwise(pl.col('pop_e1')).alias('pop_e1'))
     A0 = score(no_t2, 'noT2'); rng = np.random.default_rng(SEED); rep['arms'] = {}

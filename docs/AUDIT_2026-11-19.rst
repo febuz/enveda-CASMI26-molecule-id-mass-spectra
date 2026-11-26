@@ -3315,3 +3315,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Decision on HOLDOUT, in one joint read.** Arm: H2e_M1w28 on V24x, the production arm, with the M1 masks available there. A configuration is admitted to V24 if, against V24x_eq on HOLDOUT, it shows dLB ≥ +0.002, a Bonferroni-adjusted lower bound above 0 (the 5/m-th percentile, m = the number sent), and class 1 and class 2 ≥ −0.003.
   * **Fallback, fixed now.** If the HOLDOUT rows are not back by 16:30 UTC, nothing from the battery enters V24 today, and V24 stays T2_x + A3.
   * **Hand-off.** Admitted args or a diff go to Gemini by 16:45 UTC with the HOLDOUT numbers. zcode reviews parity.
+* *Leak found in the δ knob; results void* (Claude, 26-11, 13:52 UTC).
+
+  * **The leak.** In the T9/Z5 panels every label row has ``expansion=False`` and ``t2=False``, including the class-3 (novel) truths that enter only through broad expansion (71) or T2 (37).
+  * **Why it matters.** In production such a truth is a generated row and carries the generated flag. A shift on "generated" rows therefore penalised every class-3 competitor but never the class-3 truth.
+  * **Why classes 1 and 2 are unaffected.** There the truth is a catalogue row, and production dedup keeps that catalogue version.
+  * **Void:**
+
+    * the knob result above (joint δ = 2, +0.0027);
+    * the first battery screen (δ = 6, +0.012 in-sample);
+    * their class-3 parts in particular.
+  * **Fix.** A novel label row counts as generated; its ``pop_e1``, truth_parent_pop − 1, already treated it as generated. The fix is applied in ``knob_parent_delta.py``, ``knob_battery.py`` and ``score_v24_holdout.py``.
+  * **Next.** The battery screen is rerun with the fix. The pre-registered rules are unchanged.
+  * **Same family as earlier leaks.** The catalogue-flag and documentation leaks fixed by HX-00 had the same shape: a panel attribute of the truth that differs from what production would show.
