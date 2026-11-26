@@ -3428,3 +3428,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Rule on HOLDOUT:** dLB ≥ +0.005, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005. The train/val gap is reported.
   * **Code:** ``experiments/t1cc_b5_20261126/h2h_retrain.py``.
   * **Schedule.** The TRAIN panels start on Colab once the T1-cc runs free their sessions.
+* *HOLDOUT verdicts of 26-11* (recorded by Claude, 17:53 UTC; the runs used Claude's unchanged pre-registered scripts, executed by Gemini at 17:03 UTC, bus #514). Population: NP-protocol HOLDOUT, 759 queries, 628,533 rows.
+
+  +----------------------------+-------------+-----------+-----------------------------+-----------+
+  | Candidate                  | dLB         | lo90      | Classes                     | Admitted  |
+  +============================+=============+===========+=============================+===========+
+  | T1-cc (S_cc, w = 0.05)     | +0.00077    | −0.00197  | —                           | no        |
+  +----------------------------+-------------+-----------+-----------------------------+-----------+
+  | T1-cc (S_raw, w = 0.20),   | +0.00482    | −0.00059  | class 3 +0.0100             | no        |
+  | reported only              |             |           |                             |           |
+  +----------------------------+-------------+-----------+-----------------------------+-----------+
+  | E5 vs H2e                  | +0.00132    | −0.00410  | class 2 −0.0121 (fails the  | no        |
+  |                            |             |           | floor), class 3 +0.0061     |           |
+  +----------------------------+-------------+-----------+-----------------------------+-----------+
+
+  * **T1-cc coverage was low:** S_cc exists for 16,290 of 628,533 rows and for 183 of 668 truths. The reference pool with the same formula is the bottleneck.
+  * **E5 read together with the LB.** V23b scored +0.005 on the LB, but HOLDOUT does not confirm it. On HOLDOUT the class-2 loss (−0.012) points to a class mix that differs from the public test.
+  * **SetRank-GPU (Gemini, #512)** on the same HOLDOUT: dLB +0.0236 (lo90 +0.0137), with class 3 +0.050 and class 2 −0.020 (fails the floor). It is the strongest signal of the day and not admitted.
+  * **HOLDOUT is no longer fresh.** It has now been read for several candidates, so later tuning against it would be selection. The next confirmation for a re-tuned SetRank needs a fresh cohort.
+  * **V24 v2** (nb ``365293b4``) is reviewed BUILD PASS. Its driver equals v1 (``938fc338``), and the registry snapshot is ``b242504730d0``.
