@@ -102,8 +102,6 @@ LAYER = next(INPUT.rglob('pubchem_own_0300.parquet')).parent
 KEYS = {KEYS!r}
 
 # ---------- cohort disjointness (labels are not read here; keys only) ----------
-sys.path.insert(0, str(W))
-import harness_v4 as HV4
 excl = set(json.loads((FPNET/'fpnet_excluded_identities.json').read_text()))
 def panel_keys(slug, split):
     fs = sorted((DATA/slug).rglob('panels/*.parquet'))
