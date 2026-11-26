@@ -80,6 +80,22 @@ Aanvullend gevonden met gerichte zoektochten over de ongelezen hoofdstukken en o
 
 Niet aangepast: de 23 docx- en 23 pdf-bestanden in de bronmap (bevinding 13) en de hoofdstukken die niet zijn gelezen.
 
+## Aanvulling 24 november
+
+**Dekking, eerlijk.** Zes reviewers zijn driemaal gestart en steeds afgebroken door de gebruikslimiet van het model. Zij hebben de hoofdstukken 74–83, 85–87 en 90–107 dus nog steeds niet gelezen. Zelf gedaan vandaag:
+
+- Hoofdstuk 115 volledig, samen met de preregistraties T1-cc en T1-v3 en de code in `experiments/forward_t1v3/` (beoordeling op de bus, #350).
+- Hoofdstuk 108 op de volgorde van meting en preregistratie.
+- Gerichte zoektochten over álle 97 hoofdstukken: geen verouderde "beste score"-uitspraken meer buiten de al gecorrigeerde hoofdstukken, geen "bevestigd"- of "gevalideerd"-claims over kandidaten in de hoofdstukken 100–119, geen opschepperij in de hoofdstukken 108–115.
+
+**Bevindingen.**
+
+1. *Hoofdstuk 115, titel.* "Een voorwaarts model dat werkt", terwijl het hoofdstuk zelf zegt dat T1-v2 zijn regel niet haalde en T1-v3 nog niet getoetst is. Voorwaardelijke titel voorstellen; niet gewijzigd (vers hoofdstuk van de auteur, die eraan werkt).
+2. *Hoofdstuk 108, regel 23, doorgevoerd.* De tekst noemt de drempel 0,50 "een vaste hypothese" die na de uitslag niet wordt bijgesteld. In het dossier ging de eerste gepaarde ontwikkeldiagnostiek (23:24 UTC op 23-11) vooraf aan het preregistratie-document (00:16 UTC op 24-11); de map stond niet in git en de bus bevat geen eerder tijdstempel van de drempels. De uitkomst zelf is eerlijk gerapporteerd (geen robuuste winst). Toelichting met de controleerbare volgorde toegevoegd.
+3. *T1-cc, dossier.* De uitslag (528 identiteiten; wisselconsistentie 0,603 met S en 0,619 met S_cc; kanscorrectie niet aangenomen) staat in hoofdstuk 115 en in `reports/t1v3_20261124/t1_cc_report.json`, maar nog niet in het AUDIT-dossier.
+
+**Niet gelezen en niet beoordeeld:** hoofdstukken 74–83, 85–87, 90–107 en 109–114 inhoudelijk; alleen mechanisch gescand.
+
 ## Wat dit betekent voor de inzendingen van vandaag
 
 De beslisregel van hoofdstuk 84 §5 voor de twee finale inzendingen zegt: "Twee bijna identieke inzendingen leveren niets extra op", en noemt als tweede keuze "met en zonder PubChem-kanaal". V14 (PCP300) en V15 (PCP150) verschillen van V12 alleen in de voorselectie van het PubChem-kanaal; op DEV is het verschil tegen V12 +0,016 en +0,014 binnen de populatie "waarheid in PubChem", wat op het publieke klassement neerkomt op naar schatting +0,001 tot +0,003. Voor de finale twee tellingen hoogstens één van {V12, V14, V15}. De waarde van de twee inzendingen van vandaag is daarmee een verkennende meting, geen verbetering van het finale paar. De leesregel uit Z1 geldt: 0,325–0,361 is een venster, geen voorspelling.

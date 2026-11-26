@@ -1,0 +1,329 @@
+{
+ "rows": 410789,
+ "gids": 750,
+ "identities": 300,
+ "rankers": {
+  "h2e": {
+   "mrr_noT2": {
+    "class1": 0.7127560846560846,
+    "class2": 0.604958849919144,
+    "class3": 0.05325913268018531
+   },
+   "mrr_T2": {
+    "class1": 0.7127560846560846,
+    "class2": 0.5981536624116076,
+    "class3": 0.08326799009458856
+   },
+   "d_class": {
+    "class1": 0.0,
+    "class2": -0.006805187507536337,
+    "class3": 0.030008857414403248
+   },
+   "d_lb": 0.01514383407641452,
+   "rerank_check_ok": true,
+   "gids_worse": {
+    "class1": 0,
+    "class2": 15,
+    "class3": 9
+   },
+   "gids_better": {
+    "class1": 0,
+    "class2": 1,
+    "class3": 18
+   },
+   "sum_rr_worse": {
+    "class1": 0.0,
+    "class2": -2.2082,
+    "class3": -0.3532
+   },
+   "sum_rr_better": {
+    "class1": 0.0,
+    "class2": 0.1667,
+    "class3": 9.3559
+   }
+  },
+  "prod": {
+   "mrr_noT2": {
+    "class1": 0.6793634698634698,
+    "class2": 0.6037929169651037,
+    "class3": 0.03561949599609446
+   },
+   "mrr_T2": {
+    "class1": 0.6749190254190254,
+    "class2": 0.5959799389608214,
+    "class3": 0.04984517509282619
+   },
+   "d_class": {
+    "class1": -0.004444444444444473,
+    "class2": -0.007812978004282378,
+    "class3": 0.014225679096731732
+   },
+   "d_lb": 0.0051504167912348586,
+   "rerank_check_ok": true,
+   "gids_worse": {
+    "class1": 1,
+    "class2": 12,
+    "class3": 10
+   },
+   "gids_better": {
+    "class1": 0,
+    "class2": 0,
+    "class3": 16
+   },
+   "sum_rr_worse": {
+    "class1": -0.6667,
+    "class2": -2.3439,
+    "class3": -0.7241
+   },
+   "sum_rr_better": {
+    "class1": 0.0,
+    "class2": 0.0,
+    "class3": 4.9918
+   }
+  }
+ },
+ "truth_rows": {
+  "by_class_and_arm": [
+   {
+    "class": "class1",
+    "in_T2_arm": false,
+    "in_noT2_arm": false,
+    "gids": 22
+   },
+   {
+    "class": "class1",
+    "in_T2_arm": true,
+    "in_noT2_arm": true,
+    "gids": 128
+   },
+   {
+    "class": "class2",
+    "in_T2_arm": false,
+    "in_noT2_arm": false,
+    "gids": 23
+   },
+   {
+    "class": "class2",
+    "in_T2_arm": true,
+    "in_noT2_arm": true,
+    "gids": 277
+   },
+   {
+    "class": "class3",
+    "in_T2_arm": false,
+    "in_noT2_arm": false,
+    "gids": 210
+   },
+   {
+    "class": "class3",
+    "in_T2_arm": true,
+    "in_noT2_arm": false,
+    "gids": 19
+   },
+   {
+    "class": "class3",
+    "in_T2_arm": true,
+    "in_noT2_arm": true,
+    "gids": 71
+   }
+  ],
+  "t2_delivered_novel_truths": {
+   "n": 19,
+   "top25_h2e": 18,
+   "top25_prod": 16,
+   "median_rank_h2e": 5.0,
+   "with_exact_mass_analog": 0
+  },
+  "labelled_rows_are_t2_rows": 0,
+  "extra_truths_in_class1_class2": 0
+ },
+ "t2_rows_above_a_present_truth": [
+  {
+   "class": "class1",
+   "gids": 1,
+   "rows": 1,
+   "from_exact_mass_analog": 0,
+   "from_other_mass_analog": 1
+  },
+  {
+   "class": "class2",
+   "gids": 20,
+   "rows": 73,
+   "from_exact_mass_analog": 40,
+   "from_other_mass_analog": 33
+  },
+  {
+   "class": "class3",
+   "gids": 24,
+   "rows": 127,
+   "from_exact_mass_analog": 43,
+   "from_other_mass_analog": 84
+  }
+ ],
+ "t2_rows": [
+  {
+   "class": "class1",
+   "rows": 1207,
+   "per_query_median": 17.492753623188406,
+   "from_exact_mass_analog": 0.28,
+   "in_top25_h2e": 0.252
+  },
+  {
+   "class": "class2",
+   "rows": 3140,
+   "per_query_median": 19.382716049382715,
+   "from_exact_mass_analog": 0.331,
+   "in_top25_h2e": 0.278
+  },
+  {
+   "class": "class3",
+   "rows": 2118,
+   "per_query_median": 15.459854014598541,
+   "from_exact_mass_analog": 0.272,
+   "in_top25_h2e": 0.285
+  }
+ ],
+ "class2_losing_queries": [
+  {
+   "key": "IZBWUVKNXOGJSA",
+   "r0_h2e": 1,
+   "r_h2e": 13,
+   "d": -0.9231,
+   "t2_rows": 13,
+   "above": 12
+  },
+  {
+   "key": "RDTKVQUPKFRZEV",
+   "r0_h2e": 1,
+   "r_h2e": 2,
+   "d": -0.5,
+   "t2_rows": 1,
+   "above": 1
+  },
+  {
+   "key": "ZPZHKIOMBYYVRD",
+   "r0_h2e": 2,
+   "r_h2e": 4,
+   "d": -0.25,
+   "t2_rows": 129,
+   "above": 2
+  },
+  {
+   "key": "KWMCQXUGMGAAIP",
+   "r0_h2e": 3,
+   "r_h2e": 5,
+   "d": -0.1333,
+   "t2_rows": 10,
+   "above": 2
+  },
+  {
+   "key": "QBUOTXXACHDTNW",
+   "r0_h2e": 4,
+   "r_h2e": 7,
+   "d": -0.1071,
+   "t2_rows": 22,
+   "above": 3
+  },
+  {
+   "key": "AODBEDTXATXPNK",
+   "r0_h2e": 7,
+   "r_h2e": 19,
+   "d": -0.0902,
+   "t2_rows": 50,
+   "above": 12
+  },
+  {
+   "key": "GQUCOZSVXCLPKQ",
+   "r0_h2e": 3,
+   "r_h2e": 4,
+   "d": -0.0833,
+   "t2_rows": 8,
+   "above": 1
+  },
+  {
+   "key": "IABPRJCFINAMLD",
+   "r0_h2e": 5,
+   "r_h2e": 7,
+   "d": -0.0571,
+   "t2_rows": 16,
+   "above": 2
+  },
+  {
+   "key": "XCJBYQXUCQJPCZ",
+   "r0_h2e": 14,
+   "r_h2e": 17,
+   "d": -0.0126,
+   "t2_rows": 42,
+   "above": 3
+  },
+  {
+   "key": "NBDQYITZRPEYEM",
+   "r0_h2e": 16,
+   "r_h2e": 20,
+   "d": -0.0125,
+   "t2_rows": 91,
+   "above": 4
+  },
+  {
+   "key": "MLPVBIWIRCKMJV",
+   "r0_h2e": 9,
+   "r_h2e": 10,
+   "d": -0.0111,
+   "t2_rows": 3,
+   "above": 0
+  },
+  {
+   "key": "MNOXMLFPCBCFJG",
+   "r0_h2e": 10,
+   "r_h2e": 11,
+   "d": -0.0091,
+   "t2_rows": 1,
+   "above": 1
+  },
+  {
+   "key": "OCPAULKJMZLXQF",
+   "r0_h2e": 11,
+   "r_h2e": 12,
+   "d": -0.0076,
+   "t2_rows": 16,
+   "above": 1
+  },
+  {
+   "key": "ACXLVKYMISNUFD",
+   "r0_h2e": 16,
+   "r_h2e": 18,
+   "d": -0.0069,
+   "t2_rows": 37,
+   "above": 2
+  },
+  {
+   "key": "NJYMCMBDFMRROK",
+   "r0_h2e": 21,
+   "r_h2e": 23,
+   "d": -0.0041,
+   "t2_rows": 19,
+   "above": 2
+  }
+ ],
+ "screening_approximate": {
+  "note": "re-ranked with the T2-arm scores; z-scores not recomputed; design aid, not a result",
+  "T2 as built": {
+   "d_lb": 0.0151,
+   "d_class1": 0.0,
+   "d_class2": -0.0068,
+   "d_class3": 0.03
+  },
+  "T2 without products of an exact-mass analog": {
+   "d_lb": 0.0159,
+   "d_class1": -0.0,
+   "d_class2": -0.0061,
+   "d_class3": 0.031
+  },
+  "T2 without products of an exact-mass analog or of an analog with pop_e1 > 11 (threshold fitted on the losing queries; not adopted)": {
+   "d_lb": 0.0161,
+   "d_class1": -0.0,
+   "d_class2": -0.0048,
+   "d_class3": 0.0311
+  }
+ }
+}

@@ -8,7 +8,7 @@ Sinds V10 loopt het verhaal "de ontwikkelpanelen zijn 3× te optimistisch, de ov
 
 $$0{,}25\cdot(-0{,}014)+0{,}20\cdot(-0{,}001)+0{,}55\cdot0{,}037=+0{,}017 \quad\text{tegen} +0{,}021 \text{ op het klassement}$$
 
-Dat past binnen de ruis, zonder aanname over de test. **Het gecorrigeerde paneel is dus een voorspellend instrument: Δklassement ≈ Δontwikkel (gecorrigeerd).** Dat is vastgesteld voor één stap (expansie), niet voor het PubChem-kanaal.
+Dat past binnen de ruis, zonder aanname over de test. **Het gecorrigeerde paneel is dus een voorspellend instrument: Δklassement ≈ Δontwikkel (gecorrigeerd).** Dat is vastgesteld voor één stap (expansie), niet voor het PubChem-kanaal. *(Bijgesteld op 24-11: het geldt alleen voor dekkingsstappen. Rangschikkingsstappen droegen voor 12 tot 45 procent over; zie sectie 9.)*
 
 Gevolg voor de aanpak: we hoeven niet meer te gokken hoe het klassement reageert. We moeten +0,06 vinden op het gecorrigeerde paneel. De rest van dit document is de vraag waar.
 
@@ -60,9 +60,11 @@ Voorgetrainde voorwaartse- en inverse modellen. Die kunnen we niet kopiëren (NI
 
 ## 7. Eerlijke verwachting
 
+*(Geschreven op 23-11; bijgesteld op 24-11 in sectie 9 naar 0,35 tot 0,37.)*
+
 Som van de verwachtingen: +0,030 tot +0,075, dus 0,37 tot 0,42, met als meest waarschijnlijke uitkomst 0,36 tot 0,38. 0,40 met eigen middelen is mogelijk, niet waarschijnlijk, in drie weken. De enige route waarvoor 0,48 of hoger al aangetoond is, is de fusie met de openbare pijplijn (venster 0,476–0,530), die de eigenaar tot de laatste dag heeft uitgesteld. Als 0,40 een hard doel is, is dat het rationele instrument; de eigen-middelen-route is de wetenschappelijk schone.
 
-## 8a. Z3 is gemeten (21:38 UTC): het verlies zit in aanleveren, niet in rangschikken op documentatie
+## 8. Z3 is gemeten (21:38 UTC): het verlies zit in aanleveren, niet in rangschikken op documentatie
 
 `casmi26-h1-docstrata` verdeelt de 300 nieuwe waarheden van het H1-paneel naar route en documentatiekwartiel.
 
@@ -79,8 +81,33 @@ Drie gevolgen voor de voorstellen:
 2. **Z1 wordt de hoofdmoot.** De gegenereerde route heeft aantoonbare rangschikkingsruimte: van 71 geregenereerde waarheden haalt 49% de top 25, met MRR 0,31 daar. Zet men alle 71 in de top 25 op dat niveau, dan stijgt klasse 3 van 0,036 naar 0,073: +0,020 op de totaalscore.
 3. **V14 en V15 zijn per groep gelezen.** V14 is nergens slechter dan V12 en beter in de drie hoogste kwartielen. V15 is in het laagste kwartiel iets slechter dan V12 (0,276 tegen 0,287).
 
-De bijgewerkte verwachting: 0,37 tot 0,39, met 0,40 alleen als klasse 1 en 2 ook +0,02 bijdoen.
+De bijgewerkte verwachting: 0,37 tot 0,39, met 0,40 alleen als klasse 1 en 2 ook +0,02 bijdoen. *(Bijgesteld op 24-11 in sectie 9: 0,35 tot 0,37.)*
 
-## 8. Wat ik zelf verkeerd zag bij het opbouwen, zodat niemand het herhaalt
+## 9. Bijstelling op 24 november: rangschikkingswinst krimpt, dekkingswinst niet
+
+De scores van V14 tot en met V17 leveren een tweede kalibratiepunt, en het weerlegt een deel van mijn eigen verwachting. Ik voorspelde voor voorstel Z1 (de nieuw getrainde rangschikker) +0,02 tot +0,03. V16 bevat die rangschikker bovenop V14 en scoort +0,005.
+
+| Stap | Winst op het ontwikkelpaneel | Winst op het klassement | Verhouding |
+|---|---:|---:|---:|
+| V9: eigen documentatieprior bovenop R+fp | +0,022 | +0,010 | 0,45 |
+| V10: NP-expansie, gecorrigeerde behandeling | +0,017 | +0,021 | 1,2 |
+| V14: PubChem-voorschot fp + 0,3·pop, K = 300 | +0,016 | +0,003 | 0,19 |
+| V16: H2b-rangschikker bovenop V14 | +0,041 | +0,005 | 0,12 |
+
+Bronnen: AUDIT-regels 1638, 1951, 2459 en 2460; klassementsstanden 0,303, 0,313, 0,334, 0,341, 0,344 en 0,349.
+
+* **Elke stap apart is kleiner dan de ruis.** De gepaarde standaardfout van verwante inzendingen is ongeveer 0,012 (hoofdstuk 84). Geen enkele verhouding is op zichzelf bewezen; het is het patroon over vier stappen dat telt.
+* **Alleen de dekkingsstap komt volledig terug.** V10 voegt kandidaten toe voor een klasse die daarvóór nul scoorde. De drie rangschikkingsstappen houden er 12 tot 45 procent van over.
+* **Mijn zin "het gecorrigeerde paneel is een voorspellend instrument" geldt dus alleen voor dekkingsstappen.** Voor rangschikker-winst op hergebruikte natuurproductpanelen moet met een factor 0,1 tot 0,2 worden gerekend. Dat is dezelfde gevolgtrekking die Claude onafhankelijk in het dossier zette (overdracht 0,07 tot 0,33).
+
+Gevolg voor 0,40:
+
+* **Via rangschikken** is +0,05 niet te halen. Bij een factor 0,15 vraagt dat een ontwikkelwinst van +0,33. Het grootste enkele rangschikkingsresultaat tot nu toe is +0,041.
+* **Via dekking** vraagt een ontwikkelwinst van +0,05 die volledig overdraagt. De dekkingsroute zit tegen zijn plafond: tweestaps-generatie, meer ouders en T2 leverden niets bruikbaars.
+* **Bijgestelde verwachting met eigen middelen: 0,35 tot 0,37.** Mijn 0,37 tot 0,39 van gisteren was te hoog.
+
+Wat wel volgt uit de tabel: elke volgende kandidaat moet eerst aantonen dat zijn ontwikkelwinst geen selectie-effect is op een hergebruikt paneel. Vers paneel vóór inzending is geen formaliteit; het is de enige maat die tot nu toe het klassement heeft voorspeld.
+
+## 10. Wat ik zelf verkeerd zag bij het opbouwen, zodat niemand het herhaalt
 
 Twee hypothesen heb ik laten vallen na controle. "De test bevat de Enveda-180-structuren": weerlegd, de organisatoren noemen dat een ander deel van de chemische ruimte. "COCONUT-structuren zijn bij ons geen rechtstreekse kandidaat": onjuist, de catalogus is `training_candidate_catalog.parquet` plus `coconut_catalog.parquet`. De afstand tot het veld zit dus niet in welke structuren we zien.
