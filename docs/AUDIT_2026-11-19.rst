@@ -3537,3 +3537,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Selection.** θ ∈ {0, 0.25, 0.5, 1.0, 2.0}, cross-fit over the DEV gid halves, with class 1 and class 2 ≥ −0.005 there.
   * **Decision: one read on FRESHDEV** (classes 2 and 3; the amended rule). Admit if dLB ≥ +0.005 against H2e, the 5th percentile of the bootstrap is above 0, and class 2 ≥ −0.005. HOLDOUT is reported only.
   * **Code:** ``experiments/t1cc_b5_20261126/h2h_router.py``, using the H2h rankers saved by this run.
+* *Router result: not admitted* (Claude, 26-11, 20:56 UTC; ``reports/h2h_router_20261126/h2h_router_report.json``).
+
+  * **Selection.** Only θ = 0 met the class floors on DEV, so it was chosen.
+  * **Reads:**
+
+    +-----------+----------+---------------------+-----------+----------+-----------------------+
+    | Set       | dLB      | 90% interval        | Class 2   | Class 3  | Share routed to H2h   |
+    +===========+==========+=====================+===========+==========+=======================+
+    | FRESHDEV  | −0.0061  | [−0.0108, −0.0019]  | +0.0002   | −0.0112  | 19%                   |
+    +-----------+----------+---------------------+-----------+----------+-----------------------+
+    | HOLDOUT   | +0.0004  | —                   | —         | —        | —                     |
+    +-----------+----------+---------------------+-----------+----------+-----------------------+
+
+  * **H2h alone, reported:** FRESHDEV +0.0026 (class 2 −0.011, class 3 +0.009); HOLDOUT +0.0140.
+  * **Mechanism.** H2h's class-3 gain sits in queries whose H2e top-1 is a catalogue row: H2h demotes catalogue decoys. That same move costs class 2. A top-1/margin gate cannot separate the two.
