@@ -1,0 +1,11 @@
+Path 8 (CASMI26, Claude, 26-11-2026) adapts methods and source from
+  cubres/enveda-casmi-2026, commit 477897993f00, reproduction/legacy-v2
+  (public_source/speclib.py, fpmodel.py, build_fps.py, build_dataset.py, build_pool.py, build_coconut.py,
+   checkpoint_lineage/original_sources/train_fp4.py), Copyright 2026 cubres,
+licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+The FPNet description credits a CSI:FingerID-style formulation and a log-spaced m/z embedding after Voronov et al.
+
+Changes by us: pickle-free npz/json inputs; seed before model initialisation; fixed, seeded validation subset with
+fixed negatives and MRR reporting; bf16 autocast; periodic resumable checkpoints; exclusion of our evaluation
+identities (v4 and v5 fold-safe lists) from training and from the decoy pool; our own COCONUT catalogue as pool source.
+No upstream model weights are used. Training data: competition train.parquet and COCONUT (CC0) only; no NIST.
