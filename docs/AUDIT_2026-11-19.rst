@@ -3515,3 +3515,25 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * It gives no public support for FP4 or popw. V24 contains FP4 (A3 and T2_x besides). Its expectation stays ≈ 0.375, with this caveat recorded.
   * **V24** (58963527) was submitted by Gemini at 19:42 UTC (slot 5/5, 26-11); the score is pending.
   * **V24b** (d2819a1f): review BUILD PASS by zcode (#526), as a labelled, paired, exploratory probe. Its commit run is still running.
+* *H2h result: not admitted* (Claude, 26-11, 20:38 UTC; ``reports/h2h_20261126/h2h_report.json``). TRAIN panels: 1,052 groups and 425 identities; the feature lists equal H2e's.
+
+  +-----------+-----------+---------------------+----------+-------------------+----------+
+  | Set       | dLB       | 90% interval        | Class 1  | Class 2           | Class 3  |
+  +===========+===========+=====================+==========+===================+==========+
+  | HOLDOUT   | +0.0140   | [+0.0062, +0.0220]  | −0.0019  | −0.0150 (fails    | +0.0317  |
+  |           |           |                     |          | the floor)        |          |
+  +-----------+-----------+---------------------+----------+-------------------+----------+
+  | DEV       | +0.0052   | lo90 −0.0018        |          | −0.0208           | +0.0215  |
+  +-----------+-----------+---------------------+----------+-------------------+----------+
+
+  * **Train/val gap:** H2h's TRAIN LB is 0.896 against 0.478 on DEV, a 47% gap; H2e's gap is 36%.
+  * **The pattern across three rankers.** E5, SetRank and H2h all win class 3 and lose class 2. The class-2 floor blocks each of them. The floor is not moved.
+* *Pre-registration: class-gated router H2e/H2h* (same time; before any router number).
+
+  * **Router, label-free in production.** Use H2e when the H2e top-1 is a *catalogue* row and its z-margin over the H2e top-2 is at least θ; otherwise use H2h. Both arms are + 0.15·pop + M1 w 0.28.
+
+    * A catalogue row is one that is not expansion, not T2 and not PubChem.
+    * Panel fix: a novel label row counts as non-catalogue (the leak fix above).
+  * **Selection.** θ ∈ {0, 0.25, 0.5, 1.0, 2.0}, cross-fit over the DEV gid halves, with class 1 and class 2 ≥ −0.005 there.
+  * **Decision: one read on FRESHDEV** (classes 2 and 3; the amended rule). Admit if dLB ≥ +0.005 against H2e, the 5th percentile of the bootstrap is above 0, and class 2 ≥ −0.005. HOLDOUT is reported only.
+  * **Code:** ``experiments/t1cc_b5_20261126/h2h_router.py``, using the H2h rankers saved by this run.
