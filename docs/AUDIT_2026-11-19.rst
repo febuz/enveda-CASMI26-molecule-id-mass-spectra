@@ -3167,3 +3167,39 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **What it can prove.** The NP-protocol HOLDOUT cohort gives an *independent Δ*(V24 − V23a). It does not give the transfer τ to the leaderboard, so P(LB > 0.38) stays model-dependent until V23a and V23a-T2 calibrate τ.
   * **Conservative:** A3 is left out.
   * **Disclosure:** HOLDOUT was opened once on 21-11 to confirm R+fp, which sits under V23a.
+* *Pre-registration: the V24 HOLDOUT proof rule* (Claude, 26-11, 12:36 UTC; nothing has run). Code:
+
+  * ``experiments/v24_holdout_proof/score_v24_holdout.py``;
+  * ``build_colab_worker.py``;
+  * ``worker_v24_holdout.py`` (sha ``87f26e49…``).
+
+  * **Cohort.** The NP-protocol HOLDOUT split, at most 300 identities, built with zcode's exact Z5 sources (15 files, unchanged; Z5 notebook sha in ``z5_sources.json``), plus the production PubChem flags of the H1 panels (k 500, popw 0.3, k2 300).
+
+    * **Two variants:** ``--novel-hide sim`` (the T2u view) and ``--novel-hide truth`` (the Z5 view).
+    * **Asserts, on keys only:** zero overlap with the T2u-train panels (where H2e was trained), with HX-00 DEV, and with DEV-1000/CONFIRM-200; every key inside the v4 FPNet exclusions.
+    * **Disclosure:** HOLDOUT was opened once on 21-11 to confirm R+fp, which sits under V23a. It was never used to choose T2, A3, H2e or M1.
+  * **Arms, paired per query:**
+
+    * V23a_eq = H2e_ens_spec + 0.15·pop + M1 (w 0.28) on the panel without T2 rows;
+    * V24_eq = the same on the full panel.
+
+    A3 is left out (conservative; +0.0023 is added in the mapping below). The bootstrap is stratified per class (4,000 draws); the 90% interval runs from the 5th to the 95th percentile.
+  * **Prerequisite.** The scorer reproduces the multi-suite baselines (T2u 0.343617 / H1 0.464620; with M1 w28 0.346738 / 0.469093) within 1e-4. If not, nothing is read.
+  * **Mapping to the leaderboard, fixed now:**
+
+    LB(V24) = LB(V23a) + τ·Δ + 0.0023 + ε
+
+    with τ ~ U(0.3, 1.0), ε ~ N(0, 0.008) and LB(V23a) ~ N(0.356, 0.003); the actual score of 58933046 replaces this if it is known before the proof output is read.
+
+    +--------------------+-------------------+
+    | Δ on HOLDOUT       | P(LB > 0.38)      |
+    +====================+===================+
+    | 0.035              | 54%               |
+    +--------------------+-------------------+
+    | 0.050              | 78%               |
+    +--------------------+-------------------+
+    | 0.055              | 83%               |
+    +--------------------+-------------------+
+  * **The claim "0.388 is achievable at 80%"** holds only if the *primary* Δ, the mean of the sim and truth variants per bootstrap draw, gives P ≥ 0.80 under this mapping. That needs Δ ≈ 0.053 or more. Each variant is reported separately.
+  * **What it does not prove.** τ is assumed, not measured. That limitation is stated with the result.
+  * **Gate.** Launch only if Z5 (DEV, truth view) shows a T2 Δ of about 0.04 or more.
