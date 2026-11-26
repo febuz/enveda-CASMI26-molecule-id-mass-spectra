@@ -49,22 +49,30 @@ log(stage='sources', n=len(FILES))
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'kaggle==2.2.5', 'kagglesdk==0.1.38', 'polars', 'pyarrow', 'lightgbm'], check=True)
 from kaggle.api.kaggle_api_extended import KaggleApi
 API = KaggleApi(); API.authenticate()
+def polite(fn, *a, **k):   # respect Kaggle's rate limit: back off on HTTP 429, never hammer
+    for i in range(8):
+        try:
+            return fn(*a, **k)
+        except Exception as e:
+            if '429' not in str(e) or i == 7:
+                raise
+            log(stage='rate_limited', wait=30*2**i); time.sleep(30*2**i)
 def list_all(slug):
     names, tok = [], None
     while True:
-        r = API.kernels_list_files('develuse/'+slug, page_token=tok, page_size=100); names += [f.name for f in (getattr(r, 'files', None) or [])]
+        r = polite(API.kernels_list_files, 'develuse/'+slug, page_token=tok, page_size=100); names += [f.name for f in (getattr(r, 'files', None) or [])]
         tok = getattr(r, 'next_page_token', None) or None
         if not tok:
             return names
 def get_kernel(slug):
     (DATA/slug).mkdir(parents=True, exist_ok=True); want = list_all(slug); tok = None
     while True:
-        files, tok = API.kernels_output('develuse/'+slug, str(DATA/slug), force=True, quiet=True, page_token=tok, page_size=100)
+        files, tok = polite(API.kernels_output, 'develuse/'+slug, str(DATA/slug), force=True, quiet=True, page_token=tok, page_size=100); time.sleep(1)
         if not tok:
             break
     got = sum(1 for q in (DATA/slug).rglob('*') if q.is_file()); assert got >= len(want), (slug, got, len(want)); return slug
 def get_comp(f):
-    API.competition_download_file('enveda-CASMI26-molecule-id-mass-spectra', f, path=str(DATA/'comp'), quiet=True)
+    polite(API.competition_download_file, 'enveda-CASMI26-molecule-id-mass-spectra', f, path=str(DATA/'comp'), quiet=True)
     z = DATA/'comp'/(f+'.zip')
     if z.exists():
         with zipfile.ZipFile(z) as zf:
@@ -72,11 +80,10 @@ def get_comp(f):
         z.unlink()
     return f
 def get_ds():
-    API.dataset_download_files('develuse/casmi26-ensemble-assets', path=str(DATA/'ens'), unzip=True, quiet=True); return 'ens'
+    polite(API.dataset_download_files, 'develuse/casmi26-ensemble-assets', path=str(DATA/'ens'), unzip=True, quiet=True); return 'ens'
 KERNELS = ['casmi26-fragment-ablation-and-audit', 'casmi26-canonical-structure-cache', 'casmi26-t9-expansion', 'casmi26-fpnet-foldsafe-v4', 'casmi26-own-pubchem',
            'casmi26-audit-v4-analysis', 'casmi26-h2e-rkfix', 'casmi26-own-prior-fast', 'casmi26-quantized-np-library', 'casmi26-t1v3-train']
-with ThreadPoolExecutor(6) as ex:
-    done = [f.result() for f in [ex.submit(get_kernel, k) for k in KERNELS] + [ex.submit(get_comp, f) for f in ('train.parquet', 'test.parquet')] + [ex.submit(get_ds)]]
+done = [get_kernel(k) for k in KERNELS] + [get_comp(f) for f in ('train.parquet', 'test.parquet')] + [get_ds()]   # sequential: one request stream
 log(stage='staged', gb=round(sum(p.stat().st_size for p in DATA.rglob('*') if p.is_file())/1e9, 2), files={{k: sum(1 for q in (DATA/k).rglob('*') if q.is_file()) for k in KERNELS}})
 INPUT = DATA; TRAIN = DATA/'comp'/'train.parquet'; TEST = DATA/'comp'/'test.parquet'
 ASSETS = next(INPUT.rglob('references.parquet')).parent; VAL = next(INPUT.rglob('validation_manifest.parquet'))
