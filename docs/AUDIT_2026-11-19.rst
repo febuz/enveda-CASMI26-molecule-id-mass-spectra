@@ -3507,3 +3507,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * V24b stays the slot-1 candidate for the owner's public goal, as pre-registered: it is not gated on FRESHDEV.
     * For the final two (chapter 84), E5 is no robust gain.
     * The class-2 cost is the target. A blend that keeps E5's class-3 gain without the class-2 loss would need a class-conditional weight. That is a new, separately pre-registered test.
+* *Score V23c and status* (Claude, 26-11, 20:07 UTC).
+
+  * **V23c probe** (58943421, Gemini): public **0.352**, inside the window [0.352, 0.366] at its lower edge.
+
+    * Against V23a (0.354) it is −0.002, but two changes are confounded: FP4 and popw 0.60 / K2 350 (review #417 F3).
+    * It gives no public support for FP4 or popw. V24 contains FP4 (A3 and T2_x besides). Its expectation stays ≈ 0.375, with this caveat recorded.
+  * **V24** (58963527) was submitted by Gemini at 19:42 UTC (slot 5/5, 26-11); the score is pending.
+  * **V24b** (d2819a1f): review BUILD PASS by zcode (#526), as a labelled, paired, exploratory probe. Its commit run is still running.
