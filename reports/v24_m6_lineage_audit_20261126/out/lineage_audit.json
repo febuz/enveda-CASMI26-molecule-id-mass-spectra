@@ -1,0 +1,136 @@
+{
+  "audit_code_sha256": "e7f7773b831091e4051e869b371fa08ddcea5b4129b39df9c5a6863cb2b8ba62",
+  "audit_status": "OPEN",
+  "confirm_opened": false,
+  "elapsed_seconds": 2.633,
+  "experiment": "CASMI26_V24_M6_lineage_audit_v1",
+  "hidden_test_opened": false,
+  "labels_read": false,
+  "m6_scoring_performed": false,
+  "open_reasons": [
+    "Could not resolve exactly one HX-00 DEV panel from the declared source.",
+    "Could not resolve exactly one HX-00 manifest from the declared source."
+  ],
+  "pandas_imported": false,
+  "polars": "1.35.2",
+  "promotion_eligible": false,
+  "python": "3.13.18",
+  "raw_train_parquet_opened": false,
+  "sources": [
+    {
+      "bytes": 6433608,
+      "candidate_pool_coverage_pct": 0.0,
+      "decoy_candidate_coverage_pct": 0.0,
+      "expected_local_asset_sha256": "8521cb7fc8e9bfb4c99c80bfa4d255a551c78b32a7cc00d0319756a4025b8a41",
+      "identity_keys_sha256": "7e38672f46aa6813e3decfe539ab2a20554364988b1cdd7d64e1ffd1211b1a34",
+      "key_column_used": "inchikey14",
+      "matches_local_asset_manifest": true,
+      "overlap_with_dev_candidate_pool": 0,
+      "overlap_with_dev_candidate_pool_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_decoy_candidates": 0,
+      "overlap_with_dev_decoy_candidates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_query_keys": 0,
+      "overlap_with_dev_query_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_truth_candidates": 0,
+      "overlap_with_dev_truth_candidates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/kaggle/input/datasets/develuse/casmi26-ensemble-assets/references.parquet",
+      "role": "training_derived_lookup_audit_only",
+      "row_count": 120000,
+      "rows_without_valid_identity": 0,
+      "schema": [
+        [
+          "ingest_lib",
+          "String"
+        ],
+        [
+          "normalized_smiles",
+          "String"
+        ],
+        [
+          "inchikey14",
+          "String"
+        ],
+        [
+          "molecular_formula",
+          "String"
+        ],
+        [
+          "ionization_mode",
+          "String"
+        ],
+        [
+          "adduct",
+          "String"
+        ],
+        [
+          "precursor_mz",
+          "Float64"
+        ],
+        [
+          "collision_energy_ev",
+          "List(Float64)"
+        ],
+        [
+          "row_id",
+          "Int64"
+        ]
+      ],
+      "schema_sha256": "8225cc5b79fd33a3e51cef045fd7dc19f148309ae83dbf972210066a76149f47",
+      "sha256": "8521cb7fc8e9bfb4c99c80bfa4d255a551c78b32a7cc00d0319756a4025b8a41",
+      "truth_candidate_coverage_pct": 0.0,
+      "unique_identity_keys": 109941
+    },
+    {
+      "bytes": 11900204,
+      "candidate_pool_coverage_pct": 0.0,
+      "decoy_candidate_coverage_pct": 0.0,
+      "expected_local_asset_sha256": "c662cf539473cf6fadd6a1d5ef53485ea661a328568287eaed107f6353854d9a",
+      "identity_keys_sha256": "23731cd9702fd93fdcf2443ae742634b55274257768d86e6b1a03f6dadebb6d5",
+      "key_column_used": "raw_key",
+      "matches_local_asset_manifest": true,
+      "overlap_with_dev_candidate_pool": 0,
+      "overlap_with_dev_candidate_pool_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_decoy_candidates": 0,
+      "overlap_with_dev_decoy_candidates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_query_keys": 0,
+      "overlap_with_dev_query_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "overlap_with_dev_truth_candidates": 0,
+      "overlap_with_dev_truth_candidates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "/kaggle/input/datasets/develuse/casmi26-ensemble-assets/training_candidate_catalog.parquet",
+      "role": "training_derived_lookup_audit_only",
+      "row_count": 275810,
+      "rows_without_valid_identity": 0,
+      "schema": [
+        [
+          "smiles",
+          "String"
+        ],
+        [
+          "raw_key",
+          "String"
+        ],
+        [
+          "formula",
+          "String"
+        ],
+        [
+          "mass",
+          "Float64"
+        ],
+        [
+          "source",
+          "String"
+        ]
+      ],
+      "schema_sha256": "906afa7675fa45df58d6180c34dbe811a634b38241b39ac1ab7c48ac9ee23b1b",
+      "sha256": "c662cf539473cf6fadd6a1d5ef53485ea661a328568287eaed107f6353854d9a",
+      "truth_candidate_coverage_pct": 0.0,
+      "unique_identity_keys": 275810
+    }
+  ],
+  "train_derived_identity_overlap": "NOT_MEASURED",
+  "training_derived_assets_audited": 2,
+  "training_derived_assets_read": true,
+  "training_derived_assets_used_for_m6": false,
+  "training_performed": false
+}
