@@ -1,0 +1,52 @@
+species,label,smiles,formula,polarity,mz,reference_mz,note
+n2,N2+• (alleen EI/APCI),[N+]#N,N2+,+,28.0056,,in ESI niet waarneembaar: m/z 28 ligt onder het meetbereik
+o2,O2−• superoxide,[O-][O],O2-,-,31.99038,,negatieve modus met ontlading
+co2,HCO3− waterstofcarbonaat,OC(=O)[O-],CHO3-,-,60.99312,,CO2 + H2O in het eluens
+h2o,H3O+,[OH3+],H3O+,+,19.01784,,
+h2o,[(H2O)2+H]+,O.[OH3+],H5O2+,+,37.02841,,watercluster
+h2o,[(H2O)3+H]+,O.O.[OH3+],H7O3+,+,55.03897,,watercluster
+h2o,OH−,[OH-],HO-,-,17.00329,,
+no,NO+ nitrosonium,N#[O+],NO+,+,29.99744,,ontlading
+no2,NO2− nitriet,[O-]N=O,NO2-,-,45.99345,,"ontlading, negatieve modus"
+hno3,NO3− nitraat,[O-][N+](=O)[O-],NO3-,-,61.98837,,"ontlading, negatieve modus"
+meoh,[MeOH+H]+,C[OH2+],CH5O+,+,33.03349,,
+meoh,[2MeOH+H]+,CO.C[OH2+],C2H9O2+,+,65.05971,,cluster
+meoh,[MeOH+Na]+,CO.[Na+],CH4NaO+,+,55.01544,,
+meoh,CH3O−,C[O-],CH3O-,-,31.01894,,
+acn,[ACN+H]+,CC#[NH+],C2H4N+,+,42.03383,,
+acn,[2ACN+H]+,CC#N.CC#[NH+],C4H7N2+,+,83.06037,,cluster
+acn,[ACN+Na]+,CC#N.[Na+],C2H3NNa+,+,64.01577,,
+ipa,[IPA+H]+,CC(C)[OH2+],C3H9O+,+,61.06479,,
+acetone,[aceton+H]+,CC(C)=[OH+],C3H7O+,+,59.04914,,
+fa,HCOO− formiaat,[O-]C=O,CHO2-,-,44.9982,,
+aa,CH3COO− acetaat,CC(=O)[O-],C2H3O2-,-,59.01385,,
+nh3,NH4+,[NH4+],H4N+,+,18.03383,,
+tfa,CF3COO− trifluoracetaat,[O-]C(=O)C(F)(F)F,C2F3O2-,-,112.98559,,
+dmso,[DMSO+H]+,CS(C)=[OH+],C2H7OS+,+,79.02121,,
+dmso,[2DMSO+H]+,CS(C)=O.CS(C)=[OH+],C4H13O2S2+,+,157.03515,,cluster
+dmso,[DMSO+Na]+,CS(C)=O.[Na+],C2H6NaOS+,+,101.00316,,
+betaine,[betaïne+H]+,C[N+](C)(C)CC(=O)O,C5H12NO2+,+,118.08626,118.0863,kalibrantpiek
+pz1,[M+H]+,COP1(OC)=NP(OC)(OC)=NP(OC)(OC)=N1.[H+],C6H19N3O6P3+,+,322.04812,322.0481,kalibrantpiek
+pz2,[M+H]+,FC(F)COP1(OCC(F)F)=NP(OCC(F)F)(OCC(F)F)=NP(OCC(F)F)(OCC(F)F)=N1.[H+],C12H19F12N3O6P3+,+,622.02896,622.029,kalibrant / lock mass
+pz3,[M+H]+,FC(F)C(F)(F)COP1(OCC(F)(F)C(F)F)=NP(OCC(F)(F)C(F)F)(OCC(F)(F)C(F)F)=NP(OCC(F)(F)C(F)F)(OCC(F)(F)C(F)F)=N1.[H+],C18H19F24N3O6P3+,+,922.0098,922.0098,kalibrant / lock mass
+pz4,[M+H]+,FC(F)C(F)(F)C(F)(F)COP1(OCC(F)(F)C(F)(F)C(F)F)=NP(OCC(F)(F)C(F)(F)C(F)F)(OCC(F)(F)C(F)(F)C(F)F)=NP(OCC(F)(F)C(F)(F)C(F)F)(OCC(F)(F)C(F)(F)C(F)F)=N1.[H+],C24H19F36N3O6P3+,+,1221.99064,1221.9906,kalibrantpiek
+naform,[Na(HCOONa)1]+,[Na+].[Na+].[O-]C=O,CHNa2O2+,+,90.97664,,natriumformiaatcluster
+naform,[Na(HCOONa)2]+,[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O,C2H2Na3O4+,+,158.96407,,natriumformiaatcluster
+naform,[Na(HCOONa)3]+,[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O,C3H3Na4O6+,+,226.95149,,natriumformiaatcluster
+naform,[Na(HCOONa)4]+,[Na+].[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O,C4H4Na5O8+,+,294.93891,,natriumformiaatcluster
+naform,[Na(HCOONa)5]+,[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O,C5H5Na6O10+,+,362.92634,,natriumformiaatcluster
+naform,[Na(HCOONa)6]+,[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O,C6H6Na7O12+,+,430.91376,,natriumformiaatcluster
+naform,[Na(HCOONa)7]+,[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O,C7H7Na8O14+,+,498.90119,,natriumformiaatcluster
+naform,[Na(HCOONa)8]+,[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[Na+].[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O.[O-]C=O,C8H8Na9O16+,+,566.88861,,natriumformiaatcluster
+d3,[M+H]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O1.[H+],C6H19O3Si3+,+,223.06365,,achtergrondion
+d3,[M+NH4]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O1.[NH4+],C6H22NO3Si3+,+,240.0902,,achtergrondion
+d3,[M+Na]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O1.[Na+],C6H18NaO3Si3+,+,245.04559,,achtergrondion
+d4,[M+H]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[H+],C8H25O4Si4+,+,297.08244,,achtergrondion
+d4,[M+NH4]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[NH4+],C8H28NO4Si4+,+,314.10899,,achtergrondion
+d4,[M+Na]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[Na+],C8H24NaO4Si4+,+,319.06439,,achtergrondion
+d5,[M+H]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[H+],C10H31O5Si5+,+,371.10123,,achtergrondion
+d5,[M+NH4]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[NH4+],C10H34NO5Si5+,+,388.12778,,achtergrondion
+d5,[M+Na]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[Na+],C10H30NaO5Si5+,+,393.08318,,achtergrondion
+d6,[M+H]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[H+],C12H37O6Si6+,+,445.12002,,achtergrondion
+d6,[M+NH4]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[NH4+],C12H40NO6Si6+,+,462.14657,,achtergrondion
+d6,[M+Na]+,C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1.[Na+],C12H36NaO6Si6+,+,467.10197,,achtergrondion

@@ -1,0 +1,33 @@
+id,name,smiles,formula,loss_mass,state_20C,groups_smarts,note
+h2o,water,O,H2O,18.010565,vloeibaar (damp),[CX4][OX2H] (alcohol) | [CX3](=O)[OX2H1] (carbonzuur),meest voorkomende verlies
+nh3,ammoniak,N,H3N,17.026549,gas,[NX3;H2][CX4] (primair amine) | [CX3](=O)[NX3;H2] (primair amide),
+co,koolmonoxide,[C-]#[O+],CO,27.994915,gas,c[OX2H] (fenol) | [#6][CX3](=O)[#6] (keton) | [CX3H1](=O) (aldehyde) | [#6]~[#8]~[#6]=[#8] (lacton/ester (ook aromatisch)),isobaar met N2 en C2H4 (nominaal 28)
+co2,koolstofdioxide,O=C=O,CO2,43.989829,gas,"[CX3](=O)[OX2H1,OX1-] (carbonzuur) | [#6]~[#8]~[#6](~[#6])=[#8] (lacton/ester (ook aromatisch))",vooral negatieve modus
+ch4,methaan,C,CH4,16.0313,gas,[CH3][#6] (methylgroep),
+ch3,methylradicaal,[CH3],CH3,15.023475,radicaal,c[OX2][CH3] (methoxy-aromaat) | [NX3][CH3] (N-methyl),"radicaalverlies, vaak negatieve modus"
+c2h4,etheen,C=C,C2H4,28.0313,gas,[OX2][CH2][CH3] (ethylester/-ether) | [CH2][CH3] (ethylgroep),McLafferty / retro-Diels-Alder
+c2h2,ethyn,C#C,C2H2,26.01565,gas,c1ccccc1 (aromatische ring),hoge botsingsenergie
+hcn,waterstofcyanide,C#N,CHN,27.010899,vluchtig (kookpunt 26 °C),[n] (N-heteroaromaat) | [CX2]#N (nitril),
+n2,stikstof,N#N,N2,28.006148,gas,N=[N+]=[N-] (azide) | [#6]=[N+]=[N-] (diazo),isobaar met CO en C2H4
+no,stikstofmonoxide,[N]=O,NO,29.997989,gas,[N+](=O)[O-] (nitro),radicaalverlies
+no2,stikstofdioxide,[O]N=O,NO2,45.992903,gas,c[N+](=O)[O-] (nitro-aromaat),radicaalverlies
+ch2o,formaldehyde,C=O,CH2O,30.010565,gas,[OX2][CH3] (methoxy) | [CH2][OX2H] (hydroxymethyl),isobaar met NO (nominaal 30)
+ch3oh,methanol,CO,CH4O,32.026215,vloeibaar (damp),[CX3](=O)O[CH3] (methylester) | [OX2][CH3] (methoxy),
+hcooh,mierenzuur,O=CO,CH2O2,46.005479,vloeibaar (damp),[CX3](=O)[OX2H1] (carbonzuur),formeel H2O + CO; aminozuren -> immoniumion
+ketene,keteen,C=C=O,C2H2O,42.010565,gas,"[CH3]C(=O)[O,N] (acetylgroep (ester/amide))",isobaar met C3H6 (nominaal 42)
+c3h6,propeen,C=CC,C3H6,42.04695,gas,[CH]([CH3])[CH3] (isopropyl) | [CH2][CH2][CH3] (propyl),
+c4h8,isobuteen,C=C(C)C,C4H8,56.0626,gas,C([CH3])([CH3])[CH3] (tert-butyl) | [CH2]C=C([CH3])[CH3] (prenyl),prenylverlies (deel)
+c5h8,isopreen,C=CC(=C)C,C5H8,68.0626,vluchtig (kookpunt 34 °C),[CH2]C=C([CH3])[CH3] (prenyl),
+h2s,waterstofsulfide,S,H2S,33.987721,gas,[SX2H] (thiol),
+ch3sh,methaanthiol,CS,CH4S,48.003371,gas,[SX2][CH3] (methylthioether),
+so2,zwaveldioxide,O=S=O,O2S,63.9619,gas,[SX4](=O)(=O) (sulfon/sulfonamide),
+so3,zwaveltrioxide,O=S(=O)=O,O3S,79.956815,vluchtig,"O[SX4](=O)(=O)[OX2H1,OX1-] (sulfaatester)",isobaar met HPO3 en HBr (nominaal 80)
+hpo3,metafosforzuur,O=P(=O)O,HO3P,79.966331,vast,P(=O)([OX2])([OX2]) (fosfaatester),
+h3po4,fosforzuur,O=P(O)(O)O,H3O4P,97.976895,vast,P(=O)([OX2])([OX2]) (fosfaatester),
+hcl,waterstofchloride,Cl,HCl,35.976678,gas,[#6]Cl (organochloor),
+hbr,waterstofbromide,Br,HBr,79.926162,gas,[#6]Br (organobroom),
+hf,waterstoffluoride,F,HF,20.006228,gas (kookpunt 20 °C),[#6]F (organofluor),
+h2,waterstof,[H][H],H2,2.01565,gas,[CX4H][CX4H] (verzadigde C-C (aromatisering)),
+nme3,trimethylamine,CN(C)C,C3H9N,59.073499,gas,[NX4+]([CH3])([CH3])[CH3] (quaternair trimethylammonium),choline/carnitine
+nh2me,methylamine,CN,CH5N,31.042199,gas,[NX3;H1]([CH3]) (N-methylamine),
+nhme2,dimethylamine,CNC,C2H7N,45.057849,gas,"[NX3]([CH3])[CH3] (N,N-dimethylamine)",
