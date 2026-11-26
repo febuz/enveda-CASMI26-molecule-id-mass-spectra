@@ -1,5 +1,8 @@
 # Categorie-classifiers, 1-bit kwantisatie, eiwit-ligand priors en 9-uur architectuur
 
+*(Aanvulling 24 november 2026: Bio-3/PDB-CCD-lidmaatschap in dit historische ontwikkelspoor is geen zelfstandige AlphaFold-structuurmeting. Werkelijke structurele inferentie, afhankelijkheid tussen biologische modules en de negatieve eerste M3/M5-ablaties worden afzonderlijk behandeld in hoofdstuk 113. De eerdere Bio-3-verrijking bewijst geen bindingsaffiniteit of productie-MRR-winst.)*
+
+
 ## In gewone taal: sneller zoeken én biologisch slimmer rangschikken
 
 Hoofdstuk 110 liet zien dat onze trainingsset voor twee derde uit synthetische moleculen bestaat, terwijl echte natuurstoffen uit meerdere biologische rijken komen en plantenstoffen vastlopen op dichte isomeerwolken. In dit hoofdstuk werken we die diagnose om naar drie direct gemeten technische bouwstenen die samen twee knelpunten tegelijk oplossen:

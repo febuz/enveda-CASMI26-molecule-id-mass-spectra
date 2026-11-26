@@ -1,4 +1,4 @@
-# Een voorwaarts model dat werkt
+# Voorwaarts model: voorwaarden voor bewijs van werking
 
 Dit hoofdstuk werkt een vraag van de eigenaar uit (24-11): wat is een voorwaarts model dat wél werkt, en hoe bouwen we het zelf? Het verbindt de theorie uit hoofdstuk 89 (§ 2) met de voorbeelden uit het openbare veld (hoofdstukken 86, 88 en de top-3000-analyse), met onze eigen proef T1-v2 en met het ontwerp van T1-v3. De experimenten zijn vooraf vastgelegd in de auditlog; de uitkomsten worden hier bijgewerkt zodra ze binnen zijn.
 
@@ -165,11 +165,15 @@ T1-v3 houdt de architectuur van T1 (gerichte-randen-GNN, fragmentkanalen, latent
 
 **Waarom folds.** Om T1 als kenmerk in de rangschikker te gebruiken, traint de rangschikker op TRAIN-panelen. Als T1 zelf op die identiteiten getraind is, zijn zijn scores daar te mooi, en leert de rangschikker het kenmerk te sterk te vertrouwen. Dat is precies het verschil tussen trainings- en validatiegedrag waarvoor de rapportageregel waarschuwt. Daarom krijgt elke TRAIN-identiteit een score van een model dat haar niet zag (out-of-fold).
 
-**Beslisregels** (voorstel; worden vóór de training in de auditlog vastgelegd):
+**Geregistreerde beslisregels.** T1-cc legt $S$ vast als beslisscore; $S_{cc}$ blijft secundair. De structuurvreemde DEV-subgroep is gekozen na inzage in T1-v2 en de lokkandidaten zijn aan de trainingsprocedure blootgesteld. Dit is dus een ontwikkelpopulatie, geen onafhankelijke bevestiging; een gunstige uitkomst vraagt een nieuwe, vooraf vastgelegde toets.
 
-1. *Model.* Op de verse DEV-1000-identiteiten (structuurvreemde deelpopulatie als primaire maat; die keuze is geïnformeerd door T1-v2 en wordt zo vermeld): paarnauwkeurigheid ten minste 0,04 boven de foldveilige v5-FPNet op dezelfde paren, wisselconsistentie ten minste 0,65, en op alle paren niet slechter dan FPNet min 0,01. Stop als de structuurvreemde paarnauwkeurigheid onder die van FPNet ligt.
+1. *Model.* De ontwikkelregel vergelijkt paarnauwkeurigheid met foldveilige v5-FPNet op identieke paren: minstens +0,04 op de structuurvreemde deelpopulatie, wisselconsistentie minstens 0,65 en op alle paren niet slechter dan FPNet min 0,01. Stop als de structuurvreemde paarnauwkeurigheid onder FPNet ligt. Dit is een ontwikkelgate, geen onafhankelijke bevestiging.
 2. *Rangschikker.* De rangschikker opnieuw trainen met het OOF-kenmerk van T1, binnen groepen met dezelfde formule. Op DEV-1000, klasse 3 inclusief gegenereerde kandidaten: ten minste +0,005 op de klassementsweging, ondergrens van het 90%-interval boven nul, en klasse 1 en 2 elk niet lager dan −0,005.
 3. CONFIRM-200 blijft verzegeld voor de eindfinalist en wordt niet voor T1 alleen gebruikt.
+
+### 6.1 Onafhankelijke code-review en uitvoeringsgate (24 november)
+
+Zcode vond geen CONFIRM-lekkage; de foldveilige v5-MLP gebruikt dezelfde paren. De run blijft **HOLD**: de smoke vond nul wisselparen in de eerste 60 verse DEV-identiteiten. Tel en bevries daarom eerst de cohorten; meet wissels ook op de v4-uitgesloten populatie, waar T1-v3 foldveilig is, en rapporteer verse-DEV-wissels apart. De `raw`-route eist nu ten onrechte voldoende nullspectra en sluit geldige paren met dezelfde-formule-lokkandidaten uit. Neem al die paren op voor `raw`; rapporteer $S_{cc}$ alleen op de eligible subset. Checkpoint-hash en Colab-budget zijn afgedekt. Geen GPU-run vóór de amendementen en CPU-planning; er is geen T1-v3-uitkomst of winstclaim.
 
 ## 7. Integratie bij succes
 

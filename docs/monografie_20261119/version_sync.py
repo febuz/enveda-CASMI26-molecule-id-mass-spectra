@@ -4,7 +4,7 @@ Only explicitly managed blocks are changed; historical narrative never silently 
 from pathlib import Path
 import json,re,hashlib,argparse
 ROOT=Path(__file__).resolve().parents[2];PAPER=Path(__file__).parent;META=PAPER/'metadata';META.mkdir(exist_ok=True)
-LABELS={'Productie':'Productie','V4':'Bibliotheek + override','V5':'Documentatieprior','V5b':'Prior + twee vlaggen','V6':'R+fp + V4-poort','V7':'R+fp zonder poort','V8':'R+fp + poort + eigen prior','V9':'R+fp + eigen prior','V10':'Eenstaps uitbreiding + ouderprior','V11':'Harde uitbreidingspoort','V12':'Eigen PubChem-kanaal','V13':'Nulprior voor uitbreiding','V14':'H1-PCP300: priorbewust prefilter'}
+LABELS={'Productie':'Productie','V4':'Bibliotheek + override','V5':'Documentatieprior','V5b':'Prior + twee vlaggen','V6':'R+fp + V4-poort','V7':'R+fp zonder poort','V8':'R+fp + poort + eigen prior','V9':'R+fp + eigen prior','V10':'Eenstaps uitbreiding + ouderprior','V11':'Harde uitbreidingspoort','V12':'Eigen PubChem-kanaal','V13':'Nulprior voor uitbreiding','V14':'H1-PCP300: priorbewust prefilter (300)','V15':'H1-PCP150: priorbewust prefilter (150)','V16':'H2b_ens_all3 + PCP300','V17':'H2b_ens_all3 + H1b LLR/NP-Likeness'}
 ORDER=list(LABELS)
 
 def registry():
@@ -13,7 +13,7 @@ def registry():
   match=re.match(r'(V\d+b?)\b',r.get('description',''))
   key=match.group(1) if match else 'Productie' if r['reference']=='58510393' else None
   if key not in LABELS:continue
-  records[key]={'version':key,'label':LABELS[key],'public_mrr25':r['score'],'source_ref':r['reference'],'scope':'official_public','status':r['status'],'observed_at':raw['checked_utc']}
+  records[key]={'version':key,'label':LABELS[key],'public_mrr25':r['score'],'source_ref':r['reference'],'scope':'official_public' if r['score'] is not None else 'not_yet_scored','status':r['status'],'observed_at':raw['checked_utc']}
  ctrl=ROOT/'reports/official_submission/v14_h1_pcp300/controller_status.json'
  if 'V14' not in records:
   state=json.loads(ctrl.read_text()) if ctrl.exists() else {}
@@ -24,7 +24,8 @@ def registry():
 def block(r):
  lines=['Peildatum officiële scores: '+r['score_snapshot_utc']+'. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.','','| Versie | Configuratie | Publieke MRR@25 | Bewijs |','|---|---|---:|---|']
  for x in r['versions']:
-  lines.append('| '+x['version']+' | '+x['label']+' | '+(f"{x['public_mrr25']:.3f}".replace('.',',') if x['public_mrr25'] is not None else 'Nog geen score')+' | '+('Kaggle-ref '+x['source_ref'] if x['source_ref'] else 'Lopende proef; geen scorebewijs')+' |')
+  ev=('Kaggle-ref '+x['source_ref']+(' (in beoordeling)' if x['public_mrr25'] is None else '')) if x['source_ref'] else 'Lopende proef; geen scorebewijs'
+  lines.append('| '+x['version']+' | '+x['label']+' | '+(f"{x['public_mrr25']:.3f}".replace('.',',') if x['public_mrr25'] is not None else 'Nog geen score')+' | '+ev+' |')
  return '\n'.join(lines)
 
 def write_managed(r):

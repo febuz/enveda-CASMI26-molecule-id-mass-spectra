@@ -20,7 +20,7 @@ V20 begint met dezelfde regels. Wanneer zowel de hoogste directe match als de ho
 
 Deze expert laat de binaire catalogusvlag en de afgeleide rang- en fusiekenmerken uit de productie-rangschikker weg. Daardoor gebruikt hij andere informatie. Dat maakt hem niet automatisch vrij van iedere herkomstbias: de training en de overige kenmerken kunnen nog steeds indirecte aanwijzingen bevatten. De term spectrale specialist beschrijft zijn ontwerp, geen bewezen onafhankelijkheid van zijn fouten.
 
-De drempel 0,50 is een vaste hypothese over weinig bibliotheekinformatie. Na het bekijken van de uitslag wordt zij niet bijgesteld binnen dezelfde toets. Een nieuwe grens zou een nieuwe ontwikkelversie met een nieuwe bevestigingsvraag zijn.
+De drempel 0,50 is een vaste hypothese over weinig bibliotheekinformatie. Na het bekijken van de uitslag wordt zij niet bijgesteld binnen dezelfde toets. Een nieuwe grens zou een nieuwe ontwikkelversie met een nieuwe bevestigingsvraag zijn. *(Toelichting 24-11, zcode: de volgorde in het dossier is dat de eerste gepaarde ontwikkeldiagnostiek (`reports/successors_20261124/diagnostic`, 23:24 UTC op 23-11) aan het preregistratie-document voorafging (`PREREG.md`, 00:16 UTC op 24-11; de map stond op dat moment niet in git). Vóór die ontwikkelmeting zijn de drempels dus niet aantoonbaar vastgelegd, en de ontwikkelvergelijking is verkennend. De vrijgavegrens op verse bevestigingsidentiteiten is niet geraakt.)*
 
 ## Een voorbeeld van de routekeuze
 

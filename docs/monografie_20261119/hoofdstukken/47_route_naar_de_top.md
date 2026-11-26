@@ -53,7 +53,7 @@ Elke stap krijgt dezelfde behandeling: een vooraf vastgelegde verwachting, een m
 De documentatieprior was de eerste gemeten stap: V5 en V5b scoorden beide 0,284 tegenover 0,263 voor V4. Dat is een waargenomen totaalverschil van +0,021 publieke MRR. De gelijke afgeronde score levert geen aantoonbaar extra voordeel van de twee V5b-vlaggen; zij bewijst niet dat iedere voorspelling identiek bleef. Deze cijfers beschrijven samengestelde versies op het openbare beoordelingsdeel, geen geïsoleerde causale bijdrage van iedere interne stap.
 
 <!-- VERSION_FACTS:START official_ladder -->
-Peildatum officiële scores: 2026-11-24T00:05:22.177584+00:00. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.
+Peildatum officiële scores: 2026-11-24T07:44:35.424444+00:00. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.
 
 | Versie | Configuratie | Publieke MRR@25 | Bewijs |
 |---|---|---:|---|
@@ -69,10 +69,10 @@ Peildatum officiële scores: 2026-11-24T00:05:22.177584+00:00. De tabel bevat pu
 | V11 | Harde uitbreidingspoort | 0,328 | Kaggle-ref 58726472 |
 | V12 | Eigen PubChem-kanaal | 0,341 | Kaggle-ref 58734466 |
 | V13 | Nulprior voor uitbreiding | 0,335 | Kaggle-ref 58745805 |
-| V14 | H1-PCP300: priorbewust prefilter (300) | Nog geen score | Kaggle-ref 58794398 (in beoordeling) |
-| V15 | H1-PCP150: priorbewust prefilter (150) | Nog geen score | Kaggle-ref 58795195 (in beoordeling) |
-| V16 | H2b_ens_all3 + PCP300 | Nog geen score | Kaggle-ref 58801148 (in beoordeling) |
-| V17 | H2b_ens_all3 + H1b LLR/NP-Likeness | Nog geen score | Kaggle-ref 58801152 (in beoordeling) |
+| V14 | H1-PCP300: priorbewust prefilter (300) | 0,344 | Kaggle-ref 58794398 |
+| V15 | H1-PCP150: priorbewust prefilter (150) | 0,343 | Kaggle-ref 58795195 |
+| V16 | H2b_ens_all3 + PCP300 | 0,349 | Kaggle-ref 58801148 |
+| V17 | H2b_ens_all3 + H1b LLR/NP-Likeness | 0,347 | Kaggle-ref 58801152 |
 <!-- VERSION_FACTS:END official_ladder -->
 
 **Duiding bij de momentopname van 23 november 2026.** De reeks bevat ook regressies. V8 haalde 0,294 en bleef onder V7 met 0,009. Zonder de V4-poort kwam V9 op 0,313. V10 voegde kandidaatuitbreiding en een ouderprior toe en bereikte 0,334. De hardere uitbreidingspoort van V11 kostte tegenover V10 0,006. V12 met het eigen PubChem-kanaal staat op 0,341, de hoogste officiële score van deze momentopname. V13 met nulprior voor uitbreidingskandidaten haalde 0,335: +0,001 tegenover V10 en −0,006 tegenover V12. Verschillende ingrepen en referentieversies mogen niet als één gecontroleerde groeireeks worden geïnterpreteerd.
