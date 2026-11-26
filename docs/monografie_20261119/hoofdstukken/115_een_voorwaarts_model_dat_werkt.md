@@ -167,13 +167,30 @@ T1-v3 houdt de architectuur van T1 (gerichte-randen-GNN, fragmentkanalen, latent
 
 **Geregistreerde beslisregels.** T1-cc legt $S$ vast als beslisscore; $S_{cc}$ blijft secundair. De structuurvreemde DEV-subgroep is gekozen na inzage in T1-v2 en de lokkandidaten zijn aan de trainingsprocedure blootgesteld. Dit is dus een ontwikkelpopulatie, geen onafhankelijke bevestiging; een gunstige uitkomst vraagt een nieuwe, vooraf vastgelegde toets.
 
-1. *Model.* De ontwikkelregel vergelijkt paarnauwkeurigheid met foldveilige v5-FPNet op identieke paren: minstens +0,04 op de structuurvreemde deelpopulatie, wisselconsistentie minstens 0,65 en op alle paren niet slechter dan FPNet min 0,01. Stop als de structuurvreemde paarnauwkeurigheid onder FPNet ligt. Dit is een ontwikkelgate, geen onafhankelijke bevestiging.
+1. *Model.* De ontwikkelregel vergelijkt paarnauwkeurigheid met foldveilige v5-FPNet op identieke paren: minstens +0,04 op de structuurvreemde deelpopulatie; wisselconsistentie minstens 0,65 op de v4-uitgesloten identiteiten, waar T1-v3 foldveilig is, met minstens 30 wisselparen (wissels op verse DEV worden apart gerapporteerd); en op alle paren niet slechter dan FPNet min 0,01. Stop als de structuurvreemde paarnauwkeurigheid onder FPNet ligt. Dit is een ontwikkelgate, geen onafhankelijke bevestiging.
 2. *Rangschikker.* De rangschikker opnieuw trainen met het OOF-kenmerk van T1, binnen groepen met dezelfde formule. Op DEV-1000, klasse 3 inclusief gegenereerde kandidaten: ten minste +0,005 op de klassementsweging, ondergrens van het 90%-interval boven nul, en klasse 1 en 2 elk niet lager dan −0,005.
 3. CONFIRM-200 blijft verzegeld voor de eindfinalist en wordt niet voor T1 alleen gebruikt.
 
-### 6.1 Onafhankelijke code-review en uitvoeringsgate (24 november)
+### 6.1 Onafhankelijke code-review en uitvoeringsgate
 
-Zcode vond geen CONFIRM-lekkage; de foldveilige v5-MLP gebruikt dezelfde paren. De run blijft **HOLD**: de smoke vond nul wisselparen in de eerste 60 verse DEV-identiteiten. Tel en bevries daarom eerst de cohorten; meet wissels ook op de v4-uitgesloten populatie, waar T1-v3 foldveilig is, en rapporteer verse-DEV-wissels apart. De `raw`-route eist nu ten onrechte voldoende nullspectra en sluit geldige paren met dezelfde-formule-lokkandidaten uit. Neem al die paren op voor `raw`; rapporteer $S_{cc}$ alleen op de eligible subset. Checkpoint-hash en Colab-budget zijn afgedekt. Geen GPU-run vóór de amendementen en CPU-planning; er is geen T1-v3-uitkomst of winstclaim.
+**24 november: HOLD.** Zcode vond geen CONFIRM-lekkage; de foldveilige v5-MLP gebruikt dezelfde paren. De run blijft **HOLD**: de smoke vond nul wisselparen in de eerste 60 verse DEV-identiteiten. Tel en bevries daarom eerst de cohorten; meet wissels ook op de v4-uitgesloten populatie, waar T1-v3 foldveilig is, en rapporteer verse-DEV-wissels apart. De `raw`-route eist nu ten onrechte voldoende nullspectra en sluit geldige paren met dezelfde-formule-lokkandidaten uit. Neem al die paren op voor `raw`; rapporteer $S_{cc}$ alleen op de eligible subset. Checkpoint-hash en Colab-budget zijn afgedekt. Geen GPU-run vóór de amendementen en CPU-planning; er is geen T1-v3-uitkomst of winstclaim.
+
+**25 november: PASS.** De amendementen van 24-11 (zcode #350/#352, vastgelegd vóór enige T1-v3-uitkomst) zitten in `train_t1v3.py`:
+
+- **A:** de wisselregel beslist op de 1.910 v4-uitgesloten identiteiten; wissels op verse DEV worden gerapporteerd.
+- **B:** onder de `raw`-score heeft een waarheid geen $S_{cc}$-pool meer nodig, zodat alle paren met lokkandidaten van dezelfde formule meetellen.
+- **D:** `--plan-only` telt de cohorten vooraf.
+- **E:** de bootstrap is per identiteit en per formulegroep.
+
+Zcode controleerde code, dossier en commits (sha `8912d4f3…`, commits `67b7206` en `8b2456f`) en gaf PASS op het protocol (bus #392). De oude Colab-uitvoer telt niet als beslissende evaluatie.
+
+**26 november: de run loopt.** Na expliciet akkoord van de eigenaar is de Kaggle-GPU-job `develuse/casmi26-t1v3-train` v1 gestart:
+
+- notebook `fa0fd890…`;
+- beslisscore `raw`;
+- 150.000 structuren, 6 epochs, tijdslimiet 30.000 s.
+
+Bij de uitslag worden eerst de checkpoint-hash, de sleutels en de foldtoewijzing gecontroleerd. Pas daarna wordt de regel gelezen, met train/val-gap. Een uitkomst staat hier pas wanneer die er is; tot dan bestaat er geen T1-v3-resultaat of winstclaim.
 
 ## 7. Integratie bij succes
 

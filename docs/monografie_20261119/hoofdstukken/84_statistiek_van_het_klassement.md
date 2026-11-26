@@ -112,6 +112,47 @@ Dat is 0,002 boven $\mu_1$. Het is klein, maar positief, en het beschermt tegen 
 2. Kies als eerste de hoogste $\hat\mu$.
 3. Kies als tweede de kandidaat die $\mathbb{E}[\max]$ maximaliseert. Dat is meestal de beste **structureel andere** kandidaat, bijvoorbeeld met en zonder expansie, of met en zonder PubChem-kanaal.
 
+## 6. IJking van de ontwikkelpanelen tegen het klassement (26 november)
+
+Paragraaf 1 nam aan dat de vertaling van de toetsopzet naar het klassement zuiver is. Op 26 november zijn er genoeg officiële scores om dat per ontwikkelpanel te controleren. Dat gebeurt op twee manieren. Ligt het **niveau** goed? En komt een **verschil** tussen twee configuraties in dezelfde grootte op het klassement terug?
+
+**Niveaus.**
+
+| Configuratie | T2u zonder T2 | T2u met T2 | H1_PCP300 | Klassement |
+|---|---:|---:|---:|---:|
+| H2e-basis (≈ V22-noBIO5) | 0,3285 | 0,344 | 0,465 | 0,349 |
+| M1, w = 0,06 (≈ V22-M1-only) | — | 0,344 | 0,467 | 0,353 |
+
+Geen van de panelen heeft precies de samenstelling van de inzending:
+
+- de inzending heeft wel een PubChem-kanaal, maar geen tweede generatiestap T2;
+- T2u heeft geen PubChem-kanaal en bevat (in de rechterkolom) T2-kandidaten;
+- H1 heeft het PubChem-kanaal, net als de inzending.
+
+Toch is het beeld duidelijk:
+
+- **T2u zonder T2 ligt ≈ 0,02 onder het klassement.** Dat is ongeveer wat het PubChem-kanaal en de prefilters samen officieel opleverden (V10 → V14: +0,010).
+- **H1 ligt ≈ 0,11 boven het klassement**, terwijl het juist het PubChem-kanaal bevat.
+
+**Verschillen.**
+
+| Stap | Panel | Ontwikkelwinst | Op het klassement | Verhouding |
+|---|---|---:|---:|---:|
+| PubChem-kanaal PC150 tegen E1 (V10 → V12) | H1 | +0,097 | +0,007 | ≈ 0,07 |
+| Priorbewust prefilter PCP300 tegen PC150 (V12 → V14) | H1 | ≈ +0,016 | +0,003 | ≈ 0,2 |
+| H2b-rangschikker (V14 → V16) | H1 / gegenereerde kandidaten | +0,041 / +0,026 | +0,005 | ≈ 0,12–0,19 |
+| Taxonomisch masker M1, w = 0,06 (V22-noBIO5 → V22-M1-only) | T2u / H1 | +0,0004 / +0,0026 | +0,004 | ≈ 1,5–10 |
+
+**Duiding.**
+
+1. **Het mechanisme achter H1.** In H1 behoudt een nieuwe waarheid die via PubChem binnenkomt haar eigen documentatieprior uit de PubChem-laag. De nieuwe waarheden van H1 zijn goed gedocumenteerde trainingsmoleculen, dus die prior tilt ze omhoog. Dat is dezelfde soort vertekening die in november de T9-proxy te optimistisch maakte (paragraaf 1, aanvulling 23-11).
+2. **Klasse 3 op de test is veel moeilijker dan op H1.** Met de klassegewichten van hoofdstuk 49 (0,25/0,20/0,55) volgt een rekenvoorbeeld. Neem aan dat klasse 1 en 2 één op één overdragen, met de T2u-waarden 0,71 en 0,60. Dan geeft 0,353 = 0,25·0,71 + 0,20·0,60 + 0,55·$m_3$ een klasse-3-MRR van $m_3 \approx 0{,}10$ op de test. Op H1 is dat 0,30, op T2u met T2 0,08–0,09. Dit is een aanname-afhankelijke schatting, geen meting; de klassegewichten zelf zijn niet onafhankelijk bevestigd.
+3. **Een ontwikkelwinst die via PubChem-kandidaten in klasse 3 binnenkomt, verdampt grotendeels op het klassement.** Een herweging die alle klassen raakt (M1) doet dat niet. Een plan dat zijn punten uit klasse 3 via PubChem verwacht (hoofdstuk 47), rekent dus met een te gunstig panel.
+4. **Werkregel vanaf 26 november.** Voorspellingsvensters voor inzendingen worden op T2u-niveau gezet. H1-verschillen gelden als optimistische bovengrens.
+5. **Nog niet geijkt.** Hoe een *verschil* op T2u doorvertaalt, is nog niet gemeten. Twee vooraf vastgelegde toetsen vullen dat aan:
+   - de ablatie V23a-noPC, die het PubChem-kanaal op het huidige systeem uitschakelt (AUDIT 26-11);
+   - een inzending van T2 zodra een variant de eigen regel haalt (zcode Z4: +0,015 op T2u, klasse 2 net onder de grens).
+
 *Bronnen:*
 
 - Blum, A. & Hardt, M. (2015). The Ladder: a reliable leaderboard for machine learning competitions. *Proceedings of the 32nd International Conference on Machine Learning*.
