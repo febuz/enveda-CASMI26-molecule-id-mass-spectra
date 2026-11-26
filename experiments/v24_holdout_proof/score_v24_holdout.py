@@ -58,7 +58,7 @@ def main():
         ap.add_argument('--'+n, type=Path, required=True)
     ap.add_argument('--panels', type=Path, action='append', default=[]); ap.add_argument('--split', default='HOLDOUT')
     ap.add_argument('--t2u', type=Path, action='append', default=[]); ap.add_argument('--h1', type=Path, action='append', default=[])
-    ap.add_argument('--validate', action='store_true'); ap.add_argument('--knob-delta', type=float, default=None); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--tag', default='default')
+    ap.add_argument('--validate', action='store_true'); ap.add_argument('--knob-delta', default=''); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--tag', default='default')
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     from analyze_v3 import with_gid
@@ -127,9 +127,9 @@ def main():
     t2x = df.filter(~(t2row & pl.col('_pic')))
     rep['population']['t2_rows_dropped_by_b7'] = int(df.filter(t2row & pl.col('_pic')).height)
     VARS = {'V24_eq': df, 'V24x_eq': t2x}
-    if a.knob_delta is not None:   # parent-prior offset knob (AUDIT 'parent-prior offset knob'): shift expansion/T2 rows by (1 - delta)
-        is_exp_any = pl.col('expansion').fill_null(False) | t2row
-        VARS['V24x_knob'] = t2x.with_columns(pl.when(is_exp_any).then(pl.col('pop_e1')+(1.0-a.knob_delta)).otherwise(pl.col('pop_e1')).alias('pop_e1'))
+    is_exp_any = pl.col('expansion').fill_null(False) | t2row
+    for kd in [float(x) for x in (a.knob_delta or '').split(',') if x.strip()]:   # AUDIT 'HOLDOUT test of the expansion/T2 prior penalty'
+        VARS[f'V24x_d{kd:g}'] = t2x.with_columns(pl.when(is_exp_any).then(pl.col('pop_e1')+(1.0-kd)).otherwise(pl.col('pop_e1')).alias('pop_e1'))
     A0 = score(no_t2); rng = np.random.default_rng(SEED); rep['arms'] = {}
     ALL = {vn: score(vd) for vn, vd in VARS.items()}
     A = {f'{arm}|{vn}': ALL[vn][arm] for vn in ALL for arm in ALL[vn]}
@@ -144,6 +144,15 @@ def main():
                             'lo90': float(np.quantile(boots, .05)), 'hi90': float(np.quantile(boots, .95)), 'n': {c: int(len(byc[c])) for c in W},
                             'changed_queries': int(sum(int((np.abs(byc[c]) > 1e-12).sum()) for c in W))}
         log(stage='arm', arm=arm, d_lb=d, lo90=rep['arms'][arm]['lo90'], d_class=dcls)
+    rep['knob_vs_V24x'] = {}
+    for arm in ('H2e', 'H2e_M1w28'):
+        for vn in [v for v in VARS if v.startswith('V24x_d')]:
+            J = ALL['V24x_eq'][arm].rename({'rr': 'b'}).join(ALL[vn][arm].rename({'rr': 'x'}), on=['key', 'cls'], how='full', coalesce=True).fill_null(0.)
+            byc = {c: J.filter(pl.col('cls') == c).select((pl.col('x')-pl.col('b')).alias('d'))['d'].to_numpy() for c in W}
+            bt = np.asarray([sum(W[c]*rng.choice(byc[c], len(byc[c])).mean() for c in W if len(byc[c])) for _ in range(a.boot)])
+            dc = {c: float(byc[c].mean()) if len(byc[c]) else 0. for c in W}
+            rep['knob_vs_V24x'][f'{arm}|{vn}'] = {'d_lb': sum(W[c]*dc[c] for c in W), 'd_class': dc, 'lo90': float(np.quantile(bt, .05)), 'hi90': float(np.quantile(bt, .95))}
+            log(stage='knob', arm=arm, variant=vn, **rep['knob_vs_V24x'][f'{arm}|{vn}'])
     rep['seconds'] = round(time.monotonic()-t0); rep['pandas_imported'] = sys.modules.get('pandas') is not None
     (a.out/f'v24_holdout_{a.tag}.json').write_text(json.dumps(rep, indent=1, default=float)); log(stage='done')
 
