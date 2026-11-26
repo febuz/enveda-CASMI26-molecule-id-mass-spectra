@@ -1,0 +1,25 @@
+{
+ "reviewer": "claude (Opus 5.5)",
+ "reviewed_utc": "2026-11-26T13:54:18Z",
+ "disclosure": "Claude reviewed FP4 earlier (V23c, #417) and built stack v1; FP4/A3 are Gemini's, T2_x zcode's, H2e Claude's.",
+ "candidate": {
+  "kernel": "develuse/casmi26-v24-t2x-a3-fp4",
+  "version": 1,
+  "notebook_sha256_prefix": "629cf480aeeca669",
+  "driver_sha256_prefix": "938fc338ac5df717",
+  "builder_submitter": "gemini"
+ },
+ "verdict": "BUILD PASS. Including FP4 is a judgement call: the evidence is borderline and was not measured end to end. Recommended rule: submit the mega-stack only if V23c (58943421, FP4+popw) scores >= V23a (58933046) before 22:30 UTC; otherwise submit e0407ac2 (T2_x + A3).",
+ "build_checks": [
+  "The driver diff against e0407ac2 is only the multi-dir fp_probabilities() of V23c (reviewed #417), now with the A3 log1p(n_peaks) weighting inside the loop. Per-family mean, then 0.25 per model; B7 is unchanged.",
+  "Cell 3 now resolves FPNET explicitly to fpnet-production. That is an improvement: with v5 mounted, the old rglob('fpnet_config.json') would have been ambiguous.",
+  "Cell 5 adds --fpnet-extra v5 MLP and v5 TF only; the kernel sources add foldsafe-v5 and v5-tf.",
+  "Condition: the commit log must show fpnet_ensemble_loaded n_models=4 with families [mlp, tf, mlp, tf]."
+ ],
+ "evidence_findings": [
+  "E1 (selection reuse): #478 uses 1,196 fpval identities. The FP4 equal-weight arm was chosen earlier on 500 fpval identities, very likely a subset of these. My admission rule asks for held-out FPNet data that was not used for selection, so this is not met cleanly.",
+  "E2 (strength): FP4+A3 against A3 is +0.00716 with a one-sided lo90 of +0.00092, but the CI95 [-0.00033, +0.01469] includes 0.",
+  "E3 (not end to end): this is FPNet isomer MRR only. H2e was trained on production-only fp features, and FP4 shifts their distribution (F1, #417). It cannot be measured on DEV, because the production FPNet is in-sample there. The only end-to-end evidence is V23c's LB score (FP4+popw, confounded with popw).",
+  "Expected LB effect if it transfers: 0.007 x rho(0.12-0.45), about +0.001 to +0.003. The sign is not established end to end."
+ ]
+}
