@@ -87,15 +87,20 @@ def run_part(p):
             '--t2-k', '80', '--t2-two-step-top', '20', '--novel-hide', 'truth',
             '--pubchem-layer', str(LAYER), '--pubchem-k', '500', '--pubchem-popw', '0.3', '--pubchem-k2', '300']
     return p, isolated(Wp, 'harness_t9_fresh.py' if SPLIT == 'FRESHDEV' else 'harness_t9_np.py', args, f'harness_{SPLIT}_p{p}.log', 41500), o
-with ThreadPoolExecutor(NP_) as ex:
+RAM_GB = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 1e9
+PAR = max(1, min(NP_, int(RAM_GB // 16)))   # one harness part needs ~12-16 GB; standard Colab CPU has ~13 GB
+log(stage='parallelism', ram_gb=round(RAM_GB, 1), parts=NP_, parallel=PAR)
+with ThreadPoolExecutor(PAR) as ex:
     res = list(ex.map(run_part, range(NP_)))
 log(stage='harness', results=[(p, rc) for p, rc, _ in res])
-assert all(rc == 0 for _, rc, _ in res), 'harness part failed'
-if SPLIT == 'TRAIN':   # H2h: panels only
+if SPLIT == 'TRAIN':   # H2h: panels only; archive every successful part even if another failed
     with tarfile.open(OUT/f'panels_{SPLIT}.tar.gz', 'w:gz') as tf:
-        for _, _, o in res:
-            tf.add(str(o), arcname=o.name)
-    log(stage='done', seconds=round(time.time()-T0)); sys.exit(0)
+        for _, rc_, o in res:
+            if rc_ == 0:
+                tf.add(str(o), arcname=o.name)
+    log(stage='done', ok_parts=[p for p, rc_, _ in res if rc_ == 0], seconds=round(time.time()-T0))
+    sys.exit(0 if all(rc_ == 0 for _, rc_, _ in res) else 3)
+assert all(rc == 0 for _, rc, _ in res), 'harness part failed'
 S1 = BASE/'src_score'; shutil.copytree(W, S1, ignore=shutil.ignore_patterns('allowed_packages', '__pycache__'), dirs_exist_ok=True)
 sargs = ['--train', str(TRAIN), '--t1', str(T1D), '--out', str(OUT/'score'), '--k', '50', '--pool', '4', '--workers', str(os.cpu_count() or 4)]
 for _, _, o in res:
