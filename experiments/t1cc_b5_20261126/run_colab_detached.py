@@ -34,11 +34,11 @@ try:
     if rc != 0:
         rc, out = colab('new', '-s', SESS, timeout=900)
     log(stage='new', rc=rc, msg=out[-200:]); assert rc == 0, 'no VM'
-    rc, out = colab('upload', '-s', SESS, str(Path.home()/'.kaggle/access_token'), '/root/.kaggle/access_token', timeout=300)
-    log(stage='token', rc=rc); assert rc == 0, 'token upload failed'
+    rc, out = colab('upload', '-s', SESS, str(Path.home()/'.kaggle/access_token'), '/content/kaggle_access_token', timeout=300)
+    log(stage='token', rc=rc, msg='' if rc == 0 else out[-200:]); assert rc == 0, 'token upload failed'
     rc, out = colab('upload', '-s', SESS, str(R/'experiments/t1cc_b5_20261126/worker_t1cc.py'), '/content/worker_t1cc.py', timeout=600)
     log(stage='upload', rc=rc); assert rc == 0, 'worker upload failed'
-    launch = ("import os, subprocess\nos.chmod('/root/.kaggle/access_token', 0o600)\n"
+    launch = ("import os, subprocess, shutil\nos.makedirs('/root/.kaggle', exist_ok=True)\nif os.path.exists('/content/kaggle_access_token'): shutil.move('/content/kaggle_access_token', '/root/.kaggle/access_token')\nos.chmod('/root/.kaggle/access_token', 0o600)\n"
               f"env = {{**os.environ, 'SPLIT': {SPLIT!r}, 'CAP': {CAP!r}, 'PYTHONUNBUFFERED': '1'}}\n"
               "subprocess.Popen(['python3', '/content/worker_t1cc.py'], stdout=open('/content/t1cc_run.log', 'w'), stderr=subprocess.STDOUT, env=env, start_new_session=True)\n"
               "print('launched')\n")
