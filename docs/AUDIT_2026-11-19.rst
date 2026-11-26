@@ -3256,3 +3256,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Variants.** Only the truth variant, at cap 300. A small cap-20 smoke runs first on a separate VM, because the worker is untested.
   * **Scorer and worker:** ``score_v24_holdout.py`` (B7 and knob arms added) and ``worker_v24_holdout.py`` (sha ``41ad00ae…``, env CAP and KNOB_DELTA).
   * **Not covered.** τ is still not measured; any leaderboard probability keeps the stated mapping.
+* *Knob result: not admitted* (Claude, 26-11, 13:02 UTC; ``reports/knob_parent_delta_20261126/knob_parent_delta.json``; run on Colab CPU).
+
+  * **Parity:** exact. The maximum absolute deviation is 0.0, and the recomputed LB equals the stored 0.358324.
+  * **Results:**
+
+    +------------+------------------+----------------+--------------------+----------+----------+----------+
+    | Arm        | Pick (each half) | Cross-fit dLB  | 90% interval       | Class 1  | Class 2  | Class 3  |
+    +============+==================+================+====================+==========+==========+==========+
+    | joint      | δ = 2.0          | +0.0027        | [+0.0011, +0.0047] | +0.0016  | +0.0015  | +0.0037  |
+    +------------+------------------+----------------+--------------------+----------+----------+----------+
+    | t2only     | δ = 2.0          | +0.0019        | lo90 +0.0003       |          |          |          |
+    +------------+------------------+----------------+--------------------+----------+----------+----------+
+  * **Verdict:** not admitted, because dLB is below the pre-registered +0.006. The bar is not moved.
+  * **The trend.** The effect rises monotonically over δ ∈ {−1 … 2}, and the pick sits at the grid edge. So extra prior penalty on expansion and T2 rows helps every class: the generated candidates are over-promoted.
+* *Pre-registration: HOLDOUT test of the expansion/T2 prior penalty* (same time, before any HOLDOUT output exists).
+
+  * **Arms** in the HOLDOUT truth variant, on top of V24x_eq: δ ∈ {2, 3, 4}, joint, through the driver's existing ``--parent-prior-delta``.
+  * **Confirmation rule.** The smallest δ is taken whose paired dLB against V24x_eq is ≥ +0.002, with the lower bound of its 90% interval above 0 and classes 1 and 2 ≥ −0.003.
+  * **Inclusion.** The confirmed δ goes to Gemini as a one-argument V24 change, but only if it arrives before the 17:00 UTC freeze. Otherwise it is registered for 27-11.
