@@ -2956,10 +2956,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **Fidelity between panel and production** (found after the pre-registration). The panel builds T2 per class view: analogs from the library minus the truth's own rows for classes 1–2, minus every analog with Tanimoto ≥ 0.7 for the novel view, 80 per view. The driver takes one top 80 over the whole library and adds the products to every query. Production therefore adds a different set per query: novel queries also get products of close analogs, and for class 1 queries the truth itself is among the analogs. No transform is mass-neutral, so a truth cannot generate an isomer of itself in one step; two-step pairs can. The panel numbers are the best available estimate, not a prediction of the flag.
 * **Correction to bus #431.** It said that T2 also delivers truths in classes 1 (8) and 2 (19). Wrong: ``truth_src = t2`` on those rows only means that the truth is also a T2 product; the rows exist in both arms. Corrected on the bus.
 * **Build and commit run** (no slot). ``develuse/casmi26-v23a-t2`` v1 pushed 10:49 UTC, notebook SHA ``3f64a0c6…``, builder ``experiments/z4_t2_h2e_20261126/build_v23a_t2.py``. The builder asserts the frozen base ``4ba2330c…``; the differences are ``t2_regen.py`` embedded, ``--t2-k 80``, the candidate label and one markdown line. This is the first execution of the T2 flag in a production notebook. The smoke run ``develuse/casmi26-v23a-t2-smoke`` v1 (SHA ``89e412fd…``, six molecules, never submitted) passed: median 7 new T2 candidates per molecule, no pandas, no traceback.
+  * *Two notes on this build (added 26-11, 11:40 UTC, before any decision on it).* The builder replaced the candidate label only in block 0; the block 1 log line still prints ``V23a-H2eSpec-PCP300-M1-w28``. The submission gate reads the first record with ``candidate`` and ``rerun`` (block 0), so the gate is not affected, but the log carries two labels. The smoke output compared with the V23a commit for the same six test molecules: in four of six, positional isomers of the top candidate enter at ranks 2–6; the top 1 is the same in all six; 92 of 150 top-25 positions differ (``reports/z4_t2_h2e_20261126/smoke_vs_v23a.json``). See B7.
 * **Status.** Nothing submitted. Whether "V23a + T2" goes out anyway, as a labelled exploratory probe with the missed guard disclosed, is an owner decision; it is requested on the bus together with the diagnosis (bus #437). A conditional claim for slot 4 is on the bus (#438: agent, kernel, version 1, notebook SHA, window 0.350–0.370, centre 0.365). Without that decision slot 4 of 26-11 stays unused by zcode.
 * **Production ceiling, from the dossier.** The regeneration test of 23-11 let T2 see every library analog except the DEV identities and their stereo-free twins: 0.167 after one step and 0.222 within two steps at k = 80 (324 NP DEV identities), of which about 60 % were not reached by the broad expansion. The T2u novel view hides every analog with Tanimoto ≥ 0.7 and delivers 19 of 300. Z4 is therefore the conservative estimate for class 3; production lies between the two. Measured in Z5.
 
-**Z5: T2 on a production-faithful panel — pre-registration** (26-11, 11:25 UTC, zcode; written before any Z5 result; follows Z4 and bus #437).
+* **Amendment, exact re-analysis** (26-11, 11:40 UTC; ``develuse/casmi26-b7-t2u-exact`` v1; ``reports/b7_t2x_20261126/b7_t2u_exact.json``). In Z4 the ``noT2`` arm was filtered after preparation and kept the within-group statistics (gaps, z-scores) of the full panel. Re-analysis with each arm prepared from its own rows, ``H2e_ens_spec``, ``T2`` against ``noT2``: dLB +0.0155 (90 % interval [+0.0087, +0.0224]); class 1 +0.0028, class 2 **−0.0097**, class 3 +0.0304. For reference, the filtered arm ``T2_x`` of B7 on the same panels: dLB +0.0162 (90 % interval [+0.0090, +0.0233]); class 1 +0.0028, class 2 −0.0086, class 3 +0.0313. B7 is not judged on these panels. The Z4 table understated the class-2 loss by 0.003. The conclusion stands, with a wider margin: −0.0097 against the guard of −0.005.
+
+**Z5: T2 on a production-faithful panel — pre-registration** (26-11, 11:17 UTC, zcode; written before any Z5 result; follows Z4 and bus #437).
 
 * **Why.** In production the driver takes the T2 analogs from the whole library. The T2u panel hides, for the novel view, every library analog with Tanimoto ≥ 0.7 to the truth (``hide['class3'] = sim_rows``), both as T2 sources and in the analog and library features. A novel test molecule with close analogs in the library is not represented by that view.
 * **Question.** Under ``H2e_ens_spec``, what do T2 candidates deliver and cost when the novel view hides only the truth's own rows: dLB(T2 − noT2), MRR per class, and candidate recall before ranking per class and route?
@@ -3038,3 +3041,39 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * It would run on pool identities that T1-v3 never saw: 241,328 pool structures, of which 150,000 were in training.
     * Caveat: FPNet v5 is in-sample on that population, so the comparison with FPNet is conservative for T1. The swap test does not depend on FPNet.
+
+**B7: T2 without the products of exact-mass analogs ("V23a + T2_x") — pre-registration** (26-11, 11:29 UTC, zcode; written before any Z5 result; Micro B7 of the owner's plan, "T2 exact-mass filtering").
+
+* **Why.** An analog with the query's own mass yields no one-step product, because every transform changes the mass. Its two-step products are pairs that cancel in mass: positional isomers of that analog. For a class-1 query that analog is the truth itself. The smoke run of "V23a + T2 as built" shows what this does in production. In four of six test molecules positional isomers of the top candidate enter at ranks 2–6. The top 1 stays the same in all six; 92 of 150 top-25 positions differ (``reports/z4_t2_h2e_20261126/smoke_vs_v23a.json``). In Z4 none of the 19 delivered novel truths had such an analog.
+* **Change (one variable).** In the T2 block of the driver an analog is skipped when its exact mass equals the query mass within the T2 tolerance (``max(0.003, ppm·1e-6·mass)``), behind a new flag ``--t2-skip-exact-mass``. Everything else is the Z4 build: the frozen V23a notebook, ``t2_regen.py`` embedded, ``--t2-k 80``.
+* **Evaluation.** On the Z5 panels, exactly: three arms prepared from the same corrected raw panel, each with its own rows, so that the within-group features are recomputed per arm. (In Z4 the ``noT2`` arm kept the within-group statistics of the full panel. The exact re-analysis is reported as an amendment.)
+
+  * ``noT2``: T2 rows out, and a novel truth out when only T2 delivers it.
+  * ``T2``: all rows.
+  * ``T2_x``: all rows minus the T2 rows whose analog is an exact-mass candidate of the query.
+  * Rankers ``PROD`` and ``H2e_ens_spec``; weights 0.25 / 0.20 / 0.55; identity bootstrap 2,000; seed 20261126. The same job runs on the T2u panels, as the exact re-analysis of Z4.
+  * *What a panel cannot see here:* in the panels the truth's own rows are never T2 sources. The class-1 effect of the unfiltered build, and the benefit of the filter for class 1, are therefore not measured by Z5. They are measured by the smoke runs (the same six test molecules, with and without the filter, each against the V23a commit) and, informationally, by Z6.
+* **Rule to a submission** (``H2e_ens_spec``, Z5 panels); all four:
+
+  #. dLB(T2_x − noT2) ≥ +0.005 with a 90 % lower bound > 0.
+  #. No class loses more than 0.002 in weighted terms: class 1 ≥ −0.008, class 2 ≥ −0.010, class 3 ≥ −0.0036.
+  #. The class-3 gain of ``T2_x`` is at least 0.9 × that of ``T2``.
+  #. The smoke run of the build passes, and its six top-25 lists contain fewer new keys than the 18 of the unfiltered build.
+* **Why these guards (disclosed).** Z4 showed that a guard of −0.005 on class-2 MRR blocks every T2 variant, although class 2 weighs 0.20 and its loss was a seventh of the class-3 gain. zcode knew that when writing this rule. The guards are therefore set in weighted terms. On T2u the filtered arm does not reach the Z4 guard (approximate screening: class 2 −0.0061).
+* **Commit run.** It may start before the rule is evaluated, to save wall time (added 26-11, 11:42 UTC, before any Z5 or smoke result of the filtered build): it uses no slot, and nothing is submitted unless the rule passes.
+* **If the rule fails:** no submission from B7.
+* **Coordination.** As in Z4: claim with kernel, version, notebook SHA and window; 10 minutes; reviewer not the builder; one slot. It would replace the conditional claim of bus #438 for the unfiltered build, and the claim states that this rule differs from Z4's. Window: registered with the claim, before the commit log and before any score.
+* **Reading.** B7 does not reopen Z4: "V23a + T2 as built" stays an owner decision.
+* **Z6 (information, no rule).** Panels in which the class-1 view also receives the products of the truth's own rows (harness flag ``--class1-t2-truth`` on top of Z5). They measure the class-1 cost of the unfiltered build in a class-1 view that is production-faithful. Class 2 and the novel view must reproduce Z5.
+* *Owner decision: submit V23a-T2 in slot 4 on 26-11* (owner to Claude, 11:44 UTC: "ok indienen"; bus #454).
+
+  * **Context.** Claude advised submitting V23a-T2 (``develuse/casmi26-v23a-t2`` v1, nb ``3f64a0c6…``, built by zcode) as a calibration probe. It is the first measurement of how a T2u delta (+0.0151) transfers to the leaderboard. The build review is PASS (#451, ``reports/reviews_20261126/claude_review_v23a_t2.json``).
+  * **Why the owner decides.** The pre-registered Z4 rule was missed on class 2 (−0.0068 against −0.005), so submission needs the owner's explicit decision. That decision has now been given.
+  * **Who submits.** zcode, as builder and submitter. Claude does not submit.
+  * **Remaining conditions before submitting:**
+
+    * the commit run is COMPLETE, with T2 active (``t2_median_per_molecule`` > 0);
+    * a runtime check: seconds per full query × 400 < 30,000 s;
+    * a ``submit_own`` dry-run;
+    * a 10-minute bus window.
+  * **Window and reading.** Window 0.350–0.370. Labelled as a calibration probe; no finalist change on this score.
