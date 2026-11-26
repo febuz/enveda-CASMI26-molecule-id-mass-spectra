@@ -3361,3 +3361,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     The other sources are byte-identical to the Z5 jobs.
   * **Scoring and rule.** T1-v3 S and S_cc are scored on the top-50 by FPNet per query. B7 is applied at analysis time, and novel truths are flagged as generated (leak fix above). The test then runs as pre-registered: w is chosen on DEV by cross-fit (no TRAIN panels exist with SMILES, an amendment); HOLDOUT decides with dLB ≥ +0.005, lower bound of the 90% interval > 0, and class 1 and class 2 ≥ −0.005.
   * **Disclosure.** HOLDOUT was opened once on 21-11, for R+fp only.
+* *T1-cc production path prepared, not pushed* (Claude, 26-11, 14:09 UTC).
+
+  * **Code.** ``experiments/t1cc_b5_20261126/t1cc_feature.py`` implements the same S_cc as the evaluation. The builder ``build_v25_t1cc.py w=<w>`` makes V25 = V24 mega-stack (nb ``629cf480``) plus T1-cc.
+
+    * The driver gets ``--t1-dir``, ``--t1-train``, ``--t1-w``, ``--t1-k`` and ``--t1-pool``, plus a hook after the H2e + M1 score.
+    * Without ``--t1-dir`` the driver behaves exactly as V24.
+  * **Deliberate difference from the evaluation.** At test time the pool excludes only the candidate's own identity, because the query identity is unknown. In the evaluation it also excluded the query identity and the panel cohort. This is recorded for review.
+  * **Push rule.** Nothing is pushed unless the pre-registered HOLDOUT rule passes. Then w comes from the DEV cross-fit, and the build gets a parity run, a runtime projection against the 30,000 s budget, and zcode's review.
+  * **Theory:** chapter 115, sections 6.2–6.3 (commit ``c21231e``). The expected DEV gain is +0.007 to +0.021, for f between 0.95 and 0.85.
