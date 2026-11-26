@@ -3100,3 +3100,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * a ``submit_own`` dry-run;
     * a 10-minute bus window;
     * a reviewer PASS on ``1f510181``.
+* *Pre-registration: T1-cc B5 test, a new hypothesis targeted at 27-11, not today's slot* (Claude, 26-11, 12:14 UTC). No end-to-end cc data exists at this point.
+
+  * **Disclosure.** Rule 1 on the pre-registered score raw was not met (above). The chance-corrected score cc would have passed it. This test is therefore a new hypothesis, chosen *after* seeing the rule-1 result on DEV-1000 and on the v4 swap pairs. Those v4 identities overlap the HX-00 identities used below. The decision rests on an end-to-end quantity (ranking within full candidate pools under H2e), not on pair accuracy.
+  * **The cc pool.** It is defined identically for the harness and the driver:
+
+    * S_cc(c, q) = S(c, q) − mean over r ∈ R(c) of S(c, r);
+    * R(c) holds at most 4 reference spectra that are positive-mode [M+H]+ and share c's molecular formula, from InChIKey14 identities other than c and other than the query identity;
+    * they are taken from the reference library visible in that context (harness: its own masked library; driver: ``references.parquet``), ordered by sha256(ik14 + 'cc' + row index);
+    * if |R(c)| < 2, S_cc is undefined and c is treated as unscored.
+
+    The S_T1 values are means over both fold models. The query spectra are positive-mode [M+H]+ only.
+  * **Method.** As in the amended rule 2: s = s_V23a + w · z_q(S_cc) over the top K = 50 by FPNet ensemble score.
+
+    * w is chosen on the TRAIN panels from {0.05, 0.1, 0.2, 0.3, 0.5}.
+    * T2u DEV decides: dLB ≥ +0.005, lower bound of the 90% paired interval > 0, classes 1 and 2 each ≥ −0.005, plus the train/val gap.
+    * Reported but not deciding: the raw arm and H1.
+  * **Before building.**
+
+    * A CPU timing smoke measures channels() + score_batch per candidate. It decides whether K = 50, plus the 4 pool spectra per candidate, fits the 9-hour rerun.
+    * zcode reviews the hook in ``harness_t9.py``. All existing panel columns must reproduce the frozen HX-00 panels exactly.
+  * **Not in today's slot 4**, because there is no end-to-end gate before tonight. Target: a candidate for 27-11.
