@@ -4,9 +4,12 @@ Usage: python run_colab_detached.py SPLIT [CAP]"""
 import json, subprocess, sys, time, tempfile
 from pathlib import Path
 
+import os
 SPLIT = sys.argv[1]; CAP = sys.argv[2] if len(sys.argv) > 2 else '300'
+WORKER = os.environ.get('WORKER', 'worker_t1cc.py'); EXTRA_UP = [x for x in os.environ.get('UPLOAD', '').split(',') if x]
+DOWNS = [x for x in os.environ.get('DOWNLOADS', '').split(',') if x]
 C = [str(Path.home()/'.local/bin/colab'), '--auth=oauth2']
-R = Path.home()/'Documents/CASMI2026'; OUT = R/f'reports/t1cc_b5_20261126/colab_{SPLIT}_cap{CAP}'; OUT.mkdir(parents=True, exist_ok=True)
+R = Path.home()/'Documents/CASMI2026'; OUT = R/f"reports/t1cc_b5_20261126/colab_{os.environ.get('TAG', SPLIT)}_cap{CAP}"; OUT.mkdir(parents=True, exist_ok=True)
 CFG = OUT/'colab_session_state.json'; SESS = f"claude-t1cc-{SPLIT.lower()}-{time.strftime('%H%M%S', time.gmtime())}"
 
 
@@ -36,8 +39,10 @@ try:
     log(stage='new', rc=rc, msg=out[-200:]); assert rc == 0, 'no VM'
     rc, out = colab('upload', '-s', SESS, str(Path.home()/'.kaggle/access_token'), '/content/kaggle_access_token', timeout=300)
     log(stage='token', rc=rc, msg='' if rc == 0 else out[-200:]); assert rc == 0, 'token upload failed'
-    rc, out = colab('upload', '-s', SESS, str(R/'experiments/t1cc_b5_20261126/worker_t1cc.py'), '/content/worker_t1cc.py', timeout=600)
+    rc, out = colab('upload', '-s', SESS, str(R/'experiments/t1cc_b5_20261126'/WORKER), '/content/worker_t1cc.py', timeout=600)
     log(stage='upload', rc=rc); assert rc == 0, 'worker upload failed'
+    for up in EXTRA_UP:
+        rc, out = colab('upload', '-s', SESS, up, '/content/'+Path(up).name, timeout=1800); log(stage='upload_extra', file=Path(up).name, rc=rc); assert rc == 0
     launch = ("import os, subprocess, shutil\nos.makedirs('/root/.kaggle', exist_ok=True)\nif os.path.exists('/content/kaggle_access_token'): shutil.move('/content/kaggle_access_token', '/root/.kaggle/access_token')\nos.chmod('/root/.kaggle/access_token', 0o600)\n"
               f"env = {{**os.environ, 'SPLIT': {SPLIT!r}, 'CAP': {CAP!r}, 'PYTHONUNBUFFERED': '1'}}\n"
               "subprocess.Popen(['python3', '/content/worker_t1cc.py'], stdout=open('/content/t1cc_run.log', 'w'), stderr=subprocess.STDOUT, env=env, start_new_session=True)\n"
@@ -63,7 +68,7 @@ try:
             log(stage='poll', out=out[-900:]); last = out
         if 'DEAD' in out:
             break
-    for f in (f'/content/t1cc/out/rows_{SPLIT}.parquet', '/content/t1cc/out/score/t1cc_scores.parquet', '/content/t1cc/out/score/timing.json', '/content/t1cc_run.log',
+    for f in DOWNS or (f'/content/t1cc/out/rows_{SPLIT}.parquet', '/content/t1cc/out/score/t1cc_scores.parquet', '/content/t1cc/out/score/timing.json', '/content/t1cc_run.log',
               f'/content/t1cc/out/harness_{SPLIT}_p0.log', f'/content/t1cc/out/t1cc_score_{SPLIT}.log', f'/content/t1cc/out/panels_{SPLIT}.tar.gz'):
         rc, out = colab('download', '-s', SESS, f, str(OUT/Path(f).name), timeout=1800)
         log(stage='download', file=Path(f).name, rc=rc)
