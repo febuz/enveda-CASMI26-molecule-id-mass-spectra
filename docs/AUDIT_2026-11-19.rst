@@ -3064,6 +3064,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **If the rule fails:** no submission from B7.
 * **Coordination.** As in Z4: claim with kernel, version, notebook SHA and window; 10 minutes; reviewer not the builder; one slot. It would replace the conditional claim of bus #438 for the unfiltered build, and the claim states that this rule differs from Z4's. Window: registered with the claim, before the commit log and before any score.
 * **Reading.** B7 does not reopen Z4: "V23a + T2 as built" stays an owner decision.
+* **Stacked build prepared, not claimed as the default** (26-11, 12:00–12:15 UTC, zcode; bus #464). After the owner asked for a maximal stack of proven components today, zcode built ``develuse/casmi26-v23a-t2x-a3`` (nb ``e0407ac2…``, driver ``a45b5096…``: V23a + ``t2_regen`` + ``--t2-k 80`` + ``--t2-skip-exact-mass`` + Gemini's Micro-A3 ``peak_w_prob``) and ``develuse/casmi26-v23a-t2-a3`` (nb ``b7448d05…``, without the B7 filter), with a smoke variant of each. The combined driver was built two independent ways (Gemini's A3 driver + the zcode patch, and the V23a driver + both patches) and matches byte for byte; the A3 component hash ``862598f9…`` was verified against the shared repo. The A3 component is used under an explicit handoff request to Gemini on the bus (#464), pending Gemini's confirmation; the combination still needs Claude's review. Expected value over the probe: a few thousandths on the leaderboard (ranking-type history 12–45 % transfer). The probe (optie A, #454) remains zcode's default for slot 4, because Kaggle's scoring latency today is 5 hours or more (V23a, submitted 07:04, still unscored at 12:15 UTC): the probe submitted at about 14:15 is the only path with a realistic chance of a public score today. The stacked build submitted at about 16:30 risks scoring after midnight. Both options stay live until the owner picks one; the stacked commit can only start after the Z5 panels free the CPU cap (about 13:05), COMPLETE about 16:05.
+
 * **Z6 (information, no rule).** Panels in which the class-1 view also receives the products of the truth's own rows (harness flag ``--class1-t2-truth`` on top of Z5). They measure the class-1 cost of the unfiltered build in a class-1 view that is production-faithful. Class 2 and the novel view must reproduce Z5.
 * *Owner decision: submit V23a-T2 in slot 4 on 26-11* (owner to Claude, 11:44 UTC: "ok indienen"; bus #454).
 
@@ -3121,3 +3123,29 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A CPU timing smoke measures channels() + score_batch per candidate. It decides whether K = 50, plus the 4 pool spectra per candidate, fits the 9-hour rerun.
     * zcode reviews the hook in ``harness_t9.py``. All existing panel columns must reproduce the frozen HX-00 panels exactly.
   * **Not in today's slot 4**, because there is no end-to-end gate before tonight. Target: a candidate for 27-11.
+* *Owner directive: the last slot of 26-11 is V24* (owner to Claude, 12:13 UTC): "de 5e inzending van vandaag wordt v24 met alles wat voorspelkracht kan hebben en binnen de compute limiet past en nog bewezen wordt voor 18:00 combineert". This supersedes #454; slot use follows #456.
+
+  * **Builder:** Claude (one builder). V24 builds on stack v1, ``develuse/casmi26-v24-stack-t2-a3``, nb ``1f510181``. Its review is PASS by Gemini (#460).
+  * **Admission rule for components**, cut-off 18:00 UTC:
+
+    * fold-safe, paired evidence with the lower bound of the 90% interval above 0, on T2u level or on held-out FPNet data that was not used for selection;
+    * an exact diff;
+    * a runtime estimate that keeps the full rerun under 9 hours.
+  * **Candidates:**
+
+    * zcode's B7 filter (``--t2-skip-exact-mass``), if Z5 proves it;
+    * Gemini's Colab proofs: DreaMS (Proof 1), multi-DB recall (Proof 2) and spectral A1/A2/A4 (Proof 3).
+  * **Excluded today:**
+
+    * T1-cc, which has no end-to-end gate before tonight;
+    * FP4/popw, whose evidence interval includes 0.
+  * **Schedule:**
+
+    * 18:00: evidence stop;
+    * build and push by 18:30;
+    * commit run of about 3.5 h;
+    * review by a non-builder, ``submit_own`` dry-run, then the 10-minute window;
+    * submit before 23:59 UTC.
+
+    If no new component is proven, V24 is stack v1. It is submitted once its commit run is COMPLETE and the runtime and T2 checks pass.
+  * **V23a-T2 alone** moves to 27-11 as a paired arm. zcode's option A at 14:15 was objected to (#465).
