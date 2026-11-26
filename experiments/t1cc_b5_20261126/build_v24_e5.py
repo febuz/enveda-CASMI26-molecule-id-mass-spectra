@@ -51,6 +51,17 @@ drv = once(drv, "                        score = 0.40 * _zn(rank) + 0.30 * _zn(_
            "                            score = 0.40 * _zn(rank) + 0.30 * _zn(_rb) + 0.30 * _zn(_rn) + float(cfg.get('w_pop', 0.)) * pop\n")
 ast.parse(drv)
 lines[i] = f"(PROJECT/'casmi_final.py').write_text({drv!r})\n"; nb['cells'][1]['source'] = lines
+OLD_DRV_SHA = hashlib.sha256(ast.literal_eval(''.join(json.loads((SRC/'notebook.ipynb').read_text())['cells'][1]['source']).splitlines(True)[i][len("(PROJECT/'casmi_final.py').write_text("):].rstrip().rstrip(')')).encode()).hexdigest()
+NEW_DRV_SHA = hashlib.sha256(drv.encode()).hexdigest()
+c5m = ''.join(nb['cells'][5]['source'])
+if OLD_DRV_SHA in c5m:   # keep the recorded source manifest honest
+    nb['cells'][5]['source'] = c5m.replace(OLD_DRV_SHA, NEW_DRV_SHA).splitlines(True)
+print('driver sha', OLD_DRV_SHA[:12], '->', NEW_DRV_SHA[:12], 'manifest updated:', OLD_DRV_SHA in c5m)
+c4 = ''.join(nb['cells'][4]['source'])
+m4 = re.search(r"source_policy_report = validate_sources\((\[.*?\])", c4)
+if 'casmi26-h2g-regularized-ranker' not in m4.group(1):   # the in-notebook policy must cover the added kernel source (submit_own: source_policy_matches_inputs)
+    c4 = c4.replace(m4.group(1), m4.group(1)[:-1] + ", 'develuse/casmi26-h2g-regularized-ranker']", 1)
+nb['cells'][4]['source'] = c4.splitlines(True)
 c3 = ''.join(nb['cells'][3]['source']); c3 = once(c3, "H2E=", "E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json'))\nH2E=")
 nb['cells'][3]['source'] = c3.splitlines(True)
 c5 = ''.join(nb['cells'][5]['source']); c5 = once(c5, "'--h2e-ranker-dir',str(H2E),", "'--h2e-ranker-dir',str(H2E),'--e5-r4-dir',str(E5R4),")

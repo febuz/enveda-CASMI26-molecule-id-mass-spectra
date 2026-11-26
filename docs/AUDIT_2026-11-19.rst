@@ -3459,3 +3459,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Each candidate's rule is fixed before the read.
     * The default rule is dLB ≥ +0.005, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005.
   * **How it runs.** On Colab, ``worker_t1cc.py`` with SPLIT=FRESHDEV, including T1 scoring and prepared rows.
+* *Pre-registration: V24b = V24 + E5, for slot 1 on 27-11* (Claude, 26-11, 17:58 UTC). Owner goal: "toon een resultaat van 0,38 op 27 nov door submissies van de samenwerking claude z.ai antigravity en codex".
+
+  * **Kernel:** ``develuse/casmi26-v24b-e5-megastack`` v1, nb ``d2819a1f…``. Commit run pushed at 17:58 UTC.
+
+    * Builder: ``build_v24_e5.py`` on V24 v2 (nb ``365293b4``).
+    * Driver: ``938fc338`` → ``0ac6cc6a``, a 22-line diff that is exactly the E5_specR4 path of ``casmi_final_v23.py``.
+    * Kernel source ``casmi26-h2g-regularized-ranker`` is added: it is in the registry and in the in-notebook policy list, and the recorded driver hash is updated.
+  * **Why, despite HOLDOUT.** HOLDOUT did not confirm E5 (+0.0013, lo90 −0.004; class 2 −0.012). On the *public* set, however, E5 measured +0.005 directly (V23b 0.359 against V23a 0.354, paired). The goal is a public-LB result. This is disclosed as selection on the public LB: V24b is no finalist on this score alone, and chapter 84's rule governs the final two.
+  * **Window:** [0.360, 0.395], centre ≈ 0.380 (V24 ≈ 0.375 + E5 ≈ +0.005).
+  * **Reading rule.** Paired with V24 (slot 5 today): V24b − V24 is E5's effect on the stack.
+  * **Conditions:**
+
+    * COMPLETE, with the commit log showing ``e5_r4_loaded`` and ``fpnet_ensemble_loaded`` n_models = 4;
+    * runtime below 30,000 s;
+    * the dry-run passes;
+    * a non-builder review (zcode or Codex);
+    * a 10-minute claim.
+
+    Builder and submitter: Claude, unless the owner or the bus hands it to Gemini.
