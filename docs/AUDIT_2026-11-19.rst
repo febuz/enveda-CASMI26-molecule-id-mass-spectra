@@ -3346,3 +3346,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * zcode's review on the exact SHA;
     * a 10-minute bus window;
     * Gemini submits as builder.
+* *Amendment to the T1-cc B5 test: the panels* (Claude, 26-11, 14:01 UTC; target 27-11; nothing has run). Owner: "experimenteer verder … iets waardoor we zelf … boven 0,38 komen".
+
+  * **Panels.** Four Kaggle CPU jobs, ``casmi26-t1cc-panels-{dev,holdout}-p{0,1}``, built by ``experiments/t1cc_b5_20261126/make_panel_jobs.py``.
+
+    * NP-protocol DEV (screening) and HOLDOUT (independent read), 300 identities each.
+    * Production-faithful: PubChem flags k 500 / popw 0.3 / k2 300, T2 k 80 with a two-step top of 20, and ``--novel-hide truth``.
+  * **Harness.** The current repo ``harness_t9.py`` with three anchored edits, each asserted once:
+
+    * zcode's novel-hide;
+    * a ``cand_smiles`` column;
+    * a groups file mapping mid → query spectrum rows.
+
+    The other sources are byte-identical to the Z5 jobs.
+  * **Scoring and rule.** T1-v3 S and S_cc are scored on the top-50 by FPNet per query. B7 is applied at analysis time, and novel truths are flagged as generated (leak fix above). The test then runs as pre-registered: w is chosen on DEV by cross-fit (no TRAIN panels exist with SMILES, an amendment); HOLDOUT decides with dLB ≥ +0.005, lower bound of the 90% interval > 0, and class 1 and class 2 ≥ −0.005.
+  * **Disclosure.** HOLDOUT was opened once on 21-11, for R+fp only.
