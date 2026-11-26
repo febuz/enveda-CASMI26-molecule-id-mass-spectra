@@ -22,12 +22,19 @@ WS = [0.05, 0.1, 0.2, 0.3, 0.5]
 
 def main():
     ap = argparse.ArgumentParser()
-    for n in ('rankers', 'h2e', 'engine', 'pop', 'popfull', 'qnp', 'scores', 'out'):
-        ap.add_argument('--'+n, type=Path, required=True)
-    ap.add_argument('--dev', type=Path, action='append', required=True); ap.add_argument('--holdout', type=Path, action='append', required=True)
+    for n in ('rankers', 'h2e', 'engine', 'pop', 'popfull', 'qnp', 'scores'):
+        ap.add_argument('--'+n, type=Path, default=None)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--dev', type=Path, action='append', default=[]); ap.add_argument('--holdout', type=Path, action='append', default=[])
+    ap.add_argument('--dump-split', default=None, help='prepare one split (DEV or HOLDOUT) from --dev/--holdout panels and write rows_<split>.parquet, then stop')
+    ap.add_argument('--rows', type=Path, action='append', default=[], help='analysis from prepared rows files (rows_DEV.parquet, rows_HOLDOUT.parquet)')
     ap.add_argument('--boot', type=int, default=4000)
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
+    KEEP = ['gid', 'key', 'cls', 'label', '_half', 'base', 's_raw', 's_cc', 'z_s_raw', 'z_s_cc']
+    if a.rows:
+        R = {pl.read_parquet(f).get_column('split')[0]: pl.read_parquet(f) for f in a.rows}
+        return analyze(a, R['DEV'], R['HOLDOUT'], log, t0)
     from analyze_v3 import with_gid
     from analyze_v4 import load
     import analyze_h2b as B
@@ -66,6 +73,17 @@ def main():
         half = {g: int(hashlib.sha256(str(g).encode()).hexdigest(), 16) % 2 for g in df['gid'].unique().to_list()}
         return df.with_columns(pl.col('gid').replace_strict(half, return_dtype=pl.Int8).alias('_half'))
 
+    if a.dump_split:
+        dirs = a.dev if a.dump_split == 'DEV' else a.holdout
+        d = prep(dirs, a.dump_split).with_columns(pl.lit(a.dump_split).alias('split'))
+        d.select(KEEP + ['split']).write_parquet(a.out/f'rows_{a.dump_split}.parquet')
+        log(stage='dumped', split=a.dump_split, rows=d.height, gids=int(d['gid'].n_unique()), with_s_cc=int(d['s_cc'].is_not_null().sum()),
+            truth_with_s_cc=int(d.filter(pl.col('label'))['s_cc'].is_not_null().sum()), truths=int(d['label'].sum()))
+        return
+    return analyze(a, prep(a.dev, 'DEV'), prep(a.holdout, 'HOLDOUT'), log, t0)
+
+
+def analyze(a, D, H, log, t0):
     def rr(df, col):
         r = df.with_columns(pl.col(col).rank('ordinal', descending=True).over('gid').alias('_r'))
         t = r.filter(pl.col('label')).group_by(['gid', 'key', 'cls', '_half']).agg(pl.col('_r').min())
@@ -80,7 +98,6 @@ def main():
         return {'d_lb': sum(W[c]*dc[c] for c in W), 'd_class': dc, 'tab': x}
     ok = lambda s: s['d_class']['class1'] >= -.005 and s['d_class']['class2'] >= -.005
     rep = {'confirm200_opened': False, 'hidden_test_opened': False}
-    D = prep(a.dev, 'DEV'); H = prep(a.holdout, 'HOLDOUT')
     rep['coverage'] = {nm: {'rows': d.height, 'gids': int(d['gid'].n_unique()), 'rows_with_s_cc': int(d['s_cc'].is_not_null().sum()),
                             'truth_rows_with_s_cc': int(d.filter(pl.col('label'))['s_cc'].is_not_null().sum()), 'truth_rows': int(d['label'].sum())} for nm, d in (('DEV', D), ('HOLDOUT', H))}
     log(stage='coverage', **rep['coverage'])

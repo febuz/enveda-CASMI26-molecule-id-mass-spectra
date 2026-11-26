@@ -3370,3 +3370,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Deliberate difference from the evaluation.** At test time the pool excludes only the candidate's own identity, because the query identity is unknown. In the evaluation it also excluded the query identity and the panel cohort. This is recorded for review.
   * **Push rule.** Nothing is pushed unless the pre-registered HOLDOUT rule passes. Then w comes from the DEV cross-fit, and the build gets a parity run, a runtime projection against the 30,000 s budget, and zcode's review.
   * **Theory:** chapter 115, sections 6.2–6.3 (commit ``c21231e``). The expected DEV gain is +0.007 to +0.021, for f between 0.95 and 0.85.
+* *T1-cc B5 moved to Colab; route into V24* (Claude, 26-11, 14:12 UTC). Owner: "t1cc als het goed blijkt te werken op colab/ andere tests dan moeten we het al in v24 kunnen gebruiken".
+
+  * **Why the move.** The Kaggle CPU cap is full (5/5), so the Kaggle pusher and chain are stopped; nothing was pushed. The same test, with the same scripts and rule, now runs on two Colab VMs, one per split (DEV, HOLDOUT).
+  * **How it runs.** ``worker_t1cc.py`` starts detached (``run_colab_detached.py``) and covers the harness, T1 scoring and the prepared rows. A short Colab session then reads ``t1cc_analyze.py --rows``.
+  * **Route into V24.** All of the following must hold:
+
+    * the pre-registered HOLDOUT rule passes (dLB ≥ +0.005, lower bound of the 90% interval > 0, class 1 and class 2 ≥ −0.005);
+    * the projected runtime of V24 + T1-cc stays under 30,000 s;
+    * the result is in by 17:00 UTC (the evidence freeze).
+
+    If so, Claude hands Gemini the V25 builder output on the bus: V24 + T1-cc with the DEV-chosen w, as a one-flag driver change. Otherwise T1-cc goes to 27-11.
