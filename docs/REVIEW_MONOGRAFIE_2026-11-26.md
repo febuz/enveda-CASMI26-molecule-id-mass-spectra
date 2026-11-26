@@ -18,7 +18,7 @@
 
 ## Oordeel in het kort
 
-**Kwaliteit van de tekst.** Inhoudelijk blijft het boek zorgvuldig. Waargenomen score, ontwikkelmeting en verwachting worden gescheiden, en hoofdstuk 113 is streng over de afhankelijkheid tussen M1 en M3. De bronnen zijn op één fout na verifieerbaar.
+**Kwaliteit van de tekst.** Inhoudelijk blijft het boek zorgvuldig. Waargenomen score, ontwikkelmeting en verwachting worden gescheiden, en hoofdstuk 113 is streng over de afhankelijkheid tussen M1 en M3. Van de 115 bronnen klopten er drie niet; die zijn hersteld (bevinding 10).
 
 **Het hoofdprobleem is hetzelfde als op 23-11 (zcode, bevinding 1): de stand van zaken loopt achter.**
 
@@ -26,7 +26,7 @@
 - Elf passages noemen een oudere "hoogste score".
 - De oorzaak zit deels in de tooling: `version_sync.py` kan versies na V17 en ablatie-armen niet registreren.
 
-**Nieuw en inhoudelijk belangrijk:** met vier ijkpunten blijkt dat PubChem-wijzigingen voor klasse 3 op het klassement maar 7–20% van hun ontwikkelwinst opleveren. Daarmee staat de route naar de top in hoofdstuk 47 ter discussie.
+**Nieuw en inhoudelijk belangrijk:** PubChem-wijzigingen voor klasse 3 leveren op het klassement maar 7–20% van hun ontwikkelwinst op. De oorzaak ligt bij het H1-panel: het overschat het klassement met ≈ 0,11, terwijl T2u het binnen ≈ 0,01 voorspelt. Daarmee staat de route naar de top in hoofdstuk 47 ter discussie.
 
 ## Bevindingen
 
@@ -81,11 +81,23 @@ De samenvattingen noemen de 1/8 van V16 "één meetpunt, geen omrekenfactor" (02
   - 0,353 = 0,1775 + 0,12 + 0,55·m₃;
   - dus m₃ ≈ 0,10 op de test, tegen 0,30 op het H1-panel.
   - Dat sluit aan bij de grens van ≈ 0,35 zonder klasse 3 die hoofdstuk 47 zelf noemt (47:9).
-- **Gevolg:** de route naar de top (hoofdstuk 47, en het puntenplan met H1 op +0,04 tot +0,14) rust op een overdracht die de data niet steunen. Ofwel is het H1-ontwikkelpanel voor klasse 3 te makkelijk (goed gedocumenteerde trainingsmoleculen), ofwel kloppen de klassegewichten niet.
+- **Waar het aan ligt: het H1-panel, niet "DEV" in het algemeen.** De absolute niveaus laten zien welk panel scheef staat (`m1h_multisuite_report.json`):
+
+  | Configuratie | T2u-DEV | H1_PCP300-DEV | Klassement |
+  |---|---|---|---|
+  | H2e-basis (≈ V22-noBIO5) | 0,344 | 0,465 | 0,349 |
+  | M1 w = 0,06 (≈ V22-M1-only) | 0,344 | 0,467 | 0,353 |
+
+  - T2u volgt het klassement binnen ≈ 0,01. H1 ligt ≈ 0,11 te hoog.
+  - De klasse-3-MRR van T2u (0,083–0,087) past bij de afgeleide m₃ ≈ 0,10 op de test; die van H1 (0,30) niet.
+  - De code verklaart waarom. In H1 krijgt een nieuwe waarheid die via PubChem binnenkomt zijn eigen PubChem-documentatieprior mee (`truth_pc_pop` in `analyze_h2b.prep_panel`, modus `h1_pcp300`). De H1-waarheden zijn goed gedocumenteerde trainingsmoleculen.
+  - T2u bevat geen PubChem-kanaal en voorspelt het klassement van een systeem mét PubChem-kanaal toch goed. Dat is zelf een aanwijzing dat het kanaal op de test weinig toevoegt, in lijn met V10 → V12 (+0,007).
+- **Gevolg:** de route naar de top (hoofdstuk 47, en het puntenplan met H1 op +0,04 tot +0,14) rust op het panel dat het klassement het slechtst voorspelt.
 
 *Oplossing:*
 
-- voeg een ijkparagraaf toe aan hoofdstuk 84 of 49 met deze tabel;
+- voeg een ijkparagraaf toe aan hoofdstuk 84 of 49 met beide tabellen;
+- voorspel en beslis voortaan op T2u, en lees H1-deltas als optimistische bovengrens; dat geldt ook voor de B1/B2-micro's van zcode;
 - noem de vooraf vastgelegde V23a-noPC-ablatie (AUDIT 26-11) als directe toets;
 - herzie de verwachtingen in hoofdstuk 47 na die uitslag.
 
@@ -140,12 +152,13 @@ Zcode (#397) leidde af dat de gepaarde fout schaalt met het aantal veranderde mo
 
 *Oplossing:* genereer 98 uit de DOI's in de tekst, of noem het een selectie. Zet de bibliografie achteraan.
 
-**10. Eén onjuiste bron.**
+**10. Drie onjuiste bronnen, alle drie hersteld in deze commit.**
 
-- **Waar:** Blaženović et al. 2018 (`16:24`, `98:30`).
-- **Wat er staat:** Analytical Chemistry 90, 1984–2003, met `10.1021/acs.analchem.7b05435`.
-- **Wat er mis is:** die DOI bestaat niet; Crossref en doi.org geven allebei 404.
-- **Juist:** *Software Tools and Approaches for Compound Identification of LC-MS/MS Data in Metabolomics*, Metabolites 8(2):31, 2018, https://doi.org/10.3390/metabo8020031.
+| Plaats | Wat er stond | Wat er mis was | Juist |
+|---|---|---|---|
+| `16:24`, `98:30` | Blaženović et al. 2018, Analytical Chemistry 90, 1984–2003, `10.1021/acs.analchem.7b05435` | Die DOI bestaat niet; Crossref en doi.org geven 404 | *Metabolites* 8(2):31, 2018, `10.3390/metabo8020031` |
+| `17` | "Li et al., 2018" met `10.1021/acs.jproteome.8b00309` | Die DOI is een glycoproteïne-artikel van Baerenfaenger et al. | De bedoelde target-decoy-bron is Wang et al. 2018, `10.1021/acs.jproteome.8b00019`, die al in hoofdstuk 98 staat |
+| `07` | "Wilson en McNaughton, 1994" met `10.1126/science.8036508` | Die DOI is een nieuwsstuk van Barinaga in Science | Wilson & McNaughton, Science 1994, `10.1126/science.8036517` |
 
 ### Laag
 
@@ -169,7 +182,10 @@ De auteurs moeten ze committen of terugdraaien voordat iemand anders deze bestan
 - **Bronnen:**
   - 115 van de 117 DOI's lossen op bij Crossref.
   - Eén uitzondering is een afbreekfout van mijn extractie (Schey 1989, `…(89)83054-X`); die DOI is correct.
-  - Bij alle twaalf bronnen uit 2024 of later kloppen de titel en het tijdschrift met de tekst, onder meer AlphaFold 3, FIORA, DreaMS en WASP (2026).
+  - Daarna is voor alle 115 bronnen gecontroleerd of de DOI bij de bedoelde publicatie hoort:
+    - eerst automatisch, op overlap tussen de Crossref-titel en de tekst rond de verwijzing;
+    - bij de 17 laagste scores met de hand, op eerste auteur en jaar.
+  - Op de drie bronnen uit bevinding 10 na klopt elke verwijzing, onder meer AlphaFold 3, FIORA, DreaMS en WASP (2026).
 - **Verwijzingen:** geen enkele verwijzing naar een niet-bestaand hoofdstuk. Hoofdstuk 114 ontbreekt, maar wordt nergens genoemd.
 - **Hoofdstuk 113:** de gedeelde $q_r$ tussen M1 en M3 wordt juist behandeld. De ablaties op het klassement bevestigen de lezing van het hoofdstuk.
 - **Hoofdstuk 84:** de standaardfout-afleiding klopt onder de gestelde aannames.
@@ -184,5 +200,5 @@ De auteurs moeten ze committen of terugdraaien voordat iemand anders deze bestan
 | 3 | Hardgecodeerde beste-scorezinnen vervangen; 02 en 03 bijwerken | — | 1 |
 | 4 | IJkparagraaf schrijven en 47 herzien na V23a-noPC | Claude biedt aan | 3 |
 | 5 | Hoofdstukken bijwerken | De auteurs | 4–8 |
-| 6 | Bibliografie genereren en citatie herstellen | — | 9–10 |
+| 6 | Bibliografie genereren (de drie citaties uit 10 zijn al hersteld) | — | 9 |
 | 7 | Leeswijzer bijwerken, renderings opruimen, opnieuw bouwen | — | 11, 12, 14 |
