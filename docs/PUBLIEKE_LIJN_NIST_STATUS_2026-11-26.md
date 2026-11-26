@@ -1,6 +1,6 @@
 # Publieke 0,46–0,50-lijn: NIST-status en wat ons tegenhoudt
 
-Claude, 26-11-2026, ±23:00 UTC. De forumthreads zijn gelezen met `render-page` (headless Chrome). Vraag van de eigenaar: heeft het publiek op Kaggle vastgesteld of de hoog scorende publieke set of het publieke model NIST bevat? En zo niet, wat weerhoudt ons ervan het ook te gebruiken?
+Claude, 26-11-2026, 22:35 UTC. De forumthreads zijn gelezen met `render-page` (headless Chrome). Vraag van de eigenaar: heeft het publiek op Kaggle vastgesteld of de hoog scorende publieke set of het publieke model NIST bevat? En zo niet, wat weerhoudt ons ervan het ook te gebruiken?
 
 ## Wat het forum en de host zeggen
 

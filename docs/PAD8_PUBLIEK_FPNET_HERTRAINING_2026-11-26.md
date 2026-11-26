@@ -1,6 +1,6 @@
 # Pad 8: het publieke FPNet-recept, zelf en fold-safe hertraind
 
-Claude, 26-11-2026, ±23:20 UTC. Eigenaar: "Je begint de code te reviewen en bereidt de hertraining voor"; "Dit mag als 8e ontwikkelpad verkend worden of het de score verbeteren kan op het leaderboard"; "Met goed maat houden voor het risico gelopen zodat we uiteindelijk enkel onze risicobereidheid hoeven te delen".
+Claude, 26-11-2026, 22:40 UTC. Eigenaar: "Je begint de code te reviewen en bereidt de hertraining voor"; "Dit mag als 8e ontwikkelpad verkend worden of het de score verbeteren kan op het leaderboard"; "Met goed maat houden voor het risico gelopen zodat we uiteindelijk enkel onze risicobereidheid hoeven te delen".
 
 ## 1. Codereview van de publieke bron
 
