@@ -145,7 +145,16 @@ Toch is het beeld duidelijk:
 
 **Duiding.**
 
-1. **Het mechanisme achter H1.** In H1 behoudt een nieuwe waarheid die via PubChem binnenkomt haar eigen documentatieprior uit de PubChem-laag. De nieuwe waarheden van H1 zijn goed gedocumenteerde trainingsmoleculen, dus die prior tilt ze omhoog. Dat is dezelfde soort vertekening die in november de T9-proxy te optimistisch maakte (paragraaf 1, aanvulling 23-11).
+1. **De oorzaak van de H1-afwijking is nog open.** Twee voor de hand liggende verklaringen vallen af:
+   - *Documentatie.* Ook het laagst gedocumenteerde kwart van de nieuwe waarheden haalt op H1 een klasse-3-MRR van 0,29 (PC150; hoogste kwart 0,32; `h1_docstrata.json`). De eigen documentatieprior van de waarheid verklaart het niveau dus niet.
+   - *Blootstelling van FPNet.* De H1- en T2u-panelen zijn gebouwd met het foldveilige v4-FPNet, dat de DEV-identiteiten niet zag.
+
+   Wat overblijft:
+   - de nieuwe moleculen in de test zijn chemisch minder goed te scheiden dan de trainingsmoleculen in DEV, met grotere isomeerwolken;
+   - een deel van de klasse-3-waarheden in de test zit niet in het PubChem-venster;
+   - de klassegewichten van hoofdstuk 49 kloppen niet.
+
+   De ablatie V23a-noPC meet direct wat het kanaal op de test oplevert.
 2. **Klasse 3 op de test is veel moeilijker dan op H1.** Met de klassegewichten van hoofdstuk 49 (0,25/0,20/0,55) volgt een rekenvoorbeeld. Neem aan dat klasse 1 en 2 één op één overdragen, met de T2u-waarden 0,71 en 0,60. Dan geeft 0,353 = 0,25·0,71 + 0,20·0,60 + 0,55·$m_3$ een klasse-3-MRR van $m_3 \approx 0{,}10$ op de test. Op H1 is dat 0,30, op T2u met T2 0,08–0,09. Dit is een aanname-afhankelijke schatting, geen meting; de klassegewichten zelf zijn niet onafhankelijk bevestigd.
 3. **Een ontwikkelwinst die via PubChem-kandidaten in klasse 3 binnenkomt, verdampt grotendeels op het klassement.** Een herweging die alle klassen raakt (M1) doet dat niet. Een plan dat zijn punten uit klasse 3 via PubChem verwacht (hoofdstuk 47), rekent dus met een te gunstig panel.
 4. **Werkregel vanaf 26 november.** Voorspellingsvensters voor inzendingen worden op T2u-niveau gezet. H1-verschillen gelden als optimistische bovengrens.

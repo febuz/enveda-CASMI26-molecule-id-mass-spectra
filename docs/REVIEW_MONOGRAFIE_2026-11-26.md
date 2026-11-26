@@ -92,7 +92,11 @@ De samenvattingen noemen de 1/8 van V16 "één meetpunt, geen omrekenfactor" (02
   - De productiegelijke T2u (zonder T2) ligt ≈ 0,02 ónder het klassement. Dat is ruwweg wat PubChem en de overige kanalen op de test toevoegen (V10 → V14: +0,010).
   - H1, dat net als productie PubChem bevat, ligt ≈ 0,11 te hoog.
   - De klasse-3-MRR van T2u (0,083–0,087) past bij de afgeleide m₃ ≈ 0,10 op de test; die van H1 (0,30) niet.
-  - De code verklaart waarom. In H1 krijgt een nieuwe waarheid die via PubChem binnenkomt zijn eigen PubChem-documentatieprior mee (`truth_pc_pop` in `analyze_h2b.prep_panel`, modus `h1_pcp300`). De H1-waarheden zijn goed gedocumenteerde trainingsmoleculen.
+  - *Correctie, later op 26-11:* een eerdere versie van deze review wees de eigen documentatieprior van de waarheid (`truth_pc_pop`) als oorzaak aan. Dat houdt geen stand:
+    - ook het laagst gedocumenteerde kwart haalt op H1 een klasse-3-MRR van 0,29 (`h1_docstrata.json`);
+    - de H1-panelen gebruikten het foldveilige v4-FPNet, dus blootstelling van dat netwerk valt ook af.
+
+    De oorzaak is open (zie hoofdstuk 84, paragraaf 6).
   - T2u zonder PubChem-kanaal ligt maar ≈ 0,02 onder een systeem mét PubChem-kanaal. Dat is een aanwijzing dat het kanaal op de test weinig toevoegt, in lijn met V10 → V12 (+0,007).
   - Let op: dit gaat over niveaus. Hoe een *verschil* op T2u doorvertaalt is nog niet geijkt. Z4 (T2 op T2u +0,015, #431) en V23a-noPC zijn de eerste toetsen daarvan.
 - **Gevolg:** de route naar de top (hoofdstuk 47, en het puntenplan met H1 op +0,04 tot +0,14) rust op het panel dat het klassement het slechtst voorspelt.
