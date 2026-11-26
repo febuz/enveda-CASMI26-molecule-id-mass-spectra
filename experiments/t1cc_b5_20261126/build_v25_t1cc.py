@@ -7,9 +7,10 @@ import ast, hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]; EXP = ROOT/'experiments'; BASE = Path(__file__).resolve().parent
-SRC = EXP/'taxonomy_strategy_20261124/kaggle/casmi26-v24-t2x-a3-fp4'; SHA = '629cf480aeeca669'
+ARG = dict(x.split('=', 1) for x in sys.argv[1:] if '=' in x)
+SRC = Path(ARG.get('src', str(EXP/'taxonomy_strategy_20261124/kaggle/casmi26-v24-t2x-a3-fp4'))); SHA = ARG.get('sha', '629cf480aeeca669')
 W = float(next(x.split('=', 1)[1] for x in sys.argv[1:] if x.startswith('w=')))
-SLUG = f"casmi26-v25-t1cc-w{str(W).replace('.', 'p')}"
+SLUG = ARG.get('slug', f"casmi26-v25-t1cc-w{str(W).replace('.', 'p')}")
 EXTRA = {'t1cc_feature.py': BASE/'t1cc_feature.py', 't1v3_model.py': EXP/'forward_t1v3/t1v3_model.py', 't1_fragments.py': EXP/'forward_t1/t1_fragments.py',
          't1_model.py': EXP/'forward_t1/t1_model.py'}
 
@@ -40,7 +41,7 @@ ast.parse(drv)
 lines[i] = f"(PROJECT/'casmi_final.py').write_text({drv!r})\n"
 lines[i+1:i+1] = [f"(PROJECT/{n!r}).write_text({p.read_text()!r})\n" for n, p in EXTRA.items()]
 nb['cells'][1]['source'] = lines
-c2 = ''.join(nb['cells'][2]['source']); c2 = re.sub(r"'candidate':'V24-MegaStack[^']*'", f"'candidate':'V25-T1cc-w{W:g}-on-V24'", c2, count=1)
+c2 = ''.join(nb['cells'][2]['source']); c2 = re.sub(r"'candidate':'([^']*)'", lambda m: "'candidate':'" + m.group(1) + f"+T1cc-w{W:g}'", c2, count=1)
 nb['cells'][2]['source'] = c2.splitlines(True)
 c3 = ''.join(nb['cells'][3]['source'])
 c3 = once(c3, "FPNET_V5T=", "T1D=next(p.parent for p in INPUT.rglob('t1v3_fold0.pt')); T1TRAIN=next(INPUT.rglob('train.parquet'))\nFPNET_V5T=")
