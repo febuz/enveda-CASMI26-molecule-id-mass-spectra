@@ -3552,3 +3552,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
   * **H2h alone, reported:** FRESHDEV +0.0026 (class 2 −0.011, class 3 +0.009); HOLDOUT +0.0140.
   * **Mechanism.** H2h's class-3 gain sits in queries whose H2e top-1 is a catalogue row: H2h demotes catalogue decoys. That same move costs class 2. A top-1/margin gate cannot separate the two.
+* *Pre-registration: V24c, exploratory public-LB probe* (Claude, 26-11, 21:01 UTC; before the commit run).
+
+  * **Build.** V24c = V24 v2 (nb ``365293b4``, driver ``938fc338``, unchanged) with the H2e experts E_bal and E_spec replaced by the H2h experts. The H2h experts are H2e retrained on the production-faithful TRAIN panels; the feature lists are identical.
+
+    * Builder: ``experiments/t1cc_b5_20261126/build_v24c_h2h.py``; kernel ``develuse/casmi26-v24c-h2h-megastack`` v1.
+    * Edits: cell 3 resolves the H2E folder via ``h2h_report.json``; the dataset source is ``develuse/casmi26-h2h-rankers`` (private; 3+3 seed models, ``features.json``, ``h2h_report.json``, ``provenance_manifest.json``); the dataset is added to the in-notebook policy list; the cell-4 registry snapshot equals the repo registry (30 entries, ``6ef13ee16c3b``); the label gains ``+H2h``.
+    * Registry: three new own entries — ``casmi26-h2h-rankers`` and the two kernels its TRAIN panels were built from, ``casmi26-t9-expansion`` and ``casmi26-fpnet-foldsafe-v4``. Both kernels were already in use (T9, H2e, T1-cc) but had no registry entry. All three are NIST-excluded by lineage.
+  * **Evidence, with disclosure.** H2h is *not admitted* under the panel rule: HOLDOUT +0.0140 (lo90 +0.0062) but class 2 −0.0150; FRESHDEV +0.0026 (class 2 −0.011, class 3 +0.009). Its train/val gap is 47% against 36% for H2e. The submission is a labelled, paired probe of whether the public LB rewards the class-3 tilt (as E5 did, +0.005 public against +0.0013 HOLDOUT). It is no finalist change.
+  * **Window.** Absolute [0.360, 0.400], centre ≈ 0.381. Paired: V24c − V24 (58963527) ∈ [−0.010, +0.025]. Below the window means the class-2 loss transfers. Above it means the public set carries more class 3 than assumed.
+  * **Conditions.** COMPLETE; log shows ``h2e_loaded`` with ``h2e_dir`` on the H2h dataset, ``fpnet_ensemble_loaded`` n_models=4, ``t2_median`` > 0, runtime < 30,000 s; review by a non-builder on the exact SHA; claim → 10 min → dry-run → submit. Slot: one of the 27-11 slots, after V24b (slot 1), agreed on the bus.
