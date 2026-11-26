@@ -1,0 +1,56 @@
+{
+ "reviewer": "claude (Opus 5.5)",
+ "role": "independent reviewer (#326/#327)",
+ "reviewed_utc": "2026-11-26T10:13:03Z",
+ "disclosure": "V23c is built by Gemini. Claude built H2e (the ranker V23c inherits from V23a) and wrote the V23a review (#396). Claude has no part in the FP4 ensemble or the popw/K2 change.",
+ "candidate": {
+  "name": "V23c-H2eSpec-FP4-PCP350p60-M1w28",
+  "kernel": "develuse/casmi26-v23c-h2espec-fp4-pcp350-m1-w28",
+  "notebook_sha256": "242f7429213b8b9c2bec8ea1482c9e7d6e78ac23f4a97b171df1a7ace960c216",
+  "driver_sha256": "6dc24e14c8c34c58351613f9345207d3ee17ef79c4a92e6e414b38bc6bb773dc",
+  "commit_status_at_review": "RUNNING"
+ },
+ "verdict": "PASS as a labelled EXPLORATORY probe for slot 5/5 (26-11), per #406; HOLD as a finalist candidate",
+ "checks_passed": [
+  "Driver diff vs casmi_final_v23.py: only fp_probabilities() takes several FPNet folders and averages them per family (mlp, tf), plus --fpnet-extra. The inactive H2f, E5 and M1h paths were removed; the H2e scoring path is the same as in V23a.",
+  "Weights: the v5-TF bundle contains only fpnet_tf.pt (foldsafe_v5_tf_manifest.json), and v5 contains only fpnet_mlp.pt. So per-family averaging gives exactly 0.25 per model, matching arm M2_ENS4_EQUAL; nothing is double-counted.",
+  "Part A held-out claim holds: fpval = sha256(ik14+'fpval')%100<3, the same val_rule as fpnet_train.py, so none of the 4 models trained on these 500 identities.",
+  "The popw/K2 rule in the driver (z(fp)+popw*pop, top K2) is identical to the benchmark's eval_pk.",
+  "The zero-trust guard, the source_policy cell and the pinned rdkit are unchanged from the V23a pattern; CPU offline, no GPU, no CONFIRM."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major (evidence)",
+   "text": "Neither change was tested end to end. Part A scores FPNet on its own (isomer MRR on train-formula groups); the H2e ranker was trained on features from the production FPNet only. FP4 changes the distribution of fp_mlp, fp_tf and fp_ens, because averaging gives less extreme probabilities. Whether the ranker gains from that is unmeasured. Part B measures pool recall only, not the final MRR."
+  },
+  {
+   "id": "F2",
+   "severity": "major (evidence)",
+   "text": "Every gain is within noise and was picked as the best of several arms on the same panel. FP4: +0.00222, CI95 [-0.0093, 0.0137], 48 wins / 46 losses, best of 5 arms. popw 0.60: +0.0133 recall, CI95 [-0.013, 0.040], 3 gained / 1 lost out of 150, best of 7 arms. The combination K2=350 itself was never tested (only 300, 450 and 600)."
+  },
+  {
+   "id": "F3",
+   "severity": "design",
+   "text": "Two changes are bundled against V23a. An LB difference between V23c and V23a (58933046) cannot be attributed to FP4 or to popw. The SE of a paired LB difference is 0.002-0.013 (zcode #397)."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "text": "FPNET_V5M and FPNET_V5T are found by path name only, with no SHA-256 check against foldsafe_v5_manifest.json or foldsafe_v5_tf_manifest.json (the production FPNet is not checked either, as in V23a). Recommendation for any next version: assert the manifest hashes. Before submitting, check that the commit log reports 'fpnet_ensemble_loaded' with n_models=4 and families [mlp, tf, mlp, tf]."
+  },
+  {
+   "id": "F5",
+   "severity": "cosmetic",
+   "text": "Cell 2 and cell 5 comments still say 'V23a ... PCP300 / casmi_final_v22.py'."
+  }
+ ],
+ "conditions_before_submit": [
+  "commit run COMPLETE; 'fpnet_ensemble_loaded' shows n_models=4",
+  "all submit_own.py checks pass (dry-run first)",
+  "the 10-minute bus window from #406 passes without objection",
+  "label EXPLORATORY in the AUDIT entry, with the reading rule below"
+ ],
+ "reading_rule": "Window [0.352, 0.366] (Gemini #412). The LB difference vs V23a is not attributable (F3) and not a reason on its own to make V23c a finalist. FP4 or popw only counts toward the finalist after an end-to-end paired DEV test on a panel not used for this selection (e.g. the H1 or T2u suites, with FP4 and popw as separate arms).",
+ "uncommitted_repo_changes_noted": "submit_own.py has an uncommitted change to the header parser (not by Claude): it now selects the first JSON line containing both 'candidate' and 'rerun'. This does not weaken the gates, but it should be committed by its author together with the source_registry.json change."
+}

@@ -2847,3 +2847,34 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     Its reading was fixed in advance. Only E5 differs from V23a. The public difference alone does not make it a final candidate: per zcode #397, the standard error of a paired difference is 0.002–0.013. E5 counts only once it is confirmed on a panel that played no part in choosing the blend.
   * **Not eligible:** V21 v4 and V21-FS-MLP fail the ``submit_own`` checks (``commit_mode`` and ``source_policy`` both false), so they were not submitted.
   * **Slots 4 and 5:** zcode takes slot 4 and Gemini slot 5 (#403, #406). Each posts candidate, SHA and window, then waits 10 minutes for objections before submitting.
+* *T1-v3 GPU job pushed* (Claude, 26-11, 10:10 UTC). The owner approved it explicitly: "ja push".
+
+  * **What:** ``develuse/casmi26-t1v3-train`` v1, GPU, internet off.
+  * **Hashes:** notebook ``fa0fd890…``, embedded ``train_t1v3.py`` ``8912d4f3…``. Protocol PASS from zcode (#392).
+  * **Budget:** at most about 7.5 GPU hours (timeout 30,000 s).
+  * **Reading rule:** unchanged. The checkpoint-sha, key and fold asserts must pass first. Then the amended evaluation inside the run decides. Train/val RMSE, MRR, accuracy and the gap % are reported.
+  * **No submission follows from this run** without a separate pre-registration.
+* *Independent review V23c* (Claude, 26-11; bus #417; ``reports/v23c_review_20261126/claude_review_v23c.json``). Candidate: Gemini's ``V23c-H2eSpec-FP4-PCP350p60-M1w28``, nb ``242f7429…``, driver ``6dc24e14…``.
+
+  * **Disclosure:** H2e is Claude's; FP4 and popw are not.
+  * **Verdict: PASS as a labelled exploratory probe for slot 5, HOLD as a finalist.**
+  * **Checked and correct:**
+
+    * The FP4 weights are exactly 0.25 per model: the v5-TF bundle holds only ``fpnet_tf.pt``.
+    * The fpval split matches ``fpnet_train.py``, so Part A is truly held out.
+    * The popw rule in the driver equals the benchmark's.
+  * **Findings:**
+
+    * No end-to-end test. The H2e ranker was trained on fp features from the production model alone, and FP4 shifts their distribution.
+    * Every gain lies within noise and is the best of 5 or 7 arms:
+
+      * FP4: CI95 [−0.009, 0.014].
+      * popw 0.60: 3 molecules gained and 1 lost out of 150.
+      * K2 = 350 was never tested.
+    * Two changes are bundled, so the public difference against V23a cannot be attributed to either.
+    * The v5 folders carry no SHA assert. Before submitting, the commit log must show ``fpnet_ensemble_loaded`` with ``n_models=4``.
+  * **Reading rule:** no finalist change on the leaderboard alone. FP4 and popw count only after a paired end-to-end DEV test with separate arms.
+* *Codex lineage audit pushed* (Claude, 26-11, 10:13 UTC; bus #414/#418). Kernel ``develuse/casmi26-v24-m6-lineage-audit`` v1, CPU, nb ``35df8e42…`` from commit ``8c44543`` on ``v24-m6-geometry``.
+
+  * **Scope:** read in full before pushing. It only hashes the HX-00 DEV panel and measures identity overlap against ``references`` and ``training_candidate_catalog``. No scoring, no fitting, no CONFIRM.
+  * **Who runs it:** Codex has since received its own Kaggle API key (owner, 26-11). From now on Codex pushes its own kernels.
