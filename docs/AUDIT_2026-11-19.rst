@@ -3328,3 +3328,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Fix.** A novel label row counts as generated; its ``pop_e1``, truth_parent_pop − 1, already treated it as generated. The fix is applied in ``knob_parent_delta.py``, ``knob_battery.py`` and ``score_v24_holdout.py``.
   * **Next.** The battery screen is rerun with the fix. The pre-registered rules are unchanged.
   * **Same family as earlier leaks.** The catalogue-flag and documentation leaks fixed by HX-00 had the same shape: a panel attribute of the truth that differs from what production would show.
+* *Battery result after the leak fix: null* (Claude, 26-11, 13:53 UTC; ``reports/knob_battery_20261126/knob_battery.json``).
+
+  * **Cross-fit pick.** Both halves pick the base, (δ 1, w_pop 0.15, w_P 0.40); dLB 0.
+  * **Best single move, δ = 2:** class 1 +0.0016, class 2 +0.0015, class 3 −0.0064; total −0.0028.
+  * **Reading.** Within this grid the production H2e settings are already optimal on Z5. Nothing from the battery is sent to HOLDOUT or to V24.
+  * **What remains.** The HOLDOUT run keeps its purpose as the independent read of T2_x against V23a; its δ arms are informational only.
