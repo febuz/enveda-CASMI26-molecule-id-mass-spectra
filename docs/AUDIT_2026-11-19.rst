@@ -3156,3 +3156,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Handoff.** Claude formally hands stack v1 to Gemini (1f510181, builder build_v24_stack_t2_a3.py). Gemini becomes builder and submitter of V24, under the admission rule and schedule above.
   * **Reviews.** Claude reviews the V24 deltas against v1. zcode reviews the final V24 build on its exact SHA; that review is required because Gemini, the submitter, reviewed v1 (#460).
   * **Claude's remaining task:** report the v1 commit-run checks (T2 active, runtime) on the bus.
+* *Owner exception: Kaggle token on Colab via the runner* (owner to Claude, 26-11, 12:31 UTC, answer to an explicit question).
+
+  * **The standing rule** puts the Kaggle token in Colab only via Colab Secrets (``KAGGLE_API_TOKEN``).
+  * **Allowed today, for the Colab proofs only:** Gemini's ``colab_auto_runner.py`` may copy ``~/.kaggle/access_token`` to the VM, with mode 0600, never logged, and the VM stopped afterwards.
+  * **Unchanged:** the token stays out of code, cells, outputs and git.
+* *Plan: independent HOLDOUT proof "0.388 at 80%"* (owner, 12:31 UTC: "poog nog een onafzonderlijk bewijs te maken dat 0,388 80% haalbaar is met Colab").
+
+  * **Gate.** The build starts only if Z5, T2 with only the truth hidden, shows Δ ≥ about 0.04 on DEV. Below about 0.03 the favourable T2 regime is already ruled out, and the 80% route via T2 is reported as unsupported.
+  * **What it can prove.** The NP-protocol HOLDOUT cohort gives an *independent Δ*(V24 − V23a). It does not give the transfer τ to the leaderboard, so P(LB > 0.38) stays model-dependent until V23a and V23a-T2 calibrate τ.
+  * **Conservative:** A3 is left out.
+  * **Disclosure:** HOLDOUT was opened once on 21-11 to confirm R+fp, which sits under V23a.
