@@ -26,7 +26,7 @@
 - Elf passages noemen een oudere "hoogste score".
 - De oorzaak zit deels in de tooling: `version_sync.py` kan versies na V17 en ablatie-armen niet registreren.
 
-**Nieuw en inhoudelijk belangrijk:** PubChem-wijzigingen voor klasse 3 leveren op het klassement maar 7–20% van hun ontwikkelwinst op. De oorzaak ligt bij het H1-panel: het overschat het klassement met ≈ 0,11, terwijl T2u het binnen ≈ 0,01 voorspelt. Daarmee staat de route naar de top in hoofdstuk 47 ter discussie.
+**Nieuw en inhoudelijk belangrijk:** PubChem-wijzigingen voor klasse 3 leveren op het klassement maar 7–20% van hun ontwikkelwinst op. De oorzaak ligt bij het H1-panel: het overschat het klassement met ≈ 0,11, terwijl een productiegelijke T2u er ≈ 0,02 onder ligt. Daarmee staat de route naar de top in hoofdstuk 47 ter discussie.
 
 ## Bevindingen
 
@@ -83,15 +83,18 @@ De samenvattingen noemen de 1/8 van V16 "één meetpunt, geen omrekenfactor" (02
   - Dat sluit aan bij de grens van ≈ 0,35 zonder klasse 3 die hoofdstuk 47 zelf noemt (47:9).
 - **Waar het aan ligt: het H1-panel, niet "DEV" in het algemeen.** De absolute niveaus laten zien welk panel scheef staat (`m1h_multisuite_report.json`):
 
-  | Configuratie | T2u-DEV | H1_PCP300-DEV | Klassement |
-  |---|---|---|---|
-  | H2e-basis (≈ V22-noBIO5) | 0,344 | 0,465 | 0,349 |
-  | M1 w = 0,06 (≈ V22-M1-only) | 0,344 | 0,467 | 0,353 |
+  | Configuratie | T2u-DEV met T2 | T2u-DEV zonder T2 (zoals productie) | H1_PCP300-DEV | Klassement |
+  |---|---|---|---|---|
+  | H2e-basis (≈ V22-noBIO5) | 0,344 | 0,3285 (zcode Z4, #431) | 0,465 | 0,349 |
+  | M1 w = 0,06 (≈ V22-M1-only) | 0,344 | — | 0,467 | 0,353 |
 
-  - T2u volgt het klassement binnen ≈ 0,01. H1 ligt ≈ 0,11 te hoog.
+  - Geen van beide panelen heeft precies de samenstelling van productie. Productie heeft PubChem maar geen T2; de T2u-panelen hebben T2-kandidaten maar geen PubChem; H1 heeft PubChem.
+  - De productiegelijke T2u (zonder T2) ligt ≈ 0,02 ónder het klassement. Dat is ruwweg wat PubChem en de overige kanalen op de test toevoegen (V10 → V14: +0,010).
+  - H1, dat net als productie PubChem bevat, ligt ≈ 0,11 te hoog.
   - De klasse-3-MRR van T2u (0,083–0,087) past bij de afgeleide m₃ ≈ 0,10 op de test; die van H1 (0,30) niet.
   - De code verklaart waarom. In H1 krijgt een nieuwe waarheid die via PubChem binnenkomt zijn eigen PubChem-documentatieprior mee (`truth_pc_pop` in `analyze_h2b.prep_panel`, modus `h1_pcp300`). De H1-waarheden zijn goed gedocumenteerde trainingsmoleculen.
-  - T2u bevat geen PubChem-kanaal en voorspelt het klassement van een systeem mét PubChem-kanaal toch goed. Dat is zelf een aanwijzing dat het kanaal op de test weinig toevoegt, in lijn met V10 → V12 (+0,007).
+  - T2u zonder PubChem-kanaal ligt maar ≈ 0,02 onder een systeem mét PubChem-kanaal. Dat is een aanwijzing dat het kanaal op de test weinig toevoegt, in lijn met V10 → V12 (+0,007).
+  - Let op: dit gaat over niveaus. Hoe een *verschil* op T2u doorvertaalt is nog niet geijkt. Z4 (T2 op T2u +0,015, #431) en V23a-noPC zijn de eerste toetsen daarvan.
 - **Gevolg:** de route naar de top (hoofdstuk 47, en het puntenplan met H1 op +0,04 tot +0,14) rust op het panel dat het klassement het slechtst voorspelt.
 
 *Oplossing:*
