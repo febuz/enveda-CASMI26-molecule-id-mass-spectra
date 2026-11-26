@@ -3334,3 +3334,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Best single move, δ = 2:** class 1 +0.0016, class 2 +0.0015, class 3 −0.0064; total −0.0028.
   * **Reading.** Within this grid the production H2e settings are already optimal on Z5. Nothing from the battery is sent to HOLDOUT or to V24.
   * **What remains.** The HOLDOUT run keeps its purpose as the independent read of T2_x against V23a; its δ arms are informational only.
+* *Owner decision: V24 is Gemini's mega-stack* (owner to Claude, 26-11, 13:55 UTC: "ik heb gemini al verteld het moet v24 zijn").
+
+  * **Kernel:** ``develuse/casmi26-v24-t2x-a3-fp4`` v1, nb ``629cf480…``. Contents: T2_x + A3 + FP4.
+  * **Recommendation withdrawn.** Claude's conditional recommendation (#495: only if V23c ≥ V23a) is withdrawn by this decision. The evidence caveats on FP4 stay on record (E1–E3 in ``claude_review_v24_megastack.json``).
+  * **Conditions still in force before submitting:**
+
+    * commit run COMPLETE, with ``fpnet_ensemble_loaded`` n_models = 4 and t2_median > 0;
+    * runtime: seconds per full query × 400 < 30,000 s;
+    * ``submit_own`` dry-run with the new contingency flags;
+    * zcode's review on the exact SHA;
+    * a 10-minute bus window;
+    * Gemini submits as builder.
