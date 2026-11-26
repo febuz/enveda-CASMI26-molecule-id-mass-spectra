@@ -36,6 +36,18 @@ def main(src, dst):
                                 'gids_better': {c: int(x.filter(pl.col('cls') == c, pl.col('d') > 0).height) for c in W},
                                 'sum_rr_worse': {c: round(float(x.filter(pl.col('cls') == c, pl.col('d') < 0)['d'].sum()), 4) for c in W},
                                 'sum_rr_better': {c: round(float(x.filter(pl.col('cls') == c, pl.col('d') > 0)['d'].sum()), 4) for c in W}}
+        # yardstick (owner handoff #423): candidate recall before ranking, per class, then what ranking makes of it
+        def yard(rank, present):
+            out = {}
+            for c in W:
+                s = x.filter(pl.col('cls') == c); p = s.filter(present)
+                routes = {r['truth_src'] or 'catalogue': r['n'] for r in p.group_by('truth_src').len().rename({'len': 'n'}).to_dicts()}
+                out[c] = {'queries': s.height, 'truth_present_before_ranking': p.height, 'candidate_recall': round(p.height/s.height, 4), 'routes': routes,
+                          'top25': int(p.filter(pl.col(rank) <= 25).height), 'top1': int(p.filter(pl.col(rank) == 1).height),
+                          'mrr': round(m[c][0 if rank == rt else 1], 4), 'mrr_given_present': round(float(p.select(rr(pl.col(rank)).alias('r'))['r'].mean()), 4) if p.height else None,
+                          'median_rank_given_present': float(p[rank].median()) if p.height else None}
+            return out
+        rep['rankers'][name]['yardstick'] = {'T2': yard(rt, pl.col(rt).is_not_null()), 'noT2': yard(r0, pl.col(r0).is_not_null())}
     # what T2 delivers: labelled rows per class and arm
     rep['truth_rows'] = {'by_class_and_arm': [{'class': r['cls'], 'in_T2_arm': bool(r['in_t2']), 'in_noT2_arm': bool(r['in_no']), 'gids': r['n']} for r in
                                                gids.join(truth.select('gid', pl.col('r_h2e').is_not_null().alias('in_t2'), pl.col('r0_h2e').is_not_null().alias('in_no')), on='gid', how='left')
@@ -72,7 +84,12 @@ def main(src, dst):
                                     'T2 without products of an exact-mass analog': screen(~(t2 & pl.col('parent_is_cand'))),
                                     'T2 without products of an exact-mass analog or of an analog with pop_e1 > 11 (threshold fitted on the losing queries; not adopted)': screen(~(t2 & (pl.col('parent_is_cand') | (pl.col('pop_e1') > 11.))))}
     Path(dst).write_text(json.dumps(rep, indent=1))
-    print(json.dumps(rep['rankers'], indent=1)); print(json.dumps(rep['screening_approximate'], indent=1)); print(rep['truth_rows']['t2_delivered_novel_truths'], rep['t2_rows_above_a_present_truth'])
+    print(json.dumps(rep['screening_approximate'], indent=1)); print(rep['truth_rows']['t2_delivered_novel_truths'], rep['t2_rows_above_a_present_truth'])
+    for name in RANKERS:
+        for arm in ('noT2', 'T2'):
+            for c, v in rep['rankers'][name]['yardstick'][arm].items():
+                print('%-5s %-5s %-7s queries %3d | present %3d (recall %.3f, routes %s) | top25 %3d top1 %3d | MRR %.4f, given present %s, median rank %s' % (
+                    name, arm, c, v['queries'], v['truth_present_before_ranking'], v['candidate_recall'], v['routes'], v['top25'], v['top1'], v['mrr'], v['mrr_given_present'], v['median_rank_given_present']))
 
 
 if __name__ == '__main__':
