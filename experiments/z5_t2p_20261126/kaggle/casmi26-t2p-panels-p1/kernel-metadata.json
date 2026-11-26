@@ -1,0 +1,23 @@
+{
+  "id": "develuse/casmi26-t2p-panels-p1",
+  "title": "casmi26 t2p panels p1",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-t9-expansion",
+    "develuse/casmi26-fpnet-foldsafe-v4"
+  ]
+}
