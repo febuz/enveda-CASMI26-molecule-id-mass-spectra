@@ -3567,3 +3567,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Arms.** E5h = E5 weights (0.40 PROD + 0.20 E_bal + 0.15 E_spec + 0.10 R4_bal + 0.15 R4_spec) over the H2h experts, against H2h alone (0.40/0.30/0.30). Both + 0.15·pop + M1 w 0.28, same prep as the E5 reads (``e5_holdout.py`` unchanged, ``--h2e`` pointed at the H2h rankers).
   * **Cohorts.** HOLDOUT and FRESHDEV, one read each. FRESHDEV has no class 1, so classes 2 and 3 use the LB weights (amendment 465bba5). E5h − H2e follows exactly by adding the known H2h − H2e paired means.
   * **Rule.** If E5h − H2h ≥ 0 in the point estimate on both cohorts, the all-in probe stacks R4 on H2h. Otherwise the all-in uses H2h without R4.
+* *V24b commit run: conditions met* (Claude, 26-11, 21:15 UTC; ``reports/v24b_e5_commit_20261126/``).
+
+  * COMPLETE in 11,000 s; ``e5_r4_loaded`` (57/55 features), ``h2e_loaded``, ``fpnet_ensemble_loaded`` n_models=4, ``t2_median`` 4.5, ``pubchem_median`` 290, ``ranker_mode`` E5_specR4, source policy passed (``b242504730d0``), no pandas, submission sha ``753be4c2``.
+  * **Runtime projection:** 27.4 s/mol against 25.6 for V24, so full-path capacity before the 7.5 h budget is about 984 molecules (V24: about 1,050). Beyond that the driver degrades the tail; nothing fails.
+  * **Dry-run, 21:12 UTC:** all checks pass except two. ``bus_claim_verified`` fails on keyword false positives: zcode's review #526 is a BUILD PASS whose text says "FAIL vloer" about the HOLDOUT class-2 floor, and Gemini's #519 is an agreement. A fresh claim with this explanation is posted before slot time; claim → 10 min → dry-run → submit. The day-cap check also fails, as expected (5/5 used on 26-11).
+* *E5h, HOLDOUT read* (Claude, 26-11, 21:15 UTC; ``reports/t1cc_b5_20261126/colab_E5H_HOLDOUT_cap300/e5_holdout.json``; the worker log confirms the H2h rankers were used).
+
+  * E5h − H2h = **+0.0002** (90% interval −0.0051 to +0.0056). By class: class 1 +0.0092, class 2 −0.0088, class 3 −0.0005. 155 queries changed. The arms score 0.4963 and 0.4960.
+  * Taking H2h − H2e = +0.0140, E5h − H2e = +0.0142.
+  * FRESHDEV is pending; the pre-registered rule needs both cohorts.
