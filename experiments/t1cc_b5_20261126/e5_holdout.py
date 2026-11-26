@@ -20,7 +20,7 @@ def main():
     ap = argparse.ArgumentParser()
     for n in ('rankers', 'h2e', 'h2g', 'engine', 'pop', 'popfull', 'qnp', 'out'):
         ap.add_argument('--'+n, type=Path, required=True)
-    ap.add_argument('--panels', type=Path, action='append', required=True); ap.add_argument('--boot', type=int, default=4000)
+    ap.add_argument('--panels', type=Path, action='append', required=True); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--split', default='HOLDOUT')
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     from analyze_v3 import with_gid
@@ -41,7 +41,7 @@ def main():
     M = {'P': bundle(a.rankers, 'Rplusfp'), 'B': bundle(a.h2e, 'E_bal'), 'S': bundle(a.h2e, 'E_spec'),
          'R4b': bundle(a.h2g, 'R4_extratrees_bal'), 'R4s': bundle(a.h2g, 'R4_extratrees_spec')}
     assert len(M['R4b'][1]) == 3 and len(M['R4s'][1]) == 3
-    raw = with_gid(pl.concat([load(d, ['HOLDOUT']) for d in a.panels], how='vertical_relaxed')).filter(pl.col('cond') == 'clean')
+    raw = with_gid(pl.concat([load(d, [a.split]) for d in a.panels], how='vertical_relaxed')).filter(pl.col('cond') == 'clean')
     df = B.prep_panel(fix_rk(raw, engine), pop, ppop, mode='h1_pcp300')
     t2row = pl.col('t2').fill_null('').cast(pl.String) != ''
     base_c = df.filter(~t2row).select('gid', 'cand_key').unique().with_columns(pl.lit(True).alias('_pic'))
@@ -61,13 +61,13 @@ def main():
     bt = np.asarray([sum(W[c]*rng.choice(byc[c], len(byc[c])).mean() for c in W if len(byc[c])) for _ in range(a.boot)])
     dc = {c: float(byc[c].mean()) for c in W}; d = sum(W[c]*dc[c] for c in W)
     mrr = {nm: {c: float(t.filter(pl.col('cls') == c)['rr'].mean()) for c in W} for nm, t in (('H2e_M1', A), ('E5_M1', B_))}
-    rep = {'population': {'split': 'HOLDOUT', 'groups': int(df['gid'].n_unique()), 'rows': df.height}, 'mrr': mrr,
+    rep = {'population': {'split': a.split, 'groups': int(df['gid'].n_unique()), 'rows': df.height}, 'mrr': mrr,
            'lb': {nm: sum(W[c]*mrr[nm][c] for c in W) for nm in mrr}, 'd_lb': d, 'd_class': dc,
            'lo90': float(np.quantile(bt, .05)), 'hi90': float(np.quantile(bt, .95)),
            'changed_queries': int(sum(int((np.abs(byc[c]) > 1e-12).sum()) for c in W)),
            'admit': bool(d > 0 and np.quantile(bt, .05) > 0 and dc['class1'] >= -.005 and dc['class2'] >= -.005),
            'confirm200_opened': False, 'seconds': round(time.monotonic()-t0), 'pandas_imported': sys.modules.get('pandas') is not None}
-    (a.out/'e5_holdout.json').write_text(json.dumps(rep, indent=1, default=float)); log(stage='done', **{k: v for k, v in rep.items() if k != 'mrr'})
+    (a.out/f'e5_{a.split.lower()}.json').write_text(json.dumps(rep, indent=1, default=float)); log(stage='done', **{k: v for k, v in rep.items() if k != 'mrr'})
 
 
 if __name__ == '__main__':

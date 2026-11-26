@@ -26,7 +26,8 @@ def log(**k):
 FILES = {FILES!r}
 for n, t in FILES.items():
     (W/n).write_text(t)
-with tarfile.open('/content/panels_HOLDOUT.tar.gz') as tf:
+SPLIT = os.environ.get('SPLIT', 'HOLDOUT')
+with tarfile.open(f'/content/panels_{{SPLIT}}.tar.gz') as tf:
     tf.extractall(PAN)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'kaggle==2.2.5', 'kagglesdk==0.1.38', 'polars', 'pyarrow', 'lightgbm'], check=True)
 from kaggle.api.kaggle_api_extended import KaggleApi
@@ -56,7 +57,7 @@ H2G = next(p.parents[1] for p in (DATA/'casmi26-h2g-regularized-ranker').rglob('
 POP = next(DATA.rglob('own_pool_popularity.csv')); POPF = next(DATA.rglob('own_pool_popularity.parquet')); QNP = next(p.parent for p in DATA.rglob('kingdom_mask.npy'))
 pdirs = sorted({{str(p.parents[1]) for p in PAN.rglob('panels/*.parquet')}}); assert len(pdirs) == 2, pdirs
 cmd = [sys.executable, str(W/'e5_holdout.py'), '--rankers', str(RK), '--h2e', str(H2E), '--h2g', str(H2G), '--engine', str(ENG), '--pop', str(POP),
-       '--popfull', str(POPF), '--qnp', str(QNP), '--out', str(OUT)] + [x for d in pdirs for x in ('--panels', d)]
+       '--popfull', str(POPF), '--qnp', str(QNP), '--out', str(OUT), '--split', SPLIT] + [x for d in pdirs for x in ('--panels', d)]
 r = subprocess.run(cmd, env={{**os.environ, 'PYTHONPATH': str(W), 'PYTHONUNBUFFERED': '1'}}, capture_output=True, text=True); print(r.stdout[-6000:]); print(r.stderr[-4000:])
 log(stage='done', rc=r.returncode)
 '''
