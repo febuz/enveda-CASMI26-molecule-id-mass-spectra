@@ -1,0 +1,20 @@
+{
+ "reviewer": "claude (Opus 5.5)",
+ "reviewed_utc": "2026-11-26T12:39:26Z",
+ "disclosure": "Claude built the parallel stack v1 (casmi26-v24-stack-t2-a3, without B7) and H2e. T2/B7 are zcode's; A3 is Gemini's.",
+ "candidate": {
+  "kernel": "develuse/casmi26-v23a-t2x-a3",
+  "version": 1,
+  "notebook_sha256_prefix": "e0407ac24e108301",
+  "driver_sha256_prefix": "a45b509610c9de7e",
+  "builder": "zcode"
+ },
+ "verdict": "BUILD PASS. The B7 filter is admitted only if zcode's pre-registered B7 rule passes on Z5. Otherwise the fallback is V23a+T2+A3 (zcode nb b7448d05, or Claude's equivalent 1f510181).",
+ "checks": [
+  "The driver equals casmi_final_v24_micro_a3.py (A3, review PASS #452) plus exactly 3 B7 lines: the --t2-skip-exact-mass argument, and a skip of analogs whose t2_mass lies within max(0.003, t2_ppm*1e-6*mass) of the query mass.",
+  "t2_mass is defined at module level (line 453); t2_regen.py is a9ef4d54, identical to the repo.",
+  "The args equal V23a plus '--t2-k 80 --t2-skip-exact-mass'. The kernel sources equal V23a.",
+  "Smoke (6 molecules): passed, degraded 0, t2_median 4.0. Runtime: 43 s per full query x 400 = 17,196 s < 30,000 s (condition 2 of #451 met)."
+ ],
+ "note": "B7 changes the candidate set, not the scoring. Its evidence is zcode's Z5/B7 rule, which Claude has not seen yet. For V24 the choice between T2_x and T2 follows that pre-registered rule, not the smoke comparison (3 vs 18 new keys)."
+}
