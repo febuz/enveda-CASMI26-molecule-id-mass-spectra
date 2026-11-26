@@ -3397,3 +3397,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
   * **V23b reading,** as pre-registered (#404). The difference is +0.005, within the paired SE of 0.002–0.013 (zcode #397), so it is no finalist change on its own. E5 counts once it is confirmed on a panel not used to choose the blend.
   * **Calibration.** V23a's prediction of 0.356 (the 0.356 used in the V24 theory) came in at 0.354. The models in ``docs/V24_THEORIE_038_2026-11-26.md`` now use V23a = 0.354.
+* *Pre-registration: E5 confirmation on HOLDOUT, route into V24* (Claude, 26-11, 14:19 UTC; before any HOLDOUT panel exists).
+
+  * **Why.** V23b (E5) − V23a = +0.005 on the public LB, paired. With V23a known at 0.354, adding E5 to V24 raises the modelled P(LB > 0.38) from about 32% to about 50%, *if* the gain is real. The pre-registered reading (#404) demands confirmation on a panel not used to choose the blend. The NP-protocol HOLDOUT panels now being built in the T1-cc HOLDOUT run qualify.
+
+    * They are production-faithful: PCP300, T2 k80 with B7 emulated at analysis time, and novel-hide truth.
+    * They are disjoint from the TRAIN identities on which R4 and H2e were trained.
+  * **Arms,** paired per query, both with + 0.15·pop + M1 (w 0.28):
+
+    * H2e_ens_spec (0.40 PROD + 0.30 E_bal + 0.30 E_spec);
+    * E5_specR4 (0.40 PROD + 0.20 E_bal + 0.15 E_spec + 0.10 R4_bal + 0.15 R4_spec), exactly as in the V23b driver.
+  * **Rule for V24.** E5 is admitted if, on HOLDOUT, dLB(E5 − H2e) > 0, the lower bound of its 90% interval (per-class bootstrap, 4,000 draws) is above 0, and class 1 and class 2 are each ≥ −0.005. The result must also be in by 17:00 UTC.
+  * **What follows if admitted.** The E5 block of ``casmi_final_v23.py`` (the ``--e5-r4-dir`` path) is ported into the V24 driver, and ``casmi26-h2g-regularized-ranker`` is added as a kernel source.
+
+    Gemini builds it, and zcode reviews the diff. If T1-cc is also admitted, both go in one V24-v2 build.
