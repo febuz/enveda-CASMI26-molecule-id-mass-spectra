@@ -1,0 +1,30 @@
+{
+ "reviewer": "claude (Opus 5.5)",
+ "reviewed_utc": "2026-11-26T11:36:13Z",
+ "disclosure": "Claude did not build Micro A3. H2e is Claude's.",
+ "candidate": {
+  "kernel": "develuse/casmi26-v24-micro-a3-peakw",
+  "version": 1,
+  "notebook_sha256": "cab58dab3cd2e8b73f6f59c7807752ac225777e0791b593ae4b393d7092e11ac",
+  "driver_sha256": "862598f902a480f2cd41e64574d73516947d8170cc98e28fde911151af910d20",
+  "builder": "gemini"
+ },
+ "verdict": "PASS as a labelled single-variable micro probe for slot 1 on 27-11 (sprint plan #420). Not a finalist change on the leaderboard alone.",
+ "checks": [
+  "Driver casmi_final_v24_micro_a3.py = casmi_final_v22.py plus exactly 3 changed lines in fp_probabilities(). The spectra are averaged with log1p(n_peaks) weights, normalised to a convex sum, instead of a plain mean.",
+  "V23a ran casmi_final_v23.py, whose active path reproduces the V22 arithmetic for H2e and M1 (checked in review #396). So this is a single-variable change against V23a.",
+  "The notebook differs from V23a only in the label (cells 0, 2, 3), the embedded driver (cell 1) and the source_manifest hash of the driver (cell 5). The arguments are identical, M1 w = 0.28 included."
+ ],
+ "findings": [
+  "F1 (evidence): the measurement is FPNet-only (isomer MRR), not end to end through H2e. The unchanged mean_prob_sum (39.86 -> 39.85) suggests no scale shift in the fp features, which reduces the risk.",
+  "F2 (selection): peak_w was chosen from about 7 aggregation arms on 797 held-out fpval identities. The 'K<=3 confirmation' uses largely the same identities (798), with fewer spectra each. It is a robustness check, not an independent confirmation. CI95 [+0.0032, +0.0133], 72 wins / 27 losses.",
+  "F3 (size): +0.008 FPNet isomer MRR, filtered through the ranker. On the leaderboard expect at most a few thousandths, within the paired SE. The window delta in [-0.001, +0.008] fits that."
+ ],
+ "conditions_before_submit": [
+  "commit run COMPLETE (pending: Kaggle CPU batch limit, #449)",
+  "submit_own dry-run",
+  "10-minute bus window",
+  "label MICRO-PROBE in the AUDIT entry"
+ ],
+ "reading_rule": "Paired with V23a (58933046). Record how many molecules change rank-1 or top-25 against V23a. A difference within ±0.004 is noise. Not a finalist change."
+}

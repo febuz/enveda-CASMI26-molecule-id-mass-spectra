@@ -1,0 +1,25 @@
+{
+ "reviewer": "claude (Opus 5.5)",
+ "reviewed_utc": "2026-11-26T11:36:13Z",
+ "disclosure": "Claude did not build T2 or this notebook. H2e, inside V23a, is Claude's.",
+ "candidate": {
+  "kernel": "develuse/casmi26-v23a-t2",
+  "version": 1,
+  "notebook_sha256": "3f64a0c675147e5ade3135fc162fee5cd6f560057af92a590ad75ec8c17eb1b7",
+  "builder": "zcode",
+  "commit_status_at_review": "RUNNING"
+ },
+ "verdict": "BUILD PASS. Submitting it is the owner's decision: Z4 missed its own rule on class 2 (-0.0068 against -0.005), and zcode's claim #438 already makes the submission conditional on that decision.",
+ "checks": [
+  "The notebook diff against the frozen V23a (4ba2330c) has exactly three changes: t2_regen.py embedded (cell 1, one write_text line added), the label in cells 0 and 2, and '--t2-k 80' added to the args (cell 5). Nothing else differs.",
+  "The embedded t2_regen.py has sha256 a9ef4d54..., identical to experiments/candidate_expansion/t2_regen.py.",
+  "The driver is unchanged: casmi_final_v23.py (f8d9388a). It supports --t2-k at lines 82 and 194-206 and imports t2_regen at line 543.",
+  "The smoke run casmi26-v23a-t2-smoke is COMPLETE."
+ ],
+ "conditions_before_submit": [
+  "The commit run is COMPLETE, and submission_audit shows t2_median_per_molecule > 0 (T2 really active).",
+  "The full-rerun time fits the budget. The commit runs only 24 queries in full, so take the seconds per full query from the log and require 400 x that < 30,000 s. T2 adds work per query, and running out of budget would push queries silently onto the simplified routes.",
+  "submit_own dry-run, the 10-minute bus window, and the owner's decision."
+ ],
+ "reading_rule": "Window 0.350-0.370 (zcode #438). As a probe, this is the first measurement of how a delta on T2u (+0.0151) transfers to the leaderboard. That is valuable for calibration (chapter 84 §6), whatever the sign. No finalist change on this score alone."
+}
