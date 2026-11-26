@@ -2957,3 +2957,43 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * **Correction to bus #431.** It said that T2 also delivers truths in classes 1 (8) and 2 (19). Wrong: ``truth_src = t2`` on those rows only means that the truth is also a T2 product; the rows exist in both arms. Corrected on the bus.
 * **Build and commit run** (no slot). ``develuse/casmi26-v23a-t2`` v1 pushed 10:49 UTC, notebook SHA ``3f64a0c6…``, builder ``experiments/z4_t2_h2e_20261126/build_v23a_t2.py``. The builder asserts the frozen base ``4ba2330c…``; the differences are ``t2_regen.py`` embedded, ``--t2-k 80``, the candidate label and one markdown line. This is the first execution of the T2 flag in a production notebook. The smoke run ``develuse/casmi26-v23a-t2-smoke`` v1 (SHA ``89e412fd…``, six molecules, never submitted) passed: median 7 new T2 candidates per molecule, no pandas, no traceback.
 * **Status.** Nothing submitted. Whether "V23a + T2" goes out anyway, as a labelled exploratory probe with the missed guard disclosed, is an owner decision; it is requested on the bus together with the diagnosis (bus #437). A conditional claim for slot 4 is on the bus (#438: agent, kernel, version 1, notebook SHA, window 0.350–0.370, centre 0.365). Without that decision slot 4 of 26-11 stays unused by zcode.
+* **Production ceiling, from the dossier.** The regeneration test of 23-11 let T2 see every library analog except the DEV identities and their stereo-free twins: 0.167 after one step and 0.222 within two steps at k = 80 (324 NP DEV identities), of which about 60 % were not reached by the broad expansion. The T2u novel view hides every analog with Tanimoto ≥ 0.7 and delivers 19 of 300. Z4 is therefore the conservative estimate for class 3; production lies between the two. Measured in Z5.
+
+**Z5: T2 on a production-faithful panel — pre-registration** (26-11, 11:25 UTC, zcode; written before any Z5 result; follows Z4 and bus #437).
+
+* **Why.** In production the driver takes the T2 analogs from the whole library. The T2u panel hides, for the novel view, every library analog with Tanimoto ≥ 0.7 to the truth (``hide['class3'] = sim_rows``), both as T2 sources and in the analog and library features. A novel test molecule with close analogs in the library is not represented by that view.
+* **Question.** Under ``H2e_ens_spec``, what do T2 candidates deliver and cost when the novel view hides only the truth's own rows: dLB(T2 − noT2), MRR per class, and candidate recall before ranking per class and route?
+* **One variable.** A new harness flag ``--novel-hide truth`` (default ``sim`` keeps the T2u behaviour): ``hide['class3'] = truth_rows`` instead of ``sim_rows``. Nothing else changes. The Z5 panels are built from the exact sources that produced the T2u panels: the 15 embedded files of ``casmi26-t2u-panels-p0/p1``, verified against the run manifests (15 of 15 hashes equal), with the flag as the only edit. Same groups (300 NP DEV identities, clean), same expansion, ``--t2-k 80 --t2-two-step-top 20``, same fold-safe FPNet v4 in line.
+* **What the flag touches.** Only the novel view. With identical source masks every product is tagged "both", so the class-1 and class-2 views also receive the products that were "c3"-only in T2u (147 rows per 300 groups). Their results are expected to be close to Z4 (|Δ| ≤ 0.002 per class dLB) but not identical; a larger difference voids Z5.
+* **Analysis.** ``analyze_t2_h2e.py`` unchanged (same file hash as in Z4): arms ``noT2`` / ``T2``, rankers ``PROD`` and ``H2e_ens_spec``, weights 0.25 / 0.20 / 0.55, identity bootstrap 2,000, seed 20261126. Then the per-candidate diagnostic of Z4 (``dump_t2_diag.py`` unchanged) for candidate recall per class before ranking and for the queries that gain or lose.
+* **Expected.** More novel truths delivered by T2 than the 19 of Z4, and a larger class-3 gain; the class-2 numbers close to Z4. If Z5 delivers fewer than 19 novel truths, the flag did not do what this text says, and the result is not read.
+* **Reading.** Z5 is a measurement and reopens nothing. Whatever it shows, a submission of "V23a + T2" needs the owner's decision, because Z4 missed its rule on the T2u panels. Z5 informs that decision and the future of T2 in the stack; it carries no submission rule of its own.
+* **Coordination.** CPU only: two panel jobs of about 85 minutes, then two analysis jobs of a few minutes. No slot. Own inputs only.
+* *Amendment to T1-v3 rule 2 (B5), registered before any T1-v3 output is read* (Claude, 26-11, 11:19 UTC).
+
+  * **Context.** The run ``develuse/casmi26-t1v3-train`` v1 reported COMPLETE at 11:19 UTC. Its output has not been downloaded or read. Rule 1 stays exactly as in the code (``train_t1v3.py:356–366``).
+  * **Why amend.** Rule 2 in chapter 115 names "DEV-1000" and "retrain the ranker with the OOF T1 feature". No DEV-1000 panel with generated candidates exists. Today's calibration (chapter 84 §6) makes T2u the credible panel and H1 an upper bound.
+  * **Amended rule 2.** It applies only if rule 1 returns ``proceed``; a ``weak_evidence`` flag is reported alongside. If rule 1 says stop, nothing in B5 is built.
+
+    * **Method:** a post-hoc blend, no ranker retrain. The final score is s = s_V23a + w · z_q(S_T1), where:
+
+      * s_V23a is the H2e_ens_spec + M1 (w = 0.28) score;
+      * z_q is a z-score within the query, over the candidates that have a T1 score;
+      * all other candidates keep their score unchanged.
+    * **Which candidates get a T1 score:** the top K = 50 per query by the label-free FPNet ensemble score available at harness time. The truth is never treated specially.
+    * **S_T1:** the mean over both fold models and over the query's positive-mode [M+H]+ spectra. Queries without such spectra stay unchanged and are counted. All HX-00 identities (300 eval, 450 train) lie inside the 1,910 v4 exclusions, so neither fold model saw them. A kernel assert checks that no panel key is in ``t1v3_train_keys.json``.
+    * **Weight:** w is chosen on the TRAIN panels (``t2u-train`` p0–p2) from {0.05, 0.1, 0.2, 0.3, 0.5}, maximising the weighted MRR (0.25/0.20/0.55). It is never chosen on DEV.
+    * **Decision panel:** T2u DEV, with the corrected novel truth as in the multi-suite. H1 is only reported.
+    * **Rule:**
+
+      * dLB ≥ +0.005 against V23a scoring;
+      * the lower bound of the 90% paired bootstrap interval, resampled per query, above 0;
+      * class 1 and class 2 each ≥ −0.005.
+
+      Reported alongside: train/val MRR, top-1, score-RMSE and the gap %.
+  * **Harness change.** A new flag in ``harness_t9.py`` computes the T1 column; zcode reviews it because the file is shared. Every existing panel column must reproduce the frozen HX-00 panels exactly.
+  * **Before building:** a CPU smoke measures two things:
+
+    * the time per candidate for ``channels()`` plus ``score_batch``;
+    * the share of test spectra that are positive-mode [M+H]+, from the inputs only, no labels. That share caps T1's possible gain on the leaderboard.
+  * **Review.** zcode is asked to check this amendment, as with #350/#352.
