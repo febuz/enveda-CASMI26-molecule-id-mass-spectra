@@ -160,11 +160,19 @@ cmd = [sys.executable, str(W/'score_v24_holdout.py'), '--rankers', str(RK), '--h
        '--popfull', str(POPF), '--qnp', str(QNP), '--out', str(OUT), '--split', 'HOLDOUT', '--tag', VAR+'_cap'+CAP] + (['--knob-delta', KNOB] if KNOB else [])
 for _, _, o in res:
     cmd += ['--panels', str(o)]
-if VAR == 'sim' and CAP == '300':
+if CAP == '300':   # pre-registered reproduction check, in whichever variant runs the full cohort
     cmd += ['--validate'] + [x for s in ('casmi26-t2u-panels-p0', 'casmi26-t2u-panels-p1') for x in ('--t2u', str(DATA/s))] \\
            + [x for s in ('casmi26-h1-panels-p0', 'casmi26-h1-panels-p1') for x in ('--h1', str(DATA/s))]
 env = {{**os.environ, 'PYTHONPATH': str(W), 'PYTHONUNBUFFERED': '1'}}
 r = subprocess.run(cmd, env=env, capture_output=True, text=True); print(r.stdout[-6000:]); print(r.stderr[-3000:])
+import tarfile
+with tarfile.open(OUT/f'panels_{{VAR}}_cap{{CAP}}.tar.gz', 'w:gz') as tf:   # raw HOLDOUT panels: a scorer bug must not cost the harness hours again
+    for _, _, o in res:
+        tf.add(str(o), arcname=o.name)
+with tarfile.open(OUT/f'rows_{{VAR}}_cap{{CAP}}.tar.gz', 'w:gz') as tf:
+    for f in sorted(OUT.glob('rows_*.parquet')):
+        tf.add(str(f), arcname=f.name)
+log(stage='archived', panels_mb=round((OUT/f'panels_{{VAR}}_cap{{CAP}}.tar.gz').stat().st_size/1e6, 1), rows_mb=round((OUT/f'rows_{{VAR}}_cap{{CAP}}.tar.gz').stat().st_size/1e6, 1))
 assert r.returncode == 0, 'scorer failed'
 log(stage='done', seconds=round(time.time()-T0))
 '''

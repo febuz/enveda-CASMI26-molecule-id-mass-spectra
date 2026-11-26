@@ -80,10 +80,17 @@ def main():
     pr = lambda d, f, ms: np.mean([m.predict(d.select(f).to_numpy().astype(np.float32), num_threads=4) for m in ms], 0)
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
 
-    def score(d):
+    DUMP = {}
+
+    def score(d, name=None):
         d = d.with_columns(pl.Series('sP', pr(d, fP, mP)), pl.Series('sB', pr(d, fB, mB)), pl.Series('sS', pr(d, fS, mS)))
         d = d.with_columns((.40*z('sP')+.30*z('sB')+.30*z('sS')+.15*pl.col('pop_e1')).alias('H2e'))
         d = d.with_columns(pl.Series('H2e_M1w28', add_m1(d, 'H2e', km, .28)))
+        if name is not None:   # scored per-candidate rows, so any knob can be rescored later without the harness
+            keep = [c for c in ('gid', 'key', 'cls', 'catv', 'cand_key', 'label', 't2', 'expansion', 'parent_key', 'truth_src', 'pop_e1', 'parent_pop',
+                                'sP', 'sB', 'sS', 'H2e', 'H2e_M1w28', 'mass_error_ppm', 'dmax', 'dmargin', 'analog', 'library', 'fp_mlp', 'fp_tf', 'fp_ens',
+                                'pubchem', 'pc_pop', 'coconut', 'rk', 'fusion') if c in d.columns]
+            DUMP[name] = d.select(keep)
         return {'H2e': rr_of(d, pl.col('H2e')), 'H2e_M1w28': rr_of(d, pl.col('H2e_M1w28'))}
 
     def lb(t):
@@ -130,8 +137,11 @@ def main():
     is_exp_any = pl.col('expansion').fill_null(False) | t2row
     for kd in [float(x) for x in (a.knob_delta or '').split(',') if x.strip()]:   # AUDIT 'HOLDOUT test of the expansion/T2 prior penalty'
         VARS[f'V24x_d{kd:g}'] = t2x.with_columns(pl.when(is_exp_any).then(pl.col('pop_e1')+(1.0-kd)).otherwise(pl.col('pop_e1')).alias('pop_e1'))
-    A0 = score(no_t2); rng = np.random.default_rng(SEED); rep['arms'] = {}
-    ALL = {vn: score(vd) for vn, vd in VARS.items()}
+    A0 = score(no_t2, 'noT2'); rng = np.random.default_rng(SEED); rep['arms'] = {}
+    ALL = {vn: score(vd, vn if vn in ('V24_eq', 'V24x_eq') else None) for vn, vd in VARS.items()}
+    for nm, fr in DUMP.items():
+        fr.write_parquet(a.out/f'rows_{a.tag}_{nm}.parquet')
+    log(stage='rows_dumped', frames={nm: fr.height for nm, fr in DUMP.items()})
     A = {f'{arm}|{vn}': ALL[vn][arm] for vn in ALL for arm in ALL[vn]}
     A0 = {f'{arm}|{vn}': A0[arm] for vn in ALL for arm in A0}
     for arm in A:
