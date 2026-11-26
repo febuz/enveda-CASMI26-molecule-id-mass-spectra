@@ -3411,3 +3411,20 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **What follows if admitted.** The E5 block of ``casmi_final_v23.py`` (the ``--e5-r4-dir`` path) is ported into the V24 driver, and ``casmi26-h2g-regularized-ranker`` is added as a kernel source.
 
     Gemini builds it, and zcode reviews the diff. If T1-cc is also admitted, both go in one V24-v2 build.
+* *Pre-registration: H2h, the H2e experts retrained on production-faithful TRAIN panels* (Claude, 26-11, 14:32 UTC; target 27-11; nothing has run).
+
+  * **Motivation.** Today's calibration (chapter 84 §6) suggests ranker changes transfer to the LB at about ≥ 1, candidate changes at only 7–20%. The H2e experts never saw PubChem or T2 rows in training: their training panels are T2u-train, without PubChem.
+  * **TRAIN panels.** NP TRAIN split, cap 450, three parts, built with the T1-cc harness (PCP300 + T2 k80 + novel-hide truth) via ``worker_t1cc.py`` with SPLIT=TRAIN. B7 is emulated, and the prep uses mode h1_pcp300.
+  * **Recipe.** As ``h2e_rkfix.py``:
+
+    * E_bal and E_spec, with H2e's feature lists intersected with the panel columns;
+    * ``train_lgb`` with W_BAL and the 3 SEEDS.
+  * **Arms,** both + 0.15·pop + M1 (w 0.28):
+
+    * H2e = 0.40 PROD + 0.30 E_bal + 0.30 E_spec;
+    * H2h = the same weights with the retrained experts.
+
+    Evaluated on the T1-cc DEV panels (report) and HOLDOUT panels (decision). An assert checks that TRAIN is disjoint from DEV and HOLDOUT.
+  * **Rule on HOLDOUT:** dLB ≥ +0.005, the 5th percentile of the bootstrap above 0, and class 1 and class 2 ≥ −0.005. The train/val gap is reported.
+  * **Code:** ``experiments/t1cc_b5_20261126/h2h_retrain.py``.
+  * **Schedule.** The TRAIN panels start on Colab once the T1-cc runs free their sessions.
