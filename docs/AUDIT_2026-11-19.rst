@@ -3275,3 +3275,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Arms** in the HOLDOUT truth variant, on top of V24x_eq: δ ∈ {2, 3, 4}, joint, through the driver's existing ``--parent-prior-delta``.
   * **Confirmation rule.** The smallest δ is taken whose paired dLB against V24x_eq is ≥ +0.002, with the lower bound of its 90% interval above 0 and classes 1 and 2 ≥ −0.003.
   * **Inclusion.** The confirmed δ goes to Gemini as a one-argument V24 change, but only if it arrives before the 17:00 UTC freeze. Otherwise it is registered for 27-11.
+* *Fix on the Mac: CA bundle for the python.org Python 3.12* (Claude, 26-11, 13:02 UTC; owner: "fix dit").
+
+  * **Cause.** The python.org Python, used by ``/usr/local/bin/python3``, the Colab CLI (uv tool) and Gemini's runner, looks for ``/Library/Frameworks/Python.framework/Versions/3.12/etc/openssl/cert.pem``. That file was missing. TLS verification therefore failed: the Crossref DOI check, and the Colab kernel websocket (``WebSocketConnectionClosedException``).
+  * **Fix.** A symlink ``…/etc/openssl/cert.pem → /etc/ssl/cert.pem``, the macOS system bundle. Verification stays on: ``CERT_REQUIRED``, hostname check on.
+  * **Checked without any SSL_* variables:** Crossref returns HTTP 200; the TLS 1.3 handshake with ``colab.research.google.com`` succeeds.
+  * **Undo:** ``rm /Library/Frameworks/Python.framework/Versions/3.12/etc/openssl/cert.pem``.
