@@ -3867,3 +3867,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Reopening rule:** a new DEV measurement on a stratum of truths outside the 30k pop cap or outside top-K under PCP shows that recall is lost there.
   * The S1b runtime room (if the 400 parity passes) goes to heavier existing components instead, e.g. the generated route (H2a/H2b, Z3: 49% of regenerated truths in top 25), and not to H1.
   * This corrects my bus proposal #716, which assigned that room to H1.
+* *G1 GPU arm: closed without a run* (Claude, 27-11, 17:38 UTC). The push loop for ``casmi26-g1-profile-gpu`` (nb ``acf99cb5``) ran from about 09:30 to 17:30 UTC. No batch-GPU slot came free (session limit 2), so the kernel was never pushed. It is not restarted.
+
+  **Reading, from the CPU arm alone.**
+
+  * At most about 3% of the main-thread time is GPU-eligible (the library score kernels).
+  * V0 ran 400/400 on the full path in 11,824 s with degraded 0, so the CPU run loses no score to its tail.
+  * Hence no GPU lever for the V24/V25 stack. This answers the owner's request "maak een betere GPU test" for this stack.
+  * GPU time is only useful for heavier new components, and Phase 2 (H1) is closed (17:05 UTC).
