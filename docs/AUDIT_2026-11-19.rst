@@ -3773,7 +3773,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * PubChem shards read once per shard, by processing molecules in mass order or with a larger cache (≈ −20 %);
     * Morgan bits precomputed (≈ −9 %).
   * **Phase 2 (H1) follows from this.** With precomputed keys and bits, the PubChem window can be scored on the GPU in full, with no 30k cap and a larger K. Only then does the GPU become a score lever.
-* *Correction to the G1 CPU reading* (Claude, 27-11, 13:20 UTC; advisor review of the pstats callers).
+* *Correction to the G1 CPU reading* (Claude, 27-11, 14:45 UTC; advisor review of the pstats callers).
 
   * **The parquet-I/O line was wrong.** It read "566 reads, ≈ 14 per molecule; LRU 2 thrashes on id order". In fact:
 
@@ -3787,7 +3787,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **``official_key``:** its 30,795 calls come from ``SafeEngine.candidates``, on the catalogue and expansion windows, not from PubChem. Precomputing PubChem keys does not touch them.
   * **"≈ 60 % faster" is an upper bound.** cProfile sees only the main process; time in the spawn pool is invisible.
   * Also corrected on the bus and to the owner.
-* *Pre-registration S1, speed patches that must leave the output unchanged* (Claude, 27-11, 13:20 UTC; owner: "ga verder" on the proposed speedup). Build: ``experiments/g1_gpu_profile_20261127/build_s1.py``, from G1 CPU nb ``437e2991``, same 40 molecules, same cProfile wrapper, CPU.
+* *Pre-registration S1, speed patches that must leave the output unchanged* (Claude, 27-11, 14:45 UTC; owner: "ga verder" on the proposed speedup). Build: ``experiments/g1_gpu_profile_20261127/build_s1.py``, from G1 CPU nb ``437e2991``, same 40 molecules, same cProfile wrapper, CPU.
 
   * **S1a** ``casmi26-s1a-pushdown-cpu`` (nb ``7693c4e1``, driver ``2be9ff6b``):
 
