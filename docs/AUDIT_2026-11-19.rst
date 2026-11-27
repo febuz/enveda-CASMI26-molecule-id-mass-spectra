@@ -3696,3 +3696,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The V24e-GPU probe is dropped.
     * RISK_REGISTER: v24_line_own R6 2 → 0.
   * **Deadline.** A rerun takes ≈ 3.3–3.5 h. If "27 nov" is read in CET (ends 23:00 UTC), the last useful submit is ≈ 19:30 UTC.
+* *Submitted 27-11: V24e (ref 58991499, 08:38:53 UTC) and V24b (ref 58991514, 08:39:12 UTC)* (Claude).
+
+  * Both used ``submit_own.py``. Dry-runs passed, including the bus claim (#643, 10 min) and the dedup check.
+  * Windows: V24e [0.343, 0.369]; V24b [0.345, 0.366].
+  * The submissions list was read after each submit: one entry each, no duplicate. Slots used on 27-11: 2/5.
+  * Path 8 relaunch, 08:31 UTC: the T4 VM came up, but the launch cell found no Colab Secret ``KAGGLE_API_TOKEN`` (``userdata.get`` is unavailable through the CLI). It failed closed and the VM was stopped. No token was used. Path 8 waits for the owner's choice of credential route.
