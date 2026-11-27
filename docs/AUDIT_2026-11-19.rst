@@ -3888,3 +3888,29 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * It is not a score lever by itself. It is room for heavier components, at about 2,800 s per 400 molecules.
     * Per the 17:05 UTC entry, that room does not go to H1.
+* *node2 (192.168.1.197, RTX A6000 + RTX A5000): review of Gemini's jobs and pre-registration of FPNet-v7 against V6* (Claude, 27-11, 21:55 UTC; owner: "Gebruik de a5000 en a6000 met de ideeen van antigravity"; Gemini claims #722/#724).
+
+  * **Status.**
+
+    * A5000: FPNet-v7 is training. TF epoch 1 took 316 s, val MRR@25 0.469.
+    * A6000: Pad 5+7 (BiEncJEPA + ForwardMS2Net) is still in CPU preprocessing.
+    * The two GPU jobs are not joined by a third. The owner's other processes (numerai, llama.cpp, ipfs, openbao) and the faulted NVMe are not touched. The token on node2 is 0600.
+  * **Review of the v7 worker** (the V6 worker with TF 12 epochs, new seeds and node2 paths; ``worker_node2_a5000_fpnet_v7.py``).
+
+    * **Fine:**
+
+      * the same 3,110 exclusions as V5/V6, filtered before the split;
+      * an identity-disjoint fpval split;
+      * a bundle that matches the driver's ``fp_probabilities`` (file names, ``arch``/``meta_dim``/``adducts``) with identical classes;
+      * only final checkpoints are written (no disk risk);
+      * no CONFIRM-200.
+    * **Gap:** the v7 admission gate compares against FP4+A3 (prod+v5), not against V6, the production FPNet in V25c v2/V26a. A GO therefore says nothing about v7 > V6.
+    * **Caveat:** the best epoch is selected on the same fpval identities the gate uses.
+  * **Review of the Pad 5+7 worker.** A 3-way split: dev_sel for epoch selection, and blind (``%100`` ∈ {1,2}) for a single paired gate against V6. Good design. Its gate measures isomer ranking within train formula groups, not the competition pipeline.
+  * **Pre-registration of FPNet-v7 against V6.** Written before v7 has finished.
+
+    * **Script:** ``experiments/node2_20261127/eval_v7_vs_v6_node2.py`` (built by ``build_eval_v7_vs_v6.py``). Same preprocessing and identity sets as the v7 gate. It loads the v7 bundle and the real V6 bundle. Paired isomer MRR@25 on the held-out fpval identities (K ≤ 3, peak-weighted), 2,000 bootstrap.
+    * **Primary:** V7_only − V6REAL_only, lo90 > 0 → v7 goes to the FRESHDEV screen as a replacement for V6.
+    * **Secondary:** (v7+V6 ensemble) − V6REAL_only, lo90 > 0 → the ensemble goes to the screen.
+    * **Otherwise:** v7 is not uploaded.
+    * Both models chose their epoch on these identities, so the comparison is equally optimistic on both sides. Screen only; no LB claim.
