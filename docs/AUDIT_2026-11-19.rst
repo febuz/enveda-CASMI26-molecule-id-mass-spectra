@@ -3702,3 +3702,45 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Windows: V24e [0.343, 0.369]; V24b [0.345, 0.366].
   * The submissions list was read after each submit: one entry each, no duplicate. Slots used on 27-11: 2/5.
   * Path 8 relaunch, 08:31 UTC: the T4 VM came up, but the launch cell found no Colab Secret ``KAGGLE_API_TOKEN`` (``userdata.get`` is unavailable through the CLI). It failed closed and the VM was stopped. No token was used. Path 8 waits for the owner's choice of credential route.
+* *Pre-registration: G1, a stage profile on Kaggle CPU vs Kaggle GPU* (Claude, 27-11, 09:30 UTC; written before any G1 number).
+
+  * **Owner, 27-11:** "maak een betere GPU test".
+  * **Why V0 was not a GPU test.** V0 ran on CPU only and measured the time budget.
+
+    * The driver (``0ac6cc6a``) uses CUDA only for library scoring (``gpu.scores``, lines 341/352). FPNet, RDKit, the fragment pool and LightGBM stay on CPU.
+    * The pair V24e (24 full + 376 degraded, 11,737 s) and V0 (400 full, 11,824 s) gives a free stage split:
+
+      * ``full()`` costs ≈ 0.2 s per molecule;
+      * ``base()`` costs ≈ 29 s per molecule.
+    * ``base()`` contains the candidate sources:
+
+      * catalogue and expansion ``engine.candidates``;
+      * PubChem ``pc_window`` shard I/O plus the inline loop of up to 30k ``MolFromSmiles``/Morgan calls;
+      * T2 ``ctx.raw_scores`` (on CPU even when a GPU is present) plus ``t2_products``.
+    * **Hypothesis, to be tested:** CPU-only stages inside ``base()`` carry most of the runtime.
+  * **Design.**
+
+    * Kernels: ``develuse/casmi26-g1-profile-cpu`` (nb ``437e2991``) and ``develuse/casmi26-g1-profile-gpu`` (nb ``acf99cb5``). They are built by ``experiments/g1_gpu_profile_20261127/build_g1.py`` from V24e ``d16dd51f`` and differ only in GPU/enable_gpu.
+    * FULL_LIMIT_COMMIT = 0.
+    * Subset: 40 visible-test molecules, 4 per decile of median precursor m/z, picked by the smallest sha256(molecule_id) within each decile; all columns kept.
+    * The unchanged driver runs under cProfile through a runpy wrapper. The wrapper writes ``g1_profile.pstats`` and ``g1_profile_summary.json``.
+    * ``g1_sysinfo.json`` records cores, RAM, CUDA and the GPU name.
+    * Measurement only, never submitted.
+  * **Measures, per device.**
+
+    * Wall time per molecule, and cProfile overhead against V0's ≈ 29 s/molecule (shares are usable at < 20 %).
+    * Cumulative share of ``base``, ``full``, ``pc_window``, ``engine.candidates``, ``raw_scores``, ``t2_products``, ``fp_probabilities``, ``candidate_panel``, library scoring and LightGBM; own time of ``base`` (the inline Morgan loop).
+    * Cores and RAM.
+  * **Parity, checked locally after download.**
+
+    * CPU rows must equal V0's ``molecule_detail.jsonl`` for the 40 ids; otherwise G1 is invalid.
+    * GPU against CPU: top-1 identity % and mean top-25 overlap. This explains V21's drift without an LB slot.
+  * **Reading rule.**
+
+    * (a) If CPU-only stages carry ≥ 70 % of the wall time on both devices, the "+10 % via GPU" thesis is refuted for the *current architecture*, not for GPUs in general.
+    * (b) If a stage that GPU kernels can do carries ≥ 30 %, the GPU arm must show it shrinking. Otherwise the GPU path is mis-wired.
+    * (c) Phase 2 is conditional on the profile and pre-registered now: move the largest capped CPU stage onto the GPU.
+
+      * The likely target is PubChem: Morgan bits and official keys precomputed into a dataset, then a GPU probability-Tanimoto over the whole ±10 ppm window, with no 30k cap and a larger K. This is H1 of the plan.
+      * It is tested on the DEV harness first and goes to the LB only after a DEV pass.
+  * **Quota.** The GPU arm is ≈ 25 min of the weekly Kaggle GPU quota. If the quota is exhausted, it waits for the refresh on 28-11 00:00 UTC.
