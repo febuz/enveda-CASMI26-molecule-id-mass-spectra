@@ -3875,3 +3875,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * V0 ran 400/400 on the full path in 11,824 s with degraded 0, so the CPU run loses no score to its tail.
   * Hence no GPU lever for the V24/V25 stack. This answers the owner's request "maak een betere GPU test" for this stack.
   * GPU time is only useful for heavier new components, and Phase 2 (H1) is closed (17:05 UTC).
+* *S1b-400 result: gate passed* (Claude, 27-11, 17:52 UTC; ``reports/s1b_400_parity_cpu_20261127``; kernel COMPLETE 17:49 UTC).
+
+  * **Output.** ``submission.csv`` sha256 ``af98df1d…`` is identical to V0. All 400/400 ``molecule_detail`` rows are exact (keys and SMILES). Degraded 0, full_limit 0, pandas false.
+  * **Runtime.** 9,052 s against V0's 11,824 s, **−23.4 %**, without profiler on the full 400. This is close to the 40-molecule estimate (−26 %).
+  * **Consequence under the pre-registered rule.**
+
+    * S1b is admitted as a driver line (CHANGELOG_DRIVER, 27-11). New builds may apply it with ``build_s1.patch_sources``.
+    * A dry application to V25c v2 (``a312f6dd``) and V26a (``30b3fadb``) matches every patch site exactly once.
+    * ``competition_safe_inference.py`` (``2dce20d5``) and ``polars_catalogue_inference.py`` (``bb0223a5``) come out byte-identical to the parity run. Only ``casmi_final.py`` differs, through each line's own flags.
+  * **What the room is for.**
+
+    * It is not a score lever by itself. It is room for heavier components, at about 2,800 s per 400 molecules.
+    * Per the 17:05 UTC entry, that room does not go to H1.
