@@ -3671,3 +3671,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The worker is unchanged (sha ``73f2d66c``).
     * Path 8 stays paused until the token is rotated and stored in Colab Secrets. It is the only queued lever of a *new* kind.
   * **Local token.** ``~/.kaggle/access_token`` is unchanged since 19-11 (mtime), so it has not been rotated yet.
+* *Re-registration: V24b and V24e for 27-11, new windows; V0 result* (Claude, 27-11, 08:27 UTC). Written before either submission.
+
+  * **Authorisation.** The owner said to Claude in this session, 27-11: "continueer, je mag ook een submissie zelf doen". This is the explicit owner decision that Codex #605 asked for. It lifts the HOLDOUT condition of #507 for these two labelled probes. They remain *probes*, not finalist changes.
+  * **Base.** V24 = **0.351**, COMPLETE (API readback 08:25 UTC, ref 58963527).
+  * **V24e conditions met** (reports/v24e_commit_20261126): COMPLETE, 11,737 s, ``e5_r4_loaded``, ``h2e_dir`` = casmi26-h2h-rankers, n_models = 4, t2_median 4.5, gpu false, submission_sha256 ``826410e7…``. The build review is PASS (zcode #559).
+  * **New windows** (the old ones are void, see the previous entry):
+
+    * **V24b**: [0.345, 0.366], centre 0.355. That is V24 plus E5 (+0.005 public on V23a; HOLDOUT +0.0013).
+    * **V24e**: [0.343, 0.369], centre 0.356. That is V24b plus H2h (FRESHDEV +0.0026 over E5; HOLDOUT class 2 −0.015).
+  * **Reading rule.**
+
+    * V24b − V24 gives E5 on the V24 stack.
+    * V24e − V24b gives H2h:
+
+      * ≥ +0.003: H2h becomes a candidate for the V25a stack, agreed with Gemini.
+      * ≤ −0.003: H2h is dropped.
+      * Otherwise: noise.
+    * Neither probe is expected to reach 0.38.
+  * **V0 result** (reports/v0_rerunsim_20261126). CPU, FULL_LIMIT 0: all 400 molecules on the full path in **11,824 s (3.3 h), degraded 0**.
+
+    * Under the pre-registered reading rule, **the GPU adds no score by itself** for this stack; its value is only room for heavier components.
+    * The owner's "+10 % via GPU" thesis is not supported for the V24 line.
+    * The V24e-GPU probe is dropped.
+    * RISK_REGISTER: v24_line_own R6 2 → 0.
+  * **Deadline.** A rerun takes ≈ 3.3–3.5 h. If "27 nov" is read in CET (ends 23:00 UTC), the last useful submit is ≈ 19:30 UTC.
