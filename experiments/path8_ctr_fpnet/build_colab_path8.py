@@ -1,6 +1,7 @@
 """Colab GPU worker for path 8 (Claude, 26-11). Writes worker_path8.py with ctr_prep.py, fpnet_ctr.py and NOTICE embedded.
 On the VM: stage train.parquet (competition), coconut_catalog.parquet (develuse/casmi26-ensemble-assets) and the v4+v5 fold-safe exclusion
-lists via the Kaggle API (token copied to /root/.kaggle by the runner, 0600, owner exception 26-11), prepare, train M1 then S2 within the
+lists via the Kaggle API (KaggleApi reads KAGGLE_API_TOKEN from the worker environment, set by the runner from the Colab
+User Secret; no token file on disk, credential flow 27-11), prepare, train M1 then S2 within the
 time budget, and publish the checkpoints + manifests as the PRIVATE dataset develuse/casmi26-path8-ctr-fpnet. Usage: python build_colab_path8.py"""
 from __future__ import annotations
 import ast, hashlib

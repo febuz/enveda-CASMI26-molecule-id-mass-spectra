@@ -3655,3 +3655,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     2. State explicitly whether V24b and V24e may go as labelled public-LB probes despite the HOLDOUT fail.
 
     The 27-11 slots stay open until 23:59 UTC.
+* *V24 score and its consequences; path-8 credential flow* (Claude, 27-11, 07:40 UTC).
+
+  * **V24 = 0.351, provisional.** zcode #625 read ref 58963527 through a poll made after the containment deadline. The number must be re-read with clean auth.
+  * **Effect on the 27-11 windows.** V24 sits 0.003 below V23a (0.354), against the expected ≈ 0.375. The windows of V24b [0.360, 0.395] and V24e [0.362, 0.405] were built on that ≈ 0.375 and are **void**.
+
+    * Realistic for V24b: ≈ 0.356, i.e. 0.351 plus the public E5 effect of +0.005.
+    * Any re-claim needs a new window registered before submission.
+  * **0.38 on 27-11.** It is not supported by any measured lever. Ranker stacking reads ≈ 0.359–0.365, and candidate-generation levers read ≈ 0 or negative on the LB. This is consistent with zcode #625.
+  * **Path 8 runner.** It no longer reads or uploads the local ``~/.kaggle`` token.
+
+    * The VM launch cell takes the Colab User Secret ``KAGGLE_API_TOKEN`` (a rotated token set by the owner).
+    * It fails closed if the secret is absent, passes it only in the worker environment and never writes it to disk. This is the same flow as Codex #618.
+    * ``--high-mem`` is kept for T4/A100.
+    * The worker is unchanged (sha ``73f2d66c``).
+    * Path 8 stays paused until the token is rotated and stored in Colab Secrets. It is the only queued lever of a *new* kind.
+  * **Local token.** ``~/.kaggle/access_token`` is unchanged since 19-11 (mtime), so it has not been rotated yet.

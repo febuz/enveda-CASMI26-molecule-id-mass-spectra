@@ -1,5 +1,8 @@
-"""Run worker_path8.py detached on a Colab GPU VM (Claude, 26-11). Copies the Kaggle token to /root/.kaggle (0600, never printed; owner exception 26-11),
-polls every 5 min, downloads only small logs/manifests (checkpoints go to the private Kaggle dataset from the VM) and always stops the VM.
+"""Run worker_path8.py detached on a Colab GPU VM (Claude, 26-11; credential flow 27-11).
+Never reads or uploads the local ~/.kaggle token (credential containment, bus #595-#597/#604). On the VM the launch cell reads the
+Colab User Secret KAGGLE_API_TOKEN (a ROTATED token set by the owner), fails closed if absent/empty, passes it only in the worker's
+environment and never writes it to disk (same flow as Codex #618). Polls every 5 min, downloads only small logs/manifests
+(checkpoints go to the private Kaggle dataset from the VM) and always stops the VM.
 Usage: python run_colab_gpu.py [GPU=L4] [hours=7]"""
 import json, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -29,12 +32,14 @@ def log(**k):
 
 started = False
 try:
-    rc, out = colab('new', '-s', SESS, '--gpu', GPU, timeout=900); log(stage='new', gpu=GPU, rc=rc, msg=out[-200:]); assert rc == 0, 'no VM'
-    rc, _ = colab('upload', '-s', SESS, str(Path.home()/'.kaggle/access_token'), '/content/kaggle_access_token', timeout=300); log(stage='token', rc=rc); assert rc == 0
+    rc, out = colab('new', '-s', SESS, '--gpu', GPU, *([] if GPU == 'L4' else ['--high-mem']), timeout=900); log(stage='new', gpu=GPU, rc=rc, msg=out[-200:]); assert rc == 0, 'no VM'
     rc, _ = colab('upload', '-s', SESS, str(WORKER), '/content/worker_path8.py', timeout=300); log(stage='upload', rc=rc); assert rc == 0
-    launch = ("import os, subprocess, shutil\nos.makedirs('/root/.kaggle', exist_ok=True)\nshutil.move('/content/kaggle_access_token', '/root/.kaggle/access_token')\n"
-              "os.chmod('/root/.kaggle/access_token', 0o600)\nenv = {**os.environ, 'PYTHONUNBUFFERED': '1', 'P8_BUDGET_MIN': '" + str(int(HOURS * 60 - 30)) + "'}\n"
-              "subprocess.Popen(['python3', '/content/worker_path8.py'], stdout=open('/content/p8_run.log', 'w'), stderr=subprocess.STDOUT, env=env, start_new_session=True)\nprint('launched')\n")
+    launch = ("import os, subprocess\nfrom google.colab import userdata\ntry:\n    token = userdata.get('KAGGLE_API_TOKEN')\n"
+              "except Exception as exc:\n    raise RuntimeError('Colab Secret KAGGLE_API_TOKEN unavailable; configure a rotated token first') from exc\n"
+              "if not isinstance(token, str) or not token.strip():\n    raise RuntimeError('Colab Secret KAGGLE_API_TOKEN empty; configure a rotated token first')\n"
+              "env = {**os.environ, 'KAGGLE_API_TOKEN': token.strip(), 'PYTHONUNBUFFERED': '1', 'P8_BUDGET_MIN': '" + str(int(HOURS * 60 - 30)) + "'}\n"
+              "subprocess.Popen(['python3', '/content/worker_path8.py'], stdout=open('/content/p8_run.log', 'w'), stderr=subprocess.STDOUT, env=env, start_new_session=True)\n"
+              "env.pop('KAGGLE_API_TOKEN', None)\ndel env, token\nprint('launched')\n")
     rc, out = run_py(launch); log(stage='launch', ok='launched' in out); assert 'launched' in out, out[-300:]; started = True
     poll = ("import subprocess, os\nt = open('/content/p8_run.log').read() if os.path.exists('/content/p8_run.log') else ''\n"
             "alive = subprocess.run(['pgrep', '-f', 'worker_path8.py'], capture_output=True).returncode == 0\n"
