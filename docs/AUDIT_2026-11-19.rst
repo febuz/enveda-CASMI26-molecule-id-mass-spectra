@@ -4029,3 +4029,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * The FRESHDEV screen: v7 in place of V6 in the E5/S1d harness. Only then a Kaggle dataset and source-registry entry, with Gemini as trainer and a non-trainer as reviewer.
     * v7 ``fpnet_config.json`` has the same ``arch``/``meta_dim``/``adducts`` as the rebuilt config (asserted in the eval).
+* *Pre-registration: FRESHDEV screen FPNet-v7* (Claude, 28-11, 00:35 UTC; before any v7 FRESHDEV output; node2 A5000).
+
+  * **Harness.** Gemini's Proef S1 worker, unchanged except for the node2 paths, no pip, and the ``--v7_dir`` pass.
+
+    * Builder: ``experiments/node2_20261127/build_s1v7_node2.py``.
+    * Worker: ``31633e75``; evaluator: ``a9652e34``.
+    * v7 runs on the same query spectra, the same META and the same peaks as V6.
+    * Same panels, rankers, E5_M1 route and bit prior.
+  * **Primary.** ``V25c_v7_Tanimoto`` − ``V25c_Tanimoto_V6TF_MLP``: paired FRESHDEV dLB, bootstrap 4,000.
+
+    * **Admit:** dLB ≥ +0.003 **and** lo90 > −0.003. Then v7 is admitted for a Kaggle build, a single-swap probe on the V25c line, reviewed by a non-trainer.
+    * **Noise:** 0 ≤ dLB < +0.003, or lo90 ≤ −0.003. No build.
+    * **Reject:** dLB < 0. v7 is dropped for production.
+  * **Secondary.** ``S1d_v7_Blend`` − ``S1d_Blend_Tan_LogOdds``, read with the same rule for the V26a/V26b line.
+  * **Caveat.** The FRESHDEV panel was used earlier to select S1/S2 formulas. v7 was not selected on it, so this is a fair first screen for v7, but it is not independent confirmation. No LB claim.
