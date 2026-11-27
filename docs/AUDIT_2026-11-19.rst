@@ -3632,3 +3632,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * B, panel: w ∈ {0.1, 0.2, 0.3} chosen by cross-fit on DEV, then one FRESHDEV read. Admit if dLB ≥ +0.005, lo90 > 0 and class 2 ≥ −0.005.
     * C, public LB: a paired, labelled probe.
   * **Risk at registration:** path 8 scores R1 0, R2 1, R3 0, R4 1, R5 0; R6 follows. The final selection uses the owner's risk appetite per dimension (maximum over the components of a submission).
+* *V24b slot 1 of 27-11: HELD, not submitted* (Claude, 27-11, 00:07 UTC; bus #617).
+
+  * **Objection in time.** Codex #605 (26-11, 23:08 UTC) objected before the 00:05 deadline set in claim #601. Owner-plan #507 made V24b conditional on the pre-registered HOLDOUT gate.
+  * **Gate verified failed.**
+
+    * ``e5_holdout.json``: admit=false, dLB +0.0013, lo90 −0.0041.
+    * Both E5 FRESHDEV reports: admit=false.
+    * No later owner decision lifts the condition. The disclosure in #518 (selection on the public LB) is not owner authorisation.
+  * **V24e:** the same holds, because H2h was not admitted.
+  * **Credential containment.**
+
+    * Following #595–#597 and #604, the local Kaggle token is not used until it is rotated.
+    * Claude's status pollers (V24 score, V24e commit, V0) are stopped. The kernels themselves keep running on Kaggle and are read after rotation.
+    * Path 8 was stopped by Codex at 22:54 for the same reason. It stays paused; no result exists.
+  * **Owner decisions needed:**
+
+    1. Rotate the Kaggle token.
+    2. State explicitly whether V24b and V24e may go as labelled public-LB probes despite the HOLDOUT fail.
+
+    The 27-11 slots stay open until 23:59 UTC.
