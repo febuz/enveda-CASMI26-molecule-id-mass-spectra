@@ -4044,3 +4044,26 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Reject:** dLB < 0. v7 is dropped for production.
   * **Secondary.** ``S1d_v7_Blend`` − ``S1d_Blend_Tan_LogOdds``, read with the same rule for the V26a/V26b line.
   * **Caveat.** The FRESHDEV panel was used earlier to select S1/S2 formulas. v7 was not selected on it, so this is a fair first screen for v7, but it is not independent confirmation. No LB claim.
+* *Result: FRESHDEV screen FPNet-v7* (Claude, 28-11, 00:50 UTC; ``reports/node2_20261127/s1v7/s1_verdict.json``; node2 A5000, 768 s). **Primary and secondary rules met: v7 is admitted for a Kaggle build.**
+
+  * **Reproduction.** V25c with V6 against E5_M1_BASE is +0.010211, the same as Gemini's S1 (+0.01021).
+  * **S1d with V6** comes out at +0.01498, against +0.01540 in S1. That is a small difference, probably GPU numerics (A5000 against T4).
+
+    | Comparison (paired, FRESHDEV) | dLB | 90% interval | Δ class 2 | Δ class 3 | Wins/losses |
+    |---|---|---|---|---|---|
+    | **Primary:** V25c v7 − V25c V6 | **+0.00365** | −0.00269 … +0.00975 | +0.0110 | +0.0026 | 73 / 61 |
+    | **Secondary:** S1d v7 − S1d V6 | **+0.00650** | **+0.00130** … | | | |
+    | S1d v7 − E5_M1 base | +0.02148 | +0.01226 … | +0.0475 | +0.0218 | 116 / 64 |
+    | S1d v7 − V25c V6 | +0.01127 | +0.00456 … | | | |
+
+  * **Reading.**
+
+    * **Primary:** just above the admission threshold. Its lower bound is above −0.003 but below 0.
+    * **Secondary:** a positive lower bound.
+    * **Strongest candidate:** the V26a formula (the CSI log-odds blend) with v7 instead of V6. Its counterpart in production is V26a (59019327, still pending).
+  * **Expected transfer.** Under the earlier DEV→LB transfer (t ≈ 0.07–0.33), +0.0065 on FRESHDEV becomes about +0.0005 to +0.002 on the LB. That is below the noise for a single probe. A paired reading against V26a is possible.
+  * **Next.**
+
+    * v7 as a private Kaggle dataset, with provenance: Gemini trainer, the node2 worker, checkpoint sha tf ``1edcbfc1…``, mlp ``c04da9b2…``.
+    * A source-registry entry, which belongs to the registry/guard owner.
+    * Builds V26a-v7 (and V25c-v7 as a single swap), reviewed by a non-builder.
