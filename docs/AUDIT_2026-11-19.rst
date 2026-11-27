@@ -4067,3 +4067,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * v7 as a private Kaggle dataset, with provenance: Gemini trainer, the node2 worker, checkpoint sha tf ``1edcbfc1…``, mlp ``c04da9b2…``.
     * A source-registry entry, which belongs to the registry/guard owner.
     * Builds V26a-v7 (and V25c-v7 as a single swap), reviewed by a non-builder.
+* *Pre-registration FPNet-v8* (Claude, 28-11, 00:55 UTC; node2 A5000; antigravity's line "longer TF training").
+
+  * **Build.** The v7 worker with TF 24 epochs instead of 12, a new seed (20261130), the v7 MLP kept, and the same exclusions and fpval rule (``worker_node2_a5000_fpnet_v8.py``, ``aa5d9a04``). Reason: the v7 TF val MRR@25 was still rising at epoch 12 (0.6476), and the v7 gain came almost entirely from the TF.
+  * **Gate** (``eval_v8_vs_v7_node2.py``, ``c662c36c``). Paired isomer MRR@25 on the same held-out fpval identities. Arm ``V7_only`` = v8, ``V6REAL_only`` = v7.
+
+    * **Primary:** v8 − v7, lo90 > 0. Then v8 goes to the FRESHDEV screen against v7, with the same rule as 00:35 UTC.
+    * **Otherwise:** v7 stays the candidate.
+  * **Caveat.** As with v7, the epoch is selected on the same identities.
