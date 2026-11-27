@@ -3963,3 +3963,47 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Step k counts as adding value only if regeneration within k steps is ≥ the rate within k−1 steps + 0.05 (absolute), **and** the median total window stays ≤ 25,000.
     * The DEV screen gets the largest step that meets the rule.
     * The reached count is reported as is.
+* *Pre-registration Q350: quantisation and compression test for the L350 layer* (Claude, 27-11, 23:50 UTC; owner: "Plan ook de quantificering tests en de effectiviteit van de compressie"). Written before any L350 or Q350 output.
+
+  * **Question.** Which candidate-side fingerprint representation keeps the truth in the prefilter top-K and still fits Kaggle in size, RAM and runtime?
+  * **Arms** (candidate side):
+
+    * **E** — exact Morgan r=2/4096, dense, computed from SMILES. This is the reference: today's driver.
+    * **S** — the same 4096 bits stored losslessly as sparse on-bit indices (uint16, zstd).
+    * **F2048, F1024, F512, F256** — OR-folds ``i % f``. These are identical to RDKit ``fpSize=f``.
+  * **Query side.** The FPNet V6 TF/MLP mean (the production setting). For folded arms it is folded by noisy-OR: ``p_f[j] = 1 − Π(1 − p_i)`` over ``i ≡ j (mod f)``. The score is probability-Tanimoto, as in the driver.
+  * **Test set.**
+
+    * **Main:** FRESHDEV, 300 queries. The V6 exclusion is verified at 300/300.
+    * **Separate:** NP DEV, 324 identities, only if V6 excludes them.
+    * **Windows:** ±10 ppm around the truth mass, built from L350 (PubChem + generated). The truth is inserted if absent; that count is reported.
+    * **Stratum:** the largest 10% of windows.
+  * **Measures.**
+
+    1. Recall of the truth after the prefilter at K ∈ {100, 300, 1,000, 3,000} per arm, and the difference against E (paired bootstrap, 90% interval).
+    2. Ranking fidelity against E per window: Spearman, and top-25 overlap.
+    3. MRR@25 of the two-stage route (prefilter top-K, then exact E rerank) against E alone.
+    4. Compression:
+
+       * bytes per candidate, raw and as a zstd Parquet, per representation, including SMILES/mass/pop;
+       * the projected size at 350 M.
+    5. Speed:
+
+       * scoring ms per window at 4 threads (Kaggle-like);
+       * shard read time;
+       * projection for 400 and 1,000 molecules.
+    6. Peak RAM per shard.
+  * **Decision rule (fixed now).**
+
+    * **Admissible:** recall@1,000 loss against E ≤ 0.01 (lower 90% bound ≥ −0.02), **and** two-stage MRR@25 ≥ E − 0.002.
+    * **Choice:**
+
+      * Among admissible arms, the smallest whose projected dataset is ≤ 60 GB and whose projected Kaggle runtime is ≤ +20% of the current 2.5 h per 400 molecules.
+      * S (lossless) has priority if it meets the size and speed limits.
+      * If no fold is admissible at K = 1,000, the same rule is applied at K = 3,000.
+  * **Execution.**
+
+    * V6 query inference on node2 after FPNet-v7 is done (GPU 1, ≈ 5 min).
+    * The test itself runs on CPU after L350 has finished.
+    * Report: ``runs/L350/Q350_report.json``.
+    * No submission from this test.
