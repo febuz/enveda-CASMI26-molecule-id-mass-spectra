@@ -91,8 +91,10 @@ def embedded(lines, fn):
 
 
 ARMS = {'casmi26-s1a-pushdown-cpu': False, 'casmi26-s1b-pushdown-poolkey-cpu': True}
-for slug, poolkey in ARMS.items():
-    nb = json.loads(raw); meta = json.loads((SRC/'kernel-metadata.json').read_text())
+
+
+def patch_sources(nb, poolkey, base_cell1):
+    """Apply S1a (and S1b if poolkey) to the embedded sources of cell 1; returns {file: new text}."""
     lines = ''.join(nb['cells'][1]['source']).splitlines(True); new_sha = {}
     i, drv = embedded(lines, 'casmi_final.py'); drv = once(drv, OLD_PCW, NEW_PCW, 'pc_window')
     assert 'PCL[' not in drv.replace('PCL = {}', '')
@@ -108,9 +110,16 @@ for slug, poolkey in ARMS.items():
         compile(text, fn, 'exec')
     c5 = ''.join(nb['cells'][5]['source'])
     for fn, text in new_sha.items():   # keep the in-run source manifest truthful
-        _, old_text = embedded(''.join(json.loads(raw)['cells'][1]['source']).splitlines(True), fn)
+        _, old_text = embedded(base_cell1.splitlines(True), fn)
         c5 = once(c5, hashlib.sha256(old_text.encode()).hexdigest(), hashlib.sha256(text.encode()).hexdigest(), f'manifest {fn}')
-    nb['cells'][5]['source'] = (c5.rstrip('\n') + '\n' + POST).splitlines(True)
+    nb['cells'][5]['source'] = c5.splitlines(True)
+    return new_sha
+
+
+for slug, poolkey in (ARMS.items() if __name__ == '__main__' else ()):
+    nb = json.loads(raw); meta = json.loads((SRC/'kernel-metadata.json').read_text())
+    new_sha = patch_sources(nb, poolkey, ''.join(json.loads(raw)['cells'][1]['source']))
+    nb['cells'][5]['source'] = (''.join(nb['cells'][5]['source']).rstrip('\n') + '\n' + POST).splitlines(True)
     note = ('\n\n**S1 speed arm (Claude, 27-11; measurement only, never submitted).** ' +
             ('pc_window predicate pushdown + official_key computed in the existing pool.' if poolkey else 'pc_window predicate pushdown.') +
             ' Output must equal the G1 CPU arm byte for byte.\n')
