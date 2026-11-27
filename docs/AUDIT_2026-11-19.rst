@@ -3927,3 +3927,30 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
       * ≤ −0.003: N128 costs score and V25c v2 is the better base.
     * **V26a − V25c v2** = the CSI log-odds term. Window [−0.006, +0.010] (17:00 UTC entry).
     * If both terms read ≥ +0.003, the next candidate is V25d plus the CSI term plus H2h, built with the S1b driver line, after review by a non-builder.
+* *Pre-registration L350: candidate layer toward 350 M with 1-bit fingerprints (measurement build)* (Claude, 27-11, 23:25 UTC; owner: "ga voor 350 miljoen", quants = bit-packed fingerprints; node2 ``/mnt/pmem0/casmi26``). Written before any L350 output.
+
+  * **Build** (``experiments/node2_20261127/build_layer350.py``).
+
+    * **Parents:** COCONUT catalogue (479,689 rows) + quantized NP library (478,914; LOTUS/NPAtlas/COCONUT), unique by stereo-free canonical SMILES.
+    * **Hold-out:** the NP DEV identities (``t9_np_dev_keys.json``) plus every source row with the same stereo-free canonical SMILES (twin closure).
+    * **Step 1:** all 43 tailoring transforms of ``t2_regen.RX``, ≤ 2 sites each, clean-transform mass check, mass < 1,000 Da.
+    * **Step 2:** the same transforms on the unique step-1 products, 1 site.
+    * **Fingerprints:** fp512 per candidate, i.e. Morgan r=2/4096 folded ``i % 512``. This is identical to ``fpSize=512``.
+    * **PubChem:** the 102.8 M layer is canonicalised with RDKit and gets fp512.
+    * **Deduplication:** per 50-Da bin, against the parents and against PubChem.
+  * **Measures** (``L350_report.json``):
+
+    * regeneration rate of the held-out identities after step 1 and within 2 steps, on canonical SMILES (conservative; tautomer twins are not counted);
+    * hits per step and transform;
+    * total unique candidates;
+    * candidates per ±10 ppm window at the truth masses: median and p90, for generated, PubChem and total.
+  * **Decision rule (fixed now).**
+
+    * Step 2 counts as adding value only if regeneration within 2 steps ≥ step-1 rate + 0.05 (absolute) **and** the median total window ≤ 25,000.
+    * If regeneration stays flat, only step 1 goes to the DEV screen. The reached count is then reported, not padded to 350 M. 350 M is the owner's target, not a criterion.
+  * **Next gates.**
+
+    * DEV screen: the recall of the fp512 prefilter against fp4096 at K ∈ {300, 1,000}, and the full pipeline on the NP DEV panel.
+    * Only then a production build without hold-out, a Kaggle dataset (≈ 25–45 GB, within the private quota after checking) and a driver flag.
+    * No submission from this build.
+  * **Resource hygiene.** Nice 10, ≤ 72 workers. The GPU jobs (FPNet-v7, Pad 5+7) and the owner's processes are not touched, and neither is the dead P4618 card (``eds1``, ``claude-data``). The node2 copies of ``build_np_expansion.py`` and ``t2_regen.py`` only replace ``find_spec('pandas')`` with ``'pandas' not in sys.modules``; pandas is installed system-wide on node2 but is not imported.
