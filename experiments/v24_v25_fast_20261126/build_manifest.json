@@ -1,0 +1,130 @@
+{
+  "builds": [
+    {
+      "src": "experiments/taxonomy_strategy_20261124/kaggle/casmi26-v24-t2x-a3-fp4",
+      "src_nb_sha256": "365293b4a7bfc998",
+      "slug": "casmi26-v24-t2x-a3-fp4-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v24-t2x-a3-fp4-fast",
+      "out_nb_sha256": "18608021401c7bb8",
+      "enable_gpu": false,
+      "driver_sha": "938fc338ac->18b6d6c64e"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v24b-e5-megastack",
+      "src_nb_sha256": "d2819a1f017678ab",
+      "slug": "casmi26-v24b-e5-megastack-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v24b-e5-megastack-fast",
+      "out_nb_sha256": "b026bc7146ab8485",
+      "enable_gpu": false,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v24c-h2h-megastack",
+      "src_nb_sha256": "923af4460c307df3",
+      "slug": "casmi26-v24c-h2h-megastack-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v24c-h2h-megastack-fast",
+      "out_nb_sha256": "368f10a011dc080f",
+      "enable_gpu": false,
+      "driver_sha": "938fc338ac->18b6d6c64e"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v24e-h2h-e5-megastack",
+      "src_nb_sha256": "d16dd51fdf2ad16d",
+      "slug": "casmi26-v24e-h2h-e5-megastack-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v24e-h2h-e5-megastack-fast",
+      "out_nb_sha256": "8404a09c3cf6986c",
+      "enable_gpu": false,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v24e-gpu",
+      "src_nb_sha256": "919237ed77b1633f",
+      "slug": "casmi26-v24e-gpu-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v24e-gpu-fast",
+      "out_nb_sha256": "f21f066ebb8ce418",
+      "enable_gpu": true,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v25-t1cc-w0p1",
+      "src_nb_sha256": "fdff714b4188e62b",
+      "slug": "casmi26-v25-t1cc-w0p1-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25-t1cc-w0p1-fast",
+      "out_nb_sha256": "b4846473516234f2",
+      "enable_gpu": false,
+      "driver_sha": "ecb1367470->c79f41c3dc"
+    },
+    {
+      "src": "experiments/v25_freshdev_transfer_20261126/kaggle/casmi26-v25a-v23b-fpnet-v6-only",
+      "src_nb_sha256": "f52dee261f68bf58",
+      "slug": "casmi26-v25a-v23b-fpnet-v6-only-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25a-v23b-fpnet-v6-only-fast",
+      "out_nb_sha256": "b1fe6f17aa979a27",
+      "enable_gpu": false,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    },
+    {
+      "src": "experiments/v25_fpnet_v6_on_v23b_20261127/kaggle/casmi26-v25b-v23b-fp6",
+      "src_nb_sha256": "b44b53c03dc2d0b6",
+      "slug": "casmi26-v25b-v23b-fp6-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25b-v23b-fp6-fast",
+      "out_nb_sha256": "7a34363c71aa70d6",
+      "enable_gpu": false,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    },
+    {
+      "src": "experiments/v25_freshdev_transfer_20261126/kaggle/casmi26-v25c-v23b-fpnetv6-ens-fix",
+      "src_nb_sha256": "a312f6dd07beba50",
+      "slug": "casmi26-v25c-v23b-fpnetv6-ens-fix-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25c-v23b-fpnetv6-ens-fix-fast",
+      "out_nb_sha256": "bf1d4e4ebb41ab81",
+      "enable_gpu": false,
+      "driver_sha": "36724b1d55->53d1771abf"
+    },
+    {
+      "src": "experiments/v25c_full_commit_20261127/kaggle/casmi26-v25c-v23b-fpnetv6-ens-fix-codex-full",
+      "src_nb_sha256": "2d0f35a2eead6b6d",
+      "slug": "casmi26-v25c-v23b-fpnetv6-ens-fix-codex-full-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25c-v23b-fpnetv6-ens-fix-codex-full-fast",
+      "out_nb_sha256": "8ac2575d7aa44ad5",
+      "enable_gpu": false,
+      "driver_sha": "36724b1d55->53d1771abf"
+    },
+    {
+      "src": "experiments/v25_v6tf_n128_20261127/kaggle/casmi26-v25d-v23b-v6tf-n128-codex-full",
+      "src_nb_sha256": "c4401fa6f43f99cd",
+      "slug": "casmi26-v25d-v23b-v6tf-n128-codex-full-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25d-v23b-v6tf-n128-codex-full-fast",
+      "out_nb_sha256": "5c59a5de0bfd83e9",
+      "enable_gpu": false,
+      "driver_sha": "526188c3b7->a586222dc8"
+    },
+    {
+      "src": "experiments/v25_freshdev_transfer_20261126/kaggle/casmi26-v25e-v23b-fp6-ens-uniq",
+      "src_nb_sha256": "bffd3ccb7ca9dcc7",
+      "slug": "casmi26-v25e-v23b-fp6-ens-uniq-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v25e-v23b-fp6-ens-uniq-fast",
+      "out_nb_sha256": "44b2bdbddd9b59a9",
+      "enable_gpu": false,
+      "driver_sha": "7ef86b4f68->48aef5064c"
+    },
+    {
+      "src": "experiments/s1_bayesian_scoring_20261127/kaggle/casmi26-v26a-v25c-csi-logodds-blend",
+      "src_nb_sha256": "30b3fadbfc4ace52",
+      "slug": "casmi26-v26a-v25c-csi-logodds-blend-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v26a-v25c-csi-logodds-blend-fast",
+      "out_nb_sha256": "e12af7ea0389a0e0",
+      "enable_gpu": false,
+      "driver_sha": "f59486a724->079ac55cc5"
+    },
+    {
+      "src": "experiments/t1cc_b5_20261126/kaggle/casmi26-v0-rerunsim-v24e-cpu",
+      "src_nb_sha256": "4747cd7dfc6d2859",
+      "slug": "casmi26-v0-rerunsim-v24e-cpu-fast",
+      "out": "experiments/v24_v25_fast_20261126/kaggle/casmi26-v0-rerunsim-v24e-cpu-fast",
+      "out_nb_sha256": "877294bfbbc98554",
+      "enable_gpu": false,
+      "driver_sha": "0ac6cc6a09->9640923d99"
+    }
+  ]
+}

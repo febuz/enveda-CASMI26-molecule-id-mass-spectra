@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-11-27T10:38:44Z",
+  "experiment": "Live paired Kaggle CPU 400/400 full-rerun verification (V0-rerunsim baseline vs V0-rerunsim-fast v1 & v2)",
+  "baseline": {
+    "kernel": "develuse/casmi26-v0-rerunsim-v24e-cpu",
+    "accelerator": "CPU",
+    "molecules": 400,
+    "full_limit": 0,
+    "degraded": 0,
+    "seconds": 11824.195,
+    "hours": 3.28,
+    "s_per_mol": 29.56,
+    "submission_sha256": "af98df1d4452af81712a8c0a5642442bb05bff31b628faaf6f609876547bf362",
+    "expansion_median_per_molecule": 248.0,
+    "pubchem_median_per_molecule": 290.0,
+    "t2_median_per_molecule": 4.5
+  },
+  "fast_v1_run": {
+    "kernel": "develuse/casmi26-v0-rerunsim-v24e-cpu-fast",
+    "version": 1,
+    "seconds": 4605.244,
+    "wall_clock_speedup": 2.57,
+    "submission_sha256": "b5b57da805c108a9990247a18ccf091491126a63800780f85ffbd54cfa6844e3",
+    "parity_vs_baseline": {
+      "top1": "400/400 (100.00%)",
+      "top5": "390/400 (97.50%)",
+      "set25": "376/400 (94.00%)",
+      "exact_smiles25": "284/400 (71.00%)"
+    }
+  },
+  "fast_v2_run": {
+    "kernel": "develuse/casmi26-v0-rerunsim-v24e-cpu-fast",
+    "version": 2,
+    "kernel_id": 147786275,
+    "accelerator": "CPU",
+    "molecules": 400,
+    "full_limit": 0,
+    "degraded": 0,
+    "seconds": 4512.233,
+    "hours": 1.25,
+    "s_per_mol": 11.28,
+    "wall_clock_speedup": 2.62,
+    "time_saved_seconds": 7311.96,
+    "time_saved_hours": 2.03,
+    "max_full_mols_in_7p5h_budget": 2386,
+    "max_full_mols_in_9h_hard_limit": 2865,
+    "submission_sha256": "41182012f446990d1dabb0e3c603359fc8ddf88609c68cfdecafe3d1707fa629",
+    "parity_vs_baseline": {
+      "top1": "400/400 (100.00%)",
+      "top5": "400/400 (100.00%)",
+      "set25": "398/400 (99.50%)",
+      "exact_keys25": "394/400 (98.50%)",
+      "exact_smiles25": "394/400 (98.50%)",
+      "remaining_6_diffs": [
+        ["m_08d7f1", 5],
+        ["m_3db789", 20],
+        ["m_402004", 6],
+        ["m_db2c0e", 16],
+        ["m_e77f56", 24],
+        ["m_fbf20a", 10]
+      ],
+      "cause_of_remaining_6": "1.86e-09 float64 vs float32 summation ULP in fp4096 probability-Tanimoto on identical-score ties at ranks 5-24 (zero top-1 or top-5 impact)."
+    }
+  }
+}

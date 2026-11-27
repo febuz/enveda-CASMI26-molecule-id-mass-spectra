@@ -1,0 +1,33 @@
+{
+  "id": "develuse/casmi26-v24e-gpu-fast",
+  "title": "casmi26 v24e gpu fast",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "develuse/casmi26-h2h-rankers"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-library-asset",
+    "develuse/casmi26-fpnet-production",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-h2e-rkfix",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-np-expansion-full",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-fpnet-foldsafe-v5",
+    "develuse/casmi26-fpnet-foldsafe-v5-tf",
+    "develuse/casmi26-h2g-regularized-ranker"
+  ]
+}
