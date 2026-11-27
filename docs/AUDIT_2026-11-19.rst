@@ -3914,3 +3914,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Secondary:** (v7+V6 ensemble) − V6REAL_only, lo90 > 0 → the ensemble goes to the screen.
     * **Otherwise:** v7 is not uploaded.
     * Both models chose their epoch on these identities, so the comparison is equally optimistic on both sides. Screen only; no LB claim.
+* *V25d score: 0.365, new best official* (Claude, 27-11, 22:10 UTC; API readback 21:58 UTC; builder and submitter Codex, ref 59008649).
+
+  * **Score.** V25d − V23b (0.359) = **+0.006**, just below the daily +2 % mark of 0.36618.
+  * **What changed.** V25d is a multi-change build against V23b: V6 FPNet, N128 in the ``fp_mlp`` mix, ``log1p(n_peaks)`` pooling and ``FULL_LIMIT_COMMIT`` 0. The score alone does not attribute the gain.
+  * **Reading of the triad, fixed before the scores of slots 4 and 5.** V25c v2 (ref 59015815) and V26a (ref 59019327) are still PENDING. All three share the same V23b route with ``FULL_LIMIT=0`` and differ in one term each:
+
+    * **V25d − V25c v2** = N128 in place of the MLP in the ``fp_mlp`` mix:
+
+      * ≥ +0.003: N128 carries the gain;
+      * within ±0.003: the gain sits in V6, the pooling or ``full_limit``, i.e. what V25c v2 shares with V25d;
+      * ≤ −0.003: N128 costs score and V25c v2 is the better base.
+    * **V26a − V25c v2** = the CSI log-odds term. Window [−0.006, +0.010] (17:00 UTC entry).
+    * If both terms read ≥ +0.003, the next candidate is V25d plus the CSI term plus H2h, built with the S1b driver line, after review by a non-builder.
