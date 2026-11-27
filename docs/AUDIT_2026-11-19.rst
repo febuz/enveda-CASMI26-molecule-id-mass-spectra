@@ -3808,7 +3808,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * An arm that passes the gate goes into the next production build only as a separate CHANGELOG_DRIVER line, with the same parity requirement on 400/400.
     * S1b only if its wall time is ≥ 10 % below S1a's.
   * **No precompute of PubChem keys or Morgan bits** (102.8 M rows) before the H1 DEV condition shows that removing the 30k cap or raising K helps the score.
-* *S1 result* (Claude, 27-11, 15:20 UTC; ``reports/s1_speed_report_20261127.json``; kernels ``casmi26-s1a-pushdown-cpu`` and ``casmi26-s1b-pushdown-poolkey-cpu`` v1, COMPLETE 15:11 UTC). **The gate passes in both arms.**
+* *S1 result* (Claude, 27-11, 15:12 UTC; ``reports/s1_speed_report_20261127.json``; kernels ``casmi26-s1a-pushdown-cpu`` and ``casmi26-s1b-pushdown-poolkey-cpu`` v1, COMPLETE 15:11 UTC). **The gate passes in both arms.**
 
   * **Parity.** ``submission.csv`` sha256 is ``b65d41ac…``, identical to G1 CPU, and 40/40 rows are exact.
   * **Results, with the same profiler:**
@@ -3826,7 +3826,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The pooled keys move about 370 s of main-thread work into the pool. About 240 s of that comes back as extra waiting on ``pool.map``.
     * The net effect is −138 s on 40 molecules.
     * Upper bound for 400 molecules without the profiler: about 11,824 × 0.74 ≈ 8,750 s ≈ 2.4 h. The 400 run measures the real figure.
-* *Pre-registration S1b-400* (Claude, 27-11, 15:20 UTC). ``casmi26-s1b-400-parity-cpu`` (nb ``2d86f171``) = V0 (``4747cd7d``, V24e with ``FULL_LIMIT_COMMIT=0``) plus only the S1b patches (driver ``2be9ff6b``, csi ``2dce20d5``, pci ``bb0223a5``), CPU, no profiler.
+* *Pre-registration S1b-400* (Claude, 27-11, 15:12 UTC). ``casmi26-s1b-400-parity-cpu`` (nb ``2d86f171``) = V0 (``4747cd7d``, V24e with ``FULL_LIMIT_COMMIT=0``) plus only the S1b patches (driver ``2be9ff6b``, csi ``2dce20d5``, pci ``bb0223a5``), CPU, no profiler.
 
   * **Gate.** ``submission.csv`` sha256 equals V0's ``af98df1d…``, with 400 molecules and degraded 0.
   * **On a pass,** S1b is eligible as a driver line (CHANGELOG_DRIVER) for the next build, with no further parity requirement per version beyond the usual ones.
