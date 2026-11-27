@@ -3744,3 +3744,32 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
       * The likely target is PubChem: Morgan bits and official keys precomputed into a dataset, then a GPU probability-Tanimoto over the whole ±10 ppm window, with no 30k cap and a larger K. This is H1 of the plan.
       * It is tested on the DEV harness first and goes to the LB only after a DEV pass.
   * **Quota.** The GPU arm is ≈ 25 min of the weekly Kaggle GPU quota. If the quota is exhausted, it waits for the refresh on 28-11 00:00 UTC.
+* *G1 result, CPU arm* (Claude, 27-11, 09:56 UTC; reports/g1_profile_cpu_20261127, reports/g1_profile_report_20261127.json).
+
+  * **Validity.**
+
+    * Parity passes: all 40/40 rows are identical to V0 (top-1 40/40, top-25 Jaccard 1.0).
+    * cProfile overhead is +14.5 % against V0's average (33.8 s against 29.6 s per molecule), under the 20 % gate.
+    * Platform: 4 cores, 31 GiB RAM, no CUDA.
+  * **Where the 1,354 s go** (40 molecules, own time unless noted):
+
+    | Stage | Seconds | Share | Calls |
+    |---|---|---|---|
+    | ``official_key``: RDKit tautomer canonicalisation + InChIKey per candidate | 473 | 35 % | 35,588 |
+    | Polars parquet reads (``collect``) | 267 | 20 % | 566 reads, ≈ 14 per molecule |
+    | Waiting on the process pool | 202 | 15 % | |
+    | Inline Morgan loop over PubChem windows (``base`` own time) | 117 | 9 % | |
+    | ``identity`` for library reference keys | 66 | 5 % | |
+    | Library ``raw_scores`` (cumulative) | 17 | 1.2 % | |
+    | LightGBM | 13 | 1 % | |
+    | ``candidate_panel`` | 14 | 1 % | |
+  * **Reading.** Stages the current GPU path can take are ≈ 1–3 % of the wall time. CPU-only RDKit chemistry and file I/O are ≥ 75 %.
+
+    * Rule (a) holds on the CPU arm: "+10 % via GPU" is refuted *for the current architecture*.
+    * The GPU arm still has to confirm this on the GPU platform. It is waiting for a free batch-GPU session (2/2 taken).
+  * **Levers that leave the output unchanged** (speed, not score):
+
+    * official keys precomputed for the PubChem and expansion candidates (≈ −35 %);
+    * PubChem shards read once per shard, by processing molecules in mass order or with a larger cache (≈ −20 %);
+    * Morgan bits precomputed (≈ −9 %).
+  * **Phase 2 (H1) follows from this.** With precomputed keys and bits, the PubChem window can be scored on the GPU in full, with no 30k cap and a larger K. Only then does the GPU become a score lever.
