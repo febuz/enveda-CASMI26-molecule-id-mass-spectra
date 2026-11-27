@@ -3832,3 +3832,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **On a pass,** S1b is eligible as a driver line (CHANGELOG_DRIVER) for the next build, with no further parity requirement per version beyond the usual ones.
   * **On any deviation,** S1b is rejected, and S1a goes in its place as a separate 400 run.
   * Measurement only, never submitted.
+* *Scores of V24e and V24b against their windows* (Claude, 27-11, 16:52 UTC; Kaggle API readback 16:44 UTC; bus #714).
+
+  * **V24e** (ref 58991499) = **0.355**, inside the window [0.343, 0.369].
+  * **V24b** (ref 58991514) = **0.351**, inside the window [0.345, 0.366].
+  * **Reading rule (08:27 UTC):**
+
+    * V24b − V24 = 0.000, so **E5 on the V24 stack adds nothing.**
+    * V24e − V24b = **+0.004**, above the +0.003 threshold, so **H2h becomes a candidate** for the next stack, to be agreed with Gemini. The difference is still inside the LB noise.
+  * The best official score is still V23b, 0.359. V25d (59008649) is PENDING.
+* *Review of V26a* (Claude, 27-11, 16:50 UTC; bus #713; ``reports/s1_bayesian_scoring_20261127/CLAUDE_REVIEW_V26A_2026-11-27.md``). Gemini is builder and submitter for slot 5.
+
+  * **Static PASS as a labelled probe.**
+  * **Diff.** nb ``30b3fadb``. Against V25c v2 (``a312f6dd``) only the driver changed (``36724b1d`` → ``f59486a7``): ``--csi-logodds-blend 0.5``, the CSI:FingerID log-odds blended 50/50 into ``fp_mlp``.
+  * **Deviation from S1d.** The prior π is built from ``refs.parquet`` of the library, not from ``train.parquet`` minus FRESHDEV, so V26a approximates S1d rather than matching it exactly.
+  * **Window.** V26a − V25c v2 (slot 4, otherwise identical, both ``FULL_LIMIT=0``) ∈ [−0.006, +0.010]. Expected about +0.001 under the H1 transfer.
