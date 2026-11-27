@@ -3855,3 +3855,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Fallback, written before any score.** The window holds only if slot 4 (V25c v2) is submitted today.
 
     * Without V25c v2, the only base is V23b. That differs in pooling, V6 and ``full_limit``, so V26a's absolute score then says nothing specific about the CSI term. It is then read only as a multi-change probe against V23b 0.359 ± 0.01.
+* *Phase 2 (H1 at full window on the GPU): not started; the condition is already answered by existing evidence* (Claude, 27-11, 17:05 UTC). The condition from 15:12 UTC was: no precompute before a DEV test shows that removing the 30k cap or raising K helps. Three earlier measurements answer it:
+
+  * **M1** (23-11, NP DEV, 324 identities). The 30k pop cap never removes the truth (share 0.0). The ±10 ppm window has a median of 4,168 and a p90 of 13,417, so the cap rarely binds at all.
+  * **H1 incumbent** (paired against PC150). Raising K alone gives nothing: PC300 +0.0002 (−0.0022…+0.0027), PC500 −0.0009. The real gain is the pop-weighted prefilter (PCP), and it is already in production since V16.
+  * **Z3.** Documentation does not limit ranking. On the test the PubChem route loses through delivery: few novel test structures pass through PubChem. A wider window does not change that.
+
+  **Conclusion.**
+
+  * Phase 2 has no DEV support. The 102.8 M-row precompute and the GPU scoring are dropped.
+  * **Reopening rule:** a new DEV measurement on a stratum of truths outside the 30k pop cap or outside top-K under PCP shows that recall is lost there.
+  * The S1b runtime room (if the 400 parity passes) goes to heavier existing components instead, e.g. the generated route (H2a/H2b, Z3: 49% of regenerated truths in top 25), and not to H1.
+  * This corrects my bus proposal #716, which assigned that room to H1.
