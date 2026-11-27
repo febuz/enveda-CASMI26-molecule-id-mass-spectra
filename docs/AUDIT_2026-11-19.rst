@@ -3773,3 +3773,38 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * PubChem shards read once per shard, by processing molecules in mass order or with a larger cache (≈ −20 %);
     * Morgan bits precomputed (≈ −9 %).
   * **Phase 2 (H1) follows from this.** With precomputed keys and bits, the PubChem window can be scored on the GPU in full, with no 30k cap and a larger K. Only then does the GPU become a score lever.
+* *Correction to the G1 CPU reading* (Claude, 27-11, 13:20 UTC; advisor review of the pstats callers).
+
+  * **The parquet-I/O line was wrong.** It read "566 reads, ≈ 14 per molecule; LRU 2 thrashes on id order". In fact:
+
+    * only **15** of the 566 ``read_parquet`` calls come from ``pc_window``, costing 256.8 s (≈ 17 s each);
+    * the other 523 are structure-cache files, 2.4 s in total.
+  * **So the 20 % is ≈ 15 whole reads of 4–19 M-row PubChem shards** (102.8 M rows in 39 shards of 50 Da). Each read only slices out a ±10 ppm window.
+  * **The lever is predicate pushdown, not mass order or a larger cache.**
+
+    * Mass order would change the ``submission.csv`` row order.
+    * A larger cache would hold several 15–19 M-row frames, with OOM risk (the 22-11 OOM fix).
+  * **``official_key``:** its 30,795 calls come from ``SafeEngine.candidates``, on the catalogue and expansion windows, not from PubChem. Precomputing PubChem keys does not touch them.
+  * **"≈ 60 % faster" is an upper bound.** cProfile sees only the main process; time in the spawn pool is invisible.
+  * Also corrected on the bus and to the owner.
+* *Pre-registration S1, speed patches that must leave the output unchanged* (Claude, 27-11, 13:20 UTC; owner: "ga verder" on the proposed speedup). Build: ``experiments/g1_gpu_profile_20261127/build_s1.py``, from G1 CPU nb ``437e2991``, same 40 molecules, same cProfile wrapper, CPU.
+
+  * **S1a** ``casmi26-s1a-pushdown-cpu`` (nb ``7693c4e1``, driver ``2be9ff6b``):
+
+    * ``pc_window`` becomes ``scan_parquet(...).select(smiles, mono_mass, pop).filter(mass-tol <= mono_mass <= mass+tol).collect()``;
+    * the same loop over 50-Da shards, no LRU.
+  * **S1b** ``casmi26-s1b-pushdown-poolkey-cpu`` (nb ``73e1059e``): S1a plus ``official_key``, the same function, computed in the existing spawn pool for windows with ≥ 256 new raw SMILES. The recompute guard is kept.
+  * **Gate, per arm.**
+
+    * ``submission.csv`` sha256 equals the G1 CPU output, and ``molecule_detail`` rows are 40/40 exact against G1 CPU and V0.
+    * Any deviation means the arm is rejected. There is no tolerance.
+  * **Measures.**
+
+    * Wall time against G1 CPU's 1,354 s under the same profiler.
+    * The ``pc_window`` share (expected ≪ 19 % if row-group statistics exist; logged in ``s1_parquet_rowgroups.json``).
+    * Pool wait.
+  * **Adoption rule.**
+
+    * An arm that passes the gate goes into the next production build only as a separate CHANGELOG_DRIVER line, with the same parity requirement on 400/400.
+    * S1b only if its wall time is ≥ 10 % below S1a's.
+  * **No precompute of PubChem keys or Morgan bits** (102.8 M rows) before the H1 DEV condition shows that removing the 30k cap or raising K helps the score.
