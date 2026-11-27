@@ -3954,3 +3954,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Only then a production build without hold-out, a Kaggle dataset (≈ 25–45 GB, within the private quota after checking) and a driver flag.
     * No submission from this build.
   * **Resource hygiene.** Nice 10, ≤ 72 workers. The GPU jobs (FPNet-v7, Pad 5+7) and the owner's processes are not touched, and neither is the dead P4618 card (``eds1``, ``claude-data``). The node2 copies of ``build_np_expansion.py`` and ``t2_regen.py`` only replace ``find_spec('pandas')`` with ``'pandas' not in sys.modules``; pandas is installed system-wide on node2 but is not imported.
+* *Amendment L350: a third step* (Claude, 27-11, 23:37 UTC). This was written after a progress line of step 1 (101 of 968 chunks, 1.23 M products, 40 partial hits on the hold-out) and before any final step-1 rate.
+
+  * **Why.** Step 1 yields about 12 products per parent instead of the 37 of the smoke test. Steps 1 and 2 would therefore stay far below the owner's target of 350 M.
+  * **Change.** Step 2 now uses ≤ 2 sites, and a step 3 is added on the unique step-2 products: all 43 transforms, 1 site.
+  * **Rule per extra step, symmetric to the original rule.**
+
+    * Step k counts as adding value only if regeneration within k steps is ≥ the rate within k−1 steps + 0.05 (absolute), **and** the median total window stays ≤ 25,000.
+    * The DEV screen gets the largest step that meets the rule.
+    * The reached count is reported as is.

@@ -9,6 +9,7 @@ Subcommands (run in order; each is restartable per output file):
            with the same stereo-free canonical SMILES (twin closure). Step 1 = all 43 tailoring transforms of t2_regen.RX,
            up to --sites1 sites each, with the clean-transform mass check.
   gen2     Step 2 = the 43 transforms on the unique step-1 products (minus parents), up to --sites2 sites, mass < --max-mass.
+  gen3     Step 3 = the same on the unique step-2 products (minus parents and step-1 products), up to --sites3 sites (owner target 350 M).
   dedup    Per 50-Da bin: unique canonical SMILES over both steps, minus parents and minus PubChem (RDKit canonical);
            mass-sorted shards with fp512.
   report   Counts, regeneration rate after step 1 and within 2 steps (canonical SMILES of the held-out identities), hits by
@@ -128,16 +129,19 @@ def cmd_gen1(a):
     _run_expand(a, list(enumerate(parents)), 1, a.sites1, R/'gen1')
 
 
-def cmd_gen2(a):
-    R = a.root/'runs/L350'; known = set(json.loads((R/'parents_canon.json').read_text()))
-    p1 = pl.scan_parquet(str(R/'gen1/part_*.parquet')).select('smiles').unique().collect()['smiles'].to_list()
-    p1 = sorted(s for s in p1 if s not in known); log(stage='gen2_parents', n=len(p1))
-    _run_expand(a, list(enumerate(p1)), 2, a.sites2, R/'gen2')
+def cmd_genN(a, step):
+    """Step k on the unique step-(k-1) products, minus the parents and minus every earlier step's products."""
+    R = a.root/'runs/L350'; known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
+    p = pl.scan_parquet(str(R/f'gen{step-1}/part_*.parquet')).select('smiles').unique()
+    for s_ in range(1, step-1):
+        p = p.join(pl.scan_parquet(str(R/f'gen{s_}/part_*.parquet')).select('smiles').unique(), on='smiles', how='anti')
+    par = sorted(p.join(known.lazy(), on='smiles', how='anti').collect()['smiles'].to_list()); log(stage=f'gen{step}_parents', n=len(par))
+    _run_expand(a, list(enumerate(par)), step, {2: a.sites2, 3: a.sites3}[step], R/f'gen{step}')
 
 
 def cmd_dedup(a):
     R = a.root/'runs/L350'; out = R/'layer'; out.mkdir(exist_ok=True); known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
-    parts = sorted(glob.glob(str(R/'gen1/part_*.parquet'))) + sorted(glob.glob(str(R/'gen2/part_*.parquet'))); pcq = R/'pubchem_q'; tot = 0
+    parts = [f for k in (1, 2, 3) for f in sorted(glob.glob(str(R/f'gen{k}/part_*.parquet')))]; pcq = R/'pubchem_q'; tot = 0
     for lo in range(0, 2000, 50):
         dst = out/f'gen_{lo:04d}.parquet'
         if dst.exists():
@@ -158,10 +162,10 @@ def cmd_report(a):
     from rdkit import Chem
     from rdkit.Chem.Descriptors import ExactMolWt
     R = a.root/'runs/L350'; hold = json.loads((R/'holdout_canon.json').read_text()); meta = json.loads((R/'gen1_meta.json').read_text())
-    h1 = json.loads((R/'gen1/hits.json').read_text()); h2 = json.loads((R/'gen2/hits.json').read_text()) if (R/'gen2/hits.json').exists() else []
-    s1 = {x[0] for x in h1}; s12 = s1 | {x[0] for x in h2}
+    H = {k: (json.loads((R/f'gen{k}/hits.json').read_text()) if (R/f'gen{k}/hits.json').exists() else []) for k in (1, 2, 3)}
+    s1 = {x[0] for x in H[1]}; s12 = s1 | {x[0] for x in H[2]}; s123 = s12 | {x[0] for x in H[3]}
     by_rxn = {}
-    for s, _, n, st in h1 + h2:
+    for s, _, n, st in H[1] + H[2] + H[3]:
         by_rxn.setdefault(f'{st}:{n}', set()).add(s)
     gm = pl.scan_parquet(str(R/'layer/gen_*.parquet')).select('mass').collect()['mass'].sort().to_numpy()
     pm = pl.scan_parquet(str(R/'pubchem_q/pubchem_q_*.parquet')).select('mono_mass').collect()['mono_mass'].sort().to_numpy()
@@ -169,7 +173,9 @@ def cmd_report(a):
     win = lambda arr: [int(np.searchsorted(arr, x*(1+10e-6))-np.searchsorted(arr, x*(1-10e-6))) for x in tm]
     wg, wp = np.array(win(gm)), np.array(win(pm)); q = lambda w: {'median': float(np.median(w)), 'p90': float(np.percentile(w, 90))}
     rep = {**meta, 'regenerated_step1': len(s1), 'regenerated_within_2_steps': len(s12),
-           'regeneration_rate_step1': len(s1)/max(1, len(hold)), 'regeneration_rate_2_steps': len(s12)/max(1, len(hold)),
+           'regenerated_within_3_steps': len(s123), 'regeneration_rate_step1': len(s1)/max(1, len(hold)),
+           'regeneration_rate_2_steps': len(s12)/max(1, len(hold)), 'regeneration_rate_3_steps': len(s123)/max(1, len(hold)),
+           'products_by_step': {k: int(pl.scan_parquet(str(R/f'gen{k}/part_*.parquet')).select(pl.len()).collect().item()) for k in (1, 2, 3) if list((R/f'gen{k}').glob('part_*.parquet'))},
            'hits_by_step_transform': {k: len(v) for k, v in sorted(by_rxn.items(), key=lambda kv: -len(kv[1]))},
            'generated_unique': int(len(gm)), 'pubchem_rows': int(len(pm)), 'total_candidates': int(len(gm)+len(pm)),
            'per_10ppm_window_at_truth_mass': {'generated': q(wg), 'pubchem': q(wp), 'total': q(wg+wp)},
@@ -178,9 +184,9 @@ def cmd_report(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['pubchem', 'gen1', 'gen2', 'dedup', 'report'])
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['pubchem', 'gen1', 'gen2', 'gen3', 'dedup', 'report'])
     ap.add_argument('--root', type=Path, default=Path('/mnt/pmem0/casmi26')); ap.add_argument('--workers', type=int, default=72)
-    ap.add_argument('--chunk', type=int, default=500); ap.add_argument('--sites1', type=int, default=2); ap.add_argument('--sites2', type=int, default=1)
+    ap.add_argument('--chunk', type=int, default=500); ap.add_argument('--sites1', type=int, default=2); ap.add_argument('--sites2', type=int, default=2); ap.add_argument('--sites3', type=int, default=1)
     ap.add_argument('--max-mass', type=float, default=1000.); ap.add_argument('--holdout-keys', type=Path, default=Path('/mnt/pmem0/casmi26/src/t9_np_dev_keys.json'))
     a = ap.parse_args(); log(stage='start', cmd=a.cmd, workers=a.workers)
-    {'pubchem': cmd_pubchem, 'gen1': cmd_gen1, 'gen2': cmd_gen2, 'dedup': cmd_dedup, 'report': cmd_report}[a.cmd](a)
+    {'pubchem': cmd_pubchem, 'gen1': cmd_gen1, 'gen2': lambda a: cmd_genN(a, 2), 'gen3': lambda a: cmd_genN(a, 3), 'dedup': cmd_dedup, 'report': cmd_report}[a.cmd](a)
