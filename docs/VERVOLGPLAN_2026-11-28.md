@@ -101,3 +101,11 @@ Opgesteld door Claude op 28-11, 16:08 UTC. Dit plan vervangt de puntenbegroting 
 | D2 | NP-bewijstabel v2 | LOTUS (CC0, Zenodo), NPAtlas (CC BY), COCONUT (CC0), plus NPX | NP-gelijkenis en taxonomie per structuur | gepland |
 | D3 | Schone externe spectrumbibliotheek | MassBank 2026.11 (licentie per record), GNPS-kern (CC0); NIST-vrij | klasse 1 en compliance | data ligt al op node2 (`ext_clean`); de Kaggle-generator moet nog worden gebouwd |
 | D4 | Generatornotebooks voor de eigen gewichten | wedstrijdset | FPNet v7 en Pad57 aantoonbaar reproduceerbaar | gepland (Kaggle-GPU, ongeveer 39 uur beschikbaar) |
+
+**Werkwijze voor de generatornotebooks** (eigenaar 28-11):
+
+- Geen ruwe bronbestanden in Kaggle-datasets. Elk generatornotebook bevat een bronmanifest (url, licentie, versie, checksum) en downloadt de bronnen tijdens de run met `experiments/own_datasets/source_fetch.py`.
+- Alleen het afgeleide product wordt een dataset.
+- Vaste releases zijn gepind op sha256: MassBank 2026.11, LOTUS, NPAtlas, COCONUT.
+- Veranderlijke bronnen (NCBI PubChem Extras, GNPS) worden gecontroleerd tegen de md5 die de host publiceert. De md5 bij onze build staat in het manifest, zodat een latere afwijking verklaarbaar blijft.
+- Productieruns op node2 gebruiken dezelfde code en dezelfde links.
