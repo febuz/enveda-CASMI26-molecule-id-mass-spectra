@@ -176,7 +176,8 @@ def main():
         r['inchikey14'] = ik; r['smiles'] = can; kept.append(r)
     hold = set(json.loads(Path('/mnt/pmem1/casmi26/src/holdout_freshdev_npdev.json').read_text()))
     excl = set(json.loads(Path('/home/knight2/casmi26/runs/fpnet_v7/out/fpnet_excluded_identities.json').read_text()))
-    df = pl.DataFrame(kept, schema_overrides={'mz': pl.List(pl.Float32), 'intensity': pl.List(pl.Float32), 'isomers_known': pl.Int32})
+    df = pl.DataFrame(kept, schema_overrides={'mz': pl.List(pl.Float32), 'intensity': pl.List(pl.Float32), 'isomers_known': pl.Int32, 'library_quality': pl.Utf8,
+                                              'collision_energy': pl.Utf8, 'precursor_mz': pl.Float64}, infer_schema_length=None)   # MassBank rows first have nulls in GNPS-only fields
     df = df.with_columns(pl.col('inchikey14').is_in(list(hold)).alias('in_holdout'), pl.col('inchikey14').is_in(list(excl)).alias('in_excl'),
                          pl.col('inchikey14').map_elements(lambda k: h64(k+'fpval') % 100 < 3, return_dtype=pl.Boolean).alias('in_fpval'),
                          pl.col('mz').list.len().alias('n_peaks'))
