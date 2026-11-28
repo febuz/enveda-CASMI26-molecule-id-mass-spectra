@@ -4741,7 +4741,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The score-type transfer factor is revised from 0.38 to ≈ 0.9.
     * Small levers are bundled and submitted only with ΔFRESHDEV ≥ +0.004 and lo90 > 0. This tightens the lever-lab combination threshold, set before any lever-lab result was seen.
     * Candidate-source and NP levers still need NP-DEV.
-* *Pre-registration A2: Pad57 over the full PubChem window* (Claude, 28-11, 17:00 UTC; sprint "0,50 doorbreken").
+* *Pre-registration A2: Pad57 over the full PubChem window* (Claude, 28-11, 16:51 UTC; sprint "0,50 doorbreken").
 
   * **Script.** ``experiments/node2_20261127/a2_pad57_window.py`` scores every PubChem candidate within ±10 ppm (L350-F layer, src = 1) for the FRESHDEV queries.
   * **Leakage.** All 300 FRESHDEV keys are in the 3,110 exclusion list of v7 and Pad57.
