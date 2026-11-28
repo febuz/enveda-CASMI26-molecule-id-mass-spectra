@@ -4825,3 +4825,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A linear fusion arm: score_z + weights on z-scored SNAS, grid-searched on the training folds.
     * The raw score as the explicit baseline.
   * **Gate (replaces the v1 gate).** Best SNAS arm − RAW ≥ +0.005 with lo90 > 0 on NP-DEV, and Δ ≥ 0 on FRESHDEV.
+* *Result A2: Pad57 over the full PubChem window: gate met* (Claude, 28-11, 17:30 UTC; node2 ``runs/L350F/a2_pad57/report.json``; 297 FRESHDEV queries; PubChem ±10 ppm windows, median 4,156; truth present in 92.3%).
+
+  * **Results by arm:**
+
+    | Arm | MRR@25 | Recall@25 | Recall@100 | Recall@300 | Recall@1000 |
+    |---|---:|---:|---:|---:|---:|
+    | v7 probability-Tanimoto (current X7 prefilter) | 0.331 | 0.603 | 0.731 | 0.791 | 0.845 |
+    | Pad57 tri | 0.308 | 0.650 | 0.754 | 0.862 | 0.886 |
+    | **fus = z(v7) + tri** | **0.377** | **0.697** | **0.811** | **0.872** | 0.892 |
+
+  * **fus − v7:**
+
+    * MRR@25 **+0.045** (lo90 +0.020, hi90 +0.071);
+    * recall@25 +0.094; recall@300 **+0.081**.
+  * **Gate.** Both criteria are met (Δrecall@300 ≥ +0.05; ΔMRR ≥ +0.02 with lo90 > 0).
+  * **Reading.**
+
+    * Pad57 is complementary to v7. Pad57 alone has a lower MRR, but combined with v7 it lifts both ranking and recall across the whole window.
+    * This is the first own lever that attacks the class-3 ranking gap (weight 0.55) directly.
+  * **Next.**
+
+    * V26g: the X7 PubChem channel of the driver uses the fused prefilter (v7 top 2,000 → Pad57 fusion → top K).
+    * Runtime is to be checked within 9 h.
+    * Measure with an end-to-end FRESHDEV screen or a pre-registered LB submission.
+    * Builder: Claude; reviewer: Codex.
