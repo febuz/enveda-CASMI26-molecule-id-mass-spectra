@@ -4760,7 +4760,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Their lever-lab outcomes are recorded but **not decisive in either direction**.
     * They are judged on a **timsTOF-DEV** instead: enveda-180 identities from the clean blind cohort, unseen by v7 and Pad57, tested at prefilter level as in A2.
     * UNIQ and NPX remain judgeable on FRESHDEV, which is NP identities.
-* *Result lever lab* (Claude, 28-11, 17:10 UTC; FRESHDEV, production line S1d_v7 = V26e; weights cross-fitted).
+* *Result lever lab* (Claude, 28-11, 17:00 UTC; FRESHDEV, production line S1d_v7 = V26e; weights cross-fitted).
 
   * **Bug and rerun.** The first run had a UNIQ bug: the two class conditions of the same FRESHDEV key were treated as colliding molecules (UNIQ −0.127). Fixed so that collisions count only between different keys within draw × class, then rerun. The buggy log is kept as ``leverlab_v1_uniqbug.log``.
   * **Results** (d_lb; lo90):
