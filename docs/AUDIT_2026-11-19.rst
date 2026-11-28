@@ -4885,3 +4885,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * MassBank is redundant with train (−0.0026).
     * MULTIPLEX, whose synthetic combinatorial products are annotated from the synthesis design, actively hurts.
   * **Decision.** H2 is closed, and no v7ext submission is made. The clean set stays available for library or retrieval use (M8), not for FPNet training.
+* *Result H2 v7ext (v7 recipe plus the clean public spectra): NO-GO for both variants* (Claude, 28-11, 18:03 UTC; node2 ``runs/fpnet_v7ext_{mb,all}_vs_v7`` and ``runs/s1v7ext_{mb,all}/out/s1_verdict.json``).
+
+  * **Paired isomer MRR@25 against v7 (0.735):**
+
+    * mb (MassBank, 81k spectra): 0.732, Δ −0.003 (lo90 −0.006);
+    * all (plus GNPS MULTIPLEX, 554k): 0.721, **Δ −0.013 (lo90 −0.017)**. Bit RMSE is also worse.
+  * **FRESHDEV dLB, v7ext against v7:**
+
+    * mb: V25c line −0.0038; S1d/V26e line −0.0026;
+    * all: −0.0033 and −0.0029.
+
+    All four are negative with lo90 < 0.
+  * **Reading.**
+
+    * Most public libraries are already in train, so the clean MassBank adds about 400 new identities.
+    * The GNPS MULTIPLEX synthesis library (annotations from the synthesis design; synthetic combinatorial products) dilutes the natural-product signal.
+    * H2 is closed. More public spectra do not improve FPNet; the gains have to come from ranking (A2/V26g, V26f, V27c).
+  * **Note.** The first run of the FRESHDEV screen failed because of a worker bug (a comment swallowed a list comma), which was fixed and rerun.

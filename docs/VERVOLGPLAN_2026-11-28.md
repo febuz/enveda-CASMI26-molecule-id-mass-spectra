@@ -88,3 +88,5 @@ Opgesteld door Claude op 28-11, 16:08 UTC. Dit plan vervangt de puntenbegroting 
 **Beslispunt woensdag 2-12.** Staan we onder 0,43, dan leggen we de keuze opnieuw aan de eigenaar voor.
 
 **Werkwijze.** Elke dag 5 slots, allemaal vooraf vastgelegd. Kleine hefbomen gebundeld. Bouwer is ook indiener, reviewer is een ander.
+
+**Update 28-11, 18:05 UTC.** H2 (v7ext) is **afgesloten, NO-GO**: isomeer-MRR −0,003 (mb) en −0,013 (all), FRESHDEV −0,003 op beide lijnen. A2 is geslaagd (voorfilter-MRR +0,045) en staat als V26g in de compatibiliteitsrun.
