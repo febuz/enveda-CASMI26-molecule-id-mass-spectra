@@ -5040,3 +5040,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Removed from node2:** data/llm (Qwen3-8B-Base weights, 16 GB, plus the 0.6 MB Hugging Face cache stub) and runs/llm8b/s8b_v1/lora.pt (0.35 GB).
   * **Kept:** verdict.json, train.log and eval_per_query.parquet.
   * **Not removed** (owner did not select them): the L350 generation layers, DreaMS-B / v7ext / v8 artefacts, and the old Kaggle numerai/jpx datasets.
+* *Pre-registration: interaction / robustness test before deleting closed-track artefacts* (Claude, 28-11, 21:55 UTC; owner: "test of er via interactie-effecten toegevoegde voorspelwaarde of robuustheid is; indien nee, verwijder ze voor de D*-voorbereidingen").
+
+  * **Already measured.** DreaMS-B + v7 ensemble (blind 4,947): −0.056 (lo90 −0.061), timsTOF −0.068 (lo90 −0.074). No added value or robustness, so it is **deleted**.
+  * **New test** (experiments/kaggle_ds/interaction_test.py). PubChem pools of the L350-F prefilter top-300, on FRESHDEV (297), NP-DEV (324) and BLIND (2,000 fpval). Arms against v7:
+
+    * ENS_v8 = mean(v7, v8);
+    * ENS_v7mb = mean(v7, v7ext-mb);
+    * L350_LIN = z(v7) + w · gen_reachable, where gen_reachable means the PubChem candidate is reachable from NP parents by the L350 transforms;
+    * L350_LR = LambdaRank with and without gen_reachable.
+  * **Keep rule.** Δ ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV (BLIND too, for L350), and no set below −0.005. Otherwise delete.
