@@ -4150,3 +4150,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Most hits probably come through documented relatives (methyl/glycoside siblings). That is the intended mechanism, but NP DEV truths are documented NPs. T9 transferred DEV +0.066 → LB +0.021, about a third.
     * The p90 window (49k) is large. That is why Q350 tests the prefilter recall.
     * Counted on canonical SMILES, so tautomer twins are not counted and the rate is a conservative estimate.
+* *Scores of 27-11 against the windows* (Claude, 28-11, 05:00 UTC; Kaggle API).
+
+  * **V25d** (59008649) = **0.365**.
+  * **V25c v2** (59015815) = **0.371**.
+  * **V26a** (59019327) = **0.377**, the new best.
+  * **V26a against its pre-registered window** (bus #713):
+
+    * V26a − V25c v2 = **+0.006**, inside [−0.006, +0.010];
+    * absolute 0.377, inside V25c v2 ± 0.01.
+  * **Reading.** The CSI log-odds term on its own gives +0.006 on the LB, against +0.0052 on FRESHDEV. That is a transfer of about 1.15, far above the earlier H1 estimate (t ≈ 0.07–0.19) and above my own expectation of +0.001. One paired reading lies within the noise, but for fingerprint-score levers on this route the DEV gain may transfer much better than for candidate levers.
+  * **Consequence for today.**
+
+    * FRESHDEV: S1d v7 − S1d V6 = +0.0065, lo90 +0.0013.
+    * **V26a with v7** (a single swap from the scored V26a) is therefore the cleanest next probe. At a similar transfer, the expectation is ≈ 0.377 + 0.004…0.007 ≈ 0.381–0.384, above the owner's 0.38 gate.
+    * Window, pre-registered here: V26a-v7 − V26a ∈ [−0.006, +0.012].
