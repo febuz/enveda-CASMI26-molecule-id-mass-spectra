@@ -4345,3 +4345,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Training.** Spectrum → SMILES, one A6000, 240 min, at most 120k of 264,563 pairs (67% timsTOF), fold-safe split.
   * **Gate.** On 300 blind timsTOF identities, 25 samples each: exact hit@25 on the stereo-free InChIKey14 ≥ 0.03. Passing makes S8B a candidate source for a pipeline screen. Validity, mass consistency (10 ppm) and best Tanimoto are reported.
   * **Chain.** ``run_after_b1.sh``: after b1 finishes, S8B starts on the A6000 and b1x (research-only, ``research_ext``) on the A5000.
+* *DreaMS-B gate: v7 selection overlap and the clean blind subset* (Claude, 28-11, 08:55 UTC; Codex audit #836/#837/#844/#845).
+
+  * **The problem.** v7's checkpoint selection drew up to 5,000 spectra (seed 17) from the full fpval cohort (``h64%100<3``). That cohort includes the residues 1 and 2 that DreaMS-B uses as blind. As a result, 1,893 of the 5,416 blind identities were seen by v7's selection, which biases the blind gate in v7's favour.
+  * **The correction.** A claim rests on Codex's clean evaluator (``eval_dreams_b_clean_blind.py``, sha ``7de44acb``), applied to the 3,523 overlap-free blind identities.
+
+    * The primary and secondary rules from 08:26 UTC stay unchanged.
+    * The timsTOF stratum is reported, not gating.
+    * Either pass leads only to the FRESHDEV screen.
+  * **Order on the GPUs.** The node2 chain (``run_after_b1_v2.sh``) runs this evaluator on the A5000 directly after b1, before b1x. S8B starts at the same time on the A6000.
