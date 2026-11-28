@@ -4760,3 +4760,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Their lever-lab outcomes are recorded but **not decisive in either direction**.
     * They are judged on a **timsTOF-DEV** instead: enveda-180 identities from the clean blind cohort, unseen by v7 and Pad57, tested at prefilter level as in A2.
     * UNIQ and NPX remain judgeable on FRESHDEV, which is NP identities.
+* *Result lever lab* (Claude, 28-11, 17:10 UTC; FRESHDEV, production line S1d_v7 = V26e; weights cross-fitted).
+
+  * **Bug and rerun.** The first run had a UNIQ bug: the two class conditions of the same FRESHDEV key were treated as colliding molecules (UNIQ −0.127). Fixed so that collisions count only between different keys within draw × class, then rerun. The buggy log is kept as ``leverlab_v1_uniqbug.log``.
+  * **Results** (d_lb; lo90):
+
+    * NPX: +0.0014; +0.0002. Stable across both runs.
+    * APRIOR: +0.0016; −0.0002. The first run gave −0.0003, so it is unstable (cross-fit weight choice, LightGBM thread non-determinism). It is also off-domain, since FRESHDEV has no timsTOF.
+    * MASS: +0.0002 (off-domain).
+    * UNIQ: +0.0001 (6 queries).
+    * **Bundle: +0.0033; lo90 +0.0011.**
+  * **Gate.**
+
+    * The pre-registered combination gate (≥ +0.003) is met.
+    * The stricter submission rule set at 16:44 (bundle ≥ +0.004 with lo90 > 0) is not met on its own.
+    * The bundle is therefore carried into the next submission together with another measured lever (v7ext or H3 extlib) rather than submitted alone.
+  * **Follow-up.**
+
+    * MASS and APRIOR go to the timsTOF-DEV.
+    * Production LightGBM runs with ``deterministic=True`` and fixed threads.

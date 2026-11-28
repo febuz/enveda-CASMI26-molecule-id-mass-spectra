@@ -130,11 +130,12 @@ def main():
     o_s = np.array([offs.get(qi.get(m_), (0., 3.)) for m_ in mids]); mass_add = -((err-o_s[:, 0])/o_s[:, 1])**2/10.
     log(stage='mass_offsets', timsTOF=offs.get('timsTOF'))
     # UNIQ
-    def uniq(d):
+    def uniq(d):   # d is the scored frame; its gid->key/cls map is used for the collision groups
         dd = d.with_columns(pl.col('E5_M1').rank('ordinal', descending=True).over('gid').alias('_r'))
-        top = dd.filter(pl.col('_r') <= 2).sort('gid', '_r').group_by('gid', maintain_order=True).agg(pl.col('cand_key'), pl.col('E5_M1'), pl.col('draw').first(), pl.col('subset').first())
+        top = dd.filter(pl.col('_r') <= 2).sort('gid', '_r').group_by('gid', maintain_order=True).agg(pl.col('cand_key'), pl.col('E5_M1'), pl.col('draw').first())
         top = top.with_columns(pl.col('cand_key').list.get(0).alias('k1'), (pl.col('E5_M1').list.get(0)-pl.col('E5_M1').list.get(1, null_on_oob=True)).fill_null(9.).alias('mg'))
-        top = top.with_columns(pl.col('mg').rank('ordinal', descending=True).over('draw', 'subset', 'k1').alias('_own'))
+        top = top.join(d.select('gid', 'key', 'cls').unique('gid'), on='gid', how='left')   # fix 28-11: a FRESHDEV key has one gid per class condition;
+        top = top.with_columns(pl.col('mg').rank('ordinal', descending=True).over('draw', 'cls', 'k1').alias('_own'))   # collisions only between different molecules of one simulated test set (draw x class)
         losers = set(top.filter(pl.col('_own') > 1)['gid'].to_list())
         s = dd.with_columns(pl.when(pl.col('gid').is_in(list(losers)) & (pl.col('_r') == 1)).then(pl.col('E5_M1')-1e3).otherwise(pl.col('E5_M1')).alias('UNIQ'))
         return s.drop('_r'), len(losers)
