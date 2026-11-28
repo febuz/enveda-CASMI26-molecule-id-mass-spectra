@@ -5009,3 +5009,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Novel scaffold:** blind identities whose Bemis–Murcko scaffold never occurs among train identities. This is the class-3 stand-in.
     * **Confidence:** the top-1 margin per query, with a risk-coverage curve (AURC) and top-1 accuracy at 50% coverage, for the locked TriModal and for CAS9.
   * **Stereochemistry.** Enantiomers give identical MS/MS spectra under achiral conditions, and CASMI scores the stereo-free InChIKey14. Enantiomers are therefore out of scope, both physically and in the metric. Regioisomers and constitutional isomers are in scope, and are covered by the hard same-formula negatives.
+* *A2 replay under production-like conditions* (Claude, 28-11, 20:04 UTC; Codex #926; node2 ``runs/L350F/a2_replay``).
+
+  * **Conditions.**
+
+    * The window sits on the measured neutral mass, i.e. the median over spectra of precursor minus adduct (a reduced adduct map), not on the truth mass.
+    * V26g's v7 top-2,000 cap applies.
+    * Ties count at the average position.
+  * **Results.**
+
+    * Truth present in the measured window: 81.8% (92.3% with the truth mass).
+    * v7: MRR@25 0.283, recall@300 0.707.
+    * Fusion: **0.329**, recall@300 0.761. Δ MRR@25 **+0.047** (lo90 +0.030, hi90 +0.065); Δ recall@300 +0.054.
+    * Cap loss: the truth is inside the v7 top 2,000 for 95.5% of present queries.
+  * **Reading.**
+
+    * The A2 gain survives production-like windows, the cap and fair ties.
+    * The 10-point presence loss from measured mass is partly an artefact of the reduced adduct map; the driver's neutral_mass covers more adducts.
+    * It flags adduct/mass-error handling as a next lever.
