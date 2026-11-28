@@ -50,8 +50,14 @@ def main():
     # raw gen1/gen2 output (before the dedup step, which removed structures already in PubChem): reachability, step, number of routes
     import glob as _g
     parts = sorted(_g.glob(str(L / 'gen1/part_*.parquet'))) + sorted(_g.glob(str(L / 'gen2/part_*.parquet')))
-    gen = (pl.scan_parquet(parts).select('smiles', 'step').filter(pl.col('smiles').is_in(allsmi))
-           .group_by('smiles').agg(pl.col('step').min().alias('gstep'), pl.len().alias('groutes')).collect(engine='streaming'))
+    pool_df = pl.DataFrame({'smiles': allsmi})   # eager semi-join per part (the streaming scan over 3,058 parts segfaulted)
+    from concurrent.futures import ThreadPoolExecutor
+    def _one(f):
+        return pl.read_parquet(f, columns=['smiles', 'step']).join(pool_df, on='smiles', how='semi')
+    with ThreadPoolExecutor(16) as ex:
+        hits = [h for h in ex.map(_one, parts) if h.height]
+    gen = (pl.concat(hits) if hits else pl.DataFrame({'smiles': [], 'step': []}, schema={'smiles': pl.Utf8, 'step': pl.Int8})).group_by('smiles').agg(
+        pl.col('step').min().alias('gstep'), pl.len().alias('groutes'))
     gen_step = dict(zip(gen['smiles'].to_list(), gen['gstep'].to_list())); gen_routes = dict(zip(gen['smiles'].to_list(), gen['groutes'].to_list()))
     gen_set = set(gen_step); print(json.dumps({'stage': 'gen_lookup', 'pool_smiles': len(allsmi), 'gen_reachable': len(gen_set)}), flush=True)
     with Pool(48, initializer=Q._winit) as pool:
