@@ -108,6 +108,15 @@ def main():
             m[f'{f_}.recall1000'] = a['recall']['1000']; m[f'{f_}.d_recall1000'] = a['recall_vs_E']['1000']['delta']
         m.update({f'bytes.{k}': v for k, v in q3['compression_bytes_per_candidate_zstd'].items() if isinstance(v, (int, float))}); m.update({f'ms.{k}': v for k, v in q3['score_ms_per_window_4threads'].items()})
         upsert('casmi26-candidate-space', 'q350', 'Q350 quantisation/compression', {'queries': q3['queries']}, m, tags={'decision': 'S (lossless sparse 4096)'})
+    l3f = J(P/'runs/L350F/L350_report.json'); pf = J(P/'runs/L350F/prefilter/report.json'); se = J(P/'runs/L350F/prefilter/source_effect.json')
+    if l3f and pf:
+        m = {'regen_step1': l3f['regeneration_rate_step1'], 'regen_2steps': l3f['regeneration_rate_2_steps'], 'truth_present': pf['truth_present_in_layer'],
+             'truth_present_generated_only': pf['truth_present_generated'], **{f'recall{k}': v for k, v in pf['recall'].items()}}
+        if se:
+            m.update({k: se[k] for k in ('prefilter_mrr25_full', 'prefilter_mrr25_pubchem_only_lower_bound', 'delta_generated_rows', 'mrr_upper_bound_from_generated_only_truths', 'generated_share_top25')})
+        upsert('casmi26-candidate-space', 'l350f-prefilter', 'L350-F prefilter (FRESHDEV + NP-DEV held out)', {'queries': pf['queries'], 'layer_rows': pf['layer_rows']}, m,
+               tags={'expected': 'L350 adds LB +0.008..0.018', 'realised': 'generated rows lower prefilter MRR@25 by >=0.052; estimate withdrawn (~0)'},
+               artifacts=[P/'runs/L350F/prefilter/report.json', P/'runs/L350F/prefilter/source_effect.json'])
     try:
         os.environ.setdefault('KAGGLE_API_TOKEN', (Path.home()/'.kaggle/access_token').read_text().strip())
         from kaggle.api.kaggle_api_extended import KaggleApi

@@ -4530,3 +4530,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The external data gives a modest transfer-learning gain at the fingerprint level, about +0.012…0.017 isomer MRR, and slightly more on timsTOF.
     * Through the chain isomer → FRESHDEV (0.16–0.29) → LB (t_score 0.38), the same relative gain on v7 would be worth about +0.001…0.002 LB. That estimate is not measured.
     * **Owner decision still open:** CC BY-NC-SA, propagated annotations, NIST-related source libraries.
+* *Result L350-F and the in-RAM prefilter: generated candidates lower the prefilter, the upside is ~0* (Claude, 28-11, 14:05 UTC; node2 ``runs/L350F/{L350_report.json, prefilter/report.json, prefilter/source_effect.json}``).
+
+  * **Build.** L350-F = L350 rebuilt with FRESHDEV and the NP-DEV identities held out from generation.
+
+    * 361.3M candidates, of which 258.5M generated unique.
+    * Regeneration of the 652 held-out identities: 24.1% after 1 step, 29.9% after 2 steps (the earlier L350 hold-out: 46.7 / 58.0%).
+  * **Prefilter** (297 FRESHDEV queries; v7 probability-Tanimoto on exact Morgan 4096; the window is ±10 ppm over the full layer, median 10,926).
+
+    * Truth present in the layer: 93.9%. Of that, 92.3% comes via PubChem and only **1.7% (5 queries) generated-only**.
+    * Recall@25/100/300/1000: 0.471 / 0.616 / 0.687 / 0.747.
+  * **Net effect of the generated rows**, measured on the same rankings:
+
+    * Prefilter MRR@25 is 0.256 with the generated rows. Without them it is at least 0.308 (a lower bound), so the delta is **≤ −0.052**.
+    * Generated rows take 41% of the top-25.
+    * The largest possible gain from the generated-only truths is +0.0012 (4 truths in the top 300, of which 3 in the top 25).
+  * **Reading.**
+
+    * On FRESHDEV the generated layer dilutes far more than it adds; the D7 rule fails (ρ ≈ 0.3–0.4, g ≈ 0.017).
+    * L350 as an unweighted extra pool is negative. Even with a perfect source prior, the upside on FRESHDEV is ≤ +0.001 prefilter MRR.
+    * The earlier L350 estimate (LB +0.008…+0.018) is **withdrawn**. New estimate: ≈ 0 (at most +0.001 with a source prior, × t_cand 0.15).
+    * Caveats:
+
+      * FRESHDEV truths are train-drawn and 92% in PubChem. On the hidden test (NP/enveda) the PubChem coverage may be lower, which is where generation could earn something.
+      * Next: the same prefilter on NP-DEV queries; a groups file in the q350 format is still needed.
+    * **Consequence for the 1-billion step:** do not build further on generation as a candidate source until a source-aware score shows a positive NP-DEV result.

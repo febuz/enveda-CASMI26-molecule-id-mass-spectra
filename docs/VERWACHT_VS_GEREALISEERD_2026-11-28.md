@@ -1,6 +1,6 @@
 # Verwacht tegen gerealiseerd: fingerprintfout (RMSE) en MRR@25
 
-Bijgehouden door Claude; laatste stand 28-11-2026, 09:05 UTC. Elke regel krijgt zijn realisatie zodra de meting binnen is. Bronnen: de AUDIT, de verdict-JSON's op node2 en het officiële Kaggle-klassement.
+Bijgehouden door Claude; laatste stand 28-11-2026, 14:05 UTC. Elke regel krijgt zijn realisatie zodra de meting binnen is. Bronnen: de AUDIT, de verdict-JSON's op node2 en het officiële Kaggle-klassement.
 
 **Drie meetniveaus, niet onderling vergelijkbaar:**
 
@@ -17,9 +17,9 @@ Bijgehouden door Claude; laatste stand 28-11-2026, 09:05 UTC. Elke regel krijgt 
 | V6 | 0,0790 | −0,0027 | 0,712 | +0,065 | – | gemeten |
 | **v7** (TF 12 rondes) | **0,0778** | **−0,0012** t.o.v. V6 | **0,735** | **+0,023** t.o.v. V6 | lo90 > 0 | **gehaald** (lo90 +0,019) |
 | v8 (TF 24 rondes) | 0,0765 | −0,0013 t.o.v. v7 | 0,762 | +0,027 t.o.v. v7 | FRESHDEV ≥ +0,003 | **niet gehaald:** FRESHDEV −0,001 / −0,007 (overfit op het keuzecohort) |
-| **DreaMS-B b1** (7 lagen, onderste 4 bevroren, Bruker-adaptief) | volgt | volgt | volgt | ≥ +0,010 t.o.v. v7 | ≥ +0,010, lo90 > 0 (schone blinde set) | *loopt; dev 0,287 → 0,334 na 2 van 12 epochs* |
-| DreaMS-B b1x (+ publieke sets, onderzoek) | volgt | volgt | volgt | volgt | b1x − b1 | *start na b1; gescheiden* |
-| **S8B** (Qwen3-8B LoRA, generatief) | n.v.t. | – | hit@25 | – | ≥ 3% exacte treffer@25 | *start na b1* |
+| **DreaMS-B b1** (7 lagen, onderste 4 bevroren, Bruker-adaptief) | – | – | 0,468 (blind) | −0,270 t.o.v. v7 | ≥ +0,010, lo90 > 0 (schone blinde set) | **niet gehaald** (NO-GO) |
+| DreaMS-B b1x (+ publieke sets, onderzoek) | – | – | 0,479 (blind) | +0,012 t.o.v. b1 | b1x − b1 | gemeten; onderzoek-only, gescheiden (besluit eigenaar open) |
+| **S8B** (Qwen3-8B LoRA, generatief) | n.v.t. | – | hit@25 | – | ≥ 3% exacte treffer@25 | *training klaar ≈ 14:05 UTC, blinde toets volgt* |
 
 Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRESHDEV-kolom (B) als beslissend.
 
@@ -42,7 +42,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 | V25d | – | 0,365 | +0,006 |
 | V25c v2 | – | 0,371 | +0,006 |
 | V26a (+ CSI) | [0,365; 0,381], verwacht ≈ 0,372 | **0,377** | **+0,006** (overdracht ≈ 1,15× DEV) |
-| V26c (S2a1 + v7) | [0,35; 0,40] | *PENDING* | |
+| V26c (S2a1 + v7) | [0,35; 0,40] | **0,377** | 0 (gelijk aan V26a) |
 | **V26e** (V26a met v7) | [0,371; 0,389], verwacht ≈ 0,381–0,384 | *PENDING* | |
 
 ## D. Kandidatenruimte (L350 / Q350)
@@ -53,7 +53,9 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 | L350 regeneratie, 2 stappen | ≥ +5 pp t.o.v. 1 stap | **58,0%** (+11,3 pp) |
 | L350 kandidaten totaal | 350 M | **361,5 M** |
 | Q350: recall@1000 bij sparse 4096-opslag | gelijk aan exact | **gelijk** (0,801), 22× sneller |
-| L350 effect op MRR@25 (DEV-pijplijn) | +0,005 … +0,015 op het LB | *nog te meten* |
+| L350-F regeneratie (FRESHDEV + NP-DEV achtergehouden) | – | 24,1% (1 stap) / 29,9% (2 stappen) |
+| L350-F voorfilter, waarheid aanwezig in de laag | – | 93,9% (PubChem 92,3%, alleen gegenereerd 1,7%) |
+| **L350 effect op voorfilter-MRR@25 (FRESHDEV)** | positief | **≤ −0,052** (0,256 met, ≥ 0,308 zonder gegenereerde rijen); max. winst +0,001 |
 
 ## E. Schatmethode: van ontwikkelwinst naar klassementswinst (28-11, 10:30 UTC)
 
@@ -72,7 +74,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 |---|---|---:|---|---|
 | v7 in V26a (= V26e) | FRESHDEV +0,0065 | +0,0025 | −0,004 … +0,009 | ingediend, PENDING (gratis kalibratiepunt) |
 | Pad 5+7 als blendterm | isomeer +0,093 t.o.v. V6 (≈ +0,07 t.o.v. v7) → FRESHDEV ≈ +0,011 … +0,020 | +0,004 … +0,008 | −0,003 … +0,020 | FRESHDEV-screen nodig |
-| L350 als kandidatenbron | nog geen pijplijnmeting; ruw ≈ +0,05 … +0,12 (regeneratie 58% tegen 24% bij T9 = +0,066) | +0,008 … +0,018 | ±0,02 | pijplijnscreen nodig, bouw zwaar |
+| L350 als kandidatenbron | voorfilter FRESHDEV: ongewogen ≤ −0,052; met perfecte bronprior ≤ +0,001 | **≈ 0** (eerdere +0,008 … +0,018 ingetrokken) | – | eerst NP-DEV-meting; geen 1-miljardbouw zonder positief NP-DEV-resultaat |
 | S8B-generator | hit@25 volgt om 14:15 UTC; ΔDEV ≈ 0,55 · h · 0,3 | bij h = 5%: ≈ +0,001 | – | eerst blinde toets |
 | DreaMS-B | blind −0,27 t.o.v. v7 | negatief | – | afgewezen |
 
