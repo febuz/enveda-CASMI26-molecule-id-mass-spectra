@@ -1,0 +1,12 @@
+#!/bin/bash
+# Claude 28-11 (owner: Optane as real system RAM). Onlines pmem0 (dax0.0) as movable system RAM (NUMA node 2).
+# The kernel auto-onlines hot-added memory (auto_online_blocks=online), which makes daxctl refuse; switch it off briefly.
+set -u
+M=$(daxctl list -d dax0.0 2>/dev/null | tr -d ' \n' | grep -o '"mode":"[a-z-]*"' | head -1)
+[ "$M" = '"mode":"system-ram"' ] && { echo "dax0.0 already system-ram"; exit 0; }
+P=/sys/devices/system/memory/auto_online_blocks; prev=$(cat $P)
+echo offline > $P
+daxctl reconfigure-device --mode=system-ram dax0.0; rc=$?
+echo "$prev" > $P
+echo 1 > /sys/kernel/mm/numa/demotion_enabled 2>/dev/null || true
+exit $rc

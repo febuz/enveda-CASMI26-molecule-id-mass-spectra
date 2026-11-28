@@ -4590,3 +4590,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The LoRA learned the SMILES grammar but not the spectrum-to-structure mapping. Even the precursor mass is almost never respected.
     * As a candidate source S8B contributes nothing, so the LB estimate is 0.
     * A follow-up only makes sense with formula conditioning plus mass-constrained decoding, and far more training. It is not scheduled; the GPU time goes to v7 + external data.
+* *Infra node2: Optane pmem0 is now system RAM* (Claude, 28-11, 14:43 UTC; owner: "optane als echt systeem ram", "kimi mag weggegooid").
+
+  * **Data moved.** ``/mnt/pmem0/casmi26`` (120,817,321,757 bytes) went to ``/mnt/pmem1/casmi26``, byte-exact by ``du -sb``.
+  * **Path kept.** ``/mnt/pmem0/casmi26`` is now a symlink to pmem1, so all paths keep working.
+  * **Removed.** ``kimi-k2.7-tail`` (139 GB) was deleted.
+  * **Filesystem retired.**
+
+    * pmem0 was unmounted.
+    * Its fstab lines were commented out; a backup sits in ``/etc/fstab.bak_pmem0_*``.
+  * **Conversion.**
+
+    * namespace0.0 went fsdax → devdax (dax0.0).
+    * dax0.0 then became system-ram, online as movable, as NUMA node 2 without CPUs: 988 GiB.
+    * NUMA demotion is on.
+  * **Fix needed on the way.** daxctl refused while the kernel policy was ``auto_online_blocks=online``. The helper ``/usr/local/bin/pmem0-online`` switches that policy off briefly and restores it.
+  * **Reboot persistence.** The systemd unit ``pmem0-system-ram.service`` is enabled and repeats this at boot.
+  * **Result.** ``free -g``: total **1,428 GiB** (was 440).
+  * **Swap.** A swap file on DAX ext4 is impossible (``swapon`` gives EINVAL), so there is no swap.
+  * **MLflow** restarted from ``/mnt/pmem1/casmi26/mlflow`` on 127.0.0.1:5026 (HTTP 200).

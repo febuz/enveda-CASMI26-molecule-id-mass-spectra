@@ -1,0 +1,12 @@
+[Unit]
+Description=Online Optane pmem0 (dax0.0) as system RAM (Claude 28-11)
+After=systemd-udev-settle.service local-fs.target
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/pmem0-online
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
