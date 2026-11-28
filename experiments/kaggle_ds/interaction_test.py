@@ -6,7 +6,8 @@ Arms, each against RAW = v7 probability-Tanimoto, paired bootstrap over queries,
   ENS_v7mb : mean of v7 and v7ext-mb bit probabilities                         [model interaction]
   L350_LIN : z(v7 score) + w * gen_reachable, w grid-searched on the training folds (5-fold by query)   [L350 as a feature]
   L350_LR  : LambdaRank on (score, score_z, score_rank) +/- gen_reachable (reported as A1 - A0)
-gen_reachable = the PubChem candidate also occurs in the L350-F generated layer (built from NP parents by the 43 transforms).
+gen_reachable = the PubChem candidate occurs in the RAW L350-F gen1/gen2 output (NP parents x 43 transforms; the layer's dedup had removed
+PubChem overlaps, so the raw parts are used); LambdaRank also gets gen_step==1 and log(1+routes).
 Decision rule (pre-registered, AUDIT 28-11): keep an artefact only if one of its arms gives delta >= +0.005 with lo90 > 0 on
 FRESHDEV or NP-DEV (BLIND too for L350) and no set below -0.005. Otherwise it is deleted.
 Usage: python3 interaction_test.py"""
@@ -46,10 +47,14 @@ def main():
     gen_all = None; res = {}
     pools = {n: pl.read_parquet(L / pd / 'topk.parquet').filter(pl.col('src') == 1).with_columns(pl.col('mid').cast(pl.Utf8)) for n, _, pd in SETS}
     allsmi = sorted(set().union(*[set(p['smiles'].to_list()) for p in pools.values()]))
-    gen = (pl.scan_ipc(L / 'layer_sorted.arrow', memory_map=True).filter((pl.col('src') == 0) & pl.col('smiles').is_in(allsmi))
-           .select('smiles').unique().collect(engine='streaming'))
-    gen_set = set(gen['smiles'].to_list()); print(json.dumps({'stage': 'gen_lookup', 'pool_smiles': len(allsmi), 'gen_reachable': len(gen_set)}), flush=True)
-    with Pool(48) as pool:
+    # raw gen1/gen2 output (before the dedup step, which removed structures already in PubChem): reachability, step, number of routes
+    import glob as _g
+    parts = sorted(_g.glob(str(L / 'gen1/part_*.parquet'))) + sorted(_g.glob(str(L / 'gen2/part_*.parquet')))
+    gen = (pl.scan_parquet(parts).select('smiles', 'step').filter(pl.col('smiles').is_in(allsmi))
+           .group_by('smiles').agg(pl.col('step').min().alias('gstep'), pl.len().alias('groutes')).collect(engine='streaming'))
+    gen_step = dict(zip(gen['smiles'].to_list(), gen['gstep'].to_list())); gen_routes = dict(zip(gen['smiles'].to_list(), gen['groutes'].to_list()))
+    gen_set = set(gen_step); print(json.dumps({'stage': 'gen_lookup', 'pool_smiles': len(allsmi), 'gen_reachable': len(gen_set)}), flush=True)
+    with Pool(48, initializer=Q._winit) as pool:
         bits = dict(zip(allsmi, [x for part in pool.map(Q.onbits, [allsmi[i:i + 2000] for i in range(0, len(allsmi), 2000)]) for x in part]))
     for name, gfiles, pdir in SETS:
         P = pools[name]; nq = pl.read_parquet(L / pdir / 'per_query.parquet').height
@@ -67,6 +72,7 @@ def main():
         S = {'RAW': ptan(probs['v7']), 'ENS_v8': ptan({q: (probs['v7'][q] + probs['v8'][q]) / 2 for q in qs}),
              'ENS_v7mb': ptan({q: (probs['v7'][q] + probs['v7mb'][q]) / 2 for q in qs})}
         gr = np.array([s_ in gen_set for s_ in sm], float)
+        g1 = np.array([gen_step.get(s_, 9) == 1 for s_ in sm], float); gn = np.log1p(np.array([gen_routes.get(s_, 0) for s_ in sm], float))
         z = np.zeros(len(sm)); rk = np.zeros(len(sm))
         for q in qs:
             i = np.flatnonzero(g == q); v = S['RAW'][i]; z[i] = (v - v.mean()) / (v.std() + 1e-9); rk[i] = np.argsort(np.argsort(-v)) + 1
@@ -79,7 +85,7 @@ def main():
         S['L350_LIN'] = lin
         prm = dict(objective='lambdarank', metric='ndcg', ndcg_eval_at=[25], learning_rate=.05, num_leaves=15, min_data_in_leaf=50,
                    bagging_fraction=.8, bagging_freq=1, seed=7, verbose=-1, num_threads=16, max_bin=1023, lambdarank_truncation_level=30)
-        for an, X in (('LR_A0', np.c_[S['RAW'], z, rk]), ('LR_A1', np.c_[S['RAW'], z, rk, gr])):
+        for an, X in (('LR_A0', np.c_[S['RAW'], z, rk]), ('LR_A1', np.c_[S['RAW'], z, rk, gr, g1, gn])):
             s = np.zeros(len(sm))
             for k in range(5):
                 tr = fq != k; o = np.argsort(g[tr], kind='stable'); _, cnt = np.unique(g[tr][o], return_counts=True)
