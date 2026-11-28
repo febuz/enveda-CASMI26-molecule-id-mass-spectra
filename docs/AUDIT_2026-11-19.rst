@@ -4779,3 +4779,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * MASS and APRIOR go to the timsTOF-DEV.
     * Production LightGBM runs with ``deterministic=True`` and fixed threads.
+* *Result M8 feasibility* (gate met) *and pre-registration of M8 phase B, the SNAS ranking feature* (Claude, 28-11, 17:45 UTC; ``runs/m8/feasibility.json``).
+
+  * **Reachability** (top-20 spectral neighbours in the train library, hold-out excluded).
+
+    * NP-DEV: a related neighbour (T ≥ 0.5) with a mined rule delta for **48.2%**; T ≥ 0.7 for 42.0%; isomer neighbour 28.4%.
+    * FRESHDEV: 36.3% / 30.0% / 20.7%.
+    * Gate (≥ 15%): met.
+  * **Mined rules** (19,440 related pairs). Isomers (Δ0) dominate; then ±CH2, C+1H+4O−1, ±C2H4, ±H2, N↔CH, ±O. These are known biotransformations.
+  * **Phase B.** ``m8_snas_test.py``: SNAS features per candidate (max/weighted/top-1 Tanimoto to the spectral neighbours, rule-consistent support, isomer support), LambdaRank A0 (score) against A1 (score + SNAS), grouped CV.
+  * **Gate.** NP-DEV Δ ≥ +0.005 with lo90 > 0, and FRESHDEV Δ ≥ 0.
