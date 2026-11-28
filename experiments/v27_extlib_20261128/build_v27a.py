@@ -173,6 +173,11 @@ def main():
     c3 = ''.join(nb['cells'][3]['source'])
     c3 = once(c3, "FPNET_V6=", "EXTLIB_MB=next(p.parent for p in INPUT.rglob('spectra.parquet') if 'massbankharmonized' in str(p))\n"
               "EXTLIB_GN=next(p.parent for p in INPUT.rglob('ext_meta.parquet') if 'extlib-gnps' in str(p))\nFPNET_V6=", 'mounts')
+    c3 = once(c3, "    foreign=sorted({str(p) for p in INPUT.glob('*/*') if p.is_dir() and p.parent.name in ('datasets','notebooks','models') and p.name!='develuse'})\n",
+              f"    TRUSTED_EXT={{'{MB}','{GN}'}}   # owner rule 28-11 (AUDIT 70885da): exactly these well-described external datasets\n"
+              "    foreign=sorted({str(p) for p in INPUT.glob('*/*') if p.is_dir() and p.parent.name in ('notebooks','models') and p.name!='develuse'})\n"
+              "    foreign+=sorted(f'{p.parent.name}/{p.name}' for p in INPUT.glob('datasets/*/*') if p.is_dir() and p.parent.name!='develuse' and f'{p.parent.name}/{p.name}' not in TRUSTED_EXT)\n",
+              'zero-trust allowlist')
     c3 = re.sub(r"'candidate':'[^']*'", f"'candidate':'{CAND}'", c3, count=1); nb['cells'][3]['source'] = c3.splitlines(True)
     c2 = re.sub(r"'candidate':'[^']*'", f"'candidate':'{CAND}'", ''.join(nb['cells'][2]['source']), count=1); nb['cells'][2]['source'] = c2.splitlines(True)
     c5 = once(''.join(nb['cells'][5]['source']), ARGS_OLD, ARGS_NEW, 'args'); c5 = once(c5, old_sha, new_sha, 'manifest sha'); nb['cells'][5]['source'] = c5.splitlines(True)
