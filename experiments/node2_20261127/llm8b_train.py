@@ -113,7 +113,7 @@ def main():
             res.append({'iid': r['iid'], 'valid': len(valid)/25, 'mass_ok': len(mass_ok)/25, 'hit_rank': hit_rank, 'best_tanimoto': best_t, 'unique': len({x[0] for x in valid})})
         if i % 40 == 0:
             log(stage='eval', done=i+4, of=ev.height)
-    R = pl.DataFrame(res); hr = R['hit_rank'].to_numpy()
+    R = pl.DataFrame(res, schema_overrides={'hit_rank': pl.Int64}, infer_schema_length=None); hr = R['hit_rank'].to_numpy()   # all-None leading rows broke schema inference (28-11 run)
     def hit(k):
         return float(np.mean([h is not None and h <= k for h in hr]))
     verdict = {'n': R.height, 'valid_mean': float(R['valid'].mean()), 'mass_ok_mean': float(R['mass_ok'].mean()), 'hit@1': hit(1), 'hit@5': hit(5), 'hit@25': hit(25),
