@@ -4850,3 +4850,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Runtime is to be checked within 9 h.
     * Measure with an end-to-end FRESHDEV screen or a pre-registered LB submission.
     * Builder: Claude; reviewer: Codex.
+* *Result M8 SNAS v2 against the raw score* (Claude, 28-11, 17:34 UTC; node2 logs/m8_snas_v2.log).
+
+  * **NP-DEV** (324): RAW 0.287, A1 0.305 (Δ +0.018; 90% [−0.005; +0.041]), LIN 0.302.
+  * **FRESHDEV** (297): RAW 0.308, A1 **0.345** (Δ **+0.036**; 90% [+0.014; +0.058]), LIN 0.331.
+  * **Gate.** NP-DEV lo90 > 0 is **narrowly not met**. Both sets point the same way, and FRESHDEV is significant.
+  * **Pre-registered confirmatory test (v3, --blind).**
+
+    * Queries: 2,000 fpval blind identities. These were never in v7 training, and are not in the hold-out or the exclusions.
+    * Library: leave-one-out per query. Pools: PubChem rows of the L350-F top-300.
+    * Arms: RAW, A1, LIN (grid on the training folds), and LIN_FIXED (weights 0.5 / 0.25 / 0.5, fixed a priori).
+    * **Gate:** best arm − RAW ≥ +0.005 with lo90 > 0. LIN_FIXED is reported as the integration candidate.

@@ -64,7 +64,10 @@ def main():
     rules = {r for r, _ in json.loads((OUT/'feasibility.json').read_text())['top_rules'] if r != '0'}
     log(stage='library', identities=n_id, rules=len(rules))
     results = {}
-    for name, gfiles, pdir in (('NP-DEV', ['groups_npdev.parquet'], 'prefilter_npdev'), ('FRESHDEV', ['groups_eval0.parquet', 'groups_eval1.parquet'], 'prefilter')):
+    SETS = [('NP-DEV', ['groups_npdev.parquet'], 'prefilter_npdev'), ('FRESHDEV', ['groups_eval0.parquet', 'groups_eval1.parquet'], 'prefilter')]
+    if '--blind' in sys.argv:   # v3 confirmatory run on the fpval blind cohort (never in v7 training)
+        SETS = [('BLIND', ['groups_blind.parquet'], 'prefilter_blind')]
+    for name, gfiles, pdir in SETS:
         G = pl.concat([pl.read_parquet(SRC/g) for g in gfiles]).with_columns(pl.col('mid').cast(pl.Utf8))
         cand = pl.read_parquet(L350/pdir/'topk.parquet').filter(pl.col('src') == 1).with_columns(pl.col('mid').cast(pl.Utf8))
         nq = pl.read_parquet(L350/pdir/'per_query.parquet').height
@@ -76,7 +79,7 @@ def main():
             q = kid[key]; pol = True if has[True][q] else (False if has[False][q] else None)
             if pol is None:
                 continue
-            s = (mats[pol] @ mats[pol][q].T).toarray().ravel(); s[~lib[pol]] = -1; ix = np.argpartition(-s, 20)[:20]; ix = ix[np.argsort(-s[ix])]
+            s = (mats[pol] @ mats[pol][q].T).toarray().ravel(); s[~lib[pol]] = -1; s[q] = -1; ix = np.argpartition(-s, 20)[:20]; ix = ix[np.argsort(-s[ix])]
             nbr[mid] = (ix, s[ix])
         allsmi = sorted(set(cand['smiles'].to_list()) | {smi[i] for v in nbr.values() for i in v[0]})
         with Pool(64) as pool:
@@ -124,6 +127,7 @@ def main():
                     continue
                 o = i[np.argsort(-sc[i], kind='stable')]; rk = int(np.flatnonzero(y[o] == 1)[0])+1; tot += 1/rk if rk <= 25 else 0.
             return tot
+        S['LIN_FIXED'] = Zs[:, 0] + 0.5*Zs[:, 1] + 0.25*Zs[:, 2] + 0.5*Zs[:, 3]   # weights fixed a priori (median of the v2 folds)
         grid = [(a_, b_, c_) for a_ in (0, .25, .5, 1, 2) for b_ in (0, .25, .5, 1) for c_ in (0, .25, .5)]
         lin = np.zeros(len(y)); chosen = []
         for k in range(5):
@@ -141,15 +145,17 @@ def main():
             per[an] = r
         allq = sorted(set().union(*[set(v) for v in per.values()])); V = {an: np.array([per[an].get(q, 0.) for q in allq]) for an in per}
         best_arm = max(('A1', 'LIN'), key=lambda an: V[an].sum()); d = V[best_arm] - V['RAW']; bs = [rng.choice(d, len(d)).sum()/nq for _ in range(4000)]
+        dfx = V['LIN_FIXED'] - V['RAW']; bfx = [rng.choice(dfx, len(dfx)).sum()/nq for _ in range(4000)]
         tq = D.filter(pl.col('is_truth'))
         results[name] = {'queries_total': nq, 'queries_with_truth_in_pool': len(allq), **{f'mrr25_{an}': float(v.sum()/nq) for an, v in V.items()},
                          'best_snas_arm': best_arm, 'lin_weights_per_fold': chosen,
                          'delta': float(d.sum()/nq), 'lo90': float(np.quantile(bs, .05)), 'hi90': float(np.quantile(bs, .95)),
+                         'delta_lin_fixed': float(dfx.sum()/nq), 'lo90_lin_fixed': float(np.quantile(bfx, .05)), 'hi90_lin_fixed': float(np.quantile(bfx, .95)),
                          'truth_snas_max_mean': float(tq['snas_max'].mean()), 'decoy_snas_max_mean': float(D.filter(~pl.col('is_truth'))['snas_max'].mean())}
         log(stage='set', set=name, **results[name])
-    gate = results['NP-DEV']['delta'] >= .005 and results['NP-DEV']['lo90'] > 0 and results['FRESHDEV']['delta'] >= 0
+    gate = (results['BLIND']['delta'] >= .005 and results['BLIND']['lo90'] > 0) if 'BLIND' in results else (results['NP-DEV']['delta'] >= .005 and results['NP-DEV']['lo90'] > 0 and results['FRESHDEV']['delta'] >= 0)
     rep = {'results': results, 'gate': 'NP-DEV delta >= +0.005, lo90 > 0; FRESHDEV delta >= 0', 'gate_passed': bool(gate), 'seconds': round(time.monotonic()-T0)}
-    (OUT/'snas_test.json').write_text(json.dumps(rep, indent=1)); log(stage='done', **rep)
+    (OUT/('snas_test_blind.json' if 'BLIND' in results else 'snas_test.json')).write_text(json.dumps(rep, indent=1)); log(stage='done', **rep)
 
 
 if __name__ == '__main__':
