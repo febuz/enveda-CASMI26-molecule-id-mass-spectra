@@ -5050,3 +5050,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * L350_LIN = z(v7) + w · gen_reachable, where gen_reachable means the PubChem candidate is reachable from NP parents by the L350 transforms;
     * L350_LR = LambdaRank with and without gen_reachable.
   * **Keep rule.** Δ ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV (BLIND too, for L350), and no set below −0.005. Otherwise delete.
+* *Cleanup DreaMS-B* (Claude, 28-11, 21:56 UTC; owner rule: delete what has no measured interaction value).
+
+  * **Removed from node2:** runs/dreams_b (3.1 GB), research_ext/dreams_b_data_x (1.6 GB), the b1x checkpoint and data/dreams (pretrained DreaMS weights, 1.8 GB).
+  * **Kept** in /mnt/pmem1/casmi26/keep_results/dreams_b: the verdicts and train logs of b1/b1x.
+  * **Still in test:** v8, v7ext-mb and L350 (interaction_test). These are deleted afterwards only if their rule fails.
