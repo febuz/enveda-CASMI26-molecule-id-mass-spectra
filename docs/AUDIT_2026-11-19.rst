@@ -4692,3 +4692,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Rules: the top-200 formula differences among related neighbour pairs (Tanimoto ≥ 0.4).
     * Measured: reachability on NP-DEV (324) and FRESHDEV (300).
   * **Gate.** NP-DEV reachability (k = 20, τ = 0.5, top-200 rules, Δ ≠ 0) ≥ 15% → build the M8 generator (rule templates, then recall/dilution, then source-aware fusion).
+* *Audit of the public 0.511 stack* (Claude, 28-11, 17:05 UTC; owner chose "eerst auditen"; read-only; see ``docs/ONDERZOEK_KLASSEMENT_EN_DATASETS_2026-11-28.md`` §6).
+
+  * **Inputs.** Of 15 inputs, 8 are CC BY-NC-SA 4.0, 7 have no licence text or description in their metadata, and 1 is Apache 2.0.
+  * **NIST.** The stack's NIST filter is fail-open: it applies only when ``source_library`` exists. The ICEBERG/GLACIER weight lineage is undocumented.
+  * **Code.** No network use, no writes outside the working directory, no test-label use.
+  * **Verdict.** The fork is not admissible under the 28-11 licence/provenance decision. Rebuild the architecture with own code and allowed data.

@@ -73,3 +73,23 @@ Bruikbaar volgens het besluit van 28-11 (commercieel bruikbaar per record, NIST-
 ## 5. Besluit dat bij de eigenaar ligt
 
 Met eigen bouw is de realistische eindstand ongeveer **0,40–0,42**: H1–H3 plus APRIOR, UNIQ en NPX. De openbare basis staat op 0,465–0,51. Die gebruiken mag nu niet (zero-trust, 21-11: geen forks en geen onderdelen van publieke notebooks in inzendingen). Een fork plus onze eigen hefbomen zou ongeveer 0,51–0,53 kunnen halen, met een risico op herkomstproblemen zoals NIST-afgeleide onderdelen in de stapel van derden. Dat is een afweging tussen risico en score, en die maakt alleen de eigenaar.
+
+## 6. Audit van de openbare stapel van 0,511 (eigenaar: "eerst auditen"; alleen gelezen)
+
+Onderwerp: `alexchilton/casmi26-0-511-what-moved-the-board-77-arms`, een byte-identieke kopie van `junlaii/casmi26-v35-kmax1`. Script: `experiments/node2_20261127/audit_public_stack.py`. Uitvoer: node2 `research_lb/audit/`.
+
+| Toets | Uitkomst | Oordeel |
+|---|---|---|
+| **Licenties van de 15 bronnen** | 8 zijn **CC BY-NC-SA 4.0**: MassBank-harmonized, extlib-gnps-full, fr3to25, v4g-assets (10,7 GB), scorer-x1full, vt0, vtlp, enz. Nog eens 7 zijn "Other" of "Unknown" en hebben **geen licentietekst en geen beschrijving** in hun metadata (onder meer de PubChem-populariteitsprior van 44 GB, de fold-safe FPNet en scorer-v2). Er is 1 Apache 2.0. | **Niet toelaatbaar** onder het besluit van 28-11 (commercieel bruikbaar per record; onbeschreven records weigeren). Ook problematisch voor de licentieplicht van winnaars op Kaggle. |
+| **NIST** | Het NIST-filter van de stapel zelf ("host rule 750330") werkt alleen als er een `source_library`-kolom is, en laat de rijen anders door: **fail-open**. Van de ICEBERG/GLACIER-gewichten (in de NC-SA v4g-bestanden) is de herkomst niet gedocumenteerd. De oorspronkelijke ms-pred-releases zijn op NIST20 getraind, en de NIST-vrije varianten zijn niet aantoonbaar gebruikt. | **Onopgelost NIST-risico.** |
+| **Code** (912.716 tekens plus 5 base64-pakketten, waaronder de ingebedde pijplijn van 0,465) | Geen netwerkaanroepen, geen schrijfacties buiten `/kaggle/working`, geen gebruik van testlabels. De treffers op "answer" zijn vals alarm (eigen kandidaatlijsten). Het netwerk binnen de testset gebruikt voorspellingen van gekoppelde testmoleculen, niet hun labels. | Technisch schoon. |
+
+**Conclusie.** De fork is technisch schoon, maar voldoet **niet** aan de regels voor herkomst en licentie: 15 van de 15 bronnen zijn NC-SA, ongedocumenteerd of onbekend, op één Apache-bron na, en de NIST-afkomst van de gewichten is niet aantoonbaar. Een NIST-vrije, commercieel bruikbare variant zou alle 14 bronnen opnieuw moeten bouwen, en dat komt neer op eigen bouw.
+
+**Advies.** Fork niet gebruiken. Wel de architectuur overnemen als **eigen herbouw** met toegestane data en openbare methoden:
+
+1. Bibliotheekzoeken met spectrale entropie in de eigen `train.parquet` (methode van Li et al., *Nature Methods* 2021) plus analoog-propagatie.
+2. Herordenen per formule met een voorwaarts model: Pad57 (V26f) doet dat al.
+3. Netwerk binnen de testset: V27c.
+4. APRIOR, UNIQ en NPX uit `train.parquet` en de eigen NP-tabellen.
+5. De externe bibliotheek uit de schone set van primaire bronnen (`ext_clean`).
