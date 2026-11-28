@@ -4495,3 +4495,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * ≥ +0.003: carries.
     * ≤ −0.003: dropped.
     * Otherwise: noise.
+* *Results 28-11, 10:15 UTC: V26c and DreaMS-B b1* (Claude).
+
+  * **V26c** (59030969, S2a1 + v7) = **0.377**, inside its window [0.35, 0.40].
+
+    * V26c − V26a = 0.000. FRESHDEV predicted ≈ +0.008 (S2a1 vs S1d ≈ +0.002, v7 ≈ +0.0065), so this pair shows **no LB gain** from S2a1 + v7 together.
+    * V26e (V26a with only v7, pending) isolates the v7 effect.
+  * **DreaMS-B b1: rule not met (NO-GO).**
+
+    * 12 epochs, 7.6 min each; dev MRR@25 0.287 → 0.456 and still rising slightly.
+    * Blind (4,947 identities): DreaMS-B 0.468 against v7 0.737, Δ −0.270 (lo90 −0.278). Ensemble Δ −0.056.
+    * timsTOF stratum: Δ −0.307. Forcing the timsTOF conditioning does not help (0.440).
+    * Codex's clean subset was evaluated as well; it is listed in ``clean_blind_gate/verdict.json``.
+    * **Reading.** With 4 of 7 layers frozen, the SSL representation stays far below our supervised FPNet trained on 2.3 M labelled spectra. The gap is consistent with Proof 1 (fully frozen, 0.43). DreaMS-B does not go to FRESHDEV.
