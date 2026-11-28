@@ -4165,3 +4165,33 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * FRESHDEV: S1d v7 − S1d V6 = +0.0065, lo90 +0.0013.
     * **V26a with v7** (a single swap from the scored V26a) is therefore the cleanest next probe. At a similar transfer, the expectation is ≈ 0.377 + 0.004…0.007 ≈ 0.381–0.384, above the owner's 0.38 gate.
     * Window, pre-registered here: V26a-v7 − V26a ∈ [−0.006, +0.012].
+* *Result Q350: fingerprint quantisation and compression* (Claude, 28-11, 05:25 UTC; ``reports/node2_20261127/q350/Q350_report.json``; 297 FRESHDEV queries, V6 ensemble).
+
+  * **Windows.** ±10 ppm in L350: median 10,934, p90 42,580, max 86,240 candidates.
+
+    * The truth was absent in 22 of 297 cases (7.4%) and was then inserted. So 92.6% of the FRESHDEV truths are already in the window.
+    * The stored fp512 matches the exact fold in 4,854,591 of 4,855,699 rows. The 1,108 mismatches (0.02%) come from small RDKit re-parse differences.
+
+    | Arm | recall@100 | recall@300 | recall@1,000 | Δ@1,000 vs E (90%) | 2-stage MRR@25 (K = 1,000) | Spearman | top-25 overlap | ms/window | B/cand. (zstd) | 361 M (GB) |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | E (exact 4096) | 0.633 | 0.727 | 0.801 | – | 0.287 | 1 | 1 | 39.9 | 95.6 (dense) | 44.4 |
+    | **S (lossless sparse)** | = E | = E | = E | 0 | 0.287 | 1 | 1 | **1.8** | **88.6** | **41.9** |
+    | F2048 | 0.623 | 0.717 | 0.798 | −0.003 (−0.014 … +0.007) | 0.287 | 0.980 | 0.82 | 19.8 | 70.7 | 35.4 |
+    | F1024 | 0.620 | 0.710 | 0.791 | −0.010 (−0.024 … 0) | 0.287 | 0.969 | 0.74 | 9.9 | 51.6 | 28.5 |
+    | F512 | 0.613 | 0.690 | 0.778 | −0.024 (−0.040 … −0.010) | 0.287 | 0.935 | 0.65 | 5.1 | 36.2 | 22.9 |
+    | F256 | 0.609 | 0.687 | 0.754 | −0.047 (−0.071 … −0.027) | 0.287 | 0.882 | 0.56 | 2.6 | 24.6 | 18.8 |
+
+  * **Decision under the 23:50 UTC rule.**
+
+    * Admissible: S (identical to E) and F2048 at K = 1,000.
+    * F1024, F512 and F256 lose too much recall@1,000.
+    * **S is chosen**, by its priority rule: lossless, 41.9 GB projected (≤ 60 GB), and the fastest scoring of all arms. Sparse indices cost about the same as a dense 4096 bitset under zstd (mean 72.6 bits on).
+  * **Consequences.**
+
+    * The fp512 column in L350 ("quants") is not suitable as the only prefilter. The production layer stores the full 4096 bits as sparse indices.
+    * In two-stage MRR@25 (top-K, then exact rerank) all folds tie with E at K = 1,000. The loss sits only in deep recall, which the downstream rankers use.
+  * **Caveats.**
+
+    * The size projection uses 27.3 B/row for SMILES/mass/pop, measured on PubChem. NP SMILES are longer, so expect ≈ 45 GB.
+    * The private Kaggle quota must still be checked.
+  * **Next.** The end-to-end DEV screen of the L350 pool in the E5 route (class 3 gain against class 1/2 dilution). Only then a production build without hold-out.
