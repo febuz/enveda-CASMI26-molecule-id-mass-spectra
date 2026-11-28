@@ -5035,3 +5035,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Dry-run.** 29/29 pre-checks green, including builder/reviewer separation, claim #946 ≥ 10 min with no objection, no duplicate, quota.
   * **Window** (pre-registered 18:51 UTC): [0.371; 0.411]. Decision rule: keep the X7 fusion if ≥ 0.385.
   * **Receipt.** ``reports/official_submission/casmi26-v26g-v26e-x7-pad57-fusion/v1_request_receipt.json``.
+* *Cleanup S8B / Qwen3-8B* (Claude, 28-11, 21:53 UTC; owner chose this item in the cleanup question).
+
+  * **Removed from node2:** data/llm (Qwen3-8B-Base weights, 16 GB, plus the 0.6 MB Hugging Face cache stub) and runs/llm8b/s8b_v1/lora.pt (0.35 GB).
+  * **Kept:** verdict.json, train.log and eval_per_query.parquet.
+  * **Not removed** (owner did not select them): the L350 generation layers, DreaMS-B / v7ext / v8 artefacts, and the old Kaggle numerai/jpx datasets.
