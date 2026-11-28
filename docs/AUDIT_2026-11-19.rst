@@ -4466,3 +4466,32 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * COMPLETE; 400 molecules; degraded 0; parity gate met.
     * ``v27b_iceberg_glacier.status`` = applied, with ICE and GLACIER ``n_scored`` > 0.
     * Review by a non-builder.
+* *ICEBERG/GLACIER checkpoint verification: passed* (Claude, 28-11, 09:45 UTC; kernel ``develuse/casmi26-msp-ckpt-verify`` v2; ``reports/v27_extlib_20261128/ckpt_verify.json``).
+
+  * **Method.** The job downloaded the open MassSpecGym-trained weights from the ms-pred README links (primary source) and compared them tensor by tensor with the Kaggle copies.
+  * **Result: identical.**
+
+    | checkpoint | tensors equal | max abs diff |
+    |---|---|---|
+    | GLACIER ``glacier.pt`` | 264/264 | 0.0 |
+    | ICEBERG ``gen.pt`` | 39/39 | 0.0 |
+    | ICEBERG ``inten.pt`` | 80/80 | 0.0 |
+
+    The file hashes differ only because the Kaggle copies were re-saved as {hyper_parameters, state_dict}.
+  * **Consequence.** The V27b condition is met. The weights are the authors' public MassSpecGym models: not the gated NIST-trained models, and allowed by the host (thread 748270).
+* *Pre-registration V27c: within-test molecular network re-rank, ranks 2–25* (Claude, 28-11, 09:45 UTC; before any run). Builder and submitter Claude.
+
+  * **Build.** ``experiments/v27_extlib_20261128/build_v27c.py``. V26a with no driver change plus a post-processing cell in our own code, using no external data.
+  * **Mechanism.**
+
+    * Merged same-adduct spectra ([M+H]+/[M-H]-) per test molecule.
+    * Edge rule: shift-aware matched cosine ≥ 0.6 with ≥ 6 peaks.
+    * Re-rank score: N_i = Σ w⁴ Σ_top5 p·Tanimoto (Morgan r2/2048); fused = z(−log rank) + 0.35 z(N).
+    * Rank 1 is locked; ranks 2–25 are re-sorted.
+  * **Public evidence.** λ 0.35 gave +0.004; unlocking rank 1 cost −0.004.
+  * **Parity gate.** ``baseline_submission.csv`` must equal V26a's output.
+  * **Window.** V27c − V26a ∈ [−0.005, +0.010].
+
+    * ≥ +0.003: carries.
+    * ≤ −0.003: dropped.
+    * Otherwise: noise.
