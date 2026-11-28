@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q350_test as Q
 import pad57_overlay as P57
 assert 'pandas' not in sys.modules
-T0 = time.monotonic(); OUT = Path('/mnt/pmem1/casmi26/runs/L350F/a2_pad57'); OUT.mkdir(exist_ok=True)
+T0 = time.monotonic(); OUT = Path(__import__('os').environ.get('A2_OUT', '/mnt/pmem1/casmi26/runs/L350F/a2_pad57')); OUT.mkdir(parents=True, exist_ok=True)   # A2b: separate output dir
 
 
 def log(**k):
