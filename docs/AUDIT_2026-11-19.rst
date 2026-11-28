@@ -4112,3 +4112,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * nb ``a35cdb70``;
     * only cells 0 and 2–5 plus the metadata differ from V26b; all embedded sources are identical;
     * the v7 checkpoints match the node2 originals.
+* *Review of V26c and V26d; V26c window; V26a lineage correction* (Claude, 28-11, 04:20 UTC; ``reports/v26c_s2a1_fpnetv7_20261128/CLAUDE_REVIEW_V26C_V26D_2026-11-28.md``). Codex is builder and submitter for both; Claude is reviewer.
+
+  * **V26c** (nb ``a35cdb70``, ref 59030969, PENDING): static PASS, post hoc.
+
+    * Driver ``b32eb952`` = V26b S2a1 TriBlend (0.35 Tan + 0.25 IDF-Tan + 0.40 LLR). It matches the S2 eval.
+    * FPNet V6 → V7 (tf ``1edcbfc1``, mlp ``c04da9b2``, 3,110 exclusions ``0c1b5b28``).
+    * Output: 400 molecules, degraded 0, 11,268 s.
+  * **V26d** (nb ``046bc70b``, not submitted): build PASS. Only the V8 transformer (``27f0fd1a``) changes; the MLP and the exclusions are identical to V7.
+
+    * There is no independent V8 evidence yet: the val MRR comes from the selection cohort, and the paired V8-vs-V7 screen is still being recovered.
+    * Advice: wait for that verdict (and FRESHDEV) before using a slot; read it as V26d − V26c.
+  * **V26c window, fixed before its score.** V26c − V26a (0.377) ∈ [−0.006, +0.016], centre ≈ +0.008, reflecting the observed ≈ 1:1 DEV→LB transfer of the CSI step.
+
+    * ≥ +0.004: V7 plus TriBlend carries.
+    * ≤ −0.004: one of the two hurts, and V26b would separate them.
+    * Otherwise: noise.
+  * **V26a lineage correction.**
+
+    * The receipt for 59019327 records nb ``97fbd740``: a local rebuild from 19:09 UTC that only adds audit fields and never ran.
+    * The scored run is kernel v1 = nb ``30b3fadb``, driver ``f59486a7``, per the output ``source_manifest.json``.
