@@ -188,3 +188,36 @@ Volgens de zero-trust-regel mag het pas in een inzending als jij het als gedecla
 - naamsvermelding (CC BY) in de notebook.
 
 Een volledig eigen herbouw van de voortraining is ook mogelijk (GeMS is publiek), maar kost vele GPU-dagen. Voor onderzoek op node2 is het onproblematisch. **De vraag aan jou:** mag DreaMS als gedeclareerde externe asset in een inzending?
+
+## 8. Aanvulling na B1 en de datapagina van de organisatoren (28-11, 08:15 UTC)
+
+**Organisatoren (Data-pagina):**
+
+- **Verborgen test:** ongeveer 1.500 spectra van ongeveer 400 moleculen, alle op een Bruker timsTOF. Monoisotopische massa 157–1.159 Da (mediaan 348).
+- **Zichtbare test:** alleen een stand-in uit de train. Een massabereik onder 500 Da geldt dus niet voor de echte test. L1B moet tot ongeveer 1.200 Da gaan.
+- **`enveda-np-examples`** is "the closest library to the test set". Het zijn 250 gewone natuurstoffen (1.184 spectra) op dezelfde instrumenten en door dezelfde pijplijn, uitgegeven "to help you build a domain-adapted pipeline".
+- **`enveda-180`:** hetzelfde instrument, maar synthetische, medicijnachtige verbindingen.
+- **Tip van de organisatoren:** een relatieve intensiteitsvloer van 2%, 1% of 0,1%, want "very low peaks are often instrument noise".
+
+**B1-meting** (`reports/node2_20261127/b1/b1_noise_profile.json`; steekproef van 50k spectra per familie):
+
+| Familie | Pieken per spectrum (mediaan, p90) | Pieken < 1% van de basispiek | Intensiteit < 100 Da | Precursor aanwezig | Precursorfout ppm (p05–p95) |
+|---|---|---|---|---|---|
+| timsTOF (train) | 139, 597 | **89%** | 3% | 46% | −0,05 … +3,5 (MAD 0,72) |
+| Orbitrap-achtig | 22, 128 | 30% | 7% | 57% | −1,7 … +1,3 (MAD 0,10) |
+| QTOF-achtig | 14, 150 | 0% | 0% | 38% | −12 … +6 (MAD 0,75) |
+| Zichtbare test (timsTOF, stand-in) | 230, 712 | 91% | 9% | 56% | – |
+
+- **Massagematcht** lijken de test en `enveda-180` op elkaar: 166 tegen 167 pieken onder 300 m/z, en 256 tegen 223 bij 300–500 m/z.
+- **De botsingsenergie is gelijk:** 20/40/60 eV en de ramp 20,40,60.
+- **Gepaarde identiteiten timsTOF–Orbitrap** (3.000 paren): cosinus 0,59. 87,5% van de timsTOF-pieken heeft geen Orbitrap-partner.
+- **De "Bruker-ruis"** is dus vooral een dicht tapijt van zeer zwakke pieken, met een kleine positieve precursorafwijking. Daarnaast zijn er verschillen in acquisitie.
+
+**Gevolgen voor DreaMS-B:**
+
+1. **De intensiteitsvloer wordt een te kiezen voorbewerking:** 0,1%, 1% of 2%, daarna de top-60 pieken. De keuze valt op timsTOF-dev_sel.
+2. **Ruisaugmentatie** van Orbitrap- en QTOF-spectra naar het timsTOF-profiel:
+   - zwakke pieken toevoegen tot het timsTOF-piekaantal per massaband;
+   - een ppm-verschuiving volgens de timsTOF-verdeling.
+3. **`enveda-np-examples` is de domeinset**, maar zijn identiteiten zitten in de 3.110 uitsluitingen. Daarom gebruiken we hem alleen voor kalibratie en de keuze van de vloer (fold-safe, via dev_sel), nooit om gewichten op te trainen. De blinde poort 1 rapporteert apart op timsTOF en waar mogelijk op natuurstoffen.
+4. **Weging:** timsTOF uit `enveda-180` geeft het instrumentdomein; de chemie (natuurstoffen) komt uit de andere bibliotheken. De FiLM-conditionering scheidt het instrument van de chemie, en bij inferentie gebruiken we timsTOF.
