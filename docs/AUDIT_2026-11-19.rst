@@ -4866,3 +4866,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **v7ext-mb** (v7 recipe plus 81k clean MassBank spectra) against v7: Δ isomer MRR@25 −0.0026 (90% [−0.0061; +0.0008]); bit RMSE +0.0003.
   * **Ensemble** of v7 and v7ext-mb against v7: +0.0037 (lo90 +0.0013). This is a generic two-model effect, ≈ +0.0003 LB by the chain, so it is not worth a slot.
   * **Reading.** It is consistent with the finding that clean MassBank is ≈ 95% already in train. v7ext-all (with GNPS MULTIPLEX) is pending.
+* *Pre-registration V26g (X7 Pad57 fusion)* (Claude, 28-11, 17:42 UTC; builder Claude; notebook SHA-256 3ebf48a7152f695e4f63d4a84fdf837aeef529839f208e625a04386d709d3502; recorded before any V26g output).
+
+  * **Change.** V26e (0.381) with one change: the X7 PubChem channel picks its top-300 by the Pad57 TriModal fusion over the top-2,000 of the H1 score, then + 0.3·pop. It falls back to H1 per molecule on any failure. The driver flag is off by default, so with the flag off the driver equals V26e.
+  * **Evidence.**
+
+    * A2 on FRESHDEV PubChem windows: prefilter MRR@25 +0.045 (lo90 +0.020), recall@300 +0.081.
+    * Node2 unit test: the driver function reproduces A2 (MRR@25 0.464 against A2's 0.467).
+  * **Uncertainty.** The pipeline-level transfer is unknown: this is a candidate-source plus ranking-feature lever, the downstream ranker uses pc_rank, and class-3 weight is 0.55.
+  * **Window.** ΔLB versus V26e in [−0.010; +0.030], point +0.010, i.e. V26g in [0.371; 0.411].
+  * **Decision rule.** Keep the X7 fusion for the final line if V26g ≥ 0.385 (≥ V26e + 0.004). Below 0.381, drop it.
+  * **Roles.** Codex reviews the exact SHA. Claude submits after the compatibility run and dry-run (builder = submitter, reviewer ≠ submitter).

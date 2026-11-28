@@ -1,0 +1,15 @@
+{
+  "candidate": "V26g-V26e-X7Pad57Fusion-N2000",
+  "kernel_slug": "casmi26-v26g-v26e-x7-pad57",
+  "notebook_sha256": "3ebf48a7152f695e4f63d4a84fdf837aeef529839f208e625a04386d709d3502",
+  "base": "V26e nb 62d3bbe7 (public 0.381, ref 59042373)",
+  "driver_sha256": "8ce070fc82151f12bd782d4c6950a99733f3c672bfbd3af58c9e38e3c88b5122",
+  "overlay_sha256": "380946d0d4f32e36987f2789dfeaec22aed1f97d82aa7e3c7d7ddc3e34140a46",
+  "asset": "develuse/casmi26-pad57-trimodal-node2-20261128",
+  "baseline_delta_guard": "passed",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude",
+  "single_change": "X7 H1 top-300 selection by Pad57 fusion over top-2000 (flag-gated)",
+  "unit_test": "node2 test_pad57_rescore_node2.py: 37 FRESHDEV windows, driver MRR@25 0.464 vs A2 fus 0.467 vs v7 0.403; failure path raises -> H1 fallback"
+}
