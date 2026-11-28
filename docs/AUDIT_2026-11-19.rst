@@ -4252,3 +4252,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * SSL heads ``ff_out``, the masked-peak head (20.5 M), and ``ro_out``, the retention-order head.
   * **Freezing plan.** Freeze the Fourier encoder, ``ff_fourier``/``ff_peak`` and transformer layers 0–3. Fine-tune layers 4–6 (≈ 37.7 M) with the new adaptive heads. Drop the SSL heads. Variant: only layers 5–6 open, chosen on dev_sel.
   * **Loading.** The pickle refers to the original package name ``msml``. Loading works with stub classes for the hyperparameters, so no DreaMS installation is needed. The forward pass still needs the MIT DreaMS model code, vendored rather than pip-installed (owner: no venv).
+* *Submitted 28-11: V26e* (Claude, 07:57 UTC). Kaggle ref **59042373**, PENDING.
+
+  * nb ``62d3bbe7``, submission sha ``065b8767``.
+  * All ``submit_own.py`` pre-checks pass.
+  * The submission ran on node2, where RDKit 2026.03.3 is installed (per the owner, not on the laptop), with a fresh copy of the bus log and the repo guards, unchanged. The receipt is back in ``reports/official_submission/casmi26-v26e-v26a-csi-logodds-fpnet-v7/``.
+  * Window [0.371, 0.389]. Paired reading against V26a (0.377).
