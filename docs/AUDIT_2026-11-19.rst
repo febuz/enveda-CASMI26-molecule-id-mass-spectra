@@ -4219,3 +4219,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * 1B pilot ≈ 1 h;
     * full 1B ≈ 8–9 h;
     * DreaMS-B DAPT + fine-tune ≈ 4–7 h on the A6000.
+* *DreaMS approved as a declared external asset* (Claude, 28-11, 07:58 UTC).
+
+  * **Owner, verbatim:** "Ja kijk ook naar wat de organisatoren goedkeuren, maar dreaMS met eigen transfer learning keur ik sowieso goed".
+  * **Organisers (Kaggle pages read 28-11):**
+
+    * Overview: "Freely & publicly available external data is allowed, including pre-trained models".
+    * Data page, named explicitly: "GeMS and DreaMS — the DreaMS project released GeMS, a large curated corpus of unannotated spectra mined from MassIVE, plus pretrained spectrum-embedding models. A shortcut to repository-scale pretraining."
+    * Rules §6: external data and models are allowed unless the host prohibits them. They must be publicly available, equally accessible and free or of minimal cost. Open-source code must carry an OSI-approved licence (rules 2.x.c). The winner licence is MIT, with an exception for pretrained models whose licence is incompatible.
+  * **Conditions (from the earlier forum note, line 1421).**
+
+    * Pretrained weights are allowed only if their training code and data are permitted. NIST stays excluded.
+    * DreaMS fits: SSL pretraining on GeMS (unannotated MassIVE spectra, no NIST library), code MIT, weights CC BY 4.0.
+    * We use only ``ssl_model.ckpt``, the self-supervised backbone, not DreaMS checkpoints fine-tuned on annotated libraries.
+    * Our own transfer learning (frozen lower layers, adaptive heads, timsTOF adaptation) uses only competition train data with the fold-safe exclusions.
+  * **Before use in a submission:**
+
+    * SHA-256 of ``ssl_model.ckpt`` pinned;
+    * an entry in ``source_registry.json`` (via the guard owner) and ``ASSET_PROVENANCE.md``;
+    * CC BY attribution in the notebook;
+    * strip the optimizer state, so that only the weights travel as a private Kaggle dataset.
