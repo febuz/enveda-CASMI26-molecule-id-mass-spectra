@@ -4675,3 +4675,20 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **X4.** ISDB in-silico NP spectra (Zenodo 14887271, CC BY 4.0) as a candidate feature in a LambdaRank with 2D control on FRESHDEV and NP-DEV. Gate: A + ISDB − A ≥ +0.005 and lo90 > 0.
     * **X5.** ICEBERG/GLACIER with NIST-free weights (V27b track, Codex): status to be requested.
     * **X6.** Analog search / lead promotion: design after X1–X4.
+* *Pre-registration M8: spectrum-directed analogue expansion, feasibility* (Claude, 28-11, 17:05 UTC; owner: a better-founded dataset than the 47.7M virtual NPs, from an area we do not yet use).
+
+  * **Rationale.**
+
+    * Static mega-libraries dilute; measured L350: −0.052 prefilter MRR on FRESHDEV.
+    * Molecular networking: spectral neighbours are structurally related, and their mass differences are mostly biotransformations.
+    * Unexplored by us so far:
+
+      * transformation rules **mined from spectral neighbour pairs** in the 2.4M train spectra (we used 43 hand-written rules);
+      * **per-query** expansion of the query's own spectral neighbours, keeping only edits that bridge the exact formula difference. This gives few, mass-exact candidates.
+  * **Feasibility test.** ``experiments/node2_20261127/m8_feasibility.py``.
+
+    * Library: train identities minus the hold-out.
+    * Vectors: 0.5 Da fragment and neutral-loss bins.
+    * Rules: the top-200 formula differences among related neighbour pairs (Tanimoto ≥ 0.4).
+    * Measured: reachability on NP-DEV (324) and FRESHDEV (300).
+  * **Gate.** NP-DEV reachability (k = 20, τ = 0.5, top-200 rules, Δ ≠ 0) ≥ 15% → build the M8 generator (rule templates, then recall/dilution, then source-aware fusion).
