@@ -42,6 +42,13 @@ def lic_code(url):
     return {'by': 'CC BY', 'by-sa': 'CC BY-SA', 'by-nc': 'CC BY-NC', 'by-nc-sa': 'CC BY-NC-SA', 'by-nd': 'CC BY-ND', 'by-nc-nd': 'CC BY-NC-ND'}.get(m.group(1), 'other:'+u) if m else 'other:'+u
 
 
+def fnum(v):
+    try:
+        x = float(str(v).split()[0]); return x if x > 0 else None
+    except (ValueError, IndexError):
+        return None
+
+
 def h64(s):
     return int.from_bytes(hashlib.sha256(s.encode()).digest()[:8], 'big')
 
@@ -132,7 +139,7 @@ def main():
             excl_reason['massbank_no_peaks_or_structure'] += 1; continue
         mz, it = zip(*r['peaks'])
         rows.append({'source': 'MassBank', 'accession': acc, 'licence': code, 'file': 'MassBank.msp', 'file_sha256': sha.get('MassBank.msp'),
-                     'smiles_in': r.get('SMILES', ''), 'inchi_in': r.get('InChI', ''), 'precursor_mz': float(r.get('PrecursorMZ') or 0) or None,
+                     'smiles_in': r.get('SMILES', ''), 'inchi_in': r.get('InChI', ''), 'precursor_mz': fnum(r.get('PrecursorMZ')),
                      'adduct': r.get('Precursor_type'), 'ion_mode': (r.get('Ion_mode') or '').upper()[:3], 'instrument_type': r.get('Instrument_type'),
                      'instrument': r.get('Instrument'), 'collision_energy': r.get('Collision_energy'), 'isomers_known': None, 'library_quality': None,
                      'mz': list(mz), 'intensity': list(it)})
@@ -152,7 +159,7 @@ def main():
             mz, it = zip(*r['peaks'])
             rows.append({'source': 'GNPS-MULTIPLEX', 'accession': r.get('SPECTRUMID'), 'licence': 'CC0', 'file': f, 'file_sha256': sha.get(f),
                          'smiles_in': r.get('SMILES', ''), 'inchi_in': r.get('INCHI', '') if r.get('INCHI', '') not in ('N/A', '') else '',
-                         'precursor_mz': float(r.get('PEPMASS', '0').split()[0]) or None, 'adduct': add, 'ion_mode': (r.get('IONMODE') or '').upper()[:3],
+                         'precursor_mz': fnum(r.get('PEPMASS')), 'adduct': add, 'ion_mode': (r.get('IONMODE') or '').upper()[:3],
                          'instrument_type': r.get('SOURCE_INSTRUMENT'), 'instrument': r.get('SOURCE_INSTRUMENT'), 'collision_energy': None,
                          'isomers_known': int(iso.group(1)) if iso else None, 'library_quality': r.get('LIBRARYQUALITY'),
                          'mz': list(mz), 'intensity': list(it)})
