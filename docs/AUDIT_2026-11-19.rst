@@ -4751,3 +4751,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Pad57 tri (0.6 z(bi) + 0.3 z(jepa) + 0.4 z(fw));
     * fus = z(v7) + tri.
   * **Gate.** fus recall@300 − v7 recall@300 ≥ +0.05, or MRR@25 delta ≥ +0.02 with lo90 > 0. If met, A2 goes into the X7 PubChem channel of the driver.
+* *Diagnostic: FRESHDEV instrument mix* (Claude, 28-11, 16:55 UTC; recorded before any lever-lab result was seen).
+
+  * **Finding.** The 690 FRESHDEV query spectra contain no enveda timsTOF spectra. Sources: GNPS Orbitrap 118, MoNA/MassBank QTOF 171, RIKEN 34, Spectraverse 21, among others. Adducts: [M+H]+ 59%, [M−H]− 26%, [M+Na]+ 10%.
+  * **Consequence.**
+
+    * Instrument- and protocol-specific levers cannot be judged on FRESHDEV: MASS (the timsTOF mass offset) and APRIOR (enveda-180 adduct patterns).
+    * Their lever-lab outcomes are recorded but **not decisive in either direction**.
+    * They are judged on a **timsTOF-DEV** instead: enveda-180 identities from the clean blind cohort, unseen by v7 and Pad57, tested at prefilter level as in A2.
+    * UNIQ and NPX remain judgeable on FRESHDEV, which is NP identities.
