@@ -4516,3 +4516,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * candidate-source levers: t = 0.15 ± 0.11 (n = 2), σ_ε = 0.013.
   * **Estimates.** The table is in ``docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md`` §E.
   * **The one submission.** Pad 5+7 as a blend term on the best line, only after a pre-registered FRESHDEV screen (cross-fitted weight). The predicted LB interval is fixed before the build. V26e (already pending) is a free calibration point for score-type levers.
+* *Research-only result b1x: transfer-learning effect of the public external sets* (Claude, 28-11, 13:08 UTC; ``/mnt/pmem0/casmi26/research_ext/runs/b1x/verdict.json``; separate until the owner's decision).
+
+  * **Setup.** b1x = b1 plus 289,456 external spectra (97,423 MassBank, 192,033 GNPS; 138,299 new identities; NIST14-MATCHES and the DEV/blind identities removed). Single A5000, time budget 180 min, ≈ 11 epochs. Best dev MRR@25 0.466, against 0.456 for b1.
+  * **Blind isomer MRR@25** (same 4,947 identities):
+
+    * b1x 0.479 against b1 0.468, so **+0.012**;
+    * timsTOF stratum: 0.458 against 0.442, so **+0.017**.
+    * The b1x/b1 difference is not paired-bootstrapped: the per-identity values of b1 were not saved.
+  * **Against v7.** Still −0.258 (ensemble −0.055). The DreaMS-B route stays NO-GO.
+  * **Reading.**
+
+    * The external data gives a modest transfer-learning gain at the fingerprint level, about +0.012…0.017 isomer MRR, and slightly more on timsTOF.
+    * Through the chain isomer → FRESHDEV (0.16–0.29) → LB (t_score 0.38), the same relative gain on v7 would be worth about +0.001…0.002 LB. That estimate is not measured.
+    * **Owner decision still open:** CC BY-NC-SA, propagated annotations, NIST-related source libraries.
