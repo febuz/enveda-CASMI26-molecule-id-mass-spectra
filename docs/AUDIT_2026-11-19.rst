@@ -5027,3 +5027,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The A2 gain survives production-like windows, the cap and fair ties.
     * The 10-point presence loss from measured mass is partly an artefact of the reduced adduct map; the driver's neutral_mass covers more adducts.
     * It flags adduct/mass-error handling as a next lever.
+* *Submission V26g* (Claude, 28-11, 20:44 UTC; builder = submitter Claude; slot 4 of 28-11).
+
+  * **Kaggle ref 59069202**, submitted 20:43 UTC. Kernel develuse/casmi26-v26g-v26e-x7-pad57-fusion v1, notebook SHA 3ebf48a7.
+  * **Kaggle run.** 400/400, degraded 0, pad57_x7 ok 400 / fail 0, driver 9,763 s.
+  * **Against V26e.** 399/400 lists changed, rank 1 changed for 7, on average 3.5 new candidates in the top 25.
+  * **Dry-run.** 29/29 pre-checks green, including builder/reviewer separation, claim #946 ≥ 10 min with no objection, no duplicate, quota.
+  * **Window** (pre-registered 18:51 UTC): [0.371; 0.411]. Decision rule: keep the X7 fusion if ≥ 0.385.
+  * **Receipt.** ``reports/official_submission/casmi26-v26g-v26e-x7-pad57-fusion/v1_request_receipt.json``.
