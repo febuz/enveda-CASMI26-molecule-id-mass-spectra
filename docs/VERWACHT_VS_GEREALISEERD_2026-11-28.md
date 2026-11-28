@@ -54,3 +54,32 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 | L350 kandidaten totaal | 350 M | **361,5 M** |
 | Q350: recall@1000 bij sparse 4096-opslag | gelijk aan exact | **gelijk** (0,801), 22× sneller |
 | L350 effect op MRR@25 (DEV-pijplijn) | +0,005 … +0,015 op het LB | *nog te meten* |
+
+## E. Schatmethode: van ontwikkelwinst naar klassementswinst (28-11, 10:30 UTC)
+
+**Model:** $\Delta LB = t_{type}\cdot\Delta DEV + \varepsilon$. De factor $t$ is per type hefboom geschat met kleinste kwadraten door de oorsprong, over paren uit het verleden. $\varepsilon$ is de meetruis van één gepaarde klassementsvergelijking.
+
+| Type | Paren | $t$ | ± | Restruis $\sigma$ |
+|---|---|---:|---:|---:|
+| Scoreterm of herordening binnen bestaande kandidaten | H2h, E5-op-V24, CSI, S2a1+v7 | **0,38** | 0,33 | 0,0035 |
+| Kandidatenbron (nieuwe structuren erbij) | PubChem-kanaal, NP-uitbreiding | **0,15** | 0,11 | 0,013 |
+
+**Ketens voor modelverbeteringen:** isomeer-MRR → FRESHDEV-dLB met factor 0,16–0,29 (V6: 0,16; v7: 0,16–0,29), daarna × $t_{score}$.
+
+**Schatting per onderdeel bij inbouw in de pijplijn** (90%-interval: $\pm1{,}645\sqrt{(\sigma_t\Delta DEV)^2+\sigma^2}$):
+
+| Onderdeel | Gemeten ontwikkelwinst | Verwachte LB-winst | 90%-interval | Status |
+|---|---|---:|---|---|
+| v7 in V26a (= V26e) | FRESHDEV +0,0065 | +0,0025 | −0,004 … +0,009 | ingediend, PENDING (gratis kalibratiepunt) |
+| Pad 5+7 als blendterm | isomeer +0,093 t.o.v. V6 (≈ +0,07 t.o.v. v7) → FRESHDEV ≈ +0,011 … +0,020 | +0,004 … +0,008 | −0,003 … +0,020 | FRESHDEV-screen nodig |
+| L350 als kandidatenbron | nog geen pijplijnmeting; ruw ≈ +0,05 … +0,12 (regeneratie 58% tegen 24% bij T9 = +0,066) | +0,008 … +0,018 | ±0,02 | pijplijnscreen nodig, bouw zwaar |
+| S8B-generator | hit@25 volgt om 14:15 UTC; ΔDEV ≈ 0,55 · h · 0,3 | bij h = 5%: ≈ +0,001 | – | eerst blinde toets |
+| DreaMS-B | blind −0,27 t.o.v. v7 | negatief | – | afgewezen |
+
+**Inzet van de ene echte kalibratiesubmissie.** Een meting is pas informatief als het verwachte effect duidelijk boven de ruis ($\sigma$ ≈ 0,0035) ligt en $t$ onzeker is. Daarom gaat de submissie naar **Pad 5+7 als blendterm op de beste lijn**:
+
+- het is vandaag bouwbaar;
+- het is het grootste gemeten DEV-signaal;
+- het is een tweede scoreterm-punt met een groot effect.
+
+Daarna wordt $t$ opnieuw geschat. L350 en S8B, de kandidatenbronnen, worden geschat met $t_{cand}$, en die schatting verbetert pas met hun eigen inzending.

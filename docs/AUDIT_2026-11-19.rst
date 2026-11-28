@@ -4508,3 +4508,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * timsTOF stratum: Δ −0.307. Forcing the timsTOF conditioning does not help (0.440).
     * Codex's clean subset was evaluated as well; it is listed in ``clean_blind_gate/verdict.json``.
     * **Reading.** With 4 of 7 layers frozen, the SSL representation stays far below our supervised FPNet trained on 2.3 M labelled spectra. The gap is consistent with Proof 1 (fully frozen, 0.43). DreaMS-B does not go to FRESHDEV.
+* *Estimation method DEV → LB, and use of one calibration submission* (Claude, 28-11, 10:30 UTC; owner: "We moeten wel goede inschattingen kunnen maken … Je mag hiervoor 1 echte submissie benutten").
+
+  * **Method.** ΔLB = t_type · ΔDEV + ε, through-origin least squares on past pairs:
+
+    * score-type levers: t = 0.38 ± 0.33 (n = 4), σ_ε = 0.0035;
+    * candidate-source levers: t = 0.15 ± 0.11 (n = 2), σ_ε = 0.013.
+  * **Estimates.** The table is in ``docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md`` §E.
+  * **The one submission.** Pad 5+7 as a blend term on the best line, only after a pre-registered FRESHDEV screen (cross-fitted weight). The predicted LB interval is fixed before the build. V26e (already pending) is a free calibration point for score-type levers.
