@@ -68,7 +68,7 @@ cmd = [
     "--engine", str(ENG), "--pop", str(POP), "--popfull", str(POPF),
     "--qnp", str(QNP), "--train_pq", str(TRAIN_PQ),
     "--panel_tar", "/mnt/pmem0/casmi26/data/panels_FRESHDEV.tar.gz",
-    "--v6_dir", str(V6_DIR), "--n128_dir", str(N128_DIR), "--v7_dir", f"/home/knight2/casmi26/runs/fpnet_v7ext_{VARIANT}/out"   # NEW = v7ext (v7 slot),
+    "--v6_dir", str(V6_DIR), "--n128_dir", str(N128_DIR), "--v7_dir", f"/home/knight2/casmi26/runs/fpnet_v7ext_{VARIANT}/out",   # NEW = v7ext (v7 slot); fix 28-11: comma before the comment
     "--out", str(OUT), "--boot", "4000",
 ] + [x for d in pdirs for x in ("--panels", d)]
 
