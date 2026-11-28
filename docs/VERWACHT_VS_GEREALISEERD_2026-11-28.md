@@ -121,5 +121,10 @@ Zes inzendingen uit dezelfde pijplijnfamilie zijn gemeten met hetzelfde FRESHDEV
 
 1. Kleine hefbomen (verwacht < 0,004, zoals UNIQ, APRIOR en MASS) worden niet los ingediend, maar **gebundeld**. Een bundel gaat pas naar het LB bij ΔFRESHDEV ≥ +0,004 met lo90 > 0.
 2. Voor fijnere beslissingen: het grotere FRESHDEV-panel van Codex (train-only, 1.000 identiteiten, 10k cluster-bootstrap) als tweede meting.
-3. Kandidaatbronnen en NP-specifieke hefbomen dekt deze validatie niet: FRESHDEV-waarheden komen uit de trainingsset en staan voor 92% in PubChem. Daarvoor is NP-DEV nodig.
+3. **Correctie (16:55 UTC).** FRESHDEV bestaat uit 300 **natuurstof-identiteiten** (subset NP) uit de enveda-uitsluitingsset van 3.110, en die zijn uitgesloten van alle modeltraining (v7, Pad57). FRESHDEV lijkt dus op de test en lekt niet.
+   Wat FRESHDEV wel mist:
+   - hoe de echte test over klassen en catalogus is verdeeld;
+   - methoden die op de hele testset tegelijk werken;
+   - effecten die alleen bij timsTOF spelen.
+   Voor kandidaatbronnen blijft NP-DEV de tweede meting.
 4. **Beperkingen:** n = 6, allemaal uit één familie (de E5-lijn), en de inzendingen zijn mede op FRESHDEV gekozen, dus de helling kan licht optimistisch zijn.
