@@ -47,6 +47,20 @@ POST = r'''
 # Block 11 (V27b, Claude 28-11): ICEBERG + GLACIER same-formula re-rank; open MassSpecGym weights (ms-pred, MIT); own glue code
 import csv as _csv, math as _math, shutil as _shutil, time as _time
 V27B = {'status': 'skipped'}
+EXPECTED_BASE = '5e918199f94001e53e755cb55cc953d5c7476ae480dcd4bca8e829a6e42a281e'   # V26a commit output (ref 59019327)
+_base_sha = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+if not IS_RERUN:   # parity gate, outside every try: a driver drift fails the commit run
+    assert _base_sha == EXPECTED_BASE, f'parity gate: baseline {_base_sha} != V26a {EXPECTED_BASE}'
+_shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
+def _promote(rows, tag):   # stage, re-read, validate, then atomically replace; the caller restores the baseline on any exception
+    tmp = WORK/f'submission.{tag}.tmp'
+    with tmp.open('w', newline='') as fh:
+        w_ = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w_.writeheader(); w_.writerows(rows)
+    base = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); new = list(_csv.DictReader(tmp.open()))
+    assert [r['molecule_id'] for r in new] == [r['molecule_id'] for r in base], 'molecule ids or order changed'
+    for r in new:
+        c = [x for x in r['smiles'].split(';') if x]; assert 1 <= len(c) <= 25 and len(set(c)) == len(c), 'bad list ' + r['molecule_id']
+    os.replace(tmp, WORK/'submission.csv')
 def _z(vals):
     xs = [v for v in vals if v is not None and _math.isfinite(v)]
     if len(xs) < 2:
@@ -74,6 +88,12 @@ try:
     GL_PKG = next(p.parent for p in INPUT.rglob('gl_runner.py') if 'casmi26-glacier' in str(p))
     if _left < 5400:
         raise RuntimeError(f'late clock: {_left:.0f}s left')
+    PIN = {'ice_runner.py': 'dc0d5d1e14053e2e7d9088817c620d6615372abc3afdd02be2fc7ff9ee0b2802', 'ckpt/gen.pt': 'deef0451c1870d2125653bb212c9d95c5b5d9bf80156dfa9b22fedda7db49bea',
+           'ckpt/inten.pt': 'c49e330e049d3a8b0095026ed694fcf70045c24305354853732aaa5f89d55068'}
+    PIN_GL = {'gl_runner.py': '5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca', 'ckpt/glacier.pt': '9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12'}
+    for _pk, _pin in ((ICE_PKG, PIN), (GL_PKG, PIN_GL)):   # fail closed: weights = verified ms-pred MassSpecGym release (casmi26-msp-ckpt-verify)
+        for _fn, _h in _pin.items():
+            assert hashlib.file_digest((_pk/_fn).open('rb'), 'sha256').hexdigest() == _h, 'pinned hash mismatch: ' + _fn
     sys.path.insert(0, str(PINNED)); from rdkit import Chem as _Chem, RDLogger as _RDL; from rdkit.Chem.rdMolDescriptors import CalcMolFormula as _cmf
     _RDL.DisableLog('rdApp.*'); _form = {}
     def _f(s):
@@ -106,7 +126,6 @@ try:
     b_ice = min(2700.0, max(600.0, (_left-1800)*0.5)); b_gl = min(2400.0, max(600.0, (_left-1800)*0.4))
     ICE_S, ice_meta = _runner(ICE_PKG, 'ice_runner.py', ice_items, 'ice', b_ice, [])
     GL_S, gl_meta = _runner(GL_PKG, 'gl_runner.py', gl_items, 'gl', b_gl, ['--wheels', str(ICE_PKG/'wheels')])
-    _shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
     rows = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); dmap = {str(d['molecule_id']): d for d in det}; moved = changed_r1 = 0
     for row in rows:
         d = dmap.get(str(row['molecule_id']))
@@ -132,15 +151,19 @@ try:
         new_s = [s60[i] for i in order][:25]
         if new_s != d['smiles'][:25]:
             moved += 1; changed_r1 += int(new_s[0] != d['smiles'][0]); row['smiles'] = ';'.join(new_s)
-    with (WORK/'submission.csv').open('w', newline='') as fh:
-        w = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w.writeheader(); w.writerows(rows)
+    _promote(rows, 'v27b')
     V27B = {'status': 'applied', 'ice': ice_meta, 'glacier': gl_meta, 'ice_items': len(ice_items), 'gl_items': len(gl_items), 'formula_groups': groups_n,
             'molecules_changed': moved, 'rank1_changed': changed_r1, 'baseline_submission_sha256': hashlib.file_digest((WORK/'baseline_submission.csv').open('rb'), 'sha256').hexdigest()}
 except Exception as _e:
-    V27B = {'status': 'skipped', 'reason': repr(_e)[:300]}
-_aud = json.loads((WORK/'submission_audit.json').read_text()); _aud['v27b_iceberg_glacier'] = V27B
-_aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
-(WORK/'submission_audit.json').write_text(json.dumps(_aud, indent=1)); print(json.dumps({'v27b': V27B, 'submission_sha256': _aud['submission_sha256']}))
+    _shutil.copy(WORK/'baseline_submission.csv', WORK/'submission.csv'); V27B = {'status': 'skipped', 'reason': repr(_e)[:300]}
+AUDIT_KEY, STATE = 'v27b_iceberg_glacier', V27B
+try:
+    _aud = json.loads((WORK/'submission_audit.json').read_text()); _aud[AUDIT_KEY] = STATE
+    _aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+    (WORK/'submission_audit.json').write_text(json.dumps(_aud, indent=1))
+except Exception:
+    _shutil.copy(WORK/'baseline_submission.csv', WORK/'submission.csv'); raise
+print(json.dumps({AUDIT_KEY: STATE, 'submission_sha256': _aud['submission_sha256']}))
 assert (WORK/'submission.csv').exists()
 '''
 

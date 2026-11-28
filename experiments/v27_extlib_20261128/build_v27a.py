@@ -4,9 +4,9 @@
 Owner rule 28-11 (AUDIT 70885da): well-described datasets with non-commercial licences are trusted; undescribed ones are not.
 Libraries (both pass V1-V3; host thread 748270 also allows GNPS, MassBank, MoNA and GNPS-NIST14-MATCHES):
   - samartalwar/casmi-2026-spectral-library-massbankharmonized: MassBank-data, licence per record, ND records removed.
-    Only MS2 rows of LC instruments are kept (EI/GC rows dropped).
-  - taeyangg4/casmi26-extlib-gnps-full: GNPS accession per row, BUILD.json + SHA256SUMS. GNPS-NIST14-MATCHES rows are
-    dropped anyway (conservative).
+    Only MS2 rows with an approved record licence and an LC/ESI/APCI/APPI instrument are kept (positive allowlist).
+  - taeyangg4/casmi26-extlib-gnps-full: GNPS accession per row, BUILD.json + SHA256SUMS. Fail closed: files must match the pinned
+    SHA256SUMS; only MULTIPLEX-SYNTHESIS, gnps2: and massbank: source libraries are admitted, GNPS-NIST14-MATCHES excluded.
 Overlay (public delta +0.006 at TAU 0.80 in the public chain; mechanism re-implemented here, no public code):
   per molecule, external spectra whose STRUCTURE mass is within --extlib-ppm of the molecule's neutral mass (so every adduct
   counts), same polarity, matched-peak cosine on sqrt intensities (top 128 peaks, peaks at or above precursor - 0.5 removed,
@@ -62,6 +62,11 @@ AUDIT_OLD = "'csi_logodds_blend': float(a.csi_logodds_blend),"
 AUDIT_NEW = "'csi_logodds_blend': float(a.csi_logodds_blend), 'extlib': ext_stats if EXT is not None else None,"
 FUNCS = '''
 
+MB_LICENCES = ('CC0', 'CC BY', 'CC BY-SA', 'CC BY-NC', 'CC BY-NC-SA', 'dl-de/by-2-0')   # V27a: approved MassBank record licences (ND records are absent upstream)
+GN_SUMS = {'ext_meta.parquet': '617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6', 'ext_mz.npy': 'ff0e5fd070320793721b3c2457e9f4e76ad42115f5d53730195021671b7be481',
+           'ext_in.npy': 'a47fe1d8f270d73eae9ca2d3e59eb618d55a8c1a3801ea1b7abd797c2caa61eb'}   # V27a: pinned to the reviewed dataset version
+
+
 def _ext_peaks(mz, it, prec, top=128):
     """Top-`top` peaks below precursor - 0.5, sqrt intensities, L2-normalised (V27a)."""
     mz = np.asarray(mz, np.float64); it = np.asarray(it, np.float64)
@@ -83,17 +88,26 @@ def load_extlib(mb_dir, gn_dir):
     rows = []; src = {}
     if mb_dir is not None:
         f = next(Path(mb_dir).rglob('spectra.parquet'))
-        d = pl.read_parquet(f, columns=['smiles', 'exact_mass', 'precursor_mz', 'ion_mode', 'ms_type', 'instrument_type', 'mzs', 'intensities'])
+        d = pl.read_parquet(f, columns=['smiles', 'exact_mass', 'precursor_mz', 'ion_mode', 'ms_type', 'instrument_type', 'license', 'mzs', 'intensities'])
+        n0 = d.height
         d = d.filter((pl.col('ms_type') == 'MS2') & pl.col('smiles').is_not_null() & pl.col('exact_mass').is_not_null() & pl.col('precursor_mz').is_not_null()
-                     & ~pl.col('instrument_type').fill_null('').str.contains(r'(?i)^(EI|GC)|EI-|GC-'))
+                     & pl.col('license').is_in(list(MB_LICENCES))
+                     & pl.col('instrument_type').fill_null('').str.contains(r'^(LC-)?(ESI|APCI|APPI)') & ~pl.col('instrument_type').fill_null('').str.contains('GC'))
+        src['massbank_rows_total'] = n0; src['massbank_sha256'] = digest(f)
         for r in d.iter_rows(named=True):
             mz, w = _ext_peaks(r['mzs'] or [], r['intensities'] or [], r['precursor_mz'])
             if mz.size:
                 rows.append((float(r['exact_mass']), (r['ion_mode'] or '').lower().startswith('pos'), r['smiles'], mz, w))
         src['massbank'] = d.height
     if gn_dir is not None:
-        f = next(Path(gn_dir).rglob('ext_meta.parquet')); g = pl.read_parquet(f)
-        keep = ~g['source_library'].fill_null('').str.contains('(?i)NIST').to_numpy() & g['normalized_smiles'].is_not_null().to_numpy()
+        f = next(Path(gn_dir).rglob('ext_meta.parquet'))
+        sums = dict(reversed(l.split()) for l in (f.parent/'SHA256SUMS').read_text().splitlines() if l.strip())
+        for fn in ('ext_meta.parquet', 'ext_mz.npy', 'ext_in.npy'):   # fail closed: the files must match the dataset's own SHA256SUMS
+            assert digest(f.parent/fn) == sums[fn] == GN_SUMS[fn], 'GNPS-extlib checksum mismatch: ' + fn
+        g = pl.read_parquet(f); lib = g['source_library'].fill_null('')
+        allowed = (lib.str.starts_with('MULTIPLEX-SYNTHESIS-LIBRARY-ALL') | lib.str.starts_with('gnps2:') | lib.str.starts_with('massbank:')) & ~lib.str.contains('NIST')
+        keep = allowed.to_numpy() & g['normalized_smiles'].is_not_null().to_numpy()
+        src['gnps_rows_total'] = g.height; src['gnps_excluded_by_source_allowlist'] = int((~allowed).sum())
         gm = np.load(f.parent/'ext_mz.npy', mmap_mode='r'); gi = np.load(f.parent/'ext_in.npy', mmap_mode='r'); mass_of = {}
         for j in np.flatnonzero(keep):
             s = g['normalized_smiles'][int(j)]

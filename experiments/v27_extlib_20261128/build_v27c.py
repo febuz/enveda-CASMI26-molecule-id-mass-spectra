@@ -28,6 +28,20 @@ POST = r'''
 import csv as _csv, math as _math, shutil as _shutil, time as _time
 import numpy as _np
 V27C = {'status': 'skipped'}
+EXPECTED_BASE = '5e918199f94001e53e755cb55cc953d5c7476ae480dcd4bca8e829a6e42a281e'   # V26a commit output (ref 59019327)
+_base_sha = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+if not IS_RERUN:   # parity gate, outside every try: a driver drift fails the commit run
+    assert _base_sha == EXPECTED_BASE, f'parity gate: baseline {_base_sha} != V26a {EXPECTED_BASE}'
+_shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
+def _promote(rows, tag):   # stage, re-read, validate, then atomically replace; the caller restores the baseline on any exception
+    tmp = WORK/f'submission.{tag}.tmp'
+    with tmp.open('w', newline='') as fh:
+        w_ = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w_.writeheader(); w_.writerows(rows)
+    base = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); new = list(_csv.DictReader(tmp.open()))
+    assert [r['molecule_id'] for r in new] == [r['molecule_id'] for r in base], 'molecule ids or order changed'
+    for r in new:
+        c = [x for x in r['smiles'].split(';') if x]; assert 1 <= len(c) <= 25 and len(set(c)) == len(c), 'bad list ' + r['molecule_id']
+    os.replace(tmp, WORK/'submission.csv')
 try:
     _t0 = _time.time(); LAM, TAU, MINP = 0.35, 0.6, 6
     sys.path.insert(0, str(PINNED)); from rdkit import Chem as _Chem, DataStructs as _DS, RDLogger as _RDL; from rdkit.Chem import rdFingerprintGenerator as _rfg
@@ -36,7 +50,6 @@ try:
         if s not in _fpc:
             m = _Chem.MolFromSmiles(s); _fpc[s] = _gen.GetFingerprint(m) if m is not None else None
         return _fpc[s]
-    _shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
     rows = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); L = {str(r['molecule_id']): [x for x in r['smiles'].split(';') if x] for r in rows}
     import pyarrow.parquet as _pq
     grp = {}
@@ -68,8 +81,10 @@ try:
                 continue
             ui.add(i); uj.add(j); s += v; n += 1
         return s, n
-    K = sorted(SP); pairs = [(x, y) for x in range(len(K)) for y in range(x+1, len(K))]
-    if len(K) > 600:   # prefilter: 1-Da binned dot product per shared adduct, keep >= 0.2 or the 30 best per molecule
+    K = sorted(SP)
+    if len(K) <= 600:
+        pairs = [(x, y) for x in range(len(K)) for y in range(x+1, len(K))]
+    else:   # prefilter: 1-Da binned dot product per shared adduct, keep >= 0.2 or the 30 best per molecule
         from scipy import sparse as _sp
         keep = set()
         for ad in ('[M+H]+', '[M-H]-'):
@@ -113,16 +128,20 @@ try:
         f = _z(base) + LAM*_z(N); tail = sorted(range(1, len(lst)), key=lambda i: (-f[i], i)); nl = [lst[0]] + [lst[i] for i in tail]
         if nl != lst:
             nch += 1; r['smiles'] = ';'.join(nl + L[m][25:])
-    with (WORK/'submission.csv').open('w', newline='') as fh:
-        w_ = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w_.writeheader(); w_.writerows(rows)
+    _promote(rows, 'v27c')
     V27C = {'status': 'applied', 'molecules': len(L), 'with_spectra': len(K), 'pairs_scored': len(pairs), 'with_neighbours': len(E), 'edges': sum(len(v) for v in E.values())//2,
             'lists_changed': nch, 'rank1_changed': 0, 'seconds': round(_time.time()-_t0), 'lam': LAM, 'tau': TAU,
             'baseline_submission_sha256': hashlib.file_digest((WORK/'baseline_submission.csv').open('rb'), 'sha256').hexdigest()}
 except Exception as _e:
-    V27C = {'status': 'skipped', 'reason': repr(_e)[:300]}
-_aud = json.loads((WORK/'submission_audit.json').read_text()); _aud['v27c_test_network'] = V27C
-_aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
-(WORK/'submission_audit.json').write_text(json.dumps(_aud, indent=1)); print(json.dumps({'v27c': V27C, 'submission_sha256': _aud['submission_sha256']}))
+    _shutil.copy(WORK/'baseline_submission.csv', WORK/'submission.csv'); V27C = {'status': 'skipped', 'reason': repr(_e)[:300]}
+AUDIT_KEY, STATE = 'v27c_test_network', V27C
+try:
+    _aud = json.loads((WORK/'submission_audit.json').read_text()); _aud[AUDIT_KEY] = STATE
+    _aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+    (WORK/'submission_audit.json').write_text(json.dumps(_aud, indent=1))
+except Exception:
+    _shutil.copy(WORK/'baseline_submission.csv', WORK/'submission.csv'); raise
+print(json.dumps({AUDIT_KEY: STATE, 'submission_sha256': _aud['submission_sha256']}))
 assert (WORK/'submission.csv').exists()
 '''
 
