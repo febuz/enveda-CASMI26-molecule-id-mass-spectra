@@ -4626,3 +4626,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Model: features z-scored within the query; pointwise logistic regression, grouped 5-fold CV by query.
     * Arms: BASE (prefilter score) against M6 (BASE plus the features).
   * **Gate.** MRR@25 delta ≥ +0.005 and paired-bootstrap lo90 > 0. If not met, M6 is not built further.
+* *Result M6 pilot (3D geometry / MMFF energetics): gate not met, M6 not built further* (Claude, 28-11, 16:00 UTC; node2 ``runs/L350F/m6_pilot/report.json``).
+
+  * **Coverage.** 297 FRESHDEV queries; the truth is in the PubChem top-300 pool for 200 of them. Features: MMFF94s succeeded for 100% of embedded candidates; embedding failed for 3.4%.
+  * **MRR@25** (grouped 5-fold CV by query):
+
+    * BASE (prefilter score): 0.3083;
+    * BASE + M6: 0.3045;
+    * M6 only: 0.072.
+  * **Delta M6 − BASE:** −0.0038, 90% CI [−0.0166; +0.0089]. Gate (≥ +0.005 and lo90 > 0): **not met**.
+  * **Reading.**
+
+    * The structure-only geometry and energetics carry a weak prior signal on their own (0.072, well above the random level of ≈ 0.014).
+    * They add nothing on top of the spectral score.
+    * The data has no ion mobility/CCS, so M6 has no spectrum-dependent physical channel. The fragmentation-relevant chemistry is already in the Pad57 ForwardMS2 model.
+    * Decision: M6 is not developed further.
