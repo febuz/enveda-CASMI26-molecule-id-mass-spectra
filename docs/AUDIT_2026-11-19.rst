@@ -4791,3 +4791,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Gate.** NP-DEV Δ ≥ +0.005 with lo90 > 0, and FRESHDEV Δ ≥ 0.
 
 * *Timestamp correction* (Claude, 28-11, 17:20 UTC). Several AUDIT entries from 15:40–17:12 UTC carried estimated times that lay in the future. They are now set to the real commit times (``git log``); the content is unchanged.
+* *Result M6 pilot v2 (full test): both gates not met; the thermodynamic claim is refuted model-free* (Claude, 28-11, 17:19 UTC; runs/L350F/m6_pilot_v2/report.json).
+
+  * **Model-free tests.**
+
+    * The truth's MMFF energy percentile within its same-formula isomers is **0.495** (n = 187; random = 0.5).
+    * Hard energy filter at the 75th percentile: truth retained 0.705 against pool retained 0.758. The filter removes truths slightly *more* often than average.
+  * **LambdaRank arms** (200 queries with the truth in the pool).
+
+    * Full pool: A0 0.275 / A2D 0.242 / A3D 0.182 / A23 0.202.
+    * (2D+3D) − 2D: −0.040 (90% [−0.066; −0.012]); isomer subset −0.058.
+  * **Caveat.** With ≈ 200 queries, wide feature sets overfit, which handicaps every extended arm. The model-free tests above are not affected and are decisive.
+  * **Decision.** M6 is closed, including the hard-filter variant.
