@@ -130,8 +130,15 @@ fp_maccs = np.zeros((n_ids, (NBITS_MACCS + 7) // 8), np.uint8)
 desc_mat = np.zeros((n_ids, NDESC), np.float32)
 ok = np.zeros(n_ids, bool)
 
+# RAM prep cache (Claude 28-11; owner: 'nut het brede RAM uit'): mol features + spectrum arrays built once in /dev/shm, reused by every run
+CACHE = Path(os.environ.get('PREP_CACHE', '/dev/shm/casmi26_prep_v1')); CACHE.mkdir(parents=True, exist_ok=True)
+_IDS_SHA = hashlib.sha256('\n'.join(ids['inchikey14'].to_list()).encode()).hexdigest()
+_MOL_CACHED = (CACHE / 'mol.done').exists() and (CACHE / 'mol.done').read_text().strip() == _IDS_SHA
+if _MOL_CACHED:
+    fp_r2, fp_r3, fp_maccs, desc_mat, ok = [np.load(CACHE / f'{k}.npy') for k in ('fp_r2', 'fp_r3', 'fp_maccs', 'desc_mat', 'ok')]
+    print(f'PREP_CACHE: mol features loaded from {CACHE} ({time.monotonic()-t0:.1f}s)', flush=True)
 smiles_list = ids['normalized_smiles'].to_list()
-for i, s in enumerate(smiles_list):
+for i, s in enumerate(smiles_list if not _MOL_CACHED else []):
     m = Chem.MolFromSmiles(s) if isinstance(s, str) else None
     if m is None:
         continue
@@ -168,6 +175,10 @@ for i, s in enumerate(smiles_list):
 
 desc_mat = np.nan_to_num(desc_mat, nan=0.0, posinf=0.0, neginf=0.0)
 desc_mat = np.clip(desc_mat, -10.0, 10.0)
+if not _MOL_CACHED:
+    for _k, _a in (('fp_r2', fp_r2), ('fp_r3', fp_r3), ('fp_maccs', fp_maccs), ('desc_mat', desc_mat), ('ok', ok)):
+        np.save(CACHE / f'{_k}.npy', _a)
+    (CACHE / 'mol.done').write_text(_IDS_SHA)
 ids = ids.with_columns(pl.Series('fp_ok', ok)).with_row_index('iid')
 iid_map = dict(zip(ids['inchikey14'].to_list(), ids['iid'].to_list()))
 
@@ -188,7 +199,12 @@ NP = np.zeros(n, np.float32)
 P = meta['precursor_mz'].to_numpy().astype(np.float32)
 off = 0
 j = 0
-for batch in pq.ParquetFile(TRAIN_PQ).iter_batches(batch_size=65536, columns=['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz']):
+_ROWS_SHA = hashlib.sha256(rows.tobytes()).hexdigest()
+_SPEC_CACHED = (CACHE / 'spec.done').exists() and (CACHE / 'spec.done').read_text().strip() == _ROWS_SHA
+if _SPEC_CACHED:
+    M, V, NP = (np.load(CACHE / f'{k}.npy') for k in ('M', 'V', 'NP')); j = n
+    print(f'PREP_CACHE: spectra loaded from {CACHE} ({time.monotonic()-t0:.1f}s)', flush=True)
+for batch in (pq.ParquetFile(TRAIN_PQ).iter_batches(batch_size=65536, columns=['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz']) if not _SPEC_CACHED else []):
     lo, hi = np.searchsorted(rows, off), np.searchsorted(rows, off + len(batch))
     if hi > lo:
         b = batch.take(rows[lo:hi] - off)
@@ -202,6 +218,12 @@ for batch in pq.ParquetFile(TRAIN_PQ).iter_batches(batch_size=65536, columns=['m
     if (off // 65536) % 8 == 0:
         print(f"  Scanned {off:,} rows | cached {j:,}/{n:,} ({time.monotonic()-t0:.1f}s)", flush=True)
 assert j == n
+if not _SPEC_CACHED:
+    for _k, _a in (('M', M), ('V', V), ('NP', NP)):
+        np.save(CACHE / f'{_k}.npy', _a)
+    (CACHE / 'spec.done').write_text(_ROWS_SHA)
+if os.environ.get('PREP_ONLY'):
+    print(f'PREP_ONLY: cache ready in {CACHE} ({time.monotonic()-t0:.1f}s)', flush=True); sys.exit(0)
 
 pol = (meta['ionization_mode'].cast(pl.String).str.to_lowercase() == 'positive').to_numpy().astype(np.float32) * 2 - 1
 ce = meta['collision_energy_ev'].cast(pl.Float64, strict=False).to_numpy() if has_ce else np.full(n, np.nan)
@@ -216,7 +238,7 @@ has_peak = V.max(1) > 0
 is_dev_sel = np.isin(ik_arr, list(dev_sel_ids))
 is_blind = np.isin(ik_arr, list(blind_test_ids))
 target = meta['iid'].to_numpy().astype(np.int64)
-TIMS = (meta['instrument_type'].cast(pl.String) == 'timsTOF').to_numpy()
+TIMS = (meta['instrument_type'].cast(pl.String).fill_null('') == 'timsTOF').to_numpy().astype(bool)   # nulls -> False
 
 tr_idx = np.flatnonzero(has_peak & ~is_dev_sel & ~is_blind)
 dev_idx = np.flatnonzero(has_peak & is_dev_sel)
