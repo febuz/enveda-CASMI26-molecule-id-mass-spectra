@@ -720,7 +720,7 @@ def tri_rr(bi, fw, eids, id_specs, wts=(1.0, 0.6, 0.3, 0.4)):
         Pv.append((0.5 * (torch.sigmoid(v6_tf(m_b, v_b, x_b, p_b).float()) + torch.sigmoid(v6_mlp(m_b, v_b, x_b, p_b).float()))).cpu().numpy())
         with torch.autocast('cuda', dtype=AMP_DTYPE):
             Zs.append(bi.encode_spec(m_b, v_b, x_b, p_b).float().cpu().numpy())
-    Pv = np.concatenate(Pv); Zs = np.concatenate(Zs); rr, t1 = [], []
+    Pv = np.concatenate(Pv); Zs = np.concatenate(Zs); rr, t1, cf = [], [], []
     zn = lambda x: (x - x.mean()) / (x.std() + 1e-6)
     for tid in eids:
         rs = id_specs[tid]; ps = [r_pos[r] for r in rs]; w = np.log1p(np.maximum(NP[rs], 1.)).astype(np.float32); w /= (w.sum() + 1e-12)
@@ -737,22 +737,41 @@ def tri_rr(bi, fw, eids, id_specs, wts=(1.0, 0.6, 0.3, 0.4)):
             sf += float(wi) * (pr.float() @ qb.float()).cpu().numpy()
         sc = wts[0] * zn(s6) + wts[1] * zn(sb) + wts[2] * zn(sj) + wts[3] * zn(sf); pos = g.index(tid); rk = int((sc > sc[pos]).sum()) + 1
         rr.append(1.0 / rk if rk <= 25 else 0.0); t1.append(float(rk == 1))
-    return np.array(rr), np.array(t1)
+        top2 = np.sort(sc)[-2:] if len(sc) > 1 else np.array([0., sc[0]]); cf.append(float(top2[-1] - top2[0]))   # CAS9: top-1 margin = confidence
+    return np.array(rr), np.array(t1), np.array(cf)
 
-rr_L, t1_L = tri_rr(bi_L, fw_L, blind_eids, blind_specs); print(f'CAS9 eval: locked TriModal blind mrr25={rr_L.mean():.5f} (reference 0.80772)', flush=True)
-rr_N, t1_N = tri_rr(bienc, fw_L, blind_eids, blind_specs); print(f'CAS9 eval: TriModal with CAS9 in place of BiEnc blind mrr25={rr_N.mean():.5f}', flush=True)
-rr_Ls, _ = tri_rr(bi_L, fw_L, blind_eids, blind_specs, wts=(0., 1., 0., 0.)); rr_Ns, _ = tri_rr(bienc, fw_L, blind_eids, blind_specs, wts=(0., 1., 0., 0.))
+rr_L, t1_L, cf_L = tri_rr(bi_L, fw_L, blind_eids, blind_specs); print(f'CAS9 eval: locked TriModal blind mrr25={rr_L.mean():.5f} (reference 0.80772)', flush=True)
+rr_N, t1_N, cf_N = tri_rr(bienc, fw_L, blind_eids, blind_specs); print(f'CAS9 eval: TriModal with CAS9 in place of BiEnc blind mrr25={rr_N.mean():.5f}', flush=True)
+rr_Ls, _, _ = tri_rr(bi_L, fw_L, blind_eids, blind_specs, wts=(0., 1., 0., 0.)); rr_Ns, _, _ = tri_rr(bienc, fw_L, blind_eids, blind_specs, wts=(0., 1., 0., 0.))
 print(f'CAS9 eval: solo locked BiEnc {rr_Ls.mean():.5f} | solo CAS9 {rr_Ns.mean():.5f}', flush=True)
 tims_mask = np.array([bool(TIMS[blind_specs[t]].any()) for t in blind_eids])
+# CAS9 (owner 28-11): novel-scaffold stratum (class-3-like): blind identities whose Murcko scaffold never occurs among train identities
+from rdkit import Chem as _Chem, RDLogger as _RDL
+from rdkit.Chem.Scaffolds import MurckoScaffold as _MS
+_RDL.DisableLog('rdApp.*'); _smi_all = ids['normalized_smiles'].to_list()
+def _scaf(i):
+    try:
+        m_ = _Chem.MolFromSmiles(_smi_all[int(i)]); return _MS.MurckoScaffoldSmiles(mol=m_) if m_ is not None else None
+    except Exception:
+        return None
+scaf_train = {_scaf(i) for i in np.unique(target[tr_idx])}
+nov_mask = np.array([(_scaf(t) or '') not in scaf_train and bool(_scaf(t)) for t in blind_eids])
+print(f'CAS9 eval: novel-scaffold blind identities {int(nov_mask.sum())} of {len(blind_eids)}', flush=True)
+def risk_cov(t1, cf):   # selective prediction: sort by confidence; AURC (lower is better) and top-1 accuracy at 50% coverage
+    o = np.argsort(-cf, kind='stable'); acc = np.cumsum(t1[o]) / np.arange(1, len(o) + 1)
+    return {'aurc': float(np.mean(1 - acc)), 'top1_at_50pct': float(acc[len(o) // 2 - 1]), 'top1_all': float(t1.mean())}
 def pboot(d, n=4000, seed=20261128):
     rng_ = np.random.default_rng(seed); b = [rng_.choice(d, len(d)).mean() for _ in range(n)]
     return {'n': int(len(d)), 'delta': float(d.mean()), 'lo90': float(np.quantile(b, .05)), 'hi90': float(np.quantile(b, .95))}
 res = {'tri_cas9_minus_locked': pboot(rr_N - rr_L), 'tri_cas9_minus_locked_timsTOF': pboot((rr_N - rr_L)[tims_mask]) if tims_mask.any() else None,
        'solo_cas9_minus_bienc': pboot(rr_Ns - rr_Ls), 'top1_tri': pboot(t1_N - t1_L),
+       'tri_cas9_minus_locked_novel_scaffold': pboot((rr_N - rr_L)[nov_mask]) if nov_mask.any() else None,
+       'mrr25_novel_scaffold': {'locked_tri': float(rr_L[nov_mask].mean()) if nov_mask.any() else None, 'cas9_tri': float(rr_N[nov_mask].mean()) if nov_mask.any() else None},
+       'confidence': {'locked_tri': risk_cov(t1_L, cf_L), 'cas9_tri': risk_cov(t1_N, cf_N)},
        'mrr25': {'locked_tri': float(rr_L.mean()), 'cas9_tri': float(rr_N.mean()), 'locked_bienc_solo': float(rr_Ls.mean()), 'cas9_solo': float(rr_Ns.mean())}}
 gate = bool(res['tri_cas9_minus_locked']['delta'] >= .005 and res['tri_cas9_minus_locked']['lo90'] > 0)
 verdict = {'experiment': 'CAS9 scaling pilot (Claude 28-11)', 'size': CAS9_SIZE, 'params': N_PARAMS, 'spectrum_tower_params': N_SPEC, 'cfg': CAS9_CFG,
            'epochs': CAS9_EPOCHS, 'w_fp': W_FP, 'timsTOF_weight': TIMS_W, 'bruker_aug_p': AUG_P, 'blind_identities': len(blind_eids),
-           'blind_timsTOF_identities': int(tims_mask.sum()), 'results': res, 'gate_tri_plus_0005_lo90_gt_0': gate, 'history': b_hist,
+           'blind_timsTOF_identities': int(tims_mask.sum()), 'blind_novel_scaffold_identities': int(nov_mask.sum()), 'results': res, 'gate_tri_plus_0005_lo90_gt_0': gate, 'history': b_hist,
            'total_seconds': round(time.monotonic() - t0, 1)}
 (OUT / 'cas9_verdict.json').write_text(json.dumps(verdict, indent=2)); print('CAS9 VERDICT', json.dumps({k: verdict[k] for k in ('size', 'params', 'results', 'gate_tri_plus_0005_lo90_gt_0')}), flush=True)
