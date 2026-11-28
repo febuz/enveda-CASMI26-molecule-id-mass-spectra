@@ -5086,3 +5086,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **L350 as a feature:** gen_reachable covers 14–15% of pool candidates but **64–68% of truths**. LambdaRank with the gen features against LambdaRank without: FRESHDEV +0.069 (lo90 +0.044), NP-DEV +0.093 (lo90 +0.068). Against RAW: +0.031 and +0.047. The linear form gave −0.012 on FRESHDEV. → **L350 is KEPT, as a ranking feature** (raw gen1/gen2 needed).
     * ENS v7+v7ext-mb: NP-DEV +0.013 (lo90 +0.005), FRESHDEV +0.005 (lo90 −0.005). → **kept** as an ensemble partner.
     * ENS v7+v8: +0.001 / +0.004, n.s. → **v8 is deleted**.
+* *Interaction test complete: final keep decision* (Claude, 28-11, 23:18 UTC; runs/L350F/interaction_test.json).
+
+  * **BLIND (2,000 fpval).**
+
+    * gen_reachable covers 1.2% of the pool and 8% of truths: fpval identities are mostly non-NP, so the signal is NP-specific (FRESHDEV/NP-DEV truths 64–68%). L350 LambdaRank +0.0068 (lo90 +0.0033); linear +0.0014.
+    * ENS_v8 +0.025, but BLIND is the epoch-selection cohort of v7/v8 and is therefore excluded from the v8 rule beforehand.
+    * ENS_v7mb +0.003 (n.s.).
+  * **Final:** v8 **deleted** (checkpoints removed, verdicts kept); v7ext-mb **kept**; L350 **kept** as a ranking feature (gen_reachable, step, routes).
+  * **Note for production.** The Kaggle notebook needs reachability computed **without** hold-out, i.e. from the original L350 generation (runs/L350, all parents). L350F (with hold-out) serves the honest evaluation. Both raw gen sets stay. The dedup layers and the sorted Arrow (≈ 43 GB) can go once D1 carries a reachability column.
