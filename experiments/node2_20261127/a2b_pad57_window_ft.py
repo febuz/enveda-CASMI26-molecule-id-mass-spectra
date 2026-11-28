@@ -83,7 +83,7 @@ class DS:
         ad = np.zeros(len(P57.ADDUCTS)+1, np.float32); ad[P57.ADDUCTS.index(r['adduct']) if r['adduct'] in P57.ADDUCTS else len(P57.ADDUCTS)] = 1.
         meta = np.concatenate([np.asarray([prec/1000., 1. if str(r['ionization_mode']).lower() == 'positive' else -1., 0. if not np.isfinite(ce) else ce/100., float(not np.isfinite(ce))], np.float32), ad])
         smis = [self.truth[r['inchikey14']]] + (self.dec[r['inchikey14']] + self.dec[r['inchikey14']])[:self.k]
-        X = np.zeros((len(smis), 6323), np.float32); ok = np.zeros(len(smis), bool)
+        X = np.zeros((self.k+1, 6323), np.float32); ok = np.zeros(self.k+1, bool)   # fixed size: small windows are padded (ok=False rows are masked)
         for j, s in enumerate(smis):
             f = _feat(s)
             if f is not None:
