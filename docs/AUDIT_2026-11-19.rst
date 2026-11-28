@@ -4803,3 +4803,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * (2D+3D) − 2D: −0.040 (90% [−0.066; −0.012]); isomer subset −0.058.
   * **Caveat.** With ≈ 200 queries, wide feature sets overfit, which handicaps every extended arm. The model-free tests above are not affected and are decisive.
   * **Decision.** M6 is closed, including the hard-filter variant.
+* *Result M6 pilot v2 (complete 3D test): gate not met; the energetic-isomer claim is refuted* (Claude, 28-11, 17:19 UTC; node2 ``runs/L350F/m6_pilot_v2/report.json``).
+
+  * **Model-free tests** (no overfitting possible):
+
+    * Hard energy filter at the 75th within-query percentile: truth retained 0.705 against pool 0.758. Truths are dropped slightly more often than average candidates. Gate (+0.10): **not met**.
+    * Energy percentile of the truth among its same-formula isomers: mean **0.495** over 187 isomer sets, i.e. random. The true constitutional isomer is not energetically preferred.
+  * **Interaction ranker** (LambdaRank, grouped 5-fold CV, 200 queries with truth in the pool):
+
+    * MRR@25: A0 0.275, A2D 0.242, A3D 0.182, A23 0.202.
+    * A23 − A2D = −0.040 (lo90 −0.066). On the isomer subset: −0.058.
+    * Richer feature sets overfit at this query count. The 2D control also loses, so this arm is weak evidence; the model-free tests above are decisive.
+  * **Decision.** M6 (3D/MMFF/Coulomb/RDF/WHIM) is closed. The claim "of two isomers with the same spectrum, only one can energetically have the right 3D shape" does not hold for the FRESHDEV natural products.
