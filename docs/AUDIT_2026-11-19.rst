@@ -4815,3 +4815,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A23 − A2D = −0.040 (lo90 −0.066). On the isomer subset: −0.058.
     * Richer feature sets overfit at this query count. The 2D control also loses, so this arm is weak evidence; the model-free tests above are decisive.
   * **Decision.** M6 (3D/MMFF/Coulomb/RDF/WHIM) is closed. The claim "of two isomers with the same spectrum, only one can energetically have the right 3D shape" does not hold for the FRESHDEV natural products.
+* *M8 SNAS v1 interim and pre-registration of v2* (Claude, 28-11, 17:20 UTC).
+
+  * **v1 on NP-DEV.** A0 (LambdaRank, score only) 0.211 against A1 (+ SNAS) 0.277: Δ +0.066, 90% [+0.037; +0.095]. Mean max-Tanimoto to the spectral neighbours: truth 0.66, decoys 0.32.
+  * **Flaw.** LightGBM binning merged close within-query scores, so A0 (0.211) is below the raw-score ranking (0.287). A1 does not yet beat the raw score.
+  * **v2 changes.**
+
+    * Within-query score z/rank features and max_bin 1023.
+    * A linear fusion arm: score_z + weights on z-scored SNAS, grid-searched on the training folds.
+    * The raw score as the explicit baseline.
+  * **Gate (replaces the v1 gate).** Best SNAS arm − RAW ≥ +0.005 with lo90 > 0 on NP-DEV, and Δ ≥ 0 on FRESHDEV.

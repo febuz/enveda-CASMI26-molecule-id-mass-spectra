@@ -6,7 +6,7 @@ Per candidate (PubChem rows of the L350-F prefilter top-300):
   snas_rule = max_n s_n * T(c,n) * [delta(c - n) in the top-200 mined rules]; snas_iso = max_n T(c,n) over neighbours with delta 0;
   snas_cnt07 = number of neighbours with T(c,n) >= 0.7; query level: s_top1, s_mean5.
 Arms (LambdaRank, grouped 5-fold CV by query, per set): A0 = prefilter score + precursor; A1 = A0 + SNAS.
-Pre-registered gate (AUDIT 28-11 17:45Z): NP-DEV A1 - A0 >= +0.005 with lo90 > 0, and FRESHDEV delta >= 0.
+Pre-registered gate (AUDIT 28-11, v2): NP-DEV best SNAS arm (A1 or LIN) - RAW score >= +0.005 with lo90 > 0, and FRESHDEV delta >= 0.
 Usage: python3 m8_snas_test.py"""
 from __future__ import annotations
 import json, sys, time
@@ -98,18 +98,38 @@ def main():
                              'snas_iso': float(max([T[j, k] for k in range(len(ix)) if iso[k]], default=0.)), 'snas_cnt07': int((T[j] >= 0.7).sum()),
                              's_top1': float(sim[0]), 's_mean5': float(sim[:5].mean())})
         D = pl.DataFrame(rows).sort('mid')
+        # v2 (Claude 28-11): within-query score features (LightGBM binning merged close top scores), z-scored SNAS for the linear fusion
+        D = D.with_columns(((pl.col('score')-pl.col('score').mean().over('mid'))/(pl.col('score').std().over('mid')+1e-9)).alias('score_z'),
+                           pl.col('score').rank('average', descending=True).over('mid').alias('score_rank'),
+                           *[((pl.col(c)-pl.col(c).mean().over('mid'))/(pl.col(c).std().over('mid')+1e-9)).fill_nan(0).alias(c+'_z') for c in ('snas_max', 'snas_w', 'snas_rule')])
         g = D['mid'].to_numpy(); y = D['is_truth'].cast(pl.Int8).to_numpy().astype(float)
-        arms = {'A0': ['score'], 'A1': ['score', 'snas_max', 'snas_w', 'snas_top1', 'snas_rule', 'snas_iso', 'snas_cnt07', 's_top1', 's_mean5']}
+        arms = {'A0': ['score', 'score_z', 'score_rank'], 'A1': ['score', 'score_z', 'score_rank', 'snas_max', 'snas_w', 'snas_top1', 'snas_rule', 'snas_iso', 'snas_cnt07', 's_top1', 's_mean5']}
         qs = np.unique(g); rng = np.random.default_rng(20261128); fold = dict(zip(qs, rng.permutation(len(qs)) % 5)); fq = np.array([fold[q] for q in g])
         prm = dict(objective='lambdarank', metric='ndcg', ndcg_eval_at=[25], learning_rate=0.05, num_leaves=15, min_data_in_leaf=50, feature_fraction=0.9,
-                   bagging_fraction=0.8, bagging_freq=1, lambdarank_truncation_level=30, seed=7, verbose=-1, num_threads=32)
-        S = {}
+                   bagging_fraction=0.8, bagging_freq=1, lambdarank_truncation_level=30, seed=7, verbose=-1, num_threads=32, max_bin=1023)
+        S = {'RAW': D['score'].to_numpy()}
         for an, cols in arms.items():
             X = D.select(cols).cast(pl.Float64).to_numpy(); s = np.zeros(len(y))
             for k in range(5):
                 tr_, te_ = fq != k, fq == k; o = np.argsort(g[tr_], kind='stable'); _, cnt = np.unique(g[tr_][o], return_counts=True)
                 mdl = lgb.train(prm, lgb.Dataset(X[tr_][o], y[tr_][o], group=cnt), num_boost_round=300); s[te_] = mdl.predict(X[te_])
             S[an] = s
+        # linear fusion: score_z + a*snas_w_z + b*snas_max_z + c*snas_rule_z, grid-searched on the training folds (MRR@25)
+        Zs = D.select('score_z', 'snas_w_z', 'snas_max_z', 'snas_rule_z').to_numpy()
+        def mrr_of(sc, mask):
+            tot = 0.
+            for q in np.unique(g[mask]):
+                i = np.flatnonzero((g == q) & mask)
+                if y[i].sum() == 0:
+                    continue
+                o = i[np.argsort(-sc[i], kind='stable')]; rk = int(np.flatnonzero(y[o] == 1)[0])+1; tot += 1/rk if rk <= 25 else 0.
+            return tot
+        grid = [(a_, b_, c_) for a_ in (0, .25, .5, 1, 2) for b_ in (0, .25, .5, 1) for c_ in (0, .25, .5)]
+        lin = np.zeros(len(y)); chosen = []
+        for k in range(5):
+            trm = fq != k; best = max(grid, key=lambda w: mrr_of(Zs[:, 0]+w[0]*Zs[:, 1]+w[1]*Zs[:, 2]+w[2]*Zs[:, 3], trm)); chosen.append(best)
+            tem = fq == k; lin[tem] = (Zs[:, 0]+best[0]*Zs[:, 1]+best[1]*Zs[:, 2]+best[2]*Zs[:, 3])[tem]
+        S['LIN'] = lin
         per = {}
         for an, s in S.items():
             r = {}
@@ -119,10 +139,11 @@ def main():
                     continue
                 o = i[np.argsort(-s[i], kind='stable')]; rk = int(np.flatnonzero(y[o] == 1)[0])+1; r[q] = 1/rk if rk <= 25 else 0.
             per[an] = r
-        allq = sorted(set(per['A0']) | set(per['A1'])); v0 = np.array([per['A0'].get(q, 0.) for q in allq]); v1 = np.array([per['A1'].get(q, 0.) for q in allq])
-        d = v1 - v0; bs = [rng.choice(d, len(d)).sum()/nq for _ in range(4000)]
+        allq = sorted(set().union(*[set(v) for v in per.values()])); V = {an: np.array([per[an].get(q, 0.) for q in allq]) for an in per}
+        best_arm = max(('A1', 'LIN'), key=lambda an: V[an].sum()); d = V[best_arm] - V['RAW']; bs = [rng.choice(d, len(d)).sum()/nq for _ in range(4000)]
         tq = D.filter(pl.col('is_truth'))
-        results[name] = {'queries_total': nq, 'queries_with_truth_in_pool': len(allq), 'mrr25_A0': float(v0.sum()/nq), 'mrr25_A1': float(v1.sum()/nq),
+        results[name] = {'queries_total': nq, 'queries_with_truth_in_pool': len(allq), **{f'mrr25_{an}': float(v.sum()/nq) for an, v in V.items()},
+                         'best_snas_arm': best_arm, 'lin_weights_per_fold': chosen,
                          'delta': float(d.sum()/nq), 'lo90': float(np.quantile(bs, .05)), 'hi90': float(np.quantile(bs, .95)),
                          'truth_snas_max_mean': float(tq['snas_max'].mean()), 'decoy_snas_max_mean': float(D.filter(~pl.col('is_truth'))['snas_max'].mean())}
         log(stage='set', set=name, **results[name])
