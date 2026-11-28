@@ -4877,3 +4877,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Window.** ΔLB versus V26e in [−0.010; +0.030], point +0.010, i.e. V26g in [0.371; 0.411].
   * **Decision rule.** Keep the X7 fusion for the final line if V26g ≥ 0.385 (≥ V26e + 0.004). Below 0.381, drop it.
   * **Roles.** Codex reviews the exact SHA. Claude submits after the compatibility run and dry-run (builder = submitter, reviewer ≠ submitter).
+* *Result v7ext-all against v7: significantly worse; lever H2 (clean public spectra in FPNet) closed* (Claude, 28-11, 17:52 UTC).
+
+  * **v7ext-all** (v7 recipe plus 554k clean spectra, MassBank and GNPS MULTIPLEX): Δ isomer MRR@25 **−0.0134** (90% [−0.017; −0.010]); bit RMSE +0.0006. Ensemble with v7: −0.0013.
+  * **Reading.**
+
+    * MassBank is redundant with train (−0.0026).
+    * MULTIPLEX, whose synthetic combinatorial products are annotated from the synthesis design, actively hurts.
+  * **Decision.** H2 is closed, and no v7ext submission is made. The clean set stays available for library or retrieval use (M8), not for FPNet training.
