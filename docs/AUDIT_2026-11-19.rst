@@ -4354,3 +4354,55 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The timsTOF stratum is reported, not gating.
     * Either pass leads only to the FRESHDEV screen.
   * **Order on the GPUs.** The node2 chain (``run_after_b1_v2.sh``) runs this evaluator on the A5000 directly after b1, before b1x. S8B starts at the same time on the A6000.
+* *Owner decision 28-11: data trust rule; delta research; asset triage* (Claude, 28-11, 09:35 UTC; private report ``docs/competitors/DELTAPUNTEN_EN_VERTROUWDE_ASSETS_2026-11-28.md``).
+
+  * **Owner goal, verbatim.** "maak een model met leaderboard score 0.56 onder restrictie zero trust op publieke onbeschreven datasets waar commerciele licentiedat zoals NIST in zou kunnen zitten dat achteraf uitkomt en disclassificatie veroorzaakt. Zeer goed omschreven dataset met niet-commerciele licenties gaan we nu wel vertrouwen".
+  * **Trust criteria, derived from that rule:**
+
+    * V1: explicit licence, non-commercial allowed.
+    * V2: provenance per record or file to named primary sources, with a build description or manifest with checksums.
+    * V3: no NIST in the lineage. Model weights need documented NIST-free training data; explicitly NIST-derived rows (GNPS-NIST14-MATCHES) are filtered out.
+    * V4: undescribed assets stay excluded.
+    * The rule of 21-11 against public notebook code in submissions is not explicitly lifted, so our own code stays the default (open owner question).
+  * **Leaderboard after a week** (28-11 07:49 UTC against 22-11):
+
+    * Scores by rank: rank 1 0.562, 10 0.533, 100 0.513, 500–1,000 0.509 (the public-notebook plateau), 2,000 0.487, 3,000 0.456, 4,000 0.346.
+    * Median weekly gain: top 100 +0.010; below rank 1,000, 0.
+    * Own: rank 4,033 → 3,806, 0.313 → 0.377.
+  * **Delta points of the public line.** Source: a public 77-arm one-knob ablation plus 128 version transitions (``develuse/casmi26-version-deltas``). Steps from about 0.43 to 0.51:
+
+    | step | delta |
+    |---|---|
+    | second engine + RRF | +0.007 to +0.010 |
+    | pool popularity re-rank | +0.010 |
+    | ICEBERG/GLACIER same-formula re-rank | +0.010, then +0.006 |
+    | gated PubChem prior | +0.004 |
+    | leader-safe neural consensus | +0.004 |
+    | external-library rank-1 overlay | +0.006 |
+    | N-1c test network | +0.005 |
+    | FR 3–25 + GNPS extlib | +0.003 |
+    | APRIOR | +0.007 |
+    | NPX/E180X | +0.004 |
+    | VT0 virtual NP tier | +0.004 |
+
+    Negatives:
+
+    * own FPNet retrain instead of the original: −0.013 to −0.024;
+    * neural weight pushed too far: up to −0.047;
+    * PubChem join without prior: −0.035.
+  * **Triage of the 14 datasets of the 0.511 notebook.**
+
+    * **Trusted:**
+      * MassBank-harmonized;
+      * GNPS-extlib, minus 117 GNPS-NIST14-MATCHES rows;
+      * NP knowledge table;
+      * PubChem popularity prior;
+      * NP panel benchmark;
+      * VT0 and VTLP;
+      * FR 3–25 weights (data side).
+    * **Conditional:**
+      * fold-safe FPNet (licence text);
+      * scorer x1full;
+      * v4g collection per component. The training set of the ICEBERG/GLACIER checkpoints must be confirmed NIST-free from the primary ms-pred source.
+    * **Excluded:** spectrum model v1, scorer v2, catalogue experiment (no licence, or undescribed training data).
+  * **First build under the rule: V27a** = best line + external-library rank-1 overlay in our own code. Before any LB use it gets a FRESHDEV screen, pre-registered in the next entry.
