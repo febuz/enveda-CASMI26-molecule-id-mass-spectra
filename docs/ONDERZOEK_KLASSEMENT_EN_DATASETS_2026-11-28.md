@@ -93,3 +93,36 @@ Onderwerp: `alexchilton/casmi26-0-511-what-moved-the-board-77-arms`, een byte-id
 3. Netwerk binnen de testset: V27c.
 4. APRIOR, UNIQ en NPX uit `train.parquet` en de eigen NP-tabellen.
 5. De externe bibliotheek uit de schone set van primaire bronnen (`ext_clean`).
+
+## 7. Zijn de vier veelgebruikte publieke sets reproduceerbaar? (28-11, 22:35 UTC)
+
+Aanleiding: het forumverzoek om generatiecode, en het antwoord van de host dat checkpoints en tussenproducten met code en toegestane data te reproduceren moeten zijn. Alleen gelezen, via de Kaggle-API; geen code of data overgenomen.
+
+| Maker | Set | Genererende code openbaar? | Activiteit | Kans dat de code alsnog komt (eigen inschatting) |
+|---|---|---|---|---|
+| **prvsiyan** | casmi26-ranker-features (V6), casmi26-fp-models-v2 (V1) | **Ja, gedeeltelijk.** Dataset `prvsiyan/casmi26-generation-code` (Apache-2.0, 31-10), met 53 scripts: originele trainers, bouwscripts en reconstructies. | zeer actief: 172 notebooks, laatste run vandaag | volledige reproductie is **onwaarschijnlijk**: de maker schrijft zelf dat de exacte writers en historische inputs niet zijn bewaard |
+| megayak | casmi26-simulated-ranker-rows (`sim_rank_rows_nofp.npz`) | **Nee.** Geen van de 25 publieke notebooks schrijft het bestand; twee lezen het alleen. | actief tot 23-11 | laag tot middel (≈ 25–35%); de set is CC0, wat op openheid wijst |
+| ahmedberatozer | casmi26-pubchem-tier (`pc_mass/pc_off/pc_smiles`) | **Nee.** Twee notebooks lezen de tier, er is geen bouwscript (35 van de 72 notebooks bekeken, op relevante titels). | stil sinds 06-11 | laag (≈ 10–20%) |
+| dmitriigluzdov | casmi26-natural-product-knowledge-table (751 externe spectra) | **Nee.** "The data behind spectra-to-structures" noemt de 751 spectra, maar bevat geen code die de tabel schrijft (14 van 14 notebooks bekeken). | stil sinds 07-11; zijn datasets hebben geen beschrijving | laag (≈ 10–15%) |
+
+**Wat prvsiyan zelf over reproductie schrijft:**
+
+- **fp-models-v2:** de originele trainers (train_fp3/fp4, commit f4b645ac) en de voorbereidingsscripts zijn er. Maar "historical input versions and the final rename/export chain are unknown", en het is "not a verified byte-exact recipe". Hertrainen binnen een marge is denkbaar, maar onbewezen.
+- **ranker-features V6** (`rank_train.npz`, 31 kolommen): "exact `c2_np_recs2` and `feat_c2` writers remain unqualified". De publieke reconstructie "is not a full reproduction" en maakt `hard_feats.pkl` en de historische FP-logit-caches niet. Dit is **niet reproduceerbaar zoals gepubliceerd**.
+- **chebi-lipidmaps:** "exact combined-bank builder … not retained".
+
+**Veiligheidsscan van hun code** (statisch): geen netwerk, subprocess of base64. Er staat `exec` in, maar alleen in de synthetische demo. Wel laden 43 van de 53 scripts pickle-caches; die worden lokaal gemaakt.
+
+**Conclusie.** Het forumbericht klopt grotendeels:
+
+- Voor drie van de vier makers bestaat geen publieke generatiecode.
+- Voor prvsiyan bestaat die wel, maar ze is naar eigen zeggen onvolledig voor de rangschikkingsfeatures.
+
+Omdat de forks van 0,51 sterk op deze sets en op de bestanden van dmitriigluzdov (populariteitsprior, FPNet, v4g) leunen, is hun prijsrecht onzeker zolang die makers niets publiceren.
+
+**Optionele reproductietoets.** Alleen fp-models-v2 is zinvol om te proberen. Opzet:
+
+- hertrainen met hun eigen trainers in een geïsoleerde, private Kaggle-kernel (GPU, ongeveer 4–6 uur);
+- vergelijken met hun gepubliceerde checkpoints op dezelfde maat.
+
+De ranker-features hoeven niet getoetst te worden: de maker verklaart ze zelf onvolledig.
