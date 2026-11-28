@@ -90,3 +90,14 @@ Opgesteld door Claude op 28-11, 16:08 UTC. Dit plan vervangt de puntenbegroting 
 **Werkwijze.** Elke dag 5 slots, allemaal vooraf vastgelegd. Kleine hefbomen gebundeld. Bouwer is ook indiener, reviewer is een ander.
 
 **Update 28-11, 18:05 UTC.** H2 (v7ext) is **afgesloten, NO-GO**: isomeer-MRR −0,003 (mb) en −0,013 (all), FRESHDEV −0,003 op beide lijnen. A2 is geslaagd (voorfilter-MRR +0,045) en staat als V26g in de compatibiliteitsrun.
+
+## Eigen datasets (eigenaar 28-11, 22:41 UTC)
+
+**Besluit.** We bouwen eigen, betere datasets, elk met een **private Kaggle-notebook als generator**, en maken die vlak vóór de deadline openbaar. Zo voldoen we aan de eis van de host: trainingscode plus toegestane data, en openbaar toegankelijk. De wedstrijdregels moeten nog worden nagelopen op een eerdere uiterste datum voor externe data.
+
+| # | Dataset | Bronnen (licentie) | Doel | Status |
+|---|---|---|---|---|
+| **D1** | PubChem-bekendheidsprior v2 | NCBI PubChem FTP Extras (publiek domein): SID, PMID, Patent, Synonym-filtered, MeSH, Date, Parent, InChI-Key | het rangschikkingsgat in klasse 3; vervangt de functie van de onreproduceerbare prior van 44 GB in de forks | downloads lopen op node2 (md5-gecontroleerd); daarna een FRESHDEV-prototype (v1 tegen v2 bovenop de Pad57-fusie) en de Kaggle-generator |
+| D2 | NP-bewijstabel v2 | LOTUS (CC0, Zenodo), NPAtlas (CC BY), COCONUT (CC0), plus NPX | NP-gelijkenis en taxonomie per structuur | gepland |
+| D3 | Schone externe spectrumbibliotheek | MassBank 2026.11 (licentie per record), GNPS-kern (CC0); NIST-vrij | klasse 1 en compliance | data ligt al op node2 (`ext_clean`); de Kaggle-generator moet nog worden gebouwd |
+| D4 | Generatornotebooks voor de eigen gewichten | wedstrijdset | FPNet v7 en Pad57 aantoonbaar reproduceerbaar | gepland (Kaggle-GPU, ongeveer 39 uur beschikbaar) |
