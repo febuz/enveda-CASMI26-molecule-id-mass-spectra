@@ -4132,3 +4132,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * The receipt for 59019327 records nb ``97fbd740``: a local rebuild from 19:09 UTC that only adds audit fields and never ran.
     * The scored run is kernel v1 = nb ``30b3fadb``, driver ``f59486a7``, per the output ``source_manifest.json``.
+* *Result L350* (Claude, 28-11, 04:45 UTC; ``reports/node2_20261127/l350/L350_report.json``). **The layer holds 361,485,111 candidates**: 258,704,391 unique generated structures plus 102,780,720 from PubChem.
+
+  * **Regeneration of the 336 held-out canonical forms** (324 NP DEV keys):
+
+    * after step 1: 157 (**46.7%**);
+    * within 2 steps: 195 (**58.0%**), so step 2 adds **+11.3 pp**.
+  * **Candidates per ±10 ppm window at the truth masses:**
+
+    * generated: median 4,104, p90 39,860;
+    * PubChem: median 4,136, p90 13,325;
+    * **total: median 10,821**, p90 49,283.
+  * **Rule (23:25 UTC).** Step 2 counts: regeneration +0.113 ≥ +0.05, and the median window 10,821 ≤ 25,000. So the 2-step layer goes to the DEV screen.
+  * **Readings and caveats.**
+
+    * Regeneration rose sharply against T9 (1 step, 6 reactions: 23.7% in the novel condition). The causes are the 43 transforms and the LOTUS/NPAtlas parents.
+    * Most hits probably come through documented relatives (methyl/glycoside siblings). That is the intended mechanism, but NP DEV truths are documented NPs. T9 transferred DEV +0.066 → LB +0.021, about a third.
+    * The p90 window (49k) is large. That is why Q350 tests the prefilter recall.
+    * Counted on canonical SMILES, so tautomer twins are not counted and the rate is a conservative estimate.
