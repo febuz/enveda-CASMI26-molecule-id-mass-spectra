@@ -4992,3 +4992,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **The 1B run** starts only if, in addition, solo 100M → 300M ≥ +0.01 and 300M passes the gate. A flat curve stops at the best size.
     * GeMS pretraining and the MassBank / unambiguous-MULTIPLEX arms are ablations at 100M/300M, after the pilot.
   * **Order (owner).** The launcher only starts after the submission flag of today's slot (V27e), and after Pad57-T has released the GPUs.
+* *Result A2b (Pad57 BiEnc fine-tuned on same-mass PubChem window negatives): gate not met* (Claude, 28-11, 19:04 UTC; node2 ``runs/L350F/a2b_eval``).
+
+  * **Training.** 155,136 spectra / 79,973 identities (69% enveda timsTOF); 2 epochs; InfoNCE loss 0.55 → 0.23.
+  * **Results on the same 297 FRESHDEV windows** (A2 → A2b):
+
+    * BiEnc alone: MRR@25 0.199 → **0.261**, recall@25 0.529 → 0.613;
+    * tri: 0.308 → 0.332;
+    * **fusion with v7: 0.377 → 0.365** (paired Δ −0.011, lo90 −0.024, hi90 +0.001; 43 wins / 40 losses).
+  * **Reading.** The fine-tune strengthens Pad57 on its own, but makes it more similar to v7, so the fusion gains less. The JEPA head and the fusion weights were not re-fitted.
+  * **Decision.** Gate (fusion ≥ A2 + 0.01) not met. V26g keeps the original Pad57. A cross-fitted re-weighting is possible later, but is not a priority.
