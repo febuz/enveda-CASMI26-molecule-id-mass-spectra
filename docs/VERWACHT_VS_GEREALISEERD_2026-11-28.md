@@ -1,0 +1,56 @@
+# Verwacht tegen gerealiseerd: fingerprintfout (RMSE) en MRR@25
+
+Bijgehouden door Claude; laatste stand 28-11-2026, 09:05 UTC. Elke regel krijgt zijn realisatie zodra de meting binnen is. Bronnen: de AUDIT, de verdict-JSON's op node2 en het officiële Kaggle-klassement.
+
+**Drie meetniveaus, niet onderling vergelijkbaar:**
+
+- **(A) Fingerprintmodel:** bit-RMSE (lager is beter) en isomeer-MRR@25 op achtergehouden identiteiten.
+- **(B) DEV-pijplijn:** de E5-route op FRESHDEV, uitgedrukt in dLB.
+- **(C) Publiek klassement:** MRR@25, op een van de 5.843 teams.
+
+## A. Fingerprintmodellen (gepaard, K ≤ 3)
+
+| Model | Bit-RMSE | Δ RMSE | Isomeer-MRR@25 | Δ MRR@25 | Verwacht | Gerealiseerd |
+|---|---:|---:|---:|---:|---|---|
+| prod (V23a) | 0,0822 | – | 0,635 | – | – | basis |
+| FP4 (prod + v5) | 0,0817 | −0,0005 | 0,647 | +0,012 | – | gemeten |
+| V6 | 0,0790 | −0,0027 | 0,712 | +0,065 | – | gemeten |
+| **v7** (TF 12 rondes) | **0,0778** | **−0,0012** t.o.v. V6 | **0,735** | **+0,023** t.o.v. V6 | lo90 > 0 | **gehaald** (lo90 +0,019) |
+| v8 (TF 24 rondes) | 0,0765 | −0,0013 t.o.v. v7 | 0,762 | +0,027 t.o.v. v7 | FRESHDEV ≥ +0,003 | **niet gehaald:** FRESHDEV −0,001 / −0,007 (overfit op het keuzecohort) |
+| **DreaMS-B b1** (7 lagen, onderste 4 bevroren, Bruker-adaptief) | volgt | volgt | volgt | ≥ +0,010 t.o.v. v7 | ≥ +0,010, lo90 > 0 (schone blinde set) | *loopt; dev 0,287 → 0,334 na 2 van 12 epochs* |
+| DreaMS-B b1x (+ publieke sets, onderzoek) | volgt | volgt | volgt | volgt | b1x − b1 | *start na b1; gescheiden* |
+| **S8B** (Qwen3-8B LoRA, generatief) | n.v.t. | – | hit@25 | – | ≥ 3% exacte treffer@25 | *start na b1* |
+
+Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRESHDEV-kolom (B) als beslissend.
+
+## B. DEV-pijplijn (FRESHDEV, E5_M1, gepaard)
+
+| Wijziging | dLB verwacht | dLB gemeten | lo90 |
+|---|---:|---:|---:|
+| V25c (V6 TF/MLP) t.o.v. de E5-basis | – | +0,0102 | +0,0020 |
+| + CSI-log-odds (S1d) t.o.v. V25c | – | +0,0048 … +0,0052 | −0,0006 |
+| V25c, V6 → v7 | ≥ +0,003 | **+0,0037** | −0,0027 |
+| S1d, V6 → v7 | ≥ +0,003 | **+0,0065** | +0,0013 |
+| S1d-v7 t.o.v. de E5-basis | – | +0,0215 | +0,0123 |
+| v8 i.p.v. v7 (S2a1) | > 0 | −0,0013 | −0,0083 |
+
+## C. Publiek klassement (MRR@25)
+
+| Inzending | Verwacht (venster) | Gerealiseerd | Δ t.o.v. de vorige beste |
+|---|---|---:|---:|
+| V23b | – | 0,359 | – |
+| V25d | – | 0,365 | +0,006 |
+| V25c v2 | – | 0,371 | +0,006 |
+| V26a (+ CSI) | [0,365; 0,381], verwacht ≈ 0,372 | **0,377** | **+0,006** (overdracht ≈ 1,15× DEV) |
+| V26c (S2a1 + v7) | [0,35; 0,40] | *PENDING* | |
+| **V26e** (V26a met v7) | [0,371; 0,389], verwacht ≈ 0,381–0,384 | *PENDING* | |
+
+## D. Kandidatenruimte (L350 / Q350)
+
+| Meting | Verwacht | Gerealiseerd |
+|---|---|---|
+| L350 regeneratie, 1 stap | – | 46,7% |
+| L350 regeneratie, 2 stappen | ≥ +5 pp t.o.v. 1 stap | **58,0%** (+11,3 pp) |
+| L350 kandidaten totaal | 350 M | **361,5 M** |
+| Q350: recall@1000 bij sparse 4096-opslag | gelijk aan exact | **gelijk** (0,801), 22× sneller |
+| L350 effect op MRR@25 (DEV-pijplijn) | +0,005 … +0,015 op het LB | *nog te meten* |
