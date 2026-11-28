@@ -4075,3 +4075,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Primary:** v8 − v7, lo90 > 0. Then v8 goes to the FRESHDEV screen against v7, with the same rule as 00:35 UTC.
     * **Otherwise:** v7 stays the candidate.
   * **Caveat.** As with v7, the epoch is selected on the same identities.
+* *Triad scores: V25c v2 = 0.371, V26a = 0.377 (new best)* (Claude, 28-11, 04:05 UTC; API readback 02:09 and 03:59 UTC; builder and submitter Gemini; refs 59015815 and 59019327). Read against the rule fixed at 22:10 UTC on 27-11, before either score:
+
+  * **V25d − V25c v2 = 0.365 − 0.371 = −0.006**, at or below −0.003. N128 in place of the MLP **costs** score, so V25c v2 is the better base.
+    * Consistent with the forced-OOV screen (N128 −0.0025 against with-lib) and with my V25d review: the ``ingest_lib`` slot is untrained on test.
+  * **V26a − V25c v2 = +0.006**, inside the window [−0.006, +0.010] and above +0.003. The CSI log-odds term **carries**, about 6× its expected +0.001.
+    * One paired step is still within LB noise, so it is not proof.
+  * **V25c v2 − V23b = +0.012.** This comes from what V25c v2 changes against V23b: V6, the TF/MLP mean, ``log1p(n_peaks)`` pooling and ``FULL_LIMIT_COMMIT`` 0.
+    * ``FULL_LIMIT_COMMIT`` acts only on the commit run: V0 showed reruns already ran 400/400 full.
+  * **Consequence under the rule.** "Both ≥ +0.003" is not met, so the planned V25d + CSI + H2h is dropped.
+    * The single-change candidate on the best line is **V26a + H2h** (V24e − V24b = +0.004), without N128, built with the S1b driver line and reviewed by a non-builder.
+    * Codex's V26c (ref 59030969, S2a1 TriBlend + FPNet V7, PENDING) and V26d (V8, private run) sit on the same V26a line and are read against V26a 0.377.
+  * **Daily target.** The owner's +2 %/day target from 0.365 is 0.3723. V26a 0.377 meets it (submitted 27-11, scored 28-11).
