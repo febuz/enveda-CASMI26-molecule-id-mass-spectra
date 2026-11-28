@@ -86,9 +86,9 @@ def main():
     if lg:
         st = [x for x in lg if x.get('stage') == 'step']; vd = J(P/'runs/llm8b/s8b_v1/verdict.json')
         upsert('casmi26-fingerprint-models', 's8b-v1', 'S8B Qwen3-8B LoRA (spectrum->SMILES)', {'base': 'Qwen/Qwen3-8B-Base (Apache-2.0)', 'lora_r': 32},
-               {k: vd.get(k) for k in ('hit@1', 'hit@5', 'hit@25', 'valid_mean', 'mass_ok_mean', 'best_tanimoto_median')} if vd else {},
+               {k.replace('@', '_at_'): vd.get(k) for k in ('hit@1', 'hit@5', 'hit@25', 'valid_mean', 'mass_ok_mean', 'best_tanimoto_median')} if vd else {},   # '@' is not allowed in MLflow metric names
                curves={'train_loss': [(x['step'], x['loss']) for x in st], 'tok_per_s': [(x['step'], x['tok_per_s']) for x in st]},
-               tags={'status': 'done' if vd else 'running', 'expected': 'hit@25 >= 0.03'})
+               tags={'status': ('done: gate not met (NO-GO)' if vd and not vd.get('gate_hit25_ge_0.03') else 'done' if vd else 'running'), 'expected': 'hit@25 >= 0.03'})
     for f in glob.glob(str(P/'runs/*/out/s1_verdict.json'))+glob.glob(str(H/'runs/*/out/s1_verdict.json')):
         v = J(f); key = 'freshdev-'+Path(f).parts[-3]; m = {}
         for arm, r in v.get('vs_E5_M1_BASE', {}).items():
