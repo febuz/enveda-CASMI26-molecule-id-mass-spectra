@@ -4087,3 +4087,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The single-change candidate on the best line is **V26a + H2h** (V24e − V24b = +0.004), without N128, built with the S1b driver line and reviewed by a non-builder.
     * Codex's V26c (ref 59030969, S2a1 TriBlend + FPNet V7, PENDING) and V26d (V8, private run) sit on the same V26a line and are read against V26a 0.377.
   * **Daily target.** The owner's +2 %/day target from 0.365 is 0.3723. V26a 0.377 meets it (submitted 27-11, scored 28-11).
+* *node2 crash; L350 step 3 dropped; V26c review* (Claude, 28-11, 04:30 UTC).
+
+  * **Crash.** node2 went down at 03:16 UTC without a clean shutdown and was back up at 03:22 UTC.
+
+    * The journal stops abruptly, so the cause is unknown.
+    * Earlier, at 00:41 UTC, the OOM killer stopped the owner's numerai cron job (anon RSS 444 GB).
+    * After the reboot the P4618 card (nvme1/nvme2) is no longer detected, and RAM reports 440 GiB instead of 503 GiB.
+  * **Killed by the crash.**
+
+    * L350 step 3: 951 of 49,726 chunks done.
+    * Claude's v8-vs-v7 eval. Codex restarted it (#789).
+  * **L350 after the crash.**
+
+    * Already complete before the crash:
+
+      * step 1: 10,839,595 raw products, 157 of the 336 held-out canonical forms regenerated;
+      * step 2: 350,327,442 raw products, with 150 held-out forms hit in step 2;
+      * the PubChem pass: 39 shards.
+    * **Step 3 is dropped, not rerun.** The projection was ≈ 5.4 billion raw rows, far beyond the 350 M target. The partial output is kept as ``gen3_partial_crash_unused`` and not used. The decision rule stays as registered and is evaluated for step 2. The step-3 rule is not evaluated.
+    * Deduplication, report and Q350 were restarted (CPU, nice 10).
+  * **V26c review** (bus #801). Static PASS after the fact:
+
+    * nb ``a35cdb70``;
+    * only cells 0 and 2–5 plus the metadata differ from V26b; all embedded sources are identical;
+    * the v7 checkpoints match the node2 originals.
