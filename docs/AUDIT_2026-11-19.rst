@@ -4969,3 +4969,26 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * If the HDF5 holds per-spectrum MassIVE IDs (MSV), keep only CC0 datasets. If not, the owner accepts the residual compilation risk (MIT plus the CC0 default).
     * A with/without-GeMS ablation is mandatory in the M9 pilot.
   * **Open.** The HDF5 provenance fields still need to be checked after the usage limit resets.
+* *Pre-registration CAS9: own ranking model, scaling pilot* (Claude, 28-11, 18:53 UTC; owner: "ga verder en maak dit unieke model met codenaam CAS9"; plan ~/.claude/plans/wiggly-dreaming-knuth.md part B, there called M9).
+
+  * **Design.** The lessons from S8B (0/300) are built in:
+
+    * rank, do not generate;
+    * numeric Fourier peak and neutral-loss embeddings, plus a **pairwise mass-difference attention bias** (|m_i − m_j| Fourier features → per-head bias, shared across layers);
+    * a dual tower with the BiEncJEPA API: InfoNCE with hard same-formula isomer batches, plus 0.3 JEPA, plus 0.5 fingerprint-BCE (4096) as an auxiliary head;
+    * Bruker augmentation and timsTOF ×3 (as in Pad57-T);
+    * trained from scratch, 3 epochs, warmup and cosine.
+  * **Sizes** (spectrum tower / total): 30M 35/47M, 100M 110/149M, 300M 314/411M, 1B 1033/1263M.
+
+    * Smoke test: bf16 forward/backward with padding is finite.
+    * Code: experiments/cas9/cas9_pilot.py (derived from worker_pad57_t.py); launcher: run_cas9_pilot.sh.
+  * **Evaluation.** Paired, on the same 4,947 blind identities as Pad57:
+
+    * TriModal with CAS9 in place of BiEnc, against the locked TriModal (also on the timsTOF stratum);
+    * solo CAS9 against solo BiEnc.
+  * **Gates.**
+
+    * Per size: TriModal(CAS9) − locked ≥ +0.005 with lo90 > 0.
+    * **The 1B run** starts only if, in addition, solo 100M → 300M ≥ +0.01 and 300M passes the gate. A flat curve stops at the best size.
+    * GeMS pretraining and the MassBank / unambiguous-MULTIPLEX arms are ablations at 100M/300M, after the pilot.
+  * **Order (owner).** The launcher only starts after the submission flag of today's slot (V27e), and after Pad57-T has released the GPUs.
