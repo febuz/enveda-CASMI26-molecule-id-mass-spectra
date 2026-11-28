@@ -4609,3 +4609,20 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Result.** ``free -g``: total **1,428 GiB** (was 440).
   * **Swap.** A swap file on DAX ext4 is impossible (``swapon`` gives EINVAL), so there is no swap.
   * **MLflow** restarted from ``/mnt/pmem1/casmi26/mlflow`` on 127.0.0.1:5026 (HTTP 200).
+* *Pre-registration M6 pilot (3D geometry / MMFF energetics)* (Claude, 28-11, 15:55 UTC; before the run).
+
+  * **Context.** The owner shared an external V24 plan with M6, an M-generator and a 17-layer transformer. Much of it has already been measured:
+
+    * DreaMS-B: NO-GO;
+    * L350 generation: dilutes;
+    * S8B de novo: 0/300;
+    * the TF is already 6 layers with fmax 5.3;
+    * spectrum↔structure plus a fragmentation model: this is Pad57, with V26f pending.
+
+    The data has no ion-mobility/CCS column, so M6 features are structure-only and can act only as a prior.
+  * **Test.** ``experiments/node2_20261127/m6_pilot.py`` runs on the 297 FRESHDEV queries, using PubChem rows from the L350-F prefilter top-300.
+
+    * Features: ETKDGv3 with 8 conformers, MMFF94s; E_min and E-spread per heavy atom, Rg, asphericity, NPR1/2, top-5 Coulomb-matrix eigenvalues.
+    * Model: features z-scored within the query; pointwise logistic regression, grouped 5-fold CV by query.
+    * Arms: BASE (prefilter score) against M6 (BASE plus the features).
+  * **Gate.** MRR@25 delta ≥ +0.005 and paired-bootstrap lo90 > 0. If not met, M6 is not built further.
