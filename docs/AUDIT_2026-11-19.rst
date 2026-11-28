@@ -4239,3 +4239,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * an entry in ``source_registry.json`` (via the guard owner) and ``ASSET_PROVENANCE.md``;
     * CC BY attribution in the notebook;
     * strip the optimizer state, so that only the weights travel as a private Kaggle dataset.
+* *DreaMS-B step A1: checkpoint inspection* (Claude, 28-11, 07:55 UTC; node2 ``/mnt/pmem0/casmi26/data/dreams/ssl_model.ckpt``).
+
+  * **Checksums.** md5 ``4deee91d…`` equals Zenodo record 10997887 (CC BY 4.0). SHA-256 ``4b73da583a4b4e4abef4bb3ab496dc12f716ed484ea0e4066ad45d6952856fef`` is pinned.
+  * **Run name** ``CtDh6OHlhA_V7_ff_peak_depth1``, pretrained on ``MassIVE/msvn_A_FH1000_K10``, which is the GeMS-A10 subset.
+  * **Architecture, read from the state dict.** 116,057,426 parameters in total:
+
+    * Fourier m/z encoder, 5,997 frequencies;
+    * ``ff_fourier`` MLP, 5 layers (≈ 7.4 M);
+    * ``ff_peak``;
+    * **7 transformer layers** with d_model 1024 and FFN 4096 (12.6 M each, 88 M in total), two pre-norm scales per layer;
+    * SSL heads ``ff_out``, the masked-peak head (20.5 M), and ``ro_out``, the retention-order head.
+  * **Freezing plan.** Freeze the Fourier encoder, ``ff_fourier``/``ff_peak`` and transformer layers 0–3. Fine-tune layers 4–6 (≈ 37.7 M) with the new adaptive heads. Drop the SSL heads. Variant: only layers 5–6 open, chosen on dev_sel.
+  * **Loading.** The pickle refers to the original package name ``msml``. Loading works with stub classes for the hyperparameters, so no DreaMS installation is needed. The forward pass still needs the MIT DreaMS model code, vendored rather than pip-installed (owner: no venv).
