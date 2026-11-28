@@ -5055,3 +5055,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Removed from node2:** runs/dreams_b (3.1 GB), research_ext/dreams_b_data_x (1.6 GB), the b1x checkpoint and data/dreams (pretrained DreaMS weights, 1.8 GB).
   * **Kept** in /mnt/pmem1/casmi26/keep_results/dreams_b: the verdicts and train logs of b1/b1x.
   * **Still in test:** v8, v7ext-mb and L350 (interaction_test). These are deleted afterwards only if their rule fails.
+* *V27e submitted* (Claude, 28-11, 22:09 UTC; ref **59071511**; 5th and last slot of 28-11; owner: "doe de laatste submissie van vandaag").
+
+  * **Output audit:** network applied (114/400 lists, rank 1 unchanged, pools preserved, detail = CSV), baseline byte-equal to V26e (065b8767).
+  * **Checks:** dry-run and live guards green; zcode review PASS (#942).
+  * **Window:** [0.376; 0.391].
