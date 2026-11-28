@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().pare
 BASE_DIR = ROOT/'experiments/v26e_v26a_fpnetv7_20261128/kaggle/casmi26-v26e-v26a-fpnet-v7'
 V26F_REG = ROOT/'experiments/pad57_v26e_trimodal_20261128/kaggle/casmi26-v26f-v26e-pad57-trimodal/source_registry.json'
 OVERLAY = ROOT/'experiments/pad57_v26e_trimodal_20261128/pad57_overlay.py'; DRIVER = HERE/'casmi_final_v26g.py'
-OUT_DIR = HERE/'kaggle/casmi26-v26g-v26e-x7-pad57'; SLUG = 'casmi26-v26g-v26e-x7-pad57'
+OUT_DIR = HERE/'kaggle/casmi26-v26g-v26e-x7-pad57'; SLUG = 'casmi26-v26g-v26e-x7-pad57-fusion'   # the slug Kaggle assigned on push (title-derived)
 ASSET = 'develuse/casmi26-pad57-trimodal-node2-20261128'; V6_ID = 'develuse/casmi26-v24-fpnet-v6-highres-gpu'
 CAND = 'V26g-V26e-X7Pad57Fusion-N2000'; POLICY_DIR = ROOT/'experiments/final_notebook'
 
