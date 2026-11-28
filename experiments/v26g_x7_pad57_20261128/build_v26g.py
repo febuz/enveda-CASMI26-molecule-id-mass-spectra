@@ -96,7 +96,8 @@ def main():
     pol = sp.validate_sources(refs_all, reg); st = pol.get('status') or pol.get('source_policy') or ('passed' if pol.get('ok', True) else 'failed'); assert st == 'passed', pol
     snap = sps.validate_snapshot_policy(p, refs_all, reg, pol); assert snap['matches_logged_snapshot'] and snap['reachable_approvals_unchanged'], snap
     nb_sha = sha(p.read_bytes())
-    man = {'candidate': CAND, 'kernel_slug': SLUG, 'notebook_sha256': nb_sha, 'base': 'V26e nb 62d3bbe7 (public 0.381, ref 59042373)',
+    reg_path = OUT_DIR/'source_registry.json'
+    man = {'candidate': CAND, 'kernel_slug': SLUG, 'notebook_sha256': nb_sha, 'registry_path': str(reg_path.relative_to(ROOT)), 'registry_sha256': sha(reg_path.read_bytes()), 'base': 'V26e nb 62d3bbe7 (public 0.381, ref 59042373)',
            'driver_sha256': drv_sha, 'overlay_sha256': ovl_sha, 'asset': ASSET, 'baseline_delta_guard': 'passed', 'source_policy': st,
            'snapshot_guard': 'passed', 'builder': 'claude', 'single_change': 'X7 H1 top-300 selection by Pad57 fusion over top-2000 (flag-gated)',
            'unit_test': 'node2 test_pad57_rescore_node2.py: 37 FRESHDEV windows, driver MRR@25 0.464 vs A2 fus 0.467 vs v7 0.403; failure path raises -> H1 fallback'}
