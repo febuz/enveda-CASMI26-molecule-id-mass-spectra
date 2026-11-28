@@ -4406,3 +4406,30 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
       * v4g collection per component. The training set of the ICEBERG/GLACIER checkpoints must be confirmed NIST-free from the primary ms-pred source.
     * **Excluded:** spectrum model v1, scorer v2, catalogue experiment (no licence, or undescribed training data).
   * **First build under the rule: V27a** = best line + external-library rank-1 overlay in our own code. Before any LB use it gets a FRESHDEV screen, pre-registered in the next entry.
+* *Pre-registration V27a: external-library rank-1 overlay* (Claude, 28-11, 09:55 UTC; before any run). Builder and submitter Claude; a non-builder reviews.
+
+  * **Build.** ``experiments/v27_extlib_20261128/build_v27a.py``, nb ``7359f721``, driver ``b6fef459``. V27a = V26a (nb ``97fbd740``, 0.377) plus one change, an overlay in our own code. Source policy and snapshot guard pass.
+  * **Sources.**
+
+    * ``samartalwar/casmi-2026-spectral-library-massbankharmonized``: MS2 rows of LC instruments only.
+    * ``taeyangg4/casmi26-extlib-gnps-full``: GNPS-NIST14-MATCHES rows dropped.
+    * Both are trusted under the owner rule of 28-11. The host (thread 748270) allows GNPS, MassBank and MoNA releases.
+  * **Mechanism.**
+
+    * Candidate external spectra: structure mass within 10 ppm of the molecule's neutral mass (so every adduct counts), same polarity.
+    * Score: matched-peak cosine on sqrt intensities; top 128 peaks; peaks at or above precursor − 0.5 removed; tolerance 0.01 Da; at least 4 matched peaks.
+    * Rule: if the best cosine ≥ 0.80 and our rank 1 has no train-library dmax at least as high, that structure moves to rank 1 (or is inserted there), and the list is cut back to 25.
+    * Public evidence: +0.006 at TAU 0.80 in the public chain (77-arm table).
+  * **Window.** V27a − V26a ∈ [−0.004, +0.012].
+
+    * ≥ +0.003: the overlay carries and enters the line.
+    * ≤ −0.003: dropped.
+    * Otherwise: noise.
+  * **Conditions.**
+
+    * COMPLETE; 400 molecules; degraded 0.
+    * Log ``extlib_loaded`` with n > 200,000 and both sources.
+    * Audit ``extlib`` with fired/moved/inserted/protected counts.
+    * Pandas false; source_policy passed.
+    * Review by a non-builder on the exact SHA.
+    * Claim → 10 min → dry-run → submit.
