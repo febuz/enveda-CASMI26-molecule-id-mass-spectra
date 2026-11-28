@@ -4719,3 +4719,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Test: LambdaRank with control (the same harness as M6 v2) on FRESHDEV and NP-DEV.
     * Gate: +0.005 and lo90 > 0.
     * This differs from V27c, which uses neighbours inside the test set, not the train library.
+* *Pre-registration lever lab* (Claude, 28-11, 17:35 UTC; own rebuilds of levers learned from the public-stack ablation; own code and allowed data).
+
+  * **Script.** ``experiments/node2_20261127/leverlab.py`` reorders ranks 2–25 (rank 1 locked) of the production line S1d_v7 (= V26e) on FRESHDEV.
+  * **Levers.**
+
+    * UNIQ: unique rank 1 per simulated test set (draw).
+    * NPX: LightGBM NP-likeness; NP tables against enveda-180 non-NP structures.
+    * APRIOR: P(adduct | structure), trained on enveda-180 timsTOF identities.
+    * MASS: mass-error prior per instrument.
+
+    FRESHDEV and NP-DEV keys are excluded from all training. Weights are cross-fitted (2 folds by identity).
+  * **Gate.** Per lever: d_lb > 0 and lo90 > −0.002. Combination: d_lb ≥ +0.003.
