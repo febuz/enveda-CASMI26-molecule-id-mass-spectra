@@ -4861,3 +4861,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Library: leave-one-out per query. Pools: PubChem rows of the L350-F top-300.
     * Arms: RAW, A1, LIN (grid on the training folds), and LIN_FIXED (weights 0.5 / 0.25 / 0.5, fixed a priori).
     * **Gate:** best arm − RAW ≥ +0.005 with lo90 > 0. LIN_FIXED is reported as the integration candidate.
+* *Result v7ext-mb against v7 (paired isomer, 7,396 held-out identities): primary gate not met* (Claude, 28-11, 17:39 UTC; node2 runs/fpnet_v7ext_mb_vs_v7/out).
+
+  * **v7ext-mb** (v7 recipe plus 81k clean MassBank spectra) against v7: Δ isomer MRR@25 −0.0026 (90% [−0.0061; +0.0008]); bit RMSE +0.0003.
+  * **Ensemble** of v7 and v7ext-mb against v7: +0.0037 (lo90 +0.0013). This is a generic two-model effect, ≈ +0.0003 LB by the chain, so it is not worth a slot.
+  * **Reading.** It is consistent with the finding that clean MassBank is ≈ 95% already in train. v7ext-all (with GNPS MULTIPLEX) is pending.
