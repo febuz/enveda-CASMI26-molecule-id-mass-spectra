@@ -27,8 +27,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--root', type=Path, default=Path('/mnt/pmem0/casmi26/runs/L350F'))
     ap.add_argument('--v7', type=Path, default=Path('/home/knight2/casmi26/runs/fpnet_v7/out')); ap.add_argument('--train', type=Path, default=Path('/home/knight2/casmi26/data/train.parquet'))
     ap.add_argument('--fpnet-src', type=Path, default=Path('/mnt/pmem0/casmi26/src')); ap.add_argument('--groups', type=Path, nargs='+', required=True)
-    ap.add_argument('--workers', type=int, default=72); ap.add_argument('--k', type=int, default=300); a = ap.parse_args()
-    out = a.root/'prefilter'; out.mkdir(exist_ok=True)
+    ap.add_argument('--workers', type=int, default=72); ap.add_argument('--k', type=int, default=300)
+    ap.add_argument('--tag', default='prefilter'); a = ap.parse_args()   # --tag: output subdir (NP-DEV run: prefilter_npdev)
+    out = a.root/a.tag; out.mkdir(exist_ok=True)
     ipc0 = a.root/'layer_sorted.arrow'
     gen = (pl.concat([pl.read_parquet(f, columns=['smiles', 'mass']) for f in sorted(glob.glob(str(a.root/'layer/gen_*.parquet')))]).with_columns(pl.lit(0, pl.Int8).alias('src')) if not ipc0.exists() else None)
     pc = None if ipc0.exists() else pl.concat([pl.read_parquet(f, columns=['smiles_rd', 'mono_mass']).rename({'smiles_rd': 'smiles', 'mono_mass': 'mass'}) for f in sorted(glob.glob(str(a.root/'pubchem_q/pubchem_q_*.parquet')))]).drop_nulls('smiles').with_columns(pl.lit(1, pl.Int8).alias('src'))

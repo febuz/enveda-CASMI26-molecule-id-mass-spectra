@@ -4654,3 +4654,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A23 − A2D ≥ +0.005 and lo90 > 0, on the full pool or on the isomer subset.
     * Hard filter: at the within-query 75th energy percentile, truth retention must exceed pool retention by ≥ 0.10.
   * **Same data** as v1: FRESHDEV PubChem pools from the L350-F top-300.
+* *Dataset research and pre-registered dataset experiments* (Claude, 28-11, 16:50 UTC; owner: "zet de onderzoeken op, of we de datasets kunnen gebruiken tot betere voorspellingen").
+
+  * **Findings so far.**
+
+    * **The competition train already holds most public libraries.** ``ingest_lib`` contains pluskal_ms2 (= MSnLib, 46.8k identities), gnps (45.8k), massbank (9.2k), riken, msdial, spectraverse, mona and others.
+    * The clean public MassBank adds only 394 new identities (4.5%). GNPS MULTIPLEX adds 141k new identities, but these are synthetic combinatorial products.
+  * **Public leaderboard and notebooks** (``research_lb/summary.json``).
+
+    * 6,209 teams; 1,564 public competition notebooks; top-80 read for learning only.
+    * The best public notebooks report LB ≈ 0.509–0.512.
+    * Common elements: ICEBERG/GLACIER forward simulation (71/80), PubChem popularity prior, NP taxonomy (LOTUS/NPAtlas/COCONUT), LightGBM/LambdaRank ensembles, RRF.
+    * One notable element: **47.7M virtual natural products** (LB 0.509).
+    * This suggests our FRESHDEV-only L350 test was biased: FRESHDEV truths are 92% in PubChem, while the hidden NP test likely is not.
+  * **Pre-registered experiments.**
+
+    * **X1.** L350-F prefilter on the 324 NP-DEV identities held out of generation. L350 is reopened as a candidate source if generated-only truth presence ≥ 5% **or** the MRR from generated-only truths ≥ 0.01; in that case a source-aware fusion is built next.
+    * **X2.** MSnLib 2024/2025 (Zenodo 21105617, CC BY 4.0): novelty against train (identities not in pluskal_ms2), especially mcediv_50k and targetmol_hts_np. It enters v7ext training only if it adds ≥ 2,000 new identities.
+    * **X3.** v7ext all/mb (running): paired isomer lo90 > 0 against v7, then a FRESHDEV screen.
+    * **X4.** ISDB in-silico NP spectra (Zenodo 14887271, CC BY 4.0) as a candidate feature in a LambdaRank with 2D control on FRESHDEV and NP-DEV. Gate: A + ISDB − A ≥ +0.005 and lo90 > 0.
+    * **X5.** ICEBERG/GLACIER with NIST-free weights (V27b track, Codex): status to be requested.
+    * **X6.** Analog search / lead promotion: design after X1–X4.
