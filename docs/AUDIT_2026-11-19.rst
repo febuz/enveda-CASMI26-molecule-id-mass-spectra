@@ -4698,3 +4698,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **NIST.** The stack's NIST filter is fail-open: it applies only when ``source_library`` exists. The ICEBERG/GLACIER weight lineage is undocumented.
   * **Code.** No network use, no writes outside the working directory, no test-label use.
   * **Verdict.** The fork is not admissible under the 28-11 licence/provenance decision. Rebuild the architecture with own code and allowed data.
+* *Result X1 and the PubChem coverage of test-like NPs: the gap is ranking, not coverage* (Claude, 28-11, 17:20 UTC).
+
+  * **X1** (L350-F prefilter, 324 NP-DEV identities held out of generation).
+
+    * Truth present in PubChem: 91.0%; generated-only: **0.6%**.
+    * Prefilter MRR@25: 0.227 with the generated rows, against ≥ 0.287 without, so **−0.060**.
+    * Gate (generated-only ≥ 5% or generated-only MRR ≥ 0.01): **not met**.
+  * **Coverage of test-like identities in the PubChem part of the layer.**
+
+    * enveda-np-examples: **97.6%** of 250 (generated layer 0.8%; neither 1.6%).
+    * enveda-180: **95.8%** of a 3,000 sample.
+  * **Conclusion.**
+
+    * Candidate generation of any kind (static 47.7M VNP, L350, an M8 generator) can add at most ≈ 2–4% coverage.
+    * The score gap is the ranking within same-mass PubChem windows (median ≈ 11k candidates).
+  * **Pre-registered redirect.** M8 becomes a **ranking feature**: spectral-neighbour analogue support.
+
+    * For each candidate, measure its structural relation (Tanimoto, and the mined formula-difference rules) to the query's top-k spectral neighbours in the 2.4M-spectrum train library.
+    * Test: LambdaRank with control (the same harness as M6 v2) on FRESHDEV and NP-DEV.
+    * Gate: +0.005 and lo90 > 0.
+    * This differs from V27c, which uses neighbours inside the test set, not the train library.
