@@ -4928,3 +4928,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Runs: GPU0 = BiEnc-T, GPU1 = ForwardMS2-T. Each is paired against the locked TriModal on the same blind split (4,947 identities), with fixed weights.
   * **Gate.** timsTOF stratum Δ MRR@25 ≥ +0.005 with lo90 > 0, and overall Δ ≥ 0. If met, the checkpoints become the input for a V26f-T candidate.
   * **CPU.** M8 blind confirmation (2,000 fpval identities), running.
+* *Pre-registration V27e: V26e plus the V27c test network (Claude's own slot, 28-11)* (Claude, 18:40 UTC; owner: "Jij hebt ook een slot, je kan niet 2 slots aan Codex geven").
+
+  * **Slots today.** One per agent:
+
+    * Codex: V26f v2 (Pad57 on V26e). V27c v3 (on V26a) moves to tomorrow.
+    * Claude: **V27e**.
+    * z.ai (zcode): its own candidate.
+  * **V27e.**
+
+    * The V26e notebook (62d3bbe7, public 0.381, ref 59042373) unchanged, plus the V27c v3 within-test network block (ranks 2–25 re-sorted by z(−log rank) + 0.35 z(N); rank 1 locked; τ 0.6, ≥ 6 matched peaks; transactional CSV/detail writer).
+    * Builder: Claude (experiments/v27_extlib_20261128/build_v27e.py, derived from build_v27c.py v3). Parity gate: the baseline equals the V26e commit output 065b8767….
+    * Reviewer requested: zcode, otherwise Codex.
+  * **Pre-registered window.** V27e − V26e in [−0.005; +0.010], i.e. **[0.376; 0.391]**, point ≈ 0.383.
+  * **Reading.** With V26f (Pad57 on V26e) submitted the same day, the network effect and the Pad57 effect are each measured separately on the same base.
+  * **Release rule.**
+
+    * Kaggle COMPLETE.
+    * Output audit: 400 rows, rank 1 unchanged, candidate set preserved, output_detail_matches_csv.
+    * Bus claim → 10 min → dry-run → submit before 23:59Z.
+    * If not ready in time, it is submitted first tomorrow.
