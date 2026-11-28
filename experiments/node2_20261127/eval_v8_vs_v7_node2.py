@@ -41,8 +41,8 @@ NBITS, NPEAK, FRAG_BINS, LOSS_BINS = 4096, 64, 1500, 500
 ARCH_TF = {'d': 256, 'layers': 6, 'heads': 8, 'nfreq': 32, 'fmax': 5.3, 'fp32_embed': True, 'dropout': 0.12}
 ARCH_MLP = {'width': 3072, 'depth': 3, 'dropout': 0.25}
 
-WORK = Path('/home/knight2/casmi26/runs/fpnet_v8_vs_v7')
-V7DIR = Path('/home/knight2/casmi26/runs/fpnet_v8/out')   # NEW model = v8 (arm names V7_* = new, V6REAL_* = reference)
+WORK = Path(os.environ.get('EVAL_WORK', '/home/knight2/casmi26/runs/fpnet_v8_vs_v7'))   # v7ext (Claude 28-11): env-configurable
+V7DIR = Path(os.environ.get('NEW_DIR', '/home/knight2/casmi26/runs/fpnet_v8/out'))   # NEW model = v8 (arm names V7_* = new, V6REAL_* = reference)
 DATA = Path('/home/knight2/casmi26/data')
 OUT = WORK / 'out'
 for d in (DATA, OUT):
