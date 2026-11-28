@@ -189,7 +189,7 @@ Volgens de zero-trust-regel mag het pas in een inzending als jij het als gedecla
 
 Een volledig eigen herbouw van de voortraining is ook mogelijk (GeMS is publiek), maar kost vele GPU-dagen. Voor onderzoek op node2 is het onproblematisch. **De vraag aan jou:** mag DreaMS als gedeclareerde externe asset in een inzending?
 
-## 8. Aanvulling na B1 en de datapagina van de organisatoren (28-11, 08:15 UTC)
+## 8. Aanvulling na B1 en de datapagina van de organisatoren (28-11, 08:00 UTC)
 
 **Organisatoren (Data-pagina):**
 

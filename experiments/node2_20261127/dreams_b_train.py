@@ -26,7 +26,8 @@ import torch.nn.functional as F
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dreams_b_core as C
 assert 'pandas' not in sys.modules
-D = Path('/mnt/pmem0/casmi26/runs/dreams_b/data'); STATE = Path('/mnt/pmem0/casmi26/data/dreams/dreams_backbone_state.pt'); V7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out')
+D = Path(os.environ.get('DREAMS_B_DATA', '/mnt/pmem0/casmi26/runs/dreams_b/data'));   # b1x research: DREAMS_B_DATA=/mnt/pmem0/casmi26/research_ext/dreams_b_data_x
+STATE = Path('/mnt/pmem0/casmi26/data/dreams/dreams_backbone_state.pt'); V7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out')
 BUCKETS = (17, 33, 61)
 
 
@@ -76,7 +77,7 @@ def main():
     ap.add_argument('--lr-top', type=float, default=3e-5); ap.add_argument('--lr-head', type=float, default=1e-3); ap.add_argument('--tag', default='b1')
     ap.add_argument('--dev-ids', type=int, default=2500); a = ap.parse_args()
     import datetime; dist.init_process_group('nccl', timeout=datetime.timedelta(minutes=90)); r = dist.get_rank(); W = dist.get_world_size(); dev = torch.device(f'cuda:{r}'); torch.cuda.set_device(dev)
-    OUT = Path(f'/mnt/pmem0/casmi26/runs/dreams_b/{a.tag}'); OUT.mkdir(parents=True, exist_ok=True); T0 = time.monotonic()
+    OUT = Path(os.environ.get('DREAMS_B_OUT', '/mnt/pmem0/casmi26/runs/dreams_b'))/a.tag; OUT.mkdir(parents=True, exist_ok=True); T0 = time.monotonic()
     def log(**k):
         if r == 0:
             line = json.dumps({'t': round(time.monotonic()-T0), **k}, default=float); print(line, flush=True); open(OUT/'train.log', 'a').write(line+'\n')

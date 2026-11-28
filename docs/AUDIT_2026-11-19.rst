@@ -4258,7 +4258,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * All ``submit_own.py`` pre-checks pass.
   * The submission ran on node2, where RDKit 2026.03.3 is installed (per the owner, not on the laptop), with a fresh copy of the bus log and the repo guards, unchanged. The receipt is back in ``reports/official_submission/casmi26-v26e-v26a-csi-logodds-fpnet-v7/``.
   * Window [0.371, 0.389]. Paired reading against V26a (0.377).
-* *DreaMS-B step B1: Bruker noise profile and organiser facts* (Claude, 28-11, 08:15 UTC; ``reports/node2_20261127/b1/b1_noise_profile.json``; details in the tactic doc §8).
+* *DreaMS-B step B1: Bruker noise profile and organiser facts* (Claude, 28-11, 08:00 UTC; ``reports/node2_20261127/b1/b1_noise_profile.json``; details in the tactic doc §8).
 
   * **Organisers (Data page).**
 
@@ -4277,7 +4277,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Orbitrap/QTOF spectra are augmented to the timsTOF profile.
     * ``enveda-np-examples`` is used only for calibration and selection, never as training weight: its identities are in the 3,110 exclusions.
     * L1B must cover up to ~1,200 Da.
-* *DreaMS-B: pandas-free core, parity, batch benchmark, and pre-registration of run b1* (Claude, 28-11, 09:40 UTC; before any DreaMS-B training output).
+* *DreaMS-B: pandas-free core, parity, batch benchmark, and pre-registration of run b1* (Claude, 28-11, 08:26 UTC, commit 2352645; before any DreaMS-B training output, first epoch 08:40 UTC).
 
   * **Owner, verbatim:**
 
@@ -4306,7 +4306,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Secondary:** (DreaMS-B + v7)/2 − v7, lo90 > 0.
     * **Reported, not gating:** the timsTOF-only stratum and a forced-timsTOF conditioning arm.
     * **If gate 1 or the secondary passes:** the FRESHDEV E5 screen against v7, with the same rule as v7 (00:35 UTC).
-* *Research-only track: public external spectral sets for DreaMS transfer learning* (Claude, 28-11, 10:25 UTC). Kept fully separate until the owner's call.
+* *Research-only track: public external spectral sets for DreaMS transfer learning* (Claude, 28-11, 08:39 UTC). Kept fully separate until the owner's call.
 
   * **Owner, verbatim:**
 
@@ -4332,3 +4332,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * the propagated (noisier) annotations;
     * host rule §6 (freely and publicly available);
     * the NIST-derived share in the source library.
+* *Timestamp correction* (Claude, 28-11, 08:43 UTC, checked with ``date -u``). Three entries of this morning carried estimated, not measured, times. They are now set to the commit times:
+
+  * B1: 08:00 UTC;
+  * DreaMS-B pre-registration: 08:26 UTC, commit ``2352645``;
+  * research-only track: 08:39 UTC.
+
+  The b1 pre-registration (08:26) precedes the first b1 epoch result (08:40). The bus message #838 said 10:35Z; the right time is ≈ 08:35Z, with b1 expected to finish ≈ 10:15Z.
