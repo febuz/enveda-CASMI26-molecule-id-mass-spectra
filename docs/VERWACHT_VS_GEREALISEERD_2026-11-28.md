@@ -43,7 +43,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 | V25c v2 | – | 0,371 | +0,006 |
 | V26a (+ CSI) | [0,365; 0,381], verwacht ≈ 0,372 | **0,377** | **+0,006** (overdracht ≈ 1,15× DEV) |
 | V26c (S2a1 + v7) | [0,35; 0,40] | **0,377** | 0 (gelijk aan V26a) |
-| **V26e** (V26a met v7) | [0,371; 0,389], verwacht ≈ 0,381–0,384 | *PENDING* | |
+| **V26e** (V26a met v7) | [0,371; 0,389], verwacht ≈ 0,381–0,384 | **0,381** | **+0,004** (venster geraakt; dagdoel 0,3784 gehaald) |
 
 ## D. Kandidatenruimte (L350 / Q350)
 
@@ -72,7 +72,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 
 | Onderdeel | Gemeten ontwikkelwinst | Verwachte LB-winst | 90%-interval | Status |
 |---|---|---:|---|---|
-| v7 in V26a (= V26e) | FRESHDEV +0,0065 | +0,0025 | −0,004 … +0,009 | ingediend, PENDING (gratis kalibratiepunt) |
+| v7 in V26a (= V26e) | FRESHDEV +0,0065 | +0,0025 | −0,004 … +0,009 | **gerealiseerd +0,004** (t = 0,62 voor dit paar) |
 | Pad 5+7 als blendterm | isomeer +0,093 t.o.v. V6 (≈ +0,07 t.o.v. v7) → FRESHDEV ≈ +0,011 … +0,020 | +0,004 … +0,008 | −0,003 … +0,020 | FRESHDEV-screen nodig |
 | L350 als kandidatenbron | voorfilter FRESHDEV: ongewogen ≤ −0,052; met perfecte bronprior ≤ +0,001 | **≈ 0** (eerdere +0,008 … +0,018 ingetrokken) | – | eerst NP-DEV-meting; geen 1-miljardbouw zonder positief NP-DEV-resultaat |
 | S8B-generator | hit@25 volgt om 14:15 UTC; ΔDEV ≈ 0,55 · h · 0,3 | bij h = 5%: ≈ +0,001 | – | eerst blinde toets |

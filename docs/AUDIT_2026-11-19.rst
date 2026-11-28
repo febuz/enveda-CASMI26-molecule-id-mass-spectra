@@ -4565,3 +4565,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * GNPS: MULTIPLEX-SYNTHESIS, CC0, 194,652 rows. Its annotations come from the synthesis design, a propagated library type, so it gets a separate with/without test.
   * **Declined.** The owner's alternative, mixing NIST content so its origin is untraceable, was declined by Claude and is not built. NIST stays fully excluded.
   * **Expected value**, measured and unchanged: on DreaMS-B the full public set gave +0.012 isomer MRR. For v7 or class-1 library matching, the LB effect is still to be measured on FRESHDEV.
+* *Score V26e* (ref 59042373, 28-11; seen 14:31 UTC): **0.381**.
+
+  * **V26e is V26a with V6 replaced by v7.** It is the best score so far, and the daily +2% target (0.37842) is met.
+  * **Against the pre-registration.**
+
+    * Window [0.371; 0.389]: **hit**.
+    * Expected point value: estimate-method E +0.0025 → 0.3795. The section C range was 0.381–0.384. Both are within the noise.
+    * Realised +0.004 against V26a (0.377).
+  * **Calibration of the score-type transfer factor.** This pair gives t = 0.004 / 0.0065 = **0.62**, inside the prior interval of 0.38 ± 0.33. It is the fifth score-type pair, and the pooled t_score moves up somewhat. ΔLB is quantised to 0.001 at the display level, so this single pair carries ±0.0005 rounding.
