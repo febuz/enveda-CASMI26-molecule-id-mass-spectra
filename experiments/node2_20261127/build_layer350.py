@@ -112,7 +112,7 @@ def _run_expand(a, parents, step, sites, out):
 
 
 def cmd_gen1(a):
-    R = a.root/'runs/L350'; R.mkdir(parents=True, exist_ok=True)
+    R = a.root/'runs'/a.tag; R.mkdir(parents=True, exist_ok=True)
     cat = pl.read_parquet(a.root/'data/ensemble_assets/coconut_catalog.parquet', columns=['smiles', 'raw_key']).with_columns(pl.lit('coconut_catalog').alias('src'))
     q = pl.read_parquet(next(a.root.glob('data/quantized_np/**/meta.parquet')), columns=['smiles', 'ik14']).rename({'ik14': 'raw_key'}).with_columns(pl.lit('quantized_np').alias('src'))
     cat = pl.concat([cat, q]).drop_nulls('smiles').unique('smiles', maintain_order=True); sm = cat['smiles'].to_list(); rk = cat['raw_key'].to_list()
@@ -131,7 +131,7 @@ def cmd_gen1(a):
 
 def cmd_genN(a, step):
     """Step k on the unique step-(k-1) products, minus the parents and minus every earlier step's products."""
-    R = a.root/'runs/L350'; known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
+    R = a.root/'runs'/a.tag; known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
     p = pl.scan_parquet(str(R/f'gen{step-1}/part_*.parquet')).select('smiles').unique()
     for s_ in range(1, step-1):
         p = p.join(pl.scan_parquet(str(R/f'gen{s_}/part_*.parquet')).select('smiles').unique(), on='smiles', how='anti')
@@ -140,7 +140,7 @@ def cmd_genN(a, step):
 
 
 def cmd_dedup(a):
-    R = a.root/'runs/L350'; out = R/'layer'; out.mkdir(exist_ok=True); known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
+    R = a.root/'runs'/a.tag; out = R/'layer'; out.mkdir(exist_ok=True); known = pl.DataFrame({'smiles': json.loads((R/'parents_canon.json').read_text())})
     parts = [f for k in (1, 2, 3) for f in sorted(glob.glob(str(R/f'gen{k}/part_*.parquet')))]; pcq = R/'pubchem_q'; tot = 0
     for lo in range(0, 2000, 50):
         dst = out/f'gen_{lo:04d}.parquet'
@@ -161,7 +161,7 @@ def cmd_dedup(a):
 def cmd_report(a):
     from rdkit import Chem
     from rdkit.Chem.Descriptors import ExactMolWt
-    R = a.root/'runs/L350'; hold = json.loads((R/'holdout_canon.json').read_text()); meta = json.loads((R/'gen1_meta.json').read_text())
+    R = a.root/'runs'/a.tag; hold = json.loads((R/'holdout_canon.json').read_text()); meta = json.loads((R/'gen1_meta.json').read_text())
     H = {k: (json.loads((R/f'gen{k}/hits.json').read_text()) if (R/f'gen{k}/hits.json').exists() else []) for k in (1, 2, 3)}
     s1 = {x[0] for x in H[1]}; s12 = s1 | {x[0] for x in H[2]}; s123 = s12 | {x[0] for x in H[3]}
     by_rxn = {}
@@ -187,6 +187,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['pubchem', 'gen1', 'gen2', 'gen3', 'dedup', 'report'])
     ap.add_argument('--root', type=Path, default=Path('/mnt/pmem0/casmi26')); ap.add_argument('--workers', type=int, default=72)
     ap.add_argument('--chunk', type=int, default=500); ap.add_argument('--sites1', type=int, default=2); ap.add_argument('--sites2', type=int, default=2); ap.add_argument('--sites3', type=int, default=1)
-    ap.add_argument('--max-mass', type=float, default=1000.); ap.add_argument('--holdout-keys', type=Path, default=Path('/mnt/pmem0/casmi26/src/t9_np_dev_keys.json'))
+    ap.add_argument('--max-mass', type=float, default=1000.); ap.add_argument('--tag', default='L350'); ap.add_argument('--holdout-keys', type=Path, default=Path('/mnt/pmem0/casmi26/src/t9_np_dev_keys.json'))
     a = ap.parse_args(); log(stage='start', cmd=a.cmd, workers=a.workers)
     {'pubchem': cmd_pubchem, 'gen1': cmd_gen1, 'gen2': lambda a: cmd_genN(a, 2), 'gen3': lambda a: cmd_genN(a, 3), 'dedup': cmd_dedup, 'report': cmd_report}[a.cmd](a)
