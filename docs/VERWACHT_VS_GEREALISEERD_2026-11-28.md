@@ -85,3 +85,41 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 - het is een tweede scoreterm-punt met een groot effect.
 
 Daarna wordt $t$ opnieuw geschat. L350 en S8B, de kandidatenbronnen, worden geschat met $t_{cand}$, en die schatting verbetert pas met hun eigen inzending.
+
+## F. Validatie van de FRESHDEV-controle tegen echte inzendingen (28-11, 17:55 UTC)
+
+Zes inzendingen uit dezelfde pijplijnfamilie zijn gemeten met hetzelfde FRESHDEV-harnas (E5_M1-basis, cand_lb 0,30566). Bronnen:
+
+- `s1v7/out/s1_verdict.json` op node2;
+- `reports/v26b_s2a1_refs_validation_20261127/s2a1_refs_verdict.json`;
+- `reports/fpnet_v8_freshdev_20261128/fpnet_v8_freshdev_verdict.json`;
+- de Kaggle-API.
+
+| Inzending | Arm | ΔFRESHDEV | LB | ΔLB t.o.v. V23b |
+|---|---|---:|---:|---:|
+| V23b | E5_M1-basis | 0 | 0,359 | 0 |
+| V25c v2 | V25c_Tanimoto_V6TF_MLP | +0,0102 | 0,371 | +0,012 |
+| V25d | V25d_N128_with_lib | +0,0113 | 0,365 | +0,006 |
+| V26a | S1d_Blend_Tan_LogOdds | +0,0150 | 0,377 | +0,018 |
+| V26e | S1d_v7_Blend | +0,0215 | 0,381 | +0,022 |
+| V26c | S2a1_v7_TriBlend | +0,0241 | 0,377 | +0,018 |
+
+**Uitkomst**
+
+- **Helling** ΔLB / ΔFRESHDEV: **0,91** (door de oorsprong); OLS 0,87 met intercept +0,0008.
+- **Correlatie:** Pearson r = 0,90, Spearman 0,84.
+- **Fout:** restspreiding 0,0040 LB; leave-one-out-RMSE 0,0047.
+- **Richting:** goed in **11 van 11 paren met |ΔF| ≥ 0,004**, maar in maar 1 van 3 paren met |ΔF| < 0,004. De twee fouten zijn V25c tegen V25d (ΔF +0,0011) en V26e tegen V26c (ΔF +0,0026).
+- **Vensters:** alle drie de vooraf vastgelegde vensters zijn geraakt (V26a, V26c, V26e).
+
+**Oordeel**
+
+- FRESHDEV voorspelt richting en grootte **goed voor verschillen vanaf ongeveer 0,004** (≈ 1,5 molecuul op het LB). Onder 0,004 is het een muntworp.
+- De schatmethode uit §E onderschatte de overdracht voor scoretermen: **t ≈ 0,9 (0,6–1,2) in plaats van 0,38**. Dat getal kwam uit kleine, losse stappen, waarin de ruis overheerste.
+
+**Regels vanaf nu**
+
+1. Kleine hefbomen (verwacht < 0,004, zoals UNIQ, APRIOR en MASS) worden niet los ingediend, maar **gebundeld**. Een bundel gaat pas naar het LB bij ΔFRESHDEV ≥ +0,004 met lo90 > 0.
+2. Voor fijnere beslissingen: het grotere FRESHDEV-panel van Codex (train-only, 1.000 identiteiten, 10k cluster-bootstrap) als tweede meting.
+3. Kandidaatbronnen en NP-specifieke hefbomen dekt deze validatie niet: FRESHDEV-waarheden komen uit de trainingsset en staan voor 92% in PubChem. Daarvoor is NP-DEV nodig.
+4. **Beperkingen:** n = 6, allemaal uit één familie (de E5-lijn), en de inzendingen zijn mede op FRESHDEV gekozen, dus de helling kan licht optimistisch zijn.

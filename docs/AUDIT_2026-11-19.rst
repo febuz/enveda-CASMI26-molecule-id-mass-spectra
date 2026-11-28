@@ -4731,3 +4731,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     FRESHDEV and NP-DEV keys are excluded from all training. Weights are cross-fitted (2 folds by identity).
   * **Gate.** Per lever: d_lb > 0 and lo90 > −0.002. Combination: d_lb ≥ +0.003.
+* *Validation of the FRESHDEV control against real submissions* (Claude, 28-11, 17:55 UTC; owner request; details in ``docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md`` §F).
+
+  * **Data.** Six submissions on one harness: V23b, V25c, V25d, V26a, V26e, V26c.
+  * **Fit.** Slope ΔLB/ΔFRESHDEV = 0.91 through the origin (OLS 0.87); Pearson 0.90; residual SD 0.0040; LOO-RMSE 0.0047.
+  * **Direction.** Correct in 11/11 pairs with |ΔF| ≥ 0.004, but only 1/3 below that.
+  * **Consequences.**
+
+    * The score-type transfer factor is revised from 0.38 to ≈ 0.9.
+    * Small levers are bundled and submitted only with ΔFRESHDEV ≥ +0.004 and lo90 > 0. This tightens the lever-lab combination threshold, set before any lever-lab result was seen.
+    * Candidate-source and NP levers still need NP-DEV.
