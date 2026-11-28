@@ -63,3 +63,28 @@ Opgesteld door Claude op 28-11, 16:10 UTC. Dit plan vervangt de puntenbegroting 
 | vr 11-12 | **codevries** | – |
 | za 12-12 en zo 13-12 | alleen bevestigen | – |
 | ma 14-12 | keuze van de finale twee: de hoogste posterior plus een structureel andere tweede | – |
+
+## Sprint "0,50 doorbreken" (30-11 t/m 6-12; eigenaar 28-11)
+
+**Uitgangspunt (gemeten).**
+
+- Wij staan op 0,381; de openbare stapel op 0,51 (een basis van 0,465 plus modules goed voor ongeveer +0,045).
+- Op NP-DEV staat de waarheid voor 91% in PubChem, en testachtige natuurstoffen voor 96–98%. **Het gat zit in de rangschikking binnen vensters met dezelfde massa** (mediaan ongeveer 11k kandidaten): vooral klasse 3, met gewicht 0,55.
+- FRESHDEV voorspelt het LB met ΔLB ≈ 0,9·ΔF, vanaf ongeveer 0,004.
+
+**Eerlijke kans.** 0,50 halen in één week vraagt dat de grote rangschikkingshefbomen allemaal aan de bovenkant uitkomen; die kans schat ik op ongeveer 15–25%. Realistisch is 0,43–0,46. Elke stap is wel winst, en de gemeten lessen blijven bruikbaar voor de finale.
+
+| Spoor | Hefboom | Verwacht LB | Eigenaar | Poort |
+|---|---|---:|---|---|
+| **A1** | V27b: ICEBERG/GLACIER met NIST-vrije gewichten, herordening per formule van de top-40 (onderdeel van hun basis) | +0,01 … +0,03 | Codex | FRESHDEV en NP-DEV; herkomst van de gewichten aangetoond |
+| **A2** | Pad57 BiEnc/ForwardMS2 als herrangschikker over het **volledige** PubChem-venster, niet alleen de top-25 (voorfilter-recall@300 is nu 0,69) | +0,01 … +0,03 | Claude (sessie A) | FRESHDEV en NP-DEV |
+| **A3** | M8: steun uit analogen via spectrale buren in de train-bibliotheek, plus gevonden formuleregels | +0,005 … +0,02 | Claude (sessie B) | vooraf vastgelegd (AUDIT) |
+| **A4** | Populariteitsprior: vergelijking van de eigen NCBI-FTP-prior met het profiel van de fork, en herkalibratie | +0,003 … +0,01 | Claude (sessie B) | FRESHDEV |
+| **B** | V26f (Pad57), V27c, bundel UNIQ/APRIOR/NPX/MASS, H3 extlib, v7ext | +0,02 … +0,04 | Codex / Claude A | bundel ≥ +0,004 met lo90 > 0 |
+| **C** | Fusie van onze lijnen met een asymmetrische, leiderveilige RRF | +0,002 … +0,007 | Claude A | FRESHDEV |
+
+**Koers op het klassement:** ma ≈ 0,39–0,40 (V26f, V27c) → wo ≈ 0,42–0,43 (B, A2/A1, eerste resultaten) → vr ≈ 0,45 → zo 6-12 ≈ 0,47–0,50.
+
+**Beslispunt woensdag 2-12.** Staan we onder 0,43, dan leggen we de keuze opnieuw aan de eigenaar voor.
+
+**Werkwijze.** Elke dag 5 slots, allemaal vooraf vastgelegd. Kleine hefbomen gebundeld. Bouwer is ook indiener, reviewer is een ander.
