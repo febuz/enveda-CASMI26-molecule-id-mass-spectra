@@ -46,6 +46,11 @@ def feats(smiles):
     return out, ok
 
 
+ADDUCT_DM = {'[M+H]+': 1.007276, '[M-H]-': -1.007276, '[M+Na]+': 22.989218, '[M+NH4]+': 18.033823, '[M+K]+': 38.963158, '[M+CH2O2-H]-': 44.998201,
+             '[M+Cl]-': 34.969402, '[M-H2O+H]+': -17.003289, '[M]+': -0.000549}
+MEASURED = __import__('os').environ.get('A2_MASS') == 'measured'; CAP = int(__import__('os').environ.get('A2_CAP', '0'))   # Codex #926 replay
+
+
 def z(x):
     return (x - x.mean()) / (x.std() + 1e-9)
 
@@ -73,6 +78,9 @@ def main():
             if tm is None:
                 continue
             Chem.RemoveStereochemistry(tm); tcan = Chem.MolToSmiles(tm, isomericSmiles=False); mass = ExactMolWt(tm)
+            if MEASURED:   # production-like window: neutral mass from the measured precursor and adduct (median over spectra)
+                nm = [float(r['precursor_mz']) - ADDUCT_DM[r['adduct']] for r in T.take(list(rows_of[str(mid)])).to_pylist() if r['adduct'] in ADDUCT_DM and r['precursor_mz']]
+                mass = float(np.median(nm)) if nm else mass
             lo, hi = np.searchsorted(M, mass*(1-10e-6)), np.searchsorted(M, mass*(1+10e-6))
             keep = np.flatnonzero(SRC[lo:hi] == 1); sm = SM.slice(lo, hi-lo).gather(keep).to_list() if len(keep) else []
             rec = {'mid': mid, 'window': len(sm), 'present': tcan in set(sm)}
@@ -105,8 +113,12 @@ def main():
                     sf += w*torch.cat([fw(xm[s:s+2048], mt.expand(min(2048, len(xm)-s), -1)) @ qbin for s in range(0, len(xm), 2048)]).numpy(); tw += w
             sb, sj, sf = sb/tw, sj/tw, sf/tw; tri = 0.6*z(sb) + 0.3*z(sj) + 0.4*z(sf); fus = z(v7) + tri
             ti = sm.index(tcan)
+            if CAP:   # V26g cap: fusion only over the v7 top-CAP, z within it; the truth outside the cap is a miss for fus/tri
+                top = np.argsort(-v7)[:CAP]; inside = np.zeros(len(v7), bool); inside[top] = True
+                fus_c = np.full(len(v7), -np.inf); fus_c[top] = z(v7[top]) + 0.6*z(sb[top]) + 0.3*z(sj[top]) + 0.4*z(sf[top]); fus = fus_c
+                rec['in_cap'] = bool(inside[ti])
             for nm, s in (('v7', v7), ('bi', sb), ('jepa', sj), ('fw', sf), ('tri', tri), ('fus', fus)):
-                rec[nm] = int((s > s[ti]).sum()) + 1
+                rec[nm] = None if not np.isfinite(s[ti]) else int((s > s[ti]).sum()) + 1 + int(((s == s[ti]).sum() - 1) // 2)   # ties: average position
             res.append(rec)
             if qi % 25 == 0:
                 log(stage='queries', done=qi+1, of=len(Qs), window=len(sm), **{k: rec.get(k) for k in ('v7', 'tri', 'fus')})
