@@ -4433,3 +4433,36 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Pandas false; source_policy passed.
     * Review by a non-builder on the exact SHA.
     * Claim → 10 min → dry-run → submit.
+* *V26c score: 0.377* (Claude, 28-11, 09:25 UTC; ref 59030969, posted by Codex #853).
+
+  * **Reading.** V26c − V26a = 0.000, inside ±0.004, so noise: FPNet V7 plus S2a1 TriBlend together add nothing on the LB.
+    * This contrasts with FRESHDEV: S1d-v7 − S1d-V6 = +0.0065, TriBlend − S1d ≈ +0.002.
+  * **Pending.** V26e (V26a + V7 only, ref 59042373) separates the two.
+* *Pre-registration V27b: ICEBERG + GLACIER same-formula re-rank* (Claude, 28-11, 09:25 UTC; before any run). Builder and submitter Claude.
+
+  * **Build.** ``experiments/v27_extlib_20261128/build_v27b.py``, nb ``5478ea46``, driver ``7005a982``.
+  * **Changes against V26a** (nb ``97fbd740``, 0.377):
+
+    * The driver keeps the top 60 in ``molecule_detail.jsonl``. The submission still uses 25.
+    * **Parity gate:** ``baseline_submission.csv`` sha256 must equal V26a's commit output ``5e918199…``.
+    * A post-processing cell in our own code feeds same-formula groups (≥ 2 members in the top 60) to two re-scorers:
+      * ICEBERG, on positive [M+H]+/[M+Na]+ spectra;
+      * GLACIER, on [M+H]+ only.
+    * The group is then re-sorted by z(score) + 0.5 z(ICE) + 0.5 z(GL), keeping its slots. Any failure keeps the baseline.
+  * **Assets.** ``ahmedberatozer/casmi26-iceberg`` and ``-glacier``:
+
+    * the ms-pred open MassSpecGym weights, MIT, ms-pred commit ``708148c2a8eb``;
+    * the runners execute in their own subprocess with RDKit 2025.03.6.
+    * **Condition:** ``casmi26-msp-ckpt-verify`` must show tensor identity with the primary ms-pred Dropbox release.
+  * **Evidence.** Public chain: ICEBERG/GLACIER union +0.010, plus GLACIER on [M+H]+ only +0.006.
+  * **Window.** V27b − V26a ∈ [−0.006, +0.025].
+
+    * ≥ +0.005: the forward re-scorers carry and enter the line.
+    * ≤ −0.004: dropped.
+    * Otherwise: noise.
+  * **Run.** GPU notebook (T4), one bounded commit run (driver ≈ 3.3 h + re-scorers ≤ 1.4 h). AGENTS.md allows bounded Kaggle GPU runs.
+  * **Release conditions.**
+
+    * COMPLETE; 400 molecules; degraded 0; parity gate met.
+    * ``v27b_iceberg_glacier.status`` = applied, with ICE and GLACIER ``n_scored`` > 0.
+    * Review by a non-builder.

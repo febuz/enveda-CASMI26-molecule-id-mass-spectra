@@ -34,7 +34,7 @@ for kn, kp in kag.items():
             ps = sd(pp)
         except Exception as e:
             continue
-        common = [n for n in ks if n in ps and hasattr(ks[n], 'shape')]
+        common = [n for n in ks if n in ps and hasattr(ks[n], 'shape') and hasattr(ps[n], 'shape') and tuple(ks[n].shape) == tuple(ps[n].shape)]
         if not common:
             continue
         eq = sum(bool(torch.equal(ks[n], ps[n])) for n in common)
