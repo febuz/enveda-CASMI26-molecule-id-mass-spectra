@@ -72,7 +72,10 @@ def query_fps(a):
         for r in pl.read_parquet(f).to_dicts():
             groups[r['mid']] = (r['key'], [int(x) for x in r['rows']])
     excl = set(json.loads((a.v6/'fpnet_excluded_identities.json').read_text()))
-    keys = {k for k, _ in groups.values()}; assert keys <= excl, f'{len(keys-excl)} FRESHDEV keys not excluded from V6'
+    keys = {k for k, _ in groups.values()}
+    import hashlib as _h   # fold safety: excluded identities, or the fpval validation cohort (sha256(ik14+'fpval')%100<3) that FPNet never trains on
+    fpval = {k for k in keys if int.from_bytes(_h.sha256((k+'fpval').encode()).digest()[:8], 'big') % 100 < 3}
+    assert keys <= (excl | fpval), f'{len(keys-excl-fpval)} query keys neither excluded nor fpval (not fold-safe)'
     want = sorted({r for _, rs in groups.values() for r in rs}); pos = {r: i for i, r in enumerate(want)}
     pf = pq.ParquetFile(a.train); has_ce = 'collision_energy_ev' in pf.schema_arrow.names
     cols = ['inchikey14', 'normalized_smiles', 'ionization_mode', 'adduct', 'precursor_mz', 'ms2_mzs', 'ms2_normalized_intensities'] + (['collision_energy_ev'] if has_ce else [])
