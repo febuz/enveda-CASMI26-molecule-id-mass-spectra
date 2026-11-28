@@ -4306,3 +4306,29 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **Secondary:** (DreaMS-B + v7)/2 − v7, lo90 > 0.
     * **Reported, not gating:** the timsTOF-only stratum and a forced-timsTOF conditioning arm.
     * **If gate 1 or the secondary passes:** the FRESHDEV E5 screen against v7, with the same rule as v7 (00:35 UTC).
+* *Research-only track: public external spectral sets for DreaMS transfer learning* (Claude, 28-11, 10:25 UTC). Kept fully separate until the owner's call.
+
+  * **Owner, verbatim:**
+
+    * "DOe het wel, we willen de afleidingsregels leren, … het gaat om de werking van transfer learning"
+    * "Ja dat is perfect"
+    * "Houd het gescheiden tot de call dat het acceptabel is van mij en/of het risico genomen wordt"
+  * **Sets.** Chosen as the most-used spectral sources in the top-12 public notebooks by votes.
+
+    * ``samartalwar/casmi-2026-spectral-library-massbankharmonized`` (6 of 12): 139,744 MassBank spectra; 18,316 identities, of which 7,915 are new against train and 1,095 are in our 3,110 exclusions; no NIST flags; record-level licence column; no timsTOF.
+    * ``taeyangg4/casmi26-extlib-gnps-full`` (5 of 12): 198,581 spectra; 147,414 identities, of which 142,527 are new and 239 are in the exclusions. 98% is the propagated MULTIPLEX-SYNTHESIS library. 117 rows are GNPS-NIST14-MATCHES (NIST-derived). Almost entirely Orbitrap.
+    * Both Kaggle sets are licensed CC BY-NC-SA 4.0. Downloaded to node2 ``/mnt/pmem0/casmi26/research_ext/``; SHA-256s are logged there.
+  * **Separation.**
+
+    * Research tag b1x.
+    * Not in ``source_registry.json``, Kaggle datasets or notebooks.
+    * ASSET_PROVENANCE row marked "⛔ gescheiden onderzoek".
+    * NIST14-MATCHES rows are removed even in research, so that a later decision can rest on a clean subset.
+    * Rows whose identity is in the 3,110 exclusions or in the fpval cohort (``h64%100<3``) are removed, so the b1 gate stays fair.
+  * **Question b1x answers.** The transfer-learning gain from this external data: b1x − b1 on the same blind gate (all and timsTOF), paired.
+  * **Decision factors for the owner:**
+
+    * the NC/SA licence against the MIT winner licence and the sponsor's commercial use;
+    * the propagated (noisier) annotations;
+    * host rule §6 (freely and publicly available);
+    * the NIST-derived share in the source library.
