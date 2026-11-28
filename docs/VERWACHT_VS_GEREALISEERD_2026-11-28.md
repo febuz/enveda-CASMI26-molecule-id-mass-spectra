@@ -86,7 +86,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 
 Daarna wordt $t$ opnieuw geschat. L350 en S8B, de kandidatenbronnen, worden geschat met $t_{cand}$, en die schatting verbetert pas met hun eigen inzending.
 
-## F. Validatie van de FRESHDEV-controle tegen echte inzendingen (28-11, 17:55 UTC)
+## F. Validatie van de FRESHDEV-controle tegen echte inzendingen (28-11, 16:44 UTC)
 
 Zes inzendingen uit dezelfde pijplijnfamilie zijn gemeten met hetzelfde FRESHDEV-harnas (E5_M1-basis, cand_lb 0,30566). Bronnen:
 

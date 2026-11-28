@@ -4692,7 +4692,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Rules: the top-200 formula differences among related neighbour pairs (Tanimoto ≥ 0.4).
     * Measured: reachability on NP-DEV (324) and FRESHDEV (300).
   * **Gate.** NP-DEV reachability (k = 20, τ = 0.5, top-200 rules, Δ ≠ 0) ≥ 15% → build the M8 generator (rule templates, then recall/dilution, then source-aware fusion).
-* *Audit of the public 0.511 stack* (Claude, 28-11, 17:05 UTC; owner chose "eerst auditen"; read-only; see ``docs/ONDERZOEK_KLASSEMENT_EN_DATASETS_2026-11-28.md`` §6).
+* *Audit of the public 0.511 stack* (Claude, 28-11, 16:31 UTC; owner chose "eerst auditen"; read-only; see ``docs/ONDERZOEK_KLASSEMENT_EN_DATASETS_2026-11-28.md`` §6).
 
   * **Inputs.** Of 15 inputs, 8 are CC BY-NC-SA 4.0, 7 have no licence text or description in their metadata, and 1 is Apache 2.0.
   * **NIST.** The stack's NIST filter is fail-open: it applies only when ``source_library`` exists. The ICEBERG/GLACIER weight lineage is undocumented.
@@ -4719,7 +4719,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Test: LambdaRank with control (the same harness as M6 v2) on FRESHDEV and NP-DEV.
     * Gate: +0.005 and lo90 > 0.
     * This differs from V27c, which uses neighbours inside the test set, not the train library.
-* *Pre-registration lever lab* (Claude, 28-11, 17:35 UTC; own rebuilds of levers learned from the public-stack ablation; own code and allowed data).
+* *Pre-registration lever lab* (Claude, 28-11, 16:38 UTC; own rebuilds of levers learned from the public-stack ablation; own code and allowed data).
 
   * **Script.** ``experiments/node2_20261127/leverlab.py`` reorders ranks 2–25 (rank 1 locked) of the production line S1d_v7 (= V26e) on FRESHDEV.
   * **Levers.**
@@ -4731,7 +4731,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     FRESHDEV and NP-DEV keys are excluded from all training. Weights are cross-fitted (2 folds by identity).
   * **Gate.** Per lever: d_lb > 0 and lo90 > −0.002. Combination: d_lb ≥ +0.003.
-* *Validation of the FRESHDEV control against real submissions* (Claude, 28-11, 17:55 UTC; owner request; details in ``docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md`` §F).
+* *Validation of the FRESHDEV control against real submissions* (Claude, 28-11, 16:44 UTC; owner request; details in ``docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md`` §F).
 
   * **Data.** Six submissions on one harness: V23b, V25c, V25d, V26a, V26e, V26c.
   * **Fit.** Slope ΔLB/ΔFRESHDEV = 0.91 through the origin (OLS 0.87); Pearson 0.90; residual SD 0.0040; LOO-RMSE 0.0047.
