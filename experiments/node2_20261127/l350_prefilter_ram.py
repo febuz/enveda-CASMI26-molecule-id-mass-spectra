@@ -29,10 +29,16 @@ def main():
     ap.add_argument('--fpnet-src', type=Path, default=Path('/mnt/pmem0/casmi26/src')); ap.add_argument('--groups', type=Path, nargs='+', required=True)
     ap.add_argument('--workers', type=int, default=72); ap.add_argument('--k', type=int, default=300); a = ap.parse_args()
     out = a.root/'prefilter'; out.mkdir(exist_ok=True)
-    gen = pl.concat([pl.read_parquet(f, columns=['smiles', 'mass']) for f in sorted(glob.glob(str(a.root/'layer/gen_*.parquet')))]).with_columns(pl.lit(0, pl.Int8).alias('src'))
-    pc = pl.concat([pl.read_parquet(f, columns=['smiles_rd', 'mono_mass']).rename({'smiles_rd': 'smiles', 'mono_mass': 'mass'}) for f in sorted(glob.glob(str(a.root/'pubchem_q/pubchem_q_*.parquet')))]).drop_nulls('smiles').with_columns(pl.lit(1, pl.Int8).alias('src'))
-    lay = pl.concat([gen, pc]).sort('mass'); M = lay['mass'].to_numpy(); SM = lay['smiles']; SRC = lay['src'].to_numpy()
-    log(stage='layer_in_ram', rows=lay.height, generated=gen.height, pubchem=pc.height, est_GB=round(lay.estimated_size()/1e9, 1)); del gen, pc
+    ipc0 = a.root/'layer_sorted.arrow'
+    gen = (pl.concat([pl.read_parquet(f, columns=['smiles', 'mass']) for f in sorted(glob.glob(str(a.root/'layer/gen_*.parquet')))]).with_columns(pl.lit(0, pl.Int8).alias('src')) if not ipc0.exists() else None)
+    pc = None if ipc0.exists() else pl.concat([pl.read_parquet(f, columns=['smiles_rd', 'mono_mass']).rename({'smiles_rd': 'smiles', 'mono_mass': 'mass'}) for f in sorted(glob.glob(str(a.root/'pubchem_q/pubchem_q_*.parquet')))]).drop_nulls('smiles').with_columns(pl.lit(1, pl.Int8).alias('src'))
+    ipc = a.root/'layer_sorted.arrow'   # PMem as overflow memory: an uncompressed Arrow IPC file on the DAX filesystem, memory-mapped (no DRAM copy)
+    if not ipc.exists():
+        lay = pl.concat([gen, pc]).sort('mass'); lay.write_ipc(ipc.with_suffix('.tmp'), compression='uncompressed'); ipc.with_suffix('.tmp').rename(ipc)
+        log(stage='layer_built_in_dram_then_written_to_pmem', rows=lay.height, generated=gen.height, pubchem=pc.height, dram_GB=round(lay.estimated_size()/1e9, 1)); del lay
+    del gen, pc
+    lay = pl.read_ipc(ipc, memory_map=True); M = lay['mass'].to_numpy(); SM = lay['smiles']; SRC = lay['src'].to_numpy()
+    log(stage='layer_memory_mapped_from_pmem', rows=lay.height, file_GB=round(ipc.stat().st_size/1e9, 1))
     qa = argparse.Namespace(v6=a.v7, train=a.train, fpnet_src=a.fpnet_src, groups=a.groups); Qs = Q.query_fps(qa)   # v7 bundle in the V6 slot (same format)
     from rdkit import Chem
     from rdkit.Chem.Descriptors import ExactMolWt
