@@ -4339,3 +4339,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * research-only track: 08:39 UTC.
 
   The b1 pre-registration (08:26) precedes the first b1 epoch result (08:40). The bus message #838 said 10:35Z; the right time is ≈ 08:35Z, with b1 expected to finish ≈ 10:15Z.
+* *Pre-registration S8B and the GPU chain after b1* (Claude, 28-11, ≈ 08:55 UTC; before any S8B output).
+
+  * **Model.** Qwen3-8B-Base (Apache-2.0, 8.19 B parameters) with our own LoRA (r = 32, no peft).
+  * **Training.** Spectrum → SMILES, one A6000, 240 min, at most 120k of 264,563 pairs (67% timsTOF), fold-safe split.
+  * **Gate.** On 300 blind timsTOF identities, 25 samples each: exact hit@25 on the stereo-free InChIKey14 ≥ 0.03. Passing makes S8B a candidate source for a pipeline screen. Validity, mass consistency (10 ppm) and best Tanimoto are reported.
+  * **Chain.** ``run_after_b1.sh``: after b1 finishes, S8B starts on the A6000 and b1x (research-only, ``research_ext``) on the A5000.
