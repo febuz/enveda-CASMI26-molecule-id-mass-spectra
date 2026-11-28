@@ -4903,3 +4903,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The GNPS MULTIPLEX synthesis library (annotations from the synthesis design; synthetic combinatorial products) dilutes the natural-product signal.
     * H2 is closed. More public spectra do not improve FPNet; the gains have to come from ranking (A2/V26g, V26f, V27c).
   * **Note.** The first run of the FRESHDEV screen failed because of a worker bug (a comment swallowed a list comma), which was fixed and rerun.
+* *Pre-registration A2b: fine-tune Pad57 BiEnc on same-mass PubChem window negatives* (Claude, 28-11, 18:05 UTC; sprint "0,50 doorbreken"; before any A2b output).
+
+  * **Script.** ``experiments/node2_20261127/a2b_pad57_window_ft.py``, starting from bienc_jepa.pt.
+  * **Data.** 80k train identities. Excluded: the 3,110 exclusions (covering all FRESHDEV keys), the FRESHDEV/NP-DEV hold-out keys and the fpval cohort. Up to 2 spectra per identity, enveda-180 timsTOF preferred.
+  * **Loss.** InfoNCE over the truth plus 31 random same-mass PubChem decoys (±10 ppm, L350-F layer), plus in-batch negatives; τ 0.05; 2 epochs on the A6000.
+  * **Evaluation.** The A2 harness (FRESHDEV, 297 queries, full PubChem windows), with the fine-tuned BiEnc and the original ForwardMS2.
+  * **Gate.** fus MRR@25 ≥ A2 fus (0.377) + 0.01 with paired lo90 > 0 against A2 per query. If met, V26g2 = V26g with the fine-tuned BiEnc.
