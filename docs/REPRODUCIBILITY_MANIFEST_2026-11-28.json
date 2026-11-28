@@ -1,0 +1,142 @@
+[
+ {
+  "asset": "develuse/casmi26-audit-v4-analysis",
+  "type": "Kaggle kernel",
+  "generator": "experiments/audit_20261119/kaggle/casmi26-audit-v4-analysis/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, source:coconut",
+  "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+ },
+ {
+  "asset": "develuse/casmi26-audit-v4-np-train",
+  "type": "Kaggle kernel",
+  "generator": "experiments/audit_20261119/kaggle/casmi26-audit-v4-np-train/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, ensemble-assets, fragment-ablation-and-audit, canonical-structure-cache",
+  "evidence": "Own harness v4 NP TRAIN panels; experiments/audit_20261119/kaggle/casmi26-audit-v4-np-train"
+ },
+ {
+  "asset": "develuse/casmi26-canonical-structure-cache",
+  "type": "Kaggle kernel",
+  "generator": "experiments/campaign_20261117/kaggle/casmi26-canonical-structure-cache/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, source:coconut",
+  "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+ },
+ {
+  "asset": "develuse/casmi26-ensemble-assets",
+  "type": "local packer",
+  "generator": "package_assets.py (+ project_source.zip inside the asset)",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, source:coconut",
+  "evidence": "assets/manifest.json (120k reference spectra, 275,810 train keys, COCONUT catalogue; independent_of_test=True)"
+ },
+ {
+  "asset": "develuse/casmi26-fpnet-foldsafe-v5",
+  "type": "Kaggle kernel",
+  "generator": "experiments/fpnet_20261119/kaggle/casmi26-fpnet-foldsafe-v5/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, ensemble-assets, v4-identity-list, fresh-np-manifest",
+  "evidence": "Own FPNet MLP, fold-safe: 3,110 identities excluded (v4 list + fresh 1,200); experiments/fpnet_20261119/make_fpnet_jobs.py target v5; pinned in experi"
+ },
+ {
+  "asset": "develuse/casmi26-fpnet-foldsafe-v5-tf",
+  "type": "Kaggle kernel",
+  "generator": "experiments/fpnet_20261119/kaggle/casmi26-fpnet-foldsafe-v5-tf/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, ensemble-assets, v4-identity-list, fresh-np-manifest",
+  "evidence": "Own FPNet PeakTransformer, fold-safe: 3,110 identities excluded (v4 list + fresh 1,200); experiments/fpnet_20261119/make_fpnet_jobs.py target v5-tf; p"
+ },
+ {
+  "asset": "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+  "type": "node2 worker",
+  "generator": "experiments/v24_colab_proofs_20261126/worker_node2_a5000_fpnet_v7.py",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, fpnet-foldsafe-v5, fpnet-foldsafe-v5-tf",
+  "evidence": "reports/fpnet_v7_node2_20261127/run_manifest.json (worker sha 39fa96df verified; train sha 9423f90e; 3,110 exclusions)"
+ },
+ {
+  "asset": "develuse/casmi26-fragment-ablation-and-audit",
+  "type": "Kaggle kernel",
+  "generator": "kaggle/casmi26-fragment-ablation-and-audit/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra",
+  "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+ },
+ {
+  "asset": "develuse/casmi26-fresh-np-manifest",
+  "type": "Kaggle kernel",
+  "generator": "experiments/fresh_np_manifest/kaggle/casmi26-fresh-np-manifest/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, ensemble-assets, source:coconut, v4-identity-list, audit-v4-np-train",
+  "evidence": "Metadata-only fresh NP selection (DEV-1000 + CONFIRM-200 keys); experiments/fresh_np_manifest/select.py reads train, test adducts, coconut_catalog, v4"
+ },
+ {
+  "asset": "develuse/casmi26-h1b-nplike-llr",
+  "type": "Kaggle kernel",
+  "generator": "experiments/breakthrough_20261123/kaggle/casmi26-h1b-nplike-llr/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, source:coconut, source:pubchem, own-pubchem, ensemble-assets",
+  "evidence": "Own H1b Bernoulli LLR base rates + Ertl-style NP-likeness weights (own COCONUT+LOTUS+NPAtlas CC-BY-4.0 vs own PubChem); reports/h1b_nplike_llr_2026112"
+ },
+ {
+  "asset": "develuse/casmi26-h2e-rkfix",
+  "type": "Kaggle kernel",
+  "generator": "experiments/audit_20261119/kaggle/casmi26-h2e-rkfix/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, audit-v4-analysis, own-prior-fast, fragment-ablation-and-audit",
+  "evidence": "Own H2e ranker retrained with fix_rk (truth-row COCONUT leak removed from rk/fusion); E_spec drops coconut/rk/fusion entirely; Claude #285 verified re"
+ },
+ {
+  "asset": "develuse/casmi26-h2g-regularized-ranker",
+  "type": "Kaggle kernel",
+  "generator": "experiments/taxonomy_strategy_20261124/kaggle/casmi26-h2g-regularized-ranker/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, audit-v4-analysis, h2e-rkfix, own-prior-fast, fragment-ablation-and-audit, quantized-np-library",
+  "evidence": "Own regularized H2g ranker (5-fold TRAIN OOF CV winner R4_extratrees: oof_wmrr=0.53403 vs R0=0.52368, Owner Rule #341 H1 overfit gap cut from +48.99% "
+ },
+ {
+  "asset": "develuse/casmi26-library-asset",
+  "type": "Kaggle kernel",
+  "generator": "experiments/final_notebook/kaggle/casmi26-library-asset/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra",
+  "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+ },
+ {
+  "asset": "develuse/casmi26-np-expansion-full",
+  "type": "Kaggle kernel",
+  "generator": "experiments/audit_20261119/kaggle/casmi26-np-expansion-full/notebook.ipynb",
+  "inputs": "source:coconut",
+  "evidence": "Own reaction enumeration; experiments/candidate_expansion/build_np_expansion.py"
+ },
+ {
+  "asset": "develuse/casmi26-own-prior-fast",
+  "type": "Kaggle kernel",
+  "generator": "experiments/own_assets/kaggle/casmi26-own-prior-fast/notebook.ipynb",
+  "inputs": "source:pubchem, ensemble-assets",
+  "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+ },
+ {
+  "asset": "develuse/casmi26-own-pubchem",
+  "type": "Kaggle kernel",
+  "generator": "experiments/own_assets/kaggle/casmi26-own-pubchem/notebook.ipynb",
+  "inputs": "source:pubchem",
+  "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+ },
+ {
+  "asset": "develuse/casmi26-pad57-trimodal-node2-20261128",
+  "type": "node2 worker + asset packer",
+  "generator": "experiments/pad57_a100_worldmodel_20261126/worker_node2_home_pad57.py; experiments/pad57_v26e_trimodal_20261128/prepare_asset.py",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, v24-fpnet-v6-highres-gpu",
+  "evidence": "pad57_asset_manifest.json (worker sha 682e1e27 verified; train sha 9423f90e; 3,110 exclusions)"
+ },
+ {
+  "asset": "develuse/casmi26-quantized-np-library",
+  "type": "Kaggle kernel",
+  "generator": "experiments/taxonomy_strategy_20261124/kaggle/casmi26-quantized-np-library/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, source:coconut, ensemble-assets, h1b-nplike-llr, own-prior-fast",
+  "evidence": "Own 1-bit bit-packed multi-kingdom NP library (478,914 molecules from primary LOTUS CC-BY-4.0 + NPAtlas CC-BY-4.0 + COCONUT CC0); reports/quantized_np"
+ },
+ {
+  "asset": "develuse/casmi26-v24-fpnet-v6-highres-gpu",
+  "type": "Kaggle kernel",
+  "generator": "experiments/v24_kaggle_gpu_full_20261126/kaggle/casmi26-v24-fpnet-v6-highres-gpu/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, fpnet-foldsafe-v5, fpnet-foldsafe-v5-tf",
+  "evidence": "Owner's high-resolution FPNet V6 asset used as the baseline model during Pad57 training; worker/source manifest and output are in reports/v24_fpnet_v6"
+ },
+ {
+  "asset": "develuse/casmi26-v4-identity-list",
+  "type": "Kaggle kernel",
+  "generator": "experiments/audit_20261119/kaggle/casmi26-v4-identity-list/notebook.ipynb",
+  "inputs": "competition:enveda-CASMI26-molecule-id-mass-spectra, ensemble-assets",
+  "evidence": "InChIKey14 list of harness v4 identities (exclusion keys only); experiments/audit_20261119/kaggle/casmi26-v4-identity-list"
+ }
+]
