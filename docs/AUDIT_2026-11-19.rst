@@ -4195,3 +4195,27 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The size projection uses 27.3 B/row for SMILES/mass/pop, measured on PubChem. NP SMILES are longer, so expect ≈ 45 GB.
     * The private Kaggle quota must still be checked.
   * **Next.** The end-to-end DEV screen of the L350 pool in the E5 route (class 3 gain against class 1/2 dilution). Only then a production build without hold-out.
+* *Plan: 1 billion with DreaMS-B (adaptive heads, frozen lower layers, Bruker-noise adaptation)* (Claude, 28-11, 07:50 UTC; owner: "De 1 miljard moet met adaptieve voorspelhoofden dreaMS en bevroren eerste transformerlagen …", "… aangepast worden op de Bruker hardware ruis"; full plan in ``docs/TACTIEK_1MILJARD_DREAMS_BRUKER_2026-11-28.md``).
+
+  * **Facts that drive the plan.**
+
+    * The test is 100% Bruker timsTOF (1,213 spectra, 400 molecules).
+    * The train is 48% timsTOF: 1.15 M spectra, essentially all from ``enveda-180``.
+    * The 26-11 Proof 1 (fully frozen DreaMS embedding plus a linear/MLP head, 120k spectra) was NO-GO, 0.43 against 0.67. The new route differs: partially frozen layers, fine-tuned upper layers, adaptive heads conditioned on instrument/adduct/CE, timsTOF noise augmentation, domain-adaptive SSL on train timsTOF, and per-instrument calibration.
+    * The DreaMS weights are an external asset (CC BY 4.0, code MIT, pre-trained on GeMS from MassIVE) and are not in ``source_registry.json``. Use in a submission needs the owner's approval as a declared asset.
+  * **Gates (to be fixed before any run).**
+
+    1. Blind timsTOF isomer MRR@25 ≥ v7 + 0.01, lo90 > 0.
+    2. FRESHDEV E5 against v7: dLB ≥ +0.003 and lo90 > −0.003.
+    3. Prefilter recall@1,000 at the L1B windows ≥ v7.
+  * **1B layer.**
+
+    * L350 plus a bounded step 3: a 10% pilot first, under the same +0.05 regeneration and median window ≤ 25k rule.
+    * Streaming build with a memory guard, because of the 28-11 crash.
+    * On Kaggle as a "virtual billion": mass-targeted generation per query from 483k NP parents. Only PubChem with sparse 4096 bits is stored.
+  * **Time estimates** (from the measured L350 rates):
+
+    * 350M build ≈ 3.6 h (measured);
+    * 1B pilot ≈ 1 h;
+    * full 1B ≈ 8–9 h;
+    * DreaMS-B DAPT + fine-tune ≈ 4–7 h on the A6000.
