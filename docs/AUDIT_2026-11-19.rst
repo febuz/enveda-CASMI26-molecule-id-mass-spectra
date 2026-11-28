@@ -4910,3 +4910,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Loss.** InfoNCE over the truth plus 31 random same-mass PubChem decoys (±10 ppm, L350-F layer), plus in-batch negatives; τ 0.05; 2 epochs on the A6000.
   * **Evaluation.** The A2 harness (FRESHDEV, 297 queries, full PubChem windows), with the fine-tuned BiEnc and the original ForwardMS2.
   * **Gate.** fus MRR@25 ≥ A2 fus (0.377) + 0.01 with paired lo90 > 0 against A2 per query. If met, V26g2 = V26g with the fine-tuned BiEnc.
+* *Compute strategy for the night of 28→29-11 and pre-registration of Pad57-T* (Claude, 28-11, 18:33 UTC; owner: "nieuwe strategie voor de compute vannacht … waarom niet DreaMS met Bruker-ruis, bevroren lagen en bijtrainen richting een eigen 8B DreaMS?").
+
+  * **Why not an 8B DreaMS.**
+
+    * DreaMS-B was already built with exactly those ingredients: 116M parameters, 4 frozen layers, Bruker noise augmentation, adaptive FiLM heads. It reached blind 0.468 against v7 0.737. Its ensemble with v7 was −0.055, and the public data added only +0.012.
+    * Size is not the bottleneck. v7, a 6-layer d=256 TF with a few M parameters, beats the 116M model.
+    * No pretrained 8B spectral model exists. Training one compute-optimally needs ≈ 6·8e9·1.6e11 ≈ 7.7e21 FLOP (≈ 2 years on A6000+A5000), and more spectra than exist (≈ 2.7 B).
+    * S8B (Qwen3-8B LoRA) failed at 0/300.
+  * **What does work.** Pad57 TriModal (blind 0.808 against 0.715). The owner's transfer-learning idea is applied to it: **Pad57-T**.
+
+    * Start from the locked checkpoints (bienc_jepa.pt 4e2f51c8…, forward_ms2.pt 7b603120…).
+    * Freeze the peak/meta embedding and the lowest 3 of the 6 spectrum-encoder layers.
+    * Apply the DreaMS-B Bruker augmentation to non-timsTOF spectra (weak peaks 0.1–2%, ppm shift; p = 0.5).
+    * Weight the 1.15M timsTOF train spectra (enveda-180) ×3.
+    * Train 3 epochs at lr 1e-4 (BiEnc) / 1.5e-4 (Fwd). The epoch is chosen on dev_sel, with the locked model as the starting best.
+    * Runs: GPU0 = BiEnc-T, GPU1 = ForwardMS2-T. Each is paired against the locked TriModal on the same blind split (4,947 identities), with fixed weights.
+  * **Gate.** timsTOF stratum Δ MRR@25 ≥ +0.005 with lo90 > 0, and overall Δ ≥ 0. If met, the checkpoints become the input for a V26f-T candidate.
+  * **CPU.** M8 blind confirmation (2,000 fpval identities), running.
