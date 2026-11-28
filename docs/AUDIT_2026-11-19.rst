@@ -4277,3 +4277,32 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Orbitrap/QTOF spectra are augmented to the timsTOF profile.
     * ``enveda-np-examples`` is used only for calibration and selection, never as training weight: its identities are in the 3,110 exclusions.
     * L1B must cover up to ~1,200 Da.
+* *DreaMS-B: pandas-free core, parity, batch benchmark, and pre-registration of run b1* (Claude, 28-11, 09:40 UTC; before any DreaMS-B training output).
+
+  * **Owner, verbatim:**
+
+    * "Waarom heeft DreaMS pandas nodig? verander onze versie zo zodat het op pyspark/polars dataframes werkt"
+    * "Zorg ok dat de a5000 meewerkt, onderzoek hoe de training efficient gebatched kan worden"
+  * **Why DreaMS needs pandas.** Only in its data/IO/annotation utilities (``dreams/utils/{data,io,misc,…}``, ``api.py``, ``training/train.py``). The model layers themselves do not use pandas.
+  * **Our version.** ``experiments/node2_20261127/dreams_b_core.py`` is pure torch (MIT, attribution to Bushuiev et al.). Data handling is Polars/PyArrow (``dreams_b_prep.py``). No pandas, no Lightning, no DreaMS package import.
+
+    * **Parity** (``dreams_b_bench.py``, 256 real spectra, fp32): max |Δ| 1.0e-5, min cosine 0.9999999 against the original maths.
+    * **Faithful to the original:** padded positions are masked as query rows (uniform attention), not as keys, exactly as the pretrained model learned it.
+    * **Sanity:** same-identity embedding cosine 0.76 against 0.22 for random pairs (AUROC 0.97).
+  * **Batching benchmark** (training step, bf16, layers 0–3 frozen, 48.3 M trainable).
+
+    * **A6000:** 2,600 / 2,760 / 2,842 spectra/s at bs 256 / 512 / 1,024; 5,053 at N = 33 tokens.
+    * **A5000:** 2,358 / 2,441 / 2,509 at the same batch sizes; 4,420 at N = 33.
+    * The original attention path (4-D Graphormer tensor + einsum) is 1.58× slower.
+    * PCIe P2P: 20 GB/s, so a gradient sync costs about 5 ms on a 185–360 ms step.
+    * **Chosen:** DDP over both GPUs with uneven batches (544/480), length buckets 17/33/61, frozen layers under ``no_grad``.
+    * **Estimate:** ≈ 5–6 min per epoch over 2.3 M train spectra.
+  * **Run b1, pre-registered** (``dreams_b_train.py --bs 544,480 --epochs 12 --max-minutes 150 --n-frozen 4 --floor 0.001 --tag b1``).
+
+    * **Splits:** fold-safe, the 3,110 exclusions, 3-way split (dev_sel ``%100==0``, blind ``{1,2}``, train ``≥3``, the same train cohort as v7).
+    * **Training:** layers 4–6 open with layer-wise LR decay of 0.75 from 3e-5; FiLM conditioning on instrument, polarity, adduct and CE; head to 4096; BCE with timsTOF weight 2; timsTOF noise augmentation for non-timsTOF spectra; intensity floor 0.1%.
+    * **Selection:** the best epoch on dev_sel isomer MRR@25 (2,500 identities).
+    * **Gate 1 (primary):** blind isomer MRR@25, DreaMS-B − v7 ≥ +0.01 **and** lo90 > 0 (all blind identities, K ≤ 3, 2,000 bootstrap).
+    * **Secondary:** (DreaMS-B + v7)/2 − v7, lo90 > 0.
+    * **Reported, not gating:** the timsTOF-only stratum and a forced-timsTOF conditioning arm.
+    * **If gate 1 or the secondary passes:** the FRESHDEV E5 screen against v7, with the same rule as v7 (00:35 UTC).
