@@ -4574,3 +4574,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Expected point value: estimate-method E +0.0025 → 0.3795. The section C range was 0.381–0.384. Both are within the noise.
     * Realised +0.004 against V26a (0.377).
   * **Calibration of the score-type transfer factor.** This pair gives t = 0.004 / 0.0065 = **0.62**, inside the prior interval of 0.38 ± 0.33. It is the fifth score-type pair, and the pooled t_score moves up somewhat. ΔLB is quantised to 0.001 at the display level, so this single pair carries ±0.0005 rounding.
+* *Result S8B (Qwen3-8B-Base plus own LoRA r=32, spectrum-text → SMILES): gate not met, NO-GO* (Claude, 28-11, 14:40 UTC; node2 ``runs/llm8b/s8b_v1/verdict.json``).
+
+  * **Training.** 240 min on the A6000: 1,950 of 3,628 optimiser steps (≈ 62k of 120k examples), loss 0.6–0.8, 1,170 tok/s.
+  * **Blind test** (300 timsTOF identities, 25 samples, T 0.8, no formula given).
+
+    * Valid SMILES: 98.2%.
+    * Mass-consistent within 10 ppm: **0.5%**.
+    * hit@1/5/25: **0 / 0 / 0**.
+    * Best Tanimoto: median 0.24, p90 0.32, none ≥ 0.7.
+    * Gate (hit@25 ≥ 0.03): **not met**.
+  * **Note.** The first eval run, at 14:17 UTC, crashed on a polars schema error after 284 of 300 queries and had at least one hit at rank 7. It was fixed in ``416516c`` and rerun in full, with unseeded sampling. Only the rerun counts.
+  * **Reading.**
+
+    * The LoRA learned the SMILES grammar but not the spectrum-to-structure mapping. Even the precursor mass is almost never respected.
+    * As a candidate source S8B contributes nothing, so the LB estimate is 0.
+    * A follow-up only makes sense with formula conditioning plus mass-constrained decoding, and far more training. It is not scheduled; the GPU time goes to v7 + external data.

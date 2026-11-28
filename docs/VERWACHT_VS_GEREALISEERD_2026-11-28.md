@@ -19,7 +19,7 @@ Bijgehouden door Claude; laatste stand 28-11-2026, 14:05 UTC. Elke regel krijgt 
 | v8 (TF 24 rondes) | 0,0765 | −0,0013 t.o.v. v7 | 0,762 | +0,027 t.o.v. v7 | FRESHDEV ≥ +0,003 | **niet gehaald:** FRESHDEV −0,001 / −0,007 (overfit op het keuzecohort) |
 | **DreaMS-B b1** (7 lagen, onderste 4 bevroren, Bruker-adaptief) | – | – | 0,468 (blind) | −0,270 t.o.v. v7 | ≥ +0,010, lo90 > 0 (schone blinde set) | **niet gehaald** (NO-GO) |
 | DreaMS-B b1x (+ publieke sets, onderzoek) | – | – | 0,479 (blind) | +0,012 t.o.v. b1 | b1x − b1 | gemeten; onderzoek-only, gescheiden (besluit eigenaar open) |
-| **S8B** (Qwen3-8B LoRA, generatief) | n.v.t. | – | hit@25 | – | ≥ 3% exacte treffer@25 | *training klaar ≈ 14:05 UTC, blinde toets volgt* |
+| **S8B** (Qwen3-8B LoRA, generatief) | n.v.t. | – | hit@25 = 0 | – | ≥ 3% exacte treffer@25 | **niet gehaald** (98% geldige SMILES, 0,5% juiste massa; NO-GO) |
 
 Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRESHDEV-kolom (B) als beslissend.
 
@@ -75,7 +75,7 @@ Kanttekening: v7 en v8 kozen hun ronde op hetzelfde cohort. Daarom geldt de FRES
 | v7 in V26a (= V26e) | FRESHDEV +0,0065 | +0,0025 | −0,004 … +0,009 | **gerealiseerd +0,004** (t = 0,62 voor dit paar) |
 | Pad 5+7 als blendterm | isomeer +0,093 t.o.v. V6 (≈ +0,07 t.o.v. v7) → FRESHDEV ≈ +0,011 … +0,020 | +0,004 … +0,008 | −0,003 … +0,020 | FRESHDEV-screen nodig |
 | L350 als kandidatenbron | voorfilter FRESHDEV: ongewogen ≤ −0,052; met perfecte bronprior ≤ +0,001 | **≈ 0** (eerdere +0,008 … +0,018 ingetrokken) | – | eerst NP-DEV-meting; geen 1-miljardbouw zonder positief NP-DEV-resultaat |
-| S8B-generator | hit@25 volgt om 14:15 UTC; ΔDEV ≈ 0,55 · h · 0,3 | bij h = 5%: ≈ +0,001 | – | eerst blinde toets |
+| S8B-generator | hit@25 = 0 (blind, 300 identiteiten) | 0 | – | afgewezen |
 | DreaMS-B | blind −0,27 t.o.v. v7 | negatief | – | afgewezen |
 
 **Inzet van de ene echte kalibratiesubmissie.** Een meting is pas informatief als het verwachte effect duidelijk boven de ruis ($\sigma$ ≈ 0,0035) ligt en $t$ onzeker is. Daarom gaat de submissie naar **Pad 5+7 als blendterm op de beste lijn**:
