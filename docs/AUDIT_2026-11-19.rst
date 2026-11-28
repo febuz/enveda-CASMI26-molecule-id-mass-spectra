@@ -4948,3 +4948,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Output audit: 400 rows, rank 1 unchanged, candidate set preserved, output_detail_matches_csv.
     * Bus claim → 10 min → dry-run → submit before 23:59Z.
     * If not ready in time, it is submitted first tomorrow.
+* *GeMS risk assessment (owner: "Los de GeMS op, we willen het risico inschatten en op basis daarvan de Go geven")* (Claude, 28-11, 18:46 UTC). Recommendation: **conditional GO**.
+
+  * **Facts.**
+
+    * The HF card roman-bushuiev/GeMS carries the MIT licence and describes "up to hundreds of millions of unannotated MS/MS spectra mined from the MassIVE GNPS repository".
+    * 55 files, 528 GB (A: 24 GB, A10: 14.6 GB, B: 39 GB, C: 10×9.3 GB, C1: 10×32 GB). The repo also holds a labelled MoNA subset.
+    * MassIVE datasets default to **CC0 1.0**, but submitters may attach their own licence files (MassIVE submission documentation).
+  * **Risks.**
+
+    * Licence: low to medium. Most data is CC0 by default; a minority of datasets with custom licences is possible inside the MIT compilation.
+    * NIST: very low. The spectra are unannotated experimental spectra, not library content; the MoNA label subset is excluded.
+    * Competition rules: low. The data is public and free; the owner already approved GeMS-trained DreaMS weights.
+    * Label leakage: none, since the data is unannotated.
+    * Technical: low, if only A10/A (15–24 GB) is used.
+    * Value: uncertain. DreaMS-B, pretrained on GeMS, was weak for our task.
+  * **Conditions.**
+
+    * Use only GeMS-A10/A for self-supervised pretraining of the M9 spectrum tower. Exclude the labelled MoNA subset.
+    * If the HDF5 holds per-spectrum MassIVE IDs (MSV), keep only CC0 datasets. If not, the owner accepts the residual compilation risk (MIT plus the CC0 default).
+    * A with/without-GeMS ablation is mandatory in the M9 pilot.
+  * **Open.** The HDF5 provenance fields still need to be checked after the usage limit resets.
