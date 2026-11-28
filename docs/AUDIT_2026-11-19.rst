@@ -4641,3 +4641,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * They add nothing on top of the spectral score.
     * The data has no ion mobility/CCS, so M6 has no spectrum-dependent physical channel. The fragmentation-relevant chemistry is already in the Pad57 ForwardMS2 model.
     * Decision: M6 is not developed further.
+* *Pre-registration M6 pilot v2* (Claude, 28-11, 16:25 UTC; owner: the earlier "mapping" was incomplete; v1 tested 3D only as a linear prior).
+
+  * **What v2 adds.**
+
+    * A LambdaRank ranker that can learn interactions between the spectral match score and query-level spectral context.
+    * A 2D control (the RDKit 2D descriptor set).
+    * A richer 3D description: 20 conformers, MMFF94s, Boltzmann statistics, shape, Coulomb eigen spectrum (top 32), RDF/MoRSE/WHIM.
+    * A direct test of the hard energy filter and of the constitutional-isomer regime.
+  * **Gate.**
+
+    * A23 − A2D ≥ +0.005 and lo90 > 0, on the full pool or on the isomer subset.
+    * Hard filter: at the within-query 75th energy percentile, truth retention must exceed pool retention by ≥ 0.10.
+  * **Same data** as v1: FRESHDEV PubChem pools from the L350-F top-300.
