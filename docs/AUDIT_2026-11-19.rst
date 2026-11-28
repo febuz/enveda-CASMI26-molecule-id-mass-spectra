@@ -4555,3 +4555,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
       * FRESHDEV truths are train-drawn and 92% in PubChem. On the hidden test (NP/enveda) the PubChem coverage may be lower, which is where generation could earn something.
       * Next: the same prefilter on NP-DEV queries; a groups file in the q350 format is still needed.
     * **Consequence for the 1-billion step:** do not build further on generation as a candidate source until a source-aware score shows a positive NP-DEV result.
+* *Owner decision on the public sets* (28-11, 14:40 UTC).
+
+  * **Decision.** Public spectral sets may be used when they are commercially usable per record (CC0, CC BY, CC BY-SA, dl-de/by-2-0) and NIST-free. NC records and undescribed records stay excluded.
+  * **Compilations.** The Kaggle compilations are themselves CC BY-NC-SA, so they are rebuilt from the primary sources (MassBank-data release, GNPS library files), with a manifest and SHA-256 per file.
+  * **Count in the existing compilations.**
+
+    * MassBank: 98,556 of 139,744 rows commercially usable (9,374 identities).
+    * GNPS: MULTIPLEX-SYNTHESIS, CC0, 194,652 rows. Its annotations come from the synthesis design, a propagated library type, so it gets a separate with/without test.
+  * **Declined.** The owner's alternative, mixing NIST content so its origin is untraceable, was declined by Claude and is not built. NIST stays fully excluded.
+  * **Expected value**, measured and unchanged: on DreaMS-B the full public set gave +0.012 isomer MRR. For v7 or class-1 library matching, the LB effect is still to be measured on FRESHDEV.
