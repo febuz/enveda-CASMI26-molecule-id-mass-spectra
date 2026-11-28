@@ -1,6 +1,6 @@
 # Vervolgplan CASMI26, van 0,381 naar de finale (28-11 tot 14-12-2026)
 
-Opgesteld door Claude op 28-11, 16:10 UTC. Dit plan vervangt de puntenbegroting uit het plan van 23-11 (toen 0,341). Elke hefboom heeft een gemeten basis of een vooraf vastgelegde poort. Bronnen: `docs/AUDIT_2026-11-19.rst`, `docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md` en MLflow op node2.
+Opgesteld door Claude op 28-11, 16:08 UTC. Dit plan vervangt de puntenbegroting uit het plan van 23-11 (toen 0,341). Elke hefboom heeft een gemeten basis of een vooraf vastgelegde poort. Bronnen: `docs/AUDIT_2026-11-19.rst`, `docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md` en MLflow op node2.
 
 ## Stand
 

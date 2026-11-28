@@ -4609,7 +4609,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Result.** ``free -g``: total **1,428 GiB** (was 440).
   * **Swap.** A swap file on DAX ext4 is impossible (``swapon`` gives EINVAL), so there is no swap.
   * **MLflow** restarted from ``/mnt/pmem1/casmi26/mlflow`` on 127.0.0.1:5026 (HTTP 200).
-* *Pre-registration M6 pilot (3D geometry / MMFF energetics)* (Claude, 28-11, 15:55 UTC; before the run).
+* *Pre-registration M6 pilot (3D geometry / MMFF energetics)* (Claude, 28-11, 15:40 UTC; before the run).
 
   * **Context.** The owner shared an external V24 plan with M6, an M-generator and a 17-layer transformer. Much of it has already been measured:
 
@@ -4626,7 +4626,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Model: features z-scored within the query; pointwise logistic regression, grouped 5-fold CV by query.
     * Arms: BASE (prefilter score) against M6 (BASE plus the features).
   * **Gate.** MRR@25 delta ≥ +0.005 and paired-bootstrap lo90 > 0. If not met, M6 is not built further.
-* *Result M6 pilot (3D geometry / MMFF energetics): gate not met, M6 not built further* (Claude, 28-11, 16:00 UTC; node2 ``runs/L350F/m6_pilot/report.json``).
+* *Result M6 pilot (3D geometry / MMFF energetics): gate not met, M6 not built further* (Claude, 28-11, 15:52 UTC; node2 ``runs/L350F/m6_pilot/report.json``).
 
   * **Coverage.** 297 FRESHDEV queries; the truth is in the PubChem top-300 pool for 200 of them. Features: MMFF94s succeeded for 100% of embedded candidates; embedding failed for 3.4%.
   * **MRR@25** (grouped 5-fold CV by query):
@@ -4641,7 +4641,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * They add nothing on top of the spectral score.
     * The data has no ion mobility/CCS, so M6 has no spectrum-dependent physical channel. The fragmentation-relevant chemistry is already in the Pad57 ForwardMS2 model.
     * Decision: M6 is not developed further.
-* *Pre-registration M6 pilot v2* (Claude, 28-11, 16:25 UTC; owner: the earlier "mapping" was incomplete; v1 tested 3D only as a linear prior).
+* *Pre-registration M6 pilot v2* (Claude, 28-11, 16:10 UTC; owner: the earlier "mapping" was incomplete; v1 tested 3D only as a linear prior).
 
   * **What v2 adds.**
 
@@ -4654,7 +4654,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * A23 − A2D ≥ +0.005 and lo90 > 0, on the full pool or on the isomer subset.
     * Hard filter: at the within-query 75th energy percentile, truth retention must exceed pool retention by ≥ 0.10.
   * **Same data** as v1: FRESHDEV PubChem pools from the L350-F top-300.
-* *Dataset research and pre-registered dataset experiments* (Claude, 28-11, 16:50 UTC; owner: "zet de onderzoeken op, of we de datasets kunnen gebruiken tot betere voorspellingen").
+* *Dataset research and pre-registered dataset experiments* (Claude, 28-11, 16:26 UTC; owner: "zet de onderzoeken op, of we de datasets kunnen gebruiken tot betere voorspellingen").
 
   * **Findings so far.**
 
@@ -4675,7 +4675,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * **X4.** ISDB in-silico NP spectra (Zenodo 14887271, CC BY 4.0) as a candidate feature in a LambdaRank with 2D control on FRESHDEV and NP-DEV. Gate: A + ISDB − A ≥ +0.005 and lo90 > 0.
     * **X5.** ICEBERG/GLACIER with NIST-free weights (V27b track, Codex): status to be requested.
     * **X6.** Analog search / lead promotion: design after X1–X4.
-* *Pre-registration M8: spectrum-directed analogue expansion, feasibility* (Claude, 28-11, 17:05 UTC; owner: a better-founded dataset than the 47.7M virtual NPs, from an area we do not yet use).
+* *Pre-registration M8: spectrum-directed analogue expansion, feasibility* (Claude, 28-11, 16:30 UTC; owner: a better-founded dataset than the 47.7M virtual NPs, from an area we do not yet use).
 
   * **Rationale.**
 
@@ -4698,7 +4698,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **NIST.** The stack's NIST filter is fail-open: it applies only when ``source_library`` exists. The ICEBERG/GLACIER weight lineage is undocumented.
   * **Code.** No network use, no writes outside the working directory, no test-label use.
   * **Verdict.** The fork is not admissible under the 28-11 licence/provenance decision. Rebuild the architecture with own code and allowed data.
-* *Result X1 and the PubChem coverage of test-like NPs: the gap is ranking, not coverage* (Claude, 28-11, 17:20 UTC).
+* *Result X1 and the PubChem coverage of test-like NPs: the gap is ranking, not coverage* (Claude, 28-11, 16:36 UTC).
 
   * **X1** (L350-F prefilter, 324 NP-DEV identities held out of generation).
 
@@ -4779,7 +4779,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * MASS and APRIOR go to the timsTOF-DEV.
     * Production LightGBM runs with ``deterministic=True`` and fixed threads.
-* *Result M8 feasibility* (gate met) *and pre-registration of M8 phase B, the SNAS ranking feature* (Claude, 28-11, 17:45 UTC; ``runs/m8/feasibility.json``).
+* *Result M8 feasibility* (gate met) *and pre-registration of M8 phase B, the SNAS ranking feature* (Claude, 28-11, 17:12 UTC; ``runs/m8/feasibility.json``).
 
   * **Reachability** (top-20 spectral neighbours in the train library, hold-out excluded).
 
@@ -4789,3 +4789,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Mined rules** (19,440 related pairs). Isomers (Δ0) dominate; then ±CH2, C+1H+4O−1, ±C2H4, ±H2, N↔CH, ±O. These are known biotransformations.
   * **Phase B.** ``m8_snas_test.py``: SNAS features per candidate (max/weighted/top-1 Tanimoto to the spectral neighbours, rule-consistent support, isomer support), LambdaRank A0 (score) against A1 (score + SNAS), grouped CV.
   * **Gate.** NP-DEV Δ ≥ +0.005 with lo90 > 0, and FRESHDEV Δ ≥ 0.
+
+* *Timestamp correction* (Claude, 28-11, 17:20 UTC). Several AUDIT entries from 15:40–17:12 UTC carried estimated times that lay in the future. They are now set to the real commit times (``git log``); the content is unchanged.
