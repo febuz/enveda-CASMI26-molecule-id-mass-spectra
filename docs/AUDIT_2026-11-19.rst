@@ -5314,3 +5314,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Scoring: cosine.
     * **Evaluation:** the pool harness (FRESHDEV 297, NP-DEV 324, BLIND 2,000) against RAW v7 (probability-Tanimoto), with a paired bootstrap; then as a LambdaRank feature (A1 − A0); plus the #1 control.
     * **Gate:** Δ ≥ +0.005 with lo90 > 0 on two of the three sets, and no set below −0.005. α and τ are chosen on the train folds only.
+* *Result #1 spectrum control: the CAS9 gain is spectral* (Claude, 29-11, 22:39 UTC; node2 runs/cas9_30M_ctl_ep8/out/cas9_spectrum_control.json).
+
+  * **Setup.** Blind 4,947 identities, all with a matched wrong spectrum: a different identity with the same formula and the nearest precursor m/z.
+  * **Real spectrum.** Locked TriModal 0.8077 (reproduces 0.8077); CAS9 TriModal 0.8202; solo locked 0.7604, solo CAS9 0.8089. Δ **+0.0126** (lo90 +0.009); novel scaffold Δ +0.0168 (lo90 +0.011).
+  * **Swapped spectrum.** Locked 0.1746, CAS9 0.1743, solos 0.193 / 0.191. Δ **−0.0002** (lo90 −0.002); novel scaffold Δ −0.0015.
+  * **Share kept.** −2% of the real Δ. **Gate met: the gain is spectral, not a candidate prior.**
+  * **Reading.** With a wrong spectrum, both models collapse to the prior floor (≈ 0.17–0.19). So the hypothesis that the blind isomer test is inflated by molecule-side priors is **refuted** for Pad57 and CAS9, and it does not explain V26f. The remaining explanation is the candidate distribution. The blind test ranks same-formula isomers from the training catalogue; production ranks PubChem ±10 ppm windows with a documentation prior. The next CAS9 evidence must therefore come from the PubChem pool harness (FRESHDEV / NP-DEV / BLIND), as a LambdaRank feature.
