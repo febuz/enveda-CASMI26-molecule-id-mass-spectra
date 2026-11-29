@@ -14,7 +14,8 @@ from __future__ import annotations
 import argparse, hashlib, io, json, os, sys, tarfile, time
 from collections import defaultdict
 from pathlib import Path
-sys.modules['pandas'] = None
+import sitecustomize  # noqa: F401  (node2 pandas blocker on PYTHONPATH; raises ImportError for pandas)
+assert 'pandas' not in sys.modules
 import lightgbm as lgb
 import numpy as np
 import polars as pl

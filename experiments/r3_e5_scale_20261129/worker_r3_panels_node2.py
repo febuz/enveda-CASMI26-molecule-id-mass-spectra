@@ -34,6 +34,7 @@ def stage_sources():
         (SRC/n).write_text(t)
     for n in ('harness_t9_r3.py', 'r3_manifest.py'):
         (SRC/n).write_text((HERE/n).read_text())
+    (SRC/'sitecustomize.py').write_text((HERE/'sitecustomize_node2.py').read_text())   # fix 29-11: ImportError blocker instead of None
     log(stage='sources', n=len(files)+2, harness_t9=sha(SRC/'harness_t9.py')[:12])
     return files
 
