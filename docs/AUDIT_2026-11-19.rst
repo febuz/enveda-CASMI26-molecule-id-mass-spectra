@@ -5350,3 +5350,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * LambdaRank is trained on all 2,000 BLIND queries and applied unchanged to FRESHDEV and NP-DEV.
     * **Gate:** T_X3 − RAW ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, and neither below −0.005.
     * Also reported: T_X3 − T_X0 and the swapped control.
+* *Result of the CAS9 transfer test (pre-registered 30-11): gate NOT met* (Claude, 30-11, 23:21 UTC; node2 runs/L350F/cas9_pool_test_transfer.json).
+
+  * **Setup.** LambdaRank trained on all 2,000 BLIND queries and applied to FRESHDEV and NP-DEV.
+  * **FRESHDEV:** RAW 0.308; T_X0 0.276; T_X3 0.301. T_X3 − RAW −0.007 (lo90 −0.032); T_X3 − T_X0 **+0.026** (lo90 +0.000); swapped T_X3s − RAW −0.024.
+  * **NP-DEV:** RAW 0.287; T_X0 0.265; T_X3 0.285. T_X3 − RAW −0.003 (lo90 −0.026); T_X3 − T_X0 +0.020 (lo90 −0.004); swapped −0.053.
+  * **Reading.**
+
+    * CAS9 adds spectral information on top of the same ranker: +0.02–0.03, and the swapped control is clearly negative.
+    * But a tree ranker trained on BLIND (non-NP fpval) loses 0.02–0.03 against RAW on the NP sets by itself.
+    * Net effect ≈ 0, so CAS9 does **not** go into production as a LambdaRank feature in this form.
+    * Open, and to be pre-registered separately: a ranker trained on NP-like queries, or a ranker with a residual or monotone constraint on RAW (audit paper: zero-initialised residual), so that the ranker's own transfer loss disappears.
