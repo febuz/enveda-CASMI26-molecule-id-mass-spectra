@@ -69,7 +69,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
     stage_sources(); stage_kernels()
     model = next(p for p in Path('/mnt/pmem1/casmi26/runs/s1v7/data').rglob('experimental_ranker.txt') if sha(p) == MODEL_SHA)
-    cache = next(p.parent for p in (DATA/'casmi26-canonical-structure-cache').rglob('*manifest.json'))
+    cache = next(p.parent for p in (DATA/'casmi26-canonical-structure-cache').rglob('structure_cache_manifest.json'))   # fix 29-11: the loader needs structures/
     expd = next(p.parent for p in (DATA/'casmi26-t9-expansion').rglob('np_expansion_0000.parquet'))
     layer = next(p.parent for p in (DATA/'casmi26-own-pubchem').rglob('pubchem_own_0300.parquet'))
     audit = json.loads((HERE/'z5_sources.json').read_text())['audit_keys_json']

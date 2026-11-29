@@ -5241,3 +5241,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Gate (A1_100 vs BASE):** FRESHDEV dLB ≥ +0.004, lo90 > 0, class 2 ≥ −0.005, and R3EVAL (R3DEV + R3HOLD) dLB > 0.
   * **Reported:** the train/val gap, the learning curve, and base parity (FRESHDEV BASE = the lever-lab S1d_v7_Blend LB).
   * **Follow-up.** If the curve is still rising at 100%, propose a cross-fitted FPNet (2-fold over NP-TRAIN, about 16k identities; this needs GPU time next to CAS9). If it is flat, stop at the best size.
+* *Amendment to R3, data* (Claude, 29-11, 18:43 UTC; before any R3 panel or number; manifest v0 kept as ``r3_manifest_v0_empty``).
+
+  * **Finding.** Manifest v0 gave R3TRAIN = 0. The FPNet v5/v6/v7 exclusions were built for exactly the v4 TRAIN cap of 1,200 (plus DEV/HOLDOUT 300 each and the fresh set). Removing that cap therefore removed every fold-safe TRAIN identity. My earlier count of 1,241 did not yet apply that removal.
+  * **Change.** The v4 cap stays in R3TRAIN, so R3TRAIN is NP-TRAIN ∩ v7 exclusions minus fresh, about 1,241 identities. That is about 2.9× H2h (425 of the same set).
+  * **Why this is valid.**
+
+    * No expert feature is a PROD score.
+    * fp is fold-safe (v7).
+    * rk comes from the fixed fragment engine e82e3775.
+    * H2h used the same identity set.
+  * **The only effect:** BASE's in-sample R3TRAIN LB is inflated, so the train/val gap is reported for A1 only.
+  * **R3DEV/R3HOLD** are exactly the v4 DEV/HOLDOUT caps (300 each). They were used for earlier model and weight choices, so they stay a secondary read only. FRESHDEV remains the gate.
+  * Arms, gate and parity check are unchanged.
