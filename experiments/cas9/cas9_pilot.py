@@ -505,6 +505,9 @@ tr_mon = np.array([e for e in tr_mon if len(groups.get(formula[int(target[e])], 
 # ==============================================================================
 print(f"\n=== TRAINING MODEL 1: BiEncJEPA (epochs={EPOCHS_BIENC}, bs={BS_BIENC}) ===", flush=True)
 bienc = CAS9(META_DIM, CAS9_CFG).to(DEV)   # CAS9: from scratch
+if os.environ.get('CAS9_EVAL_CKPT'):   # Claude 29-11: eval-only (spectrum control); load a trained checkpoint and skip training
+    bienc.load_state_dict(torch.load(os.environ['CAS9_EVAL_CKPT'], map_location='cpu', weights_only=True)); EPOCHS_BIENC = 0
+    print(f"CAS9 eval-only: loaded {os.environ['CAS9_EVAL_CKPT']}", flush=True)
 N_PARAMS = sum(p.numel() for p in bienc.parameters()); N_SPEC = sum(p.numel() for p in bienc.spec_enc.parameters())
 print(f'CAS9 size={CAS9_SIZE} params={N_PARAMS/1e6:.1f}M (spectrum tower {N_SPEC/1e6:.1f}M) cfg={CAS9_CFG}', flush=True)
 opt_b = torch.optim.AdamW(bienc.parameters(), lr=CAS9_CFG['lr'], weight_decay=0.05, betas=(0.9, 0.98))
@@ -797,3 +800,37 @@ verdict = {'experiment': 'CAS9 scaling pilot (Claude 28-11)', 'size': CAS9_SIZE,
            'blind_timsTOF_identities': int(tims_mask.sum()), 'blind_novel_scaffold_identities': int(nov_mask.sum()), 'results': res, 'gate_tri_plus_0005_lo90_gt_0': gate, 'history': b_hist,
            'total_seconds': round(time.monotonic() - t0, 1)}
 (OUT / 'cas9_verdict.json').write_text(json.dumps(verdict, indent=2)); print('CAS9 VERDICT', json.dumps({k: verdict[k] for k in ('size', 'params', 'results', 'gate_tri_plus_0005_lo90_gt_0')}), flush=True)
+
+# ==============================================================================
+# Spectrum control (Claude 29-11, pre-registered AUDIT; docs/ONDERZOEK_METHODIEK_MODELLEN_2026-11-29.md #1).
+# Matched wrong spectrum: each blind query row is replaced by a row of a DIFFERENT identity with the SAME formula (same precursor
+# mass), preferring the same precursor m/z (|dm| < 0.02, i.e. same adduct) and the same timsTOF flag. Candidates and truth stay the
+# same. Rule: if the swapped arm keeps > 50% of the real-spectrum delta (CAS9 - locked), the gain is not spectral.
+# ==============================================================================
+if os.environ.get('CAS9_SPEC_CONTROL'):
+    _rng = np.random.default_rng(20261129); _tg = np.asarray(target); _o = np.argsort(_tg, kind='stable'); _u, _st = np.unique(_tg[_o], return_index=True)
+    _rows = {int(t): _o[s:e] for t, s, e in zip(_u, _st, np.r_[_st[1:], len(_o)])}; _P = Pt.float().numpy().reshape(-1); _T = np.asarray(TIMS).astype(bool)
+    sw_specs, sw_eids = {}, []
+    for tid in blind_eids:
+        W = np.concatenate([_rows.get(int(c), np.zeros(0, np.int64)) for c in groups[formula[tid]] if int(c) != int(tid)] or [np.zeros(0, np.int64)])
+        if len(W) == 0:
+            continue
+        new = []
+        for r in blind_specs[tid]:
+            near = W[np.abs(_P[W] - _P[r]) < 0.02]; pool_ = near if len(near) else W
+            same = pool_[_T[pool_] == _T[r]]; pool_ = same if len(same) else pool_
+            new.append(int(_rng.choice(pool_)))
+        sw_specs[tid] = new; sw_eids.append(tid)
+    sub = np.array([t in sw_specs for t in blind_eids])
+    rr_Lw, _, _ = tri_rr(bi_L, fw_L, sw_eids, sw_specs); rr_Nw, _, _ = tri_rr(bienc, fw_L, sw_eids, sw_specs)
+    rr_Lsw, _, _ = tri_rr(bi_L, fw_L, sw_eids, sw_specs, wts=(0., 1., 0., 0.)); rr_Nsw, _, _ = tri_rr(bienc, fw_L, sw_eids, sw_specs, wts=(0., 1., 0., 0.))
+    d_real = pboot((rr_N - rr_L)[sub]); d_swap = pboot(rr_Nw - rr_Lw); nov_sub = nov_mask[sub]
+    ctl = {'identities_with_swap': int(sub.sum()), 'of': len(blind_eids),
+           'mrr25_real': {'locked_tri': float(rr_L[sub].mean()), 'cas9_tri': float(rr_N[sub].mean()), 'locked_solo': float(rr_Ls[sub].mean()), 'cas9_solo': float(rr_Ns[sub].mean())},
+           'mrr25_swapped': {'locked_tri': float(rr_Lw.mean()), 'cas9_tri': float(rr_Nw.mean()), 'locked_solo': float(rr_Lsw.mean()), 'cas9_solo': float(rr_Nsw.mean())},
+           'delta_real': d_real, 'delta_swapped': d_swap,
+           'delta_real_novel_scaffold': pboot((rr_N - rr_L)[sub][nov_sub]) if nov_sub.any() else None,
+           'delta_swapped_novel_scaffold': pboot((rr_Nw - rr_Lw)[nov_sub]) if nov_sub.any() else None,
+           'swapped_share_of_real_delta': float(d_swap['delta'] / d_real['delta']) if abs(d_real['delta']) > 1e-9 else None}
+    ctl['spectral_gain'] = bool(ctl['swapped_share_of_real_delta'] is not None and ctl['swapped_share_of_real_delta'] <= 0.5)
+    (OUT / 'cas9_spectrum_control.json').write_text(json.dumps(ctl, indent=2)); print('CAS9 SPECTRUM CONTROL', json.dumps(ctl), flush=True)
