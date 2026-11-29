@@ -5224,3 +5224,20 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Revised expectation.** ΔLB ≈ 0 against V26e (point 0.381); window unchanged [0.373; 0.389].
   * **Purpose.** A labelled probe of the timsTOF-specific priors (APRIOR, MASS), which FRESHDEV cannot judge (no timsTOF spectra). NPX is FRESHDEV-neutral.
   * **Revised decision rule.** Adopt only if V26i ≥ 0.385, i.e. ≥ V26e + 0.004 (≈ 1.5 molecules, the FRESHDEV/LB resolution). Otherwise drop the bundle.
+* *Pre-registration R3, "H2h at scale": E5 experts retrained on 3× more fold-safe panels* (Claude, 29-11, 17:44 UTC; before any R3 panel or number exists; code in ``experiments/r3_e5_scale_20261129/``).
+
+  * **Why.** The owner asked for longer, more complex solutions. H2h (26-11) retrained the H2e experts on only 425 identities. It gave HOLDOUT +0.014 (lo90 +0.006) but lost class 2 (−0.015) with a 47% train/val gap, a data-shortage signature. The NP pool holds 23,814 identities (TRAIN 16,682). The E5 rankers saw at most the v4 TRAIN cap of 1,200.
+  * **Data, fixed by ``r3_manifest.py``:**
+
+    * NP-TRAIN ∩ FPNet-v7 exclusions (fold-safe fp), minus the fresh manifest (DEV-1000 + CONFIRM-200), minus the v4 TRAIN cap of 1,200 (in-sample for the frozen PROD/H2e), giving **R3TRAIN ≈ 1,241 identities**;
+    * R3DEV (≈ 306) and R3HOLD (≈ 304) are read-only cohorts.
+  * **Panels.** The same harness and flags as the FRESHDEV panels (T1-cc source set; PCP K500/K2 300, T2 k80, novel-hide truth) with FPNet v7, on node2 at nice 19. **Parity gate before the fan-out:** ``r3_parity_freshdev.py`` reruns 24 FRESHDEV groups on node2 and must reproduce the existing panels per candidate.
+  * **This is a score-type change on fixed pools.** The V26e/T9 candidate sets stay, with the PCP300 view via prep_panel h1_pcp300. The fp feature is S1d_v7_Blend (the V26e line). The X7/Pad57 pools are a separate phase 2, which FRESHDEV cannot gate alone.
+  * **Arms.**
+
+    * BASE: the frozen E5_M1.
+    * A1_25 / A1_50 / A1_100 (learning curve): E_bal, E_spec, R4b and R4s retrained with unchanged recipes on 25/50/100% of R3TRAIN. PROD and the E5 weights stay frozen.
+    * A2: A1 plus PROD retrained (secondary, not gated).
+  * **Gate (A1_100 vs BASE):** FRESHDEV dLB ≥ +0.004, lo90 > 0, class 2 ≥ −0.005, and R3EVAL (R3DEV + R3HOLD) dLB > 0.
+  * **Reported:** the train/val gap, the learning curve, and base parity (FRESHDEV BASE = the lever-lab S1d_v7_Blend LB).
+  * **Follow-up.** If the curve is still rising at 100%, propose a cross-fitted FPNet (2-fold over NP-TRAIN, about 16k identities; this needs GPU time next to CAS9). If it is flat, stop at the best size.
