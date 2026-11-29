@@ -43,12 +43,17 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--extras', type=Path, required=True); ap.add_argument('--keys', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True); a = ap.parse_args(); E = a.extras
     keys = set(pl.read_parquet(a.keys)['ik14'].drop_nulls().unique().to_list()); log(stage='keys', n=len(keys))
-    parts = []
-    for df in blocks(E/'CID-InChI-Key.gz', 3):
-        k = df.with_columns(pl.col('c2').str.slice(0, 14).alias('ik14')).filter(pl.col('ik14').is_in(list(keys))).select(pl.col('c0').alias('cid'), 'ik14')
-        if k.height:
-            parts.append(k)
-    cmap = pl.concat(parts).unique('cid'); cids = cmap['cid'].to_numpy(); log(stage='cid_map', cids=len(cids), keys_found=cmap['ik14'].n_unique())
+    cache = a.out.with_suffix('.cidmap.parquet')   # fix 29-11: semi-join on a prebuilt key table (is_in(list) per block took 2.4 h) + cached map
+    if cache.exists():
+        cmap = pl.read_parquet(cache)
+    else:
+        kdf = pl.DataFrame({'ik14': sorted(keys)}); parts = []
+        for df in blocks(E/'CID-InChI-Key.gz', 3):
+            k = df.select(pl.col('c0').alias('cid'), pl.col('c2').str.slice(0, 14).alias('ik14')).join(kdf, on='ik14', how='semi')
+            if k.height:
+                parts.append(k)
+        cmap = pl.concat(parts).unique('cid'); cmap.write_parquet(cache)
+    cids = cmap['cid'].to_numpy(); log(stage='cid_map', cids=len(cids), keys_found=cmap['ik14'].n_unique())
     mask = np.zeros(MAXCID, bool); mask[cids[cids < MAXCID]] = True
     cnt = {k: np.zeros(MAXCID, np.uint32) for k in ('sid', 'pmid', 'patent', 'syn', 'trivial', 'children', 'mesh')}
     flg = {k: np.zeros(MAXCID, np.uint8) for k in XREF}; year = np.full(MAXCID, 9999, np.uint16)
@@ -70,7 +75,7 @@ def main():
             hit = s.str.contains(rx).fill_null(False).to_numpy()
             flg[k][c[hit]] = 1
     log(stage='synonyms', with_syn=int((cnt['syn'][cids] > 0).sum()))
-    for df in blocks(E/'CID-MeSH', 8):
+    for df in blocks(E/'CID-MeSH', 2):   # fix 29-11: first rows have 2 columns; extra terms are truncated (only the per-CID line count is used)
         _, c = keep(df); np.add.at(cnt['mesh'], c, 1)
     for df in blocks(E/'CID-Date.gz', 2):
         d, c = keep(df)
