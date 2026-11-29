@@ -32,6 +32,7 @@ def main():
     feat = [x for x in f.columns if x not in ('ik14',)]
     d = c.join(m, on='smiles', how='left').join(f, on='ik14', how='left')
     d = d.with_columns([pl.col(x).cast(pl.Float64).fill_null(0.) for x in feat]).with_columns(pl.col('year_first').replace(0., 2030.))
+    d = d.with_columns(pl.col('fus').rank('ordinal', descending=True).over('mid').alias('_rf')).filter(pl.col('_rf') <= 2000).drop('_rf')   # fix 29-11: LambdaRank max 10k rows/query; same top-2000-by-fusion pool for every arm (as the V26g cap)
     d = zq(d, ['fus', 'pop_v1'] + [x for x in feat if x != 'pop_v1'])
     cover = float(d.filter(pl.col('is_truth'))['n_cids'].gt(0).mean())
     arms_learn = {'C1': ['z_fus', 'pop_v1', 'z_pop_v1'],
