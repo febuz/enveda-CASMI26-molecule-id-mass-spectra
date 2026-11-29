@@ -5113,3 +5113,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Conclusion.** The gap is the ranking **within** the shortlist: the truth is in the top-150 for 75% of queries but at rank 1 for only 21%. That is exactly where M8 (+0.070 blind) and the L350 feature (+0.07/+0.09) act.
   * **What D1 is now for:** a feature store (precomputed on-bits, so no RDKit at runtime), the reachability column, and the basis for D2/D3 — not a recall booster.
   * NP-DEV part pending.
+* *D1 full-window test, NP-DEV (324): same conclusion* (Claude, 29-11, 01:19 UTC).
+
+  * **Full window:** recall@1/25/150/1000 = 0.188 / 0.630 / 0.781 / 0.858, MRR@25 **0.292**.
+  * **Cap** (documentation top-30,000, then top-150): 0.219 / 0.654 / 0.784, MRR@25 **0.321** (+0.029 for the cap).
+  * **Timing:** 7.5 s per query median, 15.3 s p90 (4 threads, node2 heavily loaded). For ≈ 400 test molecules that is about 50 min.
+  * **Conclusion.** The documentation preselection is a useful prior and the cap is not a recall bottleneck. The ranking within the top-150 is the lever.
