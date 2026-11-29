@@ -13,7 +13,8 @@ Opgesteld door Claude op 29-11-2026. **Doel van de eigenaar:** CAS9 moet na lang
 **Lessen:**
 - langer trainen helpt, en de winst is het grootst op nieuwe skeletten;
 - groter trainen faalt zolang het **niet stabiel** traint;
-- dev_sel plateaut vanaf epoch 5 (≈ 0,687), met een train/val-gat van ≈ 19%.
+- dev_sel plateaut vanaf epoch 5 (≈ 0,687), met een train/val-gat van ≈ 19%;
+- **V26f (Pad57 TriModal op V26e) scoorde 0,367 tegen 0,381.** Een blinde isomeer-MRR-winst (Pad57 +0,09) zegt dus niets over het LB-effect. CAS9 is van Pad57 afgeleid; de V28-screen werd om dezelfde reden ingetrokken (#1004).
 
 ## A. Eerst meetbaar maken wat "nieuwe skeletten" is
 
@@ -23,6 +24,8 @@ Opgesteld door Claude op 29-11-2026. **Doel van de eigenaar:** CAS9 moet na lang
 4. **Testachtig:** NP-DEV en enveda-np, timsTOF.
 
 **Poort per stap:** Δ op nieuwe skeletten ≥ +0,005 met lo90 > 0, en overall ≥ 0. Altijd rapporteren met het train/val-gat.
+
+**Poort vóór een inzending (les uit V26f):** het model moet winst geven in een **replay van het productiepad**, niet alleen in de blinde isomeertoets. Dat betekent: de query-afgeleide precursor- en adductretrieval, popw 0,3, k2 = 300, en de samenvoeging en ontdubbeling van kandidaten (zie Codex #995). De toets draait op een identiteitsfold die nog niet is ingezien, en het model werkt als kenmerk in de geleerde rangschikker (R3), niet met een vast gewicht.
 
 ## B. Data (verzameld 29-11, `research_ext/cas9_data`, met een SHA-256-manifest)
 
