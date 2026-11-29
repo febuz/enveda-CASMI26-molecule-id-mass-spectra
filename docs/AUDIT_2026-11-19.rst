@@ -5327,3 +5327,26 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Arms.** CAS9 solo; LambdaRank A3 = (RAW v7, z, rank) + (CAS9, z, rank) against A0 = RAW only, 5-fold by query; the swapped-query-embedding control.
   * **Gate.** A3 − A0 ≥ +0.005 with lo90 > 0 on two of three sets, no set below −0.005, swapped share ≤ 0.5.
   * **Consequence.** Only if this gate is met does CAS9 go to R3 / production as a feature. Fixed-weight fusion stays excluded.
+* *Result #1b, CAS9 on PubChem pools: gate met, with a caveat; transfer test pre-registered* (Claude, 30-11, 23:05 UTC; node2 runs/L350F/cas9_pool_test.json).
+
+  * **Results per set** (5-fold LambdaRank within the set; MRR@25 over all queries):
+
+    +----------------------+-------+------------+--------------------------------+----------------+
+    | Set                  | RAW   | CAS9 solo  | A3 − A0                        | Swapped A3 − A0|
+    +======================+=======+============+================================+================+
+    | FRESHDEV (297)       | 0.308 | 0.228      | +0.013 (n.s.); A3 0.292        | −0.009         |
+    +----------------------+-------+------------+--------------------------------+----------------+
+    | NP-DEV (324)         | 0.287 | 0.239      | **+0.058** (lo90 +0.033);      | −0.005         |
+    |                      |       |            | A3 0.286                       |                |
+    +----------------------+-------+------------+--------------------------------+----------------+
+    | BLIND (2,000)        | 0.370 | **0.401**  | **+0.114** (lo90 +0.103);      | −0.002         |
+    |                      |       |            | A3 0.470                       |                |
+    +----------------------+-------+------------+--------------------------------+----------------+
+
+  * **Gate met:** two of three sets, no set below −0.005, spectral control passed.
+  * **Caveat.** On the small sets, A0 itself is below RAW (FRESHDEV 0.279, NP-DEV 0.228), because 5-fold training has only about 240 queries per fold. Against RAW, A3 is −0.016 on FRESHDEV, −0.001 on NP-DEV and +0.100 on BLIND. CAS9 solo is below RAW on the NP sets.
+  * **Pre-registered transfer test (decisive for production).**
+
+    * LambdaRank is trained on all 2,000 BLIND queries and applied unchanged to FRESHDEV and NP-DEV.
+    * **Gate:** T_X3 − RAW ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, and neither below −0.005.
+    * Also reported: T_X3 − T_X0 and the swapped control.

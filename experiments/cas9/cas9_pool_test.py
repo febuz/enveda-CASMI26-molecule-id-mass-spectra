@@ -102,7 +102,7 @@ def main():
     import lightgbm as lgb
     from rdkit import Chem, RDLogger
     from rdkit.Chem.Descriptors import ExactMolWt
-    RDLogger.DisableLog('rdApp.*'); rng = np.random.default_rng(20261130); res = {}
+    RDLogger.DisableLog('rdApp.*'); rng = np.random.default_rng(20261130); res = {}; data = {}
     pools = {n: pl.read_parquet(L / pd / 'topk.parquet').filter(pl.col('src') == 1).with_columns(pl.col('mid').cast(pl.Utf8)) for n, _, pd in SETS}
     allsmi = sorted(set().union(*[set(p['smiles'].to_list()) for p in pools.values()]))
     emb = mol_emb(allsmi); print(json.dumps({'stage': 'mol_emb', 'n': len(emb)}), flush=True)
@@ -138,17 +138,30 @@ def main():
                 tr = fq != k; o = np.argsort(g[tr], kind='stable'); _, cnt = np.unique(g[tr][o], return_counts=True)
                 s[fq == k] = lgb.train(prm, lgb.Dataset(X[tr][o], y[tr][o], group=cnt), num_boost_round=300).predict(X[fq == k])
             S[an] = s
+        data[name] = dict(X0=np.c_[raw, zR, rR], X3=np.c_[raw, zR, rR, c9, zC, rC], X3s=np.c_[raw, zR, rR, c9s, zS, rS], raw=raw, y=y, g=g, qs=qs, nq=nq)
         V = {an: mrr_vec(s, y, g, qs) for an, s in S.items()}
         d3 = boot(V['LR_A3'] - V['LR_A0'], nq, rng); d3s = boot(V['LR_A3_SW'] - V['LR_A0'], nq, rng)
         res[name] = {'queries': nq, 'scored_queries': int(len(qs)), 'mrr25': {an: float(v.sum() / nq) for an, v in V.items()},
                      'CAS9_minus_RAW': boot(V['CAS9'] - V['RAW'], nq, rng), 'LR_A3_minus_A0': d3, 'swapped_LR_A3_minus_A0': d3s,
                      'swapped_share': float(d3s['delta'] / d3['delta']) if abs(d3['delta']) > 1e-9 else None}
         print(json.dumps({name: res[name]}), flush=True)
-    good = sum(res[s]['LR_A3_minus_A0']['delta'] >= .005 and res[s]['LR_A3_minus_A0']['lo90'] > 0 for s in res) >= 2
-    bad = any(res[s]['LR_A3_minus_A0']['delta'] < -.005 for s in res)
-    spectral = all(res[s]['swapped_share'] is None or res[s]['swapped_share'] <= .5 for s in res if res[s]['LR_A3_minus_A0']['delta'] > 0)
-    dec = {'LR_A3': bool(good and not bad and spectral), 'spectral_control_passed': bool(spectral)}
-    (L / 'cas9_pool_test.json').write_text(json.dumps({'ckpt': CKPT, 'results': res, 'gate': dec}, indent=1)); print(json.dumps({'gate': dec}), flush=True)
+    # transfer (pre-registered 30-11): LambdaRank trained on all BLIND queries, applied unchanged to FRESHDEV and NP-DEV, against RAW
+    B = data['BLIND']; o = np.argsort(B['g'], kind='stable'); _, cnt = np.unique(B['g'][o], return_counts=True); tr_res = {}
+    mods = {k: lgb.train(prm, lgb.Dataset(B[k][o], B['y'][o], group=cnt), num_boost_round=300) for k in ('X0', 'X3', 'X3s')}
+    for name in ('FRESHDEV', 'NP-DEV'):
+        Dd = data[name]; Vr = mrr_vec(Dd['raw'], Dd['y'], Dd['g'], Dd['qs']); Vt = {k: mrr_vec(m.predict(Dd[k]), Dd['y'], Dd['g'], Dd['qs']) for k, m in mods.items()}
+        tr_res[name] = {'mrr25': {'RAW': float(Vr.sum() / Dd['nq']), **{f'T_{k}': float(v.sum() / Dd['nq']) for k, v in Vt.items()}},
+                        'T_X3_minus_RAW': boot(Vt['X3'] - Vr, Dd['nq'], rng), 'T_X3_minus_T_X0': boot(Vt['X3'] - Vt['X0'], Dd['nq'], rng),
+                        'T_X3s_minus_RAW': boot(Vt['X3s'] - Vr, Dd['nq'], rng)}
+        print(json.dumps({'transfer_' + name: tr_res[name]}), flush=True)
+    t_good = any(tr_res[n]['T_X3_minus_RAW']['delta'] >= .005 and tr_res[n]['T_X3_minus_RAW']['lo90'] > 0 for n in tr_res)
+    t_bad = any(tr_res[n]['T_X3_minus_RAW']['delta'] < -.005 for n in tr_res)
+    res['transfer'] = tr_res
+    good = sum(res[s]['LR_A3_minus_A0']['delta'] >= .005 and res[s]['LR_A3_minus_A0']['lo90'] > 0 for s in ('FRESHDEV', 'NP-DEV', 'BLIND')) >= 2
+    bad = any(res[s]['LR_A3_minus_A0']['delta'] < -.005 for s in ('FRESHDEV', 'NP-DEV', 'BLIND'))
+    spectral = all(res[s]['swapped_share'] is None or res[s]['swapped_share'] <= .5 for s in ('FRESHDEV', 'NP-DEV', 'BLIND') if res[s]['LR_A3_minus_A0']['delta'] > 0)
+    dec = {'LR_A3': bool(good and not bad and spectral), 'spectral_control_passed': bool(spectral), 'transfer_X3_vs_RAW': bool(t_good and not t_bad)}
+    (L / os.environ.get('CAS9_POOL_OUT', 'cas9_pool_test.json')).write_text(json.dumps({'ckpt': CKPT, 'results': res, 'gate': dec}, indent=1)); print(json.dumps({'gate': dec}), flush=True)
 
 
 if __name__ == '__main__':
