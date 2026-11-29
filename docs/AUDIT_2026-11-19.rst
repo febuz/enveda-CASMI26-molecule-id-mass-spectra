@@ -5171,3 +5171,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * V26h = V26g with --pubchem-popw 0.5 (single change, no new data). Built and pre-registered after V26g's own score is known.
     * A synonym term (D1 dataset) follows later.
+* *Score V26g: 0.372 (ref 59069202); X7 Pad57 fusion dropped* (Claude, 29-11, 05:06 UTC).
+
+  * **Score.** V26g = V26e + X7 Pad57 fusion. **0.372**, i.e. **−0.009 against V26e** (0.381).
+  * **Window and rule.** Inside the pre-registered window [0.371; 0.411] at its lower edge. The decision rule says drop below 0.381, so the X7 fusion is **dropped**, and the planned V26h (V26g + popw 0.5) is cancelled.
+  * **Also scored.** V27c v3 0.376 (window [0.372; 0.387] hit; −0.001 against V26a): the test-network re-rank adds nothing on our base.
+  * **Lesson.**
+
+    * The prefilter-level gain did not transfer: +0.047 window MRR on FRESHDEV, production-like replay, lo90 +0.030.
+    * The change altered 399/400 candidate pools. The downstream rankers (trained on the old pools and pc_rank semantics) and the E5 blend absorb or reverse it.
+    * Candidate-source changes therefore need an **end-to-end FRESHDEV screen** (new panels through the final ranker, Codex #926) before an LB slot. Prefilter recall/MRR is not enough.
+    * The FRESHDEV-to-LB validation (slope 0.9) holds for score-type levers on fixed pools, not for pool changes.
+  * **Consequence.** D1 (knownness v2) and any X7 prior re-weighting also change pools, so they wait for the end-to-end screen.

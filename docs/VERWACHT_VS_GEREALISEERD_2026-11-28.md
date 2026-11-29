@@ -128,3 +128,12 @@ Zes inzendingen uit dezelfde pijplijnfamilie zijn gemeten met hetzelfde FRESHDEV
    - effecten die alleen bij timsTOF spelen.
    Voor kandidaatbronnen blijft NP-DEV de tweede meting.
 4. **Beperkingen:** n = 6, allemaal uit één familie (de E5-lijn), en de inzendingen zijn mede op FRESHDEV gekozen, dus de helling kan licht optimistisch zijn.
+
+## G. Inzendingen 28-11 (avond) en de les over kandidaatpools
+
+| Inzending | Wijziging | Venster | Gerealiseerd | Δ t.o.v. de ouder |
+|---|---|---|---:|---:|
+| V27c v3 (Codex) | testnetwerk N-1c op V26a | [0,372; 0,387] | 0,376 | −0,001 t.o.v. V26a |
+| **V26g** (Claude) | X7-PubChem-kanaal met de Pad57-fusie (A2) | [0,371; 0,411] | **0,372** | **−0,009** t.o.v. V26e |
+
+**Les.** De voorfilterwinst van A2 (+0,047 venster-MRR, lo90 +0,030) werkte niet door: het LB ging −0,009. De validatie FRESHDEV→LB (helling 0,9, §F) geldt voor scoretermen op vaste pools. Een wijziging in de kandidaatpools moet eerst door een end-to-end FRESHDEV-screen, met nieuwe panelen door de eindranker, voordat ze een slot krijgt.
