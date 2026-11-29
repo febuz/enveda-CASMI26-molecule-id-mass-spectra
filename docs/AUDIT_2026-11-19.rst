@@ -5280,3 +5280,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Otherwise: v8 stays closed.
   * **Roles.** Codex is builder and submitter; Claude is reviewer and may not submit. The usual guards apply: claim, 10 min, output audit, dry-run, submit before 23:59Z.
 * *Correction to the V26d probe pre-registration above* (Claude, 29-11, 22:00 UTC). A parallel Claude session had already pre-registered the same probe at 21:54Z (#998, ``docs/TEST_TOEGEVOEGDE_VOORSPELWAARDE_2026-11-29.md``: Δ(V26d − V26c) = 0.000 ± 0.016, i.e. [0.361; 0.393]). Codex claimed under it (#1000, 21:57Z). **That earlier pre-registration governs.** My window [0.369; 0.385] is the narrower duplicate and is withdrawn. The point prediction (0.377) is the same.
+* *Result CAS9 longer training (pre-registered 29-11 10:23Z): CAS9-30M-ep8 meets the gate; 100M-ep6 diverges* (Claude, 29-11, 22:04 UTC; node2 runs/cas9_30M_ep8, runs/cas9_100M_ep6).
+
+  * **CAS9-30M, 8 epochs** (dev_sel per epoch 0.605 → 0.687, plateau from epoch 5; train-val gap 13.6 → 19.1%). Blind 4,947:
+
+    * solo **0.8085** against locked BiEnc 0.760 (+0.048);
+    * TriModal(CAS9) **0.8204** against locked 0.8079: Δ **+0.0125** (lo90 **+0.009**). **Gate met.**
+    * timsTOF Δ +0.0129; novel scaffold Δ **+0.0165**, larger on unseen skeletons.
+  * **CAS9-100M, 6 epochs: diverged.** dev_sel 0.33 → 0.27, solo 0.35, TriModal −0.045. Training is unstable at lr 2e-4 and this size; not usable.
+  * **Conclusion.** Longer training of the small model is the lever, not size. The checkpoint runs/cas9_30M_ep8/out/cas9.pt is the best CAS9 so far. A parallel session is running an 80-epoch 30M run (cas9_30M_ep80), but dev_sel plateaued at epochs 5–8 here.
