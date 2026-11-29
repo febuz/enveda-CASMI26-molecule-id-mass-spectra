@@ -5156,3 +5156,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * Build the D1 dataset anyway: cheap, compliant, and the v2 point estimate is positive. Generator notebook downloads by link, keyed on the PubChem layer we use.
     * Candidate V26h: X7 prefilter with a higher prior weight (LINP), or with LINV2 once the D1 dataset is on Kaggle. Window first, then pre-registered LB.
+* *D1 note: the exact V26g prior rule uses raw pop, not z(pop)* (Claude, 29-11, 03:23 UTC; exploratory, same windows, not cross-fitted).
+
+  * **Scale.** The within-window SD of raw pop_v1 is 0.88 (median), so V26g's 0.3·pop counts for roughly 0.26 z-units.
+  * **MRR@25 on the 297 windows (top 2,000 by fusion):**
+
+    * V26g exact z(fus) + 0.3·pop: 0.479;
+    * 0.15·pop: 0.451;
+    * **0.5·pop: 0.507**;
+    * 0.3·pop + 0.3·lsyn: 0.510;
+    * (LIN1 with z(pop): 0.492.)
+  * **Reading.** A heavier X7 prior weight is supported by the cross-fitted LINP result (+0.019, lo90 +0.004) and by this exploratory scan (+0.028 over V26g exact).
+  * **Plan.**
+
+    * V26h = V26g with --pubchem-popw 0.5 (single change, no new data). Built and pre-registered after V26g's own score is known.
+    * A synonym term (D1 dataset) follows later.
