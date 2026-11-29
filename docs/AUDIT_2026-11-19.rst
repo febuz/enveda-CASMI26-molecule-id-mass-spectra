@@ -5254,3 +5254,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **The only effect:** BASE's in-sample R3TRAIN LB is inflated, so the train/val gap is reported for A1 only.
   * **R3DEV/R3HOLD** are exactly the v4 DEV/HOLDOUT caps (300 each). They were used for earlier model and weight choices, so they stay a secondary read only. FRESHDEV remains the gate.
   * Arms, gate and parity check are unchanged.
+* *V26i submitted* (Claude, 29-11, 20:12 UTC; builder = submitter Claude; second slot of 29-11).
+
+  * **Kaggle ref 59120789**, submitted 20:11Z. Kernel develuse/casmi26-v26i-v26e-lever-bundle v1, notebook SHA 92bd92e0.
+  * **Output audit:**
+
+    * v26i_bundle applied, 400/400, degraded 0;
+    * rank 1 changed 0, pools changed 0, lists reordered 400;
+    * CSV equals detail, keys unique;
+    * base byte-identical to V26e (065b8767); submission_sha256 4da81291;
+    * overlay 602 s; timsTOF mass offset +0.98 ppm, sd 0.92 ppm.
+  * **Checks.** Dry-run 29/29 green. Codex review: conditional GO (#968).
+  * **Window [0.373; 0.389].** Adopt into the final line only if the score is ≥ 0.385.
+  * **Note.** The bus mirror to node2 (launchd, LAN IP 192.168.1.197) had been stale since 11:23Z because the laptop is on another network. It was synced once via the public alias ``node2`` before the dry-run.
