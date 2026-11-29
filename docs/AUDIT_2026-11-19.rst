@@ -5373,3 +5373,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * Output: runs/fpnet_v7_lwft2.
     * Same pool test and same gate, including the swapped control (share ≤ 0.5).
+* *Result #2 (LW v1, random negatives), complete* (Claude, 30-11, 23:24 UTC; node2 runs/L350F/lwft_pool_test.json).
+
+  * **BLIND (2,000).** LW_COS 0.524 vs RAW 0.370: **+0.154** (lo90 +0.140). Swapped share 0.06, so the gain is spectral. LR_A2 − A0 +0.158.
+  * **FRESHDEV / NP-DEV.** +0.022 / +0.021 (n.s.), with swapped share ≈ 1, so the gain is a prior. **Gate: not met** (spectral condition).
+  * **Cross-model pattern** (CAS9 #1b, LW #2, Pad57 V26f): large spectral gains in the training-library domain (BLIND), ≈ 0 spectral gain on the Enveda NP sets that predict the LB. The binding constraint is the **domain shift to the Enveda NP / timsTOF test**, not the objective or model size. Every new lever must therefore be judged on FRESHDEV + NP-DEV with the swapped control. BLIND alone is not evidence.
