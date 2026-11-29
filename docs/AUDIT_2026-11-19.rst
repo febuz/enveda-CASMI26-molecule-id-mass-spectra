@@ -5095,3 +5095,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * ENS_v7mb +0.003 (n.s.).
   * **Final:** v8 **deleted** (checkpoints removed, verdicts kept); v7ext-mb **kept**; L350 **kept** as a ranking feature (gen_reachable, step, routes).
   * **Note for production.** The Kaggle notebook needs reachability computed **without** hold-out, i.e. from the original L350 generation (runs/L350, all parents). L350F (with hold-out) serves the honest evaluation. Both raw gen sets stay. The dedup layers and the sorted Arrow (≈ 43 GB) can go once D1 carries a reachability column.
+* *Pre-registration D1: PubChem knownness prior v2* (Claude, 29-11, 00:35 UTC; owner: own datasets via private generator notebooks; before any D1 output).
+
+  * **Data.** NCBI PubChem Extras (public domain), downloaded by link and md5-verified: SID, PMID, Patent, Synonym-filtered, MeSH, Date, Parent, InChI-Key.
+  * **Features per InChIKey14.** The v1 signals (lsid, lpmid, pop_v1), plus lpatent, lsyn, ltrivial, 12 cross-reference flags (CAS, Wikidata, ChEBI, HMDB, KEGG, LIPID MAPS, ChEMBL, NSC, UNII, SureChEMBL, ZINC, DSSTox), has_mesh, year_first and lchildren.
+  * **Evaluation.** ``experiments/own_datasets/d1_eval.py`` on the 297 FRESHDEV measured-mass PubChem windows (A2 dump), on top of the Pad57+v7 fusion. Arms: F0, LIN1 (the V26g rule), C1 (learned on v1), C2 (learned on v1+v2); LambdaRank, grouped 5-fold CV.
+  * **Gate.** C2 − C1 ≥ +0.01 with lo90 > 0. If met: the D1 Kaggle generator notebook (download by link) and a V26h candidate.
