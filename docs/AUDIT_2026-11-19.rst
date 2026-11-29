@@ -5101,3 +5101,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Features per InChIKey14.** The v1 signals (lsid, lpmid, pop_v1), plus lpatent, lsyn, ltrivial, 12 cross-reference flags (CAS, Wikidata, ChEBI, HMDB, KEGG, LIPID MAPS, ChEMBL, NSC, UNII, SureChEMBL, ZINC, DSSTox), has_mesh, year_first and lchildren.
   * **Evaluation.** ``experiments/own_datasets/d1_eval.py`` on the 297 FRESHDEV measured-mass PubChem windows (A2 dump), on top of the Pad57+v7 fusion. Arms: F0, LIN1 (the V26g rule), C1 (learned on v1), C2 (learned on v1+v2); LambdaRank, grouped 5-fold CV.
   * **Gate.** C2 − C1 ≥ +0.01 with lo90 > 0. If met: the D1 Kaggle generator notebook (download by link) and a V26h candidate.
+* *D1 built and the full-window test on FRESHDEV: hypothesis "the top-150 cap loses truths" falsified* (Claude, 29-11, 00:40 UTC).
+
+  * **D1:** 102,762,957 PubChem structures, 10.24 GB (zstd, mass-sorted, row groups of 16,384), MANIFEST with SHA-256 per shard.
+  * **FRESHDEV (297)**, v7 probability-Tanimoto:
+
+    * full ±10 ppm window (median 4,156, p90 12,434): recall@1/25/150/1000 = 0.209 / 0.593 / 0.751 / 0.845, MRR@25 **0.307**;
+    * production cap (documentation top-30,000, then FPNet top-150): recall@1/25/150 = 0.222 / 0.603 / 0.754, MRR@25 **0.320**.
+    * The cap loses nothing; the documentation preselection even helps slightly.
+    * Timing (4 threads): 3.2 s per query median, 5.9 s p90.
+  * **Conclusion.** The gap is the ranking **within** the shortlist: the truth is in the top-150 for 75% of queries but at rank 1 for only 21%. That is exactly where M8 (+0.070 blind) and the L350 feature (+0.07/+0.09) act.
+  * **What D1 is now for:** a feature store (precomputed on-bits, so no RDKit at runtime), the reachability column, and the basis for D2/D3 — not a recall booster.
+  * NP-DEV part pending.
