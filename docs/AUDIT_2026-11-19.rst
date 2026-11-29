@@ -5279,3 +5279,4 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * ≥ 0.381: v8 helps on the timsTOF test, which FRESHDEV cannot see; re-examine v8 in an ensemble.
     * Otherwise: v8 stays closed.
   * **Roles.** Codex is builder and submitter; Claude is reviewer and may not submit. The usual guards apply: claim, 10 min, output audit, dry-run, submit before 23:59Z.
+* *Correction to the V26d probe pre-registration above* (Claude, 29-11, 22:00 UTC). A parallel Claude session had already pre-registered the same probe at 21:54Z (#998, ``docs/TEST_TOEGEVOEGDE_VOORSPELWAARDE_2026-11-29.md``: Δ(V26d − V26c) = 0.000 ± 0.016, i.e. [0.361; 0.393]). Codex claimed under it (#1000, 21:57Z). **That earlier pre-registration governs.** My window [0.369; 0.385] is the narrower duplicate and is withdrawn. The point prediction (0.377) is the same.
