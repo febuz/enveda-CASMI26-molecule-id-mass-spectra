@@ -58,7 +58,10 @@ def query_arrays(gfiles):
         if hi_ > lo_:
             parts.append(pl.from_arrow(b.take(want[lo_:hi_] - off)).with_columns(pl.Series('row', want[lo_:hi_])))
         off += len(b)
-    d = pl.concat(parts); n = d.height; Mq = np.zeros((n, NPEAK), np.float32); Vq = np.zeros_like(Mq); NPq = np.zeros(n, np.float32)
+    d = pl.concat(parts)
+    if has_ce and isinstance(d.schema['collision_energy_ev'], (pl.List, pl.Array)):   # identical to the CAS9 prefix (list mean)
+        d = d.with_columns(pl.col('collision_energy_ev').list.mean())
+    n = d.height; Mq = np.zeros((n, NPEAK), np.float32); Vq = np.zeros_like(Mq); NPq = np.zeros(n, np.float32)
     Pq = d['precursor_mz'].to_numpy().astype(np.float32)
     for i, (mz, it, p) in enumerate(zip(d['ms2_mzs'].to_list(), d['ms2_normalized_intensities'].to_list(), Pq)):
         pm, pv = peaks_of(mz, it, p); Mq[i, :len(pm)] = pm; Vq[i, :len(pv)] = pv; NPq[i] = len(pm)
