@@ -46,10 +46,10 @@ Opgesteld door Claude op 29-11-2026. **Doel van de eigenaar:** CAS9 moet na lang
 
 1. **Lang trainen van de beste grootte (30M):** EMA-gewichten, cosine-restarts, sterkere regularisatie (dropout, weight decay). Het gat van 19% moet omlaag. Een parallelle sessie draait al 80 epochs (`cas9_30M_ep80`).
 2. **Stabiel opschalen** (60M → 100M → 300M): lr 6e-5 tot 1e-4, warmup 5.000 stappen, grad-clip 1,0, layer-wise lr-decay, en de attention bias in fp32. Pas daarna 1B, en alleen bij een stijgende curve.
-3. **Een molecuultoren als graaf (GNN of graph transformer)** in plaats van de fingerprint-MLP. Fingerprints onthouden substructuren; een graaf generaliseert beter naar ongeziene skeletten. Als ablatie tegen de MLP.
+3. **Een molecuultoren als graaf (GNN of graph transformer)** in plaats van de fingerprint-MLP. Fingerprints onthouden substructuren; een graaf generaliseert beter naar ongeziene skeletten. Als ablatie tegen de MLP. **Uitgesteld (29-11):** er is geen direct bewijs voor winst op retrieval; eerst de spectrumcontrole en het listwise fine-tunen (zie `docs/ONDERZOEK_METHODIEK_MODELLEN_2026-11-29.md`).
 4. **Moeilijke negatieven:** MCES-nabije lokvogels (MassSpecGym-kandidaten) en PubChem-isomeren met dezelfde formule.
 5. **Voortraining:**
-   - de spectrumtoren op GeMS A10, als ablatie met en zonder GeMS;
+   - de spectrumtoren op GeMS A10, als ablatie met en zonder GeMS. **Lage prioriteit (29-11):** volgens de literatuur geeft voortraining van de spectrumkant geen consistente winst (arXiv 2602.16507, 2610.37979), en DreaMS-B is gesloten. Voorrang krijgen: spectrumcontroles, listwise fine-tunen met LP-FT en WiSE-FT, soups, en de timsTOF-adaptatie met alleen de laatste 2 blokken ontdooid;
    - de molecuultoren op MassSpecGym-4M, LOTUS, NPAtlas en COCONUT.
 6. **Synthetische spectra voor skeletten die niet in train voorkomen:** eigen ICEBERG met NIST-vrije MassSpecGym-gewichten, of ISDB na de herkomstcontrole. Laag gewicht, als ablatie.
 

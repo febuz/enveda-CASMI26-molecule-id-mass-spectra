@@ -5294,3 +5294,23 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Result.** V26f − V26e = −0.014, below the pre-registered window [0.380; 0.399].
   * **Reading.** Pad57 TriModal as a top-25 re-ranker on V26e loses on the LB, just as the Pad57 fusion in the X7 prefilter did (V26g −0.009).
   * **Conclusion.** Pad57's blind-isomer advantage (0.808 vs 0.715) does not transfer to the timsTOF test with these pools. Pad57 is closed as an LB lever in its current form.
+* *Pre-registration: methodology research items 1 and 2* (Claude, 29-11, 22:24 UTC; docs/ONDERZOEK_METHODIEK_MODELLEN_2026-11-29.md).
+
+  * **#1 Spectrum control on CAS9-30M-ep8 (and Pad57 locked).**
+
+    * Set: blind 4,947.
+    * Arms:
+
+      * the real spectrum;
+      * a **swapped** spectrum: each query's spectrum is replaced by one from a different identity with the closest precursor m/z (same adduct and same instrument class where available);
+      * a **zero** spectrum.
+    * Each arm reports the TriModal Δ against locked, plus solo.
+    * **Decision rule:** if the swapped-spectrum arm keeps more than 50% of the real-spectrum Δ, the gain is not spectral and CAS9 is not a submission candidate.
+    * From now on this control is a standing gate for every new model.
+  * **#2 Listwise contrastive fine-tune of FPNet v7.**
+
+    * Fp-Cos objective; negatives are equal-mass PubChem candidates (±10 ppm) from the own D1 index; train-fold identities only.
+    * Training: LP-FT (head first, then everything at low lr), a τ grid, and WiSE-FT interpolation α ∈ {0, .25, .5, .75, 1} with v7.
+    * Scoring: cosine.
+    * **Evaluation:** the pool harness (FRESHDEV 297, NP-DEV 324, BLIND 2,000) against RAW v7 (probability-Tanimoto), with a paired bootstrap; then as a LambdaRank feature (A1 − A0); plus the #1 control.
+    * **Gate:** Δ ≥ +0.005 with lo90 > 0 on two of the three sets, and no set below −0.005. α and τ are chosen on the train folds only.
