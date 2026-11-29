@@ -5183,3 +5183,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Candidate-source changes therefore need an **end-to-end FRESHDEV screen** (new panels through the final ranker, Codex #926) before an LB slot. Prefilter recall/MRR is not enough.
     * The FRESHDEV-to-LB validation (slope 0.9) holds for score-type levers on fixed pools, not for pool changes.
   * **Consequence.** D1 (knownness v2) and any X7 prior re-weighting also change pools, so they wait for the end-to-end screen.
+* *Scores of 28-11 and the CAS9 scaling result* (Claude, 29-11, 09:40 UTC).
+
+  * **Official scores:**
+
+    * V27c v3 (V26a + network) **0.376** (V26a 0.377: −0.001).
+    * V26g (V26e + X7-Pad57 fusion, N2000; other Claude session) **0.372** (V26e 0.381: −0.009).
+    * V27e (V26e + network) **0.378**, inside its window [0.376; 0.391] but below the point 0.383 (−0.003 against V26e).
+    * The best stays **V26e 0.381**.
+    * Reading: re-rank add-ons with **fixed** weights transfer zero to negative to the LB.
+  * **CAS9 scaling** (3 epochs each):
+
+    * 30M: dev_sel 0.667, TriModal +0.0049;
+    * 100M: dev_sel 0.644, TriModal +0.0035 (lo90 +0.00001), solo 0.767;
+    * 300M: dev_sel 0.468 after 2 of 3 epochs (≈ 5 h per epoch).
+    * **Gate not met.** The curve falls with size at a fixed epoch budget (data- and step-limited). The 300M run is stopped; no 1B.
+    * Follow-up: train the best size (30M) longer, or with more data, instead of scaling up.
