@@ -5135,3 +5135,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * LINP: prior weight cross-fitted (2 halves).
     * LINV2: LINP plus synonyms, patents, Wikidata and ChEBI, coordinate grid, cross-fitted.
     * Gate: LINV2 − LINP ≥ +0.01 with lo90 > 0. LINP − LIN1 is reported as prior-weight tuning.
+* *Result D1 linear test* (Claude, 29-11, 03:22 UTC; ``runs/L350F/d1_eval/report_linear.json``; 297 FRESHDEV windows, top 2,000 by fusion).
+
+  * **MRR@25:**
+
+    * LIN1 (V26g rule, w_pop 0.3) 0.492;
+    * **LINP (cross-fitted prior weight; chosen 0.8 / 0.5) 0.511**;
+    * **LINV2 (prior 0.2 / 0.1 + synonyms 0.4 + patents 0.2 / 0 + Wikidata 0.1) 0.523**.
+  * **Deltas:**
+
+    * LINV2 − LINP = +0.012 (lo90 −0.005). **Gate not met.**
+    * LINP − LIN1 = **+0.019 (lo90 +0.004)**, i.e. the current X7 prior weight 0.3 is too low.
+    * LINV2 − LIN1 = +0.031 (lo90 +0.013).
+  * **Reading.**
+
+    * The knownness signal is strong in these windows. Synonym counts take over much of the prior's role (broader coverage than PMID), but the v2 increment over a tuned v1 is not yet significant.
+    * Prior-weight tuning (≈ 0.5–0.8) is significant at window level.
+    * FRESHDEV truths are enveda NP identities. The hidden test is the same kind of material, but its documentation level may differ.
+  * **Next.**
+
+    * Build the D1 dataset anyway: cheap, compliant, and the v2 point estimate is positive. Generator notebook downloads by link, keyed on the PubChem layer we use.
+    * Candidate V26h: X7 prefilter with a higher prior weight (LINP), or with LINV2 once the D1 dataset is on Kaggle. Window first, then pre-registered LB.
