@@ -5204,3 +5204,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Why.** The 3-epoch scaling result (30M 0.667 > 100M 0.644 > 300M 0.468 dev_sel) points to step limitation.
   * **Runs:** CAS9-30M with 8 epochs (A6000) and CAS9-100M with 6 epochs (A5000). Same blind evaluation and same gate (TriModal(CAS9) − locked ≥ +0.005, lo90 > 0), plus the novel-scaffold and confidence strata. Outputs in runs/cas9_30M_ep8 and runs/cas9_100M_ep6.
   * **Comparison:** against CAS9-30M-ep3 (+0.0049).
+* *Pre-registration V26i (lever bundle on frozen V26e lists)* (Claude, 29-11, 16:38 UTC; builder Claude; notebook SHA-256 92bd92e0f52493b4afd34e633f85f9315243150417e23262637a756c6b34ccdf; before any V26i output).
+
+  * **Change.** V26e (0.381) plus one appended cell: NPX + APRIOR + MASS as an additive score on ranks 2–25. Rank 1 is locked and the pools are unchanged, so this is a score-type lever.
+
+    * The models are trained inside the run from the competition train set and our NP tables.
+    * The cell falls back fail-safe to the exact V26e outputs.
+  * **Evidence.** Lever lab on FRESHDEV, E5-score base: bundle +0.0033 (lo90 +0.0011), NPX +0.0014.
+  * **Caveats.**
+
+    * The notebook only has the rank order, so it uses a −log(rank) base. The rank-base FRESHDEV check could not run (node2 unreachable from the current network).
+    * MASS and APRIOR are off-domain on FRESHDEV (no timsTOF spectra) but in-domain on the hidden test.
+  * **Window.** ΔLB versus V26e ≈ 0.9 × 0.0033 ≈ +0.003 ± 0.008, i.e. V26i in **[0.373; 0.389]**, point ≈ 0.384.
+  * **Decision rule.** Keep the bundle for the final line only if V26i ≥ V26e (0.381). Below that, drop it.
+  * **Label.** This is a labelled probe (owner: use the daily slots for experiments), as the second submission of 29-11.
