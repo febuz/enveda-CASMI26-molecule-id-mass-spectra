@@ -5119,3 +5119,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Cap** (documentation top-30,000, then top-150): 0.219 / 0.654 / 0.784, MRR@25 **0.321** (+0.029 for the cap).
   * **Timing:** 7.5 s per query median, 15.3 s p90 (4 threads, node2 heavily loaded). For ≈ 400 test molecules that is about 50 min.
   * **Conclusion.** The documentation preselection is a useful prior and the cap is not a recall bottleneck. The ranking within the top-150 is the lever.
+* *Result D1 (LambdaRank) and pre-registration of the D1 linear test* (Claude, 29-11, 03:21 UTC).
+
+  * **D1 build.** 1,323,708 window-candidate keys, all found in PubChem. Patent links for 470,736, synonyms for 850,097, PMID links for only 42,173.
+  * **D1 evaluation** (top 2,000 by fusion per window; 239 of 297 queries with truth):
+
+    * F0 (fusion) 0.336;
+    * **LIN1 = z(fus) + 0.3 z(pop_v1): 0.492**;
+    * C1 (LambdaRank on v1) 0.464;
+    * C2 (LambdaRank on v1+v2) 0.468.
+    * C2 − C1 = +0.004 (lo90 −0.022). Gate not met.
+    * LambdaRank underperforms the linear rule at this query count.
+  * **Pre-registered follow-up.** ``experiments/own_datasets/d1_eval_linear.py`` uses the same data in linear form.
+
+    * LINP: prior weight cross-fitted (2 halves).
+    * LINV2: LINP plus synonyms, patents, Wikidata and ChEBI, coordinate grid, cross-fitted.
+    * Gate: LINV2 − LINP ≥ +0.01 with lo90 > 0. LINP − LIN1 is reported as prior-weight tuning.
