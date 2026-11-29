@@ -1,0 +1,107 @@
+{
+  "experiment": "CAS9 scaling pilot (Claude 28-11)",
+  "size": "30M",
+  "params": 46748793,
+  "spectrum_tower_params": 35006584,
+  "cfg": {
+    "d": 512,
+    "layers": 8,
+    "heads": 8,
+    "mol_w": 1024,
+    "mol_blocks": 2,
+    "bs": 512,
+    "lr": 0.0003
+  },
+  "epochs": 3,
+  "w_fp": 0.5,
+  "timsTOF_weight": 3,
+  "bruker_aug_p": 0.5,
+  "blind_identities": 4947,
+  "blind_timsTOF_identities": 3547,
+  "blind_novel_scaffold_identities": 1723,
+  "results": {
+    "tri_cas9_minus_locked": {
+      "n": 4947,
+      "delta": 0.004920311646549463,
+      "lo90": 0.00135236180875292,
+      "hi90": 0.008506403314084983
+    },
+    "tri_cas9_minus_locked_timsTOF": {
+      "n": 3547,
+      "delta": 0.003676899733712327,
+      "lo90": -0.00043952220137240174,
+      "hi90": 0.007632747647755705
+    },
+    "solo_cas9_minus_bienc": {
+      "n": 4947,
+      "delta": 0.021251055576216725,
+      "lo90": 0.014046745161530146,
+      "hi90": 0.028202201875327935
+    },
+    "top1_tri": {
+      "n": 4947,
+      "delta": 0.006266424095411361,
+      "lo90": 0.0,
+      "hi90": 0.012532848190822721
+    },
+    "tri_cas9_minus_locked_novel_scaffold": {
+      "n": 1723,
+      "delta": 0.004934495395050909,
+      "lo90": -0.0011124136122959763,
+      "hi90": 0.010987982167384397
+    },
+    "mrr25_novel_scaffold": {
+      "locked_tri": 0.8070094687084903,
+      "cas9_tri": 0.8119439641035413
+    },
+    "confidence": {
+      "locked_tri": {
+        "aurc": 0.11008131118938397,
+        "top1_at_50pct": 0.9308532147189649,
+        "top1_all": 0.7026480695370931
+      },
+      "cas9_tri": {
+        "aurc": 0.1028528617173263,
+        "top1_at_50pct": 0.9389405580266882,
+        "top1_all": 0.7089144936325046
+      }
+    },
+    "mrr25": {
+      "locked_tri": 0.8076709819015533,
+      "cas9_tri": 0.8125912935481027,
+      "locked_bienc_solo": 0.7603951666020958,
+      "cas9_solo": 0.7816462221783127
+    }
+  },
+  "gate_tri_plus_0005_lo90_gt_0": false,
+  "history": [
+    {
+      "ep": 1,
+      "clip_loss": 0.933,
+      "jepa_loss": 0.254,
+      "dev_sel_mrr25": 0.63097,
+      "train_mrr25": 0.73123,
+      "gap_pct": 13.71,
+      "sec": 2283.1
+    },
+    {
+      "ep": 2,
+      "clip_loss": 0.1665,
+      "jepa_loss": 0.1977,
+      "dev_sel_mrr25": 0.66186,
+      "train_mrr25": 0.78254,
+      "gap_pct": 15.42,
+      "sec": 2077.1
+    },
+    {
+      "ep": 3,
+      "clip_loss": 0.1465,
+      "jepa_loss": 0.1948,
+      "dev_sel_mrr25": 0.66679,
+      "train_mrr25": 0.797,
+      "gap_pct": 16.34,
+      "sec": 2090.3
+    }
+  ],
+  "total_seconds": 7085.8
+}

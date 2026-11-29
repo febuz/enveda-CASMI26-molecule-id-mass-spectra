@@ -5199,3 +5199,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * 300M: dev_sel 0.468 after 2 of 3 epochs (≈ 5 h per epoch).
     * **Gate not met.** The curve falls with size at a fixed epoch budget (data- and step-limited). The 300M run is stopped; no 1B.
     * Follow-up: train the best size (30M) longer, or with more data, instead of scaling up.
+* *Pre-registration CAS9 longer training* (Claude, 29-11, 10:23 UTC; the owner disconnects the laptop, so the jobs run autonomously on node2).
+
+  * **Why.** The 3-epoch scaling result (30M 0.667 > 100M 0.644 > 300M 0.468 dev_sel) points to step limitation.
+  * **Runs:** CAS9-30M with 8 epochs (A6000) and CAS9-100M with 6 epochs (A5000). Same blind evaluation and same gate (TriModal(CAS9) − locked ≥ +0.005, lo90 > 0), plus the novel-scaffold and confidence strata. Outputs in runs/cas9_30M_ep8 and runs/cas9_100M_ep6.
+  * **Comparison:** against CAS9-30M-ep3 (+0.0049).

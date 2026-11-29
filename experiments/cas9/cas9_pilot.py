@@ -68,7 +68,7 @@ CAS9_EPOCHS = int(os.environ.get('CAS9_EPOCHS', '3')); W_FP = float(os.environ.g
 MODE = 'bienc'; EPOCHS_BIENC = CAS9_EPOCHS; EPOCHS_FWD = 0; BS_BIENC = CAS9_CFG['bs']
 
 ROOT_N2 = Path('/home/knight2/casmi26')
-WORK = ROOT_N2 / f'runs/cas9_{CAS9_SIZE}'
+WORK = ROOT_N2 / f"runs/cas9_{CAS9_SIZE}{os.environ.get('CAS9_TAG', '')}"   # CAS9_TAG keeps earlier runs (e.g. _ep8)
 DATA = ROOT_N2 / 'data'
 OUT = WORK / 'out'
 for d in (DATA, OUT):

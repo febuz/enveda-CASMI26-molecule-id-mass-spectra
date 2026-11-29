@@ -1,0 +1,26 @@
+CAS9 V2 helper smoke check
+Date: 2026-11-28 UTC
+Host: node2; CPU-only; no CASMI dataset loaded
+
+Command scope:
+  python3 -m py_compile cas9_pilot_v2.py cas9_losses.py cas9_splits.py test_cas9_v2_helpers.py
+  python3 test_cas9_v2_helpers.py
+
+Result:
+  CAS9 V2 helper checks PASS: reverse-NCE equivalence, repeated positives, family split; pandas absent
+
+Checks covered:
+- Single-positive molecule-to-spectrum loss equals PyTorch cross-entropy within 1e-6.
+- Repeated positive spectra produce a finite loss and finite gradients.
+- Ring substituent variants share a Bemis-Murcko scaffold key.
+- Acyclic element substitutions with the same connectivity share a generic topology key.
+- Branched and linear topologies remain distinct.
+- No family key crosses train, dev-selection and confirmation groups in the fixture.
+- pandas was not imported.
+
+Not covered:
+- Full CAS9 V2 worker execution, CASMI data load, GPU training, model metrics,
+  Kaggle compatibility, Colab execution or any official leaderboard score.
+
+Files tested were copied to /tmp/cas9_v2_smoke on node2. This check did not
+modify the running CAS9 V1 jobs or their source/checkpoints.

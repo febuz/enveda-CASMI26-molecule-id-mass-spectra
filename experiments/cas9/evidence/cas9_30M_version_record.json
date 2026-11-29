@@ -1,0 +1,23 @@
+{
+  "version": "2026-11-28.CAS9.30M.V1",
+  "status": "pilot_complete_gate_not_met",
+  "model": "CAS9 30M dual encoder: Fourier peak and neutral-loss tokens, pairwise mass-difference attention, hard same-formula batches, JEPA and fingerprint auxiliary losses",
+  "code_sha256": "2370fc0baa071f47efd6bde848ba592dc53d1c483f3087ca66248f7ee8d7df9b",
+  "dataset_version": "CASMI26 fold-safe train.parquet; train SHA-256 9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98; V6 exclusions=3,110 identities",
+  "validation_protocol": "Three-way identity-disjoint hash split; 4,947 blind query identities; same-formula candidate sets; at most three spectra per query identity; paired identity bootstrap 90% CI. Internal diagnostic, not official candidate pool or leaderboard metric.",
+  "holdout_molecules": 4947,
+  "cv_holdout_mrr25": 0.8125912935481027,
+  "mrr_absolute_delta": 0.004920311646549463,
+  "mrr_delta_ci95": null,
+  "top1": 0.7089144936325046,
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "runtime_scope": "Node2 A6000; CAS9 run total 7,085.8 s, including data preparation and evaluation",
+  "notes": "Primary internal TriModal delta +0.004920, 90% interval [+0.001352,+0.008506]. The preregistered gate requires point delta >= +0.005 and lower bound > 0; point gate missed by 0.000080. timsTOF delta +0.003677 with interval [-0.000440,+0.007633]. Solo CAS9 delta +0.021251 is component-only. No official Kaggle score, no CAS9 submission, and no scaffold-disjoint generalization claim.",
+  "mrr_delta_ci90": [
+    0.00135236180875292,
+    0.008506403314084983
+  ],
+  "top1_delta": 0.006266424095411361
+}

@@ -1,0 +1,13 @@
+{
+  "version": "2026-11-28.CAS9.V2.SYMMETRIC025.FAMILY",
+  "status": "prepared_not_trained",
+  "model": "CAS9 V2 controlled objective ablation: balanced multi-positive molecule-to-spectrum NCE plus family-disjoint split",
+  "code_sha256": "c7d0d60f932fe9fdb7511277ce5c4052cc81c46621999b5ceedecbf8aaa9f432",
+  "code_bundle_sha256": "6001db3c0e2fe95d94adec00c3dc4d8d471d6194e3ef34a62556d55a827cb0c3",
+  "dataset_version": "CASMI26 fold-safe train.parquet; same source as V1; no competition test, CONFIRM-200 labels, NIST or external labels read",
+  "validation_protocol": "Pre-registered 80/10/10 family-disjoint split; Bemis-Murcko groups for ring compounds, generic connectivity groups for acyclic compounds; paired 0.00/0.25 reverse-loss arms; fixed seed and one confirmation comparison. Helper smoke passed remotely; model not trained.",
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "notes": "Remote node2 CPU syntax compilation and helper checks passed on 2026-11-28: reverse-NCE equivalence to CE for single positives, repeated-positive gradient finiteness, ring/acyclic grouping, split disjointness, pandas absent. CAS9 V2 did not load the dataset or train; no score is available. Helper hashes: cas9_losses.py fe56f1359e34a5d60ffb57ca54a9901db5fddfe59146c13d5991b3ee024bf2d4; cas9_splits.py a8c49845d339da7f16715ac11182d2ab6d996108431c35c73153d5900f3a8ec5; test_cas9_v2_helpers.py c5eb136378538ead35872037b71643792165af48060cbb6c783698a6e35b3e5d."
+}
