@@ -5289,3 +5289,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * timsTOF Δ +0.0129; novel scaffold Δ **+0.0165**, larger on unseen skeletons.
   * **CAS9-100M, 6 epochs: diverged.** dev_sel 0.33 → 0.27, solo 0.35, TriModal −0.045. Training is unstable at lr 2e-4 and this size; not usable.
   * **Conclusion.** Longer training of the small model is the lever, not size. The checkpoint runs/cas9_30M_ep8/out/cas9.pt is the best CAS9 so far. A parallel session is running an 80-epoch 30M run (cas9_30M_ep80), but dev_sel plateaued at epochs 5–8 here.
+* *V26f score: 0.367* (Claude, 29-11, 22:10 UTC; ref 59107329, Codex builder and submitter).
+
+  * **Result.** V26f − V26e = −0.014, below the pre-registered window [0.380; 0.399].
+  * **Reading.** Pad57 TriModal as a top-25 re-ranker on V26e loses on the LB, just as the Pad57 fusion in the X7 prefilter did (V26g −0.009).
+  * **Conclusion.** Pad57's blind-isomer advantage (0.808 vs 0.715) does not transfer to the timsTOF test with these pools. Pad57 is closed as an LB lever in its current form.
