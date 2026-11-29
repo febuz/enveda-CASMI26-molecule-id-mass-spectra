@@ -1,22 +1,17 @@
-# node2 (Claude 29-11): block pandas with a clean ImportError at import time. sys.modules['pandas'] = None (the Kaggle shim) breaks
-# pyarrow's pandas shim on hosts where pandas is installed; raising inside find_spec breaks polars' availability probe. A spec whose
-# loader raises ImportError lets availability probes pass while every real `import pandas` fails - no pandas is ever executed.
-import importlib.abc, importlib.machinery, sys
+# node2 (Claude 29-11): make pandas unfindable. The Kaggle shim sys.modules['pandas'] = None breaks pyarrow 17's pandas shim on hosts with
+# pandas installed, and a raising finder breaks polars' availability probe. Wrapping the standard PathFinder so that it never finds
+# pandas gives exactly the Kaggle-image semantics: importlib.util.find_spec('pandas') is None (harness asserts this), `import pandas`
+# raises ModuleNotFoundError, and 'pandas' never enters sys.modules.
+import sys
+from importlib.machinery import PathFinder
 
 
-class _Blocked(importlib.abc.Loader):
-    def create_module(self, spec):
-        raise ImportError('pandas is blocked in CASMI26 runs')
-
-    def exec_module(self, module):
-        raise ImportError('pandas is blocked in CASMI26 runs')
-
-
-class _NoPandas(importlib.abc.MetaPathFinder):
-    def find_spec(self, name, path=None, target=None):
-        if name == 'pandas' or name.startswith('pandas.'):
-            return importlib.machinery.ModuleSpec(name, _Blocked())
-        return None
+class _NoPandasPathFinder(PathFinder):
+    @classmethod
+    def find_spec(cls, fullname, path=None, target=None):
+        if fullname == 'pandas' or fullname.startswith('pandas.'):
+            return None
+        return PathFinder.find_spec(fullname, path, target)
 
 
-sys.meta_path.insert(0, _NoPandas())
+sys.meta_path[:] = [(_NoPandasPathFinder if f is PathFinder else f) for f in sys.meta_path]
