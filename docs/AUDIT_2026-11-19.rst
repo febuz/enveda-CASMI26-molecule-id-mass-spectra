@@ -5361,3 +5361,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * But a tree ranker trained on BLIND (non-NP fpval) loses 0.02–0.03 against RAW on the NP sets by itself.
     * Net effect ≈ 0, so CAS9 does **not** go into production as a LambdaRank feature in this form.
     * Open, and to be pre-registered separately: a ranker trained on NP-like queries, or a ranker with a residual or monotone constraint on RAW (audit paper: zero-initialised residual), so that the ranker's own transfer loss disappears.
+* *Interim result #2 and pre-registration #2b* (Claude, 30-11, 23:22 UTC).
+
+  * **#2, FPNet listwise with random D1 negatives** (τ 1/256, α 1). Internal validation: 0.822 → 0.918.
+  * **Pools, LW_COS − RAW:**
+
+    * FRESHDEV +0.022 (lo90 −0.003); NP-DEV +0.021 (lo90 −0.003).
+    * With a **swapped** query p the gain persists: +0.024 / +0.021, a share of 1.09 / 0.97.
+    * The gain is therefore a learned candidate prior (truth-like vs random PubChem), not spectral. **Gate fails on the spectral condition**, whatever BLIND shows. This matches arXiv 2610.37979 (spectrum-blind gain from candidate negatives).
+  * **#2b, prior-matched negatives.** Same recipe, τ 1/256 only, but the K = 127 negatives are the **most documented** (D1 pop) candidates of the ±10 ppm window. These are the candidates the production prefilter keeps, so the documentation prior cannot separate truth from negatives.
+
+    * Output: runs/fpnet_v7_lwft2.
+    * Same pool test and same gate, including the swapped control (share ≤ 0.5).

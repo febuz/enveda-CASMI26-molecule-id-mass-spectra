@@ -33,7 +33,7 @@ SRC = '/mnt/pmem1/casmi26/src'
 _s = Path(SRC, 'cas9_pilot.py').read_text(); _cut = _s.rfind('\n# ====', 0, _s.index('# TRAIN 1: Pad 7a'))
 exec(compile(_s[:_cut], 'cas9_prefix', 'exec'))   # data, prep cache, splits (tr_idx excludes fpval and exclusions), unpack_gpu, ids, target, fp_r2
 sys.path.insert(0, SRC); import fpnet_train as FT
-V7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out'); OUTL = Path('/home/knight2/casmi26/runs/fpnet_v7_lwft/out'); OUTL.mkdir(parents=True, exist_ok=True)
+V7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out'); OUTL = Path(os.environ.get('LW_OUT', '/home/knight2/casmi26/runs/fpnet_v7_lwft/out')); OUTL.mkdir(parents=True, exist_ok=True)
 cfg7 = json.loads((V7 / 'fpnet_config.json').read_text())
 assert cfg7['meta_dim'] == META_DIM and cfg7['npeak'] == M.shape[1], (cfg7['meta_dim'], META_DIM, cfg7['npeak'], M.shape)
 assert cfg7.get('adducts') == v6_cfg.get('adducts'), 'meta adduct order differs from the prep cache'
@@ -63,23 +63,27 @@ log(stage='masses', identities=len(idm), nan=int(np.isnan(idm).sum()))
 
 # --- D1 equal-mass candidates ---
 D1 = Path('/mnt/pmem1/casmi26/kaggle_ds/casmi26-pc-index'); man = json.loads((D1 / 'MANIFEST.json').read_text())['shards']
-ms_, ln_, vl_ = [], [], []
+ms_, ln_, vl_, pp_ = [], [], [], []; NEG = os.environ.get('LW_NEG', 'random')
 for n in sorted(man, key=lambda n: man[n]['mass_min']):
-    d = pl.read_parquet(D1 / f'{n}.parquet', columns=['mono_mass', 'r2_on']); on = d['r2_on']
+    d = pl.read_parquet(D1 / f'{n}.parquet', columns=['mono_mass', 'r2_on', 'pop']); on = d['r2_on']; pp_.append(d['pop'].fill_null(0).to_numpy().astype(np.float64))
     ms_.append(d['mono_mass'].to_numpy()); ln_.append(on.list.len().fill_null(0).to_numpy().astype(np.int64)); vl_.append(on.explode().drop_nulls().to_numpy().astype(np.int64))
-mass_all = np.concatenate(ms_); lens = np.concatenate(ln_); vals = np.concatenate(vl_); offs = np.r_[0, np.cumsum(lens)[:-1]]; del ms_, ln_, vl_
+pop_all = np.concatenate(pp_); mass_all = np.concatenate(ms_); lens = np.concatenate(ln_); vals = np.concatenate(vl_); offs = np.r_[0, np.cumsum(lens)[:-1]]; del ms_, ln_, vl_
 assert np.all(np.diff(mass_all) >= 0) and lens.sum() == len(vals)
 lo = np.searchsorted(mass_all, idm * (1 - 10e-6)); hi = np.searchsorted(mass_all, idm * (1 + 10e-6), 'right'); hi[np.isnan(idm)] = lo[np.isnan(idm)]
 cand = np.full((len(idm), K), -1, np.int64)
 for i in np.flatnonzero(hi > lo):
-    w = hi[i] - lo[i]; k = min(K, w); cand[i, :k] = lo[i] + rng.choice(w, k, replace=False)
+    w = hi[i] - lo[i]; k = min(K, w)
+    if NEG == 'toppop':   # prior-matched: the K most documented candidates of the window (production prefilter = documentation top), so the prior cannot separate truth from negatives
+        cand[i, :k] = lo[i] + np.argsort(-pop_all[lo[i]:hi[i]], kind='stable')[:k]
+    else:
+        cand[i, :k] = lo[i] + rng.choice(w, k, replace=False)
 U = np.unique(cand[cand >= 0]); log(stage='d1_windows', d1_rows=len(mass_all), ids_with_cands=int((hi > lo).sum()), median_window=float(np.median((hi - lo)[hi > lo])), unique_cand_rows=len(U))
 packed = np.zeros((len(U), 512), np.uint8); CH = 1 << 20
 for s in range(0, len(U), CH):
     r = U[s:s + CH]; L_ = lens[r]; tot = int(L_.sum()); rowi = np.repeat(np.arange(len(r)), L_)
     pos = np.repeat(offs[r] - np.r_[0, np.cumsum(L_)[:-1]], L_) + np.arange(tot); B_ = np.zeros((len(r), 4096), bool); B_[rowi, vals[pos]] = True
     packed[s:s + len(r)] = np.packbits(B_, axis=1)
-del vals, offs, lens, mass_all
+del vals, offs, lens, mass_all, pop_all
 CAND = torch.from_numpy(np.where(cand >= 0, np.searchsorted(U, np.maximum(cand, 0)), -1).astype(np.int64)); PACK = torch.from_numpy(packed).pin_memory()
 log(stage='packed', gb=round(packed.nbytes / 1e9, 2))
 
@@ -151,7 +155,7 @@ for tau in TAUS:
     torch.save(sd_tf, OUTL.parent / f'ft_tau{tau:.6f}_tf.pt'); torch.save(sd_mlp, OUTL.parent / f'ft_tau{tau:.6f}_mlp.pt')
 r, s_tf, s_mlp = best
 torch.save(s_tf, OUTL / 'fpnet_tf.pt'); torch.save(s_mlp, OUTL / 'fpnet_mlp.pt'); shutil.copy(V7 / 'fpnet_excluded_identities.json', OUTL)
-cfg_out = dict(cfg7); cfg_out.update(lwft={'base': str(V7), 'objective': 'listwise Fp-Cos CE over D1 equal-mass +-10ppm candidates', 'K': K, 'tau': r['tau'], 'alpha': r['alpha'],
+cfg_out = dict(cfg7); cfg_out.update(lwft={'base': str(V7), 'objective': f'listwise Fp-Cos CE over D1 equal-mass +-10ppm candidates (negatives: {NEG})', 'K': K, 'tau': r['tau'], 'alpha': r['alpha'],
                                          'scoring': 'cosine(p_ens, candidate bits)', 'selection': "internal lwft split sha256(ik14+'lwft')%100<2 of train identities"})
 (OUTL / 'fpnet_config.json').write_text(json.dumps(cfg_out, indent=1))
 (OUTL / 'lwft_report.json').write_text(json.dumps({'baseline': base, 'grid': grid, 'chosen': r, 'K': K, 'bs': BS, 'p1_frac': P1_FRAC, 'p2_epochs': P2_EP,

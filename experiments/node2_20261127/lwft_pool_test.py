@@ -10,7 +10,7 @@ reported as the LW_COS - RAW delta with swapped p. If it keeps more than 50% of 
 Gate (pre-registered): delta >= +0.005 with lo90 > 0 on two of the three sets, no set below -0.005, spectrum control passed.
 Usage: python3 lwft_pool_test.py"""
 from __future__ import annotations
-import argparse, json, sys
+import argparse, json, os, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -19,7 +19,7 @@ sys.path.insert(0, '/mnt/pmem1/casmi26/src')
 import q350_test as Q
 from interaction_test import SETS, L, SRC, boot, mrr_vec
 assert 'pandas' not in sys.modules
-MODELS = {'v7': Path('/home/knight2/casmi26/runs/fpnet_v7/out'), 'lw': Path('/home/knight2/casmi26/runs/fpnet_v7_lwft/out')}
+MODELS = {'v7': Path('/home/knight2/casmi26/runs/fpnet_v7/out'), 'lw': Path(os.environ.get('LW_DIR', '/home/knight2/casmi26/runs/fpnet_v7_lwft/out'))}
 
 
 def main():
@@ -80,7 +80,7 @@ def main():
         return bool(good and not bad)
     spectral = all((res[s]['swapped_share'] is None) or res[s]['swapped_share'] <= .5 for s in res if res[s]['LW_COS_minus_RAW']['delta'] > 0)
     dec = {'LW_COS': gate('LW_COS_minus_RAW') and spectral, 'LR_A2': gate('LR_A2_minus_A0') and spectral, 'spectral_control_passed': spectral}
-    (L / 'lwft_pool_test.json').write_text(json.dumps({'results': res, 'gate': dec}, indent=1)); print(json.dumps({'gate': dec}), flush=True)
+    (L / os.environ.get('LW_POOL_OUT', 'lwft_pool_test.json')).write_text(json.dumps({'results': res, 'gate': dec}, indent=1)); print(json.dumps({'gate': dec}), flush=True)
 
 
 if __name__ == '__main__':
