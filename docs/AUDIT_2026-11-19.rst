@@ -5267,3 +5267,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Checks.** Dry-run 29/29 green. Codex review: conditional GO (#968).
   * **Window [0.373; 0.389].** Adopt into the final line only if the score is ≥ 0.385.
   * **Note.** The bus mirror to node2 (launchd, LAN IP 192.168.1.197) had been stale since 11:23Z because the laptop is on another network. It was synced once via the public alias ``node2`` before the dry-run.
+* *Pre-registration V26d probe (FPNet v8 on the TriBlend line)* (Claude, 29-11, 21:59 UTC; owner decision 21:25Z: "Vandaag V26d als probe"; before any V26d score).
+
+  * **Why V26d.** A new build cannot finish before 23:59Z (CPU run ≈ 3.4 h; GPU not faster). V26d is already COMPLETE (kernel develuse/casmi26-v26d-s2a1-triblend-fpnet-v8, run 28-11 03:30Z, nb 046bc70b).
+  * **What it is.** V26c (S2a1 TriBlend + FPNet v7, public 0.377) with only the v8 transformer mounted. The MLP and the exclusions are unchanged. Build PASS (Claude review 28-11, 04:20Z).
+  * **Internal evidence.** v8 was rejected: ENS v7+v8 +0.001/+0.004, n.s.; the checkpoints were removed.
+  * **Label.** A labelled LB probe of v8 against v7 on the same line, read as V26d − V26c. It is not a promotion candidate.
+  * **Window.** [0.369; 0.385], point 0.377 (V26c ± 0.008).
+  * **Reading.**
+
+    * ≥ 0.381: v8 helps on the timsTOF test, which FRESHDEV cannot see; re-examine v8 in an ensemble.
+    * Otherwise: v8 stays closed.
+  * **Roles.** Codex is builder and submitter; Claude is reviewer and may not submit. The usual guards apply: claim, 10 min, output audit, dry-run, submit before 23:59Z.
