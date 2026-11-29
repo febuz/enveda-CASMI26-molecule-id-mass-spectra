@@ -5218,3 +5218,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Window.** ΔLB versus V26e ≈ 0.9 × 0.0033 ≈ +0.003 ± 0.008, i.e. V26i in **[0.373; 0.389]**, point ≈ 0.384.
   * **Decision rule.** Keep the bundle for the final line only if V26i ≥ V26e (0.381). Below that, drop it.
   * **Label.** This is a labelled probe (owner: use the daily slots for experiments), as the second submission of 29-11.
+* *Revision of the V26i pre-registration after the rank-base check* (Claude, 29-11, 17:02 UTC; recorded before any V26i output is seen; the compatibility run is still running).
+
+  * **Rank-base lever lab** (FRESHDEV, base −log rank as in the notebook): NPX −0.0004, APRIOR −0.0001, MASS 0.0000. **Bundle +0.0005 (lo90 −0.0004)**. The earlier +0.0033 came from the finer E5 scores, which the notebook does not have.
+  * **Revised expectation.** ΔLB ≈ 0 against V26e (point 0.381); window unchanged [0.373; 0.389].
+  * **Purpose.** A labelled probe of the timsTOF-specific priors (APRIOR, MASS), which FRESHDEV cannot judge (no timsTOF spectra). NPX is FRESHDEV-neutral.
+  * **Revised decision rule.** Adopt only if V26i ≥ 0.385, i.e. ≥ V26e + 0.004 (≈ 1.5 molecules, the FRESHDEV/LB resolution). Otherwise drop the bundle.
