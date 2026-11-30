@@ -10,7 +10,7 @@ or competition test labels were used.
 
 Checks completed:
 
-- `python -m unittest -v test_stratified_eval.py`: 13 tests pass.
+- `python -m unittest -v test_stratified_eval.py`: 14 tests pass.
 - `python -m py_compile build_strata_manifest.py stratified_eval.py test_stratified_eval.py`:
   pass.
 - `git diff --check`: pass.

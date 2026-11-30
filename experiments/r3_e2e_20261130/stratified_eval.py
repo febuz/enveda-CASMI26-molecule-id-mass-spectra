@@ -297,10 +297,30 @@ def _read_panel(path: Path, score_column: str) -> pl.DataFrame:
     return panel
 
 
+def _read_panels(paths: list[Path], score_column: str) -> pl.DataFrame:
+    """Read and concatenate sharded panels while projecting only required fields."""
+    if not paths:
+        raise ValueError("at least one panel Parquet is required")
+    resolved = [p.resolve() for p in paths]
+    if len(set(resolved)) != len(resolved):
+        raise ValueError("panel shard paths must be unique")
+    parts = [_read_panel(path, score_column) for path in paths]
+    columns = parts[0].columns
+    if any(part.columns != columns for part in parts[1:]):
+        raise ValueError("panel shards have inconsistent projected schemas")
+    return pl.concat(parts, how="vertical")
+
+
+def _panel_file_provenance(paths: list[Path]) -> dict[str, Any]:
+    files = [{"path": str(path), "sha256": file_sha256(path)} for path in paths]
+    digest = hashlib.sha256("\n".join(sorted(item["sha256"] for item in files)).encode()).hexdigest()
+    return {"sha256": digest, "files": files}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--baseline", required=True, type=Path, help="labeled validation panel Parquet with score and label")
-    ap.add_argument("--candidate", required=True, type=Path, help="candidate arm panel Parquet with score and label")
+    ap.add_argument("--baseline", required=True, action="append", type=Path, help="labeled validation panel Parquet; repeat for shards")
+    ap.add_argument("--candidate", required=True, action="append", type=Path, help="candidate arm panel Parquet; repeat for shards")
     ap.add_argument("--baseline-score-column", default="score", help="score column name in the baseline Parquet")
     ap.add_argument("--candidate-score-column", default="score", help="score column name in the candidate Parquet")
     ap.add_argument("--manifest", required=True, type=Path, help="group/source/instrument metadata Parquet")
@@ -313,8 +333,8 @@ def main() -> None:
     a = ap.parse_args()
     if a.bootstrap < 100:
         raise ValueError("use at least 100 bootstrap replicates for a reported interval")
-    baseline = _read_panel(a.baseline, a.baseline_score_column)
-    candidate = _read_panel(a.candidate, a.candidate_score_column)
+    baseline = _read_panels(a.baseline, a.baseline_score_column)
+    candidate = _read_panels(a.candidate, a.candidate_score_column)
     manifest = pl.read_parquet(a.manifest)
     result = evaluate(baseline, candidate, manifest, _read_weights(a.class_weights), a.bootstrap, a.seed)
     runtime = {}
@@ -323,9 +343,13 @@ def main() -> None:
                         "queries_per_second": (result["n_queries"] / secs) if secs and secs > 0 else None,
                         "candidate_rows_per_second": (n_rows / secs) if secs and secs > 0 else None}
     result["runtime"] = runtime
+    baseline_provenance = _panel_file_provenance(a.baseline)
+    candidate_provenance = _panel_file_provenance(a.candidate)
     result["provenance"] = {
-        "baseline_sha256": file_sha256(a.baseline),
-        "candidate_sha256": file_sha256(a.candidate),
+        "baseline_sha256": baseline_provenance["sha256"],
+        "baseline_files": baseline_provenance["files"],
+        "candidate_sha256": candidate_provenance["sha256"],
+        "candidate_files": candidate_provenance["files"],
         "manifest_sha256": file_sha256(a.manifest),
         "class_weights_sha256": file_sha256(a.class_weights) if a.class_weights else None,
     }

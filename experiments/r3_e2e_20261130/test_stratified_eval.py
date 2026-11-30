@@ -7,7 +7,7 @@ from pathlib import Path
 import polars as pl
 
 from build_strata_manifest import build_manifest, file_sha256
-from stratified_eval import _read_panel, evaluate
+from stratified_eval import _read_panel, _read_panels, evaluate
 
 
 class StratifiedEvalTests(unittest.TestCase):
@@ -81,6 +81,22 @@ class StratifiedEvalTests(unittest.TestCase):
             panel = _read_panel(panel_path, "fusion")
             self.assertEqual(panel.columns, ["mid", "cand_key", "label", "score", "key", "cls"])
             self.assertEqual(panel["score"].to_list(), [0.75])
+
+    def test_sharded_panel_read_projects_and_combines_unique_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            left, right = root / "left.parquet", root / "right.parquet"
+            for path, mid in ((left, "m1"), (right, "m2")):
+                pl.DataFrame({
+                    "mid": [mid], "cand_key": [f"{mid}-c"], "label": [1],
+                    "fusion": [0.75], "wide_unused_feature": ["not loaded"],
+                }).write_parquet(path)
+            panel = _read_panels([left, right], "fusion")
+            self.assertEqual(panel.height, 2)
+            self.assertEqual(panel.columns, ["mid", "cand_key", "label", "score"])
+            self.assertEqual(set(panel["mid"].to_list()), {"m1", "m2"})
+            with self.assertRaisesRegex(ValueError, "paths must be unique"):
+                _read_panels([left, left], "fusion")
 
     def test_identity_may_not_cross_splits(self):
         bad = self.manifest.with_columns(
