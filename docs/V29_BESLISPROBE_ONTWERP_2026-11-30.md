@@ -139,3 +139,11 @@ Pool-Δ van LW2-cosine tegenover RAW: BLIND **+0,109**, FRESHDEV +0,003, NP-DEV 
 - **Daartussen: onbeslist.**
 
 Controle G2 geldt niet voor dit ontwerp, omdat de waardeverdeling per constructie identiek is. In plaats daarvan komt G2b: een eenheidstoets op 5 queries, met dezelfde multiset van waarden en een Spearman tussen T en $s_{LW}$ van 1.
+
+### 9.3 Bouw en push (09:01Z)
+
+- **G2b:** de eigenschapstoetsen van `order_transplant` zijn groen (multiset gelijk, monotoon, Spearman = 1).
+- **G3:** de delta-guard tegen V26e, de source policy en de snapshot-guard zijn groen.
+- **Asset:** `develuse/casmi26-fpnet-v7-lwft2-20261130` (privé, status ready) met `lwft2_asset_manifest.json`. De notebook controleert de hashes bij het laden.
+- **Gepusht:** kernel `develuse/casmi26-v29-v26e-fpnet-lw-order` v1, notebook-sha `8306222787104b393096f16741de91114d7a806669bc61d61a091e15ac82325b`, driver-sha `f0fe1fe8…`.
+- **G4 (aangevuld):** naast de standaardaudit moet de uitvoer `order_transplant_v29.lw_molecules == 400`, `panel ≥ 390` en `x7 ≥ 1` tonen. Anders is de overplanting niet toegepast en is de probe ongeldig.
