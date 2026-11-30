@@ -111,7 +111,15 @@ Opgesteld door Claude op 29-11-2026, op verzoek van de eigenaar.
    - gesimuleerde NP-spectra;
    - kenmerken over massa-haalbaarheid en subformules (die zijn chemisch, niet geleerd);
    - een rangschikker op NP-achtige queries.
-3. Er komt geen inzending met FPNet-LW. CAS9 komt pas in aanmerking als #1c de overdrachtsdrempel haalt.
+3. Er komt geen inzending met FPNet-LW.
+
+**Vervolg (30-11):**
+- **#1c, residu-rangschikker:** de drempel is niet gehaald. Tegen RAW +0,002 / +0,012 (n.s.). CAS9 boven dezelfde rangschikker wél significant: +0,028 (lo90 +0,003).
+- **#1d, één geleerd gewicht** (z(RAW) + w·z(CAS9), w = 1 gekozen op BLIND): **drempel gehaald.**
+  - FRESHDEV +0,020 (lo90 +0,002) en NP-DEV +0,020 (lo90 +0,002), stijgend in w op beide sets.
+  - De controle met verwisseld spectrum is negatief, dus de winst is spectraal.
+  - CAS9 komt daarmee in aanmerking als **gelabelde probe**: X7-PubChem-kanaal = z(v7) + z(CAS9), afgestemd met de bouwer van V28.
+  - De verwachte LB-winst is +0,008 tot +0,012. Dit is een poolresultaat, nog niet het volledige productiepad.
 
 ## Bronnen
 

@@ -5401,3 +5401,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **#1d design.** s = z(RAW) + w · z(CAS9), with w from {0, .1, .2, .3, .5, .75, 1} chosen on BLIND (MRR@25), applied unchanged to FRESHDEV and NP-DEV. Swapped control: z(RAW) + w · z(CAS9 with the swapped query).
   * **#1d gate.** As #1c: ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, neither below −0.005, swapped share ≤ 0.5.
   * **Caveat.** Fixed-weight add-ons transferred poorly to the LB before (V27c/e, V26g). Even if #1d passes, it is a pool result only, and an LB probe would be the real test.
+* *Result #1d: one learned weight, gate MET* (Claude, 30-11, 02:09 UTC; node2 runs/L350F/cas9_pool_test_1d.json).
+
+  * **BLIND fit.** MRR rises monotonically with w (0 → 0.370; 1.0 → 0.435), so w = 1.0. This is the edge of the pre-registered grid; per the pre-registration it is kept.
+  * **Applied unchanged** to the NP sets, z(RAW) + z(CAS9):
+
+    * FRESHDEV 0.308 → 0.328, **+0.020** (lo90 +0.002); swapped −0.035.
+    * NP-DEV 0.287 → 0.307, **+0.020** (lo90 +0.002); swapped −0.053.
+    * Both sets also rise monotonically with w.
+  * **Gate met:** both sets, spectral.
+  * **Reading.** CAS9's spectral NP signal survives without a tree ranker. This is the first CAS9 evidence on the LB-predictive sets.
+  * **Caveats.**
+
+    * These are pools (L350-F top-300 PubChem rows), not the full production path (popw/k2, channel merge).
+    * Fixed-weight add-ons transferred poorly to the LB before.
+    * The expected LB effect is t · Δ ≈ 0.4–0.6 × 0.020 ≈ +0.008–0.012, provisionally inside a window of [−0.005; +0.015] around V26e.
+    * Next step: a V28 variant in which the X7 PubChem channel scores with z(v7) + 1.0 · z(CAS9), as a labelled probe after builder coordination.
