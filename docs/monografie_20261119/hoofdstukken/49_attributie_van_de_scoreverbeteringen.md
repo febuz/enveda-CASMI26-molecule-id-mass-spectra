@@ -1,5 +1,7 @@
 # Attributie: wat de score omhoog bracht, gemeten
 
+**Actualisering 30 november 2026.** De sluitende officiële scoreladder tot V26e en V26i (beide 0,381), de actuele dataset- en moduleattributie en de nieuwe experimentontwerpen staan in hoofdstuk 126. De metingen hieronder behouden hun historische configuratie en mogen niet als actuele marginale bijdragen binnen V26e worden gelezen.
+
 ## Doel en meetkader
 
 Dit hoofdstuk beantwoordt één vraag zo precies als de metingen toelaten: welk onderdeel van het systeem heeft hoeveel bijgedragen aan de verbetering, en wat kostte het? Elke bewering hieronder rust op een meting die in dit project is gedaan. Schattingen en vertalingen zijn als zodanig gemarkeerd.

@@ -1,0 +1,142 @@
+{
+  "snapshot": "reports/attribution_20261130/verified_snapshot.json",
+  "official_hidden_labels_available": false,
+  "exact_per_query_or_class_breakdown_available": false,
+  "target": {
+    "strictly_above": 0.4,
+    "baseline": 0.381,
+    "gap_to_boundary": 0.019,
+    "practical_target": 0.401,
+    "required_net_gain": 0.02
+  },
+  "ladder": [
+    {
+      "label": "Productie",
+      "submission_ref": "58510393",
+      "public_score": 0.177,
+      "historical_delta": null,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V4",
+      "submission_ref": "58563078",
+      "public_score": 0.263,
+      "historical_delta": 0.086,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V7",
+      "submission_ref": "58687119",
+      "public_score": 0.303,
+      "historical_delta": 0.04,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V9",
+      "submission_ref": "58699932",
+      "public_score": 0.313,
+      "historical_delta": 0.01,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V10",
+      "submission_ref": "58714147",
+      "public_score": 0.334,
+      "historical_delta": 0.021,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V12",
+      "submission_ref": "58734466",
+      "public_score": 0.341,
+      "historical_delta": 0.007,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V14",
+      "submission_ref": "58794398",
+      "public_score": 0.344,
+      "historical_delta": 0.003,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V16",
+      "submission_ref": "58801148",
+      "public_score": 0.349,
+      "historical_delta": 0.005,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V22 M1-only",
+      "submission_ref": "58853406",
+      "public_score": 0.353,
+      "historical_delta": 0.004,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V23a",
+      "submission_ref": "58933050",
+      "public_score": 0.354,
+      "historical_delta": 0.001,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V23b",
+      "submission_ref": "58933124",
+      "public_score": 0.359,
+      "historical_delta": 0.005,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V25c",
+      "submission_ref": "59015815",
+      "public_score": 0.371,
+      "historical_delta": 0.012,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V26a",
+      "submission_ref": "59019327",
+      "public_score": 0.377,
+      "historical_delta": 0.006,
+      "scope": "historical version transition; not standalone causal contribution"
+    },
+    {
+      "label": "V26e",
+      "submission_ref": "59042373",
+      "public_score": 0.381,
+      "historical_delta": 0.004,
+      "scope": "historical version transition; not standalone causal contribution"
+    }
+  ],
+  "marginal_controls": [
+    {
+      "component": "M1",
+      "baseline_ref": "58853403",
+      "variant_ref": "58853406",
+      "delta_public_rounded": 0.004,
+      "context": "V22; not V26e marginal"
+    },
+    {
+      "component": "M2+M3",
+      "baseline_ref": "58853406",
+      "variant_ref": "58849021",
+      "delta_public_rounded": 0.0,
+      "context": "joint marginal V22; individual contributions unknown"
+    },
+    {
+      "component": "NPX+APRIOR+MASS",
+      "baseline_ref": "59042373",
+      "variant_ref": "59120789",
+      "delta_public_rounded": 0.0,
+      "context": "V26i vs V26e"
+    },
+    {
+      "component": "N2 E5 and M1 weight refit",
+      "baseline_ref": "59042373",
+      "variant_ref": "59168991",
+      "delta_public_rounded": -0.01,
+      "context": "V27f vs V26e; includes parity-preserving F1a"
+    }
+  ]
+}

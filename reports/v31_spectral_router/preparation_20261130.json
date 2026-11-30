@@ -1,0 +1,33 @@
+{
+  "prepared_utc": "2026-11-30T22:36:26.804786+00:00",
+  "issue": 16,
+  "kernel": "develuse/casmi26-v31-a2-recalibrated",
+  "kernel_version": 1,
+  "notebook_sha256": "a8e9cfd0588c4e168e7aa46f024bb5f27485853bfa0190c909a9990751d085b6",
+  "checks": {
+    "notebook_hash": true,
+    "private": true,
+    "internet_disabled": true,
+    "registry_hash": true,
+    "diagnostic_status_explicit": true,
+    "all_code_cells_parse": true,
+    "live_driver": true,
+    "runtime_source_list_equals_metadata": true
+  },
+  "compiled_cells": 5,
+  "weights": {
+    "P": 0.15,
+    "B": 0.2,
+    "S": 0.15,
+    "R4b": 0.0,
+    "R4s": 0.25,
+    "pop": 0.15,
+    "m1": 0.56
+  },
+  "development_gate_passed": false,
+  "public_lb_score": null,
+  "status": "preparation; running; exact-version output audit and independent review pending",
+  "submission_executed_by_this_turn": false,
+  "next_command": "submit_own.py --agent codex --kernel develuse/casmi26-v31-a2-recalibrated --version 1 --winner R+fp --expect-prior --window 0.39,0.45 --label V31-V27g-A2-Recalibrated --dry-run",
+  "declared_source_count": 14
+}
