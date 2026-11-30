@@ -75,15 +75,18 @@ ICEBERG and GLACIER are computed only where the released model supports the quer
 
 All arms use identical query IDs, candidate IDs, candidate order before scoring, folds, labels, and scoring code:
 
-| Arm | Features beyond frozen baseline | Question |
+| Arm | Features beyond frozen V26e baseline | Question |
 |---|---|---|
 | A0 | none | Reproduce V26e panel result and runtime |
-| A1 | CAS9 `bi` + JEPA | Does parity-correct CAS9 add spectral ranking information? |
-| A2 | V27 network support | Can learned use of the V27 signal beat its fixed-weight rerank? |
-| A3 | ICEBERG + GLACIER, if available | Do forward rescoring features help under strict applicability controls? |
-| A4 | CAS9 + network | Are their errors complementary? |
-| A5 | all independently eligible features | Does the full modular combination retain the gains? |
-| A6 | rank-1 policy factor on A0/A4/A5 | Does allowing rank 1 to move only without `library_lock` improve top-1/MRR without damaging protected hits? |
+| A1 | V27f E5+M1 score with refit weights | Does the fixed V27f weight set transfer to an independent cohort, including its class-2 loss? |
+| A2 | CAS9 `bi` + JEPA | Does parity-correct CAS9 add spectral ranking information beyond V26e and A1? |
+| A3 | V27 query-network support | Can learned use of the V27 signal beat its fixed-weight rerank? |
+| A4 | ICEBERG + GLACIER, if available | Do forward rescoring features help under strict applicability controls? |
+| A5 | CAS9 + network | Are their errors complementary? |
+| A6 | all independently eligible features | Does the full modular combination retain gains without class-specific damage? |
+| A7 | rank-1 policy factor on A0/A1/A5/A6 | Does allowing rank 1 to move only without `library_lock` improve top-1/MRR without damaging protected hits? |
+
+Run the F1a cache-first key lookup as a **separate runtime-only implementation comparison** on byte-identical frozen inputs and outputs. It is not a scoring arm. Report its full-output parity and end-to-end time; do not count faster execution as an MRR gain.
 
 Before opening the untouched holdout, choose hyperparameters only inside identity-grouped cross-validation. Then evaluate once on the frozen holdout with paired bootstrap intervals. Report results by class, query source, ionization mode, and supported adduct. Include a spectrum-swapped CAS9 control and a shuffled-neighbor graph control. These controls test whether improvements follow the observed spectrum and graph rather than general molecule popularity or candidate structure frequency.
 
@@ -126,3 +129,18 @@ Primary competition metric: official MRR@25. Development reports separately show
 - The three legacy window-prefilter shards (1, 2, 4) were still running at the last read. They use the truth-window harness and affected CAS9 path, so their CAS9 results are not evidence for V28; Claude has been asked to stop or explicitly invalidate them. Codex has not stopped another agent's jobs.
 - Issue #4's panels and paired scoring, plus issue #10's CAS9 parity evidence, must finish before V28 uses these features.
 - The next allowed action is read-only reconciliation of issue #4/#10 outputs and Claude's reply on the observed legacy shard processes. No new node2 worker or Kaggle submission is started by this design document.
+
+### V27f disposition and carry-forward (reviewed 2026-11-30)
+
+Claude's V27f notebook is a useful candidate to monitor, but it is **not yet an evidence-backed V28 baseline**. The checked local notebook SHA matches its manifest (`8122c04a…`), and the static change set is limited to the cache-first official-key lookup, an exposed E5 weight flag, the new weight arguments, and labels. Kaggle reported the kernel as `RUNNING` at review time; no completed output audit or green `submit_own.py --dry-run` was available, so this review does not authorize a submission.
+
+Carry forward the V27 lessons as follows:
+
+- **E5 refit is a testable hypothesis, not a promoted weight set.** Its FRESHDEV cross-fit reports `dLB +0.012` with a 90% interval `[+0.006, +0.018]`, but class 2 is `−0.022` while class 3 is `+0.030`. That misses the preregistered per-class floor and makes the aggregate unsuitable as evidence of uniform robustness. V27f itself uses weights fitted on all FRESHDEV; those exact weights still need an independent, frozen R3 read before promotion. Keep V26e and its weights as V28's control.
+- **F1a is a runtime optimization only.** The cache-first structure-key path is reported byte-identical on 12 molecules and about 40% faster. That is a useful lead, not broad parity proof. V28 may use it only after full-output identity parity on a representative frozen batch; measure wall time separately from MRR and never attribute a ranking gain to this path.
+- **Do not carry the V27 fixed network weight into V28.** V27c/e were below their parents on the public leaderboard, and the reported test-network edge precision is 3.4%. V28 can retain graph support only as a label-free feature with a shuffled-neighbor control and held-out attribution; otherwise disable it.
+- **V27b forward rescoring remains optional.** ICEBERG/GLACIER scores may enter as separately ablated, applicability-masked features, but current evidence does not establish a public-score gain.
+- **Keep the V27 library-lock diagnosis separate from popularity.** The audit reports 297 rank-locked test spectra matching enveda-180 at cosine 1.0, while popularity mischaracterized the synthetic/library-covered class. Preserve the existing exact-match/rank-1 protection as an explicit policy factor; do not use hidden target identities or test-derived labels to fit a prior, and do not raise global popularity weight on that evidence.
+- **Keep the rejected V26/V27 branches out of the mainline** (Pad57/X7-Pad57, the zero-gain bundle, FPNet v8, and the train-only external-library screen) unless a new preregistered evaluation directly reverses their prior evidence.
+
+V27f release gates to revisit after the Kaggle kernel completes: verify `COMPLETE`, audit all 400 query IDs and candidate rows plus output SHA and source manifest, reproduce the original-weight F1a output parity, inspect the exact FRESHDEV and R3 reports, and require the builder's current `submit_own.py --dry-run` to pass. A public leaderboard result is a separate, later observation. Until then, V28's candidate ranking experiments use the frozen V26e control and may not silently substitute V27f's weights.
