@@ -1,0 +1,319 @@
+{
+ "experiment": "R3_H2h_at_scale",
+ "label": "FRESHDEV primary screen + R3EVAL secondary; fixed pools; exploratory until gate",
+ "arms": {
+  "FRESHDEV": {
+   "A2N2_vs_N2": {
+    "lb_base": 0.34176,
+    "lb": 0.36904,
+    "d_lb": 0.02728,
+    "lo90": 0.01669,
+    "hi90": 0.03833,
+    "d_class": {
+     "class1": 0.0,
+     "class2": -0.03787,
+     "class3": 0.06337
+    },
+    "n": {
+     "class1": 0,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 105,
+    "losses": 89
+   },
+   "A2N2_vs_BASE": {
+    "lb_base": 0.32615,
+    "lb": 0.36904,
+    "d_lb": 0.04289,
+    "lo90": 0.03072,
+    "hi90": 0.05547,
+    "d_class": {
+     "class1": 0.0,
+     "class2": -0.06033,
+     "class3": 0.09993
+    },
+    "n": {
+     "class1": 0,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 129,
+    "losses": 89
+   },
+   "A2_vs_BASE": {
+    "lb_base": 0.32615,
+    "lb": 0.36194,
+    "d_lb": 0.03579,
+    "lo90": 0.02412,
+    "hi90": 0.04773,
+    "d_class": {
+     "class1": 0.0,
+     "class2": -0.04934,
+     "class3": 0.08302
+    },
+    "n": {
+     "class1": 0,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 122,
+    "losses": 84
+   },
+   "N2_vs_BASE": {
+    "lb_base": 0.32615,
+    "lb": 0.34176,
+    "d_lb": 0.01562,
+    "lo90": 0.00883,
+    "hi90": 0.02266,
+    "d_class": {
+     "class1": 0.0,
+     "class2": -0.02246,
+     "class3": 0.03656
+    },
+    "n": {
+     "class1": 0,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 97,
+    "losses": 49
+   }
+  },
+  "R3EVAL": {
+   "A2N2_vs_N2": {
+    "lb_base": 0.49638,
+    "lb": 0.52861,
+    "d_lb": 0.03223,
+    "lo90": 0.02361,
+    "hi90": 0.04148,
+    "d_class": {
+     "class1": 0.00521,
+     "class2": -0.04132,
+     "class3": 0.07125
+    },
+    "n": {
+     "class1": 309,
+     "class2": 600,
+     "class3": 600
+    },
+    "wins": 254,
+    "losses": 224
+   },
+   "A2N2_vs_BASE": {
+    "lb_base": 0.47376,
+    "lb": 0.52861,
+    "d_lb": 0.05485,
+    "lo90": 0.04505,
+    "hi90": 0.06506,
+    "d_class": {
+     "class1": 0.01065,
+     "class2": -0.05928,
+     "class3": 0.11644
+    },
+    "n": {
+     "class1": 309,
+     "class2": 600,
+     "class3": 600
+    },
+    "wins": 319,
+    "losses": 243
+   },
+   "A2_vs_BASE": {
+    "lb_base": 0.47376,
+    "lb": 0.52368,
+    "d_lb": 0.04991,
+    "lo90": 0.04079,
+    "hi90": 0.05958,
+    "d_class": {
+     "class1": 0.02061,
+     "class2": -0.03656,
+     "class3": 0.09468
+    },
+    "n": {
+     "class1": 309,
+     "class2": 600,
+     "class3": 600
+    },
+    "wins": 312,
+    "losses": 213
+   },
+   "N2_vs_BASE": {
+    "lb_base": 0.47376,
+    "lb": 0.49638,
+    "d_lb": 0.02262,
+    "lo90": 0.01688,
+    "hi90": 0.02839,
+    "d_class": {
+     "class1": 0.00544,
+     "class2": -0.01796,
+     "class3": 0.04518
+    },
+    "n": {
+     "class1": 309,
+     "class2": 600,
+     "class3": 600
+    },
+    "wins": 237,
+    "losses": 127
+   }
+  },
+  "R3DEV": {
+   "A2N2_vs_N2": {
+    "lb_base": 0.49301,
+    "lb": 0.51936,
+    "d_lb": 0.02635,
+    "lo90": 0.0149,
+    "hi90": 0.03806,
+    "d_class": {
+     "class1": -0.00282,
+     "class2": -0.04389,
+     "class3": 0.06514
+    },
+    "n": {
+     "class1": 150,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 119,
+    "losses": 113
+   },
+   "A2N2_vs_BASE": {
+    "lb_base": 0.46825,
+    "lb": 0.51936,
+    "d_lb": 0.05111,
+    "lo90": 0.03791,
+    "hi90": 0.06518,
+    "d_class": {
+     "class1": 0.00625,
+     "class2": -0.06058,
+     "class3": 0.11212
+    },
+    "n": {
+     "class1": 150,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 151,
+    "losses": 117
+   },
+   "A2_vs_BASE": {
+    "lb_base": 0.46825,
+    "lb": 0.51625,
+    "d_lb": 0.048,
+    "lo90": 0.03484,
+    "hi90": 0.06151,
+    "d_class": {
+     "class1": 0.01582,
+     "class2": -0.03978,
+     "class3": 0.09454
+    },
+    "n": {
+     "class1": 150,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 152,
+    "losses": 103
+   },
+   "N2_vs_BASE": {
+    "lb_base": 0.46825,
+    "lb": 0.49301,
+    "d_lb": 0.02476,
+    "lo90": 0.01713,
+    "hi90": 0.03294,
+    "d_class": {
+     "class1": 0.00907,
+     "class2": -0.0167,
+     "class3": 0.04698
+    },
+    "n": {
+     "class1": 150,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 126,
+    "losses": 56
+   }
+  },
+  "R3HOLD": {
+   "A2N2_vs_N2": {
+    "lb_base": 0.49959,
+    "lb": 0.53759,
+    "d_lb": 0.038,
+    "lo90": 0.02524,
+    "hi90": 0.05095,
+    "d_class": {
+     "class1": 0.01279,
+     "class2": -0.03875,
+     "class3": 0.07736
+    },
+    "n": {
+     "class1": 159,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 135,
+    "losses": 111
+   },
+   "A2N2_vs_BASE": {
+    "lb_base": 0.47907,
+    "lb": 0.53759,
+    "d_lb": 0.05852,
+    "lo90": 0.04402,
+    "hi90": 0.07356,
+    "d_class": {
+     "class1": 0.01481,
+     "class2": -0.05799,
+     "class3": 0.12075
+    },
+    "n": {
+     "class1": 159,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 168,
+    "losses": 126
+   },
+   "A2_vs_BASE": {
+    "lb_base": 0.47907,
+    "lb": 0.53083,
+    "d_lb": 0.05176,
+    "lo90": 0.03803,
+    "hi90": 0.06601,
+    "d_class": {
+     "class1": 0.02512,
+     "class2": -0.03334,
+     "class3": 0.09481
+    },
+    "n": {
+     "class1": 159,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 160,
+    "losses": 110
+   },
+   "N2_vs_BASE": {
+    "lb_base": 0.47907,
+    "lb": 0.49959,
+    "d_lb": 0.02052,
+    "lo90": 0.01253,
+    "hi90": 0.02892,
+    "d_class": {
+     "class1": 0.00202,
+     "class2": -0.01923,
+     "class3": 0.04339
+    },
+    "n": {
+     "class1": 159,
+     "class2": 300,
+     "class3": 300
+    },
+    "wins": 111,
+    "losses": 71
+   }
+  }
+ },
+ "seconds": 1863
+}

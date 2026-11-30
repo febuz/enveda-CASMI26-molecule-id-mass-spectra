@@ -5661,3 +5661,4 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * Class 2 drops (A2: −0.04). Pop share rises, so an LB read is required, and that read is what this submission is.
     * The rankers become a new private Kaggle dataset, ``develuse/casmi26-r3-a2-rankers-20261130``: own code, competition train data and own assets, no external data.
+* *V27g read (A2 rankers x weights)* (autopilot, 30-11, 18:23 UTC; ``reports/r3_a2save_report_20261130.json``). A2N2 - N2 (V27g vs V27f config): FRESHDEV +0.0273 (lo90 +0.0167, class2 -0.0379), R3EVAL +0.0322 (lo90 +0.0236). A2N2 - BASE on FRESHDEV +0.0429. Rule (A2N2 - N2 > 0 on both): PASSED. Window V27g = 0.381 + 0.9 x +0.0429 +- 0.016 = [0.404; 0.436], point 0.42.
