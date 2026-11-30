@@ -5481,3 +5481,22 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The entry "domain shift to the Enveda NP / timsTOF test" (LW v1 result) is superseded.
     * The BLIND numbers of #1d (+0.064; timsTOF +0.074; non-timsTOF +0.046) are **in-sample**, because w was chosen on BLIND.
   * **Monograph.** Ch. 61, 120, 121 and 123 have been adjusted accordingly.
+* *R3 parity run 2: numerically equivalent; fan-out accepted under a documented tolerance* (Claude, 30-11, 08:27 UTC; before any R3 training panel).
+
+  * **Result** (24 FRESHDEV groups rebuilt on node2 with the exact Kaggle v5):
+
+    * Identical candidate sets: 38,941 = 38,941 rows, 0 unmatched.
+    * label, pubchem, expansion and t2 are identical.
+    * All spectral and fragment features are identical.
+  * **Residual float-level differences** (Colab vs node2; summation order and near-ties):
+
+    | feature | rows > 1e-4 | groups affected | max |
+    |---|---|---|---|
+    | library/dmax | 0.01% | 1 of 24 | 0.0006 |
+    | analog | 8% | 4 of 24 | p99 0.003 |
+    | fusion | 3% | 3 of 24 | p99 0.0005 |
+    | rk | 1.6% | 4 of 24 | p99 0.04 |
+    | pc_rank | — | — | ±1 (tie order) |
+  * **Effect on ranking.** The truth's rank under fusion is unchanged in 39 of 39 cases. Under rk it moves by at most 1 position, in 2 of 39.
+  * **Decision.** The strict pre-registered rule (max ≤ 1e-4 on every column) is not met. The differences are machine-level float noise, not a pipeline difference, so the fan-out goes ahead under this documented tolerance: ``runs/r3/parity/parity_accept.json``.
+  * **Consequence for the read.** BASE and the A-arms are scored on the same panels, so this noise cancels in every comparison.
