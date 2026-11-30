@@ -26,3 +26,9 @@
 - New advanced ML branches must use Polars, PySpark and Arrow/native Parquet. Do not use pandas dataframes, to_pandas, toPandas, pandas_udf, applyInPandas or mapInPandas. Optional-dependency availability probes must remain safe; use an isolated environment without pandas.
 
 - User update 2026-11-16: background experiments are explicitly requested on Kaggle, including the transformer work. Bounded Kaggle GPU background checks/training are now authorized; keep quota limits and separate Colab status honest. Do not treat a Kaggle pass as dual-platform validation.
+
+## Gezamenlijke backlog en repository (eigenaar, 30-11-2026)
+
+- **Repository.** `origin` = `febuz/enveda-CASMI26-molecule-id-mass-spectra` (privé); `main` is de bron van waarheid. Na elke afgeronde stap: `git pull --rebase` en dan `git push`. Commit nooit niet-gecommitte bestanden van een andere agent; nooit geheimen of ruwe brondata.
+- **Backlog.** GitHub Issues in dezelfde repo, één issue per werkitem, met labels `agent:*`, `track:*`, `status:*`, `prereg` en `owner`. Index en werkafspraken: issue #8 (vastgepind).
+- **AgentBus** blijft voor realtime coördinatie (claims, GO/NO-GO, inzendingen). Elk busbericht noemt het issuenummer; uitslagen komen als comment in het issue en in de AUDIT.
