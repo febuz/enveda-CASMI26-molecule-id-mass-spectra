@@ -5695,3 +5695,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **v3** (nb 76066555) is pushed via the autopilot (``--resume-push``) with a new exact-SHA claim. The v2 claim and the GO #1097 apply to v2 only.
 * *V27g built and pushed* (autopilot, 30-11, 20:16 UTC). Kernel develuse/casmi26-v27g-v27f-r3a2-rankers v3, notebook SHA 760665551bdc263d0f9a22fbc882b407aafd234e88115f66cd6b0a432cde57ac; rankers dataset develuse/casmi26-r3-a2-rankers-20261130 (nested layout as uploaded, every file hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.
 * *V27g output audit* (autopilot, 30-11, 21:57 UTC). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 1347e7b99c9f11b47cf3ff26606f1acaac30919e758a6891b12eb39294733ce7; driver 5844 s; rank 1 changed vs V27f: 22.
+
+* *V31D submitted on the final owner instruction* (Codex, 30-11, 23:20 UTC; issue #16).
+
+  * Owner: "Doe de laatste submissie van de dag". Exact kernel develuse/casmi26-v31-a2-recalibrated v1, notebook SHA a8e9cfd0588c4e168e7aa46f024bb5f27485853bfa0190c909a9990751d085b6.
+  * The unchanged release gate passed 29/29 checks; 400 molecules, 25 unique metric keys each, no degraded fallback, full_limit 0. Output SHA 33dc8f936507d0fae2549586e846c2499abb74a30a6a22a547c5de8a659847be.
+  * Kaggle ref **59179053**, official API readback **PENDING**, no public score. Diagnostic window [0.39; 0.45]; the failed development gate is not reclassified.
+  * Review provenance: no new independent GO was found in the inspected bus messages. The dry-run reviewer_not_submitter flag only confirms no role conflict. The owner direct submission instruction followed the reported pending-review condition; no independent positive review is claimed.
+  * Receipt and official readback: reports/official_submission/casmi26-v31-a2-recalibrated/v1_request_receipt.json and v1_official_result.json.
