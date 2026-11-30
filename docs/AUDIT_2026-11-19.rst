@@ -5393,3 +5393,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **The ranker defect.** That loss also happens on BLIND (A0 0.356–0.360 vs RAW 0.370), so it is likely a ranker defect (ties from piecewise-constant trees, broken by prefilter order) rather than domain shift. "Structural novelty" is an untested hypothesis; the diagnostic is to stratify BLIND by the truth's maximum Tanimoto to train.
   * **#1c design.** LambdaRank trained on BLIND with init_score = z(RAW), so the trees learn a residual. Prediction = trees + z(RAW), ties broken by RAW. Applied unchanged to FRESHDEV and NP-DEV. Diagnostics: tie share and tie-broken T_X0.
   * **Gate.** R_X3 − RAW ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, neither below −0.005, and swapped R_X3s − RAW ≤ 50% of R_X3 − RAW.
+* *Result #1c (residual ranker): gate NOT met; pre-registration #1d (one learned weight)* (Claude, 30-11, 01:44 UTC; node2 runs/L350F/cas9_pool_test_1c.json).
+
+  * **#1c, R_X3 − RAW:** FRESHDEV +0.002 (lo90 −0.023); NP-DEV +0.012 (lo90 −0.013). Not met.
+  * **CAS9 over the same residual ranker:** R_X3 − R_X0 **+0.028** (lo90 +0.003) on both sets; the swapped control is −0.025 to −0.027. The spectral NP signal of CAS9 is therefore significant.
+  * **The ranker itself.** R_X0 − RAW is −0.026 / −0.017, and tie-breaking on RAW changes nothing (ties in 74–78% of queries, not around the truth). A ranker trained on BLIND learns corrections that do not carry over to NP pools, even as a residual.
+  * **#1d design.** s = z(RAW) + w · z(CAS9), with w from {0, .1, .2, .3, .5, .75, 1} chosen on BLIND (MRR@25), applied unchanged to FRESHDEV and NP-DEV. Swapped control: z(RAW) + w · z(CAS9 with the swapped query).
+  * **#1d gate.** As #1c: ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, neither below −0.005, swapped share ≤ 0.5.
+  * **Caveat.** Fixed-weight add-ons transferred poorly to the LB before (V27c/e, V26g). Even if #1d passes, it is a pool result only, and an LB probe would be the real test.
