@@ -13,7 +13,9 @@ import copy, hashlib, json, os, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent
 BASE_DIR = ROOT/'experiments/v26e_v26a_fpnetv7_20261128/kaggle/casmi26-v26e-v26a-fpnet-v7'
-SLUG = 'casmi26-v27f-v26e-e5refit-fast'; OUT_DIR = HERE/'kaggle'/SLUG; CAND = 'V27f-V26e-E5Refit-F1aFast'
+PARITY = '--parity' in sys.argv   # full-output F1a parity kernel: identical code, original E5/M1 arguments; output must equal V26e 065b8767
+SLUG = 'casmi26-v27f-parity-f1a' if PARITY else 'casmi26-v27f-v26e-e5refit-fast'; OUT_DIR = HERE/'kaggle'/SLUG
+CAND = 'V27f-Parity-F1a-OriginalWeights' if PARITY else 'V27f-V26e-E5Refit-F1aFast'
 OLD_CAND = 'V26e-V26a-CSIBayesLogOdds50-FPNetV7-Node2-A5000'; POLICY_DIR = ROOT/'experiments/final_notebook'
 W_NEW = '0.25,0.10,0.15,0.0,0.25'; M1_NEW = '0.42'
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -48,7 +50,8 @@ def main():
         compile(new, name, 'exec'); c1 = sub1(c1, repr(old), repr(new), f'embedded {name}')
     nb['cells'][1]['source'] = c1.splitlines(True)
     c5 = ''.join(nb['cells'][5]['source'])
-    c5 = sub1(c5, "'--bio5-w','0.28',", f"'--bio5-w','{M1_NEW}','--e5-weights','{W_NEW}',", 'args')
+    if not PARITY:
+        c5 = sub1(c5, "'--bio5-w','0.28',", f"'--bio5-w','{M1_NEW}','--e5-weights','{W_NEW}',", 'args')
     c5 = sub1(c5, f'"casmi_final.py": "{sha(cf_old.encode())}"', f'"casmi_final.py": "{sha(cf_new.encode())}"', 'manifest cf')
     c5 = sub1(c5, f'"polars_catalogue_inference.py": "{sha(pci_old.encode())}"', f'"polars_catalogue_inference.py": "{sha(pci_new.encode())}"', 'manifest pci')
     nb['cells'][5]['source'] = c5.splitlines(True)
@@ -67,7 +70,7 @@ def main():
             compile(''.join(c['source']), f'cell{i}', 'exec')
     chk = embedded(''.join(nb['cells'][1]['source'])); assert chk['polars_catalogue_inference.py'] == pci_new and chk['casmi_final.py'] == cf_new
     assert all(chk[n] == files[n] for n in files if n not in ('polars_catalogue_inference.py', 'casmi_final.py')), 'other embedded file changed'
-    meta.update(id=f'develuse/{SLUG}', title='CASMI26 V27f V26e E5Refit Fast', is_private=True, enable_gpu=False, enable_internet=False)
+    meta.update(id=f'develuse/{SLUG}', title=('CASMI26 V27f Parity F1a' if PARITY else 'CASMI26 V27f V26e E5Refit Fast'), is_private=True, enable_gpu=False, enable_internet=False)
     OUT_DIR.mkdir(parents=True, exist_ok=True); p = OUT_DIR/'notebook.ipynb'
     p.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8'); (OUT_DIR/'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     (OUT_DIR/'source_registry.json').write_bytes((BASE_DIR/'source_registry.json').read_bytes()); reg = json.loads((BASE_DIR/'source_registry.json').read_text())
@@ -78,7 +81,7 @@ def main():
     rp = OUT_DIR/'source_registry.json'
     man = {'candidate': CAND, 'kernel_slug': SLUG, 'notebook_sha256': sha(p.read_bytes()), 'registry_path': str(rp.relative_to(ROOT)), 'registry_sha256': sha(rp.read_bytes()),
            'base': 'V26e nb 62d3bbe7 (public 0.381, ref 59042373)', 'casmi_final_sha256': sha(cf_new.encode()), 'polars_catalogue_inference_sha256': sha(pci_new.encode()),
-           'e5_weights': W_NEW, 'bio5_w': M1_NEW, 'baseline_delta_guard': 'passed (cells 4,6+ identical; only official_key, E5 flag, args, labels changed)',
+           'e5_weights': None if PARITY else W_NEW, 'bio5_w': '0.28' if PARITY else M1_NEW, 'parity_kernel': PARITY, 'expected_submission_sha256_if_parity': '065b87673e28c6c4…' if PARITY else None, 'baseline_delta_guard': 'passed (cells 4,6+ identical; only official_key, E5 flag, args, labels changed)',
            'source_policy': st, 'snapshot_guard': 'passed', 'builder': 'claude'}
     (OUT_DIR/'build_manifest.json').write_text(json.dumps(man, indent=2) + '\n'); print(json.dumps(man, indent=1))
     if '--push' in sys.argv:
