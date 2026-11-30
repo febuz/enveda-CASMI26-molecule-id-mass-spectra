@@ -56,10 +56,21 @@ def _validate_panel(panel: pl.DataFrame, name: str) -> pl.DataFrame:
         raise ValueError(f"{name} panel missing columns: {sorted(missing)}")
     if panel.height == 0:
         raise ValueError(f"{name} panel is empty")
+    # Check before integer casting: otherwise a malformed label such as 0.7
+    # could be truncated to 0 and silently treated as a valid negative.
+    numeric_label = pl.col("label").cast(pl.Float64, strict=False)
+    invalid_label = panel.filter(pl.col("label").is_not_null() & numeric_label.is_null())
+    if invalid_label.height:
+        raise ValueError(f"{name} labels must be numeric binary values 0/1")
+    bad_labels = panel.filter(
+        numeric_label.is_not_null() & ~numeric_label.is_in([0.0, 1.0])
+    )
+    if bad_labels.height:
+        raise ValueError(f"{name} labels must be exactly binary 0/1 before casting")
     panel = panel.with_columns(
         pl.col("mid").cast(pl.String),
         pl.col("cand_key").cast(pl.String),
-        pl.col("label").cast(pl.Int8),
+        numeric_label.cast(pl.Int8).alias("label"),
         pl.col("score").cast(pl.Float64),
     )
     if panel.select(pl.any_horizontal(pl.all().is_null()).any()).item():

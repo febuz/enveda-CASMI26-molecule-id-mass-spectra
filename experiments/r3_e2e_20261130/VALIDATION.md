@@ -10,7 +10,7 @@ or competition test labels were used.
 
 Checks completed:
 
-- `python -m unittest -v test_stratified_eval.py`: 12 tests pass.
+- `python -m unittest -v test_stratified_eval.py`: 13 tests pass.
 - `python -m py_compile build_strata_manifest.py stratified_eval.py test_stratified_eval.py`:
   pass.
 - `git diff --check`: pass.
@@ -20,10 +20,10 @@ The fixture suite checks end-to-end MRR and candidate coverage when candidate
 pools differ, deterministic paired deltas by class/instrument, class-weighted
 bootstrap, absent query/panel handling, identity split leakage, duplicate or
 multiple true candidates, recorded instrument metadata, explicit `unknown`
-handling, exact train-snapshot SHA verification, rejection of duplicate
-source-row indices, and correct per-key assignment of R3TRAIN/R3DEV/R3HOLD
-across group partitions. It also rejects missing, duplicated, or blank cohort
-metadata.
+handling, exact train-snapshot SHA verification, rejection of nonbinary labels
+and duplicate source-row indices, and correct per-key assignment of
+R3TRAIN/R3DEV/R3HOLD across group partitions. It also rejects missing,
+duplicated, or blank cohort metadata.
 The CLI projection test verifies reading score and identity columns only from
 a wide panel file.
 

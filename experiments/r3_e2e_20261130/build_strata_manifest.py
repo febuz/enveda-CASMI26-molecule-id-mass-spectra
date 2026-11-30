@@ -146,11 +146,14 @@ def main() -> None:
     tmp = a.out.with_suffix(a.out.suffix + ".tmp")
     result.write_parquet(tmp)
     tmp.replace(a.out)
+    instrument_counts = result.group_by("instrument").len().sort("len", descending=True)
     print(json.dumps({
         "status": "ok",
         "groups": result.height,
         "splits": result.group_by("split").len().sort("split").to_dicts(),
-        "instruments": result.group_by("instrument").len().sort("instrument").to_dicts(),
+        "instrument_groups_containing_timsTOF": result.filter(pl.col("instrument").str.contains("(?i)timsTOF")).height,
+        "unknown_instrument_groups": result.filter(pl.col("instrument") == "unknown").height,
+        "instrument_counts_top20": instrument_counts.head(20).to_dicts(),
         "sha256": file_sha256(a.out),
         "output": str(a.out),
     }, sort_keys=True))

@@ -94,6 +94,14 @@ class StratifiedEvalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "multiple positive"):
             evaluate(multi, self.candidate, self.manifest, n_boot=100)
 
+    def test_fractional_labels_are_rejected_before_integer_cast(self):
+        malformed = self.baseline.with_columns(
+            pl.when((pl.col("mid") == "m1") & (pl.col("cand_key") == "a"))
+            .then(0.7).otherwise(pl.col("label")).alias("label")
+        )
+        with self.assertRaisesRegex(ValueError, "exactly binary 0/1 before casting"):
+            evaluate(malformed, self.candidate, self.manifest, n_boot=100)
+
     def test_manifest_uses_recorded_instrument_metadata(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
