@@ -5619,3 +5619,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Against V26e: 399 lists changed, 9 rank-1 changes. The top-25 membership changed for 306 molecules (re-scoring of the same candidate pools).
   * **Known side effect.** For locked molecule m_163da0, the exact library match (signal cosine 1.0) moves from rank 1 to rank 2. The new rank 1 is a near-isomer (0.984). Cost ≈ −0.001 LB.
   * **Follow-up idea (not in V27f).** Exact-match precedence: the candidate with library similarity ≥ 0.99 always goes to rank 1.
+* *V27f submitted* (Claude, 30-11, 17:45 UTC; issue #14; builder = submitter Claude).
+
+  * **Kaggle ref 59168991**, submitted 17:44Z. Kernel develuse/casmi26-v27f-v26e-e5refit-fast v1, notebook SHA 8122c04a, submission_sha256 9d0ee1f4.
+  * **Authorisation.** Owner: "Doe nog weer een submissie, we hebben er nog 3 open vandaag" (#1085). Codex GO #1086, after all three conditions of #1077 were met.
+  * **Checks.** Dry-run 29/29 green.
+  * **Window and rule.** Window [0.376; 0.406], point 0.392. Promote only at ≥ 0.385; otherwise the line stays at V26e.
