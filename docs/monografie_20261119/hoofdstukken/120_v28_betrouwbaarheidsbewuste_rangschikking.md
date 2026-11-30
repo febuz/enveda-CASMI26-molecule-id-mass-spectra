@@ -16,13 +16,15 @@ De openbare resultaten laten zien waarom V28 modules gescheiden houdt.
 |---|---:|---|
 | V27c netwerk, tegenover V26a | 0,376 tegenover 0,377 | De vaste netwerkbijdrage wordt niet als standaardgewicht overgenomen. |
 | V27e netwerk, tegenover V26e | 0,378 tegenover 0,381 | Het signaal blijft hoogstens een afzonderlijke feature-ablatietoets. |
-| V27f E5-herweging, FRESHDEV cross-fit | totaal +0,012; 90%-interval [+0,006, +0,018] | Veelbelovend totaalresultaat, maar niet uniform robuust: klasse 2 −0,022, klasse 3 +0,030. |
+| V27f E5-herweging, FRESHDEV cross-fit | totaal +0,01200; 90%-interval [+0,00601, +0,01823] | Veelbelovend totaalresultaat, maar niet uniform robuust: klasse 2 −0,02155, klasse 3 +0,02965. |
 | V27f exacte gewichten | gefit op de volledige FRESHDEV-set | Vereist een onafhankelijke, bevroren evaluatie voordat die vaste gewichten worden gepromoveerd. |
 | V27f cache-first identiteitssleutel (F1a) | bytegelijkheid gemeld op 12 moleculen; circa 40% kortere tijd | Alleen een runtimehypothese. Nodig: bredere outputpariteit; geen MRR-winst claimen. |
 | Testquery-netwerkprecisie | 3,4% analoge randen volgens de geregistreerde diagnose | Geen vaste netwerkboost. Een labelvrije buurfeature is alleen toetsbaar met een shuffled-neighbor-controle. |
 | V27b ICEBERG/GLACIER | modelherkomst van publieke checkpoints gecontroleerd; geen overtuigende leaderboardwinst aangetoond | Alleen optioneel en met expliciete ondersteunde/ontbrekende gevallen. |
 
 Deze tabel onderscheidt een officiële leaderboardscore van een ontwikkelmeting en een implementatiemeting. De FRESHDEV-delta is geen leaderboardverbetering. De V27f-kernel stond tijdens de review op `RUNNING`; de Kaggle-inzendingslijst bevatte nog geen V27f-receipt. Daarom beschrijft deze monografie V27f als een kandidaat en niet als een voltooid resultaat. De projectregistratie en de onafhankelijkheidsbeperkingen staan in `docs/AUDIT_2026-11-19.rst` en GitHub-issues #12 en #14.
+
+Dezelfde uitvoer laat zien dat de geschatte gewichten niet volledig stabiel waren tussen de twee trainingshelften: het gewicht van component `B` was 0,10 in de ene helft en 0,30 in de andere; component `S` verschoof van 0,15 naar 0,25. Het fit op alle FRESHDEV kiest vervolgens 0,10 en 0,15. Dit kan een echt verschil tussen querygroepen weergeven, maar kan ook uit beperkte steekproefomvang en modelkeuze volgen. De beschikbare gegevens maken die verklaringen niet van elkaar los. De verschuiving motiveert de vooraf beschreven betrouwbaarheidsgate; zij bewijst niet dat de gate beter zal werken.
 
 ## 120.3 De V28-meta-rangschikker
 
