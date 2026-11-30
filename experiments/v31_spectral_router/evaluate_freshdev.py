@@ -5,7 +5,11 @@ Reported: cross-fitted FRESHDEV dLB vs frozen weights (paired bootstrap, W_COMP)
 fitted on all of FRESHDEV (for a later independent read on R3EVAL). Exploratory until a pre-registered gate is applied.
 Usage (node2): PYTHONPATH=r3/src:r3/code python3 e5_weight_refit.py --out OUT (paths as run_r3.sh)"""
 from __future__ import annotations
-import argparse, io, json, tarfile, time
+import argparse
+import io
+import json
+import tarfile
+import time
 from pathlib import Path
 import sitecustomize  # noqa: F401  node2 pandas blocker
 import numpy as np
@@ -239,7 +243,6 @@ def main():
             pl.col("alpha") * pl.col("outn") + (1 - pl.col("alpha")) * pl.col("outs")
         ).alias("router")
     )
-    from hx00b_rk_leak import rr_of
 
     baseline = rr_of(df, pl.col("outn")).rename({"rr": "b"})
     candidate = rr_of(df, pl.col("router")).rename({"rr": "c"})

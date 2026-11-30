@@ -1,0 +1,60 @@
+{
+  "idea": "V31D A2 ensemble weight recalibration versus V27g",
+  "frozen": {
+    "P": 0.25,
+    "B": 0.1,
+    "S": 0.15,
+    "R4b": 0.0,
+    "R4s": 0.25,
+    "pop": 0.15,
+    "m1": 0.42
+  },
+  "lb_frozen": 0.37055,
+  "lb_crossfit": 0.36963,
+  "d_lb": -0.00092,
+  "lo90": -0.0054,
+  "hi90": 0.00347,
+  "d_class": {
+    "class2": -0.00512,
+    "class3": 0.0002
+  },
+  "chosen": {
+    "fit_on_half0": {
+      "weights": {
+        "P": 0.25,
+        "B": 0.05,
+        "S": 0.15,
+        "R4b": 0.0,
+        "R4s": 0.25,
+        "pop": 0.15,
+        "m1": 0.42
+      },
+      "in_half_lb": 0.36631
+    },
+    "fit_on_half1": {
+      "weights": {
+        "P": 0.15,
+        "B": 0.1,
+        "S": 0.25,
+        "R4b": 0.0,
+        "R4s": 0.15,
+        "pop": 0.15,
+        "m1": 0.56
+      },
+      "in_half_lb": 0.38238
+    }
+  },
+  "fit_on_all": {
+    "weights": {
+      "P": 0.15,
+      "B": 0.2,
+      "S": 0.15,
+      "R4b": 0.0,
+      "R4s": 0.25,
+      "pop": 0.15,
+      "m1": 0.56
+    },
+    "lb_in_sample": 0.37401
+  },
+  "seconds": 316
+}

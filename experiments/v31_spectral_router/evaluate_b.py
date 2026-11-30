@@ -1,5 +1,6 @@
 """Frozen V31B test on scored panels."""
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 import numpy as np
 import polars as pl

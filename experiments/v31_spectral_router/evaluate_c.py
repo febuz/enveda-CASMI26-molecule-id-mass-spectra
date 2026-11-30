@@ -1,5 +1,7 @@
 """One identity-grouped decision stump, fitted to paired reciprocal-rank gains."""
-import hashlib, json, sys
+import hashlib
+import json
+import sys
 from pathlib import Path
 import numpy as np
 import polars as pl

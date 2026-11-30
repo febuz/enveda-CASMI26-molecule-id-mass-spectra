@@ -3,7 +3,9 @@ R3DEV/R3HOLD panels (v4 DEV/HOLDOUT NP identities, never used to fit these weigh
 as e5_weight_refit.py (S1d_v7 fp, prep_panel h1_pcp300, T2 parent dedupe, frozen rankers, add_m1). No fitting here.
 Usage (node2): PYTHONPATH=r3/src:r3/code python3 e5_weight_read.py --panels P... --manifest M --out OUT"""
 from __future__ import annotations
-import argparse, json, time
+import argparse
+import json
+import time
 from pathlib import Path
 import sitecustomize  # noqa: F401
 import numpy as np
@@ -216,7 +218,6 @@ def main():
             pl.col("alpha") * pl.col("outn") + (1 - pl.col("alpha")) * pl.col("outs")
         ).alias("router")
     )
-    from hx00b_rk_leak import rr_of
 
     baseline = rr_of(df, pl.col("outn")).rename({"rr": "b"})
     candidate = rr_of(df, pl.col("router")).rename({"rr": "c"})

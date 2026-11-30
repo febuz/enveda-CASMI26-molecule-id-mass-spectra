@@ -3,7 +3,10 @@ R3DEV/R3HOLD panels (v4 DEV/HOLDOUT NP identities, never used to fit these weigh
 as e5_weight_refit.py (S1d_v7 fp, prep_panel h1_pcp300, T2 parent dedupe, frozen rankers, add_m1). No fitting here.
 Usage (node2): PYTHONPATH=r3/src:r3/code python3 e5_weight_read.py --panels P... --manifest M --out OUT"""
 from __future__ import annotations
-import argparse, json, sys, time
+import argparse
+import json
+import sys
+import time
 from pathlib import Path
 import sitecustomize  # noqa: F401
 import numpy as np
