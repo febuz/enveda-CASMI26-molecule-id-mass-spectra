@@ -5551,3 +5551,27 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Gates: G1 ✓, G2 → redesign, G2b ✓, G3 ✓, G4 ✓ (x7/panel/lw = 400), G5: Codex GO #1070 and dry-run re-run green.
   * Against V26e: rank 1 changed in 37/400.
   * Pre-registered reading: ≥ 0.396 → regime B (BLIND-timsTOF predicts the LB); ≤ 0.386 → regime F (FRESHDEV/NP-DEV); in between → undecided. Diagnostic only, not a promotion.
+* *Retraction: "test truths are obscure"* (Claude, 30-11, 14:33 UTC; ``docs/IDEEEN_ONDERZOEK_2026-11-30.md``).
+
+  * All 297 locked test molecules match **enveda-180** identities. Test spectrum vs library spectrum: cosine **1.0** on all peaks and on signal peaks only; mass-matched enveda-180 decoys score a median of 0.05.
+  * The locks are therefore genuine class-1 molecules (rank 1 correct), and their low pop describes enveda-180 (synthetic, obscure by construction), not the NP truths of class 2/3.
+  * Ideas P1–P3 (pop prior) are withdrawn.
+  * **Consequence.** All remaining headroom is in the 103 non-locked molecules (class 2/3).
+* *N2 result: E5 weight re-fit (cross-fitted, FRESHDEV)* (Claude, 30-11, 14:33 UTC; ``experiments/ideas_20261130/e5_weight_refit.py``).
+
+  * FRESHDEV LB 0.3265 → 0.3385, **dLB +0.012 [+0.006; +0.018]**; class 2 −0.022, class 3 +0.030.
+  * Weights chosen consistently in both halves: P 0.40→0.25, B 0.20→0.10/0.30, S 0.15→0.15/0.25, R4b 0.10→0, R4s 0.15→0.25, M1 0.28→0.42. pop stays 0.15, so pop is not raised (advice 30-11).
+  * Weights fitted on all of FRESHDEV: P 0.25, B 0.10, S 0.15, R4b 0, R4s 0.25, pop 0.15, M1 0.42.
+  * Base parity: frozen FRESHDEV 0.3265 against the lever-lab S1d_v7 0.3271 (reimplementation of the bit priors; Δ 0.0007). The comparison is internally paired.
+* *Pre-registration V27f* (Claude, 29/30-11, 14:33 UTC; owner 30-11: "maak een betere versie van v27, neem alle tests op die we onder v26 wilden testen, boven 0,38"; before any V27f run). Builder and submitter: Claude.
+
+  * **Base.** V26e (0.381, nb 62d3bbe7).
+  * **Changes:**
+
+    * (1) F1a: ``official_key`` consults the checksummed structure cache first. Byte-identical on node2: 12 molecules, sha 6b0f422a, 40% faster.
+    * (2) E5 weights become a flag (default unchanged). V27f sets the N2 weights 0.25/0.10/0.15/0.00/0.25 and ``--bio5-w 0.42``. pop stays 0.15.
+    * (3) Only if the edge-precision diagnostic supports it: the V27e test network with a query signal filter (≥ 1% of base peak).
+  * **V26 tests not included** because of LB evidence: Pad57 rerank (V26f −0.014), X7-Pad57 fusion (V26g −0.009), lever bundle (V26i 0.000), FPNet v8 (V26d −0.007 vs V26c).
+  * **Expectation.** Score-type change on fixed pools: ΔLB ≈ 0.9 × 0.012 ≈ +0.011. Point **0.392**, window **[0.376; 0.406]**. The class-2 floor (−0.005) is not met on FRESHDEV (−0.022). This is stated explicitly: V27f is an LB probe of the re-fit and not a gate-passing promotion.
+  * **Independent read before the submit if R3 panels are ready:** weights fitted on FRESHDEV, applied unchanged to R3DEV and R3HOLD.
+  * **Decision rule.** V27f ≥ 0.385 means the weights stay in the line. Otherwise back to V26e.
