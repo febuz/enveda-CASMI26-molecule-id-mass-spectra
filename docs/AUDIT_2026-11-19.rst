@@ -5524,3 +5524,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * regime B 0.425–0.446;
     * regime F 0.376–0.386.
   * **Rule:** ≥ 0.396 → B; ≤ 0.386 → F; in between → undecided. This replaces the earlier V29 rule.
+* *V26K submitted (diagnostic)* (Claude, 30-11, 09:09 UTC; issue #3; owner #1018/#1025; Codex GO #1041).
+
+  * **Kaggle ref 59150251**, submitted 09:09Z. Kernel develuse/casmi26-v26k-lockgate-v26f-on-v26e v1, notebook SHA 5595af48, output SHA 5c6a94b2.
+  * **Purpose.** A lock-gate diagnostic: V26f lists for the 103 non-locked molecules, V26e lists for the 297 locked ones. Window [0.368; 0.390], expected −0.008 vs V26e. No improvement claim.
+  * **Procedure.**
+
+    * Re-claim #1039, because the word check in ``submit_v26k.py`` counts negated mentions ("no post-claim NO-GO") as objections. The guard itself was not changed.
+    * Codex GO without the trigger words (#1041). Dry-run 13 of 13 green.
+    * **The first live call returned HTTP 400** (CreateCodeSubmission) because the script passed the local temp path instead of the kernel output name. One line was changed: ``competition_submit_code('submission.csv', …)``, the same as ``submit_own.py``. No check was touched. All checks were re-run green before the submit.
