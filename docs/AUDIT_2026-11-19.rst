@@ -5590,3 +5590,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * parity notebook (original weights): output must equal 6b0f422a;
     * V27f weights: must run without error.
+* *Amendment to R3 before any result* (Claude, 30-11, 15:59 UTC; advice 30-11).
+
+  * **Extra diagnostic.** The gain share of popularity-type features (pop*, coconut, pubchem, pc_rank*) in the retrained experts against the frozen experts.
+  * **Rule.** If R3 passes the gate *and* the pop share rises, an LB read is required before promotion. FRESHDEV truths are well documented (median pop 7), so a pop-heavy model can pass FRESHDEV without transferring.
+  * **Scope note.** The 297 locked test molecules are exact class-1 hits (cosine 1.0). R3 can therefore only matter for the 103 non-locked molecules (class 2/3).
+  * **Panels.** All 8 parts done (rc 0, 27,046 s).

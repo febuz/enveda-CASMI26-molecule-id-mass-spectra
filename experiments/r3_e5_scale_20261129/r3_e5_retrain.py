@@ -218,6 +218,13 @@ def main():
     tl = rep['arms']['R3TRAIN_insample']['A1_100']['lb']; vl = f1['lb']
     rep['train_val_gap_pct'] = {'A1_100_train_vs_FRESHDEV': round(100*(tl-vl)/abs(tl), 2), 'A1_100_train_vs_R3EVAL': round(100*(tl-e1['lb'])/abs(tl), 2)}
     rep['base_parity'] = {'FRESHDEV_BASE_lb': f1['lb_base'], 'note': 'must equal the lever-lab S1d_v7_Blend LB (s1v7 verdict)'}
+    def pop_share(M):   # AUDIT 30-11 (advice): gain share of popularity-type features, frozen vs retrained experts
+        out = {}
+        for k in ('B', 'S', 'R4b', 'R4s'):
+            f, ms = M[k]; g = np.sum([m.feature_importance('gain') for m in ms], 0); tot = float(g.sum()) or 1.
+            out[k] = round(float(sum(v for n, v in zip(f, g) if 'pop' in n or n in ('coconut', 'pubchem', 'pc_rank', 'pc_rank2'))/tot), 4)
+        return out
+    rep['pop_feature_gain_share'] = {'BASE': pop_share(ARMS['BASE']), 'A1_100': pop_share(ARMS['A1_100'])}
     rep['seconds'] = round(time.monotonic()-t0); rep['pandas_imported'] = False; rep['confirm200_opened'] = False
     (a.out/'r3_report.json').write_text(json.dumps(rep, indent=1)); log(stage='done', gate=rep['gate'], gap=rep['train_val_gap_pct'])
 
