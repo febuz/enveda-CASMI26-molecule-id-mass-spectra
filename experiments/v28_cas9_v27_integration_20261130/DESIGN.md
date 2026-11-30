@@ -8,6 +8,17 @@
 
 The strongest verified public score is V26e at 0.381. The V27 test-network reranker is useful new methodology, but its two public measurements were below their parents: V27c was 0.376 against V26a at 0.377, and V27e was 0.378 against V26e at 0.381. V27 therefore supplies a candidate feature and controls to test, not a winning fixed-weight overlay.
 
+### V27 technique disposition
+
+| V27 method | Evidence available | V28 treatment |
+|---|---|---|
+| V27a MassBank/GNPS rank-1 overlay | On the 400-query compatibility run it fired on zero queries and changed zero lists. Its row filters also had provenance/licence gaps. | Exclude from V28. Revisit only after a strict row-level source audit and a nonzero, label-free coverage screen. |
+| V27b ICEBERG/GLACIER same-formula rescore | Public MassSpecGym checkpoints were tensor-verified against the primary release. The pre-registration/pool evidence is not an independently verified leaderboard gain. | Optional, source-pinned same-formula feature ablation; require adduct and formula applicability masks. |
+| V27c/e within-test spectral network | Public results were below their parents; the fixed `lambda=0.35` did not transfer. | Preserve only the label-free neighbor-support feature and learn its value in the meta-ranker; include a shuffled-spectrum / shuffled-neighbor control. |
+| V27d/train-only external-library screens | Kaggle runs errored or timed out before accepted metrics; the scorer never produced a confirmed screen result. | Exclude from the initial V28 feature set. |
+
+This disposition carries forward V27's testable ideas without treating unverified or negative evidence as a gain.
+
 CAS9 provides a second, potentially complementary spectral view. Earlier pool results suggested a positive signal, but Claude found a CPU inference defect: PyTorch's MHA fast path mishandled CAS9's per-head floating attention bias in the no-autocast overlay path. The affected V28 CPU measurements are invalid for CAS9. The current R3 feature provider disables that fast path and includes a per-query score-parity check; V28 may use its CAS9 features only after this gate has been independently read back and passed.
 
 V27b's ICEBERG/GLACIER same-formula rescorers are also worth retaining as a modular ablation. Their public MassSpecGym checkpoint lineage was verified, but the evidence available here does not establish a positive official leaderboard result. They remain optional features, with applicability and missingness recorded, rather than assumed gains.
@@ -34,7 +45,7 @@ flowchart LR
     C --> R
     N --> R
     I --> R
-    R --> O[Rank candidates 2-25<br/>rank 1 remains locked]
+    R --> O[Rank candidates 2-25<br/>protect library-locked rank 1]
     O --> M[Paired MRR, top-1,<br/>recall, robustness, runtime]
 ```
 
@@ -46,7 +57,7 @@ The candidate-level feature vector is:
 
 `x(q,c) = [baseline scores/ranks, CAS9 bi-encoder score, CAS9 JEPA score, V27 neighbor support, optional ICEBERG score, optional GLACIER score, applicability masks, source and formula-group indicators]`.
 
-The final score is produced by a LambdaRank model trained only on identity-folded panels. The rank-1 candidate is preserved in this first diagnostic; the model sorts the remaining existing candidates. No candidate is added or removed. This isolates ranking effects and prevents changes to a prefilter from being mistaken for a ranker gain.
+The final score is produced by a LambdaRank model trained only on identity-folded panels. The primary policy preserves rank 1 when the baseline `library_lock` is true. A separate rank-1 policy ablation compares (i) rank 1 fixed for every query with (ii) rank 1 movable only when `library_lock` is false. This protects high-confidence hits while measuring whether the model can correct uncertain top-1 choices. No candidate is added or removed. This isolates ranking effects and prevents changes to a prefilter from being mistaken for a ranker gain.
 
 ### CAS9 compatibility
 
@@ -72,6 +83,7 @@ All arms use identical query IDs, candidate IDs, candidate order before scoring,
 | A3 | ICEBERG + GLACIER, if available | Do forward rescoring features help under strict applicability controls? |
 | A4 | CAS9 + network | Are their errors complementary? |
 | A5 | all independently eligible features | Does the full modular combination retain the gains? |
+| A6 | rank-1 policy factor on A0/A4/A5 | Does allowing rank 1 to move only without `library_lock` improve top-1/MRR without damaging protected hits? |
 
 Before opening the untouched holdout, choose hyperparameters only inside identity-grouped cross-validation. Then evaluate once on the frozen holdout with paired bootstrap intervals. Report results by class, query source, ionization mode, and supported adduct. Include a spectrum-swapped CAS9 control and a shuffled-neighbor graph control. These controls test whether improvements follow the observed spectrum and graph rather than general molecule popularity or candidate structure frequency.
 
@@ -79,7 +91,7 @@ Before opening the untouched holdout, choose hyperparameters only inside identit
 
 ### K1 — CAS9 inference parity (dependency: issue #10)
 
-- Run the same frozen query/candidate batches through the training reference and CPU inference path.
+- Run the same frozen query/candidate batches through the training reference and CPU inference path for both `cas9_bi` and `cas9_jepa`; disable a channel if it fails parity.
 - Require median per-query Spearman `>= 0.9999`, minimum `>= 0.999`, finite scores throughout, checkpoint SHA match, and an archived comparison of score/rank differences.
 - Disable the PyTorch MHA fast path for CPU inference. A failed or incomplete K1 removes all CAS9 arms from V28; it does not invalidate the V26e baseline.
 
