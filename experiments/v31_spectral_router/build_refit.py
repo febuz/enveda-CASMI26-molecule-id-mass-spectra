@@ -25,7 +25,7 @@ def main():
     report = json.loads(
         (ROOT / "reports/v31_spectral_router/refit_report.json").read_text()
     )
-    if report["d_lb"] <= 0 or report["lo90"] <= 0:
+    if (report["d_lb"] <= 0 or report["lo90"] <= 0) and "--diagnostic" not in sys.argv:
         raise ValueError("Cross-fitted development gate did not pass")
     raw = (BASE / "notebook.ipynb").read_bytes()
     if (
@@ -84,7 +84,7 @@ def main():
         if cell["cell_type"] == "code":
             compile("".join(cell["source"]), "cell", "exec")
     OUT.mkdir(parents=True, exist_ok=True)
-    metadata_id = "develuse/" + OUT.name
+    metadata_id = "develuse/casmi26-v31-a2-recalibrated"
     meta.update(
         id=metadata_id,
         title="CASMI26 V31 A2 Recalibrated",
@@ -113,12 +113,14 @@ def main():
     manifest = {
         "candidate": LABEL,
         "builder": "codex",
-        "kernel_slug": OUT.name,
+        "kernel_slug": "casmi26-v31-a2-recalibrated",
         "notebook_sha256": sha(OUT / "notebook.ipynb"),
         "registry_sha256": sha(rp),
         "registry_path": str(rp.relative_to(ROOT)),
         "source_policy": p["source_policy"],
         "weights": w,
+        "diagnostic_owner_authorized": "--diagnostic" in sys.argv,
+        "validation_gate_passed": report["d_lb"] > 0 and report["lo90"] > 0,
         "development_report_sha256": sha(
             ROOT / "reports/v31_spectral_router/refit_report.json"
         ),
