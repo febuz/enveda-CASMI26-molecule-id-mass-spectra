@@ -1,0 +1,125 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import polars as pl
+
+from build_strata_manifest import build_manifest
+from stratified_eval import evaluate
+
+
+class StratifiedEvalTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = pl.DataFrame({
+            "mid": ["m1", "m2", "m3", "m4"],
+            "key": ["k1", "k2", "k3", "k4"],
+            "split": ["BLIND"] * 4,
+            "source": ["enveda-180", "enveda-180", "gnps", "enveda-180"],
+            "instrument": ["timsTOF", "timsTOF", "other", "timsTOF"],
+            "cls": ["1", "1", "2", "1"],
+        })
+        self.baseline = pl.DataFrame({
+            "mid": ["m1", "m1", "m2", "m3", "m3"],
+            "key": ["k1", "k1", "k2", "k3", "k3"],
+            "cls": ["1", "1", "1", "2", "2"],
+            "cand_key": ["a", "b", "c", "d", "e"],
+            "score": [0.9, 0.8, 0.9, 0.9, 0.8],
+            "label": [0, 1, 0, 1, 0],
+        })
+        self.candidate = pl.DataFrame({
+            "mid": ["m1", "m1", "m2", "m2", "m3", "m3"],
+            "key": ["k1", "k1", "k2", "k2", "k3", "k3"],
+            "cls": ["1", "1", "1", "1", "2", "2"],
+            "cand_key": ["a", "b", "c", "f", "d", "e"],
+            "score": [0.8, 0.9, 0.8, 0.9, 0.9, 0.8],
+            "label": [0, 1, 0, 1, 1, 0],
+        })
+
+    def test_end_to_end_metrics_include_absent_truth_and_absent_panel(self):
+        r = evaluate(self.baseline, self.candidate, self.manifest, n_boot=200, seed=5)
+        self.assertFalse(r["candidate_sets_equal"])
+        self.assertEqual(r["n_queries"], 4)
+        self.assertAlmostEqual(r["arms"]["baseline"]["overall"]["mrr25"], 0.375)
+        self.assertAlmostEqual(r["arms"]["candidate"]["overall"]["mrr25"], 0.75)
+        self.assertAlmostEqual(r["arms"]["baseline"]["overall"]["candidate_coverage"], 0.5)
+        self.assertAlmostEqual(r["arms"]["candidate"]["overall"]["candidate_coverage"], 0.75)
+        self.assertAlmostEqual(r["paired_delta"]["mrr25"]["delta"], 0.375)
+        self.assertAlmostEqual(r["paired_delta"]["candidate_coverage"]["delta"], 0.25)
+        class_1_tims = next(
+            x for x in r["paired_delta"]["by_class_instrument"]
+            if x["cls"] == "1" and x["instrument"] == "timsTOF"
+        )
+        self.assertEqual(class_1_tims["queries"], 3)  # includes m4, absent from both arms
+        self.assertAlmostEqual(class_1_tims["delta_mrr25"], 0.5)
+        self.assertAlmostEqual(class_1_tims["delta_candidate_coverage"], 1.0 / 3.0)
+        tims = next(x for x in r["arms"]["candidate"]["by_instrument"] if x["instrument"] == "timsTOF")
+        self.assertEqual(tims["queries"], 3)
+
+    def test_equal_pool_flag_and_class_weighted_bootstrap(self):
+        weights = {"1": 0.5, "2": 0.5}
+        r = evaluate(self.baseline, self.baseline, self.manifest, weights=weights, n_boot=150, seed=9)
+        self.assertTrue(r["candidate_sets_equal"])
+        self.assertEqual(r["candidate_set_difference_rows"], {"only_baseline": 0, "only_candidate": 0})
+        self.assertAlmostEqual(r["paired_delta"]["mrr25"]["delta"], 0.0)
+
+    def test_identity_may_not_cross_splits(self):
+        bad = self.manifest.with_columns(
+            pl.when(pl.col("mid") == "m4").then(pl.lit("TRAIN")).otherwise(pl.col("split")).alias("split"),
+            pl.when(pl.col("mid") == "m4").then(pl.lit("k1")).otherwise(pl.col("key")).alias("key"),
+        )
+        with self.assertRaisesRegex(ValueError, "identity leakage"):
+            evaluate(self.baseline, self.candidate, bad, n_boot=100)
+
+    def test_duplicate_candidate_and_multi_truth_are_rejected(self):
+        duplicate = pl.concat([self.baseline, self.baseline.head(1)])
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            evaluate(duplicate, self.candidate, self.manifest, n_boot=100)
+        multi = self.baseline.with_columns(
+            pl.when((pl.col("mid") == "m1") & (pl.col("cand_key") == "a")).then(1).otherwise(pl.col("label")).alias("label")
+        )
+        with self.assertRaisesRegex(ValueError, "multiple positive"):
+            evaluate(multi, self.candidate, self.manifest, n_boot=100)
+
+    def test_strata_manifest_maps_source_explicitly(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            smap = root / "source_map.json"
+            pl.DataFrame({"ingest_lib": ["enveda-180", "enveda-180", "gnps"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1", "q2"], "key": ["k1", "k2"], "rows": [[0, 1], [2]]}).write_parquet(groups)
+            smap.write_text(json.dumps({"enveda-180": "timsTOF", "gnps": "other"}))
+            out = build_manifest(train, [("BLIND", groups)], smap)
+            got = dict(zip(out["mid"].to_list(), out["instrument"].to_list()))
+            self.assertEqual(got, {"q1": "timsTOF", "q2": "other"})
+
+    def test_unknown_source_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            smap = root / "source_map.json"
+            pl.DataFrame({"ingest_lib": ["unknown"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
+            smap.write_text(json.dumps({"enveda-180": "timsTOF"}))
+            with self.assertRaisesRegex(ValueError, "unmapped"):
+                build_manifest(train, [("BLIND", groups)], smap)
+
+    def test_duplicate_source_rows_are_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            smap = root / "source_map.json"
+            pl.DataFrame({"ingest_lib": ["enveda-180"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0, 0]]}).write_parquet(groups)
+            smap.write_text(json.dumps({"enveda-180": "timsTOF"}))
+            with self.assertRaisesRegex(ValueError, "duplicate source row"):
+                build_manifest(train, [("BLIND", groups)], smap)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
