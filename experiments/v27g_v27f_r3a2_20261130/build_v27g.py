@@ -44,7 +44,9 @@ def main():
     c4 = ''.join(nb['cells'][4]['source']); tree = ast.parse(c4)
     node = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'source_registry' for t in n.targets))
     seg = ast.get_source_segment(c4, node.value); reg_emb = ast.literal_eval(node.value); assert DS not in reg_emb
-    reg_emb[DS] = ENTRY; c4 = sub1(c4, seg, repr(reg_emb), 'registry literal'); nb['cells'][4]['source'] = c4.splitlines(True)
+    reg_emb[DS] = ENTRY; c4 = sub1(c4, seg, repr(reg_emb), 'registry literal')
+    c4 = sub1(c4, "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', 'competition:", f"'develuse/casmi26-fpnet-v7-node2-a5000-20261128', {DS!r}, 'competition:", 'in-run references')   # fix 30-11: in-run policy must cover the new dataset
+    nb['cells'][4]['source'] = c4.splitlines(True)
     for k in (0, 2):
         s = ''.join(nb['cells'][k]['source'])
         if OLD in s:
@@ -63,12 +65,14 @@ def main():
     p.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8'); (OUT_DIR/'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     reg = json.loads((BASE_DIR/'source_registry.json').read_text()); reg[DS] = ENTRY; rp = OUT_DIR/'source_registry.json'; rp.write_text(json.dumps(reg, indent=1) + '\n')
     refs = list(meta['dataset_sources']) + list(meta.get('kernel_sources', [])) + [f'competition:{s}' for s in meta.get('competition_sources', [])]
+    _call = next(n for n in ast.walk(ast.parse(c4)) if isinstance(n, ast.Call) and getattr(n.func, 'attr', '') == 'validate_sources')
+    inrun = set(ast.literal_eval(_call.args[0])); assert inrun == set(refs), ('in-run references differ from kernel metadata', sorted(inrun ^ set(refs)))
     sys.path.insert(0, str(POLICY_DIR)); import source_policy as sp, submission_policy_snapshot as sps
     pol = sp.validate_sources(refs, reg); st = pol.get('source_policy'); assert st == 'passed', pol
     snap = sps.validate_snapshot_policy(p, refs, reg, pol); assert snap['matches_logged_snapshot'] and snap['reachable_approvals_unchanged'], snap
     man = {'candidate': CAND, 'kernel_slug': SLUG, 'notebook_sha256': sha(p.read_bytes()), 'registry_path': str(rp.relative_to(ROOT)), 'registry_sha256': sha(rp.read_bytes()),
            'base': 'V27f nb 8122c04a', 'rankers_dataset': DS, 'baseline_delta_guard': 'passed (cells 1,5+ identical to V27f; cell 3 asset paths, cell 4 registry, labels)',
-           'source_policy': st, 'snapshot_guard': 'passed', 'builder': 'claude'}
+           'source_policy': st, 'snapshot_guard': 'passed', 'inrun_references_equal_metadata': True, 'builder': 'claude'}
     (OUT_DIR/'build_manifest.json').write_text(json.dumps(man, indent=2) + '\n'); print(json.dumps(man, indent=1))
     if '--push' in sys.argv:
         tok = Path.home()/'.kaggle/access_token'

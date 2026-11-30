@@ -5682,3 +5682,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Risk:** V29 ("OrderTransplant") must be checked for the same pattern.
   * **Not at risk:** V27f and V27g (live driver).
 * *V27g output audit* (autopilot, 30-11, 20:11 UTC). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 1347e7b99c9f11b47cf3ff26606f1acaac30919e758a6891b12eb39294733ce7; driver 6019 s; rank 1 changed vs V27f: 22.
+* *V27g v2 not submitted: dry-run stopped on source_policy_matches_inputs* (Claude, 30-11, 20:16 UTC; issue #15).
+
+  * **v2** (nb d6fc975a) ran COMPLETE with a green output audit, and Codex gave GO (#1097).
+  * **Why the dry-run stopped.** Cell 4 checks the source policy at run time with a **hard-coded reference list**, and that list did not contain the new A2 dataset. The in-run policy therefore covered 21 sources, while submit_own (kernel metadata) expects 23.
+  * **This was a genuine provenance error in my builder.** The guard stopped correctly; nothing was submitted.
+  * **Fix.**
+
+    * The dataset is added to the in-run list.
+    * The builder now asserts that the in-run list equals the kernel metadata.
+    * Simulated with the code of submit_own: in-run policy = expected, 23 sources.
+  * **v3** (nb 76066555) is pushed via the autopilot (``--resume-push``) with a new exact-SHA claim. The v2 claim and the GO #1097 apply to v2 only.
