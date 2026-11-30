@@ -24,7 +24,8 @@ LINKS = {  # mirror name -> node2 path (same Kaggle outputs/datasets as the V26e
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--mode', choices=['cpu', 'gpu'], required=True); ap.add_argument('--n', type=int, default=12)
-    ap.add_argument('--cores', default='88-91'); ap.add_argument('--cuda', default='0'); ap.add_argument('--patch', choices=['none', 'f1'], default='none'); a = ap.parse_args()
+    ap.add_argument('--cores', default='88-91'); ap.add_argument('--cuda', default='0'); ap.add_argument('--patch', choices=['none', 'f1'], default='none'); ap.add_argument('--nb', default=None); ap.add_argument('--tag', default=None)
+    ap.add_argument('--drop-args', default=''); a = ap.parse_args()
     import polars as pl
     for k, v in LINKS.items():
         p = INP/k
@@ -35,11 +36,11 @@ def main():
     comp = INP/'comp'; comp.mkdir(exist_ok=True)
     te = pl.read_parquet('/home/knight2/casmi26/data/test.parquet'); mids = sorted(te['molecule_id'].unique().to_list())[:a.n]
     te.filter(pl.col('molecule_id').is_in(mids)).write_parquet(comp/'test.parquet')
-    nb = json.loads(NB.read_text()); cells = [''.join(c['source']) for c in nb['cells']]
-    tag = a.mode + ('' if a.patch == 'none' else '_'+a.patch); src = RT/f'src_{tag}'; work = RT/f'work_{tag}'; src.mkdir(exist_ok=True); work.mkdir(exist_ok=True)
+    nb = json.loads(Path(a.nb).read_text() if a.nb else NB.read_text()); cells = [''.join(c['source']) for c in nb['cells']]
+    tag = a.tag or (a.mode + ('' if a.patch == 'none' else '_'+a.patch)); src = RT/f'src_{tag}'; work = RT/f'work_{tag}'; src.mkdir(exist_ok=True); work.mkdir(exist_ok=True)
     ns = {}
     exec(compile(cells[1].replace("PROJECT=Path('/tmp/casmi_final')", f"PROJECT=Path('{src}')"), 'cell1', 'exec'), ns)
-    assert hashlib.sha256((src/'casmi_final.py').read_bytes()).hexdigest().startswith('a0436cf7')
+    assert a.nb or hashlib.sha256((src/'casmi_final.py').read_bytes()).hexdigest().startswith('a0436cf7')
     if a.patch == 'f1':   # F1a: official_key consults the checksummed structure cache first (same value by construction), with hit/miss counters
         pci = src/'polars_catalogue_inference.py'; t = pci.read_text()
         old_ok = "def official_key(smiles):\n    molecule = Chem.MolFromSmiles(smiles)"
@@ -54,6 +55,8 @@ def main():
     TEST = next(INP.rglob('test.parquet')); ns.update(TEST=TEST, FULL_LIMIT=0)
     c5 = cells[5]; args_src = c5[c5.index('args=['):c5.index('t=time.time()')]
     exec(compile(args_src, 'cell5args', 'exec'), ns); args = ns['args']   # the driver auto-detects CUDA (torch.cuda.is_available); --gpu is only a runtime-wrapper flag
+    for flag in [x for x in a.drop_args.split(',') if x]:   # drop a flag and its value (e.g. --e5-weights) to test default behaviour
+        i = args.index(flag); args = args[:i] + args[i+2:]
     # isolated runtime: allowlisted symlinks + python -S (copied logic, minus the Kaggle-only path assert)
     root = src/'allowed_packages'; root.mkdir(exist_ok=True)
     pk = ['numpy', 'polars', '_polars_runtime_32', '_polars_runtime_64', '_polars_runtime_compat', 'pyarrow', 'rdkit', 'typing_extensions', 'packaging',

@@ -5575,3 +5575,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Expectation.** Score-type change on fixed pools: ΔLB ≈ 0.9 × 0.012 ≈ +0.011. Point **0.392**, window **[0.376; 0.406]**. The class-2 floor (−0.005) is not met on FRESHDEV (−0.022). This is stated explicitly: V27f is an LB probe of the re-fit and not a gate-passing promotion.
   * **Independent read before the submit if R3 panels are ready:** weights fitted on FRESHDEV, applied unchanged to R3DEV and R3HOLD.
   * **Decision rule.** V27f ≥ 0.385 means the weights stay in the line. Otherwise back to V26e.
+* *V27f build and network decision* (Claude, 30-11, 14:35 UTC).
+
+  * **Test-network edge precision** (``experiments/ideas_20261130/network_edge_precision.py``; V27c edge rule; pseudo-labels from the 297 locked molecules):
+
+    * Of the locked-locked edges, only **3.4%** join structural analogs (Tanimoto ≥ 0.5); median Tanimoto 0.18. With the signal filter: 3.1%.
+    * The network mostly propagates noise, which explains V27e −0.003. Condition (3) of the pre-registration is not met, so there is **no network in V27f**.
+  * **Build.** ``experiments/v27f_v26e_e5refit_20261130/build_v27f.py``.
+
+    * Notebook SHA 8122c04ad0f75a8542dfd77a3e86fe8d99ad885162ae42c806a2021215667720; casmi_final 86e9fd54; pci fc7e0c2e.
+    * Only official_key (F1a), the E5 flag, args and labels changed. Source policy and snapshot guard passed.
+    * Pushed as develuse/casmi26-v27f-v26e-e5refit-fast v1 at 14:34Z.
+  * **Node2 smoke tests (12 molecules):**
+
+    * parity notebook (original weights): output must equal 6b0f422a;
+    * V27f weights: must run without error.
