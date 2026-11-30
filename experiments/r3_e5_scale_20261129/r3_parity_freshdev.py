@@ -10,7 +10,7 @@ import numpy as np
 import polars as pl
 BASE = Path('/mnt/pmem1/casmi26/runs/r3'); SRC = BASE/'src'; DATA = BASE/'data'; OUT = BASE/'parity'
 OLD = Path('/mnt/pmem1/casmi26/runs/s1v7/panels'); ENS = Path('/mnt/pmem1/casmi26/data/ensemble_assets')
-V5 = Path('/mnt/pmem1/casmi26/submit_repo/reports/fpnet_foldsafe_v5_tf_20261124/fpnet')
+V5 = Path('/mnt/pmem1/casmi26/runs/r3/data/casmi26-fpnet-foldsafe-v5/fpnet')   # fix 30-11: the exact Kaggle v5 output (MLP head) the FRESHDEV panels used
 FRESH = Path('/mnt/pmem1/casmi26/submit_repo/reports/fresh_np_manifest/fresh_np_manifest.parquet')
 
 
@@ -45,7 +45,7 @@ def main():
             diffs[c] = {'max_abs': d, 'nan_mismatch': nan_mis}
     for c in ('label', 'pubchem', 'expansion', 't2'):
         if c in new.columns and c+'_old' in j.columns:
-            rep[f'{c}_equal'] = bool((j[c].cast(pl.Float64) == j[c+'_old'].cast(pl.Float64)).all())
+            rep[f'{c}_equal'] = bool((j[c].cast(pl.String).fill_null('') == j[c+'_old'].cast(pl.String).fill_null('')).all())   # t2 is a string column
     rep['numeric_diffs'] = diffs; rep['fp_only'] = all(c.startswith('fp') or 'fusion' in c or c in ('rk',) for c in diffs)
     rep['pass'] = rep['only_new'] == 0 and rep['only_old'] == 0 and not diffs
     (OUT/'parity_report.json').write_text(json.dumps(rep, indent=1)); print(json.dumps(rep, indent=1))

@@ -45,7 +45,7 @@ def main():
     exec(compile(c3, 'cell3', 'exec'), ns)
     TEST = next(INP.rglob('test.parquet')); ns.update(TEST=TEST, FULL_LIMIT=0)
     c5 = cells[5]; args_src = c5[c5.index('args=['):c5.index('t=time.time()')]
-    exec(compile(args_src, 'cell5args', 'exec'), ns); args = ns['args'] + (['--gpu'] if a.mode == 'gpu' and '--gpu' not in ns['args'] else [])
+    exec(compile(args_src, 'cell5args', 'exec'), ns); args = ns['args']   # the driver auto-detects CUDA (torch.cuda.is_available); --gpu is only a runtime-wrapper flag
     # isolated runtime: allowlisted symlinks + python -S (copied logic, minus the Kaggle-only path assert)
     root = src/'allowed_packages'; root.mkdir(exist_ok=True)
     pk = ['numpy', 'polars', '_polars_runtime_32', '_polars_runtime_64', '_polars_runtime_compat', 'pyarrow', 'rdkit', 'typing_extensions', 'packaging',

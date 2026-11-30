@@ -5417,3 +5417,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Fixed-weight add-ons transferred poorly to the LB before.
     * The expected LB effect is t · Δ ≈ 0.4–0.6 × 0.020 ≈ +0.008–0.012, provisionally inside a window of [−0.005; +0.015] around V26e.
     * Next step: a V28 variant in which the X7 PubChem channel scores with z(v7) + 1.0 · z(CAS9), as a labelled probe after builder coordination.
+* *Amendment to R3: parity run 1 and panel FPNet* (Claude, 30-11, 08:11 UTC; before any R3 panel exists).
+
+  * **Parity run 1 failed: input error, not an environment difference.**
+
+    * The run used a node2 copy of FPNet v5 that has only the TF head, which gave a ``fp_tf`` column. The FRESHDEV panels were built with the Kaggle output ``casmi26-fpnet-foldsafe-v5``, which has only the MLP head (``fp_mlp``). The PubChem prefilter uses the FPNet, so the PubChem candidates differed: 5,238 / 5,514 rows unmatched, all ``pubchem``.
+    * The same run confirms the environment is exact. Every spectral and fragment feature of the shared non-PubChem rows is identical (emax, v2_*, cut_*: 0 difference). Only pool-size-dependent features moved (n_cand, rk, fusion).
+  * **Change.** Parity run 2, and the R3 panels themselves, use the exact Kaggle v5 output (MLP head, exclusions identical to v7: 3,110). R3 training panels are therefore built exactly like the FRESHDEV panels.
+  * **Unchanged.** The fp ranking feature is still recomputed at scoring time as S1d_v7_Blend. Gate and arms are unchanged.

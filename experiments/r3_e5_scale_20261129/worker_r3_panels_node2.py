@@ -14,6 +14,7 @@ T0 = time.time(); HERE = Path(__file__).resolve().parent
 BASE = Path('/mnt/pmem1/casmi26/runs/r3'); DATA = BASE/'data'; SRC = BASE/'src'; PAN = BASE/'panels'; LOGS = BASE/'logs'
 TRAIN = Path('/home/knight2/casmi26/data/train.parquet'); TEST = Path('/home/knight2/casmi26/data/test.parquet')
 ENS = Path('/mnt/pmem1/casmi26/data/ensemble_assets'); V7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out')
+V5 = Path('/mnt/pmem1/casmi26/runs/r3/data/casmi26-fpnet-foldsafe-v5/fpnet')   # amendment 30-11: panel FPNet = the FRESHDEV panels' v5 (same exclusions)
 MODEL_SHA = 'e82e37753b61d1fc5a9ac1da665a25eac44fb7a97449e93ec30d9f0659a3c5ff'
 KERNELS = ['casmi26-canonical-structure-cache', 'casmi26-t9-expansion', 'casmi26-own-pubchem']
 
@@ -94,7 +95,7 @@ def main():
             return p, 0
         args = ['--train', str(TRAIN), '--test', str(TEST), '--assets', str(ENS), '--model', str(model), '--cache', str(cache), '--out', str(o),
                 '--validation-manifest', str(ENS/'validation_manifest.parquet'), '--audit-keys-json', audit, '--part', 'train', '--budget', '80000',
-                '--expansion', str(expd), '--t9-cap', '5000', '--fpnet', str(V7), '--t9-part', str(p), '--t9-nparts', str(a.nparts), '--t9-split', 'R3',
+                '--expansion', str(expd), '--t9-cap', '5000', '--fpnet', str(V5), '--t9-part', str(p), '--t9-nparts', str(a.nparts), '--t9-split', 'R3',
                 '--t2-k', '80', '--t2-two-step-top', '20', '--novel-hide', 'truth',
                 '--pubchem-layer', str(layer), '--pubchem-k', '500', '--pubchem-popw', '0.3', '--pubchem-k2', '300']
         with open(LOGS/f'harness_p{p:02d}.log', 'w') as fh:
