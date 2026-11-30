@@ -18,7 +18,7 @@ N2 = {'P': .25, 'B': .10, 'S': .15, 'R4b': 0., 'R4s': .25, 'pop': .15, 'm1': .42
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--panels', type=Path, nargs='+', required=True); ap.add_argument('--manifest', type=Path, required=True)
-    ap.add_argument('--out', type=Path, required=True); ap.add_argument('--boot', type=int, default=4000); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--out', type=Path, required=True); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--export-frozen', action='store_true'); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.monotonic(); log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     from analyze_v3 import with_gid
     from analyze_v4 import load
@@ -54,6 +54,13 @@ def main():
          'R4b': bundle(D/'casmi26-h2g-regularized-ranker', 'R4_extratrees_bal'), 'R4s': bundle(D/'casmi26-h2g-regularized-ranker', 'R4_extratrees_spec')}
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
     df = df.with_columns([pl.Series('s'+k, np.mean([m.predict(df.select(f).to_numpy().astype(np.float32), num_threads=8) for m in ms], 0)) for k, (f, ms) in M.items()])
+    if a.export_frozen:
+        frozen = df.with_columns([z('s'+k).alias('z'+k) for k in M])
+        frozen = frozen.with_columns((sum(FROZEN[k]*pl.col('z'+k) for k in M) + FROZEN['pop']*pl.col('pop_e1')).alias('E5'))
+        frozen = frozen.with_columns(pl.Series('baseline', add_m1(frozen, 'E5', km, FROZEN['m1'])))
+        frozen.select('gid', 'mid', 'key', 'cls', 'cand_key', 'cand_smiles', 'label', 'baseline').write_parquet(a.out/'baseline.parquet')
+        (a.out/'groups.json').write_text(json.dumps({str(k):v for k,v in gr.items()}))
+        return
     df = df.with_columns([z('s'+k).alias('z'+k) for k in M]); log(stage='prepared', rows=df.height, ids=len(keys), groups=df['gid'].n_unique())
 
     def rr(d, w):

@@ -20,7 +20,7 @@ GRID = {'P': (.25, .4, .55), 'B': (.1, .2, .3), 'S': (.05, .15, .25), 'R4b': (0.
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, required=True); ap.add_argument('--boot', type=int, default=4000); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, required=True); ap.add_argument('--boot', type=int, default=4000); ap.add_argument('--export-frozen', action='store_true'); a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic(); log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     from analyze_v3 import with_gid
     from analyze_v4 import load
@@ -57,6 +57,13 @@ def main():
          'R4b': bundle(D/'casmi26-h2g-regularized-ranker', 'R4_extratrees_bal'), 'R4s': bundle(D/'casmi26-h2g-regularized-ranker', 'R4_extratrees_spec')}
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
     df = df.with_columns([pl.Series('s'+k, np.mean([m.predict(df.select(f).to_numpy().astype(np.float32), num_threads=8) for m in ms], 0)) for k, (f, ms) in M.items()])
+    if a.export_frozen:
+        frozen = df.with_columns([z('s'+k).alias('z'+k) for k in M])
+        frozen = frozen.with_columns((sum(FROZEN[k]*pl.col('z'+k) for k in M) + FROZEN['pop']*pl.col('pop_e1')).alias('E5'))
+        frozen = frozen.with_columns(pl.Series('baseline', add_m1(frozen, 'E5', km, FROZEN['m1'])))
+        frozen.select('gid', 'mid', 'key', 'cls', 'cand_key', 'cand_smiles', 'label', 'baseline').write_parquet(a.out/'baseline.parquet')
+        (a.out/'groups.json').write_text(json.dumps({str(k):v for k,v in gr.items()}))
+        return
     df = df.with_columns([z('s'+k).alias('z'+k) for k in M]).select('gid', 'key', 'cls', 'label', 'cand_key', 'pop_e1', *['z'+k for k in M])
     half = {k: int(hashlib.sha256((k+'n2-half').encode()).digest()[0]) % 2 for k in df['key'].unique().to_list()}
     df = df.with_columns(pl.col('key').replace_strict(half).alias('_h'))
