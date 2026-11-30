@@ -10,7 +10,7 @@ or competition test labels were used.
 
 Checks completed:
 
-- `python -m unittest -v test_stratified_eval.py`: 7 tests pass.
+- `python -m unittest -v test_stratified_eval.py`: 8 tests pass.
 - `python -m py_compile build_strata_manifest.py stratified_eval.py test_stratified_eval.py`:
   pass.
 - `git diff --check`: pass.
@@ -19,12 +19,13 @@ Checks completed:
 The fixture suite checks end-to-end MRR and candidate coverage when candidate
 pools differ, deterministic paired deltas by class/instrument, class-weighted
 bootstrap, absent query/panel handling, identity split leakage, duplicate or
-multiple true candidates, explicit instrument mapping, and rejection of
-unknown or duplicated source-row metadata.
+multiple true candidates, recorded instrument metadata, explicit `unknown`
+handling, exact train-snapshot SHA verification, and rejection of duplicate
+source-row indices.
 
 Pending before interpreting a real R3 result: node2 panel workers complete;
-source-to-instrument map reviewed against the actual source metadata; identity
-and candidate panel hashes recorded; baseline and candidate panels pass the
-same-query gates; worker runtimes supplied from their logs. The accepted
+identity and candidate panel hashes recorded; baseline and candidate panels
+pass the same-query gates; instrument category counts reviewed; worker runtimes
+supplied from their logs. The accepted
 FRESHDEV feature parity remains tolerance-based; its original strict `pass=false`
 record is preserved and must not be rewritten.

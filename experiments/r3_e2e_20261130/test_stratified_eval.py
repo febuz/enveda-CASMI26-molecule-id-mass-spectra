@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import json
 import tempfile
 import unittest
 from pathlib import Path
 
 import polars as pl
 
-from build_strata_manifest import build_manifest
+from build_strata_manifest import build_manifest, file_sha256
 from stratified_eval import evaluate
 
 
@@ -83,42 +82,49 @@ class StratifiedEvalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "multiple positive"):
             evaluate(multi, self.candidate, self.manifest, n_boot=100)
 
-    def test_strata_manifest_maps_source_explicitly(self):
+    def test_manifest_uses_recorded_instrument_metadata(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
-            smap = root / "source_map.json"
-            pl.DataFrame({"ingest_lib": ["enveda-180", "enveda-180", "gnps"]}).write_parquet(train)
+            pl.DataFrame({
+                "ingest_lib": ["enveda-180", "enveda-180", "gnps"],
+                "instrument_type": ["timsTOF", "timsTOF", "Orbitrap"],
+            }).write_parquet(train)
             pl.DataFrame({"mid": ["q1", "q2"], "key": ["k1", "k2"], "rows": [[0, 1], [2]]}).write_parquet(groups)
-            smap.write_text(json.dumps({"enveda-180": "timsTOF", "gnps": "other"}))
-            out = build_manifest(train, [("BLIND", groups)], smap)
+            out = build_manifest(train, [("BLIND", groups)], file_sha256(train))
             got = dict(zip(out["mid"].to_list(), out["instrument"].to_list()))
-            self.assertEqual(got, {"q1": "timsTOF", "q2": "other"})
+            self.assertEqual(got, {"q1": "timsTOF", "q2": "Orbitrap"})
 
-    def test_unknown_source_fails_closed(self):
+    def test_missing_instrument_is_explicit_unknown(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
-            smap = root / "source_map.json"
-            pl.DataFrame({"ingest_lib": ["unknown"]}).write_parquet(train)
+            pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": [None]}).write_parquet(train)
             pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
-            smap.write_text(json.dumps({"enveda-180": "timsTOF"}))
-            with self.assertRaisesRegex(ValueError, "unmapped"):
-                build_manifest(train, [("BLIND", groups)], smap)
+            out = build_manifest(train, [("BLIND", groups)], file_sha256(train))
+            self.assertEqual(out["instrument"].to_list(), ["unknown"])
 
     def test_duplicate_source_rows_are_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
-            smap = root / "source_map.json"
-            pl.DataFrame({"ingest_lib": ["enveda-180"]}).write_parquet(train)
+            pl.DataFrame({"ingest_lib": ["enveda-180"], "instrument_type": ["timsTOF"]}).write_parquet(train)
             pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0, 0]]}).write_parquet(groups)
-            smap.write_text(json.dumps({"enveda-180": "timsTOF"}))
             with self.assertRaisesRegex(ValueError, "duplicate source row"):
-                build_manifest(train, [("BLIND", groups)], smap)
+                build_manifest(train, [("BLIND", groups)], file_sha256(train))
+
+    def test_manifest_rejects_wrong_train_snapshot(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": ["Orbitrap"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                build_manifest(train, [("BLIND", groups)], "0" * 64)
 
 
 if __name__ == "__main__":

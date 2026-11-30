@@ -20,10 +20,13 @@ would not measure molecular identification quality.
 
 - Group files from the held-out R3/FRESHDEV/BLIND cohorts, with `mid`,
   `key`, and the stable `rows` indices into the exact `train.parquet` snapshot.
-- An explicit JSON map from `ingest_lib` values to instrument families. The
-  builder fails on unknown source values rather than silently treating them as
-  non-timsTOF. A typical entry is `"enveda-180": "timsTOF"`; other entries
-  must be filled from the source metadata for the actual cohort.
+- The exact training Parquet snapshot used to produce the stable row indices.
+  The builder reads only `ingest_lib` and `instrument_type` metadata columns;
+  it does not infer instrument from a library name. Null/sentinel instrument
+  values are recorded as `unknown`, never silently grouped with non-timsTOF.
+  Multiple source or instrument values for a query are retained as an explicit
+  `mixed:` category. The expected full-file SHA-256 from the R3 input manifest
+  is required and checked before row indices are resolved.
 - One labeled offline panel Parquet per arm with `mid`, `cand_key`, `score`,
   and binary `label`; optional `key` and `cls` columns are cross-checked.
 - A cohort manifest produced by `build_strata_manifest.py`.
@@ -39,9 +42,9 @@ sets are identical, `candidate_sets_equal=true` provides the fixed-pool check.
 ```bash
 python3 build_strata_manifest.py \
   --train /path/to/train.parquet \
+  --expected-train-sha256 SHA_FROM_R3_INPUTS_JSON \
   --cohort BLIND=/path/to/groups_blind.parquet \
   --cohort FRESHDEV=/path/to/groups_freshdev.parquet \
-  --source-map /path/to/instrument_source_map.json \
   --out /path/to/cohort_manifest.parquet
 
 python3 stratified_eval.py \
@@ -67,6 +70,9 @@ class separately, without calling that a weighted official score.
 - Within each arm, `(mid, cand_key)` is unique, labels are binary, and no query
   has more than one positive candidate.
 - Both arms cover the same query IDs and source/instrument annotations.
+- Instrument strata come from the recorded `instrument_type` values in the
+  exact training snapshot; inspect the resulting category counts and keep
+  `unknown`/`mixed` groups explicit.
 - Report candidate coverage, MRR@25, top-k hit rates, per-class and per-
   instrument deltas, 90% paired bootstrap bounds, and measured runtimes.
 - Use the preregistered promotion gate from the controlling R3 plan. This tool
