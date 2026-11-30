@@ -283,6 +283,16 @@ De eenvoudige combinatie is de vierde CAS9-variant op dezelfde 297 en 324 querie
 | Gesimuleerde NP-spectra | de grootste echte winst in de literatuur (§2.6) | ICEBERG met NIST-vrije gewichten, en ISDB na de herkomstcontrole van CFM-ID |
 | Kenmerken over massa-haalbaarheid | chemisch, niet geleerd, dus waarschijnlijk minder domeinafhankelijk | subformule- en verliesdekking per kandidaat als kenmerk (§2.6, §2.7) |
 
+### 7.1 Implementatiepariteit: het fast path van PyTorch (30-11)
+
+Bij het bouwen van de kenmerkleverancier voor R3 bleek dat CAS9 op de CPU andere scores gaf dan in het trainingspad. Na uitsluiting van alle andere oorzaken (identieke klassen, checkpoint, molecuulvectoren en uitlijning; precisie maakt niet uit) bleek de oorzaak het **MHA-fast path van PyTorch 2.6**.
+
+Dat pad wordt bij CPU-inferentie zonder CUDA-autocast genomen en verwerkt de float-attention-bias per head van CAS9 (§3.1) verkeerd. CAS9 alleen haalde daardoor op 300 BLIND-queries een pool-MRR van 0,109, tegen 0,476 in het trainingspad. Met het fast path uit is de overeenkomst bijna perfect (Spearman 0,99997).
+
+**Gevolg voor de V28-lijn.** Die zette CAS9 via dit pad in, dus de negatieve V28-toets zegt niets over CAS9. Alle poolresultaten van §5 zijn wel met het juiste pad gemaakt.
+
+**Methodologische les.** Elk inferentiepad, of het nu een notebook is of kenmerken voor een rangschikker, krijgt een **pariteitspoort** tegen het trainingspad: rangcorrelatie ≥ 0,999 op een vaste set queries, vóórdat er resultaten mee worden gemeten. Dat hoort als trede T0 vóór de toetsladder van §4.
+
 ## 8. Aansluiting op de andere hoofdstukken
 
 - **Hoofdstuk 40 en 81.** De literatuur van §2 vult de vierde lijn aan (contrastieve gezamenlijke ruimtes) en de evaluatievalkuilen van 2026. Hoofdstuk 40 verwijst hiernaar.
