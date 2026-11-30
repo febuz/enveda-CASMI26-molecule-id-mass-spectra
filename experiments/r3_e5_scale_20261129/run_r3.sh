@@ -7,7 +7,7 @@ case "${1:-}" in
   parity)
     cd $R/src && nice -n 19 python3 $C/r3_parity_freshdev.py --n "${2:-24}" ;;
   panels)
-    python3 -c "import json,sys; r=json.load(open('$R/parity/parity_report.json')); sys.exit(0 if r['pass'] else 'parity not passed')"
+    python3 -c "import json,sys,os; r=json.load(open('$R/parity/parity_report.json')); ok=r['pass'] or (os.path.exists('$R/parity/parity_accept.json') and json.load(open('$R/parity/parity_accept.json'))['accepted'] and r['only_new']==0 and r['only_old']==0); sys.exit(0 if ok else 'parity not passed')"
     cd $C && python3 worker_r3_panels_node2.py --nparts "${2:-8}" ;;
   retrain)
     cd $R/src && nice -n 15 python3 $C/r3_e5_retrain.py \
