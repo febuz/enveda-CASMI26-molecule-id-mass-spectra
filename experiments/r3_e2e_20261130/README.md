@@ -18,8 +18,13 @@ would not measure molecular identification quality.
 
 ## Inputs
 
-- Group files from the held-out R3/FRESHDEV/BLIND cohorts, with `mid`,
-  `key`, and the stable `rows` indices into the exact `train.parquet` snapshot.
+- Group files from the R3 panel workers, with `mid`, `key`, and stable `rows`
+  indices into the exact `train.parquet` snapshot. The group partitions contain
+  R3TRAIN, R3DEV and R3HOLD together; their split must not be inferred from the
+  filename or assigned as one label per partition.
+- The authoritative R3 cohort manifest with `key`, `cohort`, and `query_lib`.
+  The builder maps each grouped identity to its recorded split and query source,
+  and rejects missing or duplicate cohort keys.
 - The exact training Parquet snapshot used to produce the stable row indices.
   The builder reads only `ingest_lib` and `instrument_type` metadata columns;
   it does not infer instrument from a library name. Null/sentinel instrument
@@ -33,7 +38,7 @@ would not measure molecular identification quality.
   a new `r3_fusion` column). The CLI reads only those identity/label/score
   columns from wide feature files, so unused spectrum/model features are not
   loaded into memory.
-- A cohort manifest produced by `build_strata_manifest.py`.
+- A group-level strata manifest produced by `build_strata_manifest.py`.
 
 The evaluator accepts held-out labels only for offline cohorts. It never reads
 the competition test file or test truth. Candidate pools may differ between
@@ -47,8 +52,15 @@ sets are identical, `candidate_sets_equal=true` provides the fixed-pool check.
 python3 build_strata_manifest.py \
   --train /path/to/train.parquet \
   --expected-train-sha256 SHA_FROM_R3_INPUTS_JSON \
-  --cohort BLIND=/path/to/groups_blind.parquet \
-  --cohort FRESHDEV=/path/to/groups_freshdev.parquet \
+  --cohort-manifest /path/to/r3_manifest.parquet \
+  --groups /path/to/groups_train0.parquet \
+  --groups /path/to/groups_train1.parquet \
+  --groups /path/to/groups_train2.parquet \
+  --groups /path/to/groups_train3.parquet \
+  --groups /path/to/groups_train4.parquet \
+  --groups /path/to/groups_train5.parquet \
+  --groups /path/to/groups_train6.parquet \
+  --groups /path/to/groups_train7.parquet \
   --out /path/to/cohort_manifest.parquet
 
 python3 stratified_eval.py \

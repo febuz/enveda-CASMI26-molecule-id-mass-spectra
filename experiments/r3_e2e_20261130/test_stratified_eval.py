@@ -99,23 +99,94 @@ class StratifiedEvalTests(unittest.TestCase):
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
             pl.DataFrame({
                 "ingest_lib": ["enveda-180", "enveda-180", "gnps"],
                 "instrument_type": ["timsTOF", "timsTOF", "Orbitrap"],
             }).write_parquet(train)
             pl.DataFrame({"mid": ["q1", "q2"], "key": ["k1", "k2"], "rows": [[0, 1], [2]]}).write_parquet(groups)
-            out = build_manifest(train, [("BLIND", groups)], file_sha256(train))
+            pl.DataFrame({
+                "key": ["k1", "k2"], "cohort": ["R3TRAIN", "R3DEV"],
+                "query_lib": ["MassBank", "GNPS"],
+            }).write_parquet(cohorts)
+            out = build_manifest(train, [groups], cohorts, file_sha256(train))
             got = dict(zip(out["mid"].to_list(), out["instrument"].to_list()))
             self.assertEqual(got, {"q1": "timsTOF", "q2": "Orbitrap"})
+            self.assertEqual(dict(zip(out["mid"].to_list(), out["split"].to_list())), {"q1": "R3TRAIN", "q2": "R3DEV"})
+            self.assertEqual(dict(zip(out["mid"].to_list(), out["source"].to_list())), {"q1": "MassBank", "q2": "GNPS"})
+
+    def test_group_partitions_derive_each_split_from_r3_manifest(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            cohorts = root / "r3_manifest.parquet"
+            g_a, g_b = root / "groups_a.parquet", root / "groups_b.parquet"
+            pl.DataFrame({
+                "ingest_lib": ["lib-a", "lib-b", "lib-c"],
+                "instrument_type": ["timsTOF", "Orbitrap", "QTOF"],
+            }).write_parquet(train)
+            pl.DataFrame({
+                "key": ["ka", "kb", "kc"],
+                "cohort": ["R3TRAIN", "R3DEV", "R3HOLD"],
+                "query_lib": ["MassBank", "GNPS", "MoNA"],
+            }).write_parquet(cohorts)
+            pl.DataFrame({"mid": ["ma"], "key": ["ka"], "rows": [[0]]}).write_parquet(g_a)
+            pl.DataFrame({
+                "mid": ["mb", "mc"], "key": ["kb", "kc"], "rows": [[1], [2]],
+            }).write_parquet(g_b)
+
+            out = build_manifest(train, [g_a, g_b], cohorts, file_sha256(train))
+            got = {row["mid"]: (row["split"], row["source"]) for row in out.iter_rows(named=True)}
+            self.assertEqual(got, {
+                "ma": ("R3TRAIN", "MassBank"),
+                "mb": ("R3DEV", "GNPS"),
+                "mc": ("R3HOLD", "MoNA"),
+            })
+
+    def test_manifest_rejects_duplicate_or_unmapped_cohort_identity(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
+            pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": ["Orbitrap"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1"], "key": ["missing"], "rows": [[0]]}).write_parquet(groups)
+            pl.DataFrame({
+                "key": ["known"], "cohort": ["R3DEV"], "query_lib": ["GNPS"],
+            }).write_parquet(cohorts)
+            with self.assertRaisesRegex(ValueError, "absent from the R3 cohort manifest"):
+                build_manifest(train, [groups], cohorts, file_sha256(train))
+
+            pl.DataFrame({
+                "key": ["known", "known"], "cohort": ["R3DEV", "R3HOLD"],
+                "query_lib": ["GNPS", "GNPS"],
+            }).write_parquet(cohorts)
+            pl.DataFrame({"mid": ["q1"], "key": ["known"], "rows": [[0]]}).write_parquet(groups)
+            with self.assertRaisesRegex(ValueError, "duplicate identity keys"):
+                build_manifest(train, [groups], cohorts, file_sha256(train))
+
+    def test_manifest_rejects_blank_cohort_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            train = root / "train.parquet"
+            groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
+            pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": ["Orbitrap"]}).write_parquet(train)
+            pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
+            pl.DataFrame({"key": ["k1"], "cohort": ["R3DEV"], "query_lib": [""]}).write_parquet(cohorts)
+            with self.assertRaisesRegex(ValueError, "unknown cohort/query source metadata"):
+                build_manifest(train, [groups], cohorts, file_sha256(train))
 
     def test_missing_instrument_is_explicit_unknown(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
             pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": [None]}).write_parquet(train)
             pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
-            out = build_manifest(train, [("BLIND", groups)], file_sha256(train))
+            pl.DataFrame({"key": ["k1"], "cohort": ["R3DEV"], "query_lib": ["GNPS"]}).write_parquet(cohorts)
+            out = build_manifest(train, [groups], cohorts, file_sha256(train))
             self.assertEqual(out["instrument"].to_list(), ["unknown"])
 
     def test_duplicate_source_rows_are_rejected(self):
@@ -123,20 +194,24 @@ class StratifiedEvalTests(unittest.TestCase):
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
             pl.DataFrame({"ingest_lib": ["enveda-180"], "instrument_type": ["timsTOF"]}).write_parquet(train)
             pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0, 0]]}).write_parquet(groups)
+            pl.DataFrame({"key": ["k1"], "cohort": ["R3DEV"], "query_lib": ["GNPS"]}).write_parquet(cohorts)
             with self.assertRaisesRegex(ValueError, "duplicate source row"):
-                build_manifest(train, [("BLIND", groups)], file_sha256(train))
+                build_manifest(train, [groups], cohorts, file_sha256(train))
 
     def test_manifest_rejects_wrong_train_snapshot(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             train = root / "train.parquet"
             groups = root / "groups.parquet"
+            cohorts = root / "r3_manifest.parquet"
             pl.DataFrame({"ingest_lib": ["gnps"], "instrument_type": ["Orbitrap"]}).write_parquet(train)
             pl.DataFrame({"mid": ["q1"], "key": ["k1"], "rows": [[0]]}).write_parquet(groups)
+            pl.DataFrame({"key": ["k1"], "cohort": ["R3DEV"], "query_lib": ["GNPS"]}).write_parquet(cohorts)
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
-                build_manifest(train, [("BLIND", groups)], "0" * 64)
+                build_manifest(train, [groups], cohorts, "0" * 64)
 
 
 if __name__ == "__main__":
