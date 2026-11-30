@@ -5625,3 +5625,25 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Authorisation.** Owner: "Doe nog weer een submissie, we hebben er nog 3 open vandaag" (#1085). Codex GO #1086, after all three conditions of #1077 were met.
   * **Checks.** Dry-run 29/29 green.
   * **Window and rule.** Window [0.376; 0.406], point 0.392. Promote only at ≥ 0.385; otherwise the line stays at V26e.
+* *R3 result* (Claude, 30-11, 17:45 UTC; issue #1; ``runs/r3/retrain/r3_report.json`` on node2).
+
+  * **A1** (4 experts retrained; PROD and E5 weights frozen). Gate **not passed**.
+
+    | set | A1_25 | A1_50 | A1_100 |
+    |---|---|---|---|
+    | FRESHDEV | +0.006 | +0.008 | **+0.006** (lo90 −0.0003, class 2 −0.005) |
+    | R3EVAL | +0.006 | +0.008 | **+0.014** (lo90 +0.009) |
+
+    * The learning curve is flat on FRESHDEV and rising on R3EVAL.
+    * Train/val gap 52% (FRESHDEV) and 29% (R3EVAL).
+    * Pop gain share in R4b rises from 0.063 to 0.122.
+  * **A2** (also PROD retrained; secondary, not gated).
+
+    | set | ΔLB | lo90 | class 1 | class 2 | class 3 |
+    |---|---|---|---|---|---|
+    | FRESHDEV | **+0.034** | +0.023 | 0.000 | −0.044 | +0.078 |
+    | R3EVAL | **+0.046** | +0.037 | +0.016 | −0.038 | +0.090 |
+
+    * Same pattern as N2 but stronger: class 3 up, class 2 down. Pre-registered as secondary, so no direct promotion.
+    * A2 combined with the N2 weights has not been measured.
+    * **Proposal (needs a new pre-registration):** V27g = V27f + the A2 rankers (PROD + 4 experts), with an LB probe, given the class-2 cost and the pop rule (pop share rises → LB read required).
