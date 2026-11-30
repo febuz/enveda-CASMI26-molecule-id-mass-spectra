@@ -237,8 +237,8 @@ def evaluate(baseline: pl.DataFrame, candidate: pl.DataFrame, manifest: pl.DataF
 
     # Use a shared class label for arm tables while retaining all queries in
     # micro averages. `cls` may be absent for queries with no scored rows.
-    base_out = {"overall": _means(bq), "by_class": _stratified_table(bq, ["cls"]), "by_instrument": _stratified_table(bq, ["instrument"]), "by_split": _stratified_table(bq, ["split"]), "by_class_instrument": _stratified_table(bq, ["cls", "instrument"])}
-    cand_out = {"overall": _means(cq), "by_class": _stratified_table(cq, ["cls"]), "by_instrument": _stratified_table(cq, ["instrument"]), "by_split": _stratified_table(cq, ["split"]), "by_class_instrument": _stratified_table(cq, ["cls", "instrument"])}
+    base_out = {"overall": _means(bq), "by_class": _stratified_table(bq, ["cls"]), "by_instrument": _stratified_table(bq, ["instrument"]), "by_source": _stratified_table(bq, ["source"]), "by_split": _stratified_table(bq, ["split"]), "by_class_instrument": _stratified_table(bq, ["cls", "instrument"])}
+    cand_out = {"overall": _means(cq), "by_class": _stratified_table(cq, ["cls"]), "by_instrument": _stratified_table(cq, ["instrument"]), "by_source": _stratified_table(cq, ["source"]), "by_split": _stratified_table(cq, ["split"]), "by_class_instrument": _stratified_table(cq, ["cls", "instrument"])}
     if "cls" not in paired.columns:
         paired = paired.with_columns(pl.lit(None, dtype=pl.String).alias("cls"))
     paired_by = _stratified_delta_table(paired, ["cls", "instrument"])
@@ -259,6 +259,8 @@ def evaluate(baseline: pl.DataFrame, candidate: pl.DataFrame, manifest: pl.DataF
             "mrr25": _bootstrap_delta(paired.with_columns((pl.col("mrr25_candidate") - pl.col("mrr25")).alias("delta_mrr25")), weights, n_boot, seed),
             "candidate_coverage": _bootstrap_delta(paired.with_columns((pl.col("candidate_coverage_candidate") - pl.col("candidate_coverage")).alias("delta_mrr25")), weights, n_boot, seed + 1),
             "by_class_instrument": paired_by,
+            "by_source": _stratified_delta_table(paired.with_columns((pl.col("mrr25_candidate") - pl.col("mrr25")).alias("delta_mrr25")), ["source"]),
+            "by_split": _stratified_delta_table(paired.with_columns((pl.col("mrr25_candidate") - pl.col("mrr25")).alias("delta_mrr25")), ["split"]),
         },
         "interpretation": {
             "relevance": "candidate_coverage is the fraction of queries whose true identity occurs anywhere in that arm's candidate pool",

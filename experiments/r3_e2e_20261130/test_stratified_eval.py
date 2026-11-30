@@ -47,6 +47,12 @@ class StratifiedEvalTests(unittest.TestCase):
         self.assertAlmostEqual(r["arms"]["candidate"]["overall"]["candidate_coverage"], 0.75)
         self.assertAlmostEqual(r["paired_delta"]["mrr25"]["delta"], 0.375)
         self.assertAlmostEqual(r["paired_delta"]["candidate_coverage"]["delta"], 0.25)
+        enveda_delta = next(x for x in r["paired_delta"]["by_source"] if x["source"] == "enveda-180")
+        self.assertEqual(enveda_delta["queries"], 3)
+        self.assertAlmostEqual(enveda_delta["delta_mrr25"], 0.5)
+        blind_delta = next(x for x in r["paired_delta"]["by_split"] if x["split"] == "BLIND")
+        self.assertEqual(blind_delta["queries"], 4)
+        self.assertAlmostEqual(blind_delta["delta_mrr25"], 0.375)
         class_1_tims = next(
             x for x in r["paired_delta"]["by_class_instrument"]
             if x["cls"] == "1" and x["instrument"] == "timsTOF"
