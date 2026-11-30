@@ -17,7 +17,7 @@ import latex_omml
 
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = ROOT / "hoofdstukken"
-OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-22_v19.docx"
+OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-30_v70.docx"
 
 
 def chapter_key(path: Path) -> tuple[int, str]:
@@ -30,7 +30,7 @@ PARTS = [(1, 29, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (49, 58, "Deel III", "Resultaten en attributie"),
          (59, 89, "Deel IV", "Theorie en verdieping"),
          (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek"),
-         (100, 115, "Deel VI", "Causaliteit en technische procesuitwerking")]
+         (100, 125, "Deel VI", "Causaliteit en technische procesuitwerking")]
 FRONT = ROOT / "voorwerk"
 
 
@@ -169,8 +169,8 @@ def add_cover(document: Document, total_words: int) -> None:
     metadata = document.add_table(rows=4, cols=2)
     metadata.style = "Table Grid"
     entries = [
-        ("Versie", "Conceptmonografie 30 (proefschriftopmaak)"),
-        ("Datum", date(2026, 11, 22).isoformat()),
+        ("Versie", "Conceptmonografie v70 (fragmentmotieven en modificatieplaats)"),
+        ("Datum", date(2026, 11, 30).isoformat()),
         ("Omvang", f"{total_words:,} woorden in deze versie".replace(",", ".")),
         ("Status", "Onderzoek in uitvoering; resultaten en voorstellen zijn gescheiden"),
     ]
@@ -337,8 +337,9 @@ def main() -> None:
             document.add_page_break(); add_part_page(document, part); current = part
         add_chapter(document, path, n)
     for path in statements:
-        document.add_page_break()
+        first = len(document.paragraphs)
         add_chapter(document, path)
+        document.paragraphs[first].paragraph_format.page_break_before = True
     document.core_properties.title = "Molecuulidentificatie uit tandemmassaspectra"
     document.core_properties.author = "Edwin Hauwert"
     document.core_properties.subject = "CASMI 2026 conceptmonografie"

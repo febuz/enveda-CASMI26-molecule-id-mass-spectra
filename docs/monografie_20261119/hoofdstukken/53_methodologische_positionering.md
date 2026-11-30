@@ -111,7 +111,7 @@ Methodologisch is het belangrijkste punt hier dat de gewichten vooraf zijn vastg
 | Onderdeel | Oordeel | Belangrijkste aanbeveling |
 |---|---|---|
 | Getrapte klassenopbouw | Sluit aan bij de chemische praktijk (Schymanski-niveaus, SIRIUS) | Resultaten ook per analytisch niveau rapporteren |
-| Kandidaatselectie | Massavenster in plaats van formule-eerst; voor de ordening weinig verschil, want 98% van de verkeerde winnaars deelt de formule | Formulestap als begrenzing bij PubChem-uitbreiding |
+| Kandidaatselectie | Massavenster in plaats van formule-eerst; voor de ordening weinig verschil, in de oorspronkelijke foutanalyse deelde circa 98% van de verkeerde winnaars de formule. Hoofdstuk 124 toetst die verhouding opnieuw per klasse op de V26e-panelen | Formulestap als begrenzing bij PubChem-uitbreiding |
 | Representatie | Beproefd en verklaarbaar, nog zonder zelf-gesuperviseerde voortraining | Eén externe representatie toetsen, apart |
 | Validatie | Sterker dan de wedstrijdpraktijk, splitsing zwakker dan MassSpecGym | Splitsing op skelet of MCES voor het verse paneel |
 | Herhaald gebruik van het ontwikkeldeel | Gemitigeerd, niet opgelost | Grootboek in de code, Holm, vers paneel |

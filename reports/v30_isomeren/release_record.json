@@ -1,0 +1,110 @@
+{
+  "version": "2026-11-30.v30.isomer-ablation",
+  "status": "completed_no_promotion",
+  "model": "V30-A spectral motif pairs and V30-B analogue site evidence",
+  "dataset_version": "develuse/casmi26-v30-isomer-panels/1",
+  "kernel_version": 2,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "git_commit": "bb0d7a0f9ba583fe3c765667880e28252ba9f54c",
+  "code_sha256": "2787c28b01bd7030cd41f641b3d74cd2f1a4b7f96bfdb5d2e5e7bcf9bf2c65aa",
+  "validation_protocol": "Frozen V26e panel reconstruction, paired FRESHDEV discovery, R3EVAL descriptive read, separate BLIND-timsTOF L350-F control. No selected arm.",
+  "notes": "No official submission. All arm scores, runtime by panel and baseline replay differences in reports/v30_isomeren/v30_results.json and chapter 124.",
+  "arm_metrics": {
+    "FRESHDEV": {
+      "base": {
+        "delta": 0.0,
+        "mrr": 0.3260542999593124
+      },
+      "single": {
+        "delta": -0.0352117655505667,
+        "mrr": 0.29084253440874575
+      },
+      "shuffle": {
+        "delta": -0.025815089460482686,
+        "mrr": 0.30023921049882973
+      },
+      "A": {
+        "delta": -0.015759573419381605,
+        "mrr": 0.31029472653993084
+      },
+      "analog": {
+        "delta": -0.0007380952380952382,
+        "mrr": 0.3253162047212172
+      },
+      "B": {
+        "delta": -0.0007380952380952382,
+        "mrr": 0.3253162047212172
+      },
+      "AB": {
+        "delta": -0.008197519078794655,
+        "mrr": 0.31785678088051783
+      }
+    },
+    "R3EVAL": {
+      "base": {
+        "delta": 0.0,
+        "mrr": 0.4734889572631872
+      },
+      "single": {
+        "delta": -0.0440158891594368,
+        "mrr": 0.4294730681037504
+      },
+      "shuffle": {
+        "delta": -0.027970565463556148,
+        "mrr": 0.44551839179963104
+      },
+      "A": {
+        "delta": -0.031729864955284584,
+        "mrr": 0.44175909230790256
+      },
+      "analog": {
+        "delta": -0.0017817394442458316,
+        "mrr": 0.4717072178189413
+      },
+      "B": {
+        "delta": -0.0017817394442458316,
+        "mrr": 0.4717072178189413
+      },
+      "AB": {
+        "delta": -0.01530514267472427,
+        "mrr": 0.4581838145884629
+      }
+    },
+    "BLIND": {
+      "base": {
+        "delta": 0.0,
+        "mrr": 0.4075356185064079
+      },
+      "single": {
+        "delta": -0.06066514700803205,
+        "mrr": 0.34687047149837585
+      },
+      "shuffle": {
+        "delta": -0.041244341510664945,
+        "mrr": 0.36629127699574293
+      },
+      "A": {
+        "delta": -0.03944393475389667,
+        "mrr": 0.3680916837525113
+      },
+      "analog": {
+        "delta": 0.0,
+        "mrr": 0.4075356185064079
+      },
+      "B": {
+        "delta": 0.0,
+        "mrr": 0.4075356185064079
+      },
+      "AB": {
+        "delta": -0.013298561111255363,
+        "mrr": 0.3942370573951526
+      }
+    }
+  },
+  "seconds_per_group": {
+    "FRESHDEV": 0.01971314257000022,
+    "R3EVAL": 0.020104531155732214,
+    "BLIND": 0.03127960179402909
+  }
+}
