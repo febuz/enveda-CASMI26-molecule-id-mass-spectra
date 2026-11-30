@@ -5545,3 +5545,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Codex's V28 timsTOF window result (CAS9 ep8 < Pad57, −0.025) and the 37-query FRESHDEV smoke (0.417 vs 0.464), both via the overlay, are **invalid for CAS9**.
     * All of my pool tests (#1b–#1d, novelty, instrument) used the training path (GPU autocast) and are valid.
     * **Rule:** every CPU or inference path for CAS9 must set `torch.backends.mha.set_fastpath_enabled(False)`, and needs a parity gate (K1) against the training path.
+* *V29 submitted* (Claude, 30-11, 14:09 UTC; Kaggle ref **59161279**; issue #5).
+
+  * Kernel develuse/casmi26-v29-v26e-fpnet-lw-order v1, notebook sha 83062227…, submission sha 558deb8b….
+  * Gates: G1 ✓, G2 → redesign, G2b ✓, G3 ✓, G4 ✓ (x7/panel/lw = 400), G5: Codex GO #1070 and dry-run re-run green.
+  * Against V26e: rank 1 changed in 37/400.
+  * Pre-registered reading: ≥ 0.396 → regime B (BLIND-timsTOF predicts the LB); ≤ 0.386 → regime F (FRESHDEV/NP-DEV); in between → undecided. Diagnostic only, not a promotion.
