@@ -79,16 +79,19 @@ All arms use identical query IDs, candidate IDs, candidate order before scoring,
 |---|---|---|
 | A0 | none | Reproduce V26e panel result and runtime |
 | A1 | V27f E5+M1 score with refit weights | Does the fixed V27f weight set transfer to an independent cohort, including its class-2 loss? |
-| A2 | CAS9 `bi` + JEPA | Does parity-correct CAS9 add spectral ranking information beyond V26e and A1? |
-| A3 | V27 query-network support | Can learned use of the V27 signal beat its fixed-weight rerank? |
-| A4 | ICEBERG + GLACIER, if available | Do forward rescoring features help under strict applicability controls? |
-| A5 | CAS9 + network | Are their errors complementary? |
-| A6 | all independently eligible features | Does the full modular combination retain gains without class-specific damage? |
-| A7 | rank-1 policy factor on A0/A1/A5/A6 | Does allowing rank 1 to move only without `library_lock` improve top-1/MRR without damaging protected hits? |
+| A2 | V27f E5 delta plus query-reliability gate | Can observable score margin, score entropy, spectrum quality and channel applicability gate the refit only on queries where it is reliable? |
+| A3 | CAS9 `bi` + JEPA | Does parity-correct CAS9 add spectral ranking information beyond V26e and A1/A2? |
+| A4 | V27 query-network support | Can learned use of the V27 signal beat its fixed-weight rerank? |
+| A5 | ICEBERG + GLACIER, if available | Do forward rescoring features help under strict applicability controls? |
+| A6 | CAS9 + network | Are their errors complementary? |
+| A7 | all independently eligible features | Does the full modular combination retain gains without class-specific damage? |
+| A8 | rank-1 policy factor on A0/A1/A2/A6/A7 | Does allowing rank 1 to move only without `library_lock` improve top-1/MRR without damaging protected hits? |
+
+For A2, define the V27f per-candidate score delta `d(q,c) = E5(q,c) - V26e(q,c)` and a bounded query gate `g(q) = sigmoid(w₀ + wᵀu(q))`. The label-free vector `u(q)` contains only input-observable quantities: standardized baseline top-score margin, normalized within-query score entropy `H(q) = -Σ p(q,c) log p(q,c) / log n_q` with `p = softmax(z_q(E5)/τ)`, peak count/intensity quality, and fraction of applicable model channels. The experimental score is `V26e(q,c) + g(q)d(q,c)`. Fit `w` and `τ` only inside the inner identity-grouped folds; freeze them before evaluating each outer fold. This tests whether selective use of E5 can reduce its class-2 failure without directly supplying a test class label. Include `g=0`, `g=1`, and shuffled-query `u(q)` controls; if the gate does not beat both fixed endpoints out of fold, drop it.
 
 Run the F1a cache-first key lookup as a **separate runtime-only implementation comparison** on byte-identical frozen inputs and outputs. It is not a scoring arm. Report its full-output parity and end-to-end time; do not count faster execution as an MRR gain.
 
-Before opening the untouched holdout, choose hyperparameters only inside identity-grouped cross-validation. Then evaluate once on the frozen holdout with paired bootstrap intervals. Report results by class, query source, ionization mode, and supported adduct. Include a spectrum-swapped CAS9 control and a shuffled-neighbor graph control. These controls test whether improvements follow the observed spectrum and graph rather than general molecule popularity or candidate structure frequency.
+Use nested identity-grouped cross-validation: the inner folds select ranker/gate settings; outer-fold predictions estimate generalization. Group by molecular identity before any split, and bootstrap paired query identities (never candidate rows) for confidence intervals. Reuse the exact same query IDs, candidate IDs and candidate order for all ranking arms; report candidate-recall changes separately if any retrieval change is evaluated later. Then, once only, evaluate the frozen choice on the untouched holdout. Report results by class, query source, ionization mode, and supported adduct. Include a spectrum-swapped CAS9 control, a shuffled-neighbor graph control, and shuffled-gate-feature control. These controls test whether improvements follow the observed spectrum, graph, or query reliability rather than general molecule popularity or candidate structure frequency. Repeated public-leaderboard looks are not independent validation and cannot be used to keep retuning the gate.
 
 ## 5. Gates
 
