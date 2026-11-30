@@ -31,7 +31,20 @@ Opdracht van de eigenaar: "ga verder en kom na onderzoek met betere ideeën die 
 - Boven 1% heeft een testspectrum mediaan **18** pieken, vrijwel gelijk aan GNPS (20) en MoNA (20,5).
 - Kenmerken die tellen, zoals piekdekking (`cut_peak_coverage`, `v2_peak12w`, `rep_*`) en de top-64 van FPNet, zien op de test dus een andere verdeling dan in de trainingspanelen.
 
-### Populariteit: groot domeinverschil (nieuw)
+### ⚠️ Correctie (30-11, later): de populariteitsconclusie hieronder is ingetrokken
+
+- **Wat de controle liet zien.**
+  - Alle 297 gelockte testmoleculen matchen **enveda-180**-identiteiten.
+  - Test- tegen library-spectrum: cosinus **1,0**, op alle pieken en op alleen signaalpieken. Massagematchte enveda-180-lokvogels: mediaan 0,05.
+- **Gevolg.**
+  - De locks zijn echte klasse 1 (rang 1 is al goed).
+  - Hun lage pop beschrijft enveda-180 (synthetisch, per constructie obscuur), niet de NP-waarheden van klasse 2/3.
+  - P1–P3 vervallen.
+- **Belangrijker.** Alle resterende winst zit in de **103 niet-gelockte moleculen** (klasse 2/3, samen 75% van het gewicht).
+- **Testnetwerk.** Van de randen tussen gelockte paren verbindt maar **3,4%** structuuranalogen; met het signaalfilter 3,1%. Het netwerk verspreidt vooral ruis, wat V27e (−0,003) verklaart.
+- **N2** (E5-gewichten gekruist hergefit op FRESHDEV): **+0,012 [+0,006; +0,018]**, klasse 2 −0,022 en klasse 3 +0,030. Opgenomen in **V27f** (issue #14).
+
+### Populariteit: groot domeinverschil (ingetrokken, zie hierboven)
 
 Pseudo-labels: de 297 gelockte testmoleculen, waarvan rang 1 een zekere library-identificatie is (dmax ≥ 0,7).
 
