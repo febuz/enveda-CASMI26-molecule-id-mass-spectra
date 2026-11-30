@@ -15,7 +15,7 @@ import argparse, hashlib, io, json, os, sys, tarfile, time
 from collections import defaultdict
 from pathlib import Path
 import sitecustomize  # noqa: F401  (node2 pandas blocker on PYTHONPATH; raises ImportError for pandas)
-assert 'pandas' not in sys.modules
+assert sys.modules.get('pandas') is None   # s1_dump_eval registers None for pandas; any real module would be non-None
 import lightgbm as lgb
 import numpy as np
 import polars as pl
