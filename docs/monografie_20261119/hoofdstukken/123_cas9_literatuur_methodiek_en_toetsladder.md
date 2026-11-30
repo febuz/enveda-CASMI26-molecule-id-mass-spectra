@@ -215,7 +215,7 @@ De hypothese dat de blinde isomeertoets wordt opgeblazen door priors aan de mole
 | Overdracht (bomen getraind op BLIND): met CAS9 − RAW | −0,007 | −0,003 | – |
 | Overdracht, residu op z(RAW): met CAS9 − RAW | +0,002 | +0,012 | – |
 | Overdracht, residu: met CAS9 − zonder CAS9 | **+0,028** (lo90 +0,003) | **+0,028** (lo90 +0,003) | – |
-| **Eén geleerd gewicht:** z(RAW) + z(CAS9), w = 1 gekozen op BLIND | **+0,020** (lo90 +0,002) | **+0,020** (lo90 +0,002) | +0,064 |
+| **Eén geleerd gewicht:** z(RAW) + z(CAS9), w = 1 gekozen op BLIND | **+0,020** (lo90 +0,002) | **+0,020** (lo90 +0,002) | +0,064 (in-sample: w gekozen op BLIND) |
 | Idem, verwisseld spectrum | −0,035 | −0,053 | – |
 
 **Wat de tabel laat zien:**
@@ -251,9 +251,9 @@ Een voor de hand liggende verklaring voor "sterk op BLIND, zwak op de NP-sets" i
 
 De nieuwheidshypothese is weerlegd.
 
-### 6.2 Het instrument verklaart wel veel
+### 6.2 Het instrument verklaart het verschil tussen BLIND en de NP-sets, maar niet de overdracht naar het klassement
 
-| Set | Aandeel timsTOF | z(RAW)+z(CAS9) − RAW | CAS9 alleen − RAW |
+| Set | Aandeel timsTOF | z(RAW)+z(CAS9) − RAW (BLIND: in-sample, w gekozen op BLIND) | CAS9 alleen − RAW |
 |---|---:|---:|---:|
 | BLIND, timsTOF | 100% (n = 1.340) | **+0,074** | **+0,047** |
 | BLIND, overige instrumenten | 0% (n = 648) | +0,046 | −0,002 |
@@ -263,12 +263,13 @@ De nieuwheidshypothese is weerlegd.
 FRESHDEV en NP-DEV komen uit GNPS, MoNA, MassBank, RIKEN en MS-DIAL, dus Orbitrap- en QTOF-spectra. De test bestaat uit Bruker timsTOF. Daaruit volgen drie dingen:
 
 1. **De ontwikkelsets voorspellen het leaderboard via kalibratie, niet via overeenkomst in domein.** De verhouding $\Delta LB \approx t\cdot\Delta DEV$ (hoofdstuk 115, 119 en 120) is empirisch vastgesteld voor wijzigingen die vooral de chemie raken. Voor wijzigingen die het instrument raken is $t$ niet gekalibreerd. Geen hoofdstuk mag FRESHDEV of NP-DEV omschrijven als "Enveda-NP op timsTOF".
-2. **Het voordeel van CAS9 is timsTOF-specifiek,** zoals het ontwerp beoogde. De sets waarop CAS9 wordt beoordeeld, kunnen dat voordeel niet laten zien.
-3. **Geen enkele ontwikkelset dekt beide assen.** FRESHDEV en NP-DEV dekken NP-chemie en de LB-kalibratie; BLIND-timsTOF dekt het instrument. Het leaderboard is daarom de enige bevestigende toets.
+2. **Op BLIND is het voordeel van CAS9 het grootst bij timsTOF,** zoals het ontwerp beoogde. De NP-sets kunnen dat deel niet laten zien.
+3. **Dit verklaart het verschil tussen BLIND en de NP-sets, maar bewijst geen overdracht naar het klassement.** V26f is het tegenvoorbeeld. Pad57 won +0,093 op de blinde isomeerset van 4.947 identiteiten, waarvan er 3.547 (ongeveer 72%) timsTOF-spectra hebben, en verloor toch 0,014 op het timsTOF-klassement. Een sterke winst op held-out timsTOF-identiteiten uit enveda-180 is dus ook niet LB-voorspellend. Mogelijke oorzaken: identiteiten uit dezelfde bibliotheek tegenover een verborgen testselectie, de kandidaatverdeling, en de fusie.
+4. **Geen enkele ontwikkelset is bevestigend.** FRESHDEV en NP-DEV dekken NP-chemie en de LB-kalibratie, maar geen timsTOF. BLIND-timsTOF dekt het instrument alleen *nominaal*; V26f laat zien dat ook die as het klassement niet voorspelt. Het leaderboard is daarom de enige bevestigende toets.
 
 ### 6.3 Meervoudig toetsen
 
-De eenvoudige combinatie is de vierde CAS9-variant op dezelfde 297 en 324 queries, na de rangschikker binnen de set, de overdracht en het residu. Het gekozen gewicht ligt bovendien op de rand van het raster. Na correctie voor vier varianten (hoofdstuk 67 en 94) is een ondergrens van +0,002 zwak bewijs. De poolresultaten rechtvaardigen een **gelabelde LB-probe** (T6), geen promotie. De verwachte LB-winst bij $t$ = 0,4–0,6 is +0,008 tot +0,012. Dat getal is onzeker, omdat $t$ voor instrumentwijzigingen niet gekalibreerd is (§6.2).
+De eenvoudige combinatie is de vierde CAS9-variant op dezelfde 297 en 324 queries, na de rangschikker binnen de set, de overdracht en het residu. Het gekozen gewicht ligt bovendien op de rand van het raster. Na correctie voor vier varianten (hoofdstuk 67 en 94) is een ondergrens van +0,002 zwak bewijs. De poolresultaten rechtvaardigen een **gelabelde LB-probe** (T6), geen promotie. De verwachte LB-winst bij $t$ = 0,4–0,6 is +0,008 tot +0,012. Dat getal is onzeker, omdat $t$ voor instrumentwijzigingen niet gekalibreerd is (§6.2). V26f laat bovendien zien dat zo'n verwachting kan omslaan in verlies. Een probe moet daarom een venster hebben dat verlies toelaat, en is diagnostisch, geen promotie.
 
 ## 7. Kennisgaten en vervolgonderzoek
 

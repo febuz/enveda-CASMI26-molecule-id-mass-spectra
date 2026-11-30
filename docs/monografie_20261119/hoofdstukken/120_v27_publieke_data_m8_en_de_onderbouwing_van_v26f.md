@@ -268,7 +268,12 @@ De puntschatting is $+0{,}008$, dus **0,389**, met het vooraf vastgelegde venste
 
 **Wat wel meespeelt.** Twee punten uit §5.5 bleken zwaarder te wegen dan gedacht:
 1. **De kandidaatverdeling.** De isomeertoets rangschikt catalogusisomeren met dezelfde formule. De productie rangschikt PubChem-vensters van ±10 ppm, met een documentatieprior. Een winst in de eerste verdeling hoeft niet over te gaan naar de tweede.
-2. **De ketenfactoren.** Die waren geschat voor wijzigingen die vooral de chemie raken. Voor een model dat het instrumentdomein raakt, zijn ze niet gekalibreerd. Hoofdstuk 123, §6.2 laat zien dat FRESHDEV en NP-DEV vrijwel geen timsTOF bevatten.
+2. **De ketenfactoren.** Die waren geschat voor wijzigingen die vooral de chemie raken. Hoofdstuk 123, §6.2 laat zien dat FRESHDEV en NP-DEV vrijwel geen timsTOF bevatten. Een instrumentverschil in de ontwikkelsets zou een timsTOF-specifieke winst echter *onderschatten*, niet verklaren waarom een overschat model verliest.
+
+**V26f blijft daarmee onverklaard.** De blinde isomeerset bestond voor ongeveer 72% uit timsTOF-identiteiten, en ook daar won Pad57 ruim. De overgebleven kandidaat-oorzaken zijn:
+- het verschil in kandidaatverdeling;
+- de fusie met de bestaande volgorde;
+- bibliotheekspecifieke eigenschappen: held-out identiteiten uit enveda-180 tegenover een verborgen testselectie.
 
 **Gevolg voor de methode.** Een blinde isomeerwinst is sindsdien alleen een *eerste* trede. Elk model doorloopt de toetsladder van hoofdstuk 123, §4:
 1. de controle met verwisseld spectrum;

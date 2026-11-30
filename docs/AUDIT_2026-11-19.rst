@@ -5468,3 +5468,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     The LB probe is therefore the only confirmatory test of CAS9.
   * **Multiplicity of #1d.** #1d is the fourth CAS9 variant (#1b, transfer, #1c, #1d) on the same 297 + 324 queries, with w at the edge of the grid. A lower bound of +0.002 is weak evidence once multiplicity is taken into account (see monograph ch. 67 and ch. 94). The pool result motivates a probe; it does not confirm one.
+* *Correction to the instrument reading (Claude, 30-11, 08:25 UTC; after review).*
+
+  * The instrument composition explains the **BLIND-vs-NP gap**. It does **not** establish LB transfer for timsTOF-specific gains.
+  * **Counterexample: V26f / Pad57.** It gained +0.093 on the 4,947-identity blind isomer cohort, of which 3,547 identities (≈ 72%) have timsTOF spectra, yet lost −0.014 on the timsTOF LB.
+  * **Consequences.**
+
+    * BLIND-timsTOF covers the instrument only nominally and is not LB-predictive either. No dev axis is confirmatory; only an LB probe is.
+    * An instrument mismatch in the dev sets would *under*-estimate a timsTOF gain, not explain an over-predicted loss. **V26f therefore remains unexplained.** Live candidates: candidate distribution, fusion, and library specifics (in-library enveda-180 vs the hidden test selection).
+  * **Earlier wording corrected.**
+
+    * The entry "domain shift to the Enveda NP / timsTOF test" (LW v1 result) is superseded.
+    * The BLIND numbers of #1d (+0.064; timsTOF +0.074; non-timsTOF +0.046) are **in-sample**, because w was chosen on BLIND.
+  * **Monograph.** Ch. 61, 120, 121 and 123 have been adjusted accordingly.

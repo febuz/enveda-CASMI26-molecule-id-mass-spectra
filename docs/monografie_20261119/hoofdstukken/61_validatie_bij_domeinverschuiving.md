@@ -50,14 +50,15 @@ Dit protocol is strenger dan nodig om een enkele wedstrijdscore te produceren, m
 
 ## Een gemeten geval: welke verschuiving telt (november 2026)
 
-De principes hierboven werden op 29 en 30 november concreet. Drie modellen gaven op de blinde set BLIND (2.000 queries, held-out identiteiten uit de trainingsbibliotheken) grote, echt spectrale winst:
-- CAS9 in een eenvoudige combinatie met FPNet: +0,064;
-- FPNet met een retrievaldoel: +0,11 tot +0,15;
-- de Pad57-isomeerwinst: +0,09.
+De principes hierboven werden op 29 en 30 november concreet. Drie modellen gaven op held-out identiteiten uit de trainingsbibliotheken grote, echt spectrale winst:
+- CAS9 in een eenvoudige combinatie met FPNet: +0,064 op de PubChem-pool BLIND (2.000 queries), in-sample omdat het gewicht daarop is gekozen;
+- FPNet met een retrievaldoel: +0,11 tot +0,15 op dezelfde pool;
+- Pad57: +0,093 op de blinde *isomeer*set (4.947 identiteiten, ongeveer 72% timsTOF).
 
 Op de sets die het klassement voorspellen, FRESHDEV en NP-DEV, was die winst klein of afwezig. V26f verloor op het leaderboard 0,014. Twee verklaringen zijn getoetst (hoofdstuk 123, §6):
 
 1. **Chemische verschuiving: weerlegd.** De queries van FRESHDEV en NP-DEV lijken juist méér op de training dan die van BLIND: mediane maximale Tanimoto 0,692 en 0,757, tegen 0,655. Binnen BLIND is de winst bovendien gelijk over alle gelijkenisbanden.
-2. **Instrumentverschuiving: grotendeels bevestigd.** BLIND is voor 67% timsTOF. FRESHDEV en NP-DEV bevatten vrijwel geen timsTOF (0% en 0,3%): het zijn Orbitrap- en QTOF-spectra uit openbare bibliotheken. De verborgen test is Bruker timsTOF. CAS9, dat op timsTOF is gericht, wint op BLIND-timsTOF +0,074 en op het niet-timsTOF-deel +0,046.
+2. **Instrumentverschuiving: grotendeels bevestigd.** BLIND is voor 67% timsTOF. FRESHDEV en NP-DEV bevatten vrijwel geen timsTOF (0% en 0,3%): het zijn Orbitrap- en QTOF-spectra uit openbare bibliotheken. De verborgen test is Bruker timsTOF. CAS9, dat op timsTOF is gericht, wint op BLIND-timsTOF +0,074 en op het niet-timsTOF-deel +0,046. Beide getallen zijn in-sample, omdat het gewicht op BLIND is gekozen.
+3. **Maar ook timsTOF voorspelt het klassement niet vanzelf.** Pad57 won op een blinde set die voor ongeveer 72% timsTOF was, en verloor op het leaderboard. Het instrumentverschil verklaart dus het gat tussen BLIND en de NP-sets, niet de overdracht naar de test.
 
-**De les voor dit hoofdstuk.** De "gelaagde evaluatiematrix" moet het **instrument** als aparte as bevatten, naast chemische verwantschap. Een ontwikkelset die het klassement empirisch goed voorspelt, hoeft het testdomein niet te representeren. Hij voorspelt via een kalibratie die geldt voor het soort wijziging waarop hij is gekalibreerd. Voor een wijziging die vooral het instrument raakt, is die kalibratie onbekend. Dan is alleen een gelabelde externe toets bevestigend.
+**De les voor dit hoofdstuk.** De "gelaagde evaluatiematrix" moet het **instrument** als aparte as bevatten, naast chemische verwantschap. Een ontwikkelset die het klassement empirisch goed voorspelt, hoeft het testdomein niet te representeren. Hij voorspelt via een kalibratie die geldt voor het soort wijziging waarop hij is gekalibreerd. Voor een wijziging die vooral het instrument raakt, is die kalibratie onbekend. Ook een held-out set op het juiste instrument is niet vanzelf bevestigend. Dan is alleen een gelabelde externe toets bevestigend.
