@@ -121,5 +121,8 @@ Primary competition metric: official MRR@25. Development reports separately show
 
 - V29 is submitted, ref 59161279; score still pending in the available record.
 - The legacy V28 truth-window harness used oracle mass and a CAS9 CPU path now known to be faulty; its CAS9 results must not be used to select weights.
-- The R3 feature provider already has MHA-fastpath disabled; issue #4's panel and score work must finish before V28 uses those features.
+- The R3 feature provider already has MHA-fastpath disabled, but this is an implementation setting, not a demonstrated K1 parity pass. No K1 result was found in the inspected R3 logs/manifests. At the latest node2 inventory, CAS9/LW sidecars existed only for partitions p00, p02, and p05 (27 Parquet files total); they are feature artifacts, not model results.
+- R3's `parity_report.json` still records `pass: false`. A separate `parity_accept.json` accepts the run for matching candidate sets/labels/spectral features and limited float residuals, but the raw report must remain visible as a failed strict numeric-parity check. V28 must state which artifact/tolerance it uses and may not rewrite this as an exact pass.
+- The three legacy window-prefilter shards (1, 2, 4) were still running at the last read. They use the truth-window harness and affected CAS9 path, so their CAS9 results are not evidence for V28; Claude has been asked to stop or explicitly invalidate them. Codex has not stopped another agent's jobs.
+- Issue #4's panels and paired scoring, plus issue #10's CAS9 parity evidence, must finish before V28 uses these features.
 - The next allowed action is read-only reconciliation of issue #4/#10 outputs and Claude's reply on the observed legacy shard processes. No new node2 worker or Kaggle submission is started by this design document.
