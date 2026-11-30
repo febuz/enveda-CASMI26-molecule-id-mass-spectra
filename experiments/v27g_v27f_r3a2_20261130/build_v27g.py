@@ -32,9 +32,19 @@ def main():
     raw = (BASE_DIR/'notebook.ipynb').read_bytes(); assert sha(raw).startswith('8122c04a'), 'V27f source changed'
     base = json.loads(raw); nb = copy.deepcopy(base); meta = json.loads((BASE_DIR/'kernel-metadata.json').read_text())
     c3 = ''.join(nb['cells'][3]['source'])
-    c3 = sub1(c3, "RANKERS=[p.parent for p in INPUT.rglob('final_config.json')]", f"RANKERS=[p.parent for p in INPUT.rglob('final_config.json') if {TAG!r} in str(p)]", 'ranker')
-    c3 = sub1(c3, "E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json'))", f"E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json') if {TAG!r} in str(p))", 'e5r4')
-    c3 = sub1(c3, "H2E=next(p.parent for p in INPUT.rglob('h2e_report.json'))", f"H2E=next(p.parent for p in INPUT.rglob('h2e_report.json') if {TAG!r} in str(p))", 'h2e')
+    LAYOUT = ("# V27g: R3-A2 rankers from the flat private dataset; rebuild the driver layout and verify every file hash against the manifest\n"
+              f"_A2=next(p.parent for p in INPUT.rglob('r3_a2_manifest.json') if {TAG!r} in str(p)); _A2M=json.loads((_A2/'r3_a2_manifest.json').read_text())\n"
+              "_L=Path('/tmp/r3a2'); _LAY={'P':'prod/rankers/Rplusfp','B':'h2e/rankers/E_bal','S':'h2e/rankers/E_spec','R4b':'r4/rankers/R4_extratrees_bal','R4s':'r4/rankers/R4_extratrees_spec'}\n"
+              "for _n,_h in _A2M['files'].items():\n"
+              "    assert hashlib.file_digest((_A2/_n).open('rb'),'sha256').hexdigest()==_h,'A2 ranker hash mismatch: '+_n\n"
+              "    _k,_,_f=_n.partition('__')\n"
+              "    if _f:\n"
+              "        (_L/_LAY[_k]).mkdir(parents=True,exist_ok=True); (_L/_LAY[_k]/_f).write_bytes((_A2/_n).read_bytes())\n"
+              "(_L/'prod'/'final_config.json').write_bytes((_A2/'final_config.json').read_bytes())\n"
+              "assert all(len(list((_L/_v).glob('classmixed_ranker_seed*.txt')))==3 for _v in _LAY.values())\n")
+    c3 = sub1(c3, "RANKERS=[p.parent for p in INPUT.rglob('final_config.json')]", LAYOUT + "RANKERS=[_L/'prod']", 'ranker')
+    c3 = sub1(c3, "E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json'))", "E5R4=_L/'r4'", 'e5r4')
+    c3 = sub1(c3, "H2E=next(p.parent for p in INPUT.rglob('h2e_report.json'))", "H2E=_L/'h2e'", 'h2e')
     c3 = c3.replace(OLD, CAND); nb['cells'][3]['source'] = c3.splitlines(True)
     c4 = ''.join(nb['cells'][4]['source']); tree = ast.parse(c4)
     node = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'source_registry' for t in n.targets))
