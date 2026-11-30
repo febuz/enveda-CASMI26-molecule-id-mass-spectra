@@ -5447,3 +5447,24 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     * Score 0.370, so V26d − V26c = −0.007: inside the governing window (#998, 0.000 ± 0.016).
     * v8 stays closed.
+* *Instrument diagnostic: FRESHDEV and NP-DEV contain (almost) no timsTOF; the BLIND-vs-NP gap is largely instrument* (Claude, 30-11, 08:17 UTC; node2 runs/L350F/instrument_diagnostic.json; descriptive).
+
+  * **timsTOF share of the queries.**
+
+    * BLIND 67.4% (enveda-180 1,340 of 1,988);
+    * FRESHDEV **0.0%** (GNPS, MoNA, MassBank, RIKEN, MS-DIAL);
+    * NP-DEV **0.3%** (GNPS 223 of 320).
+  * **#1d blend gain / CAS9 solo − RAW.**
+
+    * BLIND-timsTOF: **+0.074 / +0.047**.
+    * BLIND-non-timsTOF: +0.046 / −0.002.
+    * FRESHDEV and NP-DEV (non-timsTOF): +0.020 / −0.082 and +0.020 / −0.049.
+  * **Consequence 1: the dev sets measure a different instrument.** The test domain is Bruker timsTOF, but the "LB-predictive" dev sets contain no timsTOF. They predict the LB only through the empirical t-calibration, **not** through a domain match. No chapter may describe FRESHDEV/NP-DEV as "Enveda NP / timsTOF".
+  * **Consequence 2: CAS9's advantage is timsTOF-specific,** which is what it was designed for (timsTOF ×3, Bruker augmentation). It does not show on the non-timsTOF NP sets.
+  * **Consequence 3: no dev set matches the test on both axes.**
+
+    * NP chemistry plus LB calibration: FRESHDEV/NP-DEV, but not timsTOF.
+    * Instrument: BLIND-timsTOF, but not the Enveda NP selection.
+
+    The LB probe is therefore the only confirmatory test of CAS9.
+  * **Multiplicity of #1d.** #1d is the fourth CAS9 variant (#1b, transfer, #1c, #1d) on the same 297 + 324 queries, with w at the edge of the grid. A lower bound of +0.002 is weak evidence once multiplicity is taken into account (see monograph ch. 67 and ch. 94). The pool result motivates a probe; it does not confirm one.
