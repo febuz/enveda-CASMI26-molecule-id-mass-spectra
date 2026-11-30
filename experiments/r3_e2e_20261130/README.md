@@ -27,8 +27,12 @@ would not measure molecular identification quality.
   Multiple source or instrument values for a query are retained as an explicit
   `mixed:` category. The expected full-file SHA-256 from the R3 input manifest
   is required and checked before row indices are resolved.
-- One labeled offline panel Parquet per arm with `mid`, `cand_key`, `score`,
-  and binary `label`; optional `key` and `cls` columns are cross-checked.
+- One labeled offline panel Parquet per arm with `mid`, `cand_key`, a score
+  column, and binary `label`; optional `key` and `cls` columns are cross-checked.
+  Score columns may differ between arms (for example, existing `fusion` versus
+  a new `r3_fusion` column). The CLI reads only those identity/label/score
+  columns from wide feature files, so unused spectrum/model features are not
+  loaded into memory.
 - A cohort manifest produced by `build_strata_manifest.py`.
 
 The evaluator accepts held-out labels only for offline cohorts. It never reads
@@ -49,7 +53,9 @@ python3 build_strata_manifest.py \
 
 python3 stratified_eval.py \
   --baseline /path/to/baseline_scores.parquet \
+  --baseline-score-column fusion \
   --candidate /path/to/r3_scores.parquet \
+  --candidate-score-column r3_fusion \
   --manifest /path/to/cohort_manifest.parquet \
   --baseline-runtime-seconds 1200 \
   --candidate-runtime-seconds 1340 \

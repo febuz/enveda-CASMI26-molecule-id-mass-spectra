@@ -7,7 +7,7 @@ from pathlib import Path
 import polars as pl
 
 from build_strata_manifest import build_manifest, file_sha256
-from stratified_eval import evaluate
+from stratified_eval import _read_panel, evaluate
 
 
 class StratifiedEvalTests(unittest.TestCase):
@@ -63,6 +63,18 @@ class StratifiedEvalTests(unittest.TestCase):
         self.assertTrue(r["candidate_sets_equal"])
         self.assertEqual(r["candidate_set_difference_rows"], {"only_baseline": 0, "only_candidate": 0})
         self.assertAlmostEqual(r["paired_delta"]["mrr25"]["delta"], 0.0)
+
+    def test_cli_panel_projection_reads_requested_score_column(self):
+        with tempfile.TemporaryDirectory() as td:
+            panel_path = Path(td) / "wide_panel.parquet"
+            pl.DataFrame({
+                "mid": ["m1"], "cand_key": ["c1"], "label": [1],
+                "fusion": [0.75], "unused_feature": ["not loaded"],
+                "key": ["k1"], "cls": ["1"],
+            }).write_parquet(panel_path)
+            panel = _read_panel(panel_path, "fusion")
+            self.assertEqual(panel.columns, ["mid", "cand_key", "label", "score", "key", "cls"])
+            self.assertEqual(panel["score"].to_list(), [0.75])
 
     def test_identity_may_not_cross_splits(self):
         bad = self.manifest.with_columns(

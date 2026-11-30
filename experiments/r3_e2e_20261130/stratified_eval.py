@@ -269,10 +269,27 @@ def _read_weights(path: Path | None) -> dict[str, float] | None:
     return {str(k): float(v) for k, v in raw.items()}
 
 
+def _read_panel(path: Path, score_column: str) -> pl.DataFrame:
+    """Read only panel identity/label/score columns from a wide feature file."""
+    names = set(pl.read_parquet_schema(path).names())
+    required = {"mid", "cand_key", "label", score_column}
+    missing = required - names
+    if missing:
+        raise ValueError(f"{path} missing required panel columns: {sorted(missing)}")
+    columns = ["mid", "cand_key", "label", score_column]
+    columns.extend(c for c in ("key", "cls") if c in names and c not in columns)
+    panel = pl.read_parquet(path, columns=columns)
+    if score_column != "score":
+        panel = panel.rename({score_column: "score"})
+    return panel
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--baseline", required=True, type=Path, help="labeled validation panel Parquet with score and label")
     ap.add_argument("--candidate", required=True, type=Path, help="candidate arm panel Parquet with score and label")
+    ap.add_argument("--baseline-score-column", default="score", help="score column name in the baseline Parquet")
+    ap.add_argument("--candidate-score-column", default="score", help="score column name in the candidate Parquet")
     ap.add_argument("--manifest", required=True, type=Path, help="group/source/instrument metadata Parquet")
     ap.add_argument("--class-weights", type=Path, help="optional exact official class weights; if omitted, report micro-query mean only")
     ap.add_argument("--bootstrap", type=int, default=4000)
@@ -283,8 +300,8 @@ def main() -> None:
     a = ap.parse_args()
     if a.bootstrap < 100:
         raise ValueError("use at least 100 bootstrap replicates for a reported interval")
-    baseline = pl.read_parquet(a.baseline)
-    candidate = pl.read_parquet(a.candidate)
+    baseline = _read_panel(a.baseline, a.baseline_score_column)
+    candidate = _read_panel(a.candidate, a.candidate_score_column)
     manifest = pl.read_parquet(a.manifest)
     result = evaluate(baseline, candidate, manifest, _read_weights(a.class_weights), a.bootstrap, a.seed)
     runtime = {}
