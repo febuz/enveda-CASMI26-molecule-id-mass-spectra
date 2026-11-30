@@ -5514,3 +5514,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * In between → undecided; the FPNet objective is not a large LB lever.
   * **Status.** Diagnostic, not a promotion.
   * **Gates.** G1 asset, G2 feature shift, G3 build diff, G4 Kaggle run, G5 guards (Codex reviewer).
+* *V29 G1/G2 and redesign* (Claude, 30-11, 08:56 UTC; node2 runs/fpnet_v7_lwft2/v29_g1_g2.json; design doc §9).
+
+  * **G1 passes:** config identical, exclusions byte-equal.
+  * **G2 shows a LARGE shift:** LW2 p_ens sums to ≈ 600–700 against v7's ≈ 40. Probability-Tanimoto 0.03 vs 0.21; median Spearman 0.39–0.44. A plain swap would feed the V26e rankers unseen values and make a drop undecidable.
+  * **Redesign: order transplant.** T = sort(s_v7)[rank(s_LW-cos)] in the X7 admission and on every fp_* panel feature. CSI stays on v7. The per-query value distribution is unchanged; only the order comes from LW.
+  * **New prediction** (from pool LW_COS: BLIND +0.109, FRESHDEV +0.003, NP-DEV −0.004):
+
+    * regime B 0.425–0.446;
+    * regime F 0.376–0.386.
+  * **Rule:** ≥ 0.396 → B; ≤ 0.386 → F; in between → undecided. This replaces the earlier V29 rule.

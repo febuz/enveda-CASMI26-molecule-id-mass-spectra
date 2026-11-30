@@ -97,4 +97,45 @@ De ketenfactor $t$ = 0,4–0,6 (LB ten opzichte van de pool-Δ).
 
 ## 9. Afwijkingen tijdens de bouw
 
-(nog geen)
+### 9.1 G1 groen, G2 rood, en daarom een nieuw ontwerp (30-11)
+
+**G1 is gehaald.** De configuratie (`arch`, `adducts`, `meta_dim`, `nbits`, `npeak`, `morgan`, bins en pieken) is identiek. `fpnet_excluded_identities.json` is byte-gelijk (sha `0c1b5b28…`). De gewichten verschillen, zoals verwacht: `fpnet_tf.pt` `ae8dc334…` en `fpnet_mlp.pt` `09878a62…`.
+
+**G2 laat een grote verschuiving zien** (`runs/fpnet_v7_lwft2/v29_g1_g2.json`):
+
+| Set | Som p_ens v7 / LW2 | Prob-Tanimoto gem. v7 / LW2 | Waarheid v7 / LW2 | Verschuiving (in std van v7) | Mediane Spearman v7 ↔ LW2 |
+|---|---:|---:|---:|---:|---:|
+| FRESHDEV | 38,5 / 694 | 0,214 / 0,029 | 0,376 / 0,049 | 1,15 | 0,44 |
+| BLIND | 44,8 / 599 | 0,207 / 0,026 | 0,292 / 0,043 | 2,29 | 0,39 |
+
+Het contrastieve doel maakt de bitwaarschijnlijkheden ongekalibreerd. Cosine is schaalvrij, dus het model verspreidt de waarschijnlijkheid over honderden bits. Een directe wissel zou de V26e-rangschikkers waarden geven die ze nooit gezien hebben. Een daling zou dan onbeslist zijn, en daarmee verliest de probe zijn beslissende waarde. **Het ontwerp van §2 wordt daarom vervangen.**
+
+### 9.2 Nieuw ontwerp: alleen de volgorde overplanten
+
+V29 laadt **beide** modellen.
+
+Voor elke kandidatenlijst waarop FPNet een score geeft, wordt de v7-scorevector $s_{v7}$ vervangen door
+$$T(s_{v7}, s_{LW}) = \mathrm{sort}(s_{v7})ig[\mathrm{rang}(s_{LW})ig].$$
+Dit zijn exact dezelfde waarden als bij v7, alleen toegekend in de volgorde van $s_{LW}$. $s_{LW}$ is de cosine tussen $p_{LW}$ en de kandidaatbits: de scoring waarvoor LW getraind is. Dat gebeurt op twee plaatsen:
+1. in de **X7-toelating**: H1 = z(T) + 0,3·pop, top-300;
+2. op elke **panelkenmerk `fp_*`** (na de tf/mlp-mix en de CSI-blend), met de gap opnieuw berekend.
+
+De CSI log-odds-blend blijft gebaseerd op de v7-waarschijnlijkheden, die gekalibreerd zijn.
+
+**Effect.** De rangschikkers zien per query exact de bekende v7-waardeverdeling. Alleen de volgorde komt van LW. Binnen een pool is de MRR van T daarom gelijk aan die van LW_COS.
+
+### 9.3 Nieuwe voorspellingen en beslisregel (vervangt §4)
+
+Pool-Δ van LW2-cosine tegenover RAW: BLIND **+0,109**, FRESHDEV +0,003, NP-DEV −0,004.
+
+| Regime | Voorspelde ΔLB ($t$ = 0,4–0,6) | LB |
+|---|---:|---:|
+| **B:** BLIND-timsTOF voorspelt | +0,044 tot +0,065 | 0,425–0,446 |
+| **F:** FRESHDEV/NP-DEV voorspellen | ≈ 0 (±0,005) | 0,376–0,386 |
+
+**Regel:**
+- **LB ≥ 0,396: regime B.**
+- **LB ≤ 0,386: regime F.** Regime B is dan weerlegd; een verlies past ook bij F, omdat de volgorde van de fp-kenmerken van V26e dan slechter is.
+- **Daartussen: onbeslist.**
+
+Controle G2 geldt niet voor dit ontwerp, omdat de waardeverdeling per constructie identiek is. In plaats daarvan komt G2b: een eenheidstoets op 5 queries, met dezelfde multiset van waarden en een Spearman tussen T en $s_{LW}$ van 1.
