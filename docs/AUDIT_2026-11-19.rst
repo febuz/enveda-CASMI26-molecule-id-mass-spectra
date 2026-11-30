@@ -5606,3 +5606,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
   * **Reading.** The re-fit transfers to identities never used for fitting, with a larger effect than on FRESHDEV. The direction is stable in both cohorts. Class 2 is consistently about −0.02, but more than offset by class 3.
   * **Condition 2 of the Codex review (#1077) is met.** Conditions 1 (COMPLETE, audit, dry-run) and 3 (full parity) are pending.
+* *V27f output audit and full F1a parity* (Claude, 30-11, 16:36 UTC; issue #14).
+
+  * **Parity kernel** develuse/casmi26-v27f-parity-f1a v1 (nb 9a3b0e77; same code, original E5/M1 arguments).
+
+    * Output SHA **065b87673e28…** is byte-identical to V26e on all 400 molecules. degraded 0.
+    * **Driver 5,737 s against 12,221 s** for V26e (−53%). F1a is proven on the full output.
+  * **V27f** develuse/casmi26-v27f-v26e-e5refit-fast v1 (nb 8122c04a).
+
+    * COMPLETE; 400/400, degraded 0, full_limit 0; driver 3,752 s.
+    * CSV equals detail, keys unique. submission_sha256 9d0ee1f40a0f…
+    * Against V26e: 399 lists changed, 9 rank-1 changes. The top-25 membership changed for 306 molecules (re-scoring of the same candidate pools).
+  * **Known side effect.** For locked molecule m_163da0, the exact library match (signal cosine 1.0) moves from rank 1 to rank 2. The new rank 1 is a near-isomer (0.984). Cost ≈ −0.001 LB.
+  * **Follow-up idea (not in V27f).** Exact-match precedence: the candidate with library similarity ≥ 0.99 always goes to rank 1.
