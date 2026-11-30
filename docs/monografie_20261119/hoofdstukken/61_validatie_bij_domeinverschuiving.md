@@ -55,7 +55,7 @@ De principes hierboven werden op 29 en 30 november concreet. Drie modellen gaven
 - FPNet met een retrievaldoel: +0,11 tot +0,15 op dezelfde pool;
 - Pad57: +0,093 op de blinde *isomeer*set (4.947 identiteiten, ongeveer 72% timsTOF).
 
-Op de sets die het klassement voorspellen, FRESHDEV en NP-DEV, was die winst klein of afwezig. V26f verloor op het leaderboard 0,014. Twee verklaringen zijn getoetst (hoofdstuk 123, §6):
+Op de sets die het klassement voorspellen, FRESHDEV en NP-DEV, was die winst klein of afwezig. V26f verloor op het leaderboard 0,014. Twee verklaringen zijn getoetst (hoofdstuk 123, §6), met één kanttekening:
 
 1. **Chemische verschuiving: weerlegd.** De queries van FRESHDEV en NP-DEV lijken juist méér op de training dan die van BLIND: mediane maximale Tanimoto 0,692 en 0,757, tegen 0,655. Binnen BLIND is de winst bovendien gelijk over alle gelijkenisbanden.
 2. **Instrumentverschuiving: grotendeels bevestigd.** BLIND is voor 67% timsTOF. FRESHDEV en NP-DEV bevatten vrijwel geen timsTOF (0% en 0,3%): het zijn Orbitrap- en QTOF-spectra uit openbare bibliotheken. De verborgen test is Bruker timsTOF. CAS9, dat op timsTOF is gericht, wint op BLIND-timsTOF +0,074 en op het niet-timsTOF-deel +0,046. Beide getallen zijn in-sample, omdat het gewicht op BLIND is gekozen.
