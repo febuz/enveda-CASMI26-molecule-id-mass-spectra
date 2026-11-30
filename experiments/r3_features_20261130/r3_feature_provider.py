@@ -132,7 +132,8 @@ class Provider:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--selftest', action='store_true'); ap.add_argument('--r3', type=Path, default=Path('/mnt/pmem1/casmi26/runs/r3'))
-    ap.add_argument('--workers', type=int, default=24); a = ap.parse_args(); P = Provider(a.workers)
+    ap.add_argument('--workers', type=int, default=24); ap.add_argument('--only', nargs='*', default=None, help='part dirs to process, e.g. p00 p02 (only finished parts)')
+    a = ap.parse_args(); P = Provider(a.workers)
     if a.selftest:
         L = Path('/mnt/pmem1/casmi26/runs/L350F'); npz = np.load(L/'cas9_pool_feats_BLIND.npz', allow_pickle=True); qs = list(npz['qs'][:40])
         pool = pl.read_parquet(L/'prefilter_blind/topk.parquet').filter(pl.col('src') == 1).with_columns(pl.col('mid').cast(pl.Utf8)).filter(pl.col('mid').is_in(qs)).sort('mid', 'rank')
@@ -149,6 +150,8 @@ def main():
                'cas9_coverage': float(np.isfinite(out['cas9_bi'].to_numpy()).mean()), 'K1_pass': bool(np.median(rho) >= 0.999)}
         log(stage='selftest', **res); return
     for pdir in sorted(a.r3.glob('panels/p*')):
+        if a.only is not None and pdir.name not in a.only:
+            continue
         gfiles = sorted(glob.glob(str(pdir/'groups_*.parquet'))); outd = pdir/'features_claude'; outd.mkdir(exist_ok=True)
         todo = [f for f in sorted((pdir/'panels').glob('*.parquet')) if not (outd/f.name).exists()]
         if not todo or not gfiles:
