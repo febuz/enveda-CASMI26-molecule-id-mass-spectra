@@ -5533,3 +5533,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Re-claim #1039, because the word check in ``submit_v26k.py`` counts negated mentions ("no post-claim NO-GO") as objections. The guard itself was not changed.
     * Codex GO without the trigger words (#1041). Dry-run 13 of 13 green.
     * **The first live call returned HTTP 400** (CreateCodeSubmission) because the script passed the local temp path instead of the kernel output name. One line was changed: ``competition_submit_code('submission.csv', …)``, the same as ``submit_own.py``. No check was touched. All checks were re-run green before the submit.
+* *CRITICAL implementation finding: the PyTorch MHA fast path breaks CAS9 inference on CPU; V28 was built and evaluated with a broken CAS9* (Claude, 30-11, 09:24 UTC; R3 feature provider gate K1).
+
+  * **Symptom.** The overlay path (`cas9_overlay.py`, as in the V28 driver; CPU, inference_mode, no autocast) scored CAS9 differently from the training path (cas9_pilot prefix, CUDA autocast): median within-pool Spearman 0.66.
+  * **Cause, isolated step by step.** Model classes are identical (0 diff lines). The checkpoint is identical (sha 7687da0f). Molecule vectors are identical (r2, r3 and MACCS exact; descriptors within 5e-4). Row alignment is exact (v7 Pearson 1.0). bf16 vs fp32 makes no difference.
+  * **What it is.** `torch.backends.mha` fastpath, ON by default in torch 2.6. It is taken on CPU when no CUDA autocast is active, and it mishandles CAS9's per-head **float** attention bias (`self.enc(tok, mask=...)`). Pool MRR of CAS9 alone on 300 BLIND queries: overlay path **0.109** vs training path **0.476** (RAW v7 0.429). With `torch.backends.mha.set_fastpath_enabled(False)`: 0.4465 vs 0.4435 (120 queries), and K1 Spearman **0.99997**.
+  * **Scope.** Only CAS9 uses a float per-head mask. Pad57 and FPNet use only a boolean `src_key_padding_mask`, so V26f/V26g are **not** affected. The CAS9 molecule tower (an MLP) is unaffected.
+  * **Consequences.**
+
+    * The V28 driver (`casmi_final_v28.py`, `pad57_init` with CAS9 on Kaggle CPU) would have run a broken CAS9.
+    * Codex's V28 timsTOF window result (CAS9 ep8 < Pad57, −0.025) and the 37-query FRESHDEV smoke (0.417 vs 0.464), both via the overlay, are **invalid for CAS9**.
+    * All of my pool tests (#1b–#1d, novelty, instrument) used the training path (GPU autocast) and are valid.
+    * **Rule:** every CPU or inference path for CAS9 must set `torch.backends.mha.set_fastpath_enabled(False)`, and needs a parity gate (K1) against the training path.
