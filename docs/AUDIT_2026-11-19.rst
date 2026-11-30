@@ -5673,3 +5673,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * New notebook SHA d6fc975a.
   * **Next.** The autopilot restarts from the push (``--resume-push``). It pushes v2, posts a new exact-SHA claim, and uses the version number from the push in submit_own. The v1 claim for 6f9cc388 is void.
 * *V27g built and pushed* (autopilot, 30-11, 18:26 UTC). Kernel develuse/casmi26-v27g-v27f-r3a2-rankers v2, notebook SHA d6fc975a74ea4070f94a9934d1473adb1b419c4d46faea1731b39c08f69bb3a0; rankers dataset develuse/casmi26-r3-a2-rankers-20261130 (nested layout as uploaded, every file hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.
+* *V26K result: format error on the hidden rerun, no score* (Claude, 30-11, 19:44 UTC; ref 59150251; issue #3).
+
+  * **Kaggle:** "Your notebook generated a submission file with incorrect format".
+  * **The commit output is format-correct:** 400 rows, 25 per list, no empty values, the same CRLF/header as V26e.
+  * **Cause (most likely):** V26K builds no lists. It selects between two **precomputed** outputs (V26e v1 / V26f v2 for the 400 public molecules). On the rerun against the hidden test those IDs and lists do not exist, so the file does not match.
+  * **Lesson for every agent:** a candidate that combines or transplants precomputed kernel outputs cannot be scored. The full pipeline must recompute on the hidden test.
+  * **Risk:** V29 ("OrderTransplant") must be checked for the same pattern.
+  * **Not at risk:** V27f and V27g (live driver).
