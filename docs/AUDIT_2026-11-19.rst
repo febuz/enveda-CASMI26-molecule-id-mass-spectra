@@ -5663,3 +5663,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The rankers become a new private Kaggle dataset, ``develuse/casmi26-r3-a2-rankers-20261130``: own code, competition train data and own assets, no external data.
 * *V27g read (A2 rankers x weights)* (autopilot, 30-11, 18:23 UTC; ``reports/r3_a2save_report_20261130.json``). A2N2 - N2 (V27g vs V27f config): FRESHDEV +0.0273 (lo90 +0.0167, class2 -0.0379), R3EVAL +0.0322 (lo90 +0.0236). A2N2 - BASE on FRESHDEV +0.0429. Rule (A2N2 - N2 > 0 on both): PASSED. Window V27g = 0.381 + 0.9 x +0.0429 +- 0.016 = [0.404; 0.436], point 0.42.
 * *V27g built and pushed* (autopilot, 30-11, 18:24 UTC). Kernel develuse/casmi26-v27g-v27f-r3a2-rankers v1, notebook SHA 6f9cc388e6b875c5151254b7273a921b47bf27560c1c18600432f41c7de16b49; rankers dataset develuse/casmi26-r3-a2-rankers-20261130 (flat, hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.
+* *Correction to V27g v1* (Claude, 30-11, 18:25 UTC; issue #15).
+
+  * **What went wrong.** The A2 dataset was uploaded by the *earlier, nested* packager (node2 had not yet received the flat version), while V27g v1 (nb 6f9cc388) expects the flat layout. v1 would therefore stop in cell 3.
+  * **Fix.** No new data or rankers.
+
+    * The packager in the repo is restored to the version actually used.
+    * Cell 3 of V27g now reads the nested layout (prod/, h2e/, r4/) and checks the sha256 of all 23 files against the uploaded manifest. Simulated on the node2 copy: 23/23 OK.
+    * New notebook SHA d6fc975a.
+  * **Next.** The autopilot restarts from the push (``--resume-push``). It pushes v2, posts a new exact-SHA claim, and uses the version number from the push in submit_own. The v1 claim for 6f9cc388 is void.

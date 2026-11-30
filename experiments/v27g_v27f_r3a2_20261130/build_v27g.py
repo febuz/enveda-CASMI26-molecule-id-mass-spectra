@@ -32,19 +32,14 @@ def main():
     raw = (BASE_DIR/'notebook.ipynb').read_bytes(); assert sha(raw).startswith('8122c04a'), 'V27f source changed'
     base = json.loads(raw); nb = copy.deepcopy(base); meta = json.loads((BASE_DIR/'kernel-metadata.json').read_text())
     c3 = ''.join(nb['cells'][3]['source'])
-    LAYOUT = ("# V27g: R3-A2 rankers from the flat private dataset; rebuild the driver layout and verify every file hash against the manifest\n"
+    VERIFY = ("# V27g: R3-A2 rankers (private dataset, nested layout as uploaded 30-11 18:24Z); verify every file hash against the manifest\n"
               f"_A2=next(p.parent for p in INPUT.rglob('r3_a2_manifest.json') if {TAG!r} in str(p)); _A2M=json.loads((_A2/'r3_a2_manifest.json').read_text())\n"
-              "_L=Path('/tmp/r3a2'); _LAY={'P':'prod/rankers/Rplusfp','B':'h2e/rankers/E_bal','S':'h2e/rankers/E_spec','R4b':'r4/rankers/R4_extratrees_bal','R4s':'r4/rankers/R4_extratrees_spec'}\n"
               "for _n,_h in _A2M['files'].items():\n"
               "    assert hashlib.file_digest((_A2/_n).open('rb'),'sha256').hexdigest()==_h,'A2 ranker hash mismatch: '+_n\n"
-              "    _k,_,_f=_n.partition('__')\n"
-              "    if _f:\n"
-              "        (_L/_LAY[_k]).mkdir(parents=True,exist_ok=True); (_L/_LAY[_k]/_f).write_bytes((_A2/_n).read_bytes())\n"
-              "(_L/'prod'/'final_config.json').write_bytes((_A2/'final_config.json').read_bytes())\n"
-              "assert all(len(list((_L/_v).glob('classmixed_ranker_seed*.txt')))==3 for _v in _LAY.values())\n")
-    c3 = sub1(c3, "RANKERS=[p.parent for p in INPUT.rglob('final_config.json')]", LAYOUT + "RANKERS=[_L/'prod']", 'ranker')
-    c3 = sub1(c3, "E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json'))", "E5R4=_L/'r4'", 'e5r4')
-    c3 = sub1(c3, "H2E=next(p.parent for p in INPUT.rglob('h2e_report.json'))", "H2E=_L/'h2e'", 'h2e')
+              "assert all(len(list((_A2/_v).glob('classmixed_ranker_seed*.txt')))==3 for _v in ('prod/rankers/Rplusfp','h2e/rankers/E_bal','h2e/rankers/E_spec','r4/rankers/R4_extratrees_bal','r4/rankers/R4_extratrees_spec'))\n")
+    c3 = sub1(c3, "RANKERS=[p.parent for p in INPUT.rglob('final_config.json')]", VERIFY + "RANKERS=[_A2/'prod']", 'ranker')
+    c3 = sub1(c3, "E5R4=next(p.parent for p in INPUT.rglob('h2g_regularized_report.json'))", "E5R4=_A2/'r4'", 'e5r4')
+    c3 = sub1(c3, "H2E=next(p.parent for p in INPUT.rglob('h2e_report.json'))", "H2E=_A2/'h2e'", 'h2e')
     c3 = c3.replace(OLD, CAND); nb['cells'][3]['source'] = c3.splitlines(True)
     c4 = ''.join(nb['cells'][4]['source']); tree = ast.parse(c4)
     node = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'source_registry' for t in n.targets))
@@ -55,7 +50,7 @@ def main():
         if OLD in s:
             nb['cells'][k]['source'] = s.replace(OLD, CAND).splitlines(True)
     nb['cells'][0]['source'] = [f'# CASMI26 {CAND}\n', '\n', 'V27f (V26e + F1a fast path + cross-fitted E5 weights) with all five E5 rankers from R3 arm A2 '
-                                '(retrained on 1,110 fold-safe NP TRAIN identities; R3: FRESHDEV +0.034, R3EVAL +0.046 vs frozen). Pools unchanged.\n']
+                                '(retrained on 1,110 fold-safe NP TRAIN identities; A2+N2 vs V27f config: FRESHDEV +0.027, R3EVAL +0.032). Pools unchanged.\n']
     for i, (b, c) in enumerate(zip(base['cells'], nb['cells'])):
         if i not in (0, 2, 3, 4):
             assert c == b, f'cell {i} changed'

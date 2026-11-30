@@ -84,14 +84,15 @@ def stop(why):
 
 
 def main():
-    log(stage='start')
+    RESUME = '--resume-push' in sys.argv; log(stage='start', resume_push=RESUME)
     # 1 + 2
-    while node2(f"test -f {R3}/retrain_a2/r3_a2save_report.json && echo yes || echo no").strip() != 'yes':
+    while not RESUME and node2(f"test -f {R3}/retrain_a2/r3_a2save_report.json && echo yes || echo no").strip() != 'yes':
         if 'a2save' not in node2("ps -eo args | grep '[m]ode a2save' || true"):
             stop('A2-run op node2 gestopt zonder rapport')
         time.sleep(60)
-    rep = json.loads(node2(f'cat {R3}/retrain_a2/r3_a2save_report.json')); A = rep['arms']
-    (ROOT/'reports/r3_a2save_report_20261130.json').write_text(json.dumps(rep, indent=1))
+    rep = json.loads((ROOT/'reports/r3_a2save_report_20261130.json').read_text()) if RESUME else json.loads(node2(f'cat {R3}/retrain_a2/r3_a2save_report.json')); A = rep['arms']
+    if not RESUME:
+        (ROOT/'reports/r3_a2save_report_20261130.json').write_text(json.dumps(rep, indent=1))
     f_n2, e_n2 = A['FRESHDEV']['A2N2_vs_N2'], A['R3EVAL']['A2N2_vs_N2']; f_base = A['FRESHDEV']['A2N2_vs_BASE']
     log(stage='read', FRESHDEV_A2N2_vs_N2=f_n2, R3EVAL_A2N2_vs_N2=e_n2, FRESHDEV_A2N2_vs_BASE=f_base)
     ok = f_n2['d_lb'] > 0 and e_n2['d_lb'] > 0
@@ -100,11 +101,12 @@ def main():
            f"A2N2 - N2 (V27g vs V27f config): FRESHDEV {f_n2['d_lb']:+.4f} (lo90 {f_n2['lo90']:+.4f}, class2 {f_n2['d_class'].get('class2', 0):+.4f}), "
            f"R3EVAL {e_n2['d_lb']:+.4f} (lo90 {e_n2['lo90']:+.4f}). A2N2 - BASE on FRESHDEV {f_base['d_lb']:+.4f}. Rule (A2N2 - N2 > 0 on both): "
            f"{'PASSED' if ok else 'NOT PASSED'}. Window V27g = 0.381 + 0.9 x {f_base['d_lb']:+.4f} +- 0.016 = [{lo}; {hi}], point {pt}.")
-    audit(txt); git_commit('V27g read: A2N2 vs N2 (#15)', ['docs/AUDIT_2026-11-19.rst'], force=['reports/r3_a2save_report_20261130.json'])
+    if not RESUME:
+        audit(txt); git_commit('V27g read: A2N2 vs N2 (#15)', ['docs/AUDIT_2026-11-19.rst'], force=['reports/r3_a2save_report_20261130.json'])
     if not ok:
         stop(f"vooraf vastgelegde regel niet gehaald (A2N2-N2: FRESHDEV {f_n2['d_lb']:+.4f}, R3EVAL {e_n2['d_lb']:+.4f})")
     # 3
-    up = node2(f'cd {R3}/code && python3 package_a2_dataset.py --src ../retrain_a2/rankers_a2 --out ../ds --upload 2>&1 | tail -6', timeout=2400)
+    up = 'ready (resume: dataset already uploaded)' if RESUME else node2(f'cd {R3}/code && python3 package_a2_dataset.py --src ../retrain_a2/rankers_a2 --out ../ds --upload 2>&1 | tail -6', timeout=2400)
     log(stage='dataset', out=up[-600:])
     if 'ready' not in up.lower():
         for _ in range(30):
@@ -114,22 +116,22 @@ def main():
             time.sleep(30)
         else:
             stop('A2-dataset niet ready op Kaggle')
-    node2(f'cp {R3}/ds/casmi26-r3-a2-rankers-20261130/r3_a2_manifest.json /tmp/r3_a2_manifest.json')
-    sh(['scp', '-q', 'node2:/tmp/r3_a2_manifest.json', str(ROOT/'reports/r3_a2_manifest_20261130.json')])
+    sh(['scp', '-q', 'node2:/mnt/pmem1/casmi26/runs/r3/ds/casmi26-r3-a2-rankers-20261130/r3_a2_manifest.json', str(ROOT/'reports/r3_a2_manifest_20261130.json')])
     # 4
     out = sh(['python3', str(HERE/'build_v27g.py'), '--push'], timeout=900); log(stage='push', tail=out[-400:])
     if 'PUSHED' not in out:
         stop('push van V27g mislukt')
+    VER = int(re.search(r'PUSHED \S+ (\d+)', out).group(1)); log(stage='version', version=VER)
     man = json.loads((HERE/'kaggle/casmi26-v27g-v27f-r3a2-rankers/build_manifest.json').read_text()); nb = man['notebook_sha256']
-    audit(f"* *V27g built and pushed* (autopilot, 30-11, {now():%H:%M} UTC). Kernel {KERNEL} v1, notebook SHA {nb}; rankers dataset "
-          f"develuse/casmi26-r3-a2-rankers-20261130 (flat, hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.")
+    audit(f"* *V27g built and pushed* (autopilot, 30-11, {now():%H:%M} UTC). Kernel {KERNEL} v{VER}, notebook SHA {nb}; rankers dataset "
+          f"develuse/casmi26-r3-a2-rankers-20261130 (nested layout as uploaded, every file hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.")
     git_commit('V27g pushed (#15)', ['docs/AUDIT_2026-11-19.rst', 'experiments/v27g_v27f_r3a2_20261130'], force=['reports/r3_a2_manifest_20261130.json'])
     # 5
-    bus('claim', f"Issue #15. Claude (bouwer en indiener) claimt de officiële inzending van V27g: {KERNEL} v1, notebook-SHA {nb}, label {LABEL}. "
+    bus('claim', f"Issue #15. Claude (bouwer en indiener) claimt de officiële inzending van V27g: {KERNEL} v{VER}, notebook-SHA {nb}, label {LABEL}. "
                  f"Eigenaar 30-11: 'Ja doe dat' en 'zorg dat alles automatisch doorpakt richting submissie'. V27f-config met alle vijf E5-rangschikkers uit R3 A2. "
                  f"Lezing A2N2 - N2: FRESHDEV {f_n2['d_lb']:+.4f}, R3EVAL {e_n2['d_lb']:+.4f}. Venster [{lo}; {hi}]. Indienen na COMPLETE, uitvoeraudit, review-GO en een groene dry-run.")
     bus('question', f"Issue #15: reviewverzoek V27g (Codex of zcode). Builder experiments/v27g_v27f_r3a2_20261130/build_v27g.py: cellen 1 en 5 byte-gelijk aan V27f (8122c04a); "
-                    f"cel 3 bouwt de rangschikkers uit de platte privé-dataset develuse/casmi26-r3-a2-rankers-20261130 (sha256 per bestand gecontroleerd); cel 4 registry plus die dataset. "
+                    f"cel 3 leest de rangschikkers uit de privé-dataset develuse/casmi26-r3-a2-rankers-20261130 (geneste indeling, sha256 per bestand gecontroleerd); cel 4 registry plus die dataset. "
                     f"Lezing: reports/r3_a2save_report_20261130.json. Na COMPLETE post de autopilot de uitvoeraudit; graag dan GO of NO-GO op deze taak, en vermijd bij GO de woorden fail/hold/block.")
     claim_t = now()
     # 6
@@ -159,7 +161,7 @@ def main():
     audit(f"* *V27g output audit* (autopilot, 30-11, {now():%H:%M} UTC). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; "
           f"submission_sha256 {sha_csv}; driver {round(au.get('seconds', 0))} s; rank 1 changed vs V27f: {r1}.")
     git_commit('V27g output audit (#15)', ['docs/AUDIT_2026-11-19.rst'])
-    bus('result', f"Issue #15: V27g {KERNEL} v1 (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
+    bus('result', f"Issue #15: V27g {KERNEL} v{VER} (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
                   f"submission_sha256 {sha_csv[:12]}; rang 1 gewijzigd tegen V27f: {r1}. Review graag nu (GO/NO-GO) op deze taak.")
     issue(f'V27g COMPLETE, uitvoeraudit groen (sha {sha_csv[:12]}, rang-1-wijzigingen tegen V27f: {r1}). Wacht op review-GO.')
     audit_off = max(m['off'] for m in bus_msgs(10))
@@ -182,7 +184,7 @@ def main():
     # 8
     sh(f"rsync -a {Path.home()}/agentbus/kafka/data/agents.casmi26-0/ node2:agentbus/kafka/data/agents.casmi26-0/ && rsync -a {ROOT}/experiments/final_notebook {HERE} node2:/mnt/pmem1/casmi26/submit_repo/experiments/ && rsync -a {ROOT}/reports/official_submission/ node2:/mnt/pmem1/casmi26/submit_repo/reports/official_submission/", timeout=900)
     auth = "Eigenaar 30-11: Ja doe dat (V27g) + zorg dat alles automatisch doorpakt richting submissie. Bouwer = indiener Claude; review-GO op de bus."
-    base = (f"cd /mnt/pmem1/casmi26/submit_repo && timeout 1500 python3 experiments/final_notebook/submit_own.py --agent claude --kernel {KERNEL} --version 1 "
+    base = (f"cd /mnt/pmem1/casmi26/submit_repo && timeout 1500 python3 experiments/final_notebook/submit_own.py --agent claude --kernel {KERNEL} --version {VER} "
             f"--winner R+fp --window {lo},{hi} --expect-prior --authorization '{auth}' --label {LABEL}")
     dry = node2(base + ' --dry-run 2>/dev/null', timeout=1600, check=False)
     j = json.loads(dry[dry.find('{'):dry.rfind('}')+1]); bad = {k: v for k, v in j['checks'].items() if not v}
@@ -197,7 +199,7 @@ def main():
         stop('live inzending gaf geen ref')
     ref = ref.group(1)
     sh(f"rsync -a node2:/mnt/pmem1/casmi26/submit_repo/reports/official_submission/casmi26-v27g-v27f-r3a2-rankers {ROOT}/reports/official_submission/", check=False)
-    audit(f"* *V27g submitted* (autopilot, 30-11, {now():%H:%M} UTC; issue #15). **Kaggle ref {ref}**; kernel {KERNEL} v1, SHA {nb}. Dry-run {len(j['checks'])}/{len(j['checks'])} green; "
+    audit(f"* *V27g submitted* (autopilot, 30-11, {now():%H:%M} UTC; issue #15). **Kaggle ref {ref}**; kernel {KERNEL} v{VER}, SHA {nb}. Dry-run {len(j['checks'])}/{len(j['checks'])} green; "
           f"review GO on the bus. Window [{lo}; {hi}]; adopt into the line only if >= max(V27f, 0.385).")
     git_commit(f'V27g submitted (ref {ref}) (#15)', ['docs/AUDIT_2026-11-19.rst'], force=['reports/official_submission/casmi26-v27g-v27f-r3a2-rankers/v1_request_receipt.json'])
     bus('result', f'Issue #15: V27g ingediend door Claude (autopilot), Kaggle-ref {ref}. Dry-run {len(j["checks"])}/{len(j["checks"])} groen, review-GO op de bus. Venster [{lo}; {hi}].')
