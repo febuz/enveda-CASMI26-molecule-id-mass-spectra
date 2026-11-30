@@ -1,0 +1,33 @@
+{
+ "what": "R3 arm A2: PROD (Rplusfp) + E_bal + E_spec + R4_extratrees_bal/spec retrained with unchanged recipes on 1,110 fold-safe NP TRAIN identities",
+ "builder": "Claude 30-11",
+ "code": "experiments/r3_e5_scale_20261129/r3_e5_retrain.py --mode a2save",
+ "issue": "febuz/enveda-CASMI26-molecule-id-mass-spectra#15",
+ "data": "competition train.parquet panels (harness_t9, own assets); no external data, no NIST",
+ "final_config_source_sha256": "abdc1c40fc6a29f03df2198340a3caf069185353d4884114103ba6e3b8b8beb9",
+ "files": {
+  "h2e/h2e_report.json": "6852dea9e4fe92da9e057f262dbbfdb789584c9b2a3c9de4f6885660bc4661ed",
+  "h2e/rankers/E_bal/classmixed_ranker_seed17.txt": "d8db11ebc15cf3dff5ca6eb60661498a11dc77b1682eda4cd64021046b6ef784",
+  "h2e/rankers/E_bal/classmixed_ranker_seed41.txt": "33e12f744d2f720ee40f187744ac3f643866dca6915afe31a255210c5fa58da7",
+  "h2e/rankers/E_bal/classmixed_ranker_seed83.txt": "49c0d15659d1b02467a19dcd7eb9a58c584bc1dd4f0f3b2214374ea16fe73453",
+  "h2e/rankers/E_bal/features.json": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+  "h2e/rankers/E_spec/classmixed_ranker_seed17.txt": "a8bf9bd0749232539cf3a7e8393d099ed8c8f259a751e87d6ce4a05e9e0ba510",
+  "h2e/rankers/E_spec/classmixed_ranker_seed41.txt": "500c911c15f9ff6cf943d599d294cd8808543f56e3288c7028672dee2c4f254e",
+  "h2e/rankers/E_spec/classmixed_ranker_seed83.txt": "911b4d21ec54eabcb48f2fc50883d32052b72e638a588f8761c0e912effd21d5",
+  "h2e/rankers/E_spec/features.json": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1",
+  "prod/final_config.json": "abdc1c40fc6a29f03df2198340a3caf069185353d4884114103ba6e3b8b8beb9",
+  "prod/rankers/Rplusfp/classmixed_ranker_seed17.txt": "a2fd0c7864484102cf4c7fbbd67a2a1353299f23d34dad69fb3fa5469a336770",
+  "prod/rankers/Rplusfp/classmixed_ranker_seed41.txt": "bfa86c3644cccabf3232d88ac63198c238df28c3494a3dc2ee3ebc58dd8e1f59",
+  "prod/rankers/Rplusfp/classmixed_ranker_seed83.txt": "00b2b8d0dc00ce1dda214d9b56ed4fe3b101a70c109f0df91e6ccfd80bd1dfd3",
+  "prod/rankers/Rplusfp/features.json": "ac1bd662bb1085202a59f1aa866cb45c3811dcfa9904ad43e84fbc75a9363ca7",
+  "r4/h2g_regularized_report.json": "cab675fa88e39383700ea6b66a91d5cbfe5a50dbc7b56658f4ee360237dc933c",
+  "r4/rankers/R4_extratrees_bal/classmixed_ranker_seed17.txt": "494106fadb730d62c2b0d2bcacc87c3926be158804df6bebc2f665fae8b7b92e",
+  "r4/rankers/R4_extratrees_bal/classmixed_ranker_seed41.txt": "ebdc5aba98c2efa2ea8c941ec20dd64a1c3d251f37441cf3c388295d9b6b0fa8",
+  "r4/rankers/R4_extratrees_bal/classmixed_ranker_seed83.txt": "e3ebdd20b79e3bc0f20ae47d1553e6a46bad1212b02c32589f478e8b863bba6f",
+  "r4/rankers/R4_extratrees_bal/features.json": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+  "r4/rankers/R4_extratrees_spec/classmixed_ranker_seed17.txt": "933d853e65ec61f2abf8bd7327bb0fa602132de512a1235a0abdc26388501210",
+  "r4/rankers/R4_extratrees_spec/classmixed_ranker_seed41.txt": "ba553ea85ed015745a05c5e724a30aa79522ce25e0f000c5a41c034dd4b45467",
+  "r4/rankers/R4_extratrees_spec/classmixed_ranker_seed83.txt": "6951c1646e01084433b2de478febe1b47f6a10b6a1e14947efefe6067a1893b2",
+  "r4/rankers/R4_extratrees_spec/features.json": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1"
+ }
+}
