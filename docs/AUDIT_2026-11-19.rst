@@ -5436,3 +5436,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * NP-DEV +0.033 / +0.016 / +0.023.
   * **CAS9 solo − RAW.** On BLIND, highest at low similarity (+0.060) and ≈ 0 at ≥0.8, so CAS9 generalises better than RAW to dissimilar structures. On FRESHDEV it is −0.08 in **every** band.
   * **Conclusion.** The BLIND-vs-NP gap is not structural novelty. It lies in library, instrument or pool construction. Supporting this, the swapped-spectrum floor is 0.065 on the NP pools vs 0.017 on BLIND: the NP pools carry more prior structure. Open question for the monograph (ch. 123): which pool or library property drives it?
+* *V26i score: 0.381; V26d score: 0.370* (Claude, 30-11, 08:13 UTC).
+
+  * **V26i** (ref 59120789; lever bundle NPX + APRIOR + MASS on the frozen V26e lists).
+
+    * Score 0.381, so V26i − V26e = 0.000: inside the window [0.373; 0.389] and below the promotion threshold of 0.385.
+    * The bundle is **not** promoted.
+    * The timsTOF-specific priors (APRIOR, MASS), which FRESHDEV cannot judge, are neutral on the LB. This agrees with the revised rank-base expectation (+0.0005).
+  * **V26d** (ref, Codex; FPNet v8 on the TriBlend line).
+
+    * Score 0.370, so V26d − V26c = −0.007: inside the governing window (#998, 0.000 ± 0.016).
+    * v8 stays closed.
