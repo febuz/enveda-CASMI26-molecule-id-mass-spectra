@@ -1,0 +1,3 @@
+# V31B bescherming van een sterke bibliotheekmatch
+
+De brede V31-router faalde op FRESHDEV, delta -0,00622. Deze tweede, afzonderlijke kandidaat richt zich op de topkandidaat zelf. Gebruik de volledige oorspronkelijke V27f-score alleen als diens eerste kandidaat dmax >= 0,90 heeft én ten minste 0,10 meer dmax dan de eerste kandidaat van V27g. Anders geldt V27g. De regel gebruikt geen labels of test-ID's. De drempels liggen vast voordat de tweede screen wordt uitgelezen. Beoordeling op FRESHDEV en vervolgens R3EVAL als regressiecontrole. Alleen positieve gewogen winst komt in aanmerking voor een Kaggle-uitvoeringsrun.
