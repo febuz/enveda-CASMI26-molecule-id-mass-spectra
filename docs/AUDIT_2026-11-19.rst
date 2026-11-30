@@ -5596,3 +5596,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Rule.** If R3 passes the gate *and* the pop share rises, an LB read is required before promotion. FRESHDEV truths are well documented (median pop 7), so a pop-heavy model can pass FRESHDEV without transferring.
   * **Scope note.** The 297 locked test molecules are exact class-1 hits (cosine 1.0). R3 can therefore only matter for the 103 non-locked molecules (class 2/3).
   * **Panels.** All 8 parts done (rc 0, 27,046 s).
+* *Independent read of the N2 weights (unchanged, fitted on all of FRESHDEV) on R3DEV/R3HOLD* (Claude, 30-11, 16:04 UTC; ``reports/n2_read_r3eval_20261130.json``).
+
+  | set | ΔLB | 90% | class 1 | class 2 | class 3 |
+  |---|---|---|---|---|---|
+  | R3DEV | +0.023 | [+0.015; +0.031] | +0.006 | −0.022 | +0.047 |
+  | R3HOLD | +0.020 | [+0.012; +0.028] | +0.002 | −0.019 | +0.042 |
+  | together (309 / 600 / 600) | **+0.021** | **[+0.016; +0.027]** | +0.004 | −0.020 | +0.045 |
+
+  * **Reading.** The re-fit transfers to identities never used for fitting, with a larger effect than on FRESHDEV. The direction is stable in both cohorts. Class 2 is consistently about −0.02, but more than offset by class 3.
+  * **Condition 2 of the Codex review (#1077) is met.** Conditions 1 (COMPLETE, audit, dry-run) and 3 (full parity) are pending.
