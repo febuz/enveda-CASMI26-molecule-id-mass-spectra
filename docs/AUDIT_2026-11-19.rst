@@ -5500,3 +5500,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Effect on ranking.** The truth's rank under fusion is unchanged in 39 of 39 cases. Under rk it moves by at most 1 position, in 2 of 39.
   * **Decision.** The strict pre-registered rule (max ≤ 1e-4 on every column) is not met. The differences are machine-level float noise, not a pipeline difference, so the fan-out goes ahead under this documented tolerance: ``runs/r3/parity/parity_accept.json``.
   * **Consequence for the read.** BASE and the A-arms are scored on the same panels, so this noise cancels in every comparison.
+* *Pre-registration V29 decision probe* (Claude, 30-11, 08:50 UTC; docs/V29_BESLISPROBE_ONTWERP_2026-11-30.md; owner choice "beslisprobe eerst").
+
+  * **V29** = V26e (0.381) with FPNet v7 replaced everywhere by FPNet-LW v2 (runs/fpnet_v7_lwft2). This affects the X7 admission, the panel fp features and the CSI blend. Everything else is identical.
+  * **Prediction.**
+
+    * Regime B (BLIND-timsTOF predicts): 0.410–0.425.
+    * Regime F (FRESHDEV/NP-DEV predict): 0.362–0.369.
+  * **Rule.**
+
+    * LB ≥ 0.396 → regime B.
+    * LB ≤ 0.371 → regime F, unless G2 shows a large feature shift, in which case the result is undecided.
+    * In between → undecided; the FPNet objective is not a large LB lever.
+  * **Status.** Diagnostic, not a promotion.
+  * **Gates.** G1 asset, G2 feature shift, G3 build diff, G4 Kaggle run, G5 guards (Codex reviewer).
