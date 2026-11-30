@@ -118,6 +118,7 @@ def main():
     for n in ('rankers', 'h2e', 'h2g', 'engine', 'pop', 'popfull', 'qnp', 'train_pq', 'freshdev_tar', 'v6_dir', 'n128_dir', 'v7_dir', 'manifest', 'out'):
         ap.add_argument('--'+n, type=Path, required=True)
     ap.add_argument('--r3-panels', type=Path, action='append', required=True); ap.add_argument('--boot', type=int, default=4000)
+    ap.add_argument('--mode', choices=['full', 'a2save'], default='full')   # a2save (V27g, 30-11): train + save A2 only; read A2 x {frozen, N2} weights
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}, default=float), flush=True)
     torch.set_num_threads(8)
@@ -191,21 +192,26 @@ def main():
             new['P'] = (FROZEN['P'][0], [train_lgb_safe(tr, FROZEN['P'][0], s, B.W_BAL) for s in SEEDS])
         return {**FROZEN, **new}, len(ks)
     ARMS['BASE'] = FROZEN
-    for frac in (0.25, 0.5, 1.0):
-        ARMS[f'A1_{int(frac*100)}'], n_ = train_set(frac); log(stage='trained', arm=f'A1_{int(frac*100)}', identities=n_)
+    WF = {'P': .40, 'B': .20, 'S': .15, 'R4b': .10, 'R4s': .15, 'pop': .15, 'm1': .28}; WN2 = {'P': .25, 'B': .10, 'S': .15, 'R4b': 0., 'R4s': .25, 'pop': .15, 'm1': .42}
+    if a.mode == 'full':
+        for frac in (0.25, 0.5, 1.0):
+            ARMS[f'A1_{int(frac*100)}'], n_ = train_set(frac); log(stage='trained', arm=f'A1_{int(frac*100)}', identities=n_)
     ARMS['A2'], _ = train_set(1.0, with_p=True); log(stage='trained', arm='A2')
-    for k, (f, ms) in ARMS['A1_100'].items():
-        if k in ('B', 'S', 'R4b', 'R4s'):
-            d = a.out/'rankers'/k; d.mkdir(parents=True, exist_ok=True); (d/'features.json').write_text(json.dumps(f))
+    for arm_, keys_, sub_ in (('A1_100', ('B', 'S', 'R4b', 'R4s'), 'rankers'), ('A2', ('P', 'B', 'S', 'R4b', 'R4s'), 'rankers_a2')):
+        if arm_ not in ARMS:
+            continue
+        for k in keys_:
+            f, ms = ARMS[arm_][k]; d = a.out/sub_/k; d.mkdir(parents=True, exist_ok=True); (d/'features.json').write_text(json.dumps(f))
             for s, m in zip(SEEDS, ms):
                 m.save_model(str(d/f'classmixed_ranker_seed{s}.txt'))
 
     z = lambda c: (pl.col(c)-pl.col(c).mean().over('gid'))/(pl.col(c).std(ddof=0).over('gid')+1e-9)
 
-    def e5(df, M):
+    def e5(df, M, w=None):
+        w = w or WF
         df = df.with_columns([pl.Series('s'+k, np.mean([m.predict(df.select(f).to_numpy().astype(np.float32), num_threads=8) for m in ms], 0).astype(np.float32)) for k, (f, ms) in M.items()])
-        df = df.with_columns((0.40*z('sP')+0.20*z('sB')+0.15*z('sS')+0.10*z('sR4b')+0.15*z('sR4s')+0.15*pl.col('pop_e1')).alias('E5'))
-        return rr_of(df.with_columns(pl.Series('E5_M1', add_m1(df, 'E5', km, 0.28))), pl.col('E5_M1'))
+        df = df.with_columns((w['P']*z('sP')+w['B']*z('sB')+w['S']*z('sS')+w['R4b']*z('sR4b')+w['R4s']*z('sR4s')+w['pop']*pl.col('pop_e1')).alias('E5'))
+        return rr_of(df.with_columns(pl.Series('E5_M1', add_m1(df, 'E5', km, w['m1']))), pl.col('E5_M1'))
 
     def boot(c_rr, b_rr):
         J = b_rr.rename({'rr': 'b'}).join(c_rr.rename({'rr': 'c'}), on=['key', 'cls'], how='full', coalesce=True).fill_null(0.0)
@@ -219,6 +225,14 @@ def main():
                 'n': {c: int(len(byc[c])) for c in W_COMP}, 'wins': int(sum((byc[c] > 1e-12).sum() for c in pres)), 'losses': int(sum((byc[c] < -1e-12).sum() for c in pres))}
     rep = {'experiment': 'R3_H2h_at_scale', 'label': 'FRESHDEV primary screen + R3EVAL secondary; fixed pools; exploratory until gate', 'arms': {}}
     sets = {'FRESHDEV': F, 'R3EVAL': EV, 'R3DEV': EV.filter(pl.col('cohort') == 'R3DEV'), 'R3HOLD': EV.filter(pl.col('cohort') == 'R3HOLD'), 'R3TRAIN_insample': TR}
+    if a.mode == 'a2save':   # V27g read: N2 = V27f config (frozen rankers + N2 weights); A2N2 = V27g config
+        CFG = {'BASE': (FROZEN, WF), 'N2': (FROZEN, WN2), 'A2': (ARMS['A2'], WF), 'A2N2': (ARMS['A2'], WN2)}
+        sets.pop('R3TRAIN_insample'); rr = {s: {c: e5(d, M, w) for c, (M, w) in CFG.items()} for s, d in sets.items()}
+        rep['arms'] = {s: {'A2N2_vs_N2': boot(rr[s]['A2N2'], rr[s]['N2']), 'A2N2_vs_BASE': boot(rr[s]['A2N2'], rr[s]['BASE']),
+                           'A2_vs_BASE': boot(rr[s]['A2'], rr[s]['BASE']), 'N2_vs_BASE': boot(rr[s]['N2'], rr[s]['BASE'])} for s in sets}
+        for s in sets:
+            log(stage='eval_a2', set=s, **{k: (v['lb'], v['d_lb'], v['lo90'], v['d_class'].get('class2')) for k, v in rep['arms'][s].items()})
+        rep['seconds'] = round(time.monotonic()-t0); (a.out/'r3_a2save_report.json').write_text(json.dumps(rep, indent=1)); log(stage='done_a2save'); return 0
     rr = {s: {arm: e5(d, M) for arm, M in ARMS.items()} for s, d in sets.items()}
     for s in sets:
         rep['arms'][s] = {arm: boot(rr[s][arm], rr[s]['BASE']) for arm in ARMS if arm != 'BASE'}

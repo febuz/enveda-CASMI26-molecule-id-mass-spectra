@@ -17,6 +17,6 @@ case "${1:-}" in
       --qnp $D/casmi26-quantized-np-library --train_pq /home/knight2/casmi26/data/train.parquet \
       --freshdev_tar /mnt/pmem1/casmi26/data/panels_FRESHDEV.tar.gz \
       --v6_dir $D/casmi26-v24-fpnet-v6-highres-gpu/out --n128_dir $D/casmi26-v24-fpnet-n128-inst-gpu/out --v7_dir /home/knight2/casmi26/runs/fpnet_v7/out \
-      --manifest $R/r3_manifest.parquet --out $R/retrain $(for p in $R/panels/p*; do [ -f $p/.done ] && echo --r3-panels $p; done) ;;
+      --manifest $R/r3_manifest.parquet --out $R/${OUT:-retrain} ${MODEARG:-} $(for p in $R/panels/p*; do [ -f $p/.done ] && echo --r3-panels $p; done) ;;
   *) echo "usage: run_r3.sh parity [N] | panels [NPARTS] | retrain"; exit 2 ;;
 esac

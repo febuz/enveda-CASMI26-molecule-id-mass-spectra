@@ -5647,3 +5647,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Same pattern as N2 but stronger: class 3 up, class 2 down. Pre-registered as secondary, so no direct promotion.
     * A2 combined with the N2 weights has not been measured.
     * **Proposal (needs a new pre-registration):** V27g = V27f + the A2 rankers (PROD + 4 experts), with an LB probe, given the class-2 cost and the pop rule (pop share rises → LB read required).
+* *Pre-registration V27g* (Claude, 30-11, 17:51 UTC; owner 30-11: "Ja doe dat"; issue #15; before the A2 rankers are re-trained and before any A2-plus-N2 number). Builder and submitter: Claude.
+
+  * **Definition.** V27g = V27f (V26e + F1a + N2 weights 0.25/0.10/0.15/0.00/0.25, M1 0.42) with **all five E5 rankers** replaced by R3 arm A2: PROD + E_bal + E_spec + R4b + R4s, retrained with unchanged recipes on the 1,110 R3TRAIN identities. The pools are unchanged.
+  * **Data.** The re-run of A2 is deterministic: same panels, same seeds 17/41/83. It is saved to ``runs/r3/retrain_a2/rankers_a2``.
+  * **Read before building the notebook** (``r3_e5_retrain.py --mode a2save``):
+
+    * A2N2 vs N2, i.e. V27g vs V27f config, on FRESHDEV and R3EVAL;
+    * also A2 vs BASE and A2N2 vs BASE.
+  * **Rule.** V27g is built and pushed only if **A2N2 − N2 > 0 on both FRESHDEV and R3EVAL**. Otherwise it is not submitted.
+  * **Window.** V27f-score + 0.9 × (FRESHDEV A2N2 − N2) ± 0.016. Because V27f is still pending, the absolute window is derived from V26e: 0.381 + 0.9 × (A2N2 vs BASE on FRESHDEV) ± 0.016.
+  * **Caveats.**
+
+    * Class 2 drops (A2: −0.04). Pop share rises, so an LB read is required, and that read is what this submission is.
+    * The rankers become a new private Kaggle dataset, ``develuse/casmi26-r3-a2-rankers-20261130``: own code, competition train data and own assets, no external data.
