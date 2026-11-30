@@ -24,7 +24,7 @@ LINKS = {  # mirror name -> node2 path (same Kaggle outputs/datasets as the V26e
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--mode', choices=['cpu', 'gpu'], required=True); ap.add_argument('--n', type=int, default=12)
-    ap.add_argument('--cores', default='88-91'); ap.add_argument('--cuda', default='0'); a = ap.parse_args()
+    ap.add_argument('--cores', default='88-91'); ap.add_argument('--cuda', default='0'); ap.add_argument('--patch', choices=['none', 'f1'], default='none'); a = ap.parse_args()
     import polars as pl
     for k, v in LINKS.items():
         p = INP/k
@@ -36,10 +36,18 @@ def main():
     te = pl.read_parquet('/home/knight2/casmi26/data/test.parquet'); mids = sorted(te['molecule_id'].unique().to_list())[:a.n]
     te.filter(pl.col('molecule_id').is_in(mids)).write_parquet(comp/'test.parquet')
     nb = json.loads(NB.read_text()); cells = [''.join(c['source']) for c in nb['cells']]
-    src = RT/f'src_{a.mode}'; work = RT/f'work_{a.mode}'; src.mkdir(exist_ok=True); work.mkdir(exist_ok=True)
+    tag = a.mode + ('' if a.patch == 'none' else '_'+a.patch); src = RT/f'src_{tag}'; work = RT/f'work_{tag}'; src.mkdir(exist_ok=True); work.mkdir(exist_ok=True)
     ns = {}
     exec(compile(cells[1].replace("PROJECT=Path('/tmp/casmi_final')", f"PROJECT=Path('{src}')"), 'cell1', 'exec'), ns)
     assert hashlib.sha256((src/'casmi_final.py').read_bytes()).hexdigest().startswith('a0436cf7')
+    if a.patch == 'f1':   # F1a: official_key consults the checksummed structure cache first (same value by construction), with hit/miss counters
+        pci = src/'polars_catalogue_inference.py'; t = pci.read_text()
+        old_ok = "def official_key(smiles):\n    molecule = Chem.MolFromSmiles(smiles)"
+        new_ok = ("def official_key(smiles):\n    hit = KNOWN_IDENTITIES.get(smiles)\n    if hit is not None:\n        _F1[0] += 1\n        return hit[0]\n"
+                  "    _F1[1] += 1\n    molecule = Chem.MolFromSmiles(smiles)")
+        assert t.count(old_ok) == 1; t = t.replace(old_ok, new_ok)
+        t = t.replace("MODEL_SHA = ", "_F1 = [0, 0]\nimport atexit as _ax\n_ax.register(lambda: Path(os.environ.get('F1_COUNTS', '/tmp/f1_counts.json')).write_text(json.dumps({'hits': _F1[0], 'misses': _F1[1]})))\nMODEL_SHA = ", 1)
+        pci.write_text(t)
     c3 = '\n'.join(l for l in cells[3].splitlines() if not l.startswith(('dirs=sorted', 'subprocess.run([sys.executable,\'-m\',\'pip\'')))
     ns.update(INPUT=INP, WORK=work, Path=Path, hashlib=hashlib, json=json, PROJECT=src)
     exec(compile(c3, 'cell3', 'exec'), ns)
@@ -64,13 +72,13 @@ def main():
                 d.symlink_to(sib, target_is_directory=sib.is_dir())
     assert not (root/'pandas').exists()
     env = {**os.environ, 'PYTHONPATH': f'{root}:{src}', 'PYTHONNOUSERSITE': '1', 'POLARS_MAX_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '1',
-           'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUDA_VISIBLE_DEVICES': a.cuda if a.mode == 'gpu' else ''}
-    prof = RT/f'profile_{a.mode}.pstats'; t0 = time.time()
+           'MKL_NUM_THREADS': '1', 'NUMEXPR_NUM_THREADS': '1', 'CUDA_VISIBLE_DEVICES': a.cuda if a.mode == 'gpu' else '', 'F1_COUNTS': str(RT/f'f1_counts_{tag}.json')}
+    prof = RT/f'profile_{tag}.pstats'; t0 = time.time()
     r = subprocess.run(['nice', '-n', '10', 'taskset', '-c', a.cores, sys.executable, '-S', '-m', 'cProfile', '-o', str(prof), str(src/'casmi_final.py'), *args],
                        env=env, cwd=str(src), capture_output=True, text=True)
     wall = time.time()-t0
-    (RT/f'run_{a.mode}.log').write_text(r.stdout[-20000:] + '\nSTDERR\n' + r.stderr[-8000:])
-    rep = {'mode': a.mode, 'molecules': a.n, 'cores': a.cores, 'rc': r.returncode, 'wall_s': round(wall, 1), 'per_molecule_s': round(wall/a.n, 1)}
+    (RT/f'run_{tag}.log').write_text(r.stdout[-20000:] + '\nSTDERR\n' + r.stderr[-8000:])
+    rep = {'mode': a.mode, 'patch': a.patch, 'molecules': a.n, 'cores': a.cores, 'rc': r.returncode, 'wall_s': round(wall, 1), 'per_molecule_s': round(wall/a.n, 1)}
     if prof.exists():
         st = pstats.Stats(str(prof)); top = []
         for (f, ln, fn), (cc, nc, tt, ct, _) in st.stats.items():
@@ -78,7 +86,7 @@ def main():
         top.sort(reverse=True)
         rep['cumulative_top'] = [{'fn': x[3], 'cum_s': round(x[0], 1), 'self_s': round(x[1], 1), 'calls': x[2]} for x in top[:45]]
         top.sort(key=lambda x: -x[1]); rep['self_top'] = [{'fn': x[3], 'self_s': round(x[1], 1), 'calls': x[2]} for x in top[:25]]
-    (RT/f'profile_{a.mode}.json').write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if not k.endswith('_top')}))
+    (RT/f'profile_{tag}.json').write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if not k.endswith('_top')}))
 
 
 if __name__ == '__main__':
