@@ -28,9 +28,20 @@ R4 = dict(params=dict(objective='lambdarank', metric='ndcg', ndcg_eval_at=[1, 5,
                       verbose=-1, num_threads=8), rounds=250)
 
 
-def fit_r4(tr, feats, seed, weights):   # = h2g_regularized_ranker.fit_lgb (copied verbatim, num_threads 8)
+def train_lgb_safe(tr, feats, seed, weights):   # = analyze_h2b.train_lgb; only the group sizes are cast to Int64 (numpy 2 refuses uint64 in np.repeat)
+    from analyze_v3 import PARAMS, ROUNDS
+    tr = tr.sort(['gid', 'cand_key'], maintain_order=True)
+    g = tr.group_by('gid', maintain_order=True).agg(pl.len().cast(pl.Int64).alias('n'), pl.col('cls').first())
+    cnt = dict(g.group_by('cls').len().iter_rows()); tot = sum(cnt.values())
+    gw = np.asarray([weights.get(c, 0.2) / (cnt[c] / tot) for c in g['cls'].to_list()], np.float32)
+    ds = lgb.Dataset(tr.select(feats).to_numpy().astype(np.float32), label=tr['label'].cast(pl.Int32).to_numpy(), group=g['n'].to_numpy(), feature_name=feats, free_raw_data=False)
+    ds.set_weight(np.repeat(gw, g['n'].to_numpy()))
+    return lgb.train({**PARAMS, 'seed': seed, 'bagging_seed': seed, 'feature_fraction_seed': seed}, ds, num_boost_round=ROUNDS)
+
+
+def fit_r4(tr, feats, seed, weights):   # = h2g_regularized_ranker.fit_lgb (copied verbatim, num_threads 8; group sizes cast to Int64)
     df = tr.sort(['gid', 'cand_key'])
-    g = df.group_by('gid', maintain_order=True).agg(pl.len().alias('n'), pl.col('cls').first().alias('cls'))
+    g = df.group_by('gid', maintain_order=True).agg(pl.len().cast(pl.Int64).alias('n'), pl.col('cls').first().alias('cls'))
     cnt = g['cls'].value_counts(); nc = dict(zip(cnt['cls'].to_list(), cnt['count'].to_list())); tot = g.height
     gw = np.array([weights.get(c, 0.0) * tot / max(nc.get(c, 1), 1) for c in g['cls'].to_list()], dtype=np.float64)
     ds = lgb.Dataset(df.select(feats).to_numpy().astype(np.float32), label=df['label'].to_numpy().astype(np.int32), group=g['n'].to_numpy(),
@@ -172,12 +183,12 @@ def main():
 
     def train_set(frac, with_p=False):
         ks = set(keys_tr[:int(round(frac*len(keys_tr)))]); tr = TR.filter(pl.col('key').is_in(list(ks)))
-        new = {'B': (FROZEN['B'][0], [B.train_lgb(tr, FROZEN['B'][0], s, B.W_BAL) for s in SEEDS]),
-               'S': (FROZEN['S'][0], [B.train_lgb(tr, FROZEN['S'][0], s, B.W_BAL) for s in SEEDS]),
+        new = {'B': (FROZEN['B'][0], [train_lgb_safe(tr, FROZEN['B'][0], s, B.W_BAL) for s in SEEDS]),
+               'S': (FROZEN['S'][0], [train_lgb_safe(tr, FROZEN['S'][0], s, B.W_BAL) for s in SEEDS]),
                'R4b': (FROZEN['R4b'][0], [fit_r4(tr, FROZEN['R4b'][0], s, B.W_BAL) for s in SEEDS]),
                'R4s': (FROZEN['R4s'][0], [fit_r4(tr, FROZEN['R4s'][0], s, B.W_BAL) for s in SEEDS])}
         if with_p:
-            new['P'] = (FROZEN['P'][0], [B.train_lgb(tr, FROZEN['P'][0], s, B.W_BAL) for s in SEEDS])
+            new['P'] = (FROZEN['P'][0], [train_lgb_safe(tr, FROZEN['P'][0], s, B.W_BAL) for s in SEEDS])
         return {**FROZEN, **new}, len(ks)
     ARMS['BASE'] = FROZEN
     for frac in (0.25, 0.5, 1.0):
