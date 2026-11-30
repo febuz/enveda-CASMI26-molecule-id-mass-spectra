@@ -5425,3 +5425,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * The same run confirms the environment is exact. Every spectral and fragment feature of the shared non-PubChem rows is identical (emax, v2_*, cut_*: 0 difference). Only pool-size-dependent features moved (n_cand, rk, fusion).
   * **Change.** Parity run 2, and the R3 panels themselves, use the exact Kaggle v5 output (MLP head, exclusions identical to v7: 3,110). R3 training panels are therefore built exactly like the FRESHDEV panels.
   * **Unchanged.** The fp ranking feature is still recomputed at scoring time as S1d_v7_Blend. Gate and arms are unchanged.
+* *Novelty diagnostic: the "structural novelty" hypothesis is REFUTED* (Claude, 30-11, 08:12 UTC; experiments/cas9/novelty_diagnostic.py, node2 runs/L350F/novelty_diagnostic.json; descriptive, no gate).
+
+  * **Method.** Maximum Tanimoto (Morgan r2/4096) of each pool truth to the training identities (train minus the 3,110 exclusions and fpval).
+  * **Medians.** BLIND 0.655, FRESHDEV 0.692, NP-DEV 0.757. The NP sets are *more* similar to train than BLIND, not less.
+  * **#1d blend gain by similarity band** (0.4–0.6 / 0.6–0.8 / ≥0.8):
+
+    * BLIND +0.068 / +0.066 / +0.059 — flat;
+    * FRESHDEV −0.005 / +0.048 / +0.001;
+    * NP-DEV +0.033 / +0.016 / +0.023.
+  * **CAS9 solo − RAW.** On BLIND, highest at low similarity (+0.060) and ≈ 0 at ≥0.8, so CAS9 generalises better than RAW to dissimilar structures. On FRESHDEV it is −0.08 in **every** band.
+  * **Conclusion.** The BLIND-vs-NP gap is not structural novelty. It lies in library, instrument or pool construction. Supporting this, the swapped-spectrum floor is 0.065 on the NP pools vs 0.017 on BLIND: the NP pools carry more prior structure. Open question for the monograph (ch. 123): which pool or library property drives it?
