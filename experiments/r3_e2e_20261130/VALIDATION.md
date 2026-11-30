@@ -49,7 +49,9 @@ R3 metadata-only integration check on node2:
   absence from that list as evidence the model saw the identity during
   training. Do not evaluate this cohort with the current FPNet. A leak-safe
   retrain and separate ranker-training exclusion audit are needed; keep
-  HOLDOUT untouched while that protocol is frozen.
+  HOLDOUT untouched while that protocol is frozen. This follow-up is tracked
+  as blocked issue #11; issue #4 remains on the running R3 panels and paired
+  harness.
 - This validates metadata mapping and identity partitioning only. It is not a
   panel score. At the time of this record, all eight end-to-end workers were
   still running and had produced no completion markers.
