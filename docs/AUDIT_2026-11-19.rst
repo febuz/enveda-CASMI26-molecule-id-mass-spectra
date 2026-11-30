@@ -5672,3 +5672,4 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Cell 3 of V27g now reads the nested layout (prod/, h2e/, r4/) and checks the sha256 of all 23 files against the uploaded manifest. Simulated on the node2 copy: 23/23 OK.
     * New notebook SHA d6fc975a.
   * **Next.** The autopilot restarts from the push (``--resume-push``). It pushes v2, posts a new exact-SHA claim, and uses the version number from the push in submit_own. The v1 claim for 6f9cc388 is void.
+* *V27g built and pushed* (autopilot, 30-11, 18:26 UTC). Kernel develuse/casmi26-v27g-v27f-r3a2-rankers v2, notebook SHA d6fc975a74ea4070f94a9934d1473adb1b419c4d46faea1731b39c08f69bb3a0; rankers dataset develuse/casmi26-r3-a2-rankers-20261130 (nested layout as uploaded, every file hash-verified in cell 3; manifest reports/r3_a2_manifest_20261130.json). Builder = submitter Claude.
