@@ -139,6 +139,7 @@ def main():
                 s[fq == k] = lgb.train(prm, lgb.Dataset(X[tr][o], y[tr][o], group=cnt), num_boost_round=300).predict(X[fq == k])
             S[an] = s
         data[name] = dict(X0=np.c_[raw, zR, rR], X3=np.c_[raw, zR, rR, c9, zC, rC], X3s=np.c_[raw, zR, rR, c9s, zS, rS], raw=raw, y=y, g=g, qs=qs, nq=nq)
+        np.savez_compressed(L / f'cas9_pool_feats_{name}.npz', **{k: v for k, v in data[name].items() if k != 'nq'}, nq=nq, swap_q=np.array([swap[q] for q in qs]))
         V = {an: mrr_vec(s, y, g, qs) for an, s in S.items()}
         d3 = boot(V['LR_A3'] - V['LR_A0'], nq, rng); d3s = boot(V['LR_A3_SW'] - V['LR_A0'], nq, rng)
         res[name] = {'queries': nq, 'scored_queries': int(len(qs)), 'mrr25': {an: float(v.sum() / nq) for an, v in V.items()},
@@ -148,19 +149,30 @@ def main():
     # transfer (pre-registered 30-11): LambdaRank trained on all BLIND queries, applied unchanged to FRESHDEV and NP-DEV, against RAW
     B = data['BLIND']; o = np.argsort(B['g'], kind='stable'); _, cnt = np.unique(B['g'][o], return_counts=True); tr_res = {}
     mods = {k: lgb.train(prm, lgb.Dataset(B[k][o], B['y'][o], group=cnt), num_boost_round=300) for k in ('X0', 'X3', 'X3s')}
+    # #1c (pre-registered 30-11): residual rankers, init_score = z(RAW) (column 1), prediction = trees + z(RAW), ties broken by RAW
+    rmods = {k: lgb.train(prm, lgb.Dataset(B[k][o], B['y'][o], group=cnt, init_score=B[k][o][:, 1]), num_boost_round=300) for k in ('X0', 'X3', 'X3s')}
     for name in ('FRESHDEV', 'NP-DEV'):
         Dd = data[name]; Vr = mrr_vec(Dd['raw'], Dd['y'], Dd['g'], Dd['qs']); Vt = {k: mrr_vec(m.predict(Dd[k]), Dd['y'], Dd['g'], Dd['qs']) for k, m in mods.items()}
+        Vt.update({f'TB_{k}': mrr_vec(m.predict(Dd[k]) + 1e-9 * Dd['raw'], Dd['y'], Dd['g'], Dd['qs']) for k, m in mods.items()})
+        Vt.update({f'R_{k}': mrr_vec(m.predict(Dd[k]) + Dd[k][:, 1] + 1e-9 * Dd['raw'], Dd['y'], Dd['g'], Dd['qs']) for k, m in rmods.items()})
+        pr0 = mods['X0'].predict(Dd['X0']); ties = float(np.mean([len(np.unique(pr0[Dd['g'] == q])) < (Dd['g'] == q).sum() for q in Dd['qs']]))
         tr_res[name] = {'mrr25': {'RAW': float(Vr.sum() / Dd['nq']), **{f'T_{k}': float(v.sum() / Dd['nq']) for k, v in Vt.items()}},
                         'T_X3_minus_RAW': boot(Vt['X3'] - Vr, Dd['nq'], rng), 'T_X3_minus_T_X0': boot(Vt['X3'] - Vt['X0'], Dd['nq'], rng),
-                        'T_X3s_minus_RAW': boot(Vt['X3s'] - Vr, Dd['nq'], rng)}
+                        'T_X3s_minus_RAW': boot(Vt['X3s'] - Vr, Dd['nq'], rng), 'share_queries_with_ties_T_X0': ties,
+                        'TB_X0_minus_RAW': boot(Vt['TB_X0'] - Vr, Dd['nq'], rng),
+                        'R_X0_minus_RAW': boot(Vt['R_X0'] - Vr, Dd['nq'], rng), 'R_X3_minus_RAW': boot(Vt['R_X3'] - Vr, Dd['nq'], rng),
+                        'R_X3s_minus_RAW': boot(Vt['R_X3s'] - Vr, Dd['nq'], rng), 'R_X3_minus_R_X0': boot(Vt['R_X3'] - Vt['R_X0'], Dd['nq'], rng)}
         print(json.dumps({'transfer_' + name: tr_res[name]}), flush=True)
     t_good = any(tr_res[n]['T_X3_minus_RAW']['delta'] >= .005 and tr_res[n]['T_X3_minus_RAW']['lo90'] > 0 for n in tr_res)
     t_bad = any(tr_res[n]['T_X3_minus_RAW']['delta'] < -.005 for n in tr_res)
     res['transfer'] = tr_res
+    r_good = any(tr_res[n]['R_X3_minus_RAW']['delta'] >= .005 and tr_res[n]['R_X3_minus_RAW']['lo90'] > 0 for n in tr_res)
+    r_bad = any(tr_res[n]['R_X3_minus_RAW']['delta'] < -.005 for n in tr_res)
+    r_spec = all(tr_res[n]['R_X3s_minus_RAW']['delta'] <= .5 * tr_res[n]['R_X3_minus_RAW']['delta'] for n in tr_res if tr_res[n]['R_X3_minus_RAW']['delta'] > 0)
     good = sum(res[s]['LR_A3_minus_A0']['delta'] >= .005 and res[s]['LR_A3_minus_A0']['lo90'] > 0 for s in ('FRESHDEV', 'NP-DEV', 'BLIND')) >= 2
     bad = any(res[s]['LR_A3_minus_A0']['delta'] < -.005 for s in ('FRESHDEV', 'NP-DEV', 'BLIND'))
     spectral = all(res[s]['swapped_share'] is None or res[s]['swapped_share'] <= .5 for s in ('FRESHDEV', 'NP-DEV', 'BLIND') if res[s]['LR_A3_minus_A0']['delta'] > 0)
-    dec = {'LR_A3': bool(good and not bad and spectral), 'spectral_control_passed': bool(spectral), 'transfer_X3_vs_RAW': bool(t_good and not t_bad)}
+    dec = {'LR_A3': bool(good and not bad and spectral), 'spectral_control_passed': bool(spectral), 'transfer_X3_vs_RAW': bool(t_good and not t_bad), 'residual_1c_R_X3_vs_RAW': bool(r_good and not r_bad and r_spec)}
     (L / os.environ.get('CAS9_POOL_OUT', 'cas9_pool_test.json')).write_text(json.dumps({'ckpt': CKPT, 'results': res, 'gate': dec}, indent=1)); print(json.dumps({'gate': dec}), flush=True)
 
 

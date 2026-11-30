@@ -97,15 +97,21 @@ Opgesteld door Claude op 29-11-2026, op verzoek van de eigenaar.
 | #2 FPNet listwise, willekeurige negatieven | **+0,154** | +0,022 / +0,021 (n.s.) | NP-winst ≈ 100% prior | **niet gehaald** |
 | #2b FPNet listwise, negatieven met gelijke prior | **+0,109** | +0,003 / −0,004 | prior weg | **niet gehaald** |
 
-**Conclusie.** Alle drie de modelhefbomen (CAS9, listwise trainen, en eerder Pad57/V26f) geven grote, echt spectrale winst in het domein van de trainingsbibliotheken. Op de Enveda-NP-sets geven ze **geen spectrale winst**. Het bindende knelpunt is dus het **domeinverschil** naar de test, en dat is waarschijnlijk structurele nieuwheid: NP-skeletten zonder naaste analogen in train. Het ligt niet aan het trainingsdoel, de modelgrootte of de architectuur.
+**Conclusie (gecorrigeerd na review).**
+- **FPNet-LW** is een directe vervanging van de score, zonder rangschikker. Het geeft grote spectrale winst op BLIND (+0,11 tot +0,15). Op de Enveda-NP-sets is spectrale winst **niet aantoonbaar**: de bovengrens is ongeveer +0,02 (n ≈ 300, lo90 ±0,025), en de NP-winst van v1 kwam uit de prior. FPNet-LW gaat niet naar productie.
+- **CAS9 heeft wél een spectraal NP-signaal**: ongeveer +0,02 tot +0,026 boven dezelfde rangschikker, en de controle met verwisseld spectrum is duidelijk negatief. Dat signaal wordt nu gemaskeerd doordat de LambdaRank-rangschikker zelf onder RAW scoort. Dat gebeurt **ook op BLIND** (A0 0,356–0,360 tegen RAW 0,370), dus het is waarschijnlijk een defect van de rangschikker en geen domeinverschil. Een kandidaat-oorzaak: bomen geven stuksgewijs constante scores, en de ties worden daarna op de volgorde van de voorselectie gebroken in plaats van op RAW.
+  - **Vervolg #1c** (vooraf vastgelegd in de AUDIT): een residu-rangschikker met `init_score` = z(RAW), ties gebroken op RAW, getraind op BLIND en toegepast op NP.
+- **"Structurele nieuwheid" als verklaring is een hypothese, niet getoetst.**
+  - Diagnose: deel BLIND op naar de maximale Tanimoto van de waarheid met de trainingsidentiteiten, of naar Murcko-nieuwheid. Houdt de laag met lage gelijkenis +0,10 vast, dan is nieuwheid niet de verklaring.
+  - Let op: met een verwisseld spectrum is de MRR op de NP-sets ≈ 0,065, op BLIND 0,017. De pools zijn dus anders opgebouwd.
 
 **Gevolgen:**
 1. Een model mag pas door als het winst geeft op FRESHDEV + NP-DEV, met de controle met verwisseld spectrum. Een BLIND-winst telt niet als bewijs.
-2. De bruikbare hefbomen zijn die het domein van de test raken. Kandidaten:
-   - gesimuleerde spectra voor NP-skeletten (de grootste winst in arXiv 2610.37979);
-   - kenmerken over massa-haalbaarheid en subformules, die chemisch en niet geleerd zijn en dus minder domeinafhankelijk (arXiv 2611.28096, 2610.02249);
-   - een rangschikker getraind op NP-achtige queries, met een residu op RAW.
-3. Er komt **geen inzending** met CAS9 of FPNet-LW in de huidige vorm.
+2. Eerst de rangschikker repareren (#1c). Daarna de hefbomen die het testdomein raken:
+   - gesimuleerde NP-spectra;
+   - kenmerken over massa-haalbaarheid en subformules (die zijn chemisch, niet geleerd);
+   - een rangschikker op NP-achtige queries.
+3. Er komt geen inzending met FPNet-LW. CAS9 komt pas in aanmerking als #1c de overdrachtsdrempel haalt.
 
 ## Bronnen
 

@@ -5387,3 +5387,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * BLIND **+0.109** (lo90 +0.096; swapped share 0.09, spectral).
   * **Conclusion.** The listwise objective gives a real spectral gain in the training-library domain (+0.11 to +0.15) but **none on the Enveda NP sets**. The v1 NP gain (+0.02) was entirely the candidate prior. FPNet-LW does not go to production.
   * **Data check.** Of the 3,110 excluded identities, 624 are eval queries. The other 2,486 have 96,919 spectra, mostly Orbitrap and QTOF from other libraries. They are **not** unused in-domain timsTOF data: enveda-180 (1.15M timsTOF spectra) is already in training.
+* *Correction and pre-registration #1c: residual ranker* (Claude, 30-11, 01:04 UTC; after review).
+
+  * **Correction to the #2b/§6 reading.** The "no NP spectral gain" conclusion holds for FPNet-LW: it is a direct score swap, with an upper bound of ≈ +0.02 not detectable at n ≈ 300. It does **not** hold for CAS9. CAS9 shows a spectral NP signal of +0.020 / +0.026 over the same ranker, with the swapped control negative. The signal is masked by the ranker's own loss against RAW.
+  * **The ranker defect.** That loss also happens on BLIND (A0 0.356–0.360 vs RAW 0.370), so it is likely a ranker defect (ties from piecewise-constant trees, broken by prefilter order) rather than domain shift. "Structural novelty" is an untested hypothesis; the diagnostic is to stratify BLIND by the truth's maximum Tanimoto to train.
+  * **#1c design.** LambdaRank trained on BLIND with init_score = z(RAW), so the trees learn a residual. Prediction = trees + z(RAW), ties broken by RAW. Applied unchanged to FRESHDEV and NP-DEV. Diagnostics: tie share and tie-broken T_X0.
+  * **Gate.** R_X3 − RAW ≥ +0.005 with lo90 > 0 on FRESHDEV or NP-DEV, neither below −0.005, and swapped R_X3s − RAW ≤ 50% of R_X3 − RAW.
