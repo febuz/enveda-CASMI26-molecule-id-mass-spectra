@@ -258,4 +258,24 @@ De puntschatting is $+0{,}008$, dus **0,389**, met het vooraf vastgelegde venste
 | Generatie (L350, VNP) op NP-DEV | 0,6% alleen gegenereerd; −0,060 | gesloten |
 | M6 3D/MMFF | modelvrij weerlegd | gesloten |
 | **M8 analoog-steun** | **+0,036** (FRESHDEV), +0,018 (NP-DEV) | **bevestiging loopt** |
-| **V26f Pad57 op V26e** | screen +0,093; verwacht LB **0,389** | **v2 compatibiliteitsrun, daarna indiening** |
+| **V26f Pad57 op V26e** | screen +0,093; verwacht LB **0,389** | **ingediend: LB 0,367 (−0,014), onder het venster; zie §6** |
+
+## 6. Uitkomst: V26f scoorde 0,367, en wat dat betekent
+
+**Uitslag.** V26f werd op 29 november 2026 ingediend (Kaggle-ref 59107329) en scoorde **0,367**. Dat is −0,014 tegenover V26e (0,381) en ligt onder het vooraf vastgelegde venster $[0{,}380;\,0{,}399]$. De onderbouwing van §5 is daarmee **weerlegd**. De Pad57-fusie in de X7-voorselectie verloor eerder op dezelfde manier: V26g scoorde −0,009.
+
+**Wat níet de oorzaak was.** Een voor de hand liggende verklaring is dat de blinde isomeertoets werd opgeblazen door priors aan de molecuulkant. Die is getoetst met de controle met verwisseld spectrum (hoofdstuk 123, §2.6 en §5.1). Daarin zakken zowel Pad57 als CAS9 naar ongeveer 0,17, en het verschil tussen de modellen verdwijnt. De isomeerwinst is dus echt spectraal.
+
+**Wat wel meespeelt.** Twee punten uit §5.5 bleken zwaarder te wegen dan gedacht:
+1. **De kandidaatverdeling.** De isomeertoets rangschikt catalogusisomeren met dezelfde formule. De productie rangschikt PubChem-vensters van ±10 ppm, met een documentatieprior. Een winst in de eerste verdeling hoeft niet over te gaan naar de tweede.
+2. **De ketenfactoren.** Die waren geschat voor wijzigingen die vooral de chemie raken. Voor een model dat het instrumentdomein raakt, zijn ze niet gekalibreerd. Hoofdstuk 123, §6.2 laat zien dat FRESHDEV en NP-DEV vrijwel geen timsTOF bevatten.
+
+**Gevolg voor de methode.** Een blinde isomeerwinst is sindsdien alleen een *eerste* trede. Elk model doorloopt de toetsladder van hoofdstuk 123, §4:
+1. de controle met verwisseld spectrum;
+2. de PubChem-pools;
+3. de overdracht van BLIND naar de NP-sets;
+4. de weging van meervoudig toetsen;
+5. pas daarna een gelabelde probe op het leaderboard.
+
+De keten van §5.4 blijft als werkwijze bruikbaar, maar met een expliciete kanttekening dat $t$ voor instrumentwijzigingen niet gekalibreerd is.
+

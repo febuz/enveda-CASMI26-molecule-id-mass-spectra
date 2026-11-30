@@ -132,3 +132,13 @@ Een functionele proef op een kleine deelverzameling vond een echte fout voordat 
 
 - Colab met een GPU;
 - de eigen server van de opdrachtgever, met zes GPU's. Daar zoeken vier kaarten transformerarchitecturen en twee perceptronarchitecturen, elk met een eigen deel van de zoekruimte. Daarna worden de winnaars parallel volledig getraind.
+
+## Naschrift (30-11): het trainingsdoel
+
+FPNet traint met binaire kruisentropie per bit en rangschikt met een probability-Tanimoto. Volgens De Waele e.a. (NeurIPS 2026) is dat een doel-mismatch: nauwkeurigheid per bit en retrieval liggen op een Paretofront. Een lijstgewijs doel over kandidaten van gelijke massa rangschikt beter.
+
+In dit project is dat getoetst door FPNet v7 fijn te stemmen met dat doel, eerst de kop en daarna het geheel, met interpolatie naar v7:
+- op de eigen trainingsbibliotheken (BLIND) gaf dat +0,11 tot +0,15 MRR@25;
+- op de NP-ontwikkelsets niet aantoonbaar meer dan een prior.
+
+Hoofdstuk 123, §2.2 en §5.3 geven de details.

@@ -52,6 +52,12 @@ De combinatie van retrieval en rangschikking verdient bijzondere aandacht. Retri
 
 Kandidaatuitbreiding via brede chemische catalogi heeft een afzonderlijk risico. Een grotere catalogus verbetert alleen de herkenning als de ware structuur vaker wordt teruggevonden en de rangschikker nieuwe false positives voldoende laag houdt. Een massa-window dat honderdduizenden structuren toevoegt kan de ruwe coverage verbeteren maar ranking verslechteren. De vooraf vastgelegde uitbreidingstesten meten daarom nieuwe identiteiten, verlies van bestaande treffers, kandidaatvolume en de verandering in ranking onder dezelfde frozen ranker.
 
+Voor modelkennis binnen het spectrumdomein zelf geeft de literatuur van 2022–2026 twee concrete aanwijzingen:
+- **Eerst de kop trainen, daarna voorzichtig het geheel** (LP-FT, Kumar e.a. 2022), en alleen de laatste blokken ontdooien. Beide beschermen voorgetrainde kenmerken bij een verschuiving.
+- **Gewichten middelen** (WiSE-FT en model soups, Wortsman e.a. 2022) maakt modellen robuuster.
+
+De zwakke kant is even belangrijk: een gating- of stackingmodel dat op het ene domein is getraind, kan op het andere verliezen. In dit project scoorde een LambdaRank-rangschikker die op BLIND was getraind, op de NP-sets 0,02 tot 0,03 onder de eenvoudige basisscore, terwijl één geleerd gewicht wel overdroeg. Hoofdstuk 123, §2.4 en §5.2 werken dit uit.
+
 ## Validatie, onzekerheid en klasseverschuiving
 
 Een public leaderboard is een steekproef en kan bij herhaald indienen als impliciete validatieset worden gebruikt. Wanneer teams veel varianten proberen en de hoogste publieke score selecteren, stijgt de verwachte maximumscore door toeval. Dit is het winner's curse-effect. Het mechanisme is algemeen bekend in statistiek en machine learning. De omvang ervan hangt af van het aantal adaptieve pogingen, de variantie van de leaderboard-schatting en de correlatie tussen varianten. Een exact getal voor deze competitie moet uit onafhankelijke aannames en data worden geschat; een theoretische relatie is geen bewijs dat specifieke teams overfitten.

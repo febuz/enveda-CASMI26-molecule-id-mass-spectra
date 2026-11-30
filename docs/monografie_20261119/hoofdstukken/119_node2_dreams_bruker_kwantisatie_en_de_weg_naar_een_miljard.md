@@ -174,6 +174,14 @@ met $B=\sum_r |b_r|$. Daarnaast groeperen **lengtebuckets** (17/33/61 tokens) de
 - **Secundair:** de mix van DreaMS-B en v7 verslaat v7.
 - **Daarna:** de FRESHDEV-pijplijn met dezelfde regel als bij v7.
 
+### 6.5 Uitkomst (28-11)
+
+- **Blinde isomeertoets** (4.947 identiteiten): DreaMS-B **0,468** tegen v7 **0,737**, Δ −0,270 (lo90 −0,278).
+- **Ensemble met v7:** −0,056.
+- **Publieke data:** voegde maar +0,012 toe.
+
+Poort 1 is niet gehaald en DreaMS-B is gesloten. Bevroren voorgetrainde lagen met Bruker-augmentatie bleken niet genoeg om een gericht getraind fingerprintmodel te verslaan. Dat sluit aan bij de literatuur: voortraining van de spectrumkant geeft weinig zodra er gepaarde data is (hoofdstuk 123, §2.4). CAS9 trekt daaruit de les dat het vanaf nul traint op het retrievaldoel, met timsTOF-weging (hoofdstuk 123, §3).
+
 ## 7. Op weg naar een miljard: de "virtuele miljard"
 
 **Het probleem bij 1 miljard kandidaten:**
@@ -210,6 +218,14 @@ Naast de fingerprintroute start een generator. Qwen3-8B-Base (8,19 miljard param
 
 Dit is een kandidatenbron voor nieuwe natuurstoffen (klasse 3, 55% van het gewicht), naast L350 en de virtuele miljard. De eerlijke verwachting is bescheiden. De novo-generatie vanuit MS/MS haalt in de literatuur lage exacte top-k-scores, maar ook een paar procent recall in klasse 3 telt.
 
+**Uitkomst (28-11): NO-GO.** De training draaide 240 minuten: 1.950 van de 3.628 stappen, ongeveer 62.000 voorbeelden. De blinde toets op 300 timsTOF-identiteiten, met 25 samples per identiteit, gaf:
+- 98,2% geldige SMILES;
+- maar **0,5%** consistent met de precursormassa;
+- hit@1, @5 en @25 **0 / 0 / 0**;
+- een mediane beste Tanimoto van 0,24.
+
+De LoRA leerde de SMILES-grammatica, niet de afbeelding van spectrum naar structuur. Dat past bij de literatuur over taalmodellen zonder specialistische tools (hoofdstuk 123, §2.8). De ontwerpregel die eruit volgt, *rangschikken in plaats van genereren*, is de basis van CAS9.
+
 ### 8.2 Een gescheiden onderzoeksspoor met publieke externe spectrumsets
 
 Op verzoek van de eigenaar meten we wat transfer learning met de meestgebruikte publieke sets oplevert: `samartalwar` MassBank-harmonized en `taeyangg4` GNPS-extlib, samen 289.456 spectra en 138.299 nieuwe identiteiten na filtering. NIST14-MATCHES-rijen en onze DEV- en blinde identiteiten zijn eruit gehaald.
@@ -227,3 +243,4 @@ Het spoor blijft strikt gescheiden *"tot de call dat het acceptabel is"*. Er kom
 3. **Verliesloze sparse opslag** verslaat lossy opvouwen, zowel in kwaliteit als in snelheid.
 4. **Schaal vraagt infrastructuurdiscipline:** streamen, een geheugenbewaking, gescheiden werkmappen, en geen parallelle zware jobs naast vreemde processen.
 5. **Het testdomein is Bruker timsTOF.** Elk model moet apart op timsTOF gerapporteerd en geconditioneerd worden.
+6. **Naschrift (30-11).** De sets FRESHDEV en NP-DEV, waarmee het klassement wordt voorspeld, bevatten vrijwel geen timsTOF: 0% en 0,3%. Les 5 geldt dus ook voor de evaluatie. Een instrumentspecifieke winst is op die sets onzichtbaar (hoofdstuk 123, §6.2).

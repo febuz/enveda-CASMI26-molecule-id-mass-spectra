@@ -41,3 +41,15 @@ De komende vijf weken hebben daarom een eenvoudige wetenschappelijke beslisregel
 De volgende methodische proef toetst of piekdetectiecounts over meerdere collision energies, fragment-onset en -survival, en formule-gebaseerde herhaalde neutral-loss-paden informatie toevoegen voor het rangschikken van formulegelijke kandidaten. De proef gebruikt kandidaat-conditionele scores, molecule identity/scaffold holdouts, een bevroren featureselectie, gepaarde bootstrap en een aparte officiële-scorekolom. Als de beschikbare CASMI-query slechts één energie bevat, beperken we de claim tot interne spectrumcounts en gebruiken we geen verzonnen energieprofiel.
 
 Een tweede, nadrukkelijk exploratieve proef vergelijkt bezettingscounts bij meerdere massabinningschalen met eenvoudige controles zoals piekaantal en spectrale entropie. Eerst moet blijken dat de multiscale curve reproduceerbaar blijft bij redelijke wijzigingen in piekdrempel en instrumentbron. Een werkelijke Mandelbrot-iteratie wordt alleen getest met een vooraf vastgelegde spectrum-naar-complex-vlak afbeelding; zonder stabiele schaalwet of onafhankelijke rangwinst stoppen we die lijn. Elke winst moet de juiste structuurconnectiviteit voorspellen op ongeziene identiteiten; associatie met alleen een molecuulklasse telt niet als antwoordvalidatie.
+
+## Eigen encoders en de meetbaarheid van het testdomein
+
+Hoofdstuk 123 laat zes open vragen achter. Elke vraag heeft een concrete volgende meting:
+
+1. **Een ontwikkelset met NP-chemie én timsTOF.** De huidige sets dekken elk maar één van beide assen. Kandidaat: de fpval-identiteiten van enveda-180 met NP-kenmerken, waarop de LB-kalibratie $t$ opnieuw wordt geschat.
+2. **Kalibratie van $t$ voor instrumentwijzigingen.** Registreer elke LB-probe met de Δ op BLIND-timsTOF én op FRESHDEV/NP-DEV.
+3. **Gating-modellen die overdragen.** Train rangschikkers op NP-achtige queries, met monotone beperkingen of een schadegrens, in plaats van op BLIND.
+4. **Stabiel opschalen voorbij 30M parameters.** Lagere leersnelheid, langere opwarming, leersnelheid die per laag afneemt.
+5. **Instrumentadaptatie.** Ontdooi alleen de laatste blokken en train op timsTOF/Bruker, met WiSE-FT en soups.
+6. **Gesimuleerde NP-spectra en kenmerken over massa-haalbaarheid.** De eerste geven in de literatuur de grootste echte winst; de tweede zijn chemisch en niet geleerd, en daarmee waarschijnlijk minder domeinafhankelijk.
+

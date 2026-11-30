@@ -40,6 +40,17 @@ Een recente en invloedrijke ontwikkeling is het voortrainen van modellen op zeer
 
 In dit project is DreaMS offline uitgevoerd, op Colab en op Kaggle. In 32-bit precisie gaf het reproduceerbare inbeddingen; in 16-bit precisie trad een fout op, en in bfloat16 was het numeriek instabiel. Dit is een praktisch detail met algemene relevantie: voorgetrainde modellen zijn vaak in een specifieke precisie getraind en gevalideerd, en een andere precisie bij inferentie is niet vanzelf veilig.
 
+## Een vierde lijn: spectrum en molecuul in één ruimte (2024–2026)
+
+Na de fingerprintvoorspelling is een lijn opgekomen die spectrum en molecuul direct in één inbeddingsruimte plaatst en kandidaten rangschikt op de gelijkenis tussen die twee. Voorbeelden zijn JESTR, CSU-MS2 (getraind met grote gesimuleerde corpora), MVP, MSAlign en SpecBridge; de laatste koppelt een gedeeltelijk fijngestemde DreaMS-encoder aan een bevroren chemisch taalmodel. Ook de eigen CAS9 (hoofdstuk 121 en 123) hoort bij deze lijn.
+
+Drie inzichten uit deze literatuur zijn voor dit project belangrijk:
+1. **Het trainingsdoel moet bij de taak passen.** De Waele en collega's (NeurIPS 2026) tonen dat een fingerprintvoorspeller die op nauwkeurigheid per bit is getraind, slechter rangschikt dan een model met een lijstgewijs doel over de echte kandidaatverzameling. Op Enveda-180 is het verschil ongeveer negen tot tien procentpunt top-1.
+2. **Een deel van elke gemeten winst is een kandidaat-prior.** Systemen zonder spectrum halen al een merkbare score, en training met kandidaatnegatieven geeft ook zonder spectrum winst. Een controle met een nul- of verwisseld spectrum hoort daarom bij elke evaluatie (hoofdstuk 123, §2.6).
+3. **Benchmarkcijfers zijn kwetsbaar.** Een audit van het eerste jaar MassSpecGym (ICML 2026) vond in 17 tot 18 van de 26 artikelen datalekkage, shortcut learning of implementatiefouten. Daaruit volgde MassSpecGym v1.5.
+
+Hoofdstuk 123 werkt deze lijn uit en toetst haar op de eigen data. De richting van het trainingsdoel bevestigt zich in het eigen trainingsdomein, maar is op de ontwikkelsets die het klassement voorspellen nauwelijks zichtbaar.
+
 ## Benchmarks en de valkuil van de verdeling
 
 Het veld heeft lang te maken gehad met benchmarks die niet op de werkelijke toepassing leken. MassSpecGym van Bushuiev en collega's is een recente poging dat te verbeteren, met een benchmark die structuren op moleculaire afstand splitst in plaats van willekeurig. Daarmee wordt voorkomen dat een model op bijna-identieke structuren wordt getoetst als die in de training voorkwamen.
@@ -84,5 +95,12 @@ Wat ontbreekt, en wat in de volgende hoofdstukken als onderzoeksprogramma wordt 
 - Schymanski EL, et al. Critical Assessment of Small Molecule Identification 2016: automated methods. *Journal of Cheminformatics* 2017.
 - Stravs MA, Dührkop K, Böcker S, Zamboni N. MSNovelist: de novo structure generation from mass spectra. *Nature Methods* 2022.
 - Wolf S, Schmidt S, Müller-Hannemann M, Neumann S. In silico fragmentation for computer assisted identification of metabolite mass spectra. *BMC Bioinformatics* 2010.
+
+- De Waele G, Wydmuch M, Dembczyński K, Kotłowski W, Waegeman W. On objective mismatch in molecular retrieval from tandem mass spectrometry. *NeurIPS* 2026. arXiv:2602.16507.
+- Kalia et al. JESTR: Joint Embedding Space Technique for Ranking candidate molecules. arXiv:2411.14464 (preprint).
+- *MassSpecGym in the Wild: uncovering and correcting evaluation pitfalls in AI-driven molecule discovery.* *ICML* 2026. arXiv:2606.19624.
+- SpecBridge: bridging mass spectrometry and molecular representations via cross-modal alignment. arXiv:2601.17204 (preprint; alleen de richtingen uit de ablaties gebruikt).
+
+De overige literatuur over contrastieve retrieval, transfer learning en evaluatiecontroles staat bij hoofdstuk 123.
 
 De bibliografische details van FIORA en ICEBERG, en van de forumbijdragen, staan in het bronnenhoofdstuk. Forumbijdragen zijn geen peer-reviewed bronnen en worden hier als waarnemingen van andere deelnemers aangehaald, niet als vastgestelde feiten.

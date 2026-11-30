@@ -68,6 +68,31 @@ De toekomstige leerboekversie kan de inhoud in zeven modules ordenen:
 
 Elke module hoort drie lagen te behouden: eerst een intuïtieve uitleg, vervolgens de formele definitie en daarna een reproduceerbaar voorbeeld met code of data. Een vierde laag geeft een oefenvraag met uitwerking. De paper blijft de bron van technische details en bewijsstatus; het leerboek kan de uitleg uitbreiden zonder de meetresultaten te veranderen.
 
+## Leesroute: van fingerprintmodel naar eigen encoder (CAS9)
+
+De hoofdstukken over eigen modellen zijn over de tijd geschreven en staan verspreid over de delen. In logische volgorde gelezen:
+
+| Stap | Hoofdstuk | Vraag die het beantwoordt |
+|---|---|---|
+| 1 | 40, 81 | Wat is de stand van de techniek, inclusief contrastieve retrieval (2024–2026)? |
+| 2 | 43 | Hoe werkt het fingerprintnetwerk FPNet, de basisscore RAW? |
+| 3 | 52, 108 | Hoe combineert een geleerde rangschikker meerdere scores? |
+| 4 | 117 | Welke hulpdoelen zijn geprobeerd (JEPA, voorwaarts MS2)? |
+| 5 | 119 | Waarom faalden DreaMS-B (voorgetraind, bevroren) en S8B (8B-taalmodel)? |
+| 6 | 120 | Waarom werd V26f verwacht te winnen, en waarom verloor hij (§6)? |
+| 7 | 121 | Hoe is CAS9 opgebouwd, en wat liet de eerste meting zien? |
+| 8 | 122 | Welk datacontract hoort bij CAS9 en de V28-lijn? |
+| 9 | **123** | Wat zegt de literatuur, wat is de toetsladder, en wat meten de ontwikkelsets werkelijk? |
+| 10 | 61, 67, 94 | Algemene validatieleer: domeinverschuiving, evidencebudget en selectiebias |
+| 11 | 99 | Welke vragen zijn nog open? |
+
+**Begrippen die in deze route steeds terugkomen:**
+- **RAW** is de FPNet-v7 probability-Tanimoto.
+- **BLIND** is de held-out set uit de trainingsbibliotheken: 67% timsTOF.
+- **FRESHDEV** en **NP-DEV** zijn de sets die het klassement voorspellen, maar ze bevatten vrijwel geen timsTOF (hoofdstuk 123, §6.2).
+- Een **controle met verwisseld spectrum** toetst of een winst uit het spectrum komt.
+- Een **poort** is een vooraf vastgelegde beslisregel.
+
 ## Leesregel bij kwantitatieve voorbeelden
 
 Alle getallen in dit hoofdstuk zijn terug te voeren op de genoemde scorekaart of rapport. Ze gelden alleen voor de vermelde split, metriek en variant. Een ontwikkelresultaat is geen leaderboardresultaat. Een fingerprint-RMSE is geen MRR. Een puntschatting met interval over nul is geen bewezen winst. Elke toekomstige update moet de bronartefact-hash en bijbehorende noemer naast de afgeronde waarde bewaren.
