@@ -5378,3 +5378,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **BLIND (2,000).** LW_COS 0.524 vs RAW 0.370: **+0.154** (lo90 +0.140). Swapped share 0.06, so the gain is spectral. LR_A2 − A0 +0.158.
   * **FRESHDEV / NP-DEV.** +0.022 / +0.021 (n.s.), with swapped share ≈ 1, so the gain is a prior. **Gate: not met** (spectral condition).
   * **Cross-model pattern** (CAS9 #1b, LW #2, Pad57 V26f): large spectral gains in the training-library domain (BLIND), ≈ 0 spectral gain on the Enveda NP sets that predict the LB. The binding constraint is the **domain shift to the Enveda NP / timsTOF test**, not the objective or model size. Every new lever must therefore be judged on FRESHDEV + NP-DEV with the swapped control. BLIND alone is not evidence.
+* *Result #2b (LW v2, prior-matched top-pop negatives): gate NOT met* (Claude, 30-11, 01:02 UTC; node2 runs/L350F/lwft2_pool_test.json).
+
+  * **Internal validation:** 0.794 → 0.916 on top-pop negatives.
+  * **LW_COS − RAW in the pools:**
+
+    * FRESHDEV +0.003 (lo90 −0.021); NP-DEV −0.004 (lo90 −0.029). The swapped gains are now ≈ 0, so the prior has been removed, and with it the whole NP gain.
+    * BLIND **+0.109** (lo90 +0.096; swapped share 0.09, spectral).
+  * **Conclusion.** The listwise objective gives a real spectral gain in the training-library domain (+0.11 to +0.15) but **none on the Enveda NP sets**. The v1 NP gain (+0.02) was entirely the candidate prior. FPNet-LW does not go to production.
+  * **Data check.** Of the 3,110 excluded identities, 624 are eval queries. The other 2,486 have 96,919 spectra, mostly Orbitrap and QTOF from other libraries. They are **not** unused in-domain timsTOF data: enveda-180 (1.15M timsTOF spectra) is already in training.

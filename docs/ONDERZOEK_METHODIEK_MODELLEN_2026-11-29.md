@@ -87,6 +87,26 @@ Opgesteld door Claude op 29-11-2026, op verzoek van de eigenaar.
 - Claims gaan via de bus. #3 gaat als voorstel naar de eigenaren van R3.
 - Alles komt in de AUDIT, en de CAS9-roadmap (C3/C5) wordt hierop bijgewerkt.
 
+## 6. Uitkomsten van de experimenten (29 en 30 november, details in de AUDIT)
+
+| Toets | BLIND (2.000, trainingsdomein) | FRESHDEV / NP-DEV (Enveda-NP, voorspelt het LB) | Controle met verwisseld spectrum | Poort |
+|---|---|---|---|---|
+| #1 CAS9-30M-ep8, blinde isomeertoets | +0,0126 | – | Δ −0,0002 → **spectraal** | gehaald |
+| #1b CAS9 als LambdaRank-kenmerk (5-fold per set) | **+0,114** | +0,013 (n.s.) / +0,058; maar A3 tegen RAW: −0,016 / −0,001 | spectraal | gehaald (zie kanttekening) |
+| #1b overdracht (getraind op BLIND, toegepast op NP) | – | tegen RAW −0,007 / −0,003; CAS9 boven dezelfde rangschikker +0,026 / +0,020 | spectraal | **niet gehaald** |
+| #2 FPNet listwise, willekeurige negatieven | **+0,154** | +0,022 / +0,021 (n.s.) | NP-winst ≈ 100% prior | **niet gehaald** |
+| #2b FPNet listwise, negatieven met gelijke prior | **+0,109** | +0,003 / −0,004 | prior weg | **niet gehaald** |
+
+**Conclusie.** Alle drie de modelhefbomen (CAS9, listwise trainen, en eerder Pad57/V26f) geven grote, echt spectrale winst in het domein van de trainingsbibliotheken. Op de Enveda-NP-sets geven ze **geen spectrale winst**. Het bindende knelpunt is dus het **domeinverschil** naar de test, en dat is waarschijnlijk structurele nieuwheid: NP-skeletten zonder naaste analogen in train. Het ligt niet aan het trainingsdoel, de modelgrootte of de architectuur.
+
+**Gevolgen:**
+1. Een model mag pas door als het winst geeft op FRESHDEV + NP-DEV, met de controle met verwisseld spectrum. Een BLIND-winst telt niet als bewijs.
+2. De bruikbare hefbomen zijn die het domein van de test raken. Kandidaten:
+   - gesimuleerde spectra voor NP-skeletten (de grootste winst in arXiv 2610.37979);
+   - kenmerken over massa-haalbaarheid en subformules, die chemisch en niet geleerd zijn en dus minder domeinafhankelijk (arXiv 2611.28096, 2610.02249);
+   - een rangschikker getraind op NP-achtige queries, met een residu op RAW.
+3. Er komt **geen inzending** met CAS9 of FPNet-LW in de huidige vorm.
+
 ## Bronnen
 
 - De Waele e.a., *On objective mismatch in molecular retrieval from tandem mass spectrometry*, NeurIPS 2026: https://arxiv.org/abs/2602.16507
