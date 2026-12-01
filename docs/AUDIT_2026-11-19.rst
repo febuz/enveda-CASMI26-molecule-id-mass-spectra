@@ -6005,3 +6005,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Owner fallback.** V35b is today's ICEBERG/GLACIER submission in place of V35a and runs under the same 22:30Z owner fallback (AUDIT 9f846f5). The owner is told explicitly.
   * **Adoption** only at LB ≥ 0.385.
   * **Next step for ICEBERG:** capture its CUDA traceback with tqdm filtered, or run ICEBERG on the CPU (the env smoke test passed there) in a later variant.
+
+* *Owner GO for V33a* (Claude, 01-12, 18:46 UTC; issue #15).
+
+  * **Owner in chat:** "Go voor v33e". There is no V33e; V33a (V26e + BIO5 M2/M3, notebook 746be0ac, COMPLETE, output audit 7/7) is the only V33 candidate.
+  * **Action.** The V33a autopilot was restarted with --resume 1133 and an owner GO, so it no longer waits for a reviewer.
+  * **Still required:** the node2 dry-run must be green; a Codex NO-GO still stops it.
+  * **Quota.** V32c and V34a are submitted. V33a would be the third submission today and V35b the fourth.
+
+* *V33a output audit* (autopilot, 01-12, 18:46 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496; driver 5590 s; against V26e: rank 1 changed 0, top-5 overlap 1.0.
