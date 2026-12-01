@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; V35 = HERE.parent/'v35_iceberg_glacier_20261201'
 BASE_DIR = ROOT/'experiments/v26e_v26a_fpnetv7_20261128/kaggle/casmi26-v26e-v26a-fpnet-v7'
 import argparse
-_ap = argparse.ArgumentParser(); _ap.add_argument('--env-tar-sha', required=True); _ap.add_argument('--variant', choices=('a', 'c'), default='a'); _ap.add_argument('--m6-sha', required=True); _ap.add_argument('--push', action='store_true')
+_ap = argparse.ArgumentParser(); _ap.add_argument('--env-tar-sha', required=True); _ap.add_argument('--variant', choices=('a', 'c', 'd', 'e'), default='a'); _ap.add_argument('--m6-sha', default=''); _ap.add_argument('--push', action='store_true')
 ARGS = _ap.parse_args(); PARITY = False
 MSP = 'develuse/casmi26-msp-env'
 MSP_ENTRY = {'dependencies': [], 'evidence': 'Own environment built on Kaggle by develuse/casmi26-msp-env (experiments/v35_iceberg_glacier_20261201/msp_env_build.py) from primary sources only: '
@@ -22,7 +22,12 @@ MSP_ENTRY = {'dependencies': [], 'evidence': 'Own environment built on Kaggle by
 VARIANTS = {'a': ('casmi26-v36a-v34a-iceberg-glacier', 'V36a-V34a-ICEBERG-GLACIER', 'CASMI26 V36a V34a ICEBERG GLACIER', '0.40,0.20,0.15,0.10,0.15', '0.28',
                   'V34a (BIO5 M2/M3 + M6 MNXref at 0.28) plus the ICEBERG + GLACIER same-formula re-rank of the top 60 (own GPU environment), V27b fusion weights.'),
             'c': ('casmi26-v36c-v34a-iceberg', 'V36c-V34a-ICEBERG', 'CASMI26 V36c V34a ICEBERG', '0.40,0.20,0.15,0.10,0.15', '0.28',
-                  'V34a (BIO5 M2/M3 + M6 MNXref at 0.28) plus the ICEBERG-only same-formula re-rank of the top 60 (own GPU environment), z + 0.5 z(ICE).')}
+                  'V34a (BIO5 M2/M3 + M6 MNXref at 0.28) plus the ICEBERG-only same-formula re-rank of the top 60 (own GPU environment), z + 0.5 z(ICE).'),
+            'd': ('casmi26-v36d-v33a-iceberg-glacier', 'V36d-V33a-ICEBERG-GLACIER', 'CASMI26 V36d V33a ICEBERG GLACIER', '0.40,0.20,0.15,0.10,0.15', '0.28',
+                  'V33a (0.385; BIO5 M2/M3 at 0.28, no M6) plus the ICEBERG + GLACIER same-formula re-rank of the top 60 (own GPU environment), V27b fusion weights.'),
+            'e': ('casmi26-v36e-v33a-iceberg', 'V36e-V33a-ICEBERG', 'CASMI26 V36e V33a ICEBERG', '0.40,0.20,0.15,0.10,0.15', '0.28',
+                  'V33a (0.385; BIO5 M2/M3 at 0.28, no M6) plus the ICEBERG-only same-formula re-rank of the top 60 (own GPU environment), z + 0.5 z(ICE).')}
+USE_M6 = ARGS.variant in ('a', 'c'); assert ARGS.m6_sha or not USE_M6, '--m6-sha required for a/c'
 SHAS = {'m2_enzyme_orthology.parquet': 'a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c',
         'm3_molecule_alphafold.parquet': '76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01'}
 M234 = 'develuse/casmi26-bio5-m234-evidence'
@@ -31,7 +36,7 @@ M6_ENTRY = {'dependencies': [], 'evidence': 'Own derived asset built on Kaggle b
             'downloaded by url + sha256 (chem_prop 8463f8ee, chem_xref ba2451ff, reac_prop 8582cc18): per-InChIKey14 KEGG/MetaCyc membership flags from MNXref '
             'cross-references and MNXref reaction degree only; no KEGG or MetaCyc content; code experiments/v34_mnxref_m6_20261201/mnxref_m6.py; issue #15/#19; no NIST.',
             'nist_status': 'excluded_by_documented_lineage'}
-MODELS = ('gl', 'ice') if ARGS.variant == 'a' else ('ice',)
+MODELS = ('gl', 'ice') if ARGS.variant in ('a', 'd') else ('ice',)
 LOOP_OLD = ("                seen.add(k); idx.append(int(i)); first = int(i) if first is None else first\n"
             "                if len(idx) == 25:\n"
             "                    break\n")
@@ -75,43 +80,46 @@ def main():
     cf_new = sub1(cf_new, "score = 0.40 * _zn(rank) + 0.20 * _zn(_rb) + 0.15 * _zn(_rn) + 0.10 * _zn(_r4b) + 0.15 * _zn(_r4s) + float(cfg.get('w_pop', 0.)) * pop",
                   "_w5 = [float(x) for x in a.e5_weights.split(',')]; assert len(_w5) == 5\n"
                   "                            score = _w5[0] * _zn(rank) + _w5[1] * _zn(_rb) + _w5[2] * _zn(_rn) + _w5[3] * _zn(_r4b) + _w5[4] * _zn(_r4s) + float(cfg.get('w_pop', 0.)) * pop", 'e5 weights')
-    cf_new = sub1(cf_new, "    ap.add_argument('--bio5-w', type=float, default=0.06,",
-                  "    ap.add_argument('--bio5-m6', type=Path, default=None, help='V34: M6 parquet (MNXref KEGG/MetaCyc membership + reaction degree, ik14 -> m6)')\n"
-                  "    ap.add_argument('--bio5-w', type=float, default=0.06,", 'm6 flag')
-    cf_new = sub1(cf_new, "    bio5_m1_km, bio5_m2_sc, bio5_m3_sc = {}, {}, {}",
-                  "    bio5_m1_km, bio5_m2_sc, bio5_m3_sc = {}, {}, {}\n"
-                  "    bio5_m6_sc = dict(pl.read_parquet(a.bio5_m6, columns=['ik14', 'm6']).iter_rows()) if a.bio5_m6 is not None else {}", 'm6 load')
-    cf_new = sub1(cf_new, "    if bio5_m1_km or bio5_m2_sc or bio5_m3_sc:\n        log(stage='bio5_11100_loaded', m1_keys=len(bio5_m1_km), m2_keys=len(bio5_m2_sc), m3_keys=len(bio5_m3_sc), w=a.bio5_w)",
-                  "    if bio5_m1_km or bio5_m2_sc or bio5_m3_sc or bio5_m6_sc:\n        log(stage='bio5_11100_loaded', m1_keys=len(bio5_m1_km), m2_keys=len(bio5_m2_sc), m3_keys=len(bio5_m3_sc), m6_keys=len(bio5_m6_sc), w=a.bio5_w)", 'm6 log')
-    cf_new = sub1(cf_new, "if a.bio5_w > 0.0 and (bio5_m1_km or bio5_m2_sc or bio5_m3_sc):", "if a.bio5_w > 0.0 and (bio5_m1_km or bio5_m2_sc or bio5_m3_sc or bio5_m6_sc):", 'm6 gate')
-    _i = ' ' * 32
-    cf_new = sub1(cf_new, f"{_i}_v3 = bio5_m3_sc.get(_ck)\n{_i}if _v3 is not None:\n{_i}    _d_tot += a.bio5_w * _v3\n",
-                  f"{_i}_v3 = bio5_m3_sc.get(_ck)\n{_i}if _v3 is not None:\n{_i}    _d_tot += a.bio5_w * _v3\n{_i}_v6 = bio5_m6_sc.get(_ck)\n{_i}if _v6 is not None:\n{_i}    _d_tot += a.bio5_w * _v6\n", 'm6 term')
-    cf_new = sub1(cf_new, "'bio5_w': float(a.bio5_w),", "'bio5_w': float(a.bio5_w), 'bio5_m6_keys': len(bio5_m6_sc),", 'm6 report')
+    if USE_M6:
+        cf_new = sub1(cf_new, "    ap.add_argument('--bio5-w', type=float, default=0.06,",
+                      "    ap.add_argument('--bio5-m6', type=Path, default=None, help='V34: M6 parquet (MNXref KEGG/MetaCyc membership + reaction degree, ik14 -> m6)')\n"
+                      "    ap.add_argument('--bio5-w', type=float, default=0.06,", 'm6 flag')
+        cf_new = sub1(cf_new, "    bio5_m1_km, bio5_m2_sc, bio5_m3_sc = {}, {}, {}",
+                      "    bio5_m1_km, bio5_m2_sc, bio5_m3_sc = {}, {}, {}\n"
+                      "    bio5_m6_sc = dict(pl.read_parquet(a.bio5_m6, columns=['ik14', 'm6']).iter_rows()) if a.bio5_m6 is not None else {}", 'm6 load')
+        cf_new = sub1(cf_new, "    if bio5_m1_km or bio5_m2_sc or bio5_m3_sc:\n        log(stage='bio5_11100_loaded', m1_keys=len(bio5_m1_km), m2_keys=len(bio5_m2_sc), m3_keys=len(bio5_m3_sc), w=a.bio5_w)",
+                      "    if bio5_m1_km or bio5_m2_sc or bio5_m3_sc or bio5_m6_sc:\n        log(stage='bio5_11100_loaded', m1_keys=len(bio5_m1_km), m2_keys=len(bio5_m2_sc), m3_keys=len(bio5_m3_sc), m6_keys=len(bio5_m6_sc), w=a.bio5_w)", 'm6 log')
+        cf_new = sub1(cf_new, "if a.bio5_w > 0.0 and (bio5_m1_km or bio5_m2_sc or bio5_m3_sc):", "if a.bio5_w > 0.0 and (bio5_m1_km or bio5_m2_sc or bio5_m3_sc or bio5_m6_sc):", 'm6 gate')
+        _i = ' ' * 32
+        cf_new = sub1(cf_new, f"{_i}_v3 = bio5_m3_sc.get(_ck)\n{_i}if _v3 is not None:\n{_i}    _d_tot += a.bio5_w * _v3\n",
+                      f"{_i}_v3 = bio5_m3_sc.get(_ck)\n{_i}if _v3 is not None:\n{_i}    _d_tot += a.bio5_w * _v3\n{_i}_v6 = bio5_m6_sc.get(_ck)\n{_i}if _v6 is not None:\n{_i}    _d_tot += a.bio5_w * _v6\n", 'm6 term')
+        cf_new = sub1(cf_new, "'bio5_w': float(a.bio5_w),", "'bio5_w': float(a.bio5_w), 'bio5_m6_keys': len(bio5_m6_sc),", 'm6 report')
     cf_new = sub1(cf_new, LOOP_OLD, LOOP_NEW, 'top60 loop'); cf_new = sub1(cf_new, DETAIL_OLD, DETAIL_NEW, 'top60 detail')
     for old, new, name in ((pci_old, pci_new, 'pci'), (cf_old, cf_new, 'casmi_final')):
         compile(new, name, 'exec'); c1 = sub1(c1, repr(old), repr(new), f'embedded {name}')
     nb['cells'][1]['source'] = c1.splitlines(True)
     c5 = ''.join(nb['cells'][5]['source'])
     if not PARITY:
-        c5 = sub1(c5, "'--bio5-w','0.28',", f"'--bio5-w','{M1_NEW}','--e5-weights','{W_NEW}','--bio5-m234-dir',str(BIO5_M234),'--bio5-m6',str(BIO5_M6),", 'args')
+        c5 = sub1(c5, "'--bio5-w','0.28',", f"'--bio5-w','{M1_NEW}','--e5-weights','{W_NEW}','--bio5-m234-dir',str(BIO5_M234)," + ("'--bio5-m6',str(BIO5_M6)," if USE_M6 else ''), 'args')
     c5 = sub1(c5, f'"casmi_final.py": "{sha(cf_old.encode())}"', f'"casmi_final.py": "{sha(cf_new.encode())}"', 'manifest cf')
     c5 = sub1(c5, f'"polars_catalogue_inference.py": "{sha(pci_old.encode())}"', f'"polars_catalogue_inference.py": "{sha(pci_new.encode())}"', 'manifest pci')
     nb['cells'][5]['source'] = c5.splitlines(True)
     c3 = ''.join(nb['cells'][3]['source'])
     c3 = sub1(c3, "BIO5_M234=None", "BIO5_M234=next(p.parent for p in INPUT.rglob('m3_molecule_alphafold.parquet') if 'bio5-m234' in str(p) or 'bio5_m234' in str(p))\n"
-              f"for _n,_h in {SHAS!r}.items():\n    assert hashlib.file_digest((BIO5_M234/_n).open('rb'),'sha256').hexdigest()==_h,'BIO5 M2/M3 hash mismatch: '+_n\n"
-              "BIO5_M6=next(p for p in INPUT.rglob('m6_mnxref.parquet') if 'mnxref' in str(p))\n"
-              f"assert hashlib.file_digest(BIO5_M6.open('rb'),'sha256').hexdigest()=={ARGS.m6_sha!r},'M6 MNXref hash mismatch'", 'bio5 paths')
+              f"for _n,_h in {SHAS!r}.items():\n    assert hashlib.file_digest((BIO5_M234/_n).open('rb'),'sha256').hexdigest()==_h,'BIO5 M2/M3 hash mismatch: '+_n"
+              + ("\nBIO5_M6=next(p for p in INPUT.rglob('m6_mnxref.parquet') if 'mnxref' in str(p))\n"
+                 f"assert hashlib.file_digest(BIO5_M6.open('rb'),'sha256').hexdigest()=={ARGS.m6_sha!r},'M6 MNXref hash mismatch'" if USE_M6 else ''), 'bio5 paths')
     nb['cells'][3]['source'] = c3.splitlines(True)
     c4 = ''.join(nb['cells'][4]['source'])
     import ast as _a0
     _node = next(n for n in _a0.parse(c4).body if isinstance(n, _a0.Assign) and any(isinstance(t, _a0.Name) and t.id == 'source_registry' for t in n.targets))
-    _seg = _a0.get_source_segment(c4, _node.value); _reg = _a0.literal_eval(_node.value); assert MSP not in _reg and M6K not in _reg and M234 in _reg; _reg[MSP] = MSP_ENTRY; _reg[M6K] = M6_ENTRY
+    _seg = _a0.get_source_segment(c4, _node.value); _reg = _a0.literal_eval(_node.value); assert MSP not in _reg and M6K not in _reg and M234 in _reg; _reg[MSP] = MSP_ENTRY
+    if USE_M6:
+        _reg[M6K] = M6_ENTRY
     c4 = sub1(c4, _seg, repr(_reg), 'registry literal')
-    c4 = sub1(c4, "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', 'competition:", f"'develuse/casmi26-fpnet-v7-node2-a5000-20261128', {M234!r}, {M6K!r}, {MSP!r}, 'competition:", 'in-run refs')
+    c4 = sub1(c4, "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', 'competition:", "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', " + f"{M234!r}, " + (f"{M6K!r}, " if USE_M6 else '') + f"{MSP!r}, 'competition:", 'in-run refs')
     nb['cells'][4]['source'] = c4.splitlines(True)
-    post = (V35/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((V35/'msp_score.py').read_text())).replace('__V26E_FP__', repr((HERE/'v34a_top5_fingerprint.json').read_text())).replace("'065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e21'   # V26e commit output (ref 59042373)", "'8eb20db9e72741fcb0376204158ef2d8e499df24a57059958a1629c932cb97f9'   # V34a CPU commit output (ref 59218818)").replace('__MODELS__', repr(MODELS))
+    post = (V35/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((V35/'msp_score.py').read_text())).replace('__V26E_FP__', repr((HERE/('v34a_top5_fingerprint.json' if USE_M6 else 'v33a_top5_fingerprint.json')).read_text())).replace("'065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e21'   # V26e commit output (ref 59042373)", ("'8eb20db9e72741fcb0376204158ef2d8e499df24a57059958a1629c932cb97f9'   # V34a CPU commit output (ref 59218818)" if USE_M6 else "'251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496'   # V33a CPU commit output (ref 59219019)")).replace('__MODELS__', repr(MODELS))
     compile(post, 'cell6', 'exec')
     nb['cells'].append({'cell_type': 'code', 'execution_count': None, 'metadata': copy.deepcopy(nb['cells'][5].get('metadata', {})), 'outputs': [], 'source': post.splitlines(True)})
     for k in (0, 2, 3):
@@ -127,10 +135,13 @@ def main():
             compile(''.join(c['source']), f'cell{i}', 'exec')
     chk = embedded(''.join(nb['cells'][1]['source'])); assert chk['polars_catalogue_inference.py'] == pci_new and chk['casmi_final.py'] == cf_new
     assert all(chk[n] == files[n] for n in files if n not in ('polars_catalogue_inference.py', 'casmi_final.py')), 'other embedded file changed'
-    meta.update(id=f'develuse/{SLUG}', title=TITLE, is_private=True, enable_gpu=True, enable_internet=False); meta['kernel_sources'] = list(meta.get('kernel_sources', [])) + [M234, M6K, MSP]
+    meta.update(id=f'develuse/{SLUG}', title=TITLE, is_private=True, enable_gpu=True, enable_internet=False); meta['kernel_sources'] = list(meta.get('kernel_sources', [])) + ([M234, M6K, MSP] if USE_M6 else [M234, MSP])
     OUT_DIR.mkdir(parents=True, exist_ok=True); p = OUT_DIR/'notebook.ipynb'
     p.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8'); (OUT_DIR/'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
-    reg = json.loads((BASE_DIR/'source_registry.json').read_text()); reg[MSP] = MSP_ENTRY; reg[M6K] = M6_ENTRY; (OUT_DIR/'source_registry.json').write_text(json.dumps(reg, indent=1) + '\n')
+    reg = json.loads((BASE_DIR/'source_registry.json').read_text()); reg[MSP] = MSP_ENTRY
+    if USE_M6:
+        reg[M6K] = M6_ENTRY
+    (OUT_DIR/'source_registry.json').write_text(json.dumps(reg, indent=1) + '\n')
     refs = list(meta['dataset_sources']) + list(meta.get('kernel_sources', [])) + [f'competition:{s}' for s in meta.get('competition_sources', [])]
     import ast as _ast
     _call = next(n for n in _ast.walk(_ast.parse(c4)) if isinstance(n, _ast.Call) and getattr(n.func, 'attr', '') == 'validate_sources')

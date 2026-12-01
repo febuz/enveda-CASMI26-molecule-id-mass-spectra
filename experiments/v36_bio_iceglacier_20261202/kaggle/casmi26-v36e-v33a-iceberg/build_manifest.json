@@ -1,0 +1,22 @@
+{
+  "candidate": "V36e-V33a-ICEBERG",
+  "kernel_slug": "casmi26-v36e-v33a-iceberg",
+  "notebook_sha256": "20309fe92c42274242e45c6a300f45b00a47293cd090ef479784e019b85330a7",
+  "registry_path": "experiments/v36_bio_iceglacier_20261202/kaggle/casmi26-v36e-v33a-iceberg/source_registry.json",
+  "registry_sha256": "4bdb34943a6cfc5d4e1074c1bba58166b70c1be8b63fa58381d1bcdf475b2a22",
+  "base": "V26e nb 62d3bbe7 (public 0.381, ref 59042373)",
+  "casmi_final_sha256": "ce80135937f4f03dc8e74482fb5b81e36fd758eac37ea2f3f881d5ba9bbed63c",
+  "polars_catalogue_inference_sha256": "fc7e0c2e451f3dd4f9cc06bf658e7b155b4369c67c7b0f1d2cd380f995045060",
+  "e5_weights": "0.40,0.20,0.15,0.10,0.15",
+  "bio5_w": "0.28",
+  "parity_kernel": false,
+  "variant": "e",
+  "msp_env": "develuse/casmi26-msp-env",
+  "msp_env_tar_sha256": "241bc3001bffafd9db296a1444e56a36b52aab3ef67aba99ae360eaeb0196a73",
+  "parity_gate": "commit run: rank 1 equal to V26e for all 400 and top-5 sets equal for >= 398 (v26e_top5_fingerprint.json)",
+  "gpu": true,
+  "baseline_delta_guard": "passed (cells 6+ identical; official_key, E5 flag, BIO5_M234 path+hash check, in-run refs, args, labels)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}
