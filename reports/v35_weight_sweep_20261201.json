@@ -1,0 +1,361 @@
+{
+ "what": "V35 offline read (Claude, 01-12; issue #15): ICEBERG + GLACIER same-formula re-rank on FRESHDEV, fixed V27b fusion weights (no tuning):",
+ "groups": 600,
+ "coverage_truth_groups": {
+  "ice": null,
+  "gl": null
+ },
+ "n_truth_in_top60": 496,
+ "arms": {
+  "ice05": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.02024,
+     "class3": 0.02644
+    },
+    "d_wcomp": 0.01859,
+    "d_wc2": 0.01642,
+    "lo90": 0.01183,
+    "hi90": 0.02559,
+    "rank1_wins": 7,
+    "rank1_losses": 1
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.01943,
+     "class3": 0.04787
+    },
+    "d_wcomp": 0.03022,
+    "d_wc2": 0.02026,
+    "lo90": 0.01909,
+    "hi90": 0.04216,
+    "rank1_wins": 6,
+    "rank1_losses": 1
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.0214,
+     "class3": 0.00228
+    },
+    "d_wcomp": 0.00553,
+    "d_wc2": 0.01223,
+    "lo90": -0.00119,
+    "hi90": 0.01282,
+    "rank1_wins": 1,
+    "rank1_losses": 0
+   }
+  },
+  "ice10": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.0143,
+     "class3": 0.03925
+    },
+    "d_wcomp": 0.02445,
+    "d_wc2": 0.01571,
+    "lo90": 0.01472,
+    "hi90": 0.03463,
+    "rank1_wins": 13,
+    "rank1_losses": 4
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.01649,
+     "class3": 0.06445
+    },
+    "d_wcomp": 0.03875,
+    "d_wc2": 0.02196,
+    "lo90": 0.02271,
+    "hi90": 0.05556,
+    "rank1_wins": 10,
+    "rank1_losses": 3
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.01114,
+     "class3": 0.01084
+    },
+    "d_wcomp": 0.00819,
+    "d_wc2": 0.00829,
+    "lo90": -0.00101,
+    "hi90": 0.01777,
+    "rank1_wins": 3,
+    "rank1_losses": 1
+   }
+  },
+  "ice20": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": -0.01813,
+     "class3": 0.03292
+    },
+    "d_wcomp": 0.01448,
+    "d_wc2": -0.00339,
+    "lo90": 0.00209,
+    "hi90": 0.02657,
+    "rank1_wins": 14,
+    "rank1_losses": 16
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": -0.01603,
+     "class3": 0.06572
+    },
+    "d_wcomp": 0.03294,
+    "d_wc2": 0.00433,
+    "lo90": 0.01151,
+    "hi90": 0.05394,
+    "rank1_wins": 12,
+    "rank1_losses": 12
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": -0.02114,
+     "class3": -0.00407
+    },
+    "d_wcomp": -0.00646,
+    "d_wc2": -0.01244,
+    "lo90": -0.01774,
+    "hi90": 0.00425,
+    "rank1_wins": 2,
+    "rank1_losses": 4
+   }
+  },
+  "icegl05": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.01633,
+     "class3": 0.04128
+    },
+    "d_wcomp": 0.02597,
+    "d_wc2": 0.01724,
+    "lo90": 0.01674,
+    "hi90": 0.03574,
+    "rank1_wins": 11,
+    "rank1_losses": 5
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.02731,
+     "class3": 0.07279
+    },
+    "d_wcomp": 0.0455,
+    "d_wc2": 0.02958,
+    "lo90": 0.02919,
+    "hi90": 0.061,
+    "rank1_wins": 10,
+    "rank1_losses": 3
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.00052,
+     "class3": 0.00575
+    },
+    "d_wcomp": 0.00326,
+    "d_wc2": 0.00143,
+    "lo90": -0.00529,
+    "hi90": 0.01223,
+    "rank1_wins": 1,
+    "rank1_losses": 2
+   }
+  },
+  "icegl10": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": -0.0053,
+     "class3": 0.03673
+    },
+    "d_wcomp": 0.01914,
+    "d_wc2": 0.00443,
+    "lo90": 0.00666,
+    "hi90": 0.0314,
+    "rank1_wins": 14,
+    "rank1_losses": 14
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.01158,
+     "class3": 0.07197
+    },
+    "d_wcomp": 0.0419,
+    "d_wc2": 0.02077,
+    "lo90": 0.02091,
+    "hi90": 0.06234,
+    "rank1_wins": 13,
+    "rank1_losses": 9
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": -0.0296,
+     "class3": -0.00302
+    },
+    "d_wcomp": -0.00758,
+    "d_wc2": -0.01688,
+    "lo90": -0.01904,
+    "hi90": 0.00413,
+    "rank1_wins": 1,
+    "rank1_losses": 5
+   }
+  },
+  "ice10gl05": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.01329,
+     "class3": 0.0466
+    },
+    "d_wcomp": 0.02829,
+    "d_wc2": 0.01663,
+    "lo90": 0.01709,
+    "hi90": 0.04005,
+    "rank1_wins": 15,
+    "rank1_losses": 8
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.02636,
+     "class3": 0.0833
+    },
+    "d_wcomp": 0.05108,
+    "d_wc2": 0.03116,
+    "lo90": 0.03206,
+    "hi90": 0.0703,
+    "rank1_wins": 13,
+    "rank1_losses": 5
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": -0.00551,
+     "class3": 0.00523
+    },
+    "d_wcomp": 0.00177,
+    "d_wc2": -0.00199,
+    "lo90": -0.00874,
+    "hi90": 0.01214,
+    "rank1_wins": 2,
+    "rank1_losses": 3
+   }
+  },
+  "icegl20": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": -0.03486,
+     "class3": 0.04014
+    },
+    "d_wcomp": 0.01511,
+    "d_wc2": -0.01115,
+    "lo90": 0.00073,
+    "hi90": 0.02945,
+    "rank1_wins": 18,
+    "rank1_losses": 25
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": -0.02475,
+     "class3": 0.08537
+    },
+    "d_wcomp": 0.042,
+    "d_wc2": 0.00346,
+    "lo90": 0.01828,
+    "hi90": 0.06528,
+    "rank1_wins": 17,
+    "rank1_losses": 17
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": -0.04942,
+     "class3": -0.01085
+    },
+    "d_wcomp": -0.01585,
+    "d_wc2": -0.02935,
+    "lo90": -0.02929,
+    "hi90": -0.00308,
+    "rank1_wins": 1,
+    "rank1_losses": 8
+   }
+  }
+ }
+}

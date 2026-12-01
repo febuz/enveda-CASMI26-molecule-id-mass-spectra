@@ -6125,3 +6125,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Windows:** V36a [0.375; 0.418], V36c [0.375; 0.412].
   * **Target and adoption.** The owner target for 02-12 is > 0.40; adoption still only at ≥ 0.385.
   * **Submission (02-12).** Needs COMPLETE, a strict output audit, ICE/GL ≥ 90% scored, a reviewer GO or an explicit owner GO, a green dry-run, and V33a/V34a/V35a scores read first. If V34a or V35a scores below V26e, its layer is reconsidered before V36 goes in.
+
+* *ICEBERG/GLACIER fusion-weight sweep on FRESHDEV (exploratory, post hoc; no candidate changed)* (Claude, 01-12, 22:04 UTC; issue #15; reports/v35_weight_sweep_20261201.json).
+
+  * **Result** (W_COMP; class 2; rank-1 wins/losses; not-in-MSG stratum):
+
+    | weights (ICE / GL) | all | class 2 | wins / losses | not in MSG |
+    |---|---|---|---|---|
+    | 0.5 / 0 | +0.019 | +0.020 | 7 / 1 | +0.006 |
+    | 1.0 / 0 | +0.024 | +0.014 | 13 / 4 | +0.008 |
+    | 2.0 / 0 | +0.015 | −0.018 | — | −0.007 |
+    | **0.5 / 0.5 (pre-registered)** | **+0.026** | **+0.016** | — | **+0.003** |
+    | 1.0 / 0.5 | +0.028 | +0.013 | — | +0.002 |
+    | 1.0 / 1.0 | +0.019 | −0.005 | — | −0.008 |
+    | 2.0 / 2.0 | +0.015 | −0.035 | — | −0.016 |
+
+  * **Reading.** The pre-registered 0.5/0.5 is near the class-2 optimum. Heavier weights trade class 2 and the not-in-MSG stratum for memorised MSG molecules, which is the pattern that lost on the LB before. **No heavier-weight variant is built.**
