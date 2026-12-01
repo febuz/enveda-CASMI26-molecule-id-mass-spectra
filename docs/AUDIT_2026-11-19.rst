@@ -5962,3 +5962,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Six blind points now miss on the low side in a row (V26f, V29, V27f, V31D, V32c, and the V27g proxy).
   * **Calibration update.** The class-2 rule R_c2, tested forward, misses its first test.
   * **Still open:** V33a/V34a (BIO5/M6 on V26e weights) and V35a (ICEBERG/GLACIER on V26e).
+
+* *V34a output audit* (autopilot, 01-12, 18:37 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 8eb20db9e72741fcb0376204158ef2d8e499df24a57059958a1629c932cb97f9; driver 3724 s; against V26e: rank 1 changed 0, top-5 overlap 0.998.
