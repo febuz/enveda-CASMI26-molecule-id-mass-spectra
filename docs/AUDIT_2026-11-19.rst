@@ -6053,3 +6053,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * submission_audit.cas9_x7: ok > 0 and fail ≤ 10% of molecules.
     * A reviewer GO or an explicit owner GO; dry-run green; before 23:40Z.
   * **Adoption** only at LB ≥ 0.385.
+
+* *Owner GO for V35a v3 and V28b* (Claude, 01-12, 19:50 UTC; issue #15).
+
+  * **Owner in chat:** "Bij deze beiden GO!". This covers V35a v3 (ICEBERG + GLACIER with the synchronised _promote of 680b0c7; nb a0fdafe8; push waits for a free GPU session) and V28b (CAS9 X7; nb 81bd41fc; running).
+  * **Autopilots.** Both take the owner route as soon as their own output audit is green.
+    * V35a requires strict CSV = detail, v35_applied, and ICE/GL ≥ 90%.
+    * V28b requires cas9_x7 ok > 0 and fail ≤ 10%.
+  * **Still required:** a green node2 dry-run, before 23:40Z. A Codex NO-GO on the exact version still stops the submission.
+  * **Quota.** 3/5 used (V32c, V34a, V33a), so these two fill the day.
