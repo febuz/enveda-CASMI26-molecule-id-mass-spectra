@@ -5978,3 +5978,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Implementation.** --owner-fallback 22:30 in autopilot_v34/v35. The autopilots were restarted with --resume (#1143, #1186). The submission record states "review replaced by owner authorization".
 
 * *V34a output bound* (autopilot, 01-12, 18:37 UTC; issue #15). Nearest scored output V26e, bound 0.0246 (> 0.005); reports/output_bound_v34a_20261201.json.
+
+* *V34a submitted* (autopilot, 01-12, 18:40 UTC; issue #15). **Kaggle ref 59218818**; kernel develuse/casmi26-v34a-v33a-mnxref-m6 v1, SHA 38b14672fe66150032df8f901b9a12961c8d2a6bb03a095ebaf4d53e1848d9c5. Dry-run 29/29 green; review GO codex #1192. Pre-registered: R_c2 +1 (LB >= 0,385), R_F 0,387 (AUDIT 71c4448); window [0.372; 0.394]; adopt only at >= 0.385.
