@@ -65,6 +65,9 @@ def canonical(smiles):
             'mass': rdMolDescriptors.CalcExactMolWt(mol)}
 
 
+ACTION_AUDIT = {'fragment_products': 0, 'unsupported_products': 0}
+
+
 def actions(smiles):
     """Connected products of single nonaromatic bond cuts, limited prototype."""
     mol = Chem.MolFromSmiles(smiles)
@@ -73,7 +76,12 @@ def actions(smiles):
         if bond.GetIsAromatic() or bond.IsInRing():
             continue
         cut = Chem.FragmentOnBonds(mol, [bond.GetIdx()], addDummies=False)
-        for fragment in Chem.GetMolFrags(cut, asMols=True, sanitizeFrags=True):
+        for fragment in Chem.GetMolFrags(cut, asMols=True, sanitizeFrags=False):
+            ACTION_AUDIT['fragment_products'] += 1
+            status = Chem.SanitizeMol(fragment, catchErrors=True)
+            if status != Chem.SanitizeFlags.SANITIZE_NONE:
+                ACTION_AUDIT['unsupported_products'] += 1
+                continue
             mass = rdMolDescriptors.CalcExactMolWt(fragment) + 1.007276466621
             heavy = fragment.GetNumHeavyAtoms()
             hetero = sum(a.GetAtomicNum() not in (1, 6) for a in fragment.GetAtoms())
@@ -103,6 +111,7 @@ def summary(rows, baseline, seed=37041):
 
 def run_variant(version, records, output, epochs, budget, teacher_path=None, extra_path=None):
     started = time.monotonic()
+    ACTION_AUDIT.update(fragment_products=0, unsupported_products=0)
     random.seed(37)
     np.random.seed(37)
     torch.manual_seed(37)
@@ -321,6 +330,7 @@ def run_variant(version, records, output, epochs, budget, teacher_path=None, ext
               'seconds': time.monotonic()-started, 'device': str(device), 'rdkit': rdBase.rdkitVersion,
               'epochs_requested': epochs, 'encoder_epochs_completed': len(losses),
               'training_identities': len(train_keys), 'generation': generation,
+              'fragment_action_audit': dict(ACTION_AUDIT),
               'teacher_training_identities': len(teachers),
               'extra_training_identities': len(extra_keys & set(teachers)),
               'glacier_pretraining_status': 'provided' if teachers else 'not_tested',

@@ -66,3 +66,36 @@ fragmenten. Dat is een chemische proxy, geen gevalideerde modellering van alle
 ionfragmentatiepaden. Een kleine pilot kan juist uitwijzen dat generatie vrijwel
 geen geldige massa-passende nieuwe structuren oplevert. Dat resultaat moet worden
 behouden, niet verborgen door een fallback-rangschikscore.
+
+## Aanvullende strategie na de eerste meting
+
+1. **V37 behoudt de sterke beginscore.** De volgende rangschikker leert een
+   begrensde correctie op FPNet/V26e in plaats van de bestaande score volledig te
+   vervangen. Vergelijk fragmentkenmerken aan/uit en een model zonder spectrum.
+   Kies de correctiesterkte uitsluitend op gegroepeerde DEV-OOF voorspellingen.
+2. **V38 krijgt een bruikbare molecuulprior.** Train een eigen kleine decoder op
+   een grotere toegestane structuurset of audit eerst de oorspronkelijke LM-weights.
+   Kalibreer fingerprint-onzekerheid op DEV. Meet per extra GPU-minuut hoeveel
+   nieuwe correcte metrische identiteiten binnen het massavenster verschijnen.
+3. **V39 voorkomt verspilde generatie.** Voeg SAFE/bloktokenisatie en aantoonbare
+   massagrenzen voor gedeeltelijke producten toe. Controleer geldigheid en massa
+   vóór dure rangschikking. De niet-commerciële oudergewichten blijven uitgesloten.
+4. **V40 scheidt architectuur van extra data.** Vergelijk dezelfde encoder met
+   echte spectra, met simulaties van dezelfde moleculen en met extra moleculen.
+   Schaal na een gunstige gepaarde proef van 64 naar 5.000 en daarna 50.000
+   toegestane extra structuren. Audit ook overlap van oudermodel-training,
+   simulatorfouten en instrument-/energieverschillen. Een held-out-vrije
+   simulatieaanvraag bewijst geen held-out-vrije opleiding van het oudermodel.
+5. **V41 leert eerst een nuttige correctie.** Breid één knip uit naar een begrensde
+   DAG met hoogstens 100 knopen. Vergelijk geleerde actie- en stopkansen met vaste
+   regels, willekeurige gewichten en GLACIER, bij dezelfde kandidaatpool en tijd.
+
+Alle schaalstappen vereisen vooraf vastgezette data en meetregels. De beste
+pilotarm wordt pas competitiekandidaat na verse bevestiging en een volledige
+V26e-vergelijking. De oorspronkelijke R3-panelencoders en hun trainingsuitsluitingen
+zijn in deze kleine proef niet opnieuw geaudit. De pilot is dus geen onafhankelijke
+bevestiging van de volledige historische keten.
+
+Voor de paper bouwt `build_book.py` een volledige v74 uit het bestaande volledige
+v73-DOCX en hoofdstuk 132. Het basebestand en zijn SHA256 staan in het evidencebestand.
+De render is op node2 gecontroleerd. De paper bevat geen afgeleide officiële score.

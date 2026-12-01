@@ -65,3 +65,24 @@ R3DEV en R3HOLD zijn eerder onderzochte cohorten. Deze proef maakt daarvan geen 
 De eerste oplevering bevat vijf eigen uitvoerpaden, afzonderlijke configuraties, een bron- en beschikbaarheidsaudit, een gedeeld uitvoercontract en een private Kaggle-notebook voor de korte pilots. De notebook bewaart fouten per variant en stopt met een foutstatus wanneer een verplichte uitvoerstap mislukt. Modelkwaliteit, volledige architectuurreproductie en officiële scoreverbetering zijn afzonderlijke nog te bewijzen claims.
 
 Na de korte proef wordt iedere arm beoordeeld op de combinatie van dekking, rangschikking, tijd en herleidbaarheid. V37 kan snel een gerichte fragmentablatie opleveren. V38 en V39 hebben vooral waarde wanneer ze geldige nieuwe structuren binnen de massa-eis genereren. V40 rechtvaardigt een grotere extra dataset wanneer de gecontroleerde simulatievergelijking positief uitvalt. V41 wordt pas uitgebreid wanneer geleerde acties aantoonbaar bijdragen boven vaste fragmentregels. Alle vijf ontwikkellijnen blijven afzonderlijk bestaan, ook wanneer een eerste kleine uitvoering een negatief resultaat oplevert.
+
+## Eerste CPU-proef en consequenties
+
+De eerste private Kaggle CPU-uitvoering, notebookversie 1, heeft op 1 december 2026 vier modelarmen voltooid. Na spectrumselectie blijven 88 TRAIN-, 21 DEV- en 25 HOLD-identiteiten over. De extra structuurset bevat 64 afzonderlijke TRAIN-identiteiten. Het datamanifest meldt nul canonieke overlap en nul onopgeloste InChI-structuren. De onderstaande scores zijn conditionele MRR@25 op de labelvrije shortlist. Zij zijn geen officiële CASMI-scores en vormen geen onafhankelijke bevestiging van de volledige historische FPNet-keten.
+
+| Arm | R3DEV MRR@25 | R3HOLD MRR@25 | Uitkomst eerste uitvoering |
+|---|---|---|---|
+| FPNet, oorspronkelijke shortlistvolgorde | 0,16249 | 0,09155 | Gepaarde referentie |
+| V37, eigen fragmentrangschikker | 0,01245 | 0,01253 | Lager dan de referentie |
+| V38, fingerprint en autoregressieve decoder | 0,00873 | 0,05276 | Geen nieuwe massa-passende kandidaten |
+| V39, fingerprint en denoising-decoder | 0,00873 | 0,05276 | Geen nieuwe massa-passende kandidaten |
+| V40, encoder met gemaskeerde views | 0,00573 | 0,04933 | Simulaties nog niet uitgevoerd |
+| V41, eenbindingsfragmentmodel | Niet gemeten | Niet gemeten | Gestopt bij een niet-saneerbaar aromatisch fragment |
+
+V38 genereerde 230 producten waarvan er drie door RDKit konden worden gelezen. V39 leverde twee leesbare producten uit 230 pogingen. Geen van deze producten voldeed aan het massavenster. Hun gelijke rangschikscores zijn daardoor verklaarbaar. Beide armen gebruiken dezelfde kleine fingerprint-encoder en hebben in deze proef geen extra kandidaten kunnen toevoegen. Dit is bewijs dat deze zeer kleine decoders nog onvoldoende bruikbare molecuulkennis hebben geleerd.
+
+De gepaarde 95%-intervallen voor het DEV-verschil met FPNet liggen voor alle vier voltooide armen volledig onder nul. Voor V37 geldt dat ook op HOLD. De HOLD-intervallen voor V38, V39 en V40 bevatten nul. Geen arm voldoet hiermee aan de verbeterpoort. De oorspronkelijke shortlistdekking bedraagt gemiddeld 0,59524 op DEV en 0,36 op HOLD. Een deel van het probleem blijft dus dat de waarheid ontbreekt in deze beperkte kandidaatpool.
+
+De V41-fout is gebruikt om de behandeling van onondersteunde fragmentproducten te corrigeren. De aangepaste code saneert producten afzonderlijk, sluit niet-saneerbare producten uit en telt deze gevallen. Deze wijziging is gericht op technische uitvoerbaarheid. Zij bewijst geen chemische volledigheid of scoreverbetering. Een tweede private Kaggle CPU-uitvoering is gestart. De GLACIER-simulatiestap en de vergelijking met extra moleculen krijgen pas een gemeten status wanneer hun eigen uitvoer en hashes zijn gecontroleerd.
+
+Deze eerste meting wijzigt de ontwikkelstrategie. V37 moet eerst leren een begrensde correctie op een sterke beginscore te geven. V38 heeft een grotere toegestane molecuulprior en gekalibreerde fingerprint-hypothesen nodig. V39 moet ongeldige of onhaalbare producten eerder tijdens de zoekprocedure afwijzen. V40 vereist aparte vergelijkingen voor maskering, simulaties van dezelfde moleculen en extra moleculen. V41 moet eerst aantonen dat geleerde acties meer toevoegen dan vaste fragmentregels. GPU-validatie van deze nieuwe implementaties is nog open doordat beide Kaggle batch-GPU-sessies bezet waren. Colab-validatie is eveneens nog open. Geen van deze onderzoeksarmen is op grond van deze proef vrijgegeven voor een officiële inzending.

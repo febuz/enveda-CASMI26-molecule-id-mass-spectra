@@ -1,0 +1,57 @@
+{
+  "version": "V39",
+  "status": "prototype_pilot_completed",
+  "seed": 37,
+  "code_sha256": "26d42caa226aaedd4fbe187abb3c15abfd09b925e335858a80e2b309eb6a680e",
+  "seconds": 32.48032390599997,
+  "device": "cpu",
+  "rdkit": "2026.03.3",
+  "epochs_requested": 60,
+  "encoder_epochs_completed": 60,
+  "training_identities": 88,
+  "generation": {
+    "attempted": 230,
+    "valid": 2,
+    "mass_accepted": 0,
+    "new_metric_keys": 0
+  },
+  "teacher_training_identities": 0,
+  "extra_training_identities": 0,
+  "glacier_pretraining_status": "not_tested",
+  "colab_tested": false,
+  "official_score": null,
+  "results": {
+    "R3DEV": {
+      "identities": 21,
+      "panels": 54,
+      "mrr25": 0.00873015873015873,
+      "baseline_mrr25": 0.1624905517762661,
+      "candidate_recall": 0.5952380952380952,
+      "top1": 0.0,
+      "delta": -0.15376039304610734,
+      "delta_ci95": [
+        -0.26606859410430844,
+        -0.06386054421768714
+      ],
+      "baseline": "FPNet64 original order",
+      "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+    },
+    "R3HOLD": {
+      "identities": 25,
+      "panels": 63,
+      "mrr25": 0.05276190476190476,
+      "baseline_mrr25": 0.09154970760233919,
+      "candidate_recall": 0.36,
+      "top1": 0.04,
+      "delta": -0.03878780284043442,
+      "delta_ci95": [
+        -0.1536454887218045,
+        0.08072424812030063
+      ],
+      "baseline": "FPNet64 original order",
+      "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+    }
+  },
+  "release_status": "research_only_requires_fresh_grouped_confirmation_and_V26e_comparison",
+  "checkpoint_sha256": "e3fb544268319deb44fe78867566e7c775e17c27c7b151d05303c92ae7ac298a"
+}
