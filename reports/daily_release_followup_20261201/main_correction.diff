@@ -1,0 +1,32 @@
+commit 1719dcb905c35810b4d9cd0c92104ab24afeaa3c
+Author: Deve Luse <6569102+febuz@users.noreply.github.com>
+Date:   Tue Dec 1 16:17:07 2026 +0100
+
+    AUDIT correction: output bound is a placeholder-test statement, not an LB bound; V32a/V32b withdrawal premise retracted (#15)
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/docs/AUDIT_2026-11-19.rst b/docs/AUDIT_2026-11-19.rst
+index 328f6b8..d3c5600 100644
+--- a/docs/AUDIT_2026-11-19.rst
++++ b/docs/AUDIT_2026-11-19.rst
+@@ -5889,3 +5889,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer
+ * *V34a output audit* (autopilot, 01-12, 15:15 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 8eb20db9e72741fcb0376204158ef2d8e499df24a57059958a1629c932cb97f9; driver 3724 s; against V26e: rank 1 changed 0, top-5 overlap 0.998.
+ 
+ * *V34a output bound* (autopilot, 01-12, 15:15 UTC; issue #15). Nearest scored output V26e, bound 0.0246 (> 0.005); reports/output_bound_v34a_20261201.json.
++
++* *Correction: the output bound says nothing about the LB; V32a/V32b were withdrawn on a false premise* (Claude, 01-12, 15:17 UTC; issue #15).
++
++  * **Fact.** The visible test is a copy of enveda-180 train (A:211, A:1944–1945, A:4265). The hidden test has about 400 other molecules and about 1,500 timsTOF spectra. Kaggle reruns the notebook on the hidden test, so every commit output (and every downloaded submission.csv) is a placeholder output.
++  * **Consequence.** The bound of f2cc321 only bounds differences on the placeholder, not on the LB. The "0 violations over 91 pairs" was uninformative: every bound there was ≥ 0.08. The V22 pair is a direct counterexample: identical placeholder outputs, yet LB 0.349 vs 0.353. I wrongly attributed that to degraded runs.
++  * **Retracted:**
++    * (a) "LB fixed by arithmetic" for V32a and V32b. Their LB was not determined, and their withdrawal was a wrong decision.
++    * (b) The standing pre-submit check. The autopilots now log the bound as a code-path diagnostic only (94caacc); V33a's autopilot was restarted with --resume.
++    * (c) The "output-level decomposition" of V27f (M1 0.42 changes no rank 1; the E5 weights explain −0.010). It holds on the placeholder only.
++    * (d) The post-hoc note that later versions differ in ≤ 30 rank-1 positions.
++    * (e) The output part of the V27g withdrawal. V27g and V31D share the A2 rankers, so a similar LB is plausible but not shown.
++    * The thread register's rank-1 counts (docs/DRAAD_REGISTER_2026-12-01.md) are placeholder counts, so verdicts that lean on them are weakened.
++  * **Still valid.** The public LB uses about 31% of the hidden test (≈ 124 molecules), and one molecule is worth at most 0.008. LB differences of ±0.004–0.010 are therefore one or two molecules. This does not depend on outputs.
++  * **Status.**
++    * V32a/V32b: claims released, not submitted. Pre-registration 49810fa still stands if the owner wants them as probes tomorrow.
++    * V34a's "rank 1 unchanged against V26e" is a placeholder statement. The placeholder is mostly library-locked (train copy), so it says nothing about BIO5/M6 on the hidden test.
