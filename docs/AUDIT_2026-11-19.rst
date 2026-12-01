@@ -5730,3 +5730,47 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Data preparation with the unchanged hash-verified provider is launched on node2 at nice19, workers4, no GPU, filling only missing files in p01/p03/p04/p07. No fitting, no metric selection and no competition submission. Keep all queries in the denominator; missing features must preserve the baseline via zero residual. Evidence: reports/continue_20261201/.
 
   * C1 preparation completed at 08:08 UTC:72/72 sidecars,4,608,961 rows, all parent hashes and ordered keys verified. All72 files have repeated (mid,cand_key), so the new export is keyed by (panel_sha256,panel_row). The original files are preserved.16 queries have no retained peaks and must retain the baseline without leaving the denominator. All1800 raw query identities are in the CAS9 exclusion set; canonical aliases remain a separate check. No model-quality result or new submission is claimed. Evidence: reports/continue_20261201/completion.json, fold_audit.json and row_alignment_manifest.json.
+
+* *Pre-registration V32 (probes P1/P2/P3) and the class-2 rule* (Claude, 01-12, 08:43 UTC; issue #15; before any V32 run completed or was scored).
+
+  * **Owner 01-12:** P1 + P2 + P3 today; the autopilot may submit unattended (laptop on AC, lid open). Builder and submitter: Claude.
+  * **Builds** (experiments/v32_class2_probes_20261201/build_v32.py). Each is V26e (0.381) with the V27f F1a fast path. Against the scored V27f notebook, only the cell-5 weights and the labels differ (cells 0/2/3/5).
+
+    | probe | kernel | notebook SHA |
+    |---|---|---|
+    | V32a (P1): V26e weights, M1 0.28 → 0.42 | develuse/casmi26-v32a-v26e-m1-042 | dfbab026… |
+    | V32b (P2): E5 0.25/0.10/0.15/0/0.25, M1 0.28 | develuse/casmi26-v32b-v26e-n2rankers-m1-028 | 602fbf58… |
+    | V32c (P3): E5 0.25/0.10/0.05/0.10/0.05, M1 0.42 | develuse/casmi26-v32c-v26e-class2fit | 5aa0fd46… |
+
+    V32c's weights were fitted on all of FRESHDEV with class weights .25/.55/.20.
+  * **FRESHDEV readings, paired against the V26e weights** (reports/v32_probes_report_20261201.json):
+
+    | probe | class 2 | class 3 | ΔW_COMP |
+    |---|---|---|---|
+    | V32a | +0.0012 | +0.0015 | +0.0011 |
+    | V32b | **−0.0229** [−0.036; −0.010] | +0.031 | +0.0125 |
+    | V32c, cross-fitted | +0.0028 | +0.0014 | +0.0013 |
+
+    * V32c's halves disagree: half 0 kept the V26e weights.
+    * V32c in-sample: class 2 +0.0061, class 3 +0.0141 (optimistic; not used for prediction).
+    * Reference: N2 (V27f) gives class 2 −0.0203 and ΔW_COMP +0.0165; it scored LB −0.010.
+  * **Rule R_c2, tested forward from this entry on:**
+    * The predicted LB sign against V26e is sign(Δclass2) when \|Δclass2\| ≥ 0.003, otherwise 0. A prediction of 0 means ΔLB in [−0.004; +0.004].
+    * Fixed configs use the full-FRESHDEV paired delta; fitted configs use the cross-fitted delta.
+    * The competing rule R_F is sign(ΔW_COMP), with point 0.381 + 0.9·ΔW_COMP.
+  * **Predictions:**
+
+    | probe | R_c2 | R_F | receipt window |
+    |---|---|---|---|
+    | V32a | 0, i.e. [0.377; 0.385] | 0.382 | [0.374; 0.388] |
+    | V32b | **−1, i.e. < 0.377** | **0.392** | [0.360; 0.396] |
+    | V32c | 0, i.e. [0.377; 0.385] | 0.382 | [0.372; 0.392] |
+
+    * V32b is the probe that tells R_c2 and R_F apart.
+    * Additivity check: (V32a − V26e) + (V32b − V26e) ≈ V27f − V26e = −0.010.
+  * **Adoption:** a V32 replaces V26e only at LB ≥ 0.385 (unchanged rule). R_c2 is scored only on submissions after this timestamp.
+  * **Autopilot changes:**
+    * deadlines are full datetimes;
+    * bus calls retry with backoff;
+    * review is requested at push time: a reviewer GO on the build/recipe, and the autopilot's own output audit must also be green; a NO-GO stops;
+    * no rsync of experiments/final_notebook. node2 keeps the production submit_own.py (sha bf1453de), the version used for V27f and V31D. origin/main still has the older 17b9d62b.

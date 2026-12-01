@@ -1,0 +1,178 @@
+{
+ "what": "V32 probes P1/P2/P3 on FRESHDEV, paired vs V26e frozen weights",
+ "frozen": {
+  "P": 0.4,
+  "B": 0.2,
+  "S": 0.15,
+  "R4b": 0.1,
+  "R4s": 0.15,
+  "pop": 0.15,
+  "m1": 0.28
+ },
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "w_c2": {
+  "class1": 0.25,
+  "class2": 0.55,
+  "class3": 0.2
+ },
+ "configs": {
+  "P1_m1_042": {
+   "weights": {
+    "P": 0.4,
+    "B": 0.2,
+    "S": 0.15,
+    "R4b": 0.1,
+    "R4s": 0.15,
+    "pop": 0.15,
+    "m1": 0.42
+   },
+   "d_lb_wcomp": 0.00109,
+   "lo90": -0.00186,
+   "hi90": 0.00405,
+   "d_lb_wc2": 0.00096,
+   "d_class": {
+    "class2": 0.00119,
+    "class3": 0.00154
+   },
+   "class2_lo90": -0.00131,
+   "class2_hi90": 0.00444,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 0,
+   "freshdev_wcomp_sign": 1
+  },
+  "P2_n2_rankers_m1_028": {
+   "weights": {
+    "P": 0.25,
+    "B": 0.1,
+    "S": 0.15,
+    "R4b": 0.0,
+    "R4s": 0.25,
+    "pop": 0.15,
+    "m1": 0.28
+   },
+   "d_lb_wcomp": 0.01252,
+   "lo90": 0.00582,
+   "hi90": 0.01934,
+   "d_lb_wc2": -0.00638,
+   "d_class": {
+    "class2": -0.02291,
+    "class3": 0.0311
+   },
+   "class2_lo90": -0.03639,
+   "class2_hi90": -0.01009,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": -1,
+   "freshdev_wcomp_sign": 1
+  },
+  "N2_v27f_ref": {
+   "weights": {
+    "P": 0.25,
+    "B": 0.1,
+    "S": 0.15,
+    "R4b": 0.0,
+    "R4s": 0.25,
+    "pop": 0.15,
+    "m1": 0.42
+   },
+   "d_lb_wcomp": 0.01645,
+   "lo90": 0.00971,
+   "hi90": 0.02327,
+   "d_lb_wc2": -0.0037,
+   "d_class": {
+    "class2": -0.02028,
+    "class3": 0.03727
+   },
+   "class2_lo90": -0.03347,
+   "class2_hi90": -0.00733,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": -1,
+   "freshdev_wcomp_sign": 1
+  },
+  "P3_class2_fit_crossfit": {
+   "weights_by_half": {
+    "fit_on_half0": {
+     "weights": {
+      "P": 0.4,
+      "B": 0.1,
+      "S": 0.15,
+      "R4b": 0.1,
+      "R4s": 0.15,
+      "pop": 0.15,
+      "m1": 0.28
+     },
+     "in_half_wc2": 0.4041
+    },
+    "fit_on_half1": {
+     "weights": {
+      "P": 0.4,
+      "B": 0.2,
+      "S": 0.15,
+      "R4b": 0.0,
+      "R4s": 0.05,
+      "pop": 0.15,
+      "m1": 0.42
+     },
+     "in_half_wc2": 0.43063
+    }
+   },
+   "d_lb_wcomp": 0.00134,
+   "lo90": -0.00401,
+   "hi90": 0.00658,
+   "d_lb_wc2": 0.0018,
+   "d_class": {
+    "class2": 0.00276,
+    "class3": 0.00144
+   },
+   "class2_lo90": -0.00681,
+   "class2_hi90": 0.01223,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 0,
+   "freshdev_wcomp_sign": 1
+  },
+  "P3_class2_fit_all_insample": {
+   "weights": {
+    "P": 0.25,
+    "B": 0.1,
+    "S": 0.05,
+    "R4b": 0.1,
+    "R4s": 0.05,
+    "pop": 0.15,
+    "m1": 0.42
+   },
+   "wc2_in_sample": 0.41765,
+   "d_lb_wcomp": 0.00898,
+   "lo90": -0.00072,
+   "hi90": 0.01891,
+   "d_lb_wc2": 0.00618,
+   "d_class": {
+    "class2": 0.00612,
+    "class3": 0.0141
+   },
+   "class2_lo90": -0.01146,
+   "class2_hi90": 0.02355,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  }
+ },
+ "seconds": 174
+}
