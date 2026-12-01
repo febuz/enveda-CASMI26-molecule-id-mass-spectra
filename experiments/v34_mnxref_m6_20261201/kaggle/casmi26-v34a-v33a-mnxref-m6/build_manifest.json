@@ -1,0 +1,25 @@
+{
+  "candidate": "V34a-V33a-MNXref-M6",
+  "kernel_slug": "casmi26-v34a-v33a-mnxref-m6",
+  "notebook_sha256": "38b14672fe66150032df8f901b9a12961c8d2a6bb03a095ebaf4d53e1848d9c5",
+  "registry_path": "experiments/v34_mnxref_m6_20261201/kaggle/casmi26-v34a-v33a-mnxref-m6/source_registry.json",
+  "registry_sha256": "c990567dcfbb9c2b276c606a2c0e656f6e73b2e3cdfb7a8275610c883f500de5",
+  "base": "V26e nb 62d3bbe7 (public 0.381, ref 59042373)",
+  "casmi_final_sha256": "30484088dadfcc16e149ee071a4032069dbe39e076f34ef9cb7cab596e20306c",
+  "polars_catalogue_inference_sha256": "fc7e0c2e451f3dd4f9cc06bf658e7b155b4369c67c7b0f1d2cd380f995045060",
+  "e5_weights": "0.40,0.20,0.15,0.10,0.15",
+  "bio5_w": "0.28",
+  "parity_kernel": false,
+  "variant": "a",
+  "bio5_m234": "develuse/casmi26-bio5-m234-evidence",
+  "bio5_m234_sha256": {
+    "m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01"
+  },
+  "m6": "develuse/casmi26-mnxref-m6",
+  "m6_sha256": "1ad9725c50ebb02843fd60c0caa8fe70975b01ca3abbc6edc83186ed4a169397",
+  "baseline_delta_guard": "passed (cells 6+ identical; official_key, E5 flag, BIO5_M234 path+hash check, in-run refs, args, labels)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}

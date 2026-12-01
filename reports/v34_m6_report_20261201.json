@@ -1,0 +1,98 @@
+{
+ "what": "V34 M6 (MNXref KEGG/MetaCyc membership) on FRESHDEV, paired vs V26e weights",
+ "m6_keys": 38287,
+ "frozen": {
+  "P": 0.4,
+  "B": 0.2,
+  "S": 0.15,
+  "R4b": 0.1,
+  "R4s": 0.15,
+  "pop": 0.15,
+  "m1": 0.28
+ },
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "w_c2": {
+  "class1": 0.25,
+  "class2": 0.55,
+  "class3": 0.2
+ },
+ "m2_keys": 10319,
+ "m3_keys": 5246,
+ "coverage": {
+  "class2": {
+   "groups": 300,
+   "any_key_top150": 0.8167,
+   "top1_has_key": 0.4367,
+   "truth_has_key": 0.3667,
+   "median_keys_top150": 2.0
+  },
+  "class3": {
+   "groups": 300,
+   "any_key_top150": 0.8167,
+   "top1_has_key": 0.3967,
+   "truth_has_key": 0.36,
+   "median_keys_top150": 2.0
+  }
+ },
+ "configs": {
+  "m6_only": {
+   "d_lb_wcomp": 0.00431,
+   "lo90": 0.00115,
+   "hi90": 0.00771,
+   "d_lb_wc2": 0.00339,
+   "d_class": {
+    "class2": 0.00381,
+    "class3": 0.00645
+   },
+   "class2_lo90": 0.00035,
+   "class2_hi90": 0.0083,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  },
+  "V33a_m2_m3": {
+   "d_lb_wcomp": 0.00612,
+   "lo90": 0.00194,
+   "hi90": 0.01069,
+   "d_lb_wc2": 0.00418,
+   "d_class": {
+    "class2": 0.00409,
+    "class3": 0.00964
+   },
+   "class2_lo90": -0.00281,
+   "class2_hi90": 0.01097,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  },
+  "V34a_m2_m3_m6": {
+   "d_lb_wcomp": 0.00676,
+   "lo90": 0.00159,
+   "hi90": 0.01183,
+   "d_lb_wc2": 0.00476,
+   "d_class": {
+    "class2": 0.00483,
+    "class3": 0.01053
+   },
+   "class2_lo90": -0.00304,
+   "class2_hi90": 0.01259,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  }
+ },
+ "seconds": 121
+}

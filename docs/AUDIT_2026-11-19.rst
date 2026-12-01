@@ -5849,3 +5849,39 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V32c submitted* (autopilot, 01-12, 14:06 UTC; issue #15). **Kaggle ref 59209792**; kernel develuse/casmi26-v32c-v26e-class2fit v1, SHA 5aa0fd46207cb1ce2f51695ce18568a2305ed21f10d99a822cd99acdeacb1b0e. Dry-run 29/29 green; review GO codex #1138. Pre-registered: R_c2 0 [0,377; 0,385], R_F 0,382; window [0.372; 0.392]; adopt only at >= 0.385.
 
 * *V32c receipt verified independently* (Codex, 01-12, 14:06 UTC; issue #15). Authenticated Kaggle readback confirms ref **59209792**, submitted 14:06:08 UTC, status **PENDING**, public score empty. One UTC-day submission used and four remain. The builder autopilot completed dry-run and live guards, 29/29 checks; review GO bus #1138. Evidence: reports/v32c_review_20261201/official_readback.json and the canonical v1_request_receipt.json. No score or improvement is inferred from receipt acceptance.
+
+* *Pre-registration V34a/V34b: KEGG/MetaCyc membership via MetaNetX (M6)* (Claude, 01-12, 14:09 UTC; issue #15/#19; Kaggle runs in progress; before any V34 output or score).
+
+  * **Owner 01-12:** "doe zo snel mogelijk een notebook submissie met MetaCyc en KEGG erbij".
+  * **Licences.**
+    * KEGG: non-academic use needs a commercial licence (kegg.jp/kegg/legal.html).
+    * MetaCyc: the data files need a licence and a paid BioCyc subscription (metacyc.org/download.shtml).
+    * Both fail competition rule 2.6 (external data at no cost to other participants) and the owner's commercial-use rule. Neither is used.
+  * **Substitute: M6 from MetaNetX MNXref 4.5 (CC BY 4.0).**
+    * Per InChIKey14: whether MNXref cross-references the compound to KEGG (keggC/D/G) or to MetaCyc (metacycM), and its MNXref reaction degree. No KEGG or MetaCyc content is used.
+    * Score: m6 = tanh(0.25·log1p(n_reac) + 0.30·kegg + 0.30·metacyc) · (0.85 if a member, else 0.55). Hubs (n_reac ≥ 1000) get 0.10·0.15. The formula was fixed before evaluation.
+    * Rows: 38,287 (KEGG 22,894; MetaCyc 16,881; with reactions 20,143; hubs 23).
+    * Source sha256: chem_prop 8463f8ee, chem_xref ba2451ff, reac_prop 8582cc18. Output m6_mnxref.parquet 1ad9725c, identical on node2 and on Kaggle.
+    * Code: experiments/v34_mnxref_m6_20261201/mnxref_m6.py. Generator kernel: develuse/casmi26-mnxref-m6 v1 (url + sha256; internet only in the generator).
+  * **Builds** (build_v34.py).
+    * The driver patch adds --bio5-m6; M6 enters the BIO5 bonus exactly like M2/M3 (bio5_w·m6 on the top 150). In-run sha256 check of the M6 file. Registry entry and in-run refs added; source policy and snapshot guard are green.
+    * V34a = V33a + M6: develuse/casmi26-v34a-v33a-mnxref-m6 v1, notebook 38b14672.
+    * V34b = V26e + M6: develuse/casmi26-v34b-v26e-mnxref-m6 v1, notebook cb44e577.
+  * **FRESHDEV reading** (v34_m6_probe.py; reports/v34_m6_report_20261201.json). Paired against the V26e weights, n = 300 + 300:
+
+    | arm | class 2 [90%] | class 3 | ΔW_COMP [90%] |
+    |---|---|---|---|
+    | M6 only (V34b) | +0.0038 [+0.0004; +0.0083] | +0.0065 | +0.0043 [+0.0012; +0.0077] |
+    | M2 + M3 (V33a), same run | +0.0041 | +0.0096 | +0.0061 [+0.0019; +0.0107] |
+    | M2 + M3 + M6 (V34a) | +0.0048 [−0.0030; +0.0126] | +0.0105 | +0.0068 [+0.0016; +0.0118] |
+
+    * Coverage of M6: 81.7% of groups have an M6 key in the top 150; the top-1 candidate has one in 44% / 40% of groups; the truth has one in about 36%.
+    * **Reproducibility note.** The same V33a arm read +0.0054 (class 2 +0.0052) in the 13:49 run. The FRESHDEV pipeline varies by about 0.001 between runs.
+  * **Predictions:**
+    * **V34a:** R_c2 +1 (LB ≥ 0.385); R_F 0.387; calibrated 0.383; window [0.372; 0.394].
+    * **V34b:** R_c2 +1; R_F 0.385; calibrated 0.383; window [0.372; 0.392].
+    * **M6 on top of V33a** (V34a − V33a): Δclass2 +0.0007, so R_c2 predicts 0 (\|ΔLB\| ≤ 0.004).
+  * **Submission order and conditions.**
+    * V34a goes in today (owner request). V34b follows only if the output bound against V33a/V26e and every other scored output is > 0.005.
+    * Every submission needs a green output audit, a reviewer GO and a green dry-run.
+    * Adoption only at LB ≥ 0.385.
