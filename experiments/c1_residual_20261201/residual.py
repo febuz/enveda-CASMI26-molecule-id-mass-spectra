@@ -8,6 +8,13 @@ import polars as pl
 GROUP = ['mid', 'cls', 'catv', 'cond']
 
 
+def group_indices(values: np.ndarray):
+    """One stable sort, rather than a full candidate scan for every query."""
+    order = np.argsort(values, kind='stable')
+    boundaries = np.flatnonzero(values[order][1:] != values[order][:-1]) + 1
+    return np.split(order, boundaries) if len(order) else []
+
+
 def identity_fold(key: str, folds: int = 5) -> int:
     return int.from_bytes(hashlib.sha256(('C1-20261201:' + key).encode()).digest()[:8], 'big') % folds
 
@@ -27,14 +34,14 @@ def feature_matrix(frame: pl.DataFrame, channels: tuple[str, ...]) -> tuple[np.n
     X = np.zeros((frame.height, len(channels) + 2), dtype=np.float64)
     usable = np.ones(frame.height, dtype=bool)
     group_ids = frame['_group'].to_numpy()
-    for group in np.unique(group_ids):
-        ii = np.flatnonzero(group_ids == group)
+    signals = [frame[channel].to_numpy().astype(float) for channel in channels]
+    for ii in group_indices(group_ids):
         scale = np.std(b[ii])
         zbase = (b[ii] - np.mean(b[ii])) / (scale + 1e-9)
         X[ii, -2] = zbase
         X[ii, -1] = np.maximum(0, zbase.max() - zbase)
-        for j, channel in enumerate(channels):
-            v = frame[channel].to_numpy()[ii].astype(float)
+        for j, signal in enumerate(signals):
+            v = signal[ii]
             valid = np.isfinite(v)
             usable[ii] &= valid
             if valid.any():
@@ -53,21 +60,21 @@ def apply_c1_residual(frame: pl.DataFrame, coefficients: np.ndarray, channels: t
     if shuffled:
         # Fixed, label-free permutation; baseline features retain their own candidates.
         rng = np.random.default_rng(20261201)
-        for group in np.unique(frame['_group'].to_numpy()):
-            ii = np.flatnonzero((frame['_group'].to_numpy() == group) & usable)
+        for ii in group_indices(frame['_group'].to_numpy()):
+            ii = ii[usable[ii]]
             X[np.ix_(ii, range(len(channels)))] = X[np.ix_(rng.permutation(ii), range(len(channels)))]
     result = base.copy()
-    for group in np.unique(frame['_group'].to_numpy()):
-        ii = np.flatnonzero(frame['_group'].to_numpy() == group)
+    candidate_keys = frame['cand_key'].to_numpy()
+    direct_library = frame['dmax'].fill_null(0.).to_numpy()
+    for ii in group_indices(frame['_group'].to_numpy()):
         if np.std(base[ii]) == 0:
             continue
         residual = 0.10 * np.tanh(X[ii] @ coefficients) * np.std(base[ii])
         residual[~usable[ii]] = 0.0
         result[ii] += residual
         # The baseline winner's own dmax controls the lock, not any other candidate.
-        order = sorted(ii, key=lambda i: (-base[i], str(frame['cand_key'][int(i)])))
-        first = order[0]
-        if float(frame['dmax'][int(first)] or 0) >= 0.7:
+        first = ii[np.lexsort((candidate_keys[ii], -base[ii]))[0]]
+        if direct_library[first] >= 0.7:
             result[first] = base[first]
             movable = ii[(ii != first) & usable[ii]]
             result[movable] = np.minimum(result[movable], np.nextafter(base[first], -np.inf))

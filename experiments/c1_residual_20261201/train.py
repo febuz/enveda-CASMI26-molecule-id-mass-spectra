@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 import numpy as np
 import polars as pl
-from residual import apply_c1_residual, feature_matrix, identity_fold, query_metrics
+from residual import apply_c1_residual, feature_matrix, group_indices, identity_fold, query_metrics
 
 ARMS = {'bi': ('cas9_bi',), 'jepa': ('cas9_jepa',), 'both': ('cas9_bi', 'cas9_jepa')}
 
@@ -20,8 +20,8 @@ def fit(frame, channels):
     base = frame['baseline'].to_numpy()
     groups = frame['_group'].to_numpy()
     pairs, weights = [], []
-    for group in np.unique(groups):
-        ii = np.flatnonzero((groups == group) & usable)
+    for ii in group_indices(groups):
+        ii = ii[usable[ii]]
         positive = ii[labels[ii]]
         negative = ii[~labels[ii]]
         negative = negative[np.argsort(-base[negative], kind='stable')[:25]]
