@@ -20,7 +20,7 @@ PIN = {'iceberg_msg_all/gen/best.ckpt': '2752e31fb7acbc51ce7c7b4de089fd57dbb66ce
        'iceberg_msg_all/inten_contr/best.ckpt': 'b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b',
        'glacier/best.ckpt': '59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a'}
 CONDA = ['python=3.12', 'pytorch=2.3.1=cuda120_py312*', 'dgl=2.1.0=cuda120py312*', 'pytorch_scatter=2.1.2=cuda120py312*', 'rdkit=2025.03',
-         'numpy', 'pandas', 'scipy', 'h5py', 'pyyaml', 'tqdm', 'pytorch-lightning', 'omegaconf', 'einops', 'multiprocess', 'pathos', 'scikit-learn', 'torchdata',
+         'numpy', 'pandas', 'scipy', 'h5py', 'pyyaml', 'tqdm', 'pytorch-lightning', 'omegaconf', 'einops', 'multiprocess', 'pathos', 'scikit-learn', 'torchdata<0.10', 'seaborn', 'platformdirs', 'packaging', 'joblib',
          'pydantic', 'networkx', 'requests', 'psutil', 'matplotlib-base', 'pip']
 PIP_EXTRA = ['linsatnet', 'pygmtools']
 PKGS = CONDA + PIP_EXTRA
@@ -88,7 +88,7 @@ save()
 GEN = CK/REP['pinned_paths']['iceberg_msg_all/gen/best.ckpt']; INT = CK/REP['pinned_paths']['iceberg_msg_all/inten_contr/best.ckpt']; GLC = CK/REP['pinned_paths']['glacier/best.ckpt']
 
 # 4 smoke test on the GPU, full stderr kept
-ENV = {'PYTHONPATH': f'{SRC}', 'PYTHONNOUSERSITE': '1'}
+ENV = {'PYTHONPATH': f'{SRC}', 'PYTHONNOUSERSITE': '1', 'MPLBACKEND': 'Agg', 'DGLBACKEND': 'pytorch'}
 sh([str(PY), '-c', "import sys,torch,dgl,rdkit,torch_scatter;print(sys.version.split()[0],torch.__version__,dgl.__version__,rdkit.__version__,torch.cuda.is_available(),"
     "torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,torch.cuda.get_device_capability(0) if torch.cuda.is_available() else None)"], env=ENV)
 S = T/'smoke'; S.mkdir(exist_ok=True)

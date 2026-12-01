@@ -46,7 +46,7 @@ def main():
         f.write('spec\tsmiles\tionization\tinstrument\tcollision_energies\tprecursor\tformula\n')
         for (sm, ad, ce), (i, pr, ins) in uniq.items():
             f.write(f"u{i}\t{sm}\t{ad}\t{ins}\t['{ce}']\t{pr}\t\n")
-    env = {**os.environ, 'PYTHONPATH': f"{a.env/'site'}:{a.env/'ms-pred/src'}", 'PYTHONNOUSERSITE': '1'}
+    env = {**os.environ, 'PYTHONPATH': f"{a.env/'ms-pred/src'}", 'PYTHONNOUSERSITE': '1', 'MPLBACKEND': 'Agg', 'DGLBACKEND': 'pytorch'}
     src = a.env/'ms-pred/src/ms_pred'; ck = a.env/'ckpt'
     pin = {'gen': next(ck.rglob('iceberg_msg_all/**/gen/best.ckpt'), None) or next(p for p in ck.rglob('best.ckpt') if '/gen/' in str(p) and 'iceberg' in str(p)),
            'inten': next(p for p in ck.rglob('best.ckpt') if '/inten_contr/' in str(p) and 'iceberg' in str(p)),
@@ -62,7 +62,7 @@ def main():
            'ckpt': {k: str(v) for k, v in pin.items()}, 'env_manifest_tar_sha256': man and man.get('tar_sha256')}
     pred = {}
     if r.returncode == 0:
-        sys.path[:0] = [str(a.env/'site'), str(a.env/'ms-pred/src')]
+        os.environ['MPLBACKEND'] = 'Agg'; os.environ['DGLBACKEND'] = 'pytorch'; sys.path[:0] = [str(a.env/'ms-pred/src')]
         import ms_pred.common as common_mod
         for h5 in sorted((a.work/'pred').rglob('*.hdf5')):
             db = common_mod.PredSpecDB(h5)
