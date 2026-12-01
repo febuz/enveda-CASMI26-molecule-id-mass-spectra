@@ -1,0 +1,119 @@
+# Block 11 (V35a, Claude 01-12): ICEBERG + GLACIER same-formula re-rank on the GPU with the own environment (develuse/casmi26-msp-env).
+# Own glue code; ms-pred 708148c2a8eb (MIT) runs in its own CPython 3.12 process. Fails loudly: no silent fallback to the baseline.
+import csv as _csv, math as _math, shutil as _shutil, tarfile as _tarfile, time as _time
+EXPECTED_BASE = '065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e21'   # V26e commit output (ref 59042373)
+ENV_TAR_SHA = '__ENV_TAR_SHA__'
+_t_start = _time.time()
+_base_sha = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+if not IS_RERUN:   # parity gate: a driver drift fails the commit run
+    assert _base_sha == EXPECTED_BASE, f'parity gate: baseline {_base_sha} != V26e {EXPECTED_BASE}'
+_shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
+
+
+def _promote(rows, tag):   # stage, re-read, validate, then atomically replace
+    tmp = WORK/f'submission.{tag}.tmp'
+    with tmp.open('w', newline='') as fh:
+        w_ = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w_.writeheader(); w_.writerows(rows)
+    base = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); new = list(_csv.DictReader(tmp.open()))
+    assert [r['molecule_id'] for r in new] == [r['molecule_id'] for r in base], 'molecule ids or order changed'
+    for r in new:
+        c = [x for x in r['smiles'].split(';') if x]; assert 1 <= len(c) <= 25 and len(set(c)) == len(c), 'bad list ' + r['molecule_id']
+    os.replace(tmp, WORK/'submission.csv')
+
+
+def _z(vals):
+    xs = [v for v in vals if v is not None and _math.isfinite(v)]
+    if len(xs) < 2:
+        return [0.0]*len(vals)
+    mu = sum(xs)/len(xs); sd = _math.sqrt(sum((x-mu)**2 for x in xs)/(len(xs)-1))
+    return [((v-mu)/sd) if (v is not None and _math.isfinite(v) and sd > 0) else 0.0 for v in vals]
+
+
+# environment: one tar, one sha256
+_man_p = next(INPUT.rglob('msp_env_manifest.json')); _man = json.loads(_man_p.read_text()); _tar = _man_p.parent/'msp_env.tar'
+assert _man['tar_sha256'] == ENV_TAR_SHA and hashlib.file_digest(_tar.open('rb'), 'sha256').hexdigest() == ENV_TAR_SHA, 'msp env tar hash mismatch'
+_TMP = Path('/kaggle/tmp'); _TMP.mkdir(exist_ok=True)
+with _tarfile.open(_tar) as _tf:
+    _tf.extractall(_TMP, filter='data')
+_shutil.copy(_man_p, _TMP/'msp_env_manifest.json'); (_TMP/'msp_score.py').write_text(__MSP_SCORE_SRC__)
+sys.path.insert(0, str(PINNED)); from rdkit import Chem as _Chem, RDLogger as _RDL; from rdkit.Chem.rdMolDescriptors import CalcMolFormula as _cmf
+_RDL.DisableLog('rdApp.*'); _form = {}
+
+
+def _f(s):
+    if s not in _form:
+        m = _Chem.MolFromSmiles(s); _form[s] = _cmf(m) if m is not None else None
+    return _form[s]
+
+
+det = [json.loads(l) for l in (WORK/'molecule_detail.jsonl').open()]
+import pyarrow.parquet as _pq
+_by = {}
+for r in _pq.read_table(TEST).to_pylist():
+    _by.setdefault(str(r['molecule_id']), []).append(r)
+_items = {'ice': [], 'gl': []}; groups_n = 0
+for d in det:
+    s60 = d['smiles60']; f60 = [_f(s) for s in s60]; cnt = {}
+    for f in f60:
+        cnt[f] = cnt.get(f, 0) + 1
+    cands = list(dict.fromkeys(s for s, f in zip(s60, f60) if f is not None and cnt[f] >= 2)); groups_n += sum(1 for f, c in cnt.items() if f is not None and c >= 2)
+    if not cands:
+        continue
+    for k, r in enumerate(_by.get(str(d['molecule_id']), [])):
+        ad = str(r.get('adduct') or '').strip(); mode = str(r.get('ionization_mode') or '').strip().lower()
+        ces = [float(x) for x in (r.get('collision_energy_ev') or []) if x is not None and x == x]
+        it = {'qid': f"{d['molecule_id']}|{k}", 'gid': str(d['molecule_id']), 'adduct': ad, 'precursor': float(r['precursor_mz']),
+              'ce': float(sorted(ces)[len(ces)//2]) if ces else None, 'instrument': str(r.get('instrument_type') or 'Orbitrap'),
+              'peaks': [[float(m), float(v)] for m, v in zip(r.get('ms2_mzs') or [], r.get('ms2_normalized_intensities') or [])], 'cands': cands}
+        if mode == 'positive' and ad in ('[M+H]+', '[M+Na]+'):
+            _items['ice'].append(it)
+        if mode == 'positive' and ad == '[M+H]+':
+            _items['gl'].append(it)
+_S, _meta = {}, {}
+for _m in ('gl', 'ice'):
+    _wd = _TMP/f'v35_{_m}'; _wd.mkdir(exist_ok=True); (_wd/'items.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in _items[_m]))
+    _t0 = _time.time()
+    _r = subprocess.run([_man['python'], str(_TMP/'msp_score.py'), '--model', _m, '--items', str(_wd/'items.jsonl'), '--out', str(_wd/'scores.jsonl'),
+                         '--env', str(_TMP/'msp'), '--work', str(_wd/'work'), '--gpu', '--batch', '64'], capture_output=True, text=True)
+    _rep = json.loads((_wd/'scores.report.json').read_text()) if (_wd/'scores.report.json').exists() else {}
+    _meta[_m] = {'rc': _r.returncode, 'seconds': round(_time.time()-_t0), 'items': len(_items[_m]), 'n_pairs': _rep.get('n_pairs'), 'n_scored': _rep.get('n_scored'),
+                 'unique_predictions': _rep.get('unique_predictions'), 'stderr_tail': (_r.stderr or '')[-1500:]}
+    print(json.dumps({_m: _meta[_m]})[:3000], flush=True)
+    assert _r.returncode == 0 and _rep.get('n_pairs') and _rep['n_scored'] >= 0.9*_rep['n_pairs'], f'{_m}: scored {_rep.get("n_scored")} of {_rep.get("n_pairs")} pairs (rc {_r.returncode})'
+    acc = {}
+    for l in (_wd/'scores.jsonl').open():
+        x = json.loads(l)
+        if x['cos'] is not None:
+            acc.setdefault(x['gid'], {}).setdefault(x['smiles'], []).append(x['cos'])
+    _S[_m] = {g: {s: sum(v)/len(v) for s, v in dd.items()} for g, dd in acc.items()}
+rows = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); dmap = {str(d['molecule_id']): d for d in det}; moved = changed_r1 = 0
+for row in rows:
+    d = dmap[str(row['molecule_id'])]
+    s60, sc = d['smiles60'], d.get('scores60') or [None]*len(d['smiles60']); f60 = [_f(s) for s in s60]
+    ice, gl = _S['ice'].get(str(row['molecule_id']), {}), _S['gl'].get(str(row['molecule_id']), {})
+    order = list(range(len(s60))); grp = {}
+    for i, f in enumerate(f60):
+        if f is not None:
+            grp.setdefault(f, []).append(i)
+    for f, ix in grp.items():
+        if len(ix) < 2:
+            continue
+        vi = [ice.get(s60[i]) for i in ix]; vg = [gl.get(s60[i]) for i in ix]
+        if sum(v is not None for v in vi) + sum(v is not None for v in vg) < 2:
+            continue
+        zs, zi, zg = _z([sc[i] for i in ix]), _z(vi), _z(vg)
+        fused = [a + .5*b + .5*c for a, b, c in zip(zs, zi, zg)]
+        new = [ix[k] for k in sorted(range(len(ix)), key=lambda k: (-fused[k], k))]
+        for slot, src in zip(ix, new):
+            order[slot] = src
+    new_s = [s60[i] for i in order][:25]
+    if new_s != d['smiles'][:25]:
+        moved += 1; changed_r1 += int(new_s[0] != d['smiles'][0]); row['smiles'] = ';'.join(new_s)
+_promote(rows, 'v35')
+STATE = {'status': 'applied', 'models': _meta, 'formula_groups': groups_n, 'molecules_changed': moved, 'rank1_changed': changed_r1, 'seconds': round(_time.time()-_t_start),
+         'env_tar_sha256': ENV_TAR_SHA, 'baseline_submission_sha256': hashlib.file_digest((WORK/'baseline_submission.csv').open('rb'), 'sha256').hexdigest()}
+_aud = json.loads((WORK/'submission_audit.json').read_text()); _aud['v35_iceberg_glacier'] = STATE
+_aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
+(WORK/'submission_audit.json').write_text(json.dumps(_aud, indent=1))
+print(json.dumps({'v35_iceberg_glacier': {k: v for k, v in STATE.items() if k != 'models'}, 'submission_sha256': _aud['submission_sha256']}))
+assert (WORK/'submission.csv').exists()
