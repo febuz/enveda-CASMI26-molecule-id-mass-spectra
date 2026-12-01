@@ -6110,3 +6110,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Proposed gates: technical generation G1; development delta at least +0.010 and positive paired 95% lower bound G2; positive fresh-confirmation 95% lower bound plus all-query noninferiority lower bound at least -0.005 G3. Thresholds are prospective decisions, not observed results.
   * Status: prepared_requires_data_freeze. Cohort/model hashes remain null; no generator implementation, model test, GPU job, training or competition submission performed. Initial ceiling: three arms at two GPU-hours each; capacity not reserved. No existing jobs stopped.
   * FRIGID current repository correction supersedes the older benchmark numbers after test-formula-conditioned training selection. Design inspiration only; no external weights imported.
+
+
+* *Phase 3 protocol v2 static review* (Codex, 2026-12-01T21:10:53.453245+00:00; issue #28, PR #29).
+
+  * Pinned V38/V39 generation counts and the T1-v3 failed raw gate were read back and matched. Author review, not an independent release GO.
+  * Fixed five design ambiguities: baseline training exposure, scaffold/pretraining exclusion and disjoint aggregation, formula correctness versus hypothesis consistency, full attempt/compute accounting, and G0a before training versus G0b after checkpoint creation.
+  * review.json records source checks and protocol/strategy hashes. All quality gates remain not_run. Cohorts, hashes and baseline provenance are still required; no new model experiment or submission was run.

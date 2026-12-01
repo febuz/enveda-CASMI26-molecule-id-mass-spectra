@@ -1,6 +1,6 @@
 {
   "experiment": "phase3_black_molecules",
-  "protocol_version": 1,
+  "protocol_version": 2,
   "date": "2026-12-01",
   "status": "prepared_requires_data_freeze",
   "owner_direction": "Prioritize phase 3 black molecules over library expansion",
@@ -15,7 +15,15 @@
     "input_manifest_sha256": null,
     "checkpoint_manifest_sha256": null,
     "quality_baseline_not_yet_measured": true,
-    "historical_official_score_is_not_primary_baseline": true
+    "historical_official_score_is_not_primary_baseline": true,
+    "freeze_decision": null,
+    "exposure_audit_sha256": null,
+    "allowed_confirmation_modes": [
+      "frozen_V26e_only_if_all_exclusions_verified",
+      "fold_retrained_V26e_recipe_control_and_new_models_on_same_allowed_fold"
+    ],
+    "unverified_training_overlap_policy": "operational_comparison_only; cannot_claim_leak_free_confirmation",
+    "fold_retraining_budget": null
   },
   "data": {
     "dev_min_identities": 500,
@@ -45,7 +53,13 @@
     "synthesize_missing_ms1_measurements": false,
     "test_formula_based_training_selection": false,
     "unsupported_adduct_policy": "retain in all-query denominator; unchanged baseline; report subset",
-    "empty_spectrum_policy": "retain in denominator; baseline fallback in integration, zero generation recovery"
+    "empty_spectrum_policy": "retain in denominator; baseline fallback in integration, zero generation recovery",
+    "strata_mutually_exclusive": true,
+    "stratum_counts": null,
+    "aggregation_weights": null,
+    "scaffold_exclusion_applies_to_all_model_training_and_pretraining": true,
+    "supported_chemistry_manifest_sha256": null,
+    "adduct_and_mass_tolerance_policy_sha256": null
   },
   "generation": {
     "primary": "own_formula_constrained_graph_decoder",
@@ -72,7 +86,16 @@
     "holdouts_added_to_pool": false,
     "catalogue_fallback_in_pure_generation_arm": false,
     "exact_train_formula_only_guarantees_correct_formula": false,
-    "unsupported_fragment_predictions": "missing signal, not structural rejection"
+    "unsupported_fragment_predictions": "missing signal, not structural rejection",
+    "attempt_budget_scope": "total_per_query_across_all_formula_hypotheses_and_refinement_rounds",
+    "attempts_include": [
+      "valid",
+      "invalid",
+      "duplicate",
+      "aborted",
+      "refinement_proposal"
+    ],
+    "mass_acceptance_is_not_true_formula_recall": true
   },
   "arms": [
     "frozen_baseline",
@@ -113,7 +136,17 @@
     "all_queries_in_denominator": true,
     "known_official_class_weights": null,
     "infer_official_gain_from_development_delta": false,
-    "confirmation_opening": "once, after candidate and analysis freeze"
+    "confirmation_opening": "once, after candidate and analysis freeze",
+    "control_conditioning": "freeze_query_metadata_and_original_query_derived_formula_hypotheses; shuffle_or_remove_downstream_spectral_structure_signal_only",
+    "control_claim_scope": "additional_spectral_information_conditional_on_formula_hypotheses",
+    "matched_compute": {
+      "same_hardware_required": true,
+      "include_all_forward_calls": true,
+      "include_all_refinement_rounds": true,
+      "max_relative_budget_difference": 0.05,
+      "fixed_attempt_and_fixed_time_analyses_separate": true,
+      "timing_boundaries_manifest_sha256": null
+    }
   },
   "gates": {
     "G0": {
@@ -121,9 +154,39 @@
         "canonical_exclusion_audit",
         "model_and_data_hash_freeze",
         "same_query_baseline",
-        "cpu_gpu_parity"
+        "cpu_gpu_parity",
+        "verified_baseline_exclusion_or_preregistered_fold_retrained_control",
+        "stratum_counts_and_aggregation_weights_freeze",
+        "supported_chemistry_and_mass_policy_freeze",
+        "timing_policy_freeze"
       ],
-      "status": "not_run"
+      "status": "not_run",
+      "null_required_fields_policy": "fail_closed; G0_incomplete",
+      "subgates": {
+        "G0a_before_training": {
+          "requires": [
+            "cohort_and_exposure_manifests",
+            "all_training_exclusions",
+            "model_code_and_training_config_hashes",
+            "baseline_choice_and_retraining_budget_if_needed",
+            "stratum_counts_and_aggregation_weights",
+            "supported_chemistry_and_mass_policy",
+            "timing_and_compute_budget_policy"
+          ],
+          "permits": "bounded_training_only_after_all_checks_pass",
+          "status": "not_run"
+        },
+        "G0b_after_training_before_comparative_evaluation": {
+          "requires": [
+            "final_checkpoint_hashes",
+            "actual_training_exclusion_audit",
+            "cpu_gpu_parity",
+            "same_query_baseline_replay"
+          ],
+          "permits": "development_quality_evaluation_only; confirmation_stays_closed_until_G3",
+          "status": "not_run"
+        }
+      }
     },
     "G1": {
       "dev_queries": 64,
@@ -131,7 +194,8 @@
       "min_mass_acceptance_among_valid": 0.95,
       "min_queries_with_25_unique_within_512_attempts": 0.8,
       "technical_not_quality_gate": true,
-      "status": "not_run"
+      "status": "not_run",
+      "valid_fraction_denominator": "all_started_generation_proposals_including_aborts"
     },
     "G2": {
       "min_dev_phase3_MRR25_delta": 0.01,
@@ -172,7 +236,9 @@
     "training_preferred_platform": "Colab",
     "functional_tests_platform": "Kaggle_CPU",
     "local_model_or_large_data_experiments": false,
-    "stop_other_jobs": false
+    "stop_other_jobs": false,
+    "baseline_retraining_in_six_hour_pilot_budget": false,
+    "baseline_retraining_policy": "estimate_and_preregister_separate_budget_at_G0a_if_needed; six_hour_pilot_budget_does_not_cover_it"
   },
   "evidence": {
     "V38": {

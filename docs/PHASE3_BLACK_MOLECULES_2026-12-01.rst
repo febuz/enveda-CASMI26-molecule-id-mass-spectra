@@ -108,6 +108,8 @@ Ontwikkeldata simuleren onbekendheid op twee afzonderlijke niveaus:
   ook uit ongelabelde decoderpretraining. Verwante trainingsstructuren mogen
   aanwezig zijn. Dit toetst nieuwe verbindingen binnen bekende families.
 * Scaffold-disjoint: dezelfde uitsluitingen plus een skeletgescheiden split.
+  Die scheiding geldt ook voor decoderpretraining en alle andere modellen;
+  alleen toetsidentiteiten verwijderen maakt pretraining niet skeletgescheiden.
   Rapporteer ook de chemische afstand en de behandeling van acyclische structuren.
   Dit is een strengere proxy voor nieuwe skeletten; het bewijst niet dat de
   stof afwezig is uit iedere openbare database.
@@ -120,11 +122,29 @@ Blijkt het cohort te klein, registreer dan eerst een amendement. Eerder ingezien
 FRESHDEV-, R3-, CONFIRM-200- en strikte-forward-cohorten blijven ontwikkelbewijs.
 Ook alle spectra en aliassen van een toetsidentiteit blijven buiten de training.
 
+De bevroren V26e-gewichten zijn niet automatisch geschikt voor dit cohort.
+G0 controleert voor ieder gebruikt model, ook de referentie, de daadwerkelijke
+trainingsblootstelling. Als de uitsluitingen niet aantoonbaar kloppen, blijft
+de oude V26e-uitvoer uitsluitend een operationele vergelijking. Voor een
+bevestigende vergelijking worden referentie en nieuwe modellen opnieuw
+getraind op dezelfde toegestane trainingsfold. Leg die keuze en nieuwe hashes
+vast voordat uitkomsten worden ingezien; noem een hertrainde referentie niet
+de exact bevroren V26e. Ontbrekende trainingsprovenance is geen geslaagde audit.
+
+Maak de twee nieuwheidsstrata niet-overlappend: bekende families zonder
+toetsidentiteit tegenover volledig achtergehouden skeletten. Bevries hun
+aantallen en aggregatiegewichten vooraf en tel iedere identiteit eenmaal.
+Deze interne weging is geen schatting van de verborgen competitieverdeling.
+
 De primaire generatorproef heeft geen automatisch toegevoegde waarheid en geen
 catalogusfallback in haar kandidatenlijst. Een formule-onlygenerator en een
 binnen massa/adduct verwisseld spectrum vormen controles voor echte spectrale
 informatie. Een gemeten spectrum is de query; een structuur of ware fingerprint
 uit het antwoord is geen toegestane inferentie-invoer.
+Voor deze controles blijven de querymetadata en de oorspronkelijk afgeleide
+formulehypothesen vast. Alleen het downstream spectrale structuursignaal wordt
+weggelaten of verwisseld. De uitkomst meet dus extra informatie gegeven de
+formulehypothesen, niet de waarde van alle spectrale informatie samen.
 
 Meet drie overgangen afzonderlijk: formuledekking, exact gevonden structuur
 binnen maximaal K generatiepogingen, en uiteindelijke MRR@25. Ontbrekende
@@ -132,6 +152,15 @@ waarheden en lege spectra blijven met nul in de noemer. Rapporteer K=32, 128
 en 512, unieke geldige massa-passende voorstellen, top-1, Recall@25, rekentijd,
 geheugen en aantal nieuw gevonden waarheden buiten de bevroren catalogus.
 Toon resultaat per familie, nieuw skelet, instrument en ondersteund adduct.
+
+K is het totale aantal voorstellen per query, over alle formulehypothesen en
+correctieronden samen. Ongeldige, dubbele en afgebroken voorstellen verbruiken
+ook een poging; een correctie levert geen gratis extra zoekbudget. Iedere
+vergelijking rapporteert daarnaast alle voorwaartse modelaanroepen en de totale
+rekentijd. Vergelijk compute op dezelfde hardware, met dezelfde meetgrenzen en
+vooraf vastgelegde tijdslimieten; bij meer dan vijf procent budgetverschil is
+de matched-compute-claim niet geldig. Vergelijking bij vast K en vergelijking
+bij vaste tijd worden als afzonderlijke analyses gerapporteerd.
 
 Vaste V26e-kandidaten zonder generator, alleen herordenen, alleen toevoegen,
 en toevoegen plus herordenen zijn afzonderlijke end-to-endvergelijkingen.
@@ -142,16 +171,28 @@ Onbekende officiële klassegewichten worden niet ingevuld met 55 procent.
 Uitvoeringsvolgorde en vooraf gekozen grenzen
 -------------------------------------------
 
-G0: bevries cohorten en modellen; reproduceer de referentie op dezelfde queries.
-Controleer canonieke uitsluitingen, lege spectra en CPU/GPU-pariteit. Deze stap
-geeft geen kwaliteitsclaim.
+G0a, voor training: bevries cohorten, trainingsuitsluitingen, modelcode,
+configuraties, referentiekeuze, stratumweging, ondersteunde chemie,
+adductconventies, massatolerantie, foutafhandeling en budgetten. Controleer
+dat de benodigde nieuwe referentietraining binnen een afzonderlijk vastgelegd
+budget past; de zes pilot-GPU-uren zijn daarvoor niet automatisch beschikbaar.
+Pas een geslaagde G0a geeft ruimte voor de begrensde training.
 
-G1: toets de generator op 64 ontwikkelqueries. Minstens 90 procent van de
-voltooide voorstellen is RDKit-geldig; minstens 95 procent van de geldige
+G0b, na training en voor de vergelijkende meting: bevries de definitieve
+checkpoint-hashes, controleer daadwerkelijke trainingsuitsluitingen en
+CPU/GPU-pariteit en reproduceer de referentie op dezelfde queries. Zolang een
+verplicht manifest of een hash ontbreekt, blijft de bijbehorende gate
+onvoltooid. Geen van beide controles geeft een kwaliteitsclaim. De bevestiging
+blijft gesloten tot de aparte G3-gate.
+
+G1: toets de generator op 64 ontwikkelqueries. Minstens 90 procent van alle
+gestarte voorstellen is RDKit-geldig; minstens 95 procent van de geldige
 voorstellen voldoet aan de eigen formulehypothese. Minstens 80 procent van
 de ondersteunde queries krijgt 25 unieke geldige voorstellen binnen 512
 pogingen. Dit is een technische haalbaarheidsgate en kan ook met de verkeerde
-formule slagen. Meet formuledekking daarom altijd afzonderlijk. Bij falen eerst
+formule slagen. Rapporteer daarom massa- en formuleconsistentie met de
+querymetingen afzonderlijk van dekking van de onafhankelijk vastgestelde
+ware formule. Alleen die laatste maat meet formuleherkenning. Bij falen eerst
 decoder of formule-inferentie repareren, voordat lange training begint.
 
 G2: op alle ontwikkelidentiteiten minstens +0,010 absolute fase-3-MRR@25 boven
