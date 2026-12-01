@@ -10239,5 +10239,29 @@
     "production_ready": false,
     "official_submission_requested": false,
     "updated_utc": "2026-12-01T14:22:43.915234+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-01T14:56:39.687061+00:00",
+    "git_commit": "8a01894",
+    "code_sha256": "4274cfcf1c51589ac8e927b042c4f555a9486fc2202053bbdd967641671a48d6",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": true,
+    "version": "2026-12-01.M8.automated-decision-layer",
+    "status": "functional_pass_empirical_abstention_no_promotion",
+    "code_source_path": "experiments/decision_layer_20261201/decision_layer.py",
+    "model": "Selective class dispatch with independent CPU exit gate and model/provider snapshot binding",
+    "dataset_version": "3593762f69409810c5a111c1225c185dd095dc571ccba9dc16bf5d00a94e3469",
+    "kernel_version": "develuse/casmi26-m8-decision-contracts/4",
+    "kaggle_tested": true,
+    "local_tested": false,
+    "validation_protocol": "Kaggle CPU26 synthetic contracts; CatNet reused DEV metricidentity split492cal/506audit; no new molecular or holdout evaluation",
+    "colab_runtime_seconds": 3.441968953000014,
+    "production_ready": false,
+    "official_submission_requested": false,
+    "notes": "0 supported priority rules; all506 audit queries broad fallback. CPU early exit implemented/tested but no real certificate. Jev replay only, no API calls. Untrained/unapproved CAS9 not used. No GPU savings or official MRR improvement.",
+    "updated_utc": "2026-12-01T14:56:39.687381+00:00"
   }
 ]

@@ -1,0 +1,74 @@
+# Geautomatiseerde beslislaag van snelle classificatie naar gerichte rekentijd
+
+De eerdere CatNet-classificatie en de losse momentfeatures worden verbonden door een afzonderlijke beslislaag. Het doel is rekentijd gericht te verdelen: eenvoudige vragen met een goedkope route afhandelen en de zware modellen reserveren voor onzekere vragen. Daarbij moeten twee verschillende zekerheden uit elkaar blijven. Een juiste groepsindeling, zoals plant of lipide, bewijst nog niet dat het juiste kleine molecuul binnen die groep is gevonden.
+
+## Twee beslissingen met afzonderlijk bewijs
+
+De eerste beslissing betreft classificatie en prioritering. De module ontvangt de volledige kansverdeling over biologische bronannotaties, eventueel aangevuld met een afzonderlijke chemische multilabelverdeling. Zij kiest een onderbouwde specialistgroep of geeft een brede route terug. Alle kandidaten blijven aanwezig; onbekende annotaties en kandidaten met meerdere labels worden niet weggelaten.
+
+De tweede beslissing betreft een goedkope eindvoorspelling. Alleen een afzonderlijk gecertificeerde molecuulvoorspeller mag de zware route overslaan. Hiervoor wordt top-1-correctheid en mogelijke teruggang in MRR@25 tegenover de volledige route op een apart auditcohort getoetst. Als dat bewijs ontbreekt of de goedkope uitvoer ongeldig is, roept de cascade daadwerkelijk de zware scorer aan. Zo wordt een hoge taxonomische softmax niet stilzwijgend een betrouwbare molecuulidentificatie.
+
+## Gescheiden classificatieassen
+
+De huidige taxonomieas gebruikt de vijf CatNet-categorieën plant, schimmel, bacterie, synthetische bron en overige of ambigue annotatie. Dit zijn operationele bronlabels uit databanken, geen onafhankelijk bewezen herkomst van ieder onbekend spectrum. De chemische as ondersteunt meerdere gelijktijdige labels, bijvoorbeeld lipide en suikerhoudend. Zij heeft een eigen classificatiemodel en calibratie nodig. Een ontbrekende chemische classifier leidt tot een expliciete unavailable-status.
+
+De asnamen worden in iedere kandidaatgroep bewaard, bijvoorbeeld taxonomy:plant en chemistry:lipid. Daardoor kan een molecule een plantaardige herkomst en een lipideklasse hebben zonder dat deze twee eigenschappen met elkaar concurreren in één softmax. Ook een glycosylering of onbekende bron hoeft niet tot een onjuiste exclusieve keuze te leiden.
+
+## Calibratie en gecontroleerde onthouding
+
+De primaire prioriteringsregels gebruiken een vooraf vastgelegde drempelgrid van 0,50 tot 0,99. Per label wordt op onafhankelijk geaggregeerde identiteitseenheden de eenzijdige exacte Clopper-Pearson-bovengrens voor de annotatiefout berekend. De toetsmarge wordt met Bonferroni verdeeld over de vaste labels en drempels. De eerste configuratie vraagt minimaal vijftig identiteiten en een bovengrens van maximaal twee procent labelrisico, met totale delta 0,05.
+
+Dat is een conservatieve selectievoorwaarde voor bronlabels onder de statistische aannames. Het is geen bewijs van twee procent fout op verborgen moleculen, en evenmin de officiële doelstelling van twee procent scorewinst per dag. Bij weinig schimmel- of bacterievoorbeelden kan de regel terecht geen besluit ondersteunen. Minder dekking is dan een gemeten beperking, geen reden om de drempel achteraf te versoepelen.
+
+De inferentie controleert modelsnapshot, labelschema, eindige kansen, normalisatie, beleidsfingerprint, domein en een expliciete out-of-distribution-vlag. Foute of verouderde invoer krijgt een machineleesbare reden voor terugval. De aanwezigheid van een zeer hoge modelconfidence vervangt deze controles niet. Een gewijzigd model moet opnieuw worden gecalibreerd.
+
+## Uitvoering met behoud van kandidaten en querycontext
+
+De planner maakt een stabiele partitie: eerst kandidaten die bij een ondersteunde specialistgroep horen, daarna alle overige kandidaten. Meerdere labels leveren geen dubbele kandidaten op. De scorer ontvangt steeds de volledige oorspronkelijke pool plus de indices van de huidige deelbatch. Dit is essentieel omdat standaardisatie binnen een deelbatch een andere rangschikking kan geven dan standaardisatie binnen de hele query.
+
+De score-uitvoer wordt in de oorspronkelijke kandidaatvolgorde teruggezet. Dit maakt de module inzetbaar als orchestratielaag zonder direct een bestaande gevalideerde ranker te vervangen. Prioritering op zichzelf levert nog geen besparing op de totale hoeveelheid scorerwerk op. GPU-besparing ontstaat pas wanneer een goedgekeurde goedkope eindroute de zware callback echt niet hoeft aan te roepen, of wanneer een afzonderlijk gemeten specialist minder werk verricht.
+
+## Molecuulniveau CPU-exit en CAS9
+
+Het aparte exitcertificaat vraagt een identitygescheiden audit van de goedkope voorspeller. De primaire standaard gebruikt minimaal driehonderd identiteiten en simultane bovengrenzen van maximaal één procent voor zowel een onjuist top-1-antwoord als een lagere RR25 dan de volledige route. De vooraf bepaalde drempelgrid en beide foutsoorten zijn meegenomen in de toetsmarge. De classificatiepolicyhash en de goedkope scorerhash zijn aan het certificaat gebonden. De finale goedkope uitvoer moet bovendien 25 unieke, toegestane sleutels bevatten.
+
+Zonder echte onafhankelijke molecuuluitkomsten kan er geen operationeel exitcertificaat worden afgegeven. Synthetische tests tonen alleen dat de code een gecertificeerd voorbeeld zonder zware callback afhandelt en een onzeker of fout voorbeeld wel doorstuurt. Zij bewijzen geen percentage goedkope echte CASMI-antwoorden.
+
+De zware route kan naar bestaande gevalideerde modellen of naar een toekomstige eigen CAS9 gaan. De modelkeuze accepteert CAS9 alleen wanneer trained, production_ready en checkpoint-SHA expliciet aanwezig zijn. De eerdere afgewezen C1/CAS9-correcties worden daardoor niet als productiemodel geactiveerd. Als CAS9 nog niet geschikt is, blijft de actuele gevalideerde rangschikker beschikbaar als fallback.
+
+## Jev van TypeSafe AI en het eerdere onderzoeksprotocol
+
+De eigenaar verwees expliciet naar Jev van TypeSafe AI. Het gaat hier niet om TypeScript of JEPA. Het protocol uit 23 november over Jev, lokale confidence-routing en exacte boomgrenzen is teruggevonden en wordt behouden. De huidige primaire documentatie beschrijft getypeerde Choice- en Noul-antwoorden met kansinformatie, waarmee software afzonderlijke beslissingen kan combineren.
+
+De nieuwe Jev-adapter bouwt een onderzoeksverzoek met een bronclassificatie, afzonderlijke chemische ja/nee-vragen en een vraag naar voldoende bewijs. Zij leest ook opgeslagen antwoordvoorbeelden terug. Vraagdefinities en modelrevisie bepalen een eigen providerfingerprint. Een CatNet-calibratie kan niet voor Jev worden hergebruikt omdat dezelfde labelnamen geen identieke voorspeller betekenen.
+
+De Choice-confidence is volgens TypeSafe afgeleid van de kansverdeling. Bij een vaste hoeveelheid keuzes levert een extra confidence-drempel naast dezelfde hoogste kans geen tweede onafhankelijke controle op. Ook een Noul-antwoord is een modelkans en geen gemeten chemisch bewijs. Een eventueel Jev-model moet dus op spectra en de eigen taak worden geëvalueerd.
+
+In deze uitvoering is geen live Jev-aanroep gedaan. Er is geen geconfigureerde Jev-credential aangetroffen en een ondersteunde lokale uitvoering voor de offline Kaggle-rerun is niet vastgesteld. De onderzoeksadapter verzendt geen wedstrijdtestdata en voert zelf geen netwerkverzoeken uit. Leveranciersbenchmarks tegenover taalmodellen worden niet vertaald naar chemische nauwkeurigheid of besparing tegenover onze bestaande modellen.
+
+## Functionele verificatie en grenzen
+
+Zesentwintig functionele contracttests zijn daadwerkelijk op Kaggle CPU uitgevoerd. Zij controleren onder meer abstentie bij beperkte steun, ontbrekende of ongeldige kansen, modelsnapshot en domein, onafhankelijkheid van chemische multilabels, kandidaatbehoud, querybrede context, stabiele score-uitvoer, vroeg stoppen in een synthetisch gecertificeerd geval, terugval bij een ongeldige top-25 en de weigering om een ongetrainde of afgewezen CAS9 te kiezen. De bronhashes worden tegen de lokale code gecontroleerd.
+
+De echte CatNet-proef gebruikt bestaande, voor de classifier uitgesloten DEV-identiteiten en canonieke identiteitssplits. Deze data zijn eerder gebruikt en vormen dus geen nieuwe onafhankelijke bevestiging van identificatiekwaliteit. CONFIRM blijft gesloten. De huidige catalogusannotaties zijn bovendien niet automatisch identiek aan de historische CatNet-labels. Die scope wordt samen met encoder-, checkpoint-, taxonomie- en inputhashes vastgelegd.
+
+## Echte CatNet-uitvoering en het operationele besluit
+
+De voorbereiding omvatte 1.000 oorspronkelijke DEV-sleutels en 4.798 spectra. Canonicalisatie leverde 999 metricidentiteiten op. Eén canonieke groep had conflicterende bronlabels en is uit deze classificatieaudit gehouden. Een vooraf vastgelegde hash verdeelde de resterende identiteiten in 492 calibratie- en 506 auditgevallen, zonder gedeelde metricidentiteiten. CONFIRM is niet geopend; de upstream classifierblootstelling aan alle canonieke aliassen is nog niet volledig opnieuw geaudit.
+
+De L4-toewijzing faalde met Service Unavailable. De begrensde vervolgproef draaide werkelijk op een Tesla T4 en de sessie is daarna afgesloten. De bevroren CatNet-inferentie duurde 1,102 seconde voor de 4.798 spectra; het fitten van de beleidsregels 0,602 seconde. De beslislaag had een mediane looptijd van 0,346 ms per auditquery en een p95 van 0,425 ms. Dit zijn afzonderlijke componentmetingen, geen versnelling van de volledige CASMI-keten.
+
+Bij de vooraf gekozen tweeprocent-bovengrens voor annotatiefouten voldeed geen enkele prioriteringsregel. Alle 506 auditqueries gingen naar de brede route. De acceptatiedekking is daarmee nul, en de fout onder geaccepteerde queries is niet nul procent maar onbepaald: er zijn geen geaccepteerde gevallen. De laag doet hier wat zij moet doen: onvoldoende bewijs wordt een expliciete terugval in plaats van een ongefundeerde versnelde beslissing.
+
+De top-1-classificatie op deze 506 gevallen was 71,94 procent tegenover de huidige cataloguslabels. Dit is niet rechtstreeks vergelijkbaar met het eerdere resultaat van 65 procent: de bronlabels, de canonieke groepering en de evaluatienoemer verschillen. Er is geen nieuw classificatiemodel getraind en geen verbetering van de molecuulidentificatie bewezen.
+
+Een aparte goedkope molecuulvoorspeller met onafhankelijke validatie ontbreekt nog. De CPU-exit blijft daarom uitgeschakeld. Er is geen gemeten GPU-besparing, geen nieuwe MRR-winst en geen officiële inzending vanuit M8. De directe vervolgbehoefte is betere, afzonderlijk gevalideerde klassevoorspelling en een goedkope molecuulroute met voldoende onafhankelijke auditgevallen. Drempels worden niet op deze ongunstige uitkomst verlaagd.
+
+## Bronnen en uitvoerbare bestanden
+
+- Eigen M8-code en vooraf vastgelegde voorwaarden: experiments/decision_layer_20261201, met README.md, PROTOCOL.md, decision_layer.py, cascade.py, cli.py en jev_adapter.py.
+- Eerdere Jev-onderzoekslijn: experiments/confidence_routing_20261123/PROTOCOL.md en hoofdstuk 106.
+- TypeSafe Choice en request/responsevorm: https://docs.typesafe.ai/primitives/choice.
+- TypeSafe confidence en de relatie met kansverdelingen: https://docs.typesafe.ai/confidence.
+- SciPy exact binomiaal interval: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html.
+- Selectieve classificatie en onthouding: https://www.jmlr.org/beta/papers/v24/21-0048.html.

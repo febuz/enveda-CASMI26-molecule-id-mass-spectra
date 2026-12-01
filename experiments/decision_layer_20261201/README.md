@@ -5,6 +5,8 @@ De uitvoerbare module scheidt classificatie, prioritering en molecuulniveau vroe
 ## Gebruik vanuit Python
 
 ```python
+import sys
+sys.path.insert(0, "experiments/decision_layer_20261201")
 from decision_layer import decide, score_in_order
 from cascade import run_cascade, choose_heavy_model
 
@@ -51,3 +53,7 @@ De gebruiker bedoelde Jev van TypeSafe AI. `jev_adapter.py` bouwt een getypeerd 
 `PROTOCOL.md` legt criteria vooraf vast. `test_decision.py`, `test_cascade.py` en `test_jev.py` draaien in de private Kaggle CPU-notebook. `stage_catnet.py` gebruikt uitsluitend eerder uitgesloten DEV, canonicaliseert met RDKit 2026.03.3 en houdt CONFIRM gesloten. `run_colab.py` voert de bevroren CatNet-audit uit via een begrensde eigen L4-sessie en stopt die daarna. Biologische labels in deze audit zijn huidige catalogus-/bronannotaties, geen bewezen organismeherkomst en geen exacte herhaling van de historische labelset.
 
 Nog geen nieuwe onafhankelijke molecuulcertificatie of volledige GPU-besparing aangetoond. Klasse-acceptatiedekking, kandidaatbehoud, MRR en volledige runtime zijn afzonderlijke metingen. Jev-leveranciersbenchmarks worden niet omgezet in CASMI-scorewinst.
+
+De functionele release is getest als `develuse/casmi26-m8-decision-contracts/4`: 26 tests geslaagd; bronhashes voor beslislaag en cascade komen overeen. Dit staat los van een echte validatie van vroege molecuulvoorspellingen.
+
+Voor remote reproductie: voer in de eigen node2-clone eerst `fetch_catnet_contract.py` uit en daarna `stage_catnet.py`. De downloader haalt de gepubliceerde eigen Kaggle-notebook op, controleert de bronhash en extraheert alleen het broncontract; de oorspronkelijke training wordt niet uitgevoerd. De modelgewichten en de bestaande training/exclusies blijven remote. Start daarna lokaal alleen de orchestratietool `run_colab.py`; die streamt de benodigde bestanden zonder laptopdataset en sluit de eigen VM af.

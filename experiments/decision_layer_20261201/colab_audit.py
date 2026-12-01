@@ -14,9 +14,11 @@ def catnet_decision_audit():
     assert modelsha=='852ac60b2cd1bea7d53af34a18acfe41701f2b8175bc7924321073228ab14553'
     ck=torch.load(modelpath,map_location='cpu',weights_only=True);model=CatNet().cuda().eval();model.load_state_dict(ck['state_dict'])
     data=np.load('/content/catnet_input.npz',allow_pickle=False);logits=[]
+    inference_start=time.monotonic()
     with torch.inference_mode():
         for i in range(0,len(data['X']),512):
             outputs,_=model(torch.as_tensor(data['X'][i:i+512],device='cuda',dtype=torch.float32));logits.append(outputs.cpu().numpy())
+    inference_seconds=time.monotonic()-inference_start
     logits=np.concatenate(logits);cases=[];conflicts=0;names=['plant','fungi','bacteria','synthetic','other_np']
     for key in sorted(set(data['canonical_keys'])):
         ix=np.flatnonzero(data['canonical_keys']==key);labels=set(map(int,data['labels'][ix]))
@@ -25,8 +27,13 @@ def catnet_decision_audit():
         cases.append({'identity':str(key),'axis':'taxonomy','probabilities':dict(zip(names,map(float,p))),'labels':[names[labels.pop()]]})
     cal=[c for c in cases if identity_partition(c['identity'])=='calibration'];audit=[c for c in cases if identity_partition(c['identity'])=='audit']
     assert not {c['identity']for c in cal}&{c['identity']for c in audit}
+    calibration_start=time.monotonic()
     policy=fit_policy(cal,{'taxonomy':modelsha},'reused_public_np_dev')
-    decisions=[decide(policy,{'taxonomy':c['probabilities']},{'taxonomy':modelsha},'reused_public_np_dev') for c in audit]
+    calibration_seconds=time.monotonic()-calibration_start
+    decisions=[];decision_latencies=[]
+    for c in audit:
+        before=time.monotonic();decisions.append(decide(policy,{'taxonomy':c['probabilities']},{'taxonomy':modelsha},'reused_public_np_dev'))
+        decision_latencies.append(time.monotonic()-before)
     accepted=[(c,d) for c,d in zip(audit,decisions) if d.mode=='priority']
     errors=sum(d.selected_tags[0].split(':')[1] not in c['labels'] for c,d in accepted)
     Path('/content/decision_policy.json').write_text(json.dumps(policy,indent=2)+'\n')
@@ -44,6 +51,8 @@ def catnet_decision_audit():
         'dispatch_coverage':len(accepted)/len(audit),'accepted_errors':errors,'accepted_error_fraction':errors/len(accepted) if accepted else None,
         'per_label':perlabel,'chemistry_status':'unavailable, no trained chemical classifier claimed',
         'cpu_exit_status':'disabled: no independent cheap-molecule correctness/ranking certificate',
+        'catnet_inference_seconds':inference_seconds,'calibration_seconds':calibration_seconds,
+        'decision_median_ms':float(np.median(decision_latencies)*1000),'decision_p95_ms':float(np.quantile(decision_latencies,.95)*1000),
         'actual_gpu_saved_by_layer':False,'official_score':None,'production_ready':False,'holdout_opened':False,'seconds':time.monotonic()-start}
     Path('/content/decision_audit_report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2),flush=True)
 

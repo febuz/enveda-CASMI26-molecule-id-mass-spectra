@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 root=Path(__file__).parent
-names=['decision_layer.py','cascade.py','cli.py','test_decision.py','test_cascade.py','jev_adapter.py','test_jev.py']
+names=['decision_layer.py','cascade.py','cli.py','test_decision.py','test_cascade.py','jev_adapter.py','test_jev.py','test_hardening.py']
 setup='from pathlib import Path\n'
 for name in names:setup+="Path('/kaggle/working/"+name+"').write_text("+repr((root/name).read_text())+")\n"
 code="""import unittest,sys,json,time,hashlib
