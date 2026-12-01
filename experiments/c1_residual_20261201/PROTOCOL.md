@@ -35,3 +35,10 @@ and a spectrum-swapped control. The current R3 raw parity report is false:
 this frozen-recipe reconstruction must never be called exact V26e production
 parity. The 12-query G0 check is execution parity only. No official submission
 or forecasted leaderboard improvement is authorized by this protocol.
+
+Before interpreting C1 scores: the five-fold split cross-fits only the new
+residual learner. The frozen parent experts have their original training sets;
+their overlap with R3TRAIN is not certified. Therefore this is not full-stack
+OOF evidence, even if the residual learner passes its exploratory gate. Audit
+those identity lists, or refit the parent experts inside each outer fold, before
+claiming a fully independent model comparison. R3DEV remains reused exploration.

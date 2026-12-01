@@ -125,9 +125,13 @@ def main():
               'oof': reports, 'selected_arm': selected, 'reused_r3dev_selected_arm': dev, 'holdout_opened': False,
               'baseline_top1': float(reference['top1'].mean()), 'baseline_recall25': float(reference['recall25'].mean()),
               'missing_cas9_rows': {c: int((~np.isfinite(tr[c].to_numpy())).sum()) for c in ('cas9_bi', 'cas9_jepa')},
+              'query_feature_coverage': {c: tr.group_by('_group').agg(pl.col(c).is_finite().any().alias('usable'))['usable'].mean()
+                                         for c in ('cas9_bi', 'cas9_jepa')},
               'seconds': time.monotonic()-start, 'training_identities': tr['key'].n_unique(),
+              'crossfit_scope': 'Residual learner only. Original frozen experts are not retrained inside these folds; their training-identity overlap is not yet certified.',
               'promotion_allowed': False, 'blockers': ['Production-panel parity', 'Canonical alias exclusions',
-                    'Unopened independent confirmation identities', 'GPU/autocast training-reference parity', 'Spectrum-swapped control'],
+                    'Base-ranker training identity overlap audit', 'Unopened independent confirmation identities',
+                    'GPU/autocast training-reference parity', 'Spectrum-swapped control'],
               'official_submission': False, 'code_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     (args.out/'report.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps({'selected_arm': selected, 'seconds': report['seconds'], 'promotion_allowed': False}), flush=True)
