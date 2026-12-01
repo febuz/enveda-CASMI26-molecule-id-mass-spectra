@@ -42,3 +42,9 @@ their overlap with R3TRAIN is not certified. Therefore this is not full-stack
 OOF evidence, even if the residual learner passes its exploratory gate. Audit
 those identity lists, or refit the parent experts inside each outer fold, before
 claiming a fully independent model comparison. R3DEV remains reused exploration.
+
+Amendment, before any C1 fit/score: because original-expert overlap is unresolved,
+also report all three already fixed TRAIN-fitted arms on the reused R3DEV cohort
+after serializing the OOF choice and all coefficients. This is a diagnostic of
+transfer, not an additional selection step. It cannot change the frozen choice,
+hyperparameters, bounds, promotion rules or the decision to keep R3HOLD closed.

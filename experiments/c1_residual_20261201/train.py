@@ -113,16 +113,19 @@ def main():
               'all_train_coefficients': coefficients, 'status': 'exploratory_only' if selected else 'baseline_fallback_no_arm_passed',
               'public_lb_score': None, 'production_ready': False}
     (args.out/'model.json').write_text(json.dumps(frozen, indent=2)+'\n')
-    dev = None
-    if selected:
-        # The choice is serialized before this first selected-arm DEV evaluation.
-        ev = frame.filter(pl.col('cohort') == 'R3DEV')
-        uev = universe.filter(pl.col('cohort') == 'R3DEV')
-        base_ev = metrics_with_universe(ev, ev['baseline'].to_numpy(), uev)
-        scores = apply_c1_residual(ev, np.asarray(coefficients[selected]), ARMS[selected])
-        dev = compare(base_ev, metrics_with_universe(ev, scores, uev))
+    # All settings and the choice are serialized before diagnostics on reused DEV.
+    ev = frame.filter(pl.col('cohort') == 'R3DEV')
+    uev = universe.filter(pl.col('cohort') == 'R3DEV')
+    assert not set(tr['key']) & set(ev['key'])
+    base_ev = metrics_with_universe(ev, ev['baseline'].to_numpy(), uev)
+    diagnostics = {}
+    for arm, channels in ARMS.items():
+        scores = apply_c1_residual(ev, np.asarray(coefficients[arm]), channels)
+        diagnostics[arm] = compare(base_ev, metrics_with_universe(ev, scores, uev))
+    dev = diagnostics.get(selected)
     report = {'protocol': 'C1 bounded residual 20261201', 'score_scope': 'exploratory R3TRAIN identity-OOF, reconstructed E5 recipe',
-              'oof': reports, 'selected_arm': selected, 'reused_r3dev_selected_arm': dev, 'holdout_opened': False,
+              'oof': reports, 'selected_arm': selected, 'reused_r3dev_selected_arm': dev,
+              'reused_r3dev_fixed_arm_diagnostics': diagnostics, 'holdout_opened': False,
               'baseline_top1': float(reference['top1'].mean()), 'baseline_recall25': float(reference['recall25'].mean()),
               'missing_cas9_rows': {c: int((~np.isfinite(tr[c].to_numpy())).sum()) for c in ('cas9_bi', 'cas9_jepa')},
               'query_feature_coverage': {c: tr.group_by('_group').agg(pl.col(c).is_finite().any().alias('usable'))['usable'].mean()
