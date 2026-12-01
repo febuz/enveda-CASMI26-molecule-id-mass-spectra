@@ -19,7 +19,7 @@ URLS = {'iceberg_msg_all': 'https://www.dropbox.com/scl/fo/kwm35ih8tlfnshfrcq8ot
 PIN = {'iceberg_msg_all/gen/best.ckpt': '2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109',
        'iceberg_msg_all/inten_contr/best.ckpt': 'b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b',
        'glacier/best.ckpt': '59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a'}
-CONDA = ['python=3.12', 'cuda-version=12.2', 'pytorch=2.3.1=cuda120_py312*', 'dgl=2.1.0=cuda120py312*', 'pytorch_scatter=2.1.2=cuda120py312*', 'rdkit=2025.03',
+CONDA = ['python=3.12', 'pytorch=2.3.1=cuda120_py312*', 'dgl=2.1.0=cuda120py312*', 'pytorch_scatter=2.1.2=cuda120py312*', 'rdkit=2025.03',
          'numpy', 'pandas', 'scipy', 'h5py', 'pyyaml', 'tqdm', 'pytorch-lightning', 'omegaconf', 'einops', 'multiprocess', 'pathos', 'scikit-learn', 'torchdata',
          'pydantic', 'networkx', 'requests', 'psutil', 'matplotlib-base', 'pip']
 PIP_EXTRA = ['linsatnet', 'pygmtools']
@@ -53,7 +53,7 @@ if not MM.exists():
     MM.write_bytes(get('https://github.com/mamba-org/micromamba-releases/releases/download/2.0.5-0/micromamba-linux-64')); MM.chmod(0o755)
 REP['micromamba_sha256'] = sha(MM)
 ENVP = T/'env'
-r = sh([str(MM), 'create', '-y', '-p', str(ENVP), '--override-channels', '-c', 'conda-forge', '--strict-channel-priority', *CONDA], env={'MAMBA_ROOT_PREFIX': str(T/'mamba'), 'CONDA_OVERRIDE_CUDA': '12.2'})   # CUDA builds on a CPU builder
+r = sh([str(MM), 'create', '-y', '-p', str(ENVP), '--override-channels', '-c', 'conda-forge', '--strict-channel-priority', *CONDA], env={'MAMBA_ROOT_PREFIX': str(T/'mamba'), 'CONDA_OVERRIDE_CUDA': '12.4'})   # CUDA builds on a CPU builder; CUDA 12 minor-version compatible
 assert r.returncode == 0, 'micromamba create failed'
 PY = ENVP/'bin/python3.12'; REP['python'] = str(PY); SITE = T/'site'
 r = sh([str(PY), '-m', 'pip', 'install', '--no-cache-dir', *PIP_EXTRA])
