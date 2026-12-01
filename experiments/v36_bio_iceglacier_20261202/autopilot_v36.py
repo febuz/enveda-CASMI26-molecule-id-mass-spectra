@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Documents/CASMI2026'
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v36a-v34a-iceberg-glacier', 'V36a-V34a-ICEBERG-GLACIER', '0.375,0.418', 'V34a + ICEBERG/GLACIER (biologielaag + voorwaartse simulatie)', 'R_c2 +1, R_F 0,411 (AUDIT 3f90801)'),
+     'd': ('casmi26-v36d-v33a-iceberg-glacier', 'V36d-V33a-ICEBERG-GLACIER', '0.378,0.420', 'V33a + ICEBERG/GLACIER (biologielaag zonder M6 + voorwaartse simulatie)', 'R_c2 +1, R_F 0,408 (AUDIT V36d)'),
+     'e': ('casmi26-v36e-v33a-iceberg', 'V36e-V33a-ICEBERG', '0.378,0.414', 'V33a + ICEBERG (biologielaag zonder M6 + voorwaartse simulatie)', 'R_c2 +1, R_F 0,402 (AUDIT V36d)'),
      'c': ('casmi26-v36c-v34a-iceberg', 'V36c-V34a-ICEBERG', '0.375,0.412', 'V34a + ICEBERG (biologielaag + voorwaartse simulatie)', 'R_c2 +1, R_F 0,404 (AUDIT 3f90801)')}
 ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)
 ap.add_argument('--kver', type=int, default=1); ap.add_argument('--owner-fallback', help='HH:MM UTC: owner 01-12 (AskUserQuestion) authorizes submitting without a reviewer GO after this time; a NO-GO still stops'); ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')

@@ -6152,3 +6152,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Consequences for 02-12:**
     * The biology layer stays in.
     * V36a/V36c (V34a base, i.e. V33a + M6) remain valid. If V34a (pending) scores below V33a, M6 is dropped and the ICE/GL stack moves onto V33a (V36 variants on the V33a base).
+
+* *V34a scored 0.379: M6 dropped; V36 moves to the V33a base* (Claude, 01-12, 22:26 UTC; issue #15; ref 59218818).
+
+  * **Result.** V34a (V33a + M6 KEGG/MetaCyc membership via MNXref) scored LB **0.379**: −0.006 against V33a (0.385), −0.002 against V26e. In the window [0.372; 0.394]; not promoted.
+  * **Pre-registered (71c4448):**
+    * R_c2 +1 (≥ 0.385): miss. R_F 0.387: miss.
+    * The M6-on-V33a sub-prediction (R_c2 0, \|ΔLB\| ≤ 0.004) also misses, by −0.002 (one molecule's resolution).
+  * **Reading.** Generic "known metabolite" membership (KEGG/MetaCyc cross-references, reaction degree) adds nothing beyond the enzyme/AlphaFold layer and may push popular but wrong candidates up. M6 is dropped.
+  * **V36 for 02-12 moves to the V33a base:**
+    * **V36d** = V33a + ICE + GL (notebook 1c11d1f0);
+    * **V36e** = V33a + ICE only (notebook 20309fe9);
+    * parity gate against V33a's commit output 251c145e.
+    * Predictions: V36d R_c2 +1, R_F 0.385 + 0.9·0.026 = 0.408; V36e R_c2 +1, R_F 0.402. Windows [0.378; 0.420] and [0.378; 0.414].
+    * V36a (V34a base) was already running when V34a scored; it stays as a reserve.
