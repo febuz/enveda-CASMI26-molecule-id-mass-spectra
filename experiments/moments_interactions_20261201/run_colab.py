@@ -35,7 +35,7 @@ def run():
             if sender.poll() is None:sender.terminate()
         receipt['data_transport']='node2 SSH -> pipe -> Colab SSH; no local dataset copy or credential transfer'
         # Execute as a normal script. Hardware and input hashes are in its real output receipt.
-        log=call(['exec','-s',session,'-f',str(root/'gpu_screen.py'),'--timeout','120'],limit=1000)
+        log=call(['ssh','-s',session,'--','python3','-u','/content/gpu_screen.py'],limit=1000)
         (out/'colab_exec.log').write_text(log);print(log[-3000:],flush=True)
         for name in ['screen_report.json','screen_model.json']:
             call(['download','-s',session,'/content/'+name,str(out/name)])

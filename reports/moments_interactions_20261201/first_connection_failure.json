@@ -1,0 +1,16 @@
+{
+  "session": "codex-moments-20261201-141521",
+  "requested_gpu": "L4",
+  "start_utc": "2026-12-01T14:15:21.005361+00:00",
+  "max_wall_seconds": 1800,
+  "status": "failed",
+  "usage_before": "Current balance: 128.12 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n",
+  "identity": "Auth provider: oauth2\nEmail:         ehhauwert@gmail.com\nAudience:      764086051850-6qr4p6gpi6hn506pt8ejuq83di341hur.apps.googleusercontent.com\nExpires in:    59m\nScopes:\n  - email\n  - https://www.googleapis.com/auth/cloud-platform\n  - https://www.googleapis.com/auth/colaboratory\n  - https://www.googleapis.com/auth/drive.file\n  - https://www.googleapis.com/auth/userinfo.email\n  - https://www.googleapis.com/auth/userinfo.profile\n  - openid\n  - profile\n",
+  "data_transport": "node2 SSH -> pipe -> Colab SSH; no local dataset copy or credential transfer",
+  "error": "('exec', '', 'imeout is not  \u2502\\n\u2502       None else None                                                         \u2502\\n\u2502   303 \u2502   \u2502   \u2502   while True:                                                \u2502\\n\u2502   304 \u2502   \u2502   \u2502   \u2502   if not client.connection_ready.is_set():               \u2502\\n\u2502 \u2771 305 \u2502   \u2502   \u2502   \u2502   \u2502   raise RuntimeError(\"Connection was lost.\")         \u2502\\n\u2502   306 \u2502   \u2502   \u2502   \u2502   wait = _WAIT_SLICE_SEC                                 \u2502\\n\u2502   307 \u2502   \u2502   \u2502   \u2502   if deadline is not None:                               \u2502\\n\u2502   308 \u2502   \u2502   \u2502   \u2502   \u2502   left = deadline - time.monotonic()                 \u2502\\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\\nRuntimeError: Connection was lost.\\n')",
+  "stop_returncode": 0,
+  "stop_output": "[colab] Stopping session 'codex-moments-20261201-141521'...\n[colab] Session terminated.\n",
+  "end_utc": "2026-12-01T14:17:35.939741+00:00",
+  "seconds": 134.93453416693956,
+  "usage_after": "Current balance: 128.12 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "primitive CPU numerical contracts, synthetic fixtures only; no chemical metric",
+  "platform": "Kaggle CPU",
+  "gpu": false,
+  "torch": "2.11.0+cpu",
+  "tests": [
+    "known symmetric weighted moments",
+    "empty spectrum",
+    "finite context and feature dimensions",
+    "peak permutation",
+    "intensity-scale invariance of weighted descriptors",
+    "missing channel",
+    "candidate permutation"
+  ],
+  "context_fields": 37,
+  "candidate_features": 40,
+  "seconds": 0.19587426900000082,
+  "source_sha256": "fdb3c5f6083400b5e4cda0aba7ff0fc47c246c79c4428cc19a2d3c6f0fc5771f"
+}

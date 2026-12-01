@@ -1,0 +1,151 @@
+{
+  "version": "M7.20261201",
+  "implemented_context_fields": 37,
+  "implemented_candidate_features": 40,
+  "first_screen_arms": [
+    6,
+    22,
+    40
+  ],
+  "implemented_status": "Colab L4 numerical and real-panel screening completed; all arms fail promotion gate",
+  "future_feature_status": "proposals only; not generated in the current screen",
+  "max_initial_features": 256,
+  "no_unobserved_biology_imputation": true,
+  "forbidden_inputs": [
+    "hidden_query_identity",
+    "hidden_exact_mass",
+    "validation_label",
+    "test_answer",
+    "unlicensed_pathway_data"
+  ],
+  "future_features": [
+    {
+      "name": "fragment_coverage_x_spectral_entropy",
+      "block": "fragment",
+      "expression": "explained_intensity_fraction * spectrum_entropy",
+      "requires": "candidate fragment predictions and query peaks",
+      "control": "shuffle candidate fragment maps",
+      "implemented": false
+    },
+    {
+      "name": "neutral_loss_match_x_sugar_motif",
+      "block": "chemistry",
+      "expression": "loss_match_162_0528 * glycoside_substructure",
+      "requires": "candidate structure and measured losses; mass tolerance explicit",
+      "control": "same formula isomer control",
+      "implemented": false
+    },
+    {
+      "name": "headgroup_match_x_chain_unsaturation",
+      "block": "lipid",
+      "expression": "headgroup_fragment_support * candidate_double_bond_count",
+      "requires": "candidate lipid annotation and query peaks",
+      "control": "class-stratified ablation",
+      "implemented": false
+    },
+    {
+      "name": "massdefect_match_x_heteroatom_count",
+      "block": "chemistry",
+      "expression": "candidate_fragment_massdefect_alignment * candidate_N_O_S_counts",
+      "requires": "candidate formula/fragment graph",
+      "control": "shuffle structure descriptors within formula",
+      "implemented": false
+    },
+    {
+      "name": "formula_dbe_x_loss_skew",
+      "block": "chemistry",
+      "expression": "candidate_DBE * query_neutral_loss_skew",
+      "requires": "candidate formula; measured precursor not truth mass",
+      "control": "identity OOF",
+      "implemented": false
+    },
+    {
+      "name": "charge_x_precursor_error",
+      "block": "instrument",
+      "expression": "observed_charge * candidate_precursor_error_ppm",
+      "requires": "parsed observed adduct and candidate formula",
+      "control": "adduct stratification",
+      "implemented": false
+    },
+    {
+      "name": "energy_slope_x_fragment_prediction",
+      "block": "instrument",
+      "expression": "measured_matched_intensity_energy_slope * predicted_fragment_support",
+      "requires": "at least 3 independently measured energies",
+      "control": "replicate shuffle",
+      "implemented": false
+    },
+    {
+      "name": "instrument_x_prediction_residual_moment4",
+      "block": "instrument",
+      "expression": "instrument_family * standardized_m4_of_matched_fragment_errors",
+      "requires": "observed instrument; model predictions from excluded-identity training",
+      "control": "leave instrument out",
+      "implemented": false
+    },
+    {
+      "name": "fragment_error_cumulant4",
+      "block": "fragment",
+      "expression": "m4(fragment_errors)-3*m2(fragment_errors)^2",
+      "requires": "matched query/candidate fragments; minimum effective pairs",
+      "control": "within-mass-window shuffled match control",
+      "implemented": false
+    },
+    {
+      "name": "fragment_error_cumulant6",
+      "block": "fragment",
+      "expression": "m6-15*m4*m2-10*m3^2+30*m2^3",
+      "requires": "sufficient matched fragments; clip and uncertainty masks",
+      "control": "bootstrap stability against peak removal",
+      "implemented": false
+    },
+    {
+      "name": "replicate_cross_cumulant22",
+      "block": "replicate",
+      "expression": "joint_kappa22(fragment_intensity_rep1,rep2)",
+      "requires": "aligned independent source replicates; no duplicate row aliases",
+      "control": "independent replicate holdout",
+      "implemented": false
+    },
+    {
+      "name": "ms2_x_enzyme_x_pocket",
+      "block": "biology",
+      "expression": "MS2_evidence * curated_reaction_confidence * pocket_link_confidence",
+      "requires": "licensed chemical links and protein accessions; calibrated fold-safe",
+      "control": "independently shuffle each biological layer",
+      "implemented": false
+    },
+    {
+      "name": "ms2_x_pathway_specificity",
+      "block": "biology",
+      "expression": "MS2_evidence * inverse_pathway_promiscuity",
+      "requires": "permitted pathway links, query aliases excluded from learned support",
+      "control": "identity/family grouped split",
+      "implemented": false
+    },
+    {
+      "name": "taxon_posterior_x_biosynthesis_support",
+      "block": "biology",
+      "expression": "independent_taxon_posterior * curated_biosynthesis_support",
+      "requires": "actual organism metadata or uncertain anchors, no guessed organism labels",
+      "control": "leave taxon out",
+      "implemented": false
+    },
+    {
+      "name": "score_disagreement_x_query_coverage",
+      "block": "ranking",
+      "expression": "variance(calibrated_candidate_model_scores) * explained_query_intensity",
+      "requires": "OOF calibrated score channels and measured peaks",
+      "control": "frozen baseline + shuffle",
+      "implemented": false
+    },
+    {
+      "name": "formula_pool_ambiguity_x_motif_support",
+      "block": "ranking",
+      "expression": "log1p(number_same_formula_candidates) * specific_fragment_motif_support",
+      "requires": "fixed candidate pool, no hidden identity mass",
+      "control": "same pool and fixed denominator",
+      "implemented": false
+    }
+  ]
+}

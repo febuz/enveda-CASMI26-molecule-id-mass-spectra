@@ -1,0 +1,203 @@
+{
+  "scope": "exploratory identity-OOF on bounded C1 reconstructed panels; DEV reused, no fresh confirmation",
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "source_sha256": {
+    "features.py": "fdb3c5f6083400b5e4cda0aba7ff0fc47c246c79c4428cc19a2d3c6f0fc5771f",
+    "gpu_screen.py": "cd7ff63debe0514a3b5bd4fe03d6643c0305a250a873d8b7408182512ea36d96"
+  },
+  "data_sha256": "9fa1bcf8ff55ff2be757b3aaaedfde6ef2a88bfb00892a5efb46edf4a93ef20b",
+  "feature_names": [
+    "z0",
+    "z1",
+    "z2",
+    "missing0",
+    "missing1",
+    "missing2",
+    "h2_0",
+    "h2_1",
+    "h2_2",
+    "h3_0",
+    "h3_1",
+    "h3_2",
+    "pair_0_1",
+    "pair_0_2",
+    "pair_1_2",
+    "triple_0_1_2",
+    "z0_scoremoment3",
+    "z1_scoremoment3",
+    "z2_scoremoment3",
+    "z0_scoremoment4",
+    "z1_scoremoment4",
+    "z2_scoremoment4",
+    "z0_x_relative_mz_skew",
+    "z1_x_relative_mz_skew",
+    "z2_x_relative_mz_skew",
+    "z0_x_relative_mz_excess_kurtosis",
+    "z1_x_relative_mz_excess_kurtosis",
+    "z2_x_relative_mz_excess_kurtosis",
+    "z0_x_relative_mz_effective_peaks",
+    "z1_x_relative_mz_effective_peaks",
+    "z2_x_relative_mz_effective_peaks",
+    "z0_x_relative_mz_entropy",
+    "z1_x_relative_mz_entropy",
+    "z2_x_relative_mz_entropy",
+    "z0_x_mass_defect_skew",
+    "z1_x_mass_defect_skew",
+    "z2_x_mass_defect_skew",
+    "z0_x_mz_log_intensity_mixed_22",
+    "z1_x_mz_log_intensity_mixed_22",
+    "z2_x_mz_log_intensity_mixed_22"
+  ],
+  "context_names": [
+    "relative_mz_mean",
+    "relative_mz_std",
+    "relative_mz_skew",
+    "relative_mz_excess_kurtosis",
+    "relative_mz_moment5",
+    "relative_mz_moment6",
+    "relative_mz_effective_peaks",
+    "relative_mz_entropy",
+    "relative_mz_degenerate",
+    "relative_mz_clipped_z_count",
+    "neutral_loss_mean",
+    "neutral_loss_std",
+    "neutral_loss_skew",
+    "neutral_loss_excess_kurtosis",
+    "neutral_loss_moment5",
+    "neutral_loss_moment6",
+    "neutral_loss_effective_peaks",
+    "neutral_loss_entropy",
+    "neutral_loss_degenerate",
+    "neutral_loss_clipped_z_count",
+    "mass_defect_mean",
+    "mass_defect_std",
+    "mass_defect_skew",
+    "mass_defect_excess_kurtosis",
+    "mass_defect_moment5",
+    "mass_defect_moment6",
+    "mass_defect_effective_peaks",
+    "mass_defect_entropy",
+    "mass_defect_degenerate",
+    "mass_defect_clipped_z_count",
+    "mz_log_intensity_mixed_11",
+    "mz_log_intensity_mixed_21",
+    "mz_log_intensity_mixed_12",
+    "mz_log_intensity_mixed_22",
+    "mz_log_intensity_mixed_31",
+    "mz_log_intensity_mixed_13",
+    "precursor_missing"
+  ],
+  "arms": {
+    "linear_channels": {
+      "features": 6,
+      "identity_oof": {
+        "queries": 464,
+        "identities": 180,
+        "query_mrr25": 0.5985414794384115,
+        "query_baseline_mrr25": 0.6016884920453466,
+        "query_delta": -0.0031470126069350736,
+        "identity_macro_delta": -0.0036082035908962294,
+        "identity_bootstrap90": [
+          -0.008552275290475109,
+          0.0004911452341470388
+        ]
+      },
+      "reused_dev_diagnostic": {
+        "queries": 143,
+        "identities": 60,
+        "query_mrr25": 0.5101328671692804,
+        "query_baseline_mrr25": 0.516545131754162,
+        "query_delta": -0.006412264584881442,
+        "identity_macro_delta": -0.0049855780996131875,
+        "identity_bootstrap90": [
+          -0.012545708072791406,
+          0.0009296897912029482
+        ]
+      }
+    },
+    "higher_score_interactions": {
+      "features": 22,
+      "identity_oof": {
+        "queries": 464,
+        "identities": 180,
+        "query_mrr25": 0.6012368444182592,
+        "query_baseline_mrr25": 0.6016884920453466,
+        "query_delta": -0.0004516476270873358,
+        "identity_macro_delta": -0.0012907833568093286,
+        "identity_bootstrap90": [
+          -0.006885499640156504,
+          0.0039663209536167044
+        ]
+      },
+      "reused_dev_diagnostic": {
+        "queries": 143,
+        "identities": 60,
+        "query_mrr25": 0.5033280602063708,
+        "query_baseline_mrr25": 0.516545131754162,
+        "query_delta": -0.013217071547791172,
+        "identity_macro_delta": -0.011651738495846048,
+        "identity_bootstrap90": [
+          -0.029323177868830038,
+          0.0008298201798201783
+        ]
+      }
+    },
+    "spectrum_conditioned": {
+      "features": 40,
+      "identity_oof": {
+        "queries": 464,
+        "identities": 180,
+        "query_mrr25": 0.6010497829165427,
+        "query_baseline_mrr25": 0.6016884920453466,
+        "query_delta": -0.0006387091288040093,
+        "identity_macro_delta": -0.001459935192627831,
+        "identity_bootstrap90": [
+          -0.006987077541624754,
+          0.0034805518530062717
+        ]
+      },
+      "reused_dev_diagnostic": {
+        "queries": 143,
+        "identities": 60,
+        "query_mrr25": 0.5067296037660171,
+        "query_baseline_mrr25": 0.516545131754162,
+        "query_delta": -0.009815527988144845,
+        "identity_macro_delta": -0.008943911432946521,
+        "identity_bootstrap90": [
+          -0.019250116935533603,
+          -0.0012087858900358924
+        ]
+      }
+    }
+  },
+  "shuffled_control_oof": {
+    "queries": 464,
+    "identities": 180,
+    "query_mrr25": 0.6004285938201213,
+    "query_baseline_mrr25": 0.6016884920453466,
+    "query_delta": -0.0012598982252253043,
+    "identity_macro_delta": -0.0015996183827066178,
+    "identity_bootstrap90": [
+      -0.004388192440275774,
+      -7.961633727565108e-05
+    ]
+  },
+  "parity_max_abs": 3.814697265625e-06,
+  "invariance_checks": [
+    "peak_permutation",
+    "weighted_moment_intensity_scale",
+    "empty_spectrum",
+    "constant_spectrum",
+    "CPU_CUDA_feature_parity"
+  ],
+  "train_identities": 180,
+  "dev_identities": 60,
+  "top128_truth_presence": 0.8846787479406919,
+  "holdout_opened": false,
+  "official_score": null,
+  "production_ready": false,
+  "seconds": 11.276803704000002,
+  "peak_cuda_bytes": 59066368
+}
