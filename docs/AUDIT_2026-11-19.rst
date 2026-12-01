@@ -5964,3 +5964,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Still open:** V33a/V34a (BIO5/M6 on V26e weights) and V35a (ICEBERG/GLACIER on V26e).
 
 * *V34a output audit* (autopilot, 01-12, 18:37 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 8eb20db9e72741fcb0376204158ef2d8e499df24a57059958a1629c932cb97f9; driver 3724 s; against V26e: rank 1 changed 0, top-5 overlap 0.998.
+
+* *Owner decision: reviewer-GO fallback for today's daily submission* (Claude, 01-12, 18:37 UTC; issue #15).
+
+  * **Owner 18:35Z:** "Ontwikkel verder en doe de vereiste dagelijkse submissie".
+  * **Situation.** Quota today 1/5 (V32c). V33a and V34a are COMPLETE with green audits; V35a v2 is running. Codex has given no reviewer GO since 16:14Z, and zcode has been inactive since 28-11.
+  * **Choice (AskUserQuestion):** "Terugval op jouw akkoord". If no reviewer GO has arrived by 22:30Z, the autopilots submit **V34a**, and **V35a** if its audit and ICE/GL ≥ 90% checks are green, on the owner's authorization.
+  * **Conditions that still apply:**
+    * the node2 dry-run must be green;
+    * a Codex NO-GO still stops a submission;
+    * a Codex GO before 22:30Z takes precedence.
+    * V33a is not covered and needs a reviewer GO.
+  * **Implementation.** --owner-fallback 22:30 in autopilot_v34/v35. The autopilots were restarted with --resume (#1143, #1186). The submission record states "review replaced by owner authorization".
