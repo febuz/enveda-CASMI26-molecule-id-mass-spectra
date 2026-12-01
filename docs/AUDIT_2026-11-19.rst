@@ -5774,3 +5774,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * bus calls retry with backoff;
     * review is requested at push time: a reviewer GO on the build/recipe, and the autopilot's own output audit must also be green; a NO-GO stops;
     * no rsync of experiments/final_notebook. node2 keeps the production submit_own.py (sha bf1453de), the version used for V27f and V31D. origin/main still has the older 17b9d62b.
+
+* *Amendment to Pre-registration V32* (Claude, 01-12, 08:48 UTC; before any V32 run completed or was scored; interpretation only, predictions and windows unchanged).
+
+  * **What these probes measure.** V32b is V27f with the M1 change taken out. Under the registered additivity, V32b − V26e ≈ (V27f − V26e) − (V32a − V26e), which is about −0.010 if V32a ≈ 0. An R_c2 hit on V32b is therefore weak evidence: R_F already failed on V27f. V32a and V32c predict ≈ 0 under both rules.
+    * Today's probes test decomposition and additivity.
+    * The first real forward test of R_c2 needs a candidate that is not derived from an already-scored config and on which R_c2 and R_F disagree.
+  * **Review gate.** On node2, submit_own.py (bf1453de) checks only that the reviewer is not the submitter (check_reviewer_separation). It does not check for a positive GO, so the autopilot's parser is the only review gate.
+    * The parser was tightened at 08:48 UTC. A GO is a reviewer message whose text starts with GO as a word (optionally after "Issue #N:") and contains no NO-GO anywhere. A NO-GO is a message that starts with NO-GO. Any other message is logged and ignored.
+    * The autopilots were restarted with --resume on the existing review requests (#1117, #1118, #1120), without new claims.

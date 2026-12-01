@@ -17,7 +17,10 @@ BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecul
 P = {'a': ('casmi26-v32a-v26e-m1-042', 'V32a-V26e-M1-042', '0.374,0.388', 'P1: alleen M1 0,28 -> 0,42', 'R_c2 0 [0,377; 0,385], R_F 0,382'),
      'b': ('casmi26-v32b-v26e-n2rankers-m1-028', 'V32b-V26e-N2Rankers-M1-028', '0.360,0.396', 'P2: N2-rankergewichten, M1 0,28', 'R_c2 -1 (< 0,377), R_F 0,392'),
      'c': ('casmi26-v32c-v26e-class2fit', 'V32c-V26e-Class2Fit', '0.372,0.392', 'P3: klasse-2-fit 0,25/0,10/0,05/0,10/0,05, M1 0,42', 'R_c2 0 [0,377; 0,385], R_F 0,382')}
-ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True); A = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)
+ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
+A = ap.parse_args()
+GO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?GO\b'); NOGO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?NO[- ]GO\b'); ANY_NOGO = re.compile(r'NO[- ]GO')
 SLUG, LABEL, WINDOW, WHAT, PRED = P[A.variant]; KERNEL = f'develuse/{SLUG}'; TASK = f'submit-v32{A.variant}-20261201'; NAME = f'V32{A.variant}'
 LOG = ROOT/f'reports/v32{A.variant}_autopilot.log'; SCR = Path(f'/private/tmp/claude-501/-Users-develuse/29d9c449-c681-4877-a7c6-4ebdd3e9d6b6/scratchpad/v32{A.variant}_out')
 LOCKS = ROOT/'.v32_locks'; LOCKS.mkdir(exist_ok=True)
@@ -123,13 +126,24 @@ def main():
     man = json.loads((HERE/f'kaggle/{SLUG}/build_manifest.json').read_text()); nb = man['notebook_sha256']; lo, hi = WINDOW.split(',')
     log(stage='start', kernel=KERNEL, nb=nb, window=WINDOW)
     # 1 claim + review request (conditional GO at claim time is allowed; own output audit must be green as well)
+    if A.resume:
+        req, claim_t = A.resume, dt.datetime.fromisoformat(A.claim_utc.replace('Z', '+00:00')); log(stage='resumed', review_req_off=req, claim_utc=A.claim_utc)
+    else:
+        req, claim_t = claim(nb, lo, hi)
+    run(nb, lo, hi, req, claim_t)
+
+
+def claim(nb, lo, hi):
     bus('claim', f"Issue #15. Claude (bouwer en indiener) claimt de officiële inzending van {NAME}: {KERNEL} v1, notebook-SHA {nb}, label {LABEL}. "
                  f"{WHAT}; verder V26e (0,381) met het F1a-snelpad van V27f. Eigenaar 01-12: P1+P2+P3 vandaag, autopilot mag zonder toezicht indienen. "
                  f"Vooraf vastgelegd (AUDIT 49810fa): {PRED}. Venster [{lo}; {hi}]. Indienen na COMPLETE, groene uitvoeraudit, review-GO en een groene dry-run.")
     req = bus('question', f"Issue #15: reviewverzoek {NAME} aan Codex, of zcode als Codex niet beschikbaar is. Builder experiments/v32_class2_probes_20261201/build_v32.py: "
                           f"tegen het gescoorde V27f-notebook verschillen alleen de gewichten in cel 5 en de labels (cellen 0/2/3). Lezing: reports/v32_probes_report_20261201.json. "
-                          f"Een GO op bouw en recept mag nu al: de autopilot dient alleen in als ook zijn eigen uitvoeraudit groen is. Graag een antwoord dat met GO of NO-GO begint, op deze taak.")
-    claim_t = now(); log(stage='claimed', review_req_off=req)
+                          f"Een GO op bouw en recept mag nu al: de autopilot dient alleen in als ook zijn eigen uitvoeraudit groen is. Graag een antwoord op deze taak dat met GO of met NO-GO begint, en waarin het andere woord niet voorkomt.")
+    claim_t = now(); log(stage='claimed', review_req_off=req); return req, claim_t
+
+
+def run(nb, lo, hi, req, claim_t):
     # 2 Kaggle run
     while True:
         try:
@@ -167,15 +181,19 @@ def main():
                   f"submission_sha256 {sha_csv[:12]}; tegen V26e: rang 1 gewijzigd {r1}, top-5-overlap {t5}. Wacht op een GO of NO-GO op deze taak.")
     issue(f'{NAME} COMPLETE, uitvoeraudit groen (sha {sha_csv[:12]}; tegen V26e rang 1 gewijzigd {r1}, top-5 {t5}).')
     # 4 GO (any reviewer answer on this task after the review request)
+    seen = set()
     while True:
         go = None
         for m in bus_msgs(80):
             if req is not None and m['off'] > req and m['task'] == TASK and m['from'] in ('codex', 'zcode'):
                 t = m['text'].upper().lstrip()
-                if t.startswith('GO'):   # reviewer GOs start with GO (#1033/#1035/#1041/#1086/#1097)
-                    go = m
-                elif 'NO-GO' in t or 'NO GO' in t:
+                is_go, is_nogo = bool(GO_RE.match(t)) and not ANY_NOGO.search(t), bool(NOGO_RE.match(t))
+                if is_nogo:
                     stop(f"NO-GO van {m['from']} (#{m['off']})")
+                if is_go:   # starts with GO as a word (not GOED), mentions no NO-GO anywhere; anything else is ignored and logged once
+                    go = m
+                elif m['off'] not in seen:
+                    seen.add(m['off']); log(stage='reviewer_msg_not_go', off=m['off'], head=t[:80])
         if go:
             log(stage='go', by=go['from'], off=go['off']); break
         if past(23, 45):
