@@ -128,9 +128,12 @@ def main():
               'reused_r3dev_fixed_arm_diagnostics': diagnostics, 'holdout_opened': False,
               'baseline_top1': float(reference['top1'].mean()), 'baseline_recall25': float(reference['recall25'].mean()),
               'missing_cas9_rows': {c: int((~np.isfinite(tr[c].to_numpy())).sum()) for c in ('cas9_bi', 'cas9_jepa')},
-              'query_feature_coverage': {c: tr.group_by('_group').agg(pl.col(c).is_finite().any().alias('usable'))['usable'].mean()
-                                         for c in ('cas9_bi', 'cas9_jepa')},
+              'query_feature_coverage': {c: utr.select('_group').join(
+                  tr.group_by('_group').agg(pl.col(c).is_finite().any().alias('usable')),
+                  on='_group', how='left', validate='1:1')['usable'].fill_null(False).mean()
+                  for c in ('cas9_bi', 'cas9_jepa')},
               'seconds': time.monotonic()-start, 'training_identities': tr['key'].n_unique(),
+              'training_cohort_identities': utr['key'].n_unique(),
               'crossfit_scope': 'Residual learner only. Original frozen experts are not retrained inside these folds; their training-identity overlap is not yet certified.',
               'promotion_allowed': False, 'blockers': ['Production-panel parity', 'Canonical alias exclusions',
                     'Base-ranker training identity overlap audit', 'Unopened independent confirmation identities',

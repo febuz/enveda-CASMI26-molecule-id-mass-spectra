@@ -35,6 +35,8 @@ class PipelineSafety(unittest.TestCase):
             report = json.loads((root/'model/report.json').read_text())
             self.assertFalse(report['holdout_opened'])
             self.assertFalse(report['promotion_allowed'])
+            self.assertAlmostEqual(report['query_feature_coverage']['cas9_bi'], 27/28)
+            self.assertEqual(report['training_cohort_identities'], 28)
             for arm, metrics in report['oof'].items():
                 self.assertEqual(metrics['queries'], 28)
                 self.assertLess(metrics['candidate_pool_recall'], 1.)
