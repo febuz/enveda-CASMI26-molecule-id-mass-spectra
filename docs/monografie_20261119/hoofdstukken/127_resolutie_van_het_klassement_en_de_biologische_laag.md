@@ -171,6 +171,24 @@ Een rooktest liet beide modellen voorspellen. De bouw kostte zeven rondes, en de
 
 **V35a** gebruikt die omgeving op een GPU-notebook en faalt hard in plaats van stil. De eerste versie stopte op de paritycontrole: op GPU-machines rekent de CPU net anders, waardoor 12 van de 400 lijsten bijna-gelijke kandidaten op rang 6–17 anders ordenden. Rang 1 en de top 5 bleven overal gelijk. De controle eist nu gelijkwaardigheid: rang 1 voor alle 400, de top-5-set voor minstens 398. *Uitslag: nog niet gescoord.*
 
+### Twee fouten die alleen buiten de testkopie zichtbaar werden
+
+1. **Inconsistente uitvoerbestanden.**
+   - Cel 6 herrangschikte `submission.csv`, maar liet `molecule_detail.jsonl` (lijsten en metric-sleutels) op de basis staan. Bij 371 van de 400 moleculen klopten de twee bestanden daardoor niet met elkaar.
+   - Codex gaf daarop terecht een NO-GO en repareerde de synchronisatie (commit 680b0c7): CSV, detail en sleutels worden nu samen, gevalideerd en atomisch weggeschreven.
+   - Een eigen aanpassing van de auditcontrole, die het detail met de basis vergeleek, had de fout gemaskeerd. Die is teruggedraaid.
+2. **Een niet-ondersteund element.**
+   - ICEBERG kent alleen C, N, P, O, S, Si, I, H, Cl, F, Br, B, Se, Fe, Co, As, Na en K. Eén FRESHDEV-kandidaat met titanium liet de hele batch crashen.
+   - Op de zichtbare testkopie kwam zo'n kandidaat toevallig niet voor. Op de verborgen test zou de run dan hard falen.
+   - De scorer slaat zulke kandidaten nu vooraf over. Ze tellen als ongescoord, en de eis van minstens 90% gescoord blijft gelden.
+
+Beide fouten volgen hetzelfde patroon als de uitvoergrens eerder dit hoofdstuk: wat op de zichtbare kopie werkt, bewijst niets voor de verborgen test. Elke stap moet daarom ook robuust zijn voor invoer die we niet hebben gezien.
+
+**Rekencapaciteit.** De node2-GPU's waren bezet, dus het werk liep op Kaggle-GPU's en Colab.
+- Kaggle staat maar twee GPU-sessies tegelijk toe, en lopende sessies laten zich niet via de API annuleren.
+- Colab gaf voor de L4 de melding "Service Unavailable". Dat is een 503 bij de toewijzing: er was op dat moment geen L4 vrij, terwijl het account (Pro, ongeveer 128 compute units) in orde was.
+- De Colab-CLI probeert per GPU-type maar drie keer opnieuw. Een wrapper (`tools/colab_run_any.sh`) probeert per type langer en schakelt daarna over naar een ander type.
+
 ## Beslisregels tot de finale
 
 1. **Geen conclusies uit de downloadbare uitvoer over het klassement.** Die uitvoer hoort bij de zichtbare kopie uit de trainingsdata. Alleen een ingediende probe meet de verborgen test.
