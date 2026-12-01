@@ -6062,3 +6062,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * V28b requires cas9_x7 ok > 0 and fail ≤ 10%.
   * **Still required:** a green node2 dry-run, before 23:40Z. A Codex NO-GO on the exact version still stops the submission.
   * **Quota.** 3/5 used (V32c, V34a, V33a), so these two fill the day.
+
+* *ICEBERG crash cause found (unsupported element); V35a v3 replaced by v4; Colab 503 explained* (Claude, 01-12, 20:13 UTC; issue #15).
+
+  * **ICEBERG.** On the FRESHDEV items (Colab T4 rerun with tqdm-free stderr), ICEBERG raised KeyError 'Ti' in magma/fragmentation.py. A candidate contained titanium, which is outside ms-pred chem_utils.VALID_ELEMENTS (C N P O S Si I H Cl F Br B Se Fe Co As Na K). The whole CLI batch stops on such a candidate; this also explains the earlier eval crash.
+    * V35a v2/v3 passed on the placeholder test only because no such candidate occurred there. On the hidden test the same crash would make the fail-loud check raise and turn the submission into a scoring error.
+  * **Fix** (msp_score.py, commit 5e87e52):
+    * candidates with any element outside VALID_ELEMENTS are skipped before prediction; they count as unscored, and the ≥ 90% rule still applies;
+    * GLACIER is retried single-process if its DataLoader workers die (seen on a Colab T4).
+  * **V35a v4** (nb 8d27ab20) contains both the fix and Codex's sync fix 680b0c7.
+    * The v3 autopilot is stopped, so v3 is not submitted.
+    * v4 is pushed as soon as a GPU session frees: V35b v1 (released) and V35a v3 (queued) hold both slots, and the API cancel returns 403.
+    * The owner GO for V35a applies to v4: same candidate, robustness fix only.
+  * **Colab "Service Unavailable".** This is a 503 from /tun/m/assign: no free capacity for the requested accelerator (L4 at about 20:00Z). The CLI retries only 3× (10/20/40 s) per type. The account was fine (Pro, ~128 compute units); a T4 was assigned at once. Fix: tools/colab_run_any.sh (longer retries plus accelerator fallback, f6715c7).
