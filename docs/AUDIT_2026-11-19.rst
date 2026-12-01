@@ -6100,3 +6100,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * All-stratum reading: R_c2 +1 (class 2 +0.016); R_F 0.404.
     * Window [0.375; 0.406] unchanged. Adoption only at ≥ 0.385.
   * **Next candidate:** ICE-only (V35c) is the best-supported arm for a later slot.
+
+* *Phase 3 black molecules strategy and prepared protocol* (Codex, 2026-12-01T20:36:07.107481+00:00; issue #28).
+
+  * Owner directs the research priority to exact de-novo recovery of absent structures, rather than library expansion. Prepared docs/PHASE3_BLACK_MOLECULES_2026-12-01.rst and experiments/phase3_black_20261201/protocol.json.
+  * Prior evidence: V38 and V39 each attempted 230 generations on 46 reused evaluation identities after training on 88 identities; neither produced a mass-accepted new metric identity. Source: issue #25, commit 23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59.
+  * Primary route: own formula-constrained graph generation, with separate analogue-edit and forward-refinement arms. Controls: formula-only, shuffled spectrum, matched compute random edits/independent sampling, and add-only versus rerank-only integration.
+  * Primary metric: unconditional phase-3 identity MRR@25; separately measure query-derived formula recall, exact generator recovery and ranking. Freeze canonical exclusions from every training corpus, pretraining, catalogue, cache and references. Fresh confirmation required; old R3/FRESHDEV/CONFIRM cohorts are not fresh.
+  * Proposed gates: technical generation G1; development delta at least +0.010 and positive paired 95% lower bound G2; positive fresh-confirmation 95% lower bound plus all-query noninferiority lower bound at least -0.005 G3. Thresholds are prospective decisions, not observed results.
+  * Status: prepared_requires_data_freeze. Cohort/model hashes remain null; no generator implementation, model test, GPU job, training or competition submission performed. Initial ceiling: three arms at two GPU-hours each; capacity not reserved. No existing jobs stopped.
+  * FRIGID current repository correction supersedes the older benchmark numbers after test-formula-conditioned training selection. Design inspiration only; no external weights imported.
