@@ -10,5 +10,6 @@
   "colab_tested": false,
   "official_submission_requested": false,
   "validation_protocol": "600 paired class groups/300 identities, nonMSG exact-key108; fixed candidates/weights, identity bootstrap10000 and one fixed within-formula score shuffle; no pre-BIO top150 reconstruction/class1/fresh holdout",
-  "notes": "Primary incremental ICE over BIO +0.003772 CI90[-0.004882,+0.012870]; ICE+GL over BIO +0.002073[-0.009740,+0.013950]. Nonadditivity ICE -0.002737 and ICE+GL -0.002170; reused DEV, no multiple-comparison correction or official score forecast."
+  "notes": "Primary incremental ICE over BIO +0.003772 CI90[-0.004882,+0.012870]; ICE+GL over BIO +0.002073[-0.009740,+0.013950]. Nonadditivity ICE -0.002737 and ICE+GL -0.002170; reused DEV, no multiple-comparison correction or official score forecast.",
+  "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2"
 }

@@ -10166,7 +10166,7 @@
   },
   {
     "recorded_utc": "2026-12-01T22:14:08.343730+00:00",
-    "git_commit": "b679b5d6d099a4b48ed5a742a80093fa9343b8d7",
+    "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2",
     "code_sha256": "b3a5f98f8f790ff4e834deac09520e0e36ce7c4127ff9073ecd2b1101b95b28c",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10183,12 +10183,12 @@
     "official_submission_requested": false,
     "validation_protocol": "Fixed40queries/5688rows;39 defined within-query Spearman, median0.999968709>=0.99; same ep8 checkpoint/overlay and ordered-SMILES/payload hashes; immutable Colab L4 GPU fixture versus Kaggle CPU",
     "notes": "Reference-only repair: old mutable NPZ last written by ablationA3; candidate stays ep8. Original failed comparison retained. No MRR or full candidate dual-platform validation implied. Builder needs fresh review-request offset after prior stop1239.",
-    "updated_utc": "2026-12-01T22:23:21.160267+00:00",
+    "updated_utc": "2026-12-01T22:34:47.876961+00:00",
     "kaggle_runtime_seconds": 26.21
   },
   {
     "recorded_utc": "2026-12-01T22:14:08.355585+00:00",
-    "git_commit": "b679b5d6d099a4b48ed5a742a80093fa9343b8d7",
+    "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2",
     "code_sha256": "dc471585f6eb835d27ed2ce495f15d5f533ab1a93d7ec1686c44bf38e83fa0de",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10205,11 +10205,11 @@
     "official_submission_requested": false,
     "validation_protocol": "Reused FRESHDEV fixed-arm production replay; sample std, actual truth MSG membership including absent targets, identity-paired 10000bootstrap",
     "notes": "Kaggle CPU COMPLETE:600groups/300identities. Correct true nonMSG108identities: ICE+GL dWCOMP0.004243846 CI90[-0.00809,0.01703]; ICE-only0.006509553 CI90[-0.00264,0.01592]. Fixed weights, identity bootstrap. No confirmed quality gain.",
-    "updated_utc": "2026-12-01T22:23:21.167759+00:00"
+    "updated_utc": "2026-12-01T22:34:47.884973+00:00"
   },
   {
     "recorded_utc": "2026-12-01T22:18:09.821512+00:00",
-    "git_commit": "b679b5d6d099a4b48ed5a742a80093fa9343b8d7",
+    "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2",
     "code_sha256": "f695f553b65acf5d840163d666ee9a24de4e794ec0db836ad0747853d0ce7722",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10226,11 +10226,11 @@
     "official_submission_requested": false,
     "validation_protocol": "Fixed40 FRESHDEV inputs,5688candidate scores; Colab L4 torch2.14.1/RDKit2026.03.3, no fitting; GPU fixtureSHAe8a06f42",
     "notes": "L4 completed41.91s after A100 capacity503 and Kaggle-package compatibility retry. CPU parity v3 pending. Session terminated. No full candidate end-to-end or score validation implied.",
-    "updated_utc": "2026-12-01T22:23:21.175220+00:00"
+    "updated_utc": "2026-12-01T22:34:47.892622+00:00"
   },
   {
     "recorded_utc": "2026-12-01T22:31:10.050672+00:00",
-    "git_commit": null,
+    "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2",
     "code_sha256": "f3e3c1f12f63a2f39c7128ccceb809e07c69887892e14ec1250036417fe3b498",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10247,6 +10247,6 @@
     "official_submission_requested": false,
     "validation_protocol": "600 paired class groups/300 identities, nonMSG exact-key108; fixed candidates/weights, identity bootstrap10000 and one fixed within-formula score shuffle; no pre-BIO top150 reconstruction/class1/fresh holdout",
     "notes": "Primary incremental ICE over BIO +0.003772 CI90[-0.004882,+0.012870]; ICE+GL over BIO +0.002073[-0.009740,+0.013950]. Nonadditivity ICE -0.002737 and ICE+GL -0.002170; reused DEV, no multiple-comparison correction or official score forecast.",
-    "updated_utc": "2026-12-01T22:31:10.050765+00:00"
+    "updated_utc": "2026-12-01T22:34:47.901122+00:00"
   }
 ]
