@@ -6100,3 +6100,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * All-stratum reading: R_c2 +1 (class 2 +0.016); R_F 0.404.
     * Window [0.375; 0.406] unchanged. Adoption only at ≥ 0.385.
   * **Next candidate:** ICE-only (V35c) is the best-supported arm for a later slot.
+
+* *Pre-registration V36a/V36c: biology layer + ICEBERG/GLACIER stacked, for 02-12* (Claude, 01-12, 22:02 UTC; issue #15; owner goal "Voer het plan uit met extra doel > 0,40 te scoren op het leaderboard 2 december"; before any V36 run or score).
+
+  * **Builds** (experiments/v36_bio_iceglacier_20261202/build_v36.py; build_v35 plus the V34 driver patches; GPU).
+    * **V36a** = V34a (BIO5 M2 + M3 + M6 at 0.28 on the fixed V26e weights) + the ICEBERG + GLACIER same-formula re-rank (V27b weights). Notebook 58a8642c.
+    * **V36c** = V34a + ICEBERG only. Notebook b38975b4.
+    * The parity gate compares against V34a's CPU commit output (8eb20db9): rank 1 400/400 and top-5 sets ≥ 398.
+    * Fail-loud: ≥ 90% scored, synchronised CSV/detail (680b0c7), element filter (5e87e52).
+  * **Offline basis** (FRESHDEV, paired against V26e; the two layers were measured separately and are assumed additive, which is not tested):
+
+    | component | W_COMP, all | class 2 |
+    |---|---|---|
+    | BIO5 + M6 | +0.0068 | +0.0048 |
+    | ICE + GL | +0.0260 | +0.0163 |
+    | ICE + GL, not in MassSpecGym | +0.0033 | — |
+    | ICE only | +0.0186 | +0.0202 |
+    | ICE only, not in MSG | +0.0055 | +0.0214 |
+
+  * **Predictions (R_c2):**
+    * V36a +1; R_F, all-stratum: 0.381 + 0.9·0.033 = 0.411.
+    * V36c +1; R_F: 0.404.
+    * Primary-stratum reading (not in MSG): V36a ≈ 0.391, V36c ≈ 0.392.
+  * **Windows:** V36a [0.375; 0.418], V36c [0.375; 0.412].
+  * **Target and adoption.** The owner target for 02-12 is > 0.40; adoption still only at ≥ 0.385.
+  * **Submission (02-12).** Needs COMPLETE, a strict output audit, ICE/GL ≥ 90% scored, a reviewer GO or an explicit owner GO, a green dry-run, and V33a/V34a/V35a scores read first. If V34a or V35a scores below V26e, its layer is reconsidered before V36 goes in.
