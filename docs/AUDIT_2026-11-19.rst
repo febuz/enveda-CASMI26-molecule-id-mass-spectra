@@ -5909,3 +5909,31 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V33a output audit* (autopilot, 01-12, 15:21 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496; driver 5590 s; against V26e: rank 1 changed 0, top-5 overlap 1.0.
 
 * *V33a output bound* (autopilot, 01-12, 15:21 UTC; issue #15). Nearest scored output V26e, bound 0.0074 (> 0.005); reports/output_bound_v33a_20261201.json.
+
+* *Pre-registration V35a: ICEBERG + GLACIER same-formula re-rank on the GPU, own environment* (Claude, 01-12, 15:27 UTC; issue #15; before any V35a run, output or score).
+
+  * **Owner 01-12:** "Doe de ICEBERG en GLACIER", "gebruik ook de colab gpu en kaggle gpu tijd", "we willen vandaag al een submissie met ICEBERG/GLACIER op GPU".
+  * **Why V27b never measured anything.**
+    * Its runners came from third-party datasets (ahmedberatozer), which used pure-PyTorch DGL shims.
+    * On the Python 3.13 Kaggle image, ICEBERG and GLACIER both errored after 3 s and 9 s with n_scored 0. The overlay silently kept the baseline and was never submitted.
+  * **Environment, zero-trust** (develuse/casmi26-msp-env; experiments/v35_iceberg_glacier_20261201/msp_env_build.py). Everything comes from primary sources:
+    * conda-forge via micromamba 2.0.5 (mamba-org GitHub release): python 3.12, pytorch 2.3.1 cuda120, dgl 2.1.0 cuda120, pytorch_scatter 2.1.2, rdkit 2025.03.6. data.dgl.ai is offline, so DGL 2.4 is unavailable.
+    * ms-pred commit 708148c2a8eb (MIT, codeload tar sha256 9051b329).
+    * ICEBERG msg_all and GLACIER MassSpecGym weights, file sha256 pinned to the 28-11 verification (gen 2752e31f, inten b0d87dea, glacier 59c8d1d7). The GLACIER folder linked from the README at that commit is a different (newer) file and is not used.
+    * Smoke test in v6: ICEBERG and GLACIER both wrote predictions (6 entries each).
+    * Packed as one tar with one sha256, which is checked in the run.
+  * **Build** (build_v35.py; commit 2f735fc and later):
+    * V26e plus the V27f F1a recipe (byte-identical output); the driver keeps the top 60.
+    * New cell 6 (own code): items per test spectrum, ICEBERG on positive [M+H]+/[M+Na]+ and GLACIER on [M+H]+, own glue experiments/v35_iceberg_glacier_20261201/msp_score.py (official ms-pred predict CLIs, sqrt-cosine with 10 ppm / 0.01 Da matching).
+    * Each same-formula group in the top 60 is re-sorted by z(score) + 0.5 z(ICE) + 0.5 z(GL) and keeps its slots: the V27b weights, not tuned.
+    * Kernel develuse/casmi26-v35a-v26e-iceberg-glacier on a GPU notebook. The notebook SHA is recorded in the claim at push time.
+  * **The run fails loudly** (no silent fallback):
+    * parity gate: the commit-run baseline equals V26e (065b8767);
+    * each model must score ≥ 90% of its requested pairs, or the run raises.
+    * On the hidden rerun, a failure gives a scoring error instead of a disguised V26e.
+  * **Prediction and window** (from the V27b pre-registration; public-line evidence was +0.010 / +0.006; no own LB evidence):
+    * V35a − V26e ∈ [−0.006; +0.025], i.e. window [0.375; 0.406]. Point: none, since no own number exists.
+    * R_c2/R_F predictions follow from the FRESHDEV read (eval kernel casmi26-v35-msp-eval, n = 600 groups, MassSpecGym strata), appended before submission if it finishes in time; otherwise V35a goes in under the window only.
+  * **Leakage caveat.** The weights were trained on MassSpecGym, which contains 68% of the FRESHDEV truths (InChIKey14), so the offline read is reported separately for the not-in-MassSpecGym stratum. The hidden test is Enveda NP timsTOF data.
+  * **Adoption** only at LB ≥ 0.385.
+  * **Submission conditions:** COMPLETE; green output audit; v35_iceberg_glacier applied; both models ≥ 90% scored; reviewer GO; green dry-run; before 23:40Z.
