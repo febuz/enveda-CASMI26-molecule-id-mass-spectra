@@ -6031,3 +6031,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **ICEBERG in the eval kernel.** It crashed only in the FRESHDEV eval kernel, not in V35a. The cause is still open (FRESHDEV items or worker setting); the scorer now runs ICEBERG single-process with tqdm-free stderr.
   * **V35b (GLACIER-only)** is released for today (bus) and stays available as an ablation.
   * **Slot plan.** Today: V32c, V34a, V33a, then V35a as the fourth; the fifth is for V28b (owner choice, attempted today).
+
+* *V35a output audit* (autopilot, 01-12, 19:22 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 63e799cb2b348ad8140a142b14daa6dd24c3403942c649ed62eb729d861e3e0e; driver 4852 s; against V26e: rank 1 changed 18, top-5 overlap 0.787.
