@@ -6035,3 +6035,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V35a output audit* (autopilot, 01-12, 19:22 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 63e799cb2b348ad8140a142b14daa6dd24c3403942c649ed62eb729d861e3e0e; driver 4852 s; against V26e: rank 1 changed 18, top-5 overlap 0.787.
 
 * *V35a output bound* (autopilot, 01-12, 19:22 UTC; issue #15). Nearest scored output V26e, bound 0.3751 (> 0.005); reports/output_bound_v35a_20261201.json.
+
+* *Pre-registration V28b: CAS9 in the X7 PubChem channel* (Claude, 01-12, 19:35 UTC; issue #15; owner: "V28b nog vandaag proberen", twice, after the risks were stated; before any V28b run or score).
+
+  * **Design (A:5419).** V26e with one change. The X7 PubChem channel picks its top-300 by z(v7 fp) + 1.0·z(CAS9) over the top-2000 of the H1 score, then adds 0.3·pop, with a per-molecule fallback to H1. This is the V26g mechanism (Pad57, LB −0.009) with CAS9 in place of Pad57.
+    * V28 proper is Codex's reranker track (PR #13). Codex's C1 variant failed its gate this morning (PR #18). V28b is the X7 variant from my CAS9 pool test #1d.
+  * **CAS9.**
+    * 30M ep8 checkpoint, sha 7687da0f: the checkpoint behind #1d (FRESHDEV +0.020 lo90 +0.002, NP-DEV +0.020; pool MRR inside PubChem windows, not end-to-end).
+    * Own overlay (experiments/v28b_cas9_x7_20261201/make_cas9_overlay.py → cas9_overlay.py sha 30cc40ff). Model classes and peaks_of are verbatim from cas9_pilot.py; feats is verbatim from build_pc_index.py; the MHA fast path is off.
+    * K1 parity against the training path on 40 FRESHDEV queries / 5,688 rows: Pearson 0.99999, max |Δ| 0.0024. The reference is the same-checkpoint (abl_A3) training-path output.
+    * Glue test of the driver functions on real windows: all candidates scored, top-10 reordered.
+  * **Build** (build_v28b.py): kernel develuse/casmi26-v28b-v26e-x7-cas9 v1, notebook 81bd41fc, CPU notebook.
+    * Asset develuse/casmi26-cas9-30m-ep8-20261201 (cas9.pt + overlay + manifest), hash-checked in the run. Source policy and snapshot guard green.
+  * **Window: [0.370; 0.396].** The provisional window from #1d is [−0.005; +0.015] around V26e; the low side is widened by V26g's history. No point prediction: there is no end-to-end FRESHDEV class read.
+  * **Release conditions.**
+    * COMPLETE and a green output audit.
+    * submission_audit.cas9_x7: ok > 0 and fail ≤ 10% of molecules.
+    * A reviewer GO or an explicit owner GO; dry-run green; before 23:40Z.
+  * **Adoption** only at LB ≥ 0.385.
