@@ -51,14 +51,16 @@ def main():
     pin = {'gen': next(ck.rglob('iceberg_msg_all/**/gen/best.ckpt'), None) or next(p for p in ck.rglob('best.ckpt') if '/gen/' in str(p) and 'iceberg' in str(p)),
            'inten': next(p for p in ck.rglob('best.ckpt') if '/inten_contr/' in str(p) and 'iceberg' in str(p)),
            'gl': next(p for p in ck.rglob('best.ckpt') if str(p.relative_to(ck)).startswith('glacier/'))}
-    common = ['--sparse-out', '--sparse-k', '100', '--num-cpu-workers', '2', '--batch-size', str(a.batch), '--save-dir', str(a.work/'pred'),
+    # ICEBERG's CLI forks worker processes after CUDA is initialised (crash at the first GPU batch on 01-12); run it single-process
+    common = ['--sparse-out', '--sparse-k', '100', '--num-cpu-workers', '0' if a.model == 'ice' else '2', '--batch-size', str(a.batch), '--save-dir', str(a.work/'pred'),
               '--dataset-labels', str(lab), '--subset-datasets', 'none'] + (['--gpu'] if a.gpu else [])
     if a.model == 'ice':
         cmd = [sys.executable, str(src/'iceberg/predict_smis.py'), *common, '--adduct-shift', '--gen-checkpoint', str(pin['gen']), '--inten-checkpoint', str(pin['inten']), '--max-nodes', '100', '--threshold', '0.0']
     else:
         cmd = [sys.executable, str(src/'glacier/predict_smis_joint.py'), *common, '--checkpoint', str(pin['gl'])]
     r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=a.work)
-    rep = {'model': a.model, 'items': len(items), 'unique_predictions': len(uniq), 'rc': r.returncode, 'stderr_tail': r.stderr[-8000:], 'stdout_tail': r.stdout[-3000:],
+    _err = '\n'.join(l for l in r.stderr.replace('\r', '\n').splitlines() if '%|' not in l and 'it/s]' not in l)   # drop tqdm progress lines
+    rep = {'model': a.model, 'items': len(items), 'unique_predictions': len(uniq), 'rc': r.returncode, 'stderr_tail': _err[-8000:], 'stdout_tail': r.stdout[-3000:],
            'ckpt': {k: str(v) for k, v in pin.items()}, 'env_manifest_tar_sha256': man and man.get('tar_sha256')}
     pred = {}
     if r.returncode == 0:
