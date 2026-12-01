@@ -1,0 +1,19 @@
+{
+  "candidate": "V36p-V26e-GPUDriver-Parity",
+  "kernel_slug": "casmi26-v36p-v26e-gpu-driver-parity",
+  "notebook_sha256": "6f0396eb5230b4f257da831c0b750eded99fdb7e3048219a54a9ef5a3c4c53f4",
+  "registry_path": "experiments/v36_gpu_driver_20261201/kaggle/casmi26-v36p-v26e-gpu-driver-parity/source_registry.json",
+  "registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "base": "V26e nb 62d3bbe7 (public 0.381, ref 59042373)",
+  "casmi_final_sha256": "86e9fd548e7e9fa1d97feea3809eef43c82ba41e3358cf9bc7c4f69245a82541",
+  "polars_catalogue_inference_sha256": "fc7e0c2e451f3dd4f9cc06bf658e7b155b4369c67c7b0f1d2cd380f995045060",
+  "e5_weights": "0.40,0.20,0.15,0.10,0.15",
+  "bio5_w": "0.28",
+  "parity_kernel": false,
+  "variant": "a",
+  "purpose": "GPU driver parity and runtime measurement; not a submission candidate",
+  "baseline_delta_guard": "passed (cells 6+ identical; official_key, E5 flag, BIO5_M234 path+hash check, in-run refs, args, labels)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}
