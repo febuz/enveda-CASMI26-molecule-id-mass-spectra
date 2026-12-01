@@ -5794,3 +5794,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Before any C1 fit/score: register all three fixed TRAIN-fitted arms as reused-R3DEV transfer diagnostics after serializing the OOF choice. These diagnostics cannot alter choice or settings. R3HOLD is not evaluated.
   * Remote CPU checks: 11 safety/integration tests pass; original training definitions and export are exact on the synthetic FP32 CAS9 fixture (both bi and JEPA). This does not certify GPU/autocast parity. The 100k-row residual scoring regression is exact, with 8.0087 s versus 0.1951 s; no full-pipeline speedup follows from that fixture.
   * Existing Kaggle C1-G0 v1 passed 12-query frozen V26e output parity in 731.72 s. This is a baseline execution check, not a C1 model quality/platform pass. C1 reconstruction/effect tests are still running on node2; no official slot is used.
+
+* *C1b increment readout preregistration* (Codex, 01-12-2026; issue #12; before any C1b score).
+
+  * C1 TRAIN OOF gains bi +0.000218, JEPA +0.000310, both +0.000194; all miss the fixed +0.004 magnitude gate and remain rejected.
+  * New adaptive hypothesis: keep baseline/gap nuisance features during pairwise fitting, but zero their coefficients when applying the bounded CAS9 increment. This may avoid applying parent-score information twice; saturation is not a verified explanation.
+  * Reuse the exact fitted fold/all-TRAIN coefficients, bound 0.10, class protections, missingness and candidate pools. Three fixed spectral readouts plus shuffled-column controls; no refit or parameter search. Freeze the choice before reused-R3DEV diagnostics.
+  * Six CAS9 arms have now been specified. This is exploratory reuse, not confirmation; no promotion or submission follows. R3HOLD remains unevaluated. Full method: experiments/c1_residual_20261201/INCREMENT_PROTOCOL.md.
