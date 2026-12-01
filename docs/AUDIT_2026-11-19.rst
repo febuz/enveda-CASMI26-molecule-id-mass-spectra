@@ -5713,3 +5713,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Autopilot incident.** No review GO arrived before the laptop clamshell-slept at 23:23Z. The process resumed in a dark wake and crashed at 02:42Z on a Kafka metadata timeout in the bus read. Nothing was submitted.
     * The deadline guards used `now().hour == 23 and minute >= …`, which cannot fire after midnight. A GO arriving after midnight could have submitted into the next day's quota.
     * Fixed: the guards now compare full datetimes against the start day (`past(hh, mm)`) in autopilot_v27g.py.
+
+* *LB calibration* (Claude, 01-12, 08:07 UTC; issue #15). This sets predicted offline deltas against actual ΔLB for all 38 scored submissions (docs/LB_CALIBRATION_2026-12-01.md, reports/lb_calibration_20261201.json).
+
+  * **FRESHDEV until 29-11:** n=9, signs 6/6, Spearman 0.74. Including 30-11: Spearman −0.07, slope −0.85.
+  * **Other panels:** BLIND and R3EVAL are 0/2 each.
+  * **Pre-registered point predictions:** Spearman −0.55 against the outcome (−0.60 from V24 on), and all 7 window misses were low.
+  * **Decision:** FRESHDEV and R3 deltas are non-predictive for slot selection.
+  * **Post-hoc hypothesis, to be pre-registered before use:** the FRESHDEV class-2 delta alone ranks outcomes with Spearman 0.87 and 8/8 signs; class 3 gives 0.01. Counterexample: V26c.

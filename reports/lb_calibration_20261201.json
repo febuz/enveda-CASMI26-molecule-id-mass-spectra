@@ -1,0 +1,2574 @@
+{
+ "generated": "2026-12-01",
+ "sources": {
+  "audit": "origin/main:docs/AUDIT_2026-11-19.rst @ debeab3 (A:<line>)",
+  "verwacht": "origin/main:docs/VERWACHT_VS_GEREALISEERD_2026-11-28.md (VW:<line>)",
+  "vervolgplan": "origin/main:docs/VERVOLGPLAN_2026-11-28.md (VP:<line>)",
+  "receipts": "reports/official_submission/*/ (RCPT)",
+  "kaggle": "competition_submissions API, read-only, 43 entries, 2026-12-01"
+ },
+ "timing_legend": {
+  "pre_submit": "offline value existed before Kaggle submit",
+  "pre_score": "after submit, before LB known",
+  "posthoc": "after LB known"
+ },
+ "rows": [
+  {
+   "version": "V4",
+   "ref": 58563078,
+   "base": "frozen-fragment repair v1 (58510393)",
+   "base_lb": 0.177,
+   "change_type": "other (library + override)",
+   "predicted": [],
+   "window": {
+    "lo": 0.22,
+    "hi": 0.31,
+    "point": null,
+    "source": "A:292; RCPT"
+   },
+   "note": "no offline delta documented",
+   "date": "2026-11-19 13:58:41.087000",
+   "actual_lb": 0.263,
+   "actual_dlb": 0.086,
+   "in_window": true
+  },
+  {
+   "version": "V5",
+   "ref": 58657715,
+   "base": "V4",
+   "base_lb": 0.263,
+   "change_type": "score-type (third-party doc prior)",
+   "predicted": [],
+   "window": {
+    "lo": 0.243,
+    "hi": 0.383,
+    "point": null,
+    "source": "A:343"
+   },
+   "note": "harness explicitly cannot select this change (A:339-341); only forum +0.075 cited",
+   "date": "2026-11-21 08:14:41.603000",
+   "actual_lb": 0.284,
+   "actual_dlb": 0.021,
+   "in_window": true
+  },
+  {
+   "version": "V5b",
+   "ref": 58657719,
+   "base": "V5",
+   "base_lb": 0.284,
+   "change_type": "score-type (prior bundle)",
+   "predicted": [],
+   "window": {
+    "lo": 0.243,
+    "hi": 0.403,
+    "point": null,
+    "source": "A:367"
+   },
+   "note": "no offline delta documented",
+   "date": "2026-11-21 08:14:44.220000",
+   "actual_lb": 0.284,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V6",
+   "ref": 58687075,
+   "base": "V4",
+   "base_lb": 0.263,
+   "change_type": "ranker (R+fp) + V4 gate",
+   "predicted": [
+    {
+     "panel": "NP-DEV c3=0 (harness v4)",
+     "value": 0.02,
+     "panel_base": "V4",
+     "timing": "posthoc",
+     "source": "A:1562-1563 (DEV 0.271 vs 0.251, stated after score)"
+    }
+   ],
+   "window": {
+    "lo": 0.25,
+    "hi": 0.32,
+    "point": null,
+    "source": "RCPT (Codex prereg); receipt point 0.29 is 'reconstructed' -> not used"
+   },
+   "date": "2026-11-21 21:06:00.027000",
+   "actual_lb": 0.298,
+   "actual_dlb": 0.035,
+   "in_window": true
+  },
+  {
+   "version": "V7",
+   "ref": 58687119,
+   "base": "V6",
+   "base_lb": 0.298,
+   "change_type": "score-type (drop V4 gate)",
+   "predicted": [
+    {
+     "panel": "NP-DEV c3=0 (harness v4)",
+     "value": 0.001,
+     "panel_base": "V6",
+     "timing": "posthoc",
+     "source": "A:1617 (0.272 vs 0.271, stated after score)"
+    }
+   ],
+   "window": {
+    "lo": 0.27,
+    "hi": 0.32,
+    "point": 0.293,
+    "source": "A:1614"
+   },
+   "date": "2026-11-21 21:07:18.007000",
+   "actual_lb": 0.303,
+   "actual_dlb": 0.005,
+   "in_window": true
+  },
+  {
+   "version": "V8",
+   "ref": 58691314,
+   "base": "V6",
+   "base_lb": 0.298,
+   "change_type": "score-type (own pop prior)",
+   "predicted": [
+    {
+     "panel": "NP-DEV popdev-own (clean)",
+     "value": 0.022,
+     "panel_base": "R+fp+V4 (=V6)",
+     "timing": "pre_submit",
+     "source": "A:1595 (result ~23:00 UTC; submit 23:28 UTC)"
+    },
+    {
+     "panel": "predicted dLB (DEV x0.64)",
+     "value": 0.016,
+     "panel_base": "V6",
+     "timing": "pre_submit",
+     "source": "A:1582-1583"
+    }
+   ],
+   "window": {
+    "lo": 0.29,
+    "hi": 0.34,
+    "point": 0.315,
+    "source": "A:1582"
+   },
+   "date": "2026-11-21 23:28:02.703000",
+   "actual_lb": 0.294,
+   "actual_dlb": -0.004,
+   "in_window": true
+  },
+  {
+   "version": "V9",
+   "ref": 58699932,
+   "base": "V7",
+   "base_lb": 0.303,
+   "change_type": "score-type (own pop prior v2)",
+   "predicted": [
+    {
+     "panel": "NP-DEV popdev-own v2 (clean)",
+     "value": 0.0231,
+     "panel_base": "R+fp (=V7)",
+     "timing": "pre_submit",
+     "source": "A:1772 (03:15 UTC; submit 03:33 UTC)"
+    }
+   ],
+   "window": {
+    "lo": 0.29,
+    "hi": 0.35,
+    "point": 0.305,
+    "source": "A:1791"
+   },
+   "date": "2026-11-22 03:33:35.693000",
+   "actual_lb": 0.313,
+   "actual_dlb": 0.01,
+   "in_window": true
+  },
+  {
+   "version": "V10",
+   "ref": 58714147,
+   "base": "V7 (registered formula base 0.303)",
+   "base_lb": 0.303,
+   "change_type": "pool change (T9 NP expansion)",
+   "predicted": [
+    {
+     "panel": "T9 NP-DEV (mapped dLB)",
+     "value": 0.066,
+     "panel_base": "T9 baseline (formula base V7)",
+     "timing": "pre_submit",
+     "source": "A:1827; window formula A:1833-1834"
+    }
+   ],
+   "window": {
+    "lo": 0.349,
+    "hi": 0.389,
+    "point": 0.369,
+    "source": "A:1834"
+   },
+   "note": "V10 also carries own prior v2 (V9-V7=+0.010) on top of the formula base",
+   "date": "2026-11-22 09:30:55.277000",
+   "actual_lb": 0.334,
+   "actual_dlb": 0.031,
+   "in_window": false
+  },
+  {
+   "version": "V11",
+   "ref": 58726472,
+   "base": "V7 (registered formula base 0.303)",
+   "base_lb": 0.303,
+   "change_type": "pool change (T9 E1c gated expansion)",
+   "predicted": [
+    {
+     "panel": "T9 NP-DEV (mapped dLB)",
+     "value": 0.068,
+     "panel_base": "T9 baseline (formula base V7)",
+     "timing": "pre_submit",
+     "source": "A:1828; window A:1835"
+    }
+   ],
+   "window": {
+    "lo": 0.351,
+    "hi": 0.391,
+    "point": 0.371,
+    "source": "A:1835; updated expectation ~0.335 after V10 (A:1973)"
+   },
+   "date": "2026-11-22 14:47:49.630000",
+   "actual_lb": 0.328,
+   "actual_dlb": 0.025,
+   "in_window": false
+  },
+  {
+   "version": "V12",
+   "ref": 58734466,
+   "base": "V10",
+   "base_lb": 0.334,
+   "change_type": "pool change (own PubChem channel X7)",
+   "predicted": [
+    {
+     "panel": "H1 panels (PC150 vs E1)",
+     "value": 0.097,
+     "panel_base": "E1 (=V10)",
+     "timing": "posthoc",
+     "source": "A:2333 (M2 calibration gate FAILED: +0.097 DEV vs +0.007 LB)"
+    }
+   ],
+   "window": {
+    "lo": 0.3,
+    "hi": 0.45,
+    "point": null,
+    "source": "A:1908 ('no offline evidence')"
+   },
+   "date": "2026-11-22 17:49:07.853000",
+   "actual_lb": 0.341,
+   "actual_dlb": 0.007,
+   "in_window": true
+  },
+  {
+   "version": "V13",
+   "ref": 58745805,
+   "base": "V10",
+   "base_lb": 0.334,
+   "change_type": "score-type (E0 parent-prior ablation)",
+   "predicted": [
+    {
+     "panel": "T9 NP-DEV (mapped dLB)",
+     "value": 0.003,
+     "panel_base": "E1 (=V10)",
+     "timing": "pre_submit",
+     "source": "A:1826-1827 (E0 +0.069 minus E1 +0.066)",
+     "note": "Codex's own record not in AUDIT (A:2050)",
+     "derived": true
+    }
+   ],
+   "window": {
+    "lo": 0.3,
+    "hi": 0.39,
+    "point": null,
+    "source": "RCPT/Kaggle description"
+   },
+   "date": "2026-11-22 22:58:42.870000",
+   "actual_lb": 0.335,
+   "actual_dlb": 0.001,
+   "in_window": true
+  },
+  {
+   "version": "V14",
+   "ref": 58794398,
+   "base": "V12",
+   "base_lb": 0.341,
+   "change_type": "pool change (PubChem prefilter PCP300)",
+   "predicted": [
+    {
+     "panel": "H1 panels incumbent (vs PC150)",
+     "value": 0.0159,
+     "panel_base": "PC150 (=V12)",
+     "timing": "pre_submit",
+     "source": "A:2342 (17:20 UTC; submit 20:37 UTC)"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.002,
+     "panel_base": "V12",
+     "timing": "pre_submit",
+     "source": "A:2345 ('+0.001 to +0.003')"
+    }
+   ],
+   "window": {
+    "lo": 0.325,
+    "hi": 0.361,
+    "point": 0.345,
+    "source": "A:2313"
+   },
+   "date": "2026-11-23 20:37:52.757000",
+   "actual_lb": 0.344,
+   "actual_dlb": 0.003,
+   "in_window": true
+  },
+  {
+   "version": "V15",
+   "ref": 58795195,
+   "base": "V12",
+   "base_lb": 0.341,
+   "change_type": "pool change (PubChem prefilter PCP150)",
+   "predicted": [
+    {
+     "panel": "H1 panels incumbent (vs PC150)",
+     "value": 0.0143,
+     "panel_base": "PC150 (=V12)",
+     "timing": "pre_submit",
+     "source": "A:2341"
+    }
+   ],
+   "window": {
+    "lo": 0.325,
+    "hi": 0.361,
+    "point": 0.345,
+    "source": "A:2313 (same Z1 window)"
+   },
+   "date": "2026-11-23 21:04:39.993000",
+   "actual_lb": 0.343,
+   "actual_dlb": 0.002,
+   "in_window": true
+  },
+  {
+   "version": "V16",
+   "ref": 58801148,
+   "base": "V14",
+   "base_lb": 0.344,
+   "change_type": "ranker retrain (H2b ensemble)",
+   "predicted": [
+    {
+     "panel": "H1-PCP300 DEV panel",
+     "value": 0.041,
+     "panel_base": "V14 config",
+     "timing": "pre_score",
+     "source": "A:2460 (05:45 UTC; submitted 00:04 UTC)"
+    },
+    {
+     "panel": "T2u DEV panel",
+     "value": 0.026,
+     "panel_base": "V14 config",
+     "timing": "pre_score",
+     "source": "A:2460"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.008,
+     "panel_base": "V14",
+     "timing": "pre_score",
+     "source": "A:2460 ([+0.003,+0.014])"
+    }
+   ],
+   "window": {
+    "lo": 0.347,
+    "hi": 0.358,
+    "point": 0.352,
+    "source": "A:2460 (receipt at submit: [0.34,0.405])"
+   },
+   "date": "2026-11-24 00:04:47.477000",
+   "actual_lb": 0.349,
+   "actual_dlb": 0.005,
+   "in_window": true
+  },
+  {
+   "version": "V17",
+   "ref": 58801152,
+   "base": "V16",
+   "base_lb": 0.349,
+   "change_type": "pool change (H1b prefilter)",
+   "predicted": [
+    {
+     "panel": "H1b NP-DEV PubChem (dMRR, without H2b)",
+     "value": 0.047,
+     "panel_base": "PCP300 prefilter",
+     "timing": "pre_score",
+     "source": "A:2461"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.004,
+     "panel_base": "V16",
+     "timing": "pre_score",
+     "source": "A:2461 ([-0.005,+0.009])"
+    }
+   ],
+   "window": {
+    "lo": 0.346,
+    "hi": 0.367,
+    "point": null,
+    "source": "A:2461 (receipt at submit: [0.345,0.415])"
+   },
+   "date": "2026-11-24 00:04:50.767000",
+   "actual_lb": 0.347,
+   "actual_dlb": -0.002,
+   "in_window": true
+  },
+  {
+   "version": "V22-noBIO5",
+   "ref": 58853403,
+   "base": "V16 (indicative, A:2829)",
+   "base_lb": 0.349,
+   "change_type": "ranker change (H2e_ens_spec vs H2b)",
+   "predicted": [],
+   "window": {
+    "lo": 0.348,
+    "hi": 0.365,
+    "point": 0.354,
+    "source": "RCPT (plan.json)"
+   },
+   "date": "2026-11-24 22:54:30.843000",
+   "actual_lb": 0.349,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V22-M1-only",
+   "ref": 58853406,
+   "base": "V22-noBIO5",
+   "base_lb": 0.349,
+   "change_type": "score-type (M1 taxonomy mask)",
+   "predicted": [
+    {
+     "panel": "HX-00 DEV (reused)",
+     "value": 0.0004,
+     "panel_base": "noBIO5",
+     "timing": "pre_submit",
+     "source": "A:2829 ('DEV predicted only +0.0004'; plan #371)"
+    }
+   ],
+   "window": {
+    "lo": 0.348,
+    "hi": 0.365,
+    "point": 0.354,
+    "source": "RCPT (plan.json)"
+   },
+   "date": "2026-11-24 22:54:34.563000",
+   "actual_lb": 0.353,
+   "actual_dlb": 0.004,
+   "in_window": true
+  },
+  {
+   "version": "V22-BIO5",
+   "ref": 58849021,
+   "base": "V22-M1-only",
+   "base_lb": 0.353,
+   "change_type": "score-type (M2+M3 molecule priors)",
+   "predicted": [
+    {
+     "panel": "HX-00 DEV (reused)",
+     "value": 0.0002,
+     "panel_base": "M1-only",
+     "timing": "pre_submit",
+     "source": "A:2824 ('the DEV estimate (+0.0002)'; plan #371)"
+    }
+   ],
+   "window": {
+    "lo": 0.348,
+    "hi": 0.365,
+    "point": 0.354,
+    "source": "A:2805"
+   },
+   "note": "base scored after BIO5; ordering is the plan's attribution chain",
+   "date": "2026-11-24 20:15:29.267000",
+   "actual_lb": 0.353,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V23a",
+   "ref": 58933046,
+   "base": "V22-M1-only",
+   "base_lb": 0.353,
+   "change_type": "score-type (M1 weight 0.06->0.28)",
+   "predicted": [],
+   "window": {
+    "lo": 0.351,
+    "hi": 0.362,
+    "point": 0.356,
+    "source": "A:2843; point A:3089"
+   },
+   "note": "DEV gain not quantified in AUDIT (A:2839); duplicate ref 58933050 scored 0.354 (A:3405)",
+   "date": "2026-11-26 07:04:40.873000",
+   "actual_lb": 0.354,
+   "actual_dlb": 0.001,
+   "in_window": true
+  },
+  {
+   "version": "V23b",
+   "ref": 58933124,
+   "base": "V23a",
+   "base_lb": 0.354,
+   "change_type": "score-type (E5 ranker blend)",
+   "predicted": [
+    {
+     "panel": "T2u DEV",
+     "value": -0.0001,
+     "panel_base": "V23a",
+     "timing": "pre_submit",
+     "source": "A:2840"
+    },
+    {
+     "panel": "H1 DEV",
+     "value": 0.0015,
+     "panel_base": "V23a",
+     "timing": "pre_submit",
+     "source": "A:2840"
+    },
+    {
+     "panel": "FRESHDEV (E5 vs H2e)",
+     "value": 0.0018,
+     "panel_base": "H2e (=V23a)",
+     "timing": "posthoc",
+     "source": "A:3510 (26-11 19:52 UTC, after V23b scored)"
+    },
+    {
+     "panel": "NP HOLDOUT (E5 vs H2e)",
+     "value": 0.0013,
+     "panel_base": "H2e (=V23a)",
+     "timing": "posthoc",
+     "source": "A:3513"
+    }
+   ],
+   "window": {
+    "lo": 0.352,
+    "hi": 0.365,
+    "point": null,
+    "source": "A:2845"
+   },
+   "date": "2026-11-26 07:06:44.207000",
+   "actual_lb": 0.359,
+   "actual_dlb": 0.005,
+   "in_window": true
+  },
+  {
+   "version": "V23c",
+   "ref": 58943421,
+   "base": "V23a",
+   "base_lb": 0.354,
+   "change_type": "pool change (FP4 + PCP350 popw 0.60)",
+   "predicted": [],
+   "window": {
+    "lo": 0.352,
+    "hi": 0.366,
+    "point": null,
+    "source": "RCPT"
+   },
+   "note": "only FP4 CI95 [-0.009,0.014] documented (A:2871), no point",
+   "date": "2026-11-26 11:13:00.393000",
+   "actual_lb": 0.352,
+   "actual_dlb": -0.002,
+   "in_window": true
+  },
+  {
+   "version": "V24",
+   "ref": 58963527,
+   "base": "V23a",
+   "base_lb": 0.354,
+   "change_type": "pool change (T2_x + A3 + FP4 megastack)",
+   "predicted": [
+    {
+     "panel": "Z5 NP-DEV (T2_x - noT2)",
+     "value": 0.0271,
+     "panel_base": "noT2 (=V23a)",
+     "timing": "pre_submit",
+     "source": "A:3070"
+    },
+    {
+     "panel": "T2u exact (T2 - noT2)",
+     "value": 0.0155,
+     "panel_base": "noT2 (=V23a)",
+     "timing": "pre_submit",
+     "source": "A:2963"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.018,
+     "panel_base": "V23a",
+     "timing": "pre_submit",
+     "source": "A:3072 (centre 0.374 built on V23a centre 0.356, not on its actual 0.354)"
+    }
+   ],
+   "window": {
+    "lo": 0.355,
+    "hi": 0.39,
+    "point": 0.374,
+    "source": "A:3080 + RCPT (Gemini claim); also A:3089 [0.350,0.380], A:3115 [0.350,0.375]"
+   },
+   "date": "2026-11-26 19:42:32.557000",
+   "actual_lb": 0.351,
+   "actual_dlb": -0.003,
+   "in_window": false
+  },
+  {
+   "version": "V24b",
+   "ref": 58991514,
+   "base": "V24",
+   "base_lb": 0.351,
+   "change_type": "score-type (E5 ranker blend on V24)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5 vs H2e)",
+     "value": 0.0018,
+     "panel_base": "H2e (panel arm, not the megastack)",
+     "timing": "pre_submit",
+     "source": "A:3510"
+    },
+    {
+     "panel": "NP HOLDOUT (E5 vs H2e)",
+     "value": 0.0013,
+     "panel_base": "H2e",
+     "timing": "pre_submit",
+     "source": "A:3513 / A:3681"
+    }
+   ],
+   "window": {
+    "lo": 0.345,
+    "hi": 0.366,
+    "point": 0.355,
+    "source": "A:3681 (re-registered 27-11 08:27 UTC)"
+   },
+   "date": "2026-11-27 08:39:12.087000",
+   "actual_lb": 0.351,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V24e",
+   "ref": 58991499,
+   "base": "V24b",
+   "base_lb": 0.351,
+   "change_type": "ranker retrain (H2h experts)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5h vs E5)",
+     "value": 0.0052,
+     "panel_base": "E5 (=V24b)",
+     "timing": "pre_submit",
+     "source": "A:3596 (+0.0070) minus A:3510 (+0.0018)",
+     "note": "A:3682 cites 'FRESHDEV +0.0026 over E5', which is H2h-H2e (A:3575), not the matched pair",
+     "derived": true
+    },
+    {
+     "panel": "NP HOLDOUT (E5h vs E5)",
+     "value": 0.0129,
+     "panel_base": "E5 (=V24b)",
+     "timing": "pre_submit",
+     "source": "A:3591 (+0.0142) minus A:3513 (+0.0013)",
+     "derived": true
+    }
+   ],
+   "window": {
+    "lo": 0.343,
+    "hi": 0.369,
+    "point": 0.356,
+    "source": "A:3682"
+   },
+   "date": "2026-11-27 08:38:53.377000",
+   "actual_lb": 0.355,
+   "actual_dlb": 0.004,
+   "in_window": true
+  },
+  {
+   "version": "V25d",
+   "ref": 59008649,
+   "base": "V23b",
+   "base_lb": 0.359,
+   "change_type": "score-type (FPNet V6 N128 + pooling; multi-change)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e)",
+     "value": 0.0113,
+     "panel_base": "E5_M1 base (=V23b)",
+     "timing": "pre_score",
+     "source": "reports/s1_bayesian_scoring_20261127/s1_verdict.json V25d_N128_with_lib 0.011265 (16:14 UTC; submit 15:32 UTC); VW:102",
+     "note": "not in AUDIT; OOV variant +0.0088 (same file) is closer to test conditions (A:4081)"
+    }
+   ],
+   "window": {
+    "lo": 0.35,
+    "hi": 0.4,
+    "point": null,
+    "source": "RCPT"
+   },
+   "date": "2026-11-27 15:32:04.333000",
+   "actual_lb": 0.365,
+   "actual_dlb": 0.006,
+   "in_window": true
+  },
+  {
+   "version": "V25c",
+   "ref": 59015815,
+   "base": "V23b",
+   "base_lb": 0.359,
+   "change_type": "score-type (FPNet V6 TF/MLP + pooling)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e)",
+     "value": 0.0102,
+     "panel_base": "E5_M1 base (=V23b)",
+     "timing": "pre_submit",
+     "source": "s1_verdict.json 0.010211 (16:14 UTC; submit 19:06 UTC); A:4049 reproduces it; VW:101"
+    }
+   ],
+   "window": {
+    "lo": 0.35,
+    "hi": 0.4,
+    "point": null,
+    "source": "RCPT"
+   },
+   "date": "2026-11-27 19:06:45.540000",
+   "actual_lb": 0.371,
+   "actual_dlb": 0.012,
+   "in_window": true
+  },
+  {
+   "version": "V26a",
+   "ref": 59019327,
+   "base": "V25c",
+   "base_lb": 0.371,
+   "change_type": "score-type (CSI log-odds blend)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e)",
+     "value": 0.0052,
+     "panel_base": "V25c",
+     "timing": "pre_submit",
+     "source": "A:4162 (+0.0052); s1_verdict.json vs_V25c S1d 0.005187 (16:14 UTC; submit 21:02 UTC); VW:31"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.001,
+     "panel_base": "V25c",
+     "timing": "pre_submit",
+     "source": "A:3849"
+    }
+   ],
+   "window": {
+    "lo": 0.365,
+    "hi": 0.381,
+    "point": 0.372,
+    "source": "A:3849 relative [-0.006,+0.010] on V25c; VW:44 (receipt [0.35,0.40])"
+   },
+   "date": "2026-11-27 21:02:26.027000",
+   "actual_lb": 0.377,
+   "actual_dlb": 0.006,
+   "in_window": true
+  },
+  {
+   "version": "V26c",
+   "ref": 59030969,
+   "base": "V26a",
+   "base_lb": 0.377,
+   "change_type": "score-type (S2a1 TriBlend + FPNet v7)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e)",
+     "value": 0.008,
+     "panel_base": "V26a",
+     "timing": "pre_score",
+     "source": "A:4126 (04:20 UTC 28-11, after 02:42 submit; components S2a1 +0.0018 and v7 +0.0065 pre-submit, A:4502)"
+    },
+    {
+     "panel": "FRESHDEV direct S2a1_v7 - S1d_V6",
+     "value": 0.0091,
+     "panel_base": "V26a",
+     "timing": "pre_score",
+     "source": "VW:103,105 (0.0241-0.0150); fpnet_v8_freshdev verdict 05:16 UTC",
+     "derived": true
+    }
+   ],
+   "window": {
+    "lo": 0.371,
+    "hi": 0.393,
+    "point": 0.385,
+    "source": "A:4126 relative [-0.006,+0.016] centre +0.008 (receipt [0.35,0.40])"
+   },
+   "date": "2026-11-28 02:42:33.860000",
+   "actual_lb": 0.377,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V26e",
+   "ref": 59042373,
+   "base": "V26a",
+   "base_lb": 0.377,
+   "change_type": "score-type (FPNet v6->v7)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e)",
+     "value": 0.0065,
+     "panel_base": "V26a (S1d V6)",
+     "timing": "pre_submit",
+     "source": "A:4055 (00:50 UTC; submit 07:57 UTC)"
+    },
+    {
+     "panel": "predicted dLB (method E)",
+     "value": 0.0025,
+     "panel_base": "V26a",
+     "timing": "pre_submit",
+     "source": "A:4574 / VW:§E"
+    }
+   ],
+   "window": {
+    "lo": 0.371,
+    "hi": 0.389,
+    "point": 0.3795,
+    "source": "A:4573-4574 (A:4167 relative [-0.006,+0.012]; section-C range 0.381-0.384)"
+   },
+   "date": "2026-11-28 07:57:10.127000",
+   "actual_lb": 0.381,
+   "actual_dlb": 0.004,
+   "in_window": true
+  },
+  {
+   "version": "V27c",
+   "ref": 59065873,
+   "base": "V26a",
+   "base_lb": 0.377,
+   "change_type": "score-type (test-network re-rank 2-25)",
+   "predicted": [
+    {
+     "panel": "public notebook chain (not own panel)",
+     "value": 0.004,
+     "panel_base": "public base",
+     "timing": "pre_submit",
+     "source": "A:4491"
+    }
+   ],
+   "window": {
+    "lo": 0.372,
+    "hi": 0.387,
+    "point": null,
+    "source": "RCPT (A:4493 relative [-0.005,+0.010])"
+   },
+   "date": "2026-11-28 18:51:18.067000",
+   "actual_lb": 0.376,
+   "actual_dlb": -0.001,
+   "in_window": true
+  },
+  {
+   "version": "V26g",
+   "ref": 59069202,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "pool change (X7 Pad57 fusion prefilter)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV prefilter MRR@25 (A2)",
+     "value": 0.045,
+     "panel_base": "v7 prefilter (=V26e)",
+     "timing": "pre_submit",
+     "source": "A:4874 (A2 17:30 UTC)"
+    },
+    {
+     "panel": "FRESHDEV prefilter MRR@25 (A2 replay)",
+     "value": 0.047,
+     "panel_base": "v7 prefilter (=V26e)",
+     "timing": "pre_submit",
+     "source": "A:5030 (20:04 UTC; submit 20:43 UTC)"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.01,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:4877"
+    }
+   ],
+   "window": {
+    "lo": 0.371,
+    "hi": 0.411,
+    "point": 0.391,
+    "source": "A:4877"
+   },
+   "date": "2026-11-28 20:43:45.627000",
+   "actual_lb": 0.372,
+   "actual_dlb": -0.009,
+   "in_window": true
+  },
+  {
+   "version": "V27e",
+   "ref": 59071511,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "score-type (test-network re-rank 2-25)",
+   "predicted": [
+    {
+     "panel": "predicted dLB",
+     "value": 0.002,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:4943 (point 0.383); no own panel delta"
+    }
+   ],
+   "window": {
+    "lo": 0.376,
+    "hi": 0.391,
+    "point": 0.383,
+    "source": "A:4943"
+   },
+   "date": "2026-11-28 22:09:54.160000",
+   "actual_lb": 0.378,
+   "actual_dlb": -0.003,
+   "in_window": true
+  },
+  {
+   "version": "V26f",
+   "ref": 59107329,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "score-type (Pad57 TriModal top-25 re-ranker)",
+   "predicted": [
+    {
+     "panel": "BLIND isomer MRR@25 (Pad57 vs V6)",
+     "value": 0.093,
+     "panel_base": "V6 FPNet",
+     "timing": "pre_submit",
+     "source": "A:4921 (0.808 vs 0.715, 28-11 18:33 UTC); VP:31"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.008,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "VP:31 ('+0.004 ... +0.012', midpoint)",
+     "derived": true
+    }
+   ],
+   "window": {
+    "lo": 0.38,
+    "hi": 0.399,
+    "point": null,
+    "source": "VP:31 + RCPT/Kaggle description (Codex prereg; not in AUDIT); ch.120 l.261 states 0.389"
+   },
+   "date": "2026-11-29 14:13:18.277000",
+   "actual_lb": 0.367,
+   "actual_dlb": -0.014,
+   "in_window": false
+  },
+  {
+   "version": "V26i",
+   "ref": 59120789,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "score-type (NPX+APRIOR+MASS bundle, ranks 2-25)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV lever lab (rank base, as built)",
+     "value": 0.0005,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:5223 (17:02 UTC; submit 20:11 UTC)"
+    },
+    {
+     "panel": "FRESHDEV lever lab (E5-score base, superseded)",
+     "value": 0.0033,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:5213 / A:4772"
+    }
+   ],
+   "window": {
+    "lo": 0.373,
+    "hi": 0.389,
+    "point": 0.381,
+    "source": "A:5218 window; revised point A:5224"
+   },
+   "date": "2026-11-29 20:12:27.660000",
+   "actual_lb": 0.381,
+   "actual_dlb": 0.0,
+   "in_window": true
+  },
+  {
+   "version": "V26d",
+   "ref": 59125038,
+   "base": "V26c",
+   "base_lb": 0.377,
+   "change_type": "score-type (FPNet v7->v8)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (E5/S1 e2e, S2a1 v8 - v7)",
+     "value": -0.0013,
+     "panel_base": "V26c",
+     "timing": "pre_submit",
+     "source": "reports/fpnet_v8_freshdev_20261128 verdict -0.001314 (28-11 05:16 UTC); VW:35; not in AUDIT",
+     "note": "AUDIT 5274 cites only ENS v7+v8 +0.001/+0.004"
+    }
+   ],
+   "window": {
+    "lo": 0.361,
+    "hi": 0.393,
+    "point": 0.377,
+    "source": "A:5282 (#998 governs); A:5276 point 0.377"
+   },
+   "date": "2026-11-29 22:21:01.873000",
+   "actual_lb": 0.37,
+   "actual_dlb": -0.007,
+   "in_window": true
+  },
+  {
+   "version": "V29",
+   "ref": 59161279,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "pool change (FPNet-LW order transplant in X7 admission + fp features)",
+   "predicted": [
+    {
+     "panel": "BLIND pool LW_COS (model-only)",
+     "value": 0.109,
+     "panel_base": "v7",
+     "timing": "pre_submit",
+     "source": "A:5522"
+    },
+    {
+     "panel": "FRESHDEV pool LW_COS (model-only)",
+     "value": 0.003,
+     "panel_base": "v7",
+     "timing": "pre_submit",
+     "source": "A:5522"
+    },
+    {
+     "panel": "NP-DEV pool LW_COS (model-only)",
+     "value": -0.004,
+     "panel_base": "v7",
+     "timing": "pre_submit",
+     "source": "A:5522"
+    }
+   ],
+   "window": {
+    "lo": 0.376,
+    "hi": 0.386,
+    "point": null,
+    "source": "A:5525 regime F (regime B 0.425-0.446, A:5524; receipt [0.366,0.446])"
+   },
+   "date": "2026-11-30 14:08:50.317000",
+   "actual_lb": 0.372,
+   "actual_dlb": -0.009,
+   "in_window": false
+  },
+  {
+   "version": "V27f",
+   "ref": 59168991,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "score-type (E5 weight re-fit N2)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (cross-fitted)",
+     "value": 0.012,
+     "panel_base": "V26e (frozen)",
+     "timing": "pre_submit",
+     "source": "A:5562"
+    },
+    {
+     "panel": "R3EVAL (R3DEV+R3HOLD)",
+     "value": 0.021,
+     "panel_base": "V26e weights",
+     "timing": "pre_submit",
+     "source": "A:5605 (R3DEV +0.023 A:5603, R3HOLD +0.020 A:5604)"
+    },
+    {
+     "panel": "predicted dLB (0.9 x FRESHDEV)",
+     "value": 0.011,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:5575"
+    }
+   ],
+   "window": {
+    "lo": 0.376,
+    "hi": 0.406,
+    "point": 0.392,
+    "source": "A:5575 / A:5627"
+   },
+   "date": "2026-11-30 17:45:12.483000",
+   "actual_lb": 0.371,
+   "actual_dlb": -0.01,
+   "in_window": false
+  },
+  {
+   "version": "V31D",
+   "ref": 59179053,
+   "base": "V26e",
+   "base_lb": 0.381,
+   "change_type": "ranker retrain (R3 A2 rankers, other E5 weights)",
+   "predicted": [],
+   "window": {
+    "lo": 0.39,
+    "hi": 0.45,
+    "point": null,
+    "source": "A:5703 (diagnostic window)"
+   },
+   "note": "no own offline delta documented; = V27g v3 with other E5 weights (A:5710); see V27g-proxy row",
+   "date": "2026-11-30 23:20:35.147000",
+   "actual_lb": 0.325,
+   "actual_dlb": -0.056,
+   "in_window": false
+  },
+  {
+   "version": "V27g-proxy",
+   "ref": null,
+   "base": "V27f",
+   "base_lb": 0.371,
+   "change_type": "ranker retrain (R3 A2 rankers on N2 weights)",
+   "predicted": [
+    {
+     "panel": "FRESHDEV (A2N2 - N2)",
+     "value": 0.0273,
+     "panel_base": "V27f config",
+     "timing": "pre_submit",
+     "source": "A:5664 (18:23 UTC; V31D submit 23:20 UTC)"
+    },
+    {
+     "panel": "R3EVAL (A2N2 - N2)",
+     "value": 0.0322,
+     "panel_base": "V27f config",
+     "timing": "pre_submit",
+     "source": "A:5664"
+    },
+    {
+     "panel": "predicted dLB",
+     "value": 0.039,
+     "panel_base": "V26e",
+     "timing": "pre_submit",
+     "source": "A:5664 (0.9 x +0.0429 vs V26e; point 0.42)"
+    }
+   ],
+   "window": {
+    "lo": 0.404,
+    "hi": 0.436,
+    "point": 0.42,
+    "source": "A:5664 (retracted A:5711)"
+   },
+   "proxy_lb": 0.325,
+   "proxy_source": "A:5711-5712: V27g v3 not submitted; output ~= V31D (1/400 rank-1 diff, top-5 overlap 0.975); LB proxy = V31D 0.325",
+   "note": "NOT a Kaggle submission; counted in stats instead of V31D (never both)",
+   "date": null,
+   "actual_lb": 0.325,
+   "actual_dlb": -0.046,
+   "in_window": false
+  }
+ ],
+ "excluded": [
+  {
+   "version": "V26K",
+   "ref": 59150251,
+   "reason": "no public score: format error on hidden rerun (A:5676-5680)"
+  },
+  {
+   "version": "V23a dup",
+   "ref": 58933050,
+   "reason": "duplicate of V23a (0.354), A:3405"
+  },
+  {
+   "version": "frozen ensemble v1/v2",
+   "ref": "58383900/58385027",
+   "reason": "unscored (15-11)"
+  },
+  {
+   "version": "frozen repair v1",
+   "ref": 58510393,
+   "reason": "0.177 baseline; no prediction (no quality claim)"
+  }
+ ],
+ "stats": {
+  "freshdev": {
+   "FRESHDEV_all_blind": {
+    "label": "FRESHDEV e2e, all blind points (incl. V27g proxy)",
+    "n": 11,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0018,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.0273,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 6,
+     "disagree": 2,
+     "ties_dlb0": 3,
+     "rate": 0.75
+    },
+    "spearman": -0.065,
+    "pearson": -0.706,
+    "slope_origin": -0.854,
+    "ols_slope": -1.416,
+    "ols_intercept": 0.0083,
+    "ols_resid_sd": 0.0116,
+    "rule_0.9_rmse": 0.0224
+   },
+   "FRESHDEV_no_proxy": {
+    "label": "FRESHDEV e2e, blind, without V27g proxy",
+    "n": 10,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0018,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 6,
+     "disagree": 1,
+     "ties_dlb0": 3,
+     "rate": 0.857
+    },
+    "spearman": 0.254,
+    "pearson": 0.257,
+    "slope_origin": 0.291,
+    "ols_slope": 0.362,
+    "ols_intercept": -0.0007,
+    "ols_resid_sd": 0.0066,
+    "rule_0.9_rmse": 0.0074
+   },
+   "FRESHDEV_scoretype_incl_retrain": {
+    "label": "FRESHDEV e2e, all blind points (incl. V27g proxy)",
+    "n": 11,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0018,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.0273,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 6,
+     "disagree": 2,
+     "ties_dlb0": 3,
+     "rate": 0.75
+    },
+    "spearman": -0.065,
+    "pearson": -0.706,
+    "slope_origin": -0.854,
+    "ols_slope": -1.416,
+    "ols_intercept": 0.0083,
+    "ols_resid_sd": 0.0116,
+    "rule_0.9_rmse": 0.0224
+   },
+   "FRESHDEV_scoretype_excl_retrain": {
+    "label": "FRESHDEV e2e, score-type only (excl. ranker retrains V24e, V27g)",
+    "n": 9,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0018,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 5,
+     "disagree": 1,
+     "ties_dlb0": 3,
+     "rate": 0.833
+    },
+    "spearman": 0.221,
+    "pearson": 0.267,
+    "slope_origin": 0.265,
+    "ols_slope": 0.374,
+    "ols_intercept": -0.001,
+    "ols_resid_sd": 0.007,
+    "rule_0.9_rmse": 0.0078
+   },
+   "FRESHDEV_before_30-11": {
+    "label": "FRESHDEV e2e, blind, before 30-11 (V24b..V26d)",
+    "n": 9,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0018,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     }
+    ],
+    "sign": {
+     "agree": 6,
+     "disagree": 0,
+     "ties_dlb0": 3,
+     "rate": 1.0
+    },
+    "spearman": 0.738,
+    "pearson": 0.795,
+    "slope_origin": 0.698,
+    "ols_slope": 0.987,
+    "ols_intercept": -0.0024,
+    "ols_resid_sd": 0.0035,
+    "rule_0.9_rmse": 0.0036
+   },
+   "FRESHDEV_from_28-11": {
+    "label": "FRESHDEV e2e, blind, submitted from 28-11 on",
+    "n": 6,
+    "points": [
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0005,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0013,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.0273,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 2,
+     "disagree": 2,
+     "ties_dlb0": 2,
+     "rate": 0.5
+    },
+    "spearman": -0.551,
+    "pearson": -0.864,
+    "slope_origin": -1.344,
+    "ols_slope": -1.548,
+    "ols_intercept": 0.0038,
+    "ols_resid_sd": 0.0104,
+    "rule_0.9_rmse": 0.0303
+   },
+   "FRESHDEV_absF_ge_0.004": {
+    "label": "FRESHDEV e2e, blind, abs(dF) >= 0.004",
+    "n": 8,
+    "points": [
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.0273,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 5,
+     "disagree": 2,
+     "ties_dlb0": 1,
+     "rate": 0.714
+    },
+    "spearman": -0.461,
+    "pearson": -0.912,
+    "slope_origin": -0.864,
+    "ols_slope": -2.341,
+    "ols_intercept": 0.0221,
+    "ols_resid_sd": 0.0082,
+    "rule_0.9_rmse": 0.0262
+   },
+   "FRESHDEV_absF_ge_0.004_no_proxy": {
+    "label": "FRESHDEV e2e, blind, abs(dF) >= 0.004, without proxy",
+    "n": 7,
+    "points": [
+     {
+      "version": "V24e",
+      "d_panel": 0.0052,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0052,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0065,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.012,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 5,
+     "disagree": 1,
+     "ties_dlb0": 1,
+     "rate": 0.833
+    },
+    "spearman": -0.183,
+    "pearson": -0.303,
+    "slope_origin": 0.276,
+    "ols_slope": -0.724,
+    "ols_intercept": 0.0092,
+    "ols_resid_sd": 0.0071,
+    "rule_0.9_rmse": 0.0086
+   },
+   "posthoc_sectionF_vs_V23b": {
+    "label": "POSTHOC: VW section F (28-11 16:44 UTC, all scores known), deltas vs V23b",
+    "n": 5,
+    "points": [
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.015,
+      "d_lb": 0.018
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0215,
+      "d_lb": 0.022
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.0241,
+      "d_lb": 0.018
+     }
+    ],
+    "sign": {
+     "agree": 5,
+     "disagree": 0,
+     "ties_dlb0": 0,
+     "rate": 1.0
+    },
+    "spearman": 0.718,
+    "pearson": 0.772,
+    "slope_origin": 0.911,
+    "ols_slope": 0.785,
+    "ols_intercept": 0.0023,
+    "ols_resid_sd": 0.0046,
+    "rule_0.9_rmse": 0.0036
+   },
+   "posthoc_sectionF_plus_new_vs_V23b": {
+    "label": "Section-F frame extended with later blind points (vs V23b; V26i/V27f via V26e, V26d via V26c)",
+    "n": 8,
+    "points": [
+     {
+      "version": "V25c",
+      "d_panel": 0.0102,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0113,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.015,
+      "d_lb": 0.018
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0215,
+      "d_lb": 0.022
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.0241,
+      "d_lb": 0.018
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.022,
+      "d_lb": 0.022
+     },
+     {
+      "version": "V26d",
+      "d_panel": 0.0228,
+      "d_lb": 0.011
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.0335,
+      "d_lb": 0.012
+     }
+    ],
+    "sign": {
+     "agree": 8,
+     "disagree": 0,
+     "ties_dlb0": 0,
+     "rate": 1.0
+    },
+    "spearman": 0.145,
+    "pearson": 0.253,
+    "slope_origin": 0.691,
+    "ols_slope": 0.19,
+    "ols_intercept": 0.0113,
+    "ols_resid_sd": 0.006,
+    "rule_0.9_rmse": 0.0078
+   },
+   "EXPLORATORY_class2_only": {
+    "label": "EXPLORATORY post-hoc: FRESHDEV class-2 delta alone (incl. proxy)",
+    "n": 10,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": -0.0103,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0004,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0272,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0127,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0179,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.0099,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.017,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0028,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": -0.022,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": -0.0379,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 8,
+     "disagree": 0,
+     "ties_dlb0": 2,
+     "rate": 1.0
+    },
+    "spearman": 0.869,
+    "pearson": 0.849,
+    "slope_origin": 0.68,
+    "ols_slope": 0.693,
+    "ols_intercept": -0.0039,
+    "ols_resid_sd": 0.0092,
+    "rule_0.9_rmse": 0.01
+   },
+   "EXPLORATORY_class2_only_no_proxy": {
+    "label": "EXPLORATORY post-hoc: FRESHDEV class-2 delta alone (no proxy)",
+    "n": 9,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": -0.0103,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0004,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0272,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0127,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0179,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.0099,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.017,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0028,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": -0.022,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 7,
+     "disagree": 0,
+     "ties_dlb0": 2,
+     "rate": 1.0
+    },
+    "spearman": 0.819,
+    "pearson": 0.766,
+    "slope_origin": 0.332,
+    "ols_slope": 0.336,
+    "ols_intercept": -0.0002,
+    "ols_resid_sd": 0.0047,
+    "rule_0.9_rmse": 0.0098
+   },
+   "EXPLORATORY_class3_only_no_proxy": {
+    "label": "EXPLORATORY post-hoc: FRESHDEV class-3 delta alone (no proxy)",
+    "n": 9,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0071,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0095,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V25d",
+      "d_panel": 0.0106,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V25c",
+      "d_panel": 0.0139,
+      "d_lb": 0.012
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.0029,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.0126,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0048,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26d",
+      "d_panel": -0.0014,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.03,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 6,
+     "disagree": 1,
+     "ties_dlb0": 2,
+     "rate": 0.857
+    },
+    "spearman": 0.008,
+    "pearson": -0.277,
+    "slope_origin": 0.01,
+    "ols_slope": -0.212,
+    "ols_intercept": 0.0038,
+    "ols_resid_sd": 0.007,
+    "rule_0.9_rmse": 0.0134
+   }
+  },
+  "other_panels": {
+   "R3EVAL": {
+    "label": "R3EVAL",
+    "n": 2,
+    "points": [
+     {
+      "version": "V27f",
+      "d_panel": 0.021,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.0322,
+      "d_lb": -0.046
+     }
+    ],
+    "sign": {
+     "agree": 0,
+     "disagree": 2,
+     "ties_dlb0": 0,
+     "rate": 0.0
+    }
+   },
+   "BLIND": {
+    "label": "BLIND (isomer / pool)",
+    "n": 2,
+    "points": [
+     {
+      "version": "V26f",
+      "d_panel": 0.093,
+      "d_lb": -0.014
+     },
+     {
+      "version": "V29",
+      "d_panel": 0.109,
+      "d_lb": -0.009
+     }
+    ],
+    "sign": {
+     "agree": 0,
+     "disagree": 2,
+     "ties_dlb0": 0,
+     "rate": 0.0
+    }
+   },
+   "NP_HOLDOUT": {
+    "label": "NP-protocol HOLDOUT",
+    "n": 2,
+    "points": [
+     {
+      "version": "V24b",
+      "d_panel": 0.0013,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.0129,
+      "d_lb": 0.004
+     }
+    ],
+    "sign": {
+     "agree": 1,
+     "disagree": 0,
+     "ties_dlb0": 1,
+     "rate": 1.0
+    }
+   },
+   "popdev_own": {
+    "label": "NP-DEV popdev-own",
+    "n": 2,
+    "points": [
+     {
+      "version": "V8",
+      "d_panel": 0.022,
+      "d_lb": -0.004
+     },
+     {
+      "version": "V9",
+      "d_panel": 0.0231,
+      "d_lb": 0.01
+     }
+    ],
+    "sign": {
+     "agree": 1,
+     "disagree": 1,
+     "ties_dlb0": 0,
+     "rate": 0.5
+    }
+   },
+   "T9_NP_DEV": {
+    "label": "T9 NP-DEV mapped",
+    "n": 3,
+    "points": [
+     {
+      "version": "V10",
+      "d_panel": 0.066,
+      "d_lb": 0.031
+     },
+     {
+      "version": "V11",
+      "d_panel": 0.068,
+      "d_lb": 0.025
+     },
+     {
+      "version": "V13",
+      "d_panel": 0.003,
+      "d_lb": 0.001
+     }
+    ],
+    "sign": {
+     "agree": 3,
+     "disagree": 0,
+     "ties_dlb0": 0,
+     "rate": 1.0
+    },
+    "spearman": 0.5,
+    "pearson": 0.977,
+    "slope_origin": 0.417,
+    "ols_slope": 0.419,
+    "ols_intercept": -0.0002,
+    "ols_resid_sd": 0.0048,
+    "rule_0.9_rmse": 0.0266
+   },
+   "H1_panels": {
+    "label": "H1 NP-DEV panels",
+    "n": 3,
+    "points": [
+     {
+      "version": "V14",
+      "d_panel": 0.0159,
+      "d_lb": 0.003
+     },
+     {
+      "version": "V15",
+      "d_panel": 0.0143,
+      "d_lb": 0.002
+     },
+     {
+      "version": "V16",
+      "d_panel": 0.041,
+      "d_lb": 0.005
+     }
+    ],
+    "sign": {
+     "agree": 3,
+     "disagree": 0,
+     "ties_dlb0": 0,
+     "rate": 1.0
+    },
+    "spearman": 1.0,
+    "pearson": 0.961,
+    "slope_origin": 0.132,
+    "ols_slope": 0.098,
+    "ols_intercept": 0.001,
+    "ols_resid_sd": 0.0006,
+    "rule_0.9_rmse": 0.0205
+   },
+   "NPDEV_family_pooled_EXPLORATORY": {
+    "label": "EXPLORATORY pooled NP-DEV-family (heterogeneous harnesses; not one panel)",
+    "n": 12,
+    "points": [
+     {
+      "version": "V8",
+      "d_panel": 0.022,
+      "d_lb": -0.004
+     },
+     {
+      "version": "V9",
+      "d_panel": 0.0231,
+      "d_lb": 0.01
+     },
+     {
+      "version": "V10",
+      "d_panel": 0.066,
+      "d_lb": 0.031
+     },
+     {
+      "version": "V11",
+      "d_panel": 0.068,
+      "d_lb": 0.025
+     },
+     {
+      "version": "V13",
+      "d_panel": 0.003,
+      "d_lb": 0.001
+     },
+     {
+      "version": "V14",
+      "d_panel": 0.0159,
+      "d_lb": 0.003
+     },
+     {
+      "version": "V15",
+      "d_panel": 0.0143,
+      "d_lb": 0.002
+     },
+     {
+      "version": "V16",
+      "d_panel": 0.041,
+      "d_lb": 0.005
+     },
+     {
+      "version": "V17",
+      "d_panel": 0.047,
+      "d_lb": -0.002
+     },
+     {
+      "version": "V22-M1-only",
+      "d_panel": 0.0004,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V22-BIO5",
+      "d_panel": 0.0002,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24",
+      "d_panel": 0.0271,
+      "d_lb": -0.003
+     }
+    ],
+    "sign": {
+     "agree": 8,
+     "disagree": 3,
+     "ties_dlb0": 1,
+     "rate": 0.727
+    },
+    "spearman": 0.378,
+    "pearson": 0.71,
+    "slope_origin": 0.265,
+    "ols_slope": 0.332,
+    "ols_intercept": -0.0031,
+    "ols_resid_sd": 0.0081,
+    "rule_0.9_rmse": 0.0238
+   },
+   "pre-registered_point_dLB": {
+    "label": "Pre-registered point prediction of dLB (includes transfer factor) vs actual; all versions with a point",
+    "n": 19,
+    "points": [
+     {
+      "version": "V8",
+      "d_panel": 0.016,
+      "d_lb": -0.004
+     },
+     {
+      "version": "V9",
+      "d_panel": 0.002,
+      "d_lb": 0.01
+     },
+     {
+      "version": "V14",
+      "d_panel": 0.002,
+      "d_lb": 0.003
+     },
+     {
+      "version": "V16",
+      "d_panel": 0.008,
+      "d_lb": 0.005
+     },
+     {
+      "version": "V17",
+      "d_panel": 0.004,
+      "d_lb": -0.002
+     },
+     {
+      "version": "V23a",
+      "d_panel": 0.003,
+      "d_lb": 0.001
+     },
+     {
+      "version": "V24",
+      "d_panel": 0.018,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V24b",
+      "d_panel": 0.004,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.001,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.001,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0025,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26g",
+      "d_panel": 0.01,
+      "d_lb": -0.009
+     },
+     {
+      "version": "V27e",
+      "d_panel": 0.002,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V26f",
+      "d_panel": 0.008,
+      "d_lb": -0.014
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": 0.0,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.011,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.039,
+      "d_lb": -0.056
+     }
+    ],
+    "sign": {
+     "agree": 7,
+     "disagree": 8,
+     "ties_dlb0": 4,
+     "rate": 0.467
+    },
+    "spearman": -0.549,
+    "pearson": -0.853,
+    "slope_origin": -0.986,
+    "ols_slope": -1.282,
+    "ols_intercept": 0.0055,
+    "ols_resid_sd": 0.0075,
+    "pred_rmse": 0.0246,
+    "mean_pred_minus_actual": 0.0113
+   },
+   "pre-registered_point_dLB_no_proxy": {
+    "label": "same, without V27g proxy",
+    "n": 18,
+    "points": [
+     {
+      "version": "V8",
+      "d_panel": 0.016,
+      "d_lb": -0.004
+     },
+     {
+      "version": "V9",
+      "d_panel": 0.002,
+      "d_lb": 0.01
+     },
+     {
+      "version": "V14",
+      "d_panel": 0.002,
+      "d_lb": 0.003
+     },
+     {
+      "version": "V16",
+      "d_panel": 0.008,
+      "d_lb": 0.005
+     },
+     {
+      "version": "V17",
+      "d_panel": 0.004,
+      "d_lb": -0.002
+     },
+     {
+      "version": "V23a",
+      "d_panel": 0.003,
+      "d_lb": 0.001
+     },
+     {
+      "version": "V24",
+      "d_panel": 0.018,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V24b",
+      "d_panel": 0.004,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.001,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.001,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0025,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26g",
+      "d_panel": 0.01,
+      "d_lb": -0.009
+     },
+     {
+      "version": "V27e",
+      "d_panel": 0.002,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V26f",
+      "d_panel": 0.008,
+      "d_lb": -0.014
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": 0.0,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.011,
+      "d_lb": -0.01
+     }
+    ],
+    "sign": {
+     "agree": 7,
+     "disagree": 7,
+     "ties_dlb0": 4,
+     "rate": 0.5
+    },
+    "spearman": -0.469,
+    "pearson": -0.441,
+    "slope_origin": -0.337,
+    "ols_slope": -0.505,
+    "ols_intercept": 0.0018,
+    "ols_resid_sd": 0.0057,
+    "pred_rmse": 0.0116,
+    "mean_pred_minus_actual": 0.0066
+   },
+   "pre-registered_point_dLB_from_V24": {
+    "label": "same, V24 onward (incl. proxy)",
+    "n": 13,
+    "points": [
+     {
+      "version": "V24",
+      "d_panel": 0.018,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V24b",
+      "d_panel": 0.004,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V24e",
+      "d_panel": 0.001,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26a",
+      "d_panel": 0.001,
+      "d_lb": 0.006
+     },
+     {
+      "version": "V26c",
+      "d_panel": 0.008,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26e",
+      "d_panel": 0.0025,
+      "d_lb": 0.004
+     },
+     {
+      "version": "V26g",
+      "d_panel": 0.01,
+      "d_lb": -0.009
+     },
+     {
+      "version": "V27e",
+      "d_panel": 0.002,
+      "d_lb": -0.003
+     },
+     {
+      "version": "V26f",
+      "d_panel": 0.008,
+      "d_lb": -0.014
+     },
+     {
+      "version": "V26i",
+      "d_panel": 0.0,
+      "d_lb": 0.0
+     },
+     {
+      "version": "V26d",
+      "d_panel": 0.0,
+      "d_lb": -0.007
+     },
+     {
+      "version": "V27f",
+      "d_panel": 0.011,
+      "d_lb": -0.01
+     },
+     {
+      "version": "V27g-proxy",
+      "d_panel": 0.039,
+      "d_lb": -0.056
+     }
+    ],
+    "sign": {
+     "agree": 3,
+     "disagree": 6,
+     "ties_dlb0": 4,
+     "rate": 0.333
+    },
+    "spearman": -0.602,
+    "pearson": -0.89,
+    "slope_origin": -1.141,
+    "ols_slope": -1.323,
+    "ols_intercept": 0.0039,
+    "ols_resid_sd": 0.0076,
+    "pred_rmse": 0.029,
+    "mean_pred_minus_actual": 0.0148
+   }
+  },
+  "windows": {
+   "all": {
+    "n": 38,
+    "hit": 31
+   },
+   "from_V24": {
+    "n": 17,
+    "hit": 12,
+    "misses": [
+     "V24",
+     "V26f",
+     "V29",
+     "V27f",
+     "V31D"
+    ]
+   }
+  }
+ },
+ "conclusion": [
+  "1. FRESHDEV stopped predicting dLB. Blind points before 30-11: n=9, signs 6/6, Spearman 0.74, slope 0.70 (origin) / 0.99 (OLS), resid SD 0.0035. Adding V27f: Spearman 0.25 (n=10). Adding the V27g proxy too: Spearman -0.07, slope -0.85 (n=11). n is small, and the break rests on V27f plus one inferred point. The section-F slope of 0.91 is post hoc.",
+  "2. Score-type changes on fixed pools are not a safe regime. Without the ranker retrains: n=9, Spearman 0.22, slope 0.27. The pure score-type misses are V26c (+0.008 -> 0.000) and V27f (+0.012 -> -0.010). From 29-11 on, the only sign hit is V26d (-0.0013 -> -0.007).",
+  "3. No other panel reaches n>=5. BLIND 0/2 (V26f +0.093, V29 +0.109; both lost). R3EVAL 0/2 (V27f +0.021, V27g +0.032). The A2 prefilter's +0.047 became -0.009 for V26g. T9 and H1 were 3/3 on sign for the V10-V16 expansion, prefilter and ranker changes, at a transfer t of about 0.1-0.4; t for V10/V11 is inflated because their formula base V7 lacks prior v2.",
+  "4. The pre-registered point predictions are anti-correlated with the result: n=19, Spearman -0.55. From V24 on: n=13, Spearman -0.60, signs 3/9. All 7 window misses out of 38 are on the low side, so the estimates are systematically optimistic.",
+  "5. Post hoc, a hypothesis only: the FRESHDEV class-2 delta alone ranks the 10 blind points with Spearman 0.87 and 8/8 signs; class 3 alone gives 0.01. V27f, A2 and V24b traded class 3 up for class 2 down. V26c (class 2 +0.010 -> 0.000) is the counterexample. Until a pre-registered test confirms this, keep FRESHDEV and R3 deltas non-predictive for slot choice (A:5712)."
+ ]
+}
