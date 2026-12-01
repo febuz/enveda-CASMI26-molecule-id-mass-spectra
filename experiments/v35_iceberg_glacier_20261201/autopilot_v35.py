@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().pare
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v35a-v26e-iceberg-glacier', 'V35a-V26e-ICEBERG-GLACIER', '0.375,0.406', 'V26e + ICEBERG/GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'venster [0,375; 0,406]; adoptie alleen bij >= 0,385 (AUDIT pre-registratie V35a)')}
 ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)
-ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
+ap.add_argument('--kver', type=int, default=1); ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
 A = ap.parse_args()
 GO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?GO\b'); NOGO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?NO[- ]GO\b'); ANY_NOGO = re.compile(r'NO[- ]GO')
 SLUG, LABEL, WINDOW, WHAT, PRED = P[A.variant]; KERNEL = f'develuse/{SLUG}'; TASK = 'submit-v35a-20261201'; NAME = 'V35a'
@@ -180,7 +180,7 @@ def run(nb, lo, hi, req, claim_t):
     # 01-12 correction (AUDIT): commit outputs are on the visible placeholder test (a copy of enveda-180 train), not on the hidden test,
     # so the bound says nothing about the LB and never stops a submission; it is logged as a code-path diagnostic only.
     record(f"* *V35a output bound* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). Nearest scored output {nb_['nearest_scored']}, bound {nb_['nearest_bound_public']} (> 0.005); reports/output_bound_v35a_20261201.json.", 'V35a output bound (#15)', force=['reports/output_bound_v35a_20261201.json'])
-    bus('result', f"Issue #15: {NAME} {KERNEL} v1 (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
+    bus('result', f"Issue #15: {NAME} {KERNEL} v{A.kver} (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
                   f"submission_sha256 {sha_csv[:12]}; tegen V26e: rang 1 gewijzigd {r1}, top-5-overlap {t5}. Wacht op een GO of NO-GO op deze taak.")
     issue(f'{NAME} COMPLETE, uitvoeraudit groen (sha {sha_csv[:12]}; tegen V26e rang 1 gewijzigd {r1}, top-5 {t5}).')
     # 4 GO (any reviewer answer on this task after the review request)
@@ -212,7 +212,7 @@ def run(nb, lo, hi, req, claim_t):
         if not prod.startswith('bf1453de'):
             stop(f'submit_own.py op node2 is veranderd ({prod[:12]}); eerst opnieuw beoordelen')
         auth = f"Eigenaar 01-12: vandaag een submissie met ICEBERG/GLACIER op GPU ({NAME}), autopilot mag zonder toezicht indienen. Bouwer = indiener Claude; review-GO op de bus."
-        base = (f"cd /mnt/pmem1/casmi26/submit_repo && timeout 1500 python3 experiments/final_notebook/submit_own.py --agent claude --kernel {KERNEL} --version 1 "
+        base = (f"cd /mnt/pmem1/casmi26/submit_repo && timeout 1500 python3 experiments/final_notebook/submit_own.py --agent claude --kernel {KERNEL} --version {A.kver} "
                 f"--winner R+fp --window {WINDOW} --expect-prior --authorization '{auth}' --label {LABEL}")
         dry = node2(base + ' --dry-run 2>/dev/null', timeout=1600, check=False)
         j = json.loads(dry[dry.find('{'):dry.rfind('}')+1]); bad = {k: v for k, v in j['checks'].items() if not v}
@@ -227,7 +227,7 @@ def run(nb, lo, hi, req, claim_t):
             stop('live inzending gaf geen ref')
         ref = ref.group(1)
         sh(f"rsync -a node2:/mnt/pmem1/casmi26/submit_repo/reports/official_submission/{SLUG} {ROOT}/reports/official_submission/", check=False)
-    record(f"* *{NAME} submitted* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). **Kaggle ref {ref}**; kernel {KERNEL} v1, SHA {nb}. Dry-run {len(j['checks'])}/{len(j['checks'])} green; "
+    record(f"* *{NAME} submitted* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). **Kaggle ref {ref}**; kernel {KERNEL} v{A.kver}, SHA {nb}. Dry-run {len(j['checks'])}/{len(j['checks'])} green; "
            f"review GO {go['from']} #{go['off']}. Pre-registered: {PRED}; window [{lo}; {hi}]; adopt only at >= 0.385.", f'{NAME} submitted (ref {ref}) (#15)',
            force=[f'reports/official_submission/{SLUG}/v1_request_receipt.json'] if (ROOT/f'reports/official_submission/{SLUG}/v1_request_receipt.json').exists() else [])
     bus('result', f'Issue #15: {NAME} ingediend door Claude (autopilot), Kaggle-ref {ref}. Dry-run {len(j["checks"])}/{len(j["checks"])} groen, review-GO #{go["off"]}. Vooraf: {PRED}.')

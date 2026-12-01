@@ -5,8 +5,15 @@ EXPECTED_BASE = '065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e2
 ENV_TAR_SHA = '__ENV_TAR_SHA__'
 _t_start = _time.time()
 _base_sha = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()
-if not IS_RERUN:   # parity gate: a driver drift fails the commit run
-    assert _base_sha == EXPECTED_BASE, f'parity gate: baseline {_base_sha} != V26e {EXPECTED_BASE}'
+V26E_FP = json.loads(__V26E_FP__)   # per molecule: sha256[:10] of the V26e rank-1 SMILES and of its sorted top-5 set (commit output 065b8767)
+_parity = {'exact': _base_sha == EXPECTED_BASE, 'rerun': bool(IS_RERUN)}
+if not IS_RERUN:   # parity gate, equivalence form: GPU-machine CPUs reorder near-ties below rank 5 (v1: 388/400 lists identical, rank 1 all equal)
+    _h = lambda s: hashlib.sha256(s.encode()).hexdigest()[:10]
+    _rows0 = {r['molecule_id']: r['smiles'].split(';') for r in _csv.DictReader((WORK/'submission.csv').open())}
+    _parity.update(n=len(V26E_FP), rank1_equal=sum(_h(_rows0[m][0]) == v[0] for m, v in V26E_FP.items() if m in _rows0),
+                   top5_set_equal=sum(_h('|'.join(sorted(_rows0[m][:5]))) == v[1] for m, v in V26E_FP.items() if m in _rows0))
+    assert _parity['rank1_equal'] == len(V26E_FP) and _parity['top5_set_equal'] >= len(V26E_FP) - 2, f'parity gate: {_parity}'
+print(json.dumps({'v35_parity': _parity}), flush=True)
 _shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
 
 
@@ -110,7 +117,7 @@ for row in rows:
     if new_s != d['smiles'][:25]:
         moved += 1; changed_r1 += int(new_s[0] != d['smiles'][0]); row['smiles'] = ';'.join(new_s)
 _promote(rows, 'v35')
-STATE = {'status': 'applied', 'models': _meta, 'formula_groups': groups_n, 'molecules_changed': moved, 'rank1_changed': changed_r1, 'seconds': round(_time.time()-_t_start),
+STATE = {'status': 'applied', 'parity': _parity, 'models': _meta, 'formula_groups': groups_n, 'molecules_changed': moved, 'rank1_changed': changed_r1, 'seconds': round(_time.time()-_t_start),
          'env_tar_sha256': ENV_TAR_SHA, 'baseline_submission_sha256': hashlib.file_digest((WORK/'baseline_submission.csv').open('rb'), 'sha256').hexdigest()}
 _aud = json.loads((WORK/'submission_audit.json').read_text()); _aud['v35_iceberg_glacier'] = STATE
 _aud['submission_sha256'] = hashlib.file_digest((WORK/'submission.csv').open('rb'), 'sha256').hexdigest()

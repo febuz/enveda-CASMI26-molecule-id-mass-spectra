@@ -85,7 +85,7 @@ def main():
     c4 = sub1(c4, _seg, repr(_reg), 'registry literal')
     c4 = sub1(c4, "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', 'competition:", f"'develuse/casmi26-fpnet-v7-node2-a5000-20261128', {MSP!r}, 'competition:", 'in-run refs')
     nb['cells'][4]['source'] = c4.splitlines(True)
-    post = (HERE/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((HERE/'msp_score.py').read_text()))
+    post = (HERE/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((HERE/'msp_score.py').read_text())).replace('__V26E_FP__', repr((HERE/'v26e_top5_fingerprint.json').read_text()))
     compile(post, 'cell6', 'exec')
     nb['cells'].append({'cell_type': 'code', 'execution_count': None, 'metadata': copy.deepcopy(nb['cells'][5].get('metadata', {})), 'outputs': [], 'source': post.splitlines(True)})
     for k in (0, 2, 3):
@@ -115,7 +115,7 @@ def main():
     rp = OUT_DIR/'source_registry.json'
     man = {'candidate': CAND, 'kernel_slug': SLUG, 'notebook_sha256': sha(p.read_bytes()), 'registry_path': str(rp.relative_to(ROOT)), 'registry_sha256': sha(rp.read_bytes()),
            'base': 'V26e nb 62d3bbe7 (public 0.381, ref 59042373)', 'casmi_final_sha256': sha(cf_new.encode()), 'polars_catalogue_inference_sha256': sha(pci_new.encode()),
-           'e5_weights': None if PARITY else W_NEW, 'bio5_w': '0.28' if PARITY else M1_NEW, 'parity_kernel': PARITY, 'variant': ARGS.variant, 'msp_env': MSP, 'msp_env_tar_sha256': ARGS.env_tar_sha, 'parity_gate': 'baseline_submission.csv == V26e 065b8767 (commit run)', 'gpu': True, 'baseline_delta_guard': 'passed (cells 6+ identical; official_key, E5 flag, BIO5_M234 path+hash check, in-run refs, args, labels)',
+           'e5_weights': None if PARITY else W_NEW, 'bio5_w': '0.28' if PARITY else M1_NEW, 'parity_kernel': PARITY, 'variant': ARGS.variant, 'msp_env': MSP, 'msp_env_tar_sha256': ARGS.env_tar_sha, 'parity_gate': 'commit run: rank 1 equal to V26e for all 400 and top-5 sets equal for >= 398 (v26e_top5_fingerprint.json)', 'gpu': True, 'baseline_delta_guard': 'passed (cells 6+ identical; official_key, E5 flag, BIO5_M234 path+hash check, in-run refs, args, labels)',
            'source_policy': st, 'snapshot_guard': 'passed', 'builder': 'claude'}
     (OUT_DIR/'build_manifest.json').write_text(json.dumps(man, indent=2) + '\n'); print(json.dumps(man, indent=1))
     if ARGS.push:
