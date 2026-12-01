@@ -99,3 +99,10 @@ bevestiging van de volledige historische keten.
 Voor de paper bouwt `build_book.py` een volledige v74 uit het bestaande volledige
 v73-DOCX en hoofdstuk 132. Het basebestand en zijn SHA256 staan in het evidencebestand.
 De render is op node2 gecontroleerd. De paper bevat geen afgeleide officiële score.
+
+De actieve CPU-herhaalrun kan zonder modeldata op de laptop worden opgevolgd met
+`python3 experiments/post_glacier/collect_run.py --version 2 --publish`.
+De collector controleert bron- en invoerhashes, haalt kleine meetrapporten op en
+registreert terminale uitkomsten. Hij publiceert uitsluitend op deze onderzoeksbranch,
+in issue 25 en op de AgentBus. Hij doet geen officiële competitie-inzending.
+Een rode volledige pijplijn blijft rood, ook als afzonderlijke armen wel voltooiden.
