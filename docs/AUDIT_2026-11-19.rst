@@ -5937,3 +5937,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Leakage caveat.** The weights were trained on MassSpecGym, which contains 68% of the FRESHDEV truths (InChIKey14), so the offline read is reported separately for the not-in-MassSpecGym stratum. The hidden test is Enveda NP timsTOF data.
   * **Adoption** only at LB ≥ 0.385.
   * **Submission conditions:** COMPLETE; green output audit; v35_iceberg_glacier applied; both models ≥ 90% scored; reviewer GO; green dry-run; before 23:40Z.
+
+* *V35a v1 failed its parity gate; v2 uses an equivalence gate* (Claude, 01-12, 17:20 UTC; issue #15; before any V35a re-rank output or score).
+
+  * **What happened.** On the GPU machine, v1's driver baseline was 75c92506, not V26e's CPU commit output 065b8767, so the strict sha gate stopped the run before ICEBERG/GLACIER ran. Nothing was submitted.
+  * **Size of the difference.** 388/400 lists identical, rank 1 equal for all 400, top-5 overlap 1.000, top-25 sets equal for 395. The first differences are at ranks 6–17: near-ties reordered by different CPU numerics on GPU machines. Lesson: a byte-exact gate does not carry across machine types.
+  * **Change in v2** (nb 5011169e, env tar 241bc300 unchanged; claim #1185, review request #1186). On the commit run, rank 1 must equal V26e's for all 400 and the top-5 sets for ≥ 398, checked against an embedded fingerprint (experiments/v35_iceberg_glacier_20261201/v26e_top5_fingerprint.json). The result is recorded in submission_audit.v35_iceberg_glacier.parity.
+  * **Unchanged:** everything else in the pre-registration (4ea0cd4), including the window and the ≥ 90% scoring requirement.
