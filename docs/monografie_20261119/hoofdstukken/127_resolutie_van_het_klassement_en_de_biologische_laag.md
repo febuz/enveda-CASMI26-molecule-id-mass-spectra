@@ -58,7 +58,17 @@ V27f veranderde twee dingen tegelijk: de E5-rangschikkergewichten (N2) en het M1
 
 Op de zichtbare kopie verandert M1 0,42 geen enkele rang-1-plaats, en de E5-gewichten verschuiven er 9. Zoals hierboven gecorrigeerd zegt dat niets over de verborgen test. De vraag welk deel van −0,010 uit welke wijziging komt, kan alleen een ingediende probe beantwoorden. V32a en V32b blijven daarvoor beschikbaar (pre-registratie 49810fa).
 
-De derde probe, **V32c**, gebruikt een klasse-2-fit van de E5-gewichten. Hij wijzigt 30 rang-1-plaatsen ten opzichte van V26e (grens 0,43) en kan dus wel iets meten. Beide regels voorspellen ≈ 0. Hij wacht op een reviewer-GO. *Uitslag: nog niet gescoord.*
+De derde probe, **V32c**, gebruikt een klasse-2-fit van de E5-gewichten (0,25/0,10/0,05/0,10/0,05, M1 0,42). Beide regels voorspelden ≈ 0: $R_{c2}$ gaf [0,377; 0,385], $R_F$ gaf 0,382.
+
+**Uitslag: 0,344**, dus −0,037 tegenover V26e, ver buiten het venster [0,372; 0,392]. De eerste vooruittoets van $R_{c2}$ mist dus, en $R_F$ ook.
+
+| Versie | Wijziging tegenover V26e | ΔLB | FRESHDEV (W_COMP) |
+|---|---|---:|---:|
+| V27f | E5-gewichten N2, M1 0,42 | −0,010 | +0,012 |
+| V31D | A2-rangschikkers, andere gewichten | −0,056 | – |
+| V32c | klasse-2-fit, spec-rangschikkers 0,15 → 0,05 | −0,037 | +0,001 |
+
+**Conclusie.** Elke afwijking van de E5-gewichten van V26e kost op de verborgen test duidelijk meer dan één publiek molecuul, terwijl FRESHDEV haar neutraal of positief noemt. De gewichten van V26e liggen daarmee vast. Nieuwe kandidaten voegen alleen informatie toe *bovenop* die gewichten: BIO5 (V33a), M6 (V34a) en ICEBERG/GLACIER (V35a).
 
 ## Heropening van de biologische laag (BIO5 M2/M3)
 
@@ -142,6 +152,24 @@ Elk facet wordt afzonderlijk getoetst tegen dezelfde basis, eerst offline en daa
 | GNPS/MassIVE | Licentie per dataset |
 
 Codex onderzoekt de MetaCyc-koppeling onder issue #19. Deze monografie neemt een bron pas op als de rechten zijn vastgelegd.
+
+## ICEBERG en GLACIER: van stille fout naar eigen omgeving
+
+V27b (28 november) moest ICEBERG en GLACIER op groepen met dezelfde formule toepassen, maar beide gaven na 3 en 9 seconden een fout met 0 gescoorde kandidaten. De overlay hield ongemerkt de basis aan. De oorzaak lag in runners en DGL-vervangers van een derde partij, op de Python 3.13-image van Kaggle.
+
+Op 1 december is de omgeving zelf opgebouwd, alleen uit primaire bronnen:
+- conda-forge via micromamba: Python 3.12, pytorch 2.3.1 en dgl 2.1.0 met CUDA 12. De DGL-wheelserver zelf ligt plat.
+- ms-pred op een vaste commit (MIT).
+- De MassSpecGym-gewichten van de auteurs, met sha256 vastgezet.
+
+Een rooktest liet beide modellen voorspellen. De bouw kostte zeven rondes, en de oorzaken zijn leerzaam voor reproduceerbaarheid:
+1. de offline DGL-server;
+2. het ontbreken van een virtueel CUDA-pakket op een CPU-bouwmachine;
+3. een te strakke CUDA-versie;
+4. drie ontbrekende afhankelijkheden;
+5. een notebook van 670 MB, doordat de globals van een `runpy`-aanroep werden weergegeven.
+
+**V35a** gebruikt die omgeving op een GPU-notebook en faalt hard in plaats van stil. De eerste versie stopte op de paritycontrole: op GPU-machines rekent de CPU net anders, waardoor 12 van de 400 lijsten bijna-gelijke kandidaten op rang 6–17 anders ordenden. Rang 1 en de top 5 bleven overal gelijk. De controle eist nu gelijkwaardigheid: rang 1 voor alle 400, de top-5-set voor minstens 398. *Uitslag: nog niet gescoord.*
 
 ## Beslisregels tot de finale
 
