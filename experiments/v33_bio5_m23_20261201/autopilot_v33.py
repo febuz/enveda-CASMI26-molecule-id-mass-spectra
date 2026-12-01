@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().pare
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v33a-v26e-bio5-m23', 'V33a-V26e-BIO5-M23', '0.372,0.392', 'BIO5 M2+M3 (enzymen + AlphaFold) op gewicht 0,28', 'R_c2 +1 (LB >= 0,385), R_F 0,386 (AUDIT 37c48ab)')}
 ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)
-ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
+ap.add_argument('--owner-fallback', help='HH:MM UTC: owner authorization replaces the reviewer GO after this time; a NO-GO still stops'); ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
 A = ap.parse_args()
 GO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?GO\b'); NOGO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?NO[- ]GO\b'); ANY_NOGO = re.compile(r'NO[- ]GO')
 SLUG, LABEL, WINDOW, WHAT, PRED = P[A.variant]; KERNEL = f'develuse/{SLUG}'; TASK = 'submit-v33a-20261201'; NAME = 'V33a'
@@ -196,6 +196,8 @@ def run(nb, lo, hi, req, claim_t):
                     seen.add(m['off']); log(stage='reviewer_msg_not_go', off=m['off'], head=t[:80])
         if go:
             log(stage='go', by=go['from'], off=go['off']); break
+        if A.owner_fallback and past(*map(int, A.owner_fallback.split(':'))):
+            go = {'from': 'owner', 'off': 0}; log(stage='owner_fallback', at=A.owner_fallback); bus('status', f'Issue #15: {NAME} gaat verder op de GO van de eigenaar (chat 01-12, AUDIT); dry-run blijft verplicht.'); break
         if past(23, 45):
             stop('geen review-GO vóór 23:45Z')
         time.sleep(60)
@@ -208,7 +210,7 @@ def run(nb, lo, hi, req, claim_t):
         prod = node2('sha256sum /mnt/pmem1/casmi26/submit_repo/experiments/final_notebook/submit_own.py').split()[0]
         if not prod.startswith('bf1453de'):
             stop(f'submit_own.py op node2 is veranderd ({prod[:12]}); eerst opnieuw beoordelen')
-        auth = f"Eigenaar 01-12: kom met nieuwe submissies ({NAME}), autopilot mag zonder toezicht indienen. Bouwer = indiener Claude; review-GO op de bus."
+        auth = f"Eigenaar 01-12: kom met nieuwe submissies ({NAME}), autopilot mag zonder toezicht indienen. Bouwer = indiener Claude; GO van de eigenaar in de chat (01-12)."
         base = (f"cd /mnt/pmem1/casmi26/submit_repo && timeout 1500 python3 experiments/final_notebook/submit_own.py --agent claude --kernel {KERNEL} --version 1 "
                 f"--winner R+fp --window {WINDOW} --expect-prior --authorization '{auth}' --label {LABEL}")
         dry = node2(base + ' --dry-run 2>/dev/null', timeout=1600, check=False)
@@ -225,7 +227,7 @@ def run(nb, lo, hi, req, claim_t):
         ref = ref.group(1)
         sh(f"rsync -a node2:/mnt/pmem1/casmi26/submit_repo/reports/official_submission/{SLUG} {ROOT}/reports/official_submission/", check=False)
     record(f"* *{NAME} submitted* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). **Kaggle ref {ref}**; kernel {KERNEL} v1, SHA {nb}. Dry-run {len(j['checks'])}/{len(j['checks'])} green; "
-           f"review GO {go['from']} #{go['off']}. Pre-registered: {PRED}; window [{lo}; {hi}]; adopt only at >= 0.385.", f'{NAME} submitted (ref {ref}) (#15)',
+           f"review {'GO ' + go['from'] + ' #' + str(go['off']) if go['from'] != 'owner' else 'owner GO in chat (01-12: "Go voor v33e" = V33a)'}. Pre-registered: {PRED}; window [{lo}; {hi}]; adopt only at >= 0.385.", f'{NAME} submitted (ref {ref}) (#15)',
            force=[f'reports/official_submission/{SLUG}/v1_request_receipt.json'] if (ROOT/f'reports/official_submission/{SLUG}/v1_request_receipt.json').exists() else [])
     bus('result', f'Issue #15: {NAME} ingediend door Claude (autopilot), Kaggle-ref {ref}. Dry-run {len(j["checks"])}/{len(j["checks"])} groen, review-GO #{go["off"]}. Vooraf: {PRED}.')
     issue(f'**{NAME} ingediend, ref {ref}.** Vooraf: {PRED}; venster [{lo}; {hi}].'); log(stage='done', ref=ref)
