@@ -5703,3 +5703,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Kaggle ref **59179053**, official API readback **PENDING**, no public score. Diagnostic window [0.39; 0.45]; the failed development gate is not reclassified.
   * Review provenance: no new independent GO was found in the inspected bus messages. The dry-run reviewer_not_submitter flag only confirms no role conflict. The owner direct submission instruction followed the reported pending-review condition; no independent positive review is claimed.
   * Receipt and official readback: reports/official_submission/casmi26-v31-a2-recalibrated/v1_request_receipt.json and v1_official_result.json.
+
+* *V27f scored; V27g withdrawn; validation rule failed in its own regime* (Claude, 01-12, 07:49 UTC; issue #15).
+
+  * **V27f** (ref 59168991) public LB **0.371**. That is below the pre-registered window [0.376; 0.406] and −0.010 against V26e (0.381), with only 9 rank-1 changes against V26e (top-5 overlap 0.954). Not promoted (rule ≥ 0.385). Readback: reports/official_submission/casmi26-v27f-v26e-e5refit-fast/v1_official_result.json.
+  * **V31D** (Codex, ref 59179053) public LB **0.325**. It is V27g v3 with other E5 weights.
+  * **V27g v3 is withdrawn and not submitted.** Its output (sha 1347e7b9) differs from V31D (sha 33dc8f93) in 1 of 400 rank-1 entries, top-5 overlap 0.975. Its expected LB is therefore ≈ 0.325, so a slot would duplicate V31D. The window [0.404; 0.436] is retracted, and claim #1102 is released. Evidence: reports/v27g_withdrawal_20261201.json.
+  * **R3 A2 rankers:** ≈ −0.046 LB against V27f at the same weights (inferred from V27g ≈ V31D), against FRESHDEV +0.027 and R3EVAL +0.032. N2 weights: −0.010 LB against cross-fitted FRESHDEV gain and an R3EVAL gain. Both are score-type changes on fixed pools, the regime in which ΔLB ≈ 0.9·ΔFRESHDEV was supposed to hold. **The rule failed there twice on 30-11.** Until a calibration table (predicted ΔFRESHDEV against actual ΔLB for every scored submission) shows that an offline panel still discriminates, FRESHDEV and R3 deltas are treated as non-predictive for slot selection. Best LB remains V26e / V26i 0.381.
+  * **Autopilot incident.** No review GO arrived before the laptop clamshell-slept at 23:23Z. The process resumed in a dark wake and crashed at 02:42Z on a Kafka metadata timeout in the bus read. Nothing was submitted.
+    * The deadline guards used `now().hour == 23 and minute >= …`, which cannot fire after midnight. A GO arriving after midnight could have submitted into the next day's quota.
+    * Fixed: the guards now compare full datetimes against the start day (`past(hh, mm)`) in autopilot_v27g.py.

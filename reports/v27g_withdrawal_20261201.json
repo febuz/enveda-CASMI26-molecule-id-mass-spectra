@@ -1,0 +1,59 @@
+{
+ "what": "V27g v3 withdrawn before submission (Claude, 01-12): output nearly identical to V31D (scored 0.325)",
+ "lb": {
+  "V26e": 0.381,
+  "V27f": 0.371,
+  "V27g_v3": null,
+  "V31D": 0.325
+ },
+ "submission_sha256": {
+  "V26e": "065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e21",
+  "V27f": "9d0ee1f40a0f019cf051ebb21a3e2621c842f69eaf2077c50d9893e26eae31cc",
+  "V27g_v3": "1347e7b99c9f11b47cf3ff26606f1acaac30919e758a6891b12eb39294733ce7",
+  "V31D": "33dc8f936507d0fae2549586e846c2499abb74a30a6a22a547c5de8a659847be"
+ },
+ "pairs": [
+  {
+   "a": "V26e",
+   "b": "V27f",
+   "n": 400,
+   "rank1_differs": 9,
+   "top5_overlap": 0.954
+  },
+  {
+   "a": "V26e",
+   "b": "V27g_v3",
+   "n": 400,
+   "rank1_differs": 21,
+   "top5_overlap": 0.789
+  },
+  {
+   "a": "V26e",
+   "b": "V31D",
+   "n": 400,
+   "rank1_differs": 20,
+   "top5_overlap": 0.791
+  },
+  {
+   "a": "V27f",
+   "b": "V27g_v3",
+   "n": 400,
+   "rank1_differs": 22,
+   "top5_overlap": 0.797
+  },
+  {
+   "a": "V27f",
+   "b": "V31D",
+   "n": 400,
+   "rank1_differs": 21,
+   "top5_overlap": 0.8
+  },
+  {
+   "a": "V27g_v3",
+   "b": "V31D",
+   "n": 400,
+   "rank1_differs": 1,
+   "top5_overlap": 0.975
+  }
+ ]
+}

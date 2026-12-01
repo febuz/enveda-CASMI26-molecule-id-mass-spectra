@@ -24,6 +24,14 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
+T_START = dt.datetime.now(dt.timezone.utc)
+
+
+def past(hh, mm):
+    """True once the clock is past hh:mm UTC on the start day (fix 01-12: the old hour==23 test stopped firing after midnight)."""
+    return now() >= T_START.replace(hour=hh, minute=mm, second=0, microsecond=0)
+
+
 def log(**k):
     line = json.dumps({'utc': now().strftime('%H:%M:%SZ'), **k}, default=str); print(line, flush=True)
     with LOG.open('a') as fh:
@@ -141,7 +149,7 @@ def main():
             break
         if st in ('ERROR', 'CANCEL_ACKNOWLEDGED', 'CANCEL_REQUESTED'):
             stop(f'Kaggle-run eindigde met {st}')
-        if now().hour == 23 and now().minute >= 40:
+        if past(23, 40):
             stop('run niet COMPLETE vóór 23:40Z')
         time.sleep(300)
     SCR.mkdir(parents=True, exist_ok=True)
@@ -175,7 +183,7 @@ def main():
                 if t.lstrip().startswith('GO'):   # reviewer GOs start with GO (#1033/#1035/#1041/#1086); status texts mentioning GO do not count
                     log(stage='go', by=m['from'], off=m['off']); break
         else:
-            if now().hour == 23 and now().minute >= 45:
+            if past(23, 45):
                 stop('geen review-GO vóór 23:45Z')
             time.sleep(60); continue
         break
@@ -191,7 +199,7 @@ def main():
     log(stage='dry_run', n=len(j['checks']), failed=bad)
     if bad:
         stop(f'dry-run rood: {list(bad)}')
-    if now().hour == 23 and now().minute >= 50:
+    if past(23, 50):
         stop('na 23:50Z, geen live inzending meer')
     live = node2(base + ' 2>&1 | tail -n 3', timeout=1600, check=False); log(stage='live', tail=live[-300:])
     ref = re.search(r'submitted, ref (\d+)', live)
