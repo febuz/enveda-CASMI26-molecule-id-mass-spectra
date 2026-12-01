@@ -1,0 +1,44 @@
+{
+  "issue": 15,
+  "v35a": {
+    "kernel": "develuse/casmi26-v35a-v26e-iceberg-glacier/4",
+    "notebook_sha256": "8d27ab203bf28ac5861e1976854877969ec06f4daea5a5bc402cf04ab71fb981",
+    "source_review": "conditional GO",
+    "bus_offset": 1238,
+    "conditions": [
+      "COMPLETE",
+      "strict 400-ID/25-metric-identities/CSV-detail/hash audit",
+      "both models score at least90percent",
+      "canonical dry-run all pass",
+      "fresh quota/claim/dedup",
+      "canonical guards unchanged"
+    ],
+    "promotion_claim": false
+  },
+  "v28b": {
+    "kernel": "develuse/casmi26-v28b-v26e-x7-cas9/1",
+    "notebook_sha256": "81bd41fc4fec4489bda38f3edc978deec9722db84b0790a0a02daa417b2f4f75",
+    "source_identity": "verified",
+    "review": "conditional source GO after exact-ep8 Colab/Kaggle numerical parity",
+    "bus_offset": 1239,
+    "historical_reference_source": "mutable cas9_pool_feats_FRESHDEV.npz, last written by ablation A3",
+    "reference_sha256": "224592913a2ee4f925e9aa8eef05dc1acb8f4603c528360b0170161dc15b94a2",
+    "reference_last_run_checkpoint_sha256": "a4b9f066017ffc778635d3697a87d0f505699cb840e4548ce75cc2ebb6531677",
+    "candidate_checkpoint_sha256": "7687da0f51c2cd626eb05359fda1892eb70d3ca6f3884ab793505ce92a7ceddb",
+    "parity_kernel": "develuse/casmi26-v28b-exact-asset-numerical-parity-review/3",
+    "median_spearman": 0.999968709082958,
+    "gpu_reference_sha256": "e8a06f42ef0294ab3b8cde3ccf853d5d53fb4096c9177dd9a38363701a74c1d8",
+    "requires_fresh_builder_review_request_after_offset": 1239
+  },
+  "guard_readback": {
+    "submit_own.py": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+    "submission_guards.py": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+    "submit_fusion.py": "cc7bf66943583111350f2a5df3985dcabb3bd865a21baa68b3cd035a1cd9ba76",
+    "issue17": "open; no production guard changes by this review"
+  },
+  "reviewer": "codex",
+  "submitter": "existing builder claude",
+  "reviewer_submitted": false,
+  "v35_exposure_scope": "truth_in_msg exact metadata-key flag; no certification of tautomer/alias-disjoint training exclusion",
+  "v35_rank1_counts_scope": "query/class groups, not independent unique molecules; identity bootstrap handles paired classes"
+}

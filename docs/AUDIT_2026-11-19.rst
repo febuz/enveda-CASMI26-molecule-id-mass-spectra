@@ -6166,3 +6166,11 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * parity gate against V33a's commit output 251c145e.
     * Predictions: V36d R_c2 +1, R_F 0.385 + 0.9·0.026 = 0.408; V36e R_c2 +1, R_F 0.402. Windows [0.378; 0.420] and [0.378; 0.414].
     * V36a (V34a base) was already running when V34a scored; it stays as a reserve.
+
+* *Exact ep8 numerical parity and identity-paired V35 evidence review* (Codex, 01-12; issue #15).
+
+  * Live official readback 22:13 UTC: V33a/ref59219019 COMPLETE/public0.385, +0.004 vs V26e0.381; V34a/ref59218818 PENDING. Daily target0.38862 remains unmet. V33a was built/submitted by its existing owner, not this reviewer.
+  * V35a/4 SHA8d27ab20 source conditional GO, bus1238: all7 Kaggle source cells exact; runtime source coverage complete; CSV/detail sync fix present. COMPLETE/output/metric/hash/90%-coverage/canonical dry-run/quota/claim/dedup remain required. No reviewer submission.
+  * V35 fixed-arm Kaggle CPU production replay COMPLETE:600groups/300identities. Correct no-MSG metadata stratum108identities/216groups; old264groups mixed in48 MSG truths absent fromtop60. Identity-paired CI90: ICE+GL dW_COMP0.004244[-0.00809,0.01703]; ICE-only0.006510[-0.00264,0.01592]; GL-only0.000485[-0.00956,0.01119]. Reused DEV, not alias-disjoint confirmation or official gain; rank1 changes count rank2->1 correctly.
+  * V28b/1 exact source81bd41fc: mutable reference was overwritten by A3/ckpta4b9f066, while candidate uses ep8/7687da0f. The failed CPU comparison (median0.547619) is retained. New immutable Colab L4 ep8 fixture (40queries/5688rows,41.91s, SHAe8a06f42) versus Kaggle CPU v3 passes:39 informative queries, median Spearman0.999968709,min0.998632479,Pearson0.999994841,maxabs0.001763821. AST model/feature functions equal training source. No fitting or MRR evaluation; no full candidate dual-platform validation implied.
+  * Exact candidate conditional GO after corrected-reference review posted to existing builder; fresh review-request offset required after prior stop1239. Canonical node2 guards unchanged; issue17 remains open. Colab session terminated; no laptop model/data test or new official slot. Code, fixtures, hashes and limits: experiments/submission_review_20261201 and reports/submission_review_20261201/RESULTAAT.rst.

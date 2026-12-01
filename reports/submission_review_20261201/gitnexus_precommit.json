@@ -1,0 +1,14 @@
+{
+  "command": [
+    "gitnexus",
+    "detect-changes",
+    "--repo",
+    "casmi-super-submission-review",
+    "--scope",
+    "staged"
+  ],
+  "exit_code": 0,
+  "stdout": "Changes: 32 files, 102 symbols\nAffected processes: 0\nRisk level: low\n\nChanged symbols:\n  undefined V28b exact-asset numerical parity review \u2192 experiments/submission_review_20261201/PREREG.md\n  undefined started \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined api \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined root \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined manifest \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined checkpoint_sha \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined inputs_manifest \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined device \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined model \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined records \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined fixture \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined score \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined report \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined destination \u2192 experiments/submission_review_20261201/colab_ep8_reference.py\n  undefined destination \u2192 experiments/submission_review_20261201/export_parity_inputs.py\n  ... and 87 more\n",
+  "stderr": "GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: \"fts\" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.\n",
+  "limitations": "FTS extension and some inherited source scopes may be unavailable; no existing production function is modified"
+}

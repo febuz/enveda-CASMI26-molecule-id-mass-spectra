@@ -1,0 +1,400 @@
+{
+  "status": "failed",
+  "purpose": "numerical execution parity; no official quality evidence",
+  "queries": 40,
+  "informative_queries": 39,
+  "undefined_queries": [
+    {
+      "qid": "NP_COWAHSPQIKCIBE_0",
+      "rows": 1,
+      "finite": true,
+      "informative": false,
+      "spearman": null,
+      "max_abs_diff": 0.04953742027282715,
+      "top1_equal": true
+    }
+  ],
+  "median_spearman": 0.5476190476190477,
+  "min_spearman": 0.023735810113519093,
+  "pearson_all": 0.7270857859585486,
+  "max_abs_diff": 0.37814031913876534,
+  "checkpoint_sha256": "7687da0f51c2cd626eb05359fda1892eb70d3ca6f3884ab793505ce92a7ceddb",
+  "overlay_sha256": "30cc40ff164a2921aaffa84f7beb361d9979d31dbf731ce3abacd73bb50e8bf5",
+  "input_manifest": {
+    "issue": 15,
+    "purpose": "numerical parity only; no model selection",
+    "reference_file": "/mnt/pmem1/casmi26/runs/L350F/cas9_pool_feats_FRESHDEV.npz",
+    "reference_sha256": "224592913a2ee4f925e9aa8eef05dc1acb8f4603c528360b0170161dc15b94a2",
+    "payload_sha256": "f1cbe7ff98833071b4275b15dd560b6421f0c7b99ac3e7966b1940f673923aff",
+    "queries": 40,
+    "candidate_rows": 5688,
+    "checkpoint_expected_prefix": "7687da0f",
+    "original_gate": "median within-query Spearman >= 0.99",
+    "singleton_rule": "exclude n<2 from undefined rank statistic; require finite scores; report separately"
+  },
+  "rdkit": "2026.03.3",
+  "mha_fastpath": false,
+  "seconds": 24.92,
+  "details": [
+    {
+      "qid": "NP_ADSALMJPJUKESW_0",
+      "rows": 297,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.2703719582914214,
+      "max_abs_diff": 0.15760904550552368,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_ADTDBAKUQAKBGZ_0",
+      "rows": 20,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.4766917293233082,
+      "max_abs_diff": 0.10778474807739258,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AFPLNGZPBSKHHQ_0",
+      "rows": 106,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.43746063735986895,
+      "max_abs_diff": 0.3559302017092705,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AKMKWHBDPUOPSK_0",
+      "rows": 14,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5120879120879122,
+      "max_abs_diff": 0.13652780652046204,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_ANUPXNGYFANTHY_0",
+      "rows": 6,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.14285714285714288,
+      "max_abs_diff": 0.1289963722229004,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AUHQGXIVPHNDEE_0",
+      "rows": 3,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5,
+      "max_abs_diff": 0.056619882583618164,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_AVAGQVZSHJYDED_0",
+      "rows": 8,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.30952380952380953,
+      "max_abs_diff": 0.04521965980529785,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AVFZOVWCLRSYKC_0",
+      "rows": 192,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.56431584515639,
+      "max_abs_diff": 0.20669537782669067,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_AVOLMBLBETYQHX_0",
+      "rows": 269,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.773944404372191,
+      "max_abs_diff": 0.18512380123138428,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AVUYLHQSIMTBCQ_0",
+      "rows": 50,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6781752701080431,
+      "max_abs_diff": 0.20026832818984985,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_AWSHXGOINMVSGP_0",
+      "rows": 13,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.32967032967032966,
+      "max_abs_diff": 0.16589635610580444,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_AYZRKFOEZQBUEA_0",
+      "rows": 298,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6416532272966471,
+      "max_abs_diff": 0.2187659740447998,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BBQOSPPWYMINSN_0",
+      "rows": 216,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6823012648716044,
+      "max_abs_diff": 0.37814031913876534,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BCZFSDNVXODRAJ_0",
+      "rows": 295,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.38238896108145515,
+      "max_abs_diff": 0.24430379271507263,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BDLSDHWCOJPHIE_0",
+      "rows": 222,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6358757556330757,
+      "max_abs_diff": 0.22342053055763245,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BDQONUUZFOYJFL_0",
+      "rows": 5,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.09999999999999999,
+      "max_abs_diff": 0.10498946905136108,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BFSYFTQDGRDJNV_0",
+      "rows": 223,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5134799677961112,
+      "max_abs_diff": 0.31569793447852135,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BGHABCOWYJWZFY_0",
+      "rows": 17,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.41421568627450983,
+      "max_abs_diff": 0.1194150447845459,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BGKAKRUFBSTALK_0",
+      "rows": 209,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.7068812766181187,
+      "max_abs_diff": 0.23984664678573608,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BHAUYHDLIURVPC_0",
+      "rows": 250,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.735229966007763,
+      "max_abs_diff": 0.20949703454971313,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BIABMEZBCHDPBV_0",
+      "rows": 43,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.9541474287533831,
+      "max_abs_diff": 0.14272242784500122,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BJYRNIFAMMOVGW_0",
+      "rows": 26,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.7996581196581196,
+      "max_abs_diff": 0.20540225505828857,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BKJYMZRGLINXRP_0",
+      "rows": 54,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5830760434534019,
+      "max_abs_diff": 0.17991912364959717,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BKPFUQLDJWNCIK_0",
+      "rows": 8,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5476190476190477,
+      "max_abs_diff": 0.09166675806045532,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BORWSEZUWHQTOK_0",
+      "rows": 50,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.4196398559423769,
+      "max_abs_diff": 0.15963977575302124,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BRTLKRNVNFIOPJ_0",
+      "rows": 264,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5305839078060901,
+      "max_abs_diff": 0.2747649550437927,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BSVHAXJKBCWVDA_0",
+      "rows": 150,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5525738921729856,
+      "max_abs_diff": 0.26586365699768066,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_BUSOTUQRURCMCM_0",
+      "rows": 291,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.678874988434324,
+      "max_abs_diff": 0.1689654290676117,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BXFFHSIDQOFMLE_0",
+      "rows": 252,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6461831949446708,
+      "max_abs_diff": 0.19149821996688843,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_BXIPALATIYNHJN_0",
+      "rows": 18,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.023735810113519093,
+      "max_abs_diff": 0.18746012449264526,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_CDJASGYUUYAVNP_0",
+      "rows": 21,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.251948051948052,
+      "max_abs_diff": 0.12275838851928711,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_CDUUKBXTEOFITR_0",
+      "rows": 286,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.43391140310267395,
+      "max_abs_diff": 0.22195687890052795,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_CIDUJQMULVCIBT_0",
+      "rows": 13,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.2967032967032967,
+      "max_abs_diff": 0.1070050597190857,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_CILJSZLWPHTUIP_0",
+      "rows": 287,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6122383713847128,
+      "max_abs_diff": 0.2644379436969757,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_CJIIERPDFZUYPI_0",
+      "rows": 125,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.7051551459293394,
+      "max_abs_diff": 0.22864949703216553,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_CKTSBUTUHBMZGZ_0",
+      "rows": 214,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.6953509800380199,
+      "max_abs_diff": 0.2016567885875702,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_COSICWYFCAPPJB_0",
+      "rows": 291,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5681610331679239,
+      "max_abs_diff": 0.19871306419372559,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_COWAHSPQIKCIBE_0",
+      "rows": 1,
+      "finite": true,
+      "informative": false,
+      "spearman": null,
+      "max_abs_diff": 0.04953742027282715,
+      "top1_equal": true
+    },
+    {
+      "qid": "NP_CPAGZVLINCPJEH_0",
+      "rows": 294,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.5330991909692668,
+      "max_abs_diff": 0.22993290424346924,
+      "top1_equal": false
+    },
+    {
+      "qid": "NP_CQOVPNPJLQNMDC_0",
+      "rows": 287,
+      "finite": true,
+      "informative": true,
+      "spearman": 0.625729453473356,
+      "max_abs_diff": 0.2118152379989624,
+      "top1_equal": false
+    }
+  ]
+}

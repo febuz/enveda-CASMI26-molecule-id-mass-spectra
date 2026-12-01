@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-01.v28b.parity-review",
+  "status": "passed_exact_ep8_numerical_parity_not_quality_evidence",
+  "code_sha256": "b3a5f98f8f790ff4e834deac09520e0e36ce7c4127ff9073ecd2b1101b95b28c",
+  "dataset_version": 2,
+  "kernel_version": 3,
+  "local_tested": false,
+  "kaggle_tested": true,
+  "colab_tested": true,
+  "kaggle_runtime_seconds": 26.21,
+  "official_submission_requested": false,
+  "validation_protocol": "Fixed40queries/5688rows;39 defined within-query Spearman, median0.999968709>=0.99; same ep8 checkpoint/overlay and ordered-SMILES/payload hashes; immutable Colab L4 GPU fixture versus Kaggle CPU",
+  "notes": "Reference-only repair: old mutable NPZ last written by ablationA3; candidate stays ep8. Original failed comparison retained. No MRR or full candidate dual-platform validation implied. Builder needs fresh review-request offset after prior stop1239."
+}
