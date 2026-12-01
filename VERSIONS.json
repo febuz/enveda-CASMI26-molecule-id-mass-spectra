@@ -10163,5 +10163,28 @@
     "notes": "72/72 sidecars; 4608961 rows; all source-row keys verified. 16 queries with empty preprocessed spectra retain baseline. 1800 raw query identities excluded from CAS9 training; canonical aliases not yet audited. All72 files contain nonunique (mid,cand_key); join on (panel_sha256,panel_row).",
     "updated_utc": "2026-12-01T08:10:42.361825+00:00",
     "source_code_path": "experiments/c1_preparation_20261201/row_keyed_sidecars.py"
+  },
+  {
+    "recorded_utc": "2026-12-01T09:27:54.989360+00:00",
+    "git_commit": "26108e2e87feaa8ffd5ab4136cd3d3a214b495b9",
+    "code_sha256": "d0cb5e6fb460f29452aabacd6bcfbbf6671f5b12ee6db57c6324c75e0a2bd42d",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-01.C1-CAS9-bounded-residual",
+    "status": "implemented_cpu_checks_passed_effect_test_running",
+    "model": "Fixed E5 recipe + bounded CAS9 bi/JEPA pairwise logistic residual",
+    "dataset_version": "node2:row_keyed_C1_72_panels_20261201",
+    "kernel_version": null,
+    "local_tested": false,
+    "node2_tested": true,
+    "kaggle_tested": false,
+    "reference_public_lb_score": 0.381,
+    "official_submission_requested": false,
+    "validation_protocol": "C1 preregistered 5 identity folds for residual learner only; reconstructed E5 recipe; fixed-arm R3DEV diagnostics; R3HOLD not evaluated; independent confirmation pending",
+    "notes": "11 node2 CPU safety/integration tests pass. Synthetic CPU original-training-definition/export parity exact for bi and JEPA. 100k-row residual scorer exact parity: 8.0087s -> 0.1951s (not full-pipeline runtime). G0 Kaggle 12-query baseline replay passed, but that is not a C1 model Kaggle test. Promotion blocked by full production-panel parity, base-ranker overlap audit, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation.",
+    "updated_utc": "2026-12-01T09:27:54.989675+00:00"
   }
 ]

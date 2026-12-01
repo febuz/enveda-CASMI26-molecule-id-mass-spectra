@@ -5783,3 +5783,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Review gate.** On node2, submit_own.py (bf1453de) checks only that the reviewer is not the submitter (check_reviewer_separation). It does not check for a positive GO, so the autopilot's parser is the only review gate.
     * The parser was tightened at 08:48 UTC. A GO is a reviewer message whose text starts with GO as a word (optionally after "Issue #N:") and contains no NO-GO anywhere. A NO-GO is a message that starts with NO-GO. Any other message is logged and ignored.
     * The autopilots were restarted with --resume on the existing review requests (#1117, #1118, #1120), without new claims.
+
+* *C1 bounded CAS9 residual, pre-score implementation* (Codex, 01-12-2026; issue #12, draft PR #18).
+
+  * Frozen E5 checkpoints/weights 0.40/0.20/0.15/0.10/0.15, popularity 0.15, M1 0.28. Immutable CAS9-30M-ep8; no N2/A2/V32 modification.
+  * Three fixed arms (bi, JEPA, both): pairwise logistic C=0.1, five SHA-256 identity folds, residual 0.10*tanh(linear)*query baseline standard deviation. Missing channels give zero correction; baseline library winners with own dmax >=0.7 retain rank 1.
+  * Sidecars attach only after exact original hash/row/key verification. Relative features are recomputed after PCP300 selection; no truth-mass windows are introduced. A single sorted, deterministic nonexcluded-train fingerprint prior is shared by all arms; it is not asserted identical to the official V26e library-ref prior.
+  * Keep absent-truth and empty-pool queries in the metric denominator; bootstrap identities, not candidate rows. The primary metric is plain query MRR; 0.25/0.20/0.55 is separately labelled a DEV proxy.
+  * The residual alone is cross-fitted: overlap between R3TRAIN and the frozen experts' original training identities is not certified. Full-stack independence and strict production-panel parity remain unestablished. Both block promotion regardless of exploratory gain.
+  * Before any C1 fit/score: register all three fixed TRAIN-fitted arms as reused-R3DEV transfer diagnostics after serializing the OOF choice. These diagnostics cannot alter choice or settings. R3HOLD is not evaluated.
+  * Remote CPU checks: 11 safety/integration tests pass; original training definitions and export are exact on the synthetic FP32 CAS9 fixture (both bi and JEPA). This does not certify GPU/autocast parity. The 100k-row residual scoring regression is exact, with 8.0087 s versus 0.1951 s; no full-pipeline speedup follows from that fixture.
+  * Existing Kaggle C1-G0 v1 passed 12-query frozen V26e output parity in 731.72 s. This is a baseline execution check, not a C1 model quality/platform pass. C1 reconstruction/effect tests are still running on node2; no official slot is used.

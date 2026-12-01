@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "scope": "synthetic CPU FP32 original training definitions vs exported definitions",
+  "max_abs_differences": {
+    "spectrum": 0.0,
+    "molecule": 0.0,
+    "bi": 0.0,
+    "jepa": 0.0
+  },
+  "checkpoint_sha256": "7687da0f51c2cd626eb05359fda1892eb70d3ca6f3884ab793505ce92a7ceddb",
+  "torch": "2.6.0+cu124",
+  "mha_fastpath": false,
+  "gpu_autocast_parity_established": false,
+  "queries": 4,
+  "candidates": 32,
+  "training_source_sha256": "7da5c5812846b1926987db8df5303c0fb5d6d10cb398adae7ebbba440074a621",
+  "export_source_sha256": "8ca84cd30fa204feee3e6435d39bdc78a008d25e14463c6a1dc0a93682e03230"
+}
