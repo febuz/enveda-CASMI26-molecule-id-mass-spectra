@@ -1,0 +1,582 @@
+{
+  "article_url": "https://api.figshare.com/v2/articles/27317163",
+  "doi": "10.6084/m9.figshare.27317163.v1",
+  "version": 1,
+  "item_license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "archive": {
+    "bytes": 587127553,
+    "md5": "0d4655c4328ab9b26055b6aa0c83f2aa",
+    "sha256": "3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8"
+  },
+  "files": [
+    {
+      "name": "MetaCyc/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/requirements.txt",
+      "bytes": 317,
+      "compressed": 209
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/mlp_predictor.py",
+      "bytes": 14553,
+      "compressed": 3592
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/downloader.py",
+      "bytes": 19693,
+      "compressed": 4670
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/results_saver.py",
+      "bytes": 6603,
+      "compressed": 1588
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/__init__.py",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/base_model.py",
+      "bytes": 16574,
+      "compressed": 4172
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/dataset.py",
+      "bytes": 17416,
+      "compressed": 4295
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/utils.py",
+      "bytes": 1159,
+      "compressed": 489
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/__main__.py",
+      "bytes": 7515,
+      "compressed": 1893
+    },
+    {
+      "name": "MetaCyc/results.ipynb",
+      "bytes": 32351,
+      "compressed": 3844
+    },
+    {
+      "name": "MetaCyc/filter_by_level.py",
+      "bytes": 1743,
+      "compressed": 674
+    },
+    {
+      "name": "MetaCyc/knowledgebase-pathways-sizes.ipynb",
+      "bytes": 74038,
+      "compressed": 49646
+    },
+    {
+      "name": "MetaCyc/bash-scripts/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/bash-scripts/train-dataset.sh",
+      "bytes": 232,
+      "compressed": 139
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/train-dataset.sh",
+      "bytes": 43,
+      "compressed": 42
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/train-model.sh",
+      "bytes": 41,
+      "compressed": 40
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/evaluate_full.sh",
+      "bytes": 43,
+      "compressed": 42
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/evaluate_levels.sh",
+      "bytes": 67,
+      "compressed": 62
+    },
+    {
+      "name": "MetaCyc/bash-scripts/metacyc/hyperparams.sh",
+      "bytes": 41,
+      "compressed": 40
+    },
+    {
+      "name": "MetaCyc/bash-scripts/train-model.sh",
+      "bytes": 308,
+      "compressed": 195
+    },
+    {
+      "name": "MetaCyc/bash-scripts/evaluate_full.sh",
+      "bytes": 76,
+      "compressed": 66
+    },
+    {
+      "name": "MetaCyc/bash-scripts/install.sh",
+      "bytes": 688,
+      "compressed": 428
+    },
+    {
+      "name": "MetaCyc/bash-scripts/evaluate.sh",
+      "bytes": 391,
+      "compressed": 243
+    },
+    {
+      "name": "MetaCyc/bash-scripts/install-conda.sh",
+      "bytes": 363,
+      "compressed": 222
+    },
+    {
+      "name": "MetaCyc/bash-scripts/evaluate_levels.sh",
+      "bytes": 104,
+      "compressed": 82
+    },
+    {
+      "name": "MetaCyc/bash-scripts/hyperparams.sh",
+      "bytes": 426,
+      "compressed": 227
+    },
+    {
+      "name": "MetaCyc/dataset-stats.ipynb",
+      "bytes": 2991,
+      "compressed": 913
+    },
+    {
+      "name": "MetaCyc/README.txt",
+      "bytes": 1285,
+      "compressed": 526
+    },
+    {
+      "name": "MetaCyc/hierarchy-level-sizes.ipynb",
+      "bytes": 46222,
+      "compressed": 30970
+    },
+    {
+      "name": "MetaCyc/entry_info.py",
+      "bytes": 2267,
+      "compressed": 791
+    },
+    {
+      "name": "MetaCyc/data/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/datasets/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/datasets/metacyc_entry-info.json",
+      "bytes": 885807,
+      "compressed": 89245
+    },
+    {
+      "name": "MetaCyc/data/datasets/kegg.h5",
+      "bytes": 1314215248,
+      "compressed": 21054487
+    },
+    {
+      "name": "MetaCyc/data/datasets/kegg_entry-info.json",
+      "bytes": 582735,
+      "compressed": 33445
+    },
+    {
+      "name": "MetaCyc/data/datasets/compound-to-pathway/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/datasets/compound-to-pathway/metacyc.json",
+      "bytes": 2800464,
+      "compressed": 389358
+    },
+    {
+      "name": "MetaCyc/data/datasets/compound-to-pathway/kegg.json",
+      "bytes": 1078334,
+      "compressed": 70596
+    },
+    {
+      "name": "MetaCyc/data/datasets/hierarchies/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/datasets/hierarchies/metacyc.json",
+      "bytes": 1200660,
+      "compressed": 166554
+    },
+    {
+      "name": "MetaCyc/data/datasets/hierarchies/kegg.json",
+      "bytes": 313534,
+      "compressed": 56637
+    },
+    {
+      "name": "MetaCyc/data/datasets/metacyc.h5",
+      "bytes": 2609974032,
+      "compressed": 192689576
+    },
+    {
+      "name": "MetaCyc/data/datasets/molfiles/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/datasets/molfiles/metacyc.zip",
+      "bytes": 17815103,
+      "compressed": 14719938
+    },
+    {
+      "name": "MetaCyc/data/datasets/molfiles/kegg.zip",
+      "bytes": 9297536,
+      "compressed": 7901338
+    },
+    {
+      "name": "MetaCyc/data/results/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/results/knowledgebase-mccs.png",
+      "bytes": 28145,
+      "compressed": 25176
+    },
+    {
+      "name": "MetaCyc/data/results/knowledgebase-pathway-sizes.png",
+      "bytes": 48593,
+      "compressed": 45100
+    },
+    {
+      "name": "MetaCyc/data/results/database.metacyc.db",
+      "bytes": 1338257408,
+      "compressed": 217168282
+    },
+    {
+      "name": "MetaCyc/data/results/hierarchy-level-sizes.png",
+      "bytes": 30738,
+      "compressed": 27828
+    },
+    {
+      "name": "MetaCyc/data/results/database.kegg.db",
+      "bytes": 639905792,
+      "compressed": 94845185
+    },
+    {
+      "name": "MetaCyc/data/results/All Scores Per CV Iteration.csv",
+      "bytes": 48960,
+      "compressed": 9830
+    },
+    {
+      "name": "MetaCyc/data/results/counts-per-id.csv",
+      "bytes": 225821157,
+      "compressed": 37611538
+    },
+    {
+      "name": "MetaCyc/data/model/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/trials/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/trials/metacyc.db",
+      "bytes": 290816,
+      "compressed": 29236
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/trials/kegg.db",
+      "bytes": 290816,
+      "compressed": 41393
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/best/",
+      "bytes": 0,
+      "compressed": 0
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/best/metacyc.json",
+      "bytes": 315,
+      "compressed": 211
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/best/kegg.json",
+      "bytes": 313,
+      "compressed": 211
+    },
+    {
+      "name": "MetaCyc/knowledgebase-mccs.ipynb",
+      "bytes": 48892,
+      "compressed": 29283
+    }
+  ],
+  "inspected_text": [
+    {
+      "name": "MetaCyc/requirements.txt",
+      "sha256": "903c6b3bf957a5f0e24ff8d20bbe55643372f51d782e890b91c8f74aaad0c655",
+      "bytes": 317
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/mlp_predictor.py",
+      "sha256": "7055266dbe1c575cde19901e5073d785920ab903c789647b9f43de11175ede17",
+      "bytes": 14553
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/downloader.py",
+      "sha256": "0f0e5adf68f4ab675d00305f06588b8914e602574dc3dabc08067895075e5f3f",
+      "bytes": 19693
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/results_saver.py",
+      "sha256": "d81052bbb4d62a3c8f7e78553a680fd0e7d19c92169c28bd198f250671533e3b",
+      "bytes": 6603
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/base_model.py",
+      "sha256": "d064e17af479384ae7a27e187f14168898d1a0d5cde65dd40d371bc7267fb221",
+      "bytes": 16574
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/dataset.py",
+      "sha256": "cf878ef6cf923bd930ec91d51c65ba47cb92e69474117d6ef7366b0d00cefef4",
+      "bytes": 17416
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/utils.py",
+      "sha256": "2c0a2a918c09afa07c8801a461d1eb466c398180a2a2d272d616486ec9aec64e",
+      "bytes": 1159
+    },
+    {
+      "name": "MetaCyc/pathway_predictor/__main__.py",
+      "sha256": "06c4a23ddda533307371fa7e2509f65b10f540738f079cb7792dde137bdd05e8",
+      "bytes": 7515
+    },
+    {
+      "name": "MetaCyc/filter_by_level.py",
+      "sha256": "71e92e264a0645e5014fae5c98ea7aa97fab08928d6a13789c01b329b731b465",
+      "bytes": 1743
+    },
+    {
+      "name": "MetaCyc/README.txt",
+      "sha256": "ddb4fa8aba70cf1a3adce67c34f187185e98a82f8aef2c902dfed6004d98f8e4",
+      "bytes": 1285
+    },
+    {
+      "name": "MetaCyc/entry_info.py",
+      "sha256": "21995599839d6bfe6d9cac9425dac5d96cffa63be6e2958b743267a4eb4eda50",
+      "bytes": 2267
+    },
+    {
+      "name": "MetaCyc/data/datasets/metacyc_entry-info.json",
+      "sha256": "44f5a9498e690aa4b1ee0993353df43b82d0b2cae8bcc741affa22bd15cae0cc",
+      "bytes": 885807
+    },
+    {
+      "name": "MetaCyc/data/datasets/kegg_entry-info.json",
+      "sha256": "0daf0df1ee25d971f9449db86f712212671ab63c528af030f1d2852265e00282",
+      "bytes": 582735
+    },
+    {
+      "name": "MetaCyc/data/datasets/compound-to-pathway/kegg.json",
+      "sha256": "3ba948503f21974cafcb05d2194996b0b8473eb92619abe9529df90871d54888",
+      "bytes": 1078334
+    },
+    {
+      "name": "MetaCyc/data/datasets/hierarchies/metacyc.json",
+      "sha256": "9014a7c0a635a5ad981dca38fb45df4c312379bf024084522414d4c2e14a0dba",
+      "bytes": 1200660
+    },
+    {
+      "name": "MetaCyc/data/datasets/hierarchies/kegg.json",
+      "sha256": "9cfb8e2bb2666b154d9d8f83a590573db469263b1a6c0b4cc01d659a5a416215",
+      "bytes": 313534
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/best/metacyc.json",
+      "sha256": "cde549040aec609a90ead7b9658b7c433652cb86cf5ba3d767198430879b7ef1",
+      "bytes": 315
+    },
+    {
+      "name": "MetaCyc/data/hyperparameters/best/kegg.json",
+      "sha256": "1e9846cd85657d824263e6797d14404897e0ce5af91e799446edd7e4d799f6ee",
+      "bytes": 313
+    }
+  ],
+  "ranker_feature_files": {
+    "E_bal": {
+      "path": "/mnt/pmem1/casmi26/runs/s1v7/data/casmi26-h2e-rkfix/out/rankers/E_bal/features.json",
+      "sha256": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+      "features": [
+        "analog",
+        "library",
+        "coconut",
+        "mass_error_ppm",
+        "log_candidate_count",
+        "mass",
+        "logp",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rings",
+        "rotatable",
+        "sp3",
+        "heavy",
+        "fp_density",
+        "cut_intensity_coverage",
+        "cut_peak_coverage",
+        "cut_top10_coverage",
+        "cut_log_hypotheses",
+        "cut_match_precision",
+        "loss_intensity_coverage",
+        "cut_applicable",
+        "cut_spectrum_count",
+        "v2_int1",
+        "v2_int12w",
+        "v2_peak12w",
+        "v2_top10w",
+        "v2_loghyp",
+        "v2_precision",
+        "v2_loss",
+        "v2_parsimony",
+        "dmax",
+        "dmargin",
+        "n_hit05",
+        "n_hit07",
+        "top1cnt",
+        "emax",
+        "emargin",
+        "n_ehit05",
+        "rk",
+        "fp_mlp",
+        "fp_mlp_gap",
+        "st_abs_ppm",
+        "st_analog_gap",
+        "st_analog_z",
+        "st_dmax_gap",
+        "st_dmax_z",
+        "st_emax_gap",
+        "st_emax_z",
+        "st_fp_mlp_gap",
+        "st_fp_mlp_z",
+        "st_v2_int12w_gap",
+        "st_v2_int12w_z",
+        "st_v2_loghyp_gap",
+        "st_v2_loghyp_z",
+        "st_v2_precision_gap",
+        "st_v2_precision_z"
+      ]
+    },
+    "E_spec": {
+      "path": "/mnt/pmem1/casmi26/runs/s1v7/data/casmi26-h2e-rkfix/out/rankers/E_spec/features.json",
+      "sha256": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1",
+      "features": [
+        "analog",
+        "library",
+        "mass_error_ppm",
+        "log_candidate_count",
+        "mass",
+        "logp",
+        "tpsa",
+        "hbd",
+        "hba",
+        "rings",
+        "rotatable",
+        "sp3",
+        "heavy",
+        "fp_density",
+        "cut_intensity_coverage",
+        "cut_peak_coverage",
+        "cut_top10_coverage",
+        "cut_log_hypotheses",
+        "cut_match_precision",
+        "loss_intensity_coverage",
+        "cut_applicable",
+        "cut_spectrum_count",
+        "v2_int1",
+        "v2_int12w",
+        "v2_peak12w",
+        "v2_top10w",
+        "v2_loghyp",
+        "v2_precision",
+        "v2_loss",
+        "v2_parsimony",
+        "dmax",
+        "dmargin",
+        "n_hit05",
+        "n_hit07",
+        "top1cnt",
+        "emax",
+        "emargin",
+        "n_ehit05",
+        "fp_mlp",
+        "fp_mlp_gap",
+        "st_abs_ppm",
+        "st_analog_gap",
+        "st_analog_z",
+        "st_dmax_gap",
+        "st_dmax_z",
+        "st_emax_gap",
+        "st_emax_z",
+        "st_fp_mlp_gap",
+        "st_fp_mlp_z",
+        "st_v2_int12w_gap",
+        "st_v2_int12w_z",
+        "st_v2_loghyp_gap",
+        "st_v2_loghyp_z",
+        "st_v2_precision_gap",
+        "st_v2_precision_z"
+      ]
+    }
+  },
+  "feature_overlap": {
+    "E_bal": 57,
+    "E_spec": 55,
+    "intersection": 55,
+    "union": 57,
+    "balanced_only": [
+      "coconut",
+      "rk"
+    ],
+    "spectral_only": []
+  },
+  "authors_code_executed": false,
+  "model_fit": false,
+  "candidate_identity_overlap_computed": false,
+  "competition_redistribution_allowed": false,
+  "licence_scope": "Figshare item metadata says CC BY 4.0; underlying MetaCyc/source-data rights and inherited restrictions require separate verification before competition use.",
+  "full_remote_audit_sha256": "2ba2e0f316e475b743cee16fe58ed963548cef4dc787d36e2b33c2e5c7f4b224"
+}

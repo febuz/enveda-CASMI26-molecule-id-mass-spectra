@@ -41,3 +41,9 @@ paper, 21:00:
 
 OUTPUT
 Finish with the required JSON schema. Give local evidence artifact paths that actually exist, verified submission reference strings (or []), a candid outcome done/waiting/blocked, and the exact next step. Do not report a scheduled worker as completed scientific work. Remote artifacts must also have a small local readback/verification receipt for the controller. Do not alter the scheduler policy to get around a gate.
+
+RECOVERED EVIDENCE AT DEPLOYMENT
+- MetaCyc archive is already downloaded and verified on node2 at /mnt/pmem1/casmi26/research_ext/metacyc_20261201/data/MetaCyc.zip; do not download it again needlessly. Read committed reports/daily_cycle_20261201/metacyc_audit.json and metacyc_overlap.json. Remote normalized_metacyc_research_only.parquet exists: 9,839 valid records, 9,005 unique metric identities, 254 keys shared with the existing official-example candidate cache. This is neither MS/MS coverage nor a new score.
+- Next useful M4 work: audit actual pathway representation construction and split logic in the authors' source, verify underlying rights, then implement fold-safe nonduplicative features. Do not execute their pandas/RDKit2023 training code or claim full reproduction from our structure-only audit. Preserve original full InChIKey alongside the metric key.
+- Manuscript v73 was generated from complete v72, with chapter127 and preservation of all 6,350 original body paragraphs. It is in source_project/docs/monografie_20261119. Choose future editions based on actual latest complete manuscript, avoiding other authors' uncommitted changes.
+- Keep the owner's official daily 2% improvement target separate from observations. At baseline 0.381 the 2% target is 0.38862; recompute when the verified official baseline changes. Report relevance (candidate correctness/coverage), accuracy (rank) and timeliness (throughput) separately. Neither DEV gains nor a launched notebook constitute an official improvement.

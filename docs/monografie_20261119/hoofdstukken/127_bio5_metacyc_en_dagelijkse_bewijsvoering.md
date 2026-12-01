@@ -22,7 +22,7 @@ De bestaande BIO5-benamingen blijven herkenbaar. We vervangen ze niet door een n
 | M4 pathways en reactienetwerken | Voegt context tussen verbindingen en routes iets toe boven M1/M2? | MetaCyc-koppeling wordt als aparte uitbreiding onderzocht; nog niet opgenomen in de actuele ranking. |
 | M5 overdracht tussen schaalniveaus | Zijn interacties tussen chemische en biologische lagen voorspellend? | De eerdere implementatie faalde een negatieve controle en blijft uit de productielijn. Een nieuwe hypothese moet opnieuw worden getoetst. |
 
-De eerder vastgelegde gematchte V22-ablaties geven noBIO5 0,349 en M1-only 0,353. De volledige BIO5-variant gaf eveneens 0,353 afgerond. Daarmee is een historische bijdrage van M1 ondersteund, maar geen aanvullende afgeronde bijdrage van M2 en M3 in die configuratie. Deze waarden leveren geen bewijs voor een zelfstandige AlphaFold-winst van zeven procent. De controles en hun scope zijn beschreven in hoofdstuk 126 en de onderliggende officiële inzendingsdossiers.
+De eerder vastgelegde gematchte V22-ablaties geven noBIO5 0,349 en M1-only 0,353. De volledige BIO5-variant gaf eveneens 0,353 afgerond. Daarmee is een historische bijdrage van M1 ondersteund, maar geen aanvullende afgeronde bijdrage van M2 en M3 in die configuratie. Deze waarden leveren geen bewijs voor een zelfstandige AlphaFold-winst van zeven procent. De controles en hun scope zijn beschreven in hoofdstuk 126 en de onderliggende officiële inzendingsdossiers. Een belangrijke beperking is inmiddels hersteld: in de oude V22-uitvoer gebruikten 376 van de 400 queries alleen een bibliotheekterugval. De M1-only- en BIO5-uitvoer waren gelijk. Dit is dus geen afdoende negatieve test van een volledig uitgevoerde M2/M3-laag. De lopende V33a-lijn van een andere bouwer test M2 en M3 met gewicht 0,28 op de actuele basis; haar ontwikkelproxy is positief, maar er is hier nog geen nieuwe officiële bijdrage bewezen. Die bestaande claim wordt niet gedupliceerd.
 
 ## De echte featurebestanden zijn teruggevonden
 
@@ -43,7 +43,15 @@ Huckvale en Moseley onderzoeken het voorspellen van de betrokkenheid van verbind
 
 De gerapporteerde MetaCyc-dataset omvat 9.847 verbindingen en 4.055 pathways. Het product daarvan is 39.929.585 mogelijke paren. Dat aantal mag dus niet worden gelezen als 39,9 miljoen experimenteel bevestigde biologische relaties. De publicatie rapporteert bovendien MCC voor pathwayvoorspelling; deze waarde wordt niet omgezet in een verwachte CASMI-MRR.
 
-De Figshare-API is tijdens deze hervatting wel bereikbaar vanaf node2. De metadata noemen versie 1, een `MetaCyc.zip` van 587.127.553 bytes en een CC BY 4.0-itemlicentie. Het gepubliceerde MD5 is `0d4655c4328ab9b26055b6aa0c83f2aa`. De technische audit downloadt en controleert het archief op de server, bekijkt de inhoud zonder code uit te voeren en schrijft een SHA-256-manifest. De itemlicentie wordt afzonderlijk geregistreerd van de rechten en voorwaarden op de onderliggende MetaCyc-brongegevens. Tot die controle is afgerond blijft competitieherdistributie geblokkeerd.
+De Figshare-API is tijdens deze hervatting wel bereikbaar vanaf node2. De metadata noemen versie 1, een `MetaCyc.zip` van 587.127.553 bytes en een CC BY 4.0-itemlicentie. Het gepubliceerde MD5 is `0d4655c4328ab9b26055b6aa0c83f2aa`. De technische audit downloadt en controleert het archief op de server, bekijkt de inhoud zonder code uit te voeren en schrijft een SHA-256-manifest. Het archief is daadwerkelijk opgehaald en gecontroleerd: SHA-256 `3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8`. Het bevat onder meer een geneste molfileverzameling en een compound-pathway-JSON. De oorspronkelijke code vereist pandas 2.2.3 en RDKit 2023.03.3; die code is niet uitgevoerd en is geen directe reproductie binnen onze Polars/RDKit 2026.03.3-omgeving. De itemlicentie wordt afzonderlijk geregistreerd van de rechten en voorwaarden op de onderliggende MetaCyc-brongegevens. Tot die controle is afgerond blijft competitieherdistributie geblokkeerd.
+
+## Eerste uitgevoerde chemische koppeling
+
+Op node2 zijn 10.032 bronrecords met pathwayannotatie en molfiles verwerkt. Daarvan leverden 9.839 records een geldige normalisatie op; 116 bevatten generieke R-groepen, vier waren niet parseerbaar en 73 leverden geen bruikbare sleutel. De geldige records bevatten 9.833 unieke volledige InChIKeys en 9.005 unieke sleutels volgens onze officiële stereovrije, tautomeergecanonicaliseerde metriek. Deze aantallen beschrijven het werkelijk geleverde archief en onze normalisatieregels; zij hoeven niet exact gelijk te zijn aan de gefilterde aantallen in de publicatie.
+
+Een vergelijking met 523 bestanden uit de bestaande officiële CASMI-example-structuurcache vond 254 gedeelde unieke metricidentiteiten. Dit is geen dekking van alle PubChem-kandidaten, geen aantal geïdentificeerde queries en geen onafhankelijke evaluatiescore. Er is bij deze stap geen model getraind of ranker toegepast. De controle gebruikt uitsluitend chemische structuren en geen verborgen antwoorden. De genormaliseerde onderzoeksgegevens blijven op node2 en worden nog niet als competitie-input verspreid.
+
+De technische brug bestaat hiermee uit een echte bron-ID naar molecuulstructuur naar volledige en metricidentiteit naar kandidaatcache. De volgende experimentele stap is het afleiden van fold-veilige pathwayfeatures en hun controle tegen bestaande M1/M2-informatie. AlphaFold blijft daarnaast gekoppeld via eiwitaccessies en onderbouwde functies; het archief levert geen directe eiwitstructuur-naar-MS/MS-vertaling.
 
 ## Een toetsbaar M4-featurecontract
 
@@ -85,3 +93,6 @@ De paper koppelt iedere nieuwe conclusie aan bron, versie, noemer, metriek, onze
 - Huidige implementatie en technische audit: `experiments/daily_cycle_20261201/inspect_metacyc.py` en de bijbehorende remote `audit.json`.
 - C1/C1b: `reports/c1_residual_20261201/RESULTAAT.md`, `report.json`, `increment_report.json` en `execution_metadata.json`.
 - Historische attributie: hoofdstuk 126 en de officiële V22-ablatiedossiers. De actuele 0,381 is een officiële referentiescore, geen aan MetaCyc of AlphaFold toegeschreven opbrengst.
+
+- Officiële AlphaFold-downloads, formaten, organismen en gebruiksverwijzingen: https://alphafold.ebi.ac.uk/download. De structuren ondersteunen eiwitonderzoek; zij zijn geen gemeten metaboliet-MS/MS-spectra.
+- Nieuwe structuurcontrole: `reports/daily_cycle_20261201/metacyc_overlap.json`; bronmanifest: `metacyc_audit.json`.
