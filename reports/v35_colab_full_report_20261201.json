@@ -1,0 +1,26 @@
+{
+ "gpu": "NVIDIA A100-SXM4-40GB (8, 0)",
+ "env_build_seconds": 285,
+ "ice": {
+  "rc": 0,
+  "seconds": 437,
+  "items": 942,
+  "unique_predictions": 21730,
+  "n_skipped_unsupported_elements": 46,
+  "n_predicted": 21730,
+  "n_scored": 54432,
+  "n_pairs": 54478,
+  "stderr_tail": "Lightning automatically upgraded your loaded checkpoint from v1.6.5.post0 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../msp/ckpt/iceberg_msg_all/inten_contr/best.ckpt`\nLightning automatically upgraded your loaded checkpoint from v1.6.5.post0 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../msp/ckpt/iceberg_msg_all/gen/best.ckpt`\n\n"
+ },
+ "gl": {
+  "rc": 0,
+  "seconds": 199,
+  "items": 810,
+  "unique_predictions": 18331,
+  "n_skipped_unsupported_elements": 20,
+  "n_predicted": 18331,
+  "n_scored": 46981,
+  "n_pairs": 47001,
+  "stderr_tail": "Lightning automatically upgraded your loaded checkpoint from v1.6.5 to v2.6.6. To apply the upgrade to your files permanently, run `python -m pytorch_lightning.utilities.upgrade_checkpoint ../msp/ckpt/glacier/best.ckpt`\n\n  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)\n"
+ }
+}

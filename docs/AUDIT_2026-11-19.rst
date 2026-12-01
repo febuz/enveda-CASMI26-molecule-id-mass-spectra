@@ -6075,3 +6075,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * v4 is pushed as soon as a GPU session frees: V35b v1 (released) and V35a v3 (queued) hold both slots, and the API cancel returns 403.
     * The owner GO for V35a applies to v4: same candidate, robustness fix only.
   * **Colab "Service Unavailable".** This is a 503 from /tun/m/assign: no free capacity for the requested accelerator (L4 at about 20:00Z). The CLI retries only 3× (10/20/40 s) per type. The account was fine (Pro, ~128 compute units); a T4 was assigned at once. Fix: tools/colab_run_any.sh (longer retries plus accelerator fallback, f6715c7).
+
+* *V35 full proof run (Colab A100) and the pre-submission reading for V35a v4* (Claude, 01-12, 20:58 UTC; issue #15; owner: "bereid ook een volledige run via de A100 voor, we moeten bewijzen dat het werkt en verbeteringen oplevert"; before any V35a v4 output or score).
+
+  * **Runs** (reports/v35_colab_full_report_20261201.json):
+    * NVIDIA A100-SXM4-40GB; the env was built from primary sources in 285 s.
+    * ICEBERG scored 54,432 / 54,478 pairs in 437 s (46 unsupported-element candidates skipped, no crash).
+    * GLACIER scored 46,981 / 47,001 pairs in 199 s.
+  * **Paired FRESHDEV read** against the V26e base (reports/v35_freshdev_eval_full_20261201.json). Same-formula re-rank in the top 60 with fixed V27b weights. 90% intervals, W_COMP:
+
+    | arm | all | not in MassSpecGym | class 2, not in MSG | rank-1 wins / losses, all |
+    |---|---|---|---|---|
+    | ICE + GL (V35a) | +0.0260 [+0.0167; +0.0357] | +0.0033 [−0.0055; +0.0123] | +0.0005 | 11 / 5 |
+    | ICE only | +0.0186 [+0.0118; +0.0256] | +0.0055 [−0.0012; +0.0128] | +0.0214 | 7 / 1 |
+    | GL only | +0.0144 [+0.0078; +0.0215] | +0.0003 [−0.0071; +0.0083] | −0.0020 | 4 / 3 |
+
+    * The stratum with the truth in MassSpecGym gives +0.0455 for ICE + GL, i.e. memorisation of training molecules.
+  * **Reading.**
+    * The pipeline works on the GPU with full coverage.
+    * The overall gain is large and significant, but it comes mostly from molecules the weights were trained on. On molecules outside MassSpecGym the effect is small and not significant.
+    * ICEBERG alone is the strongest non-MSG arm (class 2 +0.021).
+  * **Predictions for V35a v4** (ICE + GL), appended before its submission:
+    * Primary stratum (not in MSG): R_c2 0, i.e. [0.377; 0.385]; R_F 0.381 + 0.9·0.0033 = 0.384.
+    * All-stratum reading: R_c2 +1 (class 2 +0.016); R_F 0.404.
+    * Window [0.375; 0.406] unchanged. Adoption only at ≥ 0.385.
+  * **Next candidate:** ICE-only (V35c) is the best-supported arm for a later slot.
