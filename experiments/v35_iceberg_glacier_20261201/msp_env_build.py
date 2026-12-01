@@ -2,8 +2,8 @@
 "gebruik ook de colab gpu en kaggle gpu tijd"; issue #15). Runs as a Kaggle generator kernel (internet ON, GPU ON).
 Why: V27b (28-11) used third-party runner code + pure-PyTorch DGL shims from ahmedberatozer datasets and both re-scorers failed silently
 on the Python 3.13 Kaggle image (n_scored 0). Here nothing third-party is used:
-  * CPython 3.12 (python-build-standalone via uv, relocatable) so real DGL wheels exist;
-  * torch 2.4.1+cu121 (download.pytorch.org), dgl 2.4.0+cu121 (data.dgl.ai), torch-scatter (data.pyg.org), rest from PyPI;
+  * a conda-forge environment (micromamba 2.0.5 from the mamba-org GitHub release): python 3.12, pytorch 2.3.1 cuda120, dgl 2.1.0 cuda120,
+    pytorch_scatter 2.1.2 cuda120, rdkit 2025.03 (data.dgl.ai, the DGL wheel server, is offline); linsatnet/pygmtools from PyPI;
   * ms-pred source at commit 708148c2a8eb (MIT) from codeload.github.com, used from PYTHONPATH (not pip-installed);
   * weights = the ms-pred README Dropbox MassSpecGym releases, file sha256 pinned to the 28-11 verification (reports/v27_extlib_20261128/ckpt_verify.json);
     the GLACIER folder linked from the README at the pinned commit is downloaded too and compared (recorded, not used unless identical).
@@ -19,9 +19,11 @@ URLS = {'iceberg_msg_all': 'https://www.dropbox.com/scl/fo/kwm35ih8tlfnshfrcq8ot
 PIN = {'iceberg_msg_all/gen/best.ckpt': '2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109',
        'iceberg_msg_all/inten_contr/best.ckpt': 'b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b',
        'glacier/best.ckpt': '59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a'}
-PKGS = ['torch==2.4.1+cu121', 'dgl==2.4.0+cu121', 'torch-scatter==2.1.2+pt24cu121', 'rdkit==2025.3.6', 'numpy==1.26.4', 'pandas==2.2.3', 'scipy==1.13.1',
-        'h5py==3.12.1', 'pyyaml', 'tqdm', 'pytorch-lightning==2.4.0', 'omegaconf==2.3.0', 'einops==0.8.0', 'multiprocess==0.70.17', 'pathos==0.3.3',
-        'scikit-learn==1.5.2', 'torchdata==0.8.0', 'pydantic>=2', 'networkx', 'requests', 'psutil', 'matplotlib==3.9.2', 'linsatnet', 'pygmtools']
+CONDA = ['python=3.12', 'cuda-version=12.2', 'pytorch=2.3.1=cuda120_py312*', 'dgl=2.1.0=cuda120py312*', 'pytorch_scatter=2.1.2=cuda120py312*', 'rdkit=2025.03',
+         'numpy', 'pandas', 'scipy', 'h5py', 'pyyaml', 'tqdm', 'pytorch-lightning', 'omegaconf', 'einops', 'multiprocess', 'pathos', 'scikit-learn', 'torchdata',
+         'pydantic', 'networkx', 'requests', 'psutil', 'matplotlib-base', 'pip']
+PIP_EXTRA = ['linsatnet', 'pygmtools']
+PKGS = CONDA + PIP_EXTRA
 REP = {'what': __doc__.splitlines()[0], 'steps': [], 'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
 
 
@@ -45,16 +47,19 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=600).read()
 
 
-# 1 CPython 3.12 (relocatable standalone build) + packages from their primary indexes
-sh([sys.executable, '-m', 'pip', 'install', '-q', 'uv==0.5.11'])
-sh([sys.executable, '-m', 'uv', 'python', 'install', '3.12'], env={'UV_PYTHON_INSTALL_DIR': str(T/'pyinst')})
-PY = next((T/'pyinst').glob('cpython-3.12*/bin/python3.12')); REP['python'] = str(PY)
-sh([str(PY), '-m', 'ensurepip'])
-SITE = T/'site'
-r = sh([str(PY), '-m', 'pip', 'install', '--no-cache-dir', '--break-system-packages', '--target', str(SITE), *PKGS,
-        '--extra-index-url', 'https://download.pytorch.org/whl/cu121', '-f', 'https://data.dgl.ai/wheels/torch-2.4/cu121/repo.html',
-        '-f', 'https://data.pyg.org/whl/torch-2.4.0+cu121.html'])
-assert r.returncode == 0, 'pip install failed'
+# 1 conda-forge environment (data.dgl.ai is offline since 01-12, so DGL comes from conda-forge): micromamba from the mamba-org GitHub release
+MM = T/'micromamba'
+if not MM.exists():
+    MM.write_bytes(get('https://github.com/mamba-org/micromamba-releases/releases/download/2.0.5-0/micromamba-linux-64')); MM.chmod(0o755)
+REP['micromamba_sha256'] = sha(MM)
+ENVP = T/'env'
+r = sh([str(MM), 'create', '-y', '-p', str(ENVP), '--override-channels', '-c', 'conda-forge', '--strict-channel-priority', *CONDA], env={'MAMBA_ROOT_PREFIX': str(T/'mamba')})
+assert r.returncode == 0, 'micromamba create failed'
+PY = ENVP/'bin/python3.12'; REP['python'] = str(PY); SITE = T/'site'
+r = sh([str(PY), '-m', 'pip', 'install', '--no-cache-dir', *PIP_EXTRA])
+assert r.returncode == 0, 'pip extras failed'
+sh([str(MM), 'list', '-p', str(ENVP)], env={'MAMBA_ROOT_PREFIX': str(T/'mamba')})
+shutil.rmtree(T/'mamba/pkgs', ignore_errors=True)
 
 # 2 ms-pred source at the pinned commit (MIT), PYTHONPATH only
 tb = get(f'https://codeload.github.com/coleygroup/ms-pred/tar.gz/{MSP_COMMIT}'); REP['ms_pred_tar_sha256'] = hashlib.sha256(tb).hexdigest(); REP['ms_pred_tar_bytes'] = len(tb)
@@ -83,7 +88,7 @@ save()
 GEN = CK/REP['pinned_paths']['iceberg_msg_all/gen/best.ckpt']; INT = CK/REP['pinned_paths']['iceberg_msg_all/inten_contr/best.ckpt']; GLC = CK/REP['pinned_paths']['glacier/best.ckpt']
 
 # 4 smoke test on the GPU, full stderr kept
-ENV = {'PYTHONPATH': f'{SITE}:{SRC}', 'PYTHONNOUSERSITE': '1'}
+ENV = {'PYTHONPATH': f'{SRC}', 'PYTHONNOUSERSITE': '1'}
 sh([str(PY), '-c', "import sys,torch,dgl,rdkit,torch_scatter;print(sys.version.split()[0],torch.__version__,dgl.__version__,rdkit.__version__,torch.cuda.is_available(),"
     "torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,torch.cuda.get_device_capability(0) if torch.cuda.is_available() else None)"], env=ENV)
 S = T/'smoke'; S.mkdir(exist_ok=True)
