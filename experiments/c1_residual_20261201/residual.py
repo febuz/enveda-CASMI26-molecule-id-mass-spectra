@@ -44,6 +44,11 @@ def feature_matrix(frame: pl.DataFrame, channels: tuple[str, ...]) -> tuple[np.n
 
 
 def apply_c1_residual(frame: pl.DataFrame, coefficients: np.ndarray, channels: tuple[str, ...], shuffled: bool = False) -> np.ndarray:
+    base = frame['baseline'].to_numpy().astype(float)
+    assert np.isfinite(base).all(), 'Nonfinite baseline'
+    assert coefficients.shape == (len(channels) + 2,) and np.isfinite(coefficients).all()
+    if not np.any(coefficients):
+        return base.copy()
     X, usable = feature_matrix(frame, channels)
     if shuffled:
         # Fixed, label-free permutation; baseline features retain their own candidates.
@@ -51,11 +56,11 @@ def apply_c1_residual(frame: pl.DataFrame, coefficients: np.ndarray, channels: t
         for group in np.unique(frame['_group'].to_numpy()):
             ii = np.flatnonzero((frame['_group'].to_numpy() == group) & usable)
             X[np.ix_(ii, range(len(channels)))] = X[np.ix_(rng.permutation(ii), range(len(channels)))]
-    base = frame['baseline'].to_numpy().astype(float)
-    assert np.isfinite(base).all(), 'Nonfinite baseline'
     result = base.copy()
     for group in np.unique(frame['_group'].to_numpy()):
         ii = np.flatnonzero(frame['_group'].to_numpy() == group)
+        if np.std(base[ii]) == 0:
+            continue
         residual = 0.10 * np.tanh(X[ii] @ coefficients) * np.std(base[ii])
         residual[~usable[ii]] = 0.0
         result[ii] += residual
