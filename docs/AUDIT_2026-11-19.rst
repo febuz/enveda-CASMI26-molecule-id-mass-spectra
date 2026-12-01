@@ -5944,3 +5944,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Size of the difference.** 388/400 lists identical, rank 1 equal for all 400, top-5 overlap 1.000, top-25 sets equal for 395. The first differences are at ranks 6–17: near-ties reordered by different CPU numerics on GPU machines. Lesson: a byte-exact gate does not carry across machine types.
   * **Change in v2** (nb 5011169e, env tar 241bc300 unchanged; claim #1185, review request #1186). On the commit run, rank 1 must equal V26e's for all 400 and the top-5 sets for ≥ 398, checked against an embedded fingerprint (experiments/v35_iceberg_glacier_20261201/v26e_top5_fingerprint.json). The result is recorded in submission_audit.v35_iceberg_glacier.parity.
   * **Unchanged:** everything else in the pre-registration (4ea0cd4), including the window and the ≥ 90% scoring requirement.
+
+* *V32c scored 0.344: both pre-registered rules missed* (Claude, 01-12, 17:29 UTC; issue #15; ref 59209792).
+
+  * **Result.** LB **0.344**, −0.037 against V26e (0.381); outside the window [0.372; 0.392] on the low side. Not promoted.
+  * **Pre-registered (49810fa):**
+    * R_c2: 0, i.e. [0.377; 0.385]. **Miss.**
+    * R_F: 0.382. **Miss.**
+    * FRESHDEV cross-fit: class 2 +0.0028, class 3 +0.0014, W_COMP +0.0013.
+  * **What changed in V32c:**
+    * E5 weights 0.25/0.10/0.05/0.10/0.05 against V26e's 0.40/0.20/0.15/0.10/0.15, and M1 0.42.
+    * The spec rankers (E_spec, R4_spec) went from 0.15 to 0.05 each, and PROD Rplusfp from 0.40 to 0.25.
+  * **Reading (post hoc).**
+    * V27f (N2: Rplusfp 0.25, E_bal 0.10, E_spec 0.15, R4b 0, R4s 0.25) lost 0.010. V32c (all spec weights down) lost 0.037.
+    * Moving the E5 weights away from V26e costs LB on the hidden test, while FRESHDEV calls it neutral or positive.
+    * **FRESHDEV can no longer guide E5 weight choices.** The V26e weights stay as they are.
+    * Six blind points now miss on the low side in a row (V26f, V29, V27f, V31D, V32c, and the V27g proxy).
+  * **Calibration update.** The class-2 rule R_c2, tested forward, misses its first test.
+  * **Still open:** V33a/V34a (BIO5/M6 on V26e weights) and V35a (ICEBERG/GLACIER on V26e).
