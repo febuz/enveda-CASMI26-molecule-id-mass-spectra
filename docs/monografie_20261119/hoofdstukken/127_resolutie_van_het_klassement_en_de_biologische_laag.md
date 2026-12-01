@@ -4,7 +4,7 @@ Stand van 1 december 2026, 14:00 UTC. Het uitgangspunt blijft **V26e = 0,381** (
 
 1. Het publieke klassement heeft een grove resolutie. Eén molecuul is ongeveer 0,008 waard.
 2. De offline-panelen voorspellen sinds 30 november de klassementswinst niet meer.
-3. De verliezen van V27f en V31D zijn op uitvoerniveau te ontleden.
+3. Een eerder voorgestelde uitvoergrens bleek ongeldig, omdat de downloadbare uitvoer op een zichtbare kopie van de trainingsdata is berekend en niet op de verborgen test. Deze correctie staat hieronder.
 4. De biologische laag van BIO5, met enzymen en AlphaFold, is nooit echt getoetst. Ze wordt nu heropend.
 
 Wat vooraf is vastgelegd en wat achteraf is gevonden, staat per paragraaf aangegeven.
@@ -15,42 +15,17 @@ De klassementspagina van de wedstrijd vermeldt dat het publieke klassement wordt
 
 MRR@25 middelt per molecuul de reciproke rang van de juiste structuur. Als één publiek molecuul van rang $r$ naar rang 1 gaat, verandert de publieke score met $(1 - 1/r)/124$, dus met hoogstens $0{,}008$.
 
-**Een harde grens uit twee uitvoerbestanden.** Neem twee inzendingen $A$ en $B$. Definieer per molecuul $i$ de grootst mogelijke verandering van de reciproke rang van een willekeurige kandidaat $c$:
+Verschillen van ±0,004 tot ±0,010 tussen twee versies zijn dus één of twee publieke moleculen. Op zichzelf weerleggen of bevestigen ze een methode niet.
 
-$$m_i = \max_c \left| \frac{1}{\mathrm{rang}_A(c)} - \frac{1}{\mathrm{rang}_B(c)} \right|,$$
+**Correctie: een onjuiste grens (1 december).** Om 13:41 UTC is een "harde grens" voorgesteld. Die schatte $|LB(A) - LB(B)|$ uit de twee gedownloade uitvoerbestanden, via de grootst mogelijke verandering van de reciproke rang per molecuul. Daarop zijn V32a en V32b ingetrokken, en het voorstel was om die controle vóór elke inzending te draaien.
 
-met $1/\mathrm{rang} = 0$ buiten de top 25. Welke kandidaat ook juist is en welke moleculen ook publiek zijn, er geldt
+De redenering is fout. De downloadbare uitvoer is berekend op de *zichtbare* test, en dat is een kopie uit de trainingsdata (enveda-180). Het klassement scoort een herhaling van het notebook op de *verborgen* test: ongeveer 400 andere moleculen met ongeveer 1.500 timsTOF-spectra. Twee versies kunnen op de zichtbare kopie dus identiek zijn en op de verborgen test toch verschillen.
 
-$$|LB(A) - LB(B)| \le \frac{1}{124} \sum_{i \in \text{top-124}} m_i^{\downarrow} + 0{,}001.$$
+V22 liet dat al zien: identieke zichtbare uitvoer, maar 0,349 tegen 0,353. Dat is ten onrechte toegeschreven aan tijdslimieten. De intrekking van V32a en V32b was daarom een verkeerd besluit, en de controle is geschrapt. De grens wordt alleen nog gelogd, als diagnose van het codepad.
 
-Hierin is $m^{\downarrow}$ de aflopend gesorteerde reeks. De term 0,001 dekt de afronding op drie decimalen.
+Om dezelfde reden is de "ontleding van V27f op uitvoerniveau" hieronder alleen een uitspraak over de zichtbare kopie. Die kopie is grotendeels door de bibliotheek vastgelegd: de trainingsmoleculen staan in de bibliotheek. Dat verklaart ook waarom V34a daar geen enkele rang-1-plaats verandert, terwijl dat over de verborgen test niets zegt.
 
-De grens geldt alleen als de verborgen herhaling op Kaggle dezelfde uitvoer geeft als de commit-run. Daarvoor moet de run deterministisch zijn en mag geen molecuul op een tijdslimiet terugvallen (degraded 0). Alle versies vanaf V26e voldoen daaraan.
-
-V22 laat zien wat er anders gebeurt. In de commit-runs van V22 vielen 376 van de 400 moleculen terug op alleen bibliotheekscores. De commit-uitvoer van V22-noBIO5 en V22-M1 is daar op 397 lijsten gelijk, met een grens van 0,0013. Toch scoorden ze 0,349 en 0,353.
-
-Over de 91 paren van de 14 lokaal bewaarde gescoorde uitvoerbestanden (V23a tot en met V31D) wordt de grens nergens geschonden (`reports/output_bound_20261201.json`).
-
-**Gevolg voor de interpretatie (achteraf).** Alle gescoorde veranderingen sinds V26a verschillen van V26e op hoogstens ongeveer 30 rang-1-plaatsen. Dat zijn verwacht ongeveer 9 publieke moleculen.
-
-| Paar | Rang 1 anders | ΔLB |
-|---|---:|---:|
-| V26e tegen V27f | 9 | −0,010 |
-| V26e tegen V26f | 9 | −0,014 |
-| V26c tegen V26e | 7 | +0,004 |
-
-Verschillen van ±0,004 tot ±0,010 tussen zulke versies zijn één of twee publieke moleculen. Op zichzelf weerleggen of bevestigen ze een methode niet.
-
-**Standaardcontrole (vastgelegd op 1 december, 13:41 UTC).** Vóór elke push of inzending berekenen we de grens tegen *alle* gescoorde uitvoer. Een kandidaat met een grens van hoogstens 0,005 tegen een gescoorde versie meet niets nieuws en gaat niet in.
-
-Zo zijn **V32a** en **V32b** ingetrokken voordat ze waren ingediend:
-
-| Probe | Vergelijkbare versie | Identieke lijsten | Rang 1 anders | Grens | Interval |
-|---|---|---:|---:|---:|---|
-| V32a | V26e | 382/400 | 0 | 0,0044 | [0,377; 0,385] |
-| V32b | V27f | 379/400 | 0 | 0,0077 | [0,363; 0,379] |
-
-Om dezelfde reden is V27g ingetrokken: de uitvoer valt samen met V31D (0,325), met één andere rang-1-plaats.
+Wat blijft staan is de resolutie: ongeveer 124 publieke moleculen en hoogstens 0,008 per molecuul.
 
 ## Kalibratie: waarom de offline-panelen stopten met voorspellen
 
@@ -79,13 +54,9 @@ De concurrerende regel $R_F$ is 0,9·ΔW_COMP. Beide regels gelden alleen voorui
 
 ## Ontleding van V27f op uitvoerniveau
 
-V27f veranderde twee dingen tegelijk: de E5-rangschikkergewichten (N2) en het M1-gewicht (0,28 → 0,42). V32a en V32b isoleerden elk van die twee. Hun uitvoer maakt de ontleding al zonder inzending:
+V27f veranderde twee dingen tegelijk: de E5-rangschikkergewichten (N2) en het M1-gewicht (0,28 → 0,42). V32a en V32b isoleerden elk van die twee.
 
-- **M1 0,42** verandert op V26e geen enkele rang-1-plaats (V32a).
-- **M1 0,42** verandert ook op de N2-basis niets op rang 1 (V32b tegen V27f).
-- **De E5-gewichten** verschuiven 9 rang-1-plaatsen (V32b tegen V26e).
-
-Het verlies van −0,010 komt dus uit de E5-gewichten.
+Op de zichtbare kopie verandert M1 0,42 geen enkele rang-1-plaats, en de E5-gewichten verschuiven er 9. Zoals hierboven gecorrigeerd zegt dat niets over de verborgen test. De vraag welk deel van −0,010 uit welke wijziging komt, kan alleen een ingediende probe beantwoorden. V32a en V32b blijven daarvoor beschikbaar (pre-registratie 49810fa).
 
 De derde probe, **V32c**, gebruikt een klasse-2-fit van de E5-gewichten. Hij wijzigt 30 rang-1-plaatsen ten opzichte van V26e (grens 0,43) en kan dus wel iets meten. Beide regels voorspellen ≈ 0. Hij wacht op een reviewer-GO. *Uitslag: nog niet gescoord.*
 
@@ -121,7 +92,7 @@ BIO5 (24 november, `reports/bio5_m234_evidence_20261124/`) bevat drie modules, a
 
 De driver telt voor de top 150 kandidaten $w\cdot(m_1 + m_2 + m_3)$ op bij de score.
 
-**Waarom de laag nooit echt getoetst is.** M2 en M3 zaten alleen in V22-BIO5, met $w = 0{,}06$. Daar is de commit-uitvoer byte-gelijk aan die van M1 alleen. Offline was het effect +0,0002, in het klassement 0,353 tegen 0,353. V23a verhoogde $w$ daarna naar 0,28, maar alleen voor M1. Sindsdien gebruikt de productielijn alleen M1. Het "nulresultaat" van V22 was dus een configuratie zonder effect, geen weerlegging.
+**Waarom de laag nooit echt getoetst is.** M2 en M3 zaten alleen in V22-BIO5, met $w = 0{,}06$. Offline was het effect +0,0002, in het klassement 0,353 tegen 0,353. Dat is binnen één publiek molecuul, en bij dit gewicht was er ook offline geen effect. V23a verhoogde $w$ daarna naar 0,28, maar alleen voor M1. Sindsdien gebruikt de productielijn alleen M1. Het "nulresultaat" van V22 was dus een configuratie zonder effect, geen weerlegging.
 
 ### Nieuwe meting en vooraf vastgelegde toets (1 december, 13:49 UTC)
 
@@ -174,7 +145,7 @@ Codex onderzoekt de MetaCyc-koppeling onder issue #19. Deze monografie neemt een
 
 ## Beslisregels tot de finale
 
-1. **Uitvoergrens vóór elke inzending.** Een probe waarvan de uitslag al vastligt, kost een slot zonder informatie.
+1. **Geen conclusies uit de downloadbare uitvoer over het klassement.** Die uitvoer hoort bij de zichtbare kopie uit de trainingsdata. Alleen een ingediende probe meet de verborgen test.
 2. **Adoptie alleen bij LB ≥ 0,385.** Dat is een half molecuul boven V26e. Bij twijfel weegt het bewijs van de offline-panelen, de uitvoergrens en het klassement samen. Het publieke klassement alleen beslist niet, omdat de privé-69% de eindstand bepaalt.
 3. **Eindselectie.** Een kandidaat die het publieke klassement met één of twee moleculen wint, maar offline en in de ontleding niet steunt, is geen sterkere finale-inzending dan V26e.
 
@@ -182,7 +153,7 @@ Codex onderzoekt de MetaCyc-koppeling onder issue #19. Deze monografie neemt een
 
 | Onderdeel | Locatie |
 |---|---|
-| Uitvoergrens | `experiments/v32_class2_probes_20261201/output_bound.py`; `reports/output_bound_20261201.json` (AUDIT f2cc321) |
+| Uitvoergrens (ingetrokken) | `experiments/v32_class2_probes_20261201/output_bound.py`; AUDIT f2cc321, correctie 1719dcb |
 | Kalibratie | `docs/LB_CALIBRATION_2026-12-01.md` (381885a) |
 | V32 | AUDIT 49810fa, c2994ae, f2cc321 |
 | V33a | `experiments/v33_bio5_m23_20261201/` (build_v33.py, v33_bio5_probe.py, autopilot_v33.py); `reports/v33_bio5_report_20261201.json`; AUDIT 37c48ab |
