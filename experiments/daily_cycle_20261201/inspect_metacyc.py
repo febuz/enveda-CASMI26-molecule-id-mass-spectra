@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path, PurePosixPath
 import urllib.request
 import zipfile
@@ -20,9 +21,10 @@ def inspect_metacyc():
     archive = args.out/'MetaCyc.zip'
     if not archive.exists():
         part = archive.with_suffix('.partial')
-        with urllib.request.urlopen(source['download_url'], timeout=120) as stream, part.open('wb') as output:
-            while chunk := stream.read(1024*1024):
-                output.write(chunk)
+        assert source['download_url'].startswith('https://ndownloader.figshare.com/files/')
+        subprocess.run(['curl', '--fail', '--location', '--retry', '4', '--retry-all-errors',
+                        '--connect-timeout', '30', '--max-time', '1800', '--continue-at', '-',
+                        '--output', str(part), source['download_url']], check=True)
         assert part.stat().st_size == source['size'], 'Incomplete download'
         part.rename(archive)
     md5, sha = hashlib.md5(), hashlib.sha256()

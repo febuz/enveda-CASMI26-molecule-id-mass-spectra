@@ -5810,3 +5810,64 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * The final identity-bootstrap implementation sorts identities before seeded sampling. The full remote replay reproduced the model-parameter JSON hashes and all OOF point estimates. Twelve CPU tests pass, including bootstrap row-order invariance. C1 and C1b parameter artifacts remain on node2; code and aggregated evidence are in Git.
   * Both saved selections retain the baseline fallback, with production_ready=false. No C1 submission or GPU allocation was made. V26e remains the verified official reference at 0.381. Full production-panel parity, base-ranker overlap, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation remain open.
   * Evidence and replay: reports/c1_residual_20261201/RESULTAAT.md, report.json, increment_report.json, execution_metadata.json and validation.json; experiments/c1_residual_20261201/run.sh. The open V28 research issue is not closed by this screen.
+
+* *V32a output audit* (autopilot, 01-12, 09:53 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 724ec88a6a73dc17db8cd47f58a9724d2647de3ba3de8d01da30a044bfb6b074; driver 3918 s; against V26e: rank 1 changed 0, top-5 overlap 1.0.
+
+* *V32c output audit* (autopilot, 01-12, 10:24 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 e4d4f905e05ae8687572cabf335a2572954cf3aac14dc4b60e14b2d3060d97ed; driver 5758 s; against V26e: rank 1 changed 30, top-5 overlap 0.84.
+
+* *V32b output audit* (autopilot, 01-12, 10:24 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 5cd78835c419bbb369edd88ce25bf732aa0463618372bf54918b8ecb953b7860; driver 5860 s; against V26e: rank 1 changed 9, top-5 overlap 0.954.
+
+* *Output bound; V32a and V32b withdrawn* (Claude, 01-12, 13:41 UTC; issue #15; before any V32 score).
+
+  * **Public share.** The Kaggle leaderboard page says the public LB uses approximately 31% of the test data, so about 124 of the 400 molecules. One molecule moving from rank r to rank 1 changes the public LB by (1 − 1/r)/124, at most 0.008.
+  * **Bound.** For outputs A and B, let m_i = max over candidates c of \|1/rank_A(c) − 1/rank_B(c)\| (0 outside the top 25). Whatever the true answers and whichever molecules are public, \|LB(A) − LB(B)\| ≤ (sum of the 124 largest m_i)/124 + 0.001 for display rounding. Code: experiments/v32_class2_probes_20261201/output_bound.py. Report: reports/output_bound_20261201.json.
+    * Sanity check over the 91 pairs of the 14 scored outputs held locally (V23a…V31D): 0 violations.
+  * **V32a** (724ec88a) against V26e (065b8767, LB 0.381):
+    * 382/400 top-25 lists are identical, and rank 1 changes nowhere;
+    * the bound is 0.0044, so LB(V32a) ∈ [0.377; 0.385] before submission.
+  * **V32b** (5cd78835) against V27f (9d0ee1f4, LB 0.371):
+    * 379/400 lists are identical, and rank 1 changes nowhere;
+    * the bound is 0.0077, so LB(V32b) ∈ [0.363; 0.379].
+  * **Consequences:**
+    * Both LB results are fixed by arithmetic, so neither probe can separate R_c2 from R_F. Both are withdrawn; the claims are released (#1130, #1131). Nothing was submitted.
+    * The pre-registered V32b test of R_c2 against R_F will not run. Its interval excludes R_F's predicted 0.392, but that is a deduction, not a forward hit for R_c2. The amendment already called V32b weak evidence.
+    * The decomposition reads at output level instead: M1 0.28 → 0.42 leaves rank 1 unchanged on both bases, so V27f's −0.010 comes from the E5 weights, which change 9 rank-1 positions.
+  * **V32c** (e4d4f905) changes 27 rank-1 positions against V27f and 30 against V26e, with a bound of 0.43. It remains the only V32 LB test and still awaits a reviewer GO (#1129). R_c2 and R_F both predict ≈ 0 for it, unchanged.
+  * **Standing check from now on.** Before any push or submission, compute the bound against every scored output. A candidate whose interval from its nearest scored output lies inside its own pre-registered window, or whose bound is ≤ 0.005, is not submitted.
+  * **Observation (post hoc).**
+    * Every scored change since V26a differs from V26e in at most about 30 rank-1 positions, so roughly 9 public molecules.
+    * For example, V26e vs V27f has 9 rank-1 changes (ΔLB −0.010); V26e vs V26f has 9 (−0.014); V26c vs V26e has 7 (+0.004).
+    * LB differences of ±0.004–0.010 between these versions are one or two public molecules. The private 69% (≈276 molecules) decides the final ranking.
+
+* *Pre-registration V33a: BIO5 M2 + M3 (AlphaFold) at production weight* (Claude, 01-12, 13:49 UTC; issue #15; Kaggle run in progress; before any V33a output or score).
+
+  * **Owner 01-12:** reopen the earlier threads, the AlphaFold layer first.
+  * **History.**
+    * M2 (Rhea/Swiss-Prot enzyme evidence) and M3 (AlphaFold DB v6 + AlphaFill pockets) were tested once, in V22-BIO5 at bio5_w 0.06.
+    * The V22 commit outputs were degraded (376/400 library-only), and M1-only and BIO5 are byte-identical there. The LB was 0.353 for both, offline +0.0002.
+    * V23a then raised bio5_w to 0.28 for M1 only, so M2+M3 at 0.28 was never tested.
+  * **Build** (experiments/v33_bio5_m23_20261201/build_v33.py; commit ecdd6cb).
+    * V33a = V26e + V27f F1a + --bio5-m234-dir; E5 and M1 weights as V26e.
+    * Kernel develuse/casmi26-v33a-v26e-bio5-m23 v1, notebook 746be0ac. The m2/m3 parquet sha256 is checked inside the run (a898a78c / 76b8e632, equal to the audit of 24-11 and the live kernel output).
+  * **FRESHDEV reading** (v33_bio5_probe.py; reports/v33_bio5_report_20261201.json). Paired against the V26e weights, n = 300 + 300:
+
+    | arm | class 2 [90%] | class 3 | ΔW_COMP [90%] |
+    |---|---|---|---|
+    | V33a: M2 + M3 | +0.0052 [−0.0008; +0.0116] | +0.0079 | +0.0054 [+0.0017; +0.0096] |
+    | M2 only | +0.0026 | +0.0026 | +0.0020 |
+    | M3 only (AlphaFold) | +0.0039 [+0.0003; +0.0084] | +0.0032 | +0.0025 |
+
+    * Coverage: 49.7% of groups have an M2/M3 key in the top 150; the top-1 candidate has one in 25% (class 2) and 21% (class 3) of groups; the truth has one in about 20%.
+  * **Predictions for V33a** (only if it is submitted; the bound is checked first):
+    * **R_c2:** Δclass2 = +0.0052 ≥ 0.003, so +1, i.e. LB ≥ 0.385.
+    * **R_F:** +1, point 0.381 + 0.9·0.0054 = 0.386.
+    * Calibrated note: the OLS slope without the proxy (0.36) gives 0.383.
+    * The rules agree, so V33a is a forward test of both, not a test between them. It is the first candidate not derived from a scored config.
+    * **Window:** [0.372; 0.392].
+  * **Adoption:** V33a replaces V26e only at LB ≥ 0.385.
+  * **Submission conditions:**
+    * green output audit;
+    * the output bound against every scored output is > 0.005;
+    * reviewer GO; dry-run green.
+  * **Module ablations** (M2-only, M3-only as LB probes) only if V33a gives LB ≥ 0.385. The driver loads M2 and M3 together, so splitting them needs a driver change.
+
