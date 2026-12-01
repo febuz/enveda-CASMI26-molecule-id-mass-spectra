@@ -5789,3 +5789,25 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V32c output audit* (autopilot, 01-12, 10:24 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 e4d4f905e05ae8687572cabf335a2572954cf3aac14dc4b60e14b2d3060d97ed; driver 5758 s; against V26e: rank 1 changed 30, top-5 overlap 0.84.
 
 * *V32b output audit* (autopilot, 01-12, 10:24 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 5cd78835c419bbb369edd88ce25bf732aa0463618372bf54918b8ecb953b7860; driver 5860 s; against V26e: rank 1 changed 9, top-5 overlap 0.954.
+
+* *Output bound; V32a and V32b withdrawn* (Claude, 01-12, 13:41 UTC; issue #15; before any V32 score).
+
+  * **Public share.** The Kaggle leaderboard page says the public LB uses approximately 31% of the test data, so about 124 of the 400 molecules. One molecule moving from rank r to rank 1 changes the public LB by (1 − 1/r)/124, at most 0.008.
+  * **Bound.** For outputs A and B, let m_i = max over candidates c of \|1/rank_A(c) − 1/rank_B(c)\| (0 outside the top 25). Whatever the true answers and whichever molecules are public, \|LB(A) − LB(B)\| ≤ (sum of the 124 largest m_i)/124 + 0.001 for display rounding. Code: experiments/v32_class2_probes_20261201/output_bound.py. Report: reports/output_bound_20261201.json.
+    * Sanity check over the 91 pairs of the 14 scored outputs held locally (V23a…V31D): 0 violations.
+  * **V32a** (724ec88a) against V26e (065b8767, LB 0.381):
+    * 382/400 top-25 lists are identical, and rank 1 changes nowhere;
+    * the bound is 0.0044, so LB(V32a) ∈ [0.377; 0.385] before submission.
+  * **V32b** (5cd78835) against V27f (9d0ee1f4, LB 0.371):
+    * 379/400 lists are identical, and rank 1 changes nowhere;
+    * the bound is 0.0077, so LB(V32b) ∈ [0.363; 0.379].
+  * **Consequences:**
+    * Both LB results are fixed by arithmetic, so neither probe can separate R_c2 from R_F. Both are withdrawn; the claims are released (#1130, #1131). Nothing was submitted.
+    * The pre-registered V32b test of R_c2 against R_F will not run. Its interval excludes R_F's predicted 0.392, but that is a deduction, not a forward hit for R_c2. The amendment already called V32b weak evidence.
+    * The decomposition reads at output level instead: M1 0.28 → 0.42 leaves rank 1 unchanged on both bases, so V27f's −0.010 comes from the E5 weights, which change 9 rank-1 positions.
+  * **V32c** (e4d4f905) changes 27 rank-1 positions against V27f and 30 against V26e, with a bound of 0.43. It remains the only V32 LB test and still awaits a reviewer GO (#1129). R_c2 and R_F both predict ≈ 0 for it, unchanged.
+  * **Standing check from now on.** Before any push or submission, compute the bound against every scored output. A candidate whose interval from its nearest scored output lies inside its own pre-registered window, or whose bound is ≤ 0.005, is not submitted.
+  * **Observation (post hoc).**
+    * Every scored change since V26a differs from V26e in at most about 30 rank-1 positions, so roughly 9 public molecules.
+    * For example, V26e vs V27f has 9 rank-1 changes (ΔLB −0.010); V26e vs V26f has 9 (−0.014); V26c vs V26e has 7 (+0.004).
+    * LB differences of ±0.004–0.010 between these versions are one or two public molecules. The private 69% (≈276 molecules) decides the final ranking.
