@@ -9,7 +9,7 @@ from rdkit.Chem.MolStandardize import rdMolStandardize
 
 def stage_catnet():
     assert str(Path.cwd()).startswith('/mnt/') and rdBase.rdkitVersion=='2026.03.3'
-    source=Path('experiments/taxonomy_strategy_20261124/train_catnet.py')
+    source=Path('/mnt/pmem1/casmi26/research_ext/decision_20261201/dependencies/catnet_training_source.py')
     model=Path('/mnt/pmem1/casmi26/mac_mirror/CASMI2026/reports/catnet_v1_20261124/out/catnet_v1.pt')
     sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
     assert sha(model)=='852ac60b2cd1bea7d53af34a18acfe41701f2b8175bc7924321073228ab14553'
@@ -48,7 +48,7 @@ def stage_catnet():
     (base/'catnet_definition.py').write_text('import torch\nimport torch.nn as nn\nimport torch.nn.functional as F\nIN_DIM=3088\n'+ast.get_source_segment(source.read_text(),modelnode)+'\n')
     report={'scope':'reused classifier-excluded DEV, current QNP source labels; not original exact historical annotation reproduction',
         'raw_identities':len(keys),'canonical_identities':len(set(canonical.values())),'spectra':len(raw_keys),'holdout_opened':False,
-        'model_sha256':sha(model),'original_exclusion_sha256':sha(original),'input_sha256':sha(base/'catnet_input.npz'),
+        'published_encoder_source_sha256':sha(source),'model_sha256':sha(model),'original_exclusion_sha256':sha(original),'input_sha256':sha(base/'catnet_input.npz'),
         'encoder_sha256':hashlib.sha256(encoder.encode()).hexdigest(),'definition_sha256':sha(base/'catnet_definition.py'),
         'manifest_sha256':sha(manifest_path),'qnp_meta_sha256':sha(qnp/'meta.parquet'),'qnp_mask_sha256':sha(qnp/'kingdom_mask.npy'),
         'canonical_aliases_grouped':True,'upstream_classifier_canonical_alias_exposure_fully_audited':False,
