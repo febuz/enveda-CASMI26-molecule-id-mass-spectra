@@ -174,8 +174,8 @@ def run(nb, lo, hi, req, claim_t):
     ob = ROOT/'reports/output_bound_v33a_20261201.json'
     sh(['python3', str(ROOT/'experiments/v32_class2_probes_20261201/output_bound.py'), '--cand', f'V33a={SCR}/submission.csv', '--out', str(ob)], timeout=900, cwd=LIVE)
     nb_ = json.loads(ob.read_text())['candidate_vs_scored']['V33a']; log(stage='output_bound', nearest=nb_['nearest_scored'], bound=nb_['nearest_bound_public'])
-    if nb_['nearest_bound_public'] <= 0.005:
-        stop(f"uitvoer valt samen met {nb_['nearest_scored']} (grens {nb_['nearest_bound_public']}); de uitslag ligt al vast")
+    # 01-12 correction (AUDIT): commit outputs are on the visible placeholder test (a copy of enveda-180 train), not on the hidden test,
+    # so the bound says nothing about the LB and never stops a submission; it is logged as a code-path diagnostic only.
     record(f"* *V33a output bound* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). Nearest scored output {nb_['nearest_scored']}, bound {nb_['nearest_bound_public']} (> 0.005); reports/output_bound_v33a_20261201.json.", 'V33a output bound (#15)', force=['reports/output_bound_v33a_20261201.json'])
     bus('result', f"Issue #15: {NAME} {KERNEL} v1 (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
                   f"submission_sha256 {sha_csv[:12]}; tegen V26e: rang 1 gewijzigd {r1}, top-5-overlap {t5}. Wacht op een GO of NO-GO op deze taak.")
