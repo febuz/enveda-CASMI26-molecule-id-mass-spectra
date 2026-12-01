@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent
 BASE_DIR = ROOT/'experiments/v26e_v26a_fpnetv7_20261128/kaggle/casmi26-v26e-v26a-fpnet-v7'
 import argparse
-_ap = argparse.ArgumentParser(); _ap.add_argument('--env-tar-sha', required=True); _ap.add_argument('--push', action='store_true')
+_ap = argparse.ArgumentParser(); _ap.add_argument('--env-tar-sha', required=True); _ap.add_argument('--variant', choices=('a', 'b'), default='a'); _ap.add_argument('--push', action='store_true')
 ARGS = _ap.parse_args(); PARITY = False
 MSP = 'develuse/casmi26-msp-env'
 MSP_ENTRY = {'dependencies': [], 'evidence': 'Own environment built on Kaggle by develuse/casmi26-msp-env (experiments/v35_iceberg_glacier_20261201/msp_env_build.py) from primary sources only: '
@@ -23,8 +23,10 @@ MSP_ENTRY = {'dependencies': [], 'evidence': 'Own environment built on Kaggle by
              'file sha256 pinned to the 28-11 verification (reports/v27_extlib_20261128/ckpt_verify.json). MassSpecGym is built from public libraries without NIST; host thread 748270 '
              'allows ICEBERG/GLACIER and MassSpecGym. No third-party code. Issue #15.', 'nist_status': 'excluded_by_documented_lineage'}
 VARIANTS = {'a': ('casmi26-v35a-v26e-iceberg-glacier', 'V35a-V26e-ICEBERG-GLACIER', 'CASMI26 V35a V26e ICEBERG GLACIER', '0.40,0.20,0.15,0.10,0.15', '0.28',
-                  'ICEBERG + GLACIER same-formula re-rank of the top 60 (own environment from primary sources, GPU), V27b fusion weights.')}
-ARGS.variant = 'a'
+                  'ICEBERG + GLACIER same-formula re-rank of the top 60 (own environment from primary sources, GPU), V27b fusion weights.'),
+            'b': ('casmi26-v35b-v26e-glacier', 'V35b-V26e-GLACIER', 'CASMI26 V35b V26e GLACIER', '0.40,0.20,0.15,0.10,0.15', '0.28',
+                  'GLACIER-only same-formula re-rank of the top 60 (own environment, GPU), z(score) + 0.5 z(GL); ICEBERG off after its CUDA crash.')}
+MODELS = ('gl', 'ice') if ARGS.variant == 'a' else ('gl',)
 LOOP_OLD = ("                seen.add(k); idx.append(int(i)); first = int(i) if first is None else first\n"
             "                if len(idx) == 25:\n"
             "                    break\n")
@@ -85,7 +87,7 @@ def main():
     c4 = sub1(c4, _seg, repr(_reg), 'registry literal')
     c4 = sub1(c4, "'develuse/casmi26-fpnet-v7-node2-a5000-20261128', 'competition:", f"'develuse/casmi26-fpnet-v7-node2-a5000-20261128', {MSP!r}, 'competition:", 'in-run refs')
     nb['cells'][4]['source'] = c4.splitlines(True)
-    post = (HERE/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((HERE/'msp_score.py').read_text())).replace('__V26E_FP__', repr((HERE/'v26e_top5_fingerprint.json').read_text()))
+    post = (HERE/'v35_post_cell.py').read_text().replace('__ENV_TAR_SHA__', ARGS.env_tar_sha).replace('__MSP_SCORE_SRC__', repr((HERE/'msp_score.py').read_text())).replace('__V26E_FP__', repr((HERE/'v26e_top5_fingerprint.json').read_text())).replace('__MODELS__', repr(MODELS))
     compile(post, 'cell6', 'exec')
     nb['cells'].append({'cell_type': 'code', 'execution_count': None, 'metadata': copy.deepcopy(nb['cells'][5].get('metadata', {})), 'outputs': [], 'source': post.splitlines(True)})
     for k in (0, 2, 3):

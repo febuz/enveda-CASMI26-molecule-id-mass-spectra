@@ -5980,3 +5980,28 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V34a output bound* (autopilot, 01-12, 18:37 UTC; issue #15). Nearest scored output V26e, bound 0.0246 (> 0.005); reports/output_bound_v34a_20261201.json.
 
 * *V34a submitted* (autopilot, 01-12, 18:40 UTC; issue #15). **Kaggle ref 59218818**; kernel develuse/casmi26-v34a-v33a-mnxref-m6 v1, SHA 38b14672fe66150032df8f901b9a12961c8d2a6bb03a095ebaf4d53e1848d9c5. Dry-run 29/29 green; review GO codex #1192. Pre-registered: R_c2 +1 (LB >= 0,385), R_F 0,387 (AUDIT 71c4448); window [0.372; 0.394]; adopt only at >= 0.385.
+
+* *FRESHDEV read for ICEBERG/GLACIER and pre-registration V35b (GLACIER-only)* (Claude, 01-12, 18:43 UTC; issue #15; before any V35b run or score).
+
+  * **Eval kernel** develuse/casmi26-v35-msp-eval v2 (GPU; env tar 241bc300):
+    * GLACIER scored 46,981 / 47,001 pairs (99.96%) in 269 s.
+    * ICEBERG crashed at its first CUDA batch (rc 1, 0 scored), after the CPU smoke test had passed in the env build. The traceback is hidden behind tqdm output.
+    * V35a v2, which needs both models at ≥ 90%, therefore cannot pass. It fails loudly and nothing is submitted.
+  * **Paired read, GLACIER arm** (z(base) + 0.5 z(GL) inside same-formula groups of the V26e top 60; reports/v35_freshdev_eval_20261201.json):
+
+    | stratum | n (c2/c3) | class 2 | class 3 | ΔW_COMP [90%] |
+    |---|---|---|---|---|
+    | all | 300/300 | +0.0049 | +0.0257 | +0.0151 [+0.0084; +0.0223] |
+    | truth in MassSpecGym | 177/159 | +0.0069 | +0.0472 | +0.0274 [+0.0166; +0.0387] |
+    | **truth not in MassSpecGym** | 123/141 | +0.0021 | +0.0013 | **+0.0011 [−0.0063; +0.0092]** |
+
+    * The gain sits almost entirely in the MassSpecGym stratum, i.e. molecules the GLACIER weights were trained on (memorisation).
+  * **V35b** = V26e + GLACIER-only re-rank (same cell-6 code as V35a, MODELS = ('gl',); equivalence parity gate; GL ≥ 90% scored or the run raises). Kernel develuse/casmi26-v35b-v26e-glacier v1, notebook 94553222, GPU.
+  * **Predictions.** Primary stratum: not in MassSpecGym, the closest analogue of the hidden Enveda NP test.
+    * R_c2: Δclass2 +0.0021 < 0.003, so 0, i.e. [0.377; 0.385].
+    * R_F: 0.381 + 0.9·0.0011 = 0.382.
+    * Window [0.372; 0.392].
+    * If the hidden test overlapped MassSpecGym, the all-stratum read (+0.015) would apply. Its class 2 (+0.0049) gives R_c2 +1.
+  * **Owner fallback.** V35b is today's ICEBERG/GLACIER submission in place of V35a and runs under the same 22:30Z owner fallback (AUDIT 9f846f5). The owner is told explicitly.
+  * **Adoption** only at LB ≥ 0.385.
+  * **Next step for ICEBERG:** capture its CUDA traceback with tqdm filtered, or run ICEBERG on the CPU (the env smoke test passed there) in a later variant.

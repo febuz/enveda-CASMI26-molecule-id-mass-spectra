@@ -76,8 +76,10 @@ for d in det:
             _items['ice'].append(it)
         if mode == 'positive' and ad == '[M+H]+':
             _items['gl'].append(it)
-_S, _meta = {}, {}
-for _m in ('gl', 'ice'):
+_meta = {}
+MODELS = __MODELS__   # V35a: ('gl', 'ice'); V35b: ('gl',) because ICEBERG crashed on CUDA in the eval kernel (01-12)
+_S = {'ice': {}, 'gl': {}}
+for _m in MODELS:
     _wd = _TMP/f'v35_{_m}'; _wd.mkdir(exist_ok=True); (_wd/'items.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in _items[_m]))
     _t0 = _time.time()
     _r = subprocess.run([_man['python'], str(_TMP/'msp_score.py'), '--model', _m, '--items', str(_wd/'items.jsonl'), '--out', str(_wd/'scores.jsonl'),

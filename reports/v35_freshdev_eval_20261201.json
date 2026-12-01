@@ -1,0 +1,161 @@
+{
+ "what": "V35 offline read (Claude, 01-12; issue #15): ICEBERG + GLACIER same-formula re-rank on FRESHDEV, fixed V27b fusion weights (no tuning):",
+ "groups": 600,
+ "coverage_truth_groups": {
+  "ice": 0.0,
+  "gl": 0.7289401905364272
+ },
+ "n_truth_in_top60": 496,
+ "arms": {
+  "ice": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.0,
+     "class3": 0.0
+    },
+    "d_wcomp": 0.0,
+    "d_wc2": 0.0,
+    "lo90": 0.0,
+    "hi90": 0.0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.0,
+     "class3": 0.0
+    },
+    "d_wcomp": 0.0,
+    "d_wc2": 0.0,
+    "lo90": 0.0,
+    "hi90": 0.0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.0,
+     "class3": 0.0
+    },
+    "d_wcomp": 0.0,
+    "d_wc2": 0.0,
+    "lo90": 0.0,
+    "hi90": 0.0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+   }
+  },
+  "gl": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.00489,
+     "class3": 0.02565
+    },
+    "d_wcomp": 0.01509,
+    "d_wc2": 0.00782,
+    "lo90": 0.00842,
+    "hi90": 0.02233,
+    "rank1_wins": 4,
+    "rank1_losses": 3
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.00686,
+     "class3": 0.04723
+    },
+    "d_wcomp": 0.02735,
+    "d_wc2": 0.01322,
+    "lo90": 0.01661,
+    "hi90": 0.03871,
+    "rank1_wins": 3,
+    "rank1_losses": 2
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.00205,
+     "class3": 0.00132
+    },
+    "d_wcomp": 0.00113,
+    "d_wc2": 0.00139,
+    "lo90": -0.00627,
+    "hi90": 0.0092,
+    "rank1_wins": 1,
+    "rank1_losses": 1
+   }
+  },
+  "ice_gl": {
+   "all": {
+    "n": {
+     "class2": 300,
+     "class3": 300
+    },
+    "d_class": {
+     "class2": 0.00489,
+     "class3": 0.02565
+    },
+    "d_wcomp": 0.01509,
+    "d_wc2": 0.00782,
+    "lo90": 0.00831,
+    "hi90": 0.02232,
+    "rank1_wins": 4,
+    "rank1_losses": 3
+   },
+   "truth_in_msg": {
+    "n": {
+     "class2": 177,
+     "class3": 159
+    },
+    "d_class": {
+     "class2": 0.00686,
+     "class3": 0.04723
+    },
+    "d_wcomp": 0.02735,
+    "d_wc2": 0.01322,
+    "lo90": 0.01646,
+    "hi90": 0.03888,
+    "rank1_wins": 3,
+    "rank1_losses": 2
+   },
+   "truth_not_in_msg_or_absent": {
+    "n": {
+     "class2": 123,
+     "class3": 141
+    },
+    "d_class": {
+     "class2": 0.00205,
+     "class3": 0.00132
+    },
+    "d_wcomp": 0.00113,
+    "d_wc2": 0.00139,
+    "lo90": -0.00636,
+    "hi90": 0.00916,
+    "rank1_wins": 1,
+    "rank1_losses": 1
+   }
+  }
+ }
+}
