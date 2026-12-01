@@ -5811,3 +5811,35 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Every scored change since V26a differs from V26e in at most about 30 rank-1 positions, so roughly 9 public molecules.
     * For example, V26e vs V27f has 9 rank-1 changes (ΔLB −0.010); V26e vs V26f has 9 (−0.014); V26c vs V26e has 7 (+0.004).
     * LB differences of ±0.004–0.010 between these versions are one or two public molecules. The private 69% (≈276 molecules) decides the final ranking.
+
+* *Pre-registration V33a: BIO5 M2 + M3 (AlphaFold) at production weight* (Claude, 01-12, 14:00 UTC; issue #15; Kaggle run in progress; before any V33a output or score).
+
+  * **Owner 01-12:** reopen the earlier threads, the AlphaFold layer first.
+  * **History.**
+    * M2 (Rhea/Swiss-Prot enzyme evidence) and M3 (AlphaFold DB v6 + AlphaFill pockets) were tested once, in V22-BIO5 at bio5_w 0.06.
+    * The V22 commit outputs were degraded (376/400 library-only), and M1-only and BIO5 are byte-identical there. The LB was 0.353 for both, offline +0.0002.
+    * V23a then raised bio5_w to 0.28 for M1 only, so M2+M3 at 0.28 was never tested.
+  * **Build** (experiments/v33_bio5_m23_20261201/build_v33.py; commit ecdd6cb).
+    * V33a = V26e + V27f F1a + --bio5-m234-dir; E5 and M1 weights as V26e.
+    * Kernel develuse/casmi26-v33a-v26e-bio5-m23 v1, notebook 746be0ac. The m2/m3 parquet sha256 is checked inside the run (a898a78c / 76b8e632, equal to the audit of 24-11 and the live kernel output).
+  * **FRESHDEV reading** (v33_bio5_probe.py; reports/v33_bio5_report_20261201.json). Paired against the V26e weights, n = 300 + 300:
+
+    | arm | class 2 [90%] | class 3 | ΔW_COMP [90%] |
+    |---|---|---|---|
+    | V33a: M2 + M3 | +0.0052 [−0.0008; +0.0116] | +0.0079 | +0.0054 [+0.0017; +0.0096] |
+    | M2 only | +0.0026 | +0.0026 | +0.0020 |
+    | M3 only (AlphaFold) | +0.0039 [+0.0003; +0.0084] | +0.0032 | +0.0025 |
+
+    * Coverage: 49.7% of groups have an M2/M3 key in the top 150; the top-1 candidate has one in 25% (class 2) and 21% (class 3) of groups; the truth has one in about 20%.
+  * **Predictions for V33a** (only if it is submitted; the bound is checked first):
+    * **R_c2:** Δclass2 = +0.0052 ≥ 0.003, so +1, i.e. LB ≥ 0.385.
+    * **R_F:** +1, point 0.381 + 0.9·0.0054 = 0.386.
+    * Calibrated note: the OLS slope without the proxy (0.36) gives 0.383.
+    * The rules agree, so V33a is a forward test of both, not a test between them. It is the first candidate not derived from a scored config.
+    * **Window:** [0.372; 0.392].
+  * **Adoption:** V33a replaces V26e only at LB ≥ 0.385.
+  * **Submission conditions:**
+    * green output audit;
+    * the output bound against every scored output is > 0.005;
+    * reviewer GO; dry-run green.
+  * **Module ablations** (M2-only, M3-only as LB probes) only if V33a gives LB ≥ 0.385. The driver loads M2 and M3 together, so splitting them needs a driver change.

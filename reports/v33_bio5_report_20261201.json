@@ -1,0 +1,97 @@
+{
+ "what": "V33 BIO5 M2/M3 on FRESHDEV, paired vs V26e weights",
+ "frozen": {
+  "P": 0.4,
+  "B": 0.2,
+  "S": 0.15,
+  "R4b": 0.1,
+  "R4s": 0.15,
+  "pop": 0.15,
+  "m1": 0.28
+ },
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "w_c2": {
+  "class1": 0.25,
+  "class2": 0.55,
+  "class3": 0.2
+ },
+ "m2_keys": 10319,
+ "m3_keys": 5246,
+ "coverage": {
+  "class2": {
+   "groups": 300,
+   "any_key_top150": 0.4967,
+   "top1_has_key": 0.25,
+   "truth_has_key": 0.2033,
+   "median_keys_top150": 0.0
+  },
+  "class3": {
+   "groups": 300,
+   "any_key_top150": 0.4967,
+   "top1_has_key": 0.2133,
+   "truth_has_key": 0.2,
+   "median_keys_top150": 0.0
+  }
+ },
+ "configs": {
+  "V33a_m2_m3": {
+   "d_lb_wcomp": 0.00536,
+   "lo90": 0.00165,
+   "hi90": 0.00961,
+   "d_lb_wc2": 0.00442,
+   "d_class": {
+    "class2": 0.00518,
+    "class3": 0.00787
+   },
+   "class2_lo90": -0.00078,
+   "class2_hi90": 0.0116,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  },
+  "m2_only": {
+   "d_lb_wcomp": 0.00195,
+   "lo90": -0.00097,
+   "hi90": 0.0048,
+   "d_lb_wc2": 0.00197,
+   "d_class": {
+    "class2": 0.00264,
+    "class3": 0.00258
+   },
+   "class2_lo90": -0.00193,
+   "class2_hi90": 0.00776,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 0,
+   "freshdev_wcomp_sign": 1
+  },
+  "m3_only_alphafold": {
+   "d_lb_wcomp": 0.00253,
+   "lo90": 0.00093,
+   "hi90": 0.00447,
+   "d_lb_wc2": 0.00277,
+   "d_class": {
+    "class2": 0.00389,
+    "class3": 0.00318
+   },
+   "class2_lo90": 0.0003,
+   "class2_hi90": 0.00842,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1
+  }
+ },
+ "seconds": 114
+}
