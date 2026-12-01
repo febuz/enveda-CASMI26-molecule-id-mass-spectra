@@ -6117,3 +6117,13 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * Pinned V38/V39 generation counts and the T1-v3 failed raw gate were read back and matched. Author review, not an independent release GO.
   * Fixed five design ambiguities: baseline training exposure, scaffold/pretraining exclusion and disjoint aggregation, formula correctness versus hypothesis consistency, full attempt/compute accounting, and G0a before training versus G0b after checkpoint creation.
   * review.json records source checks and protocol/strategy hashes. All quality gates remain not_run. Cohorts, hashes and baseline provenance are still required; no new model experiment or submission was run.
+
+
+* *Phase 3 metadata execution started* (Codex, 2026-12-01T21:33:04.360560+00:00; issue #28, PR #29).
+
+  * Owner requested execution of cohort selection, exclusions and model hashes. New isolated data-preparation code does not change existing scoring symbols. Kaggle CPU target: 500 DEV and 300 CONFIRM, equal catalogue-masked/scaffold-disjoint strata; supported CHNOPS, neutral connected parents <=60 heavy atoms with measured [M+H]+ spectra.
+  * Conservative small-metadata inventory: 49,927 local and 60,981 node2 query/unspecified keys before canonical union. Legacy T1 training keys and catalogue membership are separate roles and are not misreported as evaluated queries. Coverage is the declared inventory, not universal exposure proof.
+  * Dataset develuse/casmi26-phase3-black-g0-inputs v1 created privately after 429 retries. Input bytes are pinned by input_manifest.json; no source spectra are restored locally.
+  * Kaggle actual kernel slug is develuse/casmi26-phase3-black-metadata-freeze. V1 failed in ensurepip before data selection. V2 notebook d618bd3649ddbdfcfa8d241d2c8d686935af5463083981a196b3447c93a36062 uses python -S and pinned target packages. Selection criteria unchanged.
+  * Four legacy files were SHA-256 hashed on node2 without loading weights. The mounted V7 asset receives an additional cohort-specific raw-alias exclusion diagnosis. None of these hashes grants confirmatory approval.
+  * Status at this entry: V2 RUNNING, no completed cohort or quality result yet. Full G0a, new model training and all quality gates remain pending.
