@@ -6075,3 +6075,9 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * v4 is pushed as soon as a GPU session frees: V35b v1 (released) and V35a v3 (queued) hold both slots, and the API cancel returns 403.
     * The owner GO for V35a applies to v4: same candidate, robustness fix only.
   * **Colab "Service Unavailable".** This is a 503 from /tun/m/assign: no free capacity for the requested accelerator (L4 at about 20:00Z). The CLI retries only 3× (10/20/40 s) per type. The account was fine (Pro, ~128 compute units); a T4 was assigned at once. Fix: tools/colab_run_any.sh (longer retries plus accelerator fallback, f6715c7).
+
+
+Dagelijkse papercontrole 2026-12-01, vervolg 20:36 UTC (#19)
+----------------------------------------------------------
+
+V26e COMPLETE/public0.381; relatief2%-doel0.38862. V32c COMPLETE0.344; V33a59219019/V34a59218818 PENDING. Geen eigen DAILY-CODEX-receipt of nieuwe experiment/boekrelease. Bestaande issue27-auteur controleert volledige v74; bestanden ongewijzigd. Chapter129-rechtenaanvulling wacht op exact-SHA-herbeoordeling (bus1229). Bron128–131 inhoudelijk reconciliëren vóór volgende append, inclusief dubbele historische127/128-herstelinhoud. HIGH issue17 blijft open. Bewijs en grenzen: reports/daily_paper_20261201 en reports/daily_paper_followup_2038_20261201; dagelijkse metadata-overlay naast bestaande claim/indexhistorie. Geen visuele QA of volledige platformvalidatie geclaimd.
