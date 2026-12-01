@@ -17,15 +17,59 @@ print(json.dumps({'v35_parity': _parity}), flush=True)
 _shutil.copy(WORK/'submission.csv', WORK/'baseline_submission.csv')
 
 
-def _promote(rows, tag):   # stage, re-read, validate, then atomically replace
+def _promote(rows, tag):
+    from rdkit import Chem
+    from rdkit.Chem.MolStandardize import rdMolStandardize
+
     tmp = WORK/f'submission.{tag}.tmp'
     with tmp.open('w', newline='') as fh:
         w_ = _csv.DictWriter(fh, fieldnames=['molecule_id', 'smiles']); w_.writeheader(); w_.writerows(rows)
     base = list(_csv.DictReader((WORK/'baseline_submission.csv').open())); new = list(_csv.DictReader(tmp.open()))
     assert [r['molecule_id'] for r in new] == [r['molecule_id'] for r in base], 'molecule ids or order changed'
+    details_path = WORK/'molecule_detail.jsonl'
+    details = [json.loads(line) for line in details_path.read_text().splitlines() if line.strip()]
+    assert len({d['molecule_id'] for d in details}) == len(details), 'duplicate detail ids'
+    by_id = {d['molecule_id']: d for d in details}
+    assert len({r['molecule_id'] for r in new}) == len(new) and set(by_id) == {r['molecule_id'] for r in new}, 'detail ids differ'
+    tautomer = rdMolStandardize.TautomerEnumerator()
+    staged_details = []
     for r in new:
-        c = [x for x in r['smiles'].split(';') if x]; assert 1 <= len(c) <= 25 and len(set(c)) == len(c), 'bad list ' + r['molecule_id']
-    os.replace(tmp, WORK/'submission.csv')
+        c = r['smiles'].split(';')
+        assert 1 <= len(c) <= 25 and all(c), 'bad list ' + r['molecule_id']
+        keys = []
+        for smiles in c:
+            molecule = Chem.MolFromSmiles(smiles)
+            assert molecule is not None, 'invalid SMILES ' + r['molecule_id']
+            Chem.RemoveStereochemistry(molecule)
+            key = Chem.MolToInchiKey(tautomer.Canonicalize(molecule))
+            assert key, 'missing metric identity ' + r['molecule_id']
+            keys.append(key[:14])
+        assert len(set(keys)) == len(keys), 'duplicate metric identities ' + r['molecule_id']
+        detail = dict(by_id[r['molecule_id']])
+        detail['library_lock'] = bool(detail.get('library_lock') and detail['keys'][0] == keys[0])
+        detail.update(smiles=c, keys=keys)
+        staged_details.append(detail)
+    detail_tmp = WORK/f'molecule_detail.{tag}.tmp'
+    detail_tmp.write_text(''.join(json.dumps(d) + '\n' for d in staged_details))
+    reread = [json.loads(line) for line in detail_tmp.read_text().splitlines()]
+    assert all(r['molecule_id'] == d['molecule_id'] and r['smiles'].split(';') == d['smiles'] for r, d in zip(new, reread)), 'staged CSV/detail mismatch'
+    audit_path = WORK/'submission_audit.json'
+    audit = json.loads(audit_path.read_text())
+    audit['submission_sha256'] = hashlib.sha256(tmp.read_bytes()).hexdigest()
+    audit['molecule_detail_sha256'] = hashlib.sha256(detail_tmp.read_bytes()).hexdigest()
+    audit_tmp = WORK/f'submission_audit.{tag}.tmp'
+    audit_tmp.write_text(json.dumps(audit, indent=1))
+    staged = [(tmp, WORK/'submission.csv'), (detail_tmp, details_path), (audit_tmp, audit_path)]
+    originals = {target: target.read_bytes() for _, target in staged}
+    try:
+        for source, target in staged:
+            os.replace(source, target)
+    except Exception:
+        for target, content in originals.items():
+            rollback = target.with_name(target.name + '.rollback')
+            rollback.write_bytes(content)
+            os.replace(rollback, target)
+        raise
 
 
 def _z(vals):
