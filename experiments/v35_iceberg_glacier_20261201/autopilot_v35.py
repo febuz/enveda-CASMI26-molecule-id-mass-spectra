@@ -161,8 +161,7 @@ def run(nb, lo, hi, req, claim_t):
     det = [json.loads(l) for l in (SCR/'molecule_detail.jsonl').open() if l.strip()]
     v26e = {r['molecule_id']: r['smiles'].split(';') for r in csv.DictReader(V26E_CSV.open())}
     chk = {'status_passed': au.get('status') == 'passed', 'molecules_400': au.get('molecules') == 400 and len(rows) == 400, 'degraded_0': au.get('degraded') == 0,
-           'full_limit_0': au.get('full_limit') == 0, 'csv_eq_detail': (lambda base: [r['molecule_id'] for r in base] == [d['molecule_id'] for d in det] and all(r['smiles'].split(';') == d['smiles'] for r, d in zip(base, det)))(list(csv.DictReader((SCR/'baseline_submission.csv').open()))),   # V35: cell 6 re-ranks submission.csv; the detail holds the driver baseline
-           'submission_ids_eq_detail': [r['molecule_id'] for r in rows] == [d['molecule_id'] for d in det],
+           'full_limit_0': au.get('full_limit') == 0, 'csv_eq_detail': [r['molecule_id'] for r in rows] == [d['molecule_id'] for d in det] and all(r['smiles'].split(';') == d['smiles'] for r, d in zip(rows, det)),   # strict again (Codex NO-GO #1199/#1214; _promote syncs since 680b0c7)
            'keys_unique': all(len(set(d['keys'])) == len(d['keys']) for d in det), '25_each': all(len(r['smiles'].split(';')) == 25 for r in rows),
            'v35_applied': (au.get('v35_iceberg_glacier') or {}).get('status') == 'applied',
            'v35_scored_90': all((m.get('n_scored') or 0) >= 0.9*(m.get('n_pairs') or 1e9) for m in ((au.get('v35_iceberg_glacier') or {}).get('models') or {'x': {}}).values())}
