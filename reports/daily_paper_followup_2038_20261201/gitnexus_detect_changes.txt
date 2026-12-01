@@ -1,11 +1,2 @@
-file:///opt/homebrew/lib/node_modules/gitnexus/dist/mcp/local/local-backend.js:318
-        throw new Error(`Multiple repositories indexed. Specify which one with the "repo" parameter. Available: ${labels.join(', ')}`);
-              ^
-
-Error: Multiple repositories indexed. Specify which one with the "repo" parameter. Available: repo, snelstart_auto, CASMI2026, CASMI2026-preparation, casmi-c1-upgrade, casmi-daily, casmi-daily-m4, casmi-moments, casmi-daily-chapter128, casmi-decision, casmi-daily-release-1850, casmi-v35-output-sync, casmi-post-glacier, casmi-daily-paper, casmi-phase3-black-strategy, casmi-paper-final-review-20261201
-    at LocalBackend.resolveRepo (file:///opt/homebrew/lib/node_modules/gitnexus/dist/mcp/local/local-backend.js:318:15)
-    at async LocalBackend.callTool (file:///opt/homebrew/lib/node_modules/gitnexus/dist/mcp/local/local-backend.js:553:22)
-    at async detectChangesCommand (file:///opt/homebrew/lib/node_modules/gitnexus/dist/cli/tool.js:162:20)
-    at async Command.<anonymous> (file:///opt/homebrew/lib/node_modules/gitnexus/dist/cli/lazy-action.js:16:9)
-
-Node.js v26.5.0
+GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: "fts" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.
+No changes detected.
