@@ -36,10 +36,22 @@ def main():
     a = ap.parse_args(); t0 = time.monotonic(); a.work.mkdir(parents=True, exist_ok=True)
     man = json.loads((a.env.parent/'msp_env_manifest.json').read_text()) if (a.env.parent/'msp_env_manifest.json').exists() else None
     items = [json.loads(l) for l in a.items.open() if l.strip()]
+    # ms-pred 708148c2a8eb chem_utils.VALID_ELEMENTS: ICEBERG raises KeyError on any other element (e.g. Ti in a FRESHDEV candidate, 01-12) and
+    # takes the whole batch down; such candidates are skipped up front (unscored, not a crash). GLACIER drops them itself.
+    VALID = {'C', 'N', 'P', 'O', 'S', 'Si', 'I', 'H', 'Cl', 'F', 'Br', 'B', 'Se', 'Fe', 'Co', 'As', 'Na', 'K'}
+    from rdkit import Chem, RDLogger
+    RDLogger.DisableLog('rdApp.*'); _ok = {}
+    def supported(sm):
+        if sm not in _ok:
+            m = Chem.MolFromSmiles(sm); _ok[sm] = m is not None and all(at.GetSymbol() in VALID for at in m.GetAtoms())
+        return _ok[sm]
+    n_skip = 0
+    for it in items:
+        keep = [sm for sm in it['cands'] if supported(sm)]; n_skip += len(it['cands']) - len(keep); it['_scored_cands'] = keep
     uniq = {}
     for it in items:
         ce = it.get('ce') if it.get('ce') is not None else a.default_ce
-        for sm in it['cands']:
+        for sm in it['_scored_cands']:
             uniq.setdefault((sm, it['adduct'], round(float(ce), 1)), (len(uniq), it.get('precursor'), it.get('instrument') or 'Orbitrap'))
     lab = a.work/'labels.tsv'
     with lab.open('w') as f:
@@ -59,6 +71,8 @@ def main():
     else:
         cmd = [sys.executable, str(src/'glacier/predict_smis_joint.py'), *common, '--checkpoint', str(pin['gl'])]
     r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=a.work)
+    if r.returncode != 0 and a.model == 'gl':   # GLACIER DataLoader workers can die on small-RAM hosts (Colab T4, 01-12): retry single-process
+        cmd[cmd.index('--num-cpu-workers') + 1] = '0'; r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=a.work)
     _err = '\n'.join(l for l in r.stderr.replace('\r', '\n').splitlines() if '%|' not in l and 'it/s]' not in l)   # drop tqdm progress lines
     rep = {'model': a.model, 'items': len(items), 'unique_predictions': len(uniq), 'rc': r.returncode, 'stderr_tail': _err[-8000:], 'stdout_tail': r.stdout[-3000:],
            'ckpt': {k: str(v) for k, v in pin.items()}, 'env_manifest_tar_sha256': man and man.get('tar_sha256')}
@@ -82,10 +96,10 @@ def main():
         for it in items:
             ce = round(float(it.get('ce') if it.get('ce') is not None else a.default_ce), 1)
             for sm in it['cands']:
-                i = uniq[(sm, it['adduct'], ce)][0]; pk = pred.get(f'u{i}')
+                k_ = (sm, it['adduct'], ce); pk = pred.get(f'u{uniq[k_][0]}') if k_ in uniq else None
                 c = cosine(it['peaks'], pk) if pk else None; nsc += c is not None
                 f.write(json.dumps({'qid': it['qid'], 'gid': it.get('gid'), 'smiles': sm, 'cos': c}) + '\n')
-    rep.update(n_predicted=len(pred), n_scored=nsc, n_pairs=sum(len(it['cands']) for it in items), seconds=round(time.monotonic()-t0, 1))
+    rep.update(n_skipped_unsupported_elements=n_skip, n_predicted=len(pred), n_scored=nsc, n_pairs=sum(len(it['cands']) for it in items), seconds=round(time.monotonic()-t0, 1))
     a.out.with_suffix('.report.json').write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if k not in ('stderr_tail', 'stdout_tail')}))
     if nsc == 0:
         print(rep['stderr_tail'][-4000:], file=sys.stderr); sys.exit(3)
