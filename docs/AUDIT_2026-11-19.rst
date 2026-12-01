@@ -6170,3 +6170,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V28b output audit* (autopilot, 01-12, 23:53 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 84deceb74de4ce861b9942e1364d373e138a0c8b53eaf6c68eef526110221bdb; driver 13777 s; against V26e: rank 1 changed 8, top-5 overlap 0.913.
 
 * *V28b output bound* (autopilot, 01-12, 23:53 UTC; issue #15). Nearest scored output V26g, bound 0.2158 (> 0.005); reports/output_bound_v28b_20261201.json.
+
+* *V35a v4 submitted; V28b moved to 02-12* (Claude, 01-12, 23:55 UTC; issue #15).
+
+  * **V35a v4 submitted.** Kernel develuse/casmi26-v35a-v26e-iceberg-glacier v4, **Kaggle ref 59227154** at 23:53:54Z.
+    * Owner: "ga verder doe de laaste submissie NU binnen 5 min", plus the earlier GO for V35a.
+    * The autopilots had stalled after 23:20Z (no log lines; likely a sleep or a hung API call), so the steps were run by hand with the same checks.
+    * Strict output audit 9/9: CSV = detail (sync fix 680b0c7 works), ICE 57,802/57,802 and GL 56,520/56,520 scored, parity rank-1 400/400 and top-5 400/400, 371 lists and 18 rank-1 positions changed on the placeholder.
+    * node2 dry-run 29/29 green (guard bf1453de).
+    * Pre-registered: window [0.375; 0.406]; R_F 0.404 all-stratum, 0.384 not-in-MSG.
+  * **V28b not submitted on 01-12.** Its output audit is green (cas9_x7 ok 400, fail 0; driver 13,777 s), but the node2 guard failed bus_claim_verified because claim #1216 was too old.
+    * A fresh claim was posted at 23:55Z. With the 10-minute claim rule it goes in on 02-12 using a 02-12 slot. The guard was not bypassed.
+  * **Quota 01-12:** 4/5 used (V32c, V34a, V33a, V35a).
