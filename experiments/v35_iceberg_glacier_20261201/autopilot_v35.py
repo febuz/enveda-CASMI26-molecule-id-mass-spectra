@@ -11,13 +11,14 @@ import argparse, contextlib, csv, datetime as dt, fcntl, hashlib, json, os, re, 
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Documents/CASMI2026'
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
-P = {'a': ('casmi26-v35a-v26e-iceberg-glacier', 'V35a-V26e-ICEBERG-GLACIER', '0.375,0.406', 'V26e + ICEBERG/GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'venster [0,375; 0,406]; adoptie alleen bij >= 0,385 (AUDIT pre-registratie V35a)')}
+P = {'a': ('casmi26-v35a-v26e-iceberg-glacier', 'V35a-V26e-ICEBERG-GLACIER', '0.375,0.406', 'V26e + ICEBERG/GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'venster [0,375; 0,406]; adoptie alleen bij >= 0,385 (AUDIT pre-registratie V35a)'),
+     'b': ('casmi26-v35b-v26e-glacier', 'V35b-V26e-GLACIER', '0.372,0.392', 'V26e + GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'R_c2 0 [0,377; 0,385], R_F 0,382 (niet-MSG-stratum; AUDIT 999e1fa)')}
 ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)
 ap.add_argument('--kver', type=int, default=1); ap.add_argument('--owner-fallback', help='HH:MM UTC: owner 01-12 (AskUserQuestion) authorizes submitting without a reviewer GO after this time; a NO-GO still stops'); ap.add_argument('--resume', type=int, help='skip stage 1: review-request offset already posted'); ap.add_argument('--claim-utc', help='with --resume: UTC time of the posted claim')
 A = ap.parse_args()
 GO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?GO\b'); NOGO_RE = re.compile(r'^(ISSUE #\d+:?\s*)?NO[- ]GO\b'); ANY_NOGO = re.compile(r'NO[- ]GO')
-SLUG, LABEL, WINDOW, WHAT, PRED = P[A.variant]; KERNEL = f'develuse/{SLUG}'; TASK = 'submit-v35a-20261201'; NAME = 'V35a'
-LOG = ROOT/'reports/v35a_autopilot.log'; SCR = Path('/private/tmp/claude-501/-Users-develuse/29d9c449-c681-4877-a7c6-4ebdd3e9d6b6/scratchpad/v35a_out')
+SLUG, LABEL, WINDOW, WHAT, PRED = P[A.variant]; KERNEL = f'develuse/{SLUG}'; TASK = f'submit-v35{A.variant}-20261201'; NAME = f'V35{A.variant}'
+LOG = ROOT/f'reports/v35{A.variant}_autopilot.log'; SCR = Path(f'/private/tmp/claude-501/-Users-develuse/29d9c449-c681-4877-a7c6-4ebdd3e9d6b6/scratchpad/v35{A.variant}_out')
 LOCKS = ROOT/'.v32_locks'; LOCKS.mkdir(exist_ok=True)
 TOKEN = (Path.home()/'.kaggle/access_token').read_text().strip()
 V26E_CSV = LIVE/'reports/official_submission/casmi26-v26e-v26a-csi-logodds-fpnet-v7/v1_kernel_output/submission.csv'
@@ -174,12 +175,12 @@ def run(nb, lo, hi, req, claim_t):
         stop('uitvoer byte-gelijk aan V26e; een inzending zou niets meten')
     record(f"* *{NAME} output audit* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; "
            f"submission_sha256 {sha_csv}; driver {round(au.get('seconds', 0))} s; against V26e: rank 1 changed {r1}, top-5 overlap {t5}.", f'{NAME} output audit (#15)')
-    ob = ROOT/'reports/output_bound_v35a_20261201.json'
-    sh(['python3', str(ROOT/'experiments/v32_class2_probes_20261201/output_bound.py'), '--cand', f'V35a={SCR}/submission.csv', '--out', str(ob)], timeout=900, cwd=LIVE)
-    nb_ = json.loads(ob.read_text())['candidate_vs_scored']['V35a']; log(stage='output_bound', nearest=nb_['nearest_scored'], bound=nb_['nearest_bound_public'])
+    ob = ROOT/f'reports/output_bound_v35{A.variant}_20261201.json'
+    sh(['python3', str(ROOT/'experiments/v32_class2_probes_20261201/output_bound.py'), '--cand', f'{NAME}={SCR}/submission.csv', '--out', str(ob)], timeout=900, cwd=LIVE)
+    nb_ = json.loads(ob.read_text())['candidate_vs_scored'][NAME]; log(stage='output_bound', nearest=nb_['nearest_scored'], bound=nb_['nearest_bound_public'])
     # 01-12 correction (AUDIT): commit outputs are on the visible placeholder test (a copy of enveda-180 train), not on the hidden test,
     # so the bound says nothing about the LB and never stops a submission; it is logged as a code-path diagnostic only.
-    record(f"* *V35a output bound* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). Nearest scored output {nb_['nearest_scored']}, bound {nb_['nearest_bound_public']} (> 0.005); reports/output_bound_v35a_20261201.json.", 'V35a output bound (#15)', force=['reports/output_bound_v35a_20261201.json'])
+    record(f"* *{NAME} output bound* (autopilot, 01-12, {now():%H:%M} UTC; issue #15). Nearest scored output {nb_['nearest_scored']}, bound {nb_['nearest_bound_public']} (> 0.005); reports/output_bound_v35{A.variant}_20261201.json.", f'{NAME} output bound (#15)', force=[f'reports/output_bound_v35{A.variant}_20261201.json'])
     bus('result', f"Issue #15: {NAME} {KERNEL} v{A.kver} (SHA {nb[:8]}) COMPLETE. Uitvoeraudit groen: 400/400, degraded 0, full_limit 0, CSV gelijk aan detail, sleutels uniek, 25 per lijst; "
                   f"submission_sha256 {sha_csv[:12]}; tegen V26e: rang 1 gewijzigd {r1}, top-5-overlap {t5}. Wacht op een GO of NO-GO op deze taak.")
     issue(f'{NAME} COMPLETE, uitvoeraudit groen (sha {sha_csv[:12]}; tegen V26e rang 1 gewijzigd {r1}, top-5 {t5}).')
