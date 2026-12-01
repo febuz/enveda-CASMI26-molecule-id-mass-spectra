@@ -48,14 +48,14 @@ def metrics_with_universe(frame, scores, universe):
 def compare(baseline, candidate):
     paired = baseline.select('_group', 'key', 'cls', pl.col('rr').alias('base')).join(
         candidate, on=['_group', 'key', 'cls'], validate='1:1').with_columns((pl.col('rr')-pl.col('base')).alias('delta'))
-    clustered = paired.group_by('key').agg(pl.col('delta').sum(), pl.len().alias('n'))
+    clustered = paired.group_by('key').agg(pl.col('delta').sum(), pl.len().alias('n')).sort('key')
     rng = np.random.default_rng(20261201)
     sums, sizes = clustered['delta'].to_numpy(), clustered['n'].to_numpy()
     samples = []
     for _ in range(2000):
         ii = rng.integers(0, len(sums), len(sums))
         samples.append(float(sums[ii].sum()/sizes[ii].sum()))
-    strata = paired.group_by('cls').agg(pl.col('delta').mean(), pl.col('rr').mean(), pl.len()).to_dicts()
+    strata = paired.group_by('cls').agg(pl.col('delta').mean(), pl.col('rr').mean(), pl.len()).sort('cls').to_dicts()
     proxy = {'class1': .25, 'class2': .20, 'class3': .55}
     return {'queries': paired.height, 'identities': len(sums), 'baseline_mrr25': float(paired['base'].mean()),
             'candidate_mrr25': float(paired['rr'].mean()), 'delta': float(paired['delta'].mean()),
