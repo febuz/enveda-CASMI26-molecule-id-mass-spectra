@@ -1,12 +1,12 @@
 {
-  "checked_utc": "2026-11-30T23:21:41.272803+00:00",
+  "checked_utc": "2026-12-01T07:54:26.422802+00:00",
   "submission_ref": "59179053",
   "kernel": "develuse/casmi26-v31-a2-recalibrated",
   "kernel_version": 1,
   "label": "V31-V27g-A2-Recalibrated",
-  "status": "SubmissionStatus.PENDING",
+  "status": "SubmissionStatus.COMPLETE",
   "submitted_utc": "2026-11-30T23:20:35.147000Z",
-  "public_score": null,
+  "public_score": 0.325,
   "private_score": null,
   "source": "Authenticated Kaggle competition submissions API readback",
   "notebook_sha256": "a8e9cfd0588c4e168e7aa46f024bb5f27485853bfa0190c909a9990751d085b6",
@@ -16,5 +16,19 @@
   "owner_instruction": "Doe de laatste submissie van de dag",
   "diagnostic": true,
   "development_gate_passed": false,
-  "independent_review_note": "No new independent GO was found in the inspected AgentBus messages. reviewer_not_submitter in the dry-run establishes absence of a role conflict, not a positive review. The live action followed the owner direct submission instruction after this pending review condition had been reported."
+  "independent_review_note": "No new independent GO was found in the inspected AgentBus messages. reviewer_not_submitter in the dry-run establishes absence of a role conflict, not a positive review. The live action followed the owner direct submission instruction after this pending review condition had been reported.",
+  "baseline_public_score": 0.381,
+  "delta_vs_baseline": -0.056,
+  "relative_change_vs_baseline_percent": -14.6982,
+  "diagnostic_window": [
+    0.39,
+    0.45
+  ],
+  "inside_diagnostic_window": false,
+  "promoted": false,
+  "decision": "Reject V31D; preserve V26e/V26i 0.381. V27g has no official score and cannot serve as a scored weight-only comparator.",
+  "delta_vs_v26e": -0.056,
+  "relative_change_vs_v26e_percent": -14.6982,
+  "inside_preregistered_window": false,
+  "promotion_decision": "rejected; baseline V26e remains 0.381"
 }

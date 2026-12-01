@@ -1,0 +1,736 @@
+{
+  "completed_utc": "2026-12-01T08:08:41.070631+00:00",
+  "status": "data_alignment_complete",
+  "files": 72,
+  "rows": 4608961,
+  "all_ordered_keys_match": true,
+  "files_with_duplicate_molecule_keys": 72,
+  "join_key": [
+    "panel_sha256",
+    "panel_row"
+  ],
+  "contract": "Verify source hash and row count before attaching features. Keep all unscorable queries; no MRR or production parity claim.",
+  "builder_sha256": "8a20f45fb42eb23409af054b38baae590a6aa3a66ade75f50373df096752bcfc",
+  "records": [
+    {
+      "part": "p00",
+      "file": "train0-0000.parquet",
+      "rows": 72500,
+      "duplicate_molecule_key_rows": 43368,
+      "ordered_keys_match": true,
+      "panel_sha256": "0dda16e1e174aa2bd94a05f50201ba48062e786f75898cb60c1441748109ff8b",
+      "sidecar_sha256": "984871b139cc15ce3179479f8247197e93a1c3f768bff07f07b3a1fb9d4f288f",
+      "output_sha256": "0289123d802aacead9147296e5f2236554e4db3a5d29e13e06e736f7cc4c46a3"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0001.parquet",
+      "rows": 56007,
+      "duplicate_molecule_key_rows": 31422,
+      "ordered_keys_match": true,
+      "panel_sha256": "de31c3ea279be3b557d57ab99828d639cc8b1c4f119ac43ff91a45fd3dde8b60",
+      "sidecar_sha256": "34ca5a54df05dd47f9b45e0133923e46b672cbe276cbd33894fa2568cf081acf",
+      "output_sha256": "0f863f82540df53e2cda4a22c7ba6de0e64896b541afdd56a4c6894f84411bfb"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0002.parquet",
+      "rows": 57574,
+      "duplicate_molecule_key_rows": 33601,
+      "ordered_keys_match": true,
+      "panel_sha256": "f0cd6db4ba886fff3a47d1c291fbbbf3a5ada40aeea4b92bdaadf8082d8eeee9",
+      "sidecar_sha256": "f95553750cdde2c333c28415a4b4dc4b24ff1a7dc774898cf41e928cf2b52e95",
+      "output_sha256": "e367c9bc872f73c1230a174a9d6e24077d8b8ebd80b818370a7ea5fa9ae62428"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0003.parquet",
+      "rows": 61278,
+      "duplicate_molecule_key_rows": 36021,
+      "ordered_keys_match": true,
+      "panel_sha256": "eadf7c4f5b0c1e8df5978b98d95406f64dc697a4aaea21b80719ed00cf27678a",
+      "sidecar_sha256": "4d07c9195ca6d4ddaaa8128097841531b23899b584b010eccde93cf164e148fb",
+      "output_sha256": "955b2a5665cf24a79620c2b8ee8f5cd29783387c88c493b6526909d6ded7cf99"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0004.parquet",
+      "rows": 65754,
+      "duplicate_molecule_key_rows": 42013,
+      "ordered_keys_match": true,
+      "panel_sha256": "88a8cab630fdc35ac49b9c4b6432fd136ec88566aa9f79714a0a8b88f5d9a04f",
+      "sidecar_sha256": "b6a9be945432af366d7fdf7d8351c69dd0da44e009817bc2735c6d718343d41d",
+      "output_sha256": "686be5602706ddcf5007361c90b606df98755efa056d09c40754e3311321a1a0"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0005.parquet",
+      "rows": 72986,
+      "duplicate_molecule_key_rows": 47251,
+      "ordered_keys_match": true,
+      "panel_sha256": "9988c892b806be72446f3c0264a5530b6df3196dbaaefc750d00d4fa0caa8899",
+      "sidecar_sha256": "7d5ef5bc46e20df003a7fc0582a30a2b0fa8ead7554433bc43b10e60074c7d23",
+      "output_sha256": "2fe33229ce66190b656d4e693e3178e357277c9f3fb20662d89ea329a97500aa"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0006.parquet",
+      "rows": 88104,
+      "duplicate_molecule_key_rows": 55334,
+      "ordered_keys_match": true,
+      "panel_sha256": "f22e18d903667dcf552a99bb713bb749dd5ad8a5af36807745c2f439c3ff4cc1",
+      "sidecar_sha256": "b6addfd4b350f4ceda0f9e1156a6097abf6f5ec080f2cf5ec0db3e56d0c652f6",
+      "output_sha256": "2647bc47c9868a6516dfb6f20f66a3e359cc3c4d1d607354bae12eb5c4bf8b42"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0007.parquet",
+      "rows": 68132,
+      "duplicate_molecule_key_rows": 40506,
+      "ordered_keys_match": true,
+      "panel_sha256": "b84f2036627307543f0adbe3b0f581bc3919706a329c7cd97cf3bea8564d5567",
+      "sidecar_sha256": "17f05bd21bf8b0bc1c65ef363f0775c2e7fc2eb57449e1e78feabe034087e250",
+      "output_sha256": "5801456c23e0c7f5744fd459a3ba531a0f849c839e7715ce06738e1a1acc6b6e"
+    },
+    {
+      "part": "p00",
+      "file": "train0-0008.parquet",
+      "rows": 57719,
+      "duplicate_molecule_key_rows": 35777,
+      "ordered_keys_match": true,
+      "panel_sha256": "8ac5c0054713c0446bdba1e285cd1c8e928c887414baef26f79ef558d2758b02",
+      "sidecar_sha256": "2c75ad8c3417d9a37a0fdd5c3982b908464fe5d25f0f907e6b8d39a3c85d062b",
+      "output_sha256": "dae47359738d1d1cae6f1182643e57183bfb8a8e12d75f151a40ce0ccc02779a"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0000.parquet",
+      "rows": 76801,
+      "duplicate_molecule_key_rows": 48747,
+      "ordered_keys_match": true,
+      "panel_sha256": "8d056697546217c0b0317371f1d509f8a011ae4a6b8726d35fcf08798190d114",
+      "sidecar_sha256": "f1635066b71d240771f596a9e7f555f475e820c50f8a8c81d8bdc07b0dc12858",
+      "output_sha256": "e96fe2a32742fbbf529af2cc07c85cb7e7829c83009ccfa3321a7dff9f8c8d3c"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0001.parquet",
+      "rows": 69407,
+      "duplicate_molecule_key_rows": 43662,
+      "ordered_keys_match": true,
+      "panel_sha256": "d5a89fc8167ad3880bf62229567f33961a38749e53ce5952da376add3b01bce0",
+      "sidecar_sha256": "4ab6c41a6a839194837de273c794c9e4e46ded907ffac3c5d73012d241d11dd1",
+      "output_sha256": "9bf5f01812009d1236ca2922f2c28a31007654bce683f45f7a6ca7500c9da869"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0002.parquet",
+      "rows": 71516,
+      "duplicate_molecule_key_rows": 45268,
+      "ordered_keys_match": true,
+      "panel_sha256": "1e28f86c36269b2007be1e9b367bed6eeb63ceccce9acf87fc2f7097d62cfc7b",
+      "sidecar_sha256": "fc0cb5c528bf03a0ed014cf0a1305ce036a59073575307652a39ce9fd85f532c",
+      "output_sha256": "f312e4795b764c53f726554a01065c8595c8ec3a3e98368cd2020981713561a3"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0003.parquet",
+      "rows": 60093,
+      "duplicate_molecule_key_rows": 35068,
+      "ordered_keys_match": true,
+      "panel_sha256": "9600928ca65418778ec669cd4af4b5f4c57610f073196aab24a8f21756c95448",
+      "sidecar_sha256": "a5e56357f10cf8311905b429151a7b02da8ec3888e290f435d1738a45677948f",
+      "output_sha256": "218c1401cfdd67b0fd640782edfe88198e94d339b387831d706dc4e9b1b4eedf"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0004.parquet",
+      "rows": 55107,
+      "duplicate_molecule_key_rows": 33022,
+      "ordered_keys_match": true,
+      "panel_sha256": "0f9bf73c06de502c2f6a7eec354c24b90c430432d19fe6be5bb89fd3e31a5d8c",
+      "sidecar_sha256": "9c59525adcda88aead8b7b31ba1c26c859ac6c8c7135aa46bfd99141c49381e1",
+      "output_sha256": "37192d832db5856454ef2dda8e102169849ab1147eed674b98350a6f0359d107"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0005.parquet",
+      "rows": 59187,
+      "duplicate_molecule_key_rows": 37095,
+      "ordered_keys_match": true,
+      "panel_sha256": "1ce31c1d6e422d32421d77e57539502bd63028cf25491f03545eef20d85357e7",
+      "sidecar_sha256": "93fb1b28dab83bc9c22597a8bcc16cb6fcca676648e841684ed02e23d0754652",
+      "output_sha256": "8ee25916ca373d7bb06eb9430a1700af480ac40f6df3cc50d0eefb42e058f1da"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0006.parquet",
+      "rows": 61921,
+      "duplicate_molecule_key_rows": 36711,
+      "ordered_keys_match": true,
+      "panel_sha256": "42497d62e42e1897e0ebf4bf4b2e35ac8f477a506daf360c0ff15d86896c2f61",
+      "sidecar_sha256": "496e37af5359ef2d858a80dfd219e13748cb29212a8c93b3c62db564c4331952",
+      "output_sha256": "7920a6c05f05a65b3c761ee589df35db4f356d841fa7cb0b25600f344deacb99"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0007.parquet",
+      "rows": 67425,
+      "duplicate_molecule_key_rows": 39205,
+      "ordered_keys_match": true,
+      "panel_sha256": "0916c06bdb4e3fd6313857461240f7a346563c3db09f0222a9c34a5e4723ac57",
+      "sidecar_sha256": "226277e59e8e3ada0e83eb7ca54eb30b57d5d40da178b22d9debbd398e9881e8",
+      "output_sha256": "7db68bad302d5381cba6d9ed45dd3505f4a85c28bbefe6a3c6296a07abe3aeee"
+    },
+    {
+      "part": "p01",
+      "file": "train1-0008.parquet",
+      "rows": 53536,
+      "duplicate_molecule_key_rows": 32135,
+      "ordered_keys_match": true,
+      "panel_sha256": "84490d601629c783722473f75222bb0363df88981af243ae5fc10829c1ddf33c",
+      "sidecar_sha256": "0ab7f7e59763c6993dda16b8f9a2c3356fd6017240a6b5a301293c8aba0766df",
+      "output_sha256": "002851118e917b854c213d2d273555042737a2e7c5ce2028068c32e5114cdca5"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0000.parquet",
+      "rows": 60957,
+      "duplicate_molecule_key_rows": 36926,
+      "ordered_keys_match": true,
+      "panel_sha256": "a7269bbe5a7774a51f19ea0393d14ff83fd3ff8237ef84095fbf9db8a4fd7162",
+      "sidecar_sha256": "a2201d0bf9968aaf857d0dd0e7580123024dbf6110ae17422cc185b2fbd90b42",
+      "output_sha256": "26d4a1ad86da816d6a121c8b1040ea09f093ae8776838757e3c9947ed3bd3fb5"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0001.parquet",
+      "rows": 58356,
+      "duplicate_molecule_key_rows": 34230,
+      "ordered_keys_match": true,
+      "panel_sha256": "ab36deac188487d1773c62a621e3875769372b215be32587b9cc977504600cd2",
+      "sidecar_sha256": "8e163843bda0a192e7dd705d5bdff409406aa1364cfc170a9fb66b641120ab31",
+      "output_sha256": "5dc4a71ffd606c28791752b065a97c192771828749f09926493cad10c67b2a27"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0002.parquet",
+      "rows": 60237,
+      "duplicate_molecule_key_rows": 37364,
+      "ordered_keys_match": true,
+      "panel_sha256": "c3077fe5b8849b928dbc99f0cb2113bfc6a2033cc309402d6964640f2914d113",
+      "sidecar_sha256": "999495a60d4a2ed54d3c8afb22b5244895c28c12f80cb5a302480a08caaf28f3",
+      "output_sha256": "60fb73f16f99cb0b355454976a1d0732389eabcb01b3f1ef454f33058a5cc962"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0003.parquet",
+      "rows": 65568,
+      "duplicate_molecule_key_rows": 41501,
+      "ordered_keys_match": true,
+      "panel_sha256": "ea7f90a8c01c062de27a9dad2814a1fb237b03eb2251f7420b326315cc51fc94",
+      "sidecar_sha256": "430a3e4bb01c2d534bd2c66e7dea90fd84296573d3ca769bfb45497870fdcdce",
+      "output_sha256": "76103c6299d91c9ce2cedaa2eafcfb159ffa118b88759529ceede6acf3fbd587"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0004.parquet",
+      "rows": 54404,
+      "duplicate_molecule_key_rows": 32156,
+      "ordered_keys_match": true,
+      "panel_sha256": "9614f4aff84509773abbef420350a23ea17fe297da78ee0259965a9bb19a5490",
+      "sidecar_sha256": "375118126bfe02df057fb850777031e088807e5a2edf9652cf7361d491f6f539",
+      "output_sha256": "ede7baae5c26e9509fafacdb2cd54f469e4e9156e33833e7d3ddd6b07a7e932e"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0005.parquet",
+      "rows": 71978,
+      "duplicate_molecule_key_rows": 43482,
+      "ordered_keys_match": true,
+      "panel_sha256": "16a7175d048fbb82f86dc140920f59772224d2a27aff4dffe67a1aa666f111a4",
+      "sidecar_sha256": "c6bd8bca3fe5604530df74a994c19b11d255fa36e011bae1cd4ff8abcd84535d",
+      "output_sha256": "c3462f24481b788202a1c4ce9e8311599ec4dd908c7475684ba46d72b71c0af1"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0006.parquet",
+      "rows": 77906,
+      "duplicate_molecule_key_rows": 48563,
+      "ordered_keys_match": true,
+      "panel_sha256": "3f0529d28279f046e2728f027cca2780ee29bf0631398652c5738a83cd00a8a4",
+      "sidecar_sha256": "0952cd24083f5fa0b18616a613c18c4e786c86cd5767579b52129259dece25df",
+      "output_sha256": "ad5cbfa9d2713f91a5eb68d5f63506415492481738600f588efdc934e883a352"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0007.parquet",
+      "rows": 68059,
+      "duplicate_molecule_key_rows": 40950,
+      "ordered_keys_match": true,
+      "panel_sha256": "c698a12c4f962f8ffbc03dd8d7ac50030a1155cde0c55441159d91af90382b78",
+      "sidecar_sha256": "2802d9376c2b682f09bc8b90f873d6ad26b1038ccb8c6839babbac8209236c29",
+      "output_sha256": "44cb02c834c5029e95f79b6a145fadbdd1efde633d6c21575b1936b310d44ec3"
+    },
+    {
+      "part": "p02",
+      "file": "train2-0008.parquet",
+      "rows": 62681,
+      "duplicate_molecule_key_rows": 37234,
+      "ordered_keys_match": true,
+      "panel_sha256": "34fbb5032f0896f5b4a41a31b84a7a28b49539600d8a2fbecfb9197330bfa532",
+      "sidecar_sha256": "fa04f5206471e3f827555d1d6f2918305df51a007bf7df66e230c9a06c07d508",
+      "output_sha256": "8a0aba33c1a207423b3ab3aea312be26f6508f5d55fc8de0be406dac58c505db"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0000.parquet",
+      "rows": 59427,
+      "duplicate_molecule_key_rows": 37276,
+      "ordered_keys_match": true,
+      "panel_sha256": "1ea2a6295653d1a77c7b6f6406308df41135ced797720566da02a69511b9c87a",
+      "sidecar_sha256": "205c614d69326f786c64af870f75b36f0b18e4115feb0adfb905e5d02991c2b4",
+      "output_sha256": "f577cd4bb5b9756cf19ed5b417bc2f3d7e82465a752e20e23859c604fc06cd85"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0001.parquet",
+      "rows": 63351,
+      "duplicate_molecule_key_rows": 38756,
+      "ordered_keys_match": true,
+      "panel_sha256": "f7d403423863f29bdb4226fd766278122f49f5afe51ef0ae59a111789abbafef",
+      "sidecar_sha256": "083a9f54b1022582fe776b59cb893a418e37f55d611cee622df9215e111b98c9",
+      "output_sha256": "de060af379b864a6cf21d0a0dbf6a2004a745832dbda249bd51307fcd0e3fd1f"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0002.parquet",
+      "rows": 51915,
+      "duplicate_molecule_key_rows": 29366,
+      "ordered_keys_match": true,
+      "panel_sha256": "82282fd252645b111d166e3c658521672295ac5ebe8e32a46070988d73f3ffdb",
+      "sidecar_sha256": "04c6d9ffa47847fbb1fa9b25946178ba69272d78299abfdffd3cee338505e10e",
+      "output_sha256": "ee27129ba52cb8d167844a1d507e614b1d40eb66d104e37d74031f807c17a4fe"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0003.parquet",
+      "rows": 68021,
+      "duplicate_molecule_key_rows": 42097,
+      "ordered_keys_match": true,
+      "panel_sha256": "7474d64279b0e44e941e82b17e5c9f2f1abbb5eb9eba567a2075a219003606af",
+      "sidecar_sha256": "00acb476a6f77cbd1b0677bd7b5864b3be31cdcdd447ed9bad1a4269160a3e5c",
+      "output_sha256": "e26bca56737aa0a5e440cc0b4b0e7c4308f8a0892e29043a1b4a4769421990fd"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0004.parquet",
+      "rows": 70971,
+      "duplicate_molecule_key_rows": 45236,
+      "ordered_keys_match": true,
+      "panel_sha256": "2b3a85cf9996a080c6747756de43e72c5ed968be04c4a2b8bbaa8f406740c30e",
+      "sidecar_sha256": "2eb75cdb7482ab67cd4f5a353cfed0b563a4da74c1502e670aedf76f0d0343a1",
+      "output_sha256": "c1e01f1a4a35ae5606435cc6f23b39a325e622e37e48a7c3698474ce6565dd69"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0005.parquet",
+      "rows": 52256,
+      "duplicate_molecule_key_rows": 30702,
+      "ordered_keys_match": true,
+      "panel_sha256": "2ffc8f33aec3444d93c184dcd621c98941c6c3a027723f4de0a4490365f68ab4",
+      "sidecar_sha256": "973b5c884da074fdd90de92d02d21fb3f1c95cd6cc90bc5c1680572714927c84",
+      "output_sha256": "d56e829ccab46b2da58e9cb59790f15d12d376b84d3dc9cb711e7da0b09d0108"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0006.parquet",
+      "rows": 49492,
+      "duplicate_molecule_key_rows": 29115,
+      "ordered_keys_match": true,
+      "panel_sha256": "cb5e13cae618aecea451d81c720cc85a68de2e6914e4ea227c839a893bbfe1c4",
+      "sidecar_sha256": "c53c8b592dd805015ec4573980ee19e1ada32d804b6cc6896b1986a5000d48a0",
+      "output_sha256": "5eec4bc62bd8c552dfd6ad0c4d389ee9f2e784d5f19f4c0176dbe271b9dc0ca4"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0007.parquet",
+      "rows": 75682,
+      "duplicate_molecule_key_rows": 45204,
+      "ordered_keys_match": true,
+      "panel_sha256": "8b2a9cbadfad41c9819d9b4c16a17733884302fbca8985c895a7db94c12320d0",
+      "sidecar_sha256": "5b636d94b3836484b842c6c3fe83503c76d1ea7ea953a8a30fa9621f8541650e",
+      "output_sha256": "470e1a5313418a0869e288a04e51946ee86fe21d07bdf88a7e71fe86bdde9335"
+    },
+    {
+      "part": "p03",
+      "file": "train3-0008.parquet",
+      "rows": 59596,
+      "duplicate_molecule_key_rows": 36063,
+      "ordered_keys_match": true,
+      "panel_sha256": "b310c15f51d6c080ca9afc802a939219293c63ea17e443ab3d5dae16cb1541f2",
+      "sidecar_sha256": "583b5db323cc1b181a02cdfbe8605a9bbccbe6fdf3eabd1acee97db2782508dc",
+      "output_sha256": "39ede70243f3425231233210a5f7473cf34e8883542b2c3aaea8ba7f43f69a58"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0000.parquet",
+      "rows": 73912,
+      "duplicate_molecule_key_rows": 45116,
+      "ordered_keys_match": true,
+      "panel_sha256": "a6997a37bb6d8f460d83bba364af9e69103e217172782bd1e867eb5f9b0458d0",
+      "sidecar_sha256": "9da34f419bf7b094d99c9da34fc288a142d5e6864e22cbd6eb211ad41f6fdef9",
+      "output_sha256": "25f1319533eb87d40e2b4615324e92460a2a33a504eae53fa8bb9549e8ec2136"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0001.parquet",
+      "rows": 64307,
+      "duplicate_molecule_key_rows": 38401,
+      "ordered_keys_match": true,
+      "panel_sha256": "02fa800f702f9bd12b09d9b346dc3110771081f2f794a4118612d57d8759219e",
+      "sidecar_sha256": "0086692c77bfcd60175b63de9ed04eeed9178600a8e172c911d85069f31f29fb",
+      "output_sha256": "3ace2a998b0d3d4c4c2d446a1da7bc341174ef21f65647707446004ab4dd1020"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0002.parquet",
+      "rows": 61411,
+      "duplicate_molecule_key_rows": 38677,
+      "ordered_keys_match": true,
+      "panel_sha256": "1e0ece04907787d640b2322b82f4b2e7eedd6223400da28c73fe8932144b2284",
+      "sidecar_sha256": "32459866f0957a90bb090fcad4426b337000be01314ee9b4dd5937f0f796664e",
+      "output_sha256": "ba57779715103bf8cba30f710a33b429a71fae43c1631986c8367fe79830e7c4"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0003.parquet",
+      "rows": 72047,
+      "duplicate_molecule_key_rows": 44655,
+      "ordered_keys_match": true,
+      "panel_sha256": "22097653f75b1af6541d62af980f0b96bc72e413562ae1f67b080e87e602321c",
+      "sidecar_sha256": "d44c4c2cef8057f41f88426845b67a976f940a6e49d29081371069501c12ece6",
+      "output_sha256": "02914049cde1c3d79061485191205451a30de28691dd7e35f333be96bf431053"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0004.parquet",
+      "rows": 66214,
+      "duplicate_molecule_key_rows": 40790,
+      "ordered_keys_match": true,
+      "panel_sha256": "dce804ea8ba0101a38cfeb88762eae045d49a650d837c08132b238b050b75636",
+      "sidecar_sha256": "6ad07592a724b894291c3eb7c0bc9e3dea61664b3f3718450ff24bf66a461ed3",
+      "output_sha256": "b30a7ddd6faddbf2a5545a1e9d7f9b84a7f639362564431f80de173183925291"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0005.parquet",
+      "rows": 72649,
+      "duplicate_molecule_key_rows": 46685,
+      "ordered_keys_match": true,
+      "panel_sha256": "89d00f7487e51a8936b076849538d03a670b29f66eb6eef4b49280cc4a05a8d6",
+      "sidecar_sha256": "75c3cdabd973911a4bb282703aafc13b7d74323bfd636eee3f4fc9e56930e721",
+      "output_sha256": "86c57e10b26bb4c380b67390446cb7469a5090fe73474916f9e0ff13f1853361"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0006.parquet",
+      "rows": 50440,
+      "duplicate_molecule_key_rows": 30280,
+      "ordered_keys_match": true,
+      "panel_sha256": "abd9a2c33b553fec8d0dee2aab2f25dec886f8fcb571305561d008efd47bc40a",
+      "sidecar_sha256": "359527cd7aa09ef7ef1176eb046f02d773f1239f3da42a93d0511d186698abf6",
+      "output_sha256": "b834a7bd894cf8e24677b0049f087fba581bcad3512dc78b511aec00c09ef44b"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0007.parquet",
+      "rows": 61871,
+      "duplicate_molecule_key_rows": 37190,
+      "ordered_keys_match": true,
+      "panel_sha256": "7f78ea4169521754bf0196f95d8628684e520a94d6d80c3a89ea4178674c8dcc",
+      "sidecar_sha256": "37aa0b6188544f02a4e96fceeaa6bd1296e6ff3b314d6ebf835b5a3492d4a230",
+      "output_sha256": "1a7782d566ed8f1c17f899476bf5bb32fd3b85163147893ec564c11ec683e563"
+    },
+    {
+      "part": "p04",
+      "file": "train4-0008.parquet",
+      "rows": 66826,
+      "duplicate_molecule_key_rows": 41273,
+      "ordered_keys_match": true,
+      "panel_sha256": "c7cdb450433f711089e44441db07c1c1bc60ae9abaec63d870be8d60a69b34bf",
+      "sidecar_sha256": "ca46a7ab5f4d8cc2a0079f5260d6ef659f27f1dbda9cbf801b6911b737764205",
+      "output_sha256": "c0aa3b988d64f1da6796f166866aa43f62115faa13e045122aa50a8575a46485"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0000.parquet",
+      "rows": 57898,
+      "duplicate_molecule_key_rows": 35967,
+      "ordered_keys_match": true,
+      "panel_sha256": "a8d993855a090009203ba4ae325a5fff71134f29f31dd08bbc77d2b12deab8ec",
+      "sidecar_sha256": "655768875802a2c34feeca657564c37cad1b3324e57934813a9a4ebf66ad739b",
+      "output_sha256": "10d38d79c7339c47fb3d36813aaa9d32a4005a5d0010cfbcb44874ccb00aa298"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0001.parquet",
+      "rows": 57631,
+      "duplicate_molecule_key_rows": 36136,
+      "ordered_keys_match": true,
+      "panel_sha256": "3b587beeda3480a0f10b7614bee7b0d4fe46f5f677cd1eadae658116e88c8294",
+      "sidecar_sha256": "8e12bc2a61bf3652cd6be4ce0f94481562807277d4bdcc899bf5907a411819de",
+      "output_sha256": "da0f83928e77d5ce3d27f8a67f164caa4000e9897636aa9236345a74cc8aaeee"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0002.parquet",
+      "rows": 78922,
+      "duplicate_molecule_key_rows": 49733,
+      "ordered_keys_match": true,
+      "panel_sha256": "77faa7328d622d06b599c46a1ed6a43755668b95753a4f8f0d64230e66e370fe",
+      "sidecar_sha256": "5220b1b98c8342ff850883711e68e0a2850db485161e86a1ecff979f62739d6f",
+      "output_sha256": "a4b7f91570675936c6858383e79ada837f118d00c40ea65c621e50df9ce52d0a"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0003.parquet",
+      "rows": 69926,
+      "duplicate_molecule_key_rows": 42144,
+      "ordered_keys_match": true,
+      "panel_sha256": "00afc98f7f0593a90f7733666dbc652a76ed1f860c07d61ecc7cb16c98efd60a",
+      "sidecar_sha256": "301dd48e4bc50e98fd984a19d8c699702278b9b730230efe4472e18caa116c5d",
+      "output_sha256": "343d264186ec3ff588c342164fef44321b494d3269926df5db51a00f678b7de4"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0004.parquet",
+      "rows": 56657,
+      "duplicate_molecule_key_rows": 32004,
+      "ordered_keys_match": true,
+      "panel_sha256": "7999ee983ab3c1312b6792ff73f192b1af884ced6b584e7d1a71a42ef09d8d8f",
+      "sidecar_sha256": "10cacfbcc7024ed375fc0cf9a7db4a903bcaf9cbd967070d6ff391311e27fda9",
+      "output_sha256": "4d925aa4be1b148cc58a8d688b2d9a36e7132a626c73dd9ace32f7e111319d1b"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0005.parquet",
+      "rows": 59930,
+      "duplicate_molecule_key_rows": 35839,
+      "ordered_keys_match": true,
+      "panel_sha256": "9db30a35dee39d703d46b839616e4e6df22b8e476eee961884f30f641e9a9f3b",
+      "sidecar_sha256": "94f760f040452676e5b870db327acb04b75a49d46b15008d044e90f2120b3615",
+      "output_sha256": "a70c0e2c411edfc50ac8ed60b7feb99fd6e3d89c7133144984e846e51375886e"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0006.parquet",
+      "rows": 61496,
+      "duplicate_molecule_key_rows": 36268,
+      "ordered_keys_match": true,
+      "panel_sha256": "92fa6dfaba1346f20efd875adc12d8f24522af16292f373ecd23ae16f410e1a0",
+      "sidecar_sha256": "f1096654243dbff7cbe9767b48b29a7756772cb04cf0af6c467eda273c041b1c",
+      "output_sha256": "2996e65b75a44a490781b1d40babd1a1223e3b3971260f1867335fbcbac102df"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0007.parquet",
+      "rows": 62434,
+      "duplicate_molecule_key_rows": 36324,
+      "ordered_keys_match": true,
+      "panel_sha256": "239324c4bab4d135afe402c1895c753f7c73f43998e90e4e8b312e858ed408ab",
+      "sidecar_sha256": "a4cc5c3507367ef716c8f2f977eace209bd51255b22e228c791c1fc2ffd6d9b4",
+      "output_sha256": "085c0f2f9b81be62bf223954a17cf20ba6be050be70c335378931681fdd76f3a"
+    },
+    {
+      "part": "p05",
+      "file": "train5-0008.parquet",
+      "rows": 57372,
+      "duplicate_molecule_key_rows": 32569,
+      "ordered_keys_match": true,
+      "panel_sha256": "5b46c63e1db58b3d685d3c37718e1e0d648a4f075ab9479ec1072bcac7ebfe08",
+      "sidecar_sha256": "ba7eeafdb2b25ce4c394172d1cf0fdbf5a5b3079cf7d655c587c7e9076612c94",
+      "output_sha256": "81038f583e252a247602cbec855957e8fff193c6663a40d9fe82a38a83434e07"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0000.parquet",
+      "rows": 61898,
+      "duplicate_molecule_key_rows": 39421,
+      "ordered_keys_match": true,
+      "panel_sha256": "5b3dd5f336c1cc1546578c57fec91008ad0e59e71a8ca6015d100d522f05ce78",
+      "sidecar_sha256": "6e6988fa24d29c16e6d3ffeced37981690febcc4133625afe948ee71d934a3dd",
+      "output_sha256": "ace38a147e6a1b662eeca98c700f248faa014051a1eb5c422c5f474f5eea8334"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0001.parquet",
+      "rows": 46942,
+      "duplicate_molecule_key_rows": 28887,
+      "ordered_keys_match": true,
+      "panel_sha256": "122a884e2f5e6899fd0de1e1103d799588c8afed829994233fbf02476c75ef0f",
+      "sidecar_sha256": "786b07fbd2036d7cbbfd05bf3c270c245add30ea01025e57856e14468cba1736",
+      "output_sha256": "638fc605926b2cd9aa78cea5b937567da51f2e066a79076c9cb4d14ca64eaf58"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0002.parquet",
+      "rows": 53127,
+      "duplicate_molecule_key_rows": 32494,
+      "ordered_keys_match": true,
+      "panel_sha256": "06fdcb1b3d913ae5b21a39f100a23342aa833fbf329adc930de9614c14a8b24b",
+      "sidecar_sha256": "e62b8bd3f05bd8d4c7937177b247e8b4fe0603ede721031f308dbea19fa703e6",
+      "output_sha256": "0866f7f81c1f804176f4d6544b3f15ec92e405f37e0d4cc5f97f63fce42d0fc0"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0003.parquet",
+      "rows": 80663,
+      "duplicate_molecule_key_rows": 48588,
+      "ordered_keys_match": true,
+      "panel_sha256": "70736e08cdde6b58ebfff7e7641648d7ae373911deea213ede41b72599c479a5",
+      "sidecar_sha256": "01758abdf83d4f3537b8ce6f608e71aedf5a7198d8649b12c1b510e4fc8991d2",
+      "output_sha256": "c6b03fb7fa1742483f32b5e19b3773054e42022531bc47b672482ab168388212"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0004.parquet",
+      "rows": 65648,
+      "duplicate_molecule_key_rows": 38397,
+      "ordered_keys_match": true,
+      "panel_sha256": "ce3fe5380594be559b81d27c11a737778ea593ec7f95748f5b93a1bf3b9d5d9b",
+      "sidecar_sha256": "fcfd6325fbbd26b896796b0aafc1aec02a361637b057776783207795d562b616",
+      "output_sha256": "e146244683cd38216ba81401ec2f0c2e21f49e1accd03cd5c301bf9f8fb862fb"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0005.parquet",
+      "rows": 76053,
+      "duplicate_molecule_key_rows": 46351,
+      "ordered_keys_match": true,
+      "panel_sha256": "4b0147cb5af9ed3ef46a5a6cb22150198d7057a0f0423849f7e7805fff1b7efc",
+      "sidecar_sha256": "c44aea7e58f22f6888e11e8a0a276c9785b4eccd5cba5287bd8a104cf52871e3",
+      "output_sha256": "69d6a398acbfcfa2b4b5711d6daf334711a05fd01b450027763d2306b482d8b2"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0006.parquet",
+      "rows": 68254,
+      "duplicate_molecule_key_rows": 41385,
+      "ordered_keys_match": true,
+      "panel_sha256": "a9f4ffae561acd734e5ef7873d90819f0d6938422575f3e73add8e8347178514",
+      "sidecar_sha256": "d7b914224d0fc5a96049151a4dedd627837268ea4f790cb021447630b18c7568",
+      "output_sha256": "46c6ac82c334907e817c7ba3a78a4e46f3889ca4fee418786d185f9505e545ef"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0007.parquet",
+      "rows": 59620,
+      "duplicate_molecule_key_rows": 35767,
+      "ordered_keys_match": true,
+      "panel_sha256": "585b17d77b72e51447e652ac2ba90404549f0a450184dcaeb3c97d77b90b5bc7",
+      "sidecar_sha256": "a53b59ce50780027f1b42c72ed5c820a16f603da95424583800686c2beaddcd9",
+      "output_sha256": "7c647c166ba2b2c32d842270bc3ab38ee285d99d460dd59c777084cb44e43569"
+    },
+    {
+      "part": "p06",
+      "file": "train6-0008.parquet",
+      "rows": 64667,
+      "duplicate_molecule_key_rows": 39826,
+      "ordered_keys_match": true,
+      "panel_sha256": "1b5f59d4cec972611851913e81f371ced72846ed79cd17a4d50281fd52d24c90",
+      "sidecar_sha256": "3a33ad2504e436538e32facebff3d415f425a870dbd71195e571c5e14db7297d",
+      "output_sha256": "18e06f7eaf1e6a1b645a1238afc5fe541f7babc7ca4f31d1ccd96091e7e80152"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0000.parquet",
+      "rows": 65966,
+      "duplicate_molecule_key_rows": 41348,
+      "ordered_keys_match": true,
+      "panel_sha256": "1eec7deda207d56e5f926d5d0bcc5741553572d29f6a7507a9032906fbbd305c",
+      "sidecar_sha256": "041cd102ba4544cea1391afab2e11bfb191119fb2b0c1b96820f2dacaed9177c",
+      "output_sha256": "f27f290f4658c4167554f03e9fe262763a90d91397a216e4293cfc2f33a84084"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0001.parquet",
+      "rows": 60524,
+      "duplicate_molecule_key_rows": 35772,
+      "ordered_keys_match": true,
+      "panel_sha256": "0c06ca45b3ca1b50124acc1c7a01c7eea0c6e948c3d0e5aa01209c8c8ec78925",
+      "sidecar_sha256": "4544a01e97766b57e0d0baaf21552a6209173a8970000912b9664723383419ca",
+      "output_sha256": "5f3abb3848a54592eb23d2aca169c8164e41bcf2485e713730419eed60149c41"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0002.parquet",
+      "rows": 57599,
+      "duplicate_molecule_key_rows": 34442,
+      "ordered_keys_match": true,
+      "panel_sha256": "3af2b8c41707fe6ef36896b4d3e5020f5c3fe60e8d3ac5fd6c75a42dc2267244",
+      "sidecar_sha256": "286ad6d8bbde120e41fee52e42a3e3e970fee114d2a0c7eba29f6f202b830792",
+      "output_sha256": "7dab3b3d497445ab2dce398b4df7afa455ad98a2cf1b938ac7dbbf9eea58309a"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0003.parquet",
+      "rows": 68615,
+      "duplicate_molecule_key_rows": 43449,
+      "ordered_keys_match": true,
+      "panel_sha256": "3fbdc04e05cb27f09a6252648635b1791be537ed1d0439d20efcf19e106045aa",
+      "sidecar_sha256": "0b82edf0dc05ba5e355a66e7fbd26388c972b84e688ab46179ffed5e7e7b6b65",
+      "output_sha256": "5088a62a17390e1917125987694d58266c2af7516b6c3b1e24b1d2a68a063710"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0004.parquet",
+      "rows": 66969,
+      "duplicate_molecule_key_rows": 40892,
+      "ordered_keys_match": true,
+      "panel_sha256": "c1ef84ab761e9172029585c2f51ba497e52bd35d1c0924f7f1b0f425907da538",
+      "sidecar_sha256": "e7d36c535e223c95e80f76baf19e1fe0b3eb4338c40df3d9ab5424bb66ca4567",
+      "output_sha256": "b724cab52dc8707c8d4676cba26032a1405eebc0ffd27a7202264517fbc1613c"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0005.parquet",
+      "rows": 56092,
+      "duplicate_molecule_key_rows": 34871,
+      "ordered_keys_match": true,
+      "panel_sha256": "a54dbb6b21cf3cb37f8e8b18f90b8bd153c659e979d6b4ca5fc245d6ca261b9d",
+      "sidecar_sha256": "1dcfb740f39652f1c6b3c1c2b5332493b79f71fc63338ab07bf4cc20fbbaa4a4",
+      "output_sha256": "1a66d6b79d136e4118a325a51e65edd8ecd010780ee3aebc65ba52a0a5d7f603"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0006.parquet",
+      "rows": 58778,
+      "duplicate_molecule_key_rows": 35428,
+      "ordered_keys_match": true,
+      "panel_sha256": "582d5dfe088c70360f0aaad389b4464fec35b1228473e793250394c683aeea2d",
+      "sidecar_sha256": "093012f70d731beba3be9939e1c40764aa6f424bcb2c74c2c9decb95d94620f5",
+      "output_sha256": "a5a75c294700ecfbbd388f661a65f7053777034308de94498b90311b502c5348"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0007.parquet",
+      "rows": 71741,
+      "duplicate_molecule_key_rows": 42631,
+      "ordered_keys_match": true,
+      "panel_sha256": "7fcc40e0527f3719221b8c7b95c155e52f0acbe8b6cf133e8c15f17ca4893685",
+      "sidecar_sha256": "9787e3d17f929cc3dda6143a5e364903da523e910b52f81cca6438320e9ecc34",
+      "output_sha256": "8db9b82f392578b30bfd36a17c8e7b9a8953fb0add4f5ad31133ed039c6d4b7d"
+    },
+    {
+      "part": "p07",
+      "file": "train7-0008.parquet",
+      "rows": 67958,
+      "duplicate_molecule_key_rows": 42095,
+      "ordered_keys_match": true,
+      "panel_sha256": "ed4caf4dea819b98df910d53fb129b7ccbbe5a98c8d607d1caf49a49db318a09",
+      "sidecar_sha256": "f7218fb3dd1c219050106219d4fb042958eb3e7888ca21424fb8ca1deb2dfbcb",
+      "output_sha256": "429b971929d90e6498b26dfa86a696ba80fa726d4f0d322a18edef621f4974fb"
+    }
+  ]
+}

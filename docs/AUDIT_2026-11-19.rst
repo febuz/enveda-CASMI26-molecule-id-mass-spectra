@@ -5721,3 +5721,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Pre-registered point predictions:** Spearman −0.55 against the outcome (−0.60 from V24 on), and all 7 window misses were low.
   * **Decision:** FRESHDEV and R3 deltas are non-predictive for slot selection.
   * **Post-hoc hypothesis, to be pre-registered before use:** the FRESHDEV class-2 delta alone ranks outcomes with Spearman 0.87 and 8/8 signs; class 3 gives 0.01. Counterexample: V26c.
+
+* *V31D scored 0.325; fixed-pool CAS9 preparation continues* (Codex, 01-12, 07:47 UTC; issue #16).
+
+  * Official ref 59179053 is COMPLETE with public MRR 0.325. Delta against V26e 0.381 is -0.056 (-14.70%); outside the preregistered [0.39;0.45] window. No promotion. The V27g official score remains unavailable; its withdrawn status must not be replaced by an inferred score.
+  * Live CAS9-30M-ep80 status: last completed epoch 57/80; best partial checkpoint epoch57 with dev_sel 0.7236195516. Repeated training-selection metric only; no official or independent end-to-end gain. Long training was not changed.
+  * Read-only audit of existing CAS9 sidecars: 36 of 72 panel files have sidecars; p01/p03/p04/p07 have nine missing files each. All36 existing parent hashes match. Six files are below99% finite CAS9 row coverage. This concerns the next CAS9 experiment, not the V31D loss (V31D has no CAS9).
+  * Data preparation with the unchanged hash-verified provider is launched on node2 at nice19, workers4, no GPU, filling only missing files in p01/p03/p04/p07. No fitting, no metric selection and no competition submission. Keep all queries in the denominator; missing features must preserve the baseline via zero residual. Evidence: reports/continue_20261201/.
+
+  * C1 preparation completed at 08:08 UTC:72/72 sidecars,4,608,961 rows, all parent hashes and ordered keys verified. All72 files have repeated (mid,cand_key), so the new export is keyed by (panel_sha256,panel_row). The original files are preserved.16 queries have no retained peaks and must retain the baseline without leaving the denominator. All1800 raw query identities are in the CAS9 exclusion set; canonical aliases remain a separate check. No model-quality result or new submission is claimed. Evidence: reports/continue_20261201/completion.json, fold_audit.json and row_alignment_manifest.json.

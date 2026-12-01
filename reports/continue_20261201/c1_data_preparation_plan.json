@@ -1,0 +1,21 @@
+{
+  "prepared_utc": "2026-12-01T07:52:58.444305+00:00",
+  "stage": "data_preparation_only",
+  "scope": "Complete existing fixed R3 panel sidecars with the immutable CAS9-30M-ep8 provider. No tuning, validation-score selection or official submission.",
+  "source": "/mnt/pmem1/casmi26/src/r3_feature_provider.py",
+  "expected_provider_sha256": "5556462b71a1cda1c0d274facc7688a35a41124d9c8a76cf27aa698a27c1bcfd",
+  "checkpoint_sha256": "7687da0f51c2cd626eb05359fda1892eb70d3ca6f3884ab793505ce92a7ceddb",
+  "parts": [
+    "p01",
+    "p03",
+    "p04",
+    "p07"
+  ],
+  "baseline": "V26e fixed recipe and previously generated panels; no quota use",
+  "workers": 4,
+  "nice": 19,
+  "existing_sidecars_preserved": true,
+  "missing_feature_rule": "Keep all queries in denominators; zero correction preserves baseline for unscorable queries; report missingness explicitly.",
+  "long_training_unchanged": true,
+  "cpu_attention_fastpath_disabled_in_provider": true
+}
