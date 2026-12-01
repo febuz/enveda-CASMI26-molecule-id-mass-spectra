@@ -14,6 +14,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--environment', type=Path, required=True)
     p.add_argument('--extra', type=Path)
+    p.add_argument('--gpu', action='store_true')
     args = p.parse_args()
     rows = [r for r in map(json.loads, args.data.read_text().splitlines()) if r['cohort']=='R3TRAIN']
     if args.extra:
@@ -29,7 +30,7 @@ def main():
     command = [sys.executable,str(args.environment/'ms-pred/src/ms_pred/glacier/predict_smis_joint.py'),
                '--sparse-out','--sparse-k','100','--num-cpu-workers','2','--batch-size','16',
                '--save-dir',str(work/'pred'),'--dataset-labels',str(labels),'--subset-datasets','none',
-               '--checkpoint',str(ckpt),'--gpu']
+               '--checkpoint',str(ckpt)] + (['--gpu'] if args.gpu else [])
     result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=1800, cwd=work)
     (work/'stdout.log').write_text(result.stdout)
     (work/'stderr.log').write_text(result.stderr)

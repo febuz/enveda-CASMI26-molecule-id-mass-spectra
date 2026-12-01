@@ -8,6 +8,7 @@ OUT = HERE/'kaggle'
 OUT.mkdir(exist_ok=True)
 sources = {name:(HERE/name).read_text() for name in ('pilot.py','export_teacher.py','analyze_results.py')}
 bootstrap = '''import hashlib, json, os, subprocess, sys, tarfile
+import torch
 from pathlib import Path
 root = Path('/kaggle/working')
 source = __SOURCES__
@@ -36,7 +37,7 @@ try:
     subprocess.run(['tar','-xf',str(archive),'-C',str(unpack)],check=True)
     teacher = root/'teacher.jsonl'
     upstream = {k:v for k,v in os.environ.items() if k!='PYTHONPATH'}
-    subprocess.run(['/kaggle/tmp/msp/env/bin/python3.12',str(root/'export_teacher.py'),'--data',str(asset),'--output',str(teacher),'--environment','/kaggle/tmp/msp','--extra',str(asset.parent/'extra.jsonl')],check=True,env=upstream,timeout=2100)
+    subprocess.run(['/kaggle/tmp/msp/env/bin/python3.12',str(root/'export_teacher.py'),'--data',str(asset),'--output',str(teacher),'--environment','/kaggle/tmp/msp','--extra',str(asset.parent/'extra.jsonl')]+(['--gpu'] if torch.cuda.is_available() else []),check=True,env=upstream,timeout=2100)
     train_keys = {r['metric_key'] for r in map(json.loads,asset.read_text().splitlines()) if r['cohort']=='R3TRAIN'}
     same_teacher = root/'teacher_same.jsonl'
     same_teacher.write_text(''.join(line+chr(10) for line in teacher.read_text().splitlines() if json.loads(line)['metric_key'] in train_keys))
@@ -56,3 +57,12 @@ notebook = {'nbformat':4,'nbformat_minor':5,'metadata':{'kernelspec':{'display_n
  'dataset_sources':['develuse/casmi26-post-glacier-pilots','develuse/casmi26-ensemble-assets'],
  'kernel_sources':['develuse/casmi26-msp-env'],'competition_sources':[]},indent=2))
 print(OUT)
+
+# CPU compatibility execution has a distinct notebook identity and test status.
+cpu = HERE/'kaggle_cpu'
+cpu.mkdir(exist_ok=True)
+(cpu/'pilot.ipynb').write_text(json.dumps(notebook))
+metadata = json.loads((OUT/'kernel-metadata.json').read_text())
+metadata.update(id='develuse/casmi26-post-glacier-five-pilots-cpu', title='CASMI26 Post Glacier Five Pilots CPU', enable_gpu=False)
+metadata.pop('machine_shape',None)
+(cpu/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2))

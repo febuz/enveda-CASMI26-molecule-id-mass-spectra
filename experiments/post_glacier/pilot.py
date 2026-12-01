@@ -317,6 +317,7 @@ def run_variant(version, records, output, epochs, budget, teacher_path=None, ext
                                         'metric_key': candidate['metric_key'], 'smiles': candidate['smiles'],
                                         'score': score, 'provenance': candidate['provenance']})
     report = {'version': version, 'status': 'prototype_pilot_completed', 'seed': 37,
+              'code_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'seconds': time.monotonic()-started, 'device': str(device), 'rdkit': rdBase.rdkitVersion,
               'epochs_requested': epochs, 'encoder_epochs_completed': len(losses),
               'training_identities': len(train_keys), 'generation': generation,
@@ -348,7 +349,20 @@ def main():
     parser.add_argument('--budget', type=int, default=7200)
     parser.add_argument('--teacher', type=Path)
     parser.add_argument('--extra', type=Path)
+    parser.add_argument('--config', type=Path)
     args = parser.parse_args()
+    if args.config:
+        config = json.loads(args.config.read_text())
+        args.variant = config['version']
+        args.epochs = config['epochs']
+        args.budget = config['model_budget_seconds']
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output/'run_manifest.json').write_text(json.dumps({
+        'data_sha256':hashlib.sha256(args.data.read_bytes()).hexdigest(),
+        'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'teacher_sha256':hashlib.sha256(args.teacher.read_bytes()).hexdigest() if args.teacher else None,
+        'extra_sha256':hashlib.sha256(args.extra.read_bytes()).hexdigest() if args.extra else None,
+        'epochs':args.epochs,'budget_seconds':args.budget,'variant':args.variant},indent=2))
     if rdBase.rdkitVersion != '2026.03.3':
         raise RuntimeError(f'RDKit metric version mismatch: {rdBase.rdkitVersion}')
     torch.set_num_threads(2)

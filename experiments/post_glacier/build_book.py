@@ -32,6 +32,20 @@ contents_end.insert_paragraph_before('132   Vijf eigen modelvarianten na GLACIER
 # Preserve existing front matter and add a precise edition note.
 paragraph = document.paragraphs[10]
 paragraph.add_run('Editie v74 · 1 december 2026\nVijf eigen post-GLACIER-prototypes, hoofdstuk 132')
+# Synchronize the inherited cover table with this edition.
+import re
+for table in document.tables:
+    for row in table.rows:
+        if len(row.cells)<2:
+            continue
+        label=row.cells[0].text.strip()
+        if label=='Versie':
+            row.cells[1].text='Conceptmonografie v74 (vijf eigen modellen na GLACIER)'
+        elif label=='Datum':
+            row.cells[1].text='2026-12-01'
+        elif label=='Omvang':
+            count=sum(len(re.findall(r"\b[\wÀ-ÿ'-]+\b",p.text)) for p in document.paragraphs)
+            row.cells[1].text=f'{count:,}'.replace(',', '.')+' woorden in de hoofdtekst'
 document.core_properties.version = '74'
 document.core_properties.comments = 'Full v73 preserved; chapter132 added. Prototype implementation, no claimed official score gain.'
 settings = document.settings.element
