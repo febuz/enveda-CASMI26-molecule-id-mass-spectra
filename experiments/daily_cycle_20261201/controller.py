@@ -56,37 +56,36 @@ def checked_artifacts(paths, roots, since=None):
     return result
 
 
+def query_submissions():
+    result = subprocess.run([sys.executable, str(Path(__file__).with_name('quota_snapshot.py'))],
+        capture_output=True, text=True, check=True, timeout=180)
+    return json.loads(result.stdout)
+
+
 def verify_submission_refs(references):
     if not references:
         return []
-    from kaggle.api.kaggle_api_extended import KaggleApi
-    api = KaggleApi()
-    api.authenticate()
-    rows = {str(r.ref): r for r in api.competition_submissions('enveda-CASMI26-molecule-id-mass-spectra')}
+    rows = {str(r['ref']): r for r in query_submissions()}
     receipts = []
     for ref in references:
         row = rows.get(str(ref))
         assert row is not None, 'No authenticated Kaggle receipt for '+str(ref)
-        assert str(row.description).startswith('DAILY-CODEX-'), 'Not a daily-worker receipt'
-        stamp = row.date if isinstance(row.date, dt.datetime) else dt.datetime.fromisoformat(str(row.date))
+        assert row['description'].startswith('DAILY-CODEX-'), 'Not a daily-worker receipt'
+        stamp = dt.datetime.fromisoformat(row['date'])
         stamp = stamp.replace(tzinfo=dt.timezone.utc) if stamp.tzinfo is None else stamp
         assert stamp.astimezone(dt.timezone.utc).date() == dt.datetime.now(dt.timezone.utc).date(), 'Receipt is from an earlier UTC day'
-        receipts.append({'ref':str(row.ref), 'status':str(row.status), 'public_score':row.public_score,
-                         'date':stamp.isoformat(), 'description':row.description})
+        receipts.append({**row, 'date':stamp.isoformat()})
     return receipts
 
 
 def existing_daily_refs():
-    from kaggle.api.kaggle_api_extended import KaggleApi
-    api = KaggleApi()
-    api.authenticate()
     today = dt.datetime.now(dt.timezone.utc).date()
     result = []
-    for row in api.competition_submissions('enveda-CASMI26-molecule-id-mass-spectra'):
-        stamp = row.date if isinstance(row.date, dt.datetime) else dt.datetime.fromisoformat(str(row.date))
+    for row in query_submissions():
+        stamp = dt.datetime.fromisoformat(row['date'])
         stamp = stamp.replace(tzinfo=dt.timezone.utc) if stamp.tzinfo is None else stamp
-        if stamp.astimezone(dt.timezone.utc).date() == today and str(row.description).startswith('DAILY-CODEX-'):
-            result.append(str(row.ref))
+        if stamp.astimezone(dt.timezone.utc).date() == today and row['description'].startswith('DAILY-CODEX-'):
+            result.append(str(row['ref']))
     return result
 
 
