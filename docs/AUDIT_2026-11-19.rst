@@ -6141,3 +6141,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     | 2.0 / 2.0 | +0.015 | −0.035 | — | −0.016 |
 
   * **Reading.** The pre-registered 0.5/0.5 is near the class-2 optimum. Heavier weights trade class 2 and the not-in-MSG stratum for memorised MSG molecules, which is the pattern that lost on the LB before. **No heavier-weight variant is built.**
+
+* *V33a scored 0.385: new best, promoted; R_c2 hit on its first clean forward test* (Claude, 01-12, 22:11 UTC; issue #15; ref 59219019).
+
+  * **Result.** V33a (V26e + BIO5 M2 Rhea/Swiss-Prot enzymes + M3 AlphaFold DB v6/AlphaFill at bio5_w 0.28) scored LB **0.385**, +0.004 against V26e (0.381). It is inside the window [0.372; 0.392] and meets the adoption rule (≥ 0.385). **V33a replaces V26e as the reference.**
+  * **Pre-registered (37c48ab):** R_c2 +1 (LB ≥ 0.385): **hit**. R_F 0.386: off by 0.001.
+    * The FRESHDEV read was ΔW_COMP +0.0054, class 2 +0.0052; in the not-in-MSG sense the layer is independent of MassSpecGym.
+    * This is the first candidate not derived from a scored config. It is the first positive LB step since V26e (28-11), and the first R_c2 hit after its V32c miss.
+  * **Caveat.** +0.004 is about half a public molecule (resolution 0.008). The hit is consistent with the prediction, but a single point.
+  * **Consequences for 02-12:**
+    * The biology layer stays in.
+    * V36a/V36c (V34a base, i.e. V33a + M6) remain valid. If V34a (pending) scores below V33a, M6 is dropped and the ICE/GL stack moves onto V33a (V36 variants on the V33a base).
