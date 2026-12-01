@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-01T21:11:38.822775+00:00",
+  "issue": 19,
+  "phase": "paper",
+  "outcome": "waiting",
+  "official_baseline": {
+    "ref": "59042373",
+    "date": "2026-11-28 07:57:10.127000",
+    "description": "V26e-V26a-CSIBayesLogOdds50-FPNetV7-Node2-A5000: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.371-0.389",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.381",
+    "private_score": ""
+  },
+  "relative_two_percent_target": 0.38862,
+  "verified_other_builder_receipts": [
+    {
+      "ref": "59219019",
+      "date": "2026-12-01 18:47:47.880000",
+      "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+      "status": "SubmissionStatus.PENDING",
+      "public_score": "",
+      "private_score": ""
+    },
+    {
+      "ref": "59218818",
+      "date": "2026-12-01 18:40:17.553000",
+      "description": "V34a-V33a-MNXref-M6: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.394",
+      "status": "SubmissionStatus.PENDING",
+      "public_score": "",
+      "private_score": ""
+    },
+    {
+      "ref": "59209792",
+      "date": "2026-12-01 14:06:08.010000",
+      "description": "V32c-V26e-Class2Fit: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.344",
+      "private_score": ""
+    }
+  ],
+  "worker_submission_refs": [],
+  "new_experiment_by_worker": false,
+  "new_release": false,
+  "new_book": null,
+  "new_evidence": "Main e6594da Colab A100 reports; source/remote SHA verification only. Not independently rerun.",
+  "source_reviews_pending": [
+    "chapter129 exact SHA8db5f3d2ccffbd4a8e454ea43edd8f7acb61d16d9109ade24506f42af57ea9ee after1191",
+    "issue27 complete manuscript facts/tables freeze"
+  ],
+  "risk": "HIGH: issue17 guard divergence still OPEN; no own new eligible ranked candidate",
+  "next_step": "Existing reviewer re-review exact chapter129; issue27 author freeze corrected complete manuscript and incorporate V35 stratified evidence with source hashes. Reconcile128-131; only then reviewed append, render and preservation/visual QA. Re-read pending59219019/59218818.",
+  "live_quota": {
+    "used": 3,
+    "remaining": 2,
+    "scope": "Live authenticated limit readback; not a reservation. Recheck before any submission."
+  }
+}
