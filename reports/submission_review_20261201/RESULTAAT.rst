@@ -82,3 +82,11 @@ De bron-GO eist de bestaande canonieke hashes en een volledig groene
 dry-run. Zie release_review.json. Geen officiële inzending is door de
 reviewer gedaan. De uiteindelijke uitvoer-, inzend- en scorestatus worden
 alleen uit verse API-receipts toegevoegd.
+
+Follow-up 22:28 UTC: de officiële API bevestigt V34a/ref59218818 als
+COMPLETE met 0,379, dus -0,006 tegen V33a/0,385. Zie
+official_results_followup.json. Een aanvullende bevroren interactieproef
+op Kaggle CPU is voltooid; INTERACTION_RESULTAAT.rst beschrijft de uitkomst
+en de beperkingen van deze vaste-top60-proxy. Extra effecten van BIO en
+forward-modellen zijn hierin niet volledig optelbaar. De incrementele
+meerwaarde boven BIO blijft onzeker; geen nieuwe promotie of slotactie.
