@@ -53,7 +53,7 @@ if not MM.exists():
     MM.write_bytes(get('https://github.com/mamba-org/micromamba-releases/releases/download/2.0.5-0/micromamba-linux-64')); MM.chmod(0o755)
 REP['micromamba_sha256'] = sha(MM)
 ENVP = T/'env'
-r = sh([str(MM), 'create', '-y', '-p', str(ENVP), '--override-channels', '-c', 'conda-forge', '--strict-channel-priority', *CONDA], env={'MAMBA_ROOT_PREFIX': str(T/'mamba')})
+r = sh([str(MM), 'create', '-y', '-p', str(ENVP), '--override-channels', '-c', 'conda-forge', '--strict-channel-priority', *CONDA], env={'MAMBA_ROOT_PREFIX': str(T/'mamba'), 'CONDA_OVERRIDE_CUDA': '12.2'})   # CUDA builds on a CPU builder
 assert r.returncode == 0, 'micromamba create failed'
 PY = ENVP/'bin/python3.12'; REP['python'] = str(PY); SITE = T/'site'
 r = sh([str(PY), '-m', 'pip', 'install', '--no-cache-dir', *PIP_EXTRA])
