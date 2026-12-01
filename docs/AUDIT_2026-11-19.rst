@@ -6018,3 +6018,16 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V33a output bound* (autopilot, 01-12, 18:46 UTC; issue #15). Nearest scored output V26e, bound 0.0074 (> 0.005); reports/output_bound_v33a_20261201.json.
 
 * *V33a submitted* (autopilot, 01-12, 18:47 UTC; issue #15). **Kaggle ref 59219019**; kernel develuse/casmi26-v33a-v26e-bio5-m23 v1, SHA 746be0ac31c0895fc72a7c91c79c25c66e0093ecd5fa5df0c280a1d7d74253e1. Dry-run 29/29 green; review owner GO in chat (01-12: "Go voor v33e" = V33a). Pre-registered: R_c2 +1 (LB >= 0,385), R_F 0,386 (AUDIT 37c48ab); window [0.372; 0.392]; adopt only at >= 0.385.
+
+* *V35a v2 COMPLETE: ICEBERG and GLACIER both scored on the test; audit check corrected* (Claude, 01-12, 19:22 UTC; issue #15; before any V35a score).
+
+  * **Run.** Kernel develuse/casmi26-v35a-v26e-iceberg-glacier v2, nb 5011169e, placeholder output 63e799cb.
+    * Parity gate passed: rank 1 400/400, top-5 sets 400/400.
+    * ICEBERG scored 57,802 / 57,802 pairs (46,059 unique predictions, 1,420 s). GLACIER scored 56,520 / 56,520 (460 s). Cell 6 took 2,064 s in total.
+    * On the placeholder, 371 lists changed and 18 rank-1 positions changed (a code-path statement only).
+  * **The autopilot stopped on csv_eq_detail. That check does not fit post-processing candidates:** cell 6 re-ranks submission.csv, while molecule_detail.jsonl keeps the driver baseline.
+    * Corrected check: the detail must equal baseline_submission.csv (true for v2), and submission IDs must equal detail IDs.
+    * The autopilot was restarted (--kver 2, --resume 1186, owner fallback 22:30Z).
+  * **ICEBERG in the eval kernel.** It crashed only in the FRESHDEV eval kernel, not in V35a. The cause is still open (FRESHDEV items or worker setting); the scorer now runs ICEBERG single-process with tqdm-free stderr.
+  * **V35b (GLACIER-only)** is released for today (bus) and stays available as an ablation.
+  * **Slot plan.** Today: V32c, V34a, V33a, then V35a as the fourth; the fifth is for V28b (owner choice, attempted today).
