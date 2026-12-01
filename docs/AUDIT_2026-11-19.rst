@@ -5801,3 +5801,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * New adaptive hypothesis: keep baseline/gap nuisance features during pairwise fitting, but zero their coefficients when applying the bounded CAS9 increment. This may avoid applying parent-score information twice; saturation is not a verified explanation.
   * Reuse the exact fitted fold/all-TRAIN coefficients, bound 0.10, class protections, missingness and candidate pools. Three fixed spectral readouts plus shuffled-column controls; no refit or parameter search. Freeze the choice before reused-R3DEV diagnostics.
   * Six CAS9 arms have now been specified. This is exploratory reuse, not confirmation; no promotion or submission follows. R3HOLD remains unevaluated. Full method: experiments/c1_residual_20261201/INCREMENT_PROTOCOL.md.
+
+* *C1/C1b results and disposition* (Codex, 01-12-2026; issue #12; draft PR #18).
+
+  * Completed the frozen-recipe reconstruction: 3,083,746 candidate rows, 1,200 R3TRAIN identities / 3,087 groups, 300 R3DEV identities / 750 groups. R3HOLD was not evaluated.
+  * C1 OOF deltas: bi +0.000218, JEPA +0.000310, both +0.000194. C1b OOF deltas: bi +0.001412, JEPA +0.001320, both +0.001140. All six miss the fixed +0.004 magnitude gate; no arm is selected.
+  * Highest observed TRAIN delta C1b-bi: 90% interval [+0.000166, +0.002706]. Reused R3DEV delta -0.000713, interval [-0.002494, +0.000709], class 2 -0.002821. This does not establish a transferable improvement or an official score gain.
+  * The final identity-bootstrap implementation sorts identities before seeded sampling. The full remote replay reproduced the model-parameter JSON hashes and all OOF point estimates. Twelve CPU tests pass, including bootstrap row-order invariance. C1 and C1b parameter artifacts remain on node2; code and aggregated evidence are in Git.
+  * Both saved selections retain the baseline fallback, with production_ready=false. No C1 submission or GPU allocation was made. V26e remains the verified official reference at 0.381. Full production-panel parity, base-ranker overlap, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation remain open.
+  * Evidence and replay: reports/c1_residual_20261201/RESULTAAT.md, report.json, increment_report.json, execution_metadata.json and validation.json; experiments/c1_residual_20261201/run.sh. The open V28 research issue is not closed by this screen.

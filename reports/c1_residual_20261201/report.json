@@ -1,0 +1,337 @@
+{
+  "protocol": "C1 bounded residual 20261201",
+  "score_scope": "exploratory R3TRAIN identity-OOF, reconstructed E5 recipe",
+  "oof": {
+    "bi": {
+      "queries": 3087,
+      "identities": 1200,
+      "baseline_mrr25": 0.5650041747092714,
+      "candidate_mrr25": 0.5652217022262328,
+      "delta": 0.0002175275169611839,
+      "lo90": 6.347433153360121e-05,
+      "hi90": 0.0003768552790482862,
+      "top1": 0.4667962423064464,
+      "recall25": 0.8088759313249109,
+      "candidate_pool_recall": 0.8684807256235828,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": -0.00011252700844005072,
+          "rr": 0.7850304353579464,
+          "len": 687
+        },
+        {
+          "cls": "class2",
+          "delta": -0.00011846466012487678,
+          "rr": 0.660953649808797,
+          "len": 1200
+        },
+        {
+          "cls": "class3",
+          "delta": 0.0007424759098394513,
+          "rr": 0.34364925492576265,
+          "len": 1200
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 0.0003565370662767102,
+      "within_query_shuffled_cas9": {
+        "queries": 3087,
+        "identities": 1200,
+        "baseline_mrr25": 0.5650041747092714,
+        "candidate_mrr25": 0.5642713382124377,
+        "delta": -0.0007328364968338252,
+        "lo90": -0.0019751182754126225,
+        "hi90": 0.0004422260222319666,
+        "top1": 0.4655004859086492,
+        "recall25": 0.8075801749271136,
+        "candidate_pool_recall": 0.8684807256235828,
+        "class_strata": [
+          {
+            "cls": "class1",
+            "delta": 0.0001651801452726192,
+            "rr": 0.785308142511659,
+            "len": 687
+          },
+          {
+            "cls": "class2",
+            "delta": -0.001592987483132523,
+            "rr": 0.6594791269857894,
+            "len": 1200
+          },
+          {
+            "cls": "class3",
+            "delta": -0.00038680003814106655,
+            "rr": 0.3425199789777822,
+            "len": 1200
+          }
+        ],
+        "class_weighted_dev_proxy_delta": -0.0004900424812859364
+      },
+      "exploratory_gate_pass": false
+    },
+    "jepa": {
+      "queries": 3087,
+      "identities": 1200,
+      "baseline_mrr25": 0.5650041747092714,
+      "candidate_mrr25": 0.5653137463744956,
+      "delta": 0.00030957166522409295,
+      "lo90": 0.00011677658615775782,
+      "hi90": 0.0005187319167171711,
+      "top1": 0.4667962423064464,
+      "recall25": 0.807904114026563,
+      "candidate_pool_recall": 0.8684807256235828,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": -7.145201483040742e-05,
+          "rr": 0.785071510351556,
+          "len": 687
+        },
+        {
+          "cls": "class2",
+          "delta": 3.3500551063480195e-05,
+          "rr": 0.6611056150199853,
+          "len": 1200
+        },
+        {
+          "cls": "class3",
+          "delta": 0.0008037788362159071,
+          "rr": 0.3437105578521391,
+          "len": 1200
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 0.0004309154664238431,
+      "within_query_shuffled_cas9": {
+        "queries": 3087,
+        "identities": 1200,
+        "baseline_mrr25": 0.5650041747092714,
+        "candidate_mrr25": 0.5637462222039931,
+        "delta": -0.0012579525052785034,
+        "lo90": -0.0024566232343252795,
+        "hi90": -0.00013958683303349803,
+        "top1": 0.46485260770975056,
+        "recall25": 0.8072562358276644,
+        "candidate_pool_recall": 0.8684807256235828,
+        "class_strata": [
+          {
+            "cls": "class1",
+            "delta": 0.00036431964102411757,
+            "rr": 0.7855072820074105,
+            "len": 687
+          },
+          {
+            "cls": "class2",
+            "delta": -0.0028673150677861947,
+            "rr": 0.6582047994011355,
+            "len": 1200
+          },
+          {
+            "cls": "class3",
+            "delta": -0.0005773407465290628,
+            "rr": 0.34232943826939416,
+            "len": 1200
+          }
+        ],
+        "class_weighted_dev_proxy_delta": -0.0007999205138921942
+      },
+      "exploratory_gate_pass": false
+    },
+    "both": {
+      "queries": 3087,
+      "identities": 1200,
+      "baseline_mrr25": 0.5650041747092714,
+      "candidate_mrr25": 0.5651984660194254,
+      "delta": 0.00019429131015380422,
+      "lo90": 3.629417968111595e-05,
+      "hi90": 0.00034898263051442806,
+      "top1": 0.4667962423064464,
+      "recall25": 0.8085519922254616,
+      "candidate_pool_recall": 0.8684807256235828,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": -0.00011567766661254297,
+          "rr": 0.7850272846997738,
+          "len": 687
+        },
+        {
+          "cls": "class2",
+          "delta": -0.00013187914596583323,
+          "rr": 0.660940235322956,
+          "len": 1200
+        },
+        {
+          "cls": "class3",
+          "delta": 0.0006979190054721755,
+          "rr": 0.3436046980213953,
+          "len": 1200
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 0.00032856020716339417,
+      "within_query_shuffled_cas9": {
+        "queries": 3087,
+        "identities": 1200,
+        "baseline_mrr25": 0.5650041747092714,
+        "candidate_mrr25": 0.5637400506530656,
+        "delta": -0.0012641240562059105,
+        "lo90": -0.0025388190864738635,
+        "hi90": -9.09654360878799e-05,
+        "top1": 0.4645286686103013,
+        "recall25": 0.807904114026563,
+        "candidate_pool_recall": 0.8684807256235828,
+        "class_strata": [
+          {
+            "cls": "class1",
+            "delta": 0.0002714098366551489,
+            "rr": 0.7854143722030414,
+            "len": 687
+          },
+          {
+            "cls": "class2",
+            "delta": -0.0029456242585953847,
+            "rr": 0.6581264902103264,
+            "len": 1200
+          },
+          {
+            "cls": "class3",
+            "delta": -0.0004617170074793914,
+            "rr": 0.3424450620084439,
+            "len": 1200
+          }
+        ],
+        "class_weighted_dev_proxy_delta": -0.0007752167466689551
+      },
+      "exploratory_gate_pass": false
+    }
+  },
+  "selected_arm": null,
+  "reused_r3dev_selected_arm": null,
+  "reused_r3dev_fixed_arm_diagnostics": {
+    "bi": {
+      "queries": 750,
+      "identities": 300,
+      "baseline_mrr25": 0.5067858231199609,
+      "candidate_mrr25": 0.506867757186652,
+      "delta": 8.193406669109995e-05,
+      "lo90": -0.00041386328321064975,
+      "hi90": 0.0005584054293926461,
+      "top1": 0.4066666666666667,
+      "recall25": 0.7826666666666666,
+      "candidate_pool_recall": 0.88,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": -9.324009324009323e-05,
+          "rr": 0.7322273467273469,
+          "len": 150
+        },
+        {
+          "cls": "class2",
+          "delta": 0.0002081467723882586,
+          "rr": 0.5974710032542849,
+          "len": 300
+        },
+        {
+          "cls": "class3",
+          "delta": 4.330844095953794e-05,
+          "rr": 0.30358471634867185,
+          "len": 300
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 4.2138973695374284e-05
+    },
+    "jepa": {
+      "queries": 750,
+      "identities": 300,
+      "baseline_mrr25": 0.5067858231199609,
+      "candidate_mrr25": 0.5068690707071404,
+      "delta": 8.324758717947575e-05,
+      "lo90": -0.00041576200173785646,
+      "hi90": 0.0005482369852803669,
+      "top1": 0.4066666666666667,
+      "recall25": 0.7826666666666666,
+      "candidate_pool_recall": 0.88,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": 0.0,
+          "rr": 0.732320586820587,
+          "len": 150
+        },
+        {
+          "cls": "class2",
+          "delta": 0.00018034260487820872,
+          "rr": 0.597443199086775,
+          "len": 300
+        },
+        {
+          "cls": "class3",
+          "delta": 2.7776363070480652e-05,
+          "rr": 0.30356918427078283,
+          "len": 300
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 5.1345520664406104e-05
+    },
+    "both": {
+      "queries": 750,
+      "identities": 300,
+      "baseline_mrr25": 0.5067858231199609,
+      "candidate_mrr25": 0.5068641188152321,
+      "delta": 7.829569527106209e-05,
+      "lo90": -0.00041611662906384524,
+      "hi90": 0.0005534076851257541,
+      "top1": 0.4066666666666667,
+      "recall25": 0.7826666666666666,
+      "candidate_pool_recall": 0.88,
+      "class_strata": [
+        {
+          "cls": "class1",
+          "delta": -9.324009324009323e-05,
+          "rr": 0.7322273467273469,
+          "len": 150
+        },
+        {
+          "cls": "class2",
+          "delta": 0.0001958918704274743,
+          "rr": 0.5974587483523242,
+          "len": 300
+        },
+        {
+          "cls": "class3",
+          "delta": 4.646741437022759e-05,
+          "rr": 0.3035878753220826,
+          "len": 300
+        }
+      ],
+      "class_weighted_dev_proxy_delta": 4.1425428679096734e-05
+    }
+  },
+  "holdout_opened": false,
+  "baseline_top1": 0.4667962423064464,
+  "baseline_recall25": 0.8072562358276644,
+  "missing_cas9_rows": {
+    "cas9_bi": 6505,
+    "cas9_jepa": 6505
+  },
+  "query_feature_coverage": {
+    "cas9_bi": 0.9902818270165209,
+    "cas9_jepa": 0.9902818270165209
+  },
+  "seconds": 129.10715868198895,
+  "training_identities": 1200,
+  "training_cohort_identities": 1200,
+  "crossfit_scope": "Residual learner only. Original frozen experts are not retrained inside these folds; their training-identity overlap is not yet certified.",
+  "promotion_allowed": false,
+  "blockers": [
+    "Production-panel parity",
+    "Canonical alias exclusions",
+    "Base-ranker training identity overlap audit",
+    "Unopened independent confirmation identities",
+    "GPU/autocast training-reference parity",
+    "Spectrum-swapped control"
+  ],
+  "official_submission": false,
+  "code_sha256": "a973d30595ee071a4a02bc71567a436be18ecffa386878fc08b63607868a2992",
+  "full_remote_report_sha256": "6ad9de0fb295e3b9f2bdcc074826f22a6ef77542be2ed7e2817ba7e54467115f"
+}
