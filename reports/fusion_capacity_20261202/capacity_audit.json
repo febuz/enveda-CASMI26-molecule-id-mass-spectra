@@ -1,0 +1,89 @@
+{
+  "issue": 36,
+  "scope": "Reused DEV fixed V26e top60; no class1, no new model inference; oracle is NOT deployable",
+  "input_manifest": {
+    "issue": 15,
+    "purpose": "exploratory identity-grouped production-replay audit",
+    "files": {
+      "v35_base.parquet": {
+        "sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+        "bytes": 835702
+      },
+      "scores_ice.jsonl": {
+        "sha256": "21dc8591618a2a364b58452324ec833756a1212dcfbdda5dea8141a2e4721da9",
+        "bytes": 9468515
+      },
+      "scores_gl.jsonl": {
+        "sha256": "8503a311459e00e8476a0b5e922ce1b68baef0b124304601b245e110bdbc31c7",
+        "bytes": 8029112
+      }
+    }
+  },
+  "groups": 600,
+  "identities": 300,
+  "rdkit_status": "No chemistry recomputed; labels and identity keys inherited from frozen input",
+  "black_status": "Exact-key non-MSG is NOT catalogue-black or scaffold-disjoint proof",
+  "denominator": "All 600 expected cached groups retained; no assertion about queries omitted upstream",
+  "results": {
+    "class2/all": {
+      "groups": 300,
+      "identities": 300,
+      "truths_in_pool": 267,
+      "truths_absent_from_pool": 33,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.89,
+      "baseline_recall25": 0.8566666666666667,
+      "baseline_mrr25": 0.6150375792265347,
+      "formula_slot_oracle_mrr25": 0.8791666666666667
+    },
+    "class2/msg": {
+      "groups": 192,
+      "identities": 192,
+      "truths_in_pool": 177,
+      "truths_absent_from_pool": 15,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.921875,
+      "baseline_recall25": 0.8958333333333334,
+      "baseline_mrr25": 0.6777686502320853,
+      "formula_slot_oracle_mrr25": 0.91015625
+    },
+    "class2/non_msg": {
+      "groups": 108,
+      "identities": 108,
+      "truths_in_pool": 90,
+      "truths_absent_from_pool": 18,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.8333333333333334,
+      "baseline_recall25": 0.7870370370370371,
+      "baseline_mrr25": 0.5035156752166668,
+      "formula_slot_oracle_mrr25": 0.8240740740740741
+    },
+    "class3/all": {
+      "groups": 300,
+      "identities": 300,
+      "truths_in_pool": 229,
+      "truths_absent_from_pool": 71,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.7633333333333333,
+      "baseline_recall25": 0.6833333333333333,
+      "baseline_mrr25": 0.3681966473985824,
+      "formula_slot_oracle_mrr25": 0.7552083333333334
+    },
+    "class3/msg": {
+      "groups": 192,
+      "identities": 192,
+      "truths_in_pool": 159,
+      "truths_absent_from_pool": 33,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.828125,
+      "baseline_recall25": 0.7447916666666666,
+      "baseline_mrr25": 0.4450826388586402,
+      "formula_slot_oracle_mrr25": 0.8180338541666666
+    },
+    "class3/non_msg": {
+      "groups": 108,
+      "identities": 108,
+      "truths_in_pool": 70,
+      "truths_absent_from_pool": 38,
+      "pool_recall_and_free_ranking_oracle_mrr": 0.6481481481481481,
+      "baseline_recall25": 0.5740740740740741,
+      "baseline_mrr25": 0.23151044035847956,
+      "formula_slot_oracle_mrr25": 0.6435185185185185
+    }
+  }
+}

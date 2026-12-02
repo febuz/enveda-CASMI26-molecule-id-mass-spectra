@@ -1,0 +1,47 @@
+{
+  "status": "arithmetic meta-audit of existing evidence; no new model test",
+  "inputs": {
+    "v39_verdict.json": {
+      "sha256": "624414b1a57bf177eacb414f1cb572688c254bcc173d3a0b4c2d83ec3af2cab4",
+      "source": "workspace artifact; no committed provenance inferred"
+    },
+    "v39b_verdict.json": {
+      "sha256": "60db06494a2ca06dbd8879ceb80a10fbc39b5e645a08a307f0a34ab3e9bedd7c",
+      "source": "workspace artifact; no committed provenance inferred"
+    },
+    "v39c_verdict.json": {
+      "sha256": "aaef3081a35622bbdaadda84339127335c785d8c2d84cb2c239e3a7dd6c03400",
+      "source": "workspace artifact; no committed provenance inferred"
+    },
+    "v39b_deep_levers_eval.py": {
+      "sha256": "a4705d0bb58ebb45d548dba557ef1661244c4a3631c7bb96cc0dcb57d035d9e3",
+      "source": "read-only source inspected; bootstrap() independently resamples each class"
+    },
+    "v39c_combo_eval.py": {
+      "sha256": "19960c5778448753dca3e9d4beec13bd666c894168b1941e3e8e0ec33854f429",
+      "source": "read-only source inspected; bootstrap() independently resamples each class"
+    }
+  },
+  "implied_baselines": {
+    "v39": {
+      "min": 0.332015,
+      "max": 0.332016
+    },
+    "v39b": {
+      "min": 0.329812,
+      "max": 0.329812
+    },
+    "v39c": {
+      "min": 0.330926,
+      "max": 0.330926
+    }
+  },
+  "v39c_same_run_interaction": {
+    "pooling_alone": 0.002961,
+    "idf_alone": 0.005135,
+    "combined": 0.004932,
+    "interaction_joint_minus_single_gains": -0.003164,
+    "extra_pooling_given_idf": -0.000203
+  },
+  "warning": "Rounded aggregates only; no interaction CI or cross-run causal attribution possible"
+}

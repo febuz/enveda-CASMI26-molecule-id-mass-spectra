@@ -10163,5 +10163,25 @@
     "notes": "72/72 sidecars; 4608961 rows; all source-row keys verified. 16 queries with empty preprocessed spectra retain baseline. 1800 raw query identities excluded from CAS9 training; canonical aliases not yet audited. All72 files contain nonunique (mid,cand_key); join on (panel_sha256,panel_row).",
     "updated_utc": "2026-12-01T08:10:42.361825+00:00",
     "source_code_path": "experiments/c1_preparation_20261201/row_keyed_sidecars.py"
+  },
+  {
+    "recorded_utc": "2026-12-02T17:52:37.999298+00:00",
+    "git_commit": "25546e753869d0ba05eb74196d4ca4255a49c20b",
+    "code_sha256": "83e6266f2210a2d5f818900f9f31dd9d96daa0523e3b39e0faf02416d57a1600",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-02.fusion.capacity.v1",
+    "status": "kaggle_cpu_diagnostic_complete_not_predictor",
+    "dataset_version": "develuse/casmi26-v35-replay-review-20261201/1",
+    "kernel_version": "develuse/casmi26-fusion-capacity-diagnostic-20261202/1",
+    "model": "none; fixed-pool label oracle diagnostic",
+    "local_tested": false,
+    "kaggle_tested": true,
+    "validation_protocol": "preregistered600groups300identities_fixed_V26e_top60_reusedDEV; no class1, no new inference, no holdout, no selection",
+    "notes": "class3/nonMSG108:pool70/108=.648148;baselineMRR.231510;formula-slot oracle.643519. Oracle not deployable; not catalogue-black or official forecast. Small evidence arithmetic only on laptop; all data audit Kaggle CPU.",
+    "updated_utc": "2026-12-02T17:52:37.999404+00:00"
   }
 ]

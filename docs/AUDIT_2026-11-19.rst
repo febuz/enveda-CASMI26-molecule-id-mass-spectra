@@ -6306,3 +6306,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * V36d: −1 hit iff LB < 0.381, i.e. LB ≤ 0.380 on the 3-decimal grid. LB = 0.381 counts as a miss of −1 for V36d (under the new convention it would have been a hit; the pre-registered wording wins).
   * **Already scored results are unaffected.** V33a (0.385, +1) hits under both readings; V32c, V34a and V35a are not at a boundary.
   * **R_F.** From this entry on it is written as R_F(b, Δ) = LB(b) + 0.9·ΔW_COMP, with Δ an end-to-end FRESHDEV delta against b (pool MRR is not valid input; 5ef7bf4).
+
+2026-12-02 — Issue36, Codex: technology-fusion research toward public0.57. Verified17:45UTC leaderboard leader.573/own.385; kept daily2%target.3927 separate. Preregistered bounded Kaggle CPU fixed-top60 oracle diagnostic (600groups/300identities), no model inference, tuning, holdout or submission. Meta-audit V39c same-run interaction=-.003164; cross-run implied baselines differ, independent class bootstrap does not preserve identity covariance. Primary MS-GPT/FRIGID updated results inspected. Own branch only; preserve V39/V36 builders. Evidence and full proposed gates: docs/TECHNOLOGIEFUSIE_057_2026-12-02.rst and reports/fusion_capacity_20261202/.
+
+* Issue36 capacity result: Kaggle CPU v1 COMPLETE;600groups/300identities/hash verified. class3 exact-key non-MSG:70/108truths in top60,38absent;baselineMRR.231510,Recall25.574074;freeoracle.648148,formula-slotoracle.643519. ReusedDEV only, not catalogue-black proof or official forecast. No new submission.
