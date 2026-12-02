@@ -1,0 +1,135 @@
+{
+ "what": "paper_lint report (report only; nothing rewritten)",
+ "utc": "2026-12-02T15:59:22.586190+00:00",
+ "git_head": "94c4ce488aed7defc7f63c10f770edfdd8cddafc",
+ "chapters": 103,
+ "definitions": 16,
+ "score_claims_checked": 82,
+ "official_versions": 42,
+ "commit_refs_checked": 20,
+ "counts": {
+  "error": 0,
+  "warn": 0,
+  "info": 0
+ },
+ "findings": [],
+ "anchors": {
+  "RR25": [
+   {
+    "line": 42,
+    "blob_sha": "dde731466d6334990b148d5db99520d1c7278bf3",
+    "committed": true,
+    "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py"
+   },
+   {
+    "line": 57,
+    "blob_sha": "c138a1d19b7c3e6ff2b6e69530a5c495da1d2800",
+    "committed": true,
+    "file": "experiments/audit_20261119/harness.py"
+   }
+  ],
+  "MRR25": [
+   {
+    "line": 43,
+    "blob_sha": "dde731466d6334990b148d5db99520d1c7278bf3",
+    "committed": true,
+    "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py"
+   }
+  ],
+  "LB_RES": [],
+  "W_COMP": [
+   {
+    "line": 12,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py"
+   },
+   {
+    "line": 40,
+    "blob_sha": "289f91ecce3ac8b60140a485a199b8e06397f85e",
+    "committed": true,
+    "file": "experiments/node2_20261127/s1_dump_eval.py"
+   }
+  ],
+  "W_C2": [
+   {
+    "line": 12,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py"
+   }
+  ],
+  "W_MIX_V1": [],
+  "BOOT_STRAT": [
+   {
+    "line": 110,
+    "blob_sha": "7c820ef1ef30e387c63094f49c11c3ee2e8e0794",
+    "committed": true,
+    "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py"
+   }
+  ],
+  "BOOT_ID": [],
+  "R_F": [],
+  "R_C2": [
+   {
+    "line": 116,
+    "blob_sha": "7c820ef1ef30e387c63094f49c11c3ee2e8e0794",
+    "committed": true,
+    "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py"
+   }
+  ],
+  "KAPPA_BIO": [],
+  "E5": [
+   {
+    "line": 455,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
+   }
+  ],
+  "BIO5": [
+   {
+    "line": 471,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
+   },
+   {
+    "line": 487,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
+   }
+  ],
+  "MSP_COS": [
+   {
+    "line": 10,
+    "blob_sha": "ab0bad26118e221ac9ad0104f6e90d910f29f1c4",
+    "committed": true,
+    "file": "experiments/v35_iceberg_glacier_20261201/msp_score.py"
+   }
+  ],
+  "ICEGL_FUSION": [
+   {
+    "line": 158,
+    "blob_sha": "dd10d954bfce6ff5136e08e97ffd1e8e8a10feaf",
+    "committed": true,
+    "file": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py"
+   },
+   {
+    "line": 38,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py"
+   }
+  ],
+  "CAS9_X7": [
+   {
+    "line": 38,
+    "blob_sha": "cef8abc2c46043b95ecd4999301f81fecd2013ea",
+    "committed": true,
+    "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py"
+   }
+  ]
+ }
+}

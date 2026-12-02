@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Paper integrity linter (Claude, 02-12; issues #27/#15). Reports, never rewrites.
+
+Checks the monograph chapters against one source of truth:
+  1. registry   metadata/definitions.json is self-consistent: weights sum to 1, scopes known, chapters/headings exist,
+                every code anchor resolves at HEAD (file + exact pattern) and its blob sha is recorded (staleness).
+  2. scores     every "V.. scoorde/LB .. 0,xxx" claim matches the authenticated Kaggle readback (metadata/official_scores.json).
+  3. constants  W_COMP / R_F / R_c2 / E5 numbers written in chapters match the registry (historical sets are allowed if registered).
+  4. refs       every "AUDIT <sha>" / "commit <sha>" resolves to a commit in git.
+Historical forecasts are never flagged as wrong just for differing from a later score; only claims phrased as a result are.
+
+Usage: python3 paper_lint.py [--refresh-scores] [--strict]
+Output: metadata/lint_report.json (+ a short summary on stdout). --strict exits 1 on errors."""
+from __future__ import annotations
+import argparse, json, re, subprocess, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+PAPER = Path(__file__).resolve().parent; ROOT = PAPER.parents[1]; CH = PAPER/'hoofdstukken'; META = PAPER/'metadata'
+COMP = 'enveda-casmi26-molecule-id-mass-spectra'
+NUM = r'0[.,]\d{2,4}'
+
+
+def git(*a):
+    return subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True)
+
+
+def fnum(s):
+    return float(s.replace(',', '.'))
+
+
+def chapters():
+    return sorted(p for p in CH.glob('*.md'))
+
+
+def chapter_file(num):
+    hits = [p for p in chapters() if p.name.split('_')[0] == num]
+    return hits[0] if hits else None
+
+
+# ---------------------------------------------------------------- 1 registry
+def check_registry(reg, out):
+    for d in reg['definitions']:
+        did = d['id']
+        if d.get('scope') not in reg['scopes']:
+            out.append(('error', 'registry', did, f"unknown scope {d.get('scope')!r}"))
+        if not d.get('unit'):
+            out.append(('error', 'registry', did, 'unit missing (mandatory)'))
+        for c in d.get('constraints', []):
+            if c == 'sum == 1' or c.endswith('== 1'):
+                keys = [k.strip() for k in c.split('==')[0].split('+')] if '+' in c else [k for k in d['params'] if k.startswith('class')]
+                tot = sum(d['params'][k] for k in keys)
+                if abs(tot - 1) > 1e-9:
+                    out.append(('error', 'registry', did, f'constraint {c!r} violated: sum = {tot}'))
+        for ref in d.get('defined_in', []):
+            p = chapter_file(ref['chapter'])
+            if p is None:
+                out.append(('error', 'registry', did, f"chapter {ref['chapter']} not found"))
+            elif ref.get('heading') and not re.search(r'^#+\s+' + re.escape(ref['heading']) + r'\s*$', p.read_text(), re.M):
+                out.append(('error', 'registry', did, f"heading {ref['heading']!r} not in {p.name}"))
+        for c in d.get('code', []):
+            f = ROOT/c['file']
+            if not f.exists():
+                out.append(('error', 'code_anchor', did, f"{c['file']} missing")); continue
+            lines = f.read_text().splitlines()
+            ln = next((i + 1 for i, l in enumerate(lines) if c['pattern'] in l), None)
+            if ln is None:
+                out.append(('error', 'code_anchor', did, f"pattern not found in {c['file']}: {c['pattern'][:60]}")); continue
+            blob = git('rev-parse', f"HEAD:{c['file']}").stdout.strip() or None
+            c['resolved'] = {'line': ln, 'blob_sha': blob, 'committed': blob is not None}
+            if blob is None:
+                out.append(('warn', 'code_anchor', did, f"{c['file']} not committed at HEAD"))
+
+
+# ---------------------------------------------------------------- 2 scores
+def refresh_scores():
+    import os
+    tok = Path.home()/'.kaggle/access_token'
+    if tok.exists() and not os.environ.get('KAGGLE_API_TOKEN'):
+        os.environ['KAGGLE_API_TOKEN'] = tok.read_text().strip()
+    from kaggle.api.kaggle_api_extended import KaggleApi
+    a = KaggleApi(); a.authenticate(); rows = []; page = None
+    subs = a.competition_submissions(COMP, page_size=200) if 'page_size' in a.competition_submissions.__code__.co_varnames else a.competition_submissions(COMP)
+    for s in subs:
+        desc = (s.description or '').strip(); label = desc.split(':')[0].split()[0] if desc else ''
+        rows.append({'ref': str(s.ref), 'date': str(s.date), 'status': str(s.status).split('.')[-1], 'public_score': s.public_score, 'label': label,
+                     'version': label.split('-')[0] if label else None})
+    snap = {'source': 'Authenticated Kaggle competition submissions API readback', 'observed_utc': datetime.now(timezone.utc).isoformat(), 'submissions': rows}
+    (META/'official_scores.json').write_text(json.dumps(snap, indent=1) + '\n'); return snap
+
+
+def official_map():
+    p = META/'official_scores.json'
+    if not p.exists():
+        return {}
+    m = {}
+    for r in json.loads(p.read_text())['submissions']:
+        if r['status'] == 'COMPLETE' and r['public_score'] not in (None, '') and r['version']:
+            m.setdefault(r['version'], set()).add(round(float(r['public_score']), 3))
+    return m
+
+
+VTOK = r'(?<![+/\w])(V\d{1,2}[a-z]?)\b(?:\s+v\d+)?'
+NOV = r'(?:(?!\bV\d{1,2}[a-z]?\b)[^.;\n|])'   # any char except a sentence/table break, and no other version token in between
+VALUE = r'(?<![+\-−±\d.,])(0[.,][1-9]\d{1,3})(?![\d]|\s*(?:[+×·*]|hoger|lager|boven|onder|punt|tegen|ten opzichte|higher|lower|above|below))'   # LB scores lie in [0.1, 1); smaller numbers are deltas
+SCORE_RES = [re.compile(r'\b' + VTOK + NOV + r'{0,40}?\b(?:scoorde|scoort|scoorden|scored|haalde|kwam uit op|eindigde op)\b[^\d.;\n|]{0,25}?' + VALUE),
+             re.compile(r'\b' + VTOK + r'\s*(?:=|\(|:)\s*(?:LB\s*|public\s*)?\**' + VALUE + r'\**\s*\)?')]
+LB_COL = re.compile(r'klassement|\bLB\b|publiek|public|officieel|official|score', re.I)
+NOT_LB_COL = re.compile(r'Δ|delta|voorspel|verwacht|venster|window|DEV|offline|pool|prior|R_F|R_c2|punt|tegen|vs', re.I)
+
+
+def check_scores(off, out):
+    n = 0
+    for p in chapters():
+        lines = p.read_text().splitlines(); col = None
+        for i, line in enumerate(lines, 1):
+            for rx in SCORE_RES:
+                for m in rx.finditer(line):
+                    v, val = m.group(1), round(fnum(m.group(2)), 3); n += 1
+                    if v in off and val not in off[v]:
+                        out.append(('error', 'score', f'{p.name}:{i}', f'{v} written as {val}, official {sorted(off[v])}: …{line[max(0, m.start()-20):m.end()+20]}…'))
+            # markdown tables: find the leaderboard column from the header row, then check rows that start with a version token
+            if line.startswith('|') and i < len(lines) and re.match(r'^\|\s*:?-{3,}', lines[i] if i < len(lines) else ''):
+                hdr = [c.strip() for c in line.strip('|').split('|')]
+                cands = [j for j, h in enumerate(hdr) if LB_COL.search(h) and not NOT_LB_COL.search(h)]
+                col = cands[0] if len(cands) == 1 else None
+            elif not line.startswith('|'):
+                col = None
+            elif col is not None:
+                cells = [c.strip() for c in line.strip('|').split('|')]
+                mv = re.match(r'^\**' + VTOK, cells[0]) if cells else None
+                if mv and col < len(cells):
+                    mval = re.search(VALUE, cells[col].replace('*', ''))
+                    if mval:
+                        v, val = mv.group(1), round(fnum(mval.group(1)), 3); n += 1
+                        if v in off and val not in off[v]:
+                            out.append(('error', 'score', f'{p.name}:{i}', f'{v} table value {val} in column {hdr[col]!r}, official {sorted(off[v])}'))
+    return n
+
+
+# ---------------------------------------------------------------- 3 constants
+def check_constants(reg, out):
+    D = {d['id']: d for d in reg['definitions']}
+    allowed_sets = [tuple(round(D[k]['params'][c], 2) for c in ('class1', 'class2', 'class3')) for k in ('W_COMP', 'W_C2', 'W_MIX_V1')]
+    kF = D['R_F']['params']['kappa_F']; tau = D['R_C2']['params']['tau']
+    e5 = tuple(D['E5']['params'][k] for k in ('PROD', 'E_bal', 'E_spec', 'R4_bal', 'R4_spec'))
+    rf_re = re.compile(r'R_F[^.\n]{0,80}?(\d[.,]\d+)\s*[·x×*]\s*Δ')
+    rc_re = re.compile(r'R_c2[^\n]{0,120}?[≥>]=?\s*(' + NUM + r')')
+    five = re.compile(r'(' + NUM + r')\s*/\s*(' + NUM + r')\s*/\s*(' + NUM + r')\s*/\s*(' + NUM + r')\s*/\s*(' + NUM + r')')
+    for p in chapters():
+        for i, line in enumerate(p.read_text().splitlines(), 1):
+            if 'W_COMP' in line or 'W_{COMP}' in line or 'W_C2' in line:
+                nums = [round(fnum(x), 2) for x in re.findall(NUM, line)]
+                for j in range(len(nums) - 2):
+                    t = tuple(nums[j:j+3])
+                    if abs(sum(t) - 1) < 1e-6 and t not in allowed_sets:
+                        out.append(('error', 'constant', f'{p.name}:{i}', f'class weights {t} sum to 1 but match no registered set (W_COMP/W_C2/W_MIX_V1)'))
+            for m in rf_re.finditer(line):
+                k = fnum(m.group(1))
+                if abs(k - kF) > 1e-9:
+                    out.append(('warn', 'constant', f'{p.name}:{i}', f'R_F written with coefficient {k}; registry kappa_F = {kF} (KAPPA_BIO is a separate quantity)'))
+            for m in rc_re.finditer(line):
+                if abs(fnum(m.group(1)) - tau) > 1e-9 and fnum(m.group(1)) < 0.01:
+                    out.append(('warn', 'constant', f'{p.name}:{i}', f'R_c2 threshold {m.group(1)}; registry tau = {tau}'))
+            if 'E5' in line:
+                for m in five.finditer(line):
+                    w = tuple(fnum(x) for x in m.groups())
+                    if abs(sum(w) - 1) < 1e-6 and w != e5:
+                        out.append(('info', 'constant', f'{p.name}:{i}', f'E5 weight set {w} differs from production {e5} (a re-fit variant? name it)'))
+
+
+# ---------------------------------------------------------------- 4 refs
+REF_RE = re.compile(r'\b(?:AUDIT|commit|Commit|correctie|vastgelegd in)\s+((?:[0-9a-f]{7,40}(?:\s*(?:,|en|\()\s*)?)+)')
+SHA_RE = re.compile(r'\b[0-9a-f]{7,40}\b')
+
+
+def check_refs(out):
+    seen = {}; n = 0
+    for p in chapters():
+        for i, line in enumerate(p.read_text().splitlines(), 1):
+            for m in REF_RE.finditer(line):
+                for sha in SHA_RE.findall(m.group(1)):
+                    if not re.search(r'[a-f]', sha):
+                        continue   # a pure number, not a sha
+                    n += 1
+                    if sha not in seen:
+                        seen[sha] = git('cat-file', '-e', f'{sha}^{{commit}}').returncode == 0
+                    if not seen[sha]:
+                        out.append(('error', 'ref', f'{p.name}:{i}', f'commit {sha} not found in git'))
+    return n
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--refresh-scores', action='store_true'); ap.add_argument('--strict', action='store_true'); a = ap.parse_args()
+    reg = json.loads((META/'definitions.json').read_text()); out = []
+    if a.refresh_scores:
+        refresh_scores()
+    check_registry(reg, out)
+    off = official_map(); n_scores = check_scores(off, out)
+    check_constants(reg, out); n_refs = check_refs(out)
+    git_head = git('rev-parse', 'HEAD').stdout.strip()
+    rep = {'what': 'paper_lint report (report only; nothing rewritten)', 'utc': datetime.now(timezone.utc).isoformat(), 'git_head': git_head,
+           'chapters': len(chapters()), 'definitions': len(reg['definitions']), 'score_claims_checked': n_scores, 'official_versions': len(off),
+           'commit_refs_checked': n_refs,
+           'counts': {lvl: sum(1 for f in out if f[0] == lvl) for lvl in ('error', 'warn', 'info')},
+           'findings': [{'level': l, 'check': c, 'where': w, 'msg': m} for l, c, w, m in out],
+           'anchors': {d['id']: [c.get('resolved') | {'file': c['file']} if c.get('resolved') else {'file': c['file'], 'unresolved': True} for c in d.get('code', [])] for d in reg['definitions']}}
+    (META/'lint_report.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False) + '\n')
+    print(json.dumps({k: rep[k] for k in ('chapters', 'definitions', 'score_claims_checked', 'official_versions', 'commit_refs_checked', 'counts')}))
+    for f in rep['findings']:
+        if f['level'] != 'info':
+            print(f"{f['level']:5} {f['check']:11} {f['where']:45} {f['msg'][:170]}")
+    sys.exit(1 if a.strict and rep['counts']['error'] else 0)
+
+
+if __name__ == '__main__':
+    main()
