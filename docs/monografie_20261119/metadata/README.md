@@ -19,3 +19,16 @@ Alleen de gemarkeerde `VERSION_FACTS`-blokken en het gegenereerde voorwerk worde
 Registreer bij een resultaatclaim: `claim_id`, hoofdstuk/sectie, `version_id`, `scope` (official_public/development/historical_forecast/runtime/theory), `baseline_id`, `source_ref`, `observed_at`, `metric_definition`, noemer, onzekerheid en reviewstatus. Een nieuwe onafhankelijke claim vereist nieuwe bijbehorende effectgegevens; het bijwerken van een getal vervangt die niet. Nieuwe actuele tabellen krijgen een beheerd blok; historische bespreking een expliciete peildatum.
 
 Voorbeeld: een officiële V14-score kan automatisch in tabel en figuur verschijnen. Een zin dat het prefilter oorzakelijk beter is, blijft reviewplichtig, ook bij een hoger leaderboardgetal. De notebooknaam en papereditie zijn andere versienummers dan een inzendings-ID.
+
+## Definities, lint en kennisgraaf (sinds 2 december)
+
+`definitions.json` is het canonieke register van formules, constanten en beslisregels. Elke ingang heeft een verplicht bereik en een verplichte eenheid; zie hoofdstuk 128. Na stap 1 hierboven, of los daarvan:
+
+```
+docs/monografie_20261119/refresh_paper_graph.sh            # lint + GitNexus + KG-export + hoofdstuk 128 + LightRAG
+docs/monografie_20261119/refresh_paper_graph.sh --gither   # idem, plus een gedateerde Gither-CodeGraph
+```
+
+- **`lint_report.json`** bevat de bevindingen. De linter rapporteert alleen en herschrijft geen tekst. Een fout in een scoreclaim wordt in de bron-.md hersteld, nooit door de officiële waarde aan te passen.
+- **`official_scores.json`** is de geauthenticeerde Kaggle-uitlezing waartegen de linter controleert.
+- **`kg/`** bevat de afgeleide graaf: de LightRAG-payload, de ondertekende ChemField-staging en de theoriecontrole. Publicatie naar de openbare ChemField-repository vraagt akkoord van de eigenaar.
