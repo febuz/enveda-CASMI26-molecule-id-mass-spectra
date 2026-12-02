@@ -1,0 +1,57 @@
+{
+  "issue": 19,
+  "source_note": "docs/monografie_20261119/research_notes/20261202_m4_pathway_prototypes.md",
+  "source_sha256": "98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4",
+  "report_sha256": "5c24c924c2673a952feba71a168814ba1d0eb463bd87e9b0de6068de2afabfd1",
+  "status": "new_negative_diagnostic_pending_independent_review",
+  "book_published": false,
+  "latest_complete_observed": "v74",
+  "official_reference": {
+    "version": "V33a",
+    "ref": "59219019",
+    "status": "COMPLETE",
+    "public_score": 0.385,
+    "private_score": null
+  },
+  "relative_daily_target": 0.3927,
+  "claims": {
+    "relevance": "No CASMI candidate coverage measured",
+    "accuracy": "Pathway recall10 only; not CASMI MRR or author MCC",
+    "timeliness": "18.8378 seconds node2 CPU, not competition throughput"
+  },
+  "review_required_before_append": true,
+  "preservation": "Existing v74 unchanged; no new render or paragraph-preservation validation claimed",
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "remote_report_local_hash_matches": true,
+  "remote_aggregate_verification": "PASS",
+  "prereg_commit": "40358e3d1eb526dc64749079511343abd3017416",
+  "prereg_issue_comment": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/19#issuecomment-7336637174",
+  "remote_outputs": {
+    "path": "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/prototype_results/per_identity_research_only.parquet",
+    "bytes": 343595,
+    "sha256": "112316d991ddb4dbc0c8aeaf346804b3da41f244b8eea4a13edf9d218e860de7"
+  },
+  "remote_code_sha256": "efa3bd3319c00455b0724f88ca6b5df635254930ccba718460207c0bd2c01bc4",
+  "remote_platform": {
+    "rdkit": "2026.03.3",
+    "numpy": "2.3.5",
+    "polars": "1.33.1",
+    "pandas_available": false,
+    "kaggle_tested": false,
+    "colab_tested": false
+  },
+  "next_step": "Existing reviewer reviews exact source note; 16:00 Amsterdam release phase refreshes claims/receipts/quota and issue17. M4-P1 failed and is not submitted. Separate spectrum-conditioned mechanism needed before another M4 study.",
+  "review_request_offset": 1280,
+  "gitnexus": "Fresh index; final staged detect_changes; standalone new helpers only, no production function modifications; FTS404/scope-extraction warnings limit coverage",
+  "daily_clone_dirty_files_preserved": true,
+  "publication_clone": "/private/tmp/casmi-daily-m4-20261202",
+  "branch": "codex/daily-m4-prototypes-20261202",
+  "artifact_hashes": {
+    "reports/daily_research_20261202/report.json": "5c24c924c2673a952feba71a168814ba1d0eb463bd87e9b0de6068de2afabfd1",
+    "reports/daily_research_20261202/verification.json": "0a140111ad9e47ef3fefc04a53354231dbd1e4837654679f3aa5caf462b1f0d6",
+    "reports/daily_research_20261202/source_snapshot.json": "d0c389e810055a39378d8bfae03701a5d0030b31e2653e07b4c6082c45a66c2f",
+    "reports/daily_research_20261202/version_row.json": "8ff30d20c90d5b6e41ee7df6b17ef0f0b2665e18bd5456918f9be67b862db53f",
+    "reports/medal_targets.json": "73a9a6c2de1cccc58c092e5da69904191ccabcf7c866165712997daa74406818"
+  }
+}

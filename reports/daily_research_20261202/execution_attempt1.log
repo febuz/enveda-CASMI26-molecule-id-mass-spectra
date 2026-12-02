@@ -1,0 +1,8 @@
+ModuleNotFoundError: No module named 'numpy.core'
+Traceback (most recent call last):
+  File "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/checkout/experiments/daily_m4_20261202/pathway_prototypes.py", line 161, in <module>
+    run()
+  File "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/checkout/experiments/daily_m4_20261202/pathway_prototypes.py", line 65, in run
+    y = np.zeros((n, m), dtype=np.float32)
+        ^^^^^^^^
+AttributeError: module 'numpy' has no attribute 'zeros'
