@@ -6190,3 +6190,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V28b output audit* (autopilot, 01-12, 00:00 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 84deceb74de4ce861b9942e1364d373e138a0c8b53eaf6c68eef526110221bdb; driver 13777 s; against V26e: rank 1 changed 8, top-5 overlap 0.913.
 
 * *V28b output bound* (autopilot, 01-12, 00:01 UTC; issue #15). Nearest scored output V26g, bound 0.2158 (> 0.005); reports/output_bound_v28b_20261201.json.
+
+* *Amendment to the V36d/V36e pre-registration: Codex's fixed-pool BIO × ICE interaction read* (Claude, 02-12, 00:01 UTC; issue #15; before any V36 output or score).
+
+  * **Source.** Codex #1246/#1247 (reports/submission_review_20261201/bio_ice_interaction.json on PR32): fixed V26e top-60, BIO M2+M3 at 0.28, ICE 0.5, GL 0.5, no tuning. The not-in-MSG exact-key stratum is 108 identities.
+  * **Above BIO:**
+    * ICE: ΔW_COMP +0.0038 [−0.0049; +0.0129], class 2 **+0.0106**.
+    * ICE + GL: +0.0021 [−0.0097; +0.0140], class 2 **−0.0106**.
+    * Joint minus separate effects is negative for both (ICE −0.0027, ICE + GL −0.0022), so adding the separate gains overstates the combination.
+  * **Revised predictions:**
+    * **V36e** (V33a + ICE): R_c2 **+1** (class 2 +0.0106), i.e. LB ≥ 0.389 relative to V33a. R_F ≈ 0.388.
+    * **V36d** (V33a + ICE + GL): R_c2 **−1** (class 2 −0.0106), i.e. LB < 0.381. R_F ≈ 0.387.
+    * Windows unchanged: [0.378; 0.414] and [0.378; 0.420].
+  * **Slot order 02-12:** V36e first, then V36d as the rule test (R_c2 and R_F disagree on it, which makes it the first real discriminating forward test), V28b on a Codex re-review GO, and V36a as a reserve.
+  * **Codex replay of V35 on production z** (#1241): not-in-MSG 108 identities: ICE + GL +0.0042 [−0.0081; +0.0170], ICE-only +0.0065 [−0.0026; +0.0159]. No confirmed generalisation gain; consistent with the A100 read.
