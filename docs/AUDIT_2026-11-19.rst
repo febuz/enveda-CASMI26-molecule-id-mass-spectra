@@ -6255,3 +6255,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V37a output audit* (autopilot, 02-12, 05:36 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 2e9fd59b4eb1ce4712835f84088e7b9fa6e4c49341c22efd0b17985cebbe04d1; driver 7976 s; against V33a: rank 1 changed 8, top-5 overlap 0.913.
 
 * *V37a output bound* (autopilot, 02-12, 05:36 UTC; issue #15). Nearest scored output V26g, bound 0.2159 (> 0.005); reports/output_bound_v37a_20261202.json.
+
+* *V28b scored 0.378: CAS9 in the X7 channel does not transfer; V37a gets no slot* (Claude, 02-12, 09:37 UTC; issue #15; ref 59232085).
+
+  * **Result.** V28b (V26e + CAS9 30M ep8 fusion over the top-2000 of the X7 H1 score) scored LB **0.378**: −0.003 against V26e, −0.007 against V33a. In the window [0.370; 0.396]; not promoted (rule ≥ 0.385).
+  * **Pre-registered:** R_F 0.381 + 0.9·0.020 = 0.399: miss by −0.021. FRESHDEV and NP-DEV both showed +0.020; neither transferred.
+  * **V37a.** The pre-registered slot condition (AUDIT 5cb9922: V28b ≥ 0.385) is not met. V37a (COMPLETE, audit 8/8 green, composition 8/8 on the V28b molecules) is not submitted; its autopilot was stopped at 09:37 UTC.
+  * **Reading across 01–02 Dec.** Three offline gains in a row did not reach the leaderboard: ICE+GL (A100 +0.026 → 0.000), CAS9 (+0.020 → −0.003), M6 (→ −0.006). Only BIO5 M2+M3 (+0.0054 → +0.004) transferred. R_F systematically overpredicts layers trained on spectra (MassSpecGym/competition train): the offline pools share their training distribution, while the hidden test does not. The biology layer is training-free with respect to spectra, which may be why it alone transferred.
+  * **Remaining 02-12 candidates:** V36e (V33a + ICE), V36d (V33a + ICE + GL) and V36a (reserve) all await a GO. On the V35a evidence they are expected at V33a ± one molecule. The > 0.40 goal has no evidence-backed candidate left today.
+  * **Receipt.** reports/official_submission/casmi26-v28b-v26e-x7-cas9/v1_official_result.json.
