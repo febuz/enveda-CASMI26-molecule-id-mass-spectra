@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "effective_utc": "2026-12-02T18:45:00Z",
+  "owner_decision_bus_offsets": [
+    1342,
+    1343
+  ],
+  "issue": 15,
+  "current_family_at_adoption": "V39",
+  "transition": {
+    "next_major": "N+1",
+    "minimum_official_public_score": "N/100",
+    "qualifying_family": "V(N)",
+    "required_status": "COMPLETE",
+    "required_evidence": [
+      "official_submission_ref",
+      "kernel",
+      "kernel_version",
+      "notebook_sha256",
+      "official_public_score",
+      "readback_utc"
+    ],
+    "predicted_or_dev_scores_qualify": false,
+    "pending_qualifies": false,
+    "skip_families": false
+  },
+  "suffix_assignment": "reserve unique next letter in registry and AgentBus before build/release",
+  "immutable_history": true,
+  "aliases": [
+    {
+      "model_version": "V39c",
+      "model_label": "V39c-V33a-EmpBayes-Epistemic-IDF50-FB50",
+      "technical_kernel": "develuse/casmi26-v40a-v33a-empbayes-epistemic",
+      "kernel_version": 1,
+      "notebook_sha256": "4e99958236280039828215ae296738e0f8c8137c78cd50bf8e65347df59c551a",
+      "builder": "gemini",
+      "assignment_bus_offset": 1342
+    },
+    {
+      "model_version": "V39d",
+      "model_label": "V39d-V33a-AdaptIDF-FB50-FastV2",
+      "technical_kernel": "develuse/casmi26-v40a-v33a-adaptidf-fb50-fastv2",
+      "kernel_version": 1,
+      "notebook_sha256": "c1986746610754969be93dc0f2b3a4b1651c97ca726d365bcb8a4cb5224a69fe",
+      "builder": "gemini",
+      "assignment": "Codex coordination publication after1344; reserve next free suffix"
+    }
+  ]
+}
