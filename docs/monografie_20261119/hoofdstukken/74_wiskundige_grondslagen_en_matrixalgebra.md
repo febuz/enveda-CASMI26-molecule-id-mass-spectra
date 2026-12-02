@@ -73,7 +73,7 @@ $$
 \mathbf{s} = \hat{\mathbf{R}}\,\hat{\mathbf{q}} \in \mathbb{R}^{N}, \qquad s_i = \cos\theta(\mathbf{q}, \mathbf{r}_i)
 $$
 
-Dit is precies wat de GPU-kernel voor de bibliotheek doet: 1,02 miljoen rijen tegelijk. De dichtste treffer is $d_{\max} = \max_i s_i$, en de regel voor sterke treffers uit V4 luidt $d_{\max}\ge\tau$ met $\tau = 0{,}7$.
+Dit is precies wat de GPU-kernel voor de bibliotheek doet: 1,02 miljoen rijen tegelijk. De dichtste treffer is $d_{\max} = \max_i s_i$, en de regel voor sterke treffers uit V4 luidt $d_{\max}\ge\tau_{\mathrm{hit}}$ met $\tau_{\mathrm{hit}} = 0{,}7$.
 
 ### Spectrale entropie en entropiegelijkenis
 
@@ -210,7 +210,7 @@ $$
 
 Dit is een softmax over de matrix $\mathbf{U}\mathbf{Z}^\top/\tau$. Het juiste paar $(i,i)$ op de diagonaal moet winnen van alle andere spectra in de batch.
 
-Hetzelfde wereldmodel dient ook als **snelle voorselectie** (hoofdstuk 58, paragraaf 5b). De scores van alle kandidaten zijn één product $\hat{\mathbf{H}}\hat{\mathbf{z}}$, en alleen de top-$K$ krijgt de dure fragmentkenmerken. De versnelling is $S(K) = N c_{\mathrm{frag}}/(N c_{\mathrm{emb}} + K c_{\mathrm{frag}}) \approx N/K$. Het verlies aan MRR is hoogstens $1-\rho_K$, met $\rho_K$ de terugvinding bij $K$.
+Hetzelfde wereldmodel dient ook als **snelle voorselectie** (hoofdstuk 58, paragraaf 5b). De scores van alle kandidaten zijn één product $\hat{\mathbf{H}}\hat{\mathbf{z}}$, en alleen de top-$K$ krijgt de dure fragmentkenmerken. De versnelling is $v(K) = N c_{\mathrm{frag}}/(N c_{\mathrm{emb}} + K c_{\mathrm{frag}}) \approx N/K$. Het verlies aan MRR is hoogstens $1-R_K$, met $R_K$ de terugvinding bij $K$.
 
 ## Van scores naar een ranglijst
 

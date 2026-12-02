@@ -90,16 +90,16 @@ De dekking moet dan bijna drievoudig worden. Dat is onwaarschijnlijk: de tweede 
 
 ## 4. De afweging tussen dekking en verdunning
 
-Neem de klassenaandelen $\pi = (\pi_1, \pi_2, \pi_3) = (0{,}25;\ 0{,}20;\ 0{,}55)$. Voegen we $K$ expansiekandidaten toe, dan is de verwachte verandering van de publieke score
+Neem de klassenaandelen $\alpha = (\alpha_1, \alpha_2, \alpha_3) = (0{,}25;\ 0{,}20;\ 0{,}55)$. Voegen we $K$ expansiekandidaten toe, dan is de verwachte verandering van de publieke score
 
 $$
-\Delta(K) = \underbrace{\pi_3\,\rho(K)\,M(N_3 + K, q_3)}_{\text{winst in klasse 3}} \;-\; \sum_{c\in\{1,2\}}\pi_c\Big[M(N_c, q_c) - M(N_c + K, q_c)\Big]
+\Delta(K) = \underbrace{\alpha_3\,\rho(K)\,M(N_3 + K, q_3)}_{\text{winst in klasse 3}} \;-\; \sum_{c\in\{1,2\}}\alpha_c\Big[M(N_c, q_c) - M(N_c + K, q_c)\Big]
 $$
 
 De eerste term is de nieuwe dekking maal de kwaliteit van de rangschikking binnen die dekking. De tweede term is de verdunning van klassen die al bereikbaar waren. De optimale $K$ volgt uit $\partial\Delta/\partial K = 0$:
 
 $$
-\pi_3\Big[\rho'(K)\,M + \rho(K)\,\partial_N M\Big] = \sum_{c}\pi_c\,\big|\partial_N M(N_c+K, q_c)\big|
+\alpha_3\Big[\rho'(K)\,M + \rho(K)\,\partial_N M\Big] = \sum_{c}\alpha_c\,\big|\partial_N M(N_c+K, q_c)\big|
 $$
 
 Expansie is zinvol zolang de marginale dekking per toegevoegde kandidaat de marginale verdunning in de andere klassen overtreft.

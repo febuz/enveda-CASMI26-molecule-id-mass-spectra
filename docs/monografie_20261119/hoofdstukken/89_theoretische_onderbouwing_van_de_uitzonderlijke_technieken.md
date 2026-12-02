@@ -24,10 +24,10 @@ $$
 p(c\mid x)=\frac{p(x\mid c)\,p(c)}{\sum_{c'\in C(x)}p(x\mid c')\,p(c')} .
 $$
 
-De verwachte wederkerige rang van een volgorde $\pi$ is
+De verwachte wederkerige rang van een volgorde $\omega$ is
 
 $$
-\mathbb E[\mathrm{RR}]=\sum_{k\le 25}\frac{p_{\pi(k)}}{k}.
+\mathbb E[\mathrm{RR}]=\sum_{k\le 25}\frac{p_{\omega(k)}}{k}.
 $$
 
 Dat is lineair in $p$, met gewichten $1/k$ die dalen in $k$. Volgens de herschikkingsongelijkheid is **sorteren op de posterior Bayes-optimaal** (eigen afleiding; de maat zelf komt uit TREC-8 [57]).
@@ -426,7 +426,7 @@ Met één relevant item op rang $r_+$ verandert een verwisseling met een item op
 Voor posities $a<b$ en posteriors $p$ verandert de verwachte wederkerige rang met
 
 $$
-\bigl(p_{\pi(b)}-p_{\pi(a)}\bigr)\Bigl(\frac1a-\frac1b\Bigr).
+\bigl(p_{\omega(b)}-p_{\omega(a)}\bigr)\Bigl(\frac1a-\frac1b\Bigr).
 $$
 
 Het gewicht is $1/2$ voor een verwisseling 1↔2, $1/6$ voor 2↔3 en $1/12$ voor 3↔4 (eigen afleiding). **Beslissingen op rang 1 domineren.** Een fout op rang 1 kost drie keer zoveel als dezelfde fout op 2↔3.

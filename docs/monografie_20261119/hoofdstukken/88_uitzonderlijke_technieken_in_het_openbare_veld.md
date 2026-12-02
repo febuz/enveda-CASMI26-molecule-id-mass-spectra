@@ -230,7 +230,7 @@ Anders leert het netwerk **herkomst** ("komt deze structuur uit de trainingsbibl
 - **Wat vastligt:** rang 1 wordt nooit verplaatst, en lijsten met een bibliotheektreffer ≥ 0,9 worden niet aangeraakt.
 - **Wat wordt herschikt:** binnen elke groep kandidaten met dezelfde molecuulformule op rang ≥ 2. De leden worden opnieuw gesorteerd op
   $$
-  \frac{1}{k+r_{\text{pijplijn}}}+\frac{\alpha}{k+r_{\text{isomeermodel}}},\qquad k=3,\ \alpha=0{,}5,
+  \frac{1}{k+r_{\text{pijplijn}}}+\frac{w_{\mathrm{iso}}}{k+r_{\text{isomeermodel}}},\qquad k=3,\ w_{\mathrm{iso}}=0{,}5,
   $$
   maar **binnen de posities die de groep al had**.
 - **Bevriezing:** kandidaten die in de trainingsset voorkomen, houden hun plaats.
