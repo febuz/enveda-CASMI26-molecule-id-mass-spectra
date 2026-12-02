@@ -1,0 +1,13 @@
+{
+  "version": "2026-12-02.research.isomer-loss-audit",
+  "model": "Fixed-pool ordered oracle loss attribution; no fitted model",
+  "status": "diagnostic_complete_no_quality_claim",
+  "code_sha256": "06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8",
+  "dataset_version": 1,
+  "kernel_slug": "develuse/casmi26-isomer-loss-audit-20261202",
+  "kernel_version": 1,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "public_lb_score": null,
+  "notes": "Issue36. 600 groups/300 reused DEV identities. Class3/nonMSG108: MRR .23151044; same-formula slot oracle .64351852; 55 of 56 present-but-wrong-top1 groups share top1 formula. No causal/official gain; no holdout opened. Evidence reports/isomer_loss_audit_20261202/validation.json"
+}

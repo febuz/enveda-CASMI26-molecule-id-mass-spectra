@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "kernel": "develuse/casmi26-isomer-loss-audit-20261202/1",
+  "checked_utc": "2026-12-02T22:00:22.913287+00:00",
+  "groups": 600,
+  "identities": 300,
+  "checks": [
+    "all six baseline strata reproduce independent F0",
+    "all six formula-slot oracles reproduce F0",
+    "loss partition sums to one per query (remote assert) and each stratum",
+    "paired identity bootstrap retains both classes",
+    "preregistered source equals notebook cell"
+  ],
+  "official_submission": false,
+  "colab_tested": false,
+  "kaggle_tested": true,
+  "files": {
+    "experiments/isomer_loss_audit_20261202/audit.py": "06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8",
+    "reports/isomer_loss_audit_20261202/result/isomer_loss_audit.json": "e68e87aa19c0c4a0bd7aedf5953c46c8c915c12fe105af2970c103814d5ad94a",
+    "reports/isomer_loss_audit_20261202/result/query_diagnostics.parquet": "b37e1b49fae6e3686e38f4cd2af112f45516d5ea75eebd69cfb6843be9d77653"
+  }
+}

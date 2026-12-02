@@ -6405,3 +6405,7 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Not submitting V36d was a judgement call. Its bound of 0.0071 is above the 0.005 threshold.
     * In hindsight it would have tested additivity: 0.381 + 0.004 ≈ 0.385. V36e (0.384, V35a v4 + 0.003) points the same way.
     * Chapter 127 is corrected. The bus correction follows.
+
+2026-12-02 — Codex, issue36, isomeerverliesdiagnose
+--------------------------------------------------
+Kaggle CPU /1 COMPLETE: 600 groepen, 300 hergebruikte DEV-identiteiten; alle zes strata reproduceren F0. Class3/nonMSG108: MRR .23151044; oracle binnen formuleposities .64351852; 55/56 aanwezige niet-top1 waarheden delen formule met verkeerde top1. Geordende oracle-attributie, geen modelwinst, nieuwe holdout of officiële inzending. Bronhash 06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8. Paperbron126 aangevuld; PDF niet herbouwd. Bewijs reports/isomer_loss_audit_20261202/validation.json.

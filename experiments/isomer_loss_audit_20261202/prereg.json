@@ -1,0 +1,19 @@
+{
+  "status": "frozen_before_execution",
+  "issue": 36,
+  "source_sha256": "06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8",
+  "groups": 600,
+  "identities": 300,
+  "tuning": false,
+  "scope": "Diagnostic ordered oracle decomposition on reused DEV, no holdout or official submission",
+  "metrics": [
+    "absent_loss",
+    "cross_formula_residual",
+    "within_formula_reorder_gain"
+  ],
+  "bootstrap": {
+    "unit": "paired identity across classes",
+    "replicates": 10000,
+    "seed": 20261202
+  }
+}

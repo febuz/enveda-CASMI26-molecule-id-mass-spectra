@@ -1,0 +1,289 @@
+{
+  "scope": "Reused V26e top60 DEV; oracle diagnostic only, no class1, no new model, no official score attribution",
+  "attribution": "Ordered counterfactual: current -> perfect within-formula permutation preserving formula slots -> free ranking -> all truths available. Not causal or order-independent; within-formula movement can pass intervening other-formula candidates.",
+  "input_sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+  "groups": 600,
+  "identities": 300,
+  "bootstrap": "10000 paired identity draws; same identities/classes kept together; seed 20261202; descriptive CI90, no selection gate",
+  "results": {
+    "all": {
+      "class2": {
+        "n": 300,
+        "categories": {
+          "correct_top1": 151,
+          "wrong_top1_same_formula": 111,
+          "absent": 33,
+          "wrong_top1_other_formula": 5
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.6150375792265347,
+            "ci90": [
+              0.5756922368374732,
+              0.6532816373394058
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.11,
+            "ci90": [
+              0.08,
+              0.14
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.010833333333333334,
+            "ci90": [
+              0.0033333333333333335,
+              0.02
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.26412908744013197,
+            "ci90": [
+              0.23227954889786728,
+              0.29857965025525757
+            ]
+          }
+        },
+        "truths_below25": 10,
+        "same_formula_distractors_before_total": 738,
+        "other_formula_distractors_before_total": 58
+      },
+      "class3": {
+        "n": 300,
+        "categories": {
+          "wrong_top1_same_formula": 147,
+          "absent": 71,
+          "correct_top1": 78,
+          "wrong_top1_other_formula": 4
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.3681966473985824,
+            "ci90": [
+              0.3298643136884043,
+              0.4057626530060351
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.23666666666666666,
+            "ci90": [
+              0.19666666666666666,
+              0.28
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.008125,
+            "ci90": [
+              0.0016666666666666668,
+              0.016041666666666666
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.387011685934751,
+            "ci90": [
+              0.34902655765072566,
+              0.4273259851078001
+            ]
+          }
+        },
+        "truths_below25": 24,
+        "same_formula_distractors_before_total": 1543,
+        "other_formula_distractors_before_total": 77
+      },
+      "class3_minus_class2_baseline": {
+        "mean": -0.24684093182795228,
+        "ci90": [
+          -0.27761146889780197,
+          -0.21734742209285837
+        ]
+      }
+    },
+    "non_msg": {
+      "class2": {
+        "n": 108,
+        "categories": {
+          "correct_top1": 41,
+          "wrong_top1_same_formula": 47,
+          "absent": 18,
+          "wrong_top1_other_formula": 2
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.5035156752166668,
+            "ci90": [
+              0.43704737805583227,
+              0.5702919748662503
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.16666666666666666,
+            "ci90": [
+              0.1111111111111111,
+              0.2222222222222222
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.009259259259259259,
+            "ci90": [
+              0.0,
+              0.018518518518518517
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.3205583988574073,
+            "ci90": [
+              0.26079292144700233,
+              0.3808588582199692
+            ]
+          }
+        },
+        "truths_below25": 5,
+        "same_formula_distractors_before_total": 371,
+        "other_formula_distractors_before_total": 14
+      },
+      "class3": {
+        "n": 108,
+        "categories": {
+          "correct_top1": 14,
+          "absent": 38,
+          "wrong_top1_same_formula": 55,
+          "wrong_top1_other_formula": 1
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.23151044035847956,
+            "ci90": [
+              0.18106171226800305,
+              0.28580815101444174
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.35185185185185186,
+            "ci90": [
+              0.2777777777777778,
+              0.42592592592592593
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.004629629629629629,
+            "ci90": [
+              0.0,
+              0.013888888888888888
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.412008078160039,
+            "ci90": [
+              0.34707040940782763,
+              0.4783648504273503
+            ]
+          }
+        },
+        "truths_below25": 8,
+        "same_formula_distractors_before_total": 616,
+        "other_formula_distractors_before_total": 21
+      },
+      "class3_minus_class2_baseline": {
+        "mean": -0.2720052348581873,
+        "ci90": [
+          -0.3263656428107069,
+          -0.2215557467374414
+        ]
+      }
+    },
+    "msg": {
+      "class2": {
+        "n": 192,
+        "categories": {
+          "correct_top1": 110,
+          "wrong_top1_same_formula": 64,
+          "absent": 15,
+          "wrong_top1_other_formula": 3
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.6777686502320853,
+            "ci90": [
+              0.6303507998233562,
+              0.7246929694219045
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.078125,
+            "ci90": [
+              0.046875,
+              0.109375
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.01171875,
+            "ci90": [
+              0.0026041666666666665,
+              0.024739583333333332
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.23238759976791468,
+            "ci90": [
+              0.19225374004203827,
+              0.27371511893370903
+            ]
+          }
+        },
+        "truths_below25": 5,
+        "same_formula_distractors_before_total": 367,
+        "other_formula_distractors_before_total": 44
+      },
+      "class3": {
+        "n": 192,
+        "categories": {
+          "wrong_top1_same_formula": 92,
+          "absent": 33,
+          "correct_top1": 64,
+          "wrong_top1_other_formula": 3
+        },
+        "metrics": {
+          "baseline": {
+            "mean": 0.44508263885864024,
+            "ci90": [
+              0.39460293715107003,
+              0.49452100497711715
+            ]
+          },
+          "absent_loss": {
+            "mean": 0.171875,
+            "ci90": [
+              0.13020833333333334,
+              0.21875
+            ]
+          },
+          "cross_formula_residual": {
+            "mean": 0.010091145833333334,
+            "ci90": [
+              0.0026041666666666665,
+              0.0205078125
+            ]
+          },
+          "within_formula_reorder_gain": {
+            "mean": 0.3729512153080265,
+            "ci90": [
+              0.32494517837620807,
+              0.4208921528286186
+            ]
+          }
+        },
+        "truths_below25": 16,
+        "same_formula_distractors_before_total": 927,
+        "other_formula_distractors_before_total": 56
+      },
+      "class3_minus_class2_baseline": {
+        "mean": -0.23268601137344513,
+        "ci90": [
+          -0.270813995444073,
+          -0.1971300788108891
+        ]
+      }
+    }
+  }
+}

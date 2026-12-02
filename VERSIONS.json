@@ -10163,5 +10163,24 @@
     "notes": "72/72 sidecars; 4608961 rows; all source-row keys verified. 16 queries with empty preprocessed spectra retain baseline. 1800 raw query identities excluded from CAS9 training; canonical aliases not yet audited. All72 files contain nonunique (mid,cand_key); join on (panel_sha256,panel_row).",
     "updated_utc": "2026-12-01T08:10:42.361825+00:00",
     "source_code_path": "experiments/c1_preparation_20261201/row_keyed_sidecars.py"
+  },
+  {
+    "recorded_utc": "2026-12-02T22:00:22.963830+00:00",
+    "git_commit": null,
+    "code_sha256": "06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-02.research.isomer-loss-audit",
+    "model": "Fixed-pool ordered oracle loss attribution; no fitted model",
+    "status": "diagnostic_complete_no_quality_claim",
+    "dataset_version": 1,
+    "kernel_slug": "develuse/casmi26-isomer-loss-audit-20261202",
+    "kernel_version": 1,
+    "kaggle_tested": true,
+    "notes": "Issue36. 600 groups/300 reused DEV identities. Class3/nonMSG108: MRR .23151044; same-formula slot oracle .64351852; 55 of 56 present-but-wrong-top1 groups share top1 formula. No causal/official gain; no holdout opened. Evidence reports/isomer_loss_audit_20261202/validation.json",
+    "updated_utc": "2026-12-02T22:00:22.963921+00:00"
   }
 ]
