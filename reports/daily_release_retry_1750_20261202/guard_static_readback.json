@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-02T16:50:39.962533+00:00",
+  "files": {
+    "submit_own.py": {
+      "sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+      "bytes": 22262,
+      "review_related_lines": [
+        {
+          "line": 13,
+          "text": "builder == --agent (unless explicit verified --handoff-offset from builder on AgentBus), and reviewer != --agent."
+        },
+        {
+          "line": 28,
+          "text": "check_reviewer_separation,"
+        },
+        {
+          "line": 263,
+          "text": "# substituting it would either reject a reviewed build or invite a bypass."
+        },
+        {
+          "line": 308,
+          "text": "ok_rev, rev_info = check_reviewer_separation(agent=a.agent, builder=builder, slug=slug, nb_sha=nb_sha,"
+        },
+        {
+          "line": 313,
+          "text": "'reviewer_not_submitter': ok_rev,"
+        },
+        {
+          "line": 316,
+          "text": "c_details = {'duplicate': dup_info, 'builder': builder_info, 'reviewer': rev_info, 'bus_claim': claim_info}"
+        }
+      ]
+    },
+    "submission_guards.py": {
+      "sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+      "bytes": 14595,
+      "reviewer_helper": {
+        "start": 274,
+        "end": 310,
+        "source": "def check_reviewer_separation(\n    *,\n    agent: str,\n    builder: str | None,\n    slug: str,\n    nb_sha: str,\n    label: str,\n    bus_messages: list[dict[str, Any]],\n    reports_root: Path,\n) -> tuple[bool, dict[str, Any]]:\n    \"\"\"Contingency 2b: an independent reviewer of a candidate may never submit it.\"\"\"\n    review_pat = re.compile(r\"\\b(review|oordeel|pass|hold|fail)\\b\", re.IGNORECASE)\n    for m in bus_messages:\n        if str(m.get(\"from\", \"\")).lower() == agent and m.get(\"type\") == \"answer\":\n            blob = f\"{m.get('task', '')} {m.get('text', '')}\"\n            if _matches_candidate(blob, slug, nb_sha, label) and review_pat.search(m.get(\"text\", \"\")):\n                return False, {\n                    \"reason\": \"reviewer_cannot_submit_reviewed_notebook\",\n                    \"submitter\": agent,\n                    \"reviewer_evidence\": f\"agentbus:#{m.get('_offset')}\",\n                }\n\n    if reports_root.exists() and nb_sha:\n        for rp in reports_root.rglob(\"*review*.json\"):\n            try:\n                rd = json.loads(rp.read_text(encoding=\"utf-8\"))\n            except Exception:\n                continue\n            raw_s = json.dumps(rd).lower()\n            if nb_sha[:8].lower() in raw_s and str(rd.get(\"reviewer\", \"\")).lower() == agent:\n                return False, {\n                    \"reason\": \"reviewer_cannot_submit_reviewed_notebook\",\n                    \"submitter\": agent,\n                    \"reviewer_evidence\": str(rp),\n                }\n\n    return True, {\"submitter\": agent, \"reviewer_conflict\": None}"
+      }
+    }
+  },
+  "scope": "Read-only AST and source excerpts. No execution/probes, no full guard certification.",
+  "finding": "Reviewer-separation helper rejects submitter/reviewer conflicts, then returns True. It is not a requirement for positive independent GO. Treat actual exact-version GO as a separate hard prerequisite; reviewed integration remains open in issue17."
+}

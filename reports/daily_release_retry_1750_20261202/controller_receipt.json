@@ -1,0 +1,40 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "utc": "2026-12-02T16:51:08.809028+00:00",
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "official_reference": {
+    "version": "V33a",
+    "ref": "59219019",
+    "status": "COMPLETE",
+    "public_score": 0.385,
+    "private_score": null
+  },
+  "target_relative_two_percent": 0.3927,
+  "returned_receipts": 48,
+  "quota_used": 1,
+  "quota_remaining": 4,
+  "v39_states": "RUNNING",
+  "review_scope": "Claude static conditional GO bus1307/1308; no final output approval claimed",
+  "risk": "HIGH issue17 canonical/main guard mismatch and missing positive-GO requirement in reviewer-separation helper",
+  "agentbus_claim": 1309,
+  "agentbus_followup": 1310,
+  "scope": "Live authenticated control/evidence readbacks only; no model/data experiment, dry-run or submission",
+  "next_step": "Gemini finishes V39 exact-version output/information-value/source/runtime audit; existing reviewers resolve issue17 and final release gates. Own worker needs genuinely new eligible own build.",
+  "hashes": {
+    "candidates.json": "b9ca3b961a7d3bd103ae5eb233c54e2be23fdd0ce72cf32bec2c35ba6f109a63",
+    "registry.json": "e6419c5bd3391564121b6a584e61fddde45730eb5914d1c1980da054569c9303",
+    "RESULTAAT.md": "dc8056dd2eeae8c94febbac13e7bafd33e5fc36d4391c2215a2b6b9731873483",
+    "bus_initial.jsonl": "ab009c96a9ede2b6896e96de9a949edc0e954d915b2ec3c74efc6515f1bc07b7",
+    "all_receipts.json": "882d926e1c6c3e4ba1ada87f7c4ea100ed49b0ad5be87fb30a1080a25c40d380",
+    "live.json": "abeeeb2ede368b9d93224e95da7cbaca3f763eaa96ea590a9126203958477367",
+    "reviews.jsonl": "464fef7b03ec877b0a868665bc6ab058a24d9b1c2c5ab237757d67c7e61ee97c",
+    "guard_static_readback.json": "30d9c55fac32a7f404566c5bbbb47e23168fd9e3366c2c8dc9e22dce2708d81a",
+    "pagination_scope.txt": "577d51a880b69afac8b810f90703c98c6142eb9fe54a2de0a60afe7fa2848a4b",
+    "bus_latest.jsonl": "d1de61f612ec6cd2ae49ed78712ec2ff546de452fbb56dc6aded8cf1362f035e",
+    "claims.txt": "641166cab6ce555c4fe88410398b54d07e6db0f4ad085d5284d258e77d2adef2",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d"
+  },
+  "gitnexus": "Fresh publication index; staged detect_changes reports no indexed changes. FTS404/scope extraction warnings limit coverage. No function/class/method modified; docs/evidence only."
+}
