@@ -58,6 +58,22 @@ Een publieke 0,552 komt dan overeen met een werkelijk niveau van ongeveer 0,52 t
 
 Thaler beschreef dit verschijnsel voor veilingen als *the winner's curse* (1988). Het werd al eerder herkend bij het bieden op olievelden (Capen, Clapp en Campbell, 1971). Het is dezelfde wiskunde: het maximum van ruisende schattingen is een opwaarts vertekende schatter.
 
+### 2.1 Toepassing: de screens van 2 december
+
+De vloek van de winnaar geldt ook binnen het eigen ontwikkelwerk, niet alleen in het klassement. Op 2 december liepen vier screens op hetzelfde FRESHDEV-panel van 600 groepen, gepaard tegen V33a: V39, V39b, V40 en V40b. Twee daarvan zijn in de verdicts geteld: 23 armen in V40 en 8 in V40b. Samen met V39 en V39b zijn het er dus ruim 35. Uit die screens kwamen V39a, V39b en V39c.
+
+**Schatting zonder enig echt effect.** De standaardfout van een gepaard armverschil volgt uit het 90%-interval: $\sigma \approx (\mathrm{hi}_{90}-\mathrm{lo}_{90})/3{,}29$. Voor de V39a-arm is dat $0{,}0027$, voor de adaptieve IDF-arm $0{,}0023$. Bij onafhankelijke armen zonder effect is de verwachte winnaar dan
+
+$$
+\sigma\,e(13) \approx 0{,}0025 \cdot 1{,}67 \approx 0{,}004, \qquad \sigma\,e(35) \approx 0{,}0025 \cdot 2{,}10 \approx 0{,}005 .
+$$
+
+$e(13)$ en $e(35)$ zijn hier met Monte Carlo berekend (200.000 trekkingen). De gemeten winnaars, +0,0042 tot +0,0061, liggen precies in dat gebied. De armen delen basis en hefbomen en zijn dus positief gecorreleerd, wat de vertekening iets verkleint. Toch is de waargenomen winst niet te onderscheiden van selectie alleen.
+
+**Wat het klassement liet zien** (hoofdstuk 127, bevinding 4). V39a scoorde −0,005 en V39b −0,008 tegen V33a. Dat ligt onder de krimpschatting nul, maar binnen één publiek molecuul. BIO5 (V33a) was één vooraf vastgelegde combinatie en geen winnaar uit een screen. Die winst (+0,0054 op FRESHDEV) kwam wel over (+0,004).
+
+**Regel.** Een per arm berekende $\mathrm{lo}_{90} > 0$ corrigeert niet voor $k$ armen. Een screenwinnaar moet bevestigd worden op een panel dat niet voor de selectie is gebruikt. Zonder zo'n panel moet de drempel minstens $\sigma\,e(k)$ boven nul liggen. Een Bonferroni-achtige ondergrens $\mathrm{lo}_{1-0{,}1/k}$ is het eenvoudigste voorbeeld daarvan.
+
 ## 3. Adaptieve overfitting
 
 De vloek van de winnaar gaat uit van een vaste set varianten. In werkelijkheid kiezen teams hun **volgende** variant op basis van de vorige publieke score. Daarmee wordt het publieke deel van de test een adaptief gebruikte validatieset. Dwork en collega's (2015) lieten zien dat de geldigheid van zo'n *holdout* afneemt met het aantal adaptieve vragen. Elke keuze die op de publieke score is gebaseerd, lekt informatie over juist die ~125 moleculen. Blum en Hardt (2015) stelden voor klassementen het *Ladder*-mechanisme voor. Dat meldt alleen een nieuwe score als die een vaste drempel boven de vorige beste uitkomt, en begrenst zo het lek.
