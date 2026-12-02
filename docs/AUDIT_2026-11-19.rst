@@ -6447,3 +6447,21 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * window from R_F with the gated Δ;
     * reviewer other than Claude.
   * **If it fails:** no slot. The result goes into ch.127.
+
+* *Result V39e screen (pre-registered at 705fd28)* (Claude, 02-12, 23:48 UTC; issue #15; reports/v39e_knownness_20261203/v39e_knownness_report.json; node2, 118 s).
+
+  * **Full-coverage D1 table:** 160,169 of 258,459 panel candidate keys found in PubChem (62%). Not found means 0 counts.
+  * **Coverage, reported first.**
+    * All candidates 0.5253, truths 0.9732.
+    * PubChem-layer candidates 0.9584 against PubChem-layer truths 1.0: symmetry gap 4.16 pp, at most 10, so OK.
+  * **Arms against exact V33a (FRESHDEV, 300 + 300 groups, BOOT_STRAT):**
+    * K1: ΔW_COMP +0.0143 [+0.0088; +0.0203], class 2 +0.0188, class 3 +0.0192;
+    * **K2: ΔW_COMP +0.0230 [+0.0137; +0.0324], class 2 +0.0234, class 3 +0.0333;**
+    * K3: ΔW_COMP +0.0182 [+0.0103; +0.0266], class 2 +0.0156, class 3 +0.0274.
+  * **Gate.** Best arm K2: lo90 +0.0137 > σ·e(3) = 0.0048, and class 2 ≥ −0.003. **Pass.**
+  * **R_F(V33a, Δ − σ·e(3)) = 0.4013.**
+  * **Caution before any build.**
+    * This effect is 4× larger than any other FRESHDEV lever on V33a.
+    * The term rewards documentation (PubChem synonyms). FRESHDEV truths are enveda NP identities with measured spectra. Their documentation level may be higher than that of the hidden test truths, for example through spectral-library depositions in PubChem.
+    * The base already carries pop (SID + PMID) at w 0.15. Part of K2 may be "more weight on knownness" rather than synonyms as such (D1 window reading of 29-11: prior weight 0.3 was too low).
+    * Checks follow before a Kaggle build. The window comes from these checks, not from the point estimate alone.

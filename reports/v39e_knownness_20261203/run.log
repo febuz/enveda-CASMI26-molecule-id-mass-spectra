@@ -1,0 +1,115 @@
+{"t": 22, "stage": "fp_inference", "spectra": 690}
+{"t": 113, "stage": "prepared", "rows": 420727, "ids": 300}
+{"t": 113, "stage": "m234", "m2_keys": 10319, "m3_keys": 5246}
+{"t": 114, "stage": "d1_coverage", "all_candidates": 0.5253, "truths": 0.9732, "pubchem_candidates": 0.9584, "pubchem_truths": 1.0, "symmetry_gap_pp": 4.16, "symmetry_ok": true}
+{"t": 116, "stage": "config", "name": "K1_vs_v33a", "d_lb_wcomp": 0.01435, "lo90": 0.00878, "hi90": 0.02025, "d_lb_wc2": 0.01419, "d_class": {"class2": 0.0188, "class3": 0.01925}, "class2_lo90": 0.00941, "class2_hi90": 0.02938, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 1, "freshdev_wcomp_sign": 1}
+{"t": 117, "stage": "config", "name": "K2_vs_v33a", "d_lb_wcomp": 0.02297, "lo90": 0.01373, "hi90": 0.03244, "d_lb_wc2": 0.01952, "d_class": {"class2": 0.0234, "class3": 0.03325}, "class2_lo90": 0.00938, "class2_hi90": 0.03755, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 1, "freshdev_wcomp_sign": 1}
+{"t": 118, "stage": "config", "name": "K3_vs_v33a", "d_lb_wcomp": 0.01821, "lo90": 0.01029, "hi90": 0.02659, "d_lb_wc2": 0.01407, "d_class": {"class2": 0.01561, "class3": 0.02744}, "class2_lo90": 0.00225, "class2_hi90": 0.02881, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 1, "freshdev_wcomp_sign": 1}
+{"t": 118, "stage": "decision", "best_arm": "K2", "gate_pass": true, "R_F_point": 0.4013}
+{
+ "what": "V39e knownness arms on FRESHDEV, paired vs exact V33a",
+ "preregistration": "AUDIT 705fd28",
+ "frozen": {
+  "P": 0.4,
+  "B": 0.2,
+  "S": 0.15,
+  "R4b": 0.1,
+  "R4s": 0.15,
+  "pop": 0.15,
+  "m1": 0.28
+ },
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "w_c2": {
+  "class1": 0.25,
+  "class2": 0.55,
+  "class3": 0.2
+ },
+ "d1_keys": 160169,
+ "coverage": {
+  "all_candidates": 0.5253,
+  "truths": 0.9732,
+  "pubchem_candidates": 0.9584,
+  "pubchem_truths": 1.0,
+  "symmetry_gap_pp": 4.16,
+  "symmetry_ok": true
+ },
+ "e_k3": 0.846,
+ "configs": {
+  "K1": {
+   "d_lb_wcomp": 0.01435,
+   "lo90": 0.00878,
+   "hi90": 0.02025,
+   "d_lb_wc2": 0.01419,
+   "d_class": {
+    "class2": 0.0188,
+    "class3": 0.01925
+   },
+   "class2_lo90": 0.00941,
+   "class2_hi90": 0.02938,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00349,
+   "selection_bias_sigma_e3": 0.00295,
+   "gate_lo90_above_sigma_e3": true,
+   "gate_class2": true
+  },
+  "K2": {
+   "d_lb_wcomp": 0.02297,
+   "lo90": 0.01373,
+   "hi90": 0.03244,
+   "d_lb_wc2": 0.01952,
+   "d_class": {
+    "class2": 0.0234,
+    "class3": 0.03325
+   },
+   "class2_lo90": 0.00938,
+   "class2_hi90": 0.03755,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00569,
+   "selection_bias_sigma_e3": 0.00481,
+   "gate_lo90_above_sigma_e3": true,
+   "gate_class2": true
+  },
+  "K3": {
+   "d_lb_wcomp": 0.01821,
+   "lo90": 0.01029,
+   "hi90": 0.02659,
+   "d_lb_wc2": 0.01407,
+   "d_class": {
+    "class2": 0.01561,
+    "class3": 0.02744
+   },
+   "class2_lo90": 0.00225,
+   "class2_hi90": 0.02881,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00495,
+   "selection_bias_sigma_e3": 0.00419,
+   "gate_lo90_above_sigma_e3": true,
+   "gate_class2": true
+  }
+ },
+ "decision": {
+  "best_arm": "K2",
+  "gate_pass": true,
+  "R_F_point": 0.4013
+ },
+ "seconds": 118
+}
