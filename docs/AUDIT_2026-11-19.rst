@@ -6204,3 +6204,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Windows unchanged: [0.378; 0.414] and [0.378; 0.420].
   * **Slot order 02-12:** V36e first, then V36d as the rule test (R_c2 and R_F disagree on it, which makes it the first real discriminating forward test), V28b on a Codex re-review GO, and V36a as a reserve.
   * **Codex replay of V35 on production z** (#1241): not-in-MSG 108 identities: ICE + GL +0.0042 [−0.0081; +0.0170], ICE-only +0.0065 [−0.0026; +0.0159]. No confirmed generalisation gain; consistent with the A100 read.
+
+* *V36a output audit* (autopilot, 02-12, 00:19 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 8b66683469844d8cc6c958b13eb90c2544b6110c97d4e6efdbcf92876c9001a5; driver 5136 s; against V26e: rank 1 changed 18, top-5 overlap 0.786.
