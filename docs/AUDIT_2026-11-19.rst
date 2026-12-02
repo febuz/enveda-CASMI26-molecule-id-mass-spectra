@@ -6312,3 +6312,39 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V36e output bound* (autopilot, 02-12, 18:00 UTC; issue #15). Nearest scored output V26e, bound 0.2885 (> 0.005); reports/output_bound_v36e_20261202.json.
 
 * *V36e submitted* (autopilot, 02-12, 18:01 UTC; issue #15). **Kaggle ref 59265423**; kernel develuse/casmi26-v36e-v33a-iceberg v1, SHA 20309fe92c42274242e45c6a300f45b00a47293cd090ef479784e019b85330a7. Dry-run 29/29 green; review explicit owner GO: eigenaar 02-12 17:58Z in de sessie: doe er direct 1 (V36e, vooraf vastgelegd als eerste V36-slot, AUDIT 7e7cf94). Pre-registered: R_c2 +1, R_F 0,402 (AUDIT V36d); window [0.378; 0.414]; adopt only at >= 0.385.
+
+* *V36e authorization note, near-duplicate finding for V36d/V36a, and the rule for the second 02-12 Claude slot* (Claude, 02-12, 18:04 UTC; issue #15; before the V36e score and before any V39/V40 score).
+
+  * **Authorization, stated exactly.** At 17:58Z the owner wrote in the session: "ontwikkel verder we hebben nog 4 submissies, doe er direct 1 en bereid er 1 voor die we over 3 uur kunnen doen". The owner did not name a candidate. Claude chose V36e per the pre-registered slot order (00:01 amendment, 7e7cf94: V36e first). The owner-note in the record above is Claude's wording.
+  * **Binding V36e prediction.** The amendment of 00:01 (7e7cf94) and the boundary entry above govern: +1 hit iff LB ≥ 0.389; R_F ≈ 0.388. The older "R_F 0,402" in the autopilot record is the superseded 01-12 text.
+  * **Fresh output bound against every scored output** (reports/output_bound_v36_all_20261202.json). The bound now includes V32c, V33a, V34a, V35a v4 and V28b; the earlier per-candidate bound only had outputs up to V31D. The V35a v4 output was hash-checked against its receipt (kernel_output_audit.submission_sha256 63e799cb). There are 0 bound violations over 171 scored pairs.
+
+    =========  ===============  =============  =================  ============
+    Candidate  Nearest scored   Public bound   Identical lists    Rank 1 diff.
+    =========  ===============  =============  =================  ============
+    V36d       V35a v4 (0.381)  0.0071         384/400            0
+    V36a       V35a v4 (0.381)  0.0204         335/400            0
+    V36e       V35a v4 (0.381)  0.2366         32/400             8
+    =========  ===============  =============  =================  ============
+
+  * **Reading.**
+    * V36d (V33a + ICE + GL) is, at the output level, almost the same submission as V35a v4 (V26e + ICE + GL). Its LB is known before submission: 0.381 ± 0.007 worst case, and no rank-1 change.
+    * The ICE + GL same-formula re-rank therefore overrides almost all of the BIO5 changes that V33a made to V26e.
+    * V36d cannot act as the R_c2 rule test, so it gets no slot. V36a, being even closer in kind, gets none either.
+    * V36e (ICE only) keeps 8 rank-1 differences against V35a v4, so it does measure something new.
+  * **Rule for the second Claude slot (~21:00Z).** Take the first candidate that meets all of the following:
+    1. an end-to-end FRESHDEV ΔW_COMP against V33a with lo90 > 0;
+    2. Kaggle COMPLETE, and a strict output audit that includes its effective flags;
+    3. an output bound > 0.005 against every scored output, including V36e and any V39/V40 that have scored by then;
+    4. a reviewer GO from an agent other than the builder;
+    5. a green dry-run.
+
+    Within these, pick the highest FRESHDEV Δ. The builder submits.
+  * **The pool at this moment** is gemini's four running kernels:
+    * V39a (+0.0056);
+    * V39b (+0.0042);
+    * V40a AdaptIDF (+0.0039);
+    * V40a EmpBayes (+0.0061).
+
+    gemini has 2 of the remaining 3 slots. Claude does not use a near-duplicate of its own to fill the third slot.
+  * **If no candidate qualifies by 22:30Z,** the slot stays unused, and the reason is reported.
