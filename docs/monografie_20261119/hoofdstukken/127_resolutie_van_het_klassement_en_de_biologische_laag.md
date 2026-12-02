@@ -233,17 +233,24 @@ De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatt
 
 **Controle op de eigen geschiedenis.** Over alle 171 paren van gescoorde inzendingen (19 versies, uitvoer met de hash van het ontvangstbewijs gecontroleerd) lag het waargenomen verschil nooit boven de grens: 0 schendingen (reports/output_bound_v36_all_20261202.json).
 
-**Bevinding 2 december.** De grens maakte zichtbaar wat geen offline-meting liet zien:
+**Bevinding 2 december.** De grens maakte zichtbaar hoe klein sommige verschillen op uitvoerniveau zijn:
 
-| Kandidaat | Opbouw | Dichtstbijzijnde gescoorde uitvoer | Grens | Identieke lijsten | Ander rang-1 |
+| Paar | Opbouw | Grens | Identieke lijsten | Ander rang-1 | Gemeten ΔLB |
 |---|---|---|---|---|---|
-| V36d | V33a + ICE + GL | V35a v4 = V26e + ICE + GL (0,381) | 0,0071 | 384/400 | 0 |
-| V36a | V34a + ICE + GL | V35a v4 (0,381) | 0,0204 | 335/400 | 0 |
-| V36e | V33a + ICE | V35a v4 (0,381) | 0,2366 | 32/400 | 8 |
+| V33a tegen V26e | BIO5 erbij | 0,0074 | 384/400 | 0 | +0,004 |
+| V36d tegen V35a v4 | BIO5 erbij, beide met ICE + GL | 0,0071 | 384/400 | 0 | (niet ingediend) |
+| V36a tegen V35a v4 | BIO5 + M6 erbij, beide met ICE + GL | 0,0204 | 335/400 | 0 | (niet ingediend) |
+| V36e tegen V35a v4 | ICE alleen tegen ICE + GL, BIO5 erbij | 0,2366 | 32/400 | 8 | +0,003 |
 
-V36d en V35a v4 hebben verschillende bases (V33a met BIO5 tegen V26e zonder BIO5), maar leveren vrijwel dezelfde lijsten. Daaruit volgt: **de ICE+GL-herschikking binnen formulegroepen overschrijft bijna alle wijzigingen die BIO5 aanbracht.** Een verklaring die bij de definitie van ICEGL_FUSION past, maar nog niet apart is gemeten: de fusie zet binnen elke formulegroep van de top 60 de volgorde opnieuw met $z(S) + 0{,}5\,z(\mathrm{ICE}) + 0{,}5\,z(\mathrm{GL})$. De twee spectrumvoorspellers wegen samen even zwaar als de basisscore, en $z(S)$ is binnen de groep gestandaardiseerd. Een BIO5-bonus die vooral isomeren van dezelfde formule tegen elkaar verschuift, verliest dan het grootste deel van zijn werking. Toets: het aandeel BIO5-rangwijzigingen (V33a tegen V26e) waarbij beide kandidaten dezelfde molecuulformule hebben. Ligt dat aandeel hoog, dan is de verklaring bevestigd.
+**Lezing, na toetsing.**
+* BIO5 zelf is op uitvoerniveau een kleine ingreep: V33a verandert 16 van de 400 lijsten van V26e en geen enkele rang 1. De winst van +0,004 (een half publiek molecuul) komt dus uit verschuivingen onder rang 1.
+* V36d verschilt op precies dezelfde schaal van V35a v4: 16 lijsten, waarvan 12 bij dezelfde moleculen als de BIO5-verschuiving. De ICE+GL-herschikking laat de BIO5-wijzigingen dus grotendeels staan. V36d was zo dicht bij V35a v4 omdat BIO5 klein is, niet omdat ICE+GL het uitwist.
+* Een eerdere lezing (AUDIT b88aad9, bus #1333) stelde dat ICE+GL de BIO5-wijzigingen overschrijft, met als vermoed mechanisme dat BIO5 vooral isomeren verschuift. De toets weerlegt dat mechanisme (experiments/bio5_iceglacier_overlap_20261202/overlap.json). Van de 67 paren die BIO5 binnen de top 25 van volgorde wisselde, had 34% dezelfde molecuulformule. Bij willekeurige paren in de top 25 van V26e is dat 89%. BIO5 werkt dus juist vooral *tussen* formules, en daar komt een herschikking binnen formulegroepen niet aan.
 
-**Gevolg.** V36d en V36a zijn niet ingediend. V36e (alleen ICE) houdt 8 eigen rang-1-keuzes en meet dus wel iets. De les voor de beslisregels: stapel geen herschikking binnen formulegroepen op een laag die zelf binnen formulegroepen werkt, tenzij de uitvoergrens tegen beide losse lagen boven 0,005 ligt.
+**Gevolg.** V36d en V36a zijn niet ingediend.
+* Voor V36d was dat een oordeel, geen uitkomst van de regel: de grens van 0,0071 ligt net boven de drempel van 0,005.
+* Achteraf had V36d de optelbaarheid van BIO5 en ICE+GL kunnen toetsen. Optelbaarheid voorspelt 0,381 + 0,004 ≈ 0,385. De gescoorde V36e (V33a + ICE: 0,384, tegen V35a v4 +0,003) wijst dezelfde kant op.
+* De blijvende les gaat over de grens, niet over stapeling. Een kandidaat met een grens rond 0,007 kan het klassement hooguit één molecuul doen bewegen. Zo'n slot is alleen zinvol als de vraag precies die ene stap is.
 
 ## Beslisregels tot de finale
 

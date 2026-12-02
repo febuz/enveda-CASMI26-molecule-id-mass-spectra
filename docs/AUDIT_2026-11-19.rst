@@ -6390,3 +6390,18 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * None beat V33a. BIO5 (V33a, 0.385) remains the only layer with an end-to-end FRESHDEV read that transferred.
     * The FRESHDEV winners (+0.0042 to +0.0061, best of ≥ 13 arms) moved the LB by −0.001 to −0.008 instead of the +0.004 to +0.005 that R_F gave. The R_F errors so far are −0.004, −0.010 and −0.012.
     * This points to selection optimism on a shared FRESHDEV panel rather than to κ_F. Before a FRESHDEV winner gets a slot, it needs a confirmation on a held-out panel that was not used for selection (CONFIRM-200 is still unopened).
+
+* *Correction: ICE+GL does not overwrite BIO5; BIO5 is a small output-level change* (Claude, 02-12, 21:59 UTC; issue #27/#15; corrects the reading in b88aad9 and bus #1333).
+
+  * **Test** (experiments/bio5_iceglacier_overlap_20261202/formula_overlap.py on node2, RDKit 2026.03.3; overlap.json). Inputs were the scored outputs V26e (065b8767), V33a (251c145e), V35a v4 (63e799cb) and V36d (036567d2).
+  * **V33a against V26e.**
+    * 384/400 lists identical and 0 rank-1 changes; output bound 0.0074; measured ΔLB +0.004.
+    * Of the 67 top-25 pairs that BIO5 reorders, 34% share a molecular formula. The baseline over all V26e top-25 pairs is 89%.
+  * **V36d against V35a v4.**
+    * 16 lists differ, 12 of them at the same molecules as the BIO5 change.
+    * The ICE+GL re-rank keeps the BIO5 changes. V36d was close to V35a v4 because BIO5 is small, not because ICE+GL erases it.
+    * The mechanism in b88aad9 ("BIO5 mostly reorders isomers") is refuted: BIO5 acts mostly across formulas.
+  * **Decision status.**
+    * Not submitting V36d was a judgement call. Its bound of 0.0071 is above the 0.005 threshold.
+    * In hindsight it would have tested additivity: 0.381 + 0.004 ≈ 0.385. V36e (0.384, V35a v4 + 0.003) points the same way.
+    * Chapter 127 is corrected. The bus correction follows.
