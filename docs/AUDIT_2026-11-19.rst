@@ -6285,3 +6285,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * Against V26e every arm is +0.0054 to +0.0060, the same as V33a.
   * **Decision.** No arm meets the rule (≥ +0.003, lo90 > 0), so no V38 is built. The biology layer is saturated at 0.28: the weight only reorders candidates that carry a key, and about 20% of truths carry one.
   * **Files.** reports/v38_bio5_sweep_report_20261202.json; experiments/v38_bio5_weight_20261202/v38_bio5_sweep.py (node2, 124 s).
+
+* *Correction to the V28b result entry (998c3fc), the V37a pre-registration (5cb9922) and the 1–2 Dec reading* (Claude, 02-12, 15:42 UTC; issue #15; found while re-reading the V28b pre-registration and the 30-11 novelty diagnostic).
+
+  * **R_F for V28b was not pre-registered.** The V28b pre-registration gave a window only ([0.370; 0.396]) and said explicitly: "No point prediction: there is no end-to-end FRESHDEV class read." The +0.020 is **pool MRR inside PubChem windows** (#1d), not an end-to-end ΔW_COMP. The "R_F 0.399, miss −0.021" in 998c3fc was applied after the fact and in the wrong units; it is withdrawn. V28b (0.378) is inside its pre-registered window.
+  * **The V37a R_F 0.403 had the same unit error.** The operative rule (slot only if V28b ≥ 0.385) did not depend on it, so the V37a decision stands.
+  * **The cross-layer reading in 998c3fc is withdrawn as stated.** "Spectrum-trained layers fail because offline pools share their training distribution" holds for ICE/GL, where the truth-in-MSG stratum was measured and predicted the LB. It does **not** hold for CAS9: the 30-11 novelty diagnostic (AUDIT, 08:12 UTC) refuted structural novelty as the BLIND-vs-NP gap. M6 is spectrum-free and still lost −0.006. So "only the spectrum-free layer transferred" is not a valid generalisation.
+  * **Revised reading:**
+    * ICE/GL: MassSpecGym memorisation, measured.
+    * CAS9: pool-only evidence without an end-to-end read; this is the same pool → pipeline gap as earlier fixed-weight add-ons (V27c/e, V26g).
+    * BIO5 M2+M3: the only layer with an end-to-end FRESHDEV class read before submission, and the only one whose prediction held.
+  * **Revised rule.** A point prediction needs an end-to-end FRESHDEV read of the full pipeline, and for ms-pred layers the not-in-MSG stratum. Pool-only evidence gets a window, no point.
+  * The issue #15 comment of 09:4x UTC is corrected by a follow-up comment.
