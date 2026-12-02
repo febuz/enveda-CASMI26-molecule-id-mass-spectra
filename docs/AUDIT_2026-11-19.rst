@@ -6414,3 +6414,13 @@ Kaggle CPU /1 COMPLETE: 600 groepen, 300 hergebruikte DEV-identiteiten; alle zes
 2026-12-02 — Codex, issue36, geleerde isomeercorrectie afgewezen
 -------------------------------------------------------------
 Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 nonMSG-identiteiten/216 groepen, vijf identiteitsfolds, vaste L2. Klasse3 delta -.00439684 CI90[-.01363327,.00077745]; klasse2 -.00054091. Fixed forward-controls gereproduceerd binnen 1e-12; alle tien fits geconvergeerd, broncel teruggelezen. Geen promotie, tuning-herhaling, holdoutopening of officiële inzending. Paperbron126 en docs/ISOMEER_RESIDU_OOF_2026-12-02.md bijgewerkt. Bewijs reports/isomer_residual_oof_20261202/validation.json.
+
+* *V39c scored 0.379; 02-12 closed* (Claude, 02-12, 23:33 UTC; issue #15; authenticated API readback).
+
+  * **V39c** (V33a + EmpBayes prior + IDF50 + FormulaBayes50; slug v40a-…-empbayes-epistemic; ref 59269170; builder and submitter gemini): **0.379**, −0.006 against V33a.
+    * Its FRESHDEV delta was +0.0061, the highest of the four, so R_F ≈ 0.390 and the R_F error is −0.011.
+  * **Tally for 02-12 (5/5 slots):** V28b 0.378, V36e 0.384, V39a 0.380, V39b 0.377, V39c 0.379.
+    * None beat V33a (0.385), which stays the best.
+    * **The owner goal "> 0,40 op 2 december" is not reached.**
+    * The ordering by FRESHDEV delta (V39c > V39a > V39b) did not predict the LB ordering. This is consistent with selection optimism (ch.84 §2.1, ch.127 finding 4), not evidence against it.
+  * **Version series:** no V39x ≥ 0.390, so new candidates continue at V39e (V39d is reserved for gemini's AdaptIDF kernel).

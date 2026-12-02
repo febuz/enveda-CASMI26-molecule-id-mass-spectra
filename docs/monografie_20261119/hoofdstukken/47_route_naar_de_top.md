@@ -53,7 +53,7 @@ Elke stap krijgt dezelfde behandeling: een vooraf vastgelegde verwachting, een m
 De documentatieprior was de eerste gemeten stap: V5 en V5b scoorden beide 0,284 tegenover 0,263 voor V4. Dat is een waargenomen totaalverschil van +0,021 publieke MRR. De gelijke afgeronde score levert geen aantoonbaar extra voordeel van de twee V5b-vlaggen; zij bewijst niet dat iedere voorspelling identiek bleef. Deze cijfers beschrijven samengestelde versies op het openbare beoordelingsdeel, geen geïsoleerde causale bijdrage van iedere interne stap.
 
 <!-- VERSION_FACTS:START official_ladder -->
-Peildatum officiële scores: 2026-12-02 22:03 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
+Peildatum officiële scores: 2026-12-02 23:33 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
 
 | Versie | Configuratie | Publieke MRR@25 | Bewijs |
 |---|---|---:|---|
@@ -102,7 +102,7 @@ Peildatum officiële scores: 2026-12-02 22:03 UTC (geauthenticeerde Kaggle-uitle
 | V36e | V33a + ICEBERG | 0,384 | Kaggle-ref 59265423 |
 | V39a | V33a + IDF50 LogOdds50 FormulaBayes50 | 0,380 | Kaggle-ref 59266448 |
 | V39b | V33a + BayesAccumPool | 0,377 | Kaggle-ref 59266468 |
-| V39c | V33a + EmpBayes Epistemic IDF50 FB50 | Nog geen score | Kaggle-ref 59269170 (in beoordeling) |
+| V39c | V33a + EmpBayes Epistemic IDF50 FB50 | 0,379 | Kaggle-ref 59269170 |
 <!-- VERSION_FACTS:END official_ladder -->
 
 **Duiding bij de momentopname van 23 november 2026.** De reeks bevat ook regressies. V8 haalde 0,294 en bleef onder V7 met 0,009. Zonder de V4-poort kwam V9 op 0,313. V10 voegde kandidaatuitbreiding en een ouderprior toe en bereikte 0,334. De hardere uitbreidingspoort van V11 kostte tegenover V10 0,006. V12 met het eigen PubChem-kanaal staat op 0,341, de hoogste officiële score van deze momentopname. V13 met nulprior voor uitbreidingskandidaten haalde 0,335: +0,001 tegenover V10 en −0,006 tegenover V12. Verschillende ingrepen en referentieversies mogen niet als één gecontroleerde groeireeks worden geïnterpreteerd.

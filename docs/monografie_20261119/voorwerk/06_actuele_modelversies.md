@@ -1,6 +1,6 @@
 # Actuele modelversies en meetstatus
 
-Peildatum officiële scores: 2026-12-02 22:03 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
+Peildatum officiële scores: 2026-12-02 23:33 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
 
 | Versie | Configuratie | Publieke MRR@25 | Bewijs |
 |---|---|---:|---|
@@ -49,6 +49,6 @@ Peildatum officiële scores: 2026-12-02 22:03 UTC (geauthenticeerde Kaggle-uitle
 | V36e | V33a + ICEBERG | 0,384 | Kaggle-ref 59265423 |
 | V39a | V33a + IDF50 LogOdds50 FormulaBayes50 | 0,380 | Kaggle-ref 59266448 |
 | V39b | V33a + BayesAccumPool | 0,377 | Kaggle-ref 59266468 |
-| V39c | V33a + EmpBayes Epistemic IDF50 FB50 | Nog geen score | Kaggle-ref 59269170 (in beoordeling) |
+| V39c | V33a + EmpBayes Epistemic IDF50 FB50 | 0,379 | Kaggle-ref 59269170 |
 
 Historische beschrijvingen en eerdere verwachtingen blijven herkenbaar als momentopnamen. De aanwezigheid van een versieverwijzing bewijst niet dat een model op die versie is getraind. Het technische verwijzingsregister bewaart de koppelingen per hoofdstuk.
