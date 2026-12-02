@@ -236,7 +236,7 @@ $$
 S_i = z_i^{\mathrm{R+fp}} + 0{,}15\,\pi_i + 10\,\mathbb{1}\!\left[d_{\max,i}\ge 0{,}7\right]\,(1 + d_{\max,i}), \qquad \pi_i = \ln(1+n_{\mathrm{SID},i}) + \ln(1+n_{\mathrm{PMID},i})
 $$
 
-De laatste term is in feite een lexicografische ordening: een sterke bibliotheektreffer wint altijd, want $10(1+d_{\max}) \ge 17$ overtreft elke gestandaardiseerde score. De prior $\pi_i$ breekt bijna-gelijke standen. Haar gewicht 0,15 betekent dat een factor $e^{1/0{,}15}\approx 786$ in bekendheid opweegt tegen één standaardafwijking in de rangschikkerscore.
+De laatste term is in feite een lexicografische ordening: een sterke bibliotheektreffer wint in de praktijk altijd, want $10(1+d_{\max}) \ge 17$. Een gestandaardiseerde score kan in een lijst van $n$ kandidaten hoogstens $\sqrt{n-1}$ zijn: één uitschieter tegen $n-1$ gelijke waarden, met de standaardafwijking zoals de driver die berekent (numpy, $\mathrm{ddof} = 0$). Die grens haalt 17 pas bij $n = 290$, en in werkelijke lijsten blijft $z$ ver daaronder. Strikt genomen is de ordening dus lexicografisch voor $n < 290$, en in de praktijk ook daarboven. De prior $\pi_i$ breekt bijna-gelijke standen. Haar gewicht 0,15 betekent dat een factor $e^{1/0{,}15}\approx 786$ in bekendheid opweegt tegen één standaardafwijking in de rangschikkerscore.
 
 **Reciproque rangfusie** combineert lijsten op basis van rang in plaats van score, en is daardoor ongevoelig voor schaalverschillen:
 
