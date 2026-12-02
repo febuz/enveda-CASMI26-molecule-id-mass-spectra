@@ -32,3 +32,10 @@
 - **Repository.** `origin` = `febuz/enveda-CASMI26-molecule-id-mass-spectra` (privé); `main` is de bron van waarheid. Na elke afgeronde stap: `git pull --rebase` en dan `git push`. Commit nooit niet-gecommitte bestanden van een andere agent; nooit geheimen of ruwe brondata.
 - **Backlog.** GitHub Issues in dezelfde repo, één issue per werkitem, met labels `agent:*`, `track:*`, `status:*`, `prereg` en `owner`. Index en werkafspraken: issue #8 (vastgepind).
 - **AgentBus** blijft voor realtime coördinatie (claims, GO/NO-GO, inzendingen). Elk busbericht noemt het issuenummer; uitslagen komen als comment in het issue en in de AUDIT.
+
+## Score-gated model version numbers (owner, 2026-12-02)
+
+- A new model major V(N+1) is permitted only after an authenticated official public Kaggle result for the V(N) family is COMPLETE and >= N/100. V39 must reach >= 0.390 before V40; V40 must reach >= 0.400 before V41. Do not skip intermediate families.
+- Until the threshold is met, remain in the current family and allocate unique letter suffixes through the shared registry/AgentBus (V39b, V39c, V39d, ...). DEV/CV, predictions, proxy scores, completed kernels and PENDING submissions never unlock a major. Research arms use descriptive names without premature model major numbers.
+- Bind the qualifying score to its official submission reference, exact kernel version and source hash. Preserve historical receipts and immutable technical slugs; use explicit model aliases for already running prematurely numbered kernels.
+- V39c is assigned to EmpBayes/Epistemic kernel 4e999582; V39d to AdaptIDF/FastV2 kernel c1986746. See docs/VERSIENUMMERING_SCOREGRENZEN_2026-12-02.rst and experiments/registry/model_version_policy.json.
