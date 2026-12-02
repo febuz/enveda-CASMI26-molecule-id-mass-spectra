@@ -1,0 +1,16 @@
+{
+  "issue": 36,
+  "status": "frozen_before_execution",
+  "source_sha256": "6c9c5ab9ba3cca3e250ff9b9b6e8de0b71d3f3ceb4b2415168fd0e6dc1b0fe3f",
+  "identities": 108,
+  "groups": 216,
+  "folds": 5,
+  "fold_seed": 20261202,
+  "bootstrap_seed": 20261203,
+  "bootstrap_draws": 10000,
+  "training": "non-MSG pairs, group equal weight, fixed base coefficient1, L2 .1, no search",
+  "primary": "class3 learned-minus-base MRR25; report class2 safeguard and fixed/shuffled controls without selecting arm",
+  "primary_direction": "positive class3; not sufficient for promotion even if CI90 excludes zero",
+  "cohort": "reused fixed DEV; not confirmation",
+  "official_submission": false
+}
