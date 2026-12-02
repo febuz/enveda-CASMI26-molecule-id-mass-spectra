@@ -6251,3 +6251,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * R_F: 0.385 + 0.9·0.020 (CAS9 FRESHDEV) = **0.403**. The > 0.40 goal rests entirely on this reading.
     * Window [0.377; 0.407]. Adoption only at ≥ 0.389 (V33a + 0.004).
   * **Output check before any GO.** V37a against V33a's commit output (251c145e): the rank-1 and top-5 changes must mostly fall on the molecules where V28b differed from V26e (8 rank-1 changes). cas9_x7 ok > 0 and fail ≤ 10%. If the differences are much broader than V28b's, stop and inspect before requesting a GO.
+
+* *V37a output audit* (autopilot, 02-12, 05:36 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 2e9fd59b4eb1ce4712835f84088e7b9fa6e4c49341c22efd0b17985cebbe04d1; driver 7976 s; against V33a: rank 1 changed 8, top-5 overlap 0.913.
