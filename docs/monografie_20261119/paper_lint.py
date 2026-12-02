@@ -296,13 +296,32 @@ def check_chapter_refs(out):
                         out.append(('error', 'chapter_refs', f'{p.name[:40]}:{k}', f'hoofdstuk {x} does not exist in hoofdstukken/'))
     return n
 
+
+def check_deltas(off, out):
+    """'+0,004 tegen/boven V26e' must equal LB(subject) - LB(V26e) for some officially scored version named earlier on the same line."""
+    V = r'V\d+[a-z]?'
+    pat = re.compile(rf'([+−-])\s?(0,0\d{{1,3}})\s*(?:punt(?:en)?\s*)?(?:boven|tegen|t\.o\.v\.|ten opzichte van|vs\.?|onder)\s+({V})\b')
+    n = 0
+    for p in chapters():
+        for k, line in enumerate(p.read_text().splitlines(), 1):
+            for m in pat.finditer(line):
+                ref = m.group(3)
+                subj = [x for x in re.findall(rf'\b({V})\b', line[:m.start()]) if x in off and x != ref]
+                if ref not in off or not subj:
+                    continue
+                d = float(m.group(2).replace(',', '.')) * (-1 if m.group(1) in '−-' or 'onder' in m.group(0) else 1)
+                n += 1
+                if not any(abs(a - b - d) < 0.0006 for x in subj for a in off[x] for b in off[ref]):
+                    out.append(('error', 'deltas', f'{p.name[:40]}:{k}', f'{m.group(0)}: no official pair among {subj[-3:]} vs {ref} gives {d:+.3f}'))
+    return n
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--refresh-scores', action='store_true'); ap.add_argument('--strict', action='store_true'); a = ap.parse_args()
     reg = json.loads((META/'definitions.json').read_text()); out = []
     if a.refresh_scores:
         refresh_scores()
     check_registry(reg, out)
-    off = official_map(); n_scores = check_scores(off, out)
+    off = official_map(); n_scores = check_scores(off, out); n_deltas = check_deltas(off, out)
     check_constants(reg, out); n_refs = check_refs(out)
     check_version_rule(out); check_symbols(reg, out); n_chrefs = check_chapter_refs(out)
     vf = META/'version_facts.json'   # second score source (version_sync.py -> ch.47 + figure 1): must not drift from the readback
@@ -313,7 +332,7 @@ def main():
                 out.append(('warn', 'score_source', 'version_facts.json', f'{v}: version_facts {sc} vs official readback {sorted(off[v])}'))
     git_head = git('rev-parse', 'HEAD').stdout.strip()
     rep = {'what': 'paper_lint report (report only; nothing rewritten)', 'utc': datetime.now(timezone.utc).isoformat(), 'git_head': git_head,
-           'chapters': len(chapters()), 'definitions': len(reg['definitions']), 'score_claims_checked': n_scores, 'official_versions': len(off),
+           'chapters': len(chapters()), 'definitions': len(reg['definitions']), 'score_claims_checked': n_scores, 'delta_claims_checked': n_deltas, 'official_versions': len(off),
            'commit_refs_checked': n_refs, 'chapter_refs_checked': n_chrefs,
            'counts': {lvl: sum(1 for f in out if f[0] == lvl) for lvl in ('error', 'warn', 'info')},
            'findings': [{'level': l, 'check': c, 'where': w, 'msg': m} for l, c, w, m in out],
