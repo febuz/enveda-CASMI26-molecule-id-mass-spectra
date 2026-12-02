@@ -6348,3 +6348,19 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     gemini has 2 of the remaining 3 slots. Claude does not use a near-duplicate of its own to fill the third slot.
   * **If no candidate qualifies by 22:30Z,** the slot stays unused, and the reason is reported.
+
+* *Owner rule: a version number is a score threshold* (Claude, 02-12, 18:47 UTC; issue #15; owner in the session at about 18:45Z: "Nu heel specifiek bij het geven van versie nummers, want het rijst de pan uit, staan we alleen toe dat wanneer de voorgaande versie resulteert in de score die erbij hoort dus v39 moet 0,39 minimaal halen, indien niet gehaald wordt het v39b etc. tot het gehaald is pad dan mag het volgende model v40 krijgen").
+
+  * **Rule.**
+    * Version VN aims at a public LB ≥ 0.N.
+    * The next number V(N+1) may be used only after a submission in the VN series has scored ≥ 0.N.
+    * Until then, each new candidate takes the next letter in the same series (V39a, V39b, V39c, …).
+    * Numbers are not skipped: V41 needs a scored V40x ≥ 0.400.
+    * A name is never reused.
+  * **When the name is fixed.** At submission, from the scores in at that moment. The official label (`submit_own.py --label`), the AUDIT, the bus and the paper carry that name. A Kaggle kernel slug that already holds a higher number keeps its slug, because a rename means a new Kaggle run. The mapping slug → official name is recorded at submission.
+  * **Position now.** The series is V39. V39a (ref 59266448) and V39b (ref 59266468) are pending, and the best LB is 0.385 (V33a). Until a V39x scores ≥ 0.390:
+    * gemini's two kernels with the slug "v40a" (149149866 AdaptIDF-FB50-FastV2, 149150103 EmpBayes-Epistemic) are submitted as V39c and V39d, in order of submission;
+    * new candidates from Claude and Codex continue the V39 letters.
+  * **Names before this rule stay as they are.** Up to V38, V36d/V36e and V37a they are historical labels.
+  * **Check.** paper_lint.py check version_rule (report only) reads the authenticated Kaggle readback (metadata/official_scores.json) for submissions from 02-12 18:45Z on. It reports a higher number used before the threshold was met, a skipped number, or a reused name. Self-test: 5/5 cases (two allowed, three caught).
+  * **Enforcement at the submit guard.** submit_own.py on node2 (sha bf1453de) does not check the name. A label check there needs a new review by the guard owner, so it is proposed and not changed here.

@@ -4,6 +4,7 @@
 Checks the monograph chapters against one source of truth:
   1. registry   metadata/definitions.json is self-consistent: weights sum to 1, scopes known, chapters/headings exist,
                 every code anchor resolves at HEAD (file + exact pattern) and its blob sha is recorded (staleness).
+  2b. version_rule  from 02-12 18:45Z: V(N+1) only after a scored VN-series submission >= 0.N; names never reused.
   2. scores     every "V.. scoorde/LB .. 0,xxx" claim matches the authenticated Kaggle readback (metadata/official_scores.json).
   3. constants  W_COMP / R_F / R_c2 / E5 numbers written in chapters match the registry (historical sets are allowed if registered).
   4. refs       every "AUDIT <sha>" / "commit <sha>" resolves to a commit in git.
@@ -190,6 +191,31 @@ def check_refs(out):
     return n
 
 
+VERSION_RULE_FROM = '2026-12-02 18:45'   # owner rule 02-12 (AUDIT): VN aims at LB >= 0.N; V(N+1) only after a scored VN-series submission >= 0.N
+VERSION_RULE_BASE = 39                   # the series running when the rule was set
+
+
+def check_version_rule(out):
+    """Owner rule 02-12: no higher version number before the previous number has reached its score; within a number, letters only go up."""
+    p = META/'official_scores.json'
+    if not p.exists():
+        return
+    subs = sorted(json.loads(p.read_text()).get('submissions', []), key=lambda r: r.get('date') or '')
+    seen = set()
+    for i, r in enumerate(subs):
+        m = re.match(r'^V(\d+)([a-z]?)', r.get('version') or r.get('label') or '')
+        if not m or (r.get('date') or '') < VERSION_RULE_FROM:
+            continue
+        n, letter, name = int(m.group(1)), m.group(2), m.group(0)
+        if name in seen:
+            out.append(('error', 'version_rule', name, f'version name {name} reused (ref {r.get("ref")})'))
+        seen.add(name)
+        if n > VERSION_RULE_BASE:
+            prev = [q for q in subs[:i] if re.match(rf'^V{n-1}[a-z]?(?![0-9])', q.get('version') or '') and q.get('public_score') not in (None, '', 'None')
+                    and float(q['public_score']) >= (n - 1) / 100]
+            if not prev:
+                out.append(('error', 'version_rule', name, f'V{n} used (ref {r.get("ref")}) before any scored V{n-1}x reached {(n-1)/100:.2f}; owner rule 02-12: use the next V{n-1} letter'))
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--refresh-scores', action='store_true'); ap.add_argument('--strict', action='store_true'); a = ap.parse_args()
     reg = json.loads((META/'definitions.json').read_text()); out = []
@@ -198,6 +224,7 @@ def main():
     check_registry(reg, out)
     off = official_map(); n_scores = check_scores(off, out)
     check_constants(reg, out); n_refs = check_refs(out)
+    check_version_rule(out)
     vf = META/'version_facts.json'   # second score source (version_sync.py -> ch.47 + figure 1): must not drift from the readback
     if vf.exists() and off:
         for r in json.loads(vf.read_text()).get('versions', []):
