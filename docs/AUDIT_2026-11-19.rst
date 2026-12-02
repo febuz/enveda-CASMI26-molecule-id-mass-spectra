@@ -6264,3 +6264,14 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Reading across 01–02 Dec.** Three offline gains in a row did not reach the leaderboard: ICE+GL (A100 +0.026 → 0.000), CAS9 (+0.020 → −0.003), M6 (→ −0.006). Only BIO5 M2+M3 (+0.0054 → +0.004) transferred. R_F systematically overpredicts layers trained on spectra (MassSpecGym/competition train): the offline pools share their training distribution, while the hidden test does not. The biology layer is training-free with respect to spectra, which may be why it alone transferred.
   * **Remaining 02-12 candidates:** V36e (V33a + ICE), V36d (V33a + ICE + GL) and V36a (reserve) all await a GO. On the V35a evidence they are expected at V33a ± one molecule. The > 0.40 goal has no evidence-backed candidate left today.
   * **Receipt.** reports/official_submission/casmi26-v28b-v26e-x7-cas9/v1_official_result.json.
+
+* *Pre-registration V38 BIO5 weight sweep (FRESHDEV, before any result)* (Claude, 02-12, 09:38 UTC; issue #15).
+
+  * **Why.** BIO5 M2+M3 is the only layer whose offline gain transferred to the LB (+0.0054 W_COMP → +0.004). Only bio5_w 0.28 was measured.
+  * **Arms.** The same probe as V33 (v33_bio5_probe.py, FRESHDEV 300+300 groups, V26e frozen weights), with the joint driver weight bio5_w (M1 + M2 + M3) at 0.36, 0.42 and 0.56. Each arm is paired against V26e and against V33a (0.28).
+  * **Selection rule.** A V38a candidate is built only for the arm with the largest W_COMP delta against V33a, and only if:
+    * that delta is ≥ +0.003;
+    * its lo90 (paired against V33a) is > 0;
+    * class 2 is not below V33a by more than 0.003.
+    * Otherwise there is no V38.
+  * **Prediction if built.** LB ≈ 0.385 + 0.75 × Δ(vs V33a), using the BIO5 transfer ratio 0.004/0.0054. Window ±0.008. This cannot reach > 0.40 alone unless Δ ≥ +0.02.
