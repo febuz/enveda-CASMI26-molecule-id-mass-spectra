@@ -189,6 +189,27 @@ Beide fouten volgen hetzelfde patroon als de uitvoergrens eerder dit hoofdstuk: 
 - Colab gaf voor de L4 de melding "Service Unavailable". Dat is een 503 bij de toewijzing: er was op dat moment geen L4 vrij, terwijl het account (Pro, ongeveer 128 compute units) in orde was.
 - De Colab-CLI probeert per GPU-type maar drie keer opnieuw. Een wrapper (`tools/colab_run_any.sh`) probeert per type langer en schakelt daarna over naar een ander type.
 
+## Wat 1 en 2 december leerden: alleen de biologische laag kwam over
+
+In twee dagen gingen vijf lagen met een offline winst naar het klassement. Elke inzending had een vooraf vastgelegd venster.
+
+| Inzending | Laag | Offline (FRESHDEV, ΔW_COMP) | Voorspeld (R_F) | Klassement | Δ tegen basis |
+|---|---|---|---|---|---|
+| V33a | BIO5 M2 (Rhea-enzymen) + M3 (AlphaFold/AlphaFill), gewicht 0,28 | +0,0054 | 0,386 | **0,385** | +0,004 |
+| V34a | M6: KEGG/MetaCyc-lidmaatschap via MNXref, op V33a | – | 0,387 | 0,379 | −0,006 |
+| V35a v4 | ICEBERG + GLACIER, op V26e | +0,026 alle strata; +0,003 zonder MSG | 0,404 (alle), 0,384 (zonder MSG) | 0,381 | 0,000 |
+| V28b | CAS9 30M in het X7-kanaal, op V26e | +0,020 | 0,399 | 0,378 | −0,003 |
+
+**Bevinding 1: lagen die op spectra zijn getraind komen niet over.** ICEBERG/GLACIER en CAS9 zijn getraind op MassSpecGym of op de competitie-train. Onze offline-panelen komen uit dezelfde verdeling, de verborgen test niet. Bij ICEBERG/GLACIER voorspelde het stratum zonder MassSpecGym-waarheid (R_F 0,384) de uitkomst bijna exact; de lezing over alle strata (0,404) zat er 0,023 naast. Voor CAS9 was zo'n stratum niet gemeten, en de fout was van dezelfde grootte (−0,021).
+
+**Bevinding 2: de biologische laag is als enige spectrumvrij en kwam als enige over.** De enzym- en AlphaFold-bewijslaag weet niets van spectra. Ze kan dus niet profiteren van overlap tussen train en dev. De overdrachtsverhouding was 0,004/0,0054 ≈ 0,75.
+
+**Bevinding 3: de biologische laag is verzadigd bij gewicht 0,28.** Een vooraf vastgelegde sweep (0,36, 0,42 en 0,56; AUDIT 394fc86) gaf tegen V33a +0,0003, +0,0001 en +0,0007, met alle lo90 < 0. Het gewicht herordent alleen kandidaten met een sleutel, en ongeveer 20% van de waarheden heeft er een. Meer winst vraagt meer dekking, geen hoger gewicht.
+
+**Gevolg voor de beslisregels.** R_F wordt voor lagen die op spectra zijn getraind voortaan alleen toegepast op het stratum zonder train-overlap. Een kandidaat zonder zo'n stratummeting krijgt geen puntvoorspelling boven de basis. V37a (V33a + CAS9) stond klaar en had een schone samenstelling: dezelfde 8 rang-1-wijzigingen als V28b. Hij kreeg volgens de vooraf vastgelegde voorwaarde (V28b ≥ 0,385; AUDIT 5cb9922) geen slot.
+
+**Het doel > 0,40 op 2 december.** Na deze uitslagen is er voor 2 december geen kandidaat meer met bewijs voor > 0,40. De beste stand blijft V33a met 0,385. De overgebleven V36-varianten (V33a + ICEBERG, al dan niet met GLACIER) zijn regeltoetsen met een verwachting van V33a ± één molecuul.
+
 ## Beslisregels tot de finale
 
 1. **Geen conclusies uit de downloadbare uitvoer over het klassement.** Die uitvoer hoort bij de zichtbare kopie uit de trainingsdata. Alleen een ingediende probe meet de verborgen test.
@@ -205,3 +226,4 @@ Beide fouten volgen hetzelfde patroon als de uitvoergrens eerder dit hoofdstuk: 
 | V33a | `experiments/v33_bio5_m23_20261201/` (build_v33.py, v33_bio5_probe.py, autopilot_v33.py); `reports/v33_bio5_report_20261201.json`; AUDIT 37c48ab |
 | V22-uitvoer | Kaggle-kerneluitvoer v1 van de drie V22-armen (commit-logs gelijk aan de receipts), gelezen op 1 december |
 | BIO5-bestanden | m2 a898a78c…, m3 76b8e632… (gelijk aan de audit van 24 november en aan de live kerneluitvoer) |
+| 1–2 december: V34a, V35a v4, V28b, V37a, V38-sweep | AUDIT acbf22a, 5cb9922, 998c3fc, 394fc86, 2be5c32; receipts in `reports/official_submission/`; `reports/v38_bio5_sweep_report_20261202.json` |
