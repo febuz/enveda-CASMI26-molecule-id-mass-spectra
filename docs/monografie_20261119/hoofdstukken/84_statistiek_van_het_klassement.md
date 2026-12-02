@@ -46,12 +46,12 @@ $$
 \mathbb{E}\Big[\max_{k\le N}S_k\Big] - \mu = \sigma\, e(N), \qquad e(N) = \int_{-\infty}^{\infty} x\,N\,\varphi(x)\,\Phi(x)^{N-1}\,dx
 $$
 
-met de asymptotiek van Fisher, Tippett en Gumbel: $e(N)\sim\sqrt{2\ln N}$. Exact geldt $e(10)\approx 1{,}54$, $e(100)\approx 2{,}51$ en $e(300)\approx 2{,}87$.
+met de asymptotiek van Fisher, Tippett en Gumbel: $e(N)\sim\sqrt{2\ln N}$. Exact geldt $e(10)\approx 1{,}54$, $e(100)\approx 2{,}51$ en $e(300)\approx 2{,}88$.
 
 Varianten van dezelfde pijplijn zijn niet onafhankelijk. De relevante $\sigma$ is dan de fout op het *verschil* tussen varianten: $0{,}005$ tot $0{,}012$ volgens paragraaf 1. Voor de nummer 1 van het klassement (≈ 300 inzendingen) is de verwachte vertekening dus
 
 $$
-\sigma\,e(300)\in[0{,}005\cdot 2{,}87;\ 0{,}012\cdot 2{,}87] = [0{,}014;\ 0{,}034]
+\sigma\,e(300)\in[0{,}005\cdot 2{,}88;\ 0{,}012\cdot 2{,}88] = [0{,}014;\ 0{,}035]
 $$
 
 Een publieke 0,552 komt dan overeen met een werkelijk niveau van ongeveer 0,52 tot 0,54.
@@ -97,10 +97,10 @@ De vloek van de winnaar gaat uit van een vaste set varianten. In werkelijkheid k
 Hoe goed is een team werkelijk, gegeven publieke score $S_i$ na $N_i$ pogingen? Combineer de selectiecorrectie met empirische Bayes (Robbins, 1956; James en Stein, 1961; Efron en Morris, 1975):
 
 $$
-\hat{\mu}_i = \bar{m} + (1-B)\,\big(S_i - \sigma\,e(N_i) - \bar{m}\big), \qquad B = \frac{\sigma^2}{\sigma^2 + \tau^2}
+\hat{\mu}_i = \bar{m} + (1-B)\,\big(S_i - \sigma\,e(N_i) - \bar{m}\big), \qquad B = \frac{\sigma^2}{\sigma^2 + \sigma_\mu^2}
 $$
 
-Hier is $\bar{m}$ het populatiegemiddelde en $\tau^2$ de werkelijke spreiding tussen teams. Hoe meer pogingen en hoe groter de ruis ten opzichte van de echte spreiding, hoe sterker de publieke score terug moet naar het gemiddelde.
+Hier is $\bar{m}$ het populatiegemiddelde en $\sigma_\mu^2$ de werkelijke spreiding tussen teams (in de literatuur vaak $\tau^2$; hier niet, omdat $\tau$ in dit boek een drempel of temperatuur is). Hoe meer pogingen en hoe groter de ruis ten opzichte van de echte spreiding, hoe sterker de publieke score terug moet naar het gemiddelde.
 
 **Wat dit voor ons betekent.** Onze inzendingen zijn **vooraf vastgelegd**. De variant en het venster stonden vast vóór de publieke score. Dat begrenst selectie, maar schakelt haar niet uit. Er zijn adaptieve keuzes geweest: de laatste inzending van 22-11 ging naar E0 nadat V10 en V11 waren gescoord, de regel voor het vierde slot gebruikte het klassementsverschil V9 tegen V7, en de vorm van V8 werd gekozen met de klassementsuitslag van V6 als aanleiding (hoofdstuk 94). Daarom is $e(N_i)$ voor ons klein, niet nul, en zijn onze publieke scores geen zuivere schatters van het privé-niveau. Bij teams met honderden pogingen moet je er 0,01 à 0,03 van aftrekken. Vooraf vastleggen blijft wetenschappelijk eerlijker; het is geen bewijs van een voordeel bij de verschuiving van publiek naar privé. *(Correctie 23-11, zcode: de eerdere tekst claimde "geen selectie over pogingen" en "zuivere schatters", in strijd met hoofdstuk 94.)*
 
