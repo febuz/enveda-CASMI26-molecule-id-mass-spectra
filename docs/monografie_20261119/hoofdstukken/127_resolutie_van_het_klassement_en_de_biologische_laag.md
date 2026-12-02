@@ -194,9 +194,9 @@ Beide fouten volgen hetzelfde patroon als de uitvoergrens eerder dit hoofdstuk: 
 - Colab gaf voor de L4 de melding "Service Unavailable". Dat is een 503 bij de toewijzing: er was op dat moment geen L4 vrij, terwijl het account (Pro, ongeveer 128 compute units) in orde was.
 - De Colab-CLI probeert per GPU-type maar drie keer opnieuw. Een wrapper (`tools/colab_run_any.sh`) probeert per type langer en schakelt daarna over naar een ander type.
 
-## Wat 1 en 2 december leerden: alleen de laag met een end-to-end-meting kwam over
+## Wat 1 en 2 december leerden: alleen een vooraf vastgelegde end-to-end-meting kwam over
 
-In twee dagen gingen vijf lagen met een offline winst naar het klassement. Elke inzending had een vooraf vastgelegd venster.
+In twee dagen gingen acht lagen met een offline winst naar het klassement. Elke inzending had een vooraf vastgelegd venster.
 
 | Inzending | Laag | Offline bewijs | Voorspeld | Klassement | Δ tegen basis |
 |---|---|---|---|---|---|
@@ -204,6 +204,10 @@ In twee dagen gingen vijf lagen met een offline winst naar het klassement. Elke 
 | V34a | M6: KEGG/MetaCyc-lidmaatschap via MNXref, op V33a | – | R_F 0,387 | 0,379 | −0,006 |
 | V35a v4 | ICEBERG + GLACIER, op V26e | end-to-end; +0,026 alle strata, +0,003 zonder MSG | R_F 0,404 (alle), 0,384 (zonder MSG) | 0,381 | 0,000 |
 | V28b | CAS9 30M in het X7-kanaal, op V26e | alleen pool-MRR binnen PubChem-vensters, +0,020 | geen punt; venster [0,370; 0,396] | 0,378 | −0,003 |
+| V36e | ICEBERG alleen, op V33a | vaste-poolinteractie (Codex): klasse 2 +0,0106 boven BIO5 | R_c2 +1 (≥ 0,389); R_F ≈ 0,388 | 0,384 | −0,001 |
+| V39a | IDF-Tanimoto 0,5 + log-odds 0,5 + FormulaBayes 0,5, op V33a (gemini) | end-to-end FRESHDEV +0,0056, lo90 > 0; beste van ≥ 13 armen | R_F 0,390 | 0,380 | −0,005 |
+| V39b | BayesAccumPool, op V33a (gemini) | end-to-end FRESHDEV +0,0042, lo90 +0,0007; zelfde screen | R_F 0,389 | 0,377 | −0,008 |
+| V39c | EmpBayes-prior + IDF 0,5 + FormulaBayes 0,5, op V33a (gemini) | end-to-end FRESHDEV +0,0061, lo90 +0,0007; zelfde screen | R_F 0,390 | wacht | – |
 
 **Bevinding 1: ICEBERG/GLACIER faalde door memorisatie, en dat was vooraf meetbaar.** De ms-pred-gewichten zijn getraind op MassSpecGym. Het stratum waarvan de waarheid niet in MassSpecGym staat voorspelde de uitkomst bijna exact (R_F 0,384); de lezing over alle strata (0,404) zat er 0,023 naast.
 
@@ -215,7 +219,11 @@ In twee dagen gingen vijf lagen met een offline winst naar het klassement. Elke 
 
 **Gevolg voor de beslisregels.** Een puntvoorspelling vraagt een end-to-end-meting van de hele pijplijn op FRESHDEV. Voor ms-pred-lagen geldt die alleen op het stratum zonder MassSpecGym-waarheid. Poolbewijs krijgt een venster, geen punt. Een eerdere versie van deze sectie gaf V28b een R_F van 0,399 en verklaarde het falen met train-overlap. Beide zijn ingetrokken (AUDIT 5ef7bf4). V37a (V33a + CAS9) stond klaar en had een schone samenstelling: dezelfde 8 rang-1-wijzigingen als V28b. Hij kreeg volgens de vooraf vastgelegde voorwaarde (V28b ≥ 0,385; AUDIT 5cb9922) geen slot.
 
-**Het doel > 0,40 op 2 december.** Na deze uitslagen is er voor 2 december geen kandidaat meer met bewijs voor > 0,40. De beste stand blijft V33a met 0,385. De overgebleven V36-varianten (V33a + ICEBERG, al dan niet met GLACIER) zijn regeltoetsen met een verwachting van V33a ± één molecuul.
+**Bevinding 4: een winnaar uit een gedeelde screen kwam niet over.** V39a en V39b hadden een end-to-end-meting op FRESHDEV met een ondergrens boven nul, net als BIO5. Toch verloren ze 0,005 en 0,008, waar R_F +0,004 à +0,005 gaf. Het verschil met BIO5 zit in de selectie. BIO5 M2+M3 met gewicht 0,28 was één vooraf vastgelegde combinatie. De V39-armen waren de winnaars uit een screen van 13 of meer varianten op hetzelfde panel van 600 groepen. Bij zo'n selectie is de verwachte winst van de winnaar positief, ook als geen enkele arm echt helpt (de vloek van de winnaar, hoofdstuk 84). Een ondergrens boven nul per arm corrigeert daar niet voor. De R_F-fouten van 2 december (−0,004, −0,010 en −0,012) wijzen daarom op selectieoptimisme, niet op een verkeerde $\kappa_F$.
+
+**Gevolg voor de beslisregels.** Een FRESHDEV-winnaar uit een screen van $k$ armen krijgt pas een slot na bevestiging op een panel dat niet voor de selectie is gebruikt. CONFIRM-200 is daarvoor gereserveerd en nog ongeopend. Zonder zo'n panel krijgt de winnaar alleen een venster, zoals poolbewijs.
+
+**Het doel > 0,40 op 2 december: niet gehaald.** Alle vijf slots van 2 december zijn gebruikt (V28b, V36e, V39a, V39b, V39c). Geen enkele inzending kwam boven V33a (0,385), dat de beste stand blijft. De versiereeks blijft V39 (hoofdstuk 128).
 
 ## Uitvoergrens: wanneer een inzending niets nieuws meet
 
