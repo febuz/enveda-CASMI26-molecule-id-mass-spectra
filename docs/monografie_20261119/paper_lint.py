@@ -191,8 +191,10 @@ def check_refs(out):
     return n
 
 
-VERSION_RULE_FROM = '2026-12-02 18:45'   # owner rule 02-12 (AUDIT): VN aims at LB >= 0.N; V(N+1) only after a scored VN-series submission >= 0.N
-VERSION_RULE_BASE = 39                   # the series running when the rule was set
+POLICY = PAPER.parents[1]/'experiments/registry/model_version_policy.json'   # single source of the version rule (Codex, PR #40)
+_pol = json.loads(POLICY.read_text()) if POLICY.exists() else {}
+VERSION_RULE_FROM = (_pol.get('effective_utc') or '2026-12-02T18:45:00Z').replace('T', ' ')[:16]   # owner rule 02-12: V(N+1) only after a scored VN-series submission >= 0.N
+VERSION_RULE_BASE = int((_pol.get('current_family_at_adoption') or 'V39').lstrip('V'))
 
 
 def check_version_rule(out):
@@ -216,6 +218,84 @@ def check_version_rule(out):
             if not prev:
                 out.append(('error', 'version_rule', name, f'V{n} used (ref {r.get("ref")}) before any scored V{n-1}x reached {(n-1)/100:.2f}; owner rule 02-12: use the next V{n-1} letter'))
 
+
+INDEX_SUBS = set('ijklmnbcx') | {'(l)'}
+
+
+def sym_base(tex):
+    """Normalise a symbol for clash detection: bold stays distinct, index-like sub/superscripts and arguments are dropped."""
+    t = tex.replace(' ', '').replace('\\,', '')
+    bold = t.startswith(('\\mathbf', '\\boldsymbol'))
+    t = re.sub(r'\\(?:mathbf|boldsymbol|mathrm|operatorname)\{([^{}]*)\}', r'\1', t)
+    t = re.sub(r'\(.*\)$', '', t)                                   # function arguments
+    def sub(m):
+        x = m.group(2).strip('{}')
+        return '' if x in INDEX_SUBS else f'{m.group(1)}{x}'
+    t = re.sub(r'([_^])(\{[^{}]*\}|\\?[A-Za-z0-9*]+|\([a-z]\))', sub, t)
+    return ('bf:' if bold else '') + t
+
+
+def split_symbols(cell):
+    out = []
+    for seg in re.findall(r'\$([^$]+)\$', cell):
+        depth, cur = 0, ''
+        for ch in seg:
+            depth += ch in '({'; depth -= ch in ')}'
+            if ch == ',' and depth == 0:
+                out.append(cur.strip()); cur = ''
+            else:
+                cur += ch
+        out.append(cur.strip())
+    return [x for x in out if x]
+
+
+def check_symbols(reg, out):
+    """Front-matter symbol list vs registry symbols: one symbol, one meaning. A registry symbol whose base is already in the
+    hand-written list must name that symbol in 'zie' (same meaning, stated explicitly); otherwise it is a clash."""
+    f = PAPER/'voorwerk/05_symbolen.md'
+    if not f.exists():
+        return
+    manual = f.read_text().split('<!-- SYMBOLS:START')[0]
+    front = {}
+    for row in manual.splitlines():
+        cells = [c.strip() for c in row.strip().strip('|').split('|')]
+        if len(cells) >= 2 and '$' in cells[0]:
+            for s in split_symbols(cells[0]):
+                front[s] = (sym_base(s), cells[1])
+    bases = {}
+    for s, (b, m) in front.items():
+        bases.setdefault(b, []).append((s, m))
+    for b, lst in bases.items():
+        if len(lst) > 1 and len({m for _, m in lst}) > 1:
+            out.append(('error', 'symbols', 'voorwerk/05_symbolen.md', f'symbol base {b} has {len(lst)} meanings: ' + '; '.join(f'{s} = {m}' for s, m in lst)))
+    seen = {}
+    for d in reg['definitions']:
+        for y in d.get('symbols', []):
+            b = sym_base(y['tex'])
+            if y.get('zie'):
+                if y['zie'] not in front:
+                    out.append(('error', 'symbols', d['id'], f"zie {y['zie']!r} is not in the symbol list"))
+                continue
+            if b in bases:
+                out.append(('error', 'symbols', d['id'], f"{y['tex']} ({y['betekenis']}) clashes with the symbol list: " + '; '.join(f'{s} = {m}' for s, m in bases[b])))
+            if b in seen and seen[b][1] != y['betekenis']:
+                out.append(('warn', 'symbols', d['id'], f"{y['tex']} also defined in {seen[b][0]} as {seen[b][1]!r}"))
+            seen.setdefault(b, (d['id'], y['betekenis']))
+
+
+def check_chapter_refs(out):
+    """Every 'hoofdstuk N' must point at an existing chapter file."""
+    nums = {int(m.group(1)) for p in chapters() for m in [re.match(r'(\d+)', p.name)] if m}
+    n = 0
+    for p in chapters():
+        for k, line in enumerate(p.read_text().splitlines(), 1):
+            for m in re.finditer(r'[Hh]oofdstuk(?:ken)?\s+(\d{1,3}(?:\s*(?:,|en|t/m|–|-)\s*\d{1,3})*)\b', line):
+                for x in re.findall(r'\d{1,3}', m.group(1)):
+                    n += 1
+                    if int(x) not in nums:
+                        out.append(('error', 'chapter_refs', f'{p.name[:40]}:{k}', f'hoofdstuk {x} does not exist in hoofdstukken/'))
+    return n
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--refresh-scores', action='store_true'); ap.add_argument('--strict', action='store_true'); a = ap.parse_args()
     reg = json.loads((META/'definitions.json').read_text()); out = []
@@ -224,7 +304,7 @@ def main():
     check_registry(reg, out)
     off = official_map(); n_scores = check_scores(off, out)
     check_constants(reg, out); n_refs = check_refs(out)
-    check_version_rule(out)
+    check_version_rule(out); check_symbols(reg, out); n_chrefs = check_chapter_refs(out)
     vf = META/'version_facts.json'   # second score source (version_sync.py -> ch.47 + figure 1): must not drift from the readback
     if vf.exists() and off:
         for r in json.loads(vf.read_text()).get('versions', []):
@@ -234,7 +314,7 @@ def main():
     git_head = git('rev-parse', 'HEAD').stdout.strip()
     rep = {'what': 'paper_lint report (report only; nothing rewritten)', 'utc': datetime.now(timezone.utc).isoformat(), 'git_head': git_head,
            'chapters': len(chapters()), 'definitions': len(reg['definitions']), 'score_claims_checked': n_scores, 'official_versions': len(off),
-           'commit_refs_checked': n_refs,
+           'commit_refs_checked': n_refs, 'chapter_refs_checked': n_chrefs,
            'counts': {lvl: sum(1 for f in out if f[0] == lvl) for lvl in ('error', 'warn', 'info')},
            'findings': [{'level': l, 'check': c, 'where': w, 'msg': m} for l, c, w, m in out],
            'anchors': {d['id']: [c.get('resolved') | {'file': c['file']} if c.get('resolved') else {'file': c['file'], 'unresolved': True} for c in d.get('code', [])] for d in reg['definitions']}}

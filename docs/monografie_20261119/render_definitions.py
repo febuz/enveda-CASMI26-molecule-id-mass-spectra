@@ -8,6 +8,7 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parent; META = PAPER/'metadata'
 CHAPTER = PAPER/'hoofdstukken/128_notatie_definities_en_de_koppeling_theorie_code.md'
+FRONT_SYMBOLS = PAPER/'voorwerk/05_symbolen.md'
 SCOPE_NL = {'official_public': 'publiek klassement', 'end_to_end_freshdev': 'end-to-end FRESHDEV', 'pool': 'vaste pool',
             'offline_stratum': 'offline stratum', 'decision_rule': 'beslisregel', 'production_score': 'productiescore', 'theory': 'theorie'}
 
@@ -57,6 +58,14 @@ def main():
         s, n = re.subn(rf'<!-- {name}:START registry -->.*?<!-- {name}:END registry -->', lambda _: b, s, flags=re.S)
         assert n == 1, f'{name} markers missing in {CHAPTER.name}'
     CHAPTER.write_text(s); print('rendered', CHAPTER.name, len(s))
+    srows = ['| Symbool | Betekenis | Register | Zie ook |', '|---|---|---|---|']
+    for d in reg['definitions']:
+        for y in d.get('symbols', []):
+            srows.append(f"| ${y['tex']}$ | {y['betekenis']} | {d['id']} (H128) | {('$' + y['zie'] + '$') if y.get('zie') else '—'} |")
+    f = FRONT_SYMBOLS.read_text()
+    f, n = re.subn(r'<!-- SYMBOLS:START registry -->.*?<!-- SYMBOLS:END registry -->', lambda _: block('SYMBOLS', '\n'.join(srows)), f, flags=re.S)
+    assert n == 1, 'SYMBOLS markers missing in voorwerk/05_symbolen.md'
+    FRONT_SYMBOLS.write_text(f); print('rendered', FRONT_SYMBOLS.name, len(srows) - 2, 'symbols')
 
 
 if __name__ == '__main__':

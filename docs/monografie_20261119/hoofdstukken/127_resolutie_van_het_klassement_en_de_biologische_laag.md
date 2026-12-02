@@ -105,7 +105,7 @@ BIO5 (24 november, `reports/bio5_m234_evidence_20261124/`) bevat drie modules, a
 | M2 | Rhea + Swiss-Prot | 10.319 metabolieten. Score $\tanh(0{,}30\log(1+n_{enz}) + 0{,}35\,s_{sec})$, maal een betrouwbaarheid van 0,85 (bekend enzym) of 0,55. Cofactor-hubs krijgen een vaste lage score. |
 | M3 | AlphaFold DB v6 + AlphaFill 2.1.1 | 5.246 moleculen. Score $\mathrm{pLDDT}\cdot(0{,}5+0{,}5 f_{zeer hoog})\cdot0{,}65$ plus een pocketterm $0{,}35\,e^{-\mathrm{RMSD}}/(1+0{,}25\,n_{clash})$, maal een betrouwbaarheid van 0,90 (met pocket) of 0,65. |
 
-De driver telt voor de top 150 kandidaten $w\cdot(m_1 + m_2 + m_3)$ op bij de score.
+De driver telt voor de top 150 kandidaten $w_{bio}\,(\beta_1 + \beta_2 + \beta_3)$ op bij de score (register: BIO5), met $\beta_k$ de bonus van module M$k$: de scores van M2 en M3 uit de tabel, en voor M1 een product, $\beta_1 = t_1 c_1$ met $t_1 = \operatorname{clip}(2\langle \mathbf{q}, \mathbf{c}\rangle - 0{,}35;\ -1;\ 1)$. Daarin zijn $\mathbf{q}$ en $\mathbf{c}$ de genormaliseerde rijkvectoren (4 bits) van query en kandidaat, en $c_1 = 0{,}75$ met of $0{,}50$ zonder bronvlag. Zonder queryvector geldt $t_1 = 0{,}25$, $c_1 = 0{,}40$. De letter $t$ staat hier voor taxonomie; $r$ blijft in dit boek gereserveerd voor de rang van de juiste structuur.
 
 **Waarom de laag nooit echt getoetst is.** M2 en M3 zaten alleen in V22-BIO5, met $w = 0{,}06$. Offline was het effect +0,0002, in het klassement 0,353 tegen 0,353. Dat is binnen één publiek molecuul, en bij dit gewicht was er ook offline geen effect. V23a verhoogde $w$ daarna naar 0,28, maar alleen voor M1. Sindsdien gebruikt de productielijn alleen M1. Het "nulresultaat" van V22 was dus een configuratie zonder effect, geen weerlegging.
 
@@ -216,6 +216,34 @@ In twee dagen gingen vijf lagen met een offline winst naar het klassement. Elke 
 **Gevolg voor de beslisregels.** Een puntvoorspelling vraagt een end-to-end-meting van de hele pijplijn op FRESHDEV. Voor ms-pred-lagen geldt die alleen op het stratum zonder MassSpecGym-waarheid. Poolbewijs krijgt een venster, geen punt. Een eerdere versie van deze sectie gaf V28b een R_F van 0,399 en verklaarde het falen met train-overlap. Beide zijn ingetrokken (AUDIT 5ef7bf4). V37a (V33a + CAS9) stond klaar en had een schone samenstelling: dezelfde 8 rang-1-wijzigingen als V28b. Hij kreeg volgens de vooraf vastgelegde voorwaarde (V28b ≥ 0,385; AUDIT 5cb9922) geen slot.
 
 **Het doel > 0,40 op 2 december.** Na deze uitslagen is er voor 2 december geen kandidaat meer met bewijs voor > 0,40. De beste stand blijft V33a met 0,385. De overgebleven V36-varianten (V33a + ICEBERG, al dan niet met GLACIER) zijn regeltoetsen met een verwachting van V33a ± één molecuul.
+
+## Uitvoergrens: wanneer een inzending niets nieuws meet
+
+Een inzending kan in het klassement alleen iets nieuws laten zien als haar rangschikking genoeg verschilt van wat al gescoord is. Dat is vóór indienen exact te begrenzen, zonder de ware structuren te kennen (register: OUTPUT_BOUND).
+
+**Definitie.** Neem twee inzendingen $A$ en $B$ en molecuul $i$. Laat $\mathrm{RR}^{A}_i(c)$ de reciproke rang van kandidaat $c$ in lijst $A$ zijn, met waarde 0 buiten de top 25. Dan is
+
+$$\mu_i = \max_{c} \big|\mathrm{RR}^{A}_i(c) - \mathrm{RR}^{B}_i(c)\big|$$
+
+de grootste verandering die de ware structuur van molecuul $i$ kan ondergaan, wat die structuur ook is. De publieke score is het gemiddelde over $n_{pub}$ moleculen. Het verschil is daarom hooguit het gemiddelde van de $n_{pub}$ grootste $\mu_i$, ongeacht welke moleculen publiek zijn:
+
+$$|\mathrm{LB}(A)-\mathrm{LB}(B)| \le \frac{1}{n_{pub}} \sum_{i \in \mathrm{top}_{n_{pub}}} \mu_i + 0{,}001 .$$
+
+De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatting uit "ongeveer 31%", net als bij de resolutie hierboven. Een grens ≤ 0,005 tegen een al gescoorde inzending betekent dat de score vooraf bekend is. Zo'n kandidaat kan geen beslisregel toetsen en krijgt geen slot.
+
+**Controle op de eigen geschiedenis.** Over alle 171 paren van gescoorde inzendingen (19 versies, uitvoer met de hash van het ontvangstbewijs gecontroleerd) lag het waargenomen verschil nooit boven de grens: 0 schendingen (reports/output_bound_v36_all_20261202.json).
+
+**Bevinding 2 december.** De grens maakte zichtbaar wat geen offline-meting liet zien:
+
+| Kandidaat | Opbouw | Dichtstbijzijnde gescoorde uitvoer | Grens | Identieke lijsten | Ander rang-1 |
+|---|---|---|---|---|---|
+| V36d | V33a + ICE + GL | V35a v4 = V26e + ICE + GL (0,381) | 0,0071 | 384/400 | 0 |
+| V36a | V34a + ICE + GL | V35a v4 (0,381) | 0,0204 | 335/400 | 0 |
+| V36e | V33a + ICE | V35a v4 (0,381) | 0,2366 | 32/400 | 8 |
+
+V36d en V35a v4 hebben verschillende bases (V33a met BIO5 tegen V26e zonder BIO5), maar leveren vrijwel dezelfde lijsten. Daaruit volgt: **de ICE+GL-herschikking binnen formulegroepen overschrijft bijna alle wijzigingen die BIO5 aanbracht.** Een verklaring die bij de definitie van ICEGL_FUSION past, maar nog niet apart is gemeten: de fusie zet binnen elke formulegroep van de top 60 de volgorde opnieuw met $z(S) + 0{,}5\,z(\mathrm{ICE}) + 0{,}5\,z(\mathrm{GL})$. De twee spectrumvoorspellers wegen samen even zwaar als de basisscore, en $z(S)$ is binnen de groep gestandaardiseerd. Een BIO5-bonus die vooral isomeren van dezelfde formule tegen elkaar verschuift, verliest dan het grootste deel van zijn werking. Toets: het aandeel BIO5-rangwijzigingen (V33a tegen V26e) waarbij beide kandidaten dezelfde molecuulformule hebben. Ligt dat aandeel hoog, dan is de verklaring bevestigd.
+
+**Gevolg.** V36d en V36a zijn niet ingediend. V36e (alleen ICE) houdt 8 eigen rang-1-keuzes en meet dus wel iets. De les voor de beslisregels: stapel geen herschikking binnen formulegroepen op een laag die zelf binnen formulegroepen werkt, tenzij de uitvoergrens tegen beide losse lagen boven 0,005 ligt.
 
 ## Beslisregels tot de finale
 

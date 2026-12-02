@@ -37,7 +37,7 @@ Ze zijn bewust gescheiden. $\kappa_{BIO}$ is geen vervanging van $\kappa_F$, maa
 ## Notatie en definities
 
 <!-- DEFINITIONS:START registry -->
-_Gegenereerd uit `metadata/definitions.json` (16 definities) en `metadata/lint_report.json` (git f3b19aa9a8, 2026-12-02T16:08 UTC). Lint: 0 fouten, 0 waarschuwingen, 82 scoreclaims en 21 commitverwijzingen gecontroleerd._
+_Gegenereerd uit `metadata/definitions.json` (18 definities) en `metadata/lint_report.json` (git c272d2106f, 2026-12-02T20:47 UTC). Lint: 14 fouten, 0 waarschuwingen, 84 scoreclaims en 21 commitverwijzingen gecontroleerd._
 
 ### RR25: Reciproke rang op 25
 
@@ -71,7 +71,7 @@ Eén molecuul dat van rang 1 naar buiten de top 25 gaat, verandert de publieke s
 
 ### W_COMP: Samenstellingsgewichten van de offline klassen
 
-$$\Delta W_{COMP} = \sum_{c} w_c\, \overline{\Delta \mathrm{RR}}_c,\quad w = (0{,}25;\ 0{,}20;\ 0{,}55)\ \text{voor klasse } 1,2,3$$
+$$\Delta W_{COMP} = \sum_{c=1}^{3} \alpha_c\, \overline{\Delta \mathrm{RR}}_c,\quad \boldsymbol{\alpha} = (0{,}25;\ 0{,}20;\ 0{,}55)\ \text{voor klasse } 1,2,3$$
 
 Gewogen gemiddelde van de gepaarde RR-delta per klasse. Klasse 1: een openbaar spectrum van dezelfde identiteit blijft in de bibliotheek; klasse 2: de spectra van de ware identiteit zijn verwijderd; klasse 3: ook sterk gelijkende structuren zijn verwijderd. De gewichten tellen op tot 1.
 
@@ -81,7 +81,7 @@ Gewogen gemiddelde van de gepaarde RR-delta per klasse. Klasse 1: een openbaar s
 
 ### W_C2: Klasse-2-zware gewichten (gevoeligheidslezing)
 
-$$w^{C2} = (0{,}25;\ 0{,}55;\ 0{,}20)$$
+$$\boldsymbol{\alpha}^{C2} = (0{,}25;\ 0{,}55;\ 0{,}20),\quad \Delta W_{C2} = \sum_{c} \alpha^{C2}_c\, \overline{\Delta \mathrm{RR}}_c$$
 
 Alternatieve weging met klasse 2 op 0,55. Wordt naast W_COMP gerapporteerd, nooit gebruikt voor een puntvoorspelling.
 
@@ -101,7 +101,7 @@ De eerste vooraf vastgelegde klassenmenging van het harnas (hoofdstuk 42). Histo
 
 ### BOOT_STRAT: Klasse-gestratificeerde bootstrap van ΔW_COMP (eigen proeven)
 
-$$\Delta^{*}_b = \sum_c w_c\, \overline{\mathrm{resample}_b(\Delta \mathrm{RR}_c)},\quad [\mathrm{lo}_{90}, \mathrm{hi}_{90}] = [q_{0{,}05}, q_{0{,}95}]$$
+$$\Delta^{*}_b = \sum_c \alpha_c\, \overline{\mathrm{resample}_b(\Delta \mathrm{RR}_c)},\quad [\mathrm{lo}_{90}, \mathrm{hi}_{90}] = [q_{0{,}05}, q_{0{,}95}]$$
 
 Per klasse worden de gepaarde delta per identiteit met teruglegging opnieuw getrokken; de klassengemiddelden worden met W_COMP gecombineerd. B = 4000 herhalingen, vaste seed. lo90/hi90 zijn de 5%- en 95%-kwantielen (een 90%-interval).
 
@@ -131,7 +131,7 @@ Voorspelde publieke score van een kandidaat op basis b. Alleen geldig als Δ een
 
 ### R_C2: Tekenregel R_c2
 
-$$R_{c2} = \begin{cases} \operatorname{sign}(\Delta_2) & |\Delta_2| \ge \tau \\ 0 & \text{anders} \end{cases},\quad \tau = 0{,}003$$
+$$R_{c2} = \begin{cases} \operatorname{sign}(\Delta_2) & |\Delta_2| \ge \tau_2 \\ 0 & \text{anders} \end{cases},\quad \tau_2 = 0{,}003$$
 
 Δ_2 is de gepaarde FRESHDEV-RR-delta van klasse 2 (volledige set voor vaste configuraties, kruisgevalideerd voor gefitte). Afbeelding naar het klassement (3 decimalen): +1 betekent ΔLB ≥ +ε, −1 betekent ΔLB ≤ −ε, 0 betekent |ΔLB| < ε, met ε = 0,004 (een half molecuul). Grensconventie: een waarde van precies ±ε telt voor het teken ±1, zodat de drie uitkomsten disjunct zijn. De tabellen van 1 december schreven de nulband als gesloten interval [basis − 0,004; basis + 0,004]; dat overlapt aan de grens en is door deze conventie vervangen.
 
@@ -151,9 +151,9 @@ Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (
 
 ### E5: Productiescore E5 (V26e en later)
 
-$$S = 0{,}40\,z(r) + 0{,}20\,z(r_b) + 0{,}15\,z(r_n) + 0{,}10\,z(r_{4b}) + 0{,}15\,z(r_{4s}) + w_{pop}\,\pi,\quad z(a) = \frac{a-\bar a}{\sigma_a + 10^{-9}}$$
+$$S = 0{,}40\,z(s_P) + 0{,}20\,z(s_b) + 0{,}15\,z(s_n) + 0{,}10\,z(s_{4b}) + 0{,}15\,z(s_{4s}) + w_{pop}\,\pi,\quad z(a) = \frac{a-\bar a}{\sigma_a + 10^{-9}}$$
 
-z-normalisatie binnen de kandidatenlijst van één molecuul. r = PROD-rangschikker, r_b/r_n = gebalanceerde/spectrale E-rangschikkers, r_4b/r_4s = R4-rangschikkers, π = eigen populatieprior, w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.
+z-normalisatie binnen de kandidatenlijst van één molecuul. s_P = score van de PROD-rangschikker, s_b/s_n = gebalanceerde/spectrale E-rangschikker, s_4b/s_4s = R4-rangschikkers (scores, geen rangen; r is in dit boek de rang van de juiste structuur), π = eigen populatieprior, w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.
 
 - **Bereik:** productiescore. **Eenheid:** score (zonder eenheid).
 - **Parameters:** PROD = 0,4; E_bal = 0,2; E_spec = 0,15; R4_bal = 0,1; R4_spec = 0,15; w_pop = 0,15. **Voorwaarden:** PROD + E_bal + E_spec + R4_bal + R4_spec == 1.
@@ -161,13 +161,13 @@ z-normalisatie binnen de kandidatenlijst van één molecuul. r = PROD-rangschikk
 
 ### BIO5: BIO5-bonus (M1 taxonomie, M2 enzymen, M3 AlphaFold)
 
-$$S' = S + w_{bio}\,\big(r_1 c_1 + m_2 + m_3\big)\ \text{voor de top 150 op } S,\quad w_{bio} = 0{,}28$$
+$$S' = S + w_{bio}\,(\beta_1 + \beta_2 + \beta_3)\ \text{voor de top 150 op } S,\quad \beta_1 = t_1 c_1,\ t_1 = \operatorname{clip}\big(2\langle \mathbf{q}, \mathbf{c}\rangle - 0{,}35;\ -1;\ 1\big),\quad w_{bio} = 0{,}28$$
 
-Alleen de 150 beste kandidaten op de score vóór BIO5 krijgen de bonus. m2 = Rhea/Swiss-Prot-enzymbewijs, m3 = AlphaFold DB v6/AlphaFill-pocketbewijs, r1·c1 = M1-taxonomieterm. Eén gewicht voor alle drie de termen (driververlag --bio5-w). De sweep 0,36/0,42/0,56 was vlak (AUDIT 2be5c32).
+Alleen de 150 beste kandidaten op de score vóór BIO5 krijgen de bonus. β_1 = t_1·c_1 is de M1-taxonomieterm: q en c zijn de genormaliseerde 4-bit rijkvectoren van query en kandidaat, c_1 = 0,75 met en 0,50 zonder bronvlag (zonder queryvector: t_1 = 0,25, c_1 = 0,40). β_2 = Rhea/Swiss-Prot-enzymbewijs, β_3 = AlphaFold DB v6/AlphaFill-pocketbewijs. Eén gewicht voor alle drie de termen (driververlag --bio5-w). De sweep 0,36/0,42/0,56 was vlak (AUDIT 2be5c32).
 
 - **Bereik:** productiescore. **Eenheid:** score (zonder eenheid).
-- **Parameters:** w_bio = 0,28; top_k = 150.
-- **Gedefinieerd in:** H127 §‘Heropening van de biologische laag (BIO5 M2/M3)’. **Code:** `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471`; `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:487`.
+- **Parameters:** w_bio = 0,28; top_k = 150; t1_offset = 0,35; c1_flag = 0,75; c1_noflag = 0,5; t1_noquery = 0,25; c1_noquery = 0,4.
+- **Gedefinieerd in:** H127 §‘Heropening van de biologische laag (BIO5 M2/M3)’. **Code:** `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471`; `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:487`; `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:480`.
 
 ### MSP_COS: Wortel-intensiteitscosinus voor voorspelde spectra
 
@@ -198,6 +198,26 @@ Het bewijs vóór de inzending was MRR binnen PubChem-vensters (+0,020 op FRESHD
 - **Bereik:** productiescore. **Eenheid:** score (zonder eenheid).
 - **Parameters:** w_cas9 = 1,0; n_top = 2000.
 - **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: alleen de laag met een end-to-end-meting kwam over’. **Code:** `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38`.
+
+### OUTPUT_BOUND: Uitvoergrens tussen twee inzendingen
+
+$$|\mathrm{LB}(A)-\mathrm{LB}(B)| \le \frac{1}{n_{pub}} \sum_{i \in \mathrm{top}_{n_{pub}}} \mu_i + 0{,}001,\quad \mu_i = \max_{j} \big|\mathrm{RR}^{A}_i(j) - \mathrm{RR}^{B}_i(j)\big|$$
+
+μ_i is de grootste verandering van de reciproke rang die een kandidaat j bij molecuul i kan ondergaan tussen inzending A en B (1/rang, 0 buiten de top 25). Wat de ware structuur en de publieke deelverzameling ook zijn, het verschil in publieke score is hooguit de som van de n_pub grootste μ_i gedeeld door n_pub, plus 0,001 voor de afronding op drie decimalen. n_pub = 124 is de schatting uit "ongeveer 31%". Een kandidaat met een grens ≤ 0,005 tegen een al gescoorde inzending meet niets nieuws.
+
+- **Bereik:** publiek klassement. **Eenheid:** MRR@25-punten.
+- **Parameters:** n_pub = 124; rounding = 0,001; min_informative = 0,005.
+- **Gedefinieerd in:** H127 §‘Uitvoergrens: wanneer een inzending niets nieuws meet’. **Code:** `experiments/v32_class2_probes_20261201/output_bound.py:50`.
+
+### VERSION_RULE: Versienummer als scoredrempel
+
+$$\mathrm{V}(N{+}1)\ \text{toegestaan} \iff \exists\, x:\ \mathrm{LB}(\mathrm{V}N x) \ge N/100,\quad \text{status COMPLETE}$$
+
+Eigenaarsregel 02-12 (18:45Z): VN mikt op een publieke score van minstens 0,N. Het volgende nummer mag pas na een officieel gescoorde (COMPLETE) inzending uit de VN-reeks met LB ≥ N/100; voorspellingen en ontwikkelscores tellen niet, nummers worden niet overgeslagen en namen niet hergebruikt. Tot dan krijgt elke kandidaat de volgende letter (V39a, V39b, …). Machineleesbaar beleid: experiments/registry/model_version_policy.json (Codex, PR #40).
+
+- **Bereik:** beslisregel. **Eenheid:** versienaam.
+- **Parameters:** family_at_adoption = 39; effective_utc = 2026-12-02T18:45:00Z.
+- **Gedefinieerd in:** H128 §‘Versienummers als scoredrempel’. **Code:** `docs/monografie_20261119/paper_lint.py:200`.
 <!-- DEFINITIONS:END registry -->
 
 ## Theorie ↔ code
@@ -218,26 +238,29 @@ Code die als string in een notebook wordt geschreven, bijvoorbeeld de CAS9-patch
 <!-- THEORY_CODE:START registry -->
 | Definitie | Bereik | Code (bestand:regel) | GitNexus-uid | ChemField-theorie |
 |---|---|---|---|---|
-| RR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:42` | `Function:experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:rr_of` | T-rank1-asymmetry |
-|  |  | `experiments/audit_20261119/harness.py:57` | `Function:experiments/audit_20261119/harness.py:rr_of` |  |
-| MRR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:43` | `Function:experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:rr_of` | T-bayes-rank, T-rank1-asymmetry |
+| RR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:42` | — (in een notebookstring) | T-rank1-asymmetry |
+|  |  | `experiments/audit_20261119/harness.py:57` | — (in een notebookstring) |  |
+| MRR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:43` | — (in een notebookstring) | T-bayes-rank, T-rank1-asymmetry |
 | LB_RES | publiek klassement | — | — | T-winners-curse |
-| W_COMP | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | `Variable:experiments/v35_iceberg_glacier_20261201/v35_eval.py:W_COMP` | T-coverage-factor |
-|  |  | `experiments/node2_20261127/s1_dump_eval.py:40` | `Variable:experiments/node2_20261127/s1_dump_eval.py:W_COMP` |  |
-| W_C2 | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | `Variable:experiments/v35_iceberg_glacier_20261201/v35_eval.py:W_C2` |  |
+| W_COMP | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | — (in een notebookstring) | T-coverage-factor |
+|  |  | `experiments/node2_20261127/s1_dump_eval.py:40` | — (in een notebookstring) |  |
+| W_C2 | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | — (in een notebookstring) |  |
 | W_MIX_V1 | end-to-end FRESHDEV | — | — | — |
-| BOOT_STRAT | end-to-end FRESHDEV | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:110` | `Function:experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:paired` | T-winners-curse |
+| BOOT_STRAT | end-to-end FRESHDEV | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:110` | — (in een notebookstring) | T-winners-curse |
 | BOOT_ID | end-to-end FRESHDEV | — | — | — |
 | R_F | beslisregel | — | — | — |
-| R_C2 | beslisregel | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:116` | `Function:experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:paired` |  |
+| R_C2 | beslisregel | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:116` | — (in een notebookstring) |  |
 | KAPPA_BIO | beslisregel | — | — | — |
-| E5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:455` | `Function:experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:main` | T-prior-factorization |
-| BIO5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471` | `Function:experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:main` | T-prior-factorization |
-|  |  | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:487` | `Function:experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:main` |  |
-| MSP_COS | productiescore | `experiments/v35_iceberg_glacier_20261201/msp_score.py:10` | `Function:experiments/v35_iceberg_glacier_20261201/msp_score.py:cosine` | T-generative-forward |
-| ICEGL_FUSION | productiescore | `experiments/v35_iceberg_glacier_20261201/v35_post_cell.py:158` | `Variable:experiments/v35_iceberg_glacier_20261201/v35_post_cell.py:fused` | T-generative-forward |
-|  |  | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:38` | `Function:experiments/v35_iceberg_glacier_20261201/v35_eval.py:main` |  |
+| E5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:455` | — (in een notebookstring) | T-prior-factorization |
+| BIO5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471` | — (in een notebookstring) | T-prior-factorization |
+|  |  | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:487` | — (in een notebookstring) |  |
+|  |  | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:480` | — (in een notebookstring) |  |
+| MSP_COS | productiescore | `experiments/v35_iceberg_glacier_20261201/msp_score.py:10` | — (in een notebookstring) | T-generative-forward |
+| ICEGL_FUSION | productiescore | `experiments/v35_iceberg_glacier_20261201/v35_post_cell.py:158` | — (in een notebookstring) | T-generative-forward |
+|  |  | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:38` | — (in een notebookstring) |  |
 | CAS9_X7 | productiescore | `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38` | — (in een notebookstring) | T-contrastive-infonce |
+| OUTPUT_BOUND | publiek klassement | `experiments/v32_class2_probes_20261201/output_bound.py:50` | — (in een notebookstring) |  |
+| VERSION_RULE | beslisregel | `docs/monografie_20261119/paper_lint.py:200` | — (in een notebookstring) |  |
 <!-- THEORY_CODE:END registry -->
 
 De kolom ChemField-theorie verbindt de operationele definitie met de theoretische records in [Knitweb/chemfield](https://github.com/Knitweb/chemfield/tree/main/ms-identification/casmi26) (hoofdstukken 87 en 96). Waar een theorieformule dezelfde constanten bevat, controleert de export of ze gelijk zijn. Een voorbeeld is T-coverage-factor met de gewichten 0,25/0,20/0,55. De uitkomst staat in `metadata/kg/theory_crosscheck.json`.
@@ -304,6 +327,16 @@ Historische voorspellingen worden nooit achteraf herschreven. De linter meldt al
 2. Draai het commando.
 
 De linter faalt als het anker niet resolveert of als de gewichten niet tot 1 optellen.
+
+## Versienummers als scoredrempel
+
+Vanaf 2 december 18:45Z is een versienummer geen volgnummer meer maar een drempel (register: VERSION_RULE). Versie V$N$ mikt op een publieke score van minstens $N/100$. Het nummer $N{+}1$ mag pas worden gebruikt na een officieel gescoorde inzending uit de V$N$-reeks met $\mathrm{LB} \ge N/100$:
+
+$$\mathrm{V}(N{+}1)\ \text{toegestaan} \iff \exists\, x:\ \mathrm{LB}(\mathrm{V}N x) \ge N/100 .$$
+
+Tot dan krijgt elke nieuwe kandidaat de volgende letter: V39a, V39b, V39c, enzovoort. Voorspellingen en ontwikkelscores tellen niet, nummers worden niet overgeslagen, en een naam wordt nooit opnieuw gebruikt. Een Kaggle-slug met een hoger nummer mag blijven, want hernoemen kost een nieuwe run. De officiële naam staat in het label van de inzending en in het register `experiments/registry/model_version_policy.json`, met de koppeling slug → naam. Daar staan bijvoorbeeld V39c (slug `v40a-…-empbayes-epistemic`) en V39d (slug `v40a-…-adaptidf-fb50-fastv2`).
+
+`paper_lint.py` controleert de regel op de geauthenticeerde Kaggle-uitlezing (check version_rule). De ingangstijd en de reeks bij invoering leest hij uit hetzelfde beleidsbestand, zodat de regel maar één bron heeft. Namen van vóór de regel (tot en met V38, V36d/V36e en V37a) blijven historisch.
 
 ## Herkomst
 

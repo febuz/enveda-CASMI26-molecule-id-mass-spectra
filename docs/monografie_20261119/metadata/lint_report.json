@@ -1,18 +1,104 @@
 {
  "what": "paper_lint report (report only; nothing rewritten)",
- "utc": "2026-12-02T18:46:56.492964+00:00",
- "git_head": "27d286dcc34a646ea8f7c1f73a01c61293774581",
+ "utc": "2026-12-02T20:47:51.074502+00:00",
+ "git_head": "c272d2106f59449bb81fac6d1f1e4069a4ecfbde",
  "chapters": 103,
- "definitions": 16,
- "score_claims_checked": 82,
+ "definitions": 18,
+ "score_claims_checked": 84,
  "official_versions": 42,
  "commit_refs_checked": 21,
+ "chapter_refs_checked": 384,
  "counts": {
-  "error": 0,
+  "error": 14,
   "warn": 0,
   "info": 0
  },
- "findings": [],
+ "findings": [
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "111_categorie_classifiers_kwantisatie_en:3",
+   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "115_een_voorwaarts_model_dat_werkt.md:17",
+   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "115_een_voorwaarts_model_dat_werkt.md:19",
+   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "115_een_voorwaarts_model_dat_werkt.md:305",
+   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:8",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:64",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:163",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:169",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
+   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
+   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
+   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
+  },
+  {
+   "level": "error",
+   "check": "chapter_refs",
+   "where": "40_verwant_werk.md:45",
+   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+  }
+ ],
  "anchors": {
   "RR25": [
    {
@@ -99,6 +185,12 @@
     "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
     "committed": true,
     "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
+   },
+   {
+    "line": 480,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
    }
   ],
   "MSP_COS": [
@@ -129,6 +221,22 @@
     "blob_sha": "cef8abc2c46043b95ecd4999301f81fecd2013ea",
     "committed": true,
     "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py"
+   }
+  ],
+  "OUTPUT_BOUND": [
+   {
+    "line": 50,
+    "blob_sha": "1073e59cedb495a4df7c91a32cc196dd0c06de15",
+    "committed": true,
+    "file": "experiments/v32_class2_probes_20261201/output_bound.py"
+   }
+  ],
+  "VERSION_RULE": [
+   {
+    "line": 200,
+    "blob_sha": "3476b80938f0305216740cf59d5fa52e570d3030",
+    "committed": true,
+    "file": "docs/monografie_20261119/paper_lint.py"
    }
   ]
  }

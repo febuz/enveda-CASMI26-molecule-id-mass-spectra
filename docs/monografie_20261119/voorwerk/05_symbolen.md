@@ -27,3 +27,44 @@
 | $\otimes$ | tensor- of Kroneckerproduct | 74, 75 |
 | $\boldsymbol{\rho}$, $\operatorname{Tr}_B$ | dichtheidsmatrix en partieel spoor | 75 |
 | $P_L$ | logische foutkans van een herhalingscode | 74, 75 |
+
+## Operationele grootheden (uit het definitieregister)
+
+Deze tabel wordt gegenereerd uit `metadata/definitions.json` (render_definitions.py); de formules staan in hoofdstuk 128. Een symbool dat hierboven al voorkomt, verwijst er expliciet naar.
+
+<!-- SYMBOLS:START registry -->
+| Symbool | Betekenis | Register | Zie ook |
+|---|---|---|---|
+| $r_m$ | rang van de juiste structuur van molecuul $m$ | RR25 (H128) | $r_i$ |
+| $\mathrm{RR}_{25}$ | reciproke rang, 0 buiten de top 25 | RR25 (H128) | — |
+| $\mathrm{MRR}_{25}$ | gemiddelde reciproke rang over $n$ moleculen | MRR25 (H128) | — |
+| $\delta_{LB}$ | resolutie van het publieke klassement | LB_RES (H128) | — |
+| $n_{pub}$ | geschat aantal publieke moleculen (124) | LB_RES (H128) | — |
+| $\alpha_c$ | klassenaandeel van klasse $c$ | W_COMP (H128) | $\boldsymbol{\alpha}$ |
+| $\Delta W_{COMP}$ | klassegewogen verschil in RR | W_COMP (H128) | — |
+| $\boldsymbol{\alpha}^{C2}$ | klassenaandelen met nadruk op klasse 2 | W_C2 (H128) | $\boldsymbol{\alpha}$ |
+| $K_c$ | MRR binnen klasse $c$ | W_MIX_V1 (H128) | — |
+| $\Delta^{*}_b$ | bootstrapreplicaat $b$ van een verschil | BOOT_STRAT (H128) | — |
+| $\mathrm{lo}_{90}$ | ondergrens van het 90%-interval | BOOT_STRAT (H128) | — |
+| $R_F$ | voorspelregel voor het klassement | R_F (H128) | — |
+| $\kappa_F$ | overdrachtsfactor 0,9 | R_F (H128) | — |
+| $R_{c2}$ | tekenregel op klasse 2 | R_C2 (H128) | — |
+| $\tau_2$ | nulband van de tekenregel (0,003) | R_C2 (H128) | — |
+| $\kappa_{BIO}$ | gemeten overdrachtsfactor van BIO5 | KAPPA_BIO (H128) | — |
+| $S$ | productiescore van een kandidaat | E5 (H128) | — |
+| $s_P$ | score van de PROD-rangschikker | E5 (H128) | — |
+| $z(a)$ | standaardisering binnen de kandidatenlijst | E5 (H128) | $z_i$ |
+| $\pi$ | documentatie-/populatieprior van een kandidaat | E5 (H128) | $\pi_i$ |
+| $w_{pop}$ | gewicht van de prior (0,15) | E5 (H128) | — |
+| $w_{bio}$ | gewicht van de biologische bonus (0,28) | BIO5 (H128) | — |
+| $\beta_k$ | bonus van biologische module $k$ (M1–M3) | BIO5 (H128) | — |
+| $t_1$ | taxonomische overeenkomst (M1) | BIO5 (H128) | — |
+| $c_1$ | betrouwbaarheid van de M1-term | BIO5 (H128) | — |
+| $\cos(o,p)$ | cosinus tussen geobserveerd en voorspeld spectrum | MSP_COS (H128) | $\cos\theta(\mathbf{q},\mathbf{r})$ |
+| $I^o_i$ | intensiteit van piek $i$ | MSP_COS (H128) | $I_k$ |
+| $f$ | fusiescore binnen een formulegroep | ICEGL_FUSION (H128) | — |
+| $S_{X7}$ | score van het X7-kanaal | CAS9_X7 (H128) | — |
+| $H_1$ | basisscore voor de top-2000-selectie | CAS9_X7 (H128) | — |
+| $\mu_i$ | grootst mogelijke RR-verandering bij molecuul $i$ | OUTPUT_BOUND (H128) | — |
+| $\mathrm{V}N x$ | versie met nummer $N$ en letter $x$ | VERSION_RULE (H128) | — |
+<!-- SYMBOLS:END registry -->
