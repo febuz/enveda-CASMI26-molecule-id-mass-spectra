@@ -6253,3 +6253,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Output check before any GO.** V37a against V33a's commit output (251c145e): the rank-1 and top-5 changes must mostly fall on the molecules where V28b differed from V26e (8 rank-1 changes). cas9_x7 ok > 0 and fail ≤ 10%. If the differences are much broader than V28b's, stop and inspect before requesting a GO.
 
 * *V37a output audit* (autopilot, 02-12, 05:36 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 2e9fd59b4eb1ce4712835f84088e7b9fa6e4c49341c22efd0b17985cebbe04d1; driver 7976 s; against V33a: rank 1 changed 8, top-5 overlap 0.913.
+
+* *V37a output bound* (autopilot, 02-12, 05:36 UTC; issue #15). Nearest scored output V26g, bound 0.2159 (> 0.005); reports/output_bound_v37a_20261202.json.
