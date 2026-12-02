@@ -1,0 +1,143 @@
+{"t": 21, "stage": "fp_inference", "spectra": 690}
+{"t": 114, "stage": "prepared", "rows": 420727, "ids": 300}
+{"t": 114, "stage": "m234", "m2_keys": 10319, "m3_keys": 5246}
+{"t": 115, "stage": "d1_coverage", "all_candidates": 0.5253, "truths": 0.9732, "pubchem_candidates": 0.9584, "pubchem_truths": 1.0, "symmetry_gap_pp": 4.16, "symmetry_ok": true}
+{"t": 117, "stage": "lock_share", "class2": 0.12, "class3": 0.1533, "top1_truth_when_locked": 0.0}
+{"t": 119, "stage": "config", "name": "K2_vs_v33a", "d_lb_wcomp": 0.02356, "lo90": 0.01443, "hi90": 0.03269, "d_lb_wc2": 0.01987, "d_class": {"class2": 0.02368, "class3": 0.03424}, "class2_lo90": 0.01007, "class2_hi90": 0.03776, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 1, "freshdev_wcomp_sign": 1}
+{"t": 120, "stage": "config", "name": "K2_lock_vs_v33a", "d_lb_wcomp": 0.01836, "lo90": 0.00989, "hi90": 0.02696, "d_lb_wc2": 0.01643, "d_class": {"class2": 0.02045, "class3": 0.02594}, "class2_lo90": 0.00752, "class2_hi90": 0.0345, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 1, "freshdev_wcomp_sign": 1}
+{"t": 121, "stage": "config", "name": "DIAG_presence_vs_v33a", "d_lb_wcomp": 0.00094, "lo90": -0.00194, "hi90": 0.00347, "d_lb_wc2": 0.00105, "d_class": {"class2": 0.00147, "class3": 0.00118}, "class2_lo90": -0.00153, "class2_hi90": 0.005, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 0, "freshdev_wcomp_sign": 1}
+{"t": 123, "stage": "config", "name": "DIAG_presence_lock_vs_v33a", "d_lb_wcomp": 0.00034, "lo90": -0.00214, "hi90": 0.00247, "d_lb_wc2": 0.00063, "d_class": {"class2": 0.00105, "class3": 0.00024}, "class2_lo90": 0.00026, "class2_hi90": 0.00205, "n": {"class2": 300, "class3": 300}, "rule_class2_sign": 0, "freshdev_wcomp_sign": 1}
+{"t": 123, "stage": "decision", "best_arm": "K2", "gate_pass": true, "R_F_point": 0.402}
+{
+ "what": "V39e diagnostics on FRESHDEV (not for selection), paired vs exact V33a",
+ "lock_share": {
+  "class2": 0.12,
+  "class3": 0.1533
+ },
+ "preregistration": "AUDIT 705fd28",
+ "frozen": {
+  "P": 0.4,
+  "B": 0.2,
+  "S": 0.15,
+  "R4b": 0.1,
+  "R4s": 0.15,
+  "pop": 0.15,
+  "m1": 0.28
+ },
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "w_c2": {
+  "class1": 0.25,
+  "class2": 0.55,
+  "class3": 0.2
+ },
+ "d1_keys": 160169,
+ "coverage": {
+  "all_candidates": 0.5253,
+  "truths": 0.9732,
+  "pubchem_candidates": 0.9584,
+  "pubchem_truths": 1.0,
+  "symmetry_gap_pp": 4.16,
+  "symmetry_ok": true
+ },
+ "e_k3": 0.846,
+ "configs": {
+  "K2": {
+   "d_lb_wcomp": 0.02356,
+   "lo90": 0.01443,
+   "hi90": 0.03269,
+   "d_lb_wc2": 0.01987,
+   "d_class": {
+    "class2": 0.02368,
+    "class3": 0.03424
+   },
+   "class2_lo90": 0.01007,
+   "class2_hi90": 0.03776,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00555,
+   "selection_bias_sigma_e3": 0.0047,
+   "gate_lo90_above_sigma_e3": true,
+   "gate_class2": true
+  },
+  "K2_lock": {
+   "d_lb_wcomp": 0.01836,
+   "lo90": 0.00989,
+   "hi90": 0.02696,
+   "d_lb_wc2": 0.01643,
+   "d_class": {
+    "class2": 0.02045,
+    "class3": 0.02594
+   },
+   "class2_lo90": 0.00752,
+   "class2_hi90": 0.0345,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 1,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00519,
+   "selection_bias_sigma_e3": 0.00439,
+   "gate_lo90_above_sigma_e3": true,
+   "gate_class2": true
+  },
+  "DIAG_presence": {
+   "d_lb_wcomp": 0.00094,
+   "lo90": -0.00194,
+   "hi90": 0.00347,
+   "d_lb_wc2": 0.00105,
+   "d_class": {
+    "class2": 0.00147,
+    "class3": 0.00118
+   },
+   "class2_lo90": -0.00153,
+   "class2_hi90": 0.005,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 0,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.00164,
+   "selection_bias_sigma_e3": 0.00139,
+   "gate_lo90_above_sigma_e3": false,
+   "gate_class2": true
+  },
+  "DIAG_presence_lock": {
+   "d_lb_wcomp": 0.00034,
+   "lo90": -0.00214,
+   "hi90": 0.00247,
+   "d_lb_wc2": 0.00063,
+   "d_class": {
+    "class2": 0.00105,
+    "class3": 0.00024
+   },
+   "class2_lo90": 0.00026,
+   "class2_hi90": 0.00205,
+   "n": {
+    "class2": 300,
+    "class3": 300
+   },
+   "rule_class2_sign": 0,
+   "freshdev_wcomp_sign": 1,
+   "sigma": 0.0014,
+   "selection_bias_sigma_e3": 0.00119,
+   "gate_lo90_above_sigma_e3": false,
+   "gate_class2": true
+  }
+ },
+ "decision": {
+  "best_arm": "K2",
+  "gate_pass": true,
+  "R_F_point": 0.402
+ },
+ "seconds": 123
+}

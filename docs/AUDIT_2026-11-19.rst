@@ -6465,3 +6465,31 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * The term rewards documentation (PubChem synonyms). FRESHDEV truths are enveda NP identities with measured spectra. Their documentation level may be higher than that of the hidden test truths, for example through spectral-library depositions in PubChem.
     * The base already carries pop (SID + PMID) at w 0.15. Part of K2 may be "more weight on knownness" rather than synonyms as such (D1 window reading of 29-11: prior weight 0.3 was too low).
     * Checks follow before a Kaggle build. The window comes from these checks, not from the point estimate alone.
+
+* *V39e checks after the screen, and pre-registration of V39e and V39f* (Claude, 02-12, 23:55 UTC; issue #15; reports/v39e_knownness_20261203/v39e_diag_report.json; diagnostics, not used for selection).
+
+  * **Key check.** Every panel `cand_key` equals the RDKit standard InChIKey14 recomputed from `cand_smiles` (100% in every source × label cell), so there is no key artefact.
+    * Coverage by source: COCONUT non-truths 90.4% against truths 97.3%; PubChem layer 95.8%; expansion products 4.6% (no FRESHDEV truth is an expansion product).
+  * **Decomposition.**
+    * K2 rerun +0.0236 [+0.0144; +0.0327]. Run-to-run difference against the screen is +0.0006, from ties in the join order.
+    * Presence only, 0.20·z(1[in PubChem]): +0.0009 [-0.0019; +0.0035].
+    * **The gain is the synonym count (documentation level), not presence in PubChem.** That is the part that may not transfer if test truths are less documented than FRESHDEV truths.
+  * **Class 1 and the library lock.**
+    * The V33a E5 path has no strong-hit override. The driver flags `library_lock` when the top-1 has dmax ≥ 0.7.
+    * Test: 297/400 V33a lists are locked. FRESHDEV: 12% (class 2) and 15% (class 3), and there the locked top-1 is never the truth.
+    * K2 with the lock (no term on lists whose V33a top-1 has dmax ≥ 0.7): +0.0184 [+0.0099; +0.0270].
+  * **Two submissions for 03-12, each answering its own question.** Weights are fixed: K2 = 0.20·z(ln(1 + synonyms)) after BIO5, within each list, missing key → 0. Nothing is tuned further.
+    * **V39e = V33a + K2 with library lock.** Question: does the documentation term transfer on unlocked lists without touching class 1?
+      * FRESHDEV Δ − σ·e(3) ≈ +0.0140, so R_F ≈ 0.398.
+      * Corrected for the lock share (test class 2/3 unlocked ≈ 1/3 against FRESHDEV ≈ 0.86), the point is ≈ 0.390.
+      * **Window [0.377; 0.400]**, with "no transfer" (V33a − 1 molecule) inside it.
+    * **V39f = V33a + K2 without lock.** Question: what does the term do to the 297 locked lists (class 1 cost against the class 2/3 gain)?
+      * R_F on FRESHDEV ≈ 0.402, but class 1 is unmeasured.
+      * **Window [0.365; 0.405].**
+    * Reading the pair: V39f − V39e estimates the effect on locked lists.
+    * Adoption only at LB ≥ 0.389 (one molecule above V33a). V40 only at ≥ 0.390.
+  * **Build path.**
+    * A generator notebook (PubChem CID-Synonym-filtered + CID-InChI-Key, by link + md5) gives the per-ik14 synonym sums, as d1_knownness_build.py does.
+    * Driver patch in the E5 branch after BIO5.
+    * Parity test of the term against the harness on sample groups.
+    * Reviewer other than Claude. Names V39e/V39f are reserved in model_version_policy.json.
