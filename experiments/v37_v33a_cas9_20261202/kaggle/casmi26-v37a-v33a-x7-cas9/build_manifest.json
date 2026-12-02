@@ -1,0 +1,17 @@
+{
+  "candidate": "V37a-V33a-X7CAS9-N2000",
+  "kernel_slug": "casmi26-v37a-v33a-x7-cas9",
+  "notebook_sha256": "ac66082656dd9573ca9abf3b6bc114ce968e58732649dee3f33c4cb87b531fa3",
+  "registry_path": "experiments/v37_v33a_cas9_20261202/kaggle/casmi26-v37a-v33a-x7-cas9/source_registry.json",
+  "registry_sha256": "18c76fbb1e5da70df75c0e47361d3f5ec0e94cf8160bdd3b582551f454e10c92",
+  "base": "V33a nb 746be0ac (public 0.385, ref 59219019)",
+  "base_driver_sha256": "86e9fd548e7e9fa1d97feea3809eef43c82ba41e3358cf9bc7c4f69245a82541",
+  "driver_sha256": "82a5ebe2a396680d7cdc35339670679375d0c1378002dd8016f2f096ef3100c0",
+  "asset": "develuse/casmi26-cas9-30m-ep8-20261201",
+  "baseline_delta_guard": "passed (vs V33a: cells 0-5 only; cell 1 driver only; cells 2/3 label only)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude",
+  "single_change": "V28b CAS9 X7 patches (make_driver_v28b.py verbatim) on the V33a driver",
+  "prereg": "AUDIT 5cb9922"
+}
