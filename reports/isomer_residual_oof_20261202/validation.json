@@ -1,0 +1,33 @@
+{
+  "status": "passed_execution_rejected_quality",
+  "kernel": "develuse/casmi26-isomer-residual-oof-20261202/1",
+  "source_commit": "2ca69fd7ee71d40fc9c9f0193fd2205e2c583606",
+  "source_sha256": "6c9c5ab9ba3cca3e250ff9b9b6e8de0b71d3f3ceb4b2415168fd0e6dc1b0fe3f",
+  "checked_utc": "2026-12-02T22:18:52.860991+00:00",
+  "checks": [
+    "deployed Kaggle source readback matches preregistered source",
+    "all 216 groups retained",
+    "108 unique evaluation identities across five folds; train/test keys disjoint (remote asserts)",
+    "same formula slot invariant holds for all arms (remote asserts)",
+    "baseline reproduces frozen previous audit",
+    "both fixed forward controls reproduce earlier diagnostic class deltas within 1e-12",
+    "all ten fits converged with gradient norm under 1e-6"
+  ],
+  "primary_delta": {
+    "delta": -0.004396841508769613,
+    "ci90": [
+      -0.013633268964151315,
+      0.0007774504302282078
+    ],
+    "wins": 2,
+    "losses": 3,
+    "lost_top1": 1,
+    "gained_top1": 0
+  },
+  "decision": "Do not promote this fixed residual recipe; do not open confirmation or submit. No hyperparameter retries on these results.",
+  "uncertainty_scope": "Bootstrap fixed OOF predictions jointly over identities; not full refit uncertainty, multiplicity adjustment or external confirmation",
+  "official_submission": false,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "result_sha256": "b7fb07f9e01ed0d0463bd7342bae5080193f0e3346972e909df1f3046ea552fd"
+}

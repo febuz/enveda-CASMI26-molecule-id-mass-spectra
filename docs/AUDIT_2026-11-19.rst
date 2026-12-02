@@ -6409,3 +6409,8 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 2026-12-02 — Codex, issue36, isomeerverliesdiagnose
 --------------------------------------------------
 Kaggle CPU /1 COMPLETE: 600 groepen, 300 hergebruikte DEV-identiteiten; alle zes strata reproduceren F0. Class3/nonMSG108: MRR .23151044; oracle binnen formuleposities .64351852; 55/56 aanwezige niet-top1 waarheden delen formule met verkeerde top1. Geordende oracle-attributie, geen modelwinst, nieuwe holdout of officiële inzending. Bronhash 06b18c1705ed7121bb10516a520e1c72e8abcb091bc2f5575e6661b8713865d8. Paperbron126 aangevuld; PDF niet herbouwd. Bewijs reports/isomer_loss_audit_20261202/validation.json.
+
+
+2026-12-02 — Codex, issue36, geleerde isomeercorrectie afgewezen
+-------------------------------------------------------------
+Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 nonMSG-identiteiten/216 groepen, vijf identiteitsfolds, vaste L2. Klasse3 delta -.00439684 CI90[-.01363327,.00077745]; klasse2 -.00054091. Fixed forward-controls gereproduceerd binnen 1e-12; alle tien fits geconvergeerd, broncel teruggelezen. Geen promotie, tuning-herhaling, holdoutopening of officiële inzending. Paperbron126 en docs/ISOMEER_RESIDU_OOF_2026-12-02.md bijgewerkt. Bewijs reports/isomer_residual_oof_20261202/validation.json.

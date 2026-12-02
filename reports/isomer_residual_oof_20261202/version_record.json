@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-02.research.isomer-residual-oof",
+  "model": "Two-feature residual pairwise same-formula ranker; five-fold identity OOF",
+  "status": "rejected_development_no_promotion",
+  "code_sha256": "6c9c5ab9ba3cca3e250ff9b9b6e8de0b71d3f3ceb4b2415168fd0e6dc1b0fe3f",
+  "git_commit": "2ca69fd7ee71d40fc9c9f0193fd2205e2c583606",
+  "code_source_path": "experiments/isomer_residual_oof_20261202/audit.py",
+  "dataset_version": 1,
+  "kernel_slug": "develuse/casmi26-isomer-residual-oof-20261202",
+  "kernel_version": 1,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "public_lb_score": null,
+  "kaggle_runtime_seconds": 2.390467842000021,
+  "notes": "Issue36. Reused DEV108 nonMSG identities,216groups. Class3 delta -.00439684 CI90[-.01363327,.00077745]; class2 -.00054091. Fixed forward controls reproduced. No fresh holdout or official submission; no release promotion. Runtime worker only excludes startup. reports/isomer_residual_oof_20261202/validation.json"
+}
