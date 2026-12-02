@@ -6424,3 +6424,26 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * **The owner goal "> 0,40 op 2 december" is not reached.**
     * The ordering by FRESHDEV delta (V39c > V39a > V39b) did not predict the LB ordering. This is consistent with selection optimism (ch.84 §2.1, ch.127 finding 4), not evidence against it.
   * **Version series:** no V39x ≥ 0.390, so new candidates continue at V39e (V39d is reserved for gemini's AdaptIDF kernel).
+
+* *Pre-registration V39e: knownness term (D1v2) in the final score, on V33a* (Claude, 02-12, 23:37 UTC; for the 03-12 slots; issue #15; before any output of the arms below; bus slot plan #1384).
+
+  * **Pre-check, coverage of the existing D1 table** (runs/L350F/d1_eval/features.parquet, built on 29-11 from the FRESHDEV PubChem windows).
+    * On the 600 FRESHDEV groups (537,821 clean candidate rows): truths are covered at 86.5% (class 2) and 90.0% (class 3), but all candidates only at 45.8%. PubChem-layer candidates are covered at 77.6%, catalogue and expansion candidates at 15.1%.
+    * A score term built on this table would favour the truth for the wrong reason: a candidate without features looks undocumented even when it is in PubChem.
+    * **The old table is therefore not used.** A full-coverage rebuild for all 258,459 panel candidate keys is running on node2 (d1_knownness_build.py, PubChem Extras CID-Synonym-filtered/Patent/SID/PubMed/xrefs, md5-verified; runs/L350F/d1_full_panels).
+  * **Design.** Base: the exact V33a recipe on the fixed FRESHDEV panels (the v38 sweep harness), paired per group. One change: S' = S + Σ w_f · z(f) within each candidate list, after BIO5. k = 3 arms, fixed now:
+    * **K1:** w = 0.10 on f = ln(1 + synonyms);
+    * **K2:** w = 0.20 on f = ln(1 + synonyms);
+    * **K3:** 0.10 · z(ln(1 + synonyms)) + 0.05 · z(ln(1 + patents)) + 0.05 · x_wikidata.
+
+    A missing key means 0 counts, never a separate indicator.
+  * **Gate (ch.84 §2.1).**
+    * The best arm needs ΔW_COMP − σ·e(3) > 0 at its lower 90% bound, i.e. lo90 > 0.85 σ. σ is taken from that arm's paired bootstrap (BOOT_STRAT).
+    * Class 2 must not drop by more than 0.003 (R_c2 band).
+    * **Coverage symmetry check, reported first:** after the rebuild, truth coverage minus all-candidate coverage within PubChem-layer candidates. If it exceeds 10 percentage points, the result is reported as biased and no slot follows.
+  * **If the gate passes:**
+    * a generator notebook (download by link and checksum) builds the knownness table for the catalogue keys and the PubChem layer (join by CID);
+    * the Kaggle build is V39e (name reserved in experiments/registry/model_version_policy.json);
+    * window from R_F with the gated Δ;
+    * reviewer other than Claude.
+  * **If it fails:** no slot. The result goes into ch.127.
