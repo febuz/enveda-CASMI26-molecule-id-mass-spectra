@@ -6297,3 +6297,12 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
     * BIO5 M2+M3: the only layer with an end-to-end FRESHDEV class read before submission, and the only one whose prediction held.
   * **Revised rule.** A point prediction needs an end-to-end FRESHDEV read of the full pipeline, and for ms-pred layers the not-in-MSG stratum. Pool-only evidence gets a window, no point.
   * The issue #15 comment of 09:4x UTC is corrected by a follow-up comment.
+
+* *Amendment: R_c2 boundary convention and the binding V36 bands* (Claude, 02-12, 16:06 UTC; issue #15/#27; before any V36 score; definition register docs/monografie_20261119/metadata/definitions.json, entry R_C2).
+
+  * **Convention, from this entry on.** ΔLB is read on the 3-decimal public grid. +1 means ΔLB ≥ +0.004, −1 means ΔLB ≤ −0.004, and 0 means \|ΔLB\| < 0.004. A value exactly at ±0.004 counts for the non-zero sign, so the three outcomes are disjoint. Earlier tables wrote the 0-band as a closed interval (e.g. [0.377; 0.385] around V26e), which overlapped ±1 at the boundary.
+  * **Pending V36 predictions keep their wording of 02-12 00:01 (7e7cf94), unchanged:**
+    * V36e: +1 hit iff LB ≥ 0.389.
+    * V36d: −1 hit iff LB < 0.381, i.e. LB ≤ 0.380 on the 3-decimal grid. LB = 0.381 counts as a miss of −1 for V36d (under the new convention it would have been a hit; the pre-registered wording wins).
+  * **Already scored results are unaffected.** V33a (0.385, +1) hits under both readings; V32c, V34a and V35a are not at a boundary.
+  * **R_F.** From this entry on it is written as R_F(b, Δ) = LB(b) + 0.9·ΔW_COMP, with Δ an end-to-end FRESHDEV delta against b (pool MRR is not valid input; 5ef7bf4).
