@@ -6308,3 +6308,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **R_F.** From this entry on it is written as R_F(b, Δ) = LB(b) + 0.9·ΔW_COMP, with Δ an end-to-end FRESHDEV delta against b (pool MRR is not valid input; 5ef7bf4).
 
 * *V36e output audit* (autopilot, 02-12, 18:00 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 c962853963834e5cb0c1d8021f5fcf3367503cf73385265491556b861ad3c4c0; driver 4852 s; against V26e: rank 1 changed 13, top-5 overlap 0.848.
+
+* *V36e output bound* (autopilot, 02-12, 18:00 UTC; issue #15). Nearest scored output V26e, bound 0.2885 (> 0.005); reports/output_bound_v36e_20261202.json.
