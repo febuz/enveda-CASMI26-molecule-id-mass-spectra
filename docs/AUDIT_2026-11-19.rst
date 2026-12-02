@@ -6365,3 +6365,15 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Check.** paper_lint.py check version_rule (report only) reads the authenticated Kaggle readback (metadata/official_scores.json) for submissions from 02-12 18:45Z on. It reports a higher number used before the threshold was met, a skipped number, or a reused name. Self-test: 5/5 cases (two allowed, three caught).
   * **Enforcement at the submit guard.** submit_own.py on node2 (sha bf1453de) does not check the name. A label check there needs a new review by the guard owner, so it is proposed and not changed here.
 * *Owner score-gated version naming* (02-12 18:45UTC, issue15; bus1342-1344). Keep V39 variants until a COMPLETE official V39 submission reaches>=0.390; then allowV40, which needs>=0.400 beforeV41. No DEV/prediction/PENDING unlocks. New project rule in AGENTS.md plus docs/VERSIENUMMERING_SCOREGRENZEN_2026-12-02.rst and machine-readable policy. Preserve immutable kernel versions/hashes/history; map pre-policy EmpBayes technical V40a4e999582 to modelV39c (builder1342), AdaptIDF technical V40ac1986746 to modelV39d. Names only; no new model run or submission. API adoption readback: V36e59265423/V39a59266448/V39b59266468 PENDING, no official V39>=.390 established. Automated CLI naming rejection not claimed by this documentation change.
+
+2026-12-02 — issue19 paper review, existing integrated manuscript claim preserved
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Authenticated node2 full52 receipts: V36e59265423/V39a59266448/V39b59266468/
+V39c59269170 PENDING, no scores; V33a59219019 COMPLETE0.385, relative2%target
+0.3927. Live quota5used/0left; no DAILY-CODEX receipt. M4-P1 rejected at fixed
+gate; no new experiment or own submission. Exact V39c version1 notebook/request
+receipt matched to API; tracking observation only. M4 note PR33 unreviewed.
+Existing paper authors claim1362/1361 and handoff1371 retained; no duplicate
+edition or render. Current shared v74 DOCX/PDF rehashed, not newly rendered.
+HIGH issue17 divergence remains open. See reports/daily_paper_20261202/RESULTAAT.md
+and controller_receipt.json for exact scope, hashes and next publication gates.
