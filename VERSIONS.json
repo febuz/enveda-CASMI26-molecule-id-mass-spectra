@@ -10248,5 +10248,27 @@
     "validation_protocol": "600 paired class groups/300 identities, nonMSG exact-key108; fixed candidates/weights, identity bootstrap10000 and one fixed within-formula score shuffle; no pre-BIO top150 reconstruction/class1/fresh holdout",
     "notes": "Primary incremental ICE over BIO +0.003772 CI90[-0.004882,+0.012870]; ICE+GL over BIO +0.002073[-0.009740,+0.013950]. Nonadditivity ICE -0.002737 and ICE+GL -0.002170; reused DEV, no multiple-comparison correction or official score forecast.",
     "updated_utc": "2026-12-01T22:34:47.901122+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-02T15:44:27.389525+00:00",
+    "git_commit": "5e87e527518eb50ca9abcedde9a6b80d3d2b6043",
+    "code_sha256": "8d27ab203bf28ac5861e1976854877969ec06f4daea5a5bc402cf04ab71fb981",
+    "public_lb_score": 0.381,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "outside_current_reported_medal_scores",
+    "colab_tested": false,
+    "version": "2026-12-01.v35a.official",
+    "status": "scored_not_promoted",
+    "kernel_version": 4,
+    "model": "V35a V26e plus fixed ICEBERG/GLACIER same-formula reranking",
+    "official_submission_requested": true,
+    "official_submission_ref": "59227154",
+    "local_tested": false,
+    "kaggle_tested": true,
+    "validation_protocol": "Exact notebook4; 29canonical checks,400IDs/25unique metric identities,CSV-detail/hash/source audits; official Kaggle API COMPLETE readback",
+    "notes": "Submitted2026-12-01 23:53:53UTC within the renewed5min owner instruction. Actual builder/submitterClaude; independent reviewerCodex. Official0.381 equals day-startV26e and is0.004 below V33a0.385; not promoted. Day-start2pct target0.38862 unmet. No full candidate Colab validation or medal-rank claim. Source commit verified against exact notebookSHA.",
+    "updated_utc": "2026-12-02T15:44:27.389654+00:00",
+    "medal_snapshot_utc": "2026-11-18T14:30:37.017422+00:00"
   }
 ]
