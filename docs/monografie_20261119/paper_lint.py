@@ -198,6 +198,12 @@ def main():
     check_registry(reg, out)
     off = official_map(); n_scores = check_scores(off, out)
     check_constants(reg, out); n_refs = check_refs(out)
+    vf = META/'version_facts.json'   # second score source (version_sync.py -> ch.47 + figure 1): must not drift from the readback
+    if vf.exists() and off:
+        for r in json.loads(vf.read_text()).get('versions', []):
+            v, sc = r.get('version'), r.get('public_mrr25')
+            if v in off and sc is not None and round(float(sc), 3) not in off[v]:
+                out.append(('warn', 'score_source', 'version_facts.json', f'{v}: version_facts {sc} vs official readback {sorted(off[v])}'))
     git_head = git('rev-parse', 'HEAD').stdout.strip()
     rep = {'what': 'paper_lint report (report only; nothing rewritten)', 'utc': datetime.now(timezone.utc).isoformat(), 'git_head': git_head,
            'chapters': len(chapters()), 'definitions': len(reg['definitions']), 'score_claims_checked': n_scores, 'official_versions': len(off),

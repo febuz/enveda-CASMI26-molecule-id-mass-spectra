@@ -6,6 +6,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"; cd "$ROOT"
 SCORES=1; GN=1; GITHER=0
+export GN_REPO="$(basename "$ROOT" | tr '[:upper:]_' '[:lower:]-' | sed 's/^casmi2026-wt-/casmi26-wt-/')"   # GitNexus alias of this checkout
 for a in "$@"; do case "$a" in --no-scores) SCORES=0;; --no-gitnexus) GN=0;; --gither) GITHER=1;; *) echo "unknown option $a"; exit 2;; esac; done
 
 echo "== 1 lint (scores: $SCORES)"
@@ -13,13 +14,15 @@ if [ "$SCORES" = 1 ]; then python3 "$HERE/paper_lint.py" --refresh-scores; else 
 
 if [ "$GN" = 1 ]; then
   echo "== 2 GitNexus index (worktree, AGENTS.md/CLAUDE.md untouched)"
-  gitnexus analyze --skip-agents-md --name "$(basename "$ROOT" | tr '[:upper:]_' '[:lower:]-' | sed 's/^casmi2026-wt-/casmi26-wt-/')" . | tail -2
+  gitnexus analyze --skip-agents-md --name "$GN_REPO" . | tail -2
 fi
 
 if [ "$GITHER" = 1 ]; then
   OUT="reports/code_overlap_$(date -u +%Y%m%d)"; mkdir -p "$OUT"
   echo "== 2b Gither CodeGraph -> $OUT (the 22-11 snapshot of chapter 93 stays untouched)"
-  "$HOME/repo/gither/.venv/bin/gither" analyze-python --root "$ROOT" --glob 'experiments/**/*.py' --snapshot-file "$OUT/snapshot.json" --json > "$OUT/analyze.json"
+  # tree-sitter comes from a throwaway uv environment; the gither tool venv is not modified
+  PYTHONPATH="$HOME/repo/gither/src" uv run -q --no-project --with tree-sitter --with tree-sitter-python --with cryptography --with requests \
+    python -c "import sys; sys.argv=['gither','analyze-python','--root','$ROOT','--glob','experiments/**/*.py','--snapshot-file','$OUT/snapshot.json','--json']; from gither.cli import main; main()" > "$OUT/analyze.json"
 fi
 
 echo "== 3 KG export (LightRAG custom KG + signed ChemField staging)"
@@ -27,5 +30,5 @@ python3 "$HERE/kg_export.py" $([ "$GN" = 1 ] && echo --gitnexus)
 echo "== 4 managed blocks of chapter 128"
 python3 "$HERE/render_definitions.py"
 echo "== 5 LightRAG store"
-python3 "$HERE/lightrag_ingest.py" --rebuild 2>&1 | grep -v '^INFO' | tail -8
+python3 "$HERE/lightrag_ingest.py" --rebuild 2>&1 | grep -v '^INFO'   # warnings stay visible (UNKNOWN source_id must be 0)
 echo "== done: metadata/lint_report.json, metadata/kg/, hoofdstukken/128_*.md"

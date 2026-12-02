@@ -54,7 +54,7 @@ De concurrerende regel is $R_F(b, \Delta) = \mathrm{LB}(b) + 0{,}9\,\Delta W_{CO
 
 **Precisering (2 december; register `metadata/definitions.json`, ingangen R_C2 en R_F).**
 
-- **Grensconventie van $R_{c2}$.** Het klassement toont drie decimalen. Een uitslag van precies $\pm 0{,}004$ telt voor het teken $\pm 1$; de nulband is dus open: $|\Delta\mathrm{LB}| < 0{,}004$. In de vastleggingen van 1 december stond de nulband als gesloten interval, bijvoorbeeld [0,377; 0,385] rond V26e. Dat interval overlapt bij de grens met de uitkomst $\pm 1$. Voor de uitslagen tot nu toe maakt dit geen verschil: bij V33a (0,385, voorspelling +1) telt de treffer onder beide lezingen.
+- **Grensconventie van $R_{c2}$.** Het klassement toont drie decimalen. Een uitslag van precies $\pm 0{,}004$ telt voor het teken $\pm 1$; de nulband is dus open: $|\Delta\mathrm{LB}| < 0{,}004$. In de vastleggingen van 1 december stond de nulband als gesloten interval, bijvoorbeeld [0,377; 0,385] rond V26e. Dat interval overlapt bij de grens met de uitkomst $\pm 1$. Voor de al gescoorde uitslagen maakt dit geen verschil: bij V33a (0,385, voorspelling +1) telt de treffer onder beide lezingen. De lopende V36-voorspellingen houden hun oorspronkelijke formulering (AUDIT f3b19aa). V36d's −1 geldt daarom alleen bij LB ≤ 0,380; een uitslag van 0,381 telt voor V36d als misser.
 - **Invoer van $R_F$.** $\Delta$ moet een end-to-end-meting zijn van de hele pijplijn op FRESHDEV, gepaard tegen $b$. Voor ms-pred-lagen geldt alleen het stratum zonder MassSpecGym-waarheid. MRR binnen een vaste pool is geen geldige invoer; dat ging bij V28b/V37a mis (AUDIT 5ef7bf4).
 
 ## Ontleding van V27f op uitvoerniveau

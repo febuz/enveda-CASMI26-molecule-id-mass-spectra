@@ -22,7 +22,8 @@ from pathlib import Path
 
 PAPER = Path(__file__).resolve().parent; ROOT = PAPER.parents[1]; CH = PAPER/'hoofdstukken'; META = PAPER/'metadata'; OUT = META/'kg'
 CHEMFIELD_THEORY = Path.home()/'repo/knitweb-chemfield/ms-identification/casmi26/theory-facts/lightrag_documents.jsonl'
-GN_REPO = 'casmi26-wt-v32'
+import os
+GN_REPO = os.environ.get('GN_REPO') or re.sub(r'^casmi2026-wt-', 'casmi26-wt-', ROOT.name.lower().replace('_', '-'))   # same rule as refresh_paper_graph.sh
 SEP = '<SEP>'   # LightRAG GRAPH_FIELD_SEP
 VREF = re.compile(r'(?<![+/\w])(V\d{1,2}[a-z]?)\b')
 THEORY_FOR = {'W_COMP': ['T-coverage-factor'], 'RR25': ['T-rank1-asymmetry'], 'MRR25': ['T-bayes-rank', 'T-rank1-asymmetry'],
@@ -73,11 +74,17 @@ def main():
             d = json.loads(l)
             if d['kind'] == 'casmi-theory':
                 theory[d['id']] = d
-    chunks, ents, rels = [], {}, []
+    chunks, ents, rels, rels_later, formal_later = [], {}, [], [], []
+    chunk_ids = set()
+    def chunk(cid, content, path, k=0):
+        if cid not in chunk_ids:
+            chunk_ids.add(cid); chunks.append({'content': content, 'source_id': cid, 'chunk_order_index': k, 'file_path': path})
+        return cid
     def ent(name, typ, desc, src):
-        e = ents.setdefault(name, {'entity_name': name, 'entity_type': typ, 'description': desc, 'source_id': set()})
-        e['source_id'].update(src if isinstance(src, (set, list)) else [src])
+        assert src in chunk_ids, (name, src)
+        ents.setdefault(name, {'entity_name': name, 'entity_type': typ, 'description': desc, 'source_id': src})
     def rel(s, t, kw, desc, src, w=1.0):
+        assert src in chunk_ids, (s, t, src)
         rels.append({'src_id': s, 'tgt_id': t, 'keywords': kw, 'description': desc, 'source_id': src, 'weight': w})
     # chapters + sections (chunks), version mentions
     chap_name, sec_chunks = {}, collections.defaultdict(list)
@@ -85,43 +92,47 @@ def main():
         num = p.name.split('_')[0]; title, secs = sections(p); cname = f'H{num} {title}'; chap_name[num] = cname
         for k, (h, t) in enumerate(secs):
             cid = f'ch{num}#{k:02d}'
-            chunks.append({'content': f'{cname} — {h}\n\n{t}', 'source_id': cid, 'chunk_order_index': k, 'file_path': str(p.relative_to(ROOT))})
+            chunk(cid, f'{cname} — {h}\n\n{t}', str(p.relative_to(ROOT)), k)
             sec_chunks[num].append((cid, h, t))
-        ent(cname, 'chapter', f'Hoofdstuk {num} van de monografie: {title}. Bron: {p.relative_to(ROOT)} (sha256 {sha(p.read_bytes())[:12]}).', {c for c, _, _ in sec_chunks[num]})
+        ent(cname, 'chapter', f'Hoofdstuk {num} van de monografie: {title}. Bron: {p.relative_to(ROOT)} (sha256 {sha(p.read_bytes())[:12]}).', sec_chunks[num][0][0])
         seen_v = collections.defaultdict(set)
         for cid, h, t in sec_chunks[num]:
             for v in set(VREF.findall(t)):
                 if v in off:
                     seen_v[v].add(cid)
         for v, cids in seen_v.items():
-            rel(cname, v, 'mentions', f'{cname} bespreekt {v}.', SEP.join(sorted(cids)), w=float(len(cids)))
-    # versions with official scores
+            rel(cname, v, 'mentions', f'{cname} bespreekt {v} (secties {", ".join(sorted(cids))}).', sorted(cids)[0], w=float(len(cids)))
+    # versions with official scores (one chunk each, so the entity has a real source)
     for v, r in off.items():
-        ent(v, 'version', f"Inzending {r['label']} (Kaggle-ref {r['ref']}, {r['date'][:16]} UTC): publieke MRR@25 {r['public_score']}.", 'official_scores')
-        rel(v, 'MRR25', 'scored', f"{v} scoorde publiek {r['public_score']} (MRR@25, ref {r['ref']}).", 'official_scores', w=float(r['public_score']))
+        vc = chunk(f'ver:{v}', f"Officiële inzending {v}: {r['label']}, Kaggle-ref {r['ref']}, {r['date'][:16]} UTC, publieke MRR@25 {r['public_score']} (geauthenticeerde uitlezing, metadata/official_scores.json).", 'docs/monografie_20261119/metadata/official_scores.json')
+        ent(v, 'version', f"Inzending {r['label']} (Kaggle-ref {r['ref']}, {r['date'][:16]} UTC): publieke MRR@25 {r['public_score']}.", vc)
+        rels_later.append((v, 'MRR25', 'scored', f"{v} scoorde publiek {r['public_score']} (MRR@25, ref {r['ref']}).", vc, float(r['public_score'])))
     # definitions, code anchors, theory links
     anchors = lint.get('anchors', {}); xcheck = []
     for d in reg['definitions']:
         did = d['id']; src = set()
+        dc = chunk(f'def:{did}', f"Definitie {did} — {d['name']}\n\nFormule: {d['latex']}\n\n{d['plain']}\n\nBereik: {d['scope']}; eenheid: {d['unit']}; parameters: {json.dumps(d.get('params', {}), ensure_ascii=False)}.", 'docs/monografie_20261119/metadata/definitions.json')
         for ref in d.get('defined_in', []):
             num = ref['chapter']; cands = sec_chunks.get(num, [])
             hit = [c for c, h, _ in cands if ref.get('heading') and h == ref['heading']] or [c for c, _, t in cands if any(k in t for k in d.get('keywords', []) + [did])] or [c for c, _, _ in cands[:1]]
             src.update(hit)
             if num in chap_name:
-                rel(chap_name[num], did, 'defines', f"{chap_name[num]} definieert {d['name']}.", SEP.join(sorted(hit)) or 'registry')
+                rel(chap_name[num], did, 'defines', f"{chap_name[num]} definieert {d['name']} (secties {', '.join(sorted(hit))}).", sorted(hit)[0] if hit else dc)
         desc = (f"{d['name']}. Formule (LaTeX): {d['latex']}. {d['plain']} Bereik: {d['scope']} ({reg['scopes'][d['scope']]}). Eenheid: {d['unit']}. "
                 f"Parameters: {json.dumps(d.get('params', {}), ensure_ascii=False)}." + (f" Status: {d['status']}." if d.get('status') else ''))
-        ent(did, 'definition', desc, src or {'registry'})
+        ent(did, 'definition', desc, dc)
         for c, res in zip(d.get('code', []), anchors.get(did, [])):
             sym = f"code:{c['file']}:{res.get('line')}::{c['symbol']}"
             gn = gitnexus_uid(c['file'], c['symbol']) if a.gitnexus else None
             line = res.get('line'); blob = res.get('blob_sha')
-            ent(sym, 'code_symbol', f"{c['symbol']} in {c['file']}" + (f", regel {line}" if line else '') + (f", blob {blob[:12]}" if blob else ', niet gecommit')
-                + (f"; GitNexus-uid {gn['uid']} (regels {gn['start']}–{gn['end']}, {gn['callers']} aanroepers, {gn['callees']} aangeroepen)" if gn else '') + '.', 'code')
-            rel(did, sym, 'implementedBy', f"{did} is geïmplementeerd in {c['file']}:{line} (patroon '{c['pattern'][:80]}').", 'code')
+            cdesc = (f"{c['symbol']} in {c['file']}" + (f", regel {line}" if line else '') + (f", blob {blob[:12]}" if blob else ', niet gecommit')
+                     + (f"; GitNexus-uid {gn['uid']} (regels {gn['start']}–{gn['end']}, {gn['callers']} aanroepers, {gn['callees']} aangeroepen)" if gn else '') + '.')
+            cc = chunk(sym, f"Code-anker van {did}: {cdesc}\nPatroon: {c['pattern']}", c['file'])
+            ent(sym, 'code_symbol', cdesc, cc)
+            rel(did, sym, 'implementedBy', f"{did} is geïmplementeerd in {c['file']}:{line} (patroon '{c['pattern'][:80]}').", cc)
         for t in THEORY_FOR.get(did, []):
             if t in theory:
-                rel(did, t, 'formalises', f'{did} is een operationele vorm van de ChemField-theorie {t}.', 'chemfield')
+                formal_later.append((did, t, dc))
         # cross-check: numbers in a linked ChemField formula that should equal registry params
         for t in THEORY_FOR.get(did, []):
             if t in theory and d.get('params'):
@@ -131,18 +142,27 @@ def main():
                     xcheck.append({'definition': did, 'theory': t, 'theory_formula': f, 'theory_numbers': sorted(nums), 'registry_numbers': sorted(mine),
                                    'consistent': nums <= mine or not (nums & {0.25, 0.2, 0.55, 0.28, 0.52, 0.9, 0.4, 0.15, 0.1})})
     for t, d in theory.items():
-        txt = d['text']; ent(t, 'theory', txt[:1500], 'chemfield')
+        txt = d['text']; tc = chunk(f'theory:{t}', txt, 'chemfield:ms-identification/casmi26/theory-facts/lightrag_documents.jsonl'); ent(t, 'theory', txt[:1500], tc)
         refs = next((x[13:] for x in txt.splitlines() if x.startswith('Chapter/Ref:')), '')
         for num in set(re.findall(r'H(\d{1,3})', refs)):
             num = f'{int(num):02d}' if int(num) < 10 else str(int(num))
             if num in chap_name:
-                rel(chap_name[num], t, 'citesTheory', f'{chap_name[num]} onderbouwt of gebruikt {t}.', SEP.join(c for c, _, _ in sec_chunks[num][:3]) or 'chemfield')
-    ent('MRR25', 'definition', ents['MRR25']['description'] if 'MRR25' in ents else 'MRR@25', 'registry')
-    kg = {'chunks': chunks,
-          'entities': [{**e, 'source_id': SEP.join(sorted(e['source_id']))} for e in ents.values()],
-          'relationships': rels}
+                rel(chap_name[num], t, 'citesTheory', f'{chap_name[num]} onderbouwt of gebruikt {t}.', sec_chunks[num][0][0] if sec_chunks[num] else tc)
+    for did, t, dc in formal_later:
+        rel(did, t, 'formalises', f'{did} is een operationele vorm van de ChemField-theorie {t}.', dc)
+    for v, tgt, kw, desc, vc, w in rels_later:   # targets (MRR25) exist only after the definitions pass
+        rel(v, tgt, kw, desc, vc, w)
+    names = set(ents)
+    dangling = [r for r in rels if r['src_id'] not in names or r['tgt_id'] not in names]
+    assert not dangling, dangling[:3]
+    kg = {'chunks': chunks, 'entities': list(ents.values()), 'relationships': rels}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT/'lightrag_custom_kg.json').write_text(json.dumps(kg, ensure_ascii=False) + '\n')
+    # numeric check of the dilution law M(N, q) = (1 - (1-q)^(N+1)) / ((N+1) q) wherever a theory record quotes a value
+    for t, d in theory.items():
+        for N, q, val in re.findall(r'M\((\d+),\s*([\d.]+)\)\s*=\s*([\d.]+)', d['text']):
+            N, q, val = int(N), float(q), float(val); exact = (1 - (1 - q)**(N + 1)) / ((N + 1) * q); dec = len(str(val).split('.')[1])
+            xcheck.append({'theory': t, 'check': f'M({N}, {q})', 'quoted': val, 'exact': round(exact, 4), 'consistent': round(exact, dec) == val})
     (OUT/'theory_crosscheck.json').write_text(json.dumps(xcheck, indent=1, ensure_ascii=False) + '\n')
     # ChemField fabric (definitions, code symbols, versions; theory links by slug) — staging only
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -162,7 +182,7 @@ def main():
     slugs = {n['slug'] for n in nodes}
     edges = [(r['src_id'], r['tgt_id'], r['keywords'], r['description'][:300]) for r in rels if r['src_id'] in slugs and (r['tgt_id'] in slugs or r['tgt_id'] in theory)]
     if a.no_sign:
-        recs = [{'cid': None, 'record': {**n, 'snapshot_utc': now}, 'sig': None, 'author_pub': None} for n in nodes]; merkle = None; author = None
+        recs = [{'cid': None, 'record': dict(n), 'sig': None, 'author_pub': None} for n in nodes]; merkle = None; author = None
         cid_of = {n['slug']: n['slug'] for n in nodes}
     else:
         from knitweb.core import crypto
@@ -170,7 +190,7 @@ def main():
         from knitweb.fabric.web import Web
         priv = (Path.home()/'.casmi26_private/kg_public_key').read_text().strip(); author = crypto.address(crypto.public_from_private(priv)); web = Web(); recs = []; cid_of = {}
         for n in nodes:
-            att = attest({**n, 'author': author, 'snapshot_utc': now}, priv, author_field='author')
+            att = attest({**n, 'author': author}, priv, author_field='author')   # no timestamp in the signed payload: CIDs change only when content changes
             assert verify_record(att.record, att.author_pub, att.sig), n['slug']
             cid = web.weave(att.record); cid_of[n['slug']] = cid
             recs.append({'cid': cid, 'record': att.record, 'sig': att.sig, 'author_pub': att.author_pub})
@@ -190,8 +210,9 @@ def main():
             'fabric_author': author, 'merkle_root': merkle, 'signed_records_verified': not a.no_sign,
             'lightrag': {'chunks': len(chunks), 'entities': len(ents), 'relationships': len(rels)}, 'git_head': lint.get('git_head'),
             'publication': 'staging only; publishing to the public Knitweb/chemfield repo requires the owner\'s OK (competition runs until 14-12)'}
-    (fab/'summary.json').write_text(json.dumps(summ, indent=1, ensure_ascii=False) + '\n'); print(json.dumps(summ, ensure_ascii=False))
     bad = [x for x in xcheck if not x['consistent']]
+    summ['theory_crosscheck_mismatches'] = len(bad)
+    (fab/'summary.json').write_text(json.dumps(summ, indent=1, ensure_ascii=False) + '\n'); print(json.dumps(summ, ensure_ascii=False))
     if bad:
         print('THEORY CROSS-CHECK MISMATCH:', json.dumps(bad, ensure_ascii=False)[:800])
 

@@ -4,7 +4,7 @@ Dit hoofdstuk legt de wiskunde van de resultaathoofdstukken vast op één plaats
 
 ## Waarom één register
 
-Op 2 december schreef ik een poolmeting (MRR binnen PubChem-vensters) op als end-to-end-delta en paste daar de regel $R_F$ op toe. De voorspelling 0,399 voor V28b was daardoor in de verkeerde eenheid gesteld (AUDIT 5ef7bf4). Geen tekstuele controle had dat opgemerkt, want het getal zelf was juist; alleen het bereik waarin het gold, ontbrak.
+Op 2 december werd een poolmeting (MRR binnen PubChem-vensters) als end-to-end-delta opgeschreven, en daarop werd de regel $R_F$ toegepast. De voorspelling 0,399 voor V28b was daardoor in de verkeerde eenheid gesteld (AUDIT 5ef7bf4). Geen tekstuele controle had dat opgemerkt, want het getal zelf was juist; alleen het bereik waarin het gold, ontbrak.
 
 Daarom heeft elke definitie in het register een verplicht **bereik** en een verplichte **eenheid**:
 
@@ -30,14 +30,14 @@ Drie preciseringen volgen uit het register:
 Daarnaast bestaan er twee overdrachtscoëfficiënten:
 
 - $\kappa_F = 0{,}9$, de vooraf vastgelegde regel;
-- $\kappa_{BIO} \approx 0{,}74$, één waarneming bij V33a.
+- $\kappa_{BIO} = 0{,}004/0{,}00536 \approx 0{,}75$, één waarneming bij V33a.
 
 Ze zijn bewust gescheiden. $\kappa_{BIO}$ is geen vervanging van $\kappa_F$, maar een gemeten punt met een onzekerheid van de orde 100%.
 
 ## Notatie en definities
 
 <!-- DEFINITIONS:START registry -->
-_Gegenereerd uit `metadata/definitions.json` (16 definities) en `metadata/lint_report.json` (git 94c4ce488a, 2026-12-02T15:59 UTC). Lint: 0 fouten, 0 waarschuwingen, 82 scoreclaims en 20 commitverwijzingen gecontroleerd._
+_Gegenereerd uit `metadata/definitions.json` (16 definities) en `metadata/lint_report.json` (git f3b19aa9a8, 2026-12-02T16:08 UTC). Lint: 0 fouten, 0 waarschuwingen, 82 scoreclaims en 21 commitverwijzingen gecontroleerd._
 
 ### RR25: Reciproke rang op 25
 
@@ -141,12 +141,12 @@ $$R_{c2} = \begin{cases} \operatorname{sign}(\Delta_2) & |\Delta_2| \ge \tau \\ 
 
 ### KAPPA_BIO: Waargenomen overdrachtsverhouding van de BIO5-laag
 
-$$\kappa_{BIO} = \frac{\Delta \mathrm{LB}}{\Delta W_{COMP}} = \frac{0{,}004}{0{,}0054} \approx 0{,}74$$
+$$\kappa_{BIO} = \frac{\Delta \mathrm{LB}}{\Delta W_{COMP}} = \frac{0{,}004}{0{,}00536} \approx 0{,}75$$
 
-Eén waarneming (V33a). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Met één punt en een resolutie van 0,004 per half molecuul is de onzekerheid van de orde 100%.
+Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (hoofdstuk 127, V38-vastlegging). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Met één punt en een resolutie van 0,004 per half molecuul is de onzekerheid van de orde 100%.
 
 - **Bereik:** beslisregel. **Eenheid:** verhouding.
-- **Parameters:** value = 0,74; n_points = 1.
+- **Parameters:** value = 0,746; n_points = 1.
 - **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: alleen de laag met een end-to-end-meting kwam over’. **Code:** — (geen code; zie externe bron).
 
 ### E5: Productiescore E5 (V26e en later)
@@ -202,7 +202,16 @@ Het bewijs vóór de inzending was MRR binnen PubChem-vensters (+0,020 op FRESHD
 
 ## Theorie ↔ code
 
-Elke definitie verwijst naar de regel code die haar uitvoert. De tabel geeft de vindplaats op het moment van de laatste lint-run en de GitNexus-uid van het symbool. Met die uid opent `gitnexus context -u <uid> -r casmi26-wt-v32` de aanroepers, de aangeroepen functies en de uitvoeringsstromen.
+Elke definitie verwijst naar de regel code die haar uitvoert. De tabel geeft de vindplaats op het moment van de laatste lint-run en de GitNexus-uid van het symbool. Met die uid opent `gitnexus context -u <uid> -r <alias>` de aanroepers, de aangeroepen functies en de uitvoeringsstromen.
+
+**De alias.** Die volgt uit de map van de checkout: `casmi26-wt-v32` voor deze werkmap. De hoofdcheckout registreer je eenmalig met `gitnexus analyze --skip-agents-md --name casmi2026`.
+
+**Zoeken in de code:**
+
+- **op naam:** `gitnexus cypher "MATCH (n:Function) WHERE n.name CONTAINS 'rr_of' RETURN n.filePath, n.name, n.startLine" -r <alias>`;
+- **op symbool:** `gitnexus context`.
+
+Zoeken op begrip (`gitnexus query`) werkt op deze machine niet. De FTS-extensie van de onderliggende database is niet te downloaden (HTTP 404), en de index heeft geen embeddings. Voor begripsvragen over de theorie dient de LightRAG-opslag hieronder.
 
 Code die als string in een notebook wordt geschreven, bijvoorbeeld de CAS9-patches in `make_driver_v28b.py`, heeft geen eigen uid. Die vindplaats wordt alleen op tekstpatroon gecontroleerd.
 
@@ -285,7 +294,7 @@ Eén commando werkt alles bij, in vaste volgorde: `docs/monografie_20261119/refr
 3. **`kg_export.py --gitnexus`.** Bouwt de LightRAG-graaf, de ChemField-fabric en de theoriecontrole.
 4. **`render_definitions.py`.** Herschrijft alleen de twee beheerde blokken van dit hoofdstuk.
 5. **`lightrag_ingest.py --rebuild`.** Herbouwt de lokale LightRAG-opslag.
-6. **Optioneel: `--gither`.** Ververst de Gither-CodeGraph van hoofdstuk 93 naar een nieuwe, gedateerde map; de momentopname van 22 november blijft staan.
+6. **Optioneel: `--gither`.** Ververst de Gither-CodeGraph van hoofdstuk 93 (tree-sitter: definities, imports, aanroepen) naar een nieuwe, gedateerde map; de momentopname van 22 november blijft staan. Tree-sitter komt uit een tijdelijke uv-omgeving, zodat de venv van Gither ongemoeid blijft. Een proef op de V35–V38-scripts gaf 17 bestanden, 82 definities en 2.626 aanroepen.
 
 Historische voorspellingen worden nooit achteraf herschreven. De linter meldt alleen zinnen die een uitslag als uitslag formuleren ("scoorde", "= 0,xxx", een klassementkolom), en vergelijkt die met de officiële waarde. Een getal dat verandert, verandert eerst in het register of in de receipt, daarna pas in de tekst.
 
