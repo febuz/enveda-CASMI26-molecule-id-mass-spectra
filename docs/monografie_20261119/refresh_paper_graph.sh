@@ -12,6 +12,10 @@ for a in "$@"; do case "$a" in --no-scores) SCORES=0;; --no-gitnexus) GN=0;; --g
 echo "== 1 lint (scores: $SCORES)"
 if [ "$SCORES" = 1 ]; then python3 "$HERE/paper_lint.py" --refresh-scores; else python3 "$HERE/paper_lint.py"; fi
 
+echo "== 1b version facts -> voorwerk/06 + ch.47 ladder (from metadata/official_scores.json)"
+python3 "$HERE/version_sync.py" --write
+python3 "$HERE/paper_lint.py" > /dev/null   # re-lint: the regenerated ladder is checked against the readback too
+
 if [ "$GN" = 1 ]; then
   echo "== 2 GitNexus index (worktree, AGENTS.md/CLAUDE.md untouched)"
   gitnexus analyze --skip-agents-md --name "$GN_REPO" . | tail -2

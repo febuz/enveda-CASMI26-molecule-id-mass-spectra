@@ -8,6 +8,25 @@ LABELS={'Productie':'Productie','V4':'Bibliotheek + override','V5':'Documentatie
 ORDER=list(LABELS)
 
 def registry():
+ """Single score source: metadata/official_scores.json, the authenticated Kaggle readback written by paper_lint.py --refresh-scores
+ (Claude 02-12, #27). The 23-11 snapshot below stays as a fallback for an offline checkout without that file."""
+ off=META/'official_scores.json'
+ if off.exists():
+  raw=json.loads(off.read_text());latest={}
+  for x in sorted(raw['submissions'],key=lambda q:q.get('date') or ''):
+   m=re.match(r'(V\d+[a-z]?)',x.get('version') or '');key=m.group(1) if m else 'Productie' if x.get('ref')=='58510393' else None
+   if not key or 'ERROR' in str(x.get('status')):continue
+   sc=None if x.get('public_score') in (None,'','None') else float(x['public_score'])
+   prev=latest.get(key)
+   if prev and prev['public_mrr25'] is not None and sc is None:continue
+   lab=x.get('label') or '';rest=re.sub(r'^V\d+[a-z]?-?','',lab);mb=re.match(r'(V\d+[a-z]?)-(.+)',rest);conf=LABELS.get(key) or ((mb.group(1)+' + '+mb.group(2).replace('-',' ')) if mb else rest.replace('-',' ').strip()) or key
+   latest[key]={'version':key,'label':conf,'public_mrr25':sc,'source_ref':x.get('ref'),'scope':'official_public' if sc is not None else 'not_yet_scored','status':x.get('status'),'observed_at':raw['observed_utc'],'submitted':x.get('date')}
+  vs=sorted(latest.values(),key=lambda q:q.get('submitted') or '')
+  r={'schema_version':'1.1','score_snapshot_utc':raw['observed_utc'],'source_snapshot_sha256':hashlib.sha256(off.read_bytes()).hexdigest(),'source':'metadata/official_scores.json (authenticated Kaggle API readback)','versions':vs,'policy':{'null_is_not_zero':True,'one_row_per_version':'latest scored submission of that version; pending only if none scored','errors_excluded':True,'version_rule':'experiments/registry/model_version_policy.json'}}
+  (META/'version_facts.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));return r
+ return registry_snapshot_20261123()
+
+def registry_snapshot_20261123():
  snapshot=ROOT/'reports/paper47_update_20261123/official_snapshot.json';raw=json.loads(snapshot.read_text());records={}
  for r in raw['rows']:
   match=re.match(r'(V\d+b?)\b',r.get('description',''))
@@ -22,10 +41,11 @@ def registry():
  (META/'version_facts.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));return r
 
 def block(r):
- lines=['Peildatum officiële scores: '+r['score_snapshot_utc']+'. De tabel bevat publieke MRR@25; ontwikkelproxies en verwachtingen staan er niet tussen.','','| Versie | Configuratie | Publieke MRR@25 | Bewijs |','|---|---|---:|---|']
+ sc=[x['public_mrr25'] for x in r['versions'] if x['public_mrr25'] is not None];best=max(sc) if sc else None
+ lines=['Peildatum officiële scores: '+r['score_snapshot_utc'][:16].replace('T',' ')+' UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen.'+(' Beste officiële score: '+f'{best:.3f}'.replace('.',',')+'.' if best is not None else '')+' Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).','','| Versie | Configuratie | Publieke MRR@25 | Bewijs |','|---|---|---:|---|']
  for x in r['versions']:
   ev=('Kaggle-ref '+x['source_ref']+(' (in beoordeling)' if x['public_mrr25'] is None else '')) if x['source_ref'] else 'Lopende proef; geen scorebewijs'
-  lines.append('| '+x['version']+' | '+x['label']+' | '+(f"{x['public_mrr25']:.3f}".replace('.',',') if x['public_mrr25'] is not None else 'Nog geen score')+' | '+ev+' |')
+  lines.append('| '+x['version']+' | '+x['label']+' | '+((('**' if x['public_mrr25']==best else '')+f"{x['public_mrr25']:.3f}".replace('.',',')+('**' if x['public_mrr25']==best else '')) if x['public_mrr25'] is not None else 'Nog geen score')+' | '+ev+' |')
  return '\n'.join(lines)
 
 def write_managed(r):
@@ -40,7 +60,7 @@ def index(r):
   s=p.read_text();refs=[]
   for i,line in enumerate(s.splitlines(),1):
    if '<!--' in line:continue
-   for m in re.finditer(r'\bV\d+b?\b',line):
+   for m in re.finditer(r'\bV\d+[a-z]?\b',line):
     key=m.group();refs.append({'version_token':key,'line':i,'context':line[:360],'score_fact_registered':key in known,'semantic_scope':'review_required_historical_or_current_or_feature_family','auto_replace':False})
   chapters.append({'chapter':p.stem.split('_')[0],'path':str(p.relative_to(ROOT)),'sha256':hashlib.sha256(s.encode()).hexdigest(),'version_references':refs,'managed_current_facts':'VERSION_FACTS:START' in s})
  out={'schema_version':'1.0','canonical_registry':'docs/monografie_20261119/metadata/version_facts.json','chapters':chapters,'notes':['All chapter files indexed, including those without version tokens.','Unregistered V1/V2/V3 may denote feature revisions rather than official submissions; no automatic substitution.','Narrative conclusion updates require review of evidence scope.']};(META/'chapter_version_index.json').write_text(json.dumps(out,ensure_ascii=False,indent=2));return out
@@ -52,7 +72,7 @@ def figure(r):
   v=x['public_mrr25'];y=len(rows)-i-1
   if v is None:ax.text(.008,y,'Nog geen score — lopende proef',va='center',fontsize=9,color='#8b6600');continue
   ax.barh(y,v,height=.64,color='#1b987b' if v==best else '#357ec0');ax.text(v+.003,y,f'{v:.3f}'.replace('.',','),va='center',fontsize=9)
- ax.set_yticks(range(len(rows)),[x['version'] for x in rows][::-1]);ax.set_xlim(0,.385);ax.set_ylim(-.75,len(rows)-.25);ax.set_xlabel('Officiële publieke MRR@25');ax.set_title('Officieel gemeten versies · ongescoorde proeven apart',loc='left',fontweight='bold');ax.spines[['top','right']].set_visible(False);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
+ ax.set_yticks(range(len(rows)),[x['version'] for x in rows][::-1]);ax.set_xlim(0,best+.03);ax.set_ylim(-.75,len(rows)-.25);ax.set_xlabel('Officiële publieke MRR@25');ax.set_title('Officieel gemeten versies · ongescoorde proeven apart',loc='left',fontweight='bold');ax.spines[['top','right']].set_visible(False);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
  fig.text(.13,.015,'Bron: officiële Kaggle-inzendingsreferenties · '+r['score_snapshot_utc'][:10]+'\nBalken zijn totaalscores; geen afzonderlijke causale attributie of betrouwbaarheidsintervallen.',fontsize=8,color='#555');fig.tight_layout(rect=[0,.05,1,1])
  for ext in ['png','svg']:fig.savefig(PAPER/f'figuren/fig01_klassement_ladder.{ext}',dpi=210)
  plt.close(fig)
