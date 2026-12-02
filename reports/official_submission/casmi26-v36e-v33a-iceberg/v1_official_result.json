@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-02T21:57:27+00:00",
+  "submission_ref": "59265423",
+  "kernel": "develuse/casmi26-v36e-v33a-iceberg",
+  "kernel_version": 1,
+  "label": "V36e-V33a-ICEBERG",
+  "status": "SubmissionStatus.COMPLETE",
+  "submitted_utc": "2026-12-02 18:01:37",
+  "public_score": 0.384,
+  "private_score": null,
+  "source": "Authenticated Kaggle competition submissions API readback",
+  "preregistered_window": [
+    0.378,
+    0.414
+  ],
+  "in_window": true,
+  "promote_rule": ">= 0.385",
+  "promoted": false,
+  "delta_vs_v26e_0381": 0.003,
+  "delta_vs_v33a_0385": -0.001,
+  "delta_vs_v35a4_0381": 0.003,
+  "binding_prediction": "R_c2 +1 hit iff LB >= 0.389; R_F ~ 0.388 (amendment 7e7cf94, boundary entry f3b19aa)",
+  "R_c2_hit": false,
+  "R_F_error": -0.004,
+  "review": "explicit owner GO 02-12 17:58Z (\"doe er direct 1\"; candidate chosen by Claude per the pre-registered slot order)",
+  "change": "ICEBERG-only same-formula re-rank (z + 0.5 z(ICE) within formula groups of the top 60) on V33a",
+  "consequence": "not adopted (< 0.385); ICE alone is LB-neutral on V33a (-0.001), as ICE+GL was on V26e (V35a v4, 0.000)"
+}

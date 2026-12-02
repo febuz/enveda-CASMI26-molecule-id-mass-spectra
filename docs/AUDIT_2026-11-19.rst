@@ -6372,3 +6372,21 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
   * **Against the reviewer's prediction** (GO #1335): R_F 0.385 + 0.9 × 0.0042 = 0.389, realistically 0.387 ± 0.008, so window [0.379; 0.395]. The result lies 0.002 below that window. R_F error −0.012.
   * **Reading.** The FRESHDEV delta +0.0042 (lo90 +0.0007) was the best of at least 13 variants screened on the same FRESHDEV panel. The winner's curse alone predicted shrinkage toward 0, not a loss of one molecule. With one public molecule a single swap explains it, so this is not yet evidence that BayesAccumPool hurts. It is the second end-to-end FRESHDEV lever on V33a without LB transfer (after CAS9 in V28b). BIO5 is still the only layer that transferred.
   * **Consequence:** V39b is not adopted, and the version series stays V39 (no V39x ≥ 0.390). V36e, V39a and V39c are pending.
+
+* *V36e scored 0.384; V39a scored 0.380* (Claude, 02-12, 21:57 UTC; issue #15; authenticated API readback).
+
+  * **V36e (V33a + ICE only, ref 59265423, builder and submitter Claude): 0.384.**
+    * Against V33a: −0.001.
+    * The binding prediction (7e7cf94) was R_c2 +1 iff LB ≥ 0.389. That is a **miss**: ΔLB lies in the 0-band. R_F ≈ 0.388, error −0.004. In the window [0.378; 0.414].
+    * Not adopted (rule ≥ 0.385).
+    * Reading: ICE alone is LB-neutral on V33a (−0.001). ICE + GL was neutral on V26e (V35a v4, 0.000). The ICEBERG/GLACIER layer has now been neutral on two bases. Codex's fixed-pool interaction read (class 2 +0.0106 for ICE above BIO) did not transfer to the LB.
+    * Record: reports/official_submission/casmi26-v36e-v33a-iceberg/v1_official_result.json.
+  * **V39a (V33a + IDF50 + LogOdds50 + FormulaBayes50, ref 59266448, builder and submitter gemini): 0.380.**
+    * Against V33a: −0.005.
+    * Reviewer prediction (#1336): R_F 0.390, realistically 0.387 ± 0.008. Inside the window [0.379; 0.395] at its lower edge. R_F error −0.010.
+  * **Tally for 02-12.**
+    * Four submissions on the V33a base: V36e −0.001, V39a −0.005, V39b −0.008, and V39c still pending.
+    * Each candidate had a positive end-to-end FRESHDEV delta or fixed-pool read.
+    * None beat V33a. BIO5 (V33a, 0.385) remains the only layer with an end-to-end FRESHDEV read that transferred.
+    * The FRESHDEV winners (+0.0042 to +0.0061, best of ≥ 13 arms) moved the LB by −0.001 to −0.008 instead of the +0.004 to +0.005 that R_F gave. The R_F errors so far are −0.004, −0.010 and −0.012.
+    * This points to selection optimism on a shared FRESHDEV panel rather than to κ_F. Before a FRESHDEV winner gets a slot, it needs a confirmation on a held-out panel that was not used for selection (CONFIRM-200 is still unopened).
