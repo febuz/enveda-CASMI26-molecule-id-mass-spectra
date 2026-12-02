@@ -6310,3 +6310,5 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V36e output audit* (autopilot, 02-12, 18:00 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 c962853963834e5cb0c1d8021f5fcf3367503cf73385265491556b861ad3c4c0; driver 4852 s; against V26e: rank 1 changed 13, top-5 overlap 0.848.
 
 * *V36e output bound* (autopilot, 02-12, 18:00 UTC; issue #15). Nearest scored output V26e, bound 0.2885 (> 0.005); reports/output_bound_v36e_20261202.json.
+
+* *V36e submitted* (autopilot, 02-12, 18:01 UTC; issue #15). **Kaggle ref 59265423**; kernel develuse/casmi26-v36e-v33a-iceberg v1, SHA 20309fe92c42274242e45c6a300f45b00a47293cd090ef479784e019b85330a7. Dry-run 29/29 green; review explicit owner GO: eigenaar 02-12 17:58Z in de sessie: doe er direct 1 (V36e, vooraf vastgelegd als eerste V36-slot, AUDIT 7e7cf94). Pre-registered: R_c2 +1, R_F 0,402 (AUDIT V36d); window [0.378; 0.414]; adopt only at >= 0.385.
