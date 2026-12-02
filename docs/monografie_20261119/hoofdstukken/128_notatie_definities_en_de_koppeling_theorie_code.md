@@ -37,7 +37,7 @@ Ze zijn bewust gescheiden. $\kappa_{BIO}$ is geen vervanging van $\kappa_F$, maa
 ## Notatie en definities
 
 <!-- DEFINITIONS:START registry -->
-_Gegenereerd uit `metadata/definitions.json` (18 definities) en `metadata/lint_report.json` (git 10b1c07173, 2026-12-02T22:00 UTC). Lint: 14 fouten, 0 waarschuwingen, 111 scoreclaims en 22 commitverwijzingen gecontroleerd._
+_Gegenereerd uit `metadata/definitions.json` (18 definities) en `metadata/lint_report.json` (git efc93b43db, 2026-12-02T22:03 UTC). Lint: 14 fouten, 0 waarschuwingen, 115 scoreclaims en 22 commitverwijzingen gecontroleerd._
 
 ### RR25: Reciproke rang op 25
 
@@ -147,7 +147,7 @@ Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (
 
 - **Bereik:** beslisregel. **Eenheid:** verhouding.
 - **Parameters:** value = 0,746; n_points = 1.
-- **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: alleen een vooraf vastgelegde end-to-end-meting kwam over’. **Code:** — (geen code; zie externe bron).
+- **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie’. **Code:** — (geen code; zie externe bron).
 
 ### E5: Productiescore E5 (V26e en later)
 
@@ -197,7 +197,7 @@ Het bewijs vóór de inzending was MRR binnen PubChem-vensters (+0,020 op FRESHD
 
 - **Bereik:** productiescore. **Eenheid:** score (zonder eenheid).
 - **Parameters:** w_cas9 = 1,0; n_top = 2000.
-- **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: alleen een vooraf vastgelegde end-to-end-meting kwam over’. **Code:** `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38`.
+- **Gedefinieerd in:** H127 §‘Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie’. **Code:** `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38`.
 
 ### OUTPUT_BOUND: Uitvoergrens tussen twee inzendingen
 

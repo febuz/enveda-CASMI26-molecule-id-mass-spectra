@@ -194,7 +194,7 @@ Beide fouten volgen hetzelfde patroon als de uitvoergrens eerder dit hoofdstuk: 
 - Colab gaf voor de L4 de melding "Service Unavailable". Dat is een 503 bij de toewijzing: er was op dat moment geen L4 vrij, terwijl het account (Pro, ongeveer 128 compute units) in orde was.
 - De Colab-CLI probeert per GPU-type maar drie keer opnieuw. Een wrapper (`tools/colab_run_any.sh`) probeert per type langer en schakelt daarna over naar een ander type.
 
-## Wat 1 en 2 december leerden: alleen een vooraf vastgelegde end-to-end-meting kwam over
+## Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie
 
 In twee dagen gingen acht lagen met een offline winst naar het klassement. Elke inzending had een vooraf vastgelegd venster.
 
@@ -219,11 +219,11 @@ In twee dagen gingen acht lagen met een offline winst naar het klassement. Elke 
 
 **Gevolg voor de beslisregels.** Een puntvoorspelling vraagt een end-to-end-meting van de hele pijplijn op FRESHDEV. Voor ms-pred-lagen geldt die alleen op het stratum zonder MassSpecGym-waarheid. Poolbewijs krijgt een venster, geen punt. Een eerdere versie van deze sectie gaf V28b een R_F van 0,399 en verklaarde het falen met train-overlap. Beide zijn ingetrokken (AUDIT 5ef7bf4). V37a (V33a + CAS9) stond klaar en had een schone samenstelling: dezelfde 8 rang-1-wijzigingen als V28b. Hij kreeg volgens de vooraf vastgelegde voorwaarde (V28b ≥ 0,385; AUDIT 5cb9922) geen slot.
 
-**Bevinding 4: een winnaar uit een gedeelde screen kwam niet over.** V39a en V39b hadden een end-to-end-meting op FRESHDEV met een ondergrens boven nul, net als BIO5. Toch verloren ze 0,005 en 0,008, waar R_F +0,004 à +0,005 gaf. Het verschil met BIO5 zit in de selectie. BIO5 M2+M3 met gewicht 0,28 was één vooraf vastgelegde combinatie. De V39-armen waren de winnaars uit een screen van 13 of meer varianten op hetzelfde panel van 600 groepen. Bij zo'n selectie is de verwachte winst van de winnaar positief, ook als geen enkele arm echt helpt (de vloek van de winnaar, hoofdstuk 84). Een ondergrens boven nul per arm corrigeert daar niet voor. De R_F-fouten van 2 december (−0,004, −0,010 en −0,012) wijzen daarom op selectieoptimisme, niet op een verkeerde $\kappa_F$.
+**Bevinding 4: een winnaar uit een gedeelde screen kwam niet over.** V39a en V39b hadden een end-to-end-meting op FRESHDEV met een ondergrens boven nul, net als BIO5. Toch verloren ze 0,005 en 0,008, waar R_F +0,004 à +0,005 gaf. Het verschil met BIO5 zit in de breedte van de selectie. Voor BIO5 zijn drie armen gemeten (M2+M3, alleen M2, alleen M3, alle met gewicht 0,28), en de beste werd V33a: $k = 3$. De V39-armen waren de winnaars uit screens van ruim 35 varianten op hetzelfde panel van 600 groepen. Kwantitatief (hoofdstuk 84, §2.1): bij $\sigma \approx 0{,}0024$ verklaart selectie uit drie armen ongeveer $\sigma\,e(3) \approx 0{,}002$. De BIO5-winst van +0,0054 ligt daar ruim boven. Selectie uit 35 armen verklaart $\sigma\,e(35) \approx 0{,}005$, en daar liggen de V39-winnaars. Bij een brede selectie is de verwachte winst van de winnaar positief, ook als geen enkele arm echt helpt (de vloek van de winnaar, hoofdstuk 84). Een ondergrens boven nul per arm corrigeert daar niet voor. De R_F-fouten van 2 december (−0,004, −0,010 en −0,012) wijzen daarom op selectieoptimisme, niet op een verkeerde $\kappa_F$.
 
 **Gevolg voor de beslisregels.** Een FRESHDEV-winnaar uit een screen van $k$ armen krijgt pas een slot na bevestiging op een panel dat niet voor de selectie is gebruikt. CONFIRM-200 is daarvoor gereserveerd en nog ongeopend. Zonder zo'n panel krijgt de winnaar alleen een venster, zoals poolbewijs.
 
-**Het doel > 0,40 op 2 december: niet gehaald.** Alle vijf slots van 2 december zijn gebruikt (V28b, V36e, V39a, V39b, V39c). Geen enkele inzending kwam boven V33a (0,385), dat de beste stand blijft. De versiereeks blijft V39 (hoofdstuk 128).
+**Het doel > 0,40 op 2 december.** Alle vijf slots van 2 december zijn gebruikt (V28b, V36e, V39a, V39b, V39c). V28b, V36e, V39a en V39b kwamen niet boven V33a (0,385), dat de beste stand blijft. V39c (FRESHDEV +0,0061, de hoogste van de vier) wacht nog op een score. Pas na die score staat vast of het doel is gehaald. Met bevinding 4 is de verwachting van V39c de stand van V33a plus of min één molecuul. De versiereeks blijft V39 tot een V39-inzending 0,390 haalt (hoofdstuk 128).
 
 ## Uitvoergrens: wanneer een inzending niets nieuws meet
 
@@ -257,7 +257,7 @@ De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatt
 
 **Gevolg.** V36d en V36a zijn niet ingediend.
 * Voor V36d was dat een oordeel, geen uitkomst van de regel: de grens van 0,0071 ligt net boven de drempel van 0,005.
-* Achteraf had V36d de optelbaarheid van BIO5 en ICE+GL kunnen toetsen. Optelbaarheid voorspelt 0,381 + 0,004 ≈ 0,385. De gescoorde V36e (V33a + ICE: 0,384, tegen V35a v4 +0,003) wijst dezelfde kant op.
+* Achteraf had V36d de optelbaarheid van BIO5 en ICE+GL kunnen toetsen. Optelbaarheid voorspelt 0,381 + 0,004 ≈ 0,385. V36e (0,384) is daarvoor geen directe toets: die heeft wel BIO5, maar alleen ICE en geen GL.
 * De blijvende les gaat over de grens, niet over stapeling. Een kandidaat met een grens rond 0,007 kan het klassement hooguit één molecuul doen bewegen. Zo'n slot is alleen zinvol als de vraag precies die ene stap is.
 
 ## Beslisregels tot de finale

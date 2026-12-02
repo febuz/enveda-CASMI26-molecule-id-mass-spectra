@@ -53,7 +53,7 @@ Elke stap krijgt dezelfde behandeling: een vooraf vastgelegde verwachting, een m
 De documentatieprior was de eerste gemeten stap: V5 en V5b scoorden beide 0,284 tegenover 0,263 voor V4. Dat is een waargenomen totaalverschil van +0,021 publieke MRR. De gelijke afgeronde score levert geen aantoonbaar extra voordeel van de twee V5b-vlaggen; zij bewijst niet dat iedere voorspelling identiek bleef. Deze cijfers beschrijven samengestelde versies op het openbare beoordelingsdeel, geen geïsoleerde causale bijdrage van iedere interne stap.
 
 <!-- VERSION_FACTS:START official_ladder -->
-Peildatum officiële scores: 2026-12-02 20:49 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
+Peildatum officiële scores: 2026-12-02 22:03 UTC (geauthenticeerde Kaggle-uitlezing). De tabel bevat publieke MRR@25, één rij per versie (de laatst gescoorde inzending); ontwikkelproxies en verwachtingen staan er niet tussen. Beste officiële score: 0,385. Versieregel sinds 2 december: V$N$ mikt op een score van minstens $N/100$; het volgende nummer pas na een gescoorde V$N$-inzending die dat haalt (hoofdstuk 128).
 
 | Versie | Configuratie | Publieke MRR@25 | Bewijs |
 |---|---|---:|---|
@@ -99,9 +99,9 @@ Peildatum officiële scores: 2026-12-02 20:49 UTC (geauthenticeerde Kaggle-uitle
 | V33a | V26e + BIO5 M23 | **0,385** | Kaggle-ref 59219019 |
 | V35a | V26e + ICEBERG GLACIER | 0,381 | Kaggle-ref 59227154 |
 | V28b | V26e + X7CAS9 N2000 | 0,378 | Kaggle-ref 59232085 |
-| V36e | V33a + ICEBERG | Nog geen score | Kaggle-ref 59265423 (in beoordeling) |
-| V39a | V33a + IDF50 LogOdds50 FormulaBayes50 | Nog geen score | Kaggle-ref 59266448 (in beoordeling) |
-| V39b | V33a + BayesAccumPool | Nog geen score | Kaggle-ref 59266468 (in beoordeling) |
+| V36e | V33a + ICEBERG | 0,384 | Kaggle-ref 59265423 |
+| V39a | V33a + IDF50 LogOdds50 FormulaBayes50 | 0,380 | Kaggle-ref 59266448 |
+| V39b | V33a + BayesAccumPool | 0,377 | Kaggle-ref 59266468 |
 | V39c | V33a + EmpBayes Epistemic IDF50 FB50 | Nog geen score | Kaggle-ref 59269170 (in beoordeling) |
 <!-- VERSION_FACTS:END official_ladder -->
 
