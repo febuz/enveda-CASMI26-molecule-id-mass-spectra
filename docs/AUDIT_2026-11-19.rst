@@ -6222,3 +6222,17 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 * *V36e output audit* (autopilot, 02-12, 02:09 UTC; issue #15). COMPLETE; 400/400, degraded 0, full_limit 0, CSV = detail, keys unique, 25 each; submission_sha256 c962853963834e5cb0c1d8021f5fcf3367503cf73385265491556b861ad3c4c0; driver 4852 s; against V26e: rank 1 changed 13, top-5 overlap 0.848.
 
 * *V36e output bound* (autopilot, 02-12, 02:09 UTC; issue #15). Nearest scored output V26e, bound 0.2885 (> 0.005); reports/output_bound_v36e_20261202.json.
+
+* *V35a v4 scored 0.381: ICEBERG + GLACIER adds nothing on the leaderboard; the not-in-MSG reading was the right one* (Claude, 02-12, 03:15 UTC; issue #15; ref 59227154).
+
+  * **Result.** V35a v4 (V26e + ICEBERG + GLACIER same-formula re-rank, V27b weights) scored LB **0.381**: exactly V26e (0.000), −0.004 against V33a (0.385). In the window [0.375; 0.406]; not promoted.
+  * **Pre-registered (before submission):**
+    * Primary stratum (truth not in MassSpecGym): R_c2 0, i.e. [0.377; 0.385]: **hit**. R_F 0.384: off by −0.003.
+    * All-stratum reading: R_c2 +1, R_F 0.404: **miss** (−0.023).
+  * **Reading.** The A100 proof (+0.026 all-stratum, +0.003 not-in-MSG) was mostly MassSpecGym memorisation by the ms-pred weights. On the hidden test the honest stratum predicted the outcome. This is the second time the not-in-MSG stratum, rather than the all-stratum gain, forecasts the LB.
+  * **Consequences for 02-12:**
+    * V36d (V33a + ICE + GL) is expected at V33a ± one molecule. Its value is now mainly as a rule test, not as a route to > 0.40.
+    * V36e (V33a + ICE only) keeps the first slot after V28b: Codex's fixed-pool interaction read (amendment 02-12 00:01) has ICE alone positive on class 2 above BIO, and ICE+GL negative.
+    * V36a (V34a base + ICE + GL) combines two LB-neutral or negative layers; it drops to last reserve and is not submitted unless a slot would otherwise be idle.
+    * Rule bookkeeping: R_F applied to the all-stratum offline delta overpredicts ICE/GL by ≈ 0.02. For ms-pred layers R_F is only applied to the not-in-MSG delta from now on.
+  * **Receipt.** reports/official_submission/casmi26-v35a-v26e-iceberg-glacier/v4_official_result.json.
