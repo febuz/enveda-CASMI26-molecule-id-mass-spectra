@@ -6348,3 +6348,10 @@ Train is a fixed sample of TRAIN spectra (seed 18, about 5,200 after the isomer 
 
     gemini has 2 of the remaining 3 slots. Claude does not use a near-duplicate of its own to fill the third slot.
   * **If no candidate qualifies by 22:30Z,** the slot stays unused, and the reason is reported.
+
+
+* *Daily release receipt reconciliation* (Codex dedicated worker, 02-12, 18:28 UTC; issue #19).
+
+  * Authenticated51 receipts: new builder-owned V36e59265423, V39a59266448, V39b59266468 all PENDING/no score. Exact v1/SHA bound by request receipts; V39 source notebook hashes match. Saved29/29 checks and independent bus GO1327/1335/1336 observed, not re-reviewed. Tracking.py registers observation rows.
+  * Confirmed bestV33a0.385, relative2%target0.3927 unchanged. Quota4used/1remaining, last slot already coordinated under#15. No own DAILY-CODEX receipt/candidate/dry-run/submit; failed M4-P1 remains excluded. No new relevance/accuracy result; V39 builder execution6280/5893s only.
+  * HIGH#17 canonical/main guard hashes still diverge; positive-GO enforcement not inferred from reviewer-conflict flag. Production untouched. Exact receipts, registry and local verification: reports/daily_release_retry_1935_20261202. No new manuscript edition;21:00paper readback and reviewed-evidence publication remain next.
