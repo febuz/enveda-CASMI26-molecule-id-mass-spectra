@@ -1,0 +1,11 @@
+# Issue #19 — release readback, 2 December 2026 17:56 UTC
+
+Authenticated node2 API returned all 48 lifetime receipts. V33a/ref59219019 remains COMPLETE/public 0.385; V26e is the historical 0.381 control; V35a/ref59227154 COMPLETE/public0.381 and V28b/ref59232085 COMPLETE/public0.378. Private scores absent. Relative 2% target from0.385 is0.3927. Shared quota1used/4remaining. No DAILY-CODEX-20261202 receipt, no own submission or dry-run.
+
+V39a/v1 and V39b/v1 remain RUNNING and builder-owned. Existing Claude reviews1307/1308 remain conditional on COMPLETE exact-version output and all output/source/runtime/information gates, not final output certification. M4-P1 remains rejected by its fixed gate; no eligible own ranking candidate. Preserve existing jobs. New bus1317 reports fusion diagnostic under issue36; it is separate work, not an accepted official submission or permission to repurpose another builder's kernel. CAS9 literature handoff1316 belongs to paper integrity issue27.
+
+HIGH #17 remains OPEN. Canonical submit_own bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae differs from main17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5 at f8fad5c18aeb3fde069839aad1e40a338b2f14d3. Canonical helper9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76 absent at expected main path. No production code overwritten, no enforcement certification inferred. Existing reviewer requests remain outstanding.
+
+No new model/data finding or code release; no extra VERSIONS release row or numbered manuscript warranted. VERSIONS/source registry/AUDIT read and hashed. Relevance: no new candidate coverage evidence. Accuracy: official best0.385 unchanged. Timeliness: no new model throughput measurement. Own daily target unmet for lack of valid candidate; spare quota does not waive gates.
+
+Next: existing builder/reviewers finish exact V39 output gates and reviewed #17 integration. An own candidate still requires builder eligibility, exact-SHA independent GO, ten-minute claim, information bound>0.005, canonical dry-run/shared guard and freshly checked quota. Paper21:00 should incorporate reviewed M4 qualifications and newly reviewed evidence from issues27/36, after latest-complete manuscript/preservation/render checks. No new book generated here.
