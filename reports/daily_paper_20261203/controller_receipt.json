@@ -1,0 +1,49 @@
+{
+  "issue": 19,
+  "phase": "paper",
+  "observed_utc": "2026-12-03T20:03:14.194563+00:00",
+  "outcome": "waiting",
+  "summary": "Paper daily review and existing manuscript hashes reconciled. Limited M4-S1 review preserved; pending V39g and unreviewed BIO5/licence claims remain. No duplicate edition or submission.",
+  "official_best_public": 0.385,
+  "relative_2pct_target": 0.3927,
+  "quota": {
+    "used": 5,
+    "remaining": 0
+  },
+  "worker_submission_refs": [],
+  "other_builder_pending_ref": "59315317",
+  "manuscript": "PR49 four delivered artifacts rehashed and all match; v74 rehashed. No new render or visualQA.",
+  "remote_evidence": "Recorded node2 M4 report055f20cc and previous verification copied/readback locally; no new node2 access, restart or model run.",
+  "risks": [
+    "HIGH issue17 main/shared guard divergence; no guard changed",
+    "Issue19 API404 and comment authentication failure limit publication/review visibility",
+    "GitNexus FTS404: detect_changes coverage limited; no functions/classes/methods modified"
+  ],
+  "review": "Existing reviewer handoff AgentBus1464; this receipt not self-approved. Claude1400 applies only to original M4-S1 claims.",
+  "publication": "SSH Git publication next; issue update queued in issue19_update.rst",
+  "next_step": "Existing authors review BIO5/M3 and licence claims separately before integration; resolve V39g59315317 score; existing V39j builder refreshes quota/COMPLETE output/exact independent GO/canonical guard gates after UTC reset.",
+  "sha256": {
+    "m4_independent_review_scope.json": "374a0cef8d7986fbb68c17732ac5652dae0461782e05b6ebc731861d794a72b9",
+    "manuscript_readback.json": "ba05e3643cc41717d4f931e14ee0869df3d85f20b42e6f6eff55bbc40ebb19fb",
+    "bus_initial.jsonl": "60bff56cdd190af14bf8bd1c967aa4ccdd1ed0480efaade3f4a53ee3401ed8a8",
+    "issue_publication.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "claims_initial.txt": "9c30f0e427a70079899c629d09ff3c674e4c8e13b9e9090be5da2247711ea8ae",
+    "registry_readback.json": "9da77936b71b8a36bb8355cdd9b55752bc395ab9fb645056c3007b250c978e51",
+    "issue19_update.rst": "5afc1b585621e02298e77c217d95dd4299044f7ca5b241b3ffdee11392fd05c9",
+    "official_snapshot.json": "5b316f2ce0af17f6d4b91103b06c4787fee6c79b38c945706a0ecad89b020e28",
+    "m4_local_handoff_verification.json": "f9730ec1cb021a6ef2fa342c54d0e40045fba88c37cbfd1e8dc90ec18c1b36e3",
+    "issue19_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "gitnexus_index.txt": "3c01bf5601dbcc0f067b4569e660b1188e8711088d0340d99a3bdb5cbbc0322a",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "m4_verification.json": "fbe31d36909debd879ee3d4c94263f002804006ac753776bee5f896802221f67",
+    "RESULTAAT.rst": "5afc1b585621e02298e77c217d95dd4299044f7ca5b241b3ffdee11392fd05c9",
+    "m4_report.json": "055f20cca6d2888fc81776fdee7ccc6359ff93019914fafbe79395dd99283b3c",
+    "issue19.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "issue_publication_error.txt": "8dde3b84e9301f29df5a502dd032a0c94fc8f51bf7b8d48ffad0f1d17a6c8f31",
+    "live_submissions.json": "3b6607ac034e7c8008995f2ae5e46f460482d2650a05732394f209714b0d7723",
+    "source_registry_scope.json": "b7ae118d52dd6b0654915b3416b1e89ad7cd87bbc656e81ede406373d0fe82c7",
+    "v39j_status.txt": "1f75a096336e5b0063b972063e9da2bf271a0bfcd429b7c28eebddab59fb78cf",
+    "quota.txt": "4b724b22cec5e73f657b6076bd106f51a540cb157d8b8d873c20341af1b2af9f",
+    "source_snapshot.json": "94e293499edf0e52055406bd6ca506c3a713908d9dff42d0fde3ddf768354e2e"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "observed_utc": "2026-12-03T20:02:02.856464+00:00",
+  "lifetime_rows": 57,
+  "best_public": {
+    "ref": 59219019,
+    "fileName": "submission.csv",
+    "date": "2026-12-01T18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.385",
+    "privateScore": ""
+  },
+  "relative_2pct_target": 0.3927,
+  "today": [
+    {
+      "ref": 59315317,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T19:13:02.557000",
+      "description": "V39g-V33a-OwnExtClean-Primary-Tau80: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.385-0.415",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": 59302766,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:56:05.377000",
+      "description": "HEDGED-FUSION-V33a-4RiskySets-764460 (NON-ZERO-TRUST DIAGNOSTIC awaiting host ruling): V33a (0.385) + all 4 risky sets (pubchem-tier + prvsiyan FPNet + megayak FPNet + NP-table) + MassBank/GNPS extlib + #764460 Formula-Consensus Overlay; window [0.40, 0.50]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.340",
+      "privateScore": ""
+    },
+    {
+      "ref": 59302700,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:53:37.930000",
+      "description": "V39h-V33a-LowRisk-Cleared-764460: V33a (0.385) + host-cleared low-risk extlib (taeyangg4 GNPS #763616/#760376 + samartalwar MassBank #760376 + own-extclean-primary CC-BY-SA-4.0) + clean #764460 Formula-Consensus Overlay; 0 high/medium-risk sets; window [0.385, 0.425]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.379",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294690,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:51:20.573000",
+      "description": "V39f-V33a-Knownness-K2-NoLock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.365-0.405",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.353",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294620,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:49:36.483000",
+      "description": "V39e-V33a-Knownness-K2-Lock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.377-0.4",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.354",
+      "privateScore": ""
+    }
+  ],
+  "worker_labels": [],
+  "private_scores_present": 0
+}
