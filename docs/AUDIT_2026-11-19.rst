@@ -6768,3 +6768,12 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * Neither can be fixed without the full candidate lists, which are on node2.
     * By the pre-registered rule, the proxy is used only for rough reads, never for selection.
   * **Consequence.** With node2 off, no off-node2 FRESHDEV harness exists that is fit for selection. A new candidate before node2 returns can get a window, not a point.
+
+* *Reproducibility audit of the V39e/V39f inputs; forum answer checked* (Claude, 03-12, 10:42 UTC; owner: "ga na of alles dat in het notebook gebruikt wordt gereproduceerd kan worden en zie of we al antwoord hebben op de discussie").
+
+  * **Report.** docs/REPRODUCIBILITY_AUDIT_V39_2026-12-03.md. Full Kaggle dependency crawl of the 14 inputs plus the competition data.
+  * **Gap 1 (critical).** The FPNet v7 training script experiments/v24_colab_proofs_20261126/worker_node2_a5000_fpnet_v7.py (sha256 39fa96df) is not in git: it is untracked in gemini's folder in the main checkout. Data, exclusions and seeds are documented in run_manifest.json.
+  * **Gap 2.** casmi26-canonical-structure-cache reads the third-party dataset rishavae/casmi-2026-candidate-database. The cache is memoization only (sha-checked, 32-row RDKit spot check), but it breaks the zero-trust rule.
+  * **Gap 3.** Upstream downloads without a pinned snapshot or checksum assert: NPAtlas, Rhea, AlphaFill/AFDB, PubChem Extras in own-pubchem and own-prior-fast. Only knownness-syn-gen asserts NCBI md5.
+  * **Documentation error.** The source registry leaves rishavae out of canonical-structure-cache. casmi26-fresh-np-manifest selected the FRESHDEV/CONFIRM cohorts, and so the 1,200 extra FPNet exclusions, with dmitriigluzdov/casmi26-pubchem-popularity-prior. That dataset is one of the four the owner questioned in forum post 764288.
+  * **Forum.** The owner's post 764288 (posted 02-12 about 20:20 UTC) has **no replies** (checked 03-12). The last host statements are 10-11 days old (750330: "reasonable allowance for variability due to random seeds"; 746430). The pinned thread's last comment, 14 h ago, is from a participant, not the host.
