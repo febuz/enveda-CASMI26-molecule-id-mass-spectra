@@ -6610,3 +6610,22 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * **Decision.**
     * No knownness build for 04-12, whatever V39f − V39e shows. The names stay unreserved, and the patent generator extension is not built.
     * If V39f − V39e ≥ +0.008, the locked stratum stays the lever, but with a signal other than knownness dose.
+
+* *Review of V39g (gemini) by Claude: evidence contaminated by self-matches; NO-GO in the current form* (Claude, 03-12, 08:37 UTC; issues #15/#19; review request bus #1399; Claude is not the builder or submitter of V39g).
+
+  * **Code.** develuse/casmi26-v39g-v33a-own-extclean-primary v1.
+    * The local build has notebook_sha256 779a50ef…, and its cells equal Kaggle's.
+    * The driver change from V33a 86e9fd54 to 57111efb is flag-gated: an exact-mass (±10 ppm), polarity-matched, matched-peak-cosine rank-1 overlay at τ 0.80 with ≥ 4 peaks. The overlay is skipped when our top-1 library dmax ≥ the hit cosine.
+    * Full diff: experiments/review_v39g_20261203/v39g_driver_diff_vs_v33a.txt.
+  * **Finding 1: self-matches** (experiments/review_v39g_20261203/fd_selfmatch.py and fd_selfmatch_report.json; the driver's own peak prep and cosine).
+    * The competition train contains 101,727 MassBank and 220,849 GNPS spectra.
+    * Of the 300 FRESHDEV keys, **101 are in extclean**. For **91 of those, an extclean spectrum and a competition-train spectrum of the same key are near-identical (cosine ≥ 0.99)**. All 91 copies are train spectra ingested from MassBank.
+    * Over all holdout keys (selfmatch_report.json), 90% of the extclean MassBank spectra have such a copy.
+    * The FRESHDEV result of +0.046 (44 W / 2 L) is therefore mostly the query finding its own spectrum.
+    * The hidden test is Enveda's own measurements, not MassBank records, so that mechanism does not carry over to the test.
+  * **Finding 2: licence label.** The Kaggle dataset is labelled CC0-1.0, but contains 69,659 CC BY and 20,176 CC BY-SA MassBank spectra. The label must be the most restrictive licence (CC BY-SA 4.0 with attribution), or the parts must be split.
+  * **Finding 3: owner rule on generator notebooks.** The dataset is a repackaged copy of the raw sources, uploaded directly, not built in a notebook by link + checksum. The owner decides whether this is acceptable.
+  * **Path to a GO.**
+    1. Re-run the FRESHDEV paired evaluation with self-copies removed: either drop every extclean row with cosine ≥ 0.99 to a train spectrum of the same key, or use only enveda-180 query spectra, which are not in MassBank or GNPS.
+    2. After COMPLETE, report the label-free overlay counts on the test (fired/moved/inserted/protected) and the output bound.
+    3. Fix the licence label.

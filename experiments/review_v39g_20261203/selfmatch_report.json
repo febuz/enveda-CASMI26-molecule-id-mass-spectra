@@ -1,0 +1,32 @@
+{
+ "ext_holdout_rows": 2895,
+ "holdout_keys": 170,
+ "train_rows_same_keys": 11667,
+ "train_libs_same_keys": {
+  "riken": 3640,
+  "pluskal_ms2": 1052,
+  "enveda-np-examples": 78,
+  "massbank": 2220,
+  "msdial": 752,
+  "mona": 1738,
+  "spectraverse": 4,
+  "drug_plus": 52,
+  "gnps": 2118,
+  "masaryk": 13
+ },
+ "share_cos_ge_0.99": 0.5541,
+ "share_cos_ge_0.95": 0.6898,
+ "share_cos_ge_0.80": 0.7876,
+ "by_ext_source_ge_0.99": {
+  "MassBank": 0.9002,
+  "GNPS-MULTIPLEX": 0.1239
+ },
+ "train_lib_of_ge_0.99": {
+  "msdial": 2,
+  "massbank": 1416,
+  "spectraverse": 2,
+  "gnps": 162,
+  "riken": 5,
+  "mona": 17
+ }
+}

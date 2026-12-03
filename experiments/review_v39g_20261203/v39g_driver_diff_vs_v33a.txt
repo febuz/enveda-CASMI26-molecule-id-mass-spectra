@@ -1,0 +1,156 @@
+sha A 86e9fd54 sha G 57111efb
+--- 
++++ 
+@@ -75,5 +75,5 @@
+     for n in ['test', 'assets', 'model', 'cache', 'library', 'out']:
+         ap.add_argument('--'+n, type=Path, required=True)
+-    ap.add_argument('--ranker-dir', type=Path); ap.add_argument('--fpnet', type=Path); ap.add_argument('--fpnet-extra', type=Path, action='append', default=[]); ap.add_argument('--fpnet-use-tf-mlp-mean', action='store_true', help='Codex #660/#661 fix: write 0.5*(fp_tf+fp_mlp) into fp_mlp so all 5 rankers actually see PeakTransformer'); ap.add_argument('--csi-logodds-blend', type=float, default=0.0, help='S1d CSI:FingerID Bayesian Log-Odds blend weight w in [0,1] on top of V6 TF/MLP Tanimoto'); ap.add_argument('--budget', type=float, default=28000)
++    ap.add_argument('--ranker-dir', type=Path); ap.add_argument('--fpnet', type=Path); ap.add_argument('--fpnet-extra', type=Path, action='append', default=[]); ap.add_argument('--fpnet-use-tf-mlp-mean', action='store_true', help='Codex #660/#661 fix: write 0.5*(fp_tf+fp_mlp) into fp_mlp so all 5 rankers actually see PeakTransformer'); ap.add_argument('--own-extclean', type=Path, default=None); ap.add_argument('--extclean-tau', type=float, default=0.80); ap.add_argument('--extclean-ppm', type=float, default=10.0); ap.add_argument('--extclean-mz-tol', type=float, default=0.01); ap.add_argument('--extclean-minpeaks', type=int, default=4); ap.add_argument('--csi-logodds-blend', type=float, default=0.0, help='S1d CSI:FingerID Bayesian Log-Odds blend weight w in [0,1] on top of V6 TF/MLP Tanimoto'); ap.add_argument('--budget', type=float, default=28000)
+     ap.add_argument('--full-limit', type=int, default=0, help='commit mode: full chain for the first N molecules only (0 = all)')
+     ap.add_argument('--winner', default=None, help='override the scoring rule on the same rankers, e.g. R+fp+V4')
+@@ -140,4 +140,10 @@
+         return pl.concat(out) if out else None
+     LT, ref_smiles, ref_pol, em, ev, eo = load_library(a.library); ctx = LibraryContext(LT, ref_smiles, ref_pol, em, ev, eo, identity)
++    EXTC = None; extc_stats = {'fired': 0, 'moved': 0, 'inserted': 0, 'already_rank1': 0, 'protected': 0, 'no_key': 0}
++    if a.own_extclean is not None:
++        q_precs_extc = sorted({float(x) for x in q['precursor_mz'].drop_nulls().to_list()})
++        EXTC = load_own_extclean(a.own_extclean, q_precs_extc)
++        extc_stats['loaded'] = EXTC['n']; extc_stats['sources'] = EXTC['sources']
++        log(stage='own_extclean_loaded', n=EXTC['n'], sources=EXTC['sources'], tau=a.extclean_tau, ppm=a.extclean_ppm)
+     csi_log_pi = csi_log_1mpi = None
+     csi_prior_audit = {'status': 'disabled', 'blend': float(a.csi_logodds_blend)}
+@@ -485,4 +491,18 @@
+             for i in idx:
+                 out.append(records[i]['output_smiles']); keys.append(official_key(records[i]['output_smiles']))
++            if EXTC is not None and out:
++                hit = extclean_best(EXTC, m['mass'], spectra, a.extclean_ppm, a.extclean_mz_tol, a.extclean_minpeaks)
++                if hit is not None and hit[0] >= a.extclean_tau:
++                    extc_stats['fired'] += 1; hk = official_key(hit[1])
++                    if hk is None:
++                        extc_stats['no_key'] += 1
++                    elif keys[0] == hk:
++                        extc_stats['already_rank1'] += 1
++                    elif dm is not None and first is not None and float(dm[first]) >= hit[0]:
++                        extc_stats['protected'] += 1
++                    elif hk in keys:
++                        p_ = keys.index(hk); out.insert(0, out.pop(p_)); keys.insert(0, keys.pop(p_)); extc_stats['moved'] += 1
++                    else:
++                        out.insert(0, hit[1]); keys.insert(0, hk); out = out[:25]; keys = keys[:25]; extc_stats['inserted'] += 1
+             w.writerow({'molecule_id': mid, 'smiles': ';'.join(out)}); written += 1
+             lock = bool(dm is not None and first is not None and dm[first] >= .7)   # our top-1 itself is a strong library identity hit
+@@ -492,8 +512,113 @@
+     assert reread.height == len(spectra_by_mol) and set(reread['molecule_id']) == set(spectra_by_mol) and not reread['smiles'].null_count()
+     tmp.replace(a.out/'submission.csv')
+-    report = {'status': 'passed', 'molecules': written, 'degraded': degraded, 'full_limit': a.full_limit, 'winner': cfg['winner'], 'w_pop': cfg.get('w_pop', 0.), 'pop_keys': len(POP), 'expansion_products': 0 if EXP is None else EXP.height, 'expansion_median_per_molecule': float(np.median(nexp)) if nexp else 0., 'expansion_gated_molecules': gated, 'pubchem_median_per_molecule': float(np.median(npc)) if npc else 0., 't2_median_per_molecule': float(np.median(nt2)) if nt2 else 0., 'gpu': gpu is not None, 'ranker_mode': ranker_mode, 'fpnet_use_tf_mlp_mean': bool(a.fpnet_use_tf_mlp_mean), 'csi_logodds_blend': float(a.csi_logodds_blend), 'csi_prior': csi_prior_audit, 'h2e_ens_spec': ranker_mode == 'H2e_ens_spec', 'bio5_11100': bool(bio5_m1_km or bio5_m2_sc or bio5_m3_sc), 'bio5_w': float(a.bio5_w), 'pandas_imported': 'pandas' in sys.modules,
++    report = {'status': 'passed', 'molecules': written, 'degraded': degraded, 'full_limit': a.full_limit, 'winner': cfg['winner'], 'w_pop': cfg.get('w_pop', 0.), 'pop_keys': len(POP), 'expansion_products': 0 if EXP is None else EXP.height, 'expansion_median_per_molecule': float(np.median(nexp)) if nexp else 0., 'expansion_gated_molecules': gated, 'pubchem_median_per_molecule': float(np.median(npc)) if npc else 0., 't2_median_per_molecule': float(np.median(nt2)) if nt2 else 0., 'gpu': gpu is not None, 'ranker_mode': ranker_mode, 'fpnet_use_tf_mlp_mean': bool(a.fpnet_use_tf_mlp_mean), 'csi_logodds_blend': float(a.csi_logodds_blend), 'own_extclean': extc_stats if EXTC is not None else None, 'csi_prior': csi_prior_audit, 'h2e_ens_spec': ranker_mode == 'H2e_ens_spec', 'bio5_11100': bool(bio5_m1_km or bio5_m2_sc or bio5_m3_sc), 'bio5_w': float(a.bio5_w), 'pandas_imported': 'pandas' in sys.modules,
+               'input_repairs': len(input_repairs), 'submission_sha256': digest(a.out/'submission.csv'), 'seconds': time.monotonic()-t0,
+               'pandas_imported': 'pandas' in sys.modules}
+     (a.out/'submission_audit.json').write_text(json.dumps(report, indent=2)); log(stage='done', **report)
++
++
++EXTCLEAN_SHA256 = 'a568f5f12a65649dbdc54f105815dbc16f25507b023425809ffaa261ba4e98f2'
++EXTCLEAN_LICENCES = ('CC0', 'CC BY', 'CC BY-SA', 'dl-de/by-2-0')
++
++
++def _extc_peaks(mz, it, prec, top=128):
++    mz = np.asarray(mz if mz is not None else [], np.float64)
++    it = np.asarray(it if it is not None else [], np.float64)
++    ok = np.isfinite(mz) & np.isfinite(it) & (it > 0) & (mz > 0) & (mz < float(prec) - 0.5)
++    mz, it = mz[ok], it[ok]
++    if mz.size > top:
++        k = np.argsort(-it)[:top]; mz, it = mz[k], it[k]
++    if not mz.size:
++        return mz.astype(np.float32), it.astype(np.float32)
++    w = np.sqrt(it / it.max()); w = w / (np.linalg.norm(w) + 1e-12); o = np.argsort(mz)
++    return mz[o].astype(np.float32), w[o].astype(np.float32)
++
++
++def load_own_extclean(ext_dir, q_masses):
++    from rdkit import Chem, RDLogger
++    from rdkit.Chem.Descriptors import ExactMolWt
++    RDLogger.DisableLog('rdApp.*')
++    f = next(Path(ext_dir).rglob('spectra.parquet'))
++    f_sha = digest(f)
++    assert f_sha == EXTCLEAN_SHA256, f'own_extclean sha mismatch: {f_sha}'
++    d = pl.read_parquet(f, columns=['source', 'licence', 'smiles', 'precursor_mz', 'ion_mode', 'mz', 'intensity', 'n_peaks'])
++    n0 = d.height
++    d = d.filter(
++        (pl.col('n_peaks') >= 4)
++        & pl.col('smiles').is_not_null()
++        & pl.col('precursor_mz').is_not_null()
++        & pl.col('licence').is_in(list(EXTCLEAN_LICENCES))
++    )
++    qm_arr = np.asarray(q_masses, dtype=np.float64)
++    if qm_arr.size:
++        # Fast pre-filter by precursor_mz within ±60 Da of any query neutral mass (covers all adducts)
++        p_arr = d['precursor_mz'].to_numpy().astype(np.float64)
++        idx_m = np.searchsorted(qm_arr, p_arr)
++        d_hi = np.where(idx_m < qm_arr.size, np.abs(qm_arr[np.minimum(idx_m, qm_arr.size - 1)] - p_arr), 1e9)
++        d_lo = np.where(idx_m > 0, np.abs(qm_arr[np.maximum(idx_m - 1, 0)] - p_arr), 1e9)
++        keep_pre = np.minimum(d_hi, d_lo) <= 60.0
++        d = d.filter(pl.Series(keep_pre))
++    mass_of = {}
++    for s in d['smiles'].unique().to_list():
++        mol = Chem.MolFromSmiles(s)
++        if mol is not None:
++            mv = float(ExactMolWt(mol))
++            if not qm_arr.size:
++                mass_of[s] = mv
++            else:
++                ix = int(np.searchsorted(qm_arr, mv))
++                near = (ix < qm_arr.size and abs(qm_arr[ix] - mv) <= 60.0) or (ix > 0 and abs(qm_arr[ix - 1] - mv) <= 60.0)
++                if near:
++                    mass_of[s] = mv
++    rows = []
++    if mass_of:
++        for r in d.filter(pl.col('smiles').is_in(list(mass_of.keys()))).iter_rows(named=True):
++            mz, w = _extc_peaks(r['mz'], r['intensity'], r['precursor_mz'])
++            if mz.size >= 4:
++                rows.append((mass_of[r['smiles']], str(r['ion_mode'] or '').upper().startswith('POS'), r['smiles'], mz, w))
++    rows.sort(key=lambda r: r[0])
++    src = {'rows_total': n0, 'sha256': f_sha, 'matched_mass_rows': len(rows)}
++    return {
++        'n': len(rows), 'sources': src,
++        'mass': np.asarray([r[0] for r in rows], np.float64),
++        'pos': np.asarray([r[1] for r in rows], bool),
++        'smiles': [r[2] for r in rows], 'mz': [r[3] for r in rows], 'w': [r[4] for r in rows],
++    }
++
++
++def _extc_mcos(qm, qw, em, ew, tol):
++    if not qm.size or not em.size:
++        return 0.0, 0
++    d = np.abs(qm[:, None] - em[None, :]) <= tol
++    ii, jj = np.nonzero(d)
++    if not ii.size:
++        return 0.0, 0
++    p = qw[ii] * ew[jj]; o = np.argsort(-p); ui = set(); uj = set(); s = 0.0; n = 0
++    for k in o:
++        i, j = int(ii[k]), int(jj[k])
++        if i in ui or j in uj:
++            continue
++        ui.add(i); uj.add(j); s += float(p[k]); n += 1
++    return s, n
++
++
++def extclean_best(EXTC, mass, spectra, ppm, tol, minpeaks):
++    t = max(0.003, abs(mass) * ppm * 1e-6)
++    lo, hi = int(np.searchsorted(EXTC['mass'], mass - t)), int(np.searchsorted(EXTC['mass'], mass + t, side='right'))
++    if hi <= lo:
++        return None
++    best = None
++    for s in spectra:
++        pos = str(s.get('ionization_mode', '')).lower().startswith('pos')
++        qm, qw = _extc_peaks(s['ms2_mzs'], s['ms2_normalized_intensities'], s['precursor_mz'])
++        if qm.size < minpeaks:
++            continue
++        for j in range(lo, hi):
++            if bool(EXTC['pos'][j]) != pos:
++                continue
++            c, n = _extc_mcos(qm, qw, EXTC['mz'][j], EXTC['w'][j], tol)
++            if n >= minpeaks and (best is None or c > best[0]):
++                best = (c, EXTC['smiles'][j])
++    return best
+ 
+ 
+
