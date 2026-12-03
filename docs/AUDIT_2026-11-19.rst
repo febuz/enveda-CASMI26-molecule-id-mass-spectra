@@ -6700,3 +6700,23 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * A mountpoint guard against writing to eds1.
     * Acceptance test: a kill -9 mid-run, with "[RESUME] BiEnc from epoch k" in the log.
   * **Expected value.** No CAS9 arm has passed its rule. CAS9 in the X7 channel (V28b) scored 0.378. This closes out pre-registered arms; it is not a route to the leaderboard before the 11-12 freeze.
+
+* *CAS9 line on node2 stopped by the owner* (Claude, 03-12, 10:11 UTC; issue #15; owner: "we zetten de computer uit met de a5000 en a6000, het levert niet het gewenste resultaat tot nu toe").
+
+  * **Stopped.**
+    * systemd user service cas9-mt-r2 is stopped and **disabled**, so it does not come back after a reboot.
+    * The final-EMA pool re-measurements of A2, A4 and C0 (f5bb404) were killed during the cache build. **No result.**
+    * MT_r2 never started; no work directory was made.
+    * No CAS9 process remains. Disks synced.
+  * **State at the stop.**
+    * No CAS9 arm passed its pre-registered rule.
+    * The A2/A4 verdicts are void (start weights, f5bb404) and stay unmeasured.
+    * GROK collapsed in the pool test (ep5/ep10 about 0.09 on FRESHDEV); its ep15/ep20 pools were not run.
+    * CAS9 in the X7 channel (V28b) scored LB 0.378.
+    * The GROK/TW/AD/D*/MT/L100 checkpoints are on eds1, which was not detected after this morning's reboot.
+  * **Preserved for a later restart.** Code, pre-registrations, pool results and the reboot-safe supervisor are in experiments/cas9_node2_20261202 (735d975). Re-enable with `systemctl --user enable --now cas9-mt-r2`.
+  * **Hardware note.** GPU1 (A5000) hit Xid 119 (GSP RPC timeout) at 06:58 UTC and "RmInitAdapter failed" at 09:39 UTC. A possible remedy, which needs sudo and the owner, is NVreg_EnableGpuFirmware=0.
+  * **Dependency while node2 is off.**
+    * The canonical submit guard (submit_own.py bf1453de, helper 9ba8893d) runs on node2.
+    * So do the FRESHDEV/NP-DEV harnesses (pmem1) and the bus mirror/tunnel.
+    * Kaggle kernels and scoring are unaffected.
