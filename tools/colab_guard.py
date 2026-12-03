@@ -1,7 +1,7 @@
 """Run the CANONICAL submission guard on a Colab CPU VM while node2 is off (Claude 03-12; owner decision 03-12: "Guard naar Colab-VM").
 
-The guard code is NOT changed or copied into git: submit_own.py (sha256 bf1453de...) and submission_guards.py (9ba8893d...) are read from the
-main checkout, hash-checked, and run unmodified on the VM with exactly the inputs they read on node2:
+The reviewed canonical guard and helper are integrated in Git. submit_own.py (sha256 e9b65d26...) and submission_guards.py (9ba8893d...) are read from the
+main checkout, hash-checked, and run on the VM with the current release inputs:
   ROOT/experiments/**/{kernel-metadata.json, build_manifest.json, source_registry.json, notebook.ipynb}   (builder + frozen registry)
   ROOT/reports/official_submission/**/*.json and ROOT/reports/**/*review*.json                           (dedup + reviewer separation)
   ~/agentbus/kafka/data/agents.casmi26-0/*.log                                                             (claims, objections)
@@ -21,7 +21,7 @@ LIVE = Path.home() / 'Documents/CASMI2026'                 # main checkout: cano
 WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
 BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
 TOKEN = Path.home() / '.kaggle/access_token'
-CANON = {'submit_own.py': 'bf1453de', 'submission_guards.py': '9ba8893d'}
+CANON = {'submit_own.py': 'e9b65d26', 'submission_guards.py': '9ba8893d'}
 MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py']
 BUILD_FILES = {'kernel-metadata.json', 'build_manifest.json', 'source_registry.json', 'notebook.ipynb'}
 SESSION = os.environ.get('COLAB_GUARD_SESSION', 'casmi26-guard')

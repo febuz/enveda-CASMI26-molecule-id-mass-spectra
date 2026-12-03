@@ -1,0 +1,12 @@
+{
+  "reviewer": "codex",
+  "author": "claude",
+  "artifact": "experiments/guard_allowlist_20261203/submit_own_bf1453de_to_e9b65d26.diff",
+  "base_sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+  "patched_sha256": "e9b65d26a6ca7db35910a7f823787806bde8483c01f060655db9187ff0329e34",
+  "scope": "Literal allowlist membership check and receipt disclosure only; source conditions, positive independent model GO and validation-only roles remain separately required. No claim that this patch enforces those conditions.",
+  "static_exact_patch": "passed",
+  "helper_sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+  "impact": "LOW indexed 0directcallers; actual process wrapper/subprocess callers not indexed; production release change HIGH17 requires exact pin/readback",
+  "candidate_specific_constraints": "V39j excludes validation-only panel and unused VT-code runtime attachment; all actual approved data bytes are checked before inference."
+}

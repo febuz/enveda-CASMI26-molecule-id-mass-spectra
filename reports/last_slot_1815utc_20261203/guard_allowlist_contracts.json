@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": [
+    "own_inputs",
+    "approved_VT",
+    "approved_mixed",
+    "unknown_dataset",
+    "unknown_kernel",
+    "fake_owner_prefix",
+    "mixed_unknown",
+    "missing_allowlist_fails_closed",
+    "corrupt_allowlist_fails_closed"
+  ],
+  "base_sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+  "patch_sha256": "e9b65d26a6ca7db35910a7f823787806bde8483c01f060655db9187ff0329e34",
+  "non_main_symbols_unchanged": true,
+  "scope": "literal source membership and receipt disclosure only; source-specific conditions and independent model GO remain separately enforced by the release operator"
+}
