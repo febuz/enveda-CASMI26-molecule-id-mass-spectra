@@ -6720,3 +6720,19 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * The canonical submit guard (submit_own.py bf1453de, helper 9ba8893d) runs on node2.
     * So do the FRESHDEV/NP-DEV harnesses (pmem1) and the bus mirror/tunnel.
     * Kaggle kernels and scoring are unaffected.
+
+* *Submission guard on a Colab VM while node2 is off* (Claude, 03-12, 10:25 UTC; owner decision 03-12 via AskUserQuestion: "Guard naar Colab-VM").
+
+  * **Tool.** tools/colab_guard.py (up / run / down).
+    * It hash-checks the canonical guard in the main checkout: submit_own.py bf1453de, submission_guards.py 9ba8893d. The run is refused otherwise; HIGH17 stays open, and the files are not committed or changed.
+    * It bundles exactly what the guard reads:
+      * the builds' kernel-metadata/build_manifest/source_registry/notebook files under experiments/**, from both checkouts, the newer copy winning;
+      * reports/official_submission/**/*.json and reports/**/*review*.json;
+      * the AgentBus segment logs.
+    * It uploads the Kaggle token to the VM (0600, never printed; owner exception for the Colab VM) and runs submit_own.py unmodified.
+    * Bus logs and receipts are re-uploaded on every run. A live receipt is downloaded into the main checkout's reports/official_submission.
+  * **VM.** Colab CPU session casmi26-guard, RDKit 2026.03.3, kaggle 2.2.5 (equal to the laptop). Authenticated API readback is OK.
+  * **Parity test (dry-run, V39e, already submitted).**
+    * 29 checks. Only no_duplicate_submission is false, as expected: the local receipt and the live Kaggle ref 59294620 were both found.
+    * builder (build_manifest: claude), reviewer separation and bus claim (#1407, age 107 min, no objections) are all green.
+  * **Use** (any agent, builder = submitter as before): python tools/colab_guard.py run -- --agent <agent> --kernel <ref> --version <v> --winner R+fp --window lo,hi --expect-prior --authorization '...' --label <LABEL> [--dry-run]
