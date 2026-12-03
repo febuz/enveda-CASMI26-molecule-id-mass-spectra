@@ -1,0 +1,91 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "observed_utc": "2026-12-03T17:04:29.913139+00:00",
+  "outcome": "blocked",
+  "summary": "New official negative result recorded and pushed; no eligible own submission. Canonical node2/positive-GO verification and issue publication unavailable.",
+  "worker_submission_refs": [],
+  "observed_other_builder_refs": {
+    "59302766": {
+      "status": "COMPLETE",
+      "public": 0.34,
+      "delta_vs_baseline": -0.045
+    },
+    "59302700": {
+      "status": "COMPLETE",
+      "public": 0.379,
+      "delta_vs_baseline": -0.006
+    }
+  },
+  "baseline": {
+    "ref": "59219019",
+    "public": 0.385,
+    "private": null,
+    "relative_2pct_target": 0.3927
+  },
+  "quota": {
+    "used": 4,
+    "remaining": 1,
+    "lifetime": 56,
+    "worker_label_found": false
+  },
+  "publication": {
+    "branch": "codex/daily-release-retry-20261203-1700",
+    "evidence_commit": "4506c3b50984512604c9be9f745278c77a901fd6",
+    "main_read": "48c326879f3e3a32f91e0ffab3ffc1effa5b172d",
+    "pull_rebase": "PASS via existing SSH profile",
+    "push": "PASS via existing SSH profile",
+    "remote_ref_readback_matches": true,
+    "issue_comment": "FAILED401; pending text in issue19_update.md",
+    "shared_dirty_files_preserved": true
+  },
+  "risk": "HIGH issue17: canonical node2 guard unreachable; main17b9d62b versus historicalbf1453de; proposale9b65d26 is not deployment evidence",
+  "verification": {
+    "registry_and_csv_readback": "PASS",
+    "receipt_individual_and_list_scores": "PASS",
+    "output_sha": "Unavailable HTTP403",
+    "exact_notebook_binding": "Builder bus prefix only; not independently certified",
+    "remote_scientific_artifacts_generated": false,
+    "diff_check": "PASS after newline normalization; initial check detected CRLF/trailing blank lines, corrected in followup",
+    "gitnexus": "Current main index; staged detect_changes ran, non-code scope No changes detected; FTS404 limitation",
+    "functions_classes_methods_changed": false
+  },
+  "coordination": {
+    "claim_offset": 1442,
+    "bus_read_through": 1443,
+    "other_builders_preserved": true,
+    "slot_correction": "Bus1435 calls remaining slot Codex; V39i builder Gemini, not established exclusive slot claim"
+  },
+  "paper": "New negative observation and limits in manuscript research note; unreviewed handoff, no numbered book or render",
+  "next_step": "Restore node2/API access; existing builder/reviewers verify current guard and exact V39i bound/review. Publish queued issue19 update. Codex requires genuinely new own eligible build, all release gates and shared quota before submission; paper phase reviews new official loss without causal claims.",
+  "artifact_sha256": {
+    "repo_privacy_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "repo_privacy.json": "637ca6ca358597db882022615891dd5996b2e3c61b748be72289b3ef2ff6cdf1",
+    "submission_59302700.json": "ef3a44937e453de9a5d9947385201ed704ec1c5cb845683eb2e315951bb96763",
+    "bus_initial.jsonl": "6f0fa62aae00832b9f70778af6adde5800539adc37741098a6f6deea6bcb83ac",
+    "issue17_comments.json": "90d508f8e243b182d67ef6eb4185973a7cb16e1f4413718696e01b12954b5eeb",
+    "claims_initial.txt": "ad5e79ec4e7d8a3dce590318a49006b3e9ad90ac3e8f932f35a4550a32920e0d",
+    "official_snapshot.json": "d7640c3c96c60c00b97955d966ed6481e4f07af6f2e422551234b0e5f9856c16",
+    "issue19_update.md": "279d017b7da9528c06c8f2d78aa81468aeba6febb62a1faedc2942c5240e9105",
+    "issue_publication_attempt.json": "3a273955ef4afc517dccc8306536a50f8e6357133e1bb4320feda8bfeb253482",
+    "tracking_observation.json": "6087df7276441f8ebf20df79a8163c0fe06c737f9c6b2d804cfb52a6a244d98c",
+    "issue19_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "gitnexus_index.txt": "17ea4f5dc30a0c75ee911ddf7801e899983b36514bac5a125b2754a8eaf637d6",
+    "push_readback.txt": "f87ada9392767187915e1a00bf25e3ea5fa888a5b055a1ebf27ec2897e51fda6",
+    "bus_final.jsonl": "12d254573f94d135adada2af155ae480d097f0a807c21a89a2b8d16e5db58f8e",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "access_receipt.json": "51fe38e4ed1e570d2993e52fecd6b3c333413fb72e90986b593258d38e7efbba",
+    "submission_59302766.json": "c0337b0fc6fb8913d31135834365c568b71953d81636275827351317289f089c",
+    "RESULTAAT.rst": "279d017b7da9528c06c8f2d78aa81468aeba6febb62a1faedc2942c5240e9105",
+    "output_readback.json": "5c984b566d288823dc4c7faeafbb1d6f49cb684ad67a247122ed630cdc1ea165",
+    "issue19.json": "66e9ae526e5576d91c7487286371fac00d29d586262f10f268cb1078d3827614",
+    "issue17_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "issue_publication_error.txt": "3dcbb6c07e0b3a5972dae966e3c42397ac666122860132b69be6d44145771358",
+    "paper_handoff.json": "dde57f658e025eddd63aacda9515740e5dae99f2ec718c12c1d68fea8868476d",
+    "verification.json": "d3a7c5f052ac5ad51c44004364d2874b9a399f337b17a8dd65b67a6d2d212b3b",
+    "live_submissions.json": "09e5557ad9aad477b3fc7b5b453d22764aa2306b61ae78e3e8cb0f96926c3e8b",
+    "quota.txt": "20dd49745a758c71d94f11462e840412cfdfb6a4afc2e6b6e5f5a16d30e7fbb2",
+    "bus_today.jsonl": "90efa699407fa5125d3c07f4aebba6742085400db6d6f04fe7b7f5792eac36d6",
+    "source_registry_receipt.json": "a086c011345cad627f2282412e786a139fe132d2d36a71c64c8bb874253ddd4f"
+  }
+}
