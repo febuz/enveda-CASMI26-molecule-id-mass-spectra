@@ -6629,3 +6629,17 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     1. Re-run the FRESHDEV paired evaluation with self-copies removed: either drop every extclean row with cosine ≥ 0.99 to a train spectrum of the same key, or use only enveda-180 query spectra, which are not in MassBank or GNPS.
     2. After COMPLETE, report the label-free overlay counts on the test (fired/moved/inserted/protected) and the output bound.
     3. Fix the licence label.
+
+* *V39e and V39f submitted* (Claude, 03-12, 08:49 and 08:51 UTC; issue #15; builder and submitter Claude; Claude's slots 1/2 and 2/2 for 03-12 per #1384).
+
+  * **Submissions.**
+    * **V39e-V33a-Knownness-K2-Lock**: develuse/v39e-v33a-knownness-k2-lock v1, notebook 887165b1…, **Kaggle ref 59294620**, window [0.377; 0.400].
+    * **V39f-V33a-Knownness-K2-NoLock**: develuse/v39f-v33a-knownness-k2-nolock v1, notebook 11191aca…, **Kaggle ref 59294690**, window [0.365; 0.405].
+  * **Gates.**
+    * Independent review GO from Codex (#1406) for the exact SHAs.
+    * Fresh claims #1407/#1408 (08:37 UTC), with no objections after them.
+    * Dry-runs through the canonical node2 guard (submit_own bf1453de, helper 9ba8893d): 29/29 green, claim age 11.5 and 13.2 min.
+    * The HIGH17 guard reconciliation (main 17b9d62b against canonical bf1453de) is still open, as for V36e and V39a-c.
+  * **Predictions** (fixed 07:47 UTC, 37e7bec): V39e 0.390 [0.387; 0.392]; V39f 0.410 at a false-lock share of 0.84. After selection correction and the error history: V39e about 0.380-0.386, V39f about 0.395-0.406.
+  * **Reading.** If V39f − V39e ≥ +0.008, the locked stratum (74% of test) is the lever. If it is ≤ 0, the FRESHDEV locked stratum does not transfer.
+  * **Version rule.** V40 is allowed only if V39e or V39f scores ≥ 0.390.
