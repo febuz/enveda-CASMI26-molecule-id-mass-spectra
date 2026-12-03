@@ -280,6 +280,8 @@ De wedstrijdtraining bevat zelf echter 101.727 MassBank- en 220.849 GNPS-spectra
 
 ## Uitvoergrens: wanneer een inzending niets nieuws meet
 
+> **Alleen geldig voor de zichtbare testkopie (toegevoegd 3 december).** De uitvoer van een commit-run hoort bij de zichtbare test, een kopie van enveda-180-train (AUDIT A:5895). De grens hieronder begrenst dus verschillen op die kopie, niet op het klassement. Het tegenvoorbeeld is V22: twee armen met identieke uitvoer op de kopie scoorden 0,349 en 0,353. Lees deze sectie daarom als een diagnose van het codepad: een grens ≤ 0,005 zegt dat twee notebooks op de kopie vrijwel hetzelfde doen, niet dat de score vooraf bekend is. De controle "0 schendingen" is om dezelfde reden niet informatief. Waar hieronder staat dat een kandidaat "geen slot krijgt" of dat "de score vooraf bekend is", geldt dat alleen voor de kopie.
+
 Een inzending kan in het klassement alleen iets nieuws laten zien als haar rangschikking genoeg verschilt van wat al gescoord is. Dat is vóór indienen exact te begrenzen, zonder de ware structuren te kennen (register: OUTPUT_BOUND).
 
 **Definitie.** Neem twee inzendingen $A$ en $B$ en molecuul $i$. Laat $\mathrm{RR}^{A}_i(c)$ de reciproke rang van kandidaat $c$ in lijst $A$ zijn, met waarde 0 buiten de top 25. Dan is
