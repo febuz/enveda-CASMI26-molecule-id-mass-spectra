@@ -1,0 +1,37 @@
+{
+  "status": "data_freeze_verified_full_G0a_pending",
+  "kernel_version": 2,
+  "cohort_counts": {
+    "CONFIRM": 300,
+    "DEV": 500
+  },
+  "stratum_counts": {
+    "CONFIRM:scaffold_disjoint": 150,
+    "DEV:scaffold_disjoint": 250,
+    "CONFIRM:catalogue_masked": 150,
+    "DEV:catalogue_masked": 250
+  },
+  "training_identity_overlap": 0,
+  "training_held_family_overlap": 0,
+  "selected_prior_exposure_overlap": 0,
+  "validation_checks_passed": 15,
+  "source_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "freeze_report_sha256": "bf338e9e9db2a2ba3931da4ed2a87c304c03126a2c1f6c03eeb5a79ebbd51fd3",
+  "canonical_audit_sha256": "d9f34b0ec537d1f8e66f794aa5834881451a91759a0a195227db52ca9d24fd23",
+  "legacy_model_audit_sha256": "203b2c040f8462b6a64adf0468846198ac46c607710a78d672bd4deadfb7a58f",
+  "allowed_training_rows_sha256": "51660eb9ee4118b8ad10508ed3e6eade8d323bc5ab3e7f204f9d569c1d825e3b",
+  "structure_pretraining_sha256": "f7fc050f55a17abb9f91757befa6106d58499ac928d518790f59f5e15e4dd3d2",
+  "legacy_assets_hashed": 1,
+  "new_model_training_allowed_by_gate": false,
+  "remaining_G0a_requirements": [
+    "new_model_code_and_training_config_freeze",
+    "fold_retrained_reference_plan_and_budget",
+    "complete_exposure_provenance_review",
+    "model_runtime_and_error_policy"
+  ],
+  "new_model_trained": false,
+  "quality_score_measured": false,
+  "official_submission": false,
+  "confirmation_scope": "metadata only; no prediction quality evaluated",
+  "freshness_scope": "no overlap with declared exposure inventories; completeness separately audited"
+}

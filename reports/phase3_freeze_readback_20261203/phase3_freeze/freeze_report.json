@@ -1,0 +1,71 @@
+{
+  "status": "cohort_and_exclusions_frozen_not_full_G0a",
+  "metadata_only": true,
+  "model_training": false,
+  "quality_scores_computed": false,
+  "official_submission": false,
+  "source_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "code_sha256": "0cc853a0806364ba4898e225e275a4dade74499e6ac40879b29a418fab0ca34b",
+  "query_selection_catalogue_sha256": "4ea853373aeb24fd954dc67976936a294a0b30f53243fabcecdf40f05b12a399",
+  "novelty_scope": "COCONUT-member natural products masked from subsequent inference sources; not genuine absence from all public databases",
+  "family_code_sha256": "a8c49845d339da7f16715ac11182d2ab6d996108431c35c73153d5900f3a8ec5",
+  "rdkit": "2026.03.3",
+  "selection_salt": "phase3-black-20261201-v1",
+  "exposure_inventories": [
+    {
+      "file": "/kaggle/input/datasets/develuse/casmi26-phase3-black-g0-inputs/exposure_local/exposed_keys.json",
+      "sha256": "7b3f216af9226bd2c0c11ff4d8cf0c948ce8da228f386f159ad2a1f6ce2e3292"
+    },
+    {
+      "file": "/kaggle/input/datasets/develuse/casmi26-phase3-black-g0-inputs/exposure_node2/exposed_keys.json",
+      "sha256": "df574d91fa3d6c7ea7127501505f8cb0e1ff0c53cf7f360fa1b2d174170018cd"
+    }
+  ],
+  "raw_rows": 2539608,
+  "canonical_identities": 274195,
+  "prior_exposed_canonical_keys": 18051,
+  "ambiguous_raw_identities_excluded_from_queries": 11,
+  "eligible_queries": 13338,
+  "cohort_counts": {
+    "CONFIRM": 300,
+    "DEV": 500
+  },
+  "stratum_counts": {
+    "CONFIRM:scaffold_disjoint": 150,
+    "DEV:scaffold_disjoint": 250,
+    "CONFIRM:catalogue_masked": 150,
+    "DEV:catalogue_masked": 250
+  },
+  "selected_prior_exposure_overlap": 0,
+  "training_identity_overlap": 0,
+  "training_held_family_overlap": 0,
+  "excluded_training_identities": 20197,
+  "allowed_training_identities": 253998,
+  "confirmation_labels_evaluated": false,
+  "freshness_scope": "no overlap with declared exposure inventories; completeness separately audited",
+  "no_external_pretraining_corpus": true,
+  "new_baseline_retraining_required": true,
+  "legacy_models_allowed_for_confirmatory_comparison": false,
+  "aggregation_weights": {
+    "catalogue_masked": 0.5,
+    "scaffold_disjoint": 0.5
+  },
+  "policy": {
+    "adduct": "[M+H]+",
+    "elements": "CHNOPS",
+    "max_heavy_atoms": 60,
+    "mass_consistency": "max(0.003 Da, 10 ppm), metadata eligibility only; not query formula input"
+  },
+  "pandas_imported": false,
+  "seconds": 2405.015393525,
+  "artifacts": {
+    "all_structure_aliases.parquet": "b777138ca429dc389f3d46990fd9ddf09cf4234bf457c6e7bfc92dcd6fbbac7d",
+    "allowed_structure_pretraining.parquet": "f7fc050f55a17abb9f91757befa6106d58499ac928d518790f59f5e15e4dd3d2",
+    "allowed_training_rows.parquet": "51660eb9ee4118b8ad10508ed3e6eade8d323bc5ab3e7f204f9d569c1d825e3b",
+    "confirm_labels.parquet": "25914b1ed9aeafcd9c15ffac97e596fd2d101ee27262ba411b3b5983da6b06e8",
+    "confirm_queries.parquet": "3904d2b6bd59b89d92765972ea2dd13dbb3b4f67fe4abddee1248be6d356fceb",
+    "dev_labels.parquet": "0fc155adc63c8c292c496b1e484f2e3f7fd29f3427de56eded7544bc8641affb",
+    "dev_queries.parquet": "00e9920b8bd96f1829d80fea492b58e5133c6a7c71d5f5ebe2fe66c4d6c358b7",
+    "training_exclusions.parquet": "aaf6bc75db7d2bbb0bdb7da59ab57332af206f148a6a30e7db9f2c3f03b6a57a"
+  }
+}

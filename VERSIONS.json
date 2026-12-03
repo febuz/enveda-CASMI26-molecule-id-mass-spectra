@@ -10252,5 +10252,33 @@
     "official_submission_ref": "59294690",
     "notes": "Issue15. notebook 11191aca, driver c7bf9419, knownness table dad49a04, output sha de036075 (placeholder run: applied 400 / locked 0). FRESHDEV K2 +0.0236. Prediction (corrected 8e9bc4b, FRESHDEV-based): R_F 0.406 uncorrected, ~0.391-0.398 after selection and error history. Window [0.365;0.405]. Pair V39f-V39e expected ~+0.005 (< 1 public molecule); the +0.008 lock-stratum reading of 37e7bec is withdrawn.",
     "updated_utc": "2026-12-03T09:52:06.384139+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-03T09:55:56.640977+00:00",
+    "git_commit": "2d60297ff8a69e060f52b12a97eb40cdc6af45b4",
+    "code_sha256": "9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": true,
+    "version": "2026-12-03.fragment-bondcut-oof-gpu",
+    "status": "colab_no_go_kaggle_gpu_queued",
+    "dataset_version": "input hashes in input_hash_freeze.json; Colab artifact dataset13965674/v1",
+    "kernel_version": "CPU1; GPU1 queued",
+    "model": "new 16->16->1 residual on heuristic bond-cut peak and neutral-loss features",
+    "cv_dev_mrr25": 0.23009462094429411,
+    "mrr_absolute_delta": -0.001415819414185428,
+    "mrr_delta_ci95": [
+      -0.013464585602759623,
+      0.0073291802832244
+    ],
+    "kaggle_tested": false,
+    "local_tested": false,
+    "pandas_imported": false,
+    "official_submission_requested": false,
+    "validation_protocol": "five canonical-identity OOF folds; fixed 300-identity top60 DEV; primary non-MSG108 class3; not independent confirmation",
+    "notes": "NO_GO on Colab; class2 delta -.014867; shuffled control better. GPU replica queued, CPU fixtures passed. No de novo generation or LB gain.",
+    "updated_utc": "2026-12-03T09:55:56.641324+00:00"
   }
 ]
