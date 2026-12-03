@@ -6777,3 +6777,18 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * **Gap 3.** Upstream downloads without a pinned snapshot or checksum assert: NPAtlas, Rhea, AlphaFill/AFDB, PubChem Extras in own-pubchem and own-prior-fast. Only knownness-syn-gen asserts NCBI md5.
   * **Documentation error.** The source registry leaves rishavae out of canonical-structure-cache. casmi26-fresh-np-manifest selected the FRESHDEV/CONFIRM cohorts, and so the 1,200 extra FPNet exclusions, with dmitriigluzdov/casmi26-pubchem-popularity-prior. That dataset is one of the four the owner questioned in forum post 764288.
   * **Forum.** The owner's post 764288 (posted 02-12 about 20:20 UTC) has **no replies** (checked 03-12). The last host statements are 10-11 days old (750330: "reasonable allowance for variability due to random seeds"; 746430). The pinned thread's last comment, 14 h ago, is from a participant, not the host.
+
+* *Owner decision: low-risk public datasets allowed in submissions* (owner via Claude chat, 03-12, 11:09 UTC; recorded verbatim; supersedes the owner rule of 28-11 14:40 UTC "only per-record commercially usable sources").
+
+  * **Owner:** "integrate the low risk data in our submissions". The pasted list named:
+    * metric/rdkit-2026-3-3-wheel;
+    * taeyangg4/casmi26-extlib-gnps-full;
+    * dmitriigluzdov/casmi26-fold-safe-fpnet;
+    * samartalwar/casmi-2026-spectral-library-massbankharmonized;
+    * dmitriigluzdov/casmi26-natural-product-panel-benchmark.
+  * **Second owner message:** the virtual tiers "is now allowed": ishankarnick/casmi26-vt0, casmi26-vtlp, casmi26-vtpid. Build code is ishankarnick/casmi26-vt-training-code (MIT; build_tier.py, export_pid.py). Residual risk lies in their upstream inputs: casmi26-v2-pool, casmi26-v4b-models, dmitriigluzdov pubchem-popularity-prior, panel benchmark.
+  * **Host statements, read on 03-12 with render-page:**
+    * 760376 (Marie Killian, 12 days ago): "you may use publicly shared datasets and checkpoints, provided they comply with the competition rules ... Reproducibility is required. You must provide the data and code necessary to reproduce all parts of your solution, including intermediate artifacts ... Yes, data from GNPS-NIST14-MATCHES is permitted."
+    * 763616 (host, 2 days ago): "GNPS-NIST14-MATCHES is allowed for library matching and training ... You are not required to remove it."
+    * 762314 Q6 (vt0/vtlp without a generator): **no host answer** on the page. The VT allowance is the owner's decision, based on the published MIT code and the general rule of 760376.
+  * **Constraint that remains.** The canonical guard (submit_own.py bf1453de) requires every notebook input to start with develuse/ (no_third_party_dataset). Direct attachment of these datasets therefore needs a guard change, which is an owner decision. The alternative is a rebuild in own develuse/ generator kernels from primary sources or from the published code.
