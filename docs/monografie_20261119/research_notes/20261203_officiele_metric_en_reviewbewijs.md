@@ -1,0 +1,13 @@
+# Reviewbewijs en chemische outputgrenzen (3 december 2026)
+
+Ongenummerde infrastructuurnotitie, ter onafhankelijke beoordeling; geen nieuwe boekeditie of wetenschappelijke scoreclaim. Bewijs: reports/daily_review_v39ef_20261203/{output_source_review,new_source_review,metric_bounds,controller_receipt}.json.
+
+De onafhankelijke V39e/f-review controleerde400 IDs ×25 unieke officiële RDKit2026.03.3-identiteiten per uitvoer. Stereo wordt vóór tautomeercanonicalisatie verwijderd. De oorspronkelijke informatiegrenscode vergelijkt SMILES-tekst. Een aparte node2-herberekening op chemische identiteit, met23 hashgebonden gescoorde uitvoerbestanden, houdt de minimale volledige-setgrenzen boven0.005:0.063093529 (V39e) en0.139972672 (V39f). De grenzen meten alleen hoeveel twee onbekende scores maximaal kunnen verschillen; zij voorspellen geen verbetering. De circa31%-publieke-setaanname is hier niet opnieuw geverifieerd; de volledige-setgrens hangt daarvan niet af.
+
+Kaggle geeft celbronnen als strings terug terwijl de upload lijsten gebruikt. Daarom mogen verschillende containerhashes niet als identieke bytes worden gerapporteerd. De review bewaart beide SHA256-waarden en controleert alle celbronnen en overige metadata na alleen deze representatiewijziging. Exacte versies en uploadhashes staan in de receipts.
+
+De nieuwe PubChem-synoniementabel gebruikt bijgewerkte mutable Extras-bronnen. De generator controleert hun actuele host-MD5 en de executienotebook pint het afgeleide Parquet. Deze review herhaalt geen8.5GB-brondownload en bevestigt geen numerieke gelijkheid met eerdere ontwikkeltellingen. Het GO betreft het vaste K2 locked/unlocked-diagnostische vraagstuk; hergebruikte ontwikkeldata zijn geen onafhankelijke bevestiging en er is nog geen officiële V39e/f-uitslag waargenomen.
+
+De laatste waargenomen beste officiële openbare score blijft0.385 (V33a), apart van het2%-doel0.3927. Relevantie: geldige chemische uitvoeridentiteiten, geen nieuwe candidate-recallmeting. Accuratie: nog geen nieuwe officiële uitslag. Tijdigheid: bestaande Kaggle-CPU-executies5988.034s/6089.936s, geen nieuwe dual-platformvalidatie.
+
+MetaCyc-redistributie blijft onopgelost: [SRI-voorwaarden](https://bioinformatics.ai.sri.com/ptools/licensing/all-reg.shtml) beperken redistributie van Limited Databases; [Figshare-v1metadata](https://api.figshare.com/v2/articles/27317163/versions/1) alleen bewijst geen geërfde rechten. Dit is een bronstatus, geen juridische vrijgave. M4-S1 blijft onder zijn minimumcohort; geen nieuwe M4-score. Bestaande complete editie v74 en eerdere historische verwachtingen zijn niet gewijzigd.
