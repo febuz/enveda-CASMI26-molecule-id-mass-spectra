@@ -17,7 +17,7 @@ import argparse
 _ap = argparse.ArgumentParser(); _ap.add_argument('--variant', choices=('e', 'f'), required=True); _ap.add_argument('--kn-sha', required=True); _ap.add_argument('--push', action='store_true'); ARGS = _ap.parse_args()
 KN = 'develuse/casmi26-knownness-syn-gen'
 KN_ENTRY = {'dependencies': ['source:pubchem'], 'evidence': 'Own generator notebook experiments/v39e_knownness_20261203/kaggle/casmi26-knownness-syn-gen: NCBI PubChem Extras CID-Synonym-filtered + CID-InChI-Key downloaded by link and md5-verified against NCBI at run time; output knownness_syn_ik14.parquet = per InChIKey14 the number of filtered synonyms summed over CIDs (pinned sha256 ' + ARGS.kn_sha[:16] + '). Public domain, no NIST. Issue #15.', 'nist_status': 'excluded_by_documented_lineage'}
-SLUG, CAND = {'e': ('casmi26-v39e-v33a-knownness-lock', 'V39e-V33a-Knownness-K2-Lock'), 'f': ('casmi26-v39f-v33a-knownness-nolock', 'V39f-V33a-Knownness-K2-NoLock')}[ARGS.variant]
+SLUG, CAND = {'e': ('v39e-v33a-knownness-k2-lock', 'V39e-V33a-Knownness-K2-Lock'), 'f': ('v39f-v33a-knownness-k2-nolock', 'V39f-V33a-Knownness-K2-NoLock')}[ARGS.variant]   # slug = Kaggle's title-derived slug (first push 03-12)
 OLD_CAND = 'V33a-V26e-BIO5-M23'
 OUT_DIR = HERE/'kaggle'/SLUG; POLICY_DIR = ROOT/'experiments/final_notebook'
 V33A_DRV = '86e9fd548e7e9fa1d97feea3809eef43c82ba41e3358cf9bc7c4f69245a82541'
