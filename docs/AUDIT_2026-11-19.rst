@@ -6807,3 +6807,8 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     2. The patched file replaces the canonical guard in the main checkout.
     3. tools/colab_guard.py switches CANON to e9b65d26. The bundle already carries the allowlist file.
     * HIGH17 reconciliation (main 17b9d62b) remains Codex's item.
+
+2026-12-03 issue #48 - owner-approved input integration
+------------------------------------------------------
+
+Implemented new role-scoped private notebooks: official RDKit wheel, provenance GNPS, harmonized MassBank, original 10226-bit fold-safe FPNet and memory-mapped VT0/LP/PID with explicit original parent-pool joins. NP250 remains validation-only. Named-source owner authorization supersedes own-only policy for this isolated notebook, not other sources or production guard. Published MIT VT export/training code and upstream dependency graph recorded. All23 consumed files (5.20GiB) hashed remotely;10 core GNPS/FP publisher hashes agree. Dataset versions and vendored architecture hashes pinned. Kaggle source-contracts/3 COMPLETE; exact source cells read back. Eight contract groups plus real GNPS self-match/empty-CE and new-candidate top25 admission PASS; source schema probe/1 and panel-validation/2 PASS. MassBank rebuild source-commit/licence/provenance/fingerprint contracts PASS on synthetic records, not a byte-identical historical rebuild. No OOF/holdout/LB gain, no Colab test, no competition submission. Integrated live-baseline notebook prepared but full pipeline execution and quality comparison remain release gates.

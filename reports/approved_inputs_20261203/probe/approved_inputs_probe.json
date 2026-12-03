@@ -1,0 +1,517 @@
+{
+  "ext_meta.parquet": [
+    {
+      "path": "/kaggle/input/datasets/taeyangg4/casmi26-extlib-gnps-full/ext_meta.parquet",
+      "schema": {
+        "inchikey14": "String",
+        "normalized_smiles": "String",
+        "adduct": "String",
+        "ionization_mode": "String",
+        "instrument_type": "String",
+        "precursor_mz": "Float64",
+        "source_library": "String",
+        "source_id": "String",
+        "licence": "String"
+      },
+      "sample": [
+        {
+          "inchikey14": "VACJYFPGCPIPJZ",
+          "normalized_smiles": "CCCCCCCCCCCCCCCCCCCC(=O)NCCC[C@H](N)C(=O)O",
+          "adduct": "[M+K]+",
+          "ionization_mode": "positive",
+          "instrument_type": "LC-ESI-Orbitrap",
+          "precursor_mz": 465.345,
+          "source_library": "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1",
+          "source_id": "CCMSLIB00014901996",
+          "licence": "GNPS library (CC0 for deposited spectra); propagated-type library"
+        }
+      ]
+    }
+  ],
+  "spectra.parquet": [
+    {
+      "path": "/kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/spectra.parquet",
+      "schema": {
+        "spectrum_id": "String",
+        "source": "String",
+        "source_institution": "String",
+        "name": "String",
+        "smiles": "String",
+        "inchikey": "String",
+        "formula": "String",
+        "exact_mass": "Float64",
+        "precursor_mz": "Float64",
+        "adduct": "String",
+        "ion_mode": "String",
+        "ms_type": "String",
+        "instrument_type": "String",
+        "collision_energy": "String",
+        "resolution": "String",
+        "retention_time_min": "Float64",
+        "num_peaks": "Int64",
+        "mzs": "List(Float64)",
+        "intensities": "List(Float64)",
+        "license": "String",
+        "authors": "String",
+        "publication": "String",
+        "copyright": "String",
+        "is_casmi_subset": "Boolean"
+      },
+      "sample": [
+        {
+          "spectrum_id": "MSBNK-Eawag_Additional_Specs-ET160004",
+          "source": "MassBank",
+          "source_institution": "Eawag_Additional_Specs",
+          "name": "PRI_260.1759_12.9",
+          "smiles": "COc1cc(NC(C)CCCN)c2ncccc2c1",
+          "inchikey": "INDBQLZJXZLFIT-UHFFFAOYSA-N",
+          "formula": "C15H21N3O",
+          "exact_mass": 259.1685,
+          "precursor_mz": 260.1757,
+          "adduct": "[M+H]+",
+          "ion_mode": "POSITIVE",
+          "ms_type": "MS2",
+          "instrument_type": "LC-ESI-QFT",
+          "collision_energy": "15, 30, 45, 60, 70 or 90 (nominal)",
+          "resolution": "17500",
+          "retention_time_min": 13.2,
+          "num_peaks": 16,
+          "mzs": [
+            67.0544,
+            69.07,
+            86.0963,
+            131.0603,
+            132.068,
+            144.0678,
+            145.0757,
+            160.063,
+            174.0786,
+            175.0863,
+            186.0785,
+            187.0863,
+            201.1017,
+            227.1174,
+            241.1332,
+            243.1489
+          ],
+          "intensities": [
+            28588.5,
+            1282582.6,
+            5084400.0,
+            5838.8,
+            44852.6,
+            18762.1,
+            5660.5,
+            64677.3,
+            187545.2,
+            3178622.0,
+            13182.1,
+            593762.8,
+            28186.2,
+            15296.0,
+            826533.4,
+            1428369.4
+          ],
+          "license": "CC BY",
+          "authors": "R. Gulde, E. Schymanski, K. Fenner, Department of Environmental Chemistry, Eawag",
+          "publication": "Gulde, R.; Meier, U.; Schymanski, E. L.; Kohler, H.-P. E.; Helbling, D. E.; Derrer, S.; Rentsch, D.; Fenner, K. Systematic Exploration of Biotransformation Reactions of Amine-Containing Micropollutants in Activated Sludge. Environmental Science & Technology 2016, 50 (6), 2908\u201320. DOI:10.1021/acs.est.5b05186",
+          "copyright": "Copyright (C) 2016 Eawag, Duebendorf, Switzerland",
+          "is_casmi_subset": false
+        }
+      ]
+    }
+  ],
+  "structures_with_fingerprints.parquet": [
+    {
+      "path": "/kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/structures_with_fingerprints.parquet",
+      "schema": {
+        "inchikey": "String",
+        "smiles": "String",
+        "formula": "String",
+        "exact_mass": "Float64",
+        "name": "String",
+        "morgan_fp_1024_hex": "String",
+        "maccs_fp_hex": "String"
+      },
+      "sample": [
+        {
+          "inchikey": "INDBQLZJXZLFIT-UHFFFAOYSA-N",
+          "smiles": "COc1cc(NC(C)CCCN)c2ncccc2c1",
+          "formula": "C15H21N3O",
+          "exact_mass": 259.1685,
+          "name": "PRI_260.1759_12.9",
+          "morgan_fp_1024_hex": "4000100040000001800080000000000080001000000000002080000000000000000000100000000020000800080000200000000000080040800000100004000080000000000000000000000001000000200000000001210800000200100000000004000000008001106040000010010800001000020000000000040020000000",
+          "maccs_fp_hex": "0000000000000000400128346cc95a47154355defc"
+        }
+      ]
+    }
+  ],
+  "split.parquet": [
+    {
+      "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/split.parquet",
+      "schema": {
+        "sid": "Int64",
+        "inchikey14": "String",
+        "key": "String",
+        "fold": "String"
+      },
+      "sample": [
+        {
+          "sid": 6,
+          "inchikey14": "ACNHBCIZLNNLRS",
+          "key": "ACNHBCIZLNNLRS",
+          "fold": "np"
+        }
+      ]
+    }
+  ],
+  "panel.parquet": [
+    {
+      "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/panel.parquet",
+      "schema": {
+        "molecule": "String",
+        "measured_neutral_mass": "Float64",
+        "true_mass": "Float64",
+        "mass_error_ppm": "Float64",
+        "n_spectra": "Int64",
+        "n_sid": "Int64",
+        "adducts": "String",
+        "modes": "String",
+        "n_pubchem_window": "Int64",
+        "n_truth_rows_pubchem": "Int64",
+        "in_coconut": "Boolean",
+        "n_pool_window": "Int64",
+        "truth_pool_rank_fpnet": "Int64"
+      },
+      "sample": [
+        {
+          "molecule": "AAWZDTNXLSGCEK",
+          "measured_neutral_mass": 192.06447645217,
+          "true_mass": 192.06338810399998,
+          "mass_error_ppm": 5.6666092416607245,
+          "n_spectra": 1,
+          "n_sid": 1,
+          "adducts": "[M-H]-",
+          "modes": "negative",
+          "n_pubchem_window": 3481,
+          "n_truth_rows_pubchem": 6,
+          "in_coconut": true,
+          "n_pool_window": 14,
+          "truth_pool_rank_fpnet": 2
+        }
+      ]
+    },
+    {
+      "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark/panel.parquet",
+      "schema": {
+        "molecule": "String",
+        "measured_neutral_mass": "Float64",
+        "true_mass": "Float64",
+        "mass_error_ppm": "Float64",
+        "n_spectra": "Int64",
+        "n_sid": "Int64",
+        "adducts": "String",
+        "modes": "String",
+        "n_pubchem_window": "Int64",
+        "n_truth_rows_pubchem": "Int64",
+        "in_coconut": "Boolean",
+        "n_pool_window": "Int64",
+        "truth_pool_rank_fpnet": "Int64"
+      },
+      "sample": [
+        {
+          "molecule": "AAWZDTNXLSGCEK",
+          "measured_neutral_mass": 192.06447645217,
+          "true_mass": 192.06338810399998,
+          "mass_error_ppm": 5.6666092416607245,
+          "n_spectra": 1,
+          "n_sid": 1,
+          "adducts": "[M-H]-",
+          "modes": "negative",
+          "n_pubchem_window": 3481,
+          "n_truth_rows_pubchem": 6,
+          "in_coconut": true,
+          "n_pool_window": 14,
+          "truth_pool_rank_fpnet": 2
+        }
+      ]
+    }
+  ],
+  "vt_mass.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "float64",
+    "first": [
+      18.010564684,
+      34.005479304,
+      46.005479304,
+      46.041864812,
+      48.021129368,
+      49.992151346,
+      56.026214748,
+      56.062600255999996
+    ],
+    "last": [
+      1275.8062113080002,
+      1275.8062113080002,
+      1275.8062113080002
+    ]
+  },
+  "vt_off.npy": {
+    "shape": [
+      47702393
+    ],
+    "dtype": "uint64",
+    "first": [
+      0,
+      1,
+      3,
+      7,
+      10,
+      13,
+      15,
+      21
+    ],
+    "last": [
+      3248719674,
+      3248719840,
+      3248720002
+    ]
+  },
+  "vt_smiles.npy": {
+    "shape": [
+      3248720002
+    ],
+    "dtype": "uint8",
+    "first": [
+      79,
+      79,
+      79,
+      79,
+      61,
+      67,
+      79,
+      67
+    ],
+    "last": [
+      41,
+      99,
+      49
+    ]
+  },
+  "vt_npar.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "uint16",
+    "first": [
+      7959,
+      17,
+      2,
+      192,
+      1,
+      3,
+      1,
+      2
+    ],
+    "last": [
+      1,
+      1,
+      1
+    ]
+  },
+  "vt_tfmask.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "uint64",
+    "first": [
+      4260607557632,
+      962072674304,
+      274877906944,
+      4260607557632,
+      274877906944,
+      962072674304,
+      8796093022208,
+      8796093022208
+    ],
+    "last": [
+      268435456,
+      268435456,
+      268435456
+    ]
+  },
+  "vt_pc.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "uint8",
+    "first": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "last": [
+      0,
+      0,
+      0
+    ]
+  },
+  "vt_lp_e1.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "float16",
+    "first": [
+      10.1875,
+      3.896484375,
+      2.986328125,
+      8.296875,
+      1.7470703125,
+      3.025390625,
+      0.420166015625,
+      2.1640625
+    ],
+    "last": [
+      -22.3125,
+      -18.953125,
+      -19.015625
+    ]
+  },
+  "vt_pid.npy": {
+    "shape": [
+      47702392
+    ],
+    "dtype": "int32",
+    "first": [
+      444,
+      177626,
+      144954,
+      2195,
+      626063,
+      454945,
+      167,
+      176
+    ],
+    "last": [
+      697342,
+      697343,
+      697342
+    ]
+  },
+  "fp_bits.npy": {
+    "shape": [
+      10226
+    ],
+    "dtype": "int32",
+    "first": [
+      2,
+      5,
+      8,
+      10,
+      11,
+      13,
+      14,
+      25
+    ],
+    "last": [
+      16547,
+      16548,
+      16549
+    ]
+  },
+  "vt_alignment": {
+    "structural_checks": "passed",
+    "semantic_alignment": "published export scripts and pinned file hashes required; lengths alone do not prove row identity",
+    "smiles_samples": [
+      "O",
+      "O=C(C=Cc1ccc(O)c(O)c1)OC1C(O)C(COP(=O)(O)O)OC1n1cnc2ccccc21",
+      "CNCc1cc(O)cc(C23CCCC45CC(=O)C6=C4CCC4C(C)(C2)C2C(CC45C(COC(=O)C=Cc4ccc(O)c(OC)c4)CCC4CCC(CO)CC4C6CC(O)C4OC4(C)C4CCCC4c4cc(N)cc(CC(C)C)c4)NCC(C)(O)CCCCC2(C)C3=O)c1"
+    ]
+  },
+  "checkpoint": {
+    "keys": [
+      "model",
+      "step",
+      "nbits",
+      "d",
+      "layers",
+      "heads",
+      "args"
+    ],
+    "contents": {
+      "model": {
+        "keys": [
+          "mz_emb.inv",
+          "nl_emb.inv",
+          "int_emb.weight",
+          "int_emb.bias",
+          "pk.weight",
+          "pk.bias",
+          "prec_emb.inv",
+          "ad.weight",
+          "ce_emb.inv",
+          "gl.weight",
+          "gl.bias",
+          "blocks.0.n1.weight",
+          "blocks.0.n1.bias",
+          "blocks.0.qkv.weight",
+          "blocks.0.qkv.bias",
+          "blocks.0.o.weight",
+          "blocks.0.o.bias",
+          "blocks.0.n2.weight",
+          "blocks.0.n2.bias",
+          "blocks.0.ff.0.weight"
+        ]
+      },
+      "step": {
+        "type": "<class 'int'>",
+        "shape": null
+      },
+      "nbits": {
+        "type": "<class 'int'>",
+        "shape": null
+      },
+      "d": {
+        "type": "<class 'int'>",
+        "shape": null
+      },
+      "layers": {
+        "type": "<class 'int'>",
+        "shape": null
+      },
+      "heads": {
+        "type": "<class 'int'>",
+        "shape": null
+      },
+      "args": {
+        "keys": [
+          "hours",
+          "max_steps",
+          "bs",
+          "lr",
+          "wd",
+          "warmup",
+          "merge_p",
+          "w_bce",
+          "w_el",
+          "workers",
+          "eval_every",
+          "eval_groups",
+          "seed",
+          "layers",
+          "d",
+          "holdout",
+          "tag",
+          "bias_init"
+        ]
+      }
+    }
+  }
+}

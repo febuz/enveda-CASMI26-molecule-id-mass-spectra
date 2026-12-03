@@ -1,0 +1,65 @@
+{
+  "target": {
+    "id": "Function:experiments/approved_inputs_20261203/runtime.py:rank_fusion",
+    "name": "rank_fusion",
+    "type": "Function",
+    "filePath": "experiments/approved_inputs_20261203/runtime.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 3,
+  "risk": "LOW",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "affected_processes": [
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/approved_inputs_20261203/runtime.py",
+      "affected_process_count": 3,
+      "total_hits": 3,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Approved_inputs_20261203",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:experiments/approved_inputs_20261203/runtime.py:main",
+        "name": "main",
+        "filePath": "experiments/approved_inputs_20261203/runtime.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "File:experiments/approved_inputs_20261203/runtime.py",
+        "name": "runtime.py",
+        "filePath": "experiments/approved_inputs_20261203/runtime.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "File:experiments/approved_inputs_20261203/contracts.py",
+        "name": "contracts.py",
+        "filePath": "experiments/approved_inputs_20261203/contracts.py",
+        "relationType": "IMPORTS",
+        "confidence": 1
+      }
+    ]
+  }
+}

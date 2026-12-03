@@ -1,0 +1,31 @@
+{
+  "status": "panel_split_contract_passed",
+  "panel_identities": 250,
+  "folds": [
+    {
+      "fold": 0,
+      "publisher_audit_sha256": "fd86ff6d71318467d3b2e6b1acfba8c637832f9d439e00f119b3451be46d8fc9"
+    },
+    {
+      "fold": 1,
+      "publisher_audit_sha256": "b8fbabb0bcd9ff5a49c55b4f6d29b1bae9d1df0fde2742bb933e574e3817dfd1"
+    },
+    {
+      "fold": 2,
+      "publisher_audit_sha256": "0ef10737eb1a7b36c1b11ad8e0e5608e93ec3f081c4d579c3467bf4b4f6e69a3"
+    },
+    {
+      "fold": 3,
+      "publisher_audit_sha256": "1e07b116cba8b03ebed56742237fc61776649fd5db4d02600a9bd9207e61bd7f"
+    },
+    {
+      "fold": 4,
+      "publisher_audit_sha256": "cc71eb650504be29a6601d8c906fa5d4123b71732671c7f6bb66ac4d4f52bbff"
+    }
+  ],
+  "scope": "publisher split/input audits; no independent retraining or quality experiment",
+  "inference_dependency": false,
+  "quality_status": "not_evaluated",
+  "allowed_library_validation": "Exclude all evaluation identity aliases from spectral libraries before scoring; do not report self-match as generalization",
+  "prior_exposure": "VT prior declares panel held out; exact upstream identity exposure needs separate lineage audit"
+}
