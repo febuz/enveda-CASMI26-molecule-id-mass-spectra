@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "checks": {
+    "dual": {
+      "peak_permutation_max_abs": 2.980232238769531e-07,
+      "atom_permutation_max_abs": 7.748603820800781e-07,
+      "masked_padding_max_abs": 1.1920928955078125e-07,
+      "batch_max_abs": 7.152557373046875e-07,
+      "mass_sensitivity": true,
+      "finite_gradients_and_update": true
+    },
+    "cross": {
+      "peak_permutation_max_abs": 8.940696716308594e-08,
+      "atom_permutation_max_abs": 8.940696716308594e-08,
+      "masked_padding_max_abs": 8.940696716308594e-08,
+      "batch_max_abs": 1.4901161193847656e-07,
+      "mass_sensitivity": true,
+      "finite_gradients_and_update": true
+    }
+  },
+  "stereo_tautomer_identity": true,
+  "unsupported_chemistry": true,
+  "empty_spectrum": true,
+  "pandas_available": false,
+  "torch_version": "2.11.0+cpu",
+  "cuda_tested": false,
+  "samples": {
+    "dual": [
+      [
+        1.048366665840149,
+        1.0637849569320679,
+        0.9530933499336243
+      ]
+    ],
+    "cross": [
+      [
+        0.2755360007286072,
+        0.27254045009613037,
+        0.24613668024539948
+      ]
+    ]
+  }
+}

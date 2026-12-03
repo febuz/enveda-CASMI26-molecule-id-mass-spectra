@@ -1,0 +1,17 @@
+{
+  "version": "2026-12-03.crossencoder-isomer-pilot",
+  "status": "cpu_contracts_passed_preparing_training",
+  "code_sha256": "431daae68e7739b3cce9196b0de2d24ec2a54bb141b3d4bc9b1aaf819f74b0a6",
+  "source_manifest_sha256": "b2176bcf0d35468907650360fb55d9f7da1b87459ce0a2211229977dc4fdf59b",
+  "git_commit": null,
+  "model": "96d peak-graph crossencoder; dual and same-formula/adduct shuffled controls",
+  "colab_tested": false,
+  "kaggle_tested": false,
+  "colab_cpu_contract_tested": true,
+  "kaggle_cpu_contract_tested": true,
+  "local_tested": false,
+  "pandas_imported": false,
+  "official_submission_requested": false,
+  "validation_protocol": "fixed reused top60 DEV300; non-MSG108 primary; new training canonical exclusions; matched300s and fixed128updates",
+  "notes": "Private data preparation pending; no quality result, independent confirmation or new generation. CPU fixture/source checks pass; GPU tests still pending."
+}
