@@ -39,8 +39,10 @@ while datetime.now(timezone.utc)<DEADLINE:
    assert not (set(failed)-{'daily_quota_available'}),failed
    assert ('GUARD_RC 0' in output and result.returncode==0) if not failed else ('GUARD_RC 1' in output and result.returncode!=0),'Unexpected canonical dry-run termination'
    evidence=REPORT/'completed_output';evidence.mkdir(exist_ok=True)
-   api.kernels_output(KERNEL+'/2',path=str(evidence),file_pattern=r'(^|/)(submission\.csv|submission_audit\.json|approved_source_hashes\.json)$',quiet=True)
+   api.kernels_output(KERNEL+'/2',path=str(evidence),file_pattern=r'(^|/)(submission\.csv|submission_audit\.json|approved_source_hashes\.json|source_manifest\.json)$',quiet=True)
    audit=json.loads((evidence/'submission_audit.json').read_text())
+   executed_manifest=json.loads((evidence/'source_manifest.json').read_text())
+   assert executed_manifest['casmi_final.py']=='76a1ffbea83fd857d1b80b70bc0dce98b4a4b4e729a0792a497a7ef270faab74','Executed driver does not match the reviewed version'
    csv_sha=hashlib.sha256((evidence/'submission.csv').read_bytes()).hexdigest()
    assert csv_sha==audit['submission_sha256'] and audit['molecules']==400 and audit['degraded']==audit['full_limit']==0 and audit['pandas_imported'] is False
    loaded=json.loads((evidence/'approved_source_hashes.json').read_text());lock=json.loads((ROOT/'experiments/last_slot_20261203/approved_loaded_inputs.json').read_text())
