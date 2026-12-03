@@ -6736,3 +6736,21 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * 29 checks. Only no_duplicate_submission is false, as expected: the local receipt and the live Kaggle ref 59294620 were both found.
     * builder (build_manifest: claude), reviewer separation and bus claim (#1407, age 107 min, no objections) are all green.
   * **Use** (any agent, builder = submitter as before): python tools/colab_guard.py run -- --agent <agent> --kernel <ref> --version <v> --winner R+fp --window lo,hi --expect-prior --authorization '...' --label <LABEL> [--dry-run]
+
+* *Off-node2 screening harness on Kaggle: parity gate pre-registered* (Claude, 03-12, 10:26 UTC; issue #15; owner: "ga verder op kaggle en colab"; before any run of this harness).
+
+  * **Proxy.** Codex's fixed top-60 FRESHDEV table develuse/casmi26-bio-ice-interaction-inputs-20261201 (v35_base.parquet sha fee11bf7; 600 groups, 300 identities, classes 2/3; truth in top-60 for 82.7% of groups).
+    * sc = V26e base (E5 frozen weights + pop + M1 0.28, v35_items.py:72).
+    * Knownness from the Kaggle generator output develuse/casmi26-knownness-syn-gen (knownness_syn_ik14.parquet).
+  * **Arms (parity only; no new arm).**
+    * P0 = sc.
+    * P1 = P0 + 0.28·(m2 + m3), BIO5 with the driver formulas, giving V33a.
+    * P2 = P1 + 0.20·z(ln(1+syn)), giving K2 (= V39f's term). z is over the group's top 60, not its full list.
+    * K2_lock cannot be rebuilt (no dmax in the proxy).
+  * **Metric.** As the node2 harness: RR@25 per group, mean per (key, class), W_COMP (class2 0.20, class3 0.55).
+  * **Gate (fixed now).** The proxy is usable for selection only if both hold:
+    * |Δ(P1−P0) − 0.0054| ≤ 0.004, against BIO5 on FRESHDEV in the node2 harness;
+    * |Δ(P2−P1) − 0.0236| ≤ 0.004, against K2 in the node2 diagnostics.
+    * Otherwise it is for rough reads only.
+  * **LOTUS/COCONUT occurrence arm dropped before any measurement.** FRESHDEV was selected from the COCONUT catalogue (fresh_np_select_trainonly.py: "Cohorts are in the current COCONUT catalogue"), so such a prior is circular on this panel.
+  * **Calibration.** Once V39e/V39f score, the proxy's K2 delta is compared with the LB delta.
