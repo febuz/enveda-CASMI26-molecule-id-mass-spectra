@@ -6835,3 +6835,39 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
 Quantum59313697 received/PENDING, independently verified complete chemistry and200540928-shot invsqrt plus4096-shot DQI smoke. CASMI live18:14UTC4used/1remaining, bestV33a.385; today.354/.353/.379/.340 COMPLETE. Canonical node2 route replaced by existing owner-approved Colab CPU route; node2 stays off. Codex reviewed Claude allowlist patch bf1453de->e9b65d26,9remote regression checks PASS, helper9ba8893d unchanged. Exact patch activated in shared canonical checkout and wrapper pin; source-specific conditions and independent model GO remain separately required. Canonical source/helper integrated in this branch with provenance, not overwritten from older main.
 
 V39i exact-source audit found missing frozen registry and incomplete attachment coverage in the in-run policy. V39j is Codex source/byte hardening of that unsubmitted Gemini recipe: inference modules unchanged, all attached source refs included, mandatory approved-file hashes, unused MIT-code runtime attachment removed but upstream code provenance pinned. Full KaggleCPU rerun started on exact nb2fc55ea53ad6a6b8ef68902d69b0db9f0520a822d14da34a176a90cc2a7adb95. It must match parent unsubmitted CSV e5ecdccc. Broad diagnostic interval[.35,.43] uncalibrated; no development or official gain claimed. No live CASMI request yet. Independent reviewer requested on Bus1450; user asked whether a separate review agent may be spawned, no permission inferred. Release wrapper fails closed without exact independent model GO, source/output and information-gate evidence, then calls canonical Colab guard. Existing V39i builder ownership preserved; new model metadata explicitly credits parent.
+
+
+2026-12-03 18:39 UTC — V39j exact readback and bounded release preparation
+------------------------------------------------------------------------
+
+PR51, source commit69a9024. Kaggle source readback matches all seven cells of
+notebook2fc55ea5. The live log confirms all16 pinned external file hashes passed
+before inference; the official wheel is also pinned. The full400-molecule CPU
+run is still RUNNING. Parent source-equivalence checks pass for every unchanged
+inference cell; only an exact output-parity assertion was appended. No model GO.
+
+A Colab RDKit2026.03.3 comparison of the expected parent CSV with eight scored
+outputs passes400-ID and25-unique-metric-key checks. Rank1 differs19/400 against
+V33a and5/400 against V39h. Each listed comparison exceeds the.005 exclusion
+threshold for uninformative output differences. These are maximum bounds with
+an approximate public subset size124, not forecasts or quality validation.
+Independent review remains required; comparator coverage is explicitly bounded.
+
+Message-only guard proposal a3eb168f corrects the false own-inputs-only message
+when approved external sources are used. Existing canonical e9 remains active.
+The proposal needs exact independent approval before activation; no gates, lock,
+receipt statements or API call changed. Remote software message contracts pass
+for both own-only and external-source cases. A missing-review negative check
+refuses before activation or API access. The review template is PENDING, not GO.
+
+A bounded resumable worker polls status, checks completed-output parity and runs
+the canonical remote dry run. A single live attempt is permitted only after an
+actual independent exact GO with every required flag. The worker creates neither
+reviewers nor approvals. It expires at23:45UTC today and cannot spend tomorrow's
+slot. Network/receipt ambiguity is not retried. The owner question about allowing
+a separate review agent remains unanswered; existing reviewers were requested.
+
+Quantum59313697 is received. Readback also finds a separate worker's59313713,
+28seconds later; both are PENDING at the last readback. Coordination warning
+Bus1452 asks workers to avoid further duplicate first entries. No further quantum
+submission is made by this worker.

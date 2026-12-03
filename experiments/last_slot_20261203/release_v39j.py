@@ -15,6 +15,22 @@ if args.execute:
  assert review.get('source_conditions_passed') is True and review.get('output_audit_passed') is True
  assert review.get('diagnostic_information_gate_passed') is True
  assert review.get('submission_sha256')==manifest['expected_parent_submission_sha256']
+ # The proposal changes only message text; independent approval is still required.
+ proposed=ROOT/'experiments/last_slot_20261203/proposed_disclosure_guard.py'
+ proposal_sha=hashlib.sha256(proposed.read_bytes()).hexdigest()
+ assert review.get('guard_disclosure_sha256')==proposal_sha and review.get('guard_disclosure_approved') is True
+ assert proposal_sha=='a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d'
+ shared=Path.home()/'Documents/CASMI2026'
+ for base in [ROOT,shared]:
+  guard=base/'experiments/final_notebook/submit_own.py'
+  current=hashlib.sha256(guard.read_bytes()).hexdigest()
+  assert current in ['e9b65d26a6ca7db35910a7f823787806bde8483c01f060655db9187ff0329e34',proposal_sha],('Canonical guard changed; reconcile first',current)
+ for base in [ROOT,shared]:
+  (base/'experiments/final_notebook/submit_own.py').write_bytes(proposed.read_bytes())
+  wrapper=base/'tools/colab_guard.py';ws=wrapper.read_text()
+  old="'submit_own.py': 'e9b65d26'";new="'submit_own.py': 'a3eb168f'"
+  assert old in ws or new in ws
+  wrapper.write_text(ws.replace(old,new).replace('sha256 e9b65d26...', 'sha256 a3eb168f...'))
 argv=[sys.executable,str(ROOT/'tools/colab_guard.py'),'run','--','--agent','codex','--kernel','develuse/'+manifest['kernel_slug'],'--version','1','--winner','R+fp','--molecules','400','--expect-prior','--window','.35,.43','--authorization','Doe de eerste submissie voor de quantum competitie vandaag en ga dan verder met de open casmi submissie slots','--label','V39j-V33a-VT-Frozen-Sources']
 if not args.execute:argv.append('--dry-run')
 result=subprocess.run(argv,cwd=ROOT)

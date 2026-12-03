@@ -42,3 +42,29 @@ and a positive model GO remain separately required by this release procedure.
 The unchanged helper is9ba8893d; node2 stays off. Shared guard and VM wrapper
 hashes and the activation receipt are recorded. The unchanged historical
 canonical body is integrated with provenance; no model guard is weakened.
+
+Additional exact release requirements
+-------------------------------------
+
+Kaggle source readback matches all seven cells. The source byte gate has passed
+for all16 active pinned external files and the official wheel; full execution
+is still RUNNING. Builder Colab output comparison against eight scored variants
+uses metric InChIKey14 (RDKit2026.03.3, stereo stripped, canonical tautomer).
+Rank1 differs19/400 vs V33a and5/400 vs V39h; all listed comparisons exceed the
+.005 noninformative-output exclusion threshold. Public-subset124 is approximate;
+the bounds are maxima and cannot forecast a gain. This covers eight comparators,
+not every historical receipt, and must be checked by the independent reviewer.
+
+A message-only proposal a3eb168f corrects the canonical guard's misleading
+"zero-trust own inputs only" description when approved external inputs are used.
+All non-message statements, controls, receipts and the API call remain exact.
+It is NOT activated: live release additionally requires independent approval of
+this exact proposal. The release wrapper then verifies the existing canonical
+SHA before applying it and updating its pin; concurrent changes cause refusal.
+
+watch_release.py is a bounded resumable worker: status reads, completed-output
+parity check, canonical remote dry run and waiting for an actual independent GO.
+It never creates a reviewer or a GO; no subagent authorization is inferred.
+A single live attempt can run only through release_v39j.py with every review
+field matching. Network/receipt ambiguity is not retried. Deadline23:45UTC on
+3December, so it cannot consume a next-day slot automatically.

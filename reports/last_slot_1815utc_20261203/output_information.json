@@ -1,0 +1,176 @@
+{
+  "scope": "Builder diagnostic on expected parent CSV before V39j completion; independent review and actual rerun audit still required. Conditional public subset size124 is approximate; bounds are maxima, never forecasts. Coverage is listed comparators only.",
+  "rdkit": "2026.03.3",
+  "canonicalization": "strip stereo, canonical tautomer, InChIKey14",
+  "meta": {
+    "V33a": {
+      "sha256": "251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496",
+      "ref": 59219019,
+      "score": 0.385,
+      "kernel": "casmi26-v33a-v26e-bio5-m23/1"
+    },
+    "V39h": {
+      "sha256": "2552fadbe95fac69a49c95930678cdd87f9723f56dc5a05fef9a0f9808a11f7d",
+      "ref": 59302700,
+      "score": 0.379,
+      "kernel": "casmi26-v39h-v33a-lowrisk-clean-fastv2/1"
+    },
+    "V39e": {
+      "sha256": "bfc98ac128c653396a12cfee5aba1e98f744b0cf94bc9192def4edc8366f3982",
+      "ref": 59294620,
+      "score": 0.354,
+      "kernel": "v39e-v33a-knownness-k2-lock/1"
+    },
+    "V39f": {
+      "sha256": "de03607521f6fdbe64f68d7f1731bc8f441bba63db1abfa78e2d55d2720d00ff",
+      "ref": 59294690,
+      "score": 0.353,
+      "kernel": "v39f-v33a-knownness-k2-nolock/1"
+    },
+    "V36e": {
+      "sha256": "c962853963834e5cb0c1d8021f5fcf3367503cf73385265491556b861ad3c4c0",
+      "ref": 59265423,
+      "score": 0.384,
+      "kernel": "casmi26-v36e-v33a-iceberg/1"
+    },
+    "V39a": {
+      "sha256": "96a440d362f7f926f04a4a73318d5932d4da2888b7eab9fbae53f4d3e4f0b355",
+      "ref": 59266448,
+      "score": 0.38,
+      "kernel": "casmi26-v39a-v33a-idf50-logodds50-formulabayes50/1"
+    },
+    "V39b": {
+      "sha256": "0a7d7a38e5e007c6164cb7ddd38a5d71668a70a798248b9d67adefdd14c46b55",
+      "ref": 59266468,
+      "score": 0.377,
+      "kernel": "casmi26-v39b-v33a-bayesaccumpool/1"
+    },
+    "V39c": {
+      "sha256": "d2ffc7e3399806e90728bd9297382a37001aa85410d6f7ae3bf7de2eeff14cad",
+      "ref": 59269170,
+      "score": 0.379,
+      "kernel": "casmi26-v40a-v33a-empbayes-epistemic/1"
+    },
+    "V39j_expected": {
+      "sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
+      "ref": null,
+      "score": null,
+      "kernel": "V39i/1 expected V39j/1 parity"
+    }
+  },
+  "pairs": {
+    "V33a": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 19,
+      "bound_full": 0.22620833062659437,
+      "public_bounds": {
+        "100": 0.49206807081807086,
+        "120": 0.4641122812372812,
+        "124": 0.45872962700382053,
+        "128": 0.4528968683226496,
+        "150": 0.42328532763532767
+      },
+      "informative_124": true
+    },
+    "V39h": {
+      "n": 400,
+      "identical_metric_lists": 6,
+      "rank1_differs": 5,
+      "bound_full": 0.17422176110586815,
+      "public_bounds": {
+        "100": 0.4235,
+        "120": 0.3901666666666667,
+        "124": 0.38406451612903225,
+        "128": 0.37834375,
+        "150": 0.34788888888888886
+      },
+      "informative_124": true
+    },
+    "V39e": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 28,
+      "bound_full": 0.24499012175213547,
+      "public_bounds": {
+        "100": 0.5474529914529915,
+        "120": 0.5119330484330484,
+        "124": 0.5062040253653157,
+        "128": 0.5000518162393162,
+        "150": 0.4652045195545196
+      },
+      "informative_124": true
+    },
+    "V39f": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 31,
+      "bound_full": 0.27056622087595555,
+      "public_bounds": {
+        "100": 0.5676514763014763,
+        "120": 0.5287651191401191,
+        "124": 0.5224931260495776,
+        "128": 0.516613132527195,
+        "150": 0.4875232064232064
+      },
+      "informative_124": true
+    },
+    "V36e": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 22,
+      "bound_full": 0.2573472014430395,
+      "public_bounds": {
+        "100": 0.49755147630147634,
+        "120": 0.47034845247345247,
+        "124": 0.46596086798506153,
+        "128": 0.461847507527195,
+        "150": 0.43548275058275054
+      },
+      "informative_124": true
+    },
+    "V39a": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 22,
+      "bound_full": 0.2413198101473391,
+      "public_bounds": {
+        "100": 0.5068735153735153,
+        "120": 0.47811681836681835,
+        "124": 0.4734786414302543,
+        "128": 0.46834910055222556,
+        "150": 0.4369459799459799
+      },
+      "informative_124": true
+    },
+    "V39b": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 21,
+      "bound_full": 0.25281198874654753,
+      "public_bounds": {
+        "100": 0.5137459207459207,
+        "120": 0.4838438228438229,
+        "124": 0.4790209038273554,
+        "128": 0.47449941724941724,
+        "150": 0.4464853757353757
+      },
+      "informative_124": true
+    },
+    "V39c": {
+      "n": 400,
+      "identical_metric_lists": 0,
+      "rank1_differs": 21,
+      "bound_full": 0.24261598426569317,
+      "public_bounds": {
+        "100": 0.5058673826173826,
+        "120": 0.47727837440337445,
+        "124": 0.4726672440462763,
+        "128": 0.4678234760031635,
+        "150": 0.43805232915232917
+      },
+      "informative_124": true
+    }
+  },
+  "all_listed_comparators_informative": true
+}

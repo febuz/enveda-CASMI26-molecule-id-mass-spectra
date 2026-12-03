@@ -10257,7 +10257,7 @@
   },
   {
     "recorded_utc": "2026-12-03T18:30:15.506742+00:00",
-    "git_commit": null,
+    "git_commit": "69a902471e54570e87a88e5bede83efbf1b06543",
     "code_sha256": "2fc55ea53ad6a6b8ef68902d69b0db9f0520a822d14da34a176a90cc2a7adb95",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10273,6 +10273,7 @@
     "official_submission_requested": true,
     "validation_protocol": "Full source and input byte freeze; requires400-ID exact output audit and exact CSV parity to unsubmitted V39i. Independent model GO and canonical Colab guard required before live. Broad uncalibrated diagnostic interval[.35,.43], no new OOF/holdout result.",
     "notes": "Four official CASMI slots used, one remaining. Source sha2fc55ea5. Guard patch e9 independently reviewed by Codex and9Colab CPU infrastructure tests pass; this is not model validation. User separate-review-agent question pending; no subagent authorization inferred.",
-    "updated_utc": "2026-12-03T18:30:15.506873+00:00"
+    "updated_utc": "2026-12-03T18:33:38.276633+00:00",
+    "code_source_path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/notebook.ipynb"
   }
 ]
