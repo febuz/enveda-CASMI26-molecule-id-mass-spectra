@@ -6914,3 +6914,8 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * This confirms the owner decision of 28-11 (DreaMS ssl_model.ckpt as a declared asset; Zenodo 10997887, CC BY 4.0, sha256 4b73da58…).
   * **Earlier DreaMS evidence.** As a **fingerprint predictor** it was NO-GO twice: Proof 1, frozen, 0.43 against 0.67; DreaMS-B, partly fine-tuned, 0.468 against v7 0.737, ensemble −0.056.
   * **New use (owner 04-12: "also utilize dreams checkpoints").** The **analog channel**: DreaMS spectrum-embedding similarity for library neighbours. That is DreaMS's design purpose, and it is untested here.
+
+3 december: crossencoder-isomeerproeven vooraf vastgelegd (#47)
+------------------------------------------------------------
+
+Nieuwe dualencoder, piek-graafcrossencoder en crossencoder met binnen dezelfde formule/adduct verwisselde trainingsspectra; vanaf nul en dezelfde toegestane trainingsrollen. Canonieke uitsluiting van alle300 bestaande evaluatie-identiteiten bovenop bevroren fase3-exclusies voor800 en hele heldfamilies. 4096 positieve trainingsidentiteiten, maximaal16 moeilijke negatieven uit64,3 spectra per identiteit. Primaire vergelijking300s per arm op dezelfde GPU; secundair exact128updates, geen selectie tussen checkpoints. Hoofdarm cross_budget, MRR25klasse3 non-MSG108; +.010/CI95>0 tegenbasis en positieve ondergrenzen tegendual/geschud; klasse2 bescherming. HergebruiktDEV, geen verse bevestiging of generatie, geen inzending. ColabCPU- en KaggleCPU-contracten geslaagd; exacte Kaggle v1-bron teruggelezen. Voorbereiding/training uitsluitend remote, geen pandas. Zie experiments/crossencoder_isomers_20261203/PROTOCOL.rst.
