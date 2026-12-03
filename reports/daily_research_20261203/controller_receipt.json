@@ -1,0 +1,51 @@
+{
+  "issue": 19,
+  "date": "2026-12-03",
+  "evidence_status": "INSUFFICIENT_COHORT_NO_SCORING",
+  "review_status": "pending_existing_independent_reviewer",
+  "source_note": "docs/monografie_20261119/research_notes/20261203_m4_spectral_bridge_en_biologische_joins.md",
+  "source_sha256": "4b0351b94b4bd41b99b49a6ba5bce69e7eb71112a4ef8ec19dddd311617ceeac",
+  "report_sha256": "055f20cca6d2888fc81776fdee7ccc6359ff93019914fafbe79395dd99283b3c",
+  "official_snapshot": "reports/daily_research_20261203/official_snapshot.json",
+  "official_reference": 59219019,
+  "public_score": 0.385,
+  "private_score": null,
+  "relative_daily_target": 0.3927,
+  "book_published": false,
+  "latest_complete_observed": "v74",
+  "claims": {
+    "relevance": "2 identities /8 spectra within fixed source/prefilter; no CASMI candidate recall",
+    "accuracy": "Not scored: below preregistered100 identities",
+    "timeliness": "205.367173s node2 CPU, not competition throughput"
+  },
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "remote_report_local_hash_matches": true,
+  "remote_verification_status": "PASS_INSUFFICIENT_COHORT_READBACK",
+  "prereg_commit": "548d03b81b312edf412f6adcef44bf7439c0074b",
+  "worker_code_sha256": "bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910",
+  "prereg_issue_comment": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/19#issuecomment-7371370317",
+  "branch": "codex/daily-m4-spectral-20261203",
+  "remote_clone": "/mnt/pmem1/casmi26/research_ext/metacyc_20261203/checkout",
+  "remote_report": "/mnt/pmem1/casmi26/research_ext/metacyc_20261203/spectral_results/report.json",
+  "publication_clone": "/private/tmp/casmi-daily-m4-20261203",
+  "daily_clone_dirty_files_preserved": true,
+  "next_step": "Existing reviewer reviews exact unnumbered note SHA. Before a separate M4 source-domain study, audit source rights and preflight spectrum/pathway overlap without model scores. At16:00 Amsterdam refresh claims/quota/receipts and issue17; no M4-S1 submission or cohort relaxation.",
+  "risks": [
+    "HIGH issue17 canonical guard/main mismatch; no guard overwritten, positive current GO still required",
+    "MetaCyc redistribution rights unresolved",
+    "Historical exact generator-version/output chain not reconstructed"
+  ],
+  "gitnexus": "Fresh index, standalone worker impact LOW; staged detect_changes before commits. FTS404/scope warnings limit coverage. No existing production functions/classes/methods changed.",
+  "platform": {
+    "rdkit": "2026.03.3",
+    "numpy": "2.3.5",
+    "polars": "1.33.1",
+    "pandas_available": false,
+    "node2_tested": true,
+    "kaggle_tested": false,
+    "colab_tested": false
+  },
+  "review_request_offset": 1397,
+  "progression_rules_live_text_verified": false
+}
