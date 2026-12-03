@@ -6652,3 +6652,25 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * **Assumption, not a finding.** "The hidden test is Enveda's own new measurements, so self-matching does not occur there."
   * **The NO-GO stands.** The present evidence cannot show a test gain.
   * **Extra label-free check after COMPLETE.** The distribution of hit cosines over the test fires. Fires near 1.0 mean test spectra exist in public libraries; fires at 0.80-0.95 are the analog regime with unknown precision.
+
+* *Correction to the pre-score prediction 37e7bec: the lock share 297/400 is placeholder-only* (Claude, 03-12, 09:43 UTC; issue #15; written before V39e/V39f have scores).
+
+  * **Error.**
+    * The lock count 297/400 comes from the Kaggle commit runs. Those run on the visible test, which is a copy of enveda-180 train (A:1945, A:5895).
+    * The hidden test has about 400 other molecules. Its lock share is unknown.
+    * So these are not hidden-test quantities: L = 297/400, the false-lock share f ≈ 0.81-0.84 derived from it, and the label-free harm bound of 3 rank-1 flips (V39f against V39e). They describe the placeholder only.
+    * The same applies to "the locked stratum is about 74% of test".
+    * Today's release step "output bound > 0.005 against every scored output" is also a code-path diagnostic on the placeholder, as decided on 01-12 (A:5895-5903). It is not an LB bound.
+  * **What stays valid.**
+    * The FRESHDEV facts: 0/82 locked lists with top-1 = truth; K2 +0.026/+0.056 per locked list; K2 +0.0236 and K2_lock +0.0184 W_COMP overall.
+    * The KD screen.
+    * The V39g self-copy measurement. It concerns FRESHDEV and the external library, not the test output.
+  * **Corrected prediction.** FRESHDEV is the designed proxy for the hidden test (calibration slope 0.91, Pearson 0.90), with a lock share of 12-15% and only false locks. With it, R_F = 0.385 + 0.9·Δ_FRESHDEV gives:
+    | Candidate | Uncorrected | After selection σ·e(3) | With the R_F error history |
+    |---|---|---|---|
+    | V39e | **0.401** | ≈ 0.398 | ≈ 0.387-0.394 |
+    | V39f | **0.406** | ≈ 0.402 | ≈ 0.391-0.398 |
+    * The expected V39f − V39e is about +0.005, below one public molecule (0.008).
+  * **Corrected reading of the pair.** On a FRESHDEV-like hidden test, the pair cannot resolve the lock rule. The threshold V39f − V39e ≥ +0.008 from 37e7bec rested on the wrong L and is withdrawn as a decision rule.
+    * The informative quantities are each score against V33a (0.385) and the version rule (≥ 0.390 unlocks V40).
+    * If V39f − V39e ≥ +0.016 (two molecules), the hidden test has more, or more harmful, locks than FRESHDEV.
