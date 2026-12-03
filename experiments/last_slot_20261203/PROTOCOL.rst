@@ -57,3 +57,20 @@ canonical Colab dry run and waits for an actual exact independent GO. It creates
 neither a reviewer nor a GO. A single live attempt can run only through
 release_v39j.py with every required review field matching. Receipt ambiguity is
 not retried. Deadline23:45UTC today prevents use of tomorrow’s quota.
+
+Continuation04December CET
+-------------------------
+
+Full version2 execution is COMPLETE:5342.20seconds,400IDs,25unique metric keys,
+zero degraded/full-limit, exact external parentCSVparity. Captured canonical
+preflight has28/29pass; only exhausted3DecemberUTCquota fails. V39g used the last
+slot and officially scored.381; bestV33a remains.385 and V40 stays locked.
+
+The owner now requests continued CASMI work. The old3December worker is stopped
+and a new explicitly bounded window is configured:4December00:00..06:00UTC.
+Before00UTC no release or repeated model test runs. After quota reset the worker
+refreshes all canonical checks and waits for a real independent exact GO. No
+subagent is spawned. Gemini is the combined-slot coordinator; completed component
+evidence is shared, but Codex retains ownership of unchangedV39j. Any new combined
+recipe needs its own live inference code, source/version claim, validation and
+review; example-output transplants cannot generate hidden-test predictions.

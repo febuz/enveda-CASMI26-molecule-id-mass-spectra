@@ -10286,15 +10286,17 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-03.V39j.VT-frozen-sources.v2",
-    "status": "kaggle_full_rerun_running",
+    "status": "kaggle_complete_awaiting_independent_review_and_UTC_quota",
     "model": "V33a + fold-safe FPNet and virtual tier, source-hardening of unsubmitted Gemini V39i",
     "kernel_version": "develuse/casmi26-v39j-v33a-vt-frozen-sources/2",
     "local_tested": false,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "official_submission_requested": true,
-    "validation_protocol": "Exact parent inference, complete approved-source and byte freeze. Known-example parity checked externally only; hidden inference recomputes freely. Full Kaggle CPU actual-output audit and independent exact model GO plus canonical Colab gates required. No OOF gain or >=.390 promise.",
-    "notes": "v2 removes unconditional example-output assertion. Full inference cell equals parent; parity audit external only. Independent review pending. No official CASMI request.",
-    "updated_utc": "2026-12-03T18:44:29.560211+00:00",
-    "code_source_path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/notebook.ipynb"
+    "validation_protocol": "Full Kaggle CPU execution89.04min,400IDs/25unique metric keys, zero fallback, pandasFalse, exact parent CSV parity checked externally. Canonical Colab29checks:28PASS,quota-onlyfailure. No independent exact model GO and no official V39j score. Colab source/metric/guard software tests are not full Colab model validation.",
+    "notes": "Owner continuation04Dec local. V39g59315317 official.381; bestV33a.385. Quota5/5 until04Dec00UTC(01CET); V40 locked. Explicit overnight worker window04Dec00:00..06:00UTC; fresh canonical gates and actual independent GO required, no review fabricated. Component evidence sent Gemini coordinator; no ownership delegation.",
+    "updated_utc": "2026-12-03T23:17:12.172852+00:00",
+    "code_source_path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/notebook.ipynb",
+    "runtime_seconds": 5342.202433066,
+    "kaggle_runtime_seconds": 5342.202433066
   }
 ]

@@ -31,7 +31,7 @@ if args.execute:
   old="'submit_own.py': 'e9b65d26'";new="'submit_own.py': 'a3eb168f'"
   assert old in ws or new in ws
   wrapper.write_text(ws.replace(old,new).replace('sha256 e9b65d26...', 'sha256 a3eb168f...'))
-argv=[sys.executable,str(ROOT/'tools/colab_guard.py'),'run','--','--agent','codex','--kernel','develuse/'+manifest['kernel_slug'],'--version','2','--winner','R+fp','--molecules','400','--expect-prior','--window','.35,.43','--authorization','Doe de eerste submissie voor de quantum competitie vandaag en ga dan verder met de open casmi submissie slots','--label','V39j-V33a-VT-Frozen-Sources']
+argv=[sys.executable,str(ROOT/'tools/colab_guard.py'),'run','--','--agent','codex','--kernel','develuse/'+manifest['kernel_slug'],'--version','2','--winner','R+fp','--molecules','400','--expect-prior','--window','.35,.43','--authorization','continueer de casmi competitie (04-12 CET; uitvoering binnen expliciet begrensd UTC-venster)','--label','V39j-V33a-VT-Frozen-Sources']
 if not args.execute:argv.append('--dry-run')
 result=subprocess.run(argv,cwd=ROOT)
 sys.exit(result.returncode)

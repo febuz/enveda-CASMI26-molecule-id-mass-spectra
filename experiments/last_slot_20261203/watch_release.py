@@ -1,13 +1,20 @@
 """Resumable status/guard worker. Never supplies or invents an independent review."""
 from pathlib import Path
 from datetime import datetime,timezone
-import os,json,time,subprocess,sys,hashlib,fcntl
+import os,json,time,subprocess,sys,hashlib,fcntl,argparse
 ROOT=Path(__file__).resolve().parents[2]
 REPORT=ROOT/'reports/last_slot_1815utc_20261203'
 STATE=REPORT/'worker_status.json'
 REVIEW=REPORT/'independent_model_review.json'
 SLUG='casmi26-v39j-v33a-vt-frozen-sources'
 EXPECTED='e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3'
+parser=argparse.ArgumentParser()
+parser.add_argument('--not-before',default='2026-12-03T00:00:00+00:00')
+parser.add_argument('--deadline',default='2026-12-03T23:45:00+00:00')
+args=parser.parse_args()
+NOT_BEFORE=datetime.fromisoformat(args.not_before);DEADLINE=datetime.fromisoformat(args.deadline)
+assert NOT_BEFORE.tzinfo is not None and DEADLINE.tzinfo is not None
+assert 0<(DEADLINE-NOT_BEFORE).total_seconds()<=86400,'Explicit window of at most one day required'
 lock=(REPORT/'worker.lock').open('a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 os.environ['KAGGLE_API_TOKEN']=(Path.home()/'.kaggle/access_token').read_text().strip()
 from kaggle.api.kaggle_api_extended import KaggleApi
@@ -16,8 +23,12 @@ last_dry=0;dry_pass=False;last_error=None
 while True:
  now=datetime.now(timezone.utc)
  state={'utc':now.isoformat(),'pid':os.getpid(),'kernel':'develuse/'+SLUG+'/2','independent_review_present':REVIEW.is_file(),'dry_run_passed':dry_pass,'official_submission':False}
- if now.strftime('%Y-%m-%d')!='2026-12-03' or now.hour==23 and now.minute>=45:
+ if now>=DEADLINE:
   state['status']='expired_no_automatic_next_day_submission';STATE.write_text(json.dumps(state,indent=2));break
+ if now<NOT_BEFORE:
+  state['status']='waiting_explicit_UTC_quota_window'
+  state['not_before']=NOT_BEFORE.isoformat();state['deadline']=DEADLINE.isoformat()
+  STATE.write_text(json.dumps(state,indent=2));print(json.dumps(state),flush=True);time.sleep(60);continue
  try:
   k=api.kernels_status('develuse/'+SLUG+'/2');status=str(k.status).split('.')[-1];state['kernel_status']=status
   if status in ['ERROR','CANCELLED','CANCELED']:

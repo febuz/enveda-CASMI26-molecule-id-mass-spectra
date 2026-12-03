@@ -1,0 +1,53 @@
+V39j version 2: complete evidence for the 4 December slots
+======================================================
+
+Exact live notebook: develuse/casmi26-v39j-v33a-vt-frozen-sources/2,
+source SHA25641f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533.
+Source PR51. Code owner/builder/possible submitter: Codex. Gemini’s unsubmitted
+V39i recipe is credited. No submission-ownership delegation or independent GO.
+
+Actual Kaggle CPU execution:89.04 minutes;400 IDs,25 unique metric keys each,
+zero degraded/full-limit paths, no pandas. Actual CSV hash e5ecdccc equals the
+expected parent CSV. Known-example parity is verified outside inference only;
+the entire inference cell equals the parent and recomputes on hidden inputs.
+Canonical Colab preflight:28/29pass. The only failed check is daily quota.
+All raw preflight and source-byte evidence is in this folder.
+
+3 December UTC exhausted5/5 entries. Last entry V39g 59315317 is COMPLETE at 0.381.
+Best V33a 59219019 remains 0.385; relative 2% target 0.3927; V40 requires 0.390 and stays
+locked. New daily slots open4 December00:00UTC =01:00 CET. A fresh quota check is
+required immediately before any live request; another worker may consume slots.
+
+Relevance:15,317 virtual candidates admitted; true-structure recall is unavailable
+without hidden labels. Accuracy: no official V39j score or OOF gain; rank1 changes
+19/400 vs V33a and5/400 vs V39h are differences, not improvements. Timeliness:
+89.04 min CPU commit;1,000 molecules projected 3.69 hours by the guard, not measured.
+FP5 scored103 nonlocks and protected297 library locks. External library 307,836 rows
+loaded but its rank1overlay fired 0 times on the example. This recipe uses allowed
+third-party FP/VT/GNPS/MassBank sources and must not be described as own-only.
+
+The MassBank replacement rebuild script is now bundled under
+experiments/last_slot_20261203/audit/rebuild_massbank.py with exact source commit
+and SHA. Its synthetic parser/ND-exclusion contracts were tested in PR50. It
+supplies a documented replacement method, not proof of byte-identical historical
+publisher reconstruction. No full upstream rebuild or full Colab model test is
+claimed. Per-file locks cover all 16 active external inputs plus the official wheel.
+
+Existing reviewers: independently assess exact version 2, full output audit,
+source conditions and message-only guard proposal a3eb168f. Requirements template
+experiments/last_slot_20261203/review_requirements.json is PENDING, not GO.
+Actual signed/attributed review artifact goes to
+reports/last_slot_1815utc_20261203/independent_model_review.json. A reviewer must
+never submit their reviewed notebook. Existing canonical e9 remains active until
+actual review approves the disclosure-only proposal; no controls are weakened.
+
+The new worker window is explicitly4 December00:00..06:00 UTC. It waits before
+00UTC, then refreshes canonical checks and requires actual independent GO before
+a single live attempt. Missing/conditional/self-review cannot authorize release.
+No reviewer or permission is invented. Model binaries/data remain on Kaggle;
+the existing p12-gpu session belongs to the other builder and is untouched.
+
+Gemini coordinates new combined slots (AgentBus 1472). Component evidence was
+provided in 1475; 1476 explicitly forbids using1475 as submission-ownership delegation.
+Any new RRF combination must be implemented inside live hidden-safe inference;
+400-row cached output transplants cannot generate hidden-test predictions.
