@@ -1,8 +1,8 @@
 # Resolutie van het klassement, kalibratie en de heropening van de biologische laag
 
-Stand van 1 december 2026, 14:00 UTC. Het uitgangspunt blijft **V26e = 0,381** (gelijk aan V26i). Dit hoofdstuk legt vier nieuwe bevindingen vast, met hun bewijs:
+Historische analyse van 1 december 2026, 14:00 UTC, met methodologische precisering op 2 december. Het uitgangspunt van die analyse was **V26e = 0,381** (gelijk aan V26i). De actuele scorestand staat in het voorwerk en de synthese in hoofdstuk 97. Dit hoofdstuk legt vier nieuwe bevindingen vast, met hun bewijs:
 
-1. Het publieke klassement heeft een grove resolutie. Eén molecuul is ongeveer 0,008 waard.
+1. De bijdrage van één publiek molecuul is begrensd door de gemiddelde-scoredefinitie. Ongeveer 0,008 is een conditioneel rekenvoorbeeld voor de maximale bijdrage, geen minimale scorestap.
 2. De offline-panelen voorspellen sinds 30 november de klassementswinst niet meer.
 3. Een eerder voorgestelde uitvoergrens bleek ongeldig, omdat de downloadbare uitvoer op een zichtbare kopie van de trainingsdata is berekend en niet op de verborgen test. Deze correctie staat hieronder.
 4. De biologische laag van BIO5, met enzymen en AlphaFold, is nooit echt getoetst. Ze wordt nu heropend.
@@ -11,11 +11,11 @@ Wat vooraf is vastgelegd en wat achteraf is gevonden, staat per paragraaf aangeg
 
 ## De resolutie van het publieke klassement
 
-De klassementspagina van de wedstrijd vermeldt dat het publieke klassement wordt berekend op *ongeveer 31% van de testdata*. Van de 400 testmoleculen zijn dat er ongeveer $n_{pub} = 124$. De overige 69%, ongeveer 276 moleculen, bepalen de eindstand.
+Voor een ongewogen publieke MRR over $n_{pub}$ moleculen heeft één molecuul maximaal een bijdrage $1/n_{pub}$. Een eerdere berekening gebruikte ongeveer 31 procent van 400 en dus $n_{pub}\approx124$. Deze aantallen worden in deze herziening als aannamen van het historische rekenvoorbeeld behandeld; het exacte verborgen publieke aantal is hier niet onafhankelijk vastgesteld.
 
-MRR@25 middelt per molecuul de reciproke rang van de juiste structuur. Als één publiek molecuul van rang $r$ naar rang 1 gaat, verandert de publieke score met $(1 - 1/r)/124$, dus met hoogstens $0{,}008$.
+Als één molecuul van rang $r$ naar rang 1 gaat, is de verandering $(1-1/r)/n_{pub}$ zolang $r\le25$; van afwezig naar rang 1 is zij $1/n_{pub}$. Onder de illustratieve aanname 124 is dat maximaal ongeveer 0,0081. Dat is geen scorekwantum. De overgang van rang 24 naar 25 verandert de score slechts met $1/(600n_{pub})$. Ook de weergave op drie decimalen is een afzonderlijke afrondingsconventie.
 
-Verschillen van ±0,004 tot ±0,010 tussen twee versies zijn dus één of twee publieke moleculen. Op zichzelf weerleggen of bevestigen ze een methode niet.
+Een verschil van bijvoorbeeld 0,004 kan dus uit één grote of uit meerdere kleinere rangwisselingen ontstaan. Zonder verborgen molecuuluitkomsten kan het aantal veranderde juiste antwoorden niet uit de totaaldelta worden afgeleid. Kleine verschillen alleen bevestigen of weerleggen evenmin een algemeen mechanisme. De vooraf vastgelegde beslisbanden verderop blijven als historische regels behouden; deze interpretatiecorrectie verandert hun waarden niet achteraf.
 
 **Correctie: een onjuiste grens (1 december).** Om 13:41 UTC is een "harde grens" voorgesteld. Die schatte $|LB(A) - LB(B)|$ uit de twee gedownloade uitvoerbestanden, via de grootst mogelijke verandering van de reciproke rang per molecuul. Daarop zijn V32a en V32b ingetrokken, en het voorstel was om die controle vóór elke inzending te draaien.
 
@@ -25,7 +25,7 @@ V22 liet dat al zien: identieke zichtbare uitvoer, maar 0,349 tegen 0,353. Dat i
 
 Om dezelfde reden is de "ontleding van V27f op uitvoerniveau" hieronder alleen een uitspraak over de zichtbare kopie. Die kopie is grotendeels door de bibliotheek vastgelegd: de trainingsmoleculen staan in de bibliotheek. Dat verklaart ook waarom V34a daar geen enkele rang-1-plaats verandert, terwijl dat over de verborgen test niets zegt.
 
-Wat blijft staan is de resolutie: ongeveer 124 publieke moleculen en hoogstens 0,008 per molecuul.
+Wat blijft staan is de algebraïsche bovengrens $1/n_{pub}$ per molecuul. Het getal 0,0081 hoort alleen bij het illustratieve, niet onafhankelijk bevestigde aantal 124.
 
 ## Kalibratie: waarom de offline-panelen stopten met voorspellen
 
@@ -36,7 +36,7 @@ De volledige tabel staat in `docs/LB_CALIBRATION_2026-12-01.md`. Daarin zijn de 
 - **De vooraf vastgelegde puntvoorspellingen** correleren negatief met de uitkomst: $n = 19$, Spearman −0,55.
 - **Alle 7 venstermissers** (van 38) liggen aan de lage kant. De schattingen waren dus systematisch te optimistisch, met een gemiddelde bias van ongeveer +0,011.
 
-De resolutie geeft een eenvoudige verklaring voor een deel van deze breuk. FRESHDEV-delta's van +0,005 tot +0,012 komen overeen met een paar extra rang-1-treffers op 600 groepen. Op 124 publieke moleculen kan zo'n effect makkelijk binnen één molecuul ruis verdwijnen of van teken wisselen.
+De resolutie geeft een eenvoudige verklaring voor een deel van deze breuk. FRESHDEV-delta's van +0,005 tot +0,012 komen overeen met een paar extra rang-1-treffers op 600 groepen. Op een kleinere publieke steekproef kan zo'n effect minder stabiel uitvallen. De precieze onzekerheid hangt af van de onbekende per-molecuulscorevector en wordt niet door één veronderstelde resolutiestap bepaald.
 
 De twee grote missers zijn echter echte verliezen:
 

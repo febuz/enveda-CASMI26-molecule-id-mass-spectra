@@ -2,7 +2,7 @@
  "schema_version": 1,
  "what": "Canonical register of the formulas, constants and decision rules used in the monograph (issue #27/#15, Claude 02-12). One source of truth: paper_lint.py checks the chapters against it, render_definitions.py writes the managed notation block in chapter 128, kg_export.py turns it into ChemField/LightRAG records. Every entry must state its scope (what population/unit the number lives in); mixing scopes (pool MRR vs end-to-end FRESHDEV vs public LB) caused the 02-12 R_F error (AUDIT 5ef7bf4).",
  "scopes": {
-  "official_public": "Public Kaggle leaderboard, MRR@25 over the ~31% public share of the 400 hidden test molecules.",
+  "official_public": "Public Kaggle leaderboard MRR@25 on hidden public queries; exact n_pub and public proportion not independently established in this revision.",
   "end_to_end_freshdev": "Full production pipeline replayed on FRESHDEV (300 class-2 + 300 class-3 groups), paired per identity against a baseline.",
   "pool": "Re-ranking inside a fixed candidate pool (e.g. PubChem mass windows); not the production pipeline.",
   "offline_stratum": "A named subset of an offline set, e.g. truth not in MassSpecGym.",
@@ -91,17 +91,18 @@
   },
   {
    "id": "LB_RES",
-   "name": "Resolutie van het publieke klassement",
+   "name": "Maximale bijdrage van een publieke query",
    "latex": "\\delta_{LB} = 1/n_{pub},\\quad n_{pub} \\approx 0{,}31 \\cdot 400 \\approx 124 \\Rightarrow \\delta_{LB} \\approx 0{,}0081",
-   "plain": "Eén molecuul dat van rang 1 naar buiten de top 25 gaat, verandert de publieke score met delta_LB. Van rang 1 naar rang 2 is het delta_LB/2 ≈ 0,004. n_pub is een schatting (publiek aandeel ongeveer 31%), geen gepubliceerde constante.",
-   "scope": "official_public",
+   "plain": "1/n_pub is the maximum absolute change from one query (rank1 versus absent), not a minimum score quantum. 124 and0.31 are historical illustrative assumptions, not confirmed hidden evaluation counts. Rank24->25 changes MRR by1/(600*n_pub). Display rounding to0.001 is separate; preregistered decision bands are unchanged.",
+   "scope": "theory",
    "unit": "MRR@25-punten",
    "params": {
     "n_test": 400,
     "public_share": 0.31,
     "n_pub_estimate": 124,
     "delta_lb": 0.0081,
-    "half_step": 0.004
+    "half_step": 0.004,
+    "n_pub_is_estimate": true
    },
    "defined_in": [
     {
