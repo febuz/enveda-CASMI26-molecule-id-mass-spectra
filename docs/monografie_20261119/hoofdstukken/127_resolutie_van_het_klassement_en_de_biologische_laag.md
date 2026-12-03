@@ -237,28 +237,26 @@ met $n_{syn}$ het aantal gefilterde PubChem-synoniemen, opgeteld over alle CID's
 
 ### Vergrendelde lijsten: FRESHDEV kent alleen valse vergrendelingen
 
-De driver noemt een lijst *vergrendeld* als zijn top-1 na BIO5 een bibliotheekhit heeft met $d_{max} \ge 0{,}7$. Op de test geldt dat voor 297 van de 400 lijsten, op FRESHDEV maar voor 12–15%. V39e past de term alleen toe op onvergrendelde lijsten, V39f op alle lijsten.
+De driver noemt een lijst *vergrendeld* als zijn top-1 na BIO5 een bibliotheekhit heeft met $d_{max} \ge 0{,}7$. Op FRESHDEV geldt dat voor 12–15% van de lijsten. V39e past de term alleen toe op onvergrendelde lijsten, V39f op alle lijsten.
 
-Een uitsplitsing per stratum (experiments/v39e_knownness_20261203/v39e_strat.py, AUDIT 37e7bec) leverde de bevinding van de dag. **Op FRESHDEV staat in geen enkele vergrendelde lijst de juiste structuur op rang 1 (0/36 in klasse 2, 0/46 in klasse 3).** Dat volgt uit de constructie: FRESHDEV-identiteiten zitten niet in de bibliotheek. FRESHDEV zegt dus niets over terechte vergrendelingen. Op valse vergrendelingen wint K2 het meest: +0,026 en +0,056 per lijst in klasse 2 en 3, tegen +0,023 en +0,029 op onvergrendelde lijsten.
+Een uitsplitsing per stratum (experiments/v39e_knownness_20261203/v39e_strat.py) leverde de bevinding van de dag. **Op FRESHDEV staat in geen enkele vergrendelde lijst de juiste structuur op rang 1 (0/36 in klasse 2, 0/46 in klasse 3).** Dat volgt uit de constructie: FRESHDEV-identiteiten zitten niet in de bibliotheek. FRESHDEV zegt dus niets over terechte vergrendelingen. Op valse vergrendelingen wint K2 het meest: +0,026 en +0,056 per lijst in klasse 2 en 3, tegen +0,023 en +0,029 op onvergrendelde lijsten.
 
-**Hoeveel testvergrendelingen zijn vals?** Stel dat een terechte vergrendeling RR 1 heeft en een valse de FRESHDEV-MRR $m_F = 0{,}233$. Stel verder dat de testlijsten zonder vergrendeling een MRR $m_U$ tussen 0,40 en 0,48 hebben (FRESHDEV: 0,477). Met het vergrendelde aandeel $L = 297/400$ en LB(V33a) = 0,385 volgt
+**Een fout die vóór de uitslag is hersteld (AUDIT 37e7bec → 8e9bc4b).** De eerste voorspelling ging uit van 297 vergrendelde lijsten op 400. Dat getal komt uit de commit-runs, en die draaien op de zichtbare test: een kopie van enveda-180-train. De verborgen test bestaat uit ongeveer 400 andere moleculen, en zijn vergrendelde aandeel is onbekend. Daardoor gelden drie dingen alleen voor de kopie:
 
-$$m_L = \frac{0{,}385 - (1-L)\,m_U}{L} \approx 0{,}35\text{–}0{,}38, \qquad f = \frac{1 - m_L}{1 - m_F} \approx 0{,}81\text{–}0{,}84 .$$
+* het afgeleide aandeel valse vergrendelingen $f \approx 0{,}81$–$0{,}84$;
+* de herweging naar 74% vergrendeld;
+* de schadegrens uit drie rang-1-wissels.
 
-Ongeveer vier op de vijf vergrendelingen op de test zijn dus vermoedelijk vals. De herwogen voorspelling is
+Dezelfde fout had hoofdstuk 127 al eens gemaakt en op 1 december teruggedraaid (zie de uitvoergrens hieronder). Dat hij twee dagen later terugkwam, laat zien dat de regel in de rekencode moet zitten en niet alleen in de tekst.
 
-$$\Delta_{test} = \sum_{k} \alpha_k \big[L\, f\, \Delta_{k,\text{vals}} + (1-L)\, \Delta_{k,\text{open}}\big].$$
-
-Vooraf vastgelegd, voordat een van beide scoorde:
+**Gecorrigeerde voorspelling.** FRESHDEV is de ontworpen proxy voor de verborgen test (kalibratiehelling 0,91). Daarmee geldt $\mathrm{R_F} = 0{,}385 + 0{,}9\,\Delta_{\mathrm{FRESHDEV}}$:
 
 | Inzending | Wat verandert | R_F (ongecorrigeerd) | Na selectie en foutgeschiedenis |
 |---|---|---|---|
-| V39e | alleen de 103 onvergrendelde lijsten | 0,390 [0,387; 0,392] | ≈ 0,380–0,386 |
-| V39f | alle lijsten | 0,410 bij $f = 0{,}84$ (0,402 bij $f = 0{,}5$) | ≈ 0,395–0,406 |
+| V39e | alleen onvergrendelde lijsten | 0,401 | ≈ 0,387–0,394 |
+| V39f | alle lijsten | 0,406 | ≈ 0,391–0,398 |
 
-**Schade op terechte vergrendelingen, zonder labels begrensd.** V39f verandert rang 1 in maar 3 van de 297 vergrendelde lijsten. De oude top-1 staat daarna op rang 2, 3 en 2. Waren alle drie terecht, dan kost dat hooguit $(\tfrac12 + \tfrac23 + \tfrac12)/400 \approx 0{,}004$. Deze grens komt uit de testuitvoer zelf en is voor elke variant zonder labels te berekenen.
-
-**Lezing van het paar.** V39f − V39e ≥ +0,008 (één publiek molecuul) steunt de lezing dat de vergrendelde laag de hefboom is: ongeveer 74% van de test. Een verschil ≤ 0 betekent dat het FRESHDEV-stratum niet overdraagt.
+**Lezing van het paar.** Het verwachte verschil V39f − V39e is ongeveer +0,005: minder dan één publiek molecuul. Op een verborgen test die op FRESHDEV lijkt, kan het paar de vergrendelingsregel dus niet beslissen. De eerdere drempel van +0,008 is ingetrokken. Een verschil van ≥ +0,016 (twee moleculen) zou betekenen dat de verborgen test meer of schadelijker vergrendelingen heeft dan FRESHDEV.
 
 ### Dosis en patenten: het optimum ligt bij 0,20
 
@@ -320,7 +318,7 @@ De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatt
 1. **Geen conclusies uit de downloadbare uitvoer over het klassement.** Die uitvoer hoort bij de zichtbare kopie uit de trainingsdata. Alleen een ingediende probe meet de verborgen test.
 2. **Adoptie alleen bij LB ≥ 0,385.** Dat is een half molecuul boven V26e. Bij twijfel weegt het bewijs van de offline-panelen, de uitvoergrens en het klassement samen. Het publieke klassement alleen beslist niet, omdat de privé-69% de eindstand bepaalt.
 3. **Eindselectie.** Een kandidaat die het publieke klassement met één of twee moleculen wint, maar offline en in de ontleding niet steunt, is geen sterkere finale-inzending dan V26e.
-4. **Herweeg naar de vergrendeling van de test.** FRESHDEV vergrendelt 12–15% van de lijsten en alleen vals. De test vergrendelt 74%. Een voorspelling meldt het effect per stratum en herweegt naar $L = 297/400$ met een opgegeven $f$. De schade op terechte vergrendelingen wordt zonder labels begrensd via de rang-1-wissels in de testuitvoer.
+4. **Testuitvoer van een commit-run is de zichtbare kopie.** Aantallen uit die uitvoer, zoals vergrendelingen, rang-1-wissels en uitvoergrenzen, beschrijven alleen de kopie van enveda-180-train. Een voorspelling voor de verborgen test steunt op FRESHDEV, en meldt het effect per stratum (vergrendeld/open) apart.
 5. **Externe bibliotheken eerst ontdubbelen.** Spectra die vrijwel gelijk zijn aan trainingsspectra van dezelfde sleutel (cosinus ≥ 0,99) gaan uit de evaluatie, anders meet het panel zelf-matches.
 
 ## Herkomst
