@@ -1,0 +1,84 @@
+{
+ "what": "V39e stratified prediction on FRESHDEV (not for selection): K2 (= V39f term) and K2_lock (= V39e term), per lock stratum, reweighted to test lock share",
+ "preregistration": "AUDIT 705fd28 (arms); this file adds no arm",
+ "w_comp": {
+  "class1": 0.25,
+  "class2": 0.2,
+  "class3": 0.55
+ },
+ "test_lock_share": 0.7425,
+ "base_parity_max_abs": 0.0,
+ "cells": {
+  "class2_locked": {
+   "units": 36,
+   "lists": 36,
+   "base_mrr": 0.2942,
+   "top1_truth": 0.0
+  },
+  "class2_unlocked": {
+   "units": 264,
+   "lists": 264,
+   "base_mrr": 0.6654,
+   "top1_truth": 0.5833
+  },
+  "class3_locked": {
+   "units": 46,
+   "lists": 46,
+   "base_mrr": 0.2106,
+   "top1_truth": 0.0
+  },
+  "class3_unlocked": {
+   "units": 254,
+   "lists": 254,
+   "base_mrr": 0.4085,
+   "top1_truth": 0.3268
+  }
+ },
+ "arms": {
+  "K2": {
+   "d_freshdev_wcomp_recomputed": 0.02279,
+   "d_cell": {
+    "class2_locked": 0.02552,
+    "class2_unlocked": 0.02276,
+    "class3_locked": 0.05626,
+    "class3_unlocked": 0.02883
+   },
+   "d_wcomp_locked_only": 0.03605,
+   "locked_lo90": 0.01646,
+   "locked_hi90": 0.05756,
+   "d_wcomp_unlocked_only": 0.02041,
+   "unlocked_lo90": 0.01055,
+   "unlocked_hi90": 0.03038,
+   "d_test_reweighted": 0.03202,
+   "lo90": 0.01702,
+   "hi90": 0.04812,
+   "lb_pred_rf": 0.4138,
+   "lb_pred_rf_lo90": 0.4003,
+   "lb_pred_rf_hi90": 0.4283
+  },
+  "K2_lock": {
+   "d_freshdev_wcomp_recomputed": 0.01743,
+   "d_cell": {
+    "class2_locked": 0.0,
+    "class2_unlocked": 0.02276,
+    "class3_locked": 0.0,
+    "class3_unlocked": 0.02883
+   },
+   "d_wcomp_locked_only": 0.0,
+   "locked_lo90": 0.0,
+   "locked_hi90": 0.0,
+   "d_wcomp_unlocked_only": 0.02041,
+   "unlocked_lo90": 0.01031,
+   "unlocked_hi90": 0.03089,
+   "d_test_reweighted": 0.00526,
+   "lo90": 0.0027,
+   "hi90": 0.00782,
+   "lb_pred_rf": 0.3897,
+   "lb_pred_rf_lo90": 0.3874,
+   "lb_pred_rf_hi90": 0.392
+  }
+ },
+ "base_freshdev_wcomp": 0.3322,
+ "base_test_reweighted_wcomp": 0.2218,
+ "seconds": 126
+}

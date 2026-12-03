@@ -6540,3 +6540,34 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * On the 297 locked lists, the term changes rank 1 in only 3, and top-5 overlap is 0.925.
     * So the pair V39f − V39e measures the term on library-locked lists, mostly through ranks 2-25.
   * **Still open.** Reviewer GO (bus #1388) and a green dry-run.
+
+* *Prediction before scoring: V39e and V39f, by library-lock stratum* (Claude, 03-12, 07:47 UTC; issue #15; written before either notebook is submitted or scored).
+
+  * **Method.**
+    * experiments/v39e_knownness_20261203/v39e_strat.py, run on node2 on the same FRESHDEV pipeline as the diagnostics. This is not a selection run and adds no arm.
+    * One row per candidate list, split by the driver lock (V33a top-1 dmax ≥ 0.7). Parity of the base to rr_of: max |Δ| = 0.0.
+    * Report: experiments/v39e_knownness_20261203/v39e_strat_report.json.
+  * **Finding.** On FRESHDEV **every locked list is a false lock: top-1 = truth in 0/36 (class 2) and 0/46 (class 3)**.
+    * Base MRR on locked lists is 0.294 / 0.211, against 0.665 / 0.409 on unlocked lists.
+    * The K2 term gains **+0.0255 / +0.0563 per locked list** (W_COMP locked-only **+0.036 [0.016; 0.058]**) and +0.0228 / +0.0288 per unlocked list.
+    * So FRESHDEV says nothing about true locks. The 297/400 test locks are a mix.
+  * **Share of false locks on test.** Assumptions:
+    * a true lock has RR 1;
+    * a false lock has FRESHDEV's MRR (0.233);
+    * the test MRR on the 103 unlocked lists is 0.40-0.48 (FRESHDEV: 0.477).
+    * Then V33a's LB of 0.385 implies a locked-list MRR of 0.35-0.38 and a false-lock share **f ≈ 0.81-0.84**.
+  * **Predictions** (R_F = 0.385 + 0.9·Δ, test-reweighted to 297/400 locked; before the selection correction σ·e(3) ≈ −0.004 and before the R_F error history of −0.004 to −0.011):
+    * **V39e (K2_lock): 0.390 [0.387; 0.392].** Only the 103 unlocked lists change.
+    * **V39f (K2 everywhere):**
+      | f | R_F |
+      |---|---|
+      | 0.84 | 0.410 |
+      | 0.5 | 0.402 |
+      | 0 | 0.390 |
+      | 1 | 0.414 [0.400; 0.428] |
+    * **Corrected for selection and the error history:** V39f about 0.395-0.406, V39e about 0.380-0.386.
+    * **Risk on true locks:** V39f changes rank 1 on only 3 of the 297 locked lists (V39f vs V39e). At most −0.004 on all 400 lists if all three were true hits.
+  * **Reading of the pair (fixed now).**
+    * V39f − V39e ≥ +0.008 (one public molecule) supports "test locks are mostly false; knownness repairs ranks 2-25 of locked lists". The next lever is then the locked stratum, about 74% of test.
+    * V39f − V39e ≤ 0 means the FRESHDEV locked stratum does not transfer to test locks.
+    * The submission order stays as registered (V39e, then V39f).
