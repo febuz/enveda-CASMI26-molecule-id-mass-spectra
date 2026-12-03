@@ -1,0 +1,90 @@
+{
+  "observed_utc": "2026-12-03T18:43:05.918453+00:00",
+  "issue": 19,
+  "outcome": "waiting",
+  "best_public": {
+    "ref": "59219019",
+    "date": "2026-12-01 18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.385",
+    "private_score": ""
+  },
+  "target_2pct": 0.3927,
+  "today": [
+    {
+      "ref": "59302766",
+      "date": "2026-12-03 12:56:05.377000",
+      "description": "HEDGED-FUSION-V33a-4RiskySets-764460 (NON-ZERO-TRUST DIAGNOSTIC awaiting host ruling): V33a (0.385) + all 4 risky sets (pubchem-tier + prvsiyan FPNet + megayak FPNet + NP-table) + MassBank/GNPS extlib + #764460 Formula-Consensus Overlay; window [0.40, 0.50]",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.340",
+      "private_score": ""
+    },
+    {
+      "ref": "59302700",
+      "date": "2026-12-03 12:53:37.930000",
+      "description": "V39h-V33a-LowRisk-Cleared-764460: V33a (0.385) + host-cleared low-risk extlib (taeyangg4 GNPS #763616/#760376 + samartalwar MassBank #760376 + own-extclean-primary CC-BY-SA-4.0) + clean #764460 Formula-Consensus Overlay; 0 high/medium-risk sets; window [0.385, 0.425]",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.379",
+      "private_score": ""
+    },
+    {
+      "ref": "59294690",
+      "date": "2026-12-03 08:51:20.573000",
+      "description": "V39f-V33a-Knownness-K2-NoLock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.365-0.405",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.353",
+      "private_score": ""
+    },
+    {
+      "ref": "59294620",
+      "date": "2026-12-03 08:49:36.483000",
+      "description": "V39e-V33a-Knownness-K2-Lock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.377-0.4",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.354",
+      "private_score": ""
+    }
+  ],
+  "total_receipts": 56,
+  "used_today": 4,
+  "remaining_today": 1,
+  "daily_codex_submissions": 0,
+  "submission_refs": [],
+  "new_scientific_work": false,
+  "guard_migration": "Shared Colab canonical e9b65d26 verified by local hash; activation/regression report copied, not rerun here",
+  "risk": "HIGH17 main/shared guard divergence; current exact independent model GO absent; V39j v1 releaseworker stopped for hidden-rerun assertion",
+  "next_step": "Existing V39j builder completes version2, obtains existing independent exact-SHA GO, then canonical Colab dry-run and live quota/receipt gates. Do not duplicate its job.",
+  "sha256": {
+    "issue17_comments.json": "afb0397fd91a738c6591a29795f0869138a3b903e7ed4c10950aed51f7ec861f",
+    "issue_publication.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bus.jsonl": "528246f6d278f87c67b7cc5fd487ce862b83b541caa6a89c0654628c5ce6f3b6",
+    "issue19_update.md": "c30a5d4c0c92de4dcde4ac82ca33d3734b143d75d55cf47e6e715dc18091dff5",
+    "output_information.json": "2f38385d1d2b3a2dc9454f41338740547046431c6ee356bb5a61e2de97d9c074",
+    "gitnexus_index.txt": "6c7e63e2ada3a5685d36e72295fd52ba1cefb9b4dbeab606dae3ff07520a0cd9",
+    "bus_final.jsonl": "862833eea400d9d2b6c65c9f303d9d80109a04d9e1b02477a9cfe24ba7386660",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "worker_status.json": "827d40989c7a6170976043f7d14a3009182dd55e11901cd4edd5439d22b259f6",
+    "issue19_comments.json": "afb0397fd91a738c6591a29795f0869138a3b903e7ed4c10950aed51f7ec861f",
+    "repository.json": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9",
+    "worker_stopped_v1.json": "e50fb2eaad0d5a813c562f3fa8cb0e7de1692bb604ce0aebe37439c636469743",
+    "RESULTAAT.rst": "c30a5d4c0c92de4dcde4ac82ca33d3734b143d75d55cf47e6e715dc18091dff5",
+    "pr51.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "guard_activation.json": "ef3b2ada629019d69bf3482c9eea064210a5dc2406265b57755ba6d977e04932",
+    "kernel_status.txt": "09e60ddff242080e83d77653a18d6da00113efad87fa5ef7602cb8b31dbed4c4",
+    "guard_allowlist_contracts.json": "89f1725c20504b0f63c1e4f74c57ee51a682797d3b8aa87f393ef8d57fff63d0",
+    "issue_publication_error.txt": "8dde3b84e9301f29df5a502dd032a0c94fc8f51bf7b8d48ffad0f1d17a6c8f31",
+    "source_hashes.json": "8215d24242286cca62f8fdae70fd67412ff35a0b611cd10cbb682e0f5156373f",
+    "live_submissions.json": "e3f4aebefd8fb93815dad8e8c8d4497cbdf82b25d0fef6059213d2d483a7a3f0",
+    "quota.txt": "20dd49745a758c71d94f11462e840412cfdfb6a4afc2e6b6e5f5a16d30e7fbb2",
+    "v39j_v2_push.json": "1b6f21db8e381c0d192d74f31f27337ab8cb82d88b28bfa8c5ef494f5dcb9364"
+  },
+  "candidate": {
+    "kernel": "develuse/casmi26-v39j-v33a-vt-frozen-sources",
+    "version": 2,
+    "notebook_sha256": "41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533",
+    "builder_claim_offset": 1455,
+    "official_receipt": null,
+    "independent_GO": false
+  },
+  "issue_publication": "FAILED401; queued comment retained"
+}
