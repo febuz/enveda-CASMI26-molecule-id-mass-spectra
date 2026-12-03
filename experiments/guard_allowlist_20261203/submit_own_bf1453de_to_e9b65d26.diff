@@ -1,0 +1,16 @@
+259c259,263
+<     checks['no_third_party_dataset'] = all(d.startswith('develuse/') for d in meta['dataset_sources'] + meta['kernel_sources'])
+---
+>     # Owner decision 03-12 (AUDIT 912e90f): third-party inputs only when named in the reviewed allowlist; everything else still fails.
+>     _allow = json.loads((ROOT/'experiments/registry/third_party_allowlist.json').read_text())['allowed']
+>     _third = [d for d in meta['dataset_sources'] + meta['kernel_sources'] if not d.startswith('develuse/')]
+>     checks['no_third_party_dataset'] = all(d in _allow for d in _third)
+>     third_party_used = {d: _allow[d] for d in _third if d in _allow}
+331c335
+<                'predicted_public_lb_window': [lo, hi], 'authorized_by': a.authorization, 'award_claim': False,
+---
+>                'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,
+349c353
+<                'predicted_public_lb_window': [lo, hi], 'authorized_by': a.authorization, 'award_claim': False,
+---
+>                'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,

@@ -74,6 +74,11 @@ def bundle() -> bytes:
                 rel = p.relative_to(base)
                 if ('official_submission' in rel.parts or 'review' in p.name) and (rel not in files or p.stat().st_mtime > files[rel].stat().st_mtime):
                     files[rel] = p
+        for base in (LIVE, WT):   # the reviewed third-party allowlist read by the allowlist guard (owner 03-12); the newer copy wins
+            q = base / 'experiments/registry/third_party_allowlist.json'
+            rel = q.relative_to(base)
+            if q.is_file() and (rel not in files or q.stat().st_mtime > files[rel].stat().st_mtime):
+                files[rel] = q
         for rel, p in sorted(files.items()):
             t.add(p, arcname=f'repo/{rel}')
         for p in sorted(BUS.glob('*.log')):

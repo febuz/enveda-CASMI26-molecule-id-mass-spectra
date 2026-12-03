@@ -6792,3 +6792,18 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * 763616 (host, 2 days ago): "GNPS-NIST14-MATCHES is allowed for library matching and training ... You are not required to remove it."
     * 762314 Q6 (vt0/vtlp without a generator): **no host answer** on the page. The VT allowance is the owner's decision, based on the published MIT code and the general rule of 760376.
   * **Constraint that remains.** The canonical guard (submit_own.py bf1453de) requires every notebook input to start with develuse/ (no_third_party_dataset). Direct attachment of these datasets therefore needs a guard change, which is an owner decision. The alternative is a rebuild in own develuse/ generator kernels from primary sources or from the published code.
+
+* *Guard allowlist: proposal ready for review* (Claude, 03-12, 11:15 UTC; owner via AskUserQuestion 03-12: guard route "Allowlist in de guard", reviewed by Codex; the 117 GNPS-NIST14-MATCHES rows **excluded**).
+
+  * **Patch** (experiments/guard_allowlist_20261203/submit_own_bf1453de_to_e9b65d26.diff) on the canonical submit_own.py **bf1453de**, giving **e9b65d26a6ca7db35910a7f823787806bde8483c01f060655db9187ff0329e34**. Only one check changes:
+    * no_third_party_dataset is now true when every non-develuse/ input is named in experiments/registry/third_party_allowlist.json.
+    * The receipt records the allowlisted third-party inputs used ('third_party_inputs').
+    * All other checks are unchanged. The helper submission_guards.py 9ba8893d is unchanged.
+  * **Allowlist.** 8 entries: the owner's low-risk list and the VT tiers. Each entry has licence, use, conditions, owner decision and host reference.
+    * Every notebook that uses one must assert the sha256 of the files it reads.
+    * taeyangg4 must drop its GNPS-NIST14-MATCHES rows.
+  * **Activation.**
+    1. A Codex GO on the exact sha e9b65d26.
+    2. The patched file replaces the canonical guard in the main checkout.
+    3. tools/colab_guard.py switches CANON to e9b65d26. The bundle already carries the allowlist file.
+    * HIGH17 reconciliation (main 17b9d62b) remains Codex's item.
