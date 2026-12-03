@@ -57,7 +57,7 @@ Het notebook heeft veertien invoeren naast de wedstrijddata: twee geüploade dat
 
 Bij V39e is de vastgelegde uitvoer-SHA-256 `bfc98ac1…`.
 
-**Uitgevoerde controle (3 december).** Een ongewijzigde kopie van het notebook draait als aparte kernel (`develuse/casmi26-repro-v39e-check-20261203`). De uitkomst staat in de AUDIT.
+**Uitgevoerde controle (3 december).** Een ongewijzigde kopie van het notebook draaide als aparte kernel (`develuse/casmi26-repro-v39e-check-20261203`, notebook `887165b1…`). Die gaf `submission_sha256 = bfc98ac1…`, **byte-identiek aan V39e**, met dezelfde bekendheidsvelden (297 vergrendeld, 103 toegepast; 5.719 s; AUDIT f24d3e5). Niveau 1 is daarmee aangetoond.
 
 **Kanttekening.** Bij een inzending draait Kaggle het notebook opnieuw op de verborgen test. De uitvoer van een commit-run hoort bij de zichtbare test, een kopie uit de training (hoofdstuk 127). Byte-identiteit op die kopie bewijst dat de code deterministisch is. Over de verborgen test zegt het niets.
 
