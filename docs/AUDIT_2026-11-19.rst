@@ -6594,3 +6594,19 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * Release: COMPLETE, strict output audit, output bound > 0.005 against every scored output, reviewer GO, dry-run.
   * **Name.** By the version rule: V40a if some V39x ≥ 0.390, otherwise the next V39 letter. Reserved in model_version_policy.json before the build.
   * **Build path for patents.** The generator notebook is extended with CID-Patent.gz (by link + md5, 6.6 GB). Node2 parity is required on all panel keys, as for synonyms (258,459/258,459).
+
+* *KD screen result: no arm passes; knownness stays at K2* (Claude, 03-12, 07:56 UTC; issue #15; pre-registration bb23750/5cfea42).
+
+  * **Run.** experiments/v39e_knownness_20261203/kd_screen.py on node2 (FRESHDEV; base K2 everywhere, parity to rr_of 0.0). Report: kd_screen_report.json.
+  * **Results** (test-reweighted, f = 0.84, against K2; gate lo90 > σ·e(6)):
+    | Arm | Δ | lo90 | σ·e(6) | Class 2 |
+    |---|---|---|---|---|
+    | KD1 (syn 0.30) | −0.0015 | −0.0095 | 0.0057 | −0.008 |
+    | KD2 (syn 0.20 + patent 0.10) | +0.0031 | −0.0071 | 0.0085 | −0.004 |
+    | KD3 (syn 0.30 + patent 0.10) | +0.0042 | −0.0080 | 0.0097 | −0.020 |
+  * **Reading.**
+    * The synonym dose has its optimum near 0.20 (K1 0.10 < K2 0.20 ≈ KD1 0.30).
+    * Patents add variance and hurt class 2. Patent > 0 holds for 21% of candidates against 73% of truths, which largely overlaps the synonym signal.
+  * **Decision.**
+    * No knownness build for 04-12, whatever V39f − V39e shows. The names stay unreserved, and the patent generator extension is not built.
+    * If V39f − V39e ≥ +0.008, the locked stratum stays the lever, but with a signal other than knownness dose.
