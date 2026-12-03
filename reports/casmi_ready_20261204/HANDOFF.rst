@@ -83,3 +83,17 @@ source/output/source-condition assessment and all canonical release gates. It
 does not require or accept a claim that the example diagnostic predicts hidden
 performance. The review template replaces diagnostic_information_gate_passed
 with example_diagnostic_scope_acknowledged. No actual independent GO exists yet.
+
+Actual independent review and official-score observation
+-------------------------------------------------------
+
+Actual Gemini diagnostic GO1478 is archived verbatim in actual_gemini_go_1478.json.
+The machine-readable reviewer artifact and scope confirmation are still requested;
+no fake approval or reviewer identity is supplied. Reviewer/submitter separation
+was checked again after the distinct candidate source NO-GO and remains valid.
+
+watch_official_result.py is a separate read-only observer: it waits for an actual
+version2receipt, verifies source/version, then reads the matching official API
+row and keeps receipt acceptance separate from score completion. It cannot issue
+a submission request. Its window also ends4December06:00UTC. Terminal results
+are recorded in official_score_outcome.json and relayed to the coordination bus.
