@@ -6571,3 +6571,26 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * V39f − V39e ≥ +0.008 (one public molecule) supports "test locks are mostly false; knownness repairs ranks 2-25 of locked lists". The next lever is then the locked stratum, about 74% of test.
     * V39f − V39e ≤ 0 means the FRESHDEV locked stratum does not transfer to test locks.
     * The submission order stays as registered (V39e, then V39f).
+
+* *Pre-registration: knownness dose and patents for 04-12* (Claude, 03-12, 08:05 UTC; issue #15; fixed before any output of these arms and before V39e/V39f score).
+
+  * **Base.** K2 everywhere (= V39f: 0.20 z(ln(1+syn)) on every list, after BIO5).
+  * **Arms (k = 3).** Each is added in place of the K2 term, on every list:
+    * **KD1** 0.30 z(ln(1+syn));
+    * **KD2** 0.20 z(ln(1+syn)) + 0.10 z(ln(1+patent));
+    * **KD3** 0.30 z(ln(1+syn)) + 0.10 z(ln(1+patent)).
+    * Patent = PubChem CID-Patent rows summed per InChIKey14 (as d1_knownness_build.py). z is over the full list (ddof 0); a missing key counts 0.
+  * **Family on FRESHDEV.** K1, K2, K3 plus these three gives k = 6, **e(6) = 1.267**.
+  * **Evaluation.**
+    * Paired against K2, per lock stratum, reweighted to test: L = 297/400, false-lock share f = 0.84 (the 07:47 estimate). f = 0.5 and f = 1 are also reported.
+    * Coverage symmetry is reported for patent first.
+  * **Gate for a build.** All of these must hold:
+    1. On the LB, **V39f − V39e ≥ +0.008**. Without that, the locked stratum is not shown to transfer and nothing is built.
+    2. Best arm's test-reweighted lo90 > σ·e(6).
+    3. Class-2 Δ ≥ −0.003.
+    4. Patent coverage symmetry gap ≤ 10 pp (patent arms only).
+  * **After a build.**
+    * Label-free harm bound on the test output: rank-1 flips on locked lists against V39f, each priced as a true lock losing 1 − 1/(new rank of the old top).
+    * Release: COMPLETE, strict output audit, output bound > 0.005 against every scored output, reviewer GO, dry-run.
+  * **Name.** By the version rule: V40a if some V39x ≥ 0.390, otherwise the next V39 letter. Reserved in model_version_policy.json before the build.
+  * **Build path for patents.** The generator notebook is extended with CID-Patent.gz (by link + md5, 6.6 GB). Node2 parity is required on all panel keys, as for synonyms (258,459/258,459).
