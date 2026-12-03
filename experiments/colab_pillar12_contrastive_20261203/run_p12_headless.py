@@ -9,8 +9,11 @@ run without a browser or to make the result fold-safe and interpretable:
 
 1. No drive.mount / Colab Secrets (they need a browser). Outputs go to /content/p12/out;
    the token is read from /root/.kaggle/access_token (uploaded chmod 600).
-2. Fold-safe exclusion = FPNet-v7 manifest (sha 0c1b5b28..., 3,110 identities)
-   UNION the notebook's ingest_lib rule; trainset sha 9423f90e... asserted.
+2. Fold-safe exclusion = FPNet-v7 manifest (sha 0c1b5b28..., 3,110 identities);
+   trainset sha 9423f90e... asserted. EXCL_MODE=union additionally drops the
+   notebook's ingest_lib rule (enveda-np-examples, enveda-180: 183k identities,
+   every timsTOF spectrum) from TRAINING only; eval queries and candidates are the
+   same manifest-clean universe in both modes, so the two arms are comparable.
 3. Hard negatives are drawn from train molecules only (the notebook also drew
    held-out validation molecules as negatives).
 4. In-batch false negatives (same molecule twice in a batch, or a hard negative
@@ -24,7 +27,8 @@ run without a browser or to make the result fold-safe and interpretable:
 8. Reports a random-rank baseline on the same isomer groups and a train-probe
    metric for the train/validation gap.
 
-Environment: SMOKE=1 (2% of identities, 1 epoch), EPOCHS (default 24), MAX_HOURS.
+Environment: SMOKE=1 (2% of identities, 1 epoch), EPOCHS (default 24), MAX_HOURS,
+EXCL_MODE=manifest|union (default manifest).
 No Kaggle dataset is created here.
 """
 import os, sys, json, time, math, hashlib, subprocess, zipfile, gc
@@ -34,13 +38,15 @@ from concurrent.futures import ProcessPoolExecutor
 
 T0 = time.monotonic()
 SMOKE = os.environ.get('SMOKE', '0') == '1'
+EXCL_MODE = os.environ.get('EXCL_MODE', 'manifest')
+assert EXCL_MODE in ('manifest', 'union')
 EPOCHS = int(os.environ.get('EPOCHS', '1' if SMOKE else '24'))
 MAX_HOURS = float(os.environ.get('MAX_HOURS', '10'))
 SEED = 20261203
 
 WORK = Path('/content/p12')
 DATA = WORK / 'data'
-OUT = WORK / ('out_smoke' if SMOKE else 'out')
+OUT = WORK / (('out_smoke_' if SMOKE else 'out_') + EXCL_MODE)
 for d in (DATA, OUT):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -114,12 +120,12 @@ meta = meta.filter(pl.col('inchikey14').is_not_null() & pl.col('normalized_smile
 lib_counts = meta.group_by('ingest_lib').len().sort('len', descending=True)
 ENVEDA_LIBS = {'enveda-np-examples', 'enveda-180'}
 ingest_ids = set(meta.filter(pl.col('ingest_lib').is_in(list(ENVEDA_LIBS)))['inchikey14'].unique().to_list())
-excl_ids = manifest_ids | ingest_ids
+excl_ids = manifest_ids  # eval universe; union mode filters training rows below
 log(stage='exclusion', has_instrument_type=HAS_INS,
     ingest_libs_present=[r for r in lib_counts['ingest_lib'].to_list() if r and 'enveda' in str(r).lower()],
     n_libs=lib_counts.height, manifest=len(manifest_ids), ingest_rule=len(ingest_ids),
     overlap=len(manifest_ids & ingest_ids), ingest_not_in_manifest=len(ingest_ids - manifest_ids),
-    manifest_not_in_ingest=len(manifest_ids - ingest_ids), union=len(excl_ids))
+    manifest_not_in_ingest=len(manifest_ids - ingest_ids), union=len(manifest_ids | ingest_ids), mode=EXCL_MODE)
 clean = meta.filter(~pl.col('inchikey14').is_in(list(excl_ids)))
 if SMOKE:
     keep = {k for k in clean['inchikey14'].unique().to_list() if h64(k + 'smoke') % 50 == 0}
@@ -187,14 +193,20 @@ log(stage='fingerprints', molecules=NMOL, parse_fail=int((~ok_arr).sum()))
 val_keys = {k for k in mol_keys if h64(k + 'fpval') % 100 < 3}
 sel_keys = {k for k in val_keys if h64(k + 'fpval_select_20261128') % 2 == 0}
 rep_keys = val_keys - sel_keys
-probe_keys = {k for k in mol_keys if k not in val_keys and h64(k + 'trainprobe') % 100 < 2}
+probe_keys = {k for k in mol_keys if k not in val_keys and h64(k + 'trainprobe') % 100 < 2
+              and not (EXCL_MODE == 'union' and k in ingest_ids)}
 assert sel_keys and rep_keys and not (sel_keys & rep_keys)
 is_val_mol = np.zeros(NMOL, bool); is_sel_mol = np.zeros(NMOL, bool); is_rep_mol = np.zeros(NMOL, bool)
 is_probe_mol = np.zeros(NMOL, bool)
+is_ingest_mol = np.zeros(NMOL, bool)
+for k in ingest_ids:
+    if k in ik_to_mol_idx: is_ingest_mol[ik_to_mol_idx[k]] = True
 for k in val_keys: is_val_mol[ik_to_mol_idx[k]] = True
 for k in sel_keys: is_sel_mol[ik_to_mol_idx[k]] = True
 for k in rep_keys: is_rep_mol[ik_to_mol_idx[k]] = True
 for k in probe_keys: is_probe_mol[ik_to_mol_idx[k]] = True
+is_trainable_mol = ~is_val_mol & ~(is_ingest_mol if EXCL_MODE == 'union' else np.zeros(NMOL, bool))
+assert not (is_trainable_mol & is_val_mol).any()
 
 formula_to_mols = {}
 for i, fm in enumerate(mol_formulas):
@@ -203,7 +215,7 @@ for i, fm in enumerate(mol_formulas):
 # train-only groups for hard-negative sampling (CSR)
 tr_groups = {}
 for i, fm in enumerate(mol_formulas):
-    if fm and not is_val_mol[i]:
+    if fm and is_trainable_mol[i]:
         tr_groups.setdefault(fm, []).append(i)
 members, g_start, g_len = [], np.zeros(NMOL, np.int64), np.zeros(NMOL, np.int64)
 for fm, ms in tr_groups.items():
@@ -301,7 +313,7 @@ for batch in pq.ParquetFile(TRAIN_PQ).iter_batches(batch_size=65536,
 assert j == n_all
 okspec = K_all >= 3
 is_val_row = is_val_mol[mol_all]
-tr_ix = np.flatnonzero(okspec & ~is_val_row)
+tr_ix = np.flatnonzero(okspec & is_trainable_mol[mol_all])
 sel_ix = np.flatnonzero(okspec & is_sel_mol[mol_all])
 rep_ix = np.flatnonzero(okspec & is_rep_mol[mol_all])
 probe_ix = np.flatnonzero(okspec & is_probe_mol[mol_all])
@@ -461,7 +473,8 @@ def eval_isomer_mrr(model, ev):
     return {'mrr25': float(np.mean(mrr)), 'top1': float(np.mean(t1)), 'top5': float(np.mean(t5)), 'n': len(mrr)}
 
 
-EV = {'select': build_eval(sel_ix), 'report': build_eval(rep_ix), 'trainprobe': build_eval(probe_ix)}
+EV = {'select': build_eval(sel_ix), 'report': build_eval(rep_ix), 'trainprobe': build_eval(probe_ix),
+      'report_timstof': build_eval(rep_ix[ins_all[rep_ix] == 0])}
 log(stage='eval_sets', **{k: {kk: v[kk] for kk in ('n', 'median_group', 'mean_group', 'random_mrr25')} for k, v in EV.items()})
 
 model = SpecMolBiEnc().to(dev)
@@ -519,7 +532,7 @@ for ep in range(start_ep, EPOCHS + 1):
     rec = {'epoch': ep, 'loss': round(loss_sum / n_samp, 4), 'masked_fn_per_batch': round(masked_sum / n_samp, 2),
            'hard_per_batch': round(hard_sum / n_samp, 1), 'select': res['select'], 'trainprobe': res['trainprobe'],
            'train_sec': round(t_train, 1), 'epoch_sec': round(time.monotonic() - t_ep, 1),
-           'logit_scale': round(float(model.logit_scale.exp()), 2)}
+           'logit_scale': round(float(model.logit_scale.detach().exp()), 2)}
     history.append(rec); log(stage='epoch', **rec)
     if res['select']['mrr25'] > best:
         best = res['select']['mrr25']
@@ -533,16 +546,16 @@ for ep in range(start_ep, EPOCHS + 1):
 # ---------------------------------------------------------------- final report + export
 ck_best = torch.load(CKPT_BEST, map_location=dev, weights_only=False)
 model.load_state_dict(ck_best['model'])
-final = {k: eval_isomer_mrr(model, EV[k]) for k in ('select', 'report', 'trainprobe')}
+final = {k: eval_isomer_mrr(model, EV[k]) for k in ('select', 'report', 'report_timstof', 'trainprobe') if EV[k]['n'] > 0}
 gap = ((final['trainprobe']['mrr25'] - final['report']['mrr25']) / final['trainprobe']['mrr25']
        if final['trainprobe']['mrr25'] > 0 else None)
 EXPORT = OUT / 'export'
 EXPORT.mkdir(exist_ok=True)
 out_pt = EXPORT / 'contrastive_scorer.pt'
 torch.save({k: (v.cpu() if hasattr(v, 'cpu') else v) for k, v in ck_best.items()} | {'model': {k: v.cpu() for k, v in ck_best['model'].items()}}, out_pt)
-(EXPORT / 'excluded_identities.json').write_text(json.dumps(sorted(excl_ids)))
+(EXPORT / 'excluded_identities.json').write_text(json.dumps(sorted(manifest_ids | ingest_ids if EXCL_MODE == 'union' else manifest_ids)))
 verdict = {
-    'run': 'p12_contrastive_headless', 'smoke': SMOKE, 'gpu': GPU_NAME, 'epochs_run': len(history),
+    'run': 'p12_contrastive_headless', 'smoke': SMOKE, 'excl_mode': EXCL_MODE, 'train_spectra': int(len(tr_ix)), 'gpu': GPU_NAME, 'epochs_run': len(history),
     'epochs_planned': EPOCHS, 'best_epoch': int(ck_best['epoch']),
     'final': final, 'random_baseline_mrr25': {k: EV[k]['random_mrr25'] for k in EV},
     'eval_groups': {k: {kk: EV[k][kk] for kk in ('n', 'median_group', 'mean_group')} for k in EV},
@@ -551,7 +564,8 @@ verdict = {
     'hashes': {'trainset': train_sha, 'exclusion_manifest': excl_sha, 'script': script_sha,
                'source_notebook': NOTEBOOK_SHA, 'contrastive_scorer_pt': sha256_file(out_pt),
                'excluded_identities_union': sha256_file(EXPORT / 'excluded_identities.json')},
-    'exclusions': {'manifest': len(manifest_ids), 'ingest_rule': len(ingest_ids), 'union': len(excl_ids)},
+    'exclusions': {'manifest': len(manifest_ids), 'ingest_rule': len(ingest_ids), 'union': len(manifest_ids | ingest_ids),
+                   'train_filter': 'manifest + ingest_lib rule' if EXCL_MODE == 'union' else 'manifest'},
     'arch': {'name': 'SpecMolBiEnc', 'nbits': NBITS_TOTAL, 'd': 512, 'layers': 6, 'heads': 8, 'emb_dim': 512,
              'max_peaks': MAX_PEAKS, 'adducts': ADDUCT_LIST, 'params_m': round(n_params / 1e6, 2)},
     'wall_hours': round((time.monotonic() - T0) / 3600, 3),

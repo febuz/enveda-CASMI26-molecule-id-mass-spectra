@@ -16,7 +16,7 @@ Registered 2026-12-03 (UTC), before any full-run result. Issue #15.
 
 | # | Change | Why |
 |---|---|---|
-| 1 | Exclusions are the FPNet-v7 manifest (`0c1b5b28…`, 3,110 identities) ∪ the notebook's `ingest_lib ∈ {enveda-np-examples, enveda-180}` rule. The trainset sha `9423f90e…` is asserted | The notebook claims "exactly like FPNet-v7" but only uses the `ingest_lib` rule. The run logs both set sizes and their overlap |
+| 1 | Exclusions are the FPNet-v7 manifest (`0c1b5b28…`, 3,110 identities). The trainset sha `9423f90e…` is asserted. Arm B (below) also drops the notebook's `ingest_lib` rule from training | The notebook claims "exactly like FPNet-v7" but uses only the `ingest_lib` rule, which is a different and much larger set (amendment 1) |
 | 2 | Hard negatives come from train molecules only | The notebook sampled held-out validation molecules as negatives |
 | 3 | In-batch false negatives are masked out of both cross-entropies: a molecule twice in a batch, or a hard negative equal to another row's positive | Otherwise the loss pushes a spectrum away from its own structure |
 | 4 | Checkpoint selection uses the `fpval_select_20261128` half of the 3% `fpval` split. The other half is reported | The notebook selects and reports on the same 3% |
@@ -48,3 +48,28 @@ Registered 2026-12-03 (UTC), before any full-run result. Issue #15.
 - **Hardware:** Colab A100-80GB high-RAM (session `p12-gpu`), via the `colab` CLI. The token goes on the VM as a chmod 600 file.
 - **Order:** a smoke run (2% of identities, 1 epoch) first. The epoch count for the full run is then set from the measured epoch time and the compute-unit balance (124 CU at start).
 - **Outputs:** downloaded to `reports/colab_pillar12_contrastive_20261203/`.
+
+## Amendment 1 (2026-12-03, after the smoke run, before any full-run result)
+
+**Smoke finding** (2% of identities, 1 epoch, runner `aae265e3`):
+- The notebook's `ingest_lib ∈ {enveda-np-examples, enveda-180}` rule excludes **183,191 identities**. The FPNet-v7 manifest excludes 3,110; the overlap is 110.
+- Together the two leave 1,208,181 of 2,539,608 rows and **zero timsTOF spectra** (instrument family 0 = 0). FPNet v7 trained on 2,320,687 spectra.
+- So the notebook as written would train a scorer that never sees the test instrument, and it is not "exactly like FPNet-v7".
+
+**Panel check:**
+- NP-DEV: 324/324 keys are in the manifest (`experiments/candidate_expansion/t9_np_dev_keys.json`).
+- FRESHDEV: 300/300 were verified with this manifest in `reports/v25_freshdev_transfer_20261126/v25_freshdev_e2e_verdict.json` (identity set `77471c6c…`).
+- CONFIRM-200 membership was not re-checked here.
+- The enveda-180 identities are in training in arm A. A scorer from arm A must therefore not be used on an enveda-180 harness.
+
+**Two arms** on the same A100, run concurrently. Runner `592d726c`, switch `EXCL_MODE`.
+
+| Arm | Training rows | Status |
+|---|---|---|
+| **A: `manifest`** | every manifest-clean row, the FPNet-v7 lineage | primary |
+| **B: `union`** | arm A minus every identity matched by the notebook's `ingest_lib` rule | the notebook's intent taken literally; comparison arm |
+
+- **Shared evaluation.** Both arms compute fingerprints and evaluation groups on the same manifest-clean universe. The select, report and report-timsTOF queries and their candidates are identical, so the arms are directly comparable.
+- **New stratum `report_timstof`:** report-half queries, embedded from their timsTOF spectra only.
+- **Primary comparison:** arm A vs arm B on report-half and report-timsTOF MRR@25. A difference is reported as descriptive, with its n. The gates above are unchanged.
+- **Epochs:** 24 for both, unless the measured steady-state step time projects arm A past about 5 hours. In that case both arms use the same lower epoch count, fixed before the full run starts.
