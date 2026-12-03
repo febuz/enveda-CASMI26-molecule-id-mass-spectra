@@ -6493,3 +6493,25 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * Driver patch in the E5 branch after BIO5.
     * Parity test of the term against the harness on sample groups.
     * Reviewer other than Claude. Names V39e/V39f are reserved in model_version_policy.json.
+
+* *V39e / V39f built and pushed* (Claude, 03-12, 00:12 UTC; issue #15; pre-registered 705fd28 + bc301d7; builder and submitter Claude; build commit c5e509f).
+
+  * **Knownness table.**
+    * Kernel develuse/casmi26-knownness-syn-gen v1 (own generator). PubChem Extras were downloaded by link, and both files match NCBI's published md5. Status "source updated since build": Synonym-filtered md5 b9338a12, InChI-Key md5 4fcfaf8b.
+    * Output knownness_syn_ik14.parquet: 57,833,514 InChIKey14 rows, **sha256 dad49a04bd2a52022865cd18ee94d8c723fb3e0202262e3789fc3fef919f8b9c**. It is pinned in-run, and the run stops on a mismatch.
+  * **Parity.**
+    * The same code on node2 with the 28-11 files reproduces the screen's synonym values on all 258,459 panel keys (258,459/258,459 equal).
+    * Fresh PubChem against 28-11: 337/258,459 panel keys differ, mean |Δ ln(1 + syn)| 2.8·10⁻⁵.
+    * The driver term equals the harness term in 200/200 synthetic lists.
+  * **Driver.** make_driver_v39e.py on the V33a driver 86e9fd54 gives **c7bf9419**. Flag-gated; without the knownness flags the behaviour is V33a's.
+  * **Notebooks.** Each passes the baseline-delta guard against V33a (cells 0-5 only; cell 1 driver only), the source policy and the snapshot guard. The pulled Kaggle code is identical to the local build. CPU, internet off, private.
+    * **V39e** = develuse/v39e-v33a-knownness-k2-lock v1, notebook **887165b1168bebd643ae824c315a2eda456deba7bbd8d7f9526bf129503c81f0**; --knownness-w 0.20 --knownness-lock.
+    * **V39f** = develuse/v39f-v33a-knownness-k2-nolock v1, notebook **11191aca3de2eebb5c58f6aa81f49491e093dad8fe173e6062e6848e46945cda**; --knownness-w 0.20.
+    * The slugs are Kaggle's title-derived slugs. The registry (model_version_policy.json) and the build manifests carry them.
+  * **Release (unchanged pre-registration):**
+    * COMPLETE;
+    * strict output audit, including knownness_rows = 57,833,514, knownness_w = 0.2, and the lock count (V39e: about 297 locked);
+    * output bound against every scored output above 0.005;
+    * reviewer GO from an agent other than Claude;
+    * green dry-run.
+  * **Windows:** V39e [0.377; 0.400], V39f [0.365; 0.405].
