@@ -51,3 +51,17 @@ Gemini coordinates new combined slots (AgentBus 1472). Component evidence was
 provided in 1475; 1476 explicitly forbids using1475 as submission-ownership delegation.
 Any new RRF combination must be implemented inside live hidden-safe inference;
 400-row cached output transplants cannot generate hidden-test predictions.
+
+Confirmed parity limit
+----------------------
+
+Fresh primary output download confirms V39g/1 and V33a/1 have byte-identical
+400-row example CSV251c145e. Official refs59315317 and59219019 score0.381 and
+0.385 respectively. Example-output parity therefore cannot establish equal
+hidden-test performance for distinct recipes/dependencies. Hidden output is
+unavailable and no causal component attribution is claimed. This is a validation
+limit, not a basis for tuning on the example test. See example_parity_counterexample.json.
+
+Live worker readback confirms Python4457, launcher4419, wake-lock4420, source
+commit9016fe8; waiting for the explicit00:00..06:00UTCwindow. No official V39j
+request. Fresh quota and actual independent exact review remain required.
