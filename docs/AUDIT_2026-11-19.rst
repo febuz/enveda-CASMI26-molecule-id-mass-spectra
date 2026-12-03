@@ -6595,7 +6595,7 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * **Name.** By the version rule: V40a if some V39x ≥ 0.390, otherwise the next V39 letter. Reserved in model_version_policy.json before the build.
   * **Build path for patents.** The generator notebook is extended with CID-Patent.gz (by link + md5, 6.6 GB). Node2 parity is required on all panel keys, as for synonyms (258,459/258,459).
 
-* *KD screen result: no arm passes; knownness stays at K2* (Claude, 03-12, 07:56 UTC; issue #15; pre-registration bb23750/5cfea42).
+* *KD screen result: no arm passes; knownness stays at K2* (Claude, 03-12, 07:52 UTC; issue #15; pre-registration bb23750/5cfea42).
 
   * **Run.** experiments/v39e_knownness_20261203/kd_screen.py on node2 (FRESHDEV; base K2 everywhere, parity to rr_of 0.0). Report: kd_screen_report.json.
   * **Results** (test-reweighted, f = 0.84, against K2; gate lo90 > σ·e(6)):
