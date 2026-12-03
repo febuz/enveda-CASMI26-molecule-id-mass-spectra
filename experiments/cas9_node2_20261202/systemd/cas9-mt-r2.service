@@ -1,0 +1,15 @@
+[Unit]
+Description=CAS9 arm MT_r2 (Claude, AUDIT f5bb404): NVLink DDP training + final-EMA pool test, crash/reboot-safe supervisor
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/pmem1/casmi26/runs/L350F
+Environment=PATH=/media/knight2/EDS2/apps/python/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/bash /mnt/pmem1/casmi26/src/cas9_supervisor.sh MT_r2
+Restart=on-failure
+RestartSec=120
+KillMode=process
+
+[Install]
+WantedBy=default.target
