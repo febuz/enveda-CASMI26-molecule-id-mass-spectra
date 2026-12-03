@@ -53,12 +53,10 @@ nb['cells'][0]['source']=['# V39j: V33a + low-risk FP/VT, frozen-source release\
 for c in nb['cells']:
  if c['cell_type']=='code':
   src=''.join(c['source']);ast.parse(src);c['execution_count']=None;c['outputs']=[]
-# Bind output to the completed, unsubmitted parent's exact CSV; any semantic drift stops release.
-end="\nassert hashlib.file_digest((WORK/'submission.csv').open('rb'),'sha256').hexdigest()=='e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3','Source-hardening rerun differs from reviewed parent; investigate before release'\n"
-nb['cells'][-1]['source']=(''.join(nb['cells'][-1]['source'])+end).splitlines(True)
+# Known-example CSV parity belongs in external release audits, never in hidden inference.
 (FOLDER/'notebook.ipynb').write_text(json.dumps(nb))
 (FOLDER/'kernel-metadata.json').write_text(json.dumps(meta,indent=2))
 regbytes=(json.dumps(registry,indent=1)+'\n').encode();(FOLDER/'source_registry.json').write_bytes(regbytes)
 sha=hashlib.sha256((FOLDER/'notebook.ipynb').read_bytes()).hexdigest()
-manifest={'candidate':'V39j-V33a-VT-Frozen-Sources','builder':'codex','generated_notebook_sha256':sha,'kernel_slug':SLUG,'parent_kernel':'develuse/casmi26-v39i-v33a-lowrisk-vt-fastv2/1','parent_generated_notebook_sha256':'9ee75521e219b259eec5c47ec21d1a0a3ce171dd2bb483b423d8897f0dd165e6','registry_sha256':hashlib.sha256(regbytes).hexdigest(),'registry_path':str((FOLDER/'source_registry.json').relative_to(ROOT)),'expected_parent_submission_sha256':'e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3','release_scope':'source/byte hardening of an unsubmitted existing model recipe; no scored replay or new OOF tuning','preregistered_public_window':[.35,.43],'window_kind':'broad diagnostic interval, not calibrated prediction'}
+manifest={'candidate':'V39j-V33a-VT-Frozen-Sources','builder':'codex','kernel_version':2,'generated_notebook_sha256':sha,'kernel_slug':SLUG,'parent_kernel':'develuse/casmi26-v39i-v33a-lowrisk-vt-fastv2/1','parent_generated_notebook_sha256':'9ee75521e219b259eec5c47ec21d1a0a3ce171dd2bb483b423d8897f0dd165e6','registry_sha256':hashlib.sha256(regbytes).hexdigest(),'registry_path':str((FOLDER/'source_registry.json').relative_to(ROOT)),'expected_parent_submission_sha256':'e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3','release_scope':'source/byte hardening of an unsubmitted existing model recipe; no scored replay or new OOF tuning','preregistered_public_window':[.35,.43],'window_kind':'broad diagnostic interval, not calibrated prediction'}
 (FOLDER/'build_manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps(manifest,indent=2))

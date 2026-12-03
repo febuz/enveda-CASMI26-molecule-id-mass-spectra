@@ -15,17 +15,17 @@ api=KaggleApi();api.authenticate()
 last_dry=0;dry_pass=False;last_error=None
 while True:
  now=datetime.now(timezone.utc)
- state={'utc':now.isoformat(),'pid':os.getpid(),'kernel':'develuse/'+SLUG+'/1','independent_review_present':REVIEW.is_file(),'dry_run_passed':dry_pass,'official_submission':False}
+ state={'utc':now.isoformat(),'pid':os.getpid(),'kernel':'develuse/'+SLUG+'/2','independent_review_present':REVIEW.is_file(),'dry_run_passed':dry_pass,'official_submission':False}
  if now.strftime('%Y-%m-%d')!='2026-12-03' or now.hour==23 and now.minute>=45:
   state['status']='expired_no_automatic_next_day_submission';STATE.write_text(json.dumps(state,indent=2));break
  try:
-  k=api.kernels_status('develuse/'+SLUG+'/1');status=str(k.status).split('.')[-1];state['kernel_status']=status
+  k=api.kernels_status('develuse/'+SLUG+'/2');status=str(k.status).split('.')[-1];state['kernel_status']=status
   if status in ['ERROR','CANCELLED','CANCELED']:
    state['status']='kernel_failed_no_live_request';STATE.write_text(json.dumps(state,indent=2));break
   if status=='COMPLETE':
    dest=REPORT/'v39j_output';dest.mkdir(exist_ok=True)
    if not (dest/'submission.csv').is_file():
-    api.kernels_output('develuse/'+SLUG+'/1',path=str(dest),file_pattern=r'(^|/)(submission.csv|submission_audit.json|molecule_detail.jsonl|approved_source_hashes.json|source_policy_report.json)$',quiet=True)
+    api.kernels_output('develuse/'+SLUG+'/2',path=str(dest),file_pattern=r'(^|/)(submission.csv|submission_audit.json|molecule_detail.jsonl|approved_source_hashes.json|source_policy_report.json)$',quiet=True)
    actual=hashlib.sha256((dest/'submission.csv').read_bytes()).hexdigest()
    assert actual==EXPECTED,'Output parity failed; no live request'
    state['submission_sha256']=actual
@@ -47,7 +47,7 @@ while True:
      result=subprocess.run([sys.executable,str(ROOT/'experiments/last_slot_20261203/release_v39j.py'),'--execute','--review',str(REVIEW)],cwd=ROOT,text=True,capture_output=True,timeout=2400)
      (REPORT/'guard_live_release.log').write_text(result.stdout+'\n'+result.stderr)
      state['release_process_returncode']=result.returncode
-     receipt=Path.home()/'Documents/CASMI2026/reports/official_submission'/SLUG/'v1_request_receipt.json'
+     receipt=Path.home()/'Documents/CASMI2026/reports/official_submission'/SLUG/'v2_request_receipt.json'
      if receipt.is_file():
       rec=json.loads(receipt.read_text());state['submission_ref']=rec.get('submission_ref');state['official_submission']=bool(rec.get('submission_ref'))
       (REPORT/'official_request_receipt.json').write_bytes(receipt.read_bytes())

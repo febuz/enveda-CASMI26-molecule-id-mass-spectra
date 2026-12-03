@@ -11,7 +11,7 @@ if args.execute:
  review=json.loads(args.review.read_text());assert review.get('verdict')=='GO','Independent model review is not GO'
  assert review.get('reviewer') not in [None,'','codex',manifest['builder']],'Builder cannot review its own candidate'
  assert review.get('reviewer_agent_id'),'Independent review agent evidence is required'
- assert review.get('notebook_sha256')==sha and review.get('kernel_version')==1,'Review applies to another source/version'
+ assert review.get('notebook_sha256')==sha and review.get('kernel_version')==2,'Review applies to another source/version'
  assert review.get('source_conditions_passed') is True and review.get('output_audit_passed') is True
  assert review.get('diagnostic_information_gate_passed') is True
  assert review.get('submission_sha256')==manifest['expected_parent_submission_sha256']
@@ -31,7 +31,7 @@ if args.execute:
   old="'submit_own.py': 'e9b65d26'";new="'submit_own.py': 'a3eb168f'"
   assert old in ws or new in ws
   wrapper.write_text(ws.replace(old,new).replace('sha256 e9b65d26...', 'sha256 a3eb168f...'))
-argv=[sys.executable,str(ROOT/'tools/colab_guard.py'),'run','--','--agent','codex','--kernel','develuse/'+manifest['kernel_slug'],'--version','1','--winner','R+fp','--molecules','400','--expect-prior','--window','.35,.43','--authorization','Doe de eerste submissie voor de quantum competitie vandaag en ga dan verder met de open casmi submissie slots','--label','V39j-V33a-VT-Frozen-Sources']
+argv=[sys.executable,str(ROOT/'tools/colab_guard.py'),'run','--','--agent','codex','--kernel','develuse/'+manifest['kernel_slug'],'--version','2','--winner','R+fp','--molecules','400','--expect-prior','--window','.35,.43','--authorization','Doe de eerste submissie voor de quantum competitie vandaag en ga dan verder met de open casmi submissie slots','--label','V39j-V33a-VT-Frozen-Sources']
 if not args.execute:argv.append('--dry-run')
 result=subprocess.run(argv,cwd=ROOT)
 sys.exit(result.returncode)

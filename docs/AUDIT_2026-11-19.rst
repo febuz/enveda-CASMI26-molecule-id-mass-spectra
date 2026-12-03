@@ -6871,3 +6871,19 @@ Quantum59313697 is received. Readback also finds a separate worker's59313713,
 28seconds later; both are PENDING at the last readback. Coordination warning
 Bus1452 asks workers to avoid further duplicate first entries. No further quantum
 submission is made by this worker.
+
+
+2026-12-03 18:43 UTC — V39j v1 withdrawn before submission; v2 hidden-safe
+------------------------------------------------------------------------
+
+Builder correction: my appended unconditional example-CSV assertion in v1 would
+reject different hidden-test output. No live request was made. Watcher81704 and
+its launcher were stopped; v1 is ineligible. Version2 (not a new model major)
+removes that assertion entirely. The full inference cell now equals the parent.
+Known-example parity is checked ONLY outside inference by the release worker.
+Exact source41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533;
+Kaggle push confirms version2. All data/models/settings/source freezes unchanged.
+New exact Bus claim1455 supersedes the version1 claim. Review requirements and
+release wrapper bind version2; no prior review can authorize it. Full rerun
+started; independent model GO remains pending. Earlier v1 RUNNING evidence is
+historical and is superseded by worker_stopped_v1.json.

@@ -1,70 +1,59 @@
-V39j: final-slot source hardening of the unsubmitted V39i recipe
-==============================================================
+V39j version2: frozen-source release of the unsubmitted V39i recipe
+===================================================================
 
-Owner request: first quantum entry today, then continue open CASMI slots.
-Quantum ref59313697 is received/PENDING. CASMI has four official entries on
-3 December UTC; one shared slot remains. Best confirmed V33a .385; relative2%
-target .3927. Recent V39e/f/h and risky fusion: .354/.353/.379/.340. They do not
-unlock V40 and do not support tuning a popularity prior on reused FRESHDEV.
+Owner request: first quantum submission today, then continue open CASMI slots.
+Four official CASMI entries on3December UTC leave one shared slot. Best confirmed
+V33a is.385; the relative2% daily target is.3927. Today’s four scores are
+.354/.353/.379/.340. No official result unlocks V40. This is V39j, not V40.
 
-Candidate V39j is a Codex-authored release hardening of Gemini V39i/1, which has
-never been officially submitted. Inference modules, weights, feature definitions
-and numerical settings are unchanged. Fixes are complete attachment coverage in
-the frozen source registry, mandatory input-file hashes, explicit provenance of
-upstream MIT VT code, and omission of its unused runtime attachment. The NP panel
-is not an inference attachment. VTPID is a hashed provenance/alignment sidecar,
-not a parent-spectrum ranking feature. Source hardening claims no new OOF gain.
+Exact candidate: develuse/casmi26-v39j-v33a-vt-frozen-sources/2,
+notebook SHA25641f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533.
+Codex is builder and possible submitter; Gemini’s unsubmitted V39i/1 is credited
+as the parent. Every inference cell equals the parent. There is no retuning or
+new OOF/holdout gain. Differences are source hardening: complete frozen registry,
+mandatory external-input byte checks, pinned official wheel, and upstream MIT
+rebuild-code provenance. Its unused code runtime attachment is omitted. VTPID is
+a hashed provenance/alignment sidecar, not a parent-spectrum ranking feature.
+The NP benchmark is not an inference attachment. GNPS filtering excludes510rows,
+including the117GNPS-NIST14-MATCHES rows under the owner’s later decision.
 
-The full Kaggle CPU rerun must preserve all400 valid IDs, unique metric keys,
-zero degraded/full-limit paths and the exact unsubmitted parent CSV SHA256
+Full Kaggle CPU execution must complete with400 official IDs,25unique metric
+keys per row, zero degraded/full-limit paths and no pandas. Its commit CSV must
+match the unsubmitted parent hash
  e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3.
-A mismatch stops release for investigation; no accuracy inference follows from
-example-output parity. The source cell is pinned by generated notebook SHA256
-2fc55ea53ad6a6b8ef68902d69b0db9f0520a822d14da34a176a90cc2a7adb95.
+This known-example parity check is EXTERNAL to the notebook. Hidden inference
+recomputes on its actual inputs and is never compared with a known example CSV.
+Version1 had an incorrectly unconditional inline assertion; it was withdrawn and
+its watcher stopped before any official request. Version2 removes that assertion
+entirely. A review of version1 cannot authorize version2.
 
-Diagnostic interval [.35,.43] is deliberately broad and uncalibrated, not an
-expected improvement or .390 release promise. The official result measures the
-entire multi-source recipe; it cannot isolate VT, fold-safe FP or overlay effects.
-Output-information bounds are calculated independently on known comparator CSVs
-and describe visible-output differences only, not hidden-LB effects.
+Builder Colab diagnostic compares the expected parent output with8scored CSVs
+using RDKit2026.03.3: strip stereo, canonical tautomer, InChIKey14. All400ID and
+25unique-key contracts pass. Rank1 differs19/400 vs V33a and5/400 vs V39h. Every
+listed pair exceeds the.005 exclusion threshold for uninformative output changes.
+Coverage is these eight comparators, not all history. Public subset size124 is
+approximate; the reported bounds are maxima, never forecasts of score gains.
+Diagnostic interval[.35,.43] is broad and uncalibrated. The official recipe result
+cannot isolate effects of VT, FPNet or the overlays.
 
-Release requires exact independent model GO, all candidate-specific source
-conditions, an aged exact bus claim, fresh live quota and canonical Colab guard
-pass. The owner was asked to authorize a separate review agent; until a reply,
-no new subagent is spawned. Existing builders/reviewers were requested on Bus.
-The reviewer of this model may not submit it. Codex is the builder/possible
-submitter, not its independent model reviewer. No direct Kaggle submit fallback.
+Release requires actual independent exact model GO, all source-specific
+conditions, COMPLETE actual output audit, informative-output comparison and the
+canonical fresh claim/quota/dedup/lock/source gates. The model reviewer may not
+submit. Codex does not review its own model. Existing reviewers were requested;
+a separate-review-agent question is pending and no subagent authorization is
+inferred. The PENDING requirements template is not an approval.
 
-Canonical guard e9b65d26 is Claude's owner-authorized allowlist patch on bf1453de.
-Codex independently checked its exact bytes and nine remote synthetic regression
-cases. It enforces membership and receipt disclosure; source roles/conditions
-and a positive model GO remain separately required by this release procedure.
-The unchanged helper is9ba8893d; node2 stays off. Shared guard and VM wrapper
-hashes and the activation receipt are recorded. The unchanged historical
-canonical body is integrated with provenance; no model guard is weakened.
+Canonical e9b65d26 is Claude’s owner-authorized allowlist patch on bf1453de.
+Codex independently checked its bytes and9remote software membership/fail-closed
+cases. Helper9ba8893d is unchanged. node2 stays off; the owner-approved Colab CPU
+route is used. Proposal a3eb168f corrects only the live message: approved external
+inputs must not be described as own-only. All controls, lock, receipt statements
+and the API call are exact. Both message regressions passed remotely. The
+proposal is inactive until its exact bytes receive independent approval; the
+release wrapper checks the existing canonical SHA before activation.
 
-Additional exact release requirements
--------------------------------------
-
-Kaggle source readback matches all seven cells. The source byte gate has passed
-for all16 active pinned external files and the official wheel; full execution
-is still RUNNING. Builder Colab output comparison against eight scored variants
-uses metric InChIKey14 (RDKit2026.03.3, stereo stripped, canonical tautomer).
-Rank1 differs19/400 vs V33a and5/400 vs V39h; all listed comparisons exceed the
-.005 noninformative-output exclusion threshold. Public-subset124 is approximate;
-the bounds are maxima and cannot forecast a gain. This covers eight comparators,
-not every historical receipt, and must be checked by the independent reviewer.
-
-A message-only proposal a3eb168f corrects the canonical guard's misleading
-"zero-trust own inputs only" description when approved external inputs are used.
-All non-message statements, controls, receipts and the API call remain exact.
-It is NOT activated: live release additionally requires independent approval of
-this exact proposal. The release wrapper then verifies the existing canonical
-SHA before applying it and updating its pin; concurrent changes cause refusal.
-
-watch_release.py is a bounded resumable worker: status reads, completed-output
-parity check, canonical remote dry run and waiting for an actual independent GO.
-It never creates a reviewer or a GO; no subagent authorization is inferred.
-A single live attempt can run only through release_v39j.py with every review
-field matching. Network/receipt ambiguity is not retried. Deadline23:45UTC on
-3December, so it cannot consume a next-day slot automatically.
+watch_release.py polls status, checks completed commit CSV parity, runs the
+canonical Colab dry run and waits for an actual exact independent GO. It creates
+neither a reviewer nor a GO. A single live attempt can run only through
+release_v39j.py with every required review field matching. Receipt ambiguity is
+not retried. Deadline23:45UTC today prevents use of tomorrow’s quota.
