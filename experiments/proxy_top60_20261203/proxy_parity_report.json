@@ -1,0 +1,67 @@
+{
+ "what": "Kaggle top-60 FRESHDEV proxy parity (AUDIT e135104)",
+ "inputs_sha256": {
+  "v35_base.parquet": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+  "m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+  "m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+  "knownness_syn_ik14.parquet": "dad49a04bd2a52022865cd18ee94d8c723fb3e0202262e3789fc3fef919f8b9c"
+ },
+ "groups": 600,
+ "knownness_keys_found": 11152,
+ "candidates": 17725,
+ "bio5_nonzero_share": 0.0202,
+ "wcomp_level": {
+  "P0": 0.32552,
+  "P1": 0.33171,
+  "P2": 0.348
+ },
+ "P1_vs_P0": {
+  "d_wcomp": 0.00619,
+  "lo90": 0.00217,
+  "hi90": 0.01054,
+  "d_class": {
+   "class2": 0.00519,
+   "class3": 0.00938
+  },
+  "n": {
+   "class2": 300,
+   "class3": 300
+  }
+ },
+ "P2_vs_P1": {
+  "d_wcomp": 0.01629,
+  "lo90": 0.00829,
+  "hi90": 0.02445,
+  "d_class": {
+   "class2": 0.0173,
+   "class3": 0.02333
+  },
+  "n": {
+   "class2": 300,
+   "class3": 300
+  }
+ },
+ "P2_vs_P0": {
+  "d_wcomp": 0.02249,
+  "lo90": 0.01403,
+  "hi90": 0.0312,
+  "d_class": {
+   "class2": 0.02248,
+   "class3": 0.03271
+  },
+  "n": {
+   "class2": 300,
+   "class3": 300
+  }
+ },
+ "gate": {
+  "bio5_target": 0.0054,
+  "k2_target": 0.0236,
+  "tol": 0.004,
+  "bio5_ok": true,
+  "k2_ok": false,
+  "usable_for_selection": false
+ },
+ "seconds": 6.8,
+ "pandas_imported": false
+}

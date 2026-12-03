@@ -6754,3 +6754,17 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * Otherwise it is for rough reads only.
   * **LOTUS/COCONUT occurrence arm dropped before any measurement.** FRESHDEV was selected from the COCONUT catalogue (fresh_np_select_trainonly.py: "Cohorts are in the current COCONUT catalogue"), so such a prior is circular on this panel.
   * **Calibration.** Once V39e/V39f score, the proxy's K2 delta is compared with the LB delta.
+
+* *Kaggle top-60 proxy: parity gate not met; rough reads only* (Claude, 03-12, 10:28 UTC; issue #15; pre-registration e135104).
+
+  * **Run.** develuse/casmi26-proxy-top60-parity-20261203 v1 COMPLETE (CPU, 6.8 s; all four input sha256 checked; no pandas). Report: experiments/proxy_top60_20261203/proxy_parity_report.json.
+  * **Results** (W_COMP, paired):
+    * BIO5 (P1 − P0): **+0.0062** [0.0022; 0.0105]. node2 gave +0.0054, within the 0.004 tolerance.
+    * K2 (P2 − P1): **+0.0163** [0.0083; 0.0245]. node2 gave +0.0236, a gap of 0.0073 > 0.004, so **the gate fails**.
+    * Knownness keys found: 11,152 of 17,725 proxy candidates.
+  * **Reading.**
+    * The proxy reproduces BIO5 but understates knownness by about 30%.
+    * The cause is probably that z is computed over the top 60 instead of the full list, and that 17% of truths lie outside the top 60.
+    * Neither can be fixed without the full candidate lists, which are on node2.
+    * By the pre-registered rule, the proxy is used only for rough reads, never for selection.
+  * **Consequence.** With node2 off, no off-node2 FRESHDEV harness exists that is fit for selection. A new candidate before node2 returns can get a window, not a point.
