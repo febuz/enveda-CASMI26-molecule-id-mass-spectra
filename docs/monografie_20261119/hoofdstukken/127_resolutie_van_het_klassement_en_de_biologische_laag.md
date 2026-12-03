@@ -225,6 +225,61 @@ In twee dagen gingen acht lagen met een offline winst naar het klassement. Elke 
 
 **Het doel > 0,40 op 2 december: niet gehaald.** Alle vijf slots van 2 december zijn gebruikt. V28b (0,378), V36e (0,384), V39a (0,380), V39b (0,377) en V39c (0,379) kwamen geen van alle boven V33a (0,385), dat de beste stand blijft. Juist de kandidaat met de hoogste FRESHDEV-winst verloor het meest na V39b. Dat past bij bevinding 4 en weerlegt haar niet. De versiereeks blijft V39 (hoofdstuk 128).
 
+## Wat 3 december toevoegt: bekendheid, vergrendelde lijsten en zelf-matches
+
+### De bekendheidsterm
+
+Na BIO5 krijgt elke kandidaat binnen zijn lijst een bonus voor hoe bekend de structuur is:
+
+$$S'_c = S_c + w\, z\big(\ln(1+n_{syn}(c))\big),$$
+
+met $n_{syn}$ het aantal gefilterde PubChem-synoniemen, opgeteld over alle CID's met dezelfde InChIKey14, en $z$ gestandaardiseerd over de volledige lijst (ddof 0). Een ontbrekende sleutel telt als 0 synoniemen. De tabel komt uit een eigen generatornotebook dat de PubChem-Extras via link en md5 ophaalt: 57.833.514 sleutels, sha256 dad49a04… Drie armen waren vooraf vastgelegd ($k = 3$): K1 ($w = 0{,}10$), K2 ($w = 0{,}20$) en K3 (0,10 synoniemen + 0,05 patenten + 0,05 Wikidata). Op FRESHDEV gaven ze ΔW_COMP +0,014, **+0,023** en +0,018. K2 haalde de poort ruim: lo90 0,0137 tegen $\sigma\,e(3) = 0{,}0048$.
+
+### Vergrendelde lijsten: FRESHDEV kent alleen valse vergrendelingen
+
+De driver noemt een lijst *vergrendeld* als zijn top-1 na BIO5 een bibliotheekhit heeft met $d_{max} \ge 0{,}7$. Op de test geldt dat voor 297 van de 400 lijsten, op FRESHDEV maar voor 12–15%. V39e past de term alleen toe op onvergrendelde lijsten, V39f op alle lijsten.
+
+Een uitsplitsing per stratum (experiments/v39e_knownness_20261203/v39e_strat.py, AUDIT 37e7bec) leverde de bevinding van de dag. **Op FRESHDEV staat in geen enkele vergrendelde lijst de juiste structuur op rang 1 (0/36 in klasse 2, 0/46 in klasse 3).** Dat volgt uit de constructie: FRESHDEV-identiteiten zitten niet in de bibliotheek. FRESHDEV zegt dus niets over terechte vergrendelingen. Op valse vergrendelingen wint K2 het meest: +0,026 en +0,056 per lijst in klasse 2 en 3, tegen +0,023 en +0,029 op onvergrendelde lijsten.
+
+**Hoeveel testvergrendelingen zijn vals?** Stel dat een terechte vergrendeling RR 1 heeft en een valse de FRESHDEV-MRR $m_F = 0{,}233$. Stel verder dat de testlijsten zonder vergrendeling een MRR $m_U$ tussen 0,40 en 0,48 hebben (FRESHDEV: 0,477). Met het vergrendelde aandeel $L = 297/400$ en LB(V33a) = 0,385 volgt
+
+$$m_L = \frac{0{,}385 - (1-L)\,m_U}{L} \approx 0{,}35\text{–}0{,}38, \qquad f = \frac{1 - m_L}{1 - m_F} \approx 0{,}81\text{–}0{,}84 .$$
+
+Ongeveer vier op de vijf vergrendelingen op de test zijn dus vermoedelijk vals. De herwogen voorspelling is
+
+$$\Delta_{test} = \sum_{k} \alpha_k \big[L\, f\, \Delta_{k,\text{vals}} + (1-L)\, \Delta_{k,\text{open}}\big].$$
+
+Vooraf vastgelegd, voordat een van beide scoorde:
+
+| Inzending | Wat verandert | R_F (ongecorrigeerd) | Na selectie en foutgeschiedenis |
+|---|---|---|---|
+| V39e | alleen de 103 onvergrendelde lijsten | 0,390 [0,387; 0,392] | ≈ 0,380–0,386 |
+| V39f | alle lijsten | 0,410 bij $f = 0{,}84$ (0,402 bij $f = 0{,}5$) | ≈ 0,395–0,406 |
+
+**Schade op terechte vergrendelingen, zonder labels begrensd.** V39f verandert rang 1 in maar 3 van de 297 vergrendelde lijsten. De oude top-1 staat daarna op rang 2, 3 en 2. Waren alle drie terecht, dan kost dat hooguit $(\tfrac12 + \tfrac23 + \tfrac12)/400 \approx 0{,}004$. Deze grens komt uit de testuitvoer zelf en is voor elke variant zonder labels te berekenen.
+
+**Lezing van het paar.** V39f − V39e ≥ +0,008 (één publiek molecuul) steunt de lezing dat de vergrendelde laag de hefboom is: ongeveer 74% van de test. Een verschil ≤ 0 betekent dat het FRESHDEV-stratum niet overdraagt.
+
+### Dosis en patenten: het optimum ligt bij 0,20
+
+Vooraf vastgelegd met $k = 6$ in de familie en $e(6) = 1{,}267$ (AUDIT bb23750). Drie armen bovenop K2, herwogen naar de test bij $f = 0{,}84$:
+
+| Arm | Δ | lo90 | Klasse 2 |
+|---|---|---|---|
+| KD1: synoniemen 0,30 | −0,0015 | −0,0095 | −0,008 |
+| KD2: synoniemen 0,20 + patenten 0,10 | +0,0031 | −0,0071 | −0,004 |
+| KD3: synoniemen 0,30 + patenten 0,10 | +0,0042 | −0,0080 | −0,020 |
+
+Geen arm haalt de poort. De dosis-respons stijgt van 0,10 naar 0,20 en is daarna vlak. Patenten voegen vooral variantie toe en meten grotendeels hetzelfde als synoniemen. Daarmee vervalt een bekendheidsbouw voor 4 december, wat het klassement ook zegt. Het eigen populariteitsprior bevat PMID's al ($\ln(1+\text{SID}) + \ln(1+\text{PMID})$), dus een PMID-arm zou vooral dubbel tellen.
+
+### Zelf-matches bij externe spectrabibliotheken
+
+V39g (gemini) zet een structuur op rang 1 als een extern spectrum met dezelfde massa een cosinus ≥ 0,80 haalt. Het externe spectrum komt uit MassBank 2026.11 of GNPS-MULTIPLEX. Op FRESHDEV gaf dat +0,046 (44 winst, 2 verlies).
+
+De wedstrijdtraining bevat zelf echter 101.727 MassBank- en 220.849 GNPS-spectra. Van de 300 FRESHDEV-sleutels staan er 101 in de externe bibliotheek. Bij 91 daarvan is een extern spectrum vrijwel identiek (cosinus ≥ 0,99) aan een trainingsspectrum van dezelfde sleutel, en alle 91 komen uit MassBank (experiments/review_v39g_20261203/fd_selfmatch_report.json). De query vindt dus vooral zichzelf terug. Op de verborgen test, met Enveda's eigen metingen, bestaat dat mechanisme niet.
+
+**Gevolg.** Elke evaluatie met een externe spectrabibliotheek verwijdert eerst de zelf-kopieën: externe spectra met cosinus ≥ 0,99 tegen een trainingsspectrum van dezelfde sleutel. Een alternatief is alleen enveda-180-queryspectra te gebruiken.
+
 ## Uitvoergrens: wanneer een inzending niets nieuws meet
 
 Een inzending kan in het klassement alleen iets nieuws laten zien als haar rangschikking genoeg verschilt van wat al gescoord is. Dat is vóór indienen exact te begrenzen, zonder de ware structuren te kennen (register: OUTPUT_BOUND).
@@ -265,6 +320,8 @@ De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatt
 1. **Geen conclusies uit de downloadbare uitvoer over het klassement.** Die uitvoer hoort bij de zichtbare kopie uit de trainingsdata. Alleen een ingediende probe meet de verborgen test.
 2. **Adoptie alleen bij LB ≥ 0,385.** Dat is een half molecuul boven V26e. Bij twijfel weegt het bewijs van de offline-panelen, de uitvoergrens en het klassement samen. Het publieke klassement alleen beslist niet, omdat de privé-69% de eindstand bepaalt.
 3. **Eindselectie.** Een kandidaat die het publieke klassement met één of twee moleculen wint, maar offline en in de ontleding niet steunt, is geen sterkere finale-inzending dan V26e.
+4. **Herweeg naar de vergrendeling van de test.** FRESHDEV vergrendelt 12–15% van de lijsten en alleen vals. De test vergrendelt 74%. Een voorspelling meldt het effect per stratum en herweegt naar $L = 297/400$ met een opgegeven $f$. De schade op terechte vergrendelingen wordt zonder labels begrensd via de rang-1-wissels in de testuitvoer.
+5. **Externe bibliotheken eerst ontdubbelen.** Spectra die vrijwel gelijk zijn aan trainingsspectra van dezelfde sleutel (cosinus ≥ 0,99) gaan uit de evaluatie, anders meet het panel zelf-matches.
 
 ## Herkomst
 
@@ -277,3 +334,5 @@ De term 0,001 vangt de afronding op drie decimalen. $n_{pub} = 124$ is de schatt
 | V22-uitvoer | Kaggle-kerneluitvoer v1 van de drie V22-armen (commit-logs gelijk aan de receipts), gelezen op 1 december |
 | BIO5-bestanden | m2 a898a78c…, m3 76b8e632… (gelijk aan de audit van 24 november en aan de live kerneluitvoer) |
 | 1–2 december: V34a, V35a v4, V28b, V37a, V38-sweep | AUDIT acbf22a, 5cb9922, 998c3fc (gecorrigeerd in 5ef7bf4), 394fc86, 2be5c32; receipts in `reports/official_submission/`; `reports/v38_bio5_sweep_report_20261202.json` |
+| 3 december: bekendheid, strata, KD-screen | `experiments/v39e_knownness_20261203/` (v39e_knownness_screen.py, v39e_strat.py, kd_screen.py en hun rapporten); AUDIT 705fd28, bc301d7, 37e7bec, bb23750, c39d543; V39e ref 59294620, V39f ref 59294690 (e4a2ded) |
+| 3 december: review V39g | `experiments/review_v39g_20261203/` (selfmatch.py, fd_selfmatch.py, rapporten, driver-diff); AUDIT 6bb6e2a |
