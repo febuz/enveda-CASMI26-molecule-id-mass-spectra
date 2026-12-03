@@ -44,6 +44,14 @@ $$
 
 Kansen worden vóór de logaritme van nul en één weggehouden. De vergelijking beloont overeenstemming op minder algemene bits anders dan op veelvoorkomende bits. Een probabilistische interpretatie vraagt echter gekalibreerde kansen en conditionele bitonafhankelijkheid. Morgan-bits delen substructuren en zijn gecorreleerd. In deze toepassing is de ratio daarom een compatibiliteitskenmerk, niet zonder verdere validatie een exact Bayesiaans bewijs.
 
+De multi-spectrumaccumulatie van V39b werkt op een andere plaats in de keten dan een kandidaatpoolafhankelijke bitprior. Per inverse modelfamilie combineert zij de logits van bruikbare acquisities. Schrijf $p_{ij}$ voor de kans voor bit $j$ uit acquisitie $i$, $n_q$ voor het aantal bruikbare acquisities en $w_i$ voor de genormaliseerde gewichten, met $\sum_i w_i=1$. Het vastgelegde recept is
+
+$$
+a_j(q)=\operatorname{logit}(\pi_j)+\sqrt{\min(n_q,4)}\sum_i w_i\left[\operatorname{logit}(p_{ij})-\operatorname{logit}(\pi_j)\right],\qquad \widehat p_j(q)=\operatorname{sigmoid}(a_j(q)).
+$$
+
+De gewichten hangen logaritmisch af van het aantal bruikbare pieken. Bij één acquisitie valt de formule terug op de oorspronkelijke kans. De wortelfactor is een expliciete temperingskeuze en verzadigt bij twee; zij volgt niet uit een bewijs dat de spectra onafhankelijke waarnemingen zijn. De V39c-variant verandert daarentegen de bitprior op basis van de kandidaatpool en weegt meningsverschil tussen inverse modellen mee. Een uitslag van V39b is dus geen geïsoleerde toets van het EmpBayes-onderdeel van V39c. Beide wijzigingen vragen hun eigen volledige en gezamenlijke evaluatie.
+
 Ook de referentiepopulatie van $\pi_j$ doet ertoe. De operationele prior wordt uit een vastgelegde trainingsbron geschat en gehasht. In een bevestigende fold moet die schatting uitsluitend toegestane trainingsidentiteiten gebruiken. De V39-onderzoeksvarianten toetsen onder meer een kandidaatpoolafhankelijke prior en een afzwakking van bits waar de twee inverse modellen van mening verschillen. Hun losse ontwikkelresultaten bewijzen niet de winst van de gezamenlijke variant.
 
 ## Rangschikking en biologische kenmerken

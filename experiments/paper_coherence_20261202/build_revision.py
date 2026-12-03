@@ -30,7 +30,14 @@ revised = [
  'hoofdstukken/45_finale_notebook_architectuur.md',
  'hoofdstukken/97_resultaten_bewijs_en_bevestiging.md',
  'hoofdstukken/127_resolutie_van_het_klassement_en_de_biologische_laag.md',
- 'metadata/definitions.json', 'figuren/fig97_dekking_rangschikking.png',
+ 'metadata/definitions.json', 'build_monografie.py',
+ 'hoofdstukken/128_notatie_definities_en_de_koppeling_theorie_code.md',
+ 'hoofdstukken/74_wiskundige_grondslagen_en_matrixalgebra.md',
+ 'hoofdstukken/83_biosynthetische_kandidaatgeneratie.md',
+ 'hoofdstukken/84_statistiek_van_het_klassement.md',
+ 'hoofdstukken/88_uitzonderlijke_technieken_in_het_openbare_veld.md',
+ 'hoofdstukken/89_theoretische_onderbouwing_van_de_uitzonderlijke_technieken.md',
+ 'figuren/fig97_dekking_rangschikking.png',
  'figuren/fig97_dekking_rangschikking.svg']
 for rel in revised:
     shutil.copyfile(PAPER / rel, STAGE / rel)

@@ -24,6 +24,11 @@ Dezelfde notatie verbindt de probleemdefinitie, de operationele keten en de fout
 | $I_{AB}$ | Interactie van twee toevoegingen: $L_{AB}-L_A-L_B+L_0$ | Dezelfde queries, referentie en metriek |
 | $T$ en $M$ | Gemeten totale walltime en piekgeheugen | Seconden en bytes; meetgrenzen vermelden |
 | $n_{\mathrm{pub}}$ | Aantal publiek gescoorde verborgen queries | Onbekend tenzij officieel vastgesteld |
+| $\boldsymbol{\alpha}$ | Expliciet gekozen offline klassengewichten | Som 1; geen vastgestelde verborgen mix |
+| $z_i$ | Gestandaardiseerde rangschikkerscore binnen een kandidatenlijst | Dimensieloos; geen kans |
+| $\eta$ | Documentatie-/populatieprior van een kandidaat | Productiescorekenmerk; historisch ook $\pi$ genoemd |
+| $\cos\theta(\mathbf{q},\mathbf{r})$ | Cosinusovereenkomst van genormaliseerde spectra | Dimensieloos; geen unieke structuuridentificatie |
+| $I_k$ | Intensiteit van spectrumpiek $k$ | Eenheid en normalisatie volgens het spectrumcontract |
 
 Een interval moet de resamplingeenheid vermelden. Bij een identiteitsbootstrap gaan alle spectra en klassen van een getrokken identiteit samen mee. Intervallen op hergebruikt ontwikkeldata beschrijven die steekproef; zij corrigeren niet vanzelf voor herhaalde modelselectie of voor een andere competitiepopulatie.
 

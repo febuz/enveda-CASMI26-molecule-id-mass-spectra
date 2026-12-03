@@ -37,7 +37,7 @@ Ze zijn bewust gescheiden. $\kappa_{BIO}$ is geen vervanging van $\kappa_F$, maa
 ## Notatie en definities
 
 <!-- DEFINITIONS:START registry -->
-_Gegenereerd uit `metadata/definitions.json` (18 definities) en `metadata/lint_report.json` (git efc93b43db, 2026-12-02T22:03 UTC). Lint: 14 fouten, 0 waarschuwingen, 115 scoreclaims en 22 commitverwijzingen gecontroleerd._
+_Gegenereerd uit `metadata/definitions.json` (18 definities) en `metadata/lint_report.json` (git 31215644c8, 2026-12-03T11:23 UTC). Lint: 0 fouten, 0 waarschuwingen, 96 scoreclaims en 37 commitverwijzingen gecontroleerd._
 
 ### RR25: Reciproke rang op 25
 
@@ -59,14 +59,14 @@ Gemiddelde van RR@25 over n moleculen. Op het publieke klassement is n = n_pub. 
 - **Parameters:** —.
 - **Gedefinieerd in:** H05, H127 §‘De resolutie van het publieke klassement’. **Code:** `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:43`.
 
-### LB_RES: Resolutie van het publieke klassement
+### LB_RES: Maximale bijdrage van een publieke query
 
 $$\delta_{LB} = 1/n_{pub},\quad n_{pub} \approx 0{,}31 \cdot 400 \approx 124 \Rightarrow \delta_{LB} \approx 0{,}0081$$
 
-Eén molecuul dat van rang 1 naar buiten de top 25 gaat, verandert de publieke score met delta_LB. Van rang 1 naar rang 2 is het delta_LB/2 ≈ 0,004. n_pub is een schatting (publiek aandeel ongeveer 31%), geen gepubliceerde constante.
+1/n_pub is the maximum absolute change from one query (rank1 versus absent), not a minimum score quantum. 124 and0.31 are historical illustrative assumptions, not confirmed hidden evaluation counts. Rank24->25 changes MRR by1/(600*n_pub). Display rounding to0.001 is separate; preregistered decision bands are unchanged.
 
-- **Bereik:** publiek klassement. **Eenheid:** MRR@25-punten.
-- **Parameters:** n_test = 400; public_share = 0,31; n_pub_estimate = 124; delta_lb = 0,0081; half_step = 0,004.
+- **Bereik:** theorie. **Eenheid:** MRR@25-punten.
+- **Parameters:** n_test = 400; public_share = 0,31; n_pub_estimate = 124; delta_lb = 0,0081; half_step = 0,004; n_pub_is_estimate = True.
 - **Gedefinieerd in:** H127 §‘De resolutie van het publieke klassement’. **Code:** — (geen code; zie externe bron).
 
 ### W_COMP: Samenstellingsgewichten van de offline klassen
@@ -143,7 +143,7 @@ $$R_{c2} = \begin{cases} \operatorname{sign}(\Delta_2) & |\Delta_2| \ge \tau_2 \
 
 $$\kappa_{BIO} = \frac{\Delta \mathrm{LB}}{\Delta W_{COMP}} = \frac{0{,}004}{0{,}00536} \approx 0{,}75$$
 
-Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (hoofdstuk 127, V38-vastlegging). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Met één punt en een resolutie van 0,004 per half molecuul is de onzekerheid van de orde 100%.
+Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (hoofdstuk 127, V38-vastlegging). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Dit ene contrast levert geen onafhankelijke kalibratie; 0,004 is de weergegeven totaaldelta en geen minimale scorestap.
 
 - **Bereik:** beslisregel. **Eenheid:** verhouding.
 - **Parameters:** value = 0,746; n_points = 1.
@@ -151,9 +151,9 @@ Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (
 
 ### E5: Productiescore E5 (V26e en later)
 
-$$S = 0{,}40\,z(s_P) + 0{,}20\,z(s_b) + 0{,}15\,z(s_n) + 0{,}10\,z(s_{4b}) + 0{,}15\,z(s_{4s}) + w_{pop}\,\pi,\quad z(a) = \frac{a-\bar a}{\sigma_a + 10^{-9}}$$
+$$S = 0{,}40\,z(s_P) + 0{,}20\,z(s_b) + 0{,}15\,z(s_n) + 0{,}10\,z(s_{4b}) + 0{,}15\,z(s_{4s}) + w_{pop}\,\eta,\quad z(a) = \frac{a-\bar a}{\sigma_a + 10^{-9}}$$
 
-z-normalisatie binnen de kandidatenlijst van één molecuul. s_P = score van de PROD-rangschikker, s_b/s_n = gebalanceerde/spectrale E-rangschikker, s_4b/s_4s = R4-rangschikkers (scores, geen rangen; r is in dit boek de rang van de juiste structuur), π = eigen populatieprior, w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.
+z-normalisatie binnen de kandidatenlijst van één molecuul. s_P = score van de PROD-rangschikker, s_b/s_n = gebalanceerde/spectrale E-rangschikker, s_4b/s_4s = R4-rangschikkers (scores, geen rangen; r is in dit boek de rang van de juiste structuur), η = eigen populatieprior (historisch ook π genoemd), w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.
 
 - **Bereik:** productiescore. **Eenheid:** score (zonder eenheid).
 - **Parameters:** PROD = 0,4; E_bal = 0,2; E_spec = 0,15; R4_bal = 0,1; R4_spec = 0,15; w_pop = 0,15. **Voorwaarden:** PROD + E_bal + E_spec + R4_bal + R4_spec == 1.
@@ -238,27 +238,27 @@ Code die als string in een notebook wordt geschreven, bijvoorbeeld de CAS9-patch
 <!-- THEORY_CODE:START registry -->
 | Definitie | Bereik | Code (bestand:regel) | GitNexus-uid | ChemField-theorie |
 |---|---|---|---|---|
-| RR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:42` | — (in een notebookstring) | T-rank1-asymmetry |
+| RR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:42` | — (in een notebookstring) |  |
 |  |  | `experiments/audit_20261119/harness.py:57` | — (in een notebookstring) |  |
-| MRR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:43` | — (in een notebookstring) | T-bayes-rank, T-rank1-asymmetry |
-| LB_RES | publiek klassement | — | — | T-winners-curse |
-| W_COMP | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | — (in een notebookstring) | T-coverage-factor |
+| MRR25 | publiek klassement | `experiments/hybrid_campaign_20261123/hx00b_rk_leak.py:43` | — (in een notebookstring) |  |
+| LB_RES | theorie | — | — | — |
+| W_COMP | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | — (in een notebookstring) |  |
 |  |  | `experiments/node2_20261127/s1_dump_eval.py:40` | — (in een notebookstring) |  |
 | W_C2 | end-to-end FRESHDEV | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:12` | — (in een notebookstring) |  |
 | W_MIX_V1 | end-to-end FRESHDEV | — | — | — |
-| BOOT_STRAT | end-to-end FRESHDEV | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:110` | — (in een notebookstring) | T-winners-curse |
+| BOOT_STRAT | end-to-end FRESHDEV | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:110` | — (in een notebookstring) |  |
 | BOOT_ID | end-to-end FRESHDEV | — | — | — |
 | R_F | beslisregel | — | — | — |
 | R_C2 | beslisregel | `experiments/v33_bio5_m23_20261201/v33_bio5_probe.py:116` | — (in een notebookstring) |  |
 | KAPPA_BIO | beslisregel | — | — | — |
-| E5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:455` | — (in een notebookstring) | T-prior-factorization |
-| BIO5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471` | — (in een notebookstring) | T-prior-factorization |
+| E5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:455` | — (in een notebookstring) |  |
+| BIO5 | productiescore | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:471` | — (in een notebookstring) |  |
 |  |  | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:487` | — (in een notebookstring) |  |
 |  |  | `experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py:480` | — (in een notebookstring) |  |
-| MSP_COS | productiescore | `experiments/v35_iceberg_glacier_20261201/msp_score.py:10` | — (in een notebookstring) | T-generative-forward |
-| ICEGL_FUSION | productiescore | `experiments/v35_iceberg_glacier_20261201/v35_post_cell.py:158` | — (in een notebookstring) | T-generative-forward |
+| MSP_COS | productiescore | `experiments/v35_iceberg_glacier_20261201/msp_score.py:10` | — (in een notebookstring) |  |
+| ICEGL_FUSION | productiescore | `experiments/v35_iceberg_glacier_20261201/v35_post_cell.py:158` | — (in een notebookstring) |  |
 |  |  | `experiments/v35_iceberg_glacier_20261201/v35_eval.py:38` | — (in een notebookstring) |  |
-| CAS9_X7 | productiescore | `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38` | — (in een notebookstring) | T-contrastive-infonce |
+| CAS9_X7 | productiescore | `experiments/v28b_cas9_x7_20261201/make_driver_v28b.py:38` | — (in een notebookstring) |  |
 | OUTPUT_BOUND | publiek klassement | `experiments/v32_class2_probes_20261201/output_bound.py:50` | — (in een notebookstring) |  |
 | VERSION_RULE | beslisregel | `docs/monografie_20261119/paper_lint.py:200` | — (in een notebookstring) |  |
 <!-- THEORY_CODE:END registry -->

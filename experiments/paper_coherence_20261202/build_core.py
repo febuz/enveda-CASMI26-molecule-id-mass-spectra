@@ -20,6 +20,7 @@ for i,rel in enumerate(rels,1):
  if i==1:
   a=s.find('Het eerste deel van de monografie verklaart');z=s.find('\n\n',a)
   if a>=0:s=s[:a]+'De technische kern volgt deze redenering in drie stappen: probleemstelling, volledige inferentiemethode en resultaten met hun beperkingen. De volledige monografie bevat de aanvullende chemische verdieping en historische experimenten.'+s[z:]
+ s=s.replace('Figuur 97.1','Figuur 3.1')
  p=CORE/'hoofdstukken'/f'{i:02d}_kern.md';p.write_text(s);paths.append(p)
 abstract=CORE/'abstract.md'
 abstract.write_text('''# Samenvatting
@@ -30,8 +31,8 @@ Een vaste-top60-diagnose op 108 klasse-3-identiteiten buiten één training op e
 
 De conclusie is methodologisch: aanvullende kandidaten en aanvullende scores moeten afzonderlijk en gezamenlijk op dezelfde queries worden getoetst, met uitsluiting van alle relevante identiteitsblootstelling en met gemeten totaalbudget. Een formulebegrensde generator en voorwaarts fragmentatiebewijs vormen een onderzoeksroute, geen bewezen productieverbetering. Open reproduceerbaarheidsgaten in trainingscode en bronherkomst worden expliciet behouden. De technische kern verbindt probleemstelling, methode en resultaten; de volledige monografie levert de aanvullende chemische en historische onderbouwing.
 ''')
-symbols=CORE/'symbolen.md';symbols.write_text((SOURCE/'voorwerk/05_symbolen.md').read_text().replace('# Symbolen en meeteenheden','# Bijlage Symbolen en meeteenheden'))
-status=CORE/'status.md';status.write_text((SOURCE/'voorwerk/06_actuele_modelversies.md').read_text().replace('# Actuele modellen en officieel bewijs','# Bijlage Actuele modellen en officieel bewijs'))
+symbols=CORE/'symbolen.md';symbols.write_text((SOURCE/'voorwerk/05_symbolen.md').read_text().replace('# Symbolen en meeteenheden','# Bijlage A Symbolen en meeteenheden'))
+status=CORE/'status.md';status.write_text((SOURCE/'voorwerk/06_actuele_modelversies.md').read_text().replace('# Actuele modellen en officieel bewijs','# Bijlage B Actuele modellen en officieel bewijs'))
 allpaths=[abstract,*paths,symbols,status]
 latex_omml.prepare(allpaths)
 d=Document();b.configure_document(d);b.add_cover(d,sum(len(p.read_text().split()) for p in allpaths))

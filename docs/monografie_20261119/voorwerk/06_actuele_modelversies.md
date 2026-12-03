@@ -23,4 +23,4 @@ Het hoogste bevestigde resultaat is V33a met 0,385. De volledige officiële uitl
 
 Sinds 2 december vereist een volgend modelhoofdnummer eerst een officiële scoregrens: de V39-reeks moet minimaal 0,390 halen voordat V40 is toegestaan. Voorspellingen, DEV-resultaten en PENDING-inzendingen ontgrendelen dat nummer niet. Technische slugs die eerder een te hoog nummer kregen blijven herkenningscodes; een modelalias legt de bedoelde versie vast.
 
-De laatste inzending wordt door Antigravity beheerd. Deze paperherziening start geen modelrun en dient geen kandidaat in.
+De technische kernelidentificator, het modelalias en de papereditie blijven afzonderlijk vastgelegd voor herleidbaarheid.

@@ -1,724 +1,725 @@
 {
- "schema_version": 1,
- "what": "Canonical register of the formulas, constants and decision rules used in the monograph (issue #27/#15, Claude 02-12). One source of truth: paper_lint.py checks the chapters against it, render_definitions.py writes the managed notation block in chapter 128, kg_export.py turns it into ChemField/LightRAG records. Every entry must state its scope (what population/unit the number lives in); mixing scopes (pool MRR vs end-to-end FRESHDEV vs public LB) caused the 02-12 R_F error (AUDIT 5ef7bf4).",
- "scopes": {
-  "official_public": "Public Kaggle leaderboard MRR@25 on hidden public queries; exact n_pub and public proportion not independently established in this revision.",
-  "end_to_end_freshdev": "Full production pipeline replayed on FRESHDEV (300 class-2 + 300 class-3 groups), paired per identity against a baseline.",
-  "pool": "Re-ranking inside a fixed candidate pool (e.g. PubChem mass windows); not the production pipeline.",
-  "offline_stratum": "A named subset of an offline set, e.g. truth not in MassSpecGym.",
-  "decision_rule": "Pre-registered mapping from offline evidence to a leaderboard prediction.",
-  "production_score": "A score computed inside the submitted driver.",
-  "theory": "A theoretical law or derivation (ChemField casmi-theory records)."
- },
- "definitions": [
-  {
-   "id": "RR25",
-   "name": "Reciproke rang op 25",
-   "latex": "\\mathrm{RR}_{25}(m) = \\begin{cases} 1/r_m & r_m \\le 25 \\\\ 0 & \\text{anders} \\end{cases}",
-   "plain": "r_m is de rang (vanaf 1) van de ware structuur in de ingediende lijst van molecuul m. In het offline harnas worden gelijke scores op kandidaatsleutel gebroken (stabiele sortering).",
-   "scope": "official_public",
-   "unit": "dimensieloos, in [0, 1]",
-   "params": {
-    "cutoff": 25
-   },
-   "defined_in": [
-    {
-     "chapter": "05",
-     "note": "metric of the competition"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
-     "symbol": "rr_of",
-     "pattern": "pl.col('rank') <= 25"
-    },
-    {
-     "file": "experiments/audit_20261119/harness.py",
-     "symbol": "rr_of",
-     "pattern": "[:25]"
-    }
-   ],
-   "keywords": [
-    "RR@25",
-    "RR_25"
-   ],
-   "symbols": [
-    {
-     "tex": "r_m",
-     "betekenis": "rang van de juiste structuur van molecuul $m$",
-     "zie": "r_i"
-    },
-    {
-     "tex": "\\mathrm{RR}_{25}",
-     "betekenis": "reciproke rang, 0 buiten de top 25"
-    }
-   ]
+  "schema_version": 1,
+  "what": "Canonical register of the formulas, constants and decision rules used in the monograph (issue #27/#15, Claude 02-12). One source of truth: paper_lint.py checks the chapters against it, render_definitions.py writes the managed notation block in chapter 128, kg_export.py turns it into ChemField/LightRAG records. Every entry must state its scope (what population/unit the number lives in); mixing scopes (pool MRR vs end-to-end FRESHDEV vs public LB) caused the 02-12 R_F error (AUDIT 5ef7bf4).",
+  "scopes": {
+    "official_public": "Public Kaggle leaderboard MRR@25 on hidden public queries; exact n_pub and public proportion not independently established in this revision.",
+    "end_to_end_freshdev": "Full production pipeline replayed on FRESHDEV (300 class-2 + 300 class-3 groups), paired per identity against a baseline.",
+    "pool": "Re-ranking inside a fixed candidate pool (e.g. PubChem mass windows); not the production pipeline.",
+    "offline_stratum": "A named subset of an offline set, e.g. truth not in MassSpecGym.",
+    "decision_rule": "Pre-registered mapping from offline evidence to a leaderboard prediction.",
+    "production_score": "A score computed inside the submitted driver.",
+    "theory": "A theoretical law or derivation (ChemField casmi-theory records)."
   },
-  {
-   "id": "MRR25",
-   "name": "Gemiddelde reciproke rang op 25",
-   "latex": "\\mathrm{MRR}_{25} = \\frac{1}{n}\\sum_{m=1}^{n} \\mathrm{RR}_{25}(m)",
-   "plain": "Gemiddelde van RR@25 over n moleculen. Op het publieke klassement is n = n_pub. Offline wordt de FRESHDEV-waarde van een identiteit eerst gemiddeld over haar spectrumgroepen (gid) en daarna over de identiteiten.",
-   "scope": "official_public",
-   "unit": "dimensieloos, in [0, 1]; het klassement toont 3 decimalen",
-   "params": {},
-   "defined_in": [
+  "definitions": [
     {
-     "chapter": "05"
+      "id": "RR25",
+      "name": "Reciproke rang op 25",
+      "latex": "\\mathrm{RR}_{25}(m) = \\begin{cases} 1/r_m & r_m \\le 25 \\\\ 0 & \\text{anders} \\end{cases}",
+      "plain": "r_m is de rang (vanaf 1) van de ware structuur in de ingediende lijst van molecuul m. In het offline harnas worden gelijke scores op kandidaatsleutel gebroken (stabiele sortering).",
+      "scope": "official_public",
+      "unit": "dimensieloos, in [0, 1]",
+      "params": {
+        "cutoff": 25
+      },
+      "defined_in": [
+        {
+          "chapter": "05",
+          "note": "metric of the competition"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
+          "symbol": "rr_of",
+          "pattern": "pl.col('rank') <= 25"
+        },
+        {
+          "file": "experiments/audit_20261119/harness.py",
+          "symbol": "rr_of",
+          "pattern": "[:25]"
+        }
+      ],
+      "keywords": [
+        "RR@25",
+        "RR_25"
+      ],
+      "symbols": [
+        {
+          "tex": "r_m",
+          "betekenis": "rang van de juiste structuur van molecuul $m$",
+          "zie": "r_q"
+        },
+        {
+          "tex": "\\mathrm{RR}_{25}",
+          "betekenis": "reciproke rang, 0 buiten de top 25"
+        }
+      ]
     },
     {
-     "chapter": "127",
-     "heading": "De resolutie van het publieke klassement"
-    }
-   ],
-   "code": [
+      "id": "MRR25",
+      "name": "Gemiddelde reciproke rang op 25",
+      "latex": "\\mathrm{MRR}_{25} = \\frac{1}{n}\\sum_{m=1}^{n} \\mathrm{RR}_{25}(m)",
+      "plain": "Gemiddelde van RR@25 over n moleculen. Op het publieke klassement is n = n_pub. Offline wordt de FRESHDEV-waarde van een identiteit eerst gemiddeld over haar spectrumgroepen (gid) en daarna over de identiteiten.",
+      "scope": "official_public",
+      "unit": "dimensieloos, in [0, 1]; het klassement toont 3 decimalen",
+      "params": {},
+      "defined_in": [
+        {
+          "chapter": "05"
+        },
+        {
+          "chapter": "127",
+          "heading": "De resolutie van het publieke klassement"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
+          "symbol": "rr_of",
+          "pattern": "group_by(['key', 'cls']).agg(pl.col('rr').mean())"
+        }
+      ],
+      "keywords": [
+        "MRR@25"
+      ],
+      "symbols": [
+        {
+          "tex": "\\mathrm{MRR}_{25}",
+          "betekenis": "gemiddelde reciproke rang over $n$ moleculen"
+        }
+      ]
+    },
     {
-     "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
-     "symbol": "rr_of",
-     "pattern": "group_by(['key', 'cls']).agg(pl.col('rr').mean())"
-    }
-   ],
-   "keywords": [
-    "MRR@25"
-   ],
-   "symbols": [
+      "id": "LB_RES",
+      "name": "Maximale bijdrage van een publieke query",
+      "latex": "\\delta_{LB} = 1/n_{pub},\\quad n_{pub} \\approx 0{,}31 \\cdot 400 \\approx 124 \\Rightarrow \\delta_{LB} \\approx 0{,}0081",
+      "plain": "1/n_pub is the maximum absolute change from one query (rank1 versus absent), not a minimum score quantum. 124 and0.31 are historical illustrative assumptions, not confirmed hidden evaluation counts. Rank24->25 changes MRR by1/(600*n_pub). Display rounding to0.001 is separate; preregistered decision bands are unchanged.",
+      "scope": "theory",
+      "unit": "MRR@25-punten",
+      "params": {
+        "n_test": 400,
+        "public_share": 0.31,
+        "n_pub_estimate": 124,
+        "delta_lb": 0.0081,
+        "half_step": 0.004,
+        "n_pub_is_estimate": true
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "De resolutie van het publieke klassement"
+        }
+      ],
+      "code": [],
+      "keywords": [
+        "0,008",
+        "resolutie"
+      ],
+      "symbols": [
+        {
+          "tex": "\\delta_{LB}",
+          "betekenis": "maximale bijdrage van één query aan de publieke MRR"
+        },
+        {
+          "tex": "n_{pub}",
+          "betekenis": "aantal publiek gescoorde verborgen queries; 124 is een historische illustratie",
+          "zie": "n_{\\mathrm{pub}}"
+        }
+      ]
+    },
     {
-     "tex": "\\mathrm{MRR}_{25}",
-     "betekenis": "gemiddelde reciproke rang over $n$ moleculen"
+      "id": "W_COMP",
+      "name": "Samenstellingsgewichten van de offline klassen",
+      "latex": "\\Delta W_{COMP} = \\sum_{c=1}^{3} \\alpha_c\\, \\overline{\\Delta \\mathrm{RR}}_c,\\quad \\boldsymbol{\\alpha} = (0{,}25;\\ 0{,}20;\\ 0{,}55)\\ \\text{voor klasse } 1,2,3",
+      "plain": "Gewogen gemiddelde van de gepaarde RR-delta per klasse. Klasse 1: een openbaar spectrum van dezelfde identiteit blijft in de bibliotheek; klasse 2: de spectra van de ware identiteit zijn verwijderd; klasse 3: ook sterk gelijkende structuren zijn verwijderd. De gewichten tellen op tot 1.",
+      "scope": "end_to_end_freshdev",
+      "unit": "MRR@25-punten (offline)",
+      "params": {
+        "class1": 0.25,
+        "class2": 0.2,
+        "class3": 0.55
+      },
+      "constraints": [
+        "sum == 1"
+      ],
+      "defined_in": [
+        {
+          "chapter": "06"
+        },
+        {
+          "chapter": "42"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "symbol": "W_COMP",
+          "pattern": "W_COMP = {'class1': .25, 'class2': .20, 'class3': .55}"
+        },
+        {
+          "file": "experiments/node2_20261127/s1_dump_eval.py",
+          "symbol": "W_COMP",
+          "pattern": "W_COMP = {\"class1\": 0.25, \"class2\": 0.20, \"class3\": 0.55}"
+        }
+      ],
+      "keywords": [
+        "W_COMP",
+        "ΔW_COMP"
+      ],
+      "symbols": [
+        {
+          "tex": "\\alpha_c",
+          "betekenis": "klassenaandeel van klasse $c$",
+          "zie": "\\boldsymbol{\\alpha}"
+        },
+        {
+          "tex": "\\Delta W_{COMP}",
+          "betekenis": "klassegewogen verschil in RR"
+        }
+      ]
+    },
+    {
+      "id": "W_C2",
+      "name": "Klasse-2-zware gewichten (gevoeligheidslezing)",
+      "latex": "\\boldsymbol{\\alpha}^{C2} = (0{,}25;\\ 0{,}55;\\ 0{,}20),\\quad \\Delta W_{C2} = \\sum_{c} \\alpha^{C2}_c\\, \\overline{\\Delta \\mathrm{RR}}_c",
+      "plain": "Alternatieve weging met klasse 2 op 0,55. Wordt naast W_COMP gerapporteerd, nooit gebruikt voor een puntvoorspelling.",
+      "scope": "end_to_end_freshdev",
+      "unit": "MRR@25-punten (offline)",
+      "params": {
+        "class1": 0.25,
+        "class2": 0.55,
+        "class3": 0.2
+      },
+      "constraints": [
+        "sum == 1"
+      ],
+      "defined_in": [
+        {
+          "chapter": "127"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "symbol": "W_C2",
+          "pattern": "W_C2 = {'class1': .25, 'class2': .55, 'class3': .20}"
+        }
+      ],
+      "keywords": [
+        "W_C2"
+      ],
+      "symbols": [
+        {
+          "tex": "\\boldsymbol{\\alpha}^{C2}",
+          "betekenis": "klassenaandelen met nadruk op klasse 2",
+          "zie": "\\boldsymbol{\\alpha}"
+        }
+      ]
+    },
+    {
+      "id": "W_MIX_V1",
+      "name": "Historische mengformule van het harnas (v1, vóór W_COMP)",
+      "latex": "0{,}28\\,K_1 + 0{,}20\\,K_2 + 0{,}52\\,K_3",
+      "plain": "De eerste vooraf vastgelegde klassenmenging van het harnas (hoofdstuk 42). Historisch; vervangen door W_COMP. Staat in het register zodat oude tekst niet als fout wordt gemeld.",
+      "scope": "end_to_end_freshdev",
+      "unit": "MRR@25-punten (offline)",
+      "params": {
+        "class1": 0.28,
+        "class2": 0.2,
+        "class3": 0.52
+      },
+      "constraints": [
+        "sum == 1"
+      ],
+      "status": "historical",
+      "defined_in": [
+        {
+          "chapter": "42"
+        }
+      ],
+      "code": [],
+      "keywords": [],
+      "symbols": [
+        {
+          "tex": "K_c",
+          "betekenis": "MRR binnen klasse $c$"
+        }
+      ]
+    },
+    {
+      "id": "BOOT_STRAT",
+      "name": "Klasse-gestratificeerde bootstrap van ΔW_COMP (eigen proeven)",
+      "latex": "\\Delta^{*}_b = \\sum_c \\alpha_c\\, \\overline{\\mathrm{resample}_b(\\Delta \\mathrm{RR}_c)},\\quad [\\mathrm{lo}_{90}, \\mathrm{hi}_{90}] = [q_{0{,}05}, q_{0{,}95}]",
+      "plain": "Per klasse worden de gepaarde delta per identiteit met teruglegging opnieuw getrokken; de klassengemiddelden worden met W_COMP gecombineerd. B = 4000 herhalingen, vaste seed. lo90/hi90 zijn de 5%- en 95%-kwantielen (een 90%-interval).",
+      "scope": "end_to_end_freshdev",
+      "unit": "MRR@25-punten (offline)",
+      "params": {
+        "B": 4000,
+        "level": 0.9
+      },
+      "defined_in": [
+        {
+          "chapter": "127"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
+          "symbol": "paired",
+          "pattern": "rng.choice(byc[k], len(byc[k])).mean()"
+        }
+      ],
+      "keywords": [
+        "lo90"
+      ],
+      "symbols": [
+        {
+          "tex": "\\Delta^{*}_b",
+          "betekenis": "bootstrapreplicaat $b$ van een verschil"
+        },
+        {
+          "tex": "\\mathrm{lo}_{90}",
+          "betekenis": "ondergrens van het 90%-interval"
+        }
+      ]
+    },
+    {
+      "id": "BOOT_ID",
+      "name": "Identiteit-gepaarde bootstrap (Codex-reviews)",
+      "latex": "\\Delta^{*}_b = \\overline{\\mathrm{resample}_b(\\Delta_{\\text{identiteit}})}",
+      "plain": "Trekt identiteiten (met al hun groepen samen), zonder stratificatie naar klasse. Geeft bredere intervallen dan BOOT_STRAT als de klassen ongelijk zijn. Een geciteerd CI90 moet noemen welk van de twee schema’s het gebruikt.",
+      "scope": "end_to_end_freshdev",
+      "unit": "MRR@25-punten (offline)",
+      "params": {
+        "level": 0.9
+      },
+      "defined_in": [
+        {
+          "chapter": "127"
+        }
+      ],
+      "code": [],
+      "external_ref": "reports/submission_review_20261201/bio_ice_interaction.json (Codex, PR32)",
+      "keywords": [
+        "CI90"
+      ]
+    },
+    {
+      "id": "R_F",
+      "name": "Puntvoorspellingsregel R_F",
+      "latex": "R_F(b, \\Delta) = \\mathrm{LB}(b) + \\kappa_F\\, \\Delta W_{COMP},\\quad \\kappa_F = 0{,}9",
+      "plain": "Voorspelde publieke score van een kandidaat op basis b. Alleen geldig als Δ een end-to-end-ΔW_COMP is van de hele pijplijn op FRESHDEV, gepaard tegen b; voor ms-pred-lagen alleen het stratum zonder MassSpecGym-waarheid. MRR binnen een vaste pool is geen geldige invoer (AUDIT 5ef7bf4). Kalibratie: vóór 30-11 n = 9, helling 0,70 door de oorsprong, RMSE 0,0036; met de latere punten steeg de RMSE van de regel naar 0,022 (docs/LB_CALIBRATION_2026-12-01.md).",
+      "scope": "decision_rule",
+      "unit": "MRR@25-punten (publiek)",
+      "params": {
+        "kappa_F": 0.9
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Kalibratie: waarom de offline-panelen stopten met voorspellen"
+        }
+      ],
+      "code": [],
+      "external_ref": "docs/LB_CALIBRATION_2026-12-01.md",
+      "keywords": [
+        "R_F",
+        "0,9·ΔW_COMP"
+      ],
+      "symbols": [
+        {
+          "tex": "R_F",
+          "betekenis": "voorspelregel voor het klassement"
+        },
+        {
+          "tex": "\\kappa_F",
+          "betekenis": "overdrachtsfactor 0,9"
+        }
+      ]
+    },
+    {
+      "id": "R_C2",
+      "name": "Tekenregel R_c2",
+      "latex": "R_{c2} = \\begin{cases} \\operatorname{sign}(\\Delta_2) & |\\Delta_2| \\ge \\tau_2 \\\\ 0 & \\text{anders} \\end{cases},\\quad \\tau_2 = 0{,}003",
+      "plain": "Δ_2 is de gepaarde FRESHDEV-RR-delta van klasse 2 (volledige set voor vaste configuraties, kruisgevalideerd voor gefitte). Afbeelding naar het klassement (3 decimalen): +1 betekent ΔLB ≥ +ε, −1 betekent ΔLB ≤ −ε, 0 betekent |ΔLB| < ε, met ε = 0,004 (een half molecuul). Grensconventie: een waarde van precies ±ε telt voor het teken ±1, zodat de drie uitkomsten disjunct zijn. De tabellen van 1 december schreven de nulband als gesloten interval [basis − 0,004; basis + 0,004]; dat overlapt aan de grens en is door deze conventie vervangen.",
+      "scope": "decision_rule",
+      "unit": "teken in {−1, 0, +1}",
+      "params": {
+        "tau": 0.003,
+        "epsilon": 0.004
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Kalibratie: waarom de offline-panelen stopten met voorspellen"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
+          "symbol": "paired",
+          "pattern": "0 if abs(d2) < 0.003 else int(np.sign(d2))"
+        }
+      ],
+      "keywords": [
+        "R_c2"
+      ],
+      "symbols": [
+        {
+          "tex": "R_{c2}",
+          "betekenis": "tekenregel op klasse 2"
+        },
+        {
+          "tex": "\\tau_2",
+          "betekenis": "nulband van de tekenregel (0,003)"
+        }
+      ]
+    },
+    {
+      "id": "KAPPA_BIO",
+      "name": "Waargenomen overdrachtsverhouding van de BIO5-laag",
+      "latex": "\\kappa_{BIO} = \\frac{\\Delta \\mathrm{LB}}{\\Delta W_{COMP}} = \\frac{0{,}004}{0{,}00536} \\approx 0{,}75",
+      "plain": "Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (hoofdstuk 127, V38-vastlegging). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Dit ene contrast levert geen onafhankelijke kalibratie; 0,004 is de weergegeven totaaldelta en geen minimale scorestap.",
+      "scope": "decision_rule",
+      "unit": "verhouding",
+      "params": {
+        "value": 0.746,
+        "n_points": 1
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie"
+        }
+      ],
+      "code": [],
+      "keywords": [
+        "0,75",
+        "overdrachtsverhouding"
+      ],
+      "symbols": [
+        {
+          "tex": "\\kappa_{BIO}",
+          "betekenis": "gemeten overdrachtsfactor van BIO5"
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "name": "Productiescore E5 (V26e en later)",
+      "latex": "S = 0{,}40\\,z(s_P) + 0{,}20\\,z(s_b) + 0{,}15\\,z(s_n) + 0{,}10\\,z(s_{4b}) + 0{,}15\\,z(s_{4s}) + w_{pop}\\,\\eta,\\quad z(a) = \\frac{a-\\bar a}{\\sigma_a + 10^{-9}}",
+      "plain": "z-normalisatie binnen de kandidatenlijst van één molecuul. s_P = score van de PROD-rangschikker, s_b/s_n = gebalanceerde/spectrale E-rangschikker, s_4b/s_4s = R4-rangschikkers (scores, geen rangen; r is in dit boek de rang van de juiste structuur), η = eigen populatieprior (historisch ook π genoemd), w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.",
+      "scope": "production_score",
+      "unit": "score (zonder eenheid)",
+      "params": {
+        "PROD": 0.4,
+        "E_bal": 0.2,
+        "E_spec": 0.15,
+        "R4_bal": 0.1,
+        "R4_spec": 0.15,
+        "w_pop": 0.15
+      },
+      "constraints": [
+        "PROD + E_bal + E_spec + R4_bal + R4_spec == 1"
+      ],
+      "defined_in": [
+        {
+          "chapter": "127"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "symbol": "main",
+          "pattern": "score = 0.40 * _zn(rank) + 0.20 * _zn(_rb) + 0.15 * _zn(_rn) + 0.10 * _zn(_r4b) + 0.15 * _zn(_r4s)"
+        }
+      ],
+      "keywords": [
+        "E5"
+      ],
+      "symbols": [
+        {
+          "tex": "S",
+          "betekenis": "productiescore van een kandidaat"
+        },
+        {
+          "tex": "s_P",
+          "betekenis": "score van de PROD-rangschikker"
+        },
+        {
+          "tex": "z(a)",
+          "betekenis": "standaardisering binnen de kandidatenlijst",
+          "zie": "z_i"
+        },
+        {
+          "tex": "\\eta",
+          "betekenis": "documentatie-/populatieprior van een kandidaat",
+          "zie": "\\eta"
+        },
+        {
+          "tex": "w_{pop}",
+          "betekenis": "gewicht van de prior (0,15)"
+        }
+      ]
+    },
+    {
+      "id": "BIO5",
+      "name": "BIO5-bonus (M1 taxonomie, M2 enzymen, M3 AlphaFold)",
+      "latex": "S' = S + w_{bio}\\,(\\beta_1 + \\beta_2 + \\beta_3)\\ \\text{voor de top 150 op } S,\\quad \\beta_1 = t_1 c_1,\\ t_1 = \\operatorname{clip}\\big(2\\langle \\mathbf{q}, \\mathbf{c}\\rangle - 0{,}35;\\ -1;\\ 1\\big),\\quad w_{bio} = 0{,}28",
+      "plain": "Alleen de 150 beste kandidaten op de score vóór BIO5 krijgen de bonus. β_1 = t_1·c_1 is de M1-taxonomieterm: q en c zijn de genormaliseerde 4-bit rijkvectoren van query en kandidaat, c_1 = 0,75 met en 0,50 zonder bronvlag (zonder queryvector: t_1 = 0,25, c_1 = 0,40). β_2 = Rhea/Swiss-Prot-enzymbewijs, β_3 = AlphaFold DB v6/AlphaFill-pocketbewijs. Eén gewicht voor alle drie de termen (driververlag --bio5-w). De sweep 0,36/0,42/0,56 was vlak (AUDIT 2be5c32).",
+      "scope": "production_score",
+      "unit": "score (zonder eenheid)",
+      "params": {
+        "w_bio": 0.28,
+        "top_k": 150,
+        "t1_offset": 0.35,
+        "c1_flag": 0.75,
+        "c1_noflag": 0.5,
+        "t1_noquery": 0.25,
+        "c1_noquery": 0.4
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Heropening van de biologische laag (BIO5 M2/M3)"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "symbol": "main",
+          "pattern": "for _ci in _ord[:150]:"
+        },
+        {
+          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "symbol": "main",
+          "pattern": "_d_tot += a.bio5_w * _v2"
+        },
+        {
+          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "symbol": "main",
+          "pattern": "_r1 = float(np.clip(2.0 * float(np.dot(_qvec, _cvec)) - 0.35, -1.0, 1.0))"
+        }
+      ],
+      "keywords": [
+        "BIO5",
+        "bio5_w"
+      ],
+      "symbols": [
+        {
+          "tex": "w_{bio}",
+          "betekenis": "gewicht van de biologische bonus (0,28)"
+        },
+        {
+          "tex": "\\beta_k",
+          "betekenis": "bonus van biologische module $k$ (M1–M3)"
+        },
+        {
+          "tex": "t_1",
+          "betekenis": "taxonomische overeenkomst (M1)"
+        },
+        {
+          "tex": "c_1",
+          "betekenis": "betrouwbaarheid van de M1-term"
+        }
+      ]
+    },
+    {
+      "id": "MSP_COS",
+      "name": "Wortel-intensiteitscosinus voor voorspelde spectra",
+      "latex": "\\cos(o, p) = \\frac{\\sum_{(i,j) \\in M} \\sqrt{I^o_i}\\sqrt{I^p_j}}{\\lVert \\sqrt{I^o} \\rVert\\, \\lVert \\sqrt{I^p} \\rVert}",
+      "plain": "Gretige één-op-één-koppeling M van voorspelde aan waargenomen pieken binnen max(0,01 Da; 10 ppm), sterkste voorspelde pieken eerst.",
+      "scope": "production_score",
+      "unit": "cosinus in [0, 1]",
+      "params": {
+        "ppm": 10.0,
+        "abs_tol": 0.01
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "ICEBERG en GLACIER: van stille fout naar eigen omgeving"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v35_iceberg_glacier_20261201/msp_score.py",
+          "symbol": "cosine",
+          "pattern": "def cosine(obs, pred, ppm=10.0, abs_tol=0.01):"
+        }
+      ],
+      "keywords": [
+        "sqrt-cosinus",
+        "cosinus"
+      ],
+      "symbols": [
+        {
+          "tex": "\\cos(o,p)",
+          "betekenis": "cosinus tussen geobserveerd en voorspeld spectrum",
+          "zie": "\\cos\\theta(\\mathbf{q},\\mathbf{r})"
+        },
+        {
+          "tex": "I^o_i",
+          "betekenis": "intensiteit van piek $i$",
+          "zie": "I_k"
+        }
+      ]
+    },
+    {
+      "id": "ICEGL_FUSION",
+      "name": "ICEBERG/GLACIER-fusie binnen dezelfde formule",
+      "latex": "f = z(S) + 0{,}5\\, z(\\mathrm{ICE}) + 0{,}5\\, z(\\mathrm{GL})\\ \\text{binnen elke formulegroep van de top 60}",
+      "plain": "Leden van een groep met dezelfde formule worden op f herordend en houden de plaatsen van de groep; een ontbrekende modelscore telt als het groepsgemiddelde (z = 0). Gewichten van V27b. Effect op het klassement op V26e: 0,000 (V35a v4).",
+      "scope": "production_score",
+      "unit": "score (zonder eenheid)",
+      "params": {
+        "w_ice": 0.5,
+        "w_gl": 0.5,
+        "top_k": 60
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "ICEBERG en GLACIER: van stille fout naar eigen omgeving"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py",
+          "symbol": "fused",
+          "pattern": "fused = [a + .5*b + .5*c for a, b, c in zip(zs, zi, zg)]"
+        },
+        {
+          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "symbol": "main",
+          "pattern": "arms = {'ice': (0.5, 0.0), 'gl': (0.0, 0.5), 'ice_gl': (0.5, 0.5)}"
+        }
+      ],
+      "keywords": [
+        "ICEBERG",
+        "GLACIER"
+      ],
+      "symbols": [
+        {
+          "tex": "f",
+          "betekenis": "fusiescore binnen een formulegroep"
+        }
+      ]
+    },
+    {
+      "id": "CAS9_X7",
+      "name": "CAS9-fusie in het X7-PubChem-kanaal",
+      "latex": "S_{X7} = z\\big(z(s_{v7}) + 1{,}0\\, z(\\mathrm{CAS9})\\big) + w_{pop}\\,\\pi\\ \\text{voor de top 2000 op } H_1,\\ \\text{anders } -\\infty",
+      "plain": "Het bewijs vóór de inzending was MRR binnen PubChem-vensters (+0,020 op FRESHDEV en NP-DEV), geen end-to-end-meting; daarom mocht er geen puntvoorspelling zijn. Effect op het klassement op V26e: −0,003 (V28b).",
+      "scope": "production_score",
+      "unit": "score (zonder eenheid)",
+      "params": {
+        "w_cas9": 1.0,
+        "n_top": 2000
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py",
+          "symbol": "cas9_rescore",
+          "pattern": "fused = z(s_fp[idx][ok]) + 1.0*z(c[ok])"
+        }
+      ],
+      "keywords": [
+        "CAS9"
+      ],
+      "symbols": [
+        {
+          "tex": "S_{X7}",
+          "betekenis": "score van het X7-kanaal"
+        },
+        {
+          "tex": "H_1",
+          "betekenis": "basisscore voor de top-2000-selectie"
+        }
+      ]
+    },
+    {
+      "id": "OUTPUT_BOUND",
+      "name": "Uitvoergrens tussen twee inzendingen",
+      "latex": "|\\mathrm{LB}(A)-\\mathrm{LB}(B)| \\le \\frac{1}{n_{pub}} \\sum_{i \\in \\mathrm{top}_{n_{pub}}} \\mu_i + 0{,}001,\\quad \\mu_i = \\max_{j} \\big|\\mathrm{RR}^{A}_i(j) - \\mathrm{RR}^{B}_i(j)\\big|",
+      "plain": "μ_i is de grootste verandering van de reciproke rang die een kandidaat j bij molecuul i kan ondergaan tussen inzending A en B (1/rang, 0 buiten de top 25). Wat de ware structuur en de publieke deelverzameling ook zijn, het verschil in publieke score is hooguit de som van de n_pub grootste μ_i gedeeld door n_pub, plus 0,001 voor de afronding op drie decimalen. n_pub = 124 is de schatting uit \"ongeveer 31%\". Een kandidaat met een grens ≤ 0,005 tegen een al gescoorde inzending meet niets nieuws.",
+      "scope": "official_public",
+      "unit": "MRR@25-punten",
+      "params": {
+        "n_pub": 124,
+        "rounding": 0.001,
+        "min_informative": 0.005
+      },
+      "defined_in": [
+        {
+          "chapter": "127",
+          "heading": "Uitvoergrens: wanneer een inzending niets nieuws meet"
+        }
+      ],
+      "code": [
+        {
+          "file": "experiments/v32_class2_probes_20261201/output_bound.py",
+          "symbol": "compare",
+          "pattern": "'bound_public': round(sum(ms[:N_PUB])/N_PUB + 0.001, 4)"
+        }
+      ],
+      "keywords": [
+        "uitvoergrens",
+        "output bound"
+      ],
+      "symbols": [
+        {
+          "tex": "\\mu_i",
+          "betekenis": "grootst mogelijke RR-verandering bij molecuul $i$"
+        }
+      ]
+    },
+    {
+      "id": "VERSION_RULE",
+      "name": "Versienummer als scoredrempel",
+      "latex": "\\mathrm{V}(N{+}1)\\ \\text{toegestaan} \\iff \\exists\\, x:\\ \\mathrm{LB}(\\mathrm{V}N x) \\ge N/100,\\quad \\text{status COMPLETE}",
+      "plain": "Eigenaarsregel 02-12 (18:45Z): VN mikt op een publieke score van minstens 0,N. Het volgende nummer mag pas na een officieel gescoorde (COMPLETE) inzending uit de VN-reeks met LB ≥ N/100; voorspellingen en ontwikkelscores tellen niet, nummers worden niet overgeslagen en namen niet hergebruikt. Tot dan krijgt elke kandidaat de volgende letter (V39a, V39b, …). Machineleesbaar beleid: experiments/registry/model_version_policy.json (Codex, PR #40).",
+      "scope": "decision_rule",
+      "unit": "versienaam",
+      "params": {
+        "family_at_adoption": 39,
+        "effective_utc": "2026-12-02T18:45:00Z"
+      },
+      "defined_in": [
+        {
+          "chapter": "128",
+          "heading": "Versienummers als scoredrempel"
+        }
+      ],
+      "code": [
+        {
+          "file": "docs/monografie_20261119/paper_lint.py",
+          "symbol": "check_version_rule",
+          "pattern": "def check_version_rule(out):"
+        }
+      ],
+      "keywords": [
+        "versieregel",
+        "versienummer"
+      ],
+      "symbols": [
+        {
+          "tex": "\\mathrm{V}N x",
+          "betekenis": "versie met nummer $N$ en letter $x$"
+        }
+      ]
     }
-   ]
+  ],
+  "theory_import": {
+    "source": "~/repo/knitweb-chemfield/ms-identification/casmi26/theory-facts/lightrag_documents.jsonl",
+    "kind": "casmi-theory",
+    "note": "The 18 ChemField casmi-theory records (T-bayes-rank, T-dilution-law, T-rank1-asymmetry, ...) are imported by kg_export.py by id; their formulas stay in ChemField and are not duplicated here."
   },
-  {
-   "id": "LB_RES",
-   "name": "Maximale bijdrage van een publieke query",
-   "latex": "\\delta_{LB} = 1/n_{pub},\\quad n_{pub} \\approx 0{,}31 \\cdot 400 \\approx 124 \\Rightarrow \\delta_{LB} \\approx 0{,}0081",
-   "plain": "1/n_pub is the maximum absolute change from one query (rank1 versus absent), not a minimum score quantum. 124 and0.31 are historical illustrative assumptions, not confirmed hidden evaluation counts. Rank24->25 changes MRR by1/(600*n_pub). Display rounding to0.001 is separate; preregistered decision bands are unchanged.",
-   "scope": "theory",
-   "unit": "MRR@25-punten",
-   "params": {
-    "n_test": 400,
-    "public_share": 0.31,
-    "n_pub_estimate": 124,
-    "delta_lb": 0.0081,
-    "half_step": 0.004,
-    "n_pub_is_estimate": true
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "De resolutie van het publieke klassement"
-    }
-   ],
-   "code": [],
-   "keywords": [
-    "0,008",
-    "resolutie"
-   ],
-   "symbols": [
-    {
-     "tex": "\\delta_{LB}",
-     "betekenis": "resolutie van het publieke klassement"
-    },
-    {
-     "tex": "n_{pub}",
-     "betekenis": "geschat aantal publieke moleculen (124)"
-    }
-   ]
-  },
-  {
-   "id": "W_COMP",
-   "name": "Samenstellingsgewichten van de offline klassen",
-   "latex": "\\Delta W_{COMP} = \\sum_{c=1}^{3} \\alpha_c\\, \\overline{\\Delta \\mathrm{RR}}_c,\\quad \\boldsymbol{\\alpha} = (0{,}25;\\ 0{,}20;\\ 0{,}55)\\ \\text{voor klasse } 1,2,3",
-   "plain": "Gewogen gemiddelde van de gepaarde RR-delta per klasse. Klasse 1: een openbaar spectrum van dezelfde identiteit blijft in de bibliotheek; klasse 2: de spectra van de ware identiteit zijn verwijderd; klasse 3: ook sterk gelijkende structuren zijn verwijderd. De gewichten tellen op tot 1.",
-   "scope": "end_to_end_freshdev",
-   "unit": "MRR@25-punten (offline)",
-   "params": {
-    "class1": 0.25,
-    "class2": 0.2,
-    "class3": 0.55
-   },
-   "constraints": [
-    "sum == 1"
-   ],
-   "defined_in": [
-    {
-     "chapter": "06"
-    },
-    {
-     "chapter": "42"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-     "symbol": "W_COMP",
-     "pattern": "W_COMP = {'class1': .25, 'class2': .20, 'class3': .55}"
-    },
-    {
-     "file": "experiments/node2_20261127/s1_dump_eval.py",
-     "symbol": "W_COMP",
-     "pattern": "W_COMP = {\"class1\": 0.25, \"class2\": 0.20, \"class3\": 0.55}"
-    }
-   ],
-   "keywords": [
-    "W_COMP",
-    "ΔW_COMP"
-   ],
-   "symbols": [
-    {
-     "tex": "\\alpha_c",
-     "betekenis": "klassenaandeel van klasse $c$",
-     "zie": "\\boldsymbol{\\alpha}"
-    },
-    {
-     "tex": "\\Delta W_{COMP}",
-     "betekenis": "klassegewogen verschil in RR"
-    }
-   ]
-  },
-  {
-   "id": "W_C2",
-   "name": "Klasse-2-zware gewichten (gevoeligheidslezing)",
-   "latex": "\\boldsymbol{\\alpha}^{C2} = (0{,}25;\\ 0{,}55;\\ 0{,}20),\\quad \\Delta W_{C2} = \\sum_{c} \\alpha^{C2}_c\\, \\overline{\\Delta \\mathrm{RR}}_c",
-   "plain": "Alternatieve weging met klasse 2 op 0,55. Wordt naast W_COMP gerapporteerd, nooit gebruikt voor een puntvoorspelling.",
-   "scope": "end_to_end_freshdev",
-   "unit": "MRR@25-punten (offline)",
-   "params": {
-    "class1": 0.25,
-    "class2": 0.55,
-    "class3": 0.2
-   },
-   "constraints": [
-    "sum == 1"
-   ],
-   "defined_in": [
-    {
-     "chapter": "127"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-     "symbol": "W_C2",
-     "pattern": "W_C2 = {'class1': .25, 'class2': .55, 'class3': .20}"
-    }
-   ],
-   "keywords": [
-    "W_C2"
-   ],
-   "symbols": [
-    {
-     "tex": "\\boldsymbol{\\alpha}^{C2}",
-     "betekenis": "klassenaandelen met nadruk op klasse 2",
-     "zie": "\\boldsymbol{\\alpha}"
-    }
-   ]
-  },
-  {
-   "id": "W_MIX_V1",
-   "name": "Historische mengformule van het harnas (v1, vóór W_COMP)",
-   "latex": "0{,}28\\,K_1 + 0{,}20\\,K_2 + 0{,}52\\,K_3",
-   "plain": "De eerste vooraf vastgelegde klassenmenging van het harnas (hoofdstuk 42). Historisch; vervangen door W_COMP. Staat in het register zodat oude tekst niet als fout wordt gemeld.",
-   "scope": "end_to_end_freshdev",
-   "unit": "MRR@25-punten (offline)",
-   "params": {
-    "class1": 0.28,
-    "class2": 0.2,
-    "class3": 0.52
-   },
-   "constraints": [
-    "sum == 1"
-   ],
-   "status": "historical",
-   "defined_in": [
-    {
-     "chapter": "42"
-    }
-   ],
-   "code": [],
-   "keywords": [],
-   "symbols": [
-    {
-     "tex": "K_c",
-     "betekenis": "MRR binnen klasse $c$"
-    }
-   ]
-  },
-  {
-   "id": "BOOT_STRAT",
-   "name": "Klasse-gestratificeerde bootstrap van ΔW_COMP (eigen proeven)",
-   "latex": "\\Delta^{*}_b = \\sum_c \\alpha_c\\, \\overline{\\mathrm{resample}_b(\\Delta \\mathrm{RR}_c)},\\quad [\\mathrm{lo}_{90}, \\mathrm{hi}_{90}] = [q_{0{,}05}, q_{0{,}95}]",
-   "plain": "Per klasse worden de gepaarde delta per identiteit met teruglegging opnieuw getrokken; de klassengemiddelden worden met W_COMP gecombineerd. B = 4000 herhalingen, vaste seed. lo90/hi90 zijn de 5%- en 95%-kwantielen (een 90%-interval).",
-   "scope": "end_to_end_freshdev",
-   "unit": "MRR@25-punten (offline)",
-   "params": {
-    "B": 4000,
-    "level": 0.9
-   },
-   "defined_in": [
-    {
-     "chapter": "127"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
-     "symbol": "paired",
-     "pattern": "rng.choice(byc[k], len(byc[k])).mean()"
-    }
-   ],
-   "keywords": [
-    "lo90"
-   ],
-   "symbols": [
-    {
-     "tex": "\\Delta^{*}_b",
-     "betekenis": "bootstrapreplicaat $b$ van een verschil"
-    },
-    {
-     "tex": "\\mathrm{lo}_{90}",
-     "betekenis": "ondergrens van het 90%-interval"
-    }
-   ]
-  },
-  {
-   "id": "BOOT_ID",
-   "name": "Identiteit-gepaarde bootstrap (Codex-reviews)",
-   "latex": "\\Delta^{*}_b = \\overline{\\mathrm{resample}_b(\\Delta_{\\text{identiteit}})}",
-   "plain": "Trekt identiteiten (met al hun groepen samen), zonder stratificatie naar klasse. Geeft bredere intervallen dan BOOT_STRAT als de klassen ongelijk zijn. Een geciteerd CI90 moet noemen welk van de twee schema’s het gebruikt.",
-   "scope": "end_to_end_freshdev",
-   "unit": "MRR@25-punten (offline)",
-   "params": {
-    "level": 0.9
-   },
-   "defined_in": [
-    {
-     "chapter": "127"
-    }
-   ],
-   "code": [],
-   "external_ref": "reports/submission_review_20261201/bio_ice_interaction.json (Codex, PR32)",
-   "keywords": [
-    "CI90"
-   ]
-  },
-  {
-   "id": "R_F",
-   "name": "Puntvoorspellingsregel R_F",
-   "latex": "R_F(b, \\Delta) = \\mathrm{LB}(b) + \\kappa_F\\, \\Delta W_{COMP},\\quad \\kappa_F = 0{,}9",
-   "plain": "Voorspelde publieke score van een kandidaat op basis b. Alleen geldig als Δ een end-to-end-ΔW_COMP is van de hele pijplijn op FRESHDEV, gepaard tegen b; voor ms-pred-lagen alleen het stratum zonder MassSpecGym-waarheid. MRR binnen een vaste pool is geen geldige invoer (AUDIT 5ef7bf4). Kalibratie: vóór 30-11 n = 9, helling 0,70 door de oorsprong, RMSE 0,0036; met de latere punten steeg de RMSE van de regel naar 0,022 (docs/LB_CALIBRATION_2026-12-01.md).",
-   "scope": "decision_rule",
-   "unit": "MRR@25-punten (publiek)",
-   "params": {
-    "kappa_F": 0.9
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Kalibratie: waarom de offline-panelen stopten met voorspellen"
-    }
-   ],
-   "code": [],
-   "external_ref": "docs/LB_CALIBRATION_2026-12-01.md",
-   "keywords": [
-    "R_F",
-    "0,9·ΔW_COMP"
-   ],
-   "symbols": [
-    {
-     "tex": "R_F",
-     "betekenis": "voorspelregel voor het klassement"
-    },
-    {
-     "tex": "\\kappa_F",
-     "betekenis": "overdrachtsfactor 0,9"
-    }
-   ]
-  },
-  {
-   "id": "R_C2",
-   "name": "Tekenregel R_c2",
-   "latex": "R_{c2} = \\begin{cases} \\operatorname{sign}(\\Delta_2) & |\\Delta_2| \\ge \\tau_2 \\\\ 0 & \\text{anders} \\end{cases},\\quad \\tau_2 = 0{,}003",
-   "plain": "Δ_2 is de gepaarde FRESHDEV-RR-delta van klasse 2 (volledige set voor vaste configuraties, kruisgevalideerd voor gefitte). Afbeelding naar het klassement (3 decimalen): +1 betekent ΔLB ≥ +ε, −1 betekent ΔLB ≤ −ε, 0 betekent |ΔLB| < ε, met ε = 0,004 (een half molecuul). Grensconventie: een waarde van precies ±ε telt voor het teken ±1, zodat de drie uitkomsten disjunct zijn. De tabellen van 1 december schreven de nulband als gesloten interval [basis − 0,004; basis + 0,004]; dat overlapt aan de grens en is door deze conventie vervangen.",
-   "scope": "decision_rule",
-   "unit": "teken in {−1, 0, +1}",
-   "params": {
-    "tau": 0.003,
-    "epsilon": 0.004
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Kalibratie: waarom de offline-panelen stopten met voorspellen"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
-     "symbol": "paired",
-     "pattern": "0 if abs(d2) < 0.003 else int(np.sign(d2))"
-    }
-   ],
-   "keywords": [
-    "R_c2"
-   ],
-   "symbols": [
-    {
-     "tex": "R_{c2}",
-     "betekenis": "tekenregel op klasse 2"
-    },
-    {
-     "tex": "\\tau_2",
-     "betekenis": "nulband van de tekenregel (0,003)"
-    }
-   ]
-  },
-  {
-   "id": "KAPPA_BIO",
-   "name": "Waargenomen overdrachtsverhouding van de BIO5-laag",
-   "latex": "\\kappa_{BIO} = \\frac{\\Delta \\mathrm{LB}}{\\Delta W_{COMP}} = \\frac{0{,}004}{0{,}00536} \\approx 0{,}75",
-   "plain": "Eén waarneming (V33a): ΔW_COMP = 0,00536 (rapport), dus 0,746, afgerond 0,75 (hoofdstuk 127, V38-vastlegging). Alleen gebruikt in de V38-vastlegging; geen vervanging van κ_F. Met één punt en een resolutie van 0,004 per half molecuul is de onzekerheid van de orde 100%.",
-   "scope": "decision_rule",
-   "unit": "verhouding",
-   "params": {
-    "value": 0.746,
-    "n_points": 1
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie"
-    }
-   ],
-   "code": [],
-   "keywords": [
-    "0,75",
-    "overdrachtsverhouding"
-   ],
-   "symbols": [
-    {
-     "tex": "\\kappa_{BIO}",
-     "betekenis": "gemeten overdrachtsfactor van BIO5"
-    }
-   ]
-  },
-  {
-   "id": "E5",
-   "name": "Productiescore E5 (V26e en later)",
-   "latex": "S = 0{,}40\\,z(s_P) + 0{,}20\\,z(s_b) + 0{,}15\\,z(s_n) + 0{,}10\\,z(s_{4b}) + 0{,}15\\,z(s_{4s}) + w_{pop}\\,\\pi,\\quad z(a) = \\frac{a-\\bar a}{\\sigma_a + 10^{-9}}",
-   "plain": "z-normalisatie binnen de kandidatenlijst van één molecuul. s_P = score van de PROD-rangschikker, s_b/s_n = gebalanceerde/spectrale E-rangschikker, s_4b/s_4s = R4-rangschikkers (scores, geen rangen; r is in dit boek de rang van de juiste structuur), π = eigen populatieprior, w_pop = 0,15. De gewichten liggen vast sinds V27f/V31D/V32c: alle drie de herfits verloren op het klassement.",
-   "scope": "production_score",
-   "unit": "score (zonder eenheid)",
-   "params": {
-    "PROD": 0.4,
-    "E_bal": 0.2,
-    "E_spec": 0.15,
-    "R4_bal": 0.1,
-    "R4_spec": 0.15,
-    "w_pop": 0.15
-   },
-   "constraints": [
-    "PROD + E_bal + E_spec + R4_bal + R4_spec == 1"
-   ],
-   "defined_in": [
-    {
-     "chapter": "127"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-     "symbol": "main",
-     "pattern": "score = 0.40 * _zn(rank) + 0.20 * _zn(_rb) + 0.15 * _zn(_rn) + 0.10 * _zn(_r4b) + 0.15 * _zn(_r4s)"
-    }
-   ],
-   "keywords": [
-    "E5"
-   ],
-   "symbols": [
-    {
-     "tex": "S",
-     "betekenis": "productiescore van een kandidaat"
-    },
-    {
-     "tex": "s_P",
-     "betekenis": "score van de PROD-rangschikker"
-    },
-    {
-     "tex": "z(a)",
-     "betekenis": "standaardisering binnen de kandidatenlijst",
-     "zie": "z_i"
-    },
-    {
-     "tex": "\\pi",
-     "betekenis": "documentatie-/populatieprior van een kandidaat",
-     "zie": "\\pi_i"
-    },
-    {
-     "tex": "w_{pop}",
-     "betekenis": "gewicht van de prior (0,15)"
-    }
-   ]
-  },
-  {
-   "id": "BIO5",
-   "name": "BIO5-bonus (M1 taxonomie, M2 enzymen, M3 AlphaFold)",
-   "latex": "S' = S + w_{bio}\\,(\\beta_1 + \\beta_2 + \\beta_3)\\ \\text{voor de top 150 op } S,\\quad \\beta_1 = t_1 c_1,\\ t_1 = \\operatorname{clip}\\big(2\\langle \\mathbf{q}, \\mathbf{c}\\rangle - 0{,}35;\\ -1;\\ 1\\big),\\quad w_{bio} = 0{,}28",
-   "plain": "Alleen de 150 beste kandidaten op de score vóór BIO5 krijgen de bonus. β_1 = t_1·c_1 is de M1-taxonomieterm: q en c zijn de genormaliseerde 4-bit rijkvectoren van query en kandidaat, c_1 = 0,75 met en 0,50 zonder bronvlag (zonder queryvector: t_1 = 0,25, c_1 = 0,40). β_2 = Rhea/Swiss-Prot-enzymbewijs, β_3 = AlphaFold DB v6/AlphaFill-pocketbewijs. Eén gewicht voor alle drie de termen (driververlag --bio5-w). De sweep 0,36/0,42/0,56 was vlak (AUDIT 2be5c32).",
-   "scope": "production_score",
-   "unit": "score (zonder eenheid)",
-   "params": {
-    "w_bio": 0.28,
-    "top_k": 150,
-    "t1_offset": 0.35,
-    "c1_flag": 0.75,
-    "c1_noflag": 0.5,
-    "t1_noquery": 0.25,
-    "c1_noquery": 0.4
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Heropening van de biologische laag (BIO5 M2/M3)"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-     "symbol": "main",
-     "pattern": "for _ci in _ord[:150]:"
-    },
-    {
-     "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-     "symbol": "main",
-     "pattern": "_d_tot += a.bio5_w * _v2"
-    },
-    {
-     "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-     "symbol": "main",
-     "pattern": "_r1 = float(np.clip(2.0 * float(np.dot(_qvec, _cvec)) - 0.35, -1.0, 1.0))"
-    }
-   ],
-   "keywords": [
-    "BIO5",
-    "bio5_w"
-   ],
-   "symbols": [
-    {
-     "tex": "w_{bio}",
-     "betekenis": "gewicht van de biologische bonus (0,28)"
-    },
-    {
-     "tex": "\\beta_k",
-     "betekenis": "bonus van biologische module $k$ (M1–M3)"
-    },
-    {
-     "tex": "t_1",
-     "betekenis": "taxonomische overeenkomst (M1)"
-    },
-    {
-     "tex": "c_1",
-     "betekenis": "betrouwbaarheid van de M1-term"
-    }
-   ]
-  },
-  {
-   "id": "MSP_COS",
-   "name": "Wortel-intensiteitscosinus voor voorspelde spectra",
-   "latex": "\\cos(o, p) = \\frac{\\sum_{(i,j) \\in M} \\sqrt{I^o_i}\\sqrt{I^p_j}}{\\lVert \\sqrt{I^o} \\rVert\\, \\lVert \\sqrt{I^p} \\rVert}",
-   "plain": "Gretige één-op-één-koppeling M van voorspelde aan waargenomen pieken binnen max(0,01 Da; 10 ppm), sterkste voorspelde pieken eerst.",
-   "scope": "production_score",
-   "unit": "cosinus in [0, 1]",
-   "params": {
-    "ppm": 10.0,
-    "abs_tol": 0.01
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "ICEBERG en GLACIER: van stille fout naar eigen omgeving"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v35_iceberg_glacier_20261201/msp_score.py",
-     "symbol": "cosine",
-     "pattern": "def cosine(obs, pred, ppm=10.0, abs_tol=0.01):"
-    }
-   ],
-   "keywords": [
-    "sqrt-cosinus",
-    "cosinus"
-   ],
-   "symbols": [
-    {
-     "tex": "\\cos(o,p)",
-     "betekenis": "cosinus tussen geobserveerd en voorspeld spectrum",
-     "zie": "\\cos\\theta(\\mathbf{q},\\mathbf{r})"
-    },
-    {
-     "tex": "I^o_i",
-     "betekenis": "intensiteit van piek $i$",
-     "zie": "I_k"
-    }
-   ]
-  },
-  {
-   "id": "ICEGL_FUSION",
-   "name": "ICEBERG/GLACIER-fusie binnen dezelfde formule",
-   "latex": "f = z(S) + 0{,}5\\, z(\\mathrm{ICE}) + 0{,}5\\, z(\\mathrm{GL})\\ \\text{binnen elke formulegroep van de top 60}",
-   "plain": "Leden van een groep met dezelfde formule worden op f herordend en houden de plaatsen van de groep; een ontbrekende modelscore telt als het groepsgemiddelde (z = 0). Gewichten van V27b. Effect op het klassement op V26e: 0,000 (V35a v4).",
-   "scope": "production_score",
-   "unit": "score (zonder eenheid)",
-   "params": {
-    "w_ice": 0.5,
-    "w_gl": 0.5,
-    "top_k": 60
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "ICEBERG en GLACIER: van stille fout naar eigen omgeving"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py",
-     "symbol": "fused",
-     "pattern": "fused = [a + .5*b + .5*c for a, b, c in zip(zs, zi, zg)]"
-    },
-    {
-     "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-     "symbol": "main",
-     "pattern": "arms = {'ice': (0.5, 0.0), 'gl': (0.0, 0.5), 'ice_gl': (0.5, 0.5)}"
-    }
-   ],
-   "keywords": [
-    "ICEBERG",
-    "GLACIER"
-   ],
-   "symbols": [
-    {
-     "tex": "f",
-     "betekenis": "fusiescore binnen een formulegroep"
-    }
-   ]
-  },
-  {
-   "id": "CAS9_X7",
-   "name": "CAS9-fusie in het X7-PubChem-kanaal",
-   "latex": "S_{X7} = z\\big(z(s_{v7}) + 1{,}0\\, z(\\mathrm{CAS9})\\big) + w_{pop}\\,\\pi\\ \\text{voor de top 2000 op } H_1,\\ \\text{anders } -\\infty",
-   "plain": "Het bewijs vóór de inzending was MRR binnen PubChem-vensters (+0,020 op FRESHDEV en NP-DEV), geen end-to-end-meting; daarom mocht er geen puntvoorspelling zijn. Effect op het klassement op V26e: −0,003 (V28b).",
-   "scope": "production_score",
-   "unit": "score (zonder eenheid)",
-   "params": {
-    "w_cas9": 1.0,
-    "n_top": 2000
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Wat 1 en 2 december leerden: een end-to-end-meting kwam alleen over zonder brede selectie"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py",
-     "symbol": "cas9_rescore",
-     "pattern": "fused = z(s_fp[idx][ok]) + 1.0*z(c[ok])"
-    }
-   ],
-   "keywords": [
-    "CAS9"
-   ],
-   "symbols": [
-    {
-     "tex": "S_{X7}",
-     "betekenis": "score van het X7-kanaal"
-    },
-    {
-     "tex": "H_1",
-     "betekenis": "basisscore voor de top-2000-selectie"
-    }
-   ]
-  },
-  {
-   "id": "OUTPUT_BOUND",
-   "name": "Uitvoergrens tussen twee inzendingen",
-   "latex": "|\\mathrm{LB}(A)-\\mathrm{LB}(B)| \\le \\frac{1}{n_{pub}} \\sum_{i \\in \\mathrm{top}_{n_{pub}}} \\mu_i + 0{,}001,\\quad \\mu_i = \\max_{j} \\big|\\mathrm{RR}^{A}_i(j) - \\mathrm{RR}^{B}_i(j)\\big|",
-   "plain": "μ_i is de grootste verandering van de reciproke rang die een kandidaat j bij molecuul i kan ondergaan tussen inzending A en B (1/rang, 0 buiten de top 25). Wat de ware structuur en de publieke deelverzameling ook zijn, het verschil in publieke score is hooguit de som van de n_pub grootste μ_i gedeeld door n_pub, plus 0,001 voor de afronding op drie decimalen. n_pub = 124 is de schatting uit \"ongeveer 31%\". Een kandidaat met een grens ≤ 0,005 tegen een al gescoorde inzending meet niets nieuws.",
-   "scope": "official_public",
-   "unit": "MRR@25-punten",
-   "params": {
-    "n_pub": 124,
-    "rounding": 0.001,
-    "min_informative": 0.005
-   },
-   "defined_in": [
-    {
-     "chapter": "127",
-     "heading": "Uitvoergrens: wanneer een inzending niets nieuws meet"
-    }
-   ],
-   "code": [
-    {
-     "file": "experiments/v32_class2_probes_20261201/output_bound.py",
-     "symbol": "compare",
-     "pattern": "'bound_public': round(sum(ms[:N_PUB])/N_PUB + 0.001, 4)"
-    }
-   ],
-   "keywords": [
-    "uitvoergrens",
-    "output bound"
-   ],
-   "symbols": [
-    {
-     "tex": "\\mu_i",
-     "betekenis": "grootst mogelijke RR-verandering bij molecuul $i$"
-    }
-   ]
-  },
-  {
-   "id": "VERSION_RULE",
-   "name": "Versienummer als scoredrempel",
-   "latex": "\\mathrm{V}(N{+}1)\\ \\text{toegestaan} \\iff \\exists\\, x:\\ \\mathrm{LB}(\\mathrm{V}N x) \\ge N/100,\\quad \\text{status COMPLETE}",
-   "plain": "Eigenaarsregel 02-12 (18:45Z): VN mikt op een publieke score van minstens 0,N. Het volgende nummer mag pas na een officieel gescoorde (COMPLETE) inzending uit de VN-reeks met LB ≥ N/100; voorspellingen en ontwikkelscores tellen niet, nummers worden niet overgeslagen en namen niet hergebruikt. Tot dan krijgt elke kandidaat de volgende letter (V39a, V39b, …). Machineleesbaar beleid: experiments/registry/model_version_policy.json (Codex, PR #40).",
-   "scope": "decision_rule",
-   "unit": "versienaam",
-   "params": {
-    "family_at_adoption": 39,
-    "effective_utc": "2026-12-02T18:45:00Z"
-   },
-   "defined_in": [
-    {
-     "chapter": "128",
-     "heading": "Versienummers als scoredrempel"
-    }
-   ],
-   "code": [
-    {
-     "file": "docs/monografie_20261119/paper_lint.py",
-     "symbol": "check_version_rule",
-     "pattern": "def check_version_rule(out):"
-    }
-   ],
-   "keywords": [
-    "versieregel",
-    "versienummer"
-   ],
-   "symbols": [
-    {
-     "tex": "\\mathrm{V}N x",
-     "betekenis": "versie met nummer $N$ en letter $x$"
-    }
-   ]
-  }
- ],
- "theory_import": {
-  "source": "~/repo/knitweb-chemfield/ms-identification/casmi26/theory-facts/lightrag_documents.jsonl",
-  "kind": "casmi-theory",
-  "note": "The 18 ChemField casmi-theory records (T-bayes-rank, T-dilution-law, T-rank1-asymmetry, ...) are imported by kg_export.py by id; their formulas stay in ChemField and are not duplicated here."
- },
- "language": "nl (names, explanations and units are rendered into the Dutch monograph; ids and code stay English)"
+  "language": "nl (names, explanations and units are rendered into the Dutch monograph; ids and code stay English)"
 }
