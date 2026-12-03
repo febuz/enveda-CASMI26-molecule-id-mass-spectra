@@ -1,0 +1,19 @@
+{
+  "status": "FORMAL_SCOPE_CORRECTION",
+  "prior_diagnostic_path": "reports/last_slot_1815utc_20261203/output_information.json",
+  "prior_diagnostic_sha256": "2f38385d1d2b3a2dc9454f41338740547046431c6ee356bb5a61e2de97d9c074",
+  "counterexample_path": "reports/casmi_ready_20261204/example_parity_counterexample.json",
+  "withdrawn_claim": "An example-output RR-change maximum is an official leaderboard-difference bound or certifies that a new recipe has no informative hidden effect.",
+  "valid_scope": "Fixed same-input output lists and hypothetical subsets of those same queries only. Hidden-rerun inputs/outputs differ and are unavailable.",
+  "evidence": {
+    "same_example_csv": "251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496",
+    "V33a_ref": 59219019,
+    "V33a_score": 0.385,
+    "V39g_ref": 59315317,
+    "V39g_score": 0.381,
+    "same_example_rounded_bound": 0.001,
+    "observed_official_abs_delta": 0.004
+  },
+  "consequence": "Do not use the example0.005 exclusion rule to accept/reject an official submission or predict official score. Preserve direct pipeline/source validation and genuine independent model review. No example-based model tuning follows.",
+  "release_review_contract": "example_diagnostic_scope_acknowledged replaces diagnostic_information_gate_passed; actual GO required. No gate claims an example-based hidden-score guarantee."
+}

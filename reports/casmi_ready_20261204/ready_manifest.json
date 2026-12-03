@@ -36,7 +36,7 @@
     "formula_overlay_rank1_promoted": 1
   },
   "relevantie": "No hidden labels; true-structure recall unavailable. Candidate counts measure admission only.",
-  "accuratie": "No official V39j score or OOF gain; rank1 changes are not accuracy. Expected output comparison to8scored comparators already metric-audited on Colab; actual CSV hash equals compared CSV.",
+  "accuratie": "No official V39j score or OOF gain. Rank1 changes are not accuracy. Example RR bounds are valid only for the same example inputs; they do not bound official hidden-rerun LB differences. See formal scope correction.",
   "tijdigheid": "89.04min CPU full commit; hidden-size timing remains projected. Full Colab model validation not claimed.",
   "quota": {
     "utc_2026_12_03_used": 5,
@@ -63,7 +63,7 @@
   "coordinator": "gemini via AgentBus1472; component evidence sent1475 and ownership clarified1476; no ownership delegation",
   "blocked_conditions": [
     "Fresh quota",
-    "Actual independent exact-version model review, including proposed message-only guard patch",
+    "Actual independent exact-version diagnostic release review, including proposed message-only guard patch and acknowledgement of example-only diagnostic scope",
     "All fresh canonical gates immediately before live; no known-example output transplant"
   ]
 }

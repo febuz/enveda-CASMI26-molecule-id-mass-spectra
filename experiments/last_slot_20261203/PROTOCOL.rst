@@ -74,3 +74,21 @@ subagent is spawned. Gemini is the combined-slot coordinator; completed componen
 evidence is shared, but Codex retains ownership of unchangedV39j. Any new combined
 recipe needs its own live inference code, source/version claim, validation and
 review; example-output transplants cannot generate hidden-test predictions.
+
+Formal correction: example-output bounds are not official LB bounds
+------------------------------------------------------------------
+
+The same-example V33a/V39g bound is0.001 including display rounding, while the
+authenticated official score difference is0.004. This counterexample invalidates
+the use of example-output bounds as official hidden-rerun score bounds. Earlier
+text calling the0.005example-based rule an official information exclusion gate
+is withdrawn. The algebra remains valid only for fixed same-input lists and
+hypothetical subsets of those same queries. It cannot certify hidden information
+or predict a leaderboard gain. Do not select, reject or retune a recipe using
+that supposed official bound. Raw historical diagnostic artifacts are preserved.
+
+Review now requires acknowledgement of the example-only scope, genuine exact
+source/output/source-condition assessment and all canonical release gates. It
+does not require or accept a claim that the example diagnostic predicts hidden
+performance. The review template replaces diagnostic_information_gate_passed
+with example_diagnostic_scope_acknowledged. No actual independent GO exists yet.

@@ -7,8 +7,9 @@
   "submission_sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
   "source_conditions_passed": false,
   "output_audit_passed": false,
-  "diagnostic_information_gate_passed": false,
   "guard_disclosure_sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
   "guard_disclosure_approved": false,
-  "instructions": "Requirements template only; not a review and not a release GO. Actual independent reviewer must review exact source, actual complete output, source conditions and proposed disclosure-only guard patch; write independently authored artifact to reports/last_slot_1815utc_20261203/independent_model_review.json. Codex is builder and may not supply GO. v1 was withdrawn before official release because of an unsafe inline known-output assertion; v2 removes that assertion and checks sample parity externally."
+  "instructions": "Requirements template only; not a review and not a release GO. Actual independent reviewer must review exact source, actual complete output, source conditions and proposed disclosure-only guard patch; write independently authored artifact to reports/last_slot_1815utc_20261203/independent_model_review.json. Codex is builder and may not supply GO. v1 was withdrawn before official release because of an unsafe inline known-output assertion; v2 removes that assertion and checks sample parity externally.",
+  "example_diagnostic_scope_acknowledged": false,
+  "example_diagnostic_scope": "Example RR-difference diagnostics do NOT bound official hidden-rerun LB differences. See ready evidence counterexample V33a.385/V39g.381 with identical exampleCSV. Independent GO is for one diagnostic release, not proof of quality gain."
 }

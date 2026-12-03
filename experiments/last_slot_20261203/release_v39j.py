@@ -13,7 +13,7 @@ if args.execute:
  assert review.get('reviewer_agent_id'),'Independent review agent evidence is required'
  assert review.get('notebook_sha256')==sha and review.get('kernel_version')==2,'Review applies to another source/version'
  assert review.get('source_conditions_passed') is True and review.get('output_audit_passed') is True
- assert review.get('diagnostic_information_gate_passed') is True
+ assert review.get('example_diagnostic_scope_acknowledged') is True
  assert review.get('submission_sha256')==manifest['expected_parent_submission_sha256']
  # The proposal changes only message text; independent approval is still required.
  proposed=ROOT/'experiments/last_slot_20261203/proposed_disclosure_guard.py'

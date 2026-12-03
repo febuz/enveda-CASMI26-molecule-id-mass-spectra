@@ -65,3 +65,21 @@ limit, not a basis for tuning on the example test. See example_parity_counterexa
 Live worker readback confirms Python4457, launcher4419, wake-lock4420, source
 commit9016fe8; waiting for the explicit00:00..06:00UTCwindow. No official V39j
 request. Fresh quota and actual independent exact review remain required.
+
+Formal correction: example-output bounds are not official LB bounds
+------------------------------------------------------------------
+
+The same-example V33a/V39g bound is0.001 including display rounding, while the
+authenticated official score difference is0.004. This counterexample invalidates
+the use of example-output bounds as official hidden-rerun score bounds. Earlier
+text calling the0.005example-based rule an official information exclusion gate
+is withdrawn. The algebra remains valid only for fixed same-input lists and
+hypothetical subsets of those same queries. It cannot certify hidden information
+or predict a leaderboard gain. Do not select, reject or retune a recipe using
+that supposed official bound. Raw historical diagnostic artifacts are preserved.
+
+Review now requires acknowledgement of the example-only scope, genuine exact
+source/output/source-condition assessment and all canonical release gates. It
+does not require or accept a claim that the example diagnostic predicts hidden
+performance. The review template replaces diagnostic_information_gate_passed
+with example_diagnostic_scope_acknowledged. No actual independent GO exists yet.
