@@ -1,0 +1,107 @@
+{
+  "observed_utc": "2026-12-03T17:37:17.490895+00:00",
+  "phase": "release",
+  "issue": 19,
+  "outcome": "blocked",
+  "main_commit": "48c326879f3e3a32f91e0ffab3ffc1effa5b172d",
+  "official_reference": {
+    "ref": 59219019,
+    "fileName": "submission.csv",
+    "date": "2026-12-01T18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.385",
+    "privateScore": ""
+  },
+  "today": [
+    {
+      "ref": 59302766,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:56:05.377000",
+      "description": "HEDGED-FUSION-V33a-4RiskySets-764460 (NON-ZERO-TRUST DIAGNOSTIC awaiting host ruling): V33a (0.385) + all 4 risky sets (pubchem-tier + prvsiyan FPNet + megayak FPNet + NP-table) + MassBank/GNPS extlib + #764460 Formula-Consensus Overlay; window [0.40, 0.50]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.340",
+      "privateScore": ""
+    },
+    {
+      "ref": 59302700,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:53:37.930000",
+      "description": "V39h-V33a-LowRisk-Cleared-764460: V33a (0.385) + host-cleared low-risk extlib (taeyangg4 GNPS #763616/#760376 + samartalwar MassBank #760376 + own-extclean-primary CC-BY-SA-4.0) + clean #764460 Formula-Consensus Overlay; 0 high/medium-risk sets; window [0.385, 0.425]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.379",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294690,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:51:20.573000",
+      "description": "V39f-V33a-Knownness-K2-NoLock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.365-0.405",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.353",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294620,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:49:36.483000",
+      "description": "V39e-V33a-Knownness-K2-Lock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.377-0.4",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.354",
+      "privateScore": ""
+    }
+  ],
+  "used_today": 4,
+  "remaining_today": 1,
+  "lifetime": 56,
+  "daily_codex_submissions": 0,
+  "relative_2pct_target": 0.3927,
+  "own_submission_refs": [],
+  "canonical_guard": "UNVERIFIED; node2 SSH Network is unreachable; LAN probe timeout. Never overwritten.",
+  "risk": "HIGH issue17 current canonical guard hash and positive-GO deployment unavailable",
+  "github": "Git SSH clone succeeded; REST repo metadata once returned private=true then repo/issues returned404; no privacy setting changed",
+  "review": "Bus through1445 has no new exact-version V39i GO, required output bound, or builder handoff to this worker",
+  "candidate": "No new eligible own candidate; V39i remains Gemini build. No dry-run attempted without prerequisites.",
+  "science": "No new experiment, relevance or throughput measurement; no new accuracy change since17:00 snapshot",
+  "M4": "Prior INSUFFICIENT_COHORT result remains dated; no remote artifact freshly verified. MetaCyc underlying rights unresolved.",
+  "paper": "Previous17:00 official-receipt research note already requested review on bus1444; no duplicate numbered edition",
+  "source_registry": {
+    "VERSIONS.json": {
+      "sha256": "73b5e01fd9ab06825cb8da082c1c1230a00f52327c1c8a1a75d58e8f71188aae",
+      "bytes": 400304
+    },
+    "VERSIONS.csv": {
+      "sha256": "baafdbbc1febc17a2d79ddc97fef2cee5ad37f0384f93f7b11b7cca256cb881f",
+      "bytes": 170584
+    },
+    "experiments/final_notebook/submit_own.py": {
+      "sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "bytes": 6147
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637
+    },
+    "experiments/registry/third_party_allowlist.json": {
+      "sha256": "3c73ecfb7be67d57f53183add75b8d5ad6d4fc5ad5784e8982dbef61ecde5e4c",
+      "bytes": 4629
+    }
+  },
+  "dirty_files": "Preserved all initial dirty files in dedicated clone; publication isolated in fresh Git clone",
+  "next_step": "Existing builder/reviewers restore node2, reconcile issue17 hashes/positive GO and exact V39i source/output bound/review; publish queued issue19 update when API accessible. Codex requires a genuinely new eligible own build before any daily submission.",
+  "issue_publication": "FAILED: GraphQL401 Requires authentication; REST issue404. Pending update retained as issue19_update.md.",
+  "gitnexus": "Fresh main48c3268 index, staged detect_changes: No changes detected for evidence-only scope; FTS404/scope warnings limit coverage. No function/class/method modified; impact not applicable.",
+  "evidence_sha256": {
+    "issue_publication.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bus.jsonl": "e09a082eff94811f5514dfead270973e9d93772fba6b146a5140813ef45bfefa",
+    "issue19_update.md": "186e417127201ee91858cb8c63ab5d1284efa21800ce770f25203a0eeac7a271",
+    "issue19_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "gitnexus_index.txt": "1a204bbd224678ff10618157e4e136baf9a487622556c57f058039473e26fff0",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "RESULTAAT.rst": "186e417127201ee91858cb8c63ab5d1284efa21800ce770f25203a0eeac7a271",
+    "issue19.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "issue_publication_error.txt": "8dde3b84e9301f29df5a502dd032a0c94fc8f51bf7b8d48ffad0f1d17a6c8f31",
+    "live_submissions.json": "09e5557ad9aad477b3fc7b5b453d22764aa2306b61ae78e3e8cb0f96926c3e8b",
+    "quota.txt": "20dd49745a758c71d94f11462e840412cfdfb6a4afc2e6b6e5f5a16d30e7fbb2"
+  }
+}
