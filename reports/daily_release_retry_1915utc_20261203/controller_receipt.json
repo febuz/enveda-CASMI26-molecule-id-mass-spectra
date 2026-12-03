@@ -1,0 +1,76 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "observed_utc": "2026-12-03T19:16:11.126156+00:00",
+  "outcome": "blocked",
+  "summary": "UTC-day shared quota exhausted; no own eligible reviewed release or worker submission. Existing V39j builder job preserved.",
+  "quota": {
+    "used_today": 5,
+    "remaining_today": 0,
+    "lifetime": 57,
+    "submission_list_count_today": 5
+  },
+  "worker_submission_refs": [],
+  "daily_codex_labels": [],
+  "other_builder_receipt": {
+    "ref": 59315317,
+    "fileName": "submission.csv",
+    "date": "2026-12-03T19:13:02.557000",
+    "description": "V39g-V33a-OwnExtClean-Primary-Tau80: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.385-0.415",
+    "status": "SubmissionStatus.PENDING",
+    "publicScore": "",
+    "privateScore": ""
+  },
+  "best_public": {
+    "ref": 59219019,
+    "fileName": "submission.csv",
+    "date": "2026-12-01T18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.385",
+    "privateScore": ""
+  },
+  "relative_2pct_target": 0.3927,
+  "private_score": null,
+  "candidate": {
+    "kernel": "develuse/casmi26-v39j-v33a-vt-frozen-sources",
+    "version": 2,
+    "notebook_sha256": "41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533",
+    "status": "RUNNING",
+    "independent_GO": false,
+    "builder_worker_pid": 82721,
+    "official_request": false
+  },
+  "risk": "HIGH issue17 guard divergence: main/shared hashes recorded, no guard altered; current exact independent GO still absent.",
+  "new_scientific_work": false,
+  "paper": "Operational review receipt only; no numbered manuscript warranted. M4-S1 remains insufficient cohort, no scoring.",
+  "privacy": "No visibility changed; authenticated GitHub API404 prevents current visibility readback; existing SSH Git remote used.",
+  "next_step": "Existing builder finishes V39j v2 and obtains independent exact-SHA GO. After 2026-12-04T00:00:00Z refresh live quota, claims, source/output and guard gates before any request; resolve V39g59315317 score separately. No Dec3 request from daily worker.",
+  "publication": {
+    "issue_comment": "FAILED401, exact queued text retained",
+    "git": "pending commit/pull/rebase/push"
+  },
+  "verification": {
+    "gitnexus": "Fresh index; staged detect_changes reports no code changes. FTS404/scope warnings limit coverage. No functions/classes/methods modified.",
+    "receipt": "Kaggle authenticated list and quota agree,5 dated rows",
+    "privacy": "No repository visibility change",
+    "new_release_registry_row": "Not applicable: operational observation only"
+  },
+  "sha256": {
+    "RESULTAAT.rst": "ce44e56088c91186f478113686fcadb61514728719f39e676f2df2b23995b415",
+    "bus_initial.jsonl": "6502ffab9bb000d12b2a3feae2e446d3f267dd9da66663989dd55d5fdab82d81",
+    "claims_initial.txt": "9c30f0e427a70079899c629d09ff3c674e4c8e13b9e9090be5da2247711ea8ae",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "gitnexus_index.txt": "27cc8469dab04b04524e20acafa47bd4f5158d9ba1f202c00a2a865fba165073",
+    "guard_activation.json": "ef3b2ada629019d69bf3482c9eea064210a5dc2406265b57755ba6d977e04932",
+    "issue19_update.rst": "ce44e56088c91186f478113686fcadb61514728719f39e676f2df2b23995b415",
+    "issue_publication.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "issue_publication_error.txt": "8dde3b84e9301f29df5a502dd032a0c94fc8f51bf7b8d48ffad0f1d17a6c8f31",
+    "live_submissions.json": "3b6607ac034e7c8008995f2ae5e46f460482d2650a05732394f209714b0d7723",
+    "quota.txt": "4b724b22cec5e73f657b6076bd106f51a540cb157d8b8d873c20341af1b2af9f",
+    "registry_readback.json": "ddaa488d303cc32ee89ec1164d467ebd61fedf53e021fbcb54086bb8c1d458dc",
+    "source_hashes.json": "8dfdf2d9670a18870e68ce4a7c96003bc7a0fd3136c626cd7cc81a80f7b687dd",
+    "v39j_v2_push.json": "1b6f21db8e381c0d192d74f31f27337ab8cb82d88b28bfa8c5ef494f5dcb9364",
+    "worker_status.json": "b20c05097bca91e7916b66aa980dfb106c5a825c555a864736b63099219a4da0"
+  }
+}
