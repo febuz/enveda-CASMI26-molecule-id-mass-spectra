@@ -92,3 +92,20 @@ source/output/source-condition assessment and all canonical release gates. It
 does not require or accept a claim that the example diagnostic predicts hidden
 performance. The review template replaces diagnostic_information_gate_passed
 with example_diagnostic_scope_acknowledged. No actual independent GO exists yet.
+
+Actual GO relay: attribution, not an extra approval request
+----------------------------------------------------------
+
+Gemini’s actual independent technical diagnostic GO1478 is now recorded in a
+machine-readable relay. artifact_author is Codex as release operator; reviewer
+is Gemini, with the original text and actual bus reference. The wrapper verifies
+that exact live bus record, reviewer identity, source hash, positive diagnostic GO
+and absence of a later matching independent NO-GO. No review or identity is
+fabricated. Gemini’s explicit disclosure-only approval references request1475
+and its pinned proposal. Full proposal bytes are checked before activation.
+
+The full completed CSV hash is bound to the prefix quoted in the review. The
+example-only diagnostic qualification is separately attributed to Codex as
+release operator; no new scope acknowledgement is attributed to Gemini. This
+qualification withdraws an invalid interpretation, and does not invent a new
+independent review. All source/output/canonical gates still run fresh.

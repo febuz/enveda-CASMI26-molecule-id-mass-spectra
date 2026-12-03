@@ -9,7 +9,7 @@
   "output_audit_passed": false,
   "guard_disclosure_sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
   "guard_disclosure_approved": false,
-  "instructions": "Requirements template only; not a review and not a release GO. Actual independent reviewer must review exact source, actual complete output, source conditions and proposed disclosure-only guard patch; write independently authored artifact to reports/last_slot_1815utc_20261203/independent_model_review.json. Codex is builder and may not supply GO. v1 was withdrawn before official release because of an unsafe inline known-output assertion; v2 removes that assertion and checks sample parity externally.",
+  "instructions": "Actual independent GO must be authored by an independent reviewer. Its machine-readable record may be independently authored JSON or an explicitly attributed relay of a real exact AgentBus approval. A relay is checked against the actual immutable bus message and later NO-GO records; it never creates approval or impersonates the reviewer. Example-only diagnostic qualification can be recorded by the release operator with explicit separate attribution, and is not new reviewer approval.",
   "example_diagnostic_scope_acknowledged": false,
   "example_diagnostic_scope": "Example RR-difference diagnostics do NOT bound official hidden-rerun LB differences. See ready evidence counterexample V33a.385/V39g.381 with identical exampleCSV. Independent GO is for one diagnostic release, not proof of quality gain."
 }

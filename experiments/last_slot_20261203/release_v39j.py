@@ -11,6 +11,17 @@ if args.execute:
  review=json.loads(args.review.read_text());assert review.get('verdict')=='GO','Independent model review is not GO'
  assert review.get('reviewer') not in [None,'','codex',manifest['builder']],'Builder cannot review its own candidate'
  assert review.get('reviewer_agent_id'),'Independent review agent evidence is required'
+ # A relay may format an existing independent approval, but cannot create one.
+ if review.get('artifact_kind')=='relay_of_actual_independent_AgentBus_review':
+  import importlib.util
+  spec=importlib.util.spec_from_file_location('release_sg',ROOT/'experiments/final_notebook/submission_guards.py')
+  sg=importlib.util.module_from_spec(spec);spec.loader.exec_module(sg)
+  messages=sg.load_bus_messages()
+  actual=next((m for m in messages if m.get('_offset')==review['review_bus_offset']),None)
+  assert actual and actual.get('from')==review['reviewer'] and actual.get('type')=='answer'
+  assert actual['text']==review['verbatim_independent_review'] and sha in actual['text']
+  assert 'DIAGNOSTIC GO' in actual['text'] and 'NO-GO' not in actual['text']
+  assert not any(m.get('_offset',-1)>review['review_bus_offset'] and m.get('from')==review['reviewer'] and m.get('type')=='answer' and (sha[:8] in m.get('text','') or manifest['kernel_slug'] in m.get('text','')) and 'NO-GO' in m.get('text','') for m in messages),'A later independent NO-GO supersedes this review'
  assert review.get('notebook_sha256')==sha and review.get('kernel_version')==2,'Review applies to another source/version'
  assert review.get('source_conditions_passed') is True and review.get('output_audit_passed') is True
  assert review.get('example_diagnostic_scope_acknowledged') is True

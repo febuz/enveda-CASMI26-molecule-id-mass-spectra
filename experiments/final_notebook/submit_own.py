@@ -357,7 +357,8 @@ def main():
             sys.exit('daily limit reached: nothing submitted')
         if not all(checks.values()):
             sys.exit('pre-checks failed (including contingencies 1 & 2): nothing submitted')
-        msg = f'{a.label}: {a.winner}{"+own-pop (own NCBI-FTP prior)" if a.expect_prior else " (no prior)"}, zero-trust own inputs only; pre-registered window {lo}-{hi}'
+        source_disclosure = 'approved external inputs (see receipt)' if third_party_used else 'zero-trust own inputs only'
+        msg = f'{a.label}: {a.winner}{"+own-pop (own NCBI-FTP prior)" if a.expect_prior else " (no prior)"}, {source_disclosure}; diagnostic window {lo}-{hi}'
         # Reservation receipt written BEFORE the API call, while the submit lock
         # is held: a concurrent run that checks receipts (check_no_duplicate)
         # now sees this attempt even before Kaggle lists the submission
