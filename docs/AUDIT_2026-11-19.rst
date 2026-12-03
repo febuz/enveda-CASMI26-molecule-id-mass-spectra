@@ -6700,3 +6700,15 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * A mountpoint guard against writing to eds1.
     * Acceptance test: a kill -9 mid-run, with "[RESUME] BiEnc from epoch k" in the log.
   * **Expected value.** No CAS9 arm has passed its rule. CAS9 in the X7 channel (V28b) scored 0.378. This closes out pre-registered arms; it is not a route to the leaderboard before the 11-12 freeze.
+
+
+3 december: preregistratie fragmentbewijs op Colab/Kaggle GPU (#45)
+----------------------------------------------------------------
+
+Eigenaar vraagt remote GPU-proeven voor indiening. Bron 9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff; protocol c9e23b3355071458cfae0eceb703d62d8b611766d82d8dbc48b1d0b20ba4e9fc. Vijf canonieke-identiteitsfolds, vaste 16->16->1-ranker, 60 epochs, geschudde controle, geen zoektocht. Primaire klasse3 non-MSG-MRR25; alle ontbrekende waarheden nul. Hergebruikt DEV, geen nieuwe bevestiging of black-moleculebewijs. Eerst Kaggle CPU-fixtures, dan Colab T4, daarna exact dezelfde bron op Kaggle GPU. Maximaal een uur per GPU-platform. Geen competitie-inzending. Fase3 metadatafreeze v2 teruggelezen: 500 DEV/300 CONFIRM, 15 checks geslaagd; volledige G0a/provenance en referentiehertraining nog open.
+
+
+3 december: eerste GPU-uitkomst fragmentbewijs (#45), NO-GO
+---------------------------------------------------------
+
+Kaggle CPU-fixtures v1 COMPLETE. Colab Tesla T4: 600 groepen/300 canonieke identiteiten, vijf folds, beide armen voltooid; 144,77 s workerduur exclusief omgeving en overdracht. Op 108 non-MSG: klasse3 .231510 -> .230095, delta -.001416, CI95 [-.013465;+.007329]; klasse2 .503516 -> .488648, delta -.014867, CI95 [-.036416;+.001211]. Geschudde controle beter dan geleerd. Geen nieuwe top1, een klasse3- en drie klasse2-top1 verloren. Vaste variant afgewezen; geen nieuwe gewichtselectie en geen competitie-inzending. CPU/GPU-matchingpariteit op fixtures en geteste echte querymatches: max abs 0. Tien checkpoints + OOF + resultaat private dataset13965674/v1; alle12 remote SHA-256-readbacks geslaagd en isPrivate=true bevestigd. Colab vrijgegeven na archivering. Kaggle GPU v1 aangevraagd met limiet3600s; kwaliteit/platformpariteit nog open zolang de run queued is. Nieuwe fase3-bevestiging niet geëvalueerd. Zie docs/FRAGMENT_GPU_PROEF_2026-12-03.rst.
