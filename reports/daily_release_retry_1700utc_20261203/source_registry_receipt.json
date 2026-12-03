@@ -1,0 +1,34 @@
+{
+  "main_commit": "48c326879f3e3a32f91e0ffab3ffc1effa5b172d",
+  "read_via": "Existing authenticated Git SSH fetch main",
+  "files": {
+    "VERSIONS.json": {
+      "sha256": "73b5e01fd9ab06825cb8da082c1c1230a00f52327c1c8a1a75d58e8f71188aae",
+      "bytes": 400304
+    },
+    "VERSIONS.csv": {
+      "sha256": "baafdbbc1febc17a2d79ddc97fef2cee5ad37f0384f93f7b11b7cca256cb881f",
+      "bytes": 170584
+    },
+    "experiments/final_notebook/submit_own.py": {
+      "sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "bytes": 6147
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637
+    },
+    "experiments/registry/third_party_allowlist.json": {
+      "sha256": "3c73ecfb7be67d57f53183add75b8d5ad6d4fc5ad5784e8982dbef61ecde5e4c",
+      "bytes": 4629
+    },
+    "experiments/guard_allowlist_20261203/submit_own_bf1453de_to_e9b65d26.diff": {
+      "sha256": "997b458221b2ed5d87397796d1c9af27ca4de1a26277aaddb645c051e6f08781",
+      "bytes": 1201
+    }
+  },
+  "canonical_node2_readback": "Unavailable: profile Network is unreachable; LAN ConnectTimeout",
+  "guard_changed": false,
+  "risk": "HIGH issue17; main guard17b9d62b differs from historical canonicalbf1453de; proposale9b65d26 does not prove deployment/positive GO",
+  "rights": "No new source clearance; no data uploaded or policy relaxed"
+}
