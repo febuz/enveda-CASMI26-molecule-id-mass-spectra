@@ -6674,3 +6674,29 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * **Corrected reading of the pair.** On a FRESHDEV-like hidden test, the pair cannot resolve the lock rule. The threshold V39f − V39e ≥ +0.008 from 37e7bec rested on the wrong L and is withdrawn as a decision rule.
     * The informative quantities are each score against V33a (0.385) and the version rule (≥ 0.390 unlocks V40).
     * If V39f − V39e ≥ +0.016 (two molecules), the hidden test has more, or more harmful, locks than FRESHDEV.
+
+* *CAS9 on node2: start-weights bug in the arm checkpoints; re-measurement pre-registered; MT relaunch* (Claude, 03-12, 09:54 UTC; owner: "hervat de CAS9 werkzaamheden", "nvlink met 2 gpu's", "bij een crash incrementeel doorpakken"; written before any of these measurements).
+
+  * **Bug.**
+    * cas9_pilot_cont.py writes cas9.pt as the best weights by dev_sel, **including the start weights**. When no epoch beats the start, the arm's cas9.pt is the start weights (resume_bienc.pt ep 60).
+    * That happened for **A2** (best epoch 0.7185 < start 0.7201) and **A4** (0.7129 < 0.7201). Their cas9.pt are byte-identical: sha256 ebcf53c0.
+    * **Void as measured:** the A2 and A4 pool results; "A2 is the best existing arm", which was the reason A4 was chosen; and the uniform soup, which contained A2's cas9.pt.
+    * C0, A1, A3, AD, TW and D25/50/100 had a trained epoch above their start, so their verdicts stand as measured. All of them fail the rule against C0.
+    * GROK never beat its start (0.7085 < 0.7201), so its planned ep20 pool on cas9.pt would also test the start weights.
+  * **Re-measurement, pre-registered now.**
+    * A2, A4 and C0 are each evaluated at their **final EMA weights (cas9_ema.pt)** with src/cas9_pool_test.py (CAS9-solo MRR@25 on FRESHDEV 297, NP-DEV 324, BLIND 2,000).
+    * Same rule as before: an arm wins against C0 (also at final EMA) if the mean difference is ≥ +0.005 and no set loses more than 0.01.
+    * A4 is also reported against A2 at final EMA: the anchor must add something.
+    * One measurement per arm. No export and no submission without the owner.
+  * **MT relaunch.** The pre-registered arm failed for a technical reason: GPU1 (A5000) hit Xid 119 (GSP RPC timeout) at 06:58 UTC, then "RmInitAdapter failed" at 09:39 UTC, followed by a reboot.
+    * The recipe is exactly the same (CAS9_MOL_NOISE=0.05, CAS9_MOL_LR=0.1, otherwise C0). It now runs data-parallel over both GPUs via NVLink (torchrun, NCCL P2P only over NVL).
+    * **The recipe stays equivalent:** BS_BIENC is fixed at 512 by CAS9_CFG on every GPU (line 86); the global batch is split 0.6/0.4; the CLIP embeddings are gathered over the ranks (all_gather with grad), so the objective is the full-batch one (test_ddp_grad_parity.py, 2e-7).
+    * New directory on pmem1 (cas9_30M_abl_MT_r2). eds1 is not detected after the reboot.
+    * Evaluated at final EMA against C0 at final EMA, with the same rule.
+  * **Recovery.**
+    * The per-epoch full-state checkpoint already exists: model, optimizer, scheduler, scaler, EMA, best and RNG, written atomically (tmp + fsync + rename) with .prev as fallback.
+    * New: a systemd user service (linger=yes) that comes back after a reboot.
+    * CUDA unavailable means waiting, not counting an attempt.
+    * A mountpoint guard against writing to eds1.
+    * Acceptance test: a kill -9 mid-run, with "[RESUME] BiEnc from epoch k" in the log.
+  * **Expected value.** No CAS9 arm has passed its rule. CAS9 in the X7 channel (V28b) scored 0.378. This closes out pre-registered arms; it is not a route to the leaderboard before the 11-12 freeze.
