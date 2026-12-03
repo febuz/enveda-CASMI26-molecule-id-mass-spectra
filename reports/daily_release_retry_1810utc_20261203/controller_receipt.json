@@ -1,0 +1,102 @@
+{
+  "observed_utc": "2026-12-03T18:10:11.398624+00:00",
+  "issue": 19,
+  "outcome": "blocked",
+  "official_reference": {
+    "ref": 59219019,
+    "fileName": "submission.csv",
+    "date": "2026-12-01T18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.385",
+    "privateScore": ""
+  },
+  "today": [
+    {
+      "ref": 59302766,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:56:05.377000",
+      "description": "HEDGED-FUSION-V33a-4RiskySets-764460 (NON-ZERO-TRUST DIAGNOSTIC awaiting host ruling): V33a (0.385) + all 4 risky sets (pubchem-tier + prvsiyan FPNet + megayak FPNet + NP-table) + MassBank/GNPS extlib + #764460 Formula-Consensus Overlay; window [0.40, 0.50]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.340",
+      "privateScore": ""
+    },
+    {
+      "ref": 59302700,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T12:53:37.930000",
+      "description": "V39h-V33a-LowRisk-Cleared-764460: V33a (0.385) + host-cleared low-risk extlib (taeyangg4 GNPS #763616/#760376 + samartalwar MassBank #760376 + own-extclean-primary CC-BY-SA-4.0) + clean #764460 Formula-Consensus Overlay; 0 high/medium-risk sets; window [0.385, 0.425]",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.379",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294690,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:51:20.573000",
+      "description": "V39f-V33a-Knownness-K2-NoLock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.365-0.405",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.353",
+      "privateScore": ""
+    },
+    {
+      "ref": 59294620,
+      "fileName": "submission.csv",
+      "date": "2026-12-03T08:49:36.483000",
+      "description": "V39e-V33a-Knownness-K2-Lock: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.377-0.4",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.354",
+      "privateScore": ""
+    }
+  ],
+  "used_today": 4,
+  "remaining_today": 1,
+  "daily_codex_submissions": 0,
+  "own_submission_refs": [],
+  "target_2pct": 0.3927,
+  "risk": "HIGH issue17 canonical guard/positive GO unverifiable; node2 unreachable",
+  "source_registry": {
+    "VERSIONS.json": {
+      "sha256": "73b5e01fd9ab06825cb8da082c1c1230a00f52327c1c8a1a75d58e8f71188aae",
+      "bytes": 400304
+    },
+    "VERSIONS.csv": {
+      "sha256": "baafdbbc1febc17a2d79ddc97fef2cee5ad37f0384f93f7b11b7cca256cb881f",
+      "bytes": 170584
+    },
+    "experiments/final_notebook/submit_own.py": {
+      "sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "bytes": 6147
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637
+    },
+    "experiments/registry/third_party_allowlist.json": {
+      "sha256": "3c73ecfb7be67d57f53183add75b8d5ad6d4fc5ad5784e8982dbef61ecde5e4c",
+      "bytes": 4629
+    }
+  },
+  "scientific_work": "No new experiment or result; no paper edition",
+  "next_step": "Restore node2 and verify canonical guard and exact independent release gates; require new own eligible candidate.",
+  "evidence_sha256": {
+    "bus.jsonl": "41125f389a56e6ed66c900d15bb4a05761b0fe62d4e7344666c0e077a9e230ff",
+    "kernel_status_verified_slug.txt": "94c6434fc5cef3d322827db7f48c66b5dbe2a3eed506e9cae49ab619e0a1b598",
+    "issue19_update.md": "7a06a677240a269d60d295628dd3830cbc8d6b26fe4a703f467e5a5f28204430",
+    "issue19_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "gitnexus_index.txt": "ffbb99a3a925672ae97d6317a24c79ddd8074772fd69b487b4a424f60ad231b9",
+    "issue17.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "RESULTAAT.rst": "7a06a677240a269d60d295628dd3830cbc8d6b26fe4a703f467e5a5f28204430",
+    "kernel_status.txt": "2eac858c33fd50f3302343853f702f8855f3b49003e7e89a9e93f4225b949fa4",
+    "issue19.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "issue17_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "issue_publication.json": "b7dbd173f33b19650f61b1c528737e2037cf768d90076fdfce5d32541765e29e",
+    "issue_publication_error.txt": "3dcbb6c07e0b3a5972dae966e3c42397ac666122860132b69be6d44145771358",
+    "node2.txt": "c3a3eb382f77dccfc7d0365a893c06faae6e75499417a36f5adc712fd2aeb342",
+    "live_submissions.json": "09e5557ad9aad477b3fc7b5b453d22764aa2306b61ae78e3e8cb0f96926c3e8b",
+    "quota.txt": "20dd49745a758c71d94f11462e840412cfdfb6a4afc2e6b6e5f5a16d30e7fbb2"
+  },
+  "issue_publication": "FAILED: gh: Requires authentication (HTTP 401)",
+  "gitnexus": "staged detect_changes: No changes detected for evidence scope; FTS404 limitation; no code edits"
+}
