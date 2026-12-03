@@ -1,0 +1,82 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "observed_utc": "2026-12-03T16:29:49.805264+00:00",
+  "outcome": "blocked",
+  "summary": "New official loss recorded and evidence pushed. No eligible own candidate; node2 guard verification and issue API access unavailable.",
+  "worker_submission_refs": [],
+  "observed_other_builder_refs": {
+    "59302700": {
+      "status": "COMPLETE",
+      "public": 0.379,
+      "delta_vs_baseline": -0.006,
+      "exact_version_binding_newly_verified": false
+    },
+    "59302766": {
+      "status": "PENDING",
+      "public": null
+    }
+  },
+  "baseline": {
+    "ref": "59219019",
+    "public": 0.385,
+    "private": null,
+    "relative_2pct_target": 0.3927
+  },
+  "quota": {
+    "used": 4,
+    "remaining": 1,
+    "lifetime": 56,
+    "worker_label_found": false
+  },
+  "publication": {
+    "branch": "codex/daily-release-retry-20261203-1625",
+    "commit": "bf5b5947f6997ad30e5042a12c75a08ab0a28b4d",
+    "main_read": "48c326879f3e3a32f91e0ffab3ffc1effa5b172d",
+    "pull_rebase": "PASS via existing SSH profile",
+    "push": "PASS via existing SSH profile",
+    "remote_ref_readback_matches": true,
+    "issue_comment": "FAILED401; pending text in issue19_update.md",
+    "other_agents_commits": "Earlier rebase aborted; new branch from current main with own evidence only",
+    "shared_dirty_files_preserved": true
+  },
+  "tracking": "Receipt-only observation via tracking.py; source/kernel/dataset unknown; no new model/data/code release",
+  "risk": "HIGH issue17: canonical guard unreachable; main17b9d62b and historical canonicalbf1453de differ. Proposal is not deployment or positive-GO enforcement proof.",
+  "verification": {
+    "receipt_registry_csv_readback": "PASS",
+    "final_diff_check": "PASS after newline normalization",
+    "gitnexus": "Fresh index and compare/staged detect_changes ran with explicit repo; FTS404/symbol-scope limitations. No functions/classes/methods changed.",
+    "remote_scientific_artifacts_generated": false,
+    "previous_remote_readback": "Earlier M4 receipt retained, not refreshed here"
+  },
+  "paper": "New official observation/limits handed off; no numbered edition or render",
+  "coordination": {
+    "claim_offset": 1440,
+    "result_sent": true,
+    "Gemini_V39i_ownership_preserved": true
+  },
+  "next_step": "Restore node2 and issue API access; existing builder/reviewers verify canonical guard hash/positive GO and exact receipt bindings. Refresh59302766 and live quota; only submit a genuinely new own candidate after all gates. Paper phase incorporates reviewed new results into actual latest complete manuscript.",
+  "artifact_sha256": {
+    "repo_privacy.json": "637ca6ca358597db882022615891dd5996b2e3c61b748be72289b3ef2ff6cdf1",
+    "bus_initial.jsonl": "935144d0e908f7037111e998b797f49da4fee96a2d34a2ab904608bc360ca467",
+    "issue17_comments.json": "90d508f8e243b182d67ef6eb4185973a7cb16e1f4413718696e01b12954b5eeb",
+    "claims_initial.txt": "ad5e79ec4e7d8a3dce590318a49006b3e9ad90ac3e8f932f35a4550a32920e0d",
+    "official_snapshot.json": "f3c6a491bcc2d6efa6ed097b09dc4feb079a95296f9015fd3be9cc17182e7823",
+    "issue19_update.md": "0eac480090e268069af3c145e16e525c225715068055a723af798a7b2cd79c74",
+    "issue_publication_attempt.json": "3a273955ef4afc517dccc8306536a50f8e6357133e1bb4320feda8bfeb253482",
+    "tracking_observation.json": "a54288213097e651a2ab386fa63b2d3ed4f3421133340a407cc90459b6b4e375",
+    "gitnexus_index.txt": "927d1d7734c6774f393291d5c701705a602b3bea33cc73e1889a14d27007b490",
+    "issue17.json": "66e9ae526e5576d91c7487286371fac00d29d586262f10f268cb1078d3827614",
+    "push_readback.txt": "3309fe8be0bea950d56c40a44f3c09fcb30d37c333ec5eb61330b7a66f0409cf",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "access_receipt.json": "53fcd9811c4cb6228639d838497e6202639c3b1f7d4f4782cd20ec95ba295ae0",
+    "RESULTAAT.rst": "0eac480090e268069af3c145e16e525c225715068055a723af798a7b2cd79c74",
+    "gitnexus_final.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "issue19.json": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "paper_handoff.json": "dfd9b6afabb76d325b50b2cf102e3806b7b38d3f1d29151ec523bba0c90218d6",
+    "verification.json": "ebe40bcb9ae664f11e4d14fffe4ff758c55cc5e3d539b6d52ca060fbe8b136a2",
+    "live_submissions.json": "9d6b93d09c21d971fa1f3ebcbbd0670cd246c06ed13eabe4931809e6ef05a8a4",
+    "quota.txt": "20dd49745a758c71d94f11462e840412cfdfb6a4afc2e6b6e5f5a16d30e7fbb2",
+    "source_registry_receipt.json": "13a3d395e4b89e28927bb4cc6a09f0c46ea226bf0bf19f1750a6b55f21f88bd8"
+  }
+}
