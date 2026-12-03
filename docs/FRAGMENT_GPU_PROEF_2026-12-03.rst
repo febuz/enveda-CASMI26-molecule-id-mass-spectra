@@ -12,6 +12,13 @@ Een volledige uitvoering op een GPU is geen bewijs van kwaliteitswinst.
 De afzonderlijke Kaggle-GPU-platformcontrole is aangevraagd; de actuele
 uitvoeringsstatus staat in reports/fragment_gpu_proof_20261203/gpu_status.json.
 Zolang die run niet compleet is en vergeleken, is dual-platformvalidatie open.
+Een afzonderlijk gestart proces bewaakt maximaal 90 minuten de exacte versie,
+haalt uitsluitend kleine rapporten op en vergelijkt die automatisch zodra
+beschikbaar. Het kan geen competitie-inzending starten. GPU-runtime is apart
+begrensd op 3600 seconden. PID, startreceipt en actuele status staan onder
+reports/fragment_gpu_proof_20261203/background_*.json. Een wake lock is aan
+dat echte bewakingsproces gekoppeld. Na het bewakingsplafond blijft een nog
+onvoltooide platformtoets expliciet onbewezen.
 
 Wat daadwerkelijk is uitgevoerd
 ------------------------------
