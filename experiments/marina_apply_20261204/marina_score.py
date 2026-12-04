@@ -24,6 +24,8 @@ def marina_identity(smiles):
 
 
 def marina_cosine(observed,predicted,precursor):
+    observed=[(float(m),float(v)) for m,v in observed if isinstance(m,(int,float)) and isinstance(v,(int,float))]
+    predicted=[(float(m),float(v)) for m,v in predicted if isinstance(m,(int,float)) and isinstance(v,(int,float))]
     tolerance=lambda m:max(.01,abs(m)*1e-5)
     def clean(peaks):
         return [(float(m),math.sqrt(float(v))) for m,v in peaks

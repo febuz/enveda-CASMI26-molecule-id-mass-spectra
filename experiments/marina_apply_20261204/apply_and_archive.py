@@ -16,6 +16,7 @@ peaks=[[10.,1.],[20.,4.],[100.,100.]]
 assert abs(marina_cosine(peaks,peaks,100.)-1)<1e-12
 checks['identical_after_precursor_removal']=True
 assert marina_cosine([],peaks,100.) is None
+assert marina_cosine([[None,3.],[10.,None]],peaks,100.) is None
 assert abs(marina_cosine(list(reversed(peaks)),peaks,100.)-1)<1e-12
 checks['empty_and_permutation']=True
 assert marina_identity('C[C@H](O)C(=O)O')==marina_identity('C[C@@H](O)C(=O)O')
@@ -29,7 +30,7 @@ assert sorted(marina_order(sample,scores))==sorted(sample)
 checks['lock_missing_and_candidate_preservation']=True
 (OUT/'contracts.json').write_text(json.dumps({'status':'PASS','checks':checks,'gpu_used':False},indent=2)+'\n')
 
-base='develuse/casmi26-v39o-v39n-pubchem-csi-k600/1'
+base='develuse/casmi26-v39o-v39n-pubchem-csi-logodds-k600/1'
 for name in ('submission.csv','molecule_detail.jsonl','submission_audit.json'):
     api.kernels_output(base,str(WORK),file_pattern='(^|/)'+re.escape(name)+'$',force=True,quiet=True,page_size=100)
     paths=list(WORK.rglob(name));assert len(paths)==1,(name,paths)
@@ -43,6 +44,7 @@ if not test.exists():
             with z.open(matches[0]) as source, test.open('wb') as target: shutil.copyfileobj(source,target)
 assert marina_digest(test)=='2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0','Pinned visible execution input mismatch'
 report=marina_apply(WORK,test,OUT/'marina_spectra.sqlite')
+assert report['counters']['scored_candidates']>0,'Required MARINA source did not score any candidate'
 report.update(base_kernel=base,test_sha256=marina_digest(test),execution_scope='visible example application only; no quality metric')
 (WORK/'marina_application.json').write_text(json.dumps(report,indent=2)+'\n')
 shutil.copyfile(WORK/'marina_application.json',OUT/'marina_application.json')
