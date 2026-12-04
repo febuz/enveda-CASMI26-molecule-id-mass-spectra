@@ -6982,3 +6982,21 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * It is the same method. The bit-frequency sampling noise is ≤ 0.003 per bit.
   * **Visible test against V33a.** Rank 1 differs in 44 of 400; top-25 overlap 0.892. The visible test is a copy of train, so this is an execution check only.
   * **Submission.** Not yet submitted: the daily quota was used up (5/5, last V39l v2, 59358741). Planned for 05-12 after an independent GO.
+
+* *C6 D2: DreaMS analog channel. NO-GO* (Claude, 04-12, 20:57 UTC; pre-registration db57709; ``reports/dreams_analog_20261205/``; issue #15).
+
+  * **Validity checks pass.**
+    * D1 v2 embeddings: fp32, 0 non-finite rows, PCA-256 keeps 82.5% of the variance.
+    * fp32 CPU parity: median cosine 1.000.
+    * Row alignment: asserted.
+    * Coverage: TIMSDEV 109/110, NP-DEV 300/324; POOL n = 385.
+  * **Analog-alone MRR@25** on POOL; metric-key hiding (no alias leak); paired bootstrap 2,000 draws, 90%:
+    * Class 2: binned cosine (production) **0.508**; DreaMS 0.413, Δ −0.095 [−0.122, −0.070]; mix 0.481, Δ −0.027 [−0.044, −0.011].
+    * Class 3: cosine **0.442**; DreaMS 0.345, Δ −0.097; mix 0.419, Δ −0.024 [−0.042, −0.006].
+    * TIMSDEV, class 2: DreaMS −0.124, mix −0.049. Random ≈ 0.10.
+  * **Gate.** It is not met: both arms are negative with lo90 < 0. No LB slot.
+  * **Reading.**
+    * The SSL DreaMS embedding (``ssl_model.ckpt``) finds structurally less similar library neighbours than our binned cosine. This holds on the timsTOF panel too.
+    * It is the third independent NO-GO for SSL-DreaMS (Proof 1, DreaMS-B, D2).
+    * As pre-registered, this does not close C6 for ``embedding_model.ckpt``, which still has no host ruling.
+  * **Limitation.** The non-MSG stratum equals "all": train has no ingest_lib for MassSpecGym (drug_plus, enveda-*, gnps, masaryk, massbank, mona, msdial, pluskal_ms2, riken, spectraverse).
