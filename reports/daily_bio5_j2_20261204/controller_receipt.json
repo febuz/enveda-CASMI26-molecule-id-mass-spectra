@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-04T07:02:53.339802+00:00",
+  "issue": 19,
+  "phase": "research follow-up",
+  "outcome": "waiting",
+  "summary": "BIO5-J2 fixed-sample diagnostic COMPLETE;70changed keys observed among836valid strings, controls pass. Full census, production lookup defect and CASMI gain not established. Independent note review pending.",
+  "prereg_commit": "b8b3a2d",
+  "experiment": {
+    "kernel": "develuse/casmi26-bio5-j2-fixed-sample-diagnostic/1",
+    "worker_sha256": "7e1bbc186015a2aa6e290e70421b5158f44646508c25ff880dccf50387ab55e9",
+    "status": "COMPLETE",
+    "runtime_seconds": 65.42187229500007,
+    "selected_strings": 1024,
+    "valid_strings": 836,
+    "changed_raw_keys": 70,
+    "merges_in_sample": 0,
+    "splits_in_sample": 0,
+    "controls_passed": true,
+    "kaggle_cpu_tested": true,
+    "colab_tested": false
+  },
+  "verification": "verification.json; report from authenticated exact-version execution log, not raw mapping recount",
+  "official_snapshot": "official_snapshot.json",
+  "worker_submission_refs": [],
+  "paper": {
+    "source": "docs/monografie_20261119/research_notes/20261204_bio5_j2_identiteitssteekproef.rst",
+    "sha256": "9c2e1ab37208e30d587b9218efda1b523dc98180e55ad0cf32f2243e9c645c96",
+    "independent_review": "pending existing reviewers",
+    "new_numbered_edition": false
+  },
+  "gitnexus": "Fresh index standalone LOW/0dependants;FTS404 and scope limits. Existing production functions unchanged; staged detect_changes before commits.",
+  "risks": [
+    "HIGH issue17 main/shared guard divergence; no guard overwritten or canonical Colab runtime certified",
+    "Sample results do not prove global mapping coverage or production defect; inherited rights not new clearance"
+  ],
+  "publication": "Private SSH branch codex/daily-bio5-j2-20261204; issue19 comment401 queued, no API comment success claimed",
+  "next_step": "Existing reviewers verify exact note/source/report. Then preregister checkpointed full mapping and real BIO5 featurelookup audit with raw/metric-alias-safe cohorts; release16:00 only a new eligible independently reviewed candidate through all canonical gates. No slot fill for this diagnostic."
+}

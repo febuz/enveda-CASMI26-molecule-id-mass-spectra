@@ -1,0 +1,18 @@
+{
+  "version": "2026-12-04.BIO5-J2.kaggle.v1",
+  "status": "COMPLETE_DIAGNOSTIC_SAMPLE",
+  "model": "Fixed1024 hash-tail BIO5 identity join diagnostic",
+  "code_sha256": "7e1bbc186015a2aa6e290e70421b5158f44646508c25ff880dccf50387ab55e9",
+  "notebook_sha256": "9b9784447810aaaba9229991d7b51caa1199ee1fd7c927401513ad2eb90343cd",
+  "git_commit": "b8b3a2d82f4505d1b20e6afd1dd1da8108e01aea",
+  "kernel": "develuse/casmi26-bio5-j2-fixed-sample-diagnostic",
+  "kernel_version": 1,
+  "dataset_version": "Existing BIO5 outputs frozen by Rhea/M2/M3 SHA256 in report; upstream version not newly certified",
+  "validation_protocol": "BIO5-J2 prereg b8b3a2d; sample1024 before filters,128 idempotence controls,600s bound; aggregate log readback",
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "kaggle_runtime_seconds": 65.42187229500007,
+  "official_submission_requested": false,
+  "notes": "Diagnostic only:836valid/832keys,70changed strings/rawkeys,0within-sample merges/splits,controls PASS. M2/M3 changed70/25. No full census, MRR, candidate coverage or production bug demonstrated. J1 timeout preserved. No-pandas RDKit2026.03.3. Source rights inherited not new clearance; mapping remote only. Independent review pending. Report extracted from exact-version authenticated log, not raw mapping recount."
+}
