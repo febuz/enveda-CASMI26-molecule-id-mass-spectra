@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import requests
 from kaggle.api.kaggle_api_extended import KaggleApi
 
 parser=argparse.ArgumentParser(); parser.add_argument('--mode',choices=['prepared','models'],required=True)
@@ -18,15 +19,27 @@ hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 (directory/'dataset-metadata.json').write_text(json.dumps({'id':dataset,'title':slug.replace('-',' '),
     'licenses':[{'name':'other'}],'description':'Private restricted CASMI research under issue47. Original source terms apply; no redistribution permission is granted. No official submission or fresh confirmation.'},indent=2))
 api=KaggleApi(); api.authenticate()
-result=api.dataset_create_new(str(directory),public=False,quiet=True,convert_to_csv=False)
-print(json.dumps({'created':str(result),'dataset':dataset}),flush=True)
+try:
+    existing=api.dataset_status(dataset)
+except requests.HTTPError as error:
+    if error.response.status_code not in (403,404): raise
+    existing=None
+if existing is None:
+    result=api.dataset_create_new(str(directory),public=False,quiet=True,convert_to_csv=False)
+    assert json.loads(str(result)).get('error') is None
+    print(json.dumps({'created':str(result),'dataset':dataset}),flush=True)
 for attempt in range(30):
-    if api.dataset_status(dataset)=='ready': break
+    try:
+        if api.dataset_status(dataset)=='ready': break
+    except requests.HTTPError as error:
+        if error.response.status_code not in (403,404,429,500,502,503): raise
+        print(json.dumps({'stage':'awaiting_private_asset','attempt':attempt+1,
+                          'http_status':error.response.status_code}),flush=True)
     time.sleep(10)
 else: raise RuntimeError('Private dataset processing did not become ready')
 metadata=api.dataset_list(mine=True,search=slug.replace('-',' '))
 matching=[r for r in metadata if r.ref==dataset]
-assert len(matching)==1 and matching[0].is_private
+assert len(matching)==1 and matching[0].is_private and matching[0].current_version_number==1
 verify=Path('/content/xce/readback_'+args.mode); verify.mkdir(exist_ok=True)
 for name,sha in hashes.items():
     for attempt in range(4):

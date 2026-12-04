@@ -25,12 +25,20 @@ from kaggle.api.kaggle_api_extended import KaggleApi
 p=Path('/content/xce/prepared'); p.mkdir(exist_ok=True)
 a=KaggleApi(); a.authenticate()
 a.dataset_download_files('develuse/casmi26-crossencoder-inputs-20261203/1',path=str(p),unzip=True,quiet=True)
+import json
+metadata=[r for r in a.dataset_list(mine=True,search='crossencoder inputs') if r.ref=='develuse/casmi26-crossencoder-inputs-20261203']
+assert len(metadata)==1 and metadata[0].is_private and metadata[0].current_version_number==1
+Path('/content/xce/prepared_dataset_metadata.json').write_text(str(metadata[0]))
 '''
     subprocess.run([python,'-c',download],check=True,timeout=300)
     data=base/'prepared'
     artifact=json.loads((data/'artifact_manifest.json').read_text())
     for name,sha in artifact.items():
         assert hashlib.sha256((data/name).read_bytes()).hexdigest()==sha,name
+    prepared_receipt={'dataset':'develuse/casmi26-crossencoder-inputs-20261203','version':1,
+                      'is_private':True,'files_sha256_verified':artifact,
+                      'metadata':json.loads((base/'prepared_dataset_metadata.json').read_text())}
+    (data/'archive_receipt.json').write_text(json.dumps(prepared_receipt,indent=2))
     subprocess.run([python,str(source/'fixtures.py'),'--out',str(base/'gpu_fixtures')],check=True,timeout=120)
     fixture=json.loads((base/'gpu_fixtures/fixtures.json').read_text())
     assert fixture['cuda_tested'] is True
