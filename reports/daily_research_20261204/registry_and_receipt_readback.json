@@ -1,0 +1,160 @@
+{
+  "utc": "2026-12-04T06:05:14.056876+00:00",
+  "main_commit": "cc6587e72a9cb2bfd712c4f75ea13ac095d5e54f",
+  "files": {
+    "experiments/final_notebook/submit_own.py": {
+      "main": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "shared": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d"
+    },
+    "experiments/final_notebook/submission_guards.py": {
+      "main": null,
+      "shared": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76"
+    },
+    "tools/colab_guard.py": {
+      "main": "dffdd433312c35bf01010eb20b3e870df67beff6a31a936500c8b8ca05fbb8ec",
+      "shared": "2586257e42c12cf9436fb97c0f78b9c8fa0bc23e54615254f1c99b9061e5d087"
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "main": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "shared": "9ee9795e2dee46b80d10df9e12716591af8032fa8b100e38301d0e9d986f0cd7"
+    },
+    "experiments/registry/third_party_allowlist.json": {
+      "main": "3c73ecfb7be67d57f53183add75b8d5ad6d4fc5ad5784e8982dbef61ecde5e4c",
+      "shared": "3c73ecfb7be67d57f53183add75b8d5ad6d4fc5ad5784e8982dbef61ecde5e4c"
+    },
+    "VERSIONS.json": {
+      "main": "73b5e01fd9ab06825cb8da082c1c1230a00f52327c1c8a1a75d58e8f71188aae",
+      "shared": "f42f53b2582cefdfb7eebd22e1ee6cf2361bae10a9ef7fc15c69791f84cf1d91"
+    },
+    "VERSIONS.csv": {
+      "main": "baafdbbc1febc17a2d79ddc97fef2cee5ad37f0384f93f7b11b7cca256cb881f",
+      "shared": "69f18de2c76c999fc2cc53144748482ab5d39220bb39592dbd6561be9137e791"
+    }
+  },
+  "receipt_observations": {
+    "/Users/develuse/Documents/CASMI2026/reports/official_submission/casmi26-v39j-v33a-vt-frozen-sources/v2_request_receipt.json": {
+      "sha256": "8e983b1ad366b66a4428fa523269e1a76234adaba4e042ff110d01cddc62c0bc",
+      "fields": {
+        "agent": "codex",
+        "kernel": "develuse/casmi26-v39j-v33a-vt-frozen-sources",
+        "kernel_version": 2,
+        "notebook_sha256": "41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533",
+        "checks": {
+          "commit_mode": true,
+          "winner_logged": true,
+          "done_passed": true,
+          "all_molecules": true,
+          "no_degraded_fallback": true,
+          "no_full_limit": true,
+          "own_prior_loaded": true,
+          "no_pandas": true,
+          "no_traceback": true,
+          "zero_trust_guard": true,
+          "source_policy_passed": true,
+          "no_third_party_dataset": true,
+          "source_policy_matches_inputs": true,
+          "output_ids_match_official_sample": true,
+          "output_detail_matches_csv": true,
+          "output_smiles_valid_rdkit_2026_03_3": true,
+          "output_metric_keys_unique": true,
+          "output_candidate_counts_1_to_25": true,
+          "output_hash_matches_kernel_audit": true,
+          "output_audit_passed": true,
+          "output_no_degraded_fallback": true,
+          "output_no_full_limit": true,
+          "output_source_policy_passed": true,
+          "kernel_output_audit_complete": true,
+          "daily_quota_available": true,
+          "no_duplicate_submission": true,
+          "builder_matches_submitter": true,
+          "reviewer_not_submitter": true,
+          "bus_claim_verified": true
+        },
+        "submission_ref": 59323106
+      }
+    },
+    "/Users/develuse/Documents/CASMI2026/reports/official_submission/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean/v2_request_receipt.json": {
+      "sha256": "2c97594e7ec036696cedbc5a3856671964d40186c50b3039d6f8201e8ed99f97",
+      "fields": {
+        "agent": "gemini",
+        "kernel": "develuse/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean",
+        "kernel_version": 2,
+        "notebook_sha256": "35f897f1d757e89bf4045c15760967e7e2b8cfe2de4c1fa7faf83ce80b9b7038",
+        "checks": {
+          "commit_mode": true,
+          "winner_logged": true,
+          "done_passed": true,
+          "all_molecules": true,
+          "no_degraded_fallback": true,
+          "no_full_limit": true,
+          "own_prior_loaded": true,
+          "no_pandas": true,
+          "no_traceback": true,
+          "zero_trust_guard": true,
+          "source_policy_passed": true,
+          "no_third_party_dataset": true,
+          "source_policy_matches_inputs": true,
+          "output_ids_match_official_sample": true,
+          "output_detail_matches_csv": true,
+          "output_smiles_valid_rdkit_2026_03_3": true,
+          "output_metric_keys_unique": true,
+          "output_candidate_counts_1_to_25": true,
+          "output_hash_matches_kernel_audit": true,
+          "output_audit_passed": true,
+          "output_no_degraded_fallback": true,
+          "output_no_full_limit": true,
+          "output_source_policy_passed": true,
+          "kernel_output_audit_complete": true,
+          "daily_quota_available": true,
+          "no_duplicate_submission": true,
+          "builder_matches_submitter": true,
+          "reviewer_not_submitter": true,
+          "bus_claim_verified": true
+        },
+        "submission_ref": 59326214
+      }
+    },
+    "/Users/develuse/Documents/CASMI2026/reports/official_submission/casmi26-v39g-v33a-own-extclean-primary/v1_request_receipt.json": {
+      "sha256": "dff3cb29697f9d4fe22e3673e93009988bbe88d2f0b7e06ed3df7b504e5b763a",
+      "fields": {
+        "agent": "gemini",
+        "kernel": "develuse/casmi26-v39g-v33a-own-extclean-primary",
+        "kernel_version": 1,
+        "notebook_sha256": "779a50efcf65d324497b14cee324116b43f49cf31dc4e0aa3cd9215204fc8a92",
+        "checks": {
+          "commit_mode": true,
+          "winner_logged": true,
+          "done_passed": true,
+          "all_molecules": true,
+          "no_degraded_fallback": true,
+          "no_full_limit": true,
+          "own_prior_loaded": true,
+          "no_pandas": true,
+          "no_traceback": true,
+          "zero_trust_guard": true,
+          "source_policy_passed": true,
+          "no_third_party_dataset": true,
+          "source_policy_matches_inputs": true,
+          "output_ids_match_official_sample": true,
+          "output_detail_matches_csv": true,
+          "output_smiles_valid_rdkit_2026_03_3": true,
+          "output_metric_keys_unique": true,
+          "output_candidate_counts_1_to_25": true,
+          "output_hash_matches_kernel_audit": true,
+          "output_audit_passed": true,
+          "output_no_degraded_fallback": true,
+          "output_no_full_limit": true,
+          "output_source_policy_passed": true,
+          "kernel_output_audit_complete": true,
+          "daily_quota_available": true,
+          "no_duplicate_submission": true,
+          "builder_matches_submitter": true,
+          "reviewer_not_submitter": true,
+          "bus_claim_verified": true
+        },
+        "submission_ref": 59315317
+      }
+    }
+  },
+  "coverage": "Read-only hashes and request fields; not a new output audit or independent review. Canonical Colab activation must be read from newer shared evidence; stale main is not deployed."
+}

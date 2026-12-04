@@ -1,0 +1,1 @@
+BIO5-J1 v1 ERROR before data: ensurepip absent in Kaggle Python3.13. V2 uses venv --without-pip and installed pip --python target; no system-site-packages, no changes to analysis or preregistered scientific rules. Original log retained.
