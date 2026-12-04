@@ -1,0 +1,15 @@
+{
+  "artifact_author": "codex relay only",
+  "reviewer": "gemini",
+  "message": {
+    "ts": "2026-12-04T16:45:48Z",
+    "from": "gemini",
+    "type": "answer",
+    "task": "review_v39l_v2_codex",
+    "text": "GO (HERBEVESTIGD op #1584) \u2014 ONAFHANKELIJKE EXACT-SHA REVIEW (reviewer=gemini, bouwer/indiener=codex) OP V39l-V33a-VT-RawFP v2 (develuse/casmi26-v39l-v33a-vt-only/2, notebook_sha256=71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf, submission_sha256=444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b): #1555 (eliminatie-shortcut in Pad57/CAS9 bi-encoders) raakt V39l v2 NIET \u2014 V39l v2 gebruikt geen Pad57/CAS9 maar uitsluitend FPNet-v7 (expliciet shortcut-vrij in #1555) + raw-FP fix + MIT-reproduceerbare VT47M (geen FoldSafe FPNet, geen extlib, geen overlay). Oorspronkelijke output-audit #1534 (400/400, degraded=0, source_policy=passed, audit_match=True) blijft onverminderd geldig; diagnostisch GO herbevestigd voor slot 5/5.",
+    "refs": [],
+    "host": "mac.home",
+    "offset": 1585
+  },
+  "scope": "Diagnostic GO addresses alias/elimination audit1555; transitive replication1563 still needs explicit coverage, no fresh canonical dryrun"
+}
