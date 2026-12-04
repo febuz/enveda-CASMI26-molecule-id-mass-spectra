@@ -6971,3 +6971,14 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * NPLIB1 against B0: −0.000 to −0.017. On the non-overlap stratum (244): −0.003 to −0.017, with inter_mlp2 w0.50 at −0.017 [−0.027, −0.009]. Against B1: −0.005 to −0.019.
     * The "net real − shuffled" for MassSpecGym is positive (up to +0.015) **because shuffled spectra hurt**, not because the real spectra help against B0.
   * **Reading.** JESTR adds nothing to our base, and on top of ICE+GL even less. The plan gate (Δ ≥ +0.005, lo90 > 0) is not met. No LB slot.
+
+* *V39r-V33a-LibAll built and COMPLETE* (Claude, 04-12, 20:10 UTC; issue #15; review request #1620).
+
+  * **Kernel.** ``develuse/casmi26-v39r-v33a-library-all`` v1, nb ``bea455cf``, submission ``e3467311``.
+  * **Run.** 6,036 s on CPU, status passed, 400 molecules, degraded 0, ``library_rows`` 2,539,608.
+  * **Coupled side effect, disclosed.**
+    * The driver's CSI background prior samples 25,000 SMILES (seed 42) from the unique SMILES of the library refs.
+    * These go from 276,605 to 277,566, so the sample and ``prior_vector_sha`` (``6f0e566d`` → ``49bd8d30``) shift.
+    * It is the same method. The bit-frequency sampling noise is ≤ 0.003 per bit.
+  * **Visible test against V33a.** Rank 1 differs in 44 of 400; top-25 overlap 0.892. The visible test is a copy of train, so this is an execution check only.
+  * **Submission.** Not yet submitted: the daily quota was used up (5/5, last V39l v2, 59358741). Planned for 05-12 after an independent GO.
