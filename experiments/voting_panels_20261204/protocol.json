@@ -1,0 +1,48 @@
+{
+  "status": "experimental_design_contract_only",
+  "issue": 36,
+  "primary": "balanced family-normalised council RRF k30",
+  "councils": {
+    "library": [
+      "empirical_cosine",
+      "spectral_entropy",
+      "dreams_ssl_neighbors"
+    ],
+    "inverse": [
+      "fpnet_v7_mlp_tf_family",
+      "cas9",
+      "jestr"
+    ],
+    "forward": [
+      "iceberg_live_or_atlas_same_family",
+      "glacier",
+      "fragnnet",
+      "fiora_after_weight_audit"
+    ]
+  },
+  "supporting_not_independent_votes": [
+    "BIO5",
+    "formula/adduct likelihood",
+    "candidate provenance"
+  ],
+  "presets": {
+    "balanced": {
+      "library": 1,
+      "inverse": 1,
+      "forward": 1
+    },
+    "library_focused": {
+      "library": 2,
+      "inverse": 1,
+      "forward": 1
+    },
+    "discovery_focused": {
+      "library": 1,
+      "inverse": 2,
+      "forward": 2
+    }
+  },
+  "source_activation_rule": "Only exact-version provenance-cleared, functionally validated experts; design listing is not integration proof",
+  "scope": "No hidden class labels or public/private membership input. Candidate union retained before voting. Only final output truncates to25. No source marked quality-validated by this contract run.",
+  "source_sha256": "0aa4806af3daa56e7c9ed370831cc640f27b7010c0bf307f82bbc80e89292739"
+}
