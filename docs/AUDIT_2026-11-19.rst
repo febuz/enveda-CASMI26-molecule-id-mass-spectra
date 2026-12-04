@@ -6925,3 +6925,19 @@ Nieuwe dualencoder, piek-graafcrossencoder en crossencoder met binnen dezelfde f
 -------------------------------------------------------------
 
 Voorbereiding voltooid: 4096 positieve en10968 totale trainingsidentiteiten,25005grafen,11590spectra,300evaluatie-identiteiten/600groepen; nul canonieke en rij-overlap. Dataset13967569/v1 ready en private live bevestigd. De eerdere create lukte, maar directe statuscontrole gaf tijdelijk403; geen GPU-training op3december. Herstel herhaalt statuscontrole begrensd en hervat bestaand artefact; model/features/prepare/train/config bytegelijk aan59844a2. Eigen nieuwe ColabT4 start op4december; CPU/GPU-fixtures geslaagd, grootste geteste scoreafwijking2,384e-7. Campagne voor drie trainingsarmen gestart; de dualencoder traint, de overige armen volgen. Kwaliteit nog niet gemeten. Geen verse bevestiging of competitie-inzending; andere sessies ongemoeid.
+
+4 december: crossencoder GPU-uitkomst en atlaspreregistratie (#47/#54)
+------------------------------------------------------------------
+
+#47: Colab3x300s en KaggleGPU-replay v1 voltooid. Exacte invoer/checkpoints en
+alle6 ranglijsten gelijk, MRR-afwijking0. Kwaliteit NO_GO_DEV: klasse3
+0,141003 tegenover0,231510, delta-0,090507, CI95[-0,136916;-0,049937].
+Geen verse bevestiging of inzending. Private modeldataset14006279/v1.
+
+#54: afzonderlijke publieke ICEBERG-atlasophaaltak, met volledige bron in eigen
+private KaggleCPU-notebook, vaste C2H6O/C3H8O en[M+H]+, URL en SHA256 per MGF.
+Eigenaarsinstructie4 december staat atlas toe mits retrievalcode meegeleverd.
+Auteurs noemen NIST23-getrainde ICEBERG2.1; niet als MassSpecGym-arm aanduiden.
+Rookproef nog niet uitgevoerd bij preregistratie; geen kwaliteitsclaim.
+Paperreview voor Antigravity apart; huidige export3 december is geen bewijs
+dat de nieuwe atlasbeschrijving al is opgenomen.

@@ -1,0 +1,12 @@
+{
+  "version": "2026-12-04.iceberg-atlas-retrieval",
+  "status": "preregistered_retrieval_contract",
+  "model": "public ICEBERG PubChem atlas; explicit model=iceberg",
+  "code_sha256": "646d179f2bf51eecf06cea767c1aa61d492bd8f8d4245a3e7cc73688dff69cec",
+  "colab_tested": false,
+  "kaggle_tested": false,
+  "local_tested": false,
+  "official_submission_requested": false,
+  "validation_protocol": "two fixed formulas C2H6O/C3H8O, M+H, CPU retrieval and provenance only; no quality evaluation",
+  "notes": "Owner permission requires retrieval code. Authors report NIST23-trained ICEBERG2.1; not MassSpecGym checkpoint arm. Full source embedded; private remote MGF plus receipt hashes."
+}

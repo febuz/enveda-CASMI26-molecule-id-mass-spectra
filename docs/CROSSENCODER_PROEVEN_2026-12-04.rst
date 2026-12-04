@@ -80,6 +80,26 @@ inzending en geen automatische releaseactie vanuit deze runners.
 Kwaliteitsbesluit
 ----------------
 
+Op4 december zijn alle drie GPU-trainingen voltooid. Primaire cross_budget:
+klasse3-MRR25 0,141003 tegenover basis0,231510; delta-0,090507,
+95%-interval[-0,136916;-0,049937]. Tegen de dualencoder is de delta-0,002987
+en tegen de geschudde controle+0,000556; beide intervallen bevatten nul.
+Klasse2 daalt van0,503516 naar0,332374. Besluit: NO_GO_DEV. Dit verwerpt deze
+kleine vanaf nul getrainde variant met dit budget; het bewijst geen algemene
+onbruikbaarheid van cross-attention. Geen verdere afstemming op deze uitslag.
+
+De drie trainingsduren zijn300,008,300,033 en300,021 seconden. Colab-evaluatie
+van cross_budget duurde25,90 seconden voor600 groepen. De aparte KaggleGPU-
+replay develuse/casmi26-crossencoder-gpu-parity-20261203/1 is COMPLETE/PASS:
+exacte invoer- en checkpoint-hashes, alle zes volledige gerangschikte lijsten
+gelijk, grootste MRR-afwijking nul. Kaggle-evaluatie cross_budget49,63 seconden;
+deze tijden omvatten geen installatie, voorbereiding of archivering.
+Platformpariteit is geen onafhankelijke kwaliteitsbevestiging. Geen inzending.
+
+Bewijs: reports/crossencoder_isomers_20261203/validation.json,
+colab_result.json en gpu_parity_validation.json. Private modeldataset
+develuse/casmi26-crossencoder-models-20261203/1 heeft34 teruggelezen bestandshashes.
+
 Primaire klasse3-MRR25 op108 hergebruikte non-MSG-identiteiten; afwezige
 waarheden blijven nul. Cross_budget moet vooraf vastgelegde positieve
 intervallen tegen basis, dualencoder en geschudde controle halen; tegen de
