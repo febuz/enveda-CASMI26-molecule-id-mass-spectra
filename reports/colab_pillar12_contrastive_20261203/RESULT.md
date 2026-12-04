@@ -76,3 +76,37 @@ Isomer MRR@25 on identical held-out queries and candidates (manifest-clean unive
 1. **Gate 3 first.** Use arm A (and arm B) as a reranker of V33a's top 100 on FRESHDEV and NP-DEV, where candidates are unseen PubChem structures. Fuse with uniform-weight RRF, which is consensus-preserving like V39k v2. Report the paired change in pool MRR against V33a with a bootstrap 90% interval. This needs the pool harness, which lives on node2/Kaggle.
 2. **A fair internal check.** Restrict the groups to held-out molecules only, which both arms have never seen. Groups get small, but the shortcut disappears.
 3. **Gate 2 within these groups is biased** in favour of the bi-encoder, so it is dropped as a decision criterion.
+
+## Gate 3: FRESHDEV top-60 proxy (2026-12-04, gemini's script, run by Claude)
+
+- **Script:** `gate3_freshdev_screen.py` (gemini, sha `45edc451`, unchanged).
+- **Inputs:** proxy `v35_base.parquet` (`fee11bf7`): 600 groups, 300 query keys, all in the manifest (leak check passed), **0 timsTOF query spectra**.
+- **Run:** Colab CPU, about 10 min. Outputs in `gate3/`.
+- **Reference:** P1 = V26e sc + BIO5 (W_COMP 0.332), labelled "V33a" in the script. It is a proxy whose parity with node2 was only partial.
+
+Paired against P1, W_COMP difference [90% interval]:
+
+| Fusion (uniform RRF, k=30) | Arm A (manifest) | Arm B (notebook rule) |
+|---|---|---|
+| w = 0.25 | +0.0097 [+0.0019, +0.0176] | +0.0003 [−0.0078, +0.0089] |
+| **w = 0.50 (primary)** | **+0.0017 [−0.0098, +0.0135]** | +0.0055 [−0.0055, +0.0169] |
+| w = 1.00 | −0.0029 [−0.0186, +0.0130] | −0.0096 [−0.0255, +0.0075] |
+| P12 alone | −0.090 | −0.082 |
+| Gemini's pre-registered verdict | **INCONCLUSIVE** | NO-GO (lo90 ≤ −0.005 at every w) |
+
+- **By class:** class 2 loses at every w (arm A: −0.006, −0.044, −0.082) and class 3 gains (+0.019 to +0.025).
+- **A vs B:** no difference can be shown. FRESHDEV has no timsTOF queries, so the timsTOF question cannot be tested here.
+- **Strongest result:** arm A at w = 0.25 has lo90 +0.0019. That narrowly misses the "strong" threshold (> +0.002), and it is one of six chances.
+
+**Elimination control** (`diag_gate3_elimination.py`, sha `d32ad8fe`, descriptive only):
+- A ranking with no spectrum that puts candidates which are not P12 training identities first gives **+0.023 [+0.011, +0.036]** against P1 on its own, and +0.025 fused at w = 0.5. That is more than P12 achieves.
+- **Caution:** this may be a FRESHDEV construction artefact. The FRESHDEV queries are themselves held-out train identities.
+- **Alias check needed:** 24 of 496 labels have a `cand_key` that *is* a non-manifest train identity. These are possibly aliases of held-out identities, which AGENTS.md requires to be excluded.
+
+**Conclusion:**
+- P12 is not ready for a submission slot. The primary arm is inconclusive.
+- P12 adds less on this proxy than a trivial "not a training identity" prior.
+- Next steps, if pursued:
+  1. the alias check on the 24 labels;
+  2. testing whether a not-a-training-identity prior is LB-safe, which depends on whether hidden test answers can be train identities;
+  3. the timsTOF-relevant evaluation, which this proxy cannot provide.

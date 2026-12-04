@@ -1,0 +1,308 @@
+{
+  "what": "Gate 3 FRESHDEV Top-60 Proxy Screen for P12 Contrastive Scorer (Arm A & Arm B)",
+  "inputs_sha256": {
+    "train.parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "v35_base.parquet": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+    "m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+    "arm_A": "8680ba140c6d000992d8726a47a61fb6835cffeb7668000c295d06e536c87233",
+    "arm_B": "6958857f2627132224d5ade557b8288ae7c1dfdd93affaad4410874db82dfeef"
+  },
+  "excl_check": {
+    "query_keys": 300,
+    "not_in_manifest": 0
+  },
+  "groups": 600,
+  "rows": 35974,
+  "uniq_qkeys": 300,
+  "covered_qkeys": 299,
+  "base_levels": {
+    "P0_V26e": 0.32552,
+    "P1_V33a_BIO5": 0.33171
+  },
+  "P1_vs_P0": {
+    "d_wcomp": 0.00619,
+    "lo90": 0.00217,
+    "hi90": 0.01054,
+    "d_class": {
+      "class2": 0.00519,
+      "class3": 0.00938
+    },
+    "n": {
+      "class2": 300,
+      "class3": 300
+    }
+  },
+  "arms": {
+    "arm_A": {
+      "standalone": {
+        "wcomp": 0.24122,
+        "vs_P1": {
+          "d_wcomp": -0.09049,
+          "lo90": -0.11246,
+          "hi90": -0.06817,
+          "d_class": {
+            "class2": -0.2648,
+            "class3": -0.06823
+          },
+          "n": {
+            "class2": 300,
+            "class3": 300
+          }
+        }
+      },
+      "vs_P1_V33a": {
+        "rrf_k30_w025": {
+          "wcomp": 0.3414,
+          "paired": {
+            "d_wcomp": 0.00968,
+            "lo90": 0.00192,
+            "hi90": 0.01758,
+            "d_class": {
+              "class2": -0.00612,
+              "class3": 0.01983
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 130,
+            "r1_changed": 162
+          }
+        },
+        "rrf_k30_w050": {
+          "wcomp": 0.33345,
+          "paired": {
+            "d_wcomp": 0.00174,
+            "lo90": -0.00976,
+            "hi90": 0.01353,
+            "d_class": {
+              "class2": -0.04444,
+              "class3": 0.01932
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 130,
+            "r1_changed": 246
+          }
+        },
+        "rrf_k30_w100": {
+          "wcomp": 0.32879,
+          "paired": {
+            "d_wcomp": -0.00292,
+            "lo90": -0.01862,
+            "hi90": 0.013,
+            "d_class": {
+              "class2": -0.08214,
+              "class3": 0.02456
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 130,
+            "r1_changed": 302
+          }
+        }
+      },
+      "vs_P0_V26e": {
+        "rrf_k30_w025": {
+          "wcomp": 0.33805,
+          "paired": {
+            "d_wcomp": 0.01253,
+            "lo90": 0.00441,
+            "hi90": 0.02049,
+            "d_class": {
+              "class2": -0.00261,
+              "class3": 0.02374
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        },
+        "rrf_k30_w050": {
+          "wcomp": 0.33146,
+          "paired": {
+            "d_wcomp": 0.00594,
+            "lo90": -0.00599,
+            "hi90": 0.01796,
+            "d_class": {
+              "class2": -0.04088,
+              "class3": 0.02567
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        },
+        "rrf_k30_w100": {
+          "wcomp": 0.32614,
+          "paired": {
+            "d_wcomp": 0.00062,
+            "lo90": -0.01513,
+            "hi90": 0.01645,
+            "d_class": {
+              "class2": -0.08049,
+              "class3": 0.0304
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        }
+      },
+      "gate3_verdict": "INCONCLUSIVE"
+    },
+    "arm_B": {
+      "standalone": {
+        "wcomp": 0.2502,
+        "vs_P1": {
+          "d_wcomp": -0.08151,
+          "lo90": -0.10425,
+          "hi90": -0.05864,
+          "d_class": {
+            "class2": -0.25107,
+            "class3": -0.0569
+          },
+          "n": {
+            "class2": 300,
+            "class3": 300
+          }
+        }
+      },
+      "vs_P1_V33a": {
+        "rrf_k30_w025": {
+          "wcomp": 0.33205,
+          "paired": {
+            "d_wcomp": 0.00034,
+            "lo90": -0.00776,
+            "hi90": 0.00886,
+            "d_class": {
+              "class2": -0.01517,
+              "class3": 0.00614
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 154,
+            "r1_changed": 160
+          }
+        },
+        "rrf_k30_w050": {
+          "wcomp": 0.33723,
+          "paired": {
+            "d_wcomp": 0.00552,
+            "lo90": -0.00551,
+            "hi90": 0.01693,
+            "d_class": {
+              "class2": -0.02815,
+              "class3": 0.02028
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 154,
+            "r1_changed": 240
+          }
+        },
+        "rrf_k30_w100": {
+          "wcomp": 0.32215,
+          "paired": {
+            "d_wcomp": -0.00956,
+            "lo90": -0.02549,
+            "hi90": 0.00752,
+            "d_class": {
+              "class2": -0.08434,
+              "class3": 0.01329
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          },
+          "stats": {
+            "scored_groups": 598,
+            "r1_agree": 154,
+            "r1_changed": 309
+          }
+        }
+      },
+      "vs_P0_V26e": {
+        "rrf_k30_w025": {
+          "wcomp": 0.32814,
+          "paired": {
+            "d_wcomp": 0.00262,
+            "lo90": -0.00574,
+            "hi90": 0.01128,
+            "d_class": {
+              "class2": -0.01436,
+              "class3": 0.00999
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        },
+        "rrf_k30_w050": {
+          "wcomp": 0.33183,
+          "paired": {
+            "d_wcomp": 0.00632,
+            "lo90": -0.00472,
+            "hi90": 0.01823,
+            "d_class": {
+              "class2": -0.02492,
+              "class3": 0.02055
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        },
+        "rrf_k30_w100": {
+          "wcomp": 0.32147,
+          "paired": {
+            "d_wcomp": -0.00404,
+            "lo90": -0.02014,
+            "hi90": 0.01247,
+            "d_class": {
+              "class2": -0.0799,
+              "class3": 0.0217
+            },
+            "n": {
+              "class2": 300,
+              "class3": 300
+            }
+          }
+        }
+      },
+      "gate3_verdict": "NO-GO"
+    }
+  },
+  "seconds": 579.2,
+  "pandas_imported": true
+}
