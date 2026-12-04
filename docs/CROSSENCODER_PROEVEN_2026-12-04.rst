@@ -1,6 +1,12 @@
 Gecontroleerde piek-graafcrossencoderproeven
 =========================================
 
+Eigenaarscorrectie4 december, na afronding: voortaan alleen inhoudelijk
+verschillende volledige modelversies opGPU, geen tussenstappen en geen
+dubbele Colab/Kaggle-notebooks. De hieronder beschreven replay is historisch
+bewijs en geen verplicht of aanbevolen vervolgproces. queue_gpu_parity.py
+is geblokkeerd voor nieuwe starts. CPU-controles blijven remote mogelijk.
+
 Werkitem: https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/47
 Oorspronkelijke publicatie model/config/trainbron: commit59844a2, 3 december.
 

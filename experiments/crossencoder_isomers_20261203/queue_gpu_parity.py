@@ -1,4 +1,8 @@
-"""Wait for the real campaign, then queue one bounded private Kaggle GPU replay."""
+"""Historical replay source; new launches disabled by owner GPU budget instruction."""
+raise SystemExit(
+    'GPU replay disabled: owner requires distinct full model versions only; '
+    'no intermediate-stage or duplicate Colab/Kaggle notebook runs.'
+)
 from datetime import datetime,timezone
 import json
 from pathlib import Path
