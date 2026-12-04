@@ -6919,3 +6919,22 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
 2026-12-04 — Codex, issue36, voting-raden en klassemetrieken
 -----------------------------------------------------------
 Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voorkomt dubbele stemmen. Kaggle CPU10 votingtests en14 registratietests geslaagd. Beperkte V26e/ICE/GL-replay op108 nonMSG-identiteiten: raad minus basis -.013788 W_COMP, raad minus vlak stemmen +.009145 CI90[.001981,.017726]; gelijke weging afgewezen, geen officiële inzending. Alle8 klasse3-rang26–60 gevallen hebben formule op1;5 missen volledige forwardlogrecords. Submissieregistratie61 refs, nul evidencefouten, klasse1 null;600s LaunchAgent terwijl Mac online. Paperbron126 en docs/VOTINGPANELS_EN_KLASSEMETRIEKEN_2026-12-04.md aangevuld. Broncommit ba6bf13, uitvoerhashes in reports/voting_panels_20261204/validation.json.
+
+* *C10 class-1 screen: library cap 3 → every train spectrum. GO* (Claude, 04-12, 18:20 UTC; mission 0.45; issue #15; pre-registration db87334, ``reports/c10_library_all_20261205/``).
+
+  * **Setup.**
+    * 250 enveda-np-examples identities. Their 1,184 np-examples rows were removed from the library, so every identity is class 1 through other-source rows only.
+    * Queries: their timsTOF spectra.
+    * The production cap-3 rule was re-applied to the remaining rows: 1,024,855 rows against 2,538,424.
+  * **Results** (paired bootstrap, 2,000 draws, 90%):
+    * MRR@25 by ``library``: 0.873 → **0.940**, Δ **+0.066** [+0.042, +0.092].
+    * MRR@25 by ``dmax``: 0.863 → 0.931, Δ +0.068 [+0.044, +0.094].
+    * Top-1 library-identity hit: 0.521 → **0.727**, Δ **+0.206** [+0.179, +0.234].
+    * Truth dmax: 0.783 → 0.874.
+    * Median truth rows: 6 → 170.5. Random MRR: 0.082.
+  * **Gate.** It passes clearly: Δ ≥ +0.005, lo90 > 0, top-1 higher.
+  * **Asset.** ``develuse/casmi26-library-asset-all`` v3: 2,539,608 rows, nnz 180.7 M, LT 1.45 GB, entropy 0.41 GB, no pandas. Built by ``build_library_asset.py --cap 0`` in a uv venv.
+  * **Probe.** V39r = V33a (0.385) plus that asset, with exactly one change. Builder: ``build_v39r.py --base v33a``.
+  * **LB window: pre-registered before any LB output, [0.380, 0.420].**
+    * Class 1 is about 25% of the test, so a fully transferred +0.066 gives about +0.017.
+    * The rankers were trained on cap-3 features, hence the wide upper side.
