@@ -1,0 +1,112 @@
+{
+  "utc": "2026-12-04T17:51:53.170285+00:00",
+  "issue": 19,
+  "scope": "Static exact frozen L2 notebook crosswalk to committed main lineage; no experiment, independent review or live version-pinned transitive API crawl. Historical consumed versions remain unverified.",
+  "main_commit": "961d157281ba676eb4f4fcf9af8f342c351336a9",
+  "notebook_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf",
+  "kernel": "develuse/casmi26-v39l-v33a-vt-only/2",
+  "frozen_input_cells": [
+    {
+      "zero_based_cell": 4,
+      "matches": [
+        {
+          "line_in_cell": 7,
+          "text": "CACHE=next(INPUT.rglob('structure_cache_manifest.json')).parent"
+        },
+        {
+          "line_in_cell": 14,
+          "text": "FPNET_V7=next(p.parent for p in INPUT.rglob('fpnet_tf.pt') if 'casmi26-fpnet-v7-node2-a5000-20261128' in str(p))"
+        },
+        {
+          "line_in_cell": 16,
+          "text": "OWN_POPF=sorted(INPUT.rglob('own_pool_popularity.csv'), key=lambda p: 'prior-fast' not in str(p))"
+        },
+        {
+          "line_in_cell": 30,
+          "text": "BIO5_NP=next(p.parent for p in INPUT.rglob('quantized_np_manifest.json'))"
+        },
+        {
+          "line_in_cell": 31,
+          "text": "BIO5_M234=next(p.parent for p in INPUT.rglob('m3_molecule_alphafold.parquet') if 'bio5-m234' in str(p) or 'bio5_m234' in str(p))"
+        },
+        {
+          "line_in_cell": 33,
+          "text": "    assert hashlib.file_digest((BIO5_M234/_n).open('rb'),'sha256').hexdigest()==_h,'BIO5 M2/M3 hash mismatch: '+_n"
+        },
+        {
+          "line_in_cell": 34,
+          "text": "print(json.dumps({'candidate':'V39l-V33a-VT-RawFP','library_rows':lib_manifest['rows'],'fpnet':sorted(p.name for p in FPNET_V7.glob('fpnet_*.pt')),'winner':json.loads((RANKER/'final_config.json').read_text())['winner'],'h2e_dir':str(H2E),'bio5':'M2/M3 from the own baseline; no new tuning'}))"
+        }
+      ]
+    },
+    {
+      "zero_based_cell": 6,
+      "matches": [
+        {
+          "line_in_cell": 2,
+          "text": "args = ['--test', str(TEST), '--assets', str(ASSETS), '--model', str(MODEL), '--cache', str(CACHE), '--library', str(LIB), '--fpnet', str(FPNET_V7), '--fpnet-use-tf-mlp-mean', '--csi-logodds-blend', '0.5', '--vt0-dir', str(VT0_DIR), '--vtlp-dir', str(VTLP_DIR), '--vt-k', '40', '--out', str(WORK), '--budget', '27000', '--full-limit', str(FULL_LIMIT), '--ranker-dir', str(RANKER), '--h2e-ranker-dir', str(H2E), '--e5-r4-dir', str(E5R4), '--bio5-np-dir', str(BIO5_NP), '--bio5-w', '0.28', '--e5-weights', '0.40,0.20,0.15,0.10,0.15', '--bio5-m234-dir', str(BIO5_M234), '--pop', str(OWN_POPF[0]), '--winner', 'R+fp', '--expansion', EXPS[0], '--parent-prior', str(PPF[0]), '--pubchem-layer', PCLD[0], '--pubchem-k', '150', '--pubchem-popw', '0.3', '--pubchem-k2', '300']"
+        }
+      ]
+    }
+  ],
+  "lineage_sha256": "2ee4a0451900f9c54891524637586730c586a868d6f436966da93c4be9139502",
+  "relevant_lineage": {
+    "develuse/casmi26-canonical-structure-cache": {
+      "datasets": [
+        "rishavae/casmi-2026-candidate-database",
+        "develuse/casmi26-ensemble-assets"
+      ],
+      "kernels": [],
+      "models": [],
+      "internet": false
+    },
+    "develuse/casmi26-own-prior-fast": {
+      "datasets": [
+        "develuse/casmi26-ensemble-assets"
+      ],
+      "kernels": [
+        "develuse/casmi26-canonical-structure-cache"
+      ],
+      "models": [],
+      "internet": true
+    },
+    "develuse/casmi26-quantized-np-library": {
+      "datasets": [
+        "develuse/casmi26-ensemble-assets"
+      ],
+      "kernels": [
+        "develuse/casmi26-fresh-np-manifest",
+        "develuse/casmi26-own-prior-fast",
+        "develuse/casmi26-h1b-nplike-llr"
+      ],
+      "models": [],
+      "internet": true
+    },
+    "develuse/casmi26-bio5-m234-evidence": {
+      "datasets": [],
+      "kernels": [
+        "develuse/casmi26-quantized-np-library"
+      ],
+      "models": [],
+      "internet": true
+    },
+    "develuse/casmi26-fresh-np-manifest": {
+      "datasets": [
+        "develuse/casmi26-ensemble-assets",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior"
+      ],
+      "kernels": [
+        "develuse/casmi26-audit-v4-np-eval",
+        "develuse/casmi26-audit-v4-np-train",
+        "develuse/casmi26-v4-identity-list",
+        "develuse/casmi26-audit-v4-fpscore",
+        "develuse/casmi26-audit-v4-analysis"
+      ],
+      "models": [],
+      "internet": false
+    }
+  },
+  "v7_training_script_tracked_on_main": false,
+  "risk": "CRITICAL G1 reproducibility gap in main map; HIGH G2/G3/G4 transitive coverage and issue17 guard divergence. Do not equate notebook source_policy passed with closure.",
+  "next_action": "Original builder and independent reviewers reconcile historical exact consumed versions/rebuild provenance and canonical terminal preflight; no gate bypass."
+}
