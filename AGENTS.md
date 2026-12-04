@@ -1,5 +1,16 @@
 # CASMI26 project rules
 
+## Owner GPU budget override, 4 December 2026
+
+- Test only distinct, complete model versions on GPU. Do not GPU-test
+  intermediate stages/checkpoints or repeat the same model on both Kaggle and
+  Colab. A different notebook name or version label is not a distinct model.
+- Use one GPU platform/run per distinct model version. Functional preparation
+  checks use remote CPU. The earlier dual-platform GPU proof requirement below
+  is superseded by this direct owner instruction.
+- Do not automatically launch historical GPU replay/parity runners. Preserve
+  completed evidence; do not rerun it. Model major numbering gates remain in force.
+
 - Keep this repository private unless Edwin explicitly changes that instruction.
 - GPU development and long training belong in Google Colab. Use Kaggle GPU quota
   for short compatibility checks and final competition tests.

@@ -6947,3 +6947,14 @@ Review docs/REVIEW_GLACIER_ICEBERG_ATLAS_2026-12-04.rst betreft de export
 niet aangetroffen; dus geen finale review ervan claimen. Aandacht: atlas versus
 MassSpecGym-checkpoint, retrievalcelverwijzingen, geen causale memorisatieclaim,
 energie/adductdekking en numerieke tabelopmaak op pagina708.
+
+4 december: eigenaarscorrectie GPU-budget (#47/#54)
+------------------------------------------------
+
+Eigenaar: alleen verschillende modelversies testen, geen tussenstappen en
+vooral geen dubbele notebooks. Dit vervangt de eerdere eis van GPU-bewijs
+op zowel Colab als Kaggle. Historische replay niet herhalen; automatische
+queue_gpu_parity-launcher geblokkeerd voordat imports/API-calls plaatsvinden.
+Geen actieve eigen replay-worker of launchd-herstart gevonden; eigen Colab
+GPU was al beeindigd. Functionele voorbereiding op remoteCPU. Een andere
+notebooknaam of label maakt hetzelfde model geen nieuwe versie.
