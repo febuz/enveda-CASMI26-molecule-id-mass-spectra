@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-04T06:20:46.952578+00:00",
+  "remote_branch": "codex/daily-bio5-metric-audit-20261204",
+  "evidence_commit": "dbfa7bc34275c3dcdd2d06c558a4912294a37184",
+  "pull_rebase_completed": true,
+  "push_succeeded": true,
+  "fresh_remote_fetch_succeeded": true,
+  "blob_checks": {
+    "reports/daily_research_20261204/controller_receipt.json": {
+      "sha256": "2664f36f643cf2150039ff4665a6b5976a8fc7209de94a93d407381122b556cb",
+      "remote_git_blob_equal": true
+    },
+    "reports/daily_research_20261204/verification.json": {
+      "sha256": "52a86ab98b244ebecbc50b909d9fd9e949e04867ef7720bd7e8a21c956fb9a1f",
+      "remote_git_blob_equal": true
+    },
+    "docs/monografie_20261119/research_notes/20261204_official_results_en_bio5_joins.rst": {
+      "sha256": "d3dfff49e3e5d780b1b7c674f583d5d420826cf4a8202bff6a4b80f20ef9266e",
+      "remote_git_blob_equal": true
+    },
+    "VERSIONS.json": {
+      "sha256": "8fd455d96726adf8ba41027d1c5311f8c0282cecd9167ffb375dfa6b163b330d",
+      "remote_git_blob_equal": true
+    },
+    "VERSIONS.csv": {
+      "sha256": "235f1b516c0e3848401b653ed2ffec75aa4fc1fbb1c9dcbdf9e8f6fbb9c97648",
+      "remote_git_blob_equal": true
+    }
+  },
+  "issue19_post": "HTTP401; body/error retained, not published as comment",
+  "independent_review": "pending AgentBus1507",
+  "scope": "Private Git source/evidence publication and byte readback; no completed census or new submission."
+}
