@@ -6955,3 +6955,19 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
       * the DreaMS analog channel (C6);
       * JESTR A0;
       * better FP models (codex #56).
+
+* *JESTR A0 screen (gemini's script; run by Claude on Colab CPU): NO-GO* (Claude, 04-12, 19:57 UTC; ``reports/jestr_a0_20261204/``; issues #15 and #1594).
+
+  * **Environment.**
+    * DGL does not exist for Python 3.13 on Colab. data.dgl.ai was unreachable (TLS), and the PyPI ``dgl==2.2.1`` wheel is Windows-only.
+    * The run therefore used a Python 3.11 venv with torch 2.0.1 CPU, ``dgl==1.1.3``, ``pyarrow==16.1`` (numpy < 2) and ``six``.
+  * **Patches** to a copy of gemini's script. The original is ``7596d2aa`` and unchanged; the patched copy is ``0dc31731``.
+    * (1) The NPLIB1 checkpoint (2024) uses the 10-element ``element_list`` of ``params.yaml`` 1aa62af (in_dim 74 instead of 78). It is set through ``JESTR_ELEMENTS``.
+    * (2) The checkpoint filter is set through ``JESTR_CKPTS``. Each checkpoint runs separately.
+    * (3) The MSG overlap fallback goes through ``ingest_lib``. It found **0** keys, because train has no ingest_lib with "massspecgym" in its name. The MSG non-overlap stratum is therefore equal to "all".
+  * **Results** on FRESHDEV top-60 (300 identities), W_COMP-weighted MRR, paired bootstrap 4,000 draws, 90%:
+    * MassSpecGym against B0 (V26e + BIO5): inter_mlp2 +0.003 [−0.001, +0.008] (w0.25) and +0.001 [−0.007, +0.009] (w0.50); cosine +0.003 [−0.002, +0.008] and +0.003 [−0.004, +0.009].
+    * MassSpecGym against B1 (+ICE+GL): ≈ 0, from −0.002 to +0.000.
+    * NPLIB1 against B0: −0.000 to −0.017. On the non-overlap stratum (244): −0.003 to −0.017, with inter_mlp2 w0.50 at −0.017 [−0.027, −0.009]. Against B1: −0.005 to −0.019.
+    * The "net real − shuffled" for MassSpecGym is positive (up to +0.015) **because shuffled spectra hurt**, not because the real spectra help against B0.
+  * **Reading.** JESTR adds nothing to our base, and on top of ICE+GL even less. The plan gate (Δ ≥ +0.005, lo90 > 0) is not met. No LB slot.

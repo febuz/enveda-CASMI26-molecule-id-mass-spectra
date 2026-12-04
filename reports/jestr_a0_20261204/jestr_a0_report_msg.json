@@ -1,0 +1,469 @@
+{
+  "what": "Arm A0 OFAT Screen: JESTR (HassounLab/JESTR1 MIT, MassSpecGym + NPLIB1) with Shuffled-Query Elimination Control",
+  "jestr_commit": "a5619c18a85a49171d60ead079684ae667cc0dd0",
+  "inputs_sha256": {
+    "train.parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "v35_base.parquet": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+    "m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+    "scores_ice.jsonl": "21dc8591618a2a364b58452324ec833756a1212dcfbdda5dea8141a2e4721da9",
+    "scores_gl.jsonl": "8503a311459e00e8476a0b5e922ce1b68baef0b124304601b245e110bdbc31c7"
+  },
+  "checkpoints": {
+    "MassSpecGym": {
+      "ckpt_sha256": {
+        "mol": "195375270ee530752f29cff2a0cfeb6b2567861b37458aa23a8c01d6ceb8dea4",
+        "spec": "b9f2ccc25ae7710d17d30bfa7cc5ca6e3065962fd0bf24d57af9527d804972fa",
+        "inter": "84ddcef96312b4fd1fb3175c99b6db3cb7f8431665681a848323060f9fffc82d"
+      },
+      "non_overlap_qkeys": 300,
+      "strata": {
+        "all": {
+          "inter_mlp2": {
+            "w25": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00334,
+                "lo90": -0.00087,
+                "hi90": 0.00765,
+                "d_class": {
+                  "class2": 0.00827,
+                  "class3": 0.00306
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.0021,
+                "lo90": -0.00601,
+                "hi90": 0.00184,
+                "d_class": {
+                  "class2": -0.00025,
+                  "class3": -0.00372
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.00543,
+                "lo90": 0.00084,
+                "hi90": 0.01022,
+                "d_class": {
+                  "class2": 0.00852,
+                  "class3": 0.00678
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": 0.00031,
+                "lo90": -0.00423,
+                "hi90": 0.00491,
+                "d_class": {
+                  "class2": 0.00054,
+                  "class3": 0.00037
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            },
+            "w50": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00101,
+                "lo90": -0.00663,
+                "hi90": 0.00872,
+                "d_class": {
+                  "class2": 0.00879,
+                  "class3": -0.00135
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.01382,
+                "lo90": -0.02069,
+                "hi90": -0.00695,
+                "d_class": {
+                  "class2": -0.01297,
+                  "class3": -0.02041
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.01483,
+                "lo90": 0.00557,
+                "hi90": 0.02389,
+                "d_class": {
+                  "class2": 0.02176,
+                  "class3": 0.01906
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": -0.00109,
+                "lo90": -0.00812,
+                "hi90": 0.00558,
+                "d_class": {
+                  "class2": 0.00679,
+                  "class3": -0.00444
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            }
+          },
+          "cosine": {
+            "w25": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00291,
+                "lo90": -0.00196,
+                "hi90": 0.00781,
+                "d_class": {
+                  "class2": 0.0023,
+                  "class3": 0.00445
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.00035,
+                "lo90": -0.00573,
+                "hi90": 0.00489,
+                "d_class": {
+                  "class2": -0.00973,
+                  "class3": 0.0029
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.00326,
+                "lo90": -0.00281,
+                "hi90": 0.00903,
+                "d_class": {
+                  "class2": 0.01203,
+                  "class3": 0.00155
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": 9e-05,
+                "lo90": -0.00486,
+                "hi90": 0.00486,
+                "d_class": {
+                  "class2": -0.00089,
+                  "class3": 0.00049
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            },
+            "w50": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00272,
+                "lo90": -0.00394,
+                "hi90": 0.00924,
+                "d_class": {
+                  "class2": 0.00049,
+                  "class3": 0.00477
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.0089,
+                "lo90": -0.01604,
+                "hi90": -0.00215,
+                "d_class": {
+                  "class2": -0.01897,
+                  "class3": -0.00928
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.01162,
+                "lo90": 0.00376,
+                "hi90": 0.01964,
+                "d_class": {
+                  "class2": 0.01946,
+                  "class3": 0.01405
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": -0.00185,
+                "lo90": -0.00799,
+                "hi90": 0.00438,
+                "d_class": {
+                  "class2": 0.00083,
+                  "class3": -0.00367
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            }
+          }
+        },
+        "non_overlap": {
+          "inter_mlp2": {
+            "w25": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00334,
+                "lo90": -0.00087,
+                "hi90": 0.00765,
+                "d_class": {
+                  "class2": 0.00827,
+                  "class3": 0.00306
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.0021,
+                "lo90": -0.00601,
+                "hi90": 0.00184,
+                "d_class": {
+                  "class2": -0.00025,
+                  "class3": -0.00372
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.00543,
+                "lo90": 0.00084,
+                "hi90": 0.01022,
+                "d_class": {
+                  "class2": 0.00852,
+                  "class3": 0.00678
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": 0.00031,
+                "lo90": -0.00423,
+                "hi90": 0.00491,
+                "d_class": {
+                  "class2": 0.00054,
+                  "class3": 0.00037
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            },
+            "w50": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00101,
+                "lo90": -0.00663,
+                "hi90": 0.00872,
+                "d_class": {
+                  "class2": 0.00879,
+                  "class3": -0.00135
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.01382,
+                "lo90": -0.02069,
+                "hi90": -0.00695,
+                "d_class": {
+                  "class2": -0.01297,
+                  "class3": -0.02041
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.01483,
+                "lo90": 0.00557,
+                "hi90": 0.02389,
+                "d_class": {
+                  "class2": 0.02176,
+                  "class3": 0.01906
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": -0.00109,
+                "lo90": -0.00812,
+                "hi90": 0.00558,
+                "d_class": {
+                  "class2": 0.00679,
+                  "class3": -0.00444
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            }
+          },
+          "cosine": {
+            "w25": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00291,
+                "lo90": -0.00196,
+                "hi90": 0.00781,
+                "d_class": {
+                  "class2": 0.0023,
+                  "class3": 0.00445
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.00035,
+                "lo90": -0.00573,
+                "hi90": 0.00489,
+                "d_class": {
+                  "class2": -0.00973,
+                  "class3": 0.0029
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.00326,
+                "lo90": -0.00281,
+                "hi90": 0.00903,
+                "d_class": {
+                  "class2": 0.01203,
+                  "class3": 0.00155
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": 9e-05,
+                "lo90": -0.00486,
+                "hi90": 0.00486,
+                "d_class": {
+                  "class2": -0.00089,
+                  "class3": 0.00049
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            },
+            "w50": {
+              "real_vs_B0": {
+                "d_wcomp": 0.00272,
+                "lo90": -0.00394,
+                "hi90": 0.00924,
+                "d_class": {
+                  "class2": 0.00049,
+                  "class3": 0.00477
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "shuf_vs_B0": {
+                "d_wcomp": -0.0089,
+                "lo90": -0.01604,
+                "hi90": -0.00215,
+                "d_class": {
+                  "class2": -0.01897,
+                  "class3": -0.00928
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "net_real_minus_shuf_B0": {
+                "d_wcomp": 0.01162,
+                "lo90": 0.00376,
+                "hi90": 0.01964,
+                "d_class": {
+                  "class2": 0.01946,
+                  "class3": 0.01405
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              },
+              "real_vs_B1_ICEGL": {
+                "d_wcomp": -0.00185,
+                "lo90": -0.00799,
+                "hi90": 0.00438,
+                "d_class": {
+                  "class2": 0.00083,
+                  "class3": -0.00367
+                },
+                "n": {
+                  "class2": 300,
+                  "class3": 300
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "seconds": 111.0
+}
