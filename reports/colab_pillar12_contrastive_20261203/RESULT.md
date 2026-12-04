@@ -20,14 +20,30 @@ Isomer MRR@25 on identical held-out queries and candidates (manifest-clean unive
 | **report half (3,652)** | 0.219 | **0.842** (top-1 0.742, top-5 0.966) | 0.536 (top-1 0.375) |
 | **report, timsTOF spectra only (2,630)** | 0.170 | **0.857** (top-1 0.765) | 0.455 (top-1 0.292) |
 | train-probe | – | 0.963 | 0.971 |
-| train/report gap | – | **12.6%** (gate ≤ 15%: pass) | 44.8% (gate: not met) |
+| train/report gap | – | 12.6% (not informative, see diagnostic) | 44.8% |
 
 - **Arm A** improved steadily: 0.682 after epoch 1, 0.757 after epoch 4, 0.807 after epoch 12, 0.834 after epoch 24.
 - **Arm B** plateaued at 0.49–0.55 from epoch 2 onward while its training loss kept falling. That is memorisation without transfer.
-- **Main finding:** the notebook's `ingest_lib` exclusion (enveda-np-examples + enveda-180, 183,191 identities) removes every timsTOF spectrum and more than half the data.
-  - Report-half MRR is 0.536 with the rule and 0.842 without it, +0.31.
-  - On timsTOF queries it is 0.455 against 0.857, +0.40.
-  - Other builds that use the same rule should be checked.
+- **What the raw numbers seemed to show:** arm A beats arm B by +0.31 on the report half and by +0.40 on timsTOF queries. **The diagnostic below shows that this difference is an evaluation artefact and does not measure spectrum matching.**
+
+## Diagnostic: elimination shortcut (added after the run)
+
+**The problem.** Only the 3% `fpval` identities are held out. In arm A, every other candidate in a report group was a training positive, so the query is often the only *untrained* structure in its group. A model can find it by elimination, without reading the spectrum. In arm B, the 183k enveda identities are untrained too, so the shortcut is mostly unavailable.
+
+**The baseline.** `experiments/colab_pillar12_contrastive_20261203/diag_p12_shortcut.py` (sha `332d3908…`, Colab CPU, no model) uses the exact same groups. It reproduces n = 3,652 and 2,630 and the same random baselines. It ranks untrained candidates first, in random order. Output: `p12_shortcut_diag.json`.
+
+| Report half, MRR@25 | Random | Elimination, no spectrum | Model | Model − elimination |
+|---|---|---|---|---|
+| Arm A, all (3,652) | 0.219 | **0.766** | 0.842 | +0.076 |
+| Arm A, timsTOF (2,630) | 0.170 | **0.728** | 0.857 | +0.128 |
+| Arm B, all | 0.219 | 0.310 | 0.536 | +0.226 |
+| Arm B, timsTOF | 0.170 | 0.190 | 0.455 | +0.265 |
+
+- **Shortcut size.** In arm A, 46% of report queries (39% of the timsTOF queries) are the only untrained member of their group. In arm B it is 12% (timsTOF 0.9%).
+- **Conclusion 1.** The arm A − arm B difference (+0.31 / +0.40) is fully explained by the elimination gap (+0.46 / +0.54). The internal metric **cannot** say which arm matches spectra better.
+- **Conclusion 2.** Gate 1 is therefore **not informative**. The train/report gap compares an evaluation that allows the shortcut with one that does not, since in the train probe every candidate is trained.
+- **What remains.** Removing all timsTOF data, as the notebook's `ingest_lib` rule does, is still hard to defend on domain grounds. But **the size of any benefit is unproven.**
+- **Next measure.** Only a screen on candidates **neither arm has trained on** decides this. That means PubChem pools (FRESHDEV and NP-DEV, gate 3), or groups restricted to held-out molecules.
 
 ## What these numbers are not
 
@@ -38,8 +54,8 @@ Isomer MRR@25 on identical held-out queries and candidates (manifest-clean unive
 
 | Gate | Arm A |
 |---|---|
-| 1. Clearly above random; gap ≤ 15% | **pass** (0.842 vs 0.219; 12.6%) |
-| 2. Paired comparison on the same groups against FPNet v7 or Pad57 TriModal | open |
+| 1. Clearly above random; gap ≤ 15% | numerically met, but **not informative**: elimination alone gives 0.766 (see diagnostic) |
+| 2. Paired comparison on the same groups against FPNet v7 or Pad57 TriModal | dropped: biased in favour of the bi-encoder in these groups |
 | 3. Exact-hash FRESHDEV screen (pool MRR against V33a, candidate-pool and source checks) | open |
 | 4. Review GO, reviewer ≠ builder | open |
 | 5. Training code and hashes in git before any dataset upload | pass (c629e27; this report) |
@@ -53,9 +69,10 @@ Isomer MRR@25 on identical held-out queries and candidates (manifest-clean unive
   - arm A `8680ba140c6d000992d8726a47a61fb6835cffeb7668000c295d06e536c87233`;
   - arm B `6958857f2627132224d5ade557b8288ae7c1dfdd93affaad4410874db82dfeef`.
 - **Inputs:** trainset `9423f90e…`, exclusion manifest `0c1b5b28…`.
+- **Storage.** The 342 MB of weights on the laptop conflict with the "MacBook only code" rule. After review they should move to Drive or a private Kaggle dataset. Nothing has been uploaded.
 
 ## Next steps (proposed, nothing started)
 
-1. **Gate 2.** Score the same report-half groups with FPNet v7: fingerprint prediction, then Tanimoto ranking. This is cheap on CPU or Colab.
-2. **Gate 3.** Score the FRESHDEV and NP-DEV PubChem pools with arm A's embeddings, alone and fused with V33a's ranks using a consensus-preserving fusion. Report the paired change in pool MRR with a bootstrap 90% interval.
-3. **Kaggle runtime check.** The molecule tower needs a 10,407-bit fingerprint for every pool candidate. Embedding the candidates offline could keep the Kaggle CPU time within budget.
+1. **Gate 3 first.** Use arm A (and arm B) as a reranker of V33a's top 100 on FRESHDEV and NP-DEV, where candidates are unseen PubChem structures. Fuse with uniform-weight RRF, which is consensus-preserving like V39k v2. Report the paired change in pool MRR against V33a with a bootstrap 90% interval. This needs the pool harness, which lives on node2/Kaggle.
+2. **A fair internal check.** Restrict the groups to held-out molecules only, which both arms have never seen. Groups get small, but the shortcut disappears.
+3. **Gate 2 within these groups is biased** in favour of the bi-encoder, so it is dropped as a decision criterion.
