@@ -20,6 +20,7 @@ autocast) must be >= 0.99, else a negative D2 is not interpretable.
 import os, sys, json, subprocess, time, zipfile, pickle, hashlib, urllib.request
 from multiprocessing import Pool
 from pathlib import Path
+import faulthandler; faulthandler.enable()   # v2 (04-12): v1 died silently after 401/434 units; native crashes now print a trace
 T0 = time.monotonic(); W = Path('/content/d2'); D = W/'data'; D.mkdir(parents=True, exist_ok=True); sys.path.insert(0, str(W))
 log = lambda **k: print(json.dumps({**k, 't': round(time.monotonic()-T0, 1)}, default=str), flush=True)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'polars', 'pyarrow', 'kaggle==2.2.5', 'rdkit==2026.3.3', 'scipy'], check=True)
@@ -96,8 +97,12 @@ log(stage='parity', **parity); del model; ck.unlink()
 def _ident(s):
     r = NC.identity(s) if s else None
     return r if r else (None, None)
-usmi = sorted(set(refs['normalized_smiles'].to_list()))
-with Pool(os.cpu_count()) as pool: idm = dict(zip(usmi, pool.map(_ident, usmi, chunksize=2000)))
+usmi = sorted(set(refs['normalized_smiles'].to_list())); IDM = W/'idm_cache.pkl'
+if IDM.exists():
+    idm = pickle.loads(IDM.read_bytes())
+else:
+    with Pool(os.cpu_count()) as pool: idm = dict(zip(usmi, pool.map(_ident, usmi, chunksize=2000)))
+    IDM.write_bytes(pickle.dumps(idm))
 lib_mkey = np.asarray([idm[s][0] or f'?{i}' for i, s in enumerate(refs['normalized_smiles'].to_list())], dtype=object)
 lib_rep = [idm[s][1] or s for s in refs['normalized_smiles'].to_list()]
 lib_pol = np.asarray([str(x).lower() for x in refs['ionization_mode'].to_list()])
@@ -155,12 +160,17 @@ def rr(score, tpos):
     ts = score[tpos]; better = int((score > ts).sum()); ties = int((score == ts).sum())
     return float(np.mean([1/r if r <= 25 else 0 for r in range(better+1, better+ties+1)]))
 
-recs = []
+JL = W/'d2_records.jsonl'; recs = [json.loads(l) for l in JL.read_text().splitlines()] if JL.exists() else []
+done_units = {(r['panel'], r['key']) for r in recs}; log(stage='resume', already=len(done_units))
+def _emit(rec):
+    recs.append(rec)
+    with open(JL, 'a') as fh: fh.write(json.dumps(rec) + '\n')
 for ui, (pn, k, sp) in enumerate(units):
+    if (pn, k) in done_units: continue
     smi = sp[0]['normalized_smiles']; tid = _ident(smi); tk = tid[0]; base = {'panel': pn, 'key': k, 'msg': is_msg(k), 'n_spec': len(sp)}
     masses = [x for x in (NC.neutral_mass(r['precursor_mz'], r['adduct']) for r in sp) if np.isfinite(x)]
     tm = Chem.MolFromSmiles(smi) if smi else None
-    if not masses or tk is None or tm is None: recs.append({**base, 'status': 'no_mass_or_key'}); continue
+    if not masses or tk is None or tm is None: _emit({**base, 'status': 'no_mass_or_key'}); continue
     mass = float(np.median(masses)); tol = max(.003, mass*30e-6); tform = rdMolDescriptors.CalcMolFormula(tm)
     i0, i1 = int(np.searchsorted(CM, mass-tol)), int(np.searchsorted(CM, mass+tol, side='right'))
     cf, tpos = [], []
@@ -171,7 +181,7 @@ for ui, (pn, k, sp) in enumerate(units):
             if tpos: continue   # tautomer/stereo duplicate of the truth: keep one
             tpos.append(len(cf))
         cf.append(f_)
-    if not tpos or len(cf) < 2: recs.append({**base, 'status': 'truth_not_in_window', 'n': len(cf)}); continue
+    if not tpos or len(cf) < 2: _emit({**base, 'status': 'truth_not_in_window', 'n': len(cf)}); continue
     tpos = tpos[0]
     Q = NC.spectral_matrix((peaks[r['row_id']][0], peaks[r['row_id']][1], r['precursor_mz']) for r in sp)
     qe = np.asarray(EMB[[r['row_id'] for r in sp]], np.float32)
@@ -194,8 +204,8 @@ for ui, (pn, k, sp) in enumerate(units):
         A['mix'] = z(A['cos']) + z(A['dre'])
         for name, a in A.items(): out[f'{cls}_{name}'] = rr(a, tpos)
         out[f'{cls}_random'] = H[min(len(cf), 25)]/len(cf)
-    recs.append(out)
-    if ui % 50 == 0: log(stage='progress', done=ui+1, of=len(units))
+    _emit(out)
+    if ui % 25 == 0: log(stage='progress', done=ui+1, of=len(units))
 pl.DataFrame(recs, infer_schema_length=None).write_parquet(W/'d2_records.parquet')
 
 rng = np.random.default_rng(20261205)
