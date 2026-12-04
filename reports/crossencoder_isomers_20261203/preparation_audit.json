@@ -1,0 +1,32 @@
+{
+  "status": "development_training_exclusions_verified",
+  "input_sha256": {
+    "allowed_training_rows.parquet": "51660eb9ee4118b8ad10508ed3e6eade8d323bc5ab3e7f204f9d569c1d825e3b",
+    "allowed_structure_pretraining.parquet": "f7fc050f55a17abb9f91757befa6106d58499ac928d518790f59f5e15e4dd3d2",
+    "train.parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "v35_base.parquet": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+    "groups.json": "15048d8e262e1948ad553ac944fb175ac50bbb499912fe74d24e33ee34f762c2"
+  },
+  "training_identities": 4096,
+  "training_role_identities": 10968,
+  "evaluation_identities": 300,
+  "evaluation_groups": 600,
+  "train_evaluation_identity_overlap": 0,
+  "train_evaluation_row_overlap": 0,
+  "all_positive_negative_roles_in_frozen_allowed_corpus": true,
+  "fresh_phase3_labels_loaded": false,
+  "external_weights_used": false,
+  "confirmation_quality_evaluated": false,
+  "full_phase3_G0a_cleared": false,
+  "scope": "independent training for new models; reused DEV quality screen, not fresh confirmation",
+  "graphs": 25005,
+  "spectra": 11590,
+  "elapsed_s": 1373.193474122,
+  "files_sha256": {
+    "eval_groups.json": "092bdcae93557df2ac4294aa5ac16892e54f1c020cc97a94fca2d45bf21f9592",
+    "holdout_canonical_keys.json": "dc31c8ca81234f02e237b9733f37bbcdd096ee560148568d249742e67fc2d49f",
+    "arrays.npz": "6c7abc837b439efb09e1ed2f75c60619d7e58d80ad6a533569fb3cb27cce60db",
+    "training_role_keys.json": "7a0f6b8ccca57a2939d77f3fcac82f0ee690cdf1887418428c149c7536ead61c",
+    "training_examples.json": "24f7f9f153c472adf386e8e46e3d14c369822e2bb0128ad10015d0be387e3c70"
+  }
+}
