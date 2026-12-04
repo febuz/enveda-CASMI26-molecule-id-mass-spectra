@@ -6938,3 +6938,20 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
   * **LB window: pre-registered before any LB output, [0.380, 0.420].**
     * Class 1 is about 25% of the test, so a fully transferred +0.066 gives about +0.017.
     * The rankers were trained on cap-3 features, hence the wide upper side.
+
+* *Phase 0.2: recall per source and stage. Candidate generation is not the bottleneck* (Claude, 04-12, 18:35 UTC; ``experiments/ph2_harness_20261205/stage_recall.py``; ``reports/ph2_stage_recall_20261205/``; issue #15).
+
+  * **Panels.** All inside the FPNet-v7 manifest: FRESHDEV 300, NP-DEV 324, TIMSDEV 110 (timsTOF only).
+  * **Truth in the ±10 ppm PubChem window:** 0.85 / 0.88 / **0.96**.
+  * **Truth in the COCONUT window:** 0.87 / 0.90 / 0.96. The median COCONUT window holds 47–74 structures, against 4.4k–6.2k for PubChem.
+  * **Union of COCONUT and PubChem@300:** 0.88 / 0.90 / **0.98**.
+  * **PubChem-only gain at K = 600:** at most 0.01–0.02.
+  * **Expansion contribution:** < 0.01.
+  * **Reading.**
+    * On the most test-like panel, TIMSDEV, the truth is in the candidate set 96–98% of the time. Yet the LB MRR is about 0.385. The loss is in **ranking**, not recall.
+    * C2 (larger K or PubChem filters) and C7 (more NP candidates) can add at most a few points of recall. V39o (0.378) agrees.
+    * **The mission's levers therefore move to ranking evidence:**
+      * C10 library coverage (class 1, screen GO);
+      * the DreaMS analog channel (C6);
+      * JESTR A0;
+      * better FP models (codex #56).
