@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-04T16:44:33.032533+00:00",
+  "scope": "Small existing builder evidence readback, not independent review or fresh full-output audit",
+  "owner_kernel_version": "develuse/casmi26-v39l-v33a-vt-only/2",
+  "audit": {
+    "status": "passed",
+    "molecules": 400,
+    "min_k": null,
+    "max_k": null,
+    "degraded": 0,
+    "full_limit": 0,
+    "pandas_imported": false,
+    "input_repairs": 0,
+    "source_policy": null,
+    "submission_sha256": "444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b",
+    "runtime_seconds": null,
+    "foldsafe_fpnet": null,
+    "extlib_cleared": null,
+    "bio5_11100": true
+  },
+  "private": true,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+    "ishankarnick/casmi26-vt0",
+    "ishankarnick/casmi26-vtlp",
+    "ishankarnick/casmi26-vtpid",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "candidate": "V39l-V33a-VT-RawFP",
+  "independent_historical_review_offset": 1534,
+  "new_independent_GO": false,
+  "later_qualifications_offset": 1555,
+  "current_review_request_offset": 1584,
+  "release_gate_status": "WAITING current reviewer scope, authorized canonical dryrun, worker liveness, daily label; no executed live release",
+  "builder_full_output_contract": {
+    "status": "passed",
+    "rows": 400,
+    "strings_per_row": 25,
+    "csv_sha256": "444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b",
+    "driver_helper_hashes_match": true,
+    "five_array_locks_match": true,
+    "full_run_seconds": 4733.974391423,
+    "scope": "Small output/provenance checks; chemical uniqueness validation runs on Colab canonical guard, no model quality claim"
+  },
+  "audit_missing_fields_note": "null means key absent from the selected audit fields; use builder contract for k_min/k_max and elapsed_s, not inferred zero."
+}

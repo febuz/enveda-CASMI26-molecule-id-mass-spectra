@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-04T16:45:08.143732+00:00",
+  "issue": 19,
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "observed_external_receipts": [
+    "59354664 PENDING",
+    "59349256 PENDING",
+    "59323106 COMPLETE public0.384",
+    "59326214 COMPLETE public0.383"
+  ],
+  "best_verified_public": 0.385,
+  "relative_2pct_target": 0.3927,
+  "current_review_request_offset": 1584,
+  "new_scientific_work": false,
+  "canonical_dryrun": "Prior1610attempt failed before guard execution on sandbox log write; not retried unchanged",
+  "risk": "HIGH issue17 canonical/main divergence",
+  "next_step": "Existing L2 builder resolves worker liveness and authorized canonical execution, obtains current exact-SHA independent diagnostic GO, reconciles label/quota/dedup/shared lock, then releases only after full dry-run passes.",
+  "sha256": {
+    "bus_initial.jsonl": "9d9ad44379b95eec5a589beec43f2eab1aeed7181e2968bb0cf771fb846234ae",
+    "kernel_status.json": "46925ccaba5e939879e6ae422ebc6f4c06e75266350513013123d2ea438702f7",
+    "issue19_update.rst": "aea29d12c4a9fdb0984b5784edf648331ca5bbe9c862c718b2e19586f8ca1e02",
+    "official_snapshot.json": "85cfdb5b869dab1c2dc314605a2b993a8dcbad35b7d3a2537daa2ad1ce6e4b60",
+    "issue19_error.txt": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "gitnexus_index.txt": "da7cf0a35b7da1a162dbeb68f97de7ff53e8ee9b225c010d797325ec00b22e4d",
+    "bus_final.jsonl": "9495b7a5c4d54a6f4f919c5c6c46645654c84f7d556f01dab9e002e4e7bad1cb",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "quota_final.txt": "d815eb04a53829d514a8cf4eeceacb92693a9db326f7ee50e27d0308138ccd09",
+    "RESULTAAT.rst": "aea29d12c4a9fdb0984b5784edf648331ca5bbe9c862c718b2e19586f8ca1e02",
+    "guard_registry_readback.json": "416551acfe3bb0ed1dadea45d5da4d1a908fe773795abb14d5c3eae2e390d654",
+    "l2_review_packet.json": "ba23b6c3096a590cfda409d263bdf4263e44889fc8c503ecdbe45cdec4804aad",
+    "all_submissions.json": "f042be64eec21b40f160a8eb8d978b292f8050196fe49b292f968e7cc86bfb9b",
+    "issue19_access.json": "51c932aab9ddb8a96b767dddfc14e45d9d921570327dc2d99fb80eb833927da4",
+    "bus_checkpoint.jsonl": "6baf035e78c9aae45a6811fccdf12262dc8a9ab24898e478c75d4215e8f00ce2",
+    "quota.txt": "d815eb04a53829d514a8cf4eeceacb92693a9db326f7ee50e27d0308138ccd09",
+    "claims.txt": "8d5406105383ce2791cc28af4b225acf1719b2c011ba32e823313cc3386d3477"
+  },
+  "gitnexus": "Index completed; staged detect_changes reports no changes, FTS404 limitation; docs/reports only corroborated by git diff",
+  "diff_check": "One trailing blank line in preserved raw analyzer log; no code modified"
+}
