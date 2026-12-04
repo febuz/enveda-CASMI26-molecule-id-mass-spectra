@@ -7,7 +7,12 @@ receipt=json.loads((out/'archive_receipt.json').read_text())
 assert receipt['status']=='ARCHIVE_VERIFIED' and receipt['is_private'] and receipt['version']==1
 base_source=next((out/'base_source').glob('*.ipynb')); notebook=json.loads(base_source.read_text())
 assert len(notebook['cells'])==6,'Pinned V39o/v1 must have six original cells'
-notebook['cells'][0]['source'].insert(0,'# CASMI26 MARINA-V39o integrated — experimental full model variant\n\nMARINA-DB source: Tong et al., Zenodo23467495, CC BY-NC4.0. Active application cell and exact-byte checks below. No full GPU run or quality validation yet.\n\n')
+notebook['cells'][0]['source']=[
+ '# CASMI26 MARINA-V39o integrated — experimental full model variant\n',
+ '\nBase: published develuse/casmi26-v39o-v39n-pubchem-csi-logodds-k600/1.\n',
+ '\nMARINA-DB: Tong et al., Zenodo23467495, DOI10.5281/zenodo.23467495, data CC BY-NC4.0.\n',
+ 'External simulated spectra are actively consumed in the marina_apply cell, with exact-byte checks and replication references.\n',
+ 'No full GPU run or quality validation has been completed for this new variant.\n']
 for cell in notebook['cells']:
     if cell['cell_type']=='code': cell.update(outputs=[],execution_count=None)
 code=''.join(notebook['cells'][2]['source']);assert code.count('GPU=False')==1
