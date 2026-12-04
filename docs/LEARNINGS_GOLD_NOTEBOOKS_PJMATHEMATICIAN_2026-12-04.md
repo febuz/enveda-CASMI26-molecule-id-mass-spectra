@@ -32,3 +32,20 @@ Owner: "Leer van de gouden notebooks van https://www.kaggle.com/pjmathematician/
 - The top of the public CASMI26 leaderboard is **0.521**. Examples: alexchilton, "What Moved the Board: 78 Arms", with 106 votes; kozykappa, "Isomer Fusion AS355".
 - alexchilton's 78-arm ablation shows which components actually moved the LB. Reading it as **knowledge** (code and text, no datasets) is the next learning source.
 - Every component taken from it goes through our own due diligence and the replicability rule.
+
+## Addendum (same day): the CASMI26 0.521 line as a source of knowledge
+
+**Sources.** Read as code and text only, with no datasets used:
+- alexchilton, "What Moved the Board: 78 Arms" (217 scored submissions, 0.333 → 0.521);
+- obstacledeveloper, "V1.1 Metric Audit and Safe Tail".
+
+**Board on 03-12.** Leader 0.573; gold line 0.535; 0.521 is rank 151 of 6,697.
+
+| Lesson | Evidence there | Our situation | Action |
+|---|---|---|---|
+| **The biggest early steps came from fusing independent engines** | 0.333 → 0.378 → 0.385 came from fusing their own v53 list with a public FPNet engine list (+0.029, +0.007). Engine 2 joins through weighted RRF 1/(3+r_main) + 0.6/(3+r_engine2) (obstacledeveloper). | We have **one** engine. That is V33a at 0.385, the same level they reached on 01-10. | Fuse codex's own engine (#56, own FP weights, prvsiyan-style) with V33a through exactly this RRF, as one LB probe, once that engine runs. This is the largest structural lever for 0.45. |
+| ICEBERG/GLACIER only re-ranks within the same formula, guarded so rank 1 cannot change | +0.010 (union), +0.008 ([M+H]+ only), +0.002 to +0.003 later | V39p is pending. Earlier for us, ICE+GL gave 0 on the LB. | GLACIER on [M+H]+ only (+0.006 there) is a one-knob check on V39p. |
+| Safe tail: deduplicate by metric key after ranking, fill to 25 | V1 0.425 → 0.433 | `casmi_final.py` lines 284–290 already do this | None (verified). |
+| A popularity prior in the pool re-rank gave +0.010 there | z(rank) + 0.15·(log SID + log PMID) | For us knownness/popularity was **−0.031** (V39e/f) | Do not port it. Our pool and test distribution differ, so it goes to the LB only as a one-knob probe, if at all. |
+| One-knob tuning rarely helps | Of 78 arms, 5 gained more than +0.002 (max +0.006); 42 lost (max −0.047) | Matches our V39 series (±0.005) | Put effort into new signals (C10, C6, JESTR, engine 2), not into knobs. |
+| A verbatim copy is not a verbatim score | A notebook that skips stages based on wall-clock time scored 0.497 instead of 0.515 | Our guard plus deadline lesson L4 | Never let stages switch off silently by time. Abort explicitly instead. |
