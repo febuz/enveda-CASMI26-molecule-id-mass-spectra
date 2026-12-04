@@ -1,0 +1,64 @@
+{
+  "captured_utc": "2026-12-04T20:32:43.406873+00:00",
+  "receipt_count": 62,
+  "observed_receipt": {
+    "ref": "59358741",
+    "status": "SubmissionStatus.PENDING",
+    "public_score": "",
+    "private_score": "",
+    "description": "V39l-V33a-VT-RawFP: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.35-0.43",
+    "date": "2026-12-04 18:33:09.757000"
+  },
+  "kernel": "develuse/casmi26-v39l-v33a-vt-only",
+  "kernel_version": 2,
+  "notebook_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf",
+  "canonical_receipt_sha256": "7aba6b80bff07f2729a0acd3370be581644f284121c3d0f551e2728d555700aa",
+  "best_complete_public": {
+    "ref": "59219019",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.385",
+    "private_score": "",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "date": "2026-12-01 18:47:47.880000"
+  },
+  "relative_2pct_target": 0.3927,
+  "today_count": 5,
+  "quota": {
+    "numToday": 5,
+    "numTotal": 62,
+    "numAllowedNow": 0,
+    "limitedByTotal": false
+  },
+  "daily_prefix_matches": [],
+  "new_submission_refs": [],
+  "label_deviation": "Observed original V39l label lacks mandatory DAILY prefix. Documentary alias does not change receipt or scheduler recognition. No resubmit.",
+  "per_class_evidence": {
+    "class1": {
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "reason": "No authenticated hidden class labels or exact-version labelled-panel readback in this operational checkpoint; never inferred from aggregate LB."
+    },
+    "class2": {
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "reason": "No authenticated hidden class labels or exact-version labelled-panel readback in this operational checkpoint; never inferred from aggregate LB."
+    },
+    "class3": {
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "reason": "No authenticated hidden class labels or exact-version labelled-panel readback in this operational checkpoint; never inferred from aggregate LB."
+    }
+  }
+}
