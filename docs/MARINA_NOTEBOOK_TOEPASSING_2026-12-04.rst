@@ -64,8 +64,24 @@ Uitvoeringsstatus
 ----------------
 
 De broncode en preregistratie zijn gepubliceerd. De eigen ColabCPU-worker
-bouwt de data-index, voert betekenisvolle contractcontroles uit en past de
-scores toe op gepinde voorbeeldinvoer en V39o/v1-uitvoer. De werkelijke status
-staat in reports/marina_apply_20261204/state.json; resultaten en private
-hashreadback worden pas na voltooiing als geslaagd vermeld. Er is geen nieuwe
-GPU-run gestart en geen officiële inzending gedaan.
+heeft de data-index gebouwd en de toepassing voltooid. De runtime is na
+archiefverificatie gestopt. Private dataset
+develuse/casmi26-marina-ms-index-20261204/1 bevat470897 spectrale records
+per adduct, totaal941794; alle10 bestanden zijn opSHA256 teruggelezen.
+De ruwe records hebben alleen SMILES en peaks, geen collision-energyveld.
+
+De cosine-, permutatie-, null/empty-, metricidentiteits-, lock- en kandidaat-
+behoudscontroles zijn geslaagd. Werkelijke toepassing op400 gepinde
+V39o/v1-voorbeeldlijsten:296 gemeten locks bleven behouden;71 kandidaatposities
+kregen een score;3 lijsten wijzigden, geen enkele rang1. Alle400 lijsten
+behouden dezelfde25 kandidaten. De SHA256 van de uiteindelijke uitvoer is
+98877358a08da02d1d5ae18e8e81cd7c080d290486d24ddeffc27124ecdd13e4.
+
+Dit is een aansluitingscontrole op zichtbare voorbeeldinvoer. Er zijn geen
+kwaliteitsscores berekend en de vaste gewichten zijn niet op deze uitkomst
+aangepast. Het beperkte actieve bereik is geen meting van waarheiddekking.
+Bewijs staat in reports/marina_apply_20261204/validation.json,
+marina_application.json, archive_receipt.json en output_validation.json.
+De geïntegreerde notebook telt8 cellen en gebruikt de exact geteste adapter.
+De volledige nieuwe variant is niet opGPU uitgevoerd of naar Kaggle gepusht.
+Er is geen nieuweGPU-run gestart en geen officiële inzending gedaan.

@@ -1,12 +1,22 @@
 {
   "version": "2026-12-04.marina-db-application",
-  "status": "remote_cpu_preparing",
+  "status": "cpu_application_and_private_archive_verified",
   "model": "V39o + fixed MARINA simulated-MS same-formula auxiliary ranking",
   "code_sha256": "2b6a818ebc831c6b3e1d5039d9c61ccbbb7e08d80ecaf01de61a0a6b847d70f8",
-  "colab_tested": false,
+  "colab_tested": true,
   "kaggle_tested": false,
   "local_tested": false,
   "official_submission_requested": false,
   "validation_protocol": "remote CPU preparation, meaningful contracts, pinned V39o/v1 visible-query application only; no quality labels",
-  "notes": "Owner approved MARINA-DB citation and application. Zenodo23467495 CC BY-NC4.0. No GPU intermediate or duplicate runs. Fixed weight .25, actual M+H+/M-H-, measured locks retained. No quality gain claimed."
+  "notes": "Actual fixed V39o/v1 visible-example application:400 lists,71 scored positions,3 changed lists,0 rank1 changes;296 measured locks retained. Private941794-record index:10 file hashes read back. Full integrated8-cell notebook built, not pushed or GPU-tested. No quality result or submission.",
+  "git_commit": "9b1bd1b9fd2ba5cce0ba32f78dadf2450d682623",
+  "dataset_version": "develuse/casmi26-marina-ms-index-20261204/1",
+  "colab_cpu_tested": true,
+  "colab_gpu_tested": false,
+  "kaggle_gpu_tested": false,
+  "full_gpu_model_tested": false,
+  "notebook_sha256": "7132dd32bafa8018c3824fda8790c91577a6a0f2b354b8c8f299d034a813fdd6",
+  "marina_scored_candidate_slots": 71,
+  "changed_lists": 3,
+  "replication_source_tag": "casmi-marina-replication-20261204"
 }

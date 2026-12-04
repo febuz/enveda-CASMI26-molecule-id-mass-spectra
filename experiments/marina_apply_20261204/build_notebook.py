@@ -19,8 +19,20 @@ code=''.join(notebook['cells'][2]['source']);assert code.count('GPU=False')==1
 notebook['cells'][2]['source']=code.replace('GPU=False','GPU=True',1).splitlines(keepends=True)
 dataset=receipt['dataset']; db_sha=receipt['files_sha256_verified']['marina_spectra.sqlite']
 source=(base/'marina_score.py').read_text(); source_sha=hashlib.sha256(source.encode()).hexdigest()
-source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+source_commit='9b1bd1b9fd2ba5cce0ba32f78dadf2450d682623'
 replicator_sha=hashlib.sha256((base/'prepare_marina.ipynb').read_bytes()).hexdigest()
+assert hashlib.sha256(subprocess.check_output(['git','show',source_commit+':experiments/marina_apply_20261204/prepare_marina.ipynb'],cwd=root)).hexdigest()==replicator_sha
+marina_entry={'source':dataset+'/1','origin':'https://zenodo.org/records/23467495',
+ 'doi':'10.5281/zenodo.23467495','attribution':'Tong et al., MARINA dataset, benchmark and checkpoints',
+ 'license':'CC BY-NC 4.0','license_url':'https://creativecommons.org/licenses/by-nc/4.0/',
+ 'synthetic':True,'reported_spectral_predictor':'ICEBERG 2.1',
+ 'model_training_lineage':'not independently checkpoint-verified',
+ 'owner_authorization':'Prima zorg voor vermelding in ons notebook en pas het toe.',
+ 'replication_notebook':'experiments/marina_apply_20261204/prepare_marina.ipynb',
+ 'replication_git_commit':source_commit,'replication_notebook_sha256':replicator_sha,
+ 'source_archive_sha256':'12087760193b0fe107eb123046c53da2deea15695c28167d4e736665a7863c1a',
+ 'files_sha256':{'marina_spectra.sqlite':db_sha,'marina_score.py':source_sha},
+ 'consuming_cell':'marina_apply','validation':'private archive and exact adapter bytes verified; no quality metric'}
 assert source_sha==receipt['files_sha256_verified']['marina_score.py'],'Notebook must use exactly the tested adapter'
 citation=f'''# MARINA-DB application (distinct full model variant, not a platform replay)
 
@@ -90,6 +102,10 @@ code+="    'owner_authorized':True, 'synthetic':True, 'quality_tested':False,\n"
 code+="    'replicator':'experiments/marina_apply_20261204/prepare_marina.ipynb',\n"
 code+="    'upstream_model_training_lineage':'reported ICEBERG2.1; not independently checkpoint-verified'}\n"
 code+="(WORK/'submission_audit.json').write_text(json.dumps(_audit,indent=2))\n"
+code+='source_registry['+repr(dataset)+']='+repr(marina_entry)+'\n'
+code+="(WORK/'source_registry.json').write_text(json.dumps(source_registry,indent=2))\n"
+code+="_baseline_policy=json.loads((WORK/'source_policy_report.json').read_text())\n"
+code+="(WORK/'marina_source_policy_report.json').write_text(json.dumps({'source_policy':'owner_authorized_MARINA_bytes_verified','baseline_policy':_baseline_policy,'marina_source':source_registry["+repr(dataset)+"],'scope':'Explicit MARINA authorization and byte checks; baseline lineage and full release review remain separate.'},indent=2))\n"
 code+="print(json.dumps({'marina_db':_marina_report['counters'],'source':'10.5281/zenodo.23467495','license':'CC BY-NC 4.0'}))\n"
 ast.parse(code)
 notebook['cells'].append({'cell_type':'code','id':'marina_apply','metadata':{},'outputs':[],'execution_count':None,'source':code.splitlines(keepends=True)})
@@ -100,6 +116,7 @@ metadata.update(id='develuse/casmi26-marina-v39o-integrated-20261204',title='CAS
 metadata['dataset_sources']=list(metadata.get('dataset_sources') or [])+[dataset]
 (directory/'notebook.ipynb').write_text(json.dumps(notebook,indent=1)+'\n')
 (directory/'kernel-metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
+(directory/'marina_source_registry.json').write_text(json.dumps({dataset:marina_entry},indent=2)+'\n')
 manifest={'candidate':'MARINA-V39o-integrated','base_kernel':'develuse/casmi26-v39o-v39n-pubchem-csi-logodds-k600/1',
  'base_source_cell_sha256':[hashlib.sha256(''.join(c['source']).encode()).hexdigest() for c in json.loads(base_source.read_text())['cells']],
  'notebook_sha256':hashlib.sha256((directory/'notebook.ipynb').read_bytes()).hexdigest(),

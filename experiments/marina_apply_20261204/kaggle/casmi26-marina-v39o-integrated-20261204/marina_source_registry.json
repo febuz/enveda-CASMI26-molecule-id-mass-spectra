@@ -1,0 +1,24 @@
+{
+  "develuse/casmi26-marina-ms-index-20261204": {
+    "source": "develuse/casmi26-marina-ms-index-20261204/1",
+    "origin": "https://zenodo.org/records/23467495",
+    "doi": "10.5281/zenodo.23467495",
+    "attribution": "Tong et al., MARINA dataset, benchmark and checkpoints",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "synthetic": true,
+    "reported_spectral_predictor": "ICEBERG 2.1",
+    "model_training_lineage": "not independently checkpoint-verified",
+    "owner_authorization": "Prima zorg voor vermelding in ons notebook en pas het toe.",
+    "replication_notebook": "experiments/marina_apply_20261204/prepare_marina.ipynb",
+    "replication_git_commit": "9b1bd1b9fd2ba5cce0ba32f78dadf2450d682623",
+    "replication_notebook_sha256": "56621a10a582d03e8f2c5ec11aa51f4a67b4d3ce02ccf26107372826579b9e38",
+    "source_archive_sha256": "12087760193b0fe107eb123046c53da2deea15695c28167d4e736665a7863c1a",
+    "files_sha256": {
+      "marina_spectra.sqlite": "7d45a96f8d4b6848add1226dcb970be21275dc5d890366e688642b017a6bde40",
+      "marina_score.py": "2b6a818ebc831c6b3e1d5039d9c61ccbbb7e08d80ecaf01de61a0a6b847d70f8"
+    },
+    "consuming_cell": "marina_apply",
+    "validation": "private archive and exact adapter bytes verified; no quality metric"
+  }
+}
