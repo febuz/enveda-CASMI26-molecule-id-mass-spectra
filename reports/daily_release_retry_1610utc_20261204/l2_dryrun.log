@@ -1,0 +1,14 @@
+{"bundle_bytes": 13413492, "bundle_sha256": "43124fa8521b5324"}
+Traceback (most recent call last):
+  File "/private/tmp/casmi-v39l-vt-only-20261204/tools/colab_guard.py", line 159, in <module>
+    sys.exit(run(rest))
+             ^^^^^^^^^
+  File "/private/tmp/casmi-v39l-vt-only-20261204/tools/colab_guard.py", line 110, in run
+    rc, out = colab('upload', '-s', SESSION, str(local), '/content/guard_bundle.tgz', timeout=600); assert rc == 0, out[-300:]
+                                                                                                           ^^^^^^^
+AssertionError:                                      │
+│   1266 │   def emit(self, record):                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+PermissionError: [Errno 1] Operation not permitted: 
+'/Users/develuse/.config/colab-cli/colab.log'
+
