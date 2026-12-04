@@ -6862,3 +6862,21 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * The owner relays the ruling: "ICEBERG PubChem atlas is permitted provided you include the code used to retrieve spectra."
     * The discussion number still has to be recorded.
     * Condition: an own retrieval notebook (URL plus sha256 per file) is published with the solution, and the consuming cells reference it. Not in use yet.
+
+* *Leak audit of our own validation* (Claude, 04-12; issue #15; owner: "ik wil dat je checked of we zelf dergelijke fouten ook maken", after knightfork's post on random-split leakage; experiments/leak_audit_20261204, reports/leak_audit_20261204).
+
+  * **Random row splits: not present.**
+    * Every production split is an InChIKey14 hash split.
+    * Ranker TRAIN/DEV disjointness is asserted (h2e_rkfix.py line 47).
+    * The FPNet v5/v6/v7 exclusions (3,110) were built around the ranker TRAIN/DEV/HOLDOUT caps, so the fp features in ranker training are out-of-sample.
+  * **Elimination shortcut in the bi-encoder evaluations: PRESENT, with large consequences.**
+    * The Pad57/CAS9 "blind isomer MRR" (cas9_pilot.py) ranks each held-out identity among all fold-safe identities with the same formula. 97% of those were trained.
+    * On the exact blind panel (n = 4,944), a spectrum-free rule "untrained candidates first" reaches MRR@25 **0.768**; random is 0.224; for 47% of queries the truth is the only untrained candidate.
+    * Compare: FPNet v6 0.715 (fingerprints are not learned, so no shortcut), Pad57 0.808, CAS9 dev_sel about 0.72 (elimination on dev_sel: 0.763).
+    * Pad57's "+0.093 over v6" and the CAS9 scale/arm verdicts were therefore largely measuring the shortcut. That matches their LB results: V26f −0.014, V26g −0.009, V28b/V37a about −0.003. The same holds for P12 (diagnostic 6633f48).
+    * **Rule from now on:** learned-embedding models are only judged on candidate pools they never trained on (PubChem windows), or on groups restricted to held-out molecules, and always next to the elimination baseline.
+  * **FRESHDEV alias leak: PRESENT, small.**
+    * In the top-60 proxy (v35_base), 34 of 496 label rows have cand_key ≠ query key.
+    * 24 of them (12 of 300 identities, 4%) are train identities under another InChIKey14 that is not in the 3,110 exclusions. FPNet v7 and the library therefore saw these truths.
+    * AGENTS.md requires canonical aliases of held-out identities to be excluded. The next manifest must exclude by metric key (stereo-stripped, tautomer-canonical) including aliases.
+  * **Known selection bias, not leakage.** FRESHDEV/NP-DEV truths are highly documented (median truth in the top 0.15% of its PubChem window by pop), so popularity priors chosen there do not transfer.
