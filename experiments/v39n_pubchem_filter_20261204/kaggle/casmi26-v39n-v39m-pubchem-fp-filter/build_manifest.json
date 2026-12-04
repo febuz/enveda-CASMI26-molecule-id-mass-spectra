@@ -1,0 +1,14 @@
+{
+  "candidate": "V39n-V39m-PubChem-FPFilter",
+  "kernel_slug": "casmi26-v39n-v39m-pubchem-fp-filter",
+  "notebook_sha256": "ec773c253e1d56e1e85681bce58053d0ece254cbe2fe63c328bacae3e0526157",
+  "registry_path": "experiments/v39n_pubchem_filter_20261204/kaggle/casmi26-v39n-v39m-pubchem-fp-filter/source_registry.json",
+  "registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "base": "V39m nb 91978cb9 (= V33a 0.385 + FP raw-SMILES fix)",
+  "casmi_final_sha256": "ae0eff73409f164def371adcbcb41f2e5ccf39e8e827bbdd8f6b6b42c608c763",
+  "diff": "args --pubchem-k 300 --pubchem-popw 0 --pubchem-k2 0 (was 150/0.3/300); pre-FP window cap 30000 -> 150000",
+  "baseline_delta_guard": "passed (cells 4 and 6+ identical; one cap line; one args substring; manifest hash; labels)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}
