@@ -1,14 +1,28 @@
 {
-  "candidate": "V39l-V33a-VT-Only",
+  "candidate": "V39l-V33a-VT-RawFP",
   "builder": "codex",
   "kernel_slug": "casmi26-v39l-v33a-vt-only",
-  "kernel_version": 1,
-  "generated_notebook_sha256": "575c45e797ae2c3507ab6b2fc9c7f078394598710cd29ccbf172fcb0e28ae3e1",
+  "kernel_version": 2,
+  "generated_notebook_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf",
   "registry_sha256": "c8844bd2dd09500c7ac22ae016fd3c4f12245b7ce9c5e7abb1028d2d67b364b8",
   "registry_path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/source_registry.json",
   "parent_kernel": "develuse/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean/2",
   "parent_notebook_sha256": "35f897f1d757e89bf4045c15760967e7e2b8cfe2de4c1fa7faf83ce80b9b7038",
-  "embedded_inference_functions_unchanged": true,
+  "embedded_inference_functions_unchanged": false,
+  "changed_functions": [
+    "casmi_final.full",
+    "polars_catalogue_inference.candidate_fp_desc_chunk"
+  ],
+  "changed_modules": {
+    "casmi_final.py": {
+      "before": "76a1ffbea83fd857d1b80b70bc0dce98b4a4b4e729a0792a497a7ef270faab74",
+      "after": "891c0beeb993c8e650605f6da9d66a82a57cc16908f3c432be12a124a30292b4"
+    },
+    "polars_catalogue_inference.py": {
+      "before": "9cee0c5f48f905d60981034f1c4deb47df2cc9e941da98e7bbe56be19e2ff65b",
+      "after": "b7d0a172444512bdde5a4a621f46a7fae13aef33d050f1a8b7db231ac48ed7c8"
+    }
+  },
   "active_added_component": "VT0/VTLP virtual candidates; VTPID hash/provenance only",
   "removed_components": [
     "dmitriigluzdov/casmi26-fold-safe-fpnet",

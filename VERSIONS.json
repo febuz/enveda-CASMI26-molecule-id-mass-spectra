@@ -10257,7 +10257,7 @@
   },
   {
     "recorded_utc": "2026-12-04T08:10:35.348930+00:00",
-    "git_commit": null,
+    "git_commit": "284c18b80bd92b23065109c0fd7c3767763b1e84",
     "code_sha256": "575c45e797ae2c3507ab6b2fc9c7f078394598710cd29ccbf172fcb0e28ae3e1",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10265,7 +10265,7 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-04.V39l.VT-only",
-    "status": "preregistered_source_ready",
+    "status": "withdrawn_before_official_submission",
     "model": "V33a-based Fast-V2 + VT-only candidate expansion, own FP retained; no public FP/extlib/formula overlay",
     "code_source_path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/notebook.ipynb",
     "kernel_version": "develuse/casmi26-v39l-v33a-vt-only/1",
@@ -10273,7 +10273,28 @@
     "local_tested": false,
     "official_submission_requested": true,
     "validation_protocol": "Prospective VT-only diagnostic per owner instruction. Embedded inference functions unchanged;5external array locks + official RDKit wheel. Requires full400-ID/25metric-key remote execution, disabled-component audit, actual independent GO and all canonical fresh gates. No OOF gain or global V33a parity claimed.",
-    "notes": "Bus1514 suffix reservation;3UTC-day slots remain. No P12 weights or failed gate waived. Broad uncalibrated window[.35,.43].",
-    "updated_utc": "2026-12-04T08:11:56.770052+00:00"
+    "notes": "Version1/source575c45e7 retained historically; superseded by version2 before any result-based choice because Claude1518 found FP label-space mismatch. No officialV39l/1request.",
+    "updated_utc": "2026-12-04T08:39:14.327411+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-04T08:39:14.337295+00:00",
+    "git_commit": null,
+    "code_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-04.V39l.VT-RawFP.v2",
+    "status": "source_contracts_passed_preparing_full_run",
+    "code_source_path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/notebook.ipynb",
+    "model": "V33a-based VT-only + raw Morgan4096 target alignment; canonical descriptors unchanged",
+    "kernel_version": "develuse/casmi26-v39l-v33a-vt-only/2",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "official_submission_requested": true,
+    "validation_protocol": "Prospective known-defect amendment before any L1 output choice. Remote exact training-bit producer contracts pass on10fixed structures(3tautomer differences), descriptor bit-parity and legacy input compatibility, Tanimoto/CSI references and invalid raw fallback. Full model test pending; no full Colab model test or OOF gain claimed. Requires actual independent GO and canonical fresh gates.",
+    "notes": "Slot reservation unchanged. Only two inference functions changed;5VTlocks+wheel. Own FP retained, no public FP/extlib/formula overlay, no failed P12 gate waived. V40 locked.",
+    "updated_utc": "2026-12-04T08:39:14.337300+00:00"
   }
 ]
