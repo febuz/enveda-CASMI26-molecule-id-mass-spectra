@@ -1,0 +1,125 @@
+{
+  "captured_utc": "2026-12-04T18:59:43.841450+00:00",
+  "issue": 19,
+  "official_receipt": {
+    "ref": "59358741",
+    "date": "2026-12-04 18:33:09.757000",
+    "description": "V39l-V33a-VT-RawFP: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.35-0.43",
+    "status": "SubmissionStatus.PENDING",
+    "public_score": null,
+    "private_score": null
+  },
+  "exact_kernel": "develuse/casmi26-v39l-v33a-vt-only/2",
+  "notebook_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf",
+  "submission_sha256": "444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b",
+  "receipt_sha256": "7aba6b80bff07f2729a0acd3370be581644f284121c3d0f551e2728d555700aa",
+  "canonical_checks_passed": 29,
+  "kernel_status": "KernelWorkerStatus.COMPLETE",
+  "all_receipts_count": 62,
+  "today": [
+    {
+      "ref": "59358741",
+      "date": "2026-12-04 18:33:09.757000",
+      "description": "V39l-V33a-VT-RawFP: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.35-0.43",
+      "status": "SubmissionStatus.PENDING",
+      "public_score": null,
+      "private_score": null
+    },
+    {
+      "ref": "59354664",
+      "date": "2026-12-04 16:04:03.360000",
+      "description": "V39m-V33a-FP-RawSMILES: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.381-0.393",
+      "status": "SubmissionStatus.PENDING",
+      "public_score": null,
+      "private_score": null
+    },
+    {
+      "ref": "59349256",
+      "date": "2026-12-04 13:08:27.237000",
+      "description": "V39o-V39n-PubChem-CSILogOdds-K600: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.38-0.42",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.378",
+      "private_score": null
+    },
+    {
+      "ref": "59326214",
+      "date": "2026-12-04 01:18:03.503000",
+      "description": "V39k-V33a-VT47M-FoldSafeRRF-Clean-FastV2: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.382-0.415",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.383",
+      "private_score": null
+    },
+    {
+      "ref": "59323106",
+      "date": "2026-12-04 00:02:46.323000",
+      "description": "V39j-V33a-VT-Frozen-Sources: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.35-0.43",
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.384",
+      "private_score": null
+    }
+  ],
+  "quota": "Submissions today: 5\nLifetime submissions: 62\nRemaining today: 0\n",
+  "best_complete_public": {
+    "ref": "59219019",
+    "date": "2026-12-01 18:47:47.880000",
+    "description": "V33a-V26e-BIO5-M23: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.372-0.392",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.385",
+    "private_score": null
+  },
+  "daily_relative_2pct_target": 0.3927,
+  "new_submission_by_this_checkpoint": false,
+  "original_builder": "codex",
+  "original_label": "V39l-V33a-VT-RawFP",
+  "requested_daily_alias": "DAILY-CODEX-20261204-V39l-VT-RawFP",
+  "actual_label_has_required_prefix": false,
+  "controller_compatibility": "Existing verify_submission_refs rejects original non-DAILY prefix. Alias is documentary, not an actual matching label. Policy unchanged; never resubmit to repair label.",
+  "class_metrics": {
+    "1": {
+      "recall": null,
+      "mrr25": null,
+      "reason": "No exact-version labelled class evaluation in this release receipt; example is execution-only and total LB cannot identify class scores.",
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "cohort": null,
+      "source_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf"
+    },
+    "2": {
+      "recall": null,
+      "mrr25": null,
+      "reason": "No exact-version labelled class evaluation in this release receipt; example is execution-only and total LB cannot identify class scores.",
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "cohort": null,
+      "source_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf"
+    },
+    "3": {
+      "recall": null,
+      "mrr25": null,
+      "reason": "No exact-version labelled class evaluation in this release receipt; example is execution-only and total LB cannot identify class scores.",
+      "raw_union_recall": null,
+      "selection_recall": null,
+      "top60": null,
+      "top25": null,
+      "top1": null,
+      "conditional_mrr": null,
+      "cohort": null,
+      "source_sha256": "71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf"
+    }
+  },
+  "source_policy_scope": "Canonical passed declared-lineage checks; does not close G1-G5 final replication gaps. Independent diagnostic review1585/1608 retained, not a new self-review.",
+  "risks": [
+    "CRITICAL G1 reproducibility gap",
+    "HIGH issue17 canonical guard/main divergence",
+    "HIGH G2/G3/G4 transitive lineage coverage"
+  ],
+  "next": "Read authenticated receipt59358741 until terminal state, then update existing registry row and manuscript evidence; no more submission today."
+}
