@@ -65,7 +65,11 @@ for attempt in range(45):
         if error.response.status_code not in (403,404,429,500,502,503):raise
     time.sleep(10)
 else:raise TimeoutError('Private MARINA dataset not ready')
-matches=[r for r in api.dataset_list(mine=True,search='CASMI26 MARINA MS index') if r.ref==dataset]
+matches=[]
+for attempt in range(18):
+    matches=[r for r in api.dataset_list(mine=True,search='CASMI26 MARINA MS index') if r.ref==dataset]
+    if matches:break
+    time.sleep(10)
 assert len(matches)==1 and matches[0].is_private and matches[0].current_version_number==1
 verify=ROOT/'readback';verify.mkdir(exist_ok=True)
 for name,sha in files.items():
