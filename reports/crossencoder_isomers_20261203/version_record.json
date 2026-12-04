@@ -1,19 +1,28 @@
 {
   "version": "2026-12-03.crossencoder-isomer-pilot",
-  "status": "colab_gpu_training_in_progress",
+  "status": "dual_platform_no_go_dev",
   "code_sha256": "431daae68e7739b3cce9196b0de2d24ec2a54bb141b3d4bc9b1aaf819f74b0a6",
   "source_manifest_sha256": "b2176bcf0d35468907650360fb55d9f7da1b87459ce0a2211229977dc4fdf59b",
-  "git_commit": "59844a2a7eb79216e65583075cb85b1ae88d1ad9",
+  "git_commit": "59844a2",
   "model": "96d peak-graph crossencoder; dual and same-formula/adduct shuffled controls",
-  "colab_tested": false,
-  "kaggle_tested": false,
+  "colab_tested": true,
+  "kaggle_tested": true,
   "colab_cpu_contract_tested": true,
   "kaggle_cpu_contract_tested": true,
   "local_tested": false,
   "pandas_imported": false,
   "official_submission_requested": false,
   "validation_protocol": "fixed reused top60 DEV300; non-MSG108 primary; new training canonical exclusions; matched300s and fixed128updates",
-  "notes": "Prepared data recovered from private dataset v1 after asynchronous 403. Frozen model/features/prepare/train/config bytes unchanged. Colab GPU fixtures passed; three-arm training running. No quality result or fresh confirmation yet.",
-  "dataset_version": "13967569/v1",
-  "colab_gpu_fixtures_passed": true
+  "notes": "Three from-scratch models completed. Preregistered cross_budget loses on reused DEV; no release or independent confirmation. Kaggle GPU replay: exact inputs/checkpoints and all six full ranked lists equal, metric difference zero.",
+  "dataset_version": "develuse/casmi26-crossencoder-models-20261203/1; develuse/casmi26-crossencoder-inputs-20261203/1",
+  "colab_gpu_fixtures_passed": true,
+  "cv_dev_mrr25": 0.14100318526789116,
+  "mrr_absolute_delta": -0.09050725509058842,
+  "mrr_delta_ci95": [
+    -0.13691598942467,
+    -0.04993656806156807
+  ],
+  "kaggle_notebook_version": "develuse/casmi26-crossencoder-gpu-parity-20261203/1",
+  "kaggle_gpu_parity": true,
+  "independent_quality_confirmation": false
 }

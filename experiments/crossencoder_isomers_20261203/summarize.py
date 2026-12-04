@@ -28,20 +28,36 @@ assert result['results']['cross_budget']['class3']['base']['canonical_identities
 prepared=json.loads((out/'prepared_archive_receipt.json').read_text())
 models=json.loads((out/'models_archive_receipt.json').read_text())
 assert prepared['is_private'] and models['is_private']
+parity_path=out/'gpu_parity_validation.json'
+parity=json.loads(parity_path.read_text()) if parity_path.exists() else {}
+kaggle_verified=False
+if parity.get('status')=='PASS':
+    replay_path=out/'kaggle_gpu/xce_parity/gpu_parity.json'
+    replay=json.loads(replay_path.read_text())
+    assert hashlib.sha256(replay_path.read_bytes()).hexdigest()==parity['report_sha256']
+    assert parity['source_exactly_verified'] and replay['exact_checkpoint_and_input_hashes']
+    assert replay['all_ranked_lists_equal'] and replay['max_metric_difference']==0
+    assert set(replay['models'])==set(result['evaluation'])
+    assert all(r['exact_all_candidate_order'] for r in replay['models'].values())
+    assert replay['colab_quality_decision']==result['status']
+    assert replay['independent_quality_confirmation'] is False and replay['official_submission'] is False
+    kaggle_verified=True
 validation={'status':'COLAB_RESULT_AND_ARCHIVES_VERIFIED','quality_decision':result['status'],
             'training_exclusions_verified':True,'shared_initialization_equal':True,
             'fixed_update_checkpoint':128,'matched_training_time':result['matched_training_time'],
             'prepared_archive_files':len(prepared['files_sha256_verified']),
             'model_archive_files':len(models['files_sha256_verified']),
-            'kaggle_gpu_validated':False,'independent_quality_confirmation':False,'official_submission':False}
+            'kaggle_gpu_validated':kaggle_verified,'independent_quality_confirmation':False,'official_submission':False}
 (out/'validation.json').write_text(json.dumps(validation,indent=2)+'\n')
 row=json.loads((out/'version_record.json').read_text())
 primary=result['results']['cross_budget']['class3']['base']
-row.update(status='colab_'+result['status'].lower(),colab_tested=True,kaggle_tested=False,
+row.update(status=('dual_platform_' if kaggle_verified else 'colab_')+result['status'].lower(),colab_tested=True,kaggle_tested=kaggle_verified,
            cv_dev_mrr25=primary['mrr25'],mrr_absolute_delta=primary['delta'],mrr_delta_ci95=primary['ci95'],
            code_sha256=result['source_sha256']['train.py'],git_commit='59844a2',
            dataset_version=models['dataset']+'/1; '+prepared['dataset']+'/1',
-           notes='Three from-scratch models completed. Primary cross_budget fixed in advance; reused DEV, no independent confirmation. Kaggle GPU checkpoint replay still unverified.')
+           kaggle_notebook_version=parity.get('kernel') if kaggle_verified else None,
+           kaggle_gpu_parity=kaggle_verified,independent_quality_confirmation=False,
+           notes='Three from-scratch models completed. Preregistered cross_budget loses on reused DEV; no release or independent confirmation. '+('Kaggle GPU replay: exact inputs/checkpoints and all six full ranked lists equal, metric difference zero.' if kaggle_verified else 'Kaggle GPU checkpoint replay unverified.'))
 (out/'version_record.json').write_text(json.dumps(row,indent=2)+'\n')
 subprocess.run(['python3',str(root/'tracking.py'),'record',str(out/'version_record.json')],check=True,cwd=root)
 print(json.dumps({'validation':validation,'primary':result['results']['cross_budget'],
