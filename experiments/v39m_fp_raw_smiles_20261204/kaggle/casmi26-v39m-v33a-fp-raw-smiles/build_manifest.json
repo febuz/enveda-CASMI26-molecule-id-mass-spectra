@@ -1,0 +1,14 @@
+{
+  "candidate": "V39m-V33a-FP-RawSMILES",
+  "kernel_slug": "casmi26-v39m-v33a-fp-raw-smiles",
+  "notebook_sha256": "91978cb9f5c847f0328ae2415b9bf1519e49d6cb85f7fa795c6cc6b4f2ce7725",
+  "registry_path": "experiments/v39m_fp_raw_smiles_20261204/kaggle/casmi26-v39m-v33a-fp-raw-smiles/source_registry.json",
+  "registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "base": "V33a nb 746be0ac (public 0.385)",
+  "casmi_final_sha256": "c9d60b155f521089e97c37ff0ed77b0edaad3bb3b036a74a3a5c64fc67b635f7",
+  "diff": "casmi_final.py line 376 only: _fp4096(r[smiles]) -> _fp4096(r[output_smiles])",
+  "baseline_delta_guard": "passed (cells 4 and 6+ identical; one casmi_final line; manifest hash; labels)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "develuse/casmi26-v39m-v33a-fp-raw-smiles",
+  "title": "CASMI26 V39m V33a FP Raw SMILES",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "develuse/casmi26-fpnet-v7-node2-a5000-20261128"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-library-asset",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-h2e-rkfix",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-np-expansion-full",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-h2g-regularized-ranker",
+    "develuse/casmi26-bio5-m234-evidence"
+  ]
+}
