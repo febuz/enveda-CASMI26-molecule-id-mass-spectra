@@ -6905,3 +6905,12 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
   * Marie Killian (host), in the thread asking whether an attached dataset containing the ~117 GNPS-NIST14-MATCHES rows makes a submission non-compliant even when filtered: "As clarified in discussion 745832, GNPS-NIST14-MATCHES is allowed for library matching and training because it has been in GNPS for many years. You are not required to remove it."
   * This is the third host confirmation, after 760376 and 763616.
   * Our allowlist condition "drop the 117 rows" is the owner's own conservative choice of 03-12, not a host requirement. The condition stays until the owner explicitly lifts it.
+
+* *Host ruling: retrained FPNet weights and the DreaMS base checkpoint* (Claude, 04-12; relayed by the owner; issue #15).
+
+  * Thread by OncuKayalar (about 21-11). Marie Killian (host):
+    * "Retraining with those scripts is permitted. Reusing released weights directly is also allowed, provided the original training code and permitted data are available. However, you remain responsible for providing the necessary code and data and ensuring that the model and final solution are reproducible with reasonable allowance for variability due to random seeds."
+    * "DreaMS checkpoint ssl_model.ckpt is allowed."
+  * This confirms the owner decision of 28-11 (DreaMS ssl_model.ckpt as a declared asset; Zenodo 10997887, CC BY 4.0, sha256 4b73da58…).
+  * **Earlier DreaMS evidence.** As a **fingerprint predictor** it was NO-GO twice: Proof 1, frozen, 0.43 against 0.67; DreaMS-B, partly fine-tuned, 0.468 against v7 0.737, ensemble −0.056.
+  * **New use (owner 04-12: "also utilize dreams checkpoints").** The **analog channel**: DreaMS spectrum-embedding similarity for library neighbours. That is DreaMS's design purpose, and it is untested here.
