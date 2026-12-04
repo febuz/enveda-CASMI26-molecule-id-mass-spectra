@@ -5,6 +5,10 @@ Bijbehorende review: REVIEW_H131_2026-12-04.rst. Dit is nieuwe voorgestelde
 tekst voor de auteur, geen wijziging van diens ongecommitte hoofdstuk.
 Geen nieuwe uitvoer- of scoreclaims.
 
+Aanvullende bronbeschrijving: MARINA_DB_2026-12-04.rst behandelt
+Zenodo-record23467495, de afzonderlijke rollen van MARINA-model, MARINA-DB
+en MARINA-Bench, gesimuleerde versus gemeten spectra en CC BY-NC4.0.
+
 Methode en kandidaatselectie
 ---------------------------
 
