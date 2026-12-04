@@ -12,7 +12,11 @@
    "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
    "host": [
     "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
-    "763616: GNPS-NIST14-MATCHES allowed"
+    "763616: GNPS-NIST14-MATCHES allowed",
+    "host Marie Killian (thread on this dataset, ~01-12, relayed by owner 04-12): 'As clarified in discussion 745832, GNPS-NIST14-MATCHES is allowed for library matching and training because it has been in GNPS for many years. You are not required to remove it.'"
+   ],
+   "notes": [
+    "04-12: the drop-117-rows condition is the owner's own conservative choice (03-12), not a host requirement; lifting it needs an explicit owner decision"
    ]
   },
   "samartalwar/casmi-2026-spectral-library-massbankharmonized": {

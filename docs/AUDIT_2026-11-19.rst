@@ -6899,3 +6899,9 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
       | Train overall | 9.6% |
     * The prior therefore matches the test-like NP domain. No change is advised.
   * **Source shift.** The ranker training panels contain no PubChem candidates. With truths about 99% COCONUT, PubChem-only candidates are almost always decoys, and the coconut prior handles them. More PubChem candidates (V39o, K600) mainly add decoys. The core task is ranking within COCONUT candidates.
+
+* *Host ruling on GNPS-NIST14-MATCHES in taeyangg4/casmi26-extlib-gnps-full* (Claude, 04-12; relayed by the owner; issue #15).
+
+  * Marie Killian (host), in the thread asking whether an attached dataset containing the ~117 GNPS-NIST14-MATCHES rows makes a submission non-compliant even when filtered: "As clarified in discussion 745832, GNPS-NIST14-MATCHES is allowed for library matching and training because it has been in GNPS for many years. You are not required to remove it."
+  * This is the third host confirmation, after 760376 and 763616.
+  * Our allowlist condition "drop the 117 rows" is the owner's own conservative choice of 03-12, not a host requirement. The condition stays until the owner explicitly lifts it.
