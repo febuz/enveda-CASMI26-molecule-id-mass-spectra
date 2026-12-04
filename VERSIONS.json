@@ -10291,7 +10291,7 @@
   },
   {
     "recorded_utc": "2026-12-04T13:07:36.376503+00:00",
-    "git_commit": null,
+    "git_commit": "67301d38a38663c2729117fdea6df5890c284fe6",
     "code_sha256": "646d179f2bf51eecf06cea767c1aa61d492bd8f8d4245a3e7cc73688dff69cec",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10299,13 +10299,14 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-04.iceberg-atlas-retrieval",
-    "status": "preregistered_retrieval_contract",
+    "status": "retrieval_contract_pass",
     "model": "public ICEBERG PubChem atlas; explicit model=iceberg",
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "local_tested": false,
     "official_submission_requested": false,
     "validation_protocol": "two fixed formulas C2H6O/C3H8O, M+H, CPU retrieval and provenance only; no quality evaluation",
-    "notes": "Owner permission requires retrieval code. Authors report NIST23-trained ICEBERG2.1; not MassSpecGym checkpoint arm. Full source embedded; private remote MGF plus receipt hashes.",
-    "updated_utc": "2026-12-04T13:07:36.376808+00:00"
+    "notes": "Exact source and private CPU notebook verified. Raw MGF remains remote. Retrieval only, no quality result or Colab model test. ",
+    "updated_utc": "2026-12-04T13:10:17.188661+00:00",
+    "kernel_version": "develuse/casmi26-iceberg-atlas-retrieve-20261204/1"
   }
 ]
