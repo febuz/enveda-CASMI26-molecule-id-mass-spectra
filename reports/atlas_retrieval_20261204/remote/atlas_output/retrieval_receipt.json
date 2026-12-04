@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "retrieval contract only; no quality result",
+  "source_sha256": "646d179f2bf51eecf06cea767c1aa61d492bd8f8d4245a3e7cc73688dff69cec",
+  "config_sha256": "08cb75ff14f2d502171041e38b40479cef9d123195dfe9cebcc990e213e638a3",
+  "server_checkpoint_hash": null,
+  "server_atlas_snapshot_id": null,
+  "reported_atlas_provenance": "Authors describe public ICEBERG atlas as ICEBERG 2.1, NIST23-trained predictions for PubChem structures; not independently checkpoint-verified.",
+  "raw_files_location": "private remote notebook outputs only",
+  "fresh_labels_opened": false,
+  "official_submission": false,
+  "files": [
+    {
+      "formula": "C2H6O",
+      "adduct": "[M+H]+",
+      "requested_model": "iceberg",
+      "request_url": "https://iceberg-ms.mit.edu/download_mgf?formula=C2H6O&adduct=%5BM%2BH%5D%2B&model=iceberg",
+      "resolved_url": "https://iceberg-ms.mit.edu/download_mgf?formula=C2H6O&adduct=%5BM%2BH%5D%2B&model=iceberg",
+      "requested_utc": "2026-12-04T13:08:55.892062+00:00",
+      "seconds": 2.9933985189999817,
+      "http_headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": "8250",
+        "ETag": "\"1770889082.7106025-8250-1248400244\"",
+        "Last-Modified": "Thu, 12 Feb 2026 09:38:02 GMT"
+      },
+      "file": "C2H6O.mgf",
+      "bytes": 8250,
+      "sha256": "822caca09ebd129ba23b513e2e53051cab6ebc365f88e4af71e60e4bb7abef50",
+      "spectra": 30,
+      "peaks": 60,
+      "metadata_keys": [
+        "ADDUCT",
+        "CHARGE",
+        "COLLISION_ENERGY",
+        "DESCRIPTION",
+        "FORMULA",
+        "FRAGS",
+        "INCHI",
+        "INCHIKEY",
+        "Num peaks",
+        "PEPMASS",
+        "SMILES"
+      ],
+      "collision_energy_metadata": [
+        "0.0",
+        "1.0",
+        "2.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0",
+        "8.0",
+        "9.0"
+      ]
+    },
+    {
+      "formula": "C3H8O",
+      "adduct": "[M+H]+",
+      "requested_model": "iceberg",
+      "request_url": "https://iceberg-ms.mit.edu/download_mgf?formula=C3H8O&adduct=%5BM%2BH%5D%2B&model=iceberg",
+      "resolved_url": "https://iceberg-ms.mit.edu/download_mgf?formula=C3H8O&adduct=%5BM%2BH%5D%2B&model=iceberg",
+      "requested_utc": "2026-12-04T13:08:58.885610+00:00",
+      "seconds": 2.382882962999986,
+      "http_headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": "13776",
+        "ETag": "\"1770935924.4704642-13776-1252201338\"",
+        "Last-Modified": "Thu, 12 Feb 2026 22:38:44 GMT"
+      },
+      "file": "C3H8O.mgf",
+      "bytes": 13776,
+      "sha256": "c38f5f235f36193135991c9c04630b19e17d2315161bbe21f8617e6f78a24b5f",
+      "spectra": 48,
+      "peaks": 114,
+      "metadata_keys": [
+        "ADDUCT",
+        "CHARGE",
+        "COLLISION_ENERGY",
+        "DESCRIPTION",
+        "FORMULA",
+        "FRAGS",
+        "INCHI",
+        "INCHIKEY",
+        "Num peaks",
+        "PEPMASS",
+        "SMILES"
+      ],
+      "collision_energy_metadata": [
+        "1.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "2.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0",
+        "8.0",
+        "9.0"
+      ]
+    }
+  ],
+  "pandas_imported": false,
+  "finished_utc": "2026-12-04T13:09:01.268541+00:00"
+}

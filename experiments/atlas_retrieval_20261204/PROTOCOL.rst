@@ -1,6 +1,8 @@
 Reproduceerbare ICEBERG PubChem-atlasretrieval
 ===========================================
 
+Werkitem: https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/54
+
 Eigenaarsinstructie4 december2026: "ICEBERG PubChem atlas is permitted provided
 you include the code used to retrieve spectra." Deze arm staat los van de
 bevroren crossencoderproef47 en verandert geen wedstrijdnotebook.
@@ -38,3 +40,18 @@ kandidaatdekking, rangkwaliteit en doorlooptijd apart. Een atlas kan structuren
 buiten bestaande gemeten bibliotheken bevatten, maar geen correcte structuur
 terugvinden die buiten PubChem of buiten de opgehaalde pool ligt. De rookproef
 levert geen officiële score, nieuwe G0a-goedkeuring of bewezen klasse3-winst.
+
+Uitkomst van de vaste rookproef
+------------------------------
+
+KaggleCPU develuse/casmi26-iceberg-atlas-retrieve-20261204/1: COMPLETE/PASS.
+C2H6O:30 spectra,8250 bytes, SHA256
+822caca09ebd129ba23b513e2e53051cab6ebc365f88e4af71e60e4bb7abef50.
+C3H8O:48 spectra,13776 bytes, SHA256
+c38f5f235f36193135991c9c04630b19e17d2315161bbe21f8617e6f78a24b5f.
+Exacte bron/configuratie van de notebook zijn teruggelezen. Beide originele
+MGF-bestanden blijven in de private remote notebookuitvoer. Alleen het kleine
+ontvangstbewijs en broncode zijn lokaal. Geen kwaliteitsproef uitgevoerd.
+De server meldt voor beide bestanden Last-Modified12 februari2026; dit is
+geen geverifieerde modelrelease. De auteursbeschrijving ICEBERG2.1 blijft
+daarom een herkomstvermelding, geen vastgestelde checkpointidentiteit.
