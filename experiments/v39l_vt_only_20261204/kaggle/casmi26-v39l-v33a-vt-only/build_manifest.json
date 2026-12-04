@@ -1,0 +1,51 @@
+{
+  "candidate": "V39l-V33a-VT-Only",
+  "builder": "codex",
+  "kernel_slug": "casmi26-v39l-v33a-vt-only",
+  "kernel_version": 1,
+  "generated_notebook_sha256": "575c45e797ae2c3507ab6b2fc9c7f078394598710cd29ccbf172fcb0e28ae3e1",
+  "registry_sha256": "c8844bd2dd09500c7ac22ae016fd3c4f12245b7ce9c5e7abb1028d2d67b364b8",
+  "registry_path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/source_registry.json",
+  "parent_kernel": "develuse/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean/2",
+  "parent_notebook_sha256": "35f897f1d757e89bf4045c15760967e7e2b8cfe2de4c1fa7faf83ce80b9b7038",
+  "embedded_inference_functions_unchanged": true,
+  "active_added_component": "VT0/VTLP virtual candidates; VTPID hash/provenance only",
+  "removed_components": [
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "taeyangg4/casmi26-extlib-gnps-full"
+  ],
+  "external_file_locks": {
+    "ishankarnick/casmi26-vt0/vt_mass.npy": {
+      "sha256": "f0ab996ef48e857b67e76653bb661eb70d6e68d337fc2158a38e1367af5fced0",
+      "bytes": 381619264
+    },
+    "ishankarnick/casmi26-vt0/vt_off.npy": {
+      "sha256": "3cc5ce99218f54ab0e56fce2d53df86af632db594bead0f480f0d5b63a07a395",
+      "bytes": 381619272
+    },
+    "ishankarnick/casmi26-vt0/vt_smiles.npy": {
+      "sha256": "987e60aeb4f49c25c4cdba303765a1cf591922b375aec72fae2712381d29ab1a",
+      "bytes": 3248720130
+    },
+    "ishankarnick/casmi26-vtlp/vt_lp_e1.npy": {
+      "sha256": "3f25f53c76536fcfb8a1d04477c64b134d83bf0f758155f8e4ba9c9ac3ef26a4",
+      "bytes": 95404912
+    },
+    "ishankarnick/casmi26-vtpid/vt_pid.npy": {
+      "sha256": "a97aacf97afb7abbc170459d1f754a889da806ea253376d769951e027bb20c78",
+      "bytes": 190809696
+    }
+  },
+  "preregistered_public_window": [
+    0.35,
+    0.43
+  ],
+  "window_kind": "broad uncalibrated diagnostic, not improvement proof",
+  "prohibited_interpretations": [
+    "No isolated explanation of prior J/K score deltas",
+    "No example-output official LB bound",
+    "No global parity claim with original V33a implementation",
+    "No failed P12 gate waived"
+  ]
+}
