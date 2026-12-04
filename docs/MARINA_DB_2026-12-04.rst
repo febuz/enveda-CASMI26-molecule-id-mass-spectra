@@ -1,0 +1,71 @@
+MARINA-DB: multimodale natuurstoffenbron
+=====================================
+
+Papertekst
+----------
+
+MARINA-DB is een multimodale natuurstoffendataset uit het MARINA-project
+(Multimodal Annotation and Retrieval for Identification of NAtural products).
+Zenodo-record23467495 beschrijft490003 moleculen, verdeeld over441003
+trainings-,24500 validatie- en24500 testmoleculen. De bijbehorende
+zoekverzameling telt531927 natuurstofstructuren. De data combineren
+1H-,13C- en HSQC-NMR met voorspelde MS/MS voor[M+H]+ en[M-H]-.
+NMR is voor29212 moleculen afkomstig uit experimentele JEOL CH-NMR-NP-data
+en anders voorspeld met MestReNova; de MS/MS komt uit ICEBERG2.1.
+
+MARINA is het bijbehorende model: het voorspelt uit beschikbare modaliteiten
+een moleculaire fingerprint en zoekt daarmee vergelijkbare structuren.
+MARINA-DB is de dataset; MARINA-Bench is de afzonderlijke benchmark met456
+natuurstoffen. Die benchmark combineert experimentele NMR met gesimuleerde
+MS/MS en is dus geen onafhankelijke benchmark met gemeten MS/MS. Het record
+bevat ook modelgewichten, broncode en ruwe bouwinputs. Codeverwijzingen
+download.sh en evaluate.sh beschrijven de download- en evaluatieroute.
+
+Bron: Tong et al., MARINA: Dataset, Benchmark, and Checkpoints for Natural
+Products Dereplication and Annotation, Zenodo-record23467495,
+DOI10.5281/zenodo.23467495. https://zenodo.org/records/23467495
+
+Betekenis voor CASMI en verhouding tot de atlas
+---------------------------------------------
+
+MARINA-DB is inhoudelijk interessant als natuurstofgerichte structuurpool
+en als bron van synthetisch spectrum-structuurbewijs. Dat is een andere rol
+dan een brede PubChem-atlas. Voor onze MS/MS-taak beoordelen we uitsluitend
+de beschikbare modaliteiten; NMR-resultaten bewijzen geen MS/MS-only-winst.
+Een andere fingerprint is evenmin zonder meer een vervanging van onze
+Morgan4096-uitvoer.
+
+Bij eventuele toekomstige inzet moeten drie vragen apart worden beantwoord:
+voegt de pool correcte kandidaten toe, verbetert de rangschikking en past
+de uitvoering binnen het tijdsbudget? Overlap met bestaande natuurstofpools
+en trainingsidentiteiten moet canoniek worden vastgesteld. Een bestand met
+voorspelde MS/MS mag niet als gemeten referentiebibliotheek worden behandeld.
+Omdat de voorspellingen uit ICEBERG komen, vormt een goede overeenkomst
+met ICEBERG-uitvoer op zichzelf ook geen onafhankelijke modelbevestiging.
+
+Dit document beschrijft de bron. Het meldt geen uitgevoerde MARINA-proef,
+bewezen CASMI-winst of wedstrijdtoelating. Er worden geen nieuwe GPU-
+tussenproeven, dubbele notebooks of downloads van datasets/checkpoints gestart.
+
+Licentie en reproduceerbaarheid
+------------------------------
+
+Het record vermeldt CC BY-NC4.0: naamsvermelding en niet-commercieel gebruik,
+met behoud van de licentieverwijzing en vermelding van wijzigingen.
+Dit is geen MIT-, CC0- of onbeperkt commercieel herbruikbare bron.
+De voorwaarden van onderliggende bronnen blijven afzonderlijk relevant;
+de recordlicentie wordt niet automatisch aan ieder upstream-bestand toegeschreven.
+
+* Record: https://zenodo.org/records/23467495
+* API: https://zenodo.org/api/records/23467495
+* Licentie: https://creativecommons.org/licenses/by-nc/4.0/
+* Projectinterface volgens het record: https://marina.gnps2.org/
+
+Alleen de openbare recordmetadata zijn gecontroleerd en lokaal vastgelegd.
+De archiefinhoud, trainingssplits en modelcards zijn niet ingelezen of
+onafhankelijk gevalideerd. Bewijs: reports/marina_db_description_20261204/
+metadata_receipt.json en zenodo_record.json. De receipt bewaart de exacte
+recordidentiteit, ophaaldatum, metadatahash en de door Zenodo opgegeven
+bestandsnamen, groottes en MD5-checksums. Een metadata-checksum is geen
+verificatie van niet-gedownloade archiefbytes. Bij latere toegestane inzet
+blijven eigen retrievalcode, exacte bestandsversies en SHA256 nodig.
