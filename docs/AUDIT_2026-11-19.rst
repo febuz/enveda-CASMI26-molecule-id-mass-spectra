@@ -6827,3 +6827,22 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * A test-like panel needs enveda-180 identities: Enveda measurements, held out from the library and from training.
     * The planned Kaggle end-to-end harness (owner 03-12: "VT + Kaggle-eindtoets") uses such an enveda-180 panel, not FRESHDEV.
   * **Reproducibility check (ch.135 step 1).** An unchanged copy of the V39e notebook (develuse/casmi26-repro-v39e-check-20261203 v1, nb 887165b1) gave submission sha256 **bfc98ac1…, byte-identical** to V39e. Also status passed, locked 297 / applied 103, 5,719 s.
+
+* *ICEBERG/GLACIER datasets: due diligence and allowlist* (Claude, 04-12; issue #15; owner: "Doe nog eens due dilligence op de ahmedberatozer/casmi26-iceberg en casmi26-glacier tegen het regelment en wat de hosts op de discussies besloten", then "Indien er geen hard bezwaar is voeg het toe op de allowlist").
+
+  * **Rules §6 (External Data and Tools).** External data and models are acceptable unless the host prohibits them. They must be publicly available, equally accessible and of minimal cost. The ms-pred MassSpecGym checkpoints are public, free and MIT.
+  * **Host rulings, read on 04-12.**
+    * 742991, David Healey (host): "we consider MassSpecGym and models trained on it and released with permissive licenses as fair game". NIST, METLIN and vendor datasets are not eligible.
+    * 760376 (host): public datasets and checkpoints are allowed if rule-compliant. Code and permitted data must reproduce every part, including intermediate artifacts.
+    * The earlier citation of 748270 is not used. The 28-11 check could not read it (HOST_RULE_VERIFICATION_2026-11-28.md).
+  * **Integrity.** develuse/casmi26-msp-ckpt-verify v3 (04-12) re-ran the 28-11 check.
+    * The Kaggle checkpoint files are unchanged: gen deef0451, inten c49e330e, glacier 9192e4c2.
+    * They are tensor-identical to the authors' primary release: 39/39, 80/80 and 264/264 tensors equal, max abs diff 0.
+  * **Reproducibility.** The ms-pred training code (MIT) and MassSpecGym (public, built from MoNA, MassBank and GNPS; no NIST) are available.
+  * **Verdict: no hard objection.** Both datasets are added to experiments/registry/third_party_allowlist.json, with conditions that follow ASSET_PROVENANCE:
+    * weights only;
+    * the bundled runner, glue and shim code is not executed, and our own develuse/casmi26-msp-env from primary sources is used instead;
+    * the notebook asserts the checkpoint sha256s;
+    * a parity check runs before submission;
+    * promotion still needs a pre-registered screen and an independent GO.
+  * **Review.** The allowlist says "Changes need an owner decision and a reviewer other than the editor". Claude edited it, so an independent review by Codex or Gemini is requested on the bus.

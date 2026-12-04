@@ -95,6 +95,40 @@
    "host": [
     "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
    ]
+  },
+  "ahmedberatozer/casmi26-iceberg": {
+   "licence": "ms-pred MIT (weights and inference subset; LICENSE-NOTICE.txt); Kaggle card 'other'",
+   "use": "ICEBERG 2.1 MassSpecGym msg_all checkpoints (ckpt/gen.pt, ckpt/inten.pt) as a forward-MS/MS isomer re-scorer",
+   "conditions": [
+    "WEIGHTS ONLY: the bundled runner/glue/shim code (ice_runner.py, gl_runner.py, fuse.py, gl_fuse.py, shim/*, *.whl.ice) must not be executed; inference uses our own environment from primary sources (develuse/casmi26-msp-env, ms-pred commit 708148c2a8eb) (ASSET_PROVENANCE row 40; V27b runners failed silently on Python 3.13)",
+    "notebook asserts the sha256 of every checkpoint it reads (values below)",
+    "candidate and baseline parity check before any submission; promotion needs a pre-registered screen and an independent review GO (allowlisting is not a release)",
+    "sha256 ckpt/gen.pt = deef0451c1870d2125653bb212c9d95c5b5d9bf80156dfa9b22fedda7db49bea; ckpt/inten.pt = c49e330e049d3a8b0095026ed694fcf70045c24305354853732aaa5f89d55068"
+   ],
+   "evidence": "develuse/casmi26-msp-ckpt-verify v2 (28-11) and v3 (04-12): file sha256 unchanged; tensor-identical to the ms-pred authors' primary Dropbox release (gen 39/39, inten 80/80 tensors equal, max abs diff 0; primary sha256 gen 2752e31f..., inten b0d87dea...)",
+   "decision": "owner 04-12 (~11:15 CET): 'Indien er geen hard bezwaar is voeg het toe op de allowlist', after due diligence on rules and host rulings (no hard objection)",
+   "host": [
+    "742991 (David Healey, host): 'we consider MassSpecGym and models trained on it and released with permissive licenses as fair game'; NIST/METLIN/vendor-trained weights are not eligible",
+    "760376 (host): public datasets/checkpoints allowed if rule-compliant; code + permitted data to reproduce all parts, including intermediate artifacts, required",
+    "Rules section 6 (External Data and Tools): external data/models acceptable unless prohibited by the host; publicly available, equally accessible, minimal cost"
+   ]
+  },
+  "ahmedberatozer/casmi26-glacier": {
+   "licence": "ms-pred MIT (weights and inference subset; LICENSE-NOTICE.txt); Kaggle card 'other'",
+   "use": "GLACIER MassSpecGym checkpoint (ckpt/glacier.pt) as a forward-MS/MS isomer re-scorer",
+   "conditions": [
+    "WEIGHTS ONLY: the bundled runner/glue/shim code (ice_runner.py, gl_runner.py, fuse.py, gl_fuse.py, shim/*, *.whl.ice) must not be executed; inference uses our own environment from primary sources (develuse/casmi26-msp-env, ms-pred commit 708148c2a8eb) (ASSET_PROVENANCE row 40; V27b runners failed silently on Python 3.13)",
+    "notebook asserts the sha256 of every checkpoint it reads (values below)",
+    "candidate and baseline parity check before any submission; promotion needs a pre-registered screen and an independent review GO (allowlisting is not a release)",
+    "sha256 ckpt/glacier.pt = 9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+   ],
+   "evidence": "develuse/casmi26-msp-ckpt-verify v2 (28-11) and v3 (04-12): file sha256 unchanged; tensor-identical to the ms-pred authors' primary Dropbox release (264/264 tensors equal, max abs diff 0; primary sha256 59c8d1d7...)",
+   "decision": "owner 04-12 (~11:15 CET): 'Indien er geen hard bezwaar is voeg het toe op de allowlist', after due diligence on rules and host rulings (no hard objection)",
+   "host": [
+    "742991 (David Healey, host): 'we consider MassSpecGym and models trained on it and released with permissive licenses as fair game'; NIST/METLIN/vendor-trained weights are not eligible",
+    "760376 (host): public datasets/checkpoints allowed if rule-compliant; code + permitted data to reproduce all parts, including intermediate artifacts, required",
+    "Rules section 6 (External Data and Tools): external data/models acceptable unless prohibited by the host; publicly available, equally accessible, minimal cost"
+   ]
   }
  }
 }
