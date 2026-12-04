@@ -92,3 +92,27 @@ Dit is geen keuze of afstemming op de voorbeeldtest en geen eigenmachtige
 vrijstelling van de gevraagde informatie-/reviewpoort. Bestaande reviewers
 en eigenaar moeten die interpretatie vóór een volgende release verzoenen.
 Historische berekende grenzen blijven gearchiveerd met hun vaste-invoerscope.
+
+BIO5-J1: afgebroken op de vooraf vastgelegde rekenlimiet
+-----------------------------------------------------
+
+Versie1 stopte vóór data door ontbrekende ensurepip. Versie2 corrigeert alleen
+de bootstrap, met identieke onderzoekscodeSHAacca56d6. De geauthenticeerde
+versie2-bron komt overeen met de lokale code; privé/CPU bevestigd. De
+M2/M3-bronhashes zijn juist, Rhea-bronSHA2527ca69 is vóór parsing vastgelegd.
+De worker stopte opSIGALRM na de vooraf gekozen600s; het laatste volledige
+voortgangspunt is7000geldige SMILES op569,99s. De Kaggle-status isERROR,
+geen COMPLETE. De logs lopen tot633,54s inclusief notebookconversie.
+
+De volledige census, partitietellingen, controle-uitkomsten en mapping
+zijn niet afgerond. Daarom is er geen geschatte merge-/splitfrequentie en
+geen gemeten biologisch effect. Dit is een rekenbudgetuitkomst, geen steun
+voor of weerlegging van de hypothese. Geen Kaggle-/Colab-dualvalidatie.
+Bron: verification.json en remote_v2/{inputs.json,log}; alleen kleine
+readbacks lokaal, geen ruwe Rhea- of Parquetdata gedownload.
+
+Volgende actie: een afzonderlijke preregistratie voor hervatbare,
+checkpointende shards met dezelfde vaste canonisatie en expliciete totale
+rekenlimiet. Het oorspronkelijke protocol wordt niet achteraf als succesvol
+hernoemd of verruimd. Geen gewichtszoektocht of heractivatie van een verworpen
+component; geen eigen vrijgegeven kandidaat bij dit onderzoekscheckpoint.

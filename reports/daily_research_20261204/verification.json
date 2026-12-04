@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-04T06:18:21.865732+00:00",
+  "kernel": "develuse/casmi26-bio5-metric-join-audit-20261204",
+  "version": 2,
+  "status": "COMPUTE_BUDGET_EXHAUSTED",
+  "official_kaggle_state": "ERROR",
+  "analysis_completed": false,
+  "scientific_effect_measured": false,
+  "all_controls_complete": false,
+  "timeout_seconds": 600,
+  "kernel_log_last_time_seconds": 633.543806409,
+  "last_progress": {
+    "processed_valid": 7000,
+    "elapsed_s": 569.9899394859999
+  },
+  "progress": [
+    {
+      "processed_valid": 1000,
+      "elapsed_s": 135.10475899
+    },
+    {
+      "processed_valid": 2000,
+      "elapsed_s": 211.483209434
+    },
+    {
+      "processed_valid": 3000,
+      "elapsed_s": 285.18651936500004
+    },
+    {
+      "processed_valid": 4000,
+      "elapsed_s": 349.382114964
+    },
+    {
+      "processed_valid": 5000,
+      "elapsed_s": 411.43345922300006
+    },
+    {
+      "processed_valid": 6000,
+      "elapsed_s": 481.73800151999995
+    },
+    {
+      "processed_valid": 7000,
+      "elapsed_s": 569.9899394859999
+    }
+  ],
+  "known_input_hash_checks_passed": true,
+  "inputs": {
+    "rhea-reaction-smiles.tsv": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/raw_rhea/rhea-reaction-smiles.tsv",
+      "sha256": "2527ca690b774dec931fc509814c1b38f8fae95650cbccde3539e7bd6217ff54",
+      "bytes": 11596736
+    },
+    "m2_enzyme_orthology.parquet": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/m2_enzyme_orthology.parquet",
+      "sha256": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+      "bytes": 297210
+    },
+    "m3_molecule_alphafold.parquet": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/m3_molecule_alphafold.parquet",
+      "sha256": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+      "bytes": 197116
+    }
+  },
+  "report_present": false,
+  "mapping_downloaded": false,
+  "source_verification": "remote_source_verification.json",
+  "log_sha256": "817022c92da769c5a8e0018147dae6ea64fe6d172fb0346e27e3be8c93c0eeae",
+  "inputs_receipt_sha256": "91a99e14d4382913dda7f0756de62fcc189db667c219868c07880b05ae6384ed",
+  "verification_scope": "Controller readback by builder, not independent review. Asserted runtime pin/no-pandas checks precede observed progress; no full census/control success inferred.",
+  "nonfatal_log_warnings": "wrapt instrumentation import warnings occur before progress; terminal cause SIGALRM."
+}

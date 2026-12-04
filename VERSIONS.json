@@ -10359,15 +10359,16 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-04.BIO5-J1.kaggle.v2",
-    "status": "RUNNING_NO_RESULT_YET",
+    "status": "COMPUTE_BUDGET_EXHAUSTED",
     "model": "BIO5 raw vs official metric identity census",
     "kernel_version": 2,
-    "dataset_version": "Existing BIO5 output; M2/M3 pins in PREREG, runtime input checks pending completion",
+    "dataset_version": "Existing BIO5 outputs: pinned M2/M3 pass; Rhea SHA2527ca69 frozen before parsing in inputs.json",
     "validation_protocol": "BIO5-J1 prereg55a4d59; no labels/spectra or model fitting; isolated pandas-free RDKit2026.03.3",
     "kaggle_tested": false,
     "local_tested": false,
     "official_submission_requested": false,
-    "notes": "RUNNING is not completed scientific work. Remote private CPU metadata and exact source code readback verified. V1 failed pre-data ensurepip; V2 changes bootstrap only.",
-    "updated_utc": "2026-12-04T06:14:28.244207+00:00"
+    "notes": "Private KaggleCPU partial execution: 600s scientific worker budget -> SIGALRM/ERROR, last checkpoint7000 valid strings at569.99s. Full census/controls/mapping not completed, no join-effect/count or CASMI MRR. Bootstrap/environment assertions reached; no complete platform or dual-platform validation. Kernel log ends633.54s including conversion; code source acca56d6. No labels/spectra read, competition request or score. Input/readback hashes in reports/daily_research_20261204/verification.json.",
+    "updated_utc": "2026-12-04T06:18:21.878582+00:00",
+    "kaggle_runtime_seconds": 600
   }
 ]
