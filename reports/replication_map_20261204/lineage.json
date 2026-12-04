@@ -1,0 +1,353 @@
+{
+ "develuse/casmi26-fragment-ablation-and-audit": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-canonical-structure-cache": {
+  "datasets": [
+   "rishavae/casmi-2026-candidate-database",
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-library-asset": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-audit-v4-analysis": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-audit-v4-np-eval",
+   "develuse/casmi26-audit-v4-np-train",
+   "develuse/casmi26-audit-v4-fpscore"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-h2e-rkfix": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-audit-v4-analysis",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-t2u-panels-p0",
+   "develuse/casmi26-t2u-panels-p1",
+   "develuse/casmi26-t2u-train-p0",
+   "develuse/casmi26-t2u-train-p1",
+   "develuse/casmi26-t2u-train-p2",
+   "develuse/casmi26-h1-panels-p0",
+   "develuse/casmi26-h1-panels-p1",
+   "develuse/casmi26-h2b-ranker"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-own-prior-fast": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-canonical-structure-cache"
+  ],
+  "models": [],
+  "internet": true
+ },
+ "develuse/casmi26-np-expansion-full": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-own-pubchem": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": true
+ },
+ "develuse/casmi26-quantized-np-library": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fresh-np-manifest",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-h1b-nplike-llr"
+  ],
+  "models": [],
+  "internet": true
+ },
+ "develuse/casmi26-h2g-regularized-ranker": {
+  "datasets": [],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-audit-v4-analysis",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-t2u-panels-p0",
+   "develuse/casmi26-t2u-panels-p1",
+   "develuse/casmi26-t2u-train-p0",
+   "develuse/casmi26-t2u-train-p1",
+   "develuse/casmi26-t2u-train-p2",
+   "develuse/casmi26-h1-panels-p0",
+   "develuse/casmi26-h1-panels-p1",
+   "develuse/casmi26-quantized-np-library",
+   "develuse/casmi26-h2e-rkfix"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-bio5-m234-evidence": {
+  "datasets": [],
+  "kernels": [
+   "develuse/casmi26-quantized-np-library"
+  ],
+  "models": [],
+  "internet": true
+ },
+ "develuse/casmi26-audit-v4-np-eval": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-audit-v4-np-train": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-audit-v4-fpscore": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-audit-v4-np-eval",
+   "develuse/casmi26-audit-v4-np-train",
+   "develuse/casmi26-fpnet-foldsafe-v4"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t2u-panels-p0": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t2u-panels-p1": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t2u-train-p0": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t2u-train-p1": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t2u-train-p2": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-h1-panels-p0": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-own-pubchem",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-h1-panels-p1": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-own-pubchem",
+   "develuse/casmi26-t9-expansion"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-h2b-ranker": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-audit-v4-analysis",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-t2u-panels-p0",
+   "develuse/casmi26-t2u-panels-p1",
+   "develuse/casmi26-t2u-train-p0",
+   "develuse/casmi26-t2u-train-p1",
+   "develuse/casmi26-t2u-train-p2",
+   "develuse/casmi26-h1-panels-p0",
+   "develuse/casmi26-h1-panels-p1",
+   "develuse/casmi26-hx-00-corrected-v2-rerun"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-fresh-np-manifest": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets",
+   "dmitriigluzdov/casmi26-pubchem-popularity-prior"
+  ],
+  "kernels": [
+   "develuse/casmi26-audit-v4-np-eval",
+   "develuse/casmi26-audit-v4-np-train",
+   "develuse/casmi26-v4-identity-list",
+   "develuse/casmi26-audit-v4-fpscore",
+   "develuse/casmi26-audit-v4-analysis"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-h1b-nplike-llr": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-own-pubchem",
+   "develuse/casmi26-own-np-parents"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-fpnet-foldsafe-v4": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-v4-identity-list"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-t9-expansion": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-own-prior-fast"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-hx-00-corrected-v2-rerun": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-audit-v4-np-train",
+   "develuse/casmi26-fpnet-foldsafe-v4",
+   "develuse/casmi26-audit-v4-analysis",
+   "develuse/casmi26-fresh-np-manifest",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-t2u-panels-p0",
+   "develuse/casmi26-t2u-panels-p1",
+   "develuse/casmi26-t2u-train-p0",
+   "develuse/casmi26-t2u-train-p1",
+   "develuse/casmi26-t2u-train-p2"
+  ],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-v4-identity-list": {
+  "datasets": [
+   "develuse/casmi26-ensemble-assets"
+  ],
+  "kernels": [],
+  "models": [],
+  "internet": false
+ },
+ "develuse/casmi26-own-np-parents": {
+  "datasets": [],
+  "kernels": [],
+  "models": [],
+  "internet": true
+ }
+}
