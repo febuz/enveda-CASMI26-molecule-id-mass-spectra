@@ -1,5 +1,5 @@
 """Build one distinct full MARINA model notebook. Never launches a GPU or submits."""
-import ast,copy,hashlib,json
+import ast,copy,hashlib,json,subprocess
 from pathlib import Path
 
 base=Path(__file__).resolve().parent; root=base.parents[1]; out=root/'reports/marina_apply_20261204'
@@ -14,6 +14,8 @@ code=''.join(notebook['cells'][2]['source']);assert code.count('GPU=False')==1
 notebook['cells'][2]['source']=code.replace('GPU=False','GPU=True',1).splitlines(keepends=True)
 dataset=receipt['dataset']; db_sha=receipt['files_sha256_verified']['marina_spectra.sqlite']
 source=(base/'marina_score.py').read_text(); source_sha=hashlib.sha256(source.encode()).hexdigest()
+source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+replicator_sha=hashlib.sha256((base/'prepare_marina.ipynb').read_bytes()).hexdigest()
 assert source_sha==receipt['files_sha256_verified']['marina_score.py'],'Notebook must use exactly the tested adapter'
 citation=f'''# MARINA-DB application (distinct full model variant, not a platform replay)
 
@@ -30,6 +32,8 @@ prepare_asset.py in the private project repository (issue55, PR53); exact execut
 source is also bundled in **{dataset}/1**. The download URL and verified source
 archive hash are in marina_provenance.json. Original raw archive:
 https://zenodo.org/records/23467495/files/MARINA-DB-raw.zip?download=1 .
+Replication source Git commit: **{source_commit}**; replication notebook SHA256:
+**{replicator_sha}**, cells marina_replication_source / marina_cpu_build_apply_archive.
 The next cell verifies the exact SQLite/adapter hashes before **actively** calling
 marina_apply. Missing coverage, measured-library locks and unknown collision
 energy are recorded in marina_application.json. Fusion is fixed at0.25 within
@@ -60,6 +64,8 @@ _marina_databases=list(INPUT.rglob('marina_spectra.sqlite'))
 assert len(_marina_databases)==1,'Required MARINA source missing or ambiguous'
 _marina_db=_marina_databases[0]
 '''
+code='# MARINA-DB: Tong et al.; DOI10.5281/zenodo.23467495; CC BY-NC4.0\n'+code
+code='# Replication: prepare_marina.ipynb, git '+source_commit+', SHA256 '+replicator_sha+'\n'+code
 code+='(PROJECT/"marina_score.py").write_text('+repr(source)+')\n'
 code+='assert hashlib.sha256((PROJECT/"marina_score.py").read_bytes()).hexdigest()=='+repr(source_sha)+'\n'
 code+='(PROJECT/"marina_runner.py").write_text("DB_PATH="+repr(str(_marina_db))+"\\nDB_SHA="+'+repr(repr(db_sha))+'+"\\nWORK_PATH="+repr(str(WORK))+"\\nTEST_PATH="+repr(str(TEST))+"\\n"+'+repr(runner)+')\n'
