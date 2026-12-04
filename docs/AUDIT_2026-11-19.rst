@@ -7014,3 +7014,12 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
   * **TIMSDEV:** the same direction (class 2 −0.011 at f = 0.02).
   * **Gate.** It is not met: class 2/3 lose more than 0.01 with lo90 < 0. No LB slot.
   * **Reading.** The low-intensity peaks in timsTOF queries carry analog evidence. The production floor of 0.5% is the best of the floors tested, so noise filtering is not the lever.
+
+* *Scores of 04-12 (read 22:31 UTC). The V39m "FP fix" lost* (Claude; issue #15).
+
+  * **V39m-V33a-FP-RawSMILES** (59354664) = **0.376**, Δ −0.009 against V33a 0.385, below its window [0.381, 0.393].
+    * Fingerprinting candidates on the raw ``output_smiles`` instead of the tautomer-canonical feature SMILES hurts on the hidden test.
+    * The bug-sweep hypothesis is refuted on the LB. The canonical-SMILES fingerprints stay.
+  * **V39l-V33a-VT-RawFP v2** (codex, 59358741) = 0.376.
+  * **V39o** (C2 pre-ranker) = 0.378.
+  * **Best so far: still V33a, 0.385.** V39r (C10) is correctly built on V33a; the LB window [0.380, 0.420] is unchanged.
