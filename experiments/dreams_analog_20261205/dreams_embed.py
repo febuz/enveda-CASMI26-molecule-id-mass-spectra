@@ -5,7 +5,9 @@ Owner 04-12: "also utilize dreams checkpoints". Host (Marie Killian): "DreaMS ch
 - Weights: downloaded from the primary source, Zenodo record 10997887 (CC BY 4.0), sha256 pinned (4b73da58...). Nothing is
   re-uploaded; this kernel is the replication notebook.
 - Model code: our pure-torch DreaMS re-implementation dreams_b_core.py (MIT, after pluskal-lab/DreaMS dbec3a0b; parity 1e-5).
-- Embedding: the precursor-token output (1024-d, the DreaMS embedding), all layers frozen, eval mode.
+- Embedding: the precursor-token output (1024-d, the DreaMS embedding), all layers frozen, eval mode, fp32.
+  v2 (04-12): v1 ran under fp16 autocast and the PCA SVD did not converge (non-finite rows); v2 runs fp32, counts and
+  zeroes non-finite rows, and fits the PCA by eigh of the float64 covariance of finite sample rows.
 - Output (/kaggle/working): emb256.npy float16 (N, 256), L2-normalised PCA-256 projection fitted on a hashed 200k sample;
   pca.npz (mean, components); row_index = train.parquet row order; manifest.json (hashes, counts, sanity check).
 No pandas. One GPU run (owner rule #1552).
@@ -79,19 +81,22 @@ def prep(mz, it, prec, n=C.N_PEAKS):   # identical to dreams_b_bench.prep (floor
 TRAIN = next(Path('/kaggle/input').rglob('train.parquet'))
 pf = pq.ParquetFile(TRAIN); N = pf.metadata.num_rows
 E = np.lib.format.open_memmap(OUT/'emb1024_tmp.npy', mode='w+', dtype=np.float16, shape=(N, 1024))
-j = 0; BS = 1024
-with torch.inference_mode(), torch.autocast(dev.type, dtype=torch.float16, enabled=dev.type == 'cuda'):
+j = 0; BS = 512; NONFIN = 0
+with torch.inference_mode():
     for b in pf.iter_batches(batch_size=16384, columns=['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz']):
         S = np.stack([prep(m, i, p if p is not None else 0.) for m, i, p in zip(b.column(0).to_pylist(), b.column(1).to_pylist(), b.column(2).to_pylist())])
         for s in range(0, len(S), BS):
             x = torch.from_numpy(S[s:s+BS]).to(dev)
-            z = torch.nn.functional.normalize(model(x).float(), dim=-1)
-            E[j:j+len(z)] = z.cpu().numpy().astype(np.float16); j += len(z)
+            z = torch.nn.functional.normalize(model(x).float(), dim=-1).cpu().numpy()
+            bad = ~np.isfinite(z).all(1); NONFIN += int(bad.sum()); z[bad] = 0.
+            E[j:j+len(z)] = z.astype(np.float16); j += len(z)
         if (j // 16384) % 20 == 0:
-            log(stage='embed', done=j, of=N)
+            log(stage='embed', done=j, of=N, nonfinite=NONFIN)
 assert j == N; E.flush()
 rng = np.random.default_rng(20261204); samp = np.sort(rng.choice(N, size=min(200000, N), replace=False))
-X = E[samp].astype(np.float32); mu = X.mean(0); _, _, Vt = np.linalg.svd(X - mu, full_matrices=False); W = Vt[:256].T
+X = E[samp].astype(np.float64); X = X[np.isfinite(X).all(1) & (np.abs(X).sum(1) > 0)]; mu = X.mean(0)
+ev, V = np.linalg.eigh((X - mu).T @ (X - mu) / len(X)); W = V[:, ::-1][:, :256].astype(np.float32); mu = mu.astype(np.float32)
+log(stage='pca', fit_rows=len(X), var_kept=round(float(ev[::-1][:256].sum() / ev.sum()), 4))
 np.savez(OUT/'pca.npz', mean=mu, components=W)
 E2 = np.lib.format.open_memmap(OUT/'emb256.npy', mode='w+', dtype=np.float16, shape=(N, 256))
 for s in range(0, N, 200000):
@@ -104,7 +109,7 @@ for r in samp[:50000]:
     by.setdefault(ik[r], []).append(int(r))
 same = [float(E2[a].astype(np.float32) @ E2[b].astype(np.float32)) for v in by.values() if len(v) >= 2 for a, b in [(v[0], v[1])]][:5000]
 diff = [float(E2[a].astype(np.float32) @ E2[b].astype(np.float32)) for a, b in zip(samp[:5000], samp[5000:10000])]
-man = {'ckpt_sha256': CKPT_SHA, 'ckpt_source': CKPT_URL, 'rows': N, 'dim': 256, 'pca_fit_rows': int(len(samp)),
+man = {'ckpt_sha256': CKPT_SHA, 'ckpt_source': CKPT_URL, 'rows': N, 'dim': 256, 'pca_fit_rows': int(len(X)), 'nonfinite_rows_zeroed': NONFIN, 'precision': 'fp32',
        'sanity': {'same_identity_cos_median': float(np.median(same)) if same else None, 'random_pair_cos_median': float(np.median(diff)), 'n_same': len(same)},
        'code': 'dreams_b_core.py (MIT, after pluskal-lab/DreaMS dbec3a0b)', 'seconds': round(time.monotonic()-T0, 1)}
 (OUT/'manifest.json').write_text(json.dumps(man, indent=1)); os.remove(ck); log(stage='done', **man)
