@@ -1,0 +1,94 @@
+{
+ "TIMSDEV": {
+  "n": 110,
+  "in_coconut": 0.9909
+ },
+ "NPDEV": {
+  "n": 324,
+  "in_coconut": 1.0
+ },
+ "FRESHDEV": {
+  "n": 300,
+  "in_coconut": 1.0
+ },
+ "ENVEDA180_sample": {
+  "n": 2000,
+  "in_coconut": 0.001
+ },
+ "NP_EXAMPLES_all": {
+  "n": 250,
+  "in_coconut": 0.996
+ },
+ "TRAIN_all_sample": {
+  "n": 5517,
+  "in_coconut": 0.0964
+ },
+ "R4_extratrees_bal": {
+  "coconut_gain_share": 0.0633,
+  "top6": [
+   [
+    "st_analog_gap",
+    0.1697
+   ],
+   [
+    "rk",
+    0.1637
+   ],
+   [
+    "st_analog_z",
+    0.1303
+   ],
+   [
+    "fp_mlp_gap",
+    0.0692
+   ],
+   [
+    "coconut",
+    0.0633
+   ],
+   [
+    "st_fp_mlp_z",
+    0.0515
+   ]
+  ],
+  "booster_names_sample": [
+   "Column_0",
+   "Column_1",
+   "Column_2"
+  ]
+ },
+ "R4_extratrees_spec": {
+  "coconut_gain_share": null,
+  "top6": [
+   [
+    "st_analog_gap",
+    0.1996
+   ],
+   [
+    "st_analog_z",
+    0.1527
+   ],
+   [
+    "st_fp_mlp_gap",
+    0.0836
+   ],
+   [
+    "fp_mlp_gap",
+    0.0721
+   ],
+   [
+    "st_fp_mlp_z",
+    0.0681
+   ],
+   [
+    "analog",
+    0.0559
+   ]
+  ],
+  "booster_names_sample": [
+   "Column_0",
+   "Column_1",
+   "Column_2"
+  ]
+ }
+}

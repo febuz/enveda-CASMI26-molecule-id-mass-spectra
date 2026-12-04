@@ -6880,3 +6880,22 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * 24 of them (12 of 300 identities, 4%) are train identities under another InChIKey14 that is not in the 3,110 exclusions. FPNet v7 and the library therefore saw these truths.
     * AGENTS.md requires canonical aliases of held-out identities to be excluded. The next manifest must exclude by metric key (stereo-stripped, tautomer-canonical) including aliases.
   * **Known selection bias, not leakage.** FRESHDEV/NP-DEV truths are highly documented (median truth in the top 0.15% of its PubChem window by pop), so popularity priors chosen there do not transfer.
+
+* *Class-leakage audit of the rankers* (Claude, 04-12; issue #15; owner: "we need to avoid the class leakage", after a public post; class_leak_audit.py, coconut_rate.py; reports/leak_audit_20261204).
+
+  * **The post's leak is not present.** It needs a constant answer source per simulated set that acts as a class label.
+    * On our ranker TRAIN and EVAL panels (t2u), a provenance-only rule (pool first when the library is weak, else dmax) scores about random for class 2/3: 0.011 against 0.027, and 0.028 against 0.032.
+    * Class 1 scores 0.70 through the library hit, which is legitimate.
+  * **Population selection on `coconut`.**
+    * In every class, the truth is COCONUT in 99–100% of groups, against 17% of decoys.
+    * `coconut` carries this share of the gain: PROD R+fp 3.5%, E_bal 6.2%, R4_extratrees_bal 6.3% (R4 mapping fixed: booster names Column_i). E_spec, R4_spec and E_nococo do not use it.
+    * Domain check:
+      | Set | Truths in COCONUT |
+      |---|---|
+      | TIMSDEV (enveda-np-examples in the manifest, timsTOF; most test-like) | 99.1% |
+      | All enveda-np-examples | 99.6% |
+      | NP-DEV and FRESHDEV | 100% |
+      | enveda-180 | 0.1% |
+      | Train overall | 9.6% |
+    * The prior therefore matches the test-like NP domain. No change is advised.
+  * **Source shift.** The ranker training panels contain no PubChem candidates. With truths about 99% COCONUT, PubChem-only candidates are almost always decoys, and the coconut prior handles them. More PubChem candidates (V39o, K600) mainly add decoys. The core task is ranking within COCONUT candidates.
