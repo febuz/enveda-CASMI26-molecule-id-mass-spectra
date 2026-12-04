@@ -6846,3 +6846,19 @@ Vooraf bevroren bron 2ca69fd; Kaggle CPU isomer-residual-oof/1 COMPLETE. 108 non
     * a parity check runs before submission;
     * promotion still needs a pre-registered screen and an independent GO.
   * **Review.** The allowlist says "Changes need an owner decision and a reviewer other than the editor". Claude edited it, so an independent review by Codex or Gemini is requested on the bus.
+
+* *Owner rules 04-12: replicability and the ICEBERG PubChem Atlas* (Claude, 04-12; issue #15).
+
+  * **Owner (verbatim):** "People join late using there LLM select the latest best scoring notebook, without much care of the rules. Likely such notebooks have non-replicatible datasets. These are forbidden as each work needs to be replicatable in the final submission if its meaningfull. All notebooks that replicate them need to be referenced along the cells that utilize the sets."
+    * **Consequence for every submission notebook.** Each input dataset or kernel needs a reference to the notebook or script that rebuilds it.
+    * That reference sits in or next to the cells that read the set.
+    * A dataset without a replication path may not be used in the final submission.
+  * **Known gap in the V33a line (V33a, V39m, V39n).** develuse/casmi26-fpnet-v7-node2-a5000-20261128 has no training script in git: worker_node2_a5000_fpnet_v7.py, sha 39fa96df.
+    * The script exists untracked in the shared checkout (experiments/v24_colab_proofs_20261126/) and on node2. Its author was asked to commit it in #1424.
+    * Several own input kernels are on Kaggle but their notebooks are not in git: library-asset, h2e-rkfix, own-prior-fast, own-pubchem, np-expansion-full, quantized-np-library, h2g-regularized-ranker, bio5-m234-evidence, audit-v4-analysis.
+    * The dataset ensemble-assets is in the same position.
+    * A replication map is needed before final selection: source, replication notebook and version, and consuming cells.
+  * **ICEBERG PubChem Atlas** (iceberg-ms.mit.edu; about 91.4M PubChem structures, ICEBERG-predicted spectra per formula; NIST structures excluded).
+    * The owner relays the ruling: "ICEBERG PubChem atlas is permitted provided you include the code used to retrieve spectra."
+    * The discussion number still has to be recorded.
+    * Condition: an own retrieval notebook (URL plus sha256 per file) is published with the solution, and the consuming cells reference it. Not in use yet.
