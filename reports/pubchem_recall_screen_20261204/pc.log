@@ -1,0 +1,21 @@
+{"stage": "inputs", "shards": 19, "layer_gb": 2.8, "shard_cols": ["cid", "ik14", "mono_mass", "n_cids", "lsid_all_grp", "lsid_all_rep", "lsid_t1_grp", "lsid_t1_rep", "lpmid_all_grp", "lpmid_all_rep", "lpmid_t1_grp", "lpmid_t1_rep", "pop", "smiles"], "t": 2.8}
+{"stage": "panels", "FRESHDEV": 300, "NPDEV": 324, "TIMSDEV": 110, "fd_total": 300, "np_total": 324, "t": 3.1}
+{"stage": "spectra", "queries": 710, "spectra": 3979, "t": 15.7}
+{"stage": "fpnet", "queries": 710, "t": 46.5}
+{"stage": "progress", "done": 51, "of": 710, "t": 56.5}
+{"stage": "progress", "done": 101, "of": 710, "t": 67.1}
+{"stage": "progress", "done": 151, "of": 710, "t": 82.1}
+{"stage": "progress", "done": 201, "of": 710, "t": 106.7}
+{"stage": "progress", "done": 251, "of": 710, "t": 133.1}
+{"stage": "progress", "done": 301, "of": 710, "t": 154.8}
+{"stage": "progress", "done": 351, "of": 710, "t": 184.0}
+{"stage": "progress", "done": 401, "of": 710, "t": 212.4}
+{"stage": "progress", "done": 451, "of": 710, "t": 238.3}
+{"stage": "progress", "done": 501, "of": 710, "t": 263.2}
+{"stage": "progress", "done": 551, "of": 710, "t": 287.4}
+{"stage": "progress", "done": 601, "of": 710, "t": 308.9}
+{"stage": "progress", "done": 651, "of": 710, "t": 317.6}
+{"stage": "panel", "panel": "FRESHDEV", "n": 300, "in_window": 0.85, "median_window": 4356.0, "windows_gt30k": 0, "cap30_lost": 0, "truth_pop_pct_above_median": 0.0015, "POP": {"recall@150": 0.79, "recall@300": 0.8, "recall@500": 0.8133, "recall@1000": 0.82, "recall@2000": 0.8467}, "FP": {"recall@150": 0.7033, "recall@300": 0.73, "recall@500": 0.75, "recall@1000": 0.77, "recall@2000": 0.7867}, "CSI": {"recall@150": 0.7667, "recall@300": 0.8, "recall@500": 0.8133, "recall@1000": 0.8167, "recall@2000": 0.8333}, "t": 324.3}
+{"stage": "panel", "panel": "NPDEV", "n": 324, "in_window": 0.8765, "median_window": 4637.0, "windows_gt30k": 1, "cap30_lost": 0, "truth_pop_pct_above_median": 0.0018, "POP": {"recall@150": 0.8395, "recall@300": 0.8488, "recall@500": 0.8549, "recall@1000": 0.8549, "recall@2000": 0.8735}, "FP": {"recall@150": 0.7531, "recall@300": 0.7901, "recall@500": 0.8025, "recall@1000": 0.8241, "recall@2000": 0.8395}, "CSI": {"recall@150": 0.8056, "recall@300": 0.821, "recall@500": 0.8302, "recall@1000": 0.8488, "recall@2000": 0.8611}, "t": 324.4}
+{"stage": "panel", "panel": "TIMSDEV", "n": 110, "in_window": 0.9636, "median_window": 6249.5, "windows_gt30k": 1, "cap30_lost": 0, "truth_pop_pct_above_median": 0.0, "POP": {"recall@150": 0.9545, "recall@300": 0.9545, "recall@500": 0.9636, "recall@1000": 0.9636, "recall@2000": 0.9636}, "FP": {"recall@150": 0.8818, "recall@300": 0.9091, "recall@500": 0.9273, "recall@1000": 0.9273, "recall@2000": 0.9455}, "CSI": {"recall@150": 0.9, "recall@300": 0.9182, "recall@500": 0.9364, "recall@1000": 0.9455, "recall@2000": 0.9636}, "t": 324.4}
+{"stage": "done", "t": 324.4}
