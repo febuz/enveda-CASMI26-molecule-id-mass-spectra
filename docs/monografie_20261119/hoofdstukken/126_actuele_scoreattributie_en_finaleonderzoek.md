@@ -362,3 +362,52 @@ die voorafgaande ontwikkeltoetsen wel doorstaat.
 Bewijs: `reports/isomer_residual_oof_20261202/{validation.json,result/isomer_residual_oof.json}`;
 protocol en uitvoerbare code in `experiments/isomer_residual_oof_20261202`.
 De paperbron is aangevuld; de bestaande PDF is niet opnieuw opgebouwd.
+
+
+## Voting panels en klassemetrieken — 4 december
+
+De extra bronplannen worden als drie stemraden uitgewerkt: bibliotheekbewijs
+(empirische matching en DreaMS), inverse structuurherkenning (FPNet-v7, CAS9,
+JESTR) en voorwaartse fragmentatie (ICEBERG, GLACIER, FraGNNet en de gecontroleerde
+FIORA-variant). Daarvóór staat een ruime kandidaatunie uit catalogi, retrieval
+en generatie. Catalogusvermeldingen zijn geen extra onafhankelijke stemmen.
+Varianten binnen één modelfamilie delen hun stemgewicht; live ICEBERG en de
+bijbehorende atlas tellen dus niet dubbel. Ontbrekende experts onthouden zich.
+De ware noveltyklasse en het public/private-lidmaatschap zijn geen routerinput.
+Het integratiedoel blijft netto boven0,45, met nieuwe dekking én betere ranking.
+
+De nieuwe stemcode is op Kaggle CPU met tien contracttests gecontroleerd.
+Een vooraf bevroren, beperkte replay met alleen V26e/ICE/GL op108 hergebruikte
+non-MSG-identiteiten vergelijkt een ankerraad en een forwardraad. Hij geeft
+klasse2 MRR0,448908 en klasse3 MRR0,226298, tegenover0,503516 en0,231510 voor
+de basis. De vaste gelijke weging wordt daarom afgewezen. Stemmen per raad is
+wel beter dan drie losse modelstemmen: +0,009145 W_COMP, descriptief CI90
+[+0,001981;+0,017726]. Dit is geen test van de volledige drie raden of van de
+nog toe te voegen experts en geen voorspelling van een leaderboardscore.
+
+De foutanalyse vond in alle acht klasse3-gevallen op rang26–60 de juiste formule
+al op rang1:320 eerdere kandidaten met dezelfde formule tegenover één met een
+andere. Geen exacte scoreties. Vijf queries hebben geen ICE/GL-logrecords; één
+heeft nul ICE-signaal en geen GL-records; twee hebben niet-nulle scores. Geen
+bestaande correctie herstelt deze acht tot top25. Het ontbreken uit een top60-
+export bewijst niet dat de oorspronkelijke generator de waarheid niet vond:
+ruwe kandidaatunie, bronselectie, top60 en top25 moeten afzonderlijk worden
+getraceerd. De nieuwe stage-recallvoorbereiding en de bronactivatie-inventaris
+richten zich op dat onderscheid. De waargenomen V39q-code laadt de atlas en
+registreert zijn omvang, maar bevat daar nog geen atlas-scorecall of call naar
+de analogengenerator. Deze observatie geldt uitsluitend voor de bekeken hash.
+
+De eigen submissieregistratie volgt61 officiële referenties met drie klasseregels
+per versie. Cijfers worden uitsluitend aan exact kernelnummer, notebookversie
+en notebookhash gekoppeld. De bevroren top60-cache levert voor klasse2 de
+verdeling18/5/44/41 en voor klasse3 38/8/48/14: afwezig, rang26–60, rang2–25,
+rang1. Klasse1 blijft niet gemeten; de werkhypothese5/3/20/80 is apart opgeslagen
+als scenario. Nieuwe versies erven geen oude cijfers. Veertien contracttests
+zijn geslaagd. Een LaunchAgent actualiseert de read-only Kaggle-metadata elke
+tien minuten zolang de Mac online/wakker is. Verse klassemetingen vereisen
+nog steeds een gelabelde evaluatie van die exacte versie.
+
+Volledige opzet, beperkingen en uitvoer staan in
+`docs/VOTINGPANELS_EN_KLASSEMETRIEKEN_2026-12-04.md` en de bijbehorende
+`reports/voting_panels_20261204`, `reports/rank_error_audit_20261202` en
+`reports/submission_class_metrics`. De bron is aangevuld; PDF niet herbouwd.

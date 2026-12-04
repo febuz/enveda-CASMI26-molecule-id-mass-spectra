@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "model": {
+    "kernel": "develuse/casmi26-v26e-v26a-csi-logodds-fpnet-v7",
+    "kernel_version": 1,
+    "notebook_sha256": "62d3bbe71a095b61218f394efe35b3f2180884d5ef9632714858de8c0e5f92c1"
+  },
+  "scope": "development_proxy",
+  "cohort_id": "V26e-fixed-top60-reused-300-identity-cache",
+  "cohort_sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+  "limitations": [
+    "Fixed-top60 cached V26e proxy; not hidden test and not current V33a full production",
+    "Raw key exclusions only; canonical alias/source-model leakage not fully audited",
+    "MSG exposure strata must remain separate; no class1 panel",
+    "No measured class distribution on public33/private67 test split"
+  ],
+  "sources": [
+    "reports/isomer_loss_audit_20261202/result/isomer_loss_audit.json",
+    "reports/fusion_capacity_20261202/capacity_audit.json"
+  ],
+  "cells": [
+    {
+      "cls": "class2",
+      "stratum": "all",
+      "n": 300,
+      "pool_limit": 60,
+      "n_in_pool": 267,
+      "n_top25": 257,
+      "n_top1": 151,
+      "mrr25": 0.6150375792265347
+    },
+    {
+      "cls": "class3",
+      "stratum": "all",
+      "n": 300,
+      "pool_limit": 60,
+      "n_in_pool": 229,
+      "n_top25": 205,
+      "n_top1": 78,
+      "mrr25": 0.3681966473985824
+    },
+    {
+      "cls": "class2",
+      "stratum": "non_msg",
+      "n": 108,
+      "pool_limit": 60,
+      "n_in_pool": 90,
+      "n_top25": 85,
+      "n_top1": 41,
+      "mrr25": 0.5035156752166668
+    },
+    {
+      "cls": "class3",
+      "stratum": "non_msg",
+      "n": 108,
+      "pool_limit": 60,
+      "n_in_pool": 70,
+      "n_top25": 62,
+      "n_top1": 14,
+      "mrr25": 0.23151044035847956
+    },
+    {
+      "cls": "class2",
+      "stratum": "msg",
+      "n": 192,
+      "pool_limit": 60,
+      "n_in_pool": 177,
+      "n_top25": 172,
+      "n_top1": 110,
+      "mrr25": 0.6777686502320853
+    },
+    {
+      "cls": "class3",
+      "stratum": "msg",
+      "n": 192,
+      "pool_limit": 60,
+      "n_in_pool": 159,
+      "n_top25": 143,
+      "n_top1": 64,
+      "mrr25": 0.44508263885864024
+    }
+  ]
+}

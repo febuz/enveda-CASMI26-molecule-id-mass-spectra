@@ -1,0 +1,135 @@
+{
+  "scope": "Frozen two-council replay of existing V26e/ICE/GL scores. Exploratory DEV only.\nNo new source inference, no tuning, no class1 data or candidate expansion.\n",
+  "input_sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+  "identities": 108,
+  "groups": 216,
+  "primary": "council-minus-base MRR25, both classes; no quality promotion from this proxy alone",
+  "class1": "not_measured",
+  "source_exposure": "raw-key nonMSG; not proof of alias/train exclusion",
+  "metrics": {
+    "base": {
+      "class2": {
+        "mrr25": 0.5035156752166668,
+        "top1_count": 41,
+        "outside25_count": 5
+      },
+      "class3": {
+        "mrr25": 0.23151044035847956,
+        "top1_count": 14,
+        "outside25_count": 8
+      }
+    },
+    "council": {
+      "class2": {
+        "mrr25": 0.4489082945618893,
+        "top1_count": 37,
+        "outside25_count": 9
+      },
+      "class3": {
+        "mrr25": 0.22629781388488818,
+        "top1_count": 15,
+        "outside25_count": 11
+      }
+    },
+    "flat": {
+      "class2": {
+        "mrr25": 0.4272271067409956,
+        "top1_count": 35,
+        "outside25_count": 10
+      },
+      "class3": {
+        "mrr25": 0.21755386629290138,
+        "top1_count": 14,
+        "outside25_count": 11
+      }
+    },
+    "shuffled": {
+      "class2": {
+        "mrr25": 0.4110457481576763,
+        "top1_count": 34,
+        "outside25_count": 9
+      },
+      "class3": {
+        "mrr25": 0.1868563316071486,
+        "top1_count": 12,
+        "outside25_count": 14
+      }
+    }
+  },
+  "contrasts": {
+    "council_minus_base": {
+      "class2": {
+        "delta": -0.0546073806547775,
+        "ci90": [
+          -0.09540210712713552,
+          -0.015112166768330314
+        ]
+      },
+      "class3": {
+        "delta": -0.005212626473591385,
+        "ci90": [
+          -0.035191907009717464,
+          0.023142808227904536
+        ]
+      },
+      "W_COMP": {
+        "delta": -0.013788420691430759,
+        "ci90": [
+          -0.0366375886229858,
+          0.007885871869540812
+        ]
+      }
+    },
+    "council_minus_flat": {
+      "class2": {
+        "delta": 0.0216811878208937,
+        "ci90": [
+          0.009000182030206538,
+          0.035903960418666295
+        ]
+      },
+      "class3": {
+        "delta": 0.008743947591986807,
+        "ci90": [
+          -0.0009755143639947566,
+          0.020232449558429944
+        ]
+      },
+      "W_COMP": {
+        "delta": 0.009145408739771486,
+        "ci90": [
+          0.001980956022009943,
+          0.01772553812986819
+        ]
+      }
+    },
+    "council_minus_shuffled": {
+      "class2": {
+        "delta": 0.03786254640421306,
+        "ci90": [
+          -0.011277103297936629,
+          0.08850955140538475
+        ]
+      },
+      "class3": {
+        "delta": 0.039441482277739595,
+        "ci90": [
+          0.005742731588857318,
+          0.07634180896693797
+        ]
+      },
+      "W_COMP": {
+        "delta": 0.029265324533599396,
+        "ci90": [
+          0.00359763014782902,
+          0.056937273482841284
+        ]
+      }
+    }
+  },
+  "coverage_groups": {
+    "0": 96,
+    "1": 16,
+    "2": 104
+  }
+}

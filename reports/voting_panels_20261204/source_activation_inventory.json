@@ -1,0 +1,32 @@
+{
+  "scope": "Static activation inventory of prepared V39q notebook, not a scored release review",
+  "notebook_sha256": "fc376ef0af44f13add656baf6512e79ded29e10f29872193dad2551b3af35737",
+  "module_calls": [
+    {
+      "cell": 6,
+      "function": "load_offline_atlas_index"
+    },
+    {
+      "cell": 6,
+      "function": "compile_nlc_patterns"
+    },
+    {
+      "cell": 6,
+      "function": "nlc_rerank_ranks2_to_25"
+    }
+  ],
+  "atlas_variable_uses": [
+    {
+      "cell": 6,
+      "line": 20,
+      "context": "Store"
+    },
+    {
+      "cell": 6,
+      "line": 61,
+      "context": "Load"
+    }
+  ],
+  "finding": "Observed _ana calls load atlas, compile NLC patterns and run NLC; no observed call to generate_biotransform_analogs in notebook code. Atlas index is assigned and its length recorded; no observed atlas scoring call.",
+  "qualifier": "Prepared code inspected only; a different notebook source hash needs fresh inventory. This does not claim an official score or invalidate source/model potential."
+}

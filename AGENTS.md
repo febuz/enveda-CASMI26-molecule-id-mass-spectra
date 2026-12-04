@@ -39,3 +39,18 @@
 - Until the threshold is met, remain in the current family and allocate unique letter suffixes through the shared registry/AgentBus (V39b, V39c, V39d, ...). DEV/CV, predictions, proxy scores, completed kernels and PENDING submissions never unlock a major. Research arms use descriptive names without premature model major numbers.
 - Bind the qualifying score to its official submission reference, exact kernel version and source hash. Preserve historical receipts and immutable technical slugs; use explicit model aliases for already running prematurely numbered kernels.
 - V39c is assigned to EmpBayes/Epistemic kernel 4e999582; V39d to AdaptIDF/FastV2 kernel c1986746. See docs/VERSIENUMMERING_SCOREGRENZEN_2026-12-02.rst and experiments/registry/model_version_policy.json.
+
+
+## Per-submission class evidence (owner, 2026-12-04)
+
+- For every exact official submission version, retain class1/2/3 evidence with
+  cohort/stratum and source hashes. Separate raw-union recall, selection recall,
+  top60/top25, top1 and conditional MRR. Never infer class metrics from total LB.
+- Store unavailable measurements as null with a reason. Keep class1 estimates
+  and class-mixture scenarios separate from measured evidence. A new notebook
+  version/source hash never inherits a previous model's measurements.
+- Publish labelled-panel artifacts under reports/submission_class_metrics/evidence;
+  the read-only registry validates and links them to exact receipt identities.
+  The sample test remains execution-only. Record canonical-alias/exposure limits.
+- Voting experts sharing a family share a weight. Inventory actual scored queries
+  and candidate contributions; a loaded but unused source is not an active vote.

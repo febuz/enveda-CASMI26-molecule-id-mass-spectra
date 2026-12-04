@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-04.research.voting-councils",
+  "model": "voting-councils",
+  "status": "contract_passed_partial_replay_rejected",
+  "code_sha256": "0aa4806af3daa56e7c9ed370831cc640f27b7010c0bf307f82bbc80e89292739",
+  "git_commit": "ba6bf13279d92b8bef499457c92ad8a376bb036c",
+  "code_source_path": "experiments/voting_panels_20261204/voting.py",
+  "kernel_slug": "develuse/casmi26-voting-council-replay-20261204",
+  "kernel_version": 1,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "public_lb_score": null,
+  "validation_protocol": "Exact source/artefact hashes, grouped diagnostics; official score separate",
+  "notes": "10 software tests passed. Reused DEV108/216groups; class2 .503516 -> .448908, class3 .231510 -> .226298. Grouping beats flat by .009145 W_COMP CI90[.001981,.017726], but not baseline. No expansion or class1 test."
+}

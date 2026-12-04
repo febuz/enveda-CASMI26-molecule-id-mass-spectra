@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-04.research.rank-error-audit",
+  "model": "rank-error-audit",
+  "status": "diagnostic_complete_no_causal_claim",
+  "code_sha256": "cd6e19c22b74d3a10c573223b2d757bfc65082acea84a6cf56af090ab8e06c66",
+  "git_commit": "ba6bf13279d92b8bef499457c92ad8a376bb036c",
+  "code_source_path": "experiments/rank_error_audit_20261202/audit.py",
+  "kernel_slug": "develuse/casmi26-rank-error-audit-20261202",
+  "kernel_version": 1,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "public_lb_score": null,
+  "validation_protocol": "Exact source/artefact hashes, grouped diagnostics; official score separate",
+  "notes": "13 rank26-60 cases; all8 class3 first truth-formula slot1;5 class3 groups no forward records. Cache cannot identify raw-generator misses."
+}

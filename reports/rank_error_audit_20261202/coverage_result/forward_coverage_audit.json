@@ -1,0 +1,428 @@
+{
+  "scope": "Issue36: inspect missing/zero forward predictions for frozen rank26-60 cases.",
+  "models": {
+    "ice": {
+      "records": 54478,
+      "nonnull_cos_records": 54432,
+      "field_names": {
+        "qid": 54478,
+        "gid": 54478,
+        "smiles": 54478,
+        "cos": 54478
+      },
+      "null_metadata_signatures": {
+        "{\"qid\": \"NP_NUCLJNSWZCHRKL_0|clean|class2|1528554\"}": 11,
+        "{\"qid\": \"NP_NUCLJNSWZCHRKL_0|clean|class3|1528554\"}": 11,
+        "{\"qid\": \"NP_FWEOQOXTVHGIFQ_0|clean|class2|1497730\"}": 2,
+        "{\"qid\": \"NP_FWEOQOXTVHGIFQ_0|clean|class3|1497730\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class2|1167893\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class2|1167894\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class3|1167893\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class3|1167894\"}": 2,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class2|1590657\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class2|1590658\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class3|1590657\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class3|1590658\"}": 3
+      }
+    },
+    "gl": {
+      "records": 47001,
+      "nonnull_cos_records": 46981,
+      "field_names": {
+        "qid": 47001,
+        "gid": 47001,
+        "smiles": 47001,
+        "cos": 47001
+      },
+      "null_metadata_signatures": {
+        "{\"qid\": \"NP_FWEOQOXTVHGIFQ_0|clean|class2|1497730\"}": 2,
+        "{\"qid\": \"NP_FWEOQOXTVHGIFQ_0|clean|class3|1497730\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class2|1167893\"}": 2,
+        "{\"qid\": \"NP_BHAUYHDLIURVPC_0|clean|class3|1167893\"}": 2,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class2|1590657\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class2|1590658\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class3|1590657\"}": 3,
+        "{\"qid\": \"NP_LXJXRIRHZLFYRP_0|clean|class3|1590658\"}": 3
+      }
+    }
+  },
+  "cases": {
+    "NP_QZAXKZRZMAXPSF_0|clean|class3": {
+      "key": "QZAXKZRZMAXPSF",
+      "cls": "class3",
+      "baseline_rank": 36,
+      "ice": {
+        "query_records": 60,
+        "query_nonnull_records": 60,
+        "query_zero_records": 0,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_QZAXKZRZMAXPSF_0|clean|class3|1445307",
+            "gid": "NP_QZAXKZRZMAXPSF_0|clean|class3",
+            "cos": 0.18159528987810775
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 60,
+        "query_nonnull_records": 60,
+        "query_zero_records": 0,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_QZAXKZRZMAXPSF_0|clean|class3|1445307",
+            "gid": "NP_QZAXKZRZMAXPSF_0|clean|class3",
+            "cos": 0.115891825462901
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_YAHNGTQFNICUIJ_0|clean|class3": {
+      "key": "YAHNGTQFNICUIJ",
+      "cls": "class3",
+      "baseline_rank": 46,
+      "ice": {
+        "query_records": 180,
+        "query_nonnull_records": 180,
+        "query_zero_records": 0,
+        "truth_records": 3,
+        "truth_samples": [
+          {
+            "qid": "NP_YAHNGTQFNICUIJ_0|clean|class3|2533415",
+            "gid": "NP_YAHNGTQFNICUIJ_0|clean|class3",
+            "cos": 0.2216306194629589
+          },
+          {
+            "qid": "NP_YAHNGTQFNICUIJ_0|clean|class3|2533421",
+            "gid": "NP_YAHNGTQFNICUIJ_0|clean|class3",
+            "cos": 0.1957661046348447
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 180,
+        "query_nonnull_records": 180,
+        "query_zero_records": 0,
+        "truth_records": 3,
+        "truth_samples": [
+          {
+            "qid": "NP_YAHNGTQFNICUIJ_0|clean|class3|2533415",
+            "gid": "NP_YAHNGTQFNICUIJ_0|clean|class3",
+            "cos": 0.23503542879544492
+          },
+          {
+            "qid": "NP_YAHNGTQFNICUIJ_0|clean|class3|2533421",
+            "gid": "NP_YAHNGTQFNICUIJ_0|clean|class3",
+            "cos": 0.17956258838406308
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_JKGHDBJDBRBRNA_0|clean|class3": {
+      "key": "JKGHDBJDBRBRNA",
+      "cls": "class3",
+      "baseline_rank": 35,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_LEXWWQVRWFGKCF_0|clean|class2": {
+      "key": "LEXWWQVRWFGKCF",
+      "cls": "class2",
+      "baseline_rank": 38,
+      "ice": {
+        "query_records": 120,
+        "query_nonnull_records": 120,
+        "query_zero_records": 0,
+        "truth_records": 2,
+        "truth_samples": [
+          {
+            "qid": "NP_LEXWWQVRWFGKCF_0|clean|class2|2507691",
+            "gid": "NP_LEXWWQVRWFGKCF_0|clean|class2",
+            "cos": 0.27272709105578724
+          },
+          {
+            "qid": "NP_LEXWWQVRWFGKCF_0|clean|class2|2507692",
+            "gid": "NP_LEXWWQVRWFGKCF_0|clean|class2",
+            "cos": 0.14272048206151133
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 60,
+        "query_nonnull_records": 60,
+        "query_zero_records": 0,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_LEXWWQVRWFGKCF_0|clean|class2|2507691",
+            "gid": "NP_LEXWWQVRWFGKCF_0|clean|class2",
+            "cos": 0.3240277250360682
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_WVSDNSFUOYSLDY_0|clean|class3": {
+      "key": "WVSDNSFUOYSLDY",
+      "cls": "class3",
+      "baseline_rank": 56,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_RWYDRASBOZUJPY_0|clean|class2": {
+      "key": "RWYDRASBOZUJPY",
+      "cls": "class2",
+      "baseline_rank": 39,
+      "ice": {
+        "query_records": 60,
+        "query_nonnull_records": 60,
+        "query_zero_records": 0,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_RWYDRASBOZUJPY_0|clean|class2|1311234",
+            "gid": "NP_RWYDRASBOZUJPY_0|clean|class2",
+            "cos": 0.11121793557992095
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 60,
+        "query_nonnull_records": 60,
+        "query_zero_records": 0,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_RWYDRASBOZUJPY_0|clean|class2|1311234",
+            "gid": "NP_RWYDRASBOZUJPY_0|clean|class2",
+            "cos": 0.057669178305153515
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_VMLNPJDEXLLCQG_0|clean|class2": {
+      "key": "VMLNPJDEXLLCQG",
+      "cls": "class2",
+      "baseline_rank": 41,
+      "ice": {
+        "query_records": 118,
+        "query_nonnull_records": 118,
+        "query_zero_records": 108,
+        "truth_records": 2,
+        "truth_samples": [
+          {
+            "qid": "NP_VMLNPJDEXLLCQG_0|clean|class2|1337128",
+            "gid": "NP_VMLNPJDEXLLCQG_0|clean|class2",
+            "cos": 0.0
+          },
+          {
+            "qid": "NP_VMLNPJDEXLLCQG_0|clean|class2|1337129",
+            "gid": "NP_VMLNPJDEXLLCQG_0|clean|class2",
+            "cos": 0.0
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 59,
+        "query_nonnull_records": 59,
+        "query_zero_records": 46,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_VMLNPJDEXLLCQG_0|clean|class2|1337128",
+            "gid": "NP_VMLNPJDEXLLCQG_0|clean|class2",
+            "cos": 0.0
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_GPTPSPAFUZTDEG_0|clean|class2": {
+      "key": "GPTPSPAFUZTDEG",
+      "cls": "class2",
+      "baseline_rank": 26,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_BGHABCOWYJWZFY_0|clean|class2": {
+      "key": "BGHABCOWYJWZFY",
+      "cls": "class2",
+      "baseline_rank": 37,
+      "ice": {
+        "query_records": 59,
+        "query_nonnull_records": 59,
+        "query_zero_records": 2,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_BGHABCOWYJWZFY_0|clean|class2|2157872",
+            "gid": "NP_BGHABCOWYJWZFY_0|clean|class2",
+            "cos": 0.040535008070068754
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 59,
+        "query_nonnull_records": 59,
+        "query_zero_records": 3,
+        "truth_records": 1,
+        "truth_samples": [
+          {
+            "qid": "NP_BGHABCOWYJWZFY_0|clean|class2|2157872",
+            "gid": "NP_BGHABCOWYJWZFY_0|clean|class2",
+            "cos": 0.01571439516951865
+          }
+        ],
+        "query_null_examples": []
+      }
+    },
+    "NP_IPEXIFXOBNTVCE_0|clean|class3": {
+      "key": "IPEXIFXOBNTVCE",
+      "cls": "class3",
+      "baseline_rank": 32,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_SQBMPFCSSGSZFV_0|clean|class3": {
+      "key": "SQBMPFCSSGSZFV",
+      "cls": "class3",
+      "baseline_rank": 42,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_RQLZZCKGBZFETM_0|clean|class3": {
+      "key": "RQLZZCKGBZFETM",
+      "cls": "class3",
+      "baseline_rank": 37,
+      "ice": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    },
+    "NP_BDQONUUZFOYJFL_0|clean|class3": {
+      "key": "BDQONUUZFOYJFL",
+      "cls": "class3",
+      "baseline_rank": 45,
+      "ice": {
+        "query_records": 120,
+        "query_nonnull_records": 120,
+        "query_zero_records": 119,
+        "truth_records": 2,
+        "truth_samples": [
+          {
+            "qid": "NP_BDQONUUZFOYJFL_0|clean|class3|2157087",
+            "gid": "NP_BDQONUUZFOYJFL_0|clean|class3",
+            "cos": 0.0
+          },
+          {
+            "qid": "NP_BDQONUUZFOYJFL_0|clean|class3|2157088",
+            "gid": "NP_BDQONUUZFOYJFL_0|clean|class3",
+            "cos": 0.0
+          }
+        ],
+        "query_null_examples": []
+      },
+      "gl": {
+        "query_records": 0,
+        "query_nonnull_records": 0,
+        "query_zero_records": 0,
+        "truth_records": 0,
+        "truth_samples": [],
+        "query_null_examples": []
+      }
+    }
+  },
+  "limitations": "Missing prediction logs may not identify the upstream filtering reason; never equate no record with model failure."
+}
