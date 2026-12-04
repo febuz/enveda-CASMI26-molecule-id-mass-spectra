@@ -1,0 +1,22 @@
+{
+  "source_commit": "7f25a9a94507a9525d1df479662b55c8bf712631",
+  "source": "reports/leak_audit_20261204/leak_audit.json",
+  "source_sha256": "a55b07a3dcae9091f850fa190fab079eb3d8c77e4acc7551b881ffc4e5df0a22",
+  "A_shortcut": {
+    "dev_sel": {
+      "n": 2448,
+      "elimination_mrr25": 0.7634,
+      "random_mrr25": 0.215,
+      "share_sole_untrained": 0.4465
+    },
+    "blind": {
+      "n": 4944,
+      "elimination_mrr25": 0.7676,
+      "random_mrr25": 0.2238,
+      "share_sole_untrained": 0.4676
+    }
+  },
+  "B_label_rows": 24,
+  "author_interpretation_bus1555": "12/300 FRESHDEV identities and24/496label rows alias leak; spectrum-free blind baseline0.7676 on4944. Builder source readback, not a fresh independent rerun.",
+  "qualification": "Registry claims of complete FRESHDEV exclusion are not current proof of canonical alias exclusion. Require alias-safe manifests and unseen candidate pools/elimination negative control in future experiments. No inference of official test leakage or retroactive official-score correction."
+}

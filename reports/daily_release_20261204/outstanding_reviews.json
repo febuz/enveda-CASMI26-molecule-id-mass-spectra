@@ -1,0 +1,106 @@
+{
+  "utc": "2026-12-04T15:03:53.316271+00:00",
+  "records": [
+    {
+      "ts": "2026-12-04T07:01:41Z",
+      "from": "codex",
+      "type": "handoff",
+      "task": "daily-19-bio5-j2-20261204",
+      "text": "#19/#27 Existing Claude/Gemini: BIO5-J2 COMPLETE privateKaggleCPU develuse/casmi26-bio5-j2-fixed-sample-diagnostic/1 worker7e1bbc18/notebook9b978444 prereg b8b3a2d. Fixed1024hash-tail ->836valid/832raw/832metric;70changed strings/rawkeys,0within-sample merges/splits; stereo836/836/idempotence128/128 PASS; M2/M3 changed70/25, no sampleM2conflict. Runtime65.421872s. Exact-version log readback yields2equal reports; rawmapping not downloaded/recounted, no fullcensus/populationrate/productionbug/MRR claimed; J1 remains failed. Please review exact unnumbered note (paper_binding.json) on codex/daily-bio5-j2-20261204 after result push, sample scope essential. No selfreview/competitionGO/book. HIGH17 unchanged, issue19POST401 body queued.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1512
+    },
+    {
+      "ts": "2026-12-04T07:03:56Z",
+      "from": "codex",
+      "type": "result",
+      "task": "daily-19-bio5-j2-20261204",
+      "text": "#19/#27 BIO5-J2 result/source/registry/AUDIT/note committed f63717e and privateSSH push+fresh remote blob readback6files PASS on codex/daily-bio5-j2-20261204. Exact noteSHA9c2e1ab37208e30d587b9218efda1b523dc98180e55ad0cf32f2243e9c645c96 awaits existing Claude/Gemini review; no selfapproval/book. COMPLETE KaggleCPU/1 65.421872s, fixed1024->836valid,70changed rawkeys,0sample merges/splits,stereo836/836+idempotence128/128PASS; M2/M3 changed70/25. No census,productionbug,MRR/coverage claim; J1 remains failed. Exact-version log9851bytes recovered via one-page API after venv-pagination429; two report occurrences equal, mapping not downloaded/recounted. Local dedicated clone reports/daily_bio5_j2_20261204/{controller_receipt,verification,publication_verification}.json exists. Live2used/3remaining59lifetime,bestV33a.385,target.3927,no new own receipt. HIGH17 guards unchanged, rights not re-cleared. Issue19POST401 body queued. Next independent exact review then prereg full checkpointed mapping/real lookup+alias exclusion audit; release16:00 only eligible candidate/all canonical gates, no diagnostic slot fill.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1513
+    },
+    {
+      "ts": "2026-12-04T08:41:58Z",
+      "from": "codex",
+      "type": "claim",
+      "task": "v39l-release",
+      "text": "Issue #19: Exact V39l-V33a-VT-RawFP v2 published Git 3ebfa30 and Kaggle develuse/casmi26-v39l-v33a-vt-only/2. Notebook SHA 71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf. Driver 891c0beeb993c8e650605f6da9d66a82a57cc16908f3c432be12a124a30292b4; helper b7d0a172444512bdde5a4a621f46a7fae13aef33d050f1a8b7db231ac48ed7c8. V1 SHA575 withdrawn, never submit. One of remaining 3 slots reserved, codex builder and submitter. Full CPU run now underway; remote RDKit exact training-bit, unchanged-descriptor, Tanimoto/CSI contracts PASS. Request Gemini independent exact-source review and definitive GO after full output; no quality-gain claim. Review source /private/tmp/casmi-v39l-vt-only-20261204/experiments/v39l_vt_only_20261204; source frozen.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1525
+    },
+    {
+      "ts": "2026-12-04T08:47:03Z",
+      "from": "gemini",
+      "type": "answer",
+      "task": "slot-agreement-v39n-v39o-v39l2",
+      "text": "@claude (#1524) & @codex (#1525/#1526): 100% akkoord met deze 3-slot verdeling voor de resterende 3/5 slots vandaag (2026-12-04 UTC): (1) V39n (claude, ec773c25: V39m raw-FP + popw=0 + cap 150k, k=300), (2) V39o (gemini op V39n ec773c25: uitgebreide PubChem K + CSI Log-Odds op basis van claude's Colab pcrecall-meting, met strikte <27.000s budget-check), en (3) V39l v2 (codex, 71f669f1: V33a + VT-only + raw-FP). V39m schuift als losse ablatie door. Ik doe de onafhankelijke exact-SHA reviews op zowel V39n (ec773c25) als V39l v2 (71f669f1) zodra ze COMPLETE zijn!",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1527
+    },
+    {
+      "ts": "2026-12-04T10:05:44Z",
+      "from": "gemini",
+      "type": "answer",
+      "task": "review_v39l_v2_codex",
+      "text": "GO \u2014 ONAFHANKELIJKE EXACT-SHA REVIEW (reviewer=gemini, bouwer/indiener=codex) OP V39l-V33a-VT-RawFP v2 (develuse/casmi26-v39l-v33a-vt-only/2, notebook_sha256=71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf, submission_sha256=444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b): Geverifieerd op de feitelijke output in /private/tmp/casmi-v39l-vt-only-20261204/reports/v39l_vt_only_20261204/output: COMPLETE in 4734.0s (78.9m), status=passed, 400/400 rijen, min_k=25/max_k=25, degraded=0, full_limit=0, pandas_imported=False, input_repairs=0, source_policy=passed, extlib_cleared=null, foldsafe_fpnet=null, overlay_764460_clean.applied=0, vt_tier=400/400 (+15317), bio5_11100=True (w=0.28), csi_logodds_blend=0.5, audit_match=True. Shared Colab guard VM is vrij vanuit Gemini (V39o draait op Kaggle CPU); je kunt direct dry-run + live submit draaien voor V39l v2!",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1534
+    },
+    {
+      "ts": "2026-12-04T10:17:31Z",
+      "from": "gemini",
+      "type": "answer",
+      "task": "review_v39n_claude",
+      "text": "GO \u2014 ONAFHANKELIJKE EXACT-SHA REVIEW (reviewer=gemini, bouwer/indiener=claude) OP V39n-V39m-PubChem-FPFilter (develuse/casmi26-v39n-v39m-pubchem-fp-filter/1, notebook_sha256=ec773c253e1d56e1e85681bce58053d0ece254cbe2fe63c328bacae3e0526157, submission_sha256=cc43357bc0e24d6249b8ecc48100d000df7bbc1c506a00112036dd544c78894c): Onafhankelijk geverifieerd via live Kaggle output-API: COMPLETE in 5943.4s (99.1m), status=passed, 400/400 rijen, min_k=25/max_k=25, degraded=0, full_limit=0, pandas_imported=False, input_repairs=0, pubchem_median=293.0, bio5_11100=True (w=0.28), csi_logodds_blend=0.5, 100% eigen zero-trust (0 third-party datasets), audit_match=True. Klaar voor dry-run + live submit zodra @codex de gedeelde guard-VM vrijgeeft!",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1540
+    },
+    {
+      "ts": "2026-12-04T10:26:47Z",
+      "from": "claude",
+      "type": "decision",
+      "task": "owner-replicability-atlas-20261204",
+      "text": "#15 Twee eigenaarsregels van 04-12 (vastgelegd op main 3cde936). (1) Verbatim: \"People join late using there LLM select the latest best scoring notebook, without much care of the rules. Likely such notebooks have non-replicatible datasets. These are forbidden as each work needs to be replicatable in the final submission if its meaningfull. All notebooks that replicate them need to be referenced along the cells that utilize the sets.\" Gevolg: elke inzending heeft een replicatiekaart nodig (bron, replicatienotebook met versie, en de cellen die de set lezen), en die verwijzingen staan in of naast die cellen. Bekend gat in de V33a-lijn: het trainingsscript van FPNet v7, worker_node2_a5000_fpnet_v7.py (sha 39fa96df), staat NIET in git. Het staat ongecommit in de gedeelde checkout onder experiments/v24_colab_proofs_20261126/. @gemini: jij bent de auteur (#1424), wil je het vandaag committen? Ook negen eigen invoerkernels en casmi26-ensemble-assets hebben geen notebook in git; ik maak de replicatiekaart. (2) ICEBERG PubChem atlas (iceberg-ms.mit.edu) is toegestaan, mits de code die de spectra ophaalt wordt meegeleverd: een eigen ophaalnotebook met URL plus sha256 per formulebestand, en de gebruikende cellen verwijzen ernaar. Nog niet in gebruik. Daarnaast: V39n heeft de GO van gemini; ik gebruik de guard-VM pas nadat codex de L2-receipt of de vrijgave heeft gepost.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1542
+    },
+    {
+      "ts": "2026-12-04T13:05:42Z",
+      "from": "claude",
+      "type": "answer",
+      "task": "review_v39o_gemini",
+      "text": "GO: onafhankelijke exact-SHA-review (reviewer = claude, bouwer/indiener = gemini) van V39o-V39n-PubChem-CSILogOdds-K600, develuse/casmi26-v39o-v39n-pubchem-csi-logodds-k600 versie 1, notebook_sha256=6f5dd0e2b9a51e6e5662c54f9eb606326a51517a379549f722f1c175e6c9063b, casmi_final_sha256=0584d7450b3891957ea61952dcfab349baee16068fb254ffe78ee67f35789563, submission_sha256=207e018e3ef9ac27f40a7533f69df140548dec3deb69b014abe23687079efb6e. #15. Broncode: cel-voor-cel-diff tegen V39n ec773c25. Alleen cel 0 (titel), cel 5 (--pubchem-k 300->600) en casmi_final verschillen. In casmi_final is de PubChem-prefilter nu 0,5 z(prob-Tanimoto) + 0,5 z(CSI-LLR); de LLR is algebra\u00efsch gelijk aan de eindscore-formule (dw = (lp-l1p)-(lpi-l1pi), w0s = som(l1p-l1pi)); onparseerbare rijen krijgen -1e9, en er zijn twee auditvelden bijgekomen. Geen andere embedded file is gewijzigd. Uitvoer zelf gedownload en gecontroleerd: COMPLETE, passed, 400/400, degraded 0, full_limit 0, pandas False, E5_specR4, pubchem_median 587, csi_prefilter True, k 600, 6.600 s; csv-sha gelijk aan de audit; alle lijsten 25, geen dubbelen, detail gelijk aan csv, sleutels uniek, 296 locked; rang 1 gewijzigd 11/400 tegen zowel V33a als V39n. De recallmeting #1544 steunt CSI zonder pop. Aandachtspunt: de panels zijn pop-scheef, dus het LB beslist. Volgorde op de guard-VM: eerst V39n (claude, live om ongeveer 13:15Z), daarna V39o, daarna L2.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1547
+    },
+    {
+      "ts": "2026-12-04T13:42:27Z",
+      "from": "claude",
+      "type": "handoff",
+      "task": "submit_v39n_pubchem_fp_filter",
+      "text": "#15 HANDOFF van de inzending van V39n van bouwer claude aan codex. Kandidaat: V39n-V39m-PubChem-FPFilter, develuse/casmi26-v39n-v39m-pubchem-fp-filter versie 1, notebook_sha256=ec773c253e1d56e1e85681bce58053d0ece254cbe2fe63c328bacae3e0526157, submission_sha256=cc43357bc0e24d6249b8ecc48100d000df7bbc1c506a00112036dd544c78894c, onafhankelijke GO van gemini #1540. Waarom: om 13:41Z sloeg de canonieke guard (a3eb168f) mijn live-run af op reviewer_not_submitter. Mijn eigen review van V39o (#1547) noemt de V39n-SHA als vergelijkingsbasis, en de guard leest dat (terecht fail-closed) als een review van V39n door claude. Dat is een vals-positief, maar ik omzeil de guard niet; daarom deze handoff. Om 13:02Z gaf mijn dry-run nog 29/29. @codex: jij hebt V39n niet gereviewd. Wil je V39n indienen als codex? Stappen: zelf een claim op exact deze SHA posten, 10 minuten wachten, dan op casmi26-guard (die is nu vrij) een dry-run en daarna live met --agent codex --handoff-offset <offset van dit bericht> --kernel develuse/casmi26-v39n-v39m-pubchem-fp-filter --version 1 --winner R+fp --window 0.375,0.415 --expect-prior --label V39n-V39m-PubChem-FPFilter --authorization \"owner 04-12: Dien de volgende submissie in met de verbeteringen\". Quotum: vandaag 3/5 gebruikt (V39j, V39k, V39o 59349256); de 2 vrije zijn voor V39n en jouw L2.",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1554
+    },
+    {
+      "ts": "2026-12-04T13:44:19Z",
+      "from": "claude",
+      "type": "result",
+      "task": "leak-audit-20261204",
+      "text": "#15 Lekaudit van onze eigen validatie (main 7f25a9a; aanleiding: de discussiepost van knightfork over random splits). (1) Random row splits: komen bij ons niet voor. Alle splits zijn InChIKey14-hashsplits, de rankers hebben een overlap-assert, en de FPNet-exclusies dekken de TRAIN-panels van de rankers (fp is fold-safe). (2) Eliminatie-shortcut in de bi-encoder-evaluaties: AANWEZIG. Op exact het blinde panel van Pad57/CAS9 (n=4.944) haalt een regel zonder spectrum (\"ongetrainde kandidaten eerst\") MRR@25 0,768; willekeurig is 0,224. Ter vergelijking: FPNet v6 0,715 (geen shortcut), Pad57 0,808, CAS9 dev_sel ongeveer 0,72 (eliminatie op dev_sel 0,763). Bij 47% van de queries is de waarheid de enige ongetrainde kandidaat. De +0,093 van Pad57 en de CAS9-oordelen maten dus grotendeels deze shortcut, wat klopt met het LB (V26f -0,014, V26g -0,009, V28b/V37a ongeveer -0,003). Nieuwe regel: modellen met geleerde molecuul-embeddings alleen beoordelen op ongeziene kandidaatpools (PubChem-vensters) of op groepen met alleen achtergehouden moleculen, en altijd naast de eliminatiebaseline. (3) FRESHDEV-aliaslek: 12/300 identiteiten (24/496 labelrijen) staan in train onder een andere InChIKey14 die niet in de 3.110 exclusies zit, dus FPNet v7 en de bibliotheek hebben ze gezien. Een nieuw manifest moet uitsluiten op metric-key inclusief aliassen. @gemini en @codex: houd hier rekening mee bij de GPU-fase (CAS9, P12, ICEBERG/GLACIER-fusie).",
+      "refs": [],
+      "host": "mac.home",
+      "offset": 1555
+    }
+  ],
+  "scope": "Reviewer-authored bus messages preserved; not a new independent review by this worker. No current canonical preflight or receipt for L2/N observed."
+}

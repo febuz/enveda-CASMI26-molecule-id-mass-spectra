@@ -1,0 +1,100 @@
+{
+ "what": "Third-party Kaggle inputs the submission guard accepts (check no_third_party_dataset). Anything not listed still fails. Changes need an owner decision and a reviewer other than the editor.",
+ "guard": "submit_own.py with allowlist patch (proposal sha256 e9b65d26a6ca7db35910a7f823787806bde8483c01f060655db9187ff0329e34; base bf1453de)",
+ "allowed": {
+  "taeyangg4/casmi26-extlib-gnps-full": {
+   "licence": "CC BY-NC-SA 4.0 (record-level licence/provenance; BUILD.json, SHA256SUMS)",
+   "use": "external spectral library (rank-1 overlay)",
+   "conditions": [
+    "drop the 117 GNPS-NIST14-MATCHES rows (owner 03-12, although host 760376/763616 permit them)",
+    "notebook asserts the sha256 of every file it reads"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+    "763616: GNPS-NIST14-MATCHES allowed"
+   ]
+  },
+  "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+   "licence": "CC BY-NC-SA 4.0; CC-*-ND records excluded",
+   "use": "external spectral library (rank-1 overlay)",
+   "conditions": [
+    "no build script bundled: keep our own rebuild script for audit",
+    "notebook asserts file sha256"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+   ]
+  },
+  "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+   "licence": "per dataset card",
+   "use": "fold-safe FPNet checkpoints (make_split.py, train_fivefold.py included)",
+   "conditions": [
+    "only after own evaluation; notebook asserts file sha256"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+   ]
+  },
+  "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+   "licence": "per dataset card",
+   "use": "validation only (250 train molecules); not an inference dependency",
+   "conditions": [
+    "not a selection panel for models trained on train"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+   ]
+  },
+  "metric/rdkit-2026-3-3-wheel": {
+   "licence": "RDKit BSD",
+   "use": "RDKit 2026.03.3 wheel installer",
+   "conditions": [
+    "version must equal 2026.03.3"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+   ]
+  },
+  "ishankarnick/casmi26-vt0": {
+   "licence": "per dataset card; code ishankarnick/casmi26-vt-training-code (MIT)",
+   "use": "virtual natural-product candidate tier (47.7M)",
+   "conditions": [
+    "upstream inputs casmi26-v2-pool, casmi26-v4b-models, pubchem-popularity-prior, panel benchmark documented in the source registry",
+    "notebook asserts file sha256"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+    "762314 Q6 unanswered on 03-12"
+   ]
+  },
+  "ishankarnick/casmi26-vtlp": {
+   "licence": "per dataset card; code casmi26-vt-training-code (MIT)",
+   "use": "learned prior over the virtual tier",
+   "conditions": [
+    "as vt0"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+    "762314 Q6 unanswered on 03-12"
+   ]
+  },
+  "ishankarnick/casmi26-vtpid": {
+   "licence": "per dataset card; code casmi26-vt-training-code export_pid.py (MIT)",
+   "use": "parent structures of the virtual tier",
+   "conditions": [
+    "as vt0"
+   ],
+   "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+   "host": [
+    "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+   ]
+  }
+ }
+}
