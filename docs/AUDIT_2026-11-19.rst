@@ -7000,3 +7000,17 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * It is the third independent NO-GO for SSL-DreaMS (Proof 1, DreaMS-B, D2).
     * As pre-registered, this does not close C6 for ``embedding_model.ckpt``, which still has no host ruling.
   * **Limitation.** The non-MSG stratum equals "all": train has no ingest_lib for MassSpecGym (drug_plus, enveda-*, gnps, masaryk, massbank, mona, msdial, pluskal_ms2, riken, spectraverse).
+
+* *C11: query-side noise floor. NO-GO* (Claude, 04-12, 22:40 UTC; pre-registration c8f44cd; ``reports/c11_query_noise_20261205/``; issue #15).
+
+  * **Setup.** Library = production cap 3. Query peaks below f × base peak are dropped. Hiding on the metric key (as C6 D2). POOL n = 410. Paired bootstrap 2,000 draws, 90%.
+  * **Primary arm, f = 0.02, against production 0.005:**
+    * class 2: Δ **−0.0125** [−0.022, −0.003];
+    * class 3: Δ **−0.0143** [−0.024, −0.005];
+    * class 1: +0.006 [−0.001, +0.014].
+  * **Secondary arms:**
+    * f = 0.01: about 0 (class 2 −0.003, class 3 −0.002);
+    * f = 0.05: class 2 −0.039, class 3 −0.034.
+  * **TIMSDEV:** the same direction (class 2 −0.011 at f = 0.02).
+  * **Gate.** It is not met: class 2/3 lose more than 0.01 with lo90 < 0. No LB slot.
+  * **Reading.** The low-intensity peaks in timsTOF queries carry analog evidence. The production floor of 0.5% is the best of the floors tested, so noise filtering is not the lever.
