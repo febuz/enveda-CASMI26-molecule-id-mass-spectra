@@ -1,6 +1,12 @@
 Review GLACIER, ICEBERG en de PubChem-atlas
 ========================================
 
+Vervolg: de nieuwe hoofdstuk131-werkversie is inmiddels gevonden en inhoudelijk
+gereviewd, met besluit wijzigingen nodig. Zie REVIEW_H131_2026-12-04.rst en
+H131_CORRECTIETEKST_2026-12-04.rst; bronSHA650ff843. Een nieuwe volledige
+paperexport blijft nog te controleren. Onderstaande eerste review behoudt
+haar oorspronkelijke scope van de beschikbare PDF van3 december.
+
 Status en beoordeelde versie
 ---------------------------
 
