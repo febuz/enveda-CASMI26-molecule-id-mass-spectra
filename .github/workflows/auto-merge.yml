@@ -1,0 +1,67 @@
+name: Auto-merge PRs to main
+# Owner 05-12: "zorg dat pull requests automatisch op worden gelost, het heeft prioriteit ze naar main te brengen".
+# Merges every open, non-draft PR into main once GitHub reports it MERGEABLE and all its checks have passed.
+# Skipped (labelled, retried on the next run): drafts, label no-automerge, merge conflicts, failing or pending checks,
+# and PRs that change the canonical guard files (submit_own.py / submission_guards.py: colab_guard refuses a guard whose
+# hash is not the canonical one, so those changes stay an owner decision).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+  workflow_run:
+    workflows: ["CAS9 CPU inference quarantine"]
+    types: [completed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge every ready PR into main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          REPO = os.environ['REPO']
+          PROTECTED = {'experiments/final_notebook/submit_own.py', 'experiments/final_notebook/submission_guards.py'}
+          OK = {'SUCCESS', 'NEUTRAL', 'SKIPPED'}
+          SELF = 'Auto-merge PRs to main'
+          def gh(*a, check=True):
+              r = subprocess.run(['gh', *a, '--repo', REPO], capture_output=True, text=True)
+              if check and r.returncode:
+                  print('gh error:', ' '.join(a[:3]), r.stderr.strip()[:300])
+              return r
+          def label(n, name, color):
+              gh('label', 'create', name, '--color', color, '--force', check=False)
+              gh('pr', 'edit', str(n), '--add-label', name, check=False)
+          prs = json.loads(gh('pr', 'list', '--base', 'main', '--state', 'open', '--limit', '100', '--json', 'number,isDraft,labels,title').stdout or '[]')
+          for pr in sorted(prs, key=lambda p: p['number']):
+              n = pr['number']; labels = {l['name'] for l in pr['labels']}
+              if pr['isDraft'] or 'no-automerge' in labels:
+                  print(f'#{n}: skipped (draft or no-automerge)'); continue
+              d = json.loads(gh('pr', 'view', str(n), '--json', 'mergeable,mergeStateStatus,statusCheckRollup,files').stdout or '{}')
+              files = {f['path'] for f in d.get('files', [])}
+              if files & PROTECTED:
+                  label(n, 'needs-owner-guard-review', 'B60205'); print(f'#{n}: changes canonical guard files, left for the owner'); continue
+              if d.get('mergeable') == 'CONFLICTING':
+                  label(n, 'needs-conflict-resolution', 'FBCA04'); print(f'#{n}: merge conflict'); continue
+              if d.get('mergeable') != 'MERGEABLE':
+                  print(f'#{n}: mergeability {d.get("mergeable")}, retry later'); continue
+              checks = [c for c in d.get('statusCheckRollup') or [] if c.get('workflowName') != SELF]
+              pending = [c for c in checks if (c.get('status') or 'COMPLETED') != 'COMPLETED' or (c.get('state') in ('PENDING', 'EXPECTED'))]
+              failing = [c for c in checks if c not in pending and (c.get('conclusion') or c.get('state') or 'SUCCESS') not in OK]
+              if pending:
+                  print(f'#{n}: {len(pending)} check(s) pending, retry later'); continue
+              if failing:
+                  label(n, 'checks-failing', 'D93F0B'); print(f'#{n}: failing checks', [c.get('name') or c.get('context') for c in failing]); continue
+              r = gh('pr', 'merge', str(n), '--merge', check=False)
+              print(f'#{n}: merge rc={r.returncode}', (r.stdout + r.stderr).strip()[:300])
+          PY
