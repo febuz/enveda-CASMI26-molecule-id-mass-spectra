@@ -104,8 +104,7 @@ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
         cosine = .5*(1+np.cos(np.pi*min(steps, recipe['steps'])/recipe['steps']))
         optimizer.param_groups[0]['lr'] = config['learning_rate']*warm*cosine
         optimizer.zero_grad(set_to_none=True)
-        with torch.autocast(device_type='cuda', dtype=torch.float16):
-            loss = F.binary_cross_entropy_with_logits(model(*inputs), target)
+        loss = F.binary_cross_entropy_with_logits(model(*inputs).float(), target.float())
         if not torch.isfinite(loss):
             # Claude 05-12: a forward overflow on one fp16 batch is not divergence; skip the batch like an overflowed
             # backward. Only a run of MAX_CONSECUTIVE_SKIPS nonfinite steps of either kind is fatal.
@@ -113,17 +112,19 @@ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
             if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
                 raise FloatingPointError('nonfinite FP training loss in %d consecutive steps' % consecutive_skips)
             continue
-        scaler.scale(loss).backward(); scaler.unscale_(optimizer)
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
         if not torch.isfinite(norm):
             # Normal in fp16: the backward pass overflowed at the current loss scale. scaler.step skips this
             # step and scaler.update halves the scale. Only a run of skipped steps is fatal. (The first campaign
             # of 05-12 stopped on the old raise at step ~19,100, one growth interval after the scale reached 2**25.)
             skipped += 1; consecutive_skips += 1
+            scaler.update()
             if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
                 raise FloatingPointError('nonfinite gradient in %d consecutive steps' % consecutive_skips)
-        else:
-            consecutive_skips = 0
+            continue
+        consecutive_skips = 0
         scaler.step(optimizer); scaler.update(); steps += 1
         if steps % 100 == 0:
             now = time.monotonic()
