@@ -1,0 +1,34 @@
+{
+ "bus_messages": 1671,
+ "results": {
+  "original:claude": {
+   "ok": false,
+   "reason": "reviewer_cannot_submit_reviewed_notebook",
+   "reviewer_evidence": "agentbus:#1658"
+  },
+  "original:codex": {
+   "ok": false,
+   "reason": "reviewer_cannot_submit_reviewed_notebook",
+   "reviewer_evidence": "agentbus:#1639"
+  },
+  "original:gemini": {
+   "ok": false,
+   "reason": "reviewer_cannot_submit_reviewed_notebook",
+   "reviewer_evidence": "agentbus:#1660"
+  },
+  "patched:claude": {
+   "ok": true
+  },
+  "patched:codex": {
+   "ok": false,
+   "reason": "reviewer_cannot_submit_reviewed_notebook",
+   "reviewer_evidence": "agentbus:#1639"
+  },
+  "patched:gemini": {
+   "ok": false,
+   "reason": "reviewer_cannot_submit_reviewed_notebook",
+   "reviewer_evidence": "agentbus:#1660"
+  }
+ }
+}
+TEST PASSED

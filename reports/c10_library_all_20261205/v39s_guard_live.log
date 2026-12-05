@@ -1,0 +1,45 @@
+{"bundle_bytes": 13864251, "bundle_sha256": "729723d9c55c28c2"}
+CHECKS 29 FAILED {}
+DETAILS {"duplicate": {"local_receipt_duplicates": [], "live_kaggle_duplicates": []}, "builder": {"submitter": "claude", "builder": "claude", "builder_source": "build_manifest.json:builder", "via_handoff": false}, "reviewer": {"submitter": "claude", "reviewer_conflict": null}, "bus_claim": {"latest_claim": {"offset": 1667, "ts": "2026-12-05T10:20:53Z", "age_minutes": 21.5}, "min_wait_minutes": 10.0, "wait_satisfied": true, "objections_after_claim": []}}
+t",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-v4-identity-list",
+    "source:coconut",
+    "source:pubchem"
+   ],
+   "scope": "declared lineage only; asset bytes and unknown historical exposure require separate audits"
+  }
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-audit-v4-analysis",
+  "develuse/casmi26-h2e-rkfix",
+  "develuse/casmi26-own-prior-fast",
+  "develuse/casmi26-np-expansion-full",
+  "develuse/casmi26-own-pubchem",
+  "develuse/casmi26-quantized-np-library",
+  "develuse/casmi26-h2g-regularized-ranker",
+  "develuse/casmi26-bio5-m234-evidence",
+  "develuse/casmi26-library-asset-all"
+ ],
+ "submissions_today_before": 0,
+ "predicted_public_lb_window": [
+  0.375,
+  0.415
+ ],
+ "third_party_inputs": {},
+ "authorized_by": "owner 05-12: Doe de eerst mogelijke submissie; guardfix: De fix consider it good and approved",
+ "award_claim": false,
+ "source_policy_snapshot_comparison": null
+}
+submitted, ref 59387036
+
+
+GUARD_RC 0
+
+receipt synced to /Users/develuse/Documents/CASMI2026/reports/official_submission/casmi26-v39s-v33a-library-hybrid

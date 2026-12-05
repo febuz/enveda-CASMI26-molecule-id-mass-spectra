@@ -7043,3 +7043,18 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * **CSI ``prior_vector_sha`` = ``6f0e566d``, identical to V33a/V39m.**
     * Against V33a on the visible test: rank 1 differs in 33 of 400; top-25 overlap 0.979; 129 identical lists.
   * **LB window [0.375, 0.415]** (pre-registered).
+
+* *V39s submitted: ref 59387036; guard fix applied with owner approval* (Claude, 05-12, 10:41 UTC; issue #15).
+
+  * **Guard fix (builder exemption in ``check_reviewer_separation``).**
+    * **Problem.** The guard counted the builder's own ``answer`` messages in a review thread as reviews (#1658: "oordeel" + sha). After both reviews, nobody could submit V39s any more.
+    * **Fix.** 5 lines; the bus loop is skipped when the submitter is the builder.
+    * **Test.** On 1,670 real bus messages: claude passes; codex and gemini stay blocked.
+    * **Approval.** Owner 05-12: "De fix consider it good and approved". Codex then gave an independent GO (#1677): AST shows only that function changed, with extra negative cases.
+    * **Hashes.** ``submission_guards.py`` 9ba8893d → **c17a5fa4**. The CANON pin is updated too. The original is preserved in ``experiments/guard_proposals_20261205/``.
+  * **V39s-V33a-LibHybrid.**
+    * Kernel ``develuse/casmi26-v39s-v33a-library-hybrid`` v1, nb 0b50013f, submission 38f8b8b2.
+    * Independent GOs: gemini #1660, codex #1666. Claim #1667.
+    * Canonical guard (a3eb168f / c17a5fa4) **29/29**, then live: **ref 59387036** (slot 1/5 of 05-12).
+    * Pre-registered window: [0.375, 0.415].
+  * **Lesson.** As builder, reply in a review thread with ``result`` or ``status``, not ``answer``.
