@@ -11121,5 +11121,26 @@
     "validation_protocol": "preregistered600groups300identities_fixed_V26e_top60_reusedDEV; no class1, no new inference, no holdout, no selection",
     "notes": "class3/nonMSG108:pool70/108=.648148;baselineMRR.231510;formula-slot oracle.643519. Oracle not deployable; not catalogue-black or official forecast. Small evidence arithmetic only on laptop; all data audit Kaggle CPU.",
     "updated_utc": "2026-12-02T17:52:37.999404+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-02T18:04:07.031692+00:00",
+    "git_commit": "6b8ff63f4373e0878daa85e9886965cb0850bb01",
+    "code_sha256": "cffbdf785bb5299b4db93bc7fd1ba6bc17b103accd22bf4382c8611b21973dae",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-02.two_slots.preparation_controller.v1",
+    "status": "node2_running_readonly_second_release_preparation",
+    "model": "none; bounded release preparation controller",
+    "local_tested": false,
+    "node2_tested": true,
+    "kaggle_tested": false,
+    "kernel_version": "candidate develuse/casmi26-v40a-v33a-adaptidf-fb50-fastv2/1; control develuse/casmi26-v33a-v26e-bio5-m23-fastv2/1",
+    "official_submission_requested": false,
+    "validation_protocol": "Local syntax only; remote node2 launch/readback verified; frozen source hash; no model training; only existing Kaggle output audits and control parity",
+    "notes": "Firstslot actual builderClaude receipt59265423 V36e1 source20309fe9,29/29 canonical checks, PENDING. Second target20:58UTC=21:58CET; selected builderGemini c1986746. Candidate/control RUNNING; final review/provenance/dryrun pending. Worker never submits; two additional slots preserved within this request.",
+    "updated_utc": "2026-12-02T18:04:07.031798+00:00"
   }
 ]
