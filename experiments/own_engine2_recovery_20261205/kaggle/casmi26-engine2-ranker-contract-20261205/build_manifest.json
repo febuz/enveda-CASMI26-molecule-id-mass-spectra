@@ -1,0 +1,26 @@
+{
+  "builder": "codex",
+  "purpose": "remote CPU software contract only",
+  "source_hashes": {
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "train.py": "4086713407dd6d6319db59ec3492db5c66a07b06e93872de5a3a67cc3d79d409",
+    "ranker.py": "f60b024c604ae6cc6621d8b9a6e41bf6a0598a4febe7de065a595535b74047ee",
+    "inference.py": "75647c86bb2264bf872a6bf7c2172ba9ae5df672d1956aa3e34faa7472b82338",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "vendor/NOTICE": "87ae85db3f7f84ec295f4f8ccde252ae47af5dd724ce5cd7b2bf98db9082e26e",
+    "vendor/LICENSE-SOURCE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "tests_claude/test_ranker_inference.py": "75ef9c3cbc0a5dd8f101c80a67932a5b8c6c84552ed894cbe04a5379652ec690",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+    "engine2_overflow_hardening_20261205/tests/make_synth.py": "e2cb46ede0075ed90cbb61a6b6742b61f4932758263abc72db7b819f386b1a6e",
+    "campaign_20261117/numeric_contract.py": "48f93bafacaf09f9498b27b66833a09df7658b128c1d9eb7a551ca35e3adb5c6",
+    "engine_fusion_20261205/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "notebook_sha256": "1c81683723d644726d2f0983fd3b101c4ac60638195c9150c8bcf78227381e17",
+  "synthetic_only": true,
+  "gpu_training_launched": false,
+  "official_submission": false,
+  "expected_terminal_marker": "ENGINE2_RANKER_CONTRACT_FINISHED"
+}
