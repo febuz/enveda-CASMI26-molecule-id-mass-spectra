@@ -10334,5 +10334,25 @@
     "notes": "CPU-only software contract passes; actual prepared91004 identities/6710bits; no trained checkpoint, full GPU test, ranker/inference integration, holdout quality result or official submission. Tiny random forward/backward proves API contract only. Actual Torch2.11.0+cpu/RDKit2026.03.3, source hashes match. Base-image sitecustomize wrapt warning captured in raw log; worker exits successfully.",
     "notebook_sha256": "b0e0cd20d4974e30a5b465df621cb6cdf7937b6eb8805074ab51887182b8a6a5",
     "updated_utc": "2026-12-05T10:37:44.466915+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-05T10:44:18.503250+00:00",
+    "git_commit": null,
+    "code_sha256": "98cf4b2847d0c5aa7504ff8d3d7de9d5914d01d6a4ca4cd69e4cadc278373099",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-05.engine2-full-fp-training",
+    "status": "published_source_before_GPU_launch",
+    "kernel_version": "develuse/casmi26-own-fp-train-20261205/1 (launch pending)",
+    "dataset_version": "develuse/casmi26-own-fp-prepare-20261204/1",
+    "model": "full512width/6layer/8head own single+merged FPNet",
+    "kaggle_tested": false,
+    "official_submission_requested": false,
+    "validation_protocol": "Prior CPU software/data contracts passed with actual91004identities/6710bits; unchanged runtime/train sources. One full GPU campaign now explicitly authorized by owner; actual GPU training/steps/results pending, no quality/holdout/score claim.",
+    "notes": "Full single24000/merged50000 step targets, per-phase7200s,total16200s caps; actual completed steps reported. Random initialization, exact metric-role/alias splits, no competitor weights, no duplicate Colab replay. Ranker/inference remain separate components.",
+    "updated_utc": "2026-12-05T10:44:18.503350+00:00"
   }
 ]
