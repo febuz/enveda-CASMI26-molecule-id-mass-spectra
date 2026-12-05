@@ -16,6 +16,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  checks: read
+  statuses: read
+  actions: read
 concurrency:
   group: auto-merge
   cancel-in-progress: false
