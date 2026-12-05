@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-01T18:50:27.547183+00:00",
+  "issue": 19,
+  "outcome": "waiting",
+  "own_submission_refs": [],
+  "observed_other_builder_refs": [
+    "59218818",
+    "59219019"
+  ],
+  "resolved_negative_ref": "59209792",
+  "baseline": 0.381,
+  "relative_two_percent_target": 0.38862,
+  "risk": "HIGH: issue17 guard divergence; no own ranked candidate",
+  "remote_readback_verified": true,
+  "paper_status": "review1191 additions in committed-source derivative; no new book",
+  "scope": "Evidence/source documentation only, no function/class/method modifications",
+  "next_step": "Reconcile pending scores, review chapter129 amendments at21:00, await a new remote validated own candidate; do not duplicate other builders",
+  "artifacts": {
+    "RESULTAAT.md": "38e41ec2edfc68028462b054016acaaeb6f12a53ea4b73c6d216a416ca841dc1",
+    "source_readback.json": "a7d9480607bbd823e4ae34d7c3845fed99229b85547674724097929ac8d69902",
+    "canonical_receipt_readback.json": "f173d6754748d7bcdd694e1d9a4e9c75a2eb1738f6e0f29ead3739176f788920",
+    "version_observations.json": "e2d8c96bcba7e86ff1aed9881766d15d16600059e8069dea0e2d40de22174ea5",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "issue_update.md": "38e41ec2edfc68028462b054016acaaeb6f12a53ea4b73c6d216a416ca841dc1",
+    "live_snapshot.json": "4e00b48ac957f482cc12af16ebffee35a28262c4f455ba53698946bed25a00fa",
+    "bus_readback.jsonl": "4707e5693c2b8adf669ca362349b68ec95ab757912aa78765fc8cec5b13b8b31",
+    "paper_handoff.json": "e2a28ec315a545bf37ff0ded0795a409eba93769c4d28961e1075aa1dc10cee3"
+  },
+  "validation": {
+    "csv_json_refs_and_score_status_match": true,
+    "original_chapter129_byte_prefix_preserved": true,
+    "new_runtime_or_model_tests": false,
+    "gitnexus": "No indexed symbol changes; FTS404 limitation; no production functions modified"
+  }
+}

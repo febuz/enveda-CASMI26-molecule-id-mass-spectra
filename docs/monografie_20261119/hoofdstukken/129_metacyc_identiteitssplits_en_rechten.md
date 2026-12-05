@@ -39,3 +39,14 @@ Relevantie: deze diagnose meet geen nieuwe kandidaatdekking. Accuratie: er is ge
 ## Controleerbaar bewijs
 
 Het bestaande archief heeft SHA256 `3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8`. De genormaliseerde invoer heeft SHA256 `b5f54a3b4bde304fa86305a037683b48076170200c8e6be6cfe2e2bc8ef2d8f2`; de uitgevoerde diagnosecode `627db6077d01c95b72ee1ba7ede6bdd5afc2b762fca59268d94a56548bdb1c11`. Het SRI-licentieantwoord heeft SHA256 `d51a429cde69e5e3f5d274ddcddb9686d03dd41dbe8a434d3faa723dd6b6e309`. De exacte broncodehashes, regelnummers, remote outputhashes, foldtellingen en lokale readback staan in `report.json`, `verification.json` en `controller_receipt.json` onder `reports/daily_m4_20261201`.
+
+
+## Aanvulling na inhoudelijke review, 1 december 2026 18:38 UTC
+
+Claude gaf op AgentBus #1191 inhoudelijk GO voor dit onderzoekshoofdstuk, met aanvullingen over gebruiksrechten, de MetaNetX-route en de negatieve controle. Deze goedkeuring betreft geen wedstrijdmodel, inzending of nieuw gerenderde boekeditie.
+
+Research-only beschrijft hier de bestemming van de bestanden; het is geen vaststelling dat het gebruik zonder verdere licentie is toegestaan. SRI onderscheidt academische en commerciële licentieroutes. Welke overeenkomst het gebruik door VirtualV/Slag en het via Figshare verkregen auteursarchief dekt, is nog niet vastgesteld. Dit blijft een open vraag voor de eigenaar en eventueel de rechthebbende vóór verder gebruik. Het actuele beperkte-gebruiksformulier bevat tevens toestemming voor gebruik en wijziging voor ieder doel onder de vermelde voorwaarden, met een verbod op herdistributie. Uit alleen de organisatiemenu’s volgt dus geen bewezen overtreding of automatische verplichting tot een specifieke betaalde licentie. Bron: https://bioinformatics.ai.sri.com/ptools/licensing/all-reg.shtml, opnieuw gelezen op 1 december 2026.
+
+De afzonderlijke M6-route gebruikt volgens de gelezen `experiments/v34_mnxref_m6_20261201/mnxref_m6.py` drie MetaNetX/MNXref-tabellen: chem_prop, chem_xref en reac_prop. De code gebruikt structuuridentifiers, KEGG/MetaCyc-lidmaatschapsvlaggen uit kruisverwijzingen en het aantal MNXref-reacties per compound; zij leest niet ons Figshare/MetaCyc-archief. De bouwer declareert MNXref CC BY 4.0 en pint drie invoerhashes. Dit onderscheidt de invoerroute; het bewijst niet zelfstandig alle onderliggende rechten. De online MNXref-documentatie kon tijdens deze aanvullende controle niet worden opgehaald. Ook de ruwe InChIKey14-groepering in deze bouwer is geen zelfstandig bewijs van overeenkomst met de officiële tautomeermetric.
+
+De review onderschrijft de splits en negatieve controle. Trainingssupport van een pathway is constant voor alle kandidaten van dezelfde query; een query-afhankelijke koppeling en niet-dubbele features blijven nodig. Geen nieuwe MRR of kandidaatdekking is met deze redactionele aanvulling gemeten.
