@@ -1,0 +1,54 @@
+{
+ "kernel": "develuse/casmi26-v39w-engine2-dryrun",
+ "version": 1,
+ "notebook_sha256": "4b71dbe04699610c5f15dc81e7bd090ad6dc69e6d6675410598264cd1a2b1c96",
+ "input": "develuse/casmi26-v39s-v33a-library-hybrid v1 output (submission sha 38f8b8b2...)",
+ "engine2": {
+  "molecules": 400,
+  "reranked": 400,
+  "abstain_no_spectrum": 0,
+  "abstain_no_query_mass": 0,
+  "candidates_unparsed": 0,
+  "key_mismatch_vs_main": 0,
+  "other_views_not_used": 198,
+  "engine2_top1_differs": 358,
+  "seconds": 169.7,
+  "definition": "Sv: mean logits over <=4 views of the first view group; score = contract feature 4 (prior-corrected LLR) with p_single=p_merged",
+  "single_step": 18000,
+  "hashes": {
+   "single.pt": "75c37c92c9d92d9738c746a5bc30c56b99b0a42fe88535f0dc41c7af8ca282a8",
+   "fp_bits.npy": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+   "bit_prior.npy": "6fc1d0c8754b0241c5850e9d3e2cc96fd52016234c1043506e7a38173d2736af",
+   "engine2_single_rerank.py": "dfcc116c94d773b6c8b5a7dfe098d3ea60bb16f9f75ee231ed4942168c129ace",
+   "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+   "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+   "engine2_single.csv": "f3b7729048456afa155cd4d8ad980d63714795fc7d3d036d39e880f0c50f6b36"
+  }
+ },
+ "fusion": {
+  "rule": "RRF 1/(3+r_main)+0.6/(3+r_eng2), top-25 distinct guard metric keys",
+  "prereg": "7804457",
+  "molecules": 400,
+  "short_lists": 0,
+  "eng2_only_slots": 0,
+  "rank1_from_eng2_only": 0,
+  "main_submission_sha256": "38f8b8b25f682535c1548cfaa0fe078c21ed240427146885d4b500cfaef138f2",
+  "eng2_csv_sha256": "f3b7729048456afa155cd4d8ad980d63714795fc7d3d036d39e880f0c50f6b36",
+  "fusion_cell_sha256": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+ },
+ "fused_submission_sha256": "8924fa537d39579148fb32b1e65735aa44300da0c82f75eea9b7a5b89428998c",
+ "main_submission_sha256": "38f8b8b25f682535c1548cfaa0fe078c21ed240427146885d4b500cfaef138f2",
+ "post_hoc_descriptives": {
+  "fused_top1_changed_vs_main": 54,
+  "fused_top1_from_main_rank": {
+   "0": 346,
+   "1": 35,
+   "2": 10,
+   "3": 7,
+   "4": 2
+  },
+  "lock_molecules": 389,
+  "engine2_rank_of_main_top1_at_0": 42,
+  "note": "descriptive only, no tuning; random expectation for rank 0 among 25 is 16/400"
+ }
+}
