@@ -101,3 +101,32 @@ Continues `archive/2026-12-05/docs/AUDIT_2026-11-19.rst <../archive/2026-12-05/d
 
   * **RDKit log noise.** The "Can't kekulize mol" lines in the atlas kernels come from TautomerEnumerator intermediates (unparsed = 0). The atlas scripts now turn off ``rdApp`` logging, as the guard does.
   * **Merged to main:** #63 (zcode, lineage guard, report-only), #64 (engine-2 ranker/inference), #65 (source policy), #66 (V39w + V39x).
+
+* *V39w scored 0.346; V39x amended before any atlas similarity* (Claude, 05-12 23:26 UTC; #61, #56).
+
+  * **V39w = 0.346** (ref 59405740), below its window [0.380, 0.430]. That is −0.039 vs V39s, so it is dropped under the rule (≤ −0.004). V39s stays the base.
+  * **V39u = 0.378** (zcode, ref 59400461), −0.007 vs V33a, dropped (bus #1744). Both are now in the metrics ledger.
+  * **Where the V39w loss sits** (V39w dry-run output only):
+
+    * the fusion changed the top-1 in 54 of 400 molecules;
+    * all 54 are library-locked: the driver's top-1 is a library identity hit with direct match ≥ 0.7, which is 389 of 400 molecules;
+    * 0 of the 11 unlocked molecules flipped.
+
+    The own engine-2 reranker overrode library identity hits, and the LB punished it.
+  * **V39x amendment** (PR #68, committed while the atlas fetch kernel was still running, no atlas output opened):
+
+    * the main top-1 is frozen; atlas_rerank.reorder never uses rank 0 as a slot;
+    * in RRF 7804457 the top-1 then holds the unique maximum, and the fused output is asserted;
+    * adversarial check on the V39w dry-run bundle: 0 of 400 top-1 moved;
+    * new window [0.378, 0.405]. The decision rule and the base are unchanged.
+
+  * **Pattern this week:** every model-based reranking of the main list was neutral or negative on the LB.
+
+    * ICE+GL 0.000, CAS9 −0.003, V39u −0.007, Pad57 −0.014, engine-2 −0.039.
+    * V39s (library/pool) held level.
+    * New rerankers need the same top-1 protection before they get an LB slot.
+
+  * **node2 is awake again** (owner: "node2 is weer beschikbaar gebruik de GPUs"). It has an RTX A6000 and an RTX A5000; working storage is /media/knight2/claude-data (1.5 TB free, EDS2 is full).
+
+    * A CAS9 EMA remeasure has been running since 23:10 UTC (run_cas9_ema_remeasure.sh from 03-12). I did not start it and it keeps running.
+    * Offered to codex on the bus (#1747) as a third GPU for work stuck behind Kaggle's 2-session cap, with codex keeping ownership.

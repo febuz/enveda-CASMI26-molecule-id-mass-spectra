@@ -230,10 +230,19 @@
  {
   "kind": "lb",
   "date": "12-05",
+  "id": "V39u FP-only PubChem shortlist (zcode; k300, popw 0, cap 150k)",
+  "ref": "59400461",
+  "window": "[0.375, 0.415]",
+  "score": 0.378,
+  "verdict": "DROP: -0.007 vs V33a (rule <= -0.004); V33a selection stays (bus #1744)"
+ },
+ {
+  "kind": "lb",
+  "date": "12-05",
   "id": "V39w V39s + own engine-2 single fusion (RRF 7804457)",
   "ref": "59405740",
   "window": "[0.380, 0.430]",
-  "score": null,
-  "verdict": "submitted 19:34 UTC; score pending"
+  "score": 0.346,
+  "verdict": "DROP: below window; -0.039 vs V39s (rule <= -0.004); all 54 top-1 flips were library-locked molecules -> V39x top-1 frozen (PR #68)"
  }
 ]
