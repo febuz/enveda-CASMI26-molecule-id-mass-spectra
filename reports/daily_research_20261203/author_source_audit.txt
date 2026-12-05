@@ -1,0 +1,74 @@
+MetaCyc/pathway_predictor/mlp_predictor.py sha256 7055266dbe1c575cde19901e5073d785920ab903c789647b9f43de11175ede17
+193             return h5file[features_key].attrs[ids_key].tolist()
+
+    def _train_test_split(self, train_indexes: np.ndarray | None, test_indexes: np.ndarray | None) -> tuple:
+        train_data_loader = MLPPredictor.CrossJoinTrainDataLoader(
+            self.h5file_path, left_key=self.pathway_features_key, right_key=self.compound_features_key,
+            indexes_to_labels_key=self.indexes_to_labels_key, indexes=train_indexes, device=self.device, batch_size=self.batch_size,
+229 
+    def _fit_and_predict(
+            self, train_test_split: tuple, save_model: bool = False, tracker: gput.Tracker | None = None,
+            **hyperparameters) -> PathwayPredictor.FitAndPredictResult:
+        train_data_loader, test_data_loader = train_test_split
+        if not os.path.isdir(self.model_dir):
+231             self, train_test_split: tuple, save_model: bool = False, tracker: gput.Tracker | None = None,
+            **hyperparameters) -> PathwayPredictor.FitAndPredictResult:
+        train_data_loader, test_data_loader = train_test_split
+        if not os.path.isdir(self.model_dir):
+            os.makedirs(self.model_dir)
+        file_name = f'{uuid.uuid1()}'
+MetaCyc/pathway_predictor/base_model.py sha256 d064e17af479384ae7a27e187f14168898d1a0d5cde65dd40d371bc7267fb221
+80 
+    @abc.abstractmethod
+    def _fit_and_predict(self, train_test_split: tuple, save_model: bool = False, **hyperparameters) -> FitAndPredictResult:
+        pass
+
+    @abc.abstractmethod
+88 
+    @abc.abstractmethod
+    def _train_test_split(self, train_indexes: np.ndarray | None, test_indexes: np.ndarray | None) -> tuple:
+        pass
+
+    def tune_hyperparameters(
+120                 trial.report(value=intermediate_score, step=i)
+            score: float | None = None
+            for i, train_test_split in enumerate(tqdm.tqdm(self._cross_validation(
+                    n_iterations=n_cv_iters, test_size=self.test_size, start_iter=start_iter), total=n_cv_iters - start_iter)):
+                result = self._fit_and_predict(train_test_split, **hyperparameters)
+                cv_score = PathwayPredictor._get_score(
+122             for i, train_test_split in enumerate(tqdm.tqdm(self._cross_validation(
+                    n_iterations=n_cv_iters, test_size=self.test_size, start_iter=start_iter), total=n_cv_iters - start_iter)):
+                result = self._fit_and_predict(train_test_split, **hyperparameters)
+                cv_score = PathwayPredictor._get_score(
+                    y_true=result.test_y_true, y_pred=result.test_y_pred, metric_func=matthews_corrcoef)
+                cv_score = 0.0 if cv_score is None else cv_score
+185         hyperparameters = self._load_hyperparameters()
+        start_iter = self.results_saver.get_cv_start_iter()
+        for i, train_test_split in enumerate(tqdm.tqdm(self._cross_validation(
+                n_iterations=n_cv_iters, test_size=self.test_size, start_iter=start_iter),
+                total=n_cv_iters - start_iter)):
+            i += start_iter
+189                 total=n_cv_iters - start_iter)):
+            i += start_iter
+            result = self._fit_and_predict(train_test_split, **hyperparameters)
+            test_y_true, test_y_pred = result.test_y_true.tolist(), result.test_y_pred.tolist()
+            scores_for_all = self._get_scores(
+                test_y_true=test_y_true, test_y_pred=test_y_pred, feature_id=ALL_IDS_KEY, feature_type=ALL_IDS_KEY, cv_iter=i)
+250     def train_final_model(self, track_resources: bool = True, n_expected_cores: int = 1) -> FitAndPredictResult:
+        hyperparameters = self._load_hyperparameters()
+        train_test_split = self._train_test_split(train_indexes=None, test_indexes=None)
+        tracker = gput.Tracker(n_expected_cores=n_expected_cores, time_unit='minutes') if track_resources else None
+        result = self._fit_and_predict(train_test_split, save_model=True, tracker=tracker, **hyperparameters)
+        if tracker is not None:
+252         train_test_split = self._train_test_split(train_indexes=None, test_indexes=None)
+        tracker = gput.Tracker(n_expected_cores=n_expected_cores, time_unit='minutes') if track_resources else None
+        result = self._fit_and_predict(train_test_split, save_model=True, tracker=tracker, **hyperparameters)
+        if tracker is not None:
+            resource_usage = pd.DataFrame({
+                'resource': ['ram', 'gpu_ram', 'cpu_utilization', 'gpu_utilization', 'compute_time'],
+277         for train_indexes, test_indexes in ms.StratifiedShuffleSplit(
+                n_splits=n_iterations, test_size=test_size, random_state=np.random.RandomState()).split(self.labels, self.labels):
+            yield self._train_test_split(train_indexes, test_indexes)
+
+
+def matthews_corrcoef(

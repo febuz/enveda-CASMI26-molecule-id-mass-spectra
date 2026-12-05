@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-03.research.M4-S1-spectral-pathway",
+  "status": "INSUFFICIENT_COHORT_NO_SCORING",
+  "model": "Fixed spectrum NN pathway transfer; precursor mass, degree-permutation and frequency controls preregistered but not scored",
+  "code_sha256": "bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910",
+  "git_commit": "548d03b81b312edf412f6adcef44bf7439c0074b",
+  "dataset_version": "Private research-only MetaCyc article27317163v1 + official competition train SHA9423f90e; exact hashes in prereg/report",
+  "kernel_version": null,
+  "local_tested": false,
+  "node2_tested": true,
+  "node2_runtime_seconds": 205.3671727660112,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "public_lb_score": null,
+  "private_lb_score": null,
+  "official_submission_requested": false,
+  "validation_protocol": "M4-S1 prereg five metric-group folds, raw/canonical alias exclusions, minimum100; only2 identities/8 spectra -> no scoring. Independent-process report/code hash readback PASS. Node2 only, RDKit2026.03.3, isolated no-pandas env.",
+  "notes": "Source-restricted pathway/spectrum overlap insufficient BEFORE exclusions (metadata-only readback); not a negative biological effect or CASMI MRR. No labels/spectra from NIST, no test/CONFIRM answers, no author training code. Research-only rights unresolved, no upload/model promotion. Runtime205.367s node2CPU; not competition throughput."
+}

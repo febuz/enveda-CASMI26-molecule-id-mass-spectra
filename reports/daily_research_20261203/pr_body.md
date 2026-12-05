@@ -1,0 +1,7 @@
+M4-S1 tests whether measured spectra can transfer pathway annotations across excluded chemical identities. The preregistered source cohort contains only 8 spectra from 2 identities (minimum 100), already before raw exclusions. The remote run stops without scoring, changing the cohort, building a competition notebook, or submitting. This is insufficient source coverage, not a negative biological effect.
+
+The evidence also recovers the actual BIO5 join: current authenticated generator code matches the recovered builder, and M2/M3 output hashes match V33a's pins. M3 aggregates any ligand pocket across linked enzymes; it does not verify binding of the target compound. Historical exact generator-version provenance and underlying MetaCyc redistribution rights remain unresolved.
+
+Validation: node2 CPU 205.367s, RDKit 2026.03.3, isolated environment without pandas; separate report/code hash and stopping-condition readback passed. No Kaggle/Colab validation or CASMI ranking effect. Official receipt observations, tracking.py registry entries, AUDIT and an unnumbered manuscript note are included. The note awaits independent content review; v74 is unchanged. HIGH issue #17 remains open.
+
+Preregistration occurred before execution at commit548d03b, retained under tag m4-s1-prereg-20261203. Both authors' AUDIT appends are preserved after rebase onto main. No shared uncommitted source is included. Issue #19.

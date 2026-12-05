@@ -1,0 +1,31 @@
+{
+  "source_path": "/Users/develuse/Documents/CASMI2026/experiments/biology_modules_20261124/adapters/build_bio5_m234_evidence.py",
+  "sha256": "e15cfe4a63d8520a36a13ba2d7850ff03330e57ef815ea114c0ec26bfc7ff7d0",
+  "git_state": "UNTRACKED in shared source_project; not copied or committed",
+  "scope": "Static recovered builder equals current authenticated generator embedded source. M2/M3 output hashes match V33a builder pins. Historical exact generator-version/output production chain is not reconstructed.",
+  "joins": [
+    {
+      "lines": "265-292",
+      "relation": "Rhea reaction SMILES to raw connectivity InChIKey14; no official tautomer canonicalization in smi_to_ik14 lines188-203"
+    },
+    {
+      "lines": "328-365",
+      "relation": "compound key -> reaction masters -> EC and reviewed Swiss-Prot IDs; first8 lexical enzyme representatives"
+    },
+    {
+      "lines": "370-398",
+      "relation": "prioritized enzymes -> AlphaFold/AlphaFill API metadata; bounded queries"
+    },
+    {
+      "lines": "400-453",
+      "relation": "per-compound aggregate across enzyme representatives; has_afill_pocket is total_transplants>0, no compound-specific ligand identity check in this aggregate"
+    }
+  ],
+  "interpretation": "Protein structural confidence and any transplanted ligand pocket are proxy evidence, not measured MS/MS or proof of target-compound binding. Static canonicalization gap is a hypothesis for future join audit, not a measured loss.",
+  "authenticated_current_generator_contains_exact_builder": true,
+  "generator_notebook_sha256": "26f6d02c7af2f85b1590e2f162f3d2075f762c6a99d4ddbf85c2797726aee4eb",
+  "pinned_outputs": {
+    "m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01"
+  }
+}

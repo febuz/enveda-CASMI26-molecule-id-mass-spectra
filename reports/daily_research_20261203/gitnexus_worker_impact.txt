@@ -1,0 +1,31 @@
+GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: "fts" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.
+{
+  "target": {
+    "id": "Function:experiments/daily_m4_20261203/spectral_bridge.py:m4_spectral_bridge",
+    "name": "m4_spectral_bridge",
+    "type": "Function",
+    "filePath": "experiments/daily_m4_20261203/spectral_bridge.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 0
+  },
+  "affected_processes": [],
+  "affected_modules": [],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "File:experiments/daily_m4_20261203/spectral_bridge.py",
+        "name": "spectral_bridge.py",
+        "filePath": "experiments/daily_m4_20261203/spectral_bridge.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

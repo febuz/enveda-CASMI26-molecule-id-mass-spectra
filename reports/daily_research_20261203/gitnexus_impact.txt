@@ -1,0 +1,173 @@
+GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: "fts" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.
+{
+  "status": "ambiguous",
+  "message": "Found 20 symbols matching 'run'. Use target_uid, file_path, or kind to disambiguate.",
+  "target": {
+    "name": "run"
+  },
+  "direction": "upstream",
+  "impactedCount": 0,
+  "risk": "UNKNOWN",
+  "candidates": [
+    {
+      "uid": "Function:platform_parity.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "platform_parity.py",
+      "line": 7,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:src/fragment_inference.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "src/fragment_inference.py",
+      "line": 23,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/next_release_20261124/dispatch.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/next_release_20261124/dispatch.py",
+      "line": 38,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/r3_e5_scale_20261129/r3_e5_retrain.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/r3_e5_scale_20261129/r3_e5_retrain.py",
+      "line": 67,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v33_bio5_m23_20261201/autopilot_v33.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v33_bio5_m23_20261201/autopilot_v33.py",
+      "line": 139,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v28b_cas9_x7_20261201/autopilot_v28b.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v28b_cas9_x7_20261201/autopilot_v28b.py",
+      "line": 139,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v34_mnxref_m6_20261201/autopilot_v34.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v34_mnxref_m6_20261201/autopilot_v34.py",
+      "line": 139,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v37_v33a_cas9_20261202/autopilot_v37.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v37_v33a_cas9_20261202/autopilot_v37.py",
+      "line": 143,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v32_class2_probes_20261201/autopilot_v32.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v32_class2_probes_20261201/autopilot_v32.py",
+      "line": 145,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v36_bio_iceglacier_20261202/autopilot_v36.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v36_bio_iceglacier_20261202/autopilot_v36.py",
+      "line": 143,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v35_iceberg_glacier_20261201/autopilot_v35.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v35_iceberg_glacier_20261201/autopilot_v35.py",
+      "line": 141,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/top3_efficiency_20261118/review_public_sources.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/top3_efficiency_20261118/review_public_sources.py",
+      "line": 112,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/generalization_20261118/competition_safe_inference.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/generalization_20261118/competition_safe_inference.py",
+      "line": 65,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v27f_v26e_e5refit_20261130/_extract/competition_safe_inference.py:run",
+      "name": "run",
+      "kind": "Function",
+      "filePath": "experiments/v27f_v26e_e5refit_20261130/_extract/competition_safe_inference.py",
+      "line": 65,
+      "score": 0.56
+    },
+    {
+      "uid": "Variable:experiments/node2_20261127/mlflow_sync.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/node2_20261127/mlflow_sync.py",
+      "line": 26,
+      "score": 0.5
+    },
+    {
+      "uid": "Variable:experiments/fpnet_20261119/make_colab_wm.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/fpnet_20261119/make_colab_wm.py",
+      "line": 69,
+      "score": 0.5
+    },
+    {
+      "uid": "Variable:experiments/fpnet_20261119/make_fpnet_jobs.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/fpnet_20261119/make_fpnet_jobs.py",
+      "line": 41,
+      "score": 0.5
+    },
+    {
+      "uid": "Variable:experiments/fresh_np_manifest/make_eval_shards.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/fresh_np_manifest/make_eval_shards.py",
+      "line": 32,
+      "score": 0.5
+    },
+    {
+      "uid": "Variable:experiments/generalization_20261118/make_safe_submission.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/generalization_20261118/make_safe_submission.py",
+      "line": 27,
+      "score": 0.5
+    },
+    {
+      "uid": "Variable:experiments/hybrid_campaign_20261123/launch_corrected_student.py:run",
+      "name": "run",
+      "kind": "",
+      "filePath": "experiments/hybrid_campaign_20261123/launch_corrected_student.py",
+      "line": 26,
+      "score": 0.5
+    }
+  ]
+}
