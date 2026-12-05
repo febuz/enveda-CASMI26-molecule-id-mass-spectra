@@ -10337,7 +10337,7 @@
   },
   {
     "recorded_utc": "2026-12-05T10:44:18.503250+00:00",
-    "git_commit": null,
+    "git_commit": "1038b61c70ddb9aa612094d869b118d554f68242",
     "code_sha256": "98cf4b2847d0c5aa7504ff8d3d7de9d5914d01d6a4ca4cd69e4cadc278373099",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -10345,14 +10345,15 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-05.engine2-full-fp-training",
-    "status": "published_source_before_GPU_launch",
-    "kernel_version": "develuse/casmi26-own-fp-train-20261205/1 (launch pending)",
+    "status": "actual_full_GPU_training_running",
+    "kernel_version": "develuse/casmi26-full-own-fp-training-20261205/1",
     "dataset_version": "develuse/casmi26-own-fp-prepare-20261204/1",
     "model": "full512width/6layer/8head own single+merged FPNet",
     "kaggle_tested": false,
     "official_submission_requested": false,
     "validation_protocol": "Prior CPU software/data contracts passed with actual91004identities/6710bits; unchanged runtime/train sources. One full GPU campaign now explicitly authorized by owner; actual GPU training/steps/results pending, no quality/holdout/score claim.",
-    "notes": "Full single24000/merged50000 step targets, per-phase7200s,total16200s caps; actual completed steps reported. Random initialization, exact metric-role/alias splits, no competitor weights, no duplicate Colab replay. Ranker/inference remain separate components.",
-    "updated_utc": "2026-12-05T10:44:18.503350+00:00"
+    "notes": "GPU accepted/running; actual CUDA initialization Torch2.11.0+cu130, CUDA13.0, TeslaT4. Two GPUs allocated; current trainer uses CUDA0 sequential single then merged. Actual live single step300/54.13s/loss.19282; no quality or completion claim. All source cells exact. Actual server slug differs from initial requested alias, mapped explicitly; no duplicate push. Standalone FP training explicitly authorized by owner; ranker/inference remain separate. Bounded read-only monitor captures small completion/error evidence; binaries stay remote.",
+    "updated_utc": "2026-12-05T10:49:03.534714+00:00",
+    "kernel_id": 149769773
   }
 ]
