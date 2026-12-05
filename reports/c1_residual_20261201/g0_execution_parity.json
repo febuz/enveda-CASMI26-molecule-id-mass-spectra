@@ -1,0 +1,21 @@
+{
+  "experiment": "C1-G0",
+  "status": "passed",
+  "checks": {
+    "frozen_driver_hash": true,
+    "expected_ids": true,
+    "all_ranked_keys_equal": true,
+    "all_ranked_smiles_equal": true,
+    "all_molecules": true,
+    "zero_degraded": true,
+    "no_full_limit": true,
+    "no_pandas_in_driver": true
+  },
+  "molecules": 12,
+  "changed_ranked_lists": [],
+  "driver_seconds": 731.7221642220001,
+  "reference_submission_sha256": "065b87673e28c6c49fd560a829dc476d2bb98deab4127d6bcc1efa1b66c65e21",
+  "score_scope": "execution-only sample subset; no MRR, no CAS9 quality claim; does not establish candidate-generation parity on masked development queries",
+  "new_model_enabled": false,
+  "official_submission": false
+}

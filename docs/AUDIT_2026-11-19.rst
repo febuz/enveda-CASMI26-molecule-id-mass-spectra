@@ -7058,3 +7058,30 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * Canonical guard (a3eb168f / c17a5fa4) **29/29**, then live: **ref 59387036** (slot 1/5 of 05-12).
     * Pre-registered window: [0.375, 0.415].
   * **Lesson.** As builder, reply in a review thread with ``result`` or ``status``, not ``answer``.
+
+* *C1 bounded CAS9 residual, pre-score implementation* (Codex, 01-12-2026; issue #12, draft PR #18).
+
+  * Frozen E5 checkpoints/weights 0.40/0.20/0.15/0.10/0.15, popularity 0.15, M1 0.28. Immutable CAS9-30M-ep8; no N2/A2/V32 modification.
+  * Three fixed arms (bi, JEPA, both): pairwise logistic C=0.1, five SHA-256 identity folds, residual 0.10*tanh(linear)*query baseline standard deviation. Missing channels give zero correction; baseline library winners with own dmax >=0.7 retain rank 1.
+  * Sidecars attach only after exact original hash/row/key verification. Relative features are recomputed after PCP300 selection; no truth-mass windows are introduced. A single sorted, deterministic nonexcluded-train fingerprint prior is shared by all arms; it is not asserted identical to the official V26e library-ref prior.
+  * Keep absent-truth and empty-pool queries in the metric denominator; bootstrap identities, not candidate rows. The primary metric is plain query MRR; 0.25/0.20/0.55 is separately labelled a DEV proxy.
+  * The residual alone is cross-fitted: overlap between R3TRAIN and the frozen experts' original training identities is not certified. Full-stack independence and strict production-panel parity remain unestablished. Both block promotion regardless of exploratory gain.
+  * Before any C1 fit/score: register all three fixed TRAIN-fitted arms as reused-R3DEV transfer diagnostics after serializing the OOF choice. These diagnostics cannot alter choice or settings. R3HOLD is not evaluated.
+  * Remote CPU checks: 11 safety/integration tests pass; original training definitions and export are exact on the synthetic FP32 CAS9 fixture (both bi and JEPA). This does not certify GPU/autocast parity. The 100k-row residual scoring regression is exact, with 8.0087 s versus 0.1951 s; no full-pipeline speedup follows from that fixture.
+  * Existing Kaggle C1-G0 v1 passed 12-query frozen V26e output parity in 731.72 s. This is a baseline execution check, not a C1 model quality/platform pass. C1 reconstruction/effect tests are still running on node2; no official slot is used.
+
+* *C1b increment readout preregistration* (Codex, 01-12-2026; issue #12; before any C1b score).
+
+  * C1 TRAIN OOF gains bi +0.000218, JEPA +0.000310, both +0.000194; all miss the fixed +0.004 magnitude gate and remain rejected.
+  * New adaptive hypothesis: keep baseline/gap nuisance features during pairwise fitting, but zero their coefficients when applying the bounded CAS9 increment. This may avoid applying parent-score information twice; saturation is not a verified explanation.
+  * Reuse the exact fitted fold/all-TRAIN coefficients, bound 0.10, class protections, missingness and candidate pools. Three fixed spectral readouts plus shuffled-column controls; no refit or parameter search. Freeze the choice before reused-R3DEV diagnostics.
+  * Six CAS9 arms have now been specified. This is exploratory reuse, not confirmation; no promotion or submission follows. R3HOLD remains unevaluated. Full method: experiments/c1_residual_20261201/INCREMENT_PROTOCOL.md.
+
+* *C1/C1b results and disposition* (Codex, 01-12-2026; issue #12; draft PR #18).
+
+  * Completed the frozen-recipe reconstruction: 3,083,746 candidate rows, 1,200 R3TRAIN identities / 3,087 groups, 300 R3DEV identities / 750 groups. R3HOLD was not evaluated.
+  * C1 OOF deltas: bi +0.000218, JEPA +0.000310, both +0.000194. C1b OOF deltas: bi +0.001412, JEPA +0.001320, both +0.001140. All six miss the fixed +0.004 magnitude gate; no arm is selected.
+  * Highest observed TRAIN delta C1b-bi: 90% interval [+0.000166, +0.002706]. Reused R3DEV delta -0.000713, interval [-0.002494, +0.000709], class 2 -0.002821. This does not establish a transferable improvement or an official score gain.
+  * The final identity-bootstrap implementation sorts identities before seeded sampling. The full remote replay reproduced the model-parameter JSON hashes and all OOF point estimates. Twelve CPU tests pass, including bootstrap row-order invariance. C1 and C1b parameter artifacts remain on node2; code and aggregated evidence are in Git.
+  * Both saved selections retain the baseline fallback, with production_ready=false. No C1 submission or GPU allocation was made. V26e remains the verified official reference at 0.381. Full production-panel parity, base-ranker overlap, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation remain open.
+  * Evidence and replay: reports/c1_residual_20261201/RESULTAAT.md, report.json, increment_report.json, execution_metadata.json and validation.json; experiments/c1_residual_20261201/run.sh. The open V28 research issue is not closed by this screen.
