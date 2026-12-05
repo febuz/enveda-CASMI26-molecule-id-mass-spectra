@@ -34,7 +34,7 @@ def main() -> None:
     own += sorted((HERE / "recovered_prepare").glob("*"))
     for path in own:
         if path.is_file():
-            files[str(path.relative_to(HERE))] = _read(path)
+            files["own_engine2_recovery_20261205/" + str(path.relative_to(HERE))] = _read(path)
     external = {
         "engine2_overflow_hardening_20261205/tests/make_synth.py": EXP
         / "engine2_overflow_hardening_20261205/tests/make_synth.py",
