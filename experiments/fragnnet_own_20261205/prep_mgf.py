@@ -68,6 +68,14 @@ def main():
     log(stage='select', identities=sel['mkey'].n_unique(), np_identities=len(ids_np & chosen), spectra=sel.height,
         adducts=dict(sel.group_by('adduct').len().iter_rows()), insts=dict(sel.group_by('inst').len().iter_rows()))
     rows = np.sort(sel['row_id'].to_numpy()); by_row = {r['row_id']: r for r in sel.iter_rows(named=True)}
+    # FraGNNet stage 02 drops every spectrum whose source FORMULA differs from the molecule formula; a missing FORMULA
+    # reads as 'NA' and would drop all spectra (pilot 05-12). Give the neutral molecular formula of the SMILES.
+    from rdkit import Chem
+    from rdkit.Chem import rdMolDescriptors
+    formula = {}
+    for s_ in set(sel['normalized_smiles'].to_list()):
+        m_ = Chem.MolFromSmiles(s_) if s_ else None
+        formula[s_] = rdMolDescriptors.CalcMolFormula(m_) if m_ is not None else None
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True); n = 0; off = 0
     with out.open('w') as fh:
         for b in pq.ParquetFile(a.train).iter_batches(batch_size=65536, columns=['ms2_mzs', 'ms2_normalized_intensities']):
@@ -80,6 +88,7 @@ def main():
                     fold = int(hashlib.sha256(r['mkey'].encode()).hexdigest(), 16) % 10 + 1
                     ce = r.get('collision_energy_ev'); ces = [c for c in (ce if isinstance(ce, list) else [ce]) if c is not None and np.isfinite(c)][:3]
                     fh.write('BEGIN IONS\n'); fh.write(f'TITLE=SPECTRAVERSE{int(r["row_id"])}\nFOLD={fold}\nSMILES={r["normalized_smiles"]}\n')
+                    if formula.get(r['normalized_smiles']): fh.write(f'FORMULA={formula[r["normalized_smiles"]]}\n')
                     fh.write(f'ADDUCT={r["adduct"]}\nIONMODE={"POSITIVE" if r["adduct"].endswith("+") else "NEGATIVE"}\nPRECURSOR_MZ={float(r["precursor_mz"]):.6f}\nMS_LEVEL=2\n')
                     if r['inst']: fh.write(f'INSTRUMENT_TYPE={r["inst"]}\n')
                     for j, c in enumerate(ces): fh.write(f'COLLISION_ENERGY_{j+1}={float(c):g} eV\n')
