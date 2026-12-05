@@ -29,10 +29,17 @@ def main(argv=None):
     a = ap.parse_args(argv); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
     _, chosen = atlas_adducts(a.test)
     detail = [json.loads(l) for l in Path(a.detail).read_text().splitlines() if l.strip()]
-    todo = sorted({(s, chosen[d['molecule_id']]) for d in detail if chosen.get(d['molecule_id']) for s in d['smiles']})
+    best = {}
+    for d in detail:
+        if chosen.get(d['molecule_id']):
+            for rank, s in enumerate(d['smiles']):
+                k = (s, chosen[d['molecule_id']]); best[k] = min(best.get(k, rank), rank)
+    hkey = lambda x: hashlib.sha256(f'{x[0]}|{x[1]}'.encode()).hexdigest()
     if a.limit:
-        todo = sorted(todo, key=lambda x: hashlib.sha256(f'{x[0]}|{x[1]}'.encode()).hexdigest())[:a.limit]
-    print(json.dumps({'structures': len(todo), 'requests': 2*len(todo), 'adducts': dict(Counter(x[1] for x in todo))}), flush=True)
+        todo = sorted(best, key=hkey)[:a.limit]
+    else:   # main rank first: if the time budget ends, only the deepest ranks stay unscored (they keep their main slot)
+        todo = sorted(best, key=lambda x: (best[x], hkey(x)))
+    print(json.dumps({'structures': len(todo), 'requests': 2*len(todo), 'adducts': dict(Counter(x[1] for x in todo)), 'by_best_rank': dict(sorted(Counter(best[x] for x in todo).items()))}), flush=True)
     records, stopped = [], False
     for i, (smi, ad) in enumerate(todo):
         for model in atlas_lib.MODELS:

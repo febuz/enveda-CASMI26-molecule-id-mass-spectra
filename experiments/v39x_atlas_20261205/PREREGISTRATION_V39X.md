@@ -28,6 +28,8 @@ The atlas carries predictions from NIST'23-trained weights, a far larger trainin
   * The server canonicalises via InChI and matches the InChIKey first block, so the lookup is stereo-agnostic.
   * It returns every collision energy, in eV.
   * A 403 means the structure is in the restricted NIST atlas; this is recorded and never requested further.
+* Order: each structure's best main rank first (pilot: 1.8 s per request, so the full set of ~19k requests takes about 11 h on one
+  connection). Whatever is not retrieved within the 11 h budget stays unscored and keeps its main slot.
 * One connection, sequential, a fixed delay, a generic user agent, and at most 3 attempts on 429/5xx.
 * Pairs: the molecular formulas of the V39s top-25 candidates, with each molecule's atlas adduct.
 * Exact raw bytes are kept (gzip), with sha256, UTC, response headers and counts.
