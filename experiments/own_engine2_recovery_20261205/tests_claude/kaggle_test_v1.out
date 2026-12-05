@@ -1,0 +1,82 @@
+{"spectra": 210, "identities": 105, "selected_bits": 40, "roles": {"train": 73, "ranker": 11, "dev": 15, "holdout": 6}, "isomer_groups": 26}
+{"stage": "ranker_done", "roles": {"ranker": {"queries": 11, "natural_recall": 1.0, "informative_queries": 3, "mean_pool_size": 1.55, "mrr25_all": 0.81818, "mrr25_conditional": 0.81818, "mrr25_informative": 0.33333, "top1_conditional": 0.72727}, "dev": {"queries": 15, "natural_recall": 1.0, "informative_queries": 4, "mean_pool_size": 1.27, "mrr25_all": 0.86667, "mrr25_conditional": 0.86667, "mrr25_informative": 0.5, "top1_conditional": 0.73333}, "holdout": {"queries": 6, "natural_recall": 1.0, "informative_queries": 2, "mean_pool_size": 1.33, "mrr25_all": 0.83333, "mrr25_conditional": 0.83333, "mrr25_informative": 0.5, "top1_conditional": 0.66667}}, "gap_pct": -5.93, "controls": {"mass_only": 0.86667, "tanimoto_single": 0.93333, "spectrum_shuffle": 0.86667, "random_expectation": 0.93333}, "beats_all_controls": false}
+{"stage": "ranker_done", "roles": {"ranker": {"queries": 11, "natural_recall": 1.0, "informative_queries": 3, "mean_pool_size": 1.55, "mrr25_all": 0.81818, "mrr25_conditional": 0.81818, "mrr25_informative": 0.33333, "top1_conditional": 0.72727}, "dev": {"queries": 15, "natural_recall": 1.0, "informative_queries": 4, "mean_pool_size": 1.27, "mrr25_all": 0.86667, "mrr25_conditional": 0.86667, "mrr25_informative": 0.5, "top1_conditional": 0.73333}, "holdout": {"queries": 6, "natural_recall": 1.0, "informative_queries": 2, "mean_pool_size": 1.33, "mrr25_all": 0.83333, "mrr25_conditional": 0.83333, "mrr25_informative": 0.5, "top1_conditional": 0.66667}}, "gap_pct": -5.93, "controls": {"mass_only": 0.86667, "tanimoto_single": 0.93333, "spectrum_shuffle": 0.86667, "random_expectation": 0.93333}, "beats_all_controls": false}
+{"stage": "ranker_done", "roles": {"ranker": {"queries": 11, "natural_recall": 1.0, "informative_queries": 3, "mean_pool_size": 1.55, "mrr25_all": 0.81818, "mrr25_conditional": 0.81818, "mrr25_informative": 0.33333, "top1_conditional": 0.72727}, "dev": {"queries": 15, "natural_recall": 1.0, "informative_queries": 4, "mean_pool_size": 1.27, "mrr25_all": 0.86667, "mrr25_conditional": 0.86667, "mrr25_informative": 0.5, "top1_conditional": 0.73333}, "holdout": {"queries": 6, "natural_recall": 1.0, "informative_queries": 2, "mean_pool_size": 1.33, "mrr25_all": 0.83333, "mrr25_conditional": 0.83333, "mrr25_informative": 0.5, "top1_conditional": 0.66667}}, "gap_pct": -5.93, "controls": {"mass_only": 0.86667, "tanimoto_single": 0.93333, "spectrum_shuffle": 0.86667, "random_expectation": 0.93333}, "beats_all_controls": false}
+{"stage": "engine2_inference", "molecules": 12, "abstain_library_lock": 1, "abstain_no_query_mass": 0, "abstain_no_spectrum": 0, "other_view_groups_not_merged": 0, "candidates_unparsed": 0, "key_mismatch_vs_main": 0, "reranked": 11, "min_keys": 25, "max_keys": 40, "short_of_25": 0, "device": "cpu", "seconds": 3.8, "feature_schema_sha256": "16023e2e45fc0b20f0b8a224461989ef612daaab6cde22651d775c721de83b0e"}
+{"stage": "engine2_inference", "molecules": 12, "abstain_library_lock": 1, "abstain_no_query_mass": 0, "abstain_no_spectrum": 0, "other_view_groups_not_merged": 0, "candidates_unparsed": 0, "key_mismatch_vs_main": 0, "reranked": 11, "min_keys": 25, "max_keys": 40, "short_of_25": 0, "device": "cpu", "seconds": 3.7, "feature_schema_sha256": "16023e2e45fc0b20f0b8a224461989ef612daaab6cde22651d775c721de83b0e"}
+{"stage": "engine_fusion", "rule": "RRF 1/(3+r_main)+0.6/(3+r_eng2), top-25 distinct guard metric keys", "prereg": "7804457", "molecules": 12, "short_lists": 0, "eng2_only_slots": 0, "rank1_from_eng2_only": 0, "submission_sha256": "4a3f9be7851f96c77ee3fb7009a49c5cbf61fa1538145ffcd717983186b79de1"}
+{
+ "neutral_mass_parity_max_abs": 0.0,
+ "ranker_trained": {
+  "roles": {
+   "ranker": {
+    "queries": 11,
+    "natural_recall": 1.0,
+    "informative_queries": 3,
+    "mean_pool_size": 1.55,
+    "mrr25_all": 0.81818,
+    "mrr25_conditional": 0.81818,
+    "mrr25_informative": 0.33333,
+    "top1_conditional": 0.72727
+   },
+   "dev": {
+    "queries": 15,
+    "natural_recall": 1.0,
+    "informative_queries": 4,
+    "mean_pool_size": 1.27,
+    "mrr25_all": 0.86667,
+    "mrr25_conditional": 0.86667,
+    "mrr25_informative": 0.5,
+    "top1_conditional": 0.73333
+   },
+   "holdout": {
+    "queries": 6,
+    "natural_recall": 1.0,
+    "informative_queries": 2,
+    "mean_pool_size": 1.33,
+    "mrr25_all": 0.83333,
+    "mrr25_conditional": 0.83333,
+    "mrr25_informative": 0.5,
+    "top1_conditional": 0.66667
+   }
+  },
+  "train_dev_gap_pct": -5.93,
+  "dev_controls": {
+   "mass_only": 0.86667,
+   "tanimoto_single": 0.93333,
+   "spectrum_shuffle": 0.86667,
+   "random_expectation": 0.93333
+  },
+  "dev_learned_all": 0.86667,
+  "beats_all_controls": false,
+  "best_iteration": 1
+ },
+ "ranker_untrained_models": {
+  "dev_controls": {
+   "mass_only": 0.86667,
+   "tanimoto_single": 0.93333,
+   "spectrum_shuffle": 0.86667,
+   "random_expectation": 0.93333
+  },
+  "dev_learned_all": 0.86667,
+  "beats_all_controls": false
+ },
+ "inference": {
+  "molecules": 12,
+  "reranked": 11,
+  "abstain_library_lock": 1,
+  "min_keys": 25,
+  "max_keys": 40,
+  "key_mismatch_vs_main": 0,
+  "seconds": 3.8,
+  "synthetic_mrr": 0.7153
+ },
+ "fusion": {
+  "molecules": 12,
+  "short_lists": 0,
+  "eng2_only_slots": 0,
+  "rank1_from_eng2_only": 0
+ },
+ "errors": "wrong fp_bits and missing column both raise"
+}
+ALL ENGINE2 RANKER/INFERENCE TESTS PASSED
