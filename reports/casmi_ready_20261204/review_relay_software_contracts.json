@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "actual_independent_1478",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "case": "forged_text",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "wrong_offset",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "case": "wrong_identity",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "scope": "Software validation against actual immutable AgentBus record; no guard activation or submission"
+}

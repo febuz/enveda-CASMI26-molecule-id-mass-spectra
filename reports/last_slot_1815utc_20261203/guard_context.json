@@ -1,0 +1,55 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:experiments/final_notebook/submit_own.py:main",
+    "name": "main",
+    "kind": "Function",
+    "filePath": "experiments/final_notebook/submit_own.py",
+    "startLine": 37,
+    "endLine": 86
+  },
+  "incoming": {},
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Function:experiments/final_notebook/submit_own.py:now",
+        "name": "now",
+        "filePath": "experiments/final_notebook/submit_own.py"
+      },
+      {
+        "uid": "Function:experiments/final_notebook/submit_own.py:pass_criteria",
+        "name": "pass_criteria",
+        "filePath": "experiments/final_notebook/submit_own.py"
+      },
+      {
+        "uid": "Function:experiments/final_notebook/submit_fusion.py:kernel_log",
+        "name": "kernel_log",
+        "filePath": "experiments/final_notebook/submit_fusion.py"
+      },
+      {
+        "uid": "Function:experiments/final_notebook/submission_policy_snapshot.py:validate_snapshot_policy",
+        "name": "validate_snapshot_policy",
+        "filePath": "experiments/final_notebook/submission_policy_snapshot.py"
+      },
+      {
+        "uid": "Function:experiments/final_notebook/source_policy.py:validate_sources",
+        "name": "validate_sources",
+        "filePath": "experiments/final_notebook/source_policy.py"
+      }
+    ]
+  },
+  "processes": [
+    {
+      "id": "proc_110_main",
+      "name": "Main → Visit",
+      "step_index": 1,
+      "step_count": 4
+    },
+    {
+      "id": "proc_288_main",
+      "name": "Main → Embedded_registry",
+      "step_index": 1,
+      "step_count": 3
+    }
+  ]
+}

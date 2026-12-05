@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "notebook_sha256": "35f897f1d757e89bf4045c15760967e7e2b8cfe2de4c1fa7faf83ce80b9b7038",
+  "driver_sha256": "76a1ffbea83fd857d1b80b70bc0dce98b4a4b4e729a0792a497a7ef270faab74",
+  "effective_aux_weight": 0.5,
+  "scope": "Remote synthetic software invariants on exact source, not a model-quality or hidden-score test. Uniform RRF preserves agreement; it does not pin nonlocked leaders under disagreement.",
+  "cases": [
+    {
+      "n": 3,
+      "case": "consensus",
+      "passed": true
+    },
+    {
+      "n": 3,
+      "case": "ties",
+      "passed": true
+    },
+    {
+      "n": 3,
+      "case": "invalid_fallback",
+      "passed": true
+    },
+    {
+      "n": 25,
+      "case": "consensus",
+      "passed": true
+    },
+    {
+      "n": 25,
+      "case": "ties",
+      "passed": true
+    },
+    {
+      "n": 25,
+      "case": "invalid_fallback",
+      "passed": true
+    },
+    {
+      "n": 80,
+      "case": "consensus",
+      "passed": true
+    },
+    {
+      "n": 80,
+      "case": "ties",
+      "passed": true
+    },
+    {
+      "n": 80,
+      "case": "invalid_fallback",
+      "passed": true
+    },
+    {
+      "n": 3,
+      "case": "library_lock_bypass",
+      "passed": true
+    },
+    {
+      "n": 80,
+      "case": "library_lock_bypass",
+      "passed": true
+    }
+  ]
+}

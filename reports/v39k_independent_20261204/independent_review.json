@@ -1,0 +1,15 @@
+{
+  "reviewer": "codex",
+  "reviewer_agent_id": "codex:/root (current reviewer; AgentBus answer review_v39k_v1)",
+  "builder": "gemini",
+  "verdict": "NO-GO",
+  "kernel": "develuse/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean/1",
+  "kernel_version": 1,
+  "notebook_sha256": "8494764bc9e28554a08aa1afb03c8f0bf8e7c9ac6568140848d968a14281259c",
+  "driver_sha256": "efe6f133d4dc9470294ca437e0afff645f01f1d9d1a3c5d193216c086a0d1903",
+  "source_cells_match": true,
+  "scope": "Source-only independent review; full kernel run remains ongoing. Concrete remote software-invariant failure is sufficient for NO-GO. No hidden-score effect claimed.",
+  "blocking_finding": "Candidate-dependent aux weights0.25/0.65 violate consensus preservation: two identical input orderings demote their shared leader to rank3/10/10 for3/25/80candidates.",
+  "remote_evidence": "reports/v39k_independent_20261204/consensus_contract.json",
+  "required_followup": "Builder fixes algorithm, publishes new exact hash/version/claim, passes consensus/lock contracts and full pipeline, obtains fresh independent review. This review never approves a future version."
+}
