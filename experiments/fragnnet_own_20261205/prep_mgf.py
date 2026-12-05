@@ -97,7 +97,7 @@ def main():
                     if formula.get(r['normalized_smiles']): fh.write(f'FORMULA={formula[r["normalized_smiles"]]}\n')
                     fh.write(f'ADDUCT={r["adduct"]}\nIONMODE={"POSITIVE" if r["adduct"].endswith("+") else "NEGATIVE"}\nPRECURSOR_MZ={float(r["precursor_mz"]):.6f}\nMS_LEVEL=MS2\n')
                     if r['inst']: fh.write(f'INSTRUMENT_TYPE={r["inst"]}\n')
-                    for j, c in enumerate(ces): fh.write(f'COLLISION_ENERGY_{j+1}={float(c):g} eV\n')
+                    for j, c in enumerate(ces): fh.write(f'COLLISION_ENERGY_{j+1}={float(c):g}\n')   # number only: the reader appends ' eV' itself
                     fh.write(f'NUM_PEAKS={len(pk)}\n'); fh.write(''.join(f'{float(m):.5f} {float(i):.6f}\n' for m, i in pk)); fh.write('END IONS\n'); n += 1
             off += len(b)
     man = {'records': n, 'identities': sel['mkey'].n_unique(), 'n_mol': a.n_mol, 'cap': a.cap, 'seed': a.seed, 'excluded_plain': len(excl_plain),
