@@ -1,8 +1,8 @@
 {
-  "source_commit_before_gpu_build": "b9fa6610488d3de18987cd6d14c94b6b71368391",
+  "source_commit_before_gpu_build": "e2c5e7f3ac03fbfaac795fb7d237ad0b7df63056",
   "cpu_contract": "develuse/casmi26-engine2-contract-20261205/1",
   "source_hashes": {
-    "train.py": "7b792448929257592a42a5902f8a6c0f2abb7cc7f05b78d0444f2dcad6871f3c",
+    "train.py": "c9cba8467c963adf2a49bce45cdcc6e7e206d6e0d27e490ffe7c26f73127b9a9",
     "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
     "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
     "vendor/NOTICE": "87ae85db3f7f84ec295f4f8ccde252ae47af5dd724ce5cd7b2bf98db9082e26e",
@@ -17,7 +17,7 @@
   "official_submission": false,
   "builder": "codex",
   "model": "full512width/6layer/8head own single+merged FPNet",
-  "notebook_sha256": "98cf4b2847d0c5aa7504ff8d3d7de9d5914d01d6a4ca4cd69e4cadc278373099",
+  "notebook_sha256": "955ba7145c3aae36e1decd6ce1ba8690d80cfb9c7d88c0b45778ad7faa597455",
   "full_training_config": {
     "experiment": "own-fp-single-merged-20261204",
     "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
@@ -68,5 +68,6 @@
   "launch_authorization": "Owner: Train de volledige modellen asap op de gpus van kaggle of colab",
   "gpu_campaign_limit_seconds": 16200,
   "ranker_trained": false,
-  "gpu_tested": false
+  "gpu_tested": false,
+  "overflow_hardening": "experiments/engine2_overflow_hardening_20261205 (zcode skip + Claude forward/dev hardening; CPU-twin tests G/F/V/D)"
 }
