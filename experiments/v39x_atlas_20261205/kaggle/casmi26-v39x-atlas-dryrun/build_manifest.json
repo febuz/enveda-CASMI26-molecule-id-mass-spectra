@@ -1,0 +1,15 @@
+{
+  "builder": "claude",
+  "kernel_slug": "casmi26-v39x-atlas-dryrun",
+  "notebook_sha256": "a8987c44dc9f5b3754a9f54d8540d6d1bd21f5cb9d81c61e0a1b0d0f86339026",
+  "generated_notebook_sha256": "a8987c44dc9f5b3754a9f54d8540d6d1bd21f5cb9d81c61e0a1b0d0f86339026",
+  "enable_gpu": false,
+  "source_commit": "06f5555bf196bb2de0ee7ff4b7428ad71772f332",
+  "source_policy_ref": "origin/claude/source-policy-nist-predictions",
+  "atlas_files": {
+    "atlas_lib.py": "36c62075ec8bc80c9b5f9698a1698c8542a118c3f4d131a50d12a12825dbc711",
+    "atlas_rerank.py": "9486a30525eae1c6f476f1d6076b36aee9ed006af175b4d8fd5db4a5b4f66abf",
+    "fusion/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "purpose": "dry run; fused output V39x must reproduce"
+}
