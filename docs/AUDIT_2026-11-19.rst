@@ -7023,3 +7023,23 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
   * **V39l-V33a-VT-RawFP v2** (codex, 59358741) = 0.376.
   * **V39o** (C2 pre-ranker) = 0.378.
   * **Best so far: still V33a, 0.385.** V39r (C10) is correctly built on V33a; the LB window [0.380, 0.420] is unchanged.
+
+* *C10b, V39r withdrawn; V39s (hybrid library) built and verified* (Claude, 05-12, 03:33 UTC; issue #15; pre-registrations a19f8a8 and 527273c).
+
+  * **C10b** (POOL n = 410, analog-alone MRR; all-spectra library at k = 256 against cap 3):
+    * class 2: −0.005 [−0.021, +0.011];
+    * class 3: −0.0095 [−0.026, +0.008];
+    * mean −0.0072. That is below the pre-registered −0.005, so **V39r is withdrawn** (not submitted).
+    * k = 2048 against 256: class 2 −0.001, class 3 −0.001. No V39r-b.
+    * Class 1 (own rows hidden): 0.402 → 0.659.
+    * Mean distinct identities in the top-k rows: cap3/256 about 166; all/256 about 100; all/2048 about 730.
+  * **V39s-V33a-LibHybrid** (``develuse/casmi26-v39s-v33a-library-hybrid`` v1, nb ``0b50013f``, submission ``38f8b8b2``):
+    * direct matching and entropy over all 2,539,608 rows;
+    * analog neighbours from a separate top-256 over the 1,024,873 cap-3 rows;
+    * the CSI prior from the cap-3 SMILES.
+  * **Verified.**
+    * ``library_hybrid`` log: rows and cap_rows as expected.
+    * Status passed, 400 × 25, degraded 0.
+    * **CSI ``prior_vector_sha`` = ``6f0e566d``, identical to V33a/V39m.**
+    * Against V33a on the visible test: rank 1 differs in 33 of 400; top-25 overlap 0.979; 129 identical lists.
+  * **LB window [0.375, 0.415]** (pre-registered).
