@@ -7,8 +7,8 @@ candidate panels, or inspect the sealed HOLDOUT labels.
 ## Remote result
 
 The exact source was executed on Kaggle CPU as
-`develuse/casmi26-timstof-manifest-verify-20261205` (complete). The readback
-is retained in `reports/issue11_timstof_20261205/train_row_verification.json`.
+`develuse/casmi26-timstof-manifest-verify-20261205/3` (complete). The readback
+is retained in `reports/issue11_timstof_20261205/`.
 
 | Check | Result |
 |---|---:|
@@ -21,6 +21,13 @@ is retained in `reports/issue11_timstof_20261205/train_row_verification.json`.
 | Official train SHA-256 | `9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98` |
 | Raw exclusion keys present in train | 19,592 rows / 162 distinct keys |
 | pandas imported | `true` in the Kaggle worker environment; the worker itself imports only Arrow |
+
+The v3 freeze also passed every group assertion: 414 rows, 156 identities,
+46 NP-DEV, 34 NP-HOLDOUT, 39 synthetic-DEV and 37 synthetic-HOLDOUT. DEV and
+HOLDOUT groups are disjoint, and the metric/raw key mapping is one-to-one. The
+union contains 164 keys (156 metric keys and 156 raw keys; eight identities
+have a different metric key), with exclusion file SHA-256
+`2c497af479d02b7ec075d9d27f56b71b5043cf59c2d2c0135920ce5d61f9f570`.
 
 The 19,592-row exposure result is the reason the current checkpoints cannot be
 used as an independent holdout. The verification proves the cohort and train

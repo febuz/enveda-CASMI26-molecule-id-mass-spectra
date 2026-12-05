@@ -1,0 +1,127 @@
+{
+ "generated_utc": "2026-12-05T13:39:24+00:00",
+ "issue": 11,
+ "step": 1,
+ "by": "zcode (second session)",
+ "source": {
+  "dataset": "develuse/casmi26-ensemble-assets",
+  "file": "validation_manifest.parquet",
+  "sha256": "178ac4383d636dafc1b63ae2b16cab66bceed3b5fb456d884ef6a30202917798",
+  "bytes": 27970,
+  "dataset_manifest_version": 4,
+  "dataset_manifest_created_utc": "2026-11-15T05:17:50.386926+00:00"
+ },
+ "identity_definition": "truth_key: RDKit 2026.03.3, stereo removed before tautomer canonicalization, InChIKey14",
+ "row_id_meaning": "0-based row index into the official competition train.parquet at the 2026-11-14 download (make_validation.py: meta['row_id'] = np.arange(len(meta)))",
+ "counts": {
+  "rows": 414,
+  "identities": 156,
+  "per_cohort_split": {
+   "np/dev": 46,
+   "np/holdout": 34,
+   "synthetic/dev": 39,
+   "synthetic/holdout": 37
+  },
+  "rows_per_identity": {
+   "1": 20,
+   "3": 122,
+   "2": 14
+  },
+  "adducts": {
+   "[M+H]+": 306,
+   "[M+CH2O2-H]-": 39,
+   "[M-H]-": 34,
+   "[M+Na]+": 12,
+   "[M+NH4]+": 9,
+   "[M+K]+": 7,
+   "[M+Cl]-": 7
+  }
+ },
+ "exclusion_keys": {
+  "path": "exclusion_keys.json",
+  "sha256": "2c497af479d02b7ec075d9d27f56b71b5043cf59c2d2c0135920ce5d61f9f570",
+  "n": 164
+ },
+ "checks": {
+  "source_sha256_matches_issue": {
+   "pass": true,
+   "detail": "178ac4383d636dafc1b63ae2b16cab66bceed3b5fb456d884ef6a30202917798"
+  },
+  "required_columns_present": {
+   "pass": true,
+   "detail": []
+  },
+  "rows_414": {
+   "pass": true,
+   "detail": 414
+  },
+  "row_id_unique": {
+   "pass": true
+  },
+  "row_id_nonnegative_int": {
+   "pass": true
+  },
+  "no_empty_required_field": {
+   "pass": true
+  },
+  "identity_count_156": {
+   "pass": true,
+   "detail": 156
+  },
+  "one_split_per_identity": {
+   "pass": true,
+   "detail": []
+  },
+  "one_cohort_per_identity": {
+   "pass": true,
+   "detail": []
+  },
+  "one_ingest_lib_per_identity": {
+   "pass": true,
+   "detail": []
+  },
+  "identity_counts_match_issue": {
+   "pass": true,
+   "detail": {
+    "np/dev": 46,
+    "np/holdout": 34,
+    "synthetic/dev": 39,
+    "synthetic/holdout": 37
+   }
+  },
+  "raw_key_to_metric_key_is_one_to_one": {
+   "pass": true
+  },
+  "metric_key_to_raw_key_is_one_to_one": {
+   "pass": true
+  },
+  "split_is_hash_of_metric_key": {
+   "pass": true
+  },
+  "report_only_metric_key_differs_from_raw_key": {
+   "pass": true,
+   "detail": {
+    "identities": 8,
+    "keys": [
+     "LTDUFSSFKCTHNI",
+     "NDUAXKHGCJIYEQ",
+     "SYNOVMDJYWJCON",
+     "UOZZDEYFDFKHQS",
+     "VGLABFRUPBCSOM",
+     "WYYCRMBIYYRAEW",
+     "XNMUPDICNYMLBM",
+     "ZABDAGALHQDSEU"
+    ]
+   }
+  },
+  "dev_holdout_groups_disjoint": {
+   "pass": true
+  }
+ },
+ "all_assertions_pass": true,
+ "open": [
+  "instrument type: the manifest has no instrument column. 'every query is timsTOF' and 'all source rows resolve to the exact train SHA' need the official train.parquet; run verify_train_rows.py on Kaggle CPU.",
+  "step 2 (FPNet exclusion set plus retraining) and step 4 (panels) need a coordinated GPU/CPU slot on the bus.",
+  "step 3 (ranker training and OOF inputs audit) needs the training inputs, which live in the Kaggle assets."
+ ]
+}
