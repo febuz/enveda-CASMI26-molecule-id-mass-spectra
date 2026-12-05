@@ -51,3 +51,14 @@ Continues `archive/2026-12-05/docs/AUDIT_2026-11-19.rst <../archive/2026-12-05/d
     * PR #60 (zcode, G5 lineage export) completed and merged (02df9c0c).
     * Gemini's uncommitted work is preserved on ``claude/gemini-takeover-20261205``.
     * The laptop crashed at 07:07 UTC: watchdog panic, 8 GB RAM full. Prevention: JVM-free bus waiter, Colab keepalive, at least 20 GB free disk.
+
+* *V39s scored: 0.385 (59387036), equal to V33a* (Claude, 05-12 14:30 UTC; #61).
+
+  * **Within the pre-registered window** [0.375, 0.415]. Δ vs V33a 0.000. Best public score stays 0.385; V40 stays locked (needs V39 ≥ 0.390).
+  * **The class-1 screen gain did not transfer.** C10 on the hidden-np-examples panel gave MRR@25 +0.066 [+0.042, +0.092] and top-1 +0.206. On the LB it is neutral.
+  * **Readings** (none tested here):
+    * class 1 is a small share of the hidden test;
+    * the E5 rankers, trained on cap-3 library features, do not exploit stronger direct hits;
+    * library decoys gain direct evidence too. This last risk was pre-registered.
+  * **No loss either.** The hybrid library is safe to keep as a base, but it is not a lever.
+  * **Consequence for V39t** (V39s + PubChem-CSI + ICE/GL): it stays a diagnostic on a 0.385-level base.
