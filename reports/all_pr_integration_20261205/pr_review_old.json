@@ -1,0 +1,292 @@
+{
+  "created_utc": "2026-12-05T11:09:01.624559+00:00",
+  "main_tree_sha": "15d814de206647dd4be18d796d1ebf3565a77c95",
+  "prs": [
+    {
+      "pr": 9,
+      "title": "Add paired R3 end-to-end stratified evaluation harness",
+      "head_sha": "80e4677ad579d688adead851e5878be6e0190934",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_research_harness",
+      "reason": "Resolve chapter index semantically; historical run/status notes retained as dated observations. CPU MHA parity defect invalidated prior CAS9 measurements; no final R3 quality result. Draft wording can be updated once integration is treated as software/research archive, not promotion.",
+      "files_missing_on_main": 6,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "docs/monografie_20261119/metadata/chapter_version_index.json"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 3,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 13,
+      "title": "V28: parity-gated CAS9 and V27 feature reranker",
+      "head_sha": "83e072c47164fe12540242d0bbf7f7a582c94a30",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": true,
+      "decision": "integrate_design_archive",
+      "reason": "Clean two-file design-only PR; not implemented. Historical V28 remains archive. No model or release activation.",
+      "files_missing_on_main": 2,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 0,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 18,
+      "title": "Add and evaluate C1/C1b bounded CAS9 reranker",
+      "head_sha": "630ed9714fb2d95cb0e0af8041640ee9ea58d711",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_negative_research",
+      "reason": "C1/C1b six arms miss +0.004 gate. 27/28 files byte-identical in #20; integrate #18 first or close as included only after verifying #20 integration. VERSIONS/AUDIT need preserving newer main state.",
+      "files_missing_on_main": 25,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/AUDIT_2026-11-19.rst"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 10,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 20,
+      "title": "Herstel BIO5/MetaCyc en dagelijkse onderzoek- en papercyclus",
+      "head_sha": "85ebd06238c72f41eb740f850710d9a053745a7c",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_research_infrastructure",
+      "reason": "Includes #18 code/evidence. Daily controller not automatically enabled. MetaCyc source remains research-only where redistribution rights unresolved. Shared registry/AUDIT conflicts are append/reconcile, not wholesale replacement.",
+      "files_missing_on_main": 40,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/AUDIT_2026-11-19.rst"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 17,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 21,
+      "title": "Audit MetaCyc identity splits and preserve research-only evidence (#19)",
+      "head_sha": "34c49c4cdbe09fefa5cbeefbf9c6f8dd0451194f",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_source_audit",
+      "reason": "Research-only MetaCyc provenance/split audit; no scored candidate. Integrate with newer main registry intact; preserve exact historical receipt dates and no production dataset activation.",
+      "files_missing_on_main": 43,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/AUDIT_2026-11-19.rst"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 1,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 22,
+      "title": "M7: echte Colab GPU-proef met hogere momenten en interactiefeatures",
+      "head_sha": "13a3f84914c28b6298469f0722f38477e508c33d",
+      "base": "codex/daily-research-paper-20261201",
+      "draft": true,
+      "mergeable_at_audit": true,
+      "decision": "integrate_negative_research",
+      "reason": "Stacked on #20. M7 three arms negative; feature contracts and actual GPU evidence useful, no ranker promotion. Retarget main only after #20 merged; preserve shared registry entries.",
+      "files_missing_on_main": 19,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 5,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 23,
+      "title": "M8: geautomatiseerde beslislaag, CPU-exit en Jev-adapter",
+      "head_sha": "65b791133b57b651eec99b09d34ef55135295cde",
+      "base": "codex/moments-interactions-colab-20261201",
+      "draft": true,
+      "mergeable_at_audit": true,
+      "decision": "integrate_nonactivated_decision_layer",
+      "reason": "Stacked on #22. All506queries abstain, zero certified CPU exits, no speedup or quality claim. Tests26 pass in recorded remote kernel. Adapter must remain replay-only; no liveJeV export. Merge after #22, no runtime wiring.",
+      "files_missing_on_main": 27,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 13,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 24,
+      "title": "Record BIO5 receipts and reviewed M4 paper additions (#19)",
+      "head_sha": "40f552a54c7f93bdca3871af0141e555f9156e22",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_historical_receipts",
+      "reason": "Requires chapter129 from #21, appends licensing nuance. Older .344/.pending observations must not replace current scores. Evidence archive and source appendix only.",
+      "files_missing_on_main": 11,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/AUDIT_2026-11-19.rst"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 0,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 26,
+      "title": "V37\u2013V41 eigen post-GLACIER-prototypes en hoofdstuk 132",
+      "head_sha": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_failed_prototypes_archive",
+      "reason": "All5 prototypes negative vs conditional FPNet64, only88training identities. V38/V39 generate0massaccepted structures. Keep V37\u2013V41 as historical experiment IDs not score-authorized released majors. cpu_v2 scorecard COMPLETE supersedes stale RUNNING in human report; summarize this correction in integration report. Do not select old DOCX/PDF as latest paper.",
+      "files_missing_on_main": 49,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/monografie_20261119/metadata/chapter_version_index.json",
+        "docs/monografie_20261119/voorwerk/02_summary.md",
+        "docs/monografie_20261119/voorwerk/03_samenvatting.md"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 8,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    },
+    {
+      "pr": 29,
+      "title": "Fase 3: strategie en canonieke gegevensvoorbereiding voor black molecules",
+      "head_sha": "456f639afdb8cc17a1df99a74f3f44374b6504fd",
+      "base": "main",
+      "draft": true,
+      "mergeable_at_audit": false,
+      "decision": "integrate_phase3_preparation",
+      "reason": "Cohort/metadata preparation only; author review says not_ready_for_training_before_G0a. No full model or cohort-quality claim. Later PR53 may include additional phase3 files, compare exact hashes before superseding. Preserve current registry/AUDIT state.",
+      "files_missing_on_main": 17,
+      "files_identical_on_main": 0,
+      "files_different_on_main": [
+        "VERSIONS.csv",
+        "VERSIONS.json",
+        "docs/AUDIT_2026-11-19.rst"
+      ],
+      "syntax_check": {
+        "syntax_parsed_added_python_files": 5,
+        "skipped_truncated_patches": [],
+        "syntax_errors": []
+      },
+      "production_activation_approved": false,
+      "review_scope": "API metadata, full added-file patches where present, branch file blob hashes compared with live main; no model runs or full test re-execution"
+    }
+  ],
+  "integration_order": [
+    9,
+    13,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    29
+  ],
+  "dependencies": {
+    "22": [
+      20
+    ],
+    "23": [
+      22
+    ],
+    "24": [
+      21
+    ]
+  },
+  "overlap_evidence": {
+    "18_in_20_exact_files": 27,
+    "18_total_files": 28
+  },
+  "findings": [
+    {
+      "cause": "Unintegrated research and evidence branches",
+      "evidence": "Zero changed-file GitblobSHAs match main across these10PRs; standalone experiment/report files missing. #20->#22->#23 stackedchain cannot simply be merged in arbitrary order.",
+      "qualification": "Explains engineering/integration delay, not independently a cause of leaderboard score."
+    },
+    {
+      "cause": "Experiments mostly reject themselves",
+      "evidence": "C1/C1b six arms below+.004; M7 all3negative; M8 506/506 broadfallback; postGLACIER all5negative, generation0massaccepted/0newkeys.",
+      "qualification": "Merging archived code does not establish improved quality."
+    },
+    {
+      "cause": "Incomplete independent evaluation and parity",
+      "evidence": "#9 MHAfastpath defect .109vs.476 trainpath; #18 parent overlap/production parity unresolved; #29 G0a dependencies open.",
+      "qualification": "Recorded historical evidence refreshed only through source/API; no new model tests."
+    },
+    {
+      "cause": "Old prototype scale insufficient",
+      "evidence": "#26 only88training identities,21DEV,25reusedHOLD; simulator/extra-molecule ablations not tested.",
+      "qualification": "These are pilots, not full advanced models."
+    }
+  ],
+  "no_shared_files_modified": true,
+  "no_external_comments_sent": true,
+  "no_models_or_data_downloaded": true
+}

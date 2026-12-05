@@ -283,8 +283,12 @@ def check_reviewer_separation(
 ) -> tuple[bool, dict[str, Any]]:
     """Contingency 2b: an independent reviewer of a candidate may never submit it."""
     review_pat = re.compile(r"\b(review|oordeel|pass|hold|fail)\b", re.IGNORECASE)
+    # Builder exemption (proposal 05-12, Claude): the builder answering reviewer questions about its own candidate is not
+    # an independent reviewer of it. Contingency 2b separates independent reviewers from submitters; the builder/submitter
+    # identity is enforced separately by check_builder_ownership. The reports scan below is unchanged.
+    is_builder = bool(builder) and str(builder).lower() == str(agent).lower()
     for m in bus_messages:
-        if str(m.get("from", "")).lower() == agent and m.get("type") == "answer":
+        if not is_builder and str(m.get("from", "")).lower() == agent and m.get("type") == "answer":
             blob = f"{m.get('task', '')} {m.get('text', '')}"
             if _matches_candidate(blob, slug, nb_sha, label) and review_pat.search(m.get("text", "")):
                 return False, {

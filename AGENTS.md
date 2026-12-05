@@ -1,5 +1,16 @@
 # CASMI26 project rules
 
+## Current owner authorization, 5 December 2026
+
+- The owner authorized independent integration of all outstanding PRs without
+  waiting for Claude, Antigravity or ZCode for this integration task. Preserve
+  validation, source provenance and score gates.
+- The owner explicitly requested a Colab notebook with internet on a lightweight
+  GPU. One full-architecture, one-batch T4 forward/backward compatibility proof
+  is authorized alongside the already running Kaggle training. This is a
+  compatibility check, not a second full training campaign or quality result.
+- Older GPU replay workers remain historical and must not auto-run on merge.
+
 ## Owner GPU budget override, 4 December 2026
 
 - Test only distinct, complete model versions on GPU. Do not GPU-test
