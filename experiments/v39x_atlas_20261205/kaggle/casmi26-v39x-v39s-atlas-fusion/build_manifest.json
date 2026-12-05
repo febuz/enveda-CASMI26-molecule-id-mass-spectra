@@ -1,0 +1,29 @@
+{
+  "builder": "claude",
+  "kernel_slug": "casmi26-v39x-v39s-atlas-fusion",
+  "notebook_sha256": "09e2c8947bcd6fdb3933dae50723da96fb13c28f084e60ae65caf1b653758c57",
+  "generated_notebook_sha256": "09e2c8947bcd6fdb3933dae50723da96fb13c28f084e60ae65caf1b653758c57",
+  "enable_gpu": false,
+  "source_commit": "06f5555bf196bb2de0ee7ff4b7428ad71772f332",
+  "source_policy_ref": "origin/claude/source-policy-nist-predictions",
+  "atlas_files": {
+    "atlas_lib.py": "36c62075ec8bc80c9b5f9698a1698c8542a118c3f4d131a50d12a12825dbc711",
+    "atlas_rerank.py": "9486a30525eae1c6f476f1d6076b36aee9ed006af175b4d8fd5db4a5b4f66abf",
+    "fusion/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "candidate": "V39x-V39s-AtlasFusion",
+  "base": "V39s nb 0b50013f",
+  "lb_window": [
+    0.375,
+    0.435
+  ],
+  "prereg": "experiments/v39x_atlas_20261205/PREREGISTRATION_V39X.md",
+  "registry_added": [
+    "develuse/casmi26-atlas-fetch-20261205",
+    "develuse/casmi26-v39s-v33a-library-hybrid"
+  ],
+  "expected_policy_registry_sha256": "710d31e84f91d0e4409160847ad7e51005e9ecbcb19efd7234309c5ced58290c",
+  "registry_path": "experiments/v39x_atlas_20261205/kaggle/casmi26-v39x-v39s-atlas-fusion/source_registry.json",
+  "registry_sha256": "f8818c8c4186b2abe41d697679e22902913b1f7bebddddf97bde0d41bb8089ee",
+  "source_policy": "passed"
+}
