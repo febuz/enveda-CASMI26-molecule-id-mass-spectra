@@ -88,11 +88,17 @@ for package in [
         link.symlink_to(target, target_is_directory=target.is_dir())
 
 result = src / 'tests_claude' / 'engine2_ranker_contract_result.json'
-proc = subprocess.run(
-    [python, str(src / 'tests_claude' / 'test_ranker_inference.py')],
-    check=True, capture_output=True, text=True, timeout=1800
-)
-result.write_text(proc.stdout, encoding='utf-8')
+    proc = subprocess.run(
+        [python, str(src / 'tests_claude' / 'test_ranker_inference.py')],
+        check=False, capture_output=True, text=True, timeout=1800
+    )
+    # Keep the child traceback in the Kaggle log; otherwise papermill only
+    # reports CalledProcessError and the remote failure is not diagnosable.
+    print(proc.stdout, flush=True)
+    print(proc.stderr, file=sys.stderr, flush=True)
+    result.write_text(proc.stdout + proc.stderr, encoding='utf-8')
+    if proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, proc.args)
 hashes = {name: hashlib.sha256(text.encode()).hexdigest() for name, text in FILES.items()}
 pathlib.Path('/kaggle/working/engine2_ranker_source_hashes.json').write_text(
     json.dumps(hashes, indent=2), encoding='utf-8'
