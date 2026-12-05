@@ -6,15 +6,17 @@ upstream change fails loudly. Usage: python make_config.py <upstream cv0.yml> <o
 import argparse
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('out'); ap.add_argument('--epochs', type=int, default=10)
-ap.add_argument('--tag', default='pilot'); ap.add_argument('--workers', type=int, default=8); a = ap.parse_args()
+ap.add_argument('--tag', default='pilot'); ap.add_argument('--workers', type=int, default=8)
+ap.add_argument('--proc', default='data/proc/casmi'); ap.add_argument('--split', default='data/split/casmi')
+ap.add_argument('--frag', default='data/frag/casmi_d3_h4/dags'); a = ap.parse_args()   # full run: casmi_full / casmi_full / full/dags
 s = Path(a.src).read_text()
 subs = [
     ('wandb_name: spectraverse_fragnnet_cv0', f'wandb_name: casmi_fragnnet_{a.tag}'),
     ('wandb_group: spectraverse_fragnnet', 'wandb_group: casmi_fragnnet'),
-    ('spec_fp: data/proc/spectraverse/spec_df.pkl', 'spec_fp: data/proc/casmi/spec_df.pkl'),
-    ('mol_fp: data/proc/spectraverse/mol_df.pkl', 'mol_fp: data/proc/casmi/mol_df.pkl'),
-    ('split_dp: data/split/spectraverse_benchmark/cv0', 'split_dp: data/split/casmi'),
-    ('frag_dp: data/frag/spectraverse_ma_mi_d3_h4_isoFalse/dags', 'frag_dp: data/frag/casmi_d3_h4/dags'),
+    ('spec_fp: data/proc/spectraverse/spec_df.pkl', f'spec_fp: {a.proc}/spec_df.pkl'),
+    ('mol_fp: data/proc/spectraverse/mol_df.pkl', f'mol_fp: {a.proc}/mol_df.pkl'),
+    ('split_dp: data/split/spectraverse_benchmark/cv0', f'split_dp: {a.split}'),
+    ('frag_dp: data/frag/spectraverse_ma_mi_d3_h4_isoFalse/dags', f'frag_dp: {a.frag}'),
     ('min_epochs: 100', f'min_epochs: {a.epochs}'),
     ('max_epochs: 100', f'max_epochs: {a.epochs}'),
     ('upload_checkpoints: True', 'upload_checkpoints: False'),
