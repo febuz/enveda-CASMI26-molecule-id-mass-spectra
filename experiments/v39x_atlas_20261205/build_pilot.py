@@ -2,14 +2,14 @@
 from pathlib import Path
 import hashlib, json, subprocess
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
-files = {n: (HERE/n).read_text() for n in ('atlas_lib.py', 'atlas_pilot.py')}
+files = {n: (HERE/n).read_text() for n in ('atlas_lib.py', 'atlas_pilot.py', 'atlas_fetch.py')}
 code = ("import subprocess,sys,pathlib,json\nsubprocess.run([sys.executable,'-m','pip','install','-q','rdkit==2026.3.3'],check=True)\n"
         "SRC=pathlib.Path('/tmp/atlas');SRC.mkdir(exist_ok=True)\nfor n,t in FILES.items(): (SRC/n).write_text(t)\n"
         "INP=pathlib.Path('/kaggle/input');TEST=next(INP.rglob('test.parquet'))\n"
         "DET=next(p for p in INP.rglob('molecule_detail.jsonl') if 'v39s' in str(p))\n"
-        "r=subprocess.run([sys.executable,str(SRC/'atlas_pilot.py'),'--test',str(TEST),'--detail',str(DET),'--out','/kaggle/working/atlas_pilot','--per-tercile','4','--delay','2'],timeout=10800)\n"
-        "assert r.returncode==0,'atlas pilot did not pass'\n")
-nb = {'cells': [{'cell_type': 'markdown', 'metadata': {}, 'source': '# CASMI26 atlas sizing pilot (ICEBERG + GLACIER)\nexperiments/v39x_atlas_20261205; no scoring, no submission.'},
+        "r=subprocess.run([sys.executable,str(SRC/'atlas_fetch.py'),'--test',str(TEST),'--detail',str(DET),'--out','/kaggle/working/atlas_pilot2','--limit','40','--delay','0.5'],timeout=3600)\n"
+        "assert r.returncode==0,'atlas per-structure pilot did not pass'\n")
+nb = {'cells': [{'cell_type': 'markdown', 'metadata': {}, 'source': '# CASMI26 atlas per-structure pilot (ICEBERG + GLACIER, /api/query_smiles)\nexperiments/v39x_atlas_20261205; no scoring, no submission.'},
                 {'cell_type': 'code', 'metadata': {}, 'execution_count': None, 'outputs': [], 'source': 'FILES=' + repr(files) + '\n' + code}],
       'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}, 'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 4}
 slug = 'casmi26-atlas-pilot-20261205'; out = HERE/'kaggle'/slug; out.mkdir(parents=True, exist_ok=True)

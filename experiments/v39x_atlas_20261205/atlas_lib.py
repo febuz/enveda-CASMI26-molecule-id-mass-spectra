@@ -8,7 +8,7 @@ one connection, sequential, fixed delay, generic user agent, at most 3 attempts 
 gzip-compressed with sha256 of the raw bytes, UTC, response headers and counts. Standard library only (no pandas).
 """
 from __future__ import annotations
-import gzip, hashlib, re, time
+import gzip, hashlib, json, re, time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -82,7 +82,8 @@ def retrieve(formula: str, adduct: str, model: str, out: Path, max_bytes: int, t
 
 def parse_mgf(path: Path):
     """Yield (metadata dict, [(mz, intensity), ...]) per spectrum from a (gzipped) MGF; strict block structure."""
-    opener = gzip.open if str(path).endswith('.gz') else open
+    with open(path, 'rb') as probe:
+        opener = gzip.open if probe.read(2) == b'\x1f\x8b' else open   # magic bytes, not the suffix (pilot v1 bug)
     meta, peaks, active = {}, [], False
     with opener(path, 'rt', encoding='utf-8', errors='strict') as fh:
         for line in fh:
@@ -118,3 +119,68 @@ def validate(path: Path) -> dict:
             ce.add(meta['COLLISION_ENERGY'][:40])
         structures.add(meta.get('INCHIKEY', '')[:14])
     return {'spectra': n, 'peaks': peaks, 'structures': len(structures - {''}), 'metadata_keys': sorted(keys), 'collision_energy_values': sorted(ce)}
+
+
+def query_url(smiles: str, adduct: str, model: str) -> str:
+    if adduct not in ADDUCTS or model not in MODELS:
+        raise ValueError(f'unsupported adduct/model {adduct!r}/{model!r}')
+    return f'https://{HOST}/api/query_smiles?' + urlencode({'smiles': smiles, 'adduct': adduct, 'model': model})
+
+
+def query_structure(smiles: str, adduct: str, model: str, timeout: int = 60):
+    """Per-structure atlas lookup (/api/query_smiles of the MIT-licensed iceberg-atlas-webui). The server canonicalises the
+    SMILES via InChI, matches the InChIKey first block (stereo-agnostic) and returns every collision energy (eV).
+    Returns (record, body_bytes_or_None). 404 = not in the public atlas; 403 = restricted NIST atlas (never requested further)."""
+    url = query_url(smiles, adduct, model); rec = {'smiles': smiles, 'adduct': adduct, 'model': model, 'request_url': url,
+                                                   'requested_utc': datetime.now(timezone.utc).isoformat()}
+    t0 = time.monotonic(); body = None
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={'User-Agent': USER_AGENT, 'Accept': 'application/json'}), timeout=timeout) as r:
+                if urlsplit(r.geturl()).hostname != HOST:
+                    raise ValueError('unexpected redirect host')
+                body = r.read(16*1024**2 + 1); rec['http_status'] = r.status
+                if len(body) > 16*1024**2:
+                    rec.update(status='over_budget'); body = None
+                break
+        except HTTPError as e:
+            rec['http_status'] = e.code
+            if e.code in (400, 403, 404):
+                rec['status'] = {400: 'bad_request', 403: 'restricted_nist', 404: 'not_in_atlas'}[e.code]
+                try:
+                    rec['server_error'] = json.loads(e.read(65536) or b'{}').get('error', '')[:200]
+                except Exception:
+                    pass
+                break
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                rec['status'] = f'http_{e.code}'; break
+            time.sleep(5*2**attempt)
+        except (URLError, TimeoutError, ConnectionError, ValueError) as e:
+            if attempt == 2:
+                rec.update(status='network_error', error=f'{type(e).__name__}: {str(e)[:200]}'); break
+            time.sleep(5*2**attempt)
+    rec['seconds'] = round(time.monotonic() - t0, 3)
+    if body is not None:
+        rec['bytes'] = len(body); rec['sha256'] = hashlib.sha256(body).hexdigest()
+        try:
+            spectra = parse_query(body)
+            rec.update(status='ok' if spectra else 'empty', spectra=len(spectra), peaks=sum(len(x[1]) for x in spectra),
+                       collision_energies_ev=sorted({x[0] for x in spectra}))
+        except (ValueError, KeyError, TypeError) as e:
+            rec.update(status='invalid_json', error=str(e)[:200]); body = None
+    return rec, body
+
+
+def parse_query(body: bytes):
+    """-> [(collision_energy_ev, [(mz, intensity), ...]), ...] from a /api/query_smiles JSON body; strict."""
+    d = json.loads(body)
+    out = []
+    for spec in d['pred_spectra']:
+        peaks = []
+        for p in spec['peaks']:
+            mz, it = (float(p['mz']), float(p['inten'])) if isinstance(p, dict) else (float(p[0]), float(p[1]))
+            if not (0 < mz < 1e5 and 0 <= it < float('inf')):
+                raise ValueError('invalid peak values')
+            peaks.append((mz, it))
+        out.append((float(spec.get('collision_energy_ev', 0.0)), peaks))
+    return out
