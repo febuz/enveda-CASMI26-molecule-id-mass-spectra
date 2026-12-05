@@ -1,0 +1,27 @@
+# Paper follow-up receipt 2 December 2026 issue 19
+
+At 21:12 UTC the authenticated node2 Kaggle API returned all 52 lifetime receipts: 5 used today, 0 allowed now. V36e 59265423, V39a 59266448, V39b 59266468 and V39c 59269170 remain PENDING with absent public/private scores. V33a 59219019 remains COMPLETE/public 0.385; historical V26e is 0.381. The owner's separate relative 2% target is 0.3927. There is no DAILY-CODEX-20261202 receipt among the 52. This worker's daily submission target remains unmet because its M4 diagnostic failed the preregistered gate and it has no eligible new ranking candidate. No submission or experiment was executed in this follow-up. Other builders' pending receipts are not this worker's submissions or score improvements.
+
+## Correction of independent review status
+
+Earlier paper receipt reports/daily_paper_20261202/RESULTAAT.md inferred that the M4 note was pending independent review from an empty formal PR reviews array. That inference was incomplete. PR33 has Claude's independent issue comment dated 15:41:47 UTC, https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/33#issuecomment-7350764218. It verifies the negative M4-P1 diagnosis and accepts it as an UNNUMBERED research note. The locally read note SHA256 is 98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4, matching the reviewed prefix and the exact PR head content readback. Formal reviews remain empty; the comment is substantive evidence and must not be discarded. Its scope is neither a positive competition GO nor approval of a newly numbered chapter. No self-review is substituted. AgentBus1377 corrects the earlier handoff to existing paper authors.
+
+M4-P1's negative gate is unchanged: centroid recall@10 0.287284 versus nearest-neighbour 0.687431, frequency 0.350626 and permutation 0.017452 on 8,402 identities. It remains a structure-to-pathway diagnostic, not CASMI MRR or general rejection of MetaCyc. No retuning or reactivation. Underlying MetaCyc redistribution rights remain unresolved. Protein folds, compound identities, orthology, pathway relations and measured/predicted spectra remain distinct evidence; no new AlphaFold causal or spectral claim is made. H2e feature-name absence does not prove biological independence.
+
+## Source reconciliation for the existing integrated manuscript
+
+AgentBus1362 and1373 retain the integrated coherence work. Against exact main tree/commit d89fee37fe6c16851ea709516a467b9d62868fda, a byte-level inventory of all109 shared chapter files confirms eight absent on main:113,116,117,118,121,122,124,130. source_inventory.json records each relative path, shared SHA256/Git blob and main blob/state, including differing tracked chapters. This is a fixed snapshot, not an assertion about later commits or authorship. Those files were neither committed nor edited by this worker. The existing authors must reconcile their own chapter sources before claiming an integrated reproducible book. A same-path file match is not a scientific fact-check.
+
+Latest numbered DOCX observed remains v74, SHA5573f135d80e7901eb3a2f3bc1d136d1ee1503edecbb2af59ea17e6c6bfbfe07. No new edition, preservation assertion, render or visual QA is claimed. This follow-up adds no new scientific finding beyond the existing evidence. It therefore publishes the authorized daily review receipt and corrected review scope, leaving the claimed integrated build with its authors.
+
+## Release and publication scope
+
+HIGH release risk issue17 remains open: main submit_own SHA17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5 versus canonical node2 bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae; canonical helper9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76. No guard replaced. Registry/source hashes were read; hashing declared provenance does not certify source rights. Current main score-gated model naming remains binding; PENDING results cannot unlock a major version.
+
+Relevance: no new candidate correctness/coverage measurement. Accuracy: four official results unresolved, best confirmed0.385. Timeliness: no new throughput benchmark; M4's18.84s remains diagnostic node2 CPU scope only. No dual-platform claim. No new model/data/code release requires tracking.py; existing observed receipt rows were not duplicated or altered.
+
+Publication is restricted to this evidence directory and a new AUDIT entry in an isolated private Git clone. Dedicated-clone and shared-manuscript dirty work is preserved. No functions/classes/methods changed; GitNexus detect_changes runs before commit, with coverage limitations recorded. JSON parsing, exact note hash binding and staged whitespace checking are the validation scope; this is not a scientific rerun.
+
+Next: existing paper authors reconcile their own missing chapters, use the exact independently reviewed M4 note within its accepted scope, freeze the source snapshot and complete the single integrated manuscript with preservation/render/visual checks. Resolve the four pending official results before updating score conclusions. Keep the failed M4 arm outside production; resolve rights before any competition export.
+
+Validation completed: fresh exact-clone GitNexus index succeeded; staged detect_changes executed and returned no indexed changes, with FTS404 and scope extraction warnings limiting coverage. No function edits. JSON and52-unique-receipt checks, exact PR-note/local-note SHA binding, and staged whitespace check passed.
