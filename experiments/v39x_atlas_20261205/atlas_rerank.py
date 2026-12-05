@@ -9,8 +9,11 @@ After the main driver wrote WORK/{submission.csv, molecule_detail.jsonl, submiss
      intensities at m/z rounded to 4 decimals. Peaks above the candidate's [M+H]+/[M-H]- m/z + 0.5 dropped.
   4. Similarity = greedy cosine, sqrt intensities, |dm| <= 0.01 Da; per model the mean over the query views; candidate score =
      mean over the models that have a prediction.
-  5. Scored candidates are reordered by (-score, main rank) WITHIN the positions they already hold; unscored candidates keep
-     their main slot. Fewer than 2 scored -> abstain. Then fusion_cell.fuse_bundle (fixed RRF 7804457).
+  5. Main top-1 frozen (amendment 05-12 23:24 UTC, PREREGISTRATION_V39X.md; V39w lesson: all 54 of its top-1 flips were in
+     library-locked molecules, LB -0.039): rank 0 is never a reorder slot. Scored candidates at main ranks 2-25 are reordered
+     by (-score, main rank) WITHIN the positions they already hold; unscored candidates keep their main slot. Fewer than 2
+     scored at ranks 2-25 -> abstain. Then fusion_cell.fuse_bundle (fixed RRF 7804457): main top-1 has r_main = r_atlas = 0,
+     the unique maximum, so it stays first; asserted on the fused output.
 fp64, CPU, no pandas. Usage: python atlas_rerank.py --test T --work W --atlas DIR_WITH_atlas_receipt.json (atlas_fetch.py output)
 """
 from __future__ import annotations
@@ -122,6 +125,17 @@ class Atlas:
         return merged or None
 
 
+def reorder(main, scores):
+    """Slot-preserving reorder of the scored ranks >= 1 (rank 0 frozen). Returns the new list or None (abstain: < 2 scored)."""
+    slots = sorted(r for r in scores if r >= 1)
+    if len(slots) < 2:
+        return None
+    new = list(main)
+    for slot, r in zip(slots, sorted(slots, key=lambda r: (-scores[r], r))):
+        new[slot] = main[r]
+    return new
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     for k in ('test', 'work', 'atlas'):
@@ -131,7 +145,7 @@ def main(argv=None):
     queries = read_queries(a.test); cache = {}
     st = {'molecules': len(detail), 'reranked': 0, 'abstain_no_served_adduct': 0, 'abstain_lt2_scored': 0, 'candidates': 0,
           'candidates_scored': 0, 'scored_by_model': {m: 0 for m in atlas_lib.MODELS}, 'unparsed': 0,
-          'atlas_top1_differs': 0, 'order_changed': 0}
+          'atlas_top1_differs': 0, 'order_changed': 0, 'top1_frozen': True}
     rows = []
     for d in detail:
         mid, main = d['molecule_id'], list(d['smiles']); q = queries.get(mid)
@@ -153,21 +167,19 @@ def main(argv=None):
             if per_model:
                 scores[rank] = float(np.mean(per_model))
         st['candidates_scored'] += len(scores)
-        if len(scores) < 2:
+        new = reorder(main, scores)
+        if new is None:
             st['abstain_lt2_scored'] += 1; rows.append((mid, main)); continue
-        slots = sorted(scores); ordered = sorted(slots, key=lambda r: (-scores[r], r))
-        new = list(main)
-        for slot, r in zip(slots, ordered):
-            new[slot] = main[r]
         st['reranked'] += 1; st['order_changed'] += int(new != main)
-        st['atlas_top1_differs'] += int(main[ordered[0]] != main[0])
+        if 0 in scores:   # descriptive only: the atlas would have put another candidate first (frozen, not applied)
+            st['atlas_top1_differs'] += int(max(scores, key=lambda r: (scores[r], -r)) != 0)
         rows.append((mid, new))
     eng_csv = work/'atlas_engine.csv'
     with eng_csv.open('w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh); w.writerow(['molecule_id', 'smiles'])
         for mid, smiles in rows:
             w.writerow([mid, ';'.join(smiles)])
-    audit = {**st, 'seconds': round(time.monotonic()-t0, 1), 'rule': 'PREREGISTRATION_V39X.md: greedy cosine 0.01 Da sqrt, CE-merged prediction, mean over views and models, reorder within scored slots',
+    audit = {**st, 'seconds': round(time.monotonic()-t0, 1), 'rule': 'PREREGISTRATION_V39X.md: greedy cosine 0.01 Da sqrt, CE-merged prediction, mean over views and models, reorder within scored slots of ranks 2-25, main top-1 frozen (amendment 05-12 23:24 UTC)',
              'atlas_files_loaded': len(atlas.loaded), 'atlas_loaded_sha256': hashlib.sha256(json.dumps(sorted(atlas.loaded.items())).encode()).hexdigest(),
              'hashes': {'atlas_receipt.json': sha(Path(a.atlas)/'atlas_receipt.json'), 'atlas_rerank.py': sha(Path(__file__)), 'atlas_lib.py': sha(HERE/'atlas_lib.py'),
                         'atlas_engine.csv': sha(eng_csv)}}
@@ -176,6 +188,9 @@ def main(argv=None):
     import fusion_cell
     fusion = fusion_cell.fuse_bundle(work, eng_csv, audit)
     assert fusion['molecules'] == len(detail)
+    fused = {r['molecule_id']: r for r in map(json.loads, (work/'molecule_detail.jsonl').read_text(encoding='utf-8').splitlines()) if r}
+    moved = [d['molecule_id'] for d in detail if fused[d['molecule_id']]['smiles'][0] != d['smiles'][0]]
+    assert not moved, f'main top-1 not frozen for {len(moved)} molecules'
     return audit, fusion
 
 
