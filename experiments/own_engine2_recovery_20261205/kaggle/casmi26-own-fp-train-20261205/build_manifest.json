@@ -1,0 +1,72 @@
+{
+  "source_commit_before_gpu_build": "b9fa6610488d3de18987cd6d14c94b6b71368391",
+  "cpu_contract": "develuse/casmi26-engine2-contract-20261205/1",
+  "source_hashes": {
+    "train.py": "7b792448929257592a42a5902f8a6c0f2abb7cc7f05b78d0444f2dcad6871f3c",
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "vendor/NOTICE": "87ae85db3f7f84ec295f4f8ccde252ae47af5dd724ce5cd7b2bf98db9082e26e",
+    "vendor/LICENSE-SOURCE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef"
+  },
+  "own_initialization": true,
+  "competitor_checkpoints": false,
+  "official_submission": false,
+  "builder": "codex",
+  "model": "full512width/6layer/8head own single+merged FPNet",
+  "notebook_sha256": "98cf4b2847d0c5aa7504ff8d3d7de9d5914d01d6a4ca4cd69e4cadc278373099",
+  "full_training_config": {
+    "experiment": "own-fp-single-merged-20261204",
+    "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "split_salt": "own-fp-canonical-20261204-v1",
+    "role_percent": {
+      "train": 85,
+      "ranker": 10,
+      "dev": 3,
+      "holdout": 2
+    },
+    "excluded_libraries": [
+      "enveda-np-examples",
+      "enveda-180"
+    ],
+    "nbits_full": 10407,
+    "bit_frequency_low": 0.005,
+    "bit_frequency_high": 0.995,
+    "max_peaks": 128,
+    "width": 512,
+    "layers": 6,
+    "heads": 8,
+    "batch_size": 128,
+    "learning_rate": 0.0002,
+    "negative_count": 63,
+    "mass_ppm": 10.0,
+    "warmup_steps": 2000,
+    "validation_every": 2000,
+    "validation_queries": 512,
+    "single": {
+      "seed": 202,
+      "steps": 24000,
+      "max_seconds": 7200,
+      "merge_probability": 0.0
+    },
+    "merged": {
+      "seed": 404,
+      "steps": 50000,
+      "max_seconds": 7200,
+      "merge_probability": 0.6
+    },
+    "ranker_queries": 6000,
+    "ranker_candidates": 128,
+    "evaluation_queries_per_role": 1000,
+    "gpu_reserve_seconds": 7200,
+    "gpu_campaign_limit_seconds": 16200,
+    "official_submission": false
+  },
+  "launch_authorization": "Owner: Train de volledige modellen asap op de gpus van kaggle of colab",
+  "gpu_campaign_limit_seconds": 16200,
+  "ranker_trained": false,
+  "gpu_tested": false
+}
