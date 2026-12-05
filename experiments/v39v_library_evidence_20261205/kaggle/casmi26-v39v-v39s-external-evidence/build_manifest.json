@@ -1,0 +1,53 @@
+{
+  "candidate": "V39v-V39s-ExternalEvidence",
+  "builder_agent": "codex",
+  "generated_notebook_sha256": "db26687ad0f2a833f7380dd4bcc5594e1fb58351f358ae7d60eb1f61f529d422",
+  "notebook_sha256": "db26687ad0f2a833f7380dd4bcc5594e1fb58351f358ae7d60eb1f61f529d422",
+  "base_notebook_sha256": "0b50013f5264982ab65308e37ac9ad1405138478df8a830a6158921d022250aa",
+  "sources": {
+    "library_helpers.py": "915ee2b50c981308e01eb9b257c8dc271e9e3f772a616ec42fd1ebad98fc5388",
+    "library_evidence.py": "00623ae5f8fc3626a03d83143f11c4653d59d354032996a6e3f5f778f5be6f34"
+  },
+  "policy": {
+    "source_policy": "passed",
+    "registry_sha256": "930cdd59ede1d7e645b16cddbeda2a281d5291a77dce45b62a6facddb923040e",
+    "checked_sources": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-audit-v4-np-train",
+      "develuse/casmi26-bio5-m234-evidence",
+      "develuse/casmi26-canonical-structure-cache",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-fpnet-foldsafe-v5",
+      "develuse/casmi26-fpnet-foldsafe-v5-tf",
+      "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+      "develuse/casmi26-fragment-ablation-and-audit",
+      "develuse/casmi26-fresh-np-manifest",
+      "develuse/casmi26-h1b-nplike-llr",
+      "develuse/casmi26-h2e-rkfix",
+      "develuse/casmi26-h2g-regularized-ranker",
+      "develuse/casmi26-library-asset",
+      "develuse/casmi26-library-asset-all",
+      "develuse/casmi26-np-expansion-full",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-own-pubchem",
+      "develuse/casmi26-quantized-np-library",
+      "develuse/casmi26-v4-identity-list",
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "source:coconut",
+      "source:gnps",
+      "source:massbank",
+      "source:pubchem",
+      "taeyangg4/casmi26-extlib-gnps-full"
+    ],
+    "scope": "declared lineage only; asset bytes and unknown historical exposure require separate audits"
+  },
+  "snapshot": {
+    "matches_logged_snapshot": true,
+    "reachable_approvals_unchanged": true,
+    "snapshot_registry_sha256": "930cdd59ede1d7e645b16cddbeda2a281d5291a77dce45b62a6facddb923040e",
+    "current_registry_sha256": "930cdd59ede1d7e645b16cddbeda2a281d5291a77dce45b62a6facddb923040e",
+    "notebook_sha256": "db26687ad0f2a833f7380dd4bcc5594e1fb58351f358ae7d60eb1f61f529d422"
+  },
+  "validation": "source generation and AST parsing only; complete Kaggle execution pending"
+}
