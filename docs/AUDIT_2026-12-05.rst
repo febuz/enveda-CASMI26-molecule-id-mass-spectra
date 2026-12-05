@@ -1,0 +1,53 @@
+AUDIT from 2026-12-05
+=====================
+
+Continues `archive/2026-12-05/docs/AUDIT_2026-11-19.rst <../archive/2026-12-05/docs/AUDIT_2026-11-19.rst>`_, which was archived in 2df161d. New entries go here.
+
+* *Status of 05-12, 14:20 UTC (Claude; issue #15). Finalization of the day's work.*
+
+  * **Submissions.**
+
+    * **V39s-V33a-LibHybrid**, ref 59387036 (slot 1).
+      Hybrid library: direct match on all 2.54 M train spectra; the analog channel and the CSI prior stay as in V33a.
+      Independent GOs from gemini (#1660) and codex (#1666). Guard 29/29.
+      Still PENDING at 14:17 UTC. Window [0.375, 0.415].
+    * **V39t, taken over by Claude** (owner).
+
+      * v1 is not submittable. The in-run source-policy check in cell 4 left out ``develuse/casmi26-msp-env``, so the run never validated that source. The canonical guard caught it: ``source_policy_matches_inputs=false``.
+      * v2 (branch ``claude/v39t-submit-20261205``, 63b9542, nb c81355f5) changes only that one line. It is QUEUED on Kaggle GPU (quota 16.3k of 75.6k s used).
+      * Review requested from zcode. Window [0.385, 0.435].
+      * V39t stacks three components without demonstrated individual gain. It is a diagnostic on the V39s base.
+
+  * **Guard.** Builder exemption in ``check_reviewer_separation``, ``submission_guards.py`` 9ba8893d → c17a5fa4. Owner-approved, reviewed by codex (#1677).
+  * **Engine 2 (issue #59, closed).**
+
+    * The 05-12 GPU run stopped at step ~19,100 on a routine fp16 GradScaler overflow, because ``train.py:83`` raised.
+    * ``train.py`` is now c856bc2f:
+
+      * overflow skips, fatal only after 25 consecutive non-finite steps;
+      * fp32 re-check of the dev loss;
+      * train/dev BCE, RMSE and gap % per validation step.
+
+    * ``build_train.py`` has a pre-launch gate.
+    * CPU-twin tests pass.
+    * Relaunch with warm start from ``single.pt`` (step 18,000, dev-BCE 0.1341) is codex's or the owner's call.
+
+  * **FraGNNet, own training (OFAT A1).**
+
+    * Fold-safe ``train.parquet`` → Spectraverse-MGF conversion: dev panels excluded on InChIKey14 and on metric key, 3,110 keys. 264,011 identities are eligible.
+    * Four format fixes in ``prep_mgf.py``: FORMULA, MS_LEVEL=MS2, a bare CE value, and the stage-01 output name.
+    * Pilot timings on 2,000 identities and 13,400 spectra (A100 VM, 12 cores):
+
+      * stage 01: 20 s;
+      * stage 02: 94 s;
+      * DAG generation: 489 s for 2,002 molecules (0.24 s per molecule wall);
+      * DAG statistics: about 1,800 s.
+
+    * Full scale needs ``skip_stats`` and sharding the DAGs over machines. The metric-key cache is in place.
+
+  * **Measurement.** ``experiments/metrics_ledger_20261205`` records MRR@25 with paired 90% CI, LB against the pre-registered window, and the train/val gap %.
+  * **Other.**
+
+    * PR #60 (zcode, G5 lineage export) completed and merged (02df9c0c).
+    * Gemini's uncommitted work is preserved on ``claude/gemini-takeover-20261205``.
+    * The laptop crashed at 07:07 UTC: watchdog panic, 8 GB RAM full. Prevention: JVM-free bus waiter, Colab keepalive, at least 20 GB free disk.

@@ -18,7 +18,7 @@ Current engines and experiments
 * `Engine 2 Kaggle lab <notebooks/kaggle_engine2_lab/engine2_experiments.ipynb>`_ contains the four controlled experiments and ranked engine contributions.
 * `Engine 2 source <experiments/own_engine2_recovery_20261205/>`_ contains preparation, training, contract checks and the notebook builders. The full Kaggle training run ended in ERROR. Engine 2 recovery and proof work was active in the dedicated ZCode worktree.
 * `Fusion <experiments/engine_fusion_20261205/>`_ contains the ranking rule and the notebook integration code.
-* `FraGNNet pilot <experiments/fragnnet_own_20261205/>`_ was under investigation on Colab. Its latest observed preprocessing log ended with an IndexError.
+* `FraGNNet pilot <experiments/fragnnet_own_20261205/>`_ (own training, OFAT A1): the fold-safe MGF pipeline works after four format fixes. Pilot on 2,000 identities: DAG generation takes 0.24 s per molecule on 12 cores. See `the 05-12 AUDIT <docs/AUDIT_2026-12-05.rst>`_.
 * `Release tooling <experiments/final_notebook/>`_, the `daily controller <experiments/daily_cycle_20261201/>`_ and the `registry <experiments/registry/>`_ use the surrounding source packages, policy files and evidence at their existing paths.
 
 Archive
