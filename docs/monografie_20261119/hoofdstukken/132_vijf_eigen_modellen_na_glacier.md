@@ -1,5 +1,8 @@
 # Vijf eigen modelvarianten na GLACIER
 
+Historische bronpassage uit de eerdere paperontwikkeling. Deze bijdrage blijft als achtergrond behouden; actuele scores, reproduceerbaarheidsbeperkingen en conclusies volgen uit het voorwerk en hoofdstuk 97. Interne proefnamen en verwachtingen in deze passage zijn geen nieuwe vrijgegeven modelversies.
+
+
 ## Onderzoeksvraag en afbakening
 
 GLACIER levert een spectrumvoorspeller voor een gegeven molecuul. De volgende onderzoeksvraag is hoe nieuwe methoden daarnaast de kandidaatruimte kunnen vergroten, relevante kandidaten hoger kunnen plaatsen en de benodigde rekentijd kunnen beheersen. Hiervoor worden vijf afzonderlijke ontwikkellijnen vastgelegd. Iedere lijn krijgt eigen code, configuratie, modeltoestand en meetbewijs. De eerste implementatie is bewust klein genoeg om de gegevensstroom en leerbaarheid te toetsen voordat grote modellen worden getraind. De uitvoerstatus wordt bijgehouden in werkitem 25 en de bijbehorende versieadministratie.
