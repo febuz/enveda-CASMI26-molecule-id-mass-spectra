@@ -7544,3 +7544,112 @@ V39j official entry yet and no finalV39k/2GO before actual completed-output chec
 --------------------------------------------------------------
 
 Original Codex builder recovered authorized ColabCPU execution after proving prior worker terminated. Exact notebook71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf, CSV444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b. Raw Morgan4096 target correction plus approved VT candidates; public FP/extlib/overlay disabled. Full400-ID run4733.974s, no degraded/full-limit/pandas. Actual GeminiGO1585 and scope clarification1608. Canonical locked A3/9ba dry and live each29/29 pass, no duplicates or role conflict. Official receipt59358741 at18:33:09.757UTC, independent authenticated API18:33:30UTC=PENDING, no score. Today5/5used; DAILY-CODEX alias refers to this receipt, never resubmit for alias. Final replicationG1-G5 remains open; daily-probe qualification is not final-source approval. V40 locked. Evidence reports/v39l_vt_only_20261204/{v2_request_receipt.json,official_api_readback.json,actual_review_and_scope.json,preflight_1830.log,live_guard_1832.log}. Node2 untouched/OFF; no direct API fallback, handoff, model rerun or guard modification.
+
+3 december: crossencoder-isomeerproeven vooraf vastgelegd (#47)
+------------------------------------------------------------
+
+Nieuwe dualencoder, piek-graafcrossencoder en crossencoder met binnen dezelfde formule/adduct verwisselde trainingsspectra; vanaf nul en dezelfde toegestane trainingsrollen. Canonieke uitsluiting van alle300 bestaande evaluatie-identiteiten bovenop bevroren fase3-exclusies voor800 en hele heldfamilies. 4096 positieve trainingsidentiteiten, maximaal16 moeilijke negatieven uit64,3 spectra per identiteit. Primaire vergelijking300s per arm op dezelfde GPU; secundair exact128updates, geen selectie tussen checkpoints. Hoofdarm cross_budget, MRR25klasse3 non-MSG108; +.010/CI95>0 tegenbasis en positieve ondergrenzen tegendual/geschud; klasse2 bescherming. HergebruiktDEV, geen verse bevestiging of generatie, geen inzending. ColabCPU- en KaggleCPU-contracten geslaagd; exacte Kaggle v1-bron teruggelezen. Voorbereiding/training uitsluitend remote, geen pandas. Zie experiments/crossencoder_isomers_20261203/PROTOCOL.rst.
+
+
+4 december: crossencoder hervat vanaf private voorbereiding (#47)
+-------------------------------------------------------------
+
+Voorbereiding voltooid: 4096 positieve en10968 totale trainingsidentiteiten,25005grafen,11590spectra,300evaluatie-identiteiten/600groepen; nul canonieke en rij-overlap. Dataset13967569/v1 ready en private live bevestigd. De eerdere create lukte, maar directe statuscontrole gaf tijdelijk403; geen GPU-training op3december. Herstel herhaalt statuscontrole begrensd en hervat bestaand artefact; model/features/prepare/train/config bytegelijk aan59844a2. Eigen nieuwe ColabT4 start op4december; CPU/GPU-fixtures geslaagd, grootste geteste scoreafwijking2,384e-7. Campagne voor drie trainingsarmen gestart; de dualencoder traint, de overige armen volgen. Kwaliteit nog niet gemeten. Geen verse bevestiging of competitie-inzending; andere sessies ongemoeid.
+
+4 december: crossencoder GPU-uitkomst en atlaspreregistratie (#47/#54)
+------------------------------------------------------------------
+
+#47: Colab3x300s en KaggleGPU-replay v1 voltooid. Exacte invoer/checkpoints en
+alle6 ranglijsten gelijk, MRR-afwijking0. Kwaliteit NO_GO_DEV: klasse3
+0,141003 tegenover0,231510, delta-0,090507, CI95[-0,136916;-0,049937].
+Geen verse bevestiging of inzending. Private modeldataset14006279/v1.
+
+#54: afzonderlijke publieke ICEBERG-atlasophaaltak, met volledige bron in eigen
+private KaggleCPU-notebook, vaste C2H6O/C3H8O en[M+H]+, URL en SHA256 per MGF.
+Eigenaarsinstructie4 december staat atlas toe mits retrievalcode meegeleverd.
+Auteurs noemen NIST23-getrainde ICEBERG2.1; niet als MassSpecGym-arm aanduiden.
+Rookproef nog niet uitgevoerd bij preregistratie; geen kwaliteitsclaim.
+Paperreview voor Antigravity apart; huidige export3 december is geen bewijs
+dat de nieuwe atlasbeschrijving al is opgenomen.
+
+4 december: atlasretrieval geslaagd en paperreview beschikbaar (#54/#27)
+-------------------------------------------------------------------
+
+Private KaggleCPU casmi26-iceberg-atlas-retrieve-20261204/1 COMPLETE/PASS.
+Volledige retrievalbron/config teruggelezen; C2H6O30 en C3H8O48 spectra,
+8250/13776 bytes, hashes en URLs in retrieval_receipt.json. Geen ruwe spectra
+lokaal, geen kwaliteitsmeting, geen inzending. De auteurs noemen ICEBERG2.1;
+servercheckpoint/hash niet beschikbaar en HTTP-datum is geen modelversie.
+
+Review docs/REVIEW_GLACIER_ICEBERG_ATLAS_2026-12-04.rst betreft de export
+3december SHA6018c133, met invoegtekst voor Antigravity. Nieuwe update nog
+niet aangetroffen; dus geen finale review ervan claimen. Aandacht: atlas versus
+MassSpecGym-checkpoint, retrievalcelverwijzingen, geen causale memorisatieclaim,
+energie/adductdekking en numerieke tabelopmaak op pagina708.
+
+4 december: eigenaarscorrectie GPU-budget (#47/#54)
+------------------------------------------------
+
+Eigenaar: alleen verschillende modelversies testen, geen tussenstappen en
+vooral geen dubbele notebooks. Dit vervangt de eerdere eis van GPU-bewijs
+op zowel Colab als Kaggle. Historische replay niet herhalen; automatische
+queue_gpu_parity-launcher geblokkeerd voordat imports/API-calls plaatsvinden.
+Geen actieve eigen replay-worker of launchd-herstart gevonden; eigen Colab
+GPU was al beeindigd. Functionele voorbereiding op remoteCPU. Een andere
+notebooknaam of label maakt hetzelfde model geen nieuwe versie.
+
+4 december: nieuw hoofdstuk131 exact gereviewd (#27/#54)
+-----------------------------------------------------
+
+Gedeelde ongecommitte auteurstekst SHA650ff843 aangetroffen; niet gewijzigd
+of gekopieerd. V39p v1 nb0125efc5: alle7 remote celbronnen exact teruggelezen.
+Review CHANGES_REQUIRED: inverse-rankformule wijkt af van z(base)+.5z(ICE)+
+.5z(GL); AS355 wijzigt alleen adductlabel zonder geclaimde massashift;
+uitvoerbronmanifest driverae0eff73 wijkt af van werkelijke0af96412.
+Offline+.025431 is alle-strata fixed-top60 reused DEV, geen volledigeV33a;
+non-MSG108 delta+.002073 CI90[-.009740;+.013950], klasse2-.010613.
+Recall CSI versus FP-only is geen winst versus oudePOP; cap30_lost0.
+Atlasherkomst, millisecondenclaim,100%GPU en oud GPU-bewijsplan corrigeren.
+Bevindingen en eigen correctietekst in docs/REVIEW_H131_2026-12-04.rst en
+docs/H131_CORRECTIETEKST_2026-12-04.rst. Geen nieuweGPU/CPU-modelproef,
+geen inzending, geen competitie-GO. Nieuwe PDF/DOCX nog niet gecontroleerd.
+
+4 december: MARINA-DB beschreven op eigenaarsverzoek (#27)
+--------------------------------------------------------
+
+Zenodo API23467495 live gelezen, CC BY-NC4.0 bevestigd. Nieuwe papertekst
+docs/MARINA_DB_2026-12-04.rst beschrijft dataset, model en benchmark apart.
+490003 data-identiteiten en531927 retrievalstructuren zijn auteursopgave;
+MS/MS is ICEBERG2.1-gesimuleerd, ook in MARINA-Bench456. Alleen metadata
+opgehaald en gehasht, archieven/checkpoints niet gedownload of geverifieerd.
+Geen CASMI-scoreclaim, wedstrijdtoelating of nieuweGPU-run.
+
+4 december: MARINA-toepassing vooraf vastgelegd (#55)
+--------------------------------------------------
+
+Eigenaar autoriseert notebookvermelding en toepassing van MARINA-DB.
+Nieuwe eigen adapter en remoteCPU-dataopbouw; bron Zenodo23467495,
+MARINA-DB-raw.zip SHA12087760..., CC BY-NC4.0. Alleen gesimuleerde
+MS/MS als kandidaatscore, werkelijkeM+H+/M-H-, gewicht0,25 binnen
+formulegroepen, bestaande gemeten-library-lock beschermd. Geen NMR,
+checkpointtraining, kandidatenuitbreiding of kwaliteitslabels. Werkelijke
+toepassing op gepindeV39o/v1-uitvoer dient alleen aansluitingsbewijs.
+Eigen volledige notebookvariant krijgt actieve data-invoer en broncel;
+geen nieuweGPU-run of officiele inzending. GeminiV39p/V39q ongemoeid.
+
+4 december: MARINA werkelijk toegepast en notebook gebouwd (#55)
+--------------------------------------------------------------
+
+Eigen ColabCPU-voorbereiding COMPLETE, runtime gestopt. BronarchiefSHA
+12087760... geverifieerd;941794 MS-records,470897 permodus. Private dataset
+develuse/casmi26-marina-ms-index-20261204/v1:10 bestanden SHA-teruggelezen.
+Contracten PASS. WerkelijkeV39o/v1-voorbeeldtoepassing:400 lijsten,71
+gescorede kandidaatposities,3 lijsten gewijzigd,0 rang1 gewijzigd. Alle
+kandidaatsets/25-lijsten gelijk;296 gemeten locks behouden. Geen labels,
+kwaliteitsscore, extraGPU of inzending.
+
+Volledige nieuwe8-cels notebookvariant MARINA-V39o-integrated gebouwd,
+actieve scorecel plus bronvermelding, CC BY-NC4.0, replicator/Git/SHA en
+bronregistratie. Adapterbytes exact gelijk aan remote geteste bron. Nieuwe
+volledige GPU-variant niet gestart of gepusht; geen Kaggle-validatie claimen.
+Bewijs: reports/marina_apply_20261204/validation.json en archive_receipt.json.

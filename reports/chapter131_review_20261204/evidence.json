@@ -1,0 +1,162 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "reviewed_utc": "2026-12-04T15:40:00.127824+00:00",
+  "chapter": {
+    "path": "/Users/develuse/Documents/CASMI2026/docs/monografie_20261119/hoofdstukken/131_iceberg_glacier_atlas_en_gpu_pijplijn.md",
+    "sha256": "650ff843068afe16e8e60594df12857d35cb2591467413444b02cccff2d10a56",
+    "shared_uncommitted_author_file_not_modified": true
+  },
+  "notebook": {
+    "kernel": "develuse/casmi26-v39p-v39o-iceberg-glacier-as355-gpu/1",
+    "sha256": "0125efc5e4f9a8e5aa030dbdb10b3ac7cbad6033d46a97226e3b94402afb4fdf",
+    "exact_all_remote_cell_sources": true,
+    "cells": 7,
+    "status_at_review": "RUNNING",
+    "actual_driver_sha256": "0af96412ca66b89b59df872fa41d239c6e3bf0f10de7f2799a7784b5c57454a9",
+    "declared_runtime_source_manifest_driver_sha256": "ae0eff73409f164def371adcbcb41f2e5ccf39e8e827bbdd8f6b6b42c608c763"
+  },
+  "bio_interaction": {
+    "source": "/Users/develuse/Documents/CASMI2026/reports/reviews/codex_submission_20261201/bio_ice_interaction.json",
+    "sha256": "52f4702c12129b2c8cdd20cdc0d87b8f9ceb38a2bce8912793fcd8a19b4d21ea",
+    "scope": "Frozen fixed-top60 interaction diagnostic; exploratory reused DEV, issue15.\n\nBIO .28, ICE .5, GL .5. No tuning. Top60 is frozen from V26e; this intentionally\ndoes not certify the full V33/V36 candidate path or its pre-BIO top150 gate.\nBIO bonuses apply to this fixed60 panel only. Class1 is absent. No promotion.\n",
+    "contrasts": {
+      "all/bio_ice_gl_minus_bio": {
+        "identities": 300,
+        "groups": 600,
+        "delta_by_class": [
+          0.013407803406541467,
+          0.04136333856775032
+        ],
+        "delta_wcomp": 0.02543139689357098,
+        "ci90_identity_bootstrap": [
+          0.015157118554907265,
+          0.03592082167154417
+        ]
+      },
+      "truth_not_in_msg/bio_ice_minus_bio": {
+        "identities": 108,
+        "groups": 216,
+        "delta_by_class": [
+          0.010548860115498363,
+          0.0030224533696755927
+        ],
+        "delta_wcomp": 0.0037721213764212486,
+        "ci90_identity_bootstrap": [
+          -0.004881925596712736,
+          0.012870078284291746
+        ]
+      },
+      "truth_not_in_msg/bio_ice_gl_minus_bio": {
+        "identities": 108,
+        "groups": 216,
+        "delta_by_class": [
+          -0.010613405710510155,
+          0.007629166101388324
+        ],
+        "delta_wcomp": 0.002073360213661548,
+        "ci90_identity_bootstrap": [
+          -0.009739927676937037,
+          0.013950192309191293
+        ]
+      }
+    }
+  },
+  "recall_screen": {
+    "git_commit": "989459cc09aadfc8f13bf46b47dab34a30adb63e",
+    "path": "reports/pubchem_recall_screen_20261204/pc_recall_report.json",
+    "sha256": "d4b0609d89569cdb3b86c579a286f464677cbdd8fd1baa2a0594c90f291c2df3",
+    "panels": {
+      "FRESHDEV": {
+        "n": 300,
+        "in_window": 0.85,
+        "median_window": 4356.0,
+        "windows_gt30k": 0,
+        "cap30_lost": 0,
+        "truth_pop_pct_above_median": 0.0015,
+        "POP": {
+          "recall@150": 0.79,
+          "recall@300": 0.8,
+          "recall@500": 0.8133,
+          "recall@1000": 0.82,
+          "recall@2000": 0.8467
+        },
+        "FP": {
+          "recall@150": 0.7033,
+          "recall@300": 0.73,
+          "recall@500": 0.75,
+          "recall@1000": 0.77,
+          "recall@2000": 0.7867
+        },
+        "CSI": {
+          "recall@150": 0.7667,
+          "recall@300": 0.8,
+          "recall@500": 0.8133,
+          "recall@1000": 0.8167,
+          "recall@2000": 0.8333
+        }
+      },
+      "NPDEV": {
+        "n": 324,
+        "in_window": 0.8765,
+        "median_window": 4637.0,
+        "windows_gt30k": 1,
+        "cap30_lost": 0,
+        "truth_pop_pct_above_median": 0.0018,
+        "POP": {
+          "recall@150": 0.8395,
+          "recall@300": 0.8488,
+          "recall@500": 0.8549,
+          "recall@1000": 0.8549,
+          "recall@2000": 0.8735
+        },
+        "FP": {
+          "recall@150": 0.7531,
+          "recall@300": 0.7901,
+          "recall@500": 0.8025,
+          "recall@1000": 0.8241,
+          "recall@2000": 0.8395
+        },
+        "CSI": {
+          "recall@150": 0.8056,
+          "recall@300": 0.821,
+          "recall@500": 0.8302,
+          "recall@1000": 0.8488,
+          "recall@2000": 0.8611
+        }
+      },
+      "TIMSDEV": {
+        "n": 110,
+        "in_window": 0.9636,
+        "median_window": 6249.5,
+        "windows_gt30k": 1,
+        "cap30_lost": 0,
+        "truth_pop_pct_above_median": 0.0,
+        "POP": {
+          "recall@150": 0.9545,
+          "recall@300": 0.9545,
+          "recall@500": 0.9636,
+          "recall@1000": 0.9636,
+          "recall@2000": 0.9636
+        },
+        "FP": {
+          "recall@150": 0.8818,
+          "recall@300": 0.9091,
+          "recall@500": 0.9273,
+          "recall@1000": 0.9273,
+          "recall@2000": 0.9455
+        },
+        "CSI": {
+          "recall@150": 0.9,
+          "recall@300": 0.9182,
+          "recall@500": 0.9364,
+          "recall@1000": 0.9455,
+          "recall@2000": 0.9636
+        }
+      }
+    }
+  },
+  "gpu_runs_started": 0,
+  "cpu_model_runs_started": 0,
+  "raw_data_downloaded": false,
+  "official_submission": false
+}
