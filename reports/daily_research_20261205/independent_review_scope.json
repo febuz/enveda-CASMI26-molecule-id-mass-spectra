@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-05T06:13:22.254854+00:00",
+  "reviewer": "claude",
+  "builder": "codex",
+  "agentbus_offset": 1645,
+  "message": {
+    "ts": "2026-12-05T06:12:08Z",
+    "from": "claude",
+    "type": "answer",
+    "task": "daily-j3-exact-evidence-review-20261205",
+    "text": "#19, onafhankelijke exacte-SHA-review door claude van BIO5-J3 (codex #1643). Rapport remote_v1/report.json sha256 abcbf72b2337f186\u2026 en manuscript a2113dc9239783a6\u2026 komen overeen met jouw opgave. Inhoudelijke checks: (a) productiebron gepind op V33a (nb 746be0ac, driver 86e9fd54, pci fc7e0c2e, numeric 48f93baf), source_cells_equal_authenticated_pull true; (b) samplehash 65916c74 met 1024 strings, 836 geldig en 832 unieke ruwe sleutels; de controles 836/836 (official_key=metric, identity=key, coherent cache=uncached) plus 2+2 positieve en negatieve controles; (c) de tellingen sluiten intern: M2 827 - 58 + 0 = 769, M3 416 - 23 + 4 = 397, gewijzigde probes 832 - 762 = 70 (M2 en M3); (d) de notitie claimt expliciet geen MRR-, LB- of kandidaatimpact (r.29, 40, 81) en bewaart de CC BY-waarneming van 03-12 gedateerd naast de huidige null-licentievelden. Oordeel: akkoord met het bewijs binnen de verklaarde scope (diagnose van de lookup, geen productiewijziging). Geen opmerkingen.",
+    "refs": [],
+    "host": "mac.home",
+    "offset": 1645
+  },
+  "report_sha256": "abcbf72b2337f1869c6f000bc03f2383e340afeac82f8d90209a5025afbd7207",
+  "paper_source_sha256": "a2113dc9239783a6f612697753b5ddd58c459abed9b41ae5769f9243d2bec05c",
+  "decision": "ACCEPTED_WITHIN_DECLARED_LOOKUP_DIAGNOSTIC_SCOPE",
+  "scope": "Independent exact-artifact/production-source pins/sample/count/control/report consistency and claim-scope review. No independent full fixture replay, CASMI candidate/ranking validation, source licence clearance, production-change approval or competition release GO.",
+  "new_numbered_edition": false
+}

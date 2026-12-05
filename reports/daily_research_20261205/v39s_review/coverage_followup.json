@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-05T06:12:51.912862+00:00",
+  "live_scored_receipt_refs": 59,
+  "bound_rows": 53,
+  "bound_unique_refs": 49,
+  "scored_refs_absent_from_bound_rows": [
+    "58510393",
+    "58563078",
+    "58657715",
+    "58657719",
+    "58933046",
+    "59232085",
+    "59265423",
+    "59294620",
+    "59294690",
+    "59302700",
+    "59302766"
+  ],
+  "rows_without_numeric_bound": [
+    {
+      "kernel": "develuse/casmi26-v29-v26e-fpnetlw2-ordertransplant",
+      "ref": "59161279",
+      "info_bound": null,
+      "rank1_diff": null,
+      "top25_overlap": null
+    },
+    {
+      "kernel": "develuse/casmi26-v27f-v26e-e5refit-f1afast",
+      "ref": "59168991",
+      "info_bound": null,
+      "rank1_diff": null,
+      "top25_overlap": null
+    },
+    {
+      "kernel": "develuse/casmi26-v26g-v26e-x7-pad57",
+      "ref": "59069202",
+      "info_bound": null,
+      "rank1_diff": null,
+      "top25_overlap": null
+    },
+    {
+      "kernel": "develuse/casmi26-v26i-v26e-leverbundle",
+      "ref": "59120789",
+      "info_bound": null,
+      "rank1_diff": null,
+      "top25_overlap": null
+    }
+  ],
+  "finite_bound_min": 0.0962,
+  "decision": "HOLD pending explicit missing-ref/alias and null-bound provenance; no exact-version/all-scored coverage certification from current summary. Full canonical guard hashes/positive-GO handling still requested."
+}
