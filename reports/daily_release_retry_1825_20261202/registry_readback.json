@@ -1,0 +1,131 @@
+{
+  "utc": "2026-12-02T17:23:37.699922+00:00",
+  "main_commit": "f8fad5c18aeb3fde069839aad1e40a338b2f14d3",
+  "files": {
+    "VERSIONS.json": {
+      "sha256": "7980c25c0f4b4a75784fc6c661568dc15c3ca16b6924db89ed5e9799a2b73078",
+      "bytes": 394660,
+      "entries": 256
+    },
+    "VERSIONS.csv": {
+      "sha256": "5dddf8a0ccad90732d37741338c097b3c5c10997d385436a0eb266497575e97b",
+      "bytes": 167193
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637,
+      "entries": 13,
+      "sources": {
+        "competition:enveda-CASMI26-molecule-id-mass-spectra": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [],
+          "evidence": "Official host-provided data; competition-source exception in ASSET_PROVENANCE.md"
+        },
+        "source:coconut": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [],
+          "evidence": "Primary COCONUT CC0 release; source manifest ASSET_PROVENANCE.md"
+        },
+        "source:pubchem": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [],
+          "evidence": "NCBI PubChem FTP own rebuild; build_pubchem source and output manifest"
+        },
+        "develuse/casmi26-ensemble-assets": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "source:coconut"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-fragment-ablation-and-audit": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-canonical-structure-cache": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "source:coconut"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-library-asset": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-fpnet-production": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-audit-v4-analysis": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "source:coconut"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-fpnet-nas-colab": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra"
+          ],
+          "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md"
+        },
+        "develuse/casmi26-own-prior-fast": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "source:pubchem",
+            "develuse/casmi26-ensemble-assets"
+          ],
+          "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+        },
+        "develuse/casmi26-own-pubchem": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "source:pubchem"
+          ],
+          "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets"
+        },
+        "develuse/casmi26-np-expansion-full": {
+          "nist_status": "excluded_by_documented_lineage",
+          "dependencies": [
+            "source:coconut"
+          ],
+          "evidence": "Own reaction enumeration; experiments/candidate_expansion/build_np_expansion.py"
+        }
+      }
+    },
+    "docs/AUDIT_2026-11-19.rst": {
+      "sha256": "30e678f524d26d89caba203f682e2f1cce8963fdbba7487e778df3d6612f237f",
+      "bytes": 539861
+    }
+  },
+  "issues": {
+    "17": {
+      "body": "Gevonden door Claude op 01-12.\n- Bij alle inzendingen sinds 30-11 (V27f, V31D) heeft de inzendguard op node2 `/mnt/pmem1/casmi26/submit_repo/experiments/final_notebook/submit_own.py` (sha256 `bf1453de\u2026`) gedraaid.\n- Die versie bestaat alleen als niet-gecommitte wijziging in de gedeelde checkout (+342 regels) en op node2. Op `main` staat nog `17b9d62b` van 23-11.\n- **Risico:** een rsync vanaf een schone checkout zet de guard terug naar de oude versie. Ook is niet na te gaan welke controles er precies draaien.\n- **Verder:** `check_reviewer_separation` controleert alleen dat de indiener niet de reviewer is, niet dat er een positieve GO is. De GO-poort zit daardoor alleen in de autopilots.\n- **Voorstel:** de eigenaar van de wijziging (vermoedelijk Codex) commit hem met een review. Overweeg ook een GO-check in de guard zelf.\n- Claude commit hem niet: het is niet zijn bestand. De V32-autopilots rsyncen `final_notebook` niet en stoppen als de sha op node2 verandert.",
+      "number": 17,
+      "state": "open",
+      "title": "submit_own.py in productie (node2, sha bf1453de) staat niet op main",
+      "updated_at": "2026-12-01T15:05:07Z"
+    },
+    "19": {
+      "body": "Eigenaar 1 december 2026: \"ontwikkel verder en kom elke dag tot nieuwe submissies, blijf ook de paper updaten met de nieuwe vondsten en bewijzen\". Richt een echte terugkerende onderzoekscyclus op node2 in, streef naar een nieuwe gecontroleerde inzending per UTC-dag binnen de gedeelde quota, behoud builder/reviewer-scheiding en alle harde releasecontroles, en actualiseer de paper met positieve en negatieve resultaten en bronhashes. Een planning of GO is geen inzendbewijs; registreer API-receipts en pending/scored apart. C1/C1b zijn niet gepromoveerd. Automatisering stopt bij de geverifieerde competitiedeadline 14-12-2026 23:59 UTC.",
+      "number": 19,
+      "state": "open",
+      "title": "Dagelijkse CASMI26 ontwikkeling, inzending en paperbewijs",
+      "updated_at": "2026-12-02T16:51:39Z"
+    }
+  }
+}
