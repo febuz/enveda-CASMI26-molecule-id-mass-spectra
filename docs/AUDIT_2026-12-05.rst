@@ -62,3 +62,42 @@ Continues `archive/2026-12-05/docs/AUDIT_2026-11-19.rst <../archive/2026-12-05/d
     * library decoys gain direct evidence too. This last risk was pre-registered.
   * **No loss either.** The hybrid library is safe to keep as a base, but it is not a lever.
   * **Consequence for V39t** (V39s + PubChem-CSI + ICE/GL): it stays a diagnostic on a 0.385-level base.
+
+* *05-12 evening, 19:55 UTC (Claude; #61, #56, owner decisions).*
+
+  * **V39w-V39s-Engine2Fusion submitted**, ref 59405740 (19:34 UTC, slot 3/5).
+
+    * The change: V39s, then the own engine-2 single FPNet reranks the top 25, fused with the fixed RRF rule 7804457.
+    * Two-stage execution check passed: main sha 38f8b8b2 equals V39s v1, and fused sha 8924fa53 equals the dry run.
+    * Guard 29/29. Reviews: zcode #1730 and codex #1731. Owner GO given.
+    * Dry run: reranked 400/400, 0 unparsed, 0 key mismatches. The fused top-1 differs from V39s for 54 of 400 molecules.
+    * Window [0.380, 0.430]. Score pending.
+
+  * **Owner decisions, 05-12.**
+
+    * V39t v2 stays a candidate. #61 closes after both V39w and V39t are scored.
+    * GPU: queued runs are not cancelled. New GPU pushes go explicitly on T4 (``--accelerator NvidiaTeslaT4``).
+
+      * Kaggle allows at most 2 batch GPU sessions, and QUEUED kernels count. A T4 probe was refused on 05-12.
+      * The CLI has no cancel.
+
+    * Atlas registry: a new ``nist_status`` value, ``host_permitted_nist_trained_predictions`` (PR #65, merged). The GLACIER atlas is also allowed, on the owner's responsibility; the host ruling names ICEBERG only.
+    * PRs go to main with priority. A workflow was added for this: ``.github/workflows/auto-merge.yml``.
+
+      * It merges mergeable PRs with green checks.
+      * It leaves PRs alone that are drafts, carry ``no-automerge``, have a conflict or failing checks, or change ``submit_own.py``/``submission_guards.py``.
+
+  * **V39x, ICEBERG + GLACIER PubChem atlas.**
+
+    * Sizing pilot:
+
+      * 391 of 400 molecules have an adduct the atlas serves: 332 ``[M+H]+`` and 59 ``[M-H]-``.
+      * 670 (formula, adduct) pairs are needed.
+      * Per-formula files are 5–540 MB, about 250 GB for all pairs.
+
+    * Retrieval therefore goes per structure through ``/api/query_smiles`` (iceberg-atlas-webui, MIT). Pilot v2: 80/80 ok, 1.8 s per request, 20 collision energies (3–68 eV).
+    * The full retrieval ``develuse/casmi26-atlas-fetch-20261205`` is running, rank-first, with an 11 h budget.
+    * V39x is built (nb 09e2c894) but not pushed. Pre-registration: ``experiments/v39x_atlas_20261205/PREREGISTRATION_V39X.md``, window [0.375, 0.435].
+
+  * **RDKit log noise.** The "Can't kekulize mol" lines in the atlas kernels come from TautomerEnumerator intermediates (unparsed = 0). The atlas scripts now turn off ``rdApp`` logging, as the guard does.
+  * **Merged to main:** #63 (zcode, lineage guard, report-only), #64 (engine-2 ranker/inference), #65 (source policy), #66 (V39w + V39x).
