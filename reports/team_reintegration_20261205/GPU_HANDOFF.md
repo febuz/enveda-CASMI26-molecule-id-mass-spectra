@@ -1,0 +1,9 @@
+# Actual full GPU training — no duplicate launch
+
+Kernel develuse/casmi26-full-own-fp-training-20261205/1, id149769773. Accepted05Dec10:45:20UTC, source notebook98cf4b2847d0c5aa7504ff8d3d7de9d5914d01d6a4ca4cd69e4cadc278373099. Source commit1038b61, CPU-contract source96b6d55. Title-derived server slug is authoritative; original own-fp-train directory/id is only a local build alias.
+
+Actual hardware: TeslaT4, Torch2.11.0+cu130, CUDA13.0, two GPUs allocated. This frozen trainer uses CUDA0 sequentially, not both devices in parallel. Do not restart the campaign merely to change utilization or suppress logging warnings. Actual live single phase300 steps in54.13s at first readback. Full architecture512/6/8 with6710own bits; seeds202/404; targets24000/50000,7200s per-phase and16200s campaign cap. Actual completed steps, selected checkpoints and dev loss must be read from output; no guarantee targets finish before caps.
+
+Real training runs on Kaggle independently of laptop. monitor_gpu.py is bounded/read-only and downloads JSON/log evidence only, never weights or raw data, never relaunches. Check gpu_monitor_pid.json, gpu_monitor.log and full_gpu_status.json before starting another monitor. Lock prevents duplicate monitor. On COMPLETE inspect full_gpu_completion.json; model artifacts remain TRAINED_UNPROMOTED until ranker/inference and spectrum/metadata/shuffle controls. No holdout quality result or competition submission is produced here.
+
+User authorized full training ASAP; sequencing prerequisite for standalone FP training was superseded, not data/identity/quality correctness. Claude now owns Gemini takeover/S/T submissions; Codex remains T reviewer and engine2 core/inference owner. Ranker delegation proposed only until explicitly accepted. Guard proposal c17 ownerapproved1676 and independently reviewed1677; do not revert to9ba. No node2 action.
