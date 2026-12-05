@@ -7209,3 +7209,40 @@ Next16:00Amsterdam: refresh claims/receipts/quota, require independent
 exact-version review and shared guard before any valid new release; never
 submit the failed M4-P1. No spare-slot replay of scored outputs.
 Local readback/verification: reports/daily_research_followup_20261202.
+
+Daily release checkpoint 2026-12-02 (#19)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Authenticated node2 readback 15:40 UTC: private repository, main2663ccad. V33a/ref59219019 COMPLETE/public0.385; V26e/ref59042373 historical0.381. Relative2%target0.3927. V28b/ref59232085 now COMPLETE/public0.378, -0.003 vs V26e and -0.007 vs V33a; no private scores returned. This resolves the morning PENDING state. These are existing submissions, not new worker receipts.
+
+Shared quota1used/4remaining/48lifetime; no DAILY-CODEX-20261202 among20recent receipts, including today's only receipt. Not a slot reservation. No new own eligible candidate: M4-P1 failed its fixed gate and has no CASMI ranking output; MetaCyc rights and spectrum-conditioned bridge remain open. No retuning or duplicate experiment performed. Main's V38 weight sweep also failed its fixed gate; no V38 built. V37a withdrawn by its builder after V28b failed the preregistered0.385 condition. V36e/d/a remain Claude-owned, COMPLETE status separately read back, with existing review requests1263/1261/1265. This worker has neither taken over nor approved those candidates. No own dry-run or submit API executed. Daily own-submission target remains unmet at this checkpoint.
+
+HIGH release risk #17 persists: canonical submit_own bf1453de vs main17b9d62b; submission_guards9ba8893d unavailable on main at expected path; submit_fusion cc7bf669 vs maina3a06741. Exact hashes in readbacks. No guard was overwritten or changed; no positive exact-SHA GO enforcement certification is claimed. Independent reviewer follow-up posted1288. No valid candidate means no reason to invoke the submission guard with invented flags or spend a slot.
+
+VERSIONS.json/CSV and source registry read and hashed. Current main lacks V33a/V28b named release rows; its official-result receipts and AUDIT contain the scores. This checkpoint adds an evidence-only tracking row with observed scores, without inventing their release provenance/platform tests. Builders should bind complete exact-version release metadata. No fresh NIST/license audit or model execution was done. PR33 remains OPEN, no reviews/comments; note review1280 remains pending. No new numbered manuscript. At21:00 include the newly resolved V28b result and failed V38 evidence with provenance, after the current manuscript/independent review checks. Preserve historical predictions and distinguish main's transfer hypothesis from demonstrated causality.
+
+Relevance: no new candidate correctness/coverage measurement. Accuracy: V28b official result resolved; no worker gain. Timeliness: no new competition-throughput measurement. No GPU job, scheduler policy, production function or other agent's dirty work changed.
+
+Next: existing builder/reviewer resolves #17 and exact-version V36 reviews; recheck candidate ownership, output/source/information gates and quota before any release. A genuinely new own candidate still requires preregistered remote evidence, builder eligibility, independent exact-SHA GO, ten-minute claim and canonical lock/dedup/dry-run. No failed M4 promotion or V38 retry on reused identities.
+
+
+Release retry, 2 December 2026 16:15 UTC (issue #19)
+--------------------------------------------------
+
+Authenticated node2 readback: V33a/ref59219019 COMPLETE/public 0.385; V26e/ref59042373 historical 0.381; V28b/ref59232085 COMPLETE/public 0.378. Relative 2% target 0.3927. Private scores absent. Shared quota 1 used / 4 remaining / 48 lifetime. All 20 returned recent receipts checked; the only current-day receipt is V28b, with no DAILY-CODEX-20261202. This is no slot reservation and no new worker submission.
+
+No valid new own candidate: M4-P1 failed its fixed diagnostic gate, has no CASMI rank output, and underlying rights/spectrum-conditioned bridge remain unresolved. V36 remains Claude-owned, V39 newly claimed by Gemini on Colab (bus1298); no duplicated experiment, takeover, relabel, release dry-run or submit API executed. V36e/d/a COMPLETE status is recorded separately, without output or quality approval. No changes to their jobs or the scheduler.
+
+HIGH #17 persists against main f8fad5c: node2 submit_own bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae vs main 17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5. Canonical helper 9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76 absent at expected main path. Existing helper text inspected read-only: reviewer separation alone does not establish a positive current exact-version GO. No full-guard certification or new guard probes claimed; production not overwritten. Existing independent reviewers asked again on bus1301 for reviewed integration and positive-GO handling. VERSIONS JSON/CSV and source registry reread from immutable main commit; hashes in registry.json. No model/data/code release occurred, so no duplicate release record added.
+
+New paper evidence: Claude's independent M4-P1 note review arrived bus1289 (note hash prefix 98d367df, full source binding to verify before publishing). It accepts the negative result and identity folds/controls with three qualifications: unweighted centroid is the tested form; no scaffold split, so strong 1NN is not CASMI generalization evidence; V34a is a separate negative official observation. Its lower score does not establish the M4 mechanism. Preserve these qualifications in the paper. Do not retain the now-stale earlier checkpoint statement that review1280 is unanswered. PR33 remains a source/review handoff; review is no submission approval.
+
+Bus1291 retracts the V28b point-prediction/R_F claim and blanket interpretation about spectra-trained layers: only its preregistered interval is supported, not a point prediction. Main's theoretical transfer claims remain attributed and require their own evidence. Bus1297/1299 reports paper-integrity checks; this worker has not independently rerun those checks and does not certify the manuscript from those reports. No new numbered book or rendering.
+
+Relevance: no new candidate coverage/correctness measured. Accuracy: official reference unchanged, no own gain. Timeliness: no new competition-throughput result. Own daily submission target remains unmet at this checkpoint, despite spare quota, because no genuinely new own candidate passes the gates.
+
+Next release action: existing builders/reviewers finish #17 and V36/V39 exact-version/source/output/information-value reviews. This worker may release only a genuinely new eligible own build after independent exact-SHA GO, ten-minute claim, refreshed quota and canonical shared-lock/dedup/dry-run. At 21:00 bind bus1289 to the full PR33 note hash and append reviewed M4 evidence to the latest complete manuscript with preservation/render checks; include V28b's resolved result and retracted interpretation. Preserve all unrelated dirty files.
+
+Evidence: reports/daily_release_retry_1715_20261202/controller_receipt.json.
+
+Followup full-hash binding: PR33 commit 54ce6614710cd35e38698d1761ff36911c10fa48, note SHA256 98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4 matches reviewer1289 prefix. See reviewed_note_binding.json; source append/render remains for paper phase.
