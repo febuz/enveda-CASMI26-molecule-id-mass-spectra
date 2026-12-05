@@ -11762,5 +11762,27 @@
     "validation_protocol": "8 remote CPU metadata/quarantine regressions; source readback byte-exact; 97-path static inventory, zero active unguarded CAS9 paths. Preserved historical exact ep8 40-query CPU/GPU parity separately.",
     "notes": "No new GPU/model execution. Historical Colab evidence is reused, not rerun or attributed to this release. CPU guard refuses unmatched checkpoint/overlay/PyTorch/RDKit; archive scripts not released for execution. No leaderboard or timsTOF quality claim.",
     "updated_utc": "2026-12-05T13:03:09.284175+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-05T19:56:31.270537+00:00",
+    "git_commit": "7722c491f7d7dca9e58ea7f9fcfcecd23213bcc1",
+    "code_sha256": "db26687ad0f2a833f7380dd4bcc5594e1fb58351f358ae7d60eb1f61f529d422",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "V39v-V39s-ExternalEvidence",
+    "status": "kaggle_running",
+    "kernel": "develuse/casmi26-v39v-v39s-external-evidence",
+    "kernel_version": 1,
+    "dataset_version": "GNPS fixed three-file hashes; MassBank spectra.parquet 6ebb46b3; inherited V39s assets",
+    "model": "V39s plus GNPS and MassBank matched-peak evidence with identity margin and multispectrum support",
+    "kaggle_tested": false,
+    "cv_dev_mrr25": null,
+    "cv_holdout_mrr25": null,
+    "validation_protocol": "Full hidden-test-capable offline CPU execution, full_limit=0. Sample execution diagnostics only. Thresholds frozen before run.",
+    "notes": "Full run launched. Baseline official score 0.385. Window 0.370-0.420. Class metrics unavailable without labels. No official receipt yet.",
+    "updated_utc": "2026-12-05T19:56:31.270634+00:00"
   }
 ]
