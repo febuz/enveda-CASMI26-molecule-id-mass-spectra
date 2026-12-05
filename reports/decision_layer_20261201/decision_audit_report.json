@@ -1,0 +1,55 @@
+{
+  "scope": "reused DEV classification/dispatch diagnostic only; not full ranking or fresh confirmation",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "model_sha256": "852ac60b2cd1bea7d53af34a18acfe41701f2b8175bc7924321073228ab14553",
+  "input_sha256": "3593762f69409810c5a111c1225c185dd095dc571ccba9dc16bf5d00a94e3469",
+  "source_sha256": {
+    "decision_layer.py": "4274cfcf1c51589ac8e927b042c4f555a9486fc2202053bbdd967641671a48d6",
+    "colab_audit.py": "ee55af6422a97155aa5392d27efe666cf2ecc1179a59b425550855b118652522",
+    "catnet_definition.py": "3cffaea34771f49a107228efec183d5f736be99ed8427728f4a2285d1bdc6487"
+  },
+  "calibration_identities": 492,
+  "audit_identities": 506,
+  "conflicting_canonical_labels_skipped": 1,
+  "classifier_top1_accuracy_current_labels": 0.7193675889328063,
+  "rules": {},
+  "accepted_queries": 0,
+  "broad_fallback_queries": 506,
+  "dispatch_coverage": 0.0,
+  "accepted_errors": 0,
+  "accepted_error_fraction": null,
+  "per_label": {
+    "plant": {
+      "accepted": 0,
+      "errors": 0
+    },
+    "fungi": {
+      "accepted": 0,
+      "errors": 0
+    },
+    "bacteria": {
+      "accepted": 0,
+      "errors": 0
+    },
+    "synthetic": {
+      "accepted": 0,
+      "errors": 0
+    },
+    "other_np": {
+      "accepted": 0,
+      "errors": 0
+    }
+  },
+  "chemistry_status": "unavailable, no trained chemical classifier claimed",
+  "cpu_exit_status": "disabled: no independent cheap-molecule correctness/ranking certificate",
+  "catnet_inference_seconds": 1.1015988839999977,
+  "calibration_seconds": 0.6022725170000172,
+  "decision_median_ms": 0.34568250001143497,
+  "decision_p95_ms": 0.42499600000667215,
+  "actual_gpu_saved_by_layer": false,
+  "official_score": null,
+  "production_ready": false,
+  "holdout_opened": false,
+  "seconds": 3.441968953000014
+}
