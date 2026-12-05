@@ -83,7 +83,8 @@ def read_queries(test_path):
 
 def identities(smiles, cache):
     if smiles not in cache:
-        from rdkit import Chem
+        from rdkit import Chem, RDLogger
+        RDLogger.DisableLog('rdApp.*')   # as the guard: TautomerEnumerator logs 'Can't kekulize mol' for rejected intermediate tautomers
         from rdkit.Chem import Descriptors, rdMolDescriptors
         from rdkit.Chem.MolStandardize import rdMolStandardize
         mol = Chem.MolFromSmiles(smiles); res = None
