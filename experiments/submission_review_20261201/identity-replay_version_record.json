@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-01.v35.identity-replay",
+  "status": "completed_exploratory_not_promoted",
+  "code_sha256": "dc471585f6eb835d27ed2ce495f15d5f533ab1a93d7ec1686c44bf38e83fa0de",
+  "dataset_version": 1,
+  "kernel_version": 1,
+  "model": "numerical/exploratory review only; existing fixed models",
+  "local_tested": false,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "official_submission_requested": false,
+  "validation_protocol": "Reused FRESHDEV fixed-arm production replay; sample std, actual truth MSG membership including absent targets, identity-paired 10000bootstrap",
+  "notes": "Kaggle CPU COMPLETE:600groups/300identities. Correct true nonMSG108identities: ICE+GL dWCOMP0.004243846 CI90[-0.00809,0.01703]; ICE-only0.006509553 CI90[-0.00264,0.01592]. Fixed weights, identity bootstrap. No confirmed quality gain.",
+  "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2"
+}

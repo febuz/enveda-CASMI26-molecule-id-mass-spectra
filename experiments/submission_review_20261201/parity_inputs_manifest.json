@@ -1,0 +1,12 @@
+{
+  "issue": 15,
+  "purpose": "numerical parity only; no model selection",
+  "reference_file": "/mnt/pmem1/casmi26/runs/L350F/cas9_pool_feats_FRESHDEV.npz",
+  "reference_sha256": "224592913a2ee4f925e9aa8eef05dc1acb8f4603c528360b0170161dc15b94a2",
+  "payload_sha256": "f1cbe7ff98833071b4275b15dd560b6421f0c7b99ac3e7966b1940f673923aff",
+  "queries": 40,
+  "candidate_rows": 5688,
+  "checkpoint_expected_prefix": "7687da0f",
+  "original_gate": "median within-query Spearman >= 0.99",
+  "singleton_rule": "exclude n<2 from undefined rank statistic; require finite scores; report separately"
+}

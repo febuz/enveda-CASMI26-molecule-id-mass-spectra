@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-01.bio-ice.fixed60-interaction",
+  "status": "exploratory_fixed_pool_complete_not_promoted",
+  "code_sha256": "f3e3c1f12f63a2f39c7128ccceb809e07c69887892e14ec1250036417fe3b498",
+  "dataset_version": 1,
+  "kernel_version": 1,
+  "model": "Frozen BIO M2+M3 .28 and ICE/GL .5 interactions; fixed-top60 proxy",
+  "local_tested": false,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "official_submission_requested": false,
+  "validation_protocol": "600 paired class groups/300 identities, nonMSG exact-key108; fixed candidates/weights, identity bootstrap10000 and one fixed within-formula score shuffle; no pre-BIO top150 reconstruction/class1/fresh holdout",
+  "notes": "Primary incremental ICE over BIO +0.003772 CI90[-0.004882,+0.012870]; ICE+GL over BIO +0.002073[-0.009740,+0.013950]. Nonadditivity ICE -0.002737 and ICE+GL -0.002170; reused DEV, no multiple-comparison correction or official score forecast.",
+  "git_commit": "9678979032a16d30626aeb4eacb7704c9be9a1b2"
+}
