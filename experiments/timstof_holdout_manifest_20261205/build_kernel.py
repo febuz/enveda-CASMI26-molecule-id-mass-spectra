@@ -17,15 +17,24 @@ SLUG = "casmi26-timstof-manifest-verify-20261205"
 
 def main() -> None:
     worker = (HERE / "verify_train_rows.py").read_text()
+    freezer = (HERE / "freeze_manifest.py").read_text()
     lines = worker.split("\n")
+    freeze_lines = freezer.split("\n")
     assert lines[-1] == "", "worker must end with a newline"
     head = ["import hashlib, subprocess, sys\n", "from pathlib import Path\n",
             'worker = Path("/kaggle/working/verify_train_rows.py")\n', "worker.write_text(\n"]
     body = ["    " + repr(line + "\n") + "\n" for line in lines[:-1]]
-    tail = [")\n", 'print("worker_sha256", hashlib.sha256(worker.read_bytes()).hexdigest())\n',
+    tail = [")\n", 'freezer = Path("/kaggle/working/freeze_manifest.py")\n', "freezer.write_text(\n"]
+    freeze_body = ["    " + repr(line + "\n") + "\n" for line in freeze_lines[:-1]]
+    tail += [")\n", 'print("freezer_sha256", hashlib.sha256(freezer.read_bytes()).hexdigest())\n',
+             'manifest = next(Path("/kaggle/input").rglob("validation_manifest.parquet"))\n',
+             'frozen = Path("/kaggle/working/frozen_manifest")\n',
+             'run_freeze = subprocess.run([sys.executable, str(freezer), "--parquet", str(manifest), "--out", str(frozen)], capture_output=True, text=True)\n',
+             'print(run_freeze.stdout[-4000:])\n', 'print(run_freeze.stderr[-4000:])\n', 'print("freeze_returncode", run_freeze.returncode)\n',
+             'assert run_freeze.returncode == 0\n', 'print("worker_sha256", hashlib.sha256(worker.read_bytes()).hexdigest())\n',
             "result = subprocess.run([sys.executable, str(worker)], capture_output=True, text=True)\n",
             "print(result.stdout[-4000:])\n", "print(result.stderr[-4000:])\n", 'print("returncode", result.returncode)\n']
-    source = head + body + tail
+    source = head + body + tail[:3] + freeze_body + tail[3:]
     # prove the cell rebuilds the worker byte for byte before anything is written
     embedded = "".join(source).split("worker.write_text(", 1)[1].split(")\n", 1)[0]
     rebuilt = eval("(\n" + "\n".join(line.strip() for line in embedded.split("\n")) + "\n)")

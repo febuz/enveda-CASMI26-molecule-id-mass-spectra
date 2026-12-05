@@ -16,11 +16,11 @@ from recovered_prepare.common import own_sha, own_write
 from vendor.fpmodel import FPNet
 
 MAX_CONSECUTIVE_SKIPS = 25   # fp16 steps skipped by the GradScaler before a phase is declared broken
-RUN_STATS = {'forward_overflow_batches': 0, 'validation_fp32_fallbacks': 0}   # Claude 05-12 hardening counters
+RUN_STATS = {'forward_overflow_batches': 0, 'validation_fp32_fallbacks': 0, 'last_rmse': float('nan')}   # Claude 05-12 hardening counters
 
 
 def engine2_validate(model, data, rows, merge_probability, seed, device):
-    model.eval(); total = 0.; count = 0
+    model.eval(); total = 0.; count = 0; sq = 0.; n_el = 0   # Claude 05-12: also the RMSE of the bit probabilities
     rng = np.random.default_rng(seed)
     with torch.inference_mode():
         for start in range(0, len(rows), 128):
@@ -28,17 +28,21 @@ def engine2_validate(model, data, rows, merge_probability, seed, device):
             args = engine2_row_batch(data, batch, device, merge_probability, rng)
             target = torch.as_tensor(engine2_fp_rows(data, data['meta']['iid'][batch]), device=device)
             with torch.autocast(device_type='cuda', dtype=torch.float16):
-                loss = F.binary_cross_entropy_with_logits(model(*args), target)
+                logits = model(*args)
+                loss = F.binary_cross_entropy_with_logits(logits, target)
             if not torch.isfinite(loss):
                 # Claude 05-12: fp16 activations can overflow on a single dev batch; judge it in full precision before
                 # declaring the model broken (the frozen code raised here on the first such batch).
                 with torch.autocast(device_type='cuda', enabled=False):
-                    loss = F.binary_cross_entropy_with_logits(model(*args).float(), target.float())
+                    logits = model(*args).float()
+                    loss = F.binary_cross_entropy_with_logits(logits, target.float())
                 RUN_STATS['validation_fp32_fallbacks'] += 1
                 if not torch.isfinite(loss):
                     raise FloatingPointError('nonfinite development loss (also in fp32)')
             total += float(loss)*len(batch); count += len(batch)
+            sq += float(((torch.sigmoid(logits.float())-target.float())**2).sum()); n_el += target.numel()
     model.train()
+    RUN_STATS['last_rmse'] = (sq/n_el)**.5 if n_el else float('nan')
     return total/count
 
 
@@ -70,6 +74,10 @@ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
     validation_rows = engine2_sample_rows(data, 'dev', config['validation_queries'], np.random.default_rng(seed+991))
     assert np.all(data['structure_roles'][data['meta']['iid'][validation_rows]] == 2)
     initial = engine2_validate(model, data, validation_rows, recipe['merge_probability'], seed+37, device)
+    # Claude 05-12 (owner: measure RMSE reduction with robustness): a fixed train sample of the same size, evaluated like dev,
+    # gives the train/validation gap at every validation step. Selection stays on dev BCE.
+    train_eval_rows = engine2_sample_rows(data, 'train', config['validation_queries'], np.random.default_rng(seed+992))
+    curve = []; at_best = {}
     if name in resume:   # finish from an own earlier checkpoint of this phase; it holds no optimizer state
         saved = torch.load(resume[name], map_location='cpu', weights_only=True)
         if (saved['phase'] != name or saved['fp_bits_sha256'] != own_sha(data['root']/'fp_bits.npy')
@@ -125,10 +133,15 @@ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
             last_log = now
         if steps % config['validation_every'] == 0:
             value = engine2_validate(model, data, validation_rows, recipe['merge_probability'], seed+37, device)
+            dev_rmse = RUN_STATS['last_rmse']
+            train_value = engine2_validate(model, data, train_eval_rows, recipe['merge_probability'], seed+38, device)
+            point = {'step': steps, 'train_bce': train_value, 'dev_bce': value, 'train_rmse': RUN_STATS['last_rmse'], 'dev_rmse': dev_rmse,
+                     'gap_pct_bce': (value-train_value)/train_value*100 if train_value else None}
+            curve.append(point)
             if value < best:
-                best, selected_step = value, steps
+                best, selected_step = value, steps; at_best = dict(point)
                 engine2_save_checkpoint(checkpoint, model, name, steps, value, config, data)
-            print(json.dumps({'phase': name, 'step': steps, 'dev_bce': value, 'best': best}), flush=True)
+            print(json.dumps({'phase': name, **point, 'best': best}), flush=True)
     if not steps:
         raise TimeoutError('no optimizer steps completed within campaign budget')
     final = engine2_validate(model, data, validation_rows, recipe['merge_probability'], seed+37, device)
@@ -139,7 +152,7 @@ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
         raise RuntimeError('no trained checkpoint was selected')
     result = {'phase': name, 'artifact_state': 'TRAINED_UNPROMOTED', 'seed': seed,
               'steps': steps, 'selected_step': selected_step, 'dev_bce': best,
-              'initial_dev_bce': initial, 'final_dev_bce': final,
+              'initial_dev_bce': initial, 'final_dev_bce': final, 'at_best': at_best, 'curve': curve,
               'overflowed_steps_skipped': skipped, 'forward_overflow_batches': RUN_STATS['forward_overflow_batches'], 'validation_fp32_fallbacks': RUN_STATS['validation_fp32_fallbacks'], 'final_loss_scale': scaler.get_scale(), 'resumed_from_step': resumed_step,
               'checkpoint_sha256': own_sha(checkpoint), 'seconds': time.monotonic()-started,
               'holdout_evaluated': False, 'upstream_checkpoint_loaded': False}

@@ -70,7 +70,8 @@ def run(ns, root, work, name='single'):
         ck = torch.load(work/f'{name}.pt', map_location='cpu', weights_only=True)
         finite = all(torch.isfinite(v).all().item() for v in ck['state_dict'].values())
         return {'ok': True, 'steps': r['steps'], 'skipped': r.get('overflowed_steps_skipped'), 'forward': r.get('forward_overflow_batches'),
-                'val_fp32': r.get('validation_fp32_fallbacks'), 'checkpoint_finite': finite, 'final_dev_bce': r.get('final_dev_bce')}
+                'val_fp32': r.get('validation_fp32_fallbacks'), 'checkpoint_finite': finite, 'final_dev_bce': r.get('final_dev_bce'),
+                'curve_points': len(r.get('curve') or []), 'at_best': r.get('at_best')}
     except FloatingPointError as e:
         return {'ok': False, 'error': repr(e)}
 
@@ -96,6 +97,8 @@ def main(root):
     assert not out['V_dev_overflow_reduced_precision:zcode']['ok']
     h = out['V_dev_overflow_reduced_precision:hardened']; assert h['ok'] and h['val_fp32'] >= 1 and h['checkpoint_finite'], h
     d = out['D_divergence_30_consecutive:hardened']; assert not d['ok'] and 'consecutive' in d['error'], d
+    g = out['G_backward_overflow:hardened']; assert g['curve_points'] == 4 and {'train_bce', 'dev_bce', 'train_rmse', 'dev_rmse', 'gap_pct_bce'} <= set(g['at_best']), g
+    assert all(0 <= g['at_best'][k] <= 1 for k in ('train_rmse', 'dev_rmse')), g['at_best']
     print('ALL HARDENING TESTS PASSED', torch.__version__)
 
 

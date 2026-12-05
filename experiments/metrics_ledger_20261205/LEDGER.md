@@ -1,0 +1,34 @@
+# Metrics ledger: MRR@25 gain and RMSE reduction, with robustness (CASMI26)
+
+Base: V33a public **0.385**. Robust = paired-bootstrap 90% CI excludes 0 (screens), train/val gap reported (training), within pre-registered window (LB).
+
+## Screens (offline MRR@25, paired bootstrap 90%)
+
+| date | id | panel (n) | metric | base → arm | Δ [lo90, hi90] | verdict |
+|---|---|---|---|---|---|---|
+| 12-04 | C10 library all spectra (class 1) | np-examples hidden, timsTOF (250) | MRR@25 library | 0.8731 → 0.9395 | +0.0664 [+0.0419, +0.0916] | GO -> V39s |
+| 12-04 | C10 top-1 identity hit | np-examples hidden (250) | top-1 rate | 0.5214 → 0.7268 | +0.2055 [+0.1793, +0.2338] | GO |
+| 12-05 | C10b analog k256 all vs cap3, class 2 | POOL (410) | MRR@25 analog | 0.528 → 0.5231 | -0.0049 [-0.0206, +0.0109] | V39r withdrawn (mean -0.0072 < -0.005) |
+| 12-05 | C10b analog k256 all vs cap3, class 3 | POOL (410) | MRR@25 analog | 0.4638 → 0.4543 | -0.0095 [-0.0261, +0.0075] | hybrid V39s instead |
+| 12-04 | C11 query noise floor f=0.02, class 2 | POOL (410) | MRR@25 analog | 0.5279 → 0.5154 | -0.0125 [-0.0217, -0.0034] | NO-GO |
+| 12-04 | C11 query noise floor f=0.02, class 3 | POOL (410) | MRR@25 analog | 0.4648 → 0.4506 | -0.0143 [-0.0237, -0.0052] | NO-GO |
+| 12-04 | C6 DreaMS analogs (mix), class 2 | POOL (385) | MRR@25 analog | 0.508 → 0.4808 | -0.0272 [-0.0440, -0.0114] | NO-GO |
+| 12-04 | JESTR A0 MassSpecGym inter_mlp2 w0.25 vs B0 | FRESHDEV top-60 (300) | MRR@25 W_COMP |  →  | +0.0033 [-0.0009, +0.0076] | NO-GO (CI incl 0; ~0 vs B1) |
+| 12-04 | Recall: truth in candidates (COCONUT+PubChem@300) | TIMSDEV (110) | recall |  → 0.9818 | +0.0000 | ranking is the bottleneck |
+
+## Leaderboard (public)
+
+| date | id | ref | window | score | Δ vs V33a | verdict |
+|---|---|---|---|---|---|---|
+| 12-01 | V33a (base) | 59219019 |  | 0.385 | +0.000 | best |
+| 12-04 | V39o PubChem CSI K600 | 59349256 |  | 0.378 | -0.007 | below base |
+| 12-04 | V39m raw-SMILES FP | 59354664 | [0.381, 0.393] | 0.376 | -0.009 | refuted |
+| 12-04 | V39l VT raw FP (codex) | 59358741 |  | 0.376 | -0.009 | below base |
+| 12-05 | V39s library hybrid (C10) | 59387036 | [0.375, 0.415] | PENDING |  | pending |
+| 12-05 | V39t v2 (V39s+PubChem CSI+ICE/GL, GPU) | not yet | [0.385, 0.435] | PENDING |  | GPU run v2 |
+
+## Training (train vs validation, gap %)
+
+| date | model | step | metric | train | validation | gap % | note |
+|---|---|---|---|---|---|---|---|
+| 12-05 | engine 2 FPNet single (codex) | 18000 | BCE (train loss @19000 / dev-BCE @18000) | 0.1061 | 0.1341 | +26.4 | run stopped at 19.1k on fp16 overflow; fixed (#59) |
