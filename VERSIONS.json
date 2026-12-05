@@ -11740,5 +11740,27 @@
     "notes": "Source integration record only; platform flags are false for this combined release, not inherited from individual experiments. Own E2 T4 proof is separately recorded in reports/team_reintegration_20261205/colab_t4_proof.json. No historical jobs re-executed, models promoted or official submission attempted. Final validation report binds the resulting commit.",
     "updated_utc": "2026-12-05T11:19:34.824554+00:00",
     "git_binding_scope": "This audited commit contains the exact c17 guard hash and all31snapshotPRheads; subsequent evidence-only publication commits do not change executable source."
+  },
+  {
+    "recorded_utc": "2026-12-05T13:02:35.969058+00:00",
+    "git_commit": "c13bda7622944193577617a252d7c5268b5a0c7b",
+    "code_sha256": "b03a572275e82547bf625f31eb9990610547e51ae66158e2135b0441b16eb902",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-05.issue10-cas9-cpu-safety",
+    "status": "passed_contract_and_archived_path_audit",
+    "dataset_version": null,
+    "kernel_version": "develuse/casmi26-issue10-contract-20261205/2",
+    "model": "CAS9 exact ep8 CPU safety contract; no new model",
+    "kaggle_tested": true,
+    "local_tested": false,
+    "kaggle_runtime_seconds": 0.1399986089999743,
+    "official_submission_requested": false,
+    "validation_protocol": "8 remote CPU metadata/quarantine regressions; source readback byte-exact; 97-path static inventory, zero active unguarded CAS9 paths. Preserved historical exact ep8 40-query CPU/GPU parity separately.",
+    "notes": "No new GPU/model execution. Historical Colab evidence is reused, not rerun or attributed to this release. CPU guard refuses unmatched checkpoint/overlay/PyTorch/RDKit; archive scripts not released for execution. No leaderboard or timsTOF quality claim.",
+    "updated_utc": "2026-12-05T13:03:09.284175+00:00"
   }
 ]
