@@ -1,0 +1,83 @@
+{
+  "checked_utc": "2026-12-05T18:16:59.136577+00:00",
+  "phase": "release",
+  "issues": [
+    19,
+    61
+  ],
+  "outcome": "waiting",
+  "official_readback_utc": "2026-12-05T18:15:58.876625+00:00",
+  "receipt_count": 64,
+  "quota": {
+    "checked_utc": "2026-12-05T18:15:58.876625+00:00",
+    "limits": {
+      "numToday": 2,
+      "numTotal": 64,
+      "numAllowedNow": 3
+    }
+  },
+  "best_complete_public": 0.385,
+  "relative_2pct_target": 0.3927,
+  "daily_codex_receipts": [],
+  "new_submission_refs": [],
+  "observed_today": [
+    {
+      "ref": "59400461",
+      "public_score": "",
+      "private_score": "",
+      "status": "SubmissionStatus.PENDING",
+      "description": "V39u: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.375-0.415",
+      "date": "2026-12-05 16:48:50.340000"
+    },
+    {
+      "ref": "59387036",
+      "public_score": "0.385",
+      "private_score": "",
+      "status": "SubmissionStatus.COMPLETE",
+      "description": "V39s-V33a-LibHybrid: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.375-0.415",
+      "date": "2026-12-05 10:42:23.103000"
+    }
+  ],
+  "kernel_states": [
+    {
+      "kernel": "develuse/casmi26-v39t-v39s-csi-pubchem-icegl-gpu",
+      "status": "KernelWorkerStatus.QUEUED",
+      "checked_utc": "2026-12-05T18:15:59.432119+00:00"
+    },
+    {
+      "kernel": "develuse/casmi26-v39w-v39s-engine2-fusion",
+      "status": "KernelWorkerStatus.RUNNING",
+      "checked_utc": "2026-12-05T18:15:59.922633+00:00"
+    }
+  ],
+  "agentbus_claim": 1736,
+  "source_main_commit": "b39b495209ec5115c82f48e39d9702931e4eede0",
+  "hard_gates": {
+    "own_candidate": false,
+    "independent_exact_version_GO_for_owned_candidate": false,
+    "canonical_loaded_guard_verified": false,
+    "submit_own_dry_run": false,
+    "current_quota_readback": true
+  },
+  "risk": "HIGH issue17 main/shared kernel_log drift and loaded shared guard/lock not reconciled; no production code modified.",
+  "issue_publication": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/61#issuecomment-7442995098",
+  "next_step": "Resolve V39u pending score; leave V39t/V39w to existing builders/reviewers. Release an own distinct candidate only after all fresh canonical gates; 21:00 paper phase consumes reviewed new evidence only.",
+  "scheduler_policy_changed": false,
+  "evidence_sha256": {
+    "registry_guard_snapshot.json": "5bdd7084e9df40cd942b084a6eecd5c4ee126160300538308b1f90d44faf1805",
+    "quota.json": "8fcbe35c271812d8dd1d4c65110d012ecc1dedfc71bc4366481383cb8d45931a",
+    "versions_readback.json": "e4fc531254ce489e66c21ee2e5ff2fc65724c097a5c680a93cc5776de66f34f0",
+    "issue_comment_receipt.json": "746c1be79435b72ec62b13b2418a2b3c6e54ee28429a6b877d369bfad08b3894",
+    "bus_initial.jsonl": "b66aebdaee3d88658b7c9a005682ce95612b9859fd49ff919e343071e0234fa0",
+    "claims_initial.txt": "2a4489b9c29f94ddac0bcb7cd541e2c7bd6157fa28deeaff600e24cd10b24986",
+    "gitnexus_index.txt": "bbad185f22afc83d54c9489e47d78bb5d42753dd9734630de1c7a87b2740de41",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "REVIEW.rst": "9145e5edf7197bb768a654cabb33a7d09c6b4dc865c930cfa1dd7a626ccaf709",
+    "issue61_readback.json": "9a6eaaa283e7ef4458bdd5494f89099cab0b648ba7af3db1859863138cf258a2",
+    "issue61_payload.json": "f48883fb95cc770249b99eba3e83b40f86a84795874d4c412068bc12d35fa7d7",
+    "repository_readback.json": "9a6eaaa283e7ef4458bdd5494f89099cab0b648ba7af3db1859863138cf258a2",
+    "kernel_states.json": "a6459c667219b26af793715042cac3333e3d544c43d5589ed7eea1c255296653",
+    "live_submissions.json": "1383127d96485496d933ad612970d4490f5ebff9b834daf1dea9d0d3866fef2f"
+  },
+  "issue_comment_patch_status": "HTTP401; original comment POST succeeded"
+}
