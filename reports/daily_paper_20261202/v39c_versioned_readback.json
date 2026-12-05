@@ -1,0 +1,86 @@
+{
+  "agent": "gemini",
+  "label": "V39c-V33a-EmpBayes-Epistemic-IDF50-FB50",
+  "kernel": "develuse/casmi26-v40a-v33a-empbayes-epistemic",
+  "kernel_version": 1,
+  "notebook_sha256": "4e99958236280039828215ae296738e0f8c8137c78cd50bf8e65347df59c551a",
+  "submission_ref": 59269170,
+  "checks": {
+    "commit_mode": true,
+    "winner_logged": true,
+    "done_passed": true,
+    "all_molecules": true,
+    "no_degraded_fallback": true,
+    "no_full_limit": true,
+    "own_prior_loaded": true,
+    "no_pandas": true,
+    "no_traceback": true,
+    "zero_trust_guard": true,
+    "source_policy_passed": true,
+    "no_third_party_dataset": true,
+    "source_policy_matches_inputs": true,
+    "output_ids_match_official_sample": true,
+    "output_detail_matches_csv": true,
+    "output_smiles_valid_rdkit_2026_03_3": true,
+    "output_metric_keys_unique": true,
+    "output_candidate_counts_1_to_25": true,
+    "output_hash_matches_kernel_audit": true,
+    "output_audit_passed": true,
+    "output_no_degraded_fallback": true,
+    "output_no_full_limit": true,
+    "output_source_policy_passed": true,
+    "kernel_output_audit_complete": true,
+    "daily_quota_available": true,
+    "no_duplicate_submission": true,
+    "builder_matches_submitter": true,
+    "reviewer_not_submitter": true,
+    "bus_claim_verified": true
+  },
+  "runtime_projection": {
+    "available": true,
+    "accelerator": "CPU (9h wall-clock limit)",
+    "commit_seconds": 5972.0,
+    "commit_hours": 1.66,
+    "commit_molecules": 400,
+    "est_s_per_mol": 14.79,
+    "max_full_molecules_before_7p5h_budget": 1821,
+    "max_molecules_before_9h_hard_limit": 2186,
+    "tail_fallback_risk_at_1000_mols": false,
+    "projections": {
+      "400": {
+        "est_hours": 1.66,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "600": {
+        "est_hours": 2.48,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "800": {
+        "est_hours": 3.3,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1000": {
+        "est_hours": 4.12,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1200": {
+        "est_hours": 4.95,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1500": {
+        "est_hours": 6.18,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      }
+    }
+  },
+  "receipt_path": "/Users/develuse/Documents/CASMI2026/reports/official_submission/casmi26-v40a-v33a-empbayes-epistemic/v1_request_receipt.json",
+  "receipt_sha256": "dbf59b2d5fc9d8a8353b8f1916ce54008d1edfa4c8a7030859f0ec9d911c78c7",
+  "notebook_sha_verified": true,
+  "scope": "Builder receipt inspection and independent authenticated API matching; not independent scientific review or guard certification"
+}
