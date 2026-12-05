@@ -1,0 +1,35 @@
+{
+  "issue": 19,
+  "phase": "research_followup",
+  "utc": "2026-12-02T06:46:19.572658+00:00",
+  "outcome": "waiting",
+  "new_experiment": false,
+  "reason": "Today M4-P1 already completed and failed fixed gate; no duplicate experiment or invented finding.",
+  "official_reference": {
+    "version": "V33a",
+    "ref": "59219019",
+    "status": "COMPLETE",
+    "public_score": 0.385,
+    "private_score": null
+  },
+  "relative_two_percent_target": 0.3927,
+  "limits": {
+    "numToday": 1,
+    "numTotal": 48,
+    "numAllowedNow": 4,
+    "limitedByTotal": false
+  },
+  "limits_scope": "20 most recent receipts and authenticated limits; no reservation",
+  "worker_submission_refs": [],
+  "review": "PR33 OPEN, no reviews/comments; AgentBus request1280 unanswered at readback",
+  "high_risk": "Issue17 OPEN: canonical production guard differs from current main; positive exact-version GO enforcement integration remains unreviewed. Production untouched.",
+  "current_main": "849ba9fb5a6b4906c48b0f347274f010d6870593",
+  "existing_research": "reports/daily_research_20261202/controller_receipt.json",
+  "book_action": "No new edition: exact manuscript source review pending, no new scientific finding in retry.",
+  "next_step": "16:00 Amsterdam: refresh claims, current receipts/quota, candidate availability and independent exact-version guard/release review. Never submit failed M4-P1. Existing reviewer assesses note SHA98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4 before paper append.",
+  "hashes": {
+    "review_readback.jsonl": "18d3bca0ddbd7c5cedf97dca4c45a7900a29941a07bd80cffaacc2af5f77867c",
+    "live_readback.json": "85788ffeb637bccee1f4d72ab9e63e39dcc63f6b68357fc3c3bea641861d63cc",
+    "bus_readback.jsonl": "325a5cc559276b6f91a597dba8d7ee96245670f50b381e2defd79bf1df082604"
+  }
+}

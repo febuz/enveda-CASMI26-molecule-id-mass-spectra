@@ -1,0 +1,234 @@
+{
+  "utc": "2026-12-02T06:07:31.412151+00:00",
+  "status": "COMPLETE_DIAGNOSTIC",
+  "further_study_gate_passed": false,
+  "code_sha256": "efa3bd3319c00455b0724f88ca6b5df635254930ccba718460207c0bd2c01bc4",
+  "normalized_sha256": "b5f54a3b4bde304fa86305a037683b48076170200c8e6be6cfe2e2bc8ef2d8f2",
+  "archive_sha256": "3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8",
+  "rdkit": "2026.03.3",
+  "numpy": "2.3.5",
+  "polars": "1.33.1",
+  "pandas_available": false,
+  "identities": 8402,
+  "pathways": 4214,
+  "excluded_multisource_metric_groups": 603,
+  "folds": [
+    {
+      "fold": 0,
+      "train": 6672,
+      "test": 1730,
+      "excluded_overlap": 0,
+      "observed_training_bits": 1024,
+      "unsupported_truth_edges": 17,
+      "permuted_rows_changed": 6428,
+      "degree_and_support_preserved": true,
+      "centroid": {
+        "pathway_recall_at_10": 0.2902985409088954,
+        "pathway_first_relevant_rr": 0.5501100751668933,
+        "pathway_top1": 0.44277456647398844
+      },
+      "permuted_centroid": {
+        "pathway_recall_at_10": 0.017746165835236173,
+        "pathway_first_relevant_rr": 0.0513735836864505,
+        "pathway_top1": 0.014450867052023121
+      },
+      "nearest_neighbour": {
+        "pathway_recall_at_10": 0.6983916742876499,
+        "pathway_first_relevant_rr": 0.9251951666977344,
+        "pathway_top1": 0.9
+      },
+      "frequency": {
+        "pathway_recall_at_10": 0.3561233463734237,
+        "pathway_first_relevant_rr": 0.8444199143919905,
+        "pathway_top1": 0.7739884393063584
+      }
+    },
+    {
+      "fold": 1,
+      "train": 6734,
+      "test": 1668,
+      "excluded_overlap": 0,
+      "observed_training_bits": 1024,
+      "unsupported_truth_edges": 38,
+      "permuted_rows_changed": 6462,
+      "degree_and_support_preserved": true,
+      "centroid": {
+        "pathway_recall_at_10": 0.2957461010546396,
+        "pathway_first_relevant_rr": 0.5604643692741537,
+        "pathway_top1": 0.4520383693045564
+      },
+      "permuted_centroid": {
+        "pathway_recall_at_10": 0.024911884014568397,
+        "pathway_first_relevant_rr": 0.05444065476664348,
+        "pathway_top1": 0.01858513189448441
+      },
+      "nearest_neighbour": {
+        "pathway_recall_at_10": 0.6863769865570052,
+        "pathway_first_relevant_rr": 0.9249905341848412,
+        "pathway_top1": 0.8980815347721822
+      },
+      "frequency": {
+        "pathway_recall_at_10": 0.3481016919712622,
+        "pathway_first_relevant_rr": 0.8414656776593951,
+        "pathway_top1": 0.7715827338129496
+      }
+    },
+    {
+      "fold": 2,
+      "train": 6738,
+      "test": 1664,
+      "excluded_overlap": 0,
+      "observed_training_bits": 1024,
+      "unsupported_truth_edges": 24,
+      "permuted_rows_changed": 6492,
+      "degree_and_support_preserved": true,
+      "centroid": {
+        "pathway_recall_at_10": 0.2828310212182924,
+        "pathway_first_relevant_rr": 0.5356696504818916,
+        "pathway_top1": 0.42908653846153844
+      },
+      "permuted_centroid": {
+        "pathway_recall_at_10": 0.019747507632959814,
+        "pathway_first_relevant_rr": 0.056455702670266554,
+        "pathway_top1": 0.021634615384615384
+      },
+      "nearest_neighbour": {
+        "pathway_recall_at_10": 0.6824745638138275,
+        "pathway_first_relevant_rr": 0.9182044389639439,
+        "pathway_top1": 0.8936298076923077
+      },
+      "frequency": {
+        "pathway_recall_at_10": 0.3489609028355612,
+        "pathway_first_relevant_rr": 0.840082016545336,
+        "pathway_top1": 0.7704326923076923
+      }
+    },
+    {
+      "fold": 3,
+      "train": 6742,
+      "test": 1660,
+      "excluded_overlap": 0,
+      "observed_training_bits": 1024,
+      "unsupported_truth_edges": 11,
+      "permuted_rows_changed": 6477,
+      "degree_and_support_preserved": true,
+      "centroid": {
+        "pathway_recall_at_10": 0.2861506543585336,
+        "pathway_first_relevant_rr": 0.5567589446803657,
+        "pathway_top1": 0.4512048192771084
+      },
+      "permuted_centroid": {
+        "pathway_recall_at_10": 0.011665048981196711,
+        "pathway_first_relevant_rr": 0.04267552060428276,
+        "pathway_top1": 0.012048192771084338
+      },
+      "nearest_neighbour": {
+        "pathway_recall_at_10": 0.6898490080508558,
+        "pathway_first_relevant_rr": 0.9182958369392191,
+        "pathway_top1": 0.8939759036144578
+      },
+      "frequency": {
+        "pathway_recall_at_10": 0.3493998793625992,
+        "pathway_first_relevant_rr": 0.8433639835463191,
+        "pathway_top1": 0.7759036144578313
+      }
+    },
+    {
+      "fold": 4,
+      "train": 6722,
+      "test": 1680,
+      "excluded_overlap": 0,
+      "observed_training_bits": 1024,
+      "unsupported_truth_edges": 7,
+      "permuted_rows_changed": 6456,
+      "degree_and_support_preserved": true,
+      "centroid": {
+        "pathway_recall_at_10": 0.2813082183564436,
+        "pathway_first_relevant_rr": 0.5458982993417638,
+        "pathway_top1": 0.44226190476190474
+      },
+      "permuted_centroid": {
+        "pathway_recall_at_10": 0.01318675077237286,
+        "pathway_first_relevant_rr": 0.049681481742162026,
+        "pathway_top1": 0.02023809523809524
+      },
+      "nearest_neighbour": {
+        "pathway_recall_at_10": 0.679712474400937,
+        "pathway_first_relevant_rr": 0.9087945683307461,
+        "pathway_top1": 0.8785714285714286
+      },
+      "frequency": {
+        "pathway_recall_at_10": 0.350330602398545,
+        "pathway_first_relevant_rr": 0.8433056208594548,
+        "pathway_top1": 0.7767857142857143
+      }
+    }
+  ],
+  "arms": {
+    "centroid": {
+      "pathway_recall_at_10": 0.28728394247949984,
+      "pathway_first_relevant_rr": 0.5497772301182399,
+      "pathway_top1": 0.44346584146631757
+    },
+    "permuted_centroid": {
+      "pathway_recall_at_10": 0.01745197152331311,
+      "pathway_first_relevant_rr": 0.05093214171644678,
+      "pathway_top1": 0.017376815044037135
+    },
+    "nearest_neighbour": {
+      "pathway_recall_at_10": 0.6874313728444327,
+      "pathway_first_relevant_rr": 0.9191275886643843,
+      "pathway_top1": 0.8928826469888121
+    },
+    "frequency": {
+      "pathway_recall_at_10": 0.3506257040614059,
+      "pathway_first_relevant_rr": 0.8425428866336857,
+      "pathway_top1": 0.7737443465841466
+    }
+  },
+  "paired_centroid_recall10_differences": {
+    "nearest_neighbour": {
+      "mean": -0.40014743036493283,
+      "ci90": [
+        -0.4055420173828285,
+        -0.3949610413141708
+      ]
+    },
+    "permuted_centroid": {
+      "mean": 0.2698319709561867,
+      "ci90": [
+        0.2654051376314205,
+        0.27445248274672907
+      ]
+    },
+    "frequency": {
+      "mean": -0.06334176158190608,
+      "ci90": [
+        -0.06851757854442503,
+        -0.057576048776459776
+      ]
+    }
+  },
+  "mean_top10_overlap_with_nn": 0.18725303499166868,
+  "runtime_seconds": 18.837783833994763,
+  "remote_output": {
+    "path": "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/prototype_results/per_identity_research_only.parquet",
+    "bytes": 343595,
+    "sha256": "112316d991ddb4dbc0c8aeaf346804b3da41f244b8eea4a13edf9d218e860de7"
+  },
+  "casmi_labels_read": false,
+  "authors_code_executed": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "competition_redistribution_allowed": false,
+  "production_ready": false,
+  "limitations": [
+    "Structure-to-pathway prerequisite only, no MS/MS or molecule ranking measured",
+    "No reproduction of author MLP, atom vocabulary or MCC",
+    "Singleton-only cohort differs from all MetaCyc and CASMI identities",
+    "Query structure observed; no spectrum-to-pathway bridge learned",
+    "Fingerprint similarity may explain pathway prediction; no causal interpretation",
+    "Underlying rights/applicability unresolved; research-only is not legal clearance",
+    "No holdout/promotion or full-stack canonical-alias certification"
+  ]
+}

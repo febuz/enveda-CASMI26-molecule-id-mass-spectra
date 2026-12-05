@@ -1,0 +1,99 @@
+{
+  "status": "PASS_AGGREGATE_READBACK",
+  "checks": [
+    {
+      "arm": "centroid",
+      "metric": "pathway_recall_at_10",
+      "recomputed": 0.2872839424794997
+    },
+    {
+      "arm": "centroid",
+      "metric": "pathway_first_relevant_rr",
+      "recomputed": 0.54977723011824
+    },
+    {
+      "arm": "centroid",
+      "metric": "pathway_top1",
+      "recomputed": 0.44346584146631757
+    },
+    {
+      "arm": "permuted_centroid",
+      "metric": "pathway_recall_at_10",
+      "recomputed": 0.01745197152331311
+    },
+    {
+      "arm": "permuted_centroid",
+      "metric": "pathway_first_relevant_rr",
+      "recomputed": 0.05093214171644677
+    },
+    {
+      "arm": "permuted_centroid",
+      "metric": "pathway_top1",
+      "recomputed": 0.017376815044037135
+    },
+    {
+      "arm": "nearest_neighbour",
+      "metric": "pathway_recall_at_10",
+      "recomputed": 0.6874313728444325
+    },
+    {
+      "arm": "nearest_neighbour",
+      "metric": "pathway_first_relevant_rr",
+      "recomputed": 0.9191275886643843
+    },
+    {
+      "arm": "nearest_neighbour",
+      "metric": "pathway_top1",
+      "recomputed": 0.8928826469888121
+    },
+    {
+      "arm": "frequency",
+      "metric": "pathway_recall_at_10",
+      "recomputed": 0.3506257040614059
+    },
+    {
+      "arm": "frequency",
+      "metric": "pathway_first_relevant_rr",
+      "recomputed": 0.8425428866336858
+    },
+    {
+      "arm": "frequency",
+      "metric": "pathway_top1",
+      "recomputed": 0.7737443465841466
+    }
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "identities": 1730,
+      "assignment_mismatches": 0
+    },
+    {
+      "fold": 1,
+      "identities": 1668,
+      "assignment_mismatches": 0
+    },
+    {
+      "fold": 2,
+      "identities": 1664,
+      "assignment_mismatches": 0
+    },
+    {
+      "fold": 3,
+      "identities": 1660,
+      "assignment_mismatches": 0
+    },
+    {
+      "fold": 4,
+      "identities": 1680,
+      "assignment_mismatches": 0
+    }
+  ],
+  "script_hash_matches": true,
+  "sources": {
+    "pathway_prototypes.py": "efa3bd3319c00455b0724f88ca6b5df635254930ccba718460207c0bd2c01bc4"
+  },
+  "remote_parquet_sha256": "112316d991ddb4dbc0c8aeaf346804b3da41f244b8eea4a13edf9d218e860de7",
+  "report_sha256": "5c24c924c2673a952feba71a168814ba1d0eb463bd87e9b0de6068de2afabfd1",
+  "scope": "Separate saved-output aggregate/fold recomputation; not an independent scientific review or refit"
+}

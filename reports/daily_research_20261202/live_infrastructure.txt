@@ -1,0 +1,15 @@
+Submissions today: 1
+Lifetime submissions: 48
+Remaining today: 4
+7980c25c0f4b4a75784fc6c661568dc15c3ca16b6924db89ed5e9799a2b73078  VERSIONS.json
+5dddf8a0ccad90732d37741338c097b3c5c10997d385436a0eb266497575e97b  VERSIONS.csv
+43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413  experiments/final_notebook/source_registry.json
+17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5  experiments/final_notebook/submit_own.py
+{"state":"OPEN","title":"submit_own.py in productie (node2, sha bf1453de) staat niet op main"}
+{"isPrivate":true}
+0, NVIDIA RTX A6000, 0 %, 1 MiB
+1, NVIDIA RTX A5000, 0 %, 9580 MiB
+  File "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/checkout/experiments/daily_m4_20261202/pathway_prototypes.py", line 65, in run
+    y = np.zeros((n, m), dtype=np.float32)
+        ^^^^^^^^
+AttributeError: module 'numpy' has no attribute 'zeros'
