@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "tests": 8,
+  "purpose": "metadata contract and source-quarantine regression; no model inference or new GPU run",
+  "seconds": 0.1399986089999743,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "kernel": "develuse/casmi26-issue10-contract-20261205/2",
+  "source_readback_equal": true,
+  "readback_files": [
+    "tools/cas9_safety/guard.py",
+    "tools/cas9_safety/audit.py",
+    "tests/cas9_safety/test_contract.py",
+    "archive/2026-12-05/reports/submission_review_20261201/v28b_parity_v3_exact_ep8.json"
+  ],
+  "failed_attempt": {
+    "kernel_version": 1,
+    "reason": "Notebook missing kernelspec; no test/model code executed. Fixed metadata in version 2."
+  },
+  "new_gpu_run": false,
+  "new_model_inference": false
+}

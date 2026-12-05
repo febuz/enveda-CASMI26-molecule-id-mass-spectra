@@ -339,3 +339,9 @@ Preprints zijn gemarkeerd. Van een preprint worden alleen de richtingen en de ei
 - `docs/ONDERZOEK_METHODIEK_MODELLEN_2026-11-29.md`.
 - `docs/CAS9_ROADMAP_2026-11-29.md`.
 - Op node2: `runs/L350F/{cas9_pool_test*,lwft*_pool_test,novelty_diagnostic,instrument_diagnostic}.json` en `runs/cas9_30M_ctl_ep8/out/cas9_spectrum_control.json`.
+
+## Aanvulling 5 december 2026 — afsluiting CPU-pariteitsaudit (#10)
+
+De in dit hoofdstuk genoemde BLIND-diagnoses en de 37-query-smoke via de getroffen CPU-overlay zijn historisch gerapporteerde resultaten en geen geldig CAS9-kwaliteitsbewijs. De onafhankelijke exact-ep8-controle bevat 40 queries/5.688 rijen: mediane Spearman 0,999968709 over 39 informatieve queries, maximale absolute afwijking 0,001763821 en dezelfde rang 1 in alle 40 queries. De oorspronkelijke gate van 0,99 is gehaald. Dit is numerieke compatibiliteit, geen nieuwe MRR-meting of trainingsuitsluitingsbewijs.
+
+De volledige broninventaris, checkpoint-/invoerhashes, PyTorch- en autocastcontext, historische correcties en de nieuwe afgeschermde CPU-ingang staan in [de afsluitaudit van issue #10](../../issue10/README.md). De oude R3-pariteitsuitzondering blijft ongeschikt als algemene CAS9-vrijgave. Alle oude CAS9-experimentroutes staan in het archief; actieve herintroductie wordt door een afzonderlijke CI-controle tegengehouden totdat de caller aantoonbaar de gecontroleerde ingang gebruikt. Officiële scores blijven ongewijzigd.

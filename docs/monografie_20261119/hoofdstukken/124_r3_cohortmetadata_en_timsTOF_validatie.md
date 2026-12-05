@@ -97,3 +97,7 @@ Het werk is gekoppeld aan GitHub-issues [#4](https://github.com/febuz/enveda-CAS
 - `experiments/r3_features_20261130/r3_feature_provider.py` — CAS9 CPU-fastpath uitschakelen en K1-pariteitsgate.
 - `docs/AUDIT_2026-11-19.rst` — CAS9 CPU-fastpath-diagnostiek van 30 november.
 - GitHub issues #4 en #11 en pull request #9 — gedeelde backlog, afhankelijkheden en code-review.
+
+## Aanvulling 5 december 2026 — pariteit versus kwaliteitsbewijs
+
+De 300-/120-querywaarden hierboven zijn door Claude gerapporteerde historische diagnostiek; zij zijn in de latere afsluiting van issue #10 niet integraal opnieuw uitgevoerd. Wel is een afzonderlijk, exact aan ep8 gebonden CPU/GPU-bewijs vastgelegd: 40 queries, 39 informatieve correlaties, mediane Spearman 0,999968709, maximale absolute afwijking 0,001763821. De oude mutable-NPZ-vergelijking en R3-pariteitsuitzondering blijven bewaard met hun beperkingen. Zie [broninventaris, softwareafscherming en historische annotaties](../../issue10/README.md). Numerieke pariteit bewijst geen leak-safe timsTOF-kwaliteit; dat vervolg blijft onder issue #11.
