@@ -17,6 +17,12 @@ setup=setup.replace('engine2_contract_source','engine2_training_source').replace
 files={str(p.relative_to(HERE)):p.read_text() for p in [HERE/'train.py',HERE/'runtime_contract.py',
        HERE/'vendor/fpmodel.py',HERE/'vendor/NOTICE',HERE/'vendor/LICENSE-SOURCE',
        *sorted((HERE/'recovered_prepare').iterdir())] if p.is_file()}
+# Pre-launch gate (Claude 05-12, owner: 'werk de preventies uit'): the 05-12 GPU run died on a routine fp16 GradScaler overflow
+# (train.py raised on the first nonfinite gradient). Refuse to build a GPU campaign from an unhardened trainer.
+_train_src=files['train.py']
+assert "raise FloatingPointError('nonfinite gradient')" not in _train_src,'pre-launch gate: train.py must let GradScaler skip overflowed steps'
+for _marker in ('MAX_CONSECUTIVE_SKIPS',"RUN_STATS['forward_overflow_batches']","RUN_STATS['validation_fp32_fallbacks']"):
+    assert _marker in _train_src,'pre-launch gate: overflow hardening missing: '+_marker
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip()
 binding={'source_commit_before_gpu_build':commit,'cpu_contract':'develuse/casmi26-engine2-contract-20261205/1',
          'source_hashes':{k:hashlib.sha256(v.encode()).hexdigest() for k,v in files.items()},
@@ -35,6 +41,7 @@ manifest={**binding,'builder':'codex','model':'full512width/6layer/8head own sin
           'notebook_sha256':hashlib.sha256((out/'notebook.ipynb').read_bytes()).hexdigest(),
           'full_training_config':json.loads((HERE/'recovered_prepare/config.json').read_text()),
           'launch_authorization':'Owner: Train de volledige modellen asap op de gpus van kaggle of colab',
-          'gpu_campaign_limit_seconds':16200,'ranker_trained':False,'gpu_tested':False}
+          'gpu_campaign_limit_seconds':16200,'ranker_trained':False,'gpu_tested':False,
+          'overflow_hardening':'experiments/engine2_overflow_hardening_20261205 (zcode skip + Claude forward/dev hardening; CPU-twin tests G/F/V/D)'}
 (out/'build_manifest.json').write_text(json.dumps(manifest,indent=2))
 print(json.dumps({'folder':str(out),'notebook_sha256':manifest['notebook_sha256']}))

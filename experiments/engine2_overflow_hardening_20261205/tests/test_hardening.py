@@ -15,7 +15,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1]
-spec = importlib.util.spec_from_file_location('zc', EXP/'zcode_engine2_proof_20261205/tests/test_train_patch.py')
+spec = importlib.util.spec_from_file_location('zc', HERE/'zcode_harness.py')   # vendored copy of zcode's harness
 zc = importlib.util.module_from_spec(spec); spec.loader.exec_module(zc)   # gives twin(), CONFIG, OverflowFPNet, FPNet
 
 
@@ -77,8 +77,8 @@ def run(ns, root, work, name='single'):
 
 def main(root):
     torch.set_num_threads(2)
-    src = {'frozen': (zc.OWNED/'train.py').read_text(), 'zcode': (EXP/'zcode_engine2_proof_20261205/train_proposal.py').read_text(),
-           'hardened': (HERE.parent/'train_proposal_hardened.py').read_text()}
+    src = {'frozen': (HERE/'train_frozen_7b792448.py').read_text(), 'zcode': (HERE/'train_zcode_proposal.py').read_text(),
+           'hardened': (zc.OWNED/'train.py').read_text()}   # hardened = the deployed engine-2 train.py
     ns = {k: namespace(v) for k, v in src.items()}
     work = Path(tempfile.mkdtemp(prefix='claude_e2_hardening_')); out = {}
     scen = {'G_backward_overflow': dict(grad_at={30, 31, 60}), 'F_forward_overflow_once': dict(train_at={25}),
