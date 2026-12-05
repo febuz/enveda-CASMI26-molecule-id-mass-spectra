@@ -1,0 +1,13 @@
+{
+  "candidate": "V39s-V33a-LibHybrid",
+  "kernel_slug": "casmi26-v39s-v33a-library-hybrid",
+  "notebook_sha256": "0b50013f5264982ab65308e37ac9ad1405138478df8a830a6158921d022250aa",
+  "registry_sha256": "38b98f0d11d33c72fbf0081623c229dc0963796b76342a4c27cd590d3e8316b5",
+  "base": "V33a-V26e-BIO5-M23 nb 746be0ac",
+  "casmi_final_sha256": "cec8cb82094c4d742bebde16203ccbd8e9c61acb1cd3030bef083ea3a0f07706",
+  "query_features_sha256": "76ecffae0dd26edb30a2f263a3aa3c387f9b98fb40e988482fe94a1fb9619660",
+  "diff": "kernel source + library-asset-all; driver: --library-cap, CAPMASK (row_id), CSI prior from cap-3 SMILES, analog nb from cap-3 top-256; cell 3 selects both assets by manifest rule and hash-checks both",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude"
+}
