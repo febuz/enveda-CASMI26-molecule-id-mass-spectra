@@ -1,0 +1,78 @@
+{
+ "status": "passed",
+ "molecules": 400,
+ "degraded": 0,
+ "full_limit": 0,
+ "winner": "R+fp",
+ "w_pop": 0.15,
+ "pop_keys": 724680,
+ "expansion_products": 2764724,
+ "expansion_median_per_molecule": 245.0,
+ "expansion_gated_molecules": 0,
+ "pubchem_median_per_molecule": 587.0,
+ "t2_median_per_molecule": 0.0,
+ "gpu": true,
+ "ranker_mode": "E5_specR4",
+ "fpnet_use_tf_mlp_mean": true,
+ "csi_logodds_blend": 0.5,
+ "pubchem_csi_prefilter": true,
+ "pubchem_k_cfg": 600,
+ "csi_prior": {
+  "status": "computed",
+  "source": "competition training library refs.parquet",
+  "source_sha256": "e5a44c9054c255a75945aed489f344df8211a0bddec6131aaf61e7cc8ba0f67e",
+  "eligible_unique_smiles": 276605,
+  "selected_smiles": 25000,
+  "valid_rdkit_molecules": 25000,
+  "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+  "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+  "prior_dtype": "float64",
+  "fingerprint": "Morgan radius=2 fpSize=4096",
+  "smoothing_alpha": 1.0,
+  "seed": 42,
+  "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+  "blend": 0.5
+ },
+ "h2e_ens_spec": false,
+ "bio5_11100": true,
+ "bio5_w": 0.28,
+ "pandas_imported": false,
+ "input_repairs": 0,
+ "submission_sha256": "4f04c3475b9365cbe851e2c78c79afa8616882abccf08527188b15d29edddd60",
+ "seconds": 5504.685963872,
+ "molecule_detail_sha256": "861dd6e49a307adc3708daad31ee6701a8c015b8d79986090b6c8dd74337cb76",
+ "v39p_iceberg_glacier_as355": {
+  "status": "applied",
+  "parity": {
+   "base_submission_sha256": "47d425feab19f926d28e55d4d754d3ae5a55dc50a7ec6ec7543b2e8f38fba7a1",
+   "rerun": false,
+   "policy": "AS355_pos_proxy"
+  },
+  "models": {
+   "gl": {
+    "rc": 0,
+    "seconds": 482,
+    "items": 970,
+    "n_pairs": 57425,
+    "n_scored": 57425,
+    "unique_predictions": 45763,
+    "stderr_tail": ""
+   },
+   "ice": {
+    "rc": 0,
+    "seconds": 1413,
+    "items": 981,
+    "n_pairs": 58069,
+    "n_scored": 58069,
+    "unique_predictions": 46351,
+    "stderr_tail": ""
+   }
+  },
+  "formula_groups": 736,
+  "molecules_changed": 373,
+  "rank1_changed": 22,
+  "seconds": 2123,
+  "env_tar_sha256": "241bc3001bffafd9db296a1444e56a36b52aab3ef67aba99ae360eaeb0196a73",
+  "baseline_submission_sha256": "47d425feab19f926d28e55d4d754d3ae5a55dc50a7ec6ec7543b2e8f38fba7a1"
+ }
+}
