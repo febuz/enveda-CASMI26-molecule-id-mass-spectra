@@ -1,0 +1,66 @@
+{
+  "checked_utc": "2026-12-05T17:13:20.199622+00:00",
+  "phase": "release",
+  "issue_context": [
+    19,
+    61
+  ],
+  "outcome": "waiting",
+  "source_main_commit": "b39b495209ec5115c82f48e39d9702931e4eede0",
+  "official_readback_utc": "2026-12-05T17:12:04.415831+00:00",
+  "receipt_count": 64,
+  "quota": {
+    "checked_utc": "2026-12-05T17:12:29.375806+00:00",
+    "num_today": 2,
+    "num_total": 64,
+    "num_allowed_now": 3,
+    "limited_by_total": false
+  },
+  "best_complete_public": 0.385,
+  "historical_v26e_public": 0.381,
+  "relative_2pct_target": 0.3927,
+  "observed_today": [
+    {
+      "ref": "59400461",
+      "date": "2026-12-05 16:48:50.340000",
+      "description": "V39u: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.375-0.415",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": "",
+      "kernel": null,
+      "scriptVersionId": null
+    },
+    {
+      "ref": "59387036",
+      "date": "2026-12-05 10:42:23.103000",
+      "description": "V39s-V33a-LibHybrid: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.375-0.415",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.385",
+      "privateScore": "",
+      "kernel": null,
+      "scriptVersionId": null
+    }
+  ],
+  "daily_codex_receipts": [],
+  "new_submission_refs": [],
+  "new_release": false,
+  "registry_changed_versions": [
+    "2026-12-04.V39l.VT-RawFP.v2"
+  ],
+  "risk": "HIGH issue17 committed versioned-log incompatibility; canonical node2 unavailable. No functions modified.",
+  "candidate": "No new worker-owned candidate with independent exact-version GO; V39v belongs to existing separate builder session.",
+  "next_step": "Existing V39v builder supplies exact frozen source/completed output for independent review. This worker refreshes ownership, receipts/quota and shared canonical gates only when its own eligible candidate exists; resolve pending V39u score without resubmission.",
+  "evidence_sha256": {
+    "registry_guard_snapshot.json": "630237d6352b56bbe2cde01ffc9a6eb72c18c407f50da2a56f973040bd3aa2af",
+    "quota.json": "b52d197ca5ce3f61d5fdb557e4299b2d73befcc2908392af56ebdf143b34a9dd",
+    "bus_initial.jsonl": "e26330445ae00e05c47bd779286c6aa50b9088f6d7f7d6c0fc26e58519ab21ee",
+    "claims_initial.txt": "c312a867b9e67f6c4f442a3bf8ccc96c2b598217e8e6ec390c91f92b145cd9db",
+    "v39l_version_update.json": "a83b17878c480895df6d784f2fd2dc48ee574af2c41880b360105c0a2bb8f554",
+    "REVIEW.rst": "bb8f63ab6e61c508765f8e702aaa2e74111640f73a7b73f7951f35f6d0b57af5",
+    "node2_access.txt": "2caeece1bb1185e605b3a3a6c0c069f77c195a9cdd2eb0a61114d82d54fcd66b",
+    "tracking_readback.json": "3e2f24a63815735c2bc74480d126eacca93c8cd0273825f6af9859bea0454ca7",
+    "live_submissions.json": "736bf901caab296032e92d369dacb151a004747457594f4247918b2c168f7ac1",
+    "kernel_states.jsonl": "f1e4ac3f36a34a4466e931ddca8c0fa7221106a14124ee7b0aadda1c76e004da",
+    "v39u_submission_readback.json": "07b2082fc371a77dbc6e58db433744c014bf1233422fdead3e1f62e2593b9ac4"
+  }
+}

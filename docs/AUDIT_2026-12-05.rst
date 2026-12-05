@@ -62,3 +62,5 @@ Continues `archive/2026-12-05/docs/AUDIT_2026-11-19.rst <../archive/2026-12-05/d
     * library decoys gain direct evidence too. This last risk was pre-registered.
   * **No loss either.** The hybrid library is safe to keep as a base, but it is not a lever.
   * **Consequence for V39t** (V39s + PubChem-CSI + ICE/GL): it stays a diagnostic on a 0.385-level base.
+
+* *Codex daily release reconciliation (05-12, 17:12 UTC; historical #19 / successor #61).* Authenticated API:64 receipts, V39s59387036 COMPLETE0.385; V39u59400461 PENDING without score; limits2today/3remaining. No DAILY-CODEX receipt or new submission by this worker. V39t and engine-2 QUEUED; V39v belongs to its existing builder session. V39l59358741 resolved0.376 in its existing VERSIONS row via tracking.py, all other rows unchanged. Best0.385, separate2%target0.3927. HIGH#17: committed versioned kernel_log caller/helper mismatch statically confirmed; node2 unreachable even outside sandbox, no canonical guard/lock certification. No model/code experiment or guard change. Evidence and precise next action: ``reports/daily_release_1715_20261205/controller_receipt.json`` and ``REVIEW.rst``.
