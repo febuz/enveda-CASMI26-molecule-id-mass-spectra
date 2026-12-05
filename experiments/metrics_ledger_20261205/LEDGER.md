@@ -26,6 +26,7 @@ Base: V33a public **0.385**. Robust = paired-bootstrap 90% CI excludes 0 (screen
 | 12-04 | V39l VT raw FP (codex) | 59358741 |  | 0.376 | -0.009 | below base |
 | 12-05 | V39s library hybrid (C10) | 59387036 | [0.375, 0.415] | PENDING |  | pending |
 | 12-05 | V39t v2 (V39s+PubChem CSI+ICE/GL, GPU) | not yet | [0.385, 0.435] | PENDING |  | GPU run v2 |
+| 11-30 | V31 = V27g R3-A2 rankers (issue #15) | 59179053 |  | 0.325 | -0.060 | NO-GO (-0.046 vs V27f 0.371); #15 closed |
 
 ## Training (train vs validation, gap %)
 
