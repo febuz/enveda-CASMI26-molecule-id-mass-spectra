@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "scope": "remote CPU software/data-contract validation; random tiny-width model only, no quality claim",
+  "rdkit": "2026.03.3",
+  "torch": "2.11.0+cpu",
+  "pandas_imported": false,
+  "metric_identity_fixtures": 8,
+  "single_view_identity": true,
+  "merge_order_invariant": true,
+  "nonfinite_merge_rejected": true,
+  "prepared_file_hashes_verified": true,
+  "prepared_identities": 91004,
+  "selected_bits": 6710,
+  "all_roles_sampling_checked": true,
+  "training_targets_match_own_fingerprint_schema": true,
+  "feature_names": [
+    "tanimoto_single",
+    "tanimoto_merged",
+    "loglik_single_mean",
+    "loglik_merged_mean",
+    "loglik_mean_prior_corrected_mean",
+    "abs_mass_ppm"
+  ],
+  "ll_reference_checked": true,
+  "candidate_permutation_equivariant": true,
+  "mask_mismatch_rejected": true,
+  "forward_backward_optimizer_update": true,
+  "raw_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "fp_bits_sha256": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+  "holdout_quality_evaluated": false,
+  "trained_checkpoint_published": false
+}
