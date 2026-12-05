@@ -1,0 +1,61 @@
+{
+  "captured_utc": "2026-12-05T15:03:52Z",
+  "phase": "release",
+  "outcome": "waiting",
+  "repo_commit": "070e0edd99a851b0b0ee9bee68ad2e8a1076e8b8",
+  "source_registry_sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+  "versions_json_sha256": "a465276cfb995507760759108ab651333f9aab991eb0723bf9e5b280e87b0feb",
+  "versions_csv_sha256": "e15b92b25180929bd6388f03d534c7f3c4c9caa20da9c0eef72fa2c5a97916f5",
+  "kaggle": {
+    "authenticated": true,
+    "competition": "enveda-CASMI26-molecule-id-mass-spectra",
+    "pages_read": 1,
+    "page_size": 100,
+    "receipts_returned": 63,
+    "statuses": {"COMPLETE": 63},
+    "utc_day_receipts": [
+      {
+        "ref": "59387036",
+        "status": "COMPLETE",
+        "public_score": 0.385,
+        "label": "V39s-V33a-LibHybrid",
+        "submitted_utc": "2026-12-05T10:42:23.103Z",
+        "builder": "claude"
+      }
+    ],
+    "daily_codex_receipts": [],
+    "best_completed_public_score": 0.385,
+    "relative_2pct_target": 0.3927,
+    "private_scores": "not returned"
+  },
+  "agentbus": {
+    "claims_checked": true,
+    "latest_relevant_offsets": [1703, 1706],
+    "owner_update": "issue #19 closed; daily cycle continues through the bus and docs/AUDIT_2026-12-05.rst",
+    "current_work": [
+      "V39t v2: Claude builder, queued Kaggle run, review requested from zcode",
+      "V39u: zcode builder, separate active run/release path"
+    ],
+    "own_claim_offset": 1707
+  },
+  "gitnexus": {
+    "index": "casmi26-daily-release-20261205",
+    "staged_detect_changes": "no code symbols or execution flows affected; documentation and receipt only",
+    "high_or_critical_risk": "none identified"
+  },
+  "release_decision": {
+    "new_candidate_owned_by_codex": false,
+    "independent_current_go_for_codex_candidate": false,
+    "submission_made": false,
+    "reason": "The only new accepted submission today is Claude's V39s at 0.385, equal to V33a. V39t and V39u are already owned by other builders and have outstanding execution/review gates. No candidate can be submitted by this worker without duplicating ownership or violating builder/reviewer separation.",
+    "shared_daily_submissions_observed": "1 of 5 slots used, by V39s; no DAILY-CODEX-20261205 receipt",
+    "new_versions_row": false,
+    "new_code_or_model": false
+  },
+  "relevance_accuracy_timeliness": {
+    "relevance": "no new candidate coverage measured",
+    "accuracy": "V39s public score equals V33a at 0.385; no gain",
+    "timeliness": "one accepted shared submission observed today; no submission by this worker"
+  },
+  "next_step": "Keep the existing V39t/V39u owners and reviewers on their claims. Reconcile a genuinely new Codex-owned candidate only after those ownership and review gates permit non-overlapping work; refresh quota and dedup immediately before any accepted release attempt."
+}
