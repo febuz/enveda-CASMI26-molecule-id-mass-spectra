@@ -10391,5 +10391,31 @@
     "validation_protocol": "Preregistered node2 CPU five deterministic metric-key folds; source-ID split and seeded pathway-annotation permutation controls; independent Parquet support-count recomputation; no CASMI labels/spectra or holdout score",
     "notes": "9839 source rows/9005 identities; 493 metric identities cross naive source-ID folds; 433 alias groups disagree in source annotations. All five grouped folds zero excluded-key overlap and support mismatches. Underlying MetaCyc redistribution rights not cleared; no promotion, model fit or dual-platform validation.",
     "updated_utc": "2026-12-01T14:14:52.565131+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-01T14:22:43.915145+00:00",
+    "git_commit": "c80910c",
+    "code_sha256": "cd7ff63debe0514a3b5bd4fe03d6643c0305a250a873d8b7408182512ea36d96",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": true,
+    "version": "2026-12-01.M7.moments-interactions.screen",
+    "status": "rejected_exploratory_screen_baseline_retained",
+    "model": "pairwise ridge bounded residual with 37 spectral contexts / up to40candidatefeatures",
+    "dataset_version": "C1 reconstructed panels screen hash 9fa1bcf8ff55ff2be757b3aaaedfde6ef2a88bfb00892a5efb46edf4a93ef20b",
+    "kernel_version": "develuse/casmi26-m7-moments-contracts/1",
+    "kaggle_tested": true,
+    "local_tested": false,
+    "cv_dev_mrr25": null,
+    "cv_holdout_mrr25": null,
+    "validation_protocol": "180TRAIN identity3fold OOF;60reusedDEV diagnostic;607groups; top128 candidates/peaks; Kaggle primitives only; no holdout",
+    "notes": "All3arms negative vs frozen baseline; no promotion/submission. Kaggle CPU primitive contracts and Colab GPU feature parity passed; no dual-platform ranking validation.",
+    "colab_runtime_seconds": 11.276803704000002,
+    "kaggle_runtime_seconds": 0.19587426900000082,
+    "production_ready": false,
+    "official_submission_requested": false,
+    "updated_utc": "2026-12-01T14:22:43.915234+00:00"
   }
 ]
