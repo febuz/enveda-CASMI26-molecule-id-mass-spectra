@@ -1,0 +1,36 @@
+{
+  "target": {
+    "id": "Function:experiments/final_notebook/make_final_notebook.py:main",
+    "name": "main",
+    "type": "Function",
+    "filePath": "experiments/final_notebook/make_final_notebook.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 1,
+  "risk": "LOW",
+  "summary": {
+    "direct": 1,
+    "processes_affected": 0,
+    "modules_affected": 1
+  },
+  "affected_processes": [],
+  "affected_modules": [
+    {
+      "name": "V27_extlib_20261128",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/make_v6_robust_job.py:build",
+        "name": "build",
+        "filePath": "experiments/audit_20261119/make_v6_robust_job.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

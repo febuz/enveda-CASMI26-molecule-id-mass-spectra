@@ -1,0 +1,35 @@
+{
+  "status": "found",
+  "symbol": {
+    "uid": "Function:experiments/final_notebook/make_final_notebook.py:main",
+    "name": "main",
+    "kind": "Function",
+    "filePath": "experiments/final_notebook/make_final_notebook.py",
+    "startLine": 27,
+    "endLine": 125
+  },
+  "incoming": {
+    "calls": [
+      {
+        "uid": "Function:experiments/audit_20261119/make_v6_robust_job.py:build",
+        "name": "build",
+        "filePath": "experiments/audit_20261119/make_v6_robust_job.py"
+      }
+    ]
+  },
+  "outgoing": {
+    "calls": [
+      {
+        "uid": "Function:experiments/final_notebook/source_policy.py:validate_sources",
+        "name": "validate_sources",
+        "filePath": "experiments/final_notebook/source_policy.py"
+      },
+      {
+        "uid": "Function:experiments/final_notebook/make_final_notebook.py:cell",
+        "name": "cell",
+        "filePath": "experiments/final_notebook/make_final_notebook.py"
+      }
+    ]
+  },
+  "processes": []
+}
