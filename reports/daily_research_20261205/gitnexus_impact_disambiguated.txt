@@ -1,0 +1,595 @@
+GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: "fts" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.
+{
+  "target": {
+    "id": "Function:experiments/campaign_20261117/polars_catalogue_inference.py:official_key",
+    "name": "official_key",
+    "type": "Function",
+    "filePath": "experiments/campaign_20261117/polars_catalogue_inference.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 51,
+  "risk": "CRITICAL",
+  "summary": {
+    "direct": 23,
+    "processes_affected": 16,
+    "modules_affected": 6
+  },
+  "affected_processes": [
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/generalization_20261118/check_safe_inference.py",
+      "affected_process_count": 6,
+      "total_hits": 15,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/ranking_quality_runner.py",
+      "affected_process_count": 5,
+      "total_hits": 13,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/fresh_confirmation_runner.py",
+      "affected_process_count": 5,
+      "total_hits": 13,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/competition_panels.py",
+      "affected_process_count": 5,
+      "total_hits": 13,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/audit_20261119/v5_inference.py",
+      "affected_process_count": 5,
+      "total_hits": 9,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/audit_20261119/v4_inference.py",
+      "affected_process_count": 5,
+      "total_hits": 9,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/audit_20261119/v5b_inference.py",
+      "affected_process_count": 5,
+      "total_hits": 9,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/generalization_20261118/blind_baseline.py",
+      "affected_process_count": 5,
+      "total_hits": 8,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/ranking_roundtrip_failure_sources/fresh_confirmation_runner.py",
+      "affected_process_count": 5,
+      "total_hits": 5,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/build_structure_cache.py",
+      "affected_process_count": 3,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "experiment",
+      "type": "Function",
+      "filePath": "experiments/rounded_precursor/audit.py",
+      "affected_process_count": 2,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "base",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/casmi_final.py",
+      "affected_process_count": 2,
+      "total_hits": 3,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/confirm_neural_ensemble.py",
+      "affected_process_count": 1,
+      "total_hits": 2,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/campaign_20261117/vision_spectrum_probe.py",
+      "affected_process_count": 1,
+      "total_hits": 2,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/casmi_final.py",
+      "affected_process_count": 1,
+      "total_hits": 1,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/generalization_20261118/ring_routing_ablation.py",
+      "affected_process_count": 1,
+      "total_hits": 1,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Campaign_20261117",
+      "hits": 31,
+      "impact": "direct"
+    },
+    {
+      "name": "Audit_20261119",
+      "hits": 3,
+      "impact": "indirect"
+    },
+    {
+      "name": "Ranking_roundtrip_failure_sources",
+      "hits": 1,
+      "impact": "indirect"
+    },
+    {
+      "name": "Final_notebook",
+      "hits": 1,
+      "impact": "indirect"
+    },
+    {
+      "name": "Vision_free_generation_v1_sources",
+      "hits": 1,
+      "impact": "direct"
+    },
+    {
+      "name": "Generalization_20261118",
+      "hits": 1,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:experiments/rounded_precursor/audit.py:experiment",
+        "name": "experiment",
+        "filePath": "experiments/rounded_precursor/audit.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/generalization_20261118/ring_routing_ablation.py:main",
+        "name": "main",
+        "filePath": "experiments/generalization_20261118/ring_routing_ablation.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/generalization_20261118/competition_safe_inference.py:SafeEngine.candidates",
+        "name": "candidates",
+        "filePath": "experiments/generalization_20261118/competition_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/generalization_20261118/competition_safe_inference.py:run",
+        "name": "run",
+        "filePath": "experiments/generalization_20261118/competition_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/generalization_20261118/build_strict_locked_panel.py:main",
+        "name": "main",
+        "filePath": "experiments/generalization_20261118/build_strict_locked_panel.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/final_notebook/casmi_final.py:main",
+        "name": "main",
+        "filePath": "experiments/final_notebook/casmi_final.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/vision_spectrum_probe.py:rr",
+        "name": "rr",
+        "filePath": "experiments/campaign_20261117/vision_spectrum_probe.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/ranking_quality_runner.py:evaluate",
+        "name": "evaluate",
+        "filePath": "experiments/campaign_20261117/ranking_quality_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/ranking_quality_runner.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/ranking_quality_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/polars_catalogue_inference.py:FrozenEngine.rank",
+        "name": "rank",
+        "filePath": "experiments/campaign_20261117/polars_catalogue_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/fresh_confirmation_runner.py:sample_inputs",
+        "name": "sample_inputs",
+        "filePath": "experiments/campaign_20261117/fresh_confirmation_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/fresh_confirmation_runner.py:add_protected",
+        "name": "add_protected",
+        "filePath": "experiments/campaign_20261117/fresh_confirmation_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/confirm_neural_ensemble.py:predict_panels",
+        "name": "predict_panels",
+        "filePath": "experiments/campaign_20261117/confirm_neural_ensemble.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/confirm_neural_ensemble.py:evaluate",
+        "name": "evaluate",
+        "filePath": "experiments/campaign_20261117/confirm_neural_ensemble.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/competition_fuse.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/competition_fuse.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/build_structure_cache.py:write",
+        "name": "write",
+        "filePath": "experiments/campaign_20261117/build_structure_cache.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v5b_inference.py:V4Engine.rank",
+        "name": "rank",
+        "filePath": "experiments/audit_20261119/v5b_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v5b_inference.py:main",
+        "name": "main",
+        "filePath": "experiments/audit_20261119/v5b_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v5_inference.py:V4Engine.rank",
+        "name": "rank",
+        "filePath": "experiments/audit_20261119/v5_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v5_inference.py:main",
+        "name": "main",
+        "filePath": "experiments/audit_20261119/v5_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v4_inference.py:V4Engine.rank",
+        "name": "rank",
+        "filePath": "experiments/audit_20261119/v4_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/audit_20261119/v4_inference.py:main",
+        "name": "main",
+        "filePath": "experiments/audit_20261119/v4_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:experiments/campaign_20261117/vision_free_generation_v1_sources/vision_spectrum_probe.py:rr",
+        "name": "rr",
+        "filePath": "experiments/campaign_20261117/vision_free_generation_v1_sources/vision_spectrum_probe.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "Function:experiments/generalization_20261118/competition_safe_inference.py:main",
+        "name": "main",
+        "filePath": "experiments/generalization_20261118/competition_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/generalization_20261118/check_safe_inference.py:main",
+        "name": "main",
+        "filePath": "experiments/generalization_20261118/check_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/generalization_20261118/blind_baseline.py:main",
+        "name": "main",
+        "filePath": "experiments/generalization_20261118/blind_baseline.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/final_notebook/casmi_final.py:base",
+        "name": "base",
+        "filePath": "experiments/final_notebook/casmi_final.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/vision_spectrum_probe.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/vision_spectrum_probe.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/polars_catalogue_inference.py:FrozenEngine.infer",
+        "name": "infer",
+        "filePath": "experiments/campaign_20261117/polars_catalogue_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/fresh_confirmation_runner.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/fresh_confirmation_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/confirm_neural_ensemble.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/confirm_neural_ensemble.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/competition_panels.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/competition_panels.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/build_structure_cache.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/build_structure_cache.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Function:experiments/campaign_20261117/ranking_roundtrip_failure_sources/fresh_confirmation_runner.py:main",
+        "name": "main",
+        "filePath": "experiments/campaign_20261117/ranking_roundtrip_failure_sources/fresh_confirmation_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "File:experiments/generalization_20261118/ring_routing_ablation.py",
+        "name": "ring_routing_ablation.py",
+        "filePath": "experiments/generalization_20261118/ring_routing_ablation.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "File:experiments/generalization_20261118/build_strict_locked_panel.py",
+        "name": "build_strict_locked_panel.py",
+        "filePath": "experiments/generalization_20261118/build_strict_locked_panel.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "File:experiments/campaign_20261117/ranking_quality_runner.py",
+        "name": "ranking_quality_runner.py",
+        "filePath": "experiments/campaign_20261117/ranking_quality_runner.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "File:experiments/campaign_20261117/competition_fuse.py",
+        "name": "competition_fuse.py",
+        "filePath": "experiments/campaign_20261117/competition_fuse.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "Class:experiments/audit_20261119/v5b_inference.py:V4Engine",
+        "name": "V4Engine",
+        "filePath": "experiments/audit_20261119/v5b_inference.py",
+        "relationType": "METHOD_OVERRIDES",
+        "confidence": 0.9
+      },
+      {
+        "depth": 2,
+        "id": "Class:experiments/audit_20261119/v5_inference.py:V4Engine",
+        "name": "V4Engine",
+        "filePath": "experiments/audit_20261119/v5_inference.py",
+        "relationType": "METHOD_OVERRIDES",
+        "confidence": 0.9
+      },
+      {
+        "depth": 2,
+        "id": "Class:experiments/audit_20261119/v4_inference.py:V4Engine",
+        "name": "V4Engine",
+        "filePath": "experiments/audit_20261119/v4_inference.py",
+        "relationType": "HAS_METHOD",
+        "confidence": 1
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:experiments/final_notebook/casmi_final.py:full",
+        "name": "full",
+        "filePath": "experiments/final_notebook/casmi_final.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/generalization_20261118/competition_safe_inference.py",
+        "name": "competition_safe_inference.py",
+        "filePath": "experiments/generalization_20261118/competition_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/generalization_20261118/check_safe_inference.py",
+        "name": "check_safe_inference.py",
+        "filePath": "experiments/generalization_20261118/check_safe_inference.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/generalization_20261118/blind_baseline.py",
+        "name": "blind_baseline.py",
+        "filePath": "experiments/generalization_20261118/blind_baseline.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/vision_spectrum_probe.py",
+        "name": "vision_spectrum_probe.py",
+        "filePath": "experiments/campaign_20261117/vision_spectrum_probe.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/fresh_confirmation_runner.py",
+        "name": "fresh_confirmation_runner.py",
+        "filePath": "experiments/campaign_20261117/fresh_confirmation_runner.py",
+        "relationType": "IMPORTS",
+        "confidence": 1
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/confirm_neural_ensemble.py",
+        "name": "confirm_neural_ensemble.py",
+        "filePath": "experiments/campaign_20261117/confirm_neural_ensemble.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/competition_panels.py",
+        "name": "competition_panels.py",
+        "filePath": "experiments/campaign_20261117/competition_panels.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/build_structure_cache.py",
+        "name": "build_structure_cache.py",
+        "filePath": "experiments/campaign_20261117/build_structure_cache.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 3,
+        "id": "File:experiments/campaign_20261117/ranking_roundtrip_failure_sources/fresh_confirmation_runner.py",
+        "name": "fresh_confirmation_runner.py",
+        "filePath": "experiments/campaign_20261117/ranking_roundtrip_failure_sources/fresh_confirmation_runner.py",
+        "relationType": "IMPORTS",
+        "confidence": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-05T06:04:59.061193+00:00",
+  "records": [
+    {
+      "path": "experiments/final_notebook/source_registry.json",
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637,
+      "bio5_entries": {}
+    },
+    {
+      "path": "experiments/v33_bio5_m23_20261201/kaggle/casmi26-v33a-v26e-bio5-m23/source_registry.json",
+      "sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+      "bytes": 14995,
+      "bio5_entries": {
+        "develuse/casmi26-bio5-m234-evidence": {
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "develuse/casmi26-quantized-np-library"
+          ],
+          "evidence": "Own primary CC-BY-4.0 biological asset (Rhea rhea-reaction-smiles/rhea2ec/rhea2uniprot_sprot + Google DeepMind AlphaFold DB v6 + AlphaFill 2.1.1 3D pockets); audited in reports/bio5_m234_evidence_20261124/out/bio5_m234_audit.json; zero pandas, zero NIST.",
+          "nist_status": "excluded_by_documented_lineage"
+        }
+      }
+    },
+    {
+      "path": "experiments/final_notebook/submit_own.py",
+      "sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "bytes": 6147
+    },
+    {
+      "path": "VERSIONS.json",
+      "sha256": "720039be5c10cfb92847f5c76bd9d18bdca1e028c6abfb5bf3a8c92859e1417a",
+      "bytes": 403486,
+      "rows": 263,
+      "v39l_matches": [],
+      "v33a_receipt_matches": []
+    },
+    {
+      "path": "VERSIONS.csv",
+      "sha256": "f0c669e7600b4793d82fcc0b6579e85677ed298c4bea75a03008f9c76aa9e6f9",
+      "bytes": 172393
+    },
+    {
+      "path": "experiments/registry/model_version_policy.json",
+      "sha256": "ff8fcf668e8694d7904c21cc72d724ff66de7c1c9906ade6ce4610519e9f8fe3",
+      "bytes": 2746
+    }
+  ],
+  "canonical_remote_readback": false,
+  "risk": "HIGH issue17 cannot reconcile unreachable node2 or Colab canonical guard from this disk snapshot. No guard overwritten."
+}

@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-05T06:05:00.954443+00:00",
+  "sources": {
+    "figshare": {
+      "url": "https://api.figshare.com/v2/articles/27317163/versions/1",
+      "status": 200,
+      "sha256": "077492965f2cdaef0cb8065533a394517d29dda8920817ff3b41c2654ee9a529",
+      "bytes": 2544,
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "files": [
+        {
+          "id": 50042001,
+          "name": "MetaCyc.zip",
+          "size": 587127553,
+          "supplied_md5": "0d4655c4328ab9b26055b6aa0c83f2aa",
+          "computed_md5": "0d4655c4328ab9b26055b6aa0c83f2aa"
+        }
+      ]
+    },
+    "sri": {
+      "url": "https://bioinformatics.ai.sri.com/ptools/licensing/all-reg.shtml",
+      "status": 200,
+      "sha256": "d51a429cde69e5e3f5d274ddcddb9686d03dd41dbe8a434d3faa723dd6b6e309",
+      "bytes": 28938
+    },
+    "figshare_current": {
+      "url": "https://api.figshare.com/v2/articles/27317163",
+      "sha256": "bc40b0edae60ba0bdd1cb1b1ab0d3b82aa69bc292de9d5204f3eb7b43661b691",
+      "bytes": 2542,
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "version": 1
+    }
+  },
+  "decision": "Underlying MetaCyc rights unresolved; no archive/model redistribution or licence acceptance. Item licence alone does not clear inherited rights. Prior source/split/P1/S1 evidence retained; node2 archive not redownloaded.",
+  "interpretation": "Version1 endpoint currently returns null licence metadata; current article endpoint recorded separately. Historical CC BY claim retained with its date; no new inherited-rights clearance. SRI restriction unchanged.",
+  "historical_receipts": [
+    {
+      "path": "/Users/develuse/Documents/CASMI2026_daily/reports/daily_research_20261203/source_snapshot.json",
+      "sha256": "dbc512b20f517493dff19b4fbb261cb1f1c03755951abffcc6d5d59b0edc5c06",
+      "scope": "3 December worker receipt reports CC BY4.0; preserved as historical observation, not current certification."
+    }
+  ]
+}

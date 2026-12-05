@@ -1,0 +1,53 @@
+GitNexus: FTS extension load failed: IO exception: HTTP Returns: 404, Failed to download extension: "fts" from extension.ladybugdb.com/v0.15.0/osx_arm64/fts/libfts.lbug_extension.
+{
+  "status": "ambiguous",
+  "message": "Found 5 symbols matching 'official_key'. Use target_uid, file_path, or kind to disambiguate.",
+  "target": {
+    "name": "official_key"
+  },
+  "direction": "upstream",
+  "impactedCount": 0,
+  "risk": "UNKNOWN",
+  "candidates": [
+    {
+      "uid": "Function:experiments/campaign_20261117/polars_catalogue_inference.py:official_key",
+      "name": "official_key",
+      "kind": "Function",
+      "filePath": "experiments/campaign_20261117/polars_catalogue_inference.py",
+      "line": 40,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/v27f_v26e_e5refit_20261130/_extract/polars_catalogue_inference.py:official_key",
+      "name": "official_key",
+      "kind": "Function",
+      "filePath": "experiments/v27f_v26e_e5refit_20261130/_extract/polars_catalogue_inference.py",
+      "line": 40,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/campaign_20261117/ranking_v1_sources/polars_catalogue_inference.py:official_key",
+      "name": "official_key",
+      "kind": "Function",
+      "filePath": "experiments/campaign_20261117/ranking_v1_sources/polars_catalogue_inference.py",
+      "line": 37,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/campaign_20261117/ranking_roundtrip_failure_sources/polars_catalogue_inference.py:official_key",
+      "name": "official_key",
+      "kind": "Function",
+      "filePath": "experiments/campaign_20261117/ranking_roundtrip_failure_sources/polars_catalogue_inference.py",
+      "line": 37,
+      "score": 0.56
+    },
+    {
+      "uid": "Function:experiments/campaign_20261117/vision_label_likelihood_v2_sources/polars_catalogue_inference.py:official_key",
+      "name": "official_key",
+      "kind": "Function",
+      "filePath": "experiments/campaign_20261117/vision_label_likelihood_v2_sources/polars_catalogue_inference.py",
+      "line": 37,
+      "score": 0.56
+    }
+  ]
+}

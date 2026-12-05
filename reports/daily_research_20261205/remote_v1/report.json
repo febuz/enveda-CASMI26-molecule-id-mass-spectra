@@ -1,0 +1,81 @@
+{
+  "protocol": "BIO5-J3",
+  "status": "COMPLETE",
+  "code_sha256": "5b64f80abe0cb424e00598f160ed78032fcb81cdc47719a59e29077253394a4c",
+  "inputs": {
+    "rhea-reaction-smiles.tsv": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/raw_rhea/rhea-reaction-smiles.tsv",
+      "sha256": "2527ca690b774dec931fc509814c1b38f8fae95650cbccde3539e7bd6217ff54",
+      "bytes": 11596736
+    },
+    "m2_enzyme_orthology.parquet": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/m2_enzyme_orthology.parquet",
+      "sha256": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+      "bytes": 297210
+    },
+    "m3_molecule_alphafold.parquet": {
+      "path": "/kaggle/input/notebooks/develuse/casmi26-bio5-m234-evidence/out/m3_molecule_alphafold.parquet",
+      "sha256": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+      "bytes": 197116
+    }
+  },
+  "rdkit": "2026.03.3",
+  "polars": "1.33.1",
+  "production_source": {
+    "driver_sha256": "86e9fd548e7e9fa1d97feea3809eef43c82ba41e3358cf9bc7c4f69245a82541",
+    "pci_sha256": "fc7e0c2e451f3dd4f9cc06bf658e7b155b4369c67c7b0f1d2cd380f995045060",
+    "numeric_sha256": "48f93bafacaf09f9498b27b66833a09df7658b128c1d9eb7a551ca35e3adb5c6",
+    "notebook_sha256": "746be0ac31c0895fc72a7c91c79c25c66e0093ecd5fa5df0c280a1d7d74253e1",
+    "source_cells_equal_authenticated_pull": true
+  },
+  "selected_strings": 1024,
+  "valid_strings": 836,
+  "unique_raw_key_probes": 832,
+  "sample_strings_sha256": "65916c74e65d6751f4fbe59d292a5bbcec329f64160f676072fd6f352af54149",
+  "controls": {
+    "official_key_matches_metric": 836,
+    "identity_matches_official_key": 836,
+    "coherent_cache_matches_uncached": 836
+  },
+  "negative_absent_controls": 2,
+  "positive_raw_recovery_controls": 2,
+  "tables": {
+    "M2": {
+      "raw_hits": 827,
+      "production_hits": 769,
+      "changed_key_probes": 70,
+      "lost_lookup": 58,
+      "gained_lookup": 0,
+      "both_present_different_score": 9,
+      "unchanged_key_controls": 762,
+      "nonzero_weighted_delta": 53,
+      "table_keys": 10319,
+      "mean_weighted_delta_all_sample_raw_keys": -0.005715948556084668,
+      "min_weighted_delta": -0.23317117952002092,
+      "max_weighted_delta": 0.20800565327684212
+    },
+    "M3": {
+      "raw_hits": 416,
+      "production_hits": 397,
+      "changed_key_probes": 70,
+      "lost_lookup": 23,
+      "gained_lookup": 4,
+      "both_present_different_score": 1,
+      "unchanged_key_controls": 762,
+      "nonzero_weighted_delta": 28,
+      "table_keys": 5246,
+      "mean_weighted_delta_all_sample_raw_keys": -0.003859661848887379,
+      "min_weighted_delta": -0.24261004006917067,
+      "max_weighted_delta": 0.18122018575179916
+    }
+  },
+  "runtime_seconds": 180.945533554,
+  "fixture_parquet_sha256": "95f583cd67a13141d3c904f74c29547ded1f6804018e4695de27627e996b2ba8",
+  "pandas_available": false,
+  "kaggle_cpu_tested": true,
+  "colab_tested": false,
+  "spectra_read": false,
+  "labels_read": false,
+  "casmi_mrr_measured": false,
+  "scope": "Reused J2 source fixtures, not independent confirmation or real CASMI cohort. Exact V33a key/identity and loader slices; per-key lookup before top150 gate only. No M1, candidate generation, ranker, production cache contents or full inference replay. Raw-key positive control is not a proposed production repair. No quality/promotion, ligand identity or population extrapolation."
+}

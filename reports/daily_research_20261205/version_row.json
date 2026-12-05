@@ -1,0 +1,18 @@
+{
+  "version": "2026-12-05.BIO5-J3.lookup-diagnostic",
+  "status": "complete_lookup_diagnostic_not_promoted",
+  "git_commit": "36892d5c161fb9e9c05385596fdbe4c30507adeb",
+  "code_sha256": "5b64f80abe0cb424e00598f160ed78032fcb81cdc47719a59e29077253394a4c",
+  "notebook_sha256": "70ab9b29d2d7ddb4f874283ddad6d756e5f824ac9b88455a054c287e267c841a",
+  "kernel": "develuse/casmi26-bio5-j3-production-lookup-diagnostic",
+  "kernel_version": 1,
+  "dataset_version": "Existing BIO5 evidence output; exact Rhea/M2/M3 hashes pinned, historical source producer version not newly certified",
+  "validation_protocol": "Preregistered BIO5-J3 reused1024 J2 fixtures; production key/identity/M2-M3 loader slices; per-key lookup only, no candidate pool/top150/ranker/MRR. RDKit2026.03.3, isolated no pandas.",
+  "runtime_seconds": 180.945533554,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "local_tested": false,
+  "official_submission_requested": false,
+  "production_promoted": false,
+  "notes": "Same J2 fixture hash; M2 loses58 lookups, M3 loses23/gains4. Exact frozen V33a key/identity/loader slices; per-key probe before top150 only. No MRR/real candidate-cohort or full cache replay. All controls836/836; no independent scientific review or Colab validation. Report abcbf72b2337f1869c6f000bc03f2383e340afeac82f8d90209a5025afbd7207"
+}

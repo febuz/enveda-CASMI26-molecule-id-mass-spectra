@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-05T06:10:46.360757+00:00",
+  "phase": "research",
+  "issue": 19,
+  "outcome": "waiting",
+  "summary": "BIO5-J3 completed remotely and read back: fixed-source-fixture lookup discrepancy; no rank/coverage improvement or submission candidate. Official V39l/2 resolved0.376; bestV33a0.385. MetaCyc rights metadata discrepancy preserved; source note prepared pending independent review.",
+  "kernel": "develuse/casmi26-bio5-j3-production-lookup-diagnostic/1",
+  "runtime_seconds": 180.945533554,
+  "new_submission_refs": [],
+  "observed_resolved_ref": "59358741",
+  "public_reference": 0.385,
+  "relative_2pct_target": 0.3927,
+  "private_score": null,
+  "quota_final": "Submissions today: 0\nLifetime submissions: 62\nRemaining today: 5\n",
+  "scientific_review": "pending existing reviewers bus1643; builder verification is not independent review",
+  "paper_note_sha256": "a2113dc9239783a6f612697753b5ddd58c459abed9b41ae5769f9243d2bec05c",
+  "numbered_edition_created": false,
+  "v39s_review": "Separate Claude candidate exact-source static checks passed; HOLD bus1639 awaiting output/information-value/canonical gates, no release GO",
+  "risks": [
+    "CRITICAL shared official_key upstream51, unmodified",
+    "HIGH#17 canonical guard drift not reconciled; node2 unreachable",
+    "Unresolved underlying MetaCyc rights; API licence null is not established revocation"
+  ],
+  "publication_branch": "codex/daily-bio5-lookup-20261205",
+  "issue19_publication": "POST401, payloads saved",
+  "next_step": "Existing reviewer reviews exact J3 report/note; preregister real frozen-candidate lookup/top150 impact with alias exclusions/conflict controls before any production change. At release, refresh all claims/quota/receipt/source/output/review/canonical gates for an eligible new own candidate; none produced by J3. Deadline2026-12-14T23:59UTC unchanged."
+}
