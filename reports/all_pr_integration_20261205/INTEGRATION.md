@@ -1,26 +1,26 @@
-# Integration of all31 open CASMI pull requests — 5 December2026
+# Integration of all 31 open CASMI pull requests — 5 December 2026
 
-All31 snapshot PR heads are retained as ancestors through true merge commits. The owner authorized integration without waiting for other agents. The concurrent main addition554d644 (FraGNNet pilot source) is also preserved; its external runtime has not been executed or certified by this integration.
+All 31 snapshot PR heads are retained as ancestors through true merge commits. The owner authorized integration without waiting for other agents. The concurrent main addition 554d644 (FraGNNet pilot source) is also preserved; its external runtime has not been executed or certified by this integration.
 
 The audited executable-source commit is eb8e3c36a7001d79dbfd18a81526c60fe17b2369. This report and its publication commits add evidence only. There is no model promotion, historical worker restart or competition submission.
 
 ## Validation and scope
 
--151 changed Python files parse;535 JSON files parse, including28 notebooks.
--31/31 original PR-head ancestors;321 unique version records. All263 baseline keys and published scores survive. CSV exactly matches the JSON projection (321 rows,67columns).
--The T4 notebook has12 captured output cells, with actual full512/6/8/6710 forward/backward evidence,128 train-role spectra, one optimizer update and2.445GiB peak allocation. Exported execution counters are null; outputs and separate JSON agree exactly and source hashes match.
--The canonical submitter is exact A3(a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d); helper exact c17(c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e). The existing independent guard regression passes. Wrapper pins now match these reviewed bytes. This aligns repository source with the previously exercised release path; it does not claim a new live submission.
--An exact active GitHub/Kaggle credential scan found no matches in changed files. Credentials were never stored in Git.
+- 151 changed Python files parse; 535 JSON files parse, including 28 notebooks.
+- 31/31 original PR-head ancestors; 321 unique version records. All 263 baseline keys and published scores survive. CSV exactly matches the JSON projection (321 rows,67 columns).
+- The T4 notebook has 12 captured output cells, with actual full 512/6/8/6710 forward/backward evidence,128 train-role spectra, one optimizer update and 2.445 GiB peak allocation. Exported execution counters are null; outputs and separate JSON agree exactly and source hashes match.
+- The canonical submitter is exact A3 (a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d); helper exact c17 (c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e). The existing independent guard regression passes. Wrapper pins now match these reviewed bytes. This aligns repository source with the previously exercised release path; it does not claim a new live submission.
+- An exact active GitHub/Kaggle credential scan found no matches in changed files. Credentials were never stored in Git.
 
 ## Risk and limitations
 
-GitNexus whole-bundle comparison reports CRITICAL scope:932files/4804symbols/29processes, including document headings and separately named historical experiments. This is preserved in full_integration_detect.txt, not suppressed. Most source files are additions under experimental paths; existing executable changes are the paper add_chapter function, the already exercised A3 submitter, and wrapper constants. Targeted impacts and existing guard regression are recorded. No blanket model or end-to-end production-quality validation is claimed. The GitNexus FTS extension returned404; symbol-graph impact and final change-scope queries still returned results. Early per-merge stale-index reports with no changes are retained as tool limitations, not proof of empty scope.
+GitNexus whole-bundle comparison reports CRITICAL scope: 932 files / 4,804 symbols / 29 processes, including document headings and separately named historical experiments. This is preserved in full_integration_detect.txt, not suppressed. Most source files are additions under experimental paths; existing executable changes are the paper add_chapter function, the already exercised A3 submitter, and wrapper constants. Targeted impacts and existing guard regression are recorded. No blanket model or end-to-end production-quality validation is claimed. The GitNexus FTS extension returned 404; symbol-graph impact and final change-scope queries still returned results. Early per-merge stale-index reports with no changes are retained as tool limitations, not proof of empty scope.
 
 Two immutable historical files named .json contain plaintext GitNexus output. They are explicitly excluded from the valid-JSON count only after exact header and SHA256 checks: paper_coherence_20261202/detect_changes_final.json and approved_inputs_20261203/detect_changes.json. They are evidence, not runtime configuration. Two historical Markdown hard-break trailing spaces in PR13 are preserved; an early merge message overstated its whitespace check, corrected here.
 
-The actual versioned paper inventory has112 chapter files. Numeric prefixes120and128 each identify two different files; both sources are retained. The historical PR49 working-source manifest refers to8 missing chapter inputs and other absent/different inputs. Historical manifests and rendered artifacts remain immutable; this integration is not a new complete114chapter book build or visual revalidation.
+The actual versioned paper inventory has 112 chapter files. Numeric prefixes 120 and 128 each identify two different files; both sources are retained. The historical PR49 working-source manifest refers to 8 missing chapter inputs and other absent/different inputs. Historical manifests and rendered artifacts remain immutable; this integration is not a new complete 114-chapter book build or visual revalidation.
 
-Older PENDING snapshots remain dated historical observations. Current scores are separate: leader0.575 at11:14UTC, our V33a0.385; V39s59387036 PENDING at11:13UTC. Model majors remain score-gated; old V40/V41 prototype names do not unlock a new major. Negative experimental results are retained without activating rejected models. The full own FP campaign remains separate and unpromoted; ranker/inference and quality/throughput validation are unfinished.
+Older PENDING snapshots remain dated historical observations. Current scores are separate: leader 0.575 at 11:14 UTC, our V33a 0.385; V39s59387036 PENDING at 11:13 UTC. Model majors remain score-gated; old V40/V41 prototype names do not unlock a new major. Negative experimental results are retained without activating rejected models. The full own FP campaign remains separate and unpromoted; ranker/inference and quality/throughput validation are unfinished.
 
 ## Pull request ledger
 
