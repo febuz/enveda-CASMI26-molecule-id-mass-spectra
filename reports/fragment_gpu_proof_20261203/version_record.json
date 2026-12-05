@@ -1,0 +1,22 @@
+{
+  "version": "2026-12-03.fragment-bondcut-oof-gpu",
+  "status": "colab_no_go_kaggle_gpu_queued",
+  "code_sha256": "9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff",
+  "git_commit": "2d60297ff8a69e060f52b12a97eb40cdc6af45b4",
+  "dataset_version": "input hashes in input_hash_freeze.json; Colab artifact dataset13965674/v1",
+  "kernel_version": "CPU1; GPU1 queued",
+  "model": "new 16->16->1 residual on heuristic bond-cut peak and neutral-loss features",
+  "cv_dev_mrr25": 0.23009462094429411,
+  "mrr_absolute_delta": -0.001415819414185428,
+  "mrr_delta_ci95": [
+    -0.013464585602759623,
+    0.0073291802832244
+  ],
+  "colab_tested": true,
+  "kaggle_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "official_submission_requested": false,
+  "validation_protocol": "five canonical-identity OOF folds; fixed 300-identity top60 DEV; primary non-MSG108 class3; not independent confirmation",
+  "notes": "NO_GO on Colab; class2 delta -.014867; shuffled control better. GPU replica queued, CPU fixtures passed. No de novo generation or LB gain."
+}

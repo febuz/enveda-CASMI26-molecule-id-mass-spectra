@@ -11412,5 +11412,33 @@
     "notes": "Observation source reports/daily_research_20261203/live_receipts_final.json; returned API status SubmissionStatus.COMPLETE. This worker did not build/submit this receipt. Blank private field is unknown, not zero.",
     "updated_utc": "2026-12-03T07:51:26.260821+00:00",
     "medal_snapshot_utc": "2026-12-03T07:45:46.924953+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-03T09:55:56.640977+00:00",
+    "git_commit": "2d60297ff8a69e060f52b12a97eb40cdc6af45b4",
+    "code_sha256": "9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": true,
+    "version": "2026-12-03.fragment-bondcut-oof-gpu",
+    "status": "colab_no_go_kaggle_gpu_queued",
+    "dataset_version": "input hashes in input_hash_freeze.json; Colab artifact dataset13965674/v1",
+    "kernel_version": "CPU1; GPU1 queued",
+    "model": "new 16->16->1 residual on heuristic bond-cut peak and neutral-loss features",
+    "cv_dev_mrr25": 0.23009462094429411,
+    "mrr_absolute_delta": -0.001415819414185428,
+    "mrr_delta_ci95": [
+      -0.013464585602759623,
+      0.0073291802832244
+    ],
+    "kaggle_tested": false,
+    "local_tested": false,
+    "pandas_imported": false,
+    "official_submission_requested": false,
+    "validation_protocol": "five canonical-identity OOF folds; fixed 300-identity top60 DEV; primary non-MSG108 class3; not independent confirmation",
+    "notes": "NO_GO on Colab; class2 delta -.014867; shuffled control better. GPU replica queued, CPU fixtures passed. No de novo generation or LB gain.",
+    "updated_utc": "2026-12-03T09:55:56.641324+00:00"
   }
 ]
