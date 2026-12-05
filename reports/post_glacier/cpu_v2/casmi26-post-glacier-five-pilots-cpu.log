@@ -1,0 +1,585 @@
+[{"stream_name":"stderr","time":8.127002707,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.12714195,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.331368106,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.33140341,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.331409243,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.33141413,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.134944499,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.134980595,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.134986996,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.134992048,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.055217293,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":17.258429599,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":17.634729069,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":17.838321395,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":19.411439715,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":19.614010299,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":37.415715083,"data":"{\"version\": \"V37\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 14.555324326000004, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.012453904120570788, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.1500366476556953, \"delta_ci95\": [-0.26226065931423076, -0.06021367301129213], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.012529790660225441, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.0, \"delta\": -0.07901991694211374, \"delta_ci95\": [-0.1777764789388931, -0.00943859649122807], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"96ac33f163f40fe8fc1c6a97393cb7e1d75468555459f5a783d248e4c02a835b\"}\n"}
+,{"stream_name":"stdout","time":37.618967001,"data":"{\"version\": \"V37\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 14.555324326000004, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.012453904120570788, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.1500366476556953, \"delta_ci95\": [-0.26226065931423076, -0.06021367301129213], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.012529790660225441, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.0, \"delta\": -0.07901991694211374, \"delta_ci95\": [-0.1777764789388931, -0.00943859649122807], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"96ac33f163f40fe8fc1c6a97393cb7e1d75468555459f5a783d248e4c02a835b\"}\n"}
+,{"stream_name":"stdout","time":75.220904848,"data":"{\"version\": \"V38\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 37.769929433000016, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 230, \"valid\": 3, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.00873015873015873, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.15376039304610734, \"delta_ci95\": [-0.26606859410430844, -0.06386054421768714], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.05276190476190476, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.03878780284043442, \"delta_ci95\": [-0.1536454887218045, 0.08072424812030063], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"68d433be351376e5d7074e158496cba486540a264cdfce27396f1dd406e5b4e9\"}\n"}
+,{"stream_name":"stdout","time":75.426936383,"data":"{\"version\": \"V38\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 37.769929433000016, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 230, \"valid\": 3, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.00873015873015873, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.15376039304610734, \"delta_ci95\": [-0.26606859410430844, -0.06386054421768714], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.05276190476190476, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.03878780284043442, \"delta_ci95\": [-0.1536454887218045, 0.08072424812030063], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"68d433be351376e5d7074e158496cba486540a264cdfce27396f1dd406e5b4e9\"}\n"}
+,{"stream_name":"stdout","time":109.958071358,"data":"{\"version\": \"V39\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 34.693549179, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 230, \"valid\": 2, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.00873015873015873, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.15376039304610734, \"delta_ci95\": [-0.26606859410430844, -0.06386054421768714], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.05276190476190476, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.03878780284043442, \"delta_ci95\": [-0.1536454887218045, 0.08072424812030063], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"e3fb544268319deb44fe78867566e7c775e17c27c7b151d05303c92ae7ac298a\"}\n"}
+,{"stream_name":"stdout","time":110.163291668,"data":"{\"version\": \"V39\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 34.693549179, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 230, \"valid\": 2, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.00873015873015873, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.15376039304610734, \"delta_ci95\": [-0.26606859410430844, -0.06386054421768714], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.05276190476190476, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.03878780284043442, \"delta_ci95\": [-0.1536454887218045, 0.08072424812030063], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"e3fb544268319deb44fe78867566e7c775e17c27c7b151d05303c92ae7ac298a\"}\n"}
+,{"stream_name":"stdout","time":110.569250188,"data":"{\"version\": \"V40\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 0.5810767389999683, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.005733397037744864, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.1567571547385212, \"delta_ci95\": [-0.26747375036971316, -0.06820293836598186], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.04933333333333333, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.04221637426900585, \"delta_ci95\": [-0.1568830409356725, 0.07623903508771923], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"fc52c5284f26e22726ef9e93ed0336d2c337c47d1c6b03dce91a1e74aba84291\"}\n"}
+,{"stream_name":"stdout","time":110.772826532,"data":"{\"version\": \"V40\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 0.5810767389999683, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 0, \"unsupported_products\": 0}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.005733397037744864, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.0, \"delta\": -0.1567571547385212, \"delta_ci95\": [-0.26747375036971316, -0.06820293836598186], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.04933333333333333, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.04221637426900585, \"delta_ci95\": [-0.1568830409356725, 0.07623903508771923], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"fc52c5284f26e22726ef9e93ed0336d2c337c47d1c6b03dce91a1e74aba84291\"}\n"}
+,{"stream_name":"stdout","time":182.245438861,"data":"{\"version\": \"V41\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 71.64588859700007, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 264959, \"unsupported_products\": 924}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.09533910533910533, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.07142857142857142, \"delta\": -0.06715144643716071, \"delta_ci95\": [-0.2001717944753659, 0.0583904521404521], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.046969696969696974, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.044580010632642206, \"delta_ci95\": [-0.16632210260499736, 0.0653030303030303], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"5c8a69cea0abd0744ad5d487d118e5532c316137530a39fd0fdc9d5e2e641c11\"}\n"}
+,{"stream_name":"stdout","time":182.449942301,"data":"{\"version\": \"V41\", \"status\": \"prototype_pilot_completed\", \"seed\": 37, \"code_sha256\": \"48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629\", \"seconds\": 71.64588859700007, \"device\": \"cpu\", \"rdkit\": \"2026.03.3\", \"epochs_requested\": 60, \"encoder_epochs_completed\": 60, \"training_identities\": 88, \"generation\": {\"attempted\": 0, \"valid\": 0, \"mass_accepted\": 0, \"new_metric_keys\": 0}, \"fragment_action_audit\": {\"fragment_products\": 264959, \"unsupported_products\": 924}, \"teacher_training_identities\": 0, \"extra_training_identities\": 0, \"glacier_pretraining_status\": \"not_tested\", \"colab_tested\": false, \"official_score\": null, \"results\": {\"R3DEV\": {\"identities\": 21, \"panels\": 54, \"mrr25\": 0.09533910533910533, \"baseline_mrr25\": 0.1624905517762661, \"candidate_recall\": 0.5952380952380952, \"top1\": 0.07142857142857142, \"delta\": -0.06715144643716071, \"delta_ci95\": [-0.2001717944753659, 0.0583904521404521], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}, \"R3HOLD\": {\"identities\": 25, \"panels\": 63, \"mrr25\": 0.046969696969696974, \"baseline_mrr25\": 0.09154970760233919, \"candidate_recall\": 0.36, \"top1\": 0.04, \"delta\": -0.044580010632642206, \"delta_ci95\": [-0.16632210260499736, 0.0653030303030303], \"baseline\": \"FPNet64 original order\", \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"}}, \"release_status\": \"research_only_requires_fresh_grouped_confirmation_and_V26e_comparison\", \"checkpoint_sha256\": \"5c8a69cea0abd0744ad5d487d118e5532c316137530a39fd0fdc9d5e2e641c11\"}\n"}
+,{"stream_name":"stdout","time":183.466617416,"data":"{\n"}
+,{"stream_name":"stdout","time":183.466667804,"data":"  \"V37\": {\n"}
+,{"stream_name":"stdout","time":183.466675619,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.466681366,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.466687339,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.466693269,"data":"      \"mrr25\": 0.012453904120570788,\n"}
+,{"stream_name":"stdout","time":183.46669918,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.466719717,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.466724525,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.466729491,"data":"      \"delta\": -0.1500366476556953,\n"}
+,{"stream_name":"stdout","time":183.466734356,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.466738464,"data":"        -0.26226065931423076,\n"}
+,{"stream_name":"stdout","time":183.466742535,"data":"        -0.06021367301129213\n"}
+,{"stream_name":"stdout","time":183.466746738,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.466751327,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.466756109,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.466761119,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.466765417,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.466769752,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.46677453,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.466779107,"data":"      \"mrr25\": 0.012529790660225441,\n"}
+,{"stream_name":"stdout","time":183.466783509,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.466788337,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.466793279,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.466798082,"data":"      \"delta\": -0.07901991694211374,\n"}
+,{"stream_name":"stdout","time":183.466802804,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.466806855,"data":"        -0.1777764789388931,\n"}
+,{"stream_name":"stdout","time":183.466810944,"data":"        -0.00943859649122807\n"}
+,{"stream_name":"stdout","time":183.466815129,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.466819329,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.466823816,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.466828285,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.466832569,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.46683706,"data":"  \"V38\": {\n"}
+,{"stream_name":"stdout","time":183.466841825,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.466846733,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.466851422,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.466856092,"data":"      \"mrr25\": 0.00873015873015873,\n"}
+,{"stream_name":"stdout","time":183.46686086,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.466919939,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.466944962,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.466950735,"data":"      \"delta\": -0.15376039304610734,\n"}
+,{"stream_name":"stdout","time":183.466955955,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.46696065,"data":"        -0.26606859410430844,\n"}
+,{"stream_name":"stdout","time":183.466965139,"data":"        -0.06386054421768714\n"}
+,{"stream_name":"stdout","time":183.466969885,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.46697449,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.466991885,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.466996116,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.466999044,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.467002149,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.467005105,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.467008157,"data":"      \"mrr25\": 0.05276190476190476,\n"}
+,{"stream_name":"stdout","time":183.467011257,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.46701438,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.467017324,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.46702024,"data":"      \"delta\": -0.03878780284043442,\n"}
+,{"stream_name":"stdout","time":183.467023209,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467026207,"data":"        -0.1536454887218045,\n"}
+,{"stream_name":"stdout","time":183.467029093,"data":"        0.08072424812030063\n"}
+,{"stream_name":"stdout","time":183.467032053,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.467034902,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467038183,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467041217,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.467044035,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.4670469,"data":"  \"V39\": {\n"}
+,{"stream_name":"stdout","time":183.467049995,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.467052947,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.467055881,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.467058771,"data":"      \"mrr25\": 0.00873015873015873,\n"}
+,{"stream_name":"stdout","time":183.467067723,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.467070845,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.467077074,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.467080117,"data":"      \"delta\": -0.15376039304610734,\n"}
+,{"stream_name":"stdout","time":183.467083099,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467086314,"data":"        -0.26606859410430844,\n"}
+,{"stream_name":"stdout","time":183.467097229,"data":"        -0.06386054421768714\n"}
+,{"stream_name":"stdout","time":183.467100203,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.46710308,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467106164,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467109247,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.467112053,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.467114984,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.467117849,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.467120716,"data":"      \"mrr25\": 0.05276190476190476,\n"}
+,{"stream_name":"stdout","time":183.467123693,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.46712662,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.467129973,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.467135945,"data":"      \"delta\": -0.03878780284043442,\n"}
+,{"stream_name":"stdout","time":183.467140342,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467144931,"data":"        -0.1536454887218045,\n"}
+,{"stream_name":"stdout","time":183.467148647,"data":"        0.08072424812030063\n"}
+,{"stream_name":"stdout","time":183.467151733,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.467154537,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.46715755,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467160657,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.467164715,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.467169575,"data":"  \"V40\": {\n"}
+,{"stream_name":"stdout","time":183.467172649,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.467175752,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.46717864,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.467181965,"data":"      \"mrr25\": 0.005733397037744864,\n"}
+,{"stream_name":"stdout","time":183.467185024,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.467188092,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.467191082,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.467193979,"data":"      \"delta\": -0.1567571547385212,\n"}
+,{"stream_name":"stdout","time":183.467196892,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467199874,"data":"        -0.26747375036971316,\n"}
+,{"stream_name":"stdout","time":183.467202804,"data":"        -0.06820293836598186\n"}
+,{"stream_name":"stdout","time":183.467205682,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.467208467,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467211618,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.46721465,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.467217432,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.467220369,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.467223275,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.467226169,"data":"      \"mrr25\": 0.04933333333333333,\n"}
+,{"stream_name":"stdout","time":183.467229089,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.467232036,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.467234936,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.467237834,"data":"      \"delta\": -0.04221637426900585,\n"}
+,{"stream_name":"stdout","time":183.467240802,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467243648,"data":"        -0.1568830409356725,\n"}
+,{"stream_name":"stdout","time":183.467246464,"data":"        0.07623903508771923\n"}
+,{"stream_name":"stdout","time":183.467249395,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.4672522,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467255182,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467258237,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.467263539,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.467266489,"data":"  \"V41\": {\n"}
+,{"stream_name":"stdout","time":183.467269396,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.467272514,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.467275352,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.46727855,"data":"      \"mrr25\": 0.09533910533910533,\n"}
+,{"stream_name":"stdout","time":183.467281535,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.467284495,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.467287499,"data":"      \"top1\": 0.07142857142857142,\n"}
+,{"stream_name":"stdout","time":183.467290519,"data":"      \"delta\": -0.06715144643716071,\n"}
+,{"stream_name":"stdout","time":183.467293482,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467296345,"data":"        -0.2001717944753659,\n"}
+,{"stream_name":"stdout","time":183.467299197,"data":"        0.0583904521404521\n"}
+,{"stream_name":"stdout","time":183.467302063,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.467305528,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467308737,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467311819,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.467314845,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.467317857,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.4673207,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.467323566,"data":"      \"mrr25\": 0.046969696969696974,\n"}
+,{"stream_name":"stdout","time":183.467326413,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.467329555,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.467332463,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.467335315,"data":"      \"delta\": -0.044580010632642206,\n"}
+,{"stream_name":"stdout","time":183.467338295,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.467341187,"data":"        -0.16632210260499736,\n"}
+,{"stream_name":"stdout","time":183.467344045,"data":"        0.0653030303030303\n"}
+,{"stream_name":"stdout","time":183.467346909,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.46734982,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.467352889,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.467356017,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.467358792,"data":"  }\n"}
+,{"stream_name":"stdout","time":183.467361637,"data":"}\n"}
+,{"stream_name":"stdout","time":183.669684969,"data":"{\n"}
+,{"stream_name":"stdout","time":183.669724486,"data":"  \"V37\": {\n"}
+,{"stream_name":"stdout","time":183.669730682,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.669735735,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.669740638,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.669745379,"data":"      \"mrr25\": 0.012453904120570788,\n"}
+,{"stream_name":"stdout","time":183.669750194,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.669754856,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.669775635,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.669780359,"data":"      \"delta\": -0.1500366476556953,\n"}
+,{"stream_name":"stdout","time":183.669784562,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.669788717,"data":"        -0.26226065931423076,\n"}
+,{"stream_name":"stdout","time":183.669793107,"data":"        -0.06021367301129213\n"}
+,{"stream_name":"stdout","time":183.669797421,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.669801934,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.66980662,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.669811461,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.669815695,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.669820392,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.66982489,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.66982926,"data":"      \"mrr25\": 0.012529790660225441,\n"}
+,{"stream_name":"stdout","time":183.66983403,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.669838722,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.669843458,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.669847964,"data":"      \"delta\": -0.07901991694211374,\n"}
+,{"stream_name":"stdout","time":183.66985257,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.669857032,"data":"        -0.1777764789388931,\n"}
+,{"stream_name":"stdout","time":183.669861504,"data":"        -0.00943859649122807\n"}
+,{"stream_name":"stdout","time":183.669865855,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.669870298,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.669875112,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.669879959,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.66988424,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.669888508,"data":"  \"V38\": {\n"}
+,{"stream_name":"stdout","time":183.669892868,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.669897641,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.669901992,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.669906367,"data":"      \"mrr25\": 0.00873015873015873,\n"}
+,{"stream_name":"stdout","time":183.669910954,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.669915507,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.66992042,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.669924755,"data":"      \"delta\": -0.15376039304610734,\n"}
+,{"stream_name":"stdout","time":183.669929147,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.669933645,"data":"        -0.26606859410430844,\n"}
+,{"stream_name":"stdout","time":183.669937997,"data":"        -0.06386054421768714\n"}
+,{"stream_name":"stdout","time":183.669942548,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.669946971,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.669951784,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.669961372,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.669970042,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.66997472,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.669979221,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.669983735,"data":"      \"mrr25\": 0.05276190476190476,\n"}
+,{"stream_name":"stdout","time":183.669988382,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.669993052,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.669998173,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.670002635,"data":"      \"delta\": -0.03878780284043442,\n"}
+,{"stream_name":"stdout","time":183.670007154,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.67001137,"data":"        -0.1536454887218045,\n"}
+,{"stream_name":"stdout","time":183.670015462,"data":"        0.08072424812030063\n"}
+,{"stream_name":"stdout","time":183.670019775,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670024249,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670029144,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.67003406,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.670038531,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.670042827,"data":"  \"V39\": {\n"}
+,{"stream_name":"stdout","time":183.670047292,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.670051737,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.670056275,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.670060812,"data":"      \"mrr25\": 0.00873015873015873,\n"}
+,{"stream_name":"stdout","time":183.670065419,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.67006996,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.670076362,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.670080414,"data":"      \"delta\": -0.15376039304610734,\n"}
+,{"stream_name":"stdout","time":183.67008473,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670089091,"data":"        -0.26606859410430844,\n"}
+,{"stream_name":"stdout","time":183.670093817,"data":"        -0.06386054421768714\n"}
+,{"stream_name":"stdout","time":183.670097962,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670102042,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670106722,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670111365,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.670116141,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.670120359,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.670124907,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.670128905,"data":"      \"mrr25\": 0.05276190476190476,\n"}
+,{"stream_name":"stdout","time":183.670133417,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.670138164,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.670142439,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.670157775,"data":"      \"delta\": -0.03878780284043442,\n"}
+,{"stream_name":"stdout","time":183.670167178,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670171772,"data":"        -0.1536454887218045,\n"}
+,{"stream_name":"stdout","time":183.670176431,"data":"        0.08072424812030063\n"}
+,{"stream_name":"stdout","time":183.670180971,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670185429,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670190232,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670195157,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.670199485,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.67020397,"data":"  \"V40\": {\n"}
+,{"stream_name":"stdout","time":183.670208582,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.670211719,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.670214859,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.670217857,"data":"      \"mrr25\": 0.005733397037744864,\n"}
+,{"stream_name":"stdout","time":183.670220798,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.670223938,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.670226821,"data":"      \"top1\": 0.0,\n"}
+,{"stream_name":"stdout","time":183.670229667,"data":"      \"delta\": -0.1567571547385212,\n"}
+,{"stream_name":"stdout","time":183.670232554,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670235391,"data":"        -0.26747375036971316,\n"}
+,{"stream_name":"stdout","time":183.670238194,"data":"        -0.06820293836598186\n"}
+,{"stream_name":"stdout","time":183.670241049,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670243804,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670246802,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670249824,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.670252569,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.670255448,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.670258374,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.670261244,"data":"      \"mrr25\": 0.04933333333333333,\n"}
+,{"stream_name":"stdout","time":183.670264307,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.670267241,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.670270079,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.670272949,"data":"      \"delta\": -0.04221637426900585,\n"}
+,{"stream_name":"stdout","time":183.670275812,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670278655,"data":"        -0.1568830409356725,\n"}
+,{"stream_name":"stdout","time":183.670281481,"data":"        0.07623903508771923\n"}
+,{"stream_name":"stdout","time":183.670284312,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670287069,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670290075,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670293183,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.67029592,"data":"  },\n"}
+,{"stream_name":"stdout","time":183.670298664,"data":"  \"V41\": {\n"}
+,{"stream_name":"stdout","time":183.670301478,"data":"    \"R3DEV\": {\n"}
+,{"stream_name":"stdout","time":183.670306955,"data":"      \"identities\": 21,\n"}
+,{"stream_name":"stdout","time":183.67031,"data":"      \"panels\": 54,\n"}
+,{"stream_name":"stdout","time":183.670312928,"data":"      \"mrr25\": 0.09533910533910533,\n"}
+,{"stream_name":"stdout","time":183.67031627,"data":"      \"baseline_mrr25\": 0.1624905517762661,\n"}
+,{"stream_name":"stdout","time":183.670319201,"data":"      \"candidate_recall\": 0.5952380952380952,\n"}
+,{"stream_name":"stdout","time":183.670322075,"data":"      \"top1\": 0.07142857142857142,\n"}
+,{"stream_name":"stdout","time":183.670325035,"data":"      \"delta\": -0.06715144643716071,\n"}
+,{"stream_name":"stdout","time":183.670327971,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670331891,"data":"        -0.2001717944753659,\n"}
+,{"stream_name":"stdout","time":183.670334852,"data":"        0.0583904521404521\n"}
+,{"stream_name":"stdout","time":183.670337865,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670341388,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.67034459,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670347789,"data":"    },\n"}
+,{"stream_name":"stdout","time":183.670350711,"data":"    \"R3HOLD\": {\n"}
+,{"stream_name":"stdout","time":183.670353648,"data":"      \"identities\": 25,\n"}
+,{"stream_name":"stdout","time":183.670356534,"data":"      \"panels\": 63,\n"}
+,{"stream_name":"stdout","time":183.670359381,"data":"      \"mrr25\": 0.046969696969696974,\n"}
+,{"stream_name":"stdout","time":183.670362528,"data":"      \"baseline_mrr25\": 0.09154970760233919,\n"}
+,{"stream_name":"stdout","time":183.670365558,"data":"      \"candidate_recall\": 0.36,\n"}
+,{"stream_name":"stdout","time":183.670368481,"data":"      \"top1\": 0.04,\n"}
+,{"stream_name":"stdout","time":183.670372286,"data":"      \"delta\": -0.044580010632642206,\n"}
+,{"stream_name":"stdout","time":183.670375279,"data":"      \"delta_ci95\": [\n"}
+,{"stream_name":"stdout","time":183.670378229,"data":"        -0.16632210260499736,\n"}
+,{"stream_name":"stdout","time":183.670381165,"data":"        0.0653030303030303\n"}
+,{"stream_name":"stdout","time":183.670384049,"data":"      ],\n"}
+,{"stream_name":"stdout","time":183.670387157,"data":"      \"baseline\": \"FPNet64 original order\",\n"}
+,{"stream_name":"stdout","time":183.670390228,"data":"      \"scope\": \"exploratory reused R3 identities, conditional FPNet shortlist\"\n"}
+,{"stream_name":"stdout","time":183.670393515,"data":"    }\n"}
+,{"stream_name":"stdout","time":183.670396405,"data":"  }\n"}
+,{"stream_name":"stdout","time":183.670399287,"data":"}\n"}
+,{"stream_name":"stderr","time":414.079561201,"data":"DGL backend not selected or invalid.  Assuming PyTorch for now.\n"}
+,{"stream_name":"stderr","time":414.29503337,"data":"DGL backend not selected or invalid.  Assuming PyTorch for now.\n"}
+,{"stream_name":"stderr","time":414.295067911,"data":"\n"}
+,{"stream_name":"stderr","time":414.295074972,"data":"DGL backend not selected or invalid.  Assuming PyTorch for now.\n"}
+,{"stream_name":"stderr","time":417.022555281,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":417.022593338,"data":"  File \"/kaggle/working/export_teacher.py\", line 78, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":417.022771223,"data":"Setting the default backend to \"pytorch\". You can change it in the ~/.dgl/config.json file or export the DGLBACKEND environment variable.  Valid options are: pytorch, mxnet, tensorflow (all lowercase)\n"}
+,{"stream_name":"stderr","time":417.022793109,"data":"    main()\n"}
+,{"stream_name":"stderr","time":417.022821686,"data":"  File \"/kaggle/working/export_teacher.py\", line 39, in main\n"}
+,{"stream_name":"stderr","time":417.02282825,"data":"    import ms_pred.common as common\n"}
+,{"stream_name":"stderr","time":417.022832794,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/__init__.py\", line 4, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.022838384,"data":"    from .misc_utils import *\n"}
+,{"stream_name":"stderr","time":417.022842667,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/misc_utils.py\", line 21, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.022847434,"data":"    from ms_pred import nn_utils\n"}
+,{"stream_name":"stderr","time":417.02285162,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/__init__.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.022856826,"data":"    from .tune_utils import *\n"}
+,{"stream_name":"stderr","time":417.023457143,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/tune_utils.py\", line 11, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023473192,"data":"    from pytorch_lightning import Trainer, LightningModule\n"}
+,{"stream_name":"stderr","time":417.023478133,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/pytorch_lightning/__init__.py\", line 25, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023484123,"data":"    from lightning_fabric.utilities.seed import seed_everything  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.023512716,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.023518218,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/__init__.py\", line 35, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.02352367,"data":"    from lightning_fabric.fabric import Fabric  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.023528344,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.023533197,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/fabric.py\", line 39, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023537758,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.023542188,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/__init__.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023547025,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.023551814,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/accelerator.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023658463,"data":"    from lightning_fabric.accelerators.registry import _AcceleratorRegistry\n"}
+,{"stream_name":"stderr","time":417.023666184,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/registry.py\", line 18, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023671587,"data":"    from lightning_fabric.utilities.exceptions import MisconfigurationException\n"}
+,{"stream_name":"stderr","time":417.02367646,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/__init__.py\", line 16, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023780981,"data":"    from lightning_fabric.utilities.apply_func import move_data_to_device\n"}
+,{"stream_name":"stderr","time":417.023802627,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/apply_func.py\", line 24, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.023927821,"data":"    from lightning_fabric.utilities.imports import _NUMPY_AVAILABLE\n"}
+,{"stream_name":"stderr","time":417.023946204,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/imports.py\", line 41, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.024021265,"data":"    _TORCHMETRICS_GREATER_EQUAL_1_0_0 = compare_version(\"torchmetrics\", operator.ge, \"1.0.0\")\n"}
+,{"stream_name":"stderr","time":417.024088502,"data":"                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.02409504,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_utilities/core/imports.py\", line 78, in compare_version\n"}
+,{"stream_name":"stderr","time":417.024270322,"data":"    pkg = importlib.import_module(package)\n"}
+,{"stream_name":"stderr","time":417.024279592,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.024284547,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n"}
+,{"stream_name":"stderr","time":417.02441225,"data":"    return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":417.024420624,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.024426098,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/__init__.py\", line 37, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.024548724,"data":"    from torchmetrics import functional  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.024572009,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.0245773,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.024738352,"data":"    from torchmetrics.functional.audio._deprecated import _permutation_invariant_training as permutation_invariant_training\n"}
+,{"stream_name":"stderr","time":417.024753081,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.024876725,"data":"    from torchmetrics.functional.audio.pit import permutation_invariant_training, pit_permutate\n"}
+,{"stream_name":"stderr","time":417.0248861,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/pit.py\", line 22, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.024998245,"data":"    from torchmetrics.utilities import rank_zero_warn\n"}
+,{"stream_name":"stderr","time":417.025007401,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.025130699,"data":"    from torchmetrics.utilities.checks import check_forward_full_state_property\n"}
+,{"stream_name":"stderr","time":417.025139324,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/checks.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.025304548,"data":"    from torchmetrics.metric import Metric\n"}
+,{"stream_name":"stderr","time":417.025315084,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/metric.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.025434802,"data":"    from torchmetrics.utilities.plot import _AX_TYPE, _PLOT_OUT_TYPE, plot_single_or_multi_val\n"}
+,{"stream_name":"stderr","time":417.025444268,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/plot.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.025545321,"data":"    import matplotlib\n"}
+,{"stream_name":"stderr","time":417.02557303,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 1299, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.026124209,"data":"    rcParams['backend'] = os.environ.get('MPLBACKEND')\n"}
+,{"stream_name":"stderr","time":417.026140828,"data":"    ~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.026146329,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 774, in __setitem__\n"}
+,{"stream_name":"stderr","time":417.026390155,"data":"    raise ValueError(f\"Key {key}: {ve}\") from None\n"}
+,{"stream_name":"stderr","time":417.026400489,"data":"ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']\n"}
+,{"stream_name":"stderr","time":417.226766212,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":417.226805832,"data":"  File \"/kaggle/working/export_teacher.py\", line 78, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226813667,"data":"    main()\n"}
+,{"stream_name":"stderr","time":417.226819049,"data":"  File \"/kaggle/working/export_teacher.py\", line 39, in main\n"}
+,{"stream_name":"stderr","time":417.226824209,"data":"    import ms_pred.common as common\n"}
+,{"stream_name":"stderr","time":417.226828632,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/__init__.py\", line 4, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226833352,"data":"    from .misc_utils import *\n"}
+,{"stream_name":"stderr","time":417.226837858,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/misc_utils.py\", line 21, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226842792,"data":"    from ms_pred import nn_utils\n"}
+,{"stream_name":"stderr","time":417.226847368,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/__init__.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226853152,"data":"    from .tune_utils import *\n"}
+,{"stream_name":"stderr","time":417.2268576,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/tune_utils.py\", line 11, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226862717,"data":"    from pytorch_lightning import Trainer, LightningModule\n"}
+,{"stream_name":"stderr","time":417.226867258,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/pytorch_lightning/__init__.py\", line 25, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226871891,"data":"    from lightning_fabric.utilities.seed import seed_everything  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.226876974,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.226881759,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/__init__.py\", line 35, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226886925,"data":"    from lightning_fabric.fabric import Fabric  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.226905858,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.226910968,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/fabric.py\", line 39, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.22691626,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.226921037,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/__init__.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226926498,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.226931242,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/accelerator.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226935834,"data":"    from lightning_fabric.accelerators.registry import _AcceleratorRegistry\n"}
+,{"stream_name":"stderr","time":417.226940675,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/registry.py\", line 18, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226945475,"data":"    from lightning_fabric.utilities.exceptions import MisconfigurationException\n"}
+,{"stream_name":"stderr","time":417.226952524,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/__init__.py\", line 16, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226957412,"data":"    from lightning_fabric.utilities.apply_func import move_data_to_device\n"}
+,{"stream_name":"stderr","time":417.226961817,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/apply_func.py\", line 24, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226966627,"data":"    from lightning_fabric.utilities.imports import _NUMPY_AVAILABLE\n"}
+,{"stream_name":"stderr","time":417.226971084,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/imports.py\", line 41, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.226976325,"data":"    _TORCHMETRICS_GREATER_EQUAL_1_0_0 = compare_version(\"torchmetrics\", operator.ge, \"1.0.0\")\n"}
+,{"stream_name":"stderr","time":417.226981512,"data":"                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.226986817,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_utilities/core/imports.py\", line 78, in compare_version\n"}
+,{"stream_name":"stderr","time":417.226992217,"data":"    pkg = importlib.import_module(package)\n"}
+,{"stream_name":"stderr","time":417.226997228,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227002477,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n"}
+,{"stream_name":"stderr","time":417.227007799,"data":"    return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":417.227012756,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227017494,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/__init__.py\", line 37, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227022383,"data":"    from torchmetrics import functional  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.22702676,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227031164,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227040522,"data":"    from torchmetrics.functional.audio._deprecated import _permutation_invariant_training as permutation_invariant_training\n"}
+,{"stream_name":"stderr","time":417.22704552,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227050992,"data":"    from torchmetrics.functional.audio.pit import permutation_invariant_training, pit_permutate\n"}
+,{"stream_name":"stderr","time":417.227055909,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/pit.py\", line 22, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227060892,"data":"    from torchmetrics.utilities import rank_zero_warn\n"}
+,{"stream_name":"stderr","time":417.227065742,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227070904,"data":"    from torchmetrics.utilities.checks import check_forward_full_state_property\n"}
+,{"stream_name":"stderr","time":417.227076519,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/checks.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.22708137,"data":"    from torchmetrics.metric import Metric\n"}
+,{"stream_name":"stderr","time":417.227085522,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/metric.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227090328,"data":"    from torchmetrics.utilities.plot import _AX_TYPE, _PLOT_OUT_TYPE, plot_single_or_multi_val\n"}
+,{"stream_name":"stderr","time":417.227094657,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/plot.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227100282,"data":"    import matplotlib\n"}
+,{"stream_name":"stderr","time":417.227104942,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 1299, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227109855,"data":"    rcParams['backend'] = os.environ.get('MPLBACKEND')\n"}
+,{"stream_name":"stderr","time":417.22711459,"data":"    ~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227119062,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 774, in __setitem__\n"}
+,{"stream_name":"stderr","time":417.227124512,"data":"    raise ValueError(f\"Key {key}: {ve}\") from None\n"}
+,{"stream_name":"stderr","time":417.227129894,"data":"ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']\n"}
+,{"stream_name":"stderr","time":417.22713646,"data":"\n"}
+,{"stream_name":"stderr","time":417.227140848,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":417.227145302,"data":"  File \"/kaggle/working/export_teacher.py\", line 78, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227150005,"data":"    main()\n"}
+,{"stream_name":"stderr","time":417.227154415,"data":"  File \"/kaggle/working/export_teacher.py\", line 39, in main\n"}
+,{"stream_name":"stderr","time":417.227159315,"data":"    import ms_pred.common as common\n"}
+,{"stream_name":"stderr","time":417.227163959,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/__init__.py\", line 4, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227173238,"data":"    from .misc_utils import *\n"}
+,{"stream_name":"stderr","time":417.227178454,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/common/misc_utils.py\", line 21, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.22718385,"data":"    from ms_pred import nn_utils\n"}
+,{"stream_name":"stderr","time":417.227188552,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/__init__.py\", line 3, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227193704,"data":"    from .tune_utils import *\n"}
+,{"stream_name":"stderr","time":417.227198405,"data":"  File \"/kaggle/tmp/msp/ms-pred/src/ms_pred/nn_utils/tune_utils.py\", line 11, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227203665,"data":"    from pytorch_lightning import Trainer, LightningModule\n"}
+,{"stream_name":"stderr","time":417.227208697,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/pytorch_lightning/__init__.py\", line 25, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227215618,"data":"    from lightning_fabric.utilities.seed import seed_everything  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.227220862,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227225874,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/__init__.py\", line 35, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227231399,"data":"    from lightning_fabric.fabric import Fabric  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.22723644,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227241327,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/fabric.py\", line 39, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227246607,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.227251316,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/__init__.py\", line 15, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227256717,"data":"    from lightning_fabric.accelerators.accelerator import Accelerator\n"}
+,{"stream_name":"stderr","time":417.227261611,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/accelerator.py\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227267094,"data":"    from lightning_fabric.accelerators.registry import _AcceleratorRegistry\n"}
+,{"stream_name":"stderr","time":417.227272109,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/accelerators/registry.py\", line 18, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227277465,"data":"    from lightning_fabric.utilities.exceptions import MisconfigurationException\n"}
+,{"stream_name":"stderr","time":417.227282424,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/__init__.py\", line 16, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227287767,"data":"    from lightning_fabric.utilities.apply_func import move_data_to_device\n"}
+,{"stream_name":"stderr","time":417.227292952,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/apply_func.py\", line 24, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227298205,"data":"    from lightning_fabric.utilities.imports import _NUMPY_AVAILABLE\n"}
+,{"stream_name":"stderr","time":417.22730315,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_fabric/utilities/imports.py\", line 41, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.22731219,"data":"    _TORCHMETRICS_GREATER_EQUAL_1_0_0 = compare_version(\"torchmetrics\", operator.ge, \"1.0.0\")\n"}
+,{"stream_name":"stderr","time":417.227317414,"data":"                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227322464,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/lightning_utilities/core/imports.py\", line 78, in compare_version\n"}
+,{"stream_name":"stderr","time":417.227327902,"data":"    pkg = importlib.import_module(package)\n"}
+,{"stream_name":"stderr","time":417.227332737,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227338132,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/importlib/__init__.py\", line 90, in import_module\n"}
+,{"stream_name":"stderr","time":417.22734343,"data":"    return _bootstrap._gcd_import(name[level:], package, level)\n"}
+,{"stream_name":"stderr","time":417.227348144,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.2273527,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/__init__.py\", line 37, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227357532,"data":"    from torchmetrics import functional  # noqa: E402\n"}
+,{"stream_name":"stderr","time":417.227362178,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227366792,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227371644,"data":"    from torchmetrics.functional.audio._deprecated import _permutation_invariant_training as permutation_invariant_training\n"}
+,{"stream_name":"stderr","time":417.227376367,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227381493,"data":"    from torchmetrics.functional.audio.pit import permutation_invariant_training, pit_permutate\n"}
+,{"stream_name":"stderr","time":417.227386032,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/functional/audio/pit.py\", line 22, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227390767,"data":"    from torchmetrics.utilities import rank_zero_warn\n"}
+,{"stream_name":"stderr","time":417.227395277,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/__init__.py\", line 14, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227399879,"data":"    from torchmetrics.utilities.checks import check_forward_full_state_property\n"}
+,{"stream_name":"stderr","time":417.227404262,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/checks.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227409282,"data":"    from torchmetrics.metric import Metric\n"}
+,{"stream_name":"stderr","time":417.22741359,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/metric.py\", line 43, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.2274182,"data":"    from torchmetrics.utilities.plot import _AX_TYPE, _PLOT_OUT_TYPE, plot_single_or_multi_val\n"}
+,{"stream_name":"stderr","time":417.227422887,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/torchmetrics/utilities/plot.py\", line 26, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227427842,"data":"    import matplotlib\n"}
+,{"stream_name":"stderr","time":417.22743643,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 1299, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":417.227441825,"data":"    rcParams['backend'] = os.environ.get('MPLBACKEND')\n"}
+,{"stream_name":"stderr","time":417.227446564,"data":"    ~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":417.227451305,"data":"  File \"/kaggle/tmp/msp/env/lib/python3.12/site-packages/matplotlib/__init__.py\", line 774, in __setitem__\n"}
+,{"stream_name":"stderr","time":417.227456364,"data":"    raise ValueError(f\"Key {key}: {ve}\") from None\n"}
+,{"stream_name":"stderr","time":417.22746201,"data":"ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']\n"}
+,{"stream_name":"stdout","time":417.227977467,"data":"Setting the default backend to \"pytorch\". You can change it in the ~/.dgl/config.json file or export the DGLBACKEND environment variable.  Valid options are: pytorch, mxnet, tensorflow (all lowercase)\n"}
+,{"stream_name":"stderr","time":419.021950872,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":419.023520104,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":419.023550226,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":419.02355771,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":419.023573047,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":419.023576582,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":419.023580182,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":419.02358484,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":419.023589916,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":419.02359439,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":419.023599063,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":419.023603898,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":419.02360868,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":419.023613198,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":419.023617814,"data":"/tmp/ipykernel_16/324001617.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":419.023622885,"data":"     29     teacher = root/'teacher.jsonl'\n"}
+,{"stream_name":"stderr","time":419.023627649,"data":"     30     upstream = {k:v for k,v in os.environ.items() if k!='PYTHONPATH'}\n"}
+,{"stream_name":"stderr","time":419.023632704,"data":"---\u003e 31     subprocess.run(['/kaggle/tmp/msp/env/bin/python3.12',str(root/'export_teacher.py'),'--data',str(asset),'--output',str(teacher),'--environment','/kaggle/tmp/msp','--extra',str(asset.parent/'extra.jsonl')]+(['--gpu'] if torch.cuda.is_available() else []),check=True,env=upstream,timeout=2100)\n"}
+,{"stream_name":"stderr","time":419.023654659,"data":"     32     train_keys = {r['metric_key'] for r in map(json.loads,asset.read_text().splitlines()) if r['cohort']=='R3TRAIN'}\n"}
+,{"stream_name":"stderr","time":419.023659744,"data":"     33     same_teacher = root/'teacher_same.jsonl'\n"}
+,{"stream_name":"stderr","time":419.023664278,"data":"\n"}
+,{"stream_name":"stderr","time":419.023668424,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":419.023673554,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":419.023676934,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":419.023679904,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":419.023684027,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":419.023688661,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":419.023693077,"data":"\n"}
+,{"stream_name":"stderr","time":419.023697706,"data":"CalledProcessError: Command '['/kaggle/tmp/msp/env/bin/python3.12', '/kaggle/working/export_teacher.py', '--data', '/kaggle/input/datasets/develuse/casmi26-post-glacier-pilots/queries.jsonl', '--output', '/kaggle/working/teacher.jsonl', '--environment', '/kaggle/tmp/msp', '--extra', '/kaggle/input/datasets/develuse/casmi26-post-glacier-pilots/extra.jsonl']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":419.023703485,"data":"\n"}
+,{"stream_name":"stderr","time":422.579754417,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":422.57979594,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":422.797922188,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":422.797955329,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":423.741454385,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":423.847387057,"data":"[NbConvertApp] Writing 63981 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":427.35317173,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":428.092655338,"data":"[NbConvertApp] Writing 408722 bytes to __results__.html\n"}
+]
