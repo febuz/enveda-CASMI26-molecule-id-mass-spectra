@@ -1,0 +1,271 @@
+{
+  "experiment": "phase3_black_molecules",
+  "protocol_version": 2,
+  "date": "2026-12-01",
+  "status": "prepared_requires_data_freeze",
+  "owner_direction": "Prioritize phase 3 black molecules over library expansion",
+  "primary_question": "Can spectrum-conditioned generation recover absent metric identities and improve phase-3 MRR@25?",
+  "implementation_status": "not_implemented",
+  "executed": false,
+  "official_submission": false,
+  "issue_url": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/28",
+  "baseline": {
+    "name": "frozen_V26e",
+    "code_sha256": null,
+    "input_manifest_sha256": null,
+    "checkpoint_manifest_sha256": null,
+    "quality_baseline_not_yet_measured": true,
+    "historical_official_score_is_not_primary_baseline": true,
+    "freeze_decision": null,
+    "exposure_audit_sha256": null,
+    "allowed_confirmation_modes": [
+      "frozen_V26e_only_if_all_exclusions_verified",
+      "fold_retrained_V26e_recipe_control_and_new_models_on_same_allowed_fold"
+    ],
+    "unverified_training_overlap_policy": "operational_comparison_only; cannot_claim_leak_free_confirmation",
+    "fold_retraining_budget": null
+  },
+  "data": {
+    "dev_min_identities": 500,
+    "confirm_min_identities": 300,
+    "sample_sizes_are_not_power_guarantees": true,
+    "cohort_manifest_sha256": null,
+    "exposure_audit_sha256": null,
+    "split_manifest_sha256": null,
+    "canonical_exclusion_audit_sha256": null,
+    "rdkit_version": "2026.03.3",
+    "metric_identity": "remove stereo before tautomer canonicalization; InChIKey14",
+    "strata": [
+      "catalogue_masked",
+      "scaffold_disjoint"
+    ],
+    "exclude_targets_from": [
+      "all_model_training",
+      "unlabeled_structure_pretraining",
+      "references",
+      "catalogues",
+      "parent_structures",
+      "caches",
+      "synthetic_teacher_requests"
+    ],
+    "exclude_all_spectra_and_canonical_aliases": true,
+    "reuse_seen_cohorts_for_confirmation": false,
+    "synthesize_missing_ms1_measurements": false,
+    "test_formula_based_training_selection": false,
+    "unsupported_adduct_policy": "retain in all-query denominator; unchanged baseline; report subset",
+    "empty_spectrum_policy": "retain in denominator; baseline fallback in integration, zero generation recovery",
+    "strata_mutually_exclusive": true,
+    "stratum_counts": null,
+    "aggregation_weights": null,
+    "scaffold_exclusion_applies_to_all_model_training_and_pretraining": true,
+    "supported_chemistry_manifest_sha256": null,
+    "adduct_and_mass_tolerance_policy_sha256": null
+  },
+  "generation": {
+    "primary": "own_formula_constrained_graph_decoder",
+    "secondary": "spectrum_conditioned_local_analogue_edits",
+    "formula_hypotheses_max": 4,
+    "formula_source": "query-only precursor/adduct/polarity/spectra; available measured isotope evidence only",
+    "oracle_formula_primary_allowed": false,
+    "constraints": [
+      "atom_inventory",
+      "allowed_valence",
+      "final_sanitization",
+      "metric_deduplication"
+    ],
+    "candidate_attempt_budgets": [
+      32,
+      128,
+      512
+    ],
+    "refinement_rounds": [
+      0,
+      1,
+      3
+    ],
+    "holdouts_added_to_pool": false,
+    "catalogue_fallback_in_pure_generation_arm": false,
+    "exact_train_formula_only_guarantees_correct_formula": false,
+    "unsupported_fragment_predictions": "missing signal, not structural rejection",
+    "attempt_budget_scope": "total_per_query_across_all_formula_hypotheses_and_refinement_rounds",
+    "attempts_include": [
+      "valid",
+      "invalid",
+      "duplicate",
+      "aborted",
+      "refinement_proposal"
+    ],
+    "mass_acceptance_is_not_true_formula_recall": true
+  },
+  "arms": [
+    "frozen_baseline",
+    "formula_only_generation",
+    "spectrum_conditioned_graph_generation",
+    "spectrum_conditioned_analogue_edits",
+    "graph_generation_plus_forward_refinement",
+    "matched_compute_independent_sampling",
+    "matched_compute_random_valid_edits",
+    "mass_adduct_matched_shuffled_spectrum"
+  ],
+  "integration_ablations": [
+    "baseline_fixed_pool",
+    "fixed_pool_rerank_only",
+    "generated_additions_only",
+    "generated_additions_and_rerank"
+  ],
+  "evaluation": {
+    "primary": "unconditional_phase3_molecule_level_MRR_at_25",
+    "secondary": [
+      "formula_recall_at_4",
+      "exact_generation_recall_at_attempt_budget",
+      "new_truths_outside_frozen_catalogue",
+      "top1",
+      "recall_at_25",
+      "validity",
+      "mass_acceptance",
+      "unique_yield",
+      "gpu_seconds",
+      "end_to_end_seconds",
+      "peak_memory"
+    ],
+    "same_formula_or_truth_in_pool_metrics": "diagnostic_only",
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 20261201,
+    "primary_bootstrap_unit": "canonical_identity",
+    "scaffold_sensitivity_bootstrap_unit": "scaffold_or_family",
+    "all_queries_in_denominator": true,
+    "known_official_class_weights": null,
+    "infer_official_gain_from_development_delta": false,
+    "confirmation_opening": "once, after candidate and analysis freeze",
+    "control_conditioning": "freeze_query_metadata_and_original_query_derived_formula_hypotheses; shuffle_or_remove_downstream_spectral_structure_signal_only",
+    "control_claim_scope": "additional_spectral_information_conditional_on_formula_hypotheses",
+    "matched_compute": {
+      "same_hardware_required": true,
+      "include_all_forward_calls": true,
+      "include_all_refinement_rounds": true,
+      "max_relative_budget_difference": 0.05,
+      "fixed_attempt_and_fixed_time_analyses_separate": true,
+      "timing_boundaries_manifest_sha256": null
+    }
+  },
+  "gates": {
+    "G0": {
+      "requires": [
+        "canonical_exclusion_audit",
+        "model_and_data_hash_freeze",
+        "same_query_baseline",
+        "cpu_gpu_parity",
+        "verified_baseline_exclusion_or_preregistered_fold_retrained_control",
+        "stratum_counts_and_aggregation_weights_freeze",
+        "supported_chemistry_and_mass_policy_freeze",
+        "timing_policy_freeze"
+      ],
+      "status": "not_run",
+      "null_required_fields_policy": "fail_closed; G0_incomplete",
+      "subgates": {
+        "G0a_before_training": {
+          "requires": [
+            "cohort_and_exposure_manifests",
+            "all_training_exclusions",
+            "model_code_and_training_config_hashes",
+            "baseline_choice_and_retraining_budget_if_needed",
+            "stratum_counts_and_aggregation_weights",
+            "supported_chemistry_and_mass_policy",
+            "timing_and_compute_budget_policy"
+          ],
+          "permits": "bounded_training_only_after_all_checks_pass",
+          "status": "not_run"
+        },
+        "G0b_after_training_before_comparative_evaluation": {
+          "requires": [
+            "final_checkpoint_hashes",
+            "actual_training_exclusion_audit",
+            "cpu_gpu_parity",
+            "same_query_baseline_replay"
+          ],
+          "permits": "development_quality_evaluation_only; confirmation_stays_closed_until_G3",
+          "status": "not_run"
+        }
+      }
+    },
+    "G1": {
+      "dev_queries": 64,
+      "min_valid_fraction": 0.9,
+      "min_mass_acceptance_among_valid": 0.95,
+      "min_queries_with_25_unique_within_512_attempts": 0.8,
+      "technical_not_quality_gate": true,
+      "status": "not_run",
+      "valid_fraction_denominator": "all_started_generation_proposals_including_aborts"
+    },
+    "G2": {
+      "min_dev_phase3_MRR25_delta": 0.01,
+      "paired_ci95_lower_gt": 0,
+      "must_recover_new_exact_identities": true,
+      "must_beat_shuffled_spectrum": true,
+      "refinement_requires_matched_compute_comparison": true,
+      "status": "not_run"
+    },
+    "G3": {
+      "fresh_confirmation_required": true,
+      "phase3_delta_ci95_lower_gt": 0,
+      "all_query_delta_ci95_lower_ge": -0.005,
+      "status": "not_run"
+    },
+    "G4": {
+      "requires": [
+        "full_offline_runtime",
+        "output_consistency",
+        "provenance",
+        "version_registration",
+        "existing_independent_release_review"
+      ],
+      "automatic_submission": false,
+      "status": "not_run"
+    }
+  },
+  "resources": {
+    "priorities_percent": {
+      "generator": 60,
+      "forward_refinement": 30,
+      "ranking_integration": 10
+    },
+    "initial_training_arms_max": 3,
+    "gpu_hours_per_arm_max": 2,
+    "initial_gpu_hours_total_max": 6,
+    "capacity_reserved": false,
+    "training_preferred_platform": "Colab",
+    "functional_tests_platform": "Kaggle_CPU",
+    "local_model_or_large_data_experiments": false,
+    "stop_other_jobs": false,
+    "baseline_retraining_in_six_hour_pilot_budget": false,
+    "baseline_retraining_policy": "estimate_and_preregister_separate_budget_at_G0a_if_needed; six_hour_pilot_budget_does_not_cover_it"
+  },
+  "evidence": {
+    "V38": {
+      "source_commit": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59",
+      "training_identities": 88,
+      "generation_attempted": 230,
+      "valid": 3,
+      "mass_accepted": 0,
+      "new_metric_keys": 0
+    },
+    "V39": {
+      "source_commit": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59",
+      "training_identities": 88,
+      "generation_attempted": 230,
+      "valid": 2,
+      "mass_accepted": 0,
+      "new_metric_keys": 0
+    },
+    "T1v3": {
+      "source": "reports/t1v3_kaggle_20261126/out/t1v3_report.json",
+      "raw_disjoint_pair_accuracy_delta": 0.052036441586280735,
+      "raw_gate_proceed": false
+    },
+    "FRIGID": {
+      "source": "https://github.com/coleygroup/FRIGID",
+      "previous_results_superseded_after_test_formula_selection_correction": true,
+      "use_as_design_inspiration_only": true
+    }
+  }
+}

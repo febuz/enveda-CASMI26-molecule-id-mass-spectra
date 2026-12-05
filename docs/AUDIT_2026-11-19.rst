@@ -7125,3 +7125,30 @@ M4 research-only; M7 rejected and M8 zero supported priority rules remain non-pr
   * HIGH issue17 canonical/main three-file divergence remains; production untouched. Existing reviewer NO-GO1198 for V35 output synchronization recorded without taking over review. No new own eligible candidate; no failed component replay.
   * Chapter129 committed source from PR21 preserved and review1191 additions appended, including unresolved commercial-use applicability and distinct MNXref inputs; source-only, supplementary nuance not re-reviewed, no new manuscript render. SRI primary terms checked; no automatic licence conclusion from research-only storage.
   * Authenticated receipts, canonical hashes, committed registries, tracking.py observation rows and paper handoff: reports/daily_release_1850_20261201. No new model experiment; other jobs/dirty files preserved.
+
+* *Phase 3 black molecules strategy and prepared protocol* (Codex, 2026-12-01T20:36:07.107481+00:00; issue #28).
+
+  * Owner directs the research priority to exact de-novo recovery of absent structures, rather than library expansion. Prepared docs/PHASE3_BLACK_MOLECULES_2026-12-01.rst and experiments/phase3_black_20261201/protocol.json.
+  * Prior evidence: V38 and V39 each attempted 230 generations on 46 reused evaluation identities after training on 88 identities; neither produced a mass-accepted new metric identity. Source: issue #25, commit 23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59.
+  * Primary route: own formula-constrained graph generation, with separate analogue-edit and forward-refinement arms. Controls: formula-only, shuffled spectrum, matched compute random edits/independent sampling, and add-only versus rerank-only integration.
+  * Primary metric: unconditional phase-3 identity MRR@25; separately measure query-derived formula recall, exact generator recovery and ranking. Freeze canonical exclusions from every training corpus, pretraining, catalogue, cache and references. Fresh confirmation required; old R3/FRESHDEV/CONFIRM cohorts are not fresh.
+  * Proposed gates: technical generation G1; development delta at least +0.010 and positive paired 95% lower bound G2; positive fresh-confirmation 95% lower bound plus all-query noninferiority lower bound at least -0.005 G3. Thresholds are prospective decisions, not observed results.
+  * Status: prepared_requires_data_freeze. Cohort/model hashes remain null; no generator implementation, model test, GPU job, training or competition submission performed. Initial ceiling: three arms at two GPU-hours each; capacity not reserved. No existing jobs stopped.
+  * FRIGID current repository correction supersedes the older benchmark numbers after test-formula-conditioned training selection. Design inspiration only; no external weights imported.
+
+
+* *Phase 3 protocol v2 static review* (Codex, 2026-12-01T21:10:53.453245+00:00; issue #28, PR #29).
+
+  * Pinned V38/V39 generation counts and the T1-v3 failed raw gate were read back and matched. Author review, not an independent release GO.
+  * Fixed five design ambiguities: baseline training exposure, scaffold/pretraining exclusion and disjoint aggregation, formula correctness versus hypothesis consistency, full attempt/compute accounting, and G0a before training versus G0b after checkpoint creation.
+  * review.json records source checks and protocol/strategy hashes. All quality gates remain not_run. Cohorts, hashes and baseline provenance are still required; no new model experiment or submission was run.
+
+
+* *Phase 3 metadata execution started* (Codex, 2026-12-01T21:33:04.360560+00:00; issue #28, PR #29).
+
+  * Owner requested execution of cohort selection, exclusions and model hashes. New isolated data-preparation code does not change existing scoring symbols. Kaggle CPU target: 500 DEV and 300 CONFIRM, equal catalogue-masked/scaffold-disjoint strata; supported CHNOPS, neutral connected parents <=60 heavy atoms with measured [M+H]+ spectra.
+  * Conservative small-metadata inventory: 49,927 local and 60,981 node2 query/unspecified keys before canonical union. Legacy T1 training keys and catalogue membership are separate roles and are not misreported as evaluated queries. Coverage is the declared inventory, not universal exposure proof.
+  * Dataset develuse/casmi26-phase3-black-g0-inputs v1 created privately after 429 retries. Input bytes are pinned by input_manifest.json; no source spectra are restored locally.
+  * Kaggle actual kernel slug is develuse/casmi26-phase3-black-metadata-freeze. V1 failed in ensurepip before data selection. V2 notebook d618bd3649ddbdfcfa8d241d2c8d686935af5463083981a196b3447c93a36062 uses python -S and pinned target packages. Selection criteria unchanged.
+  * Four legacy files were SHA-256 hashed on node2 without loading weights. The mounted V7 asset receives an additional cohort-specific raw-alias exclusion diagnosis. None of these hashes grants confirmatory approval.
+  * Status at this entry: V2 RUNNING, no completed cohort or quality result yet. Full G0a, new model training and all quality gates remain pending.
