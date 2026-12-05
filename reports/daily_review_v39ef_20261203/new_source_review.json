@@ -1,0 +1,51 @@
+{
+  "generator": "develuse/casmi26-knownness-syn-gen/1",
+  "download_sha256": "841b639e051fdcfd1263810d842661b00e82ff1d6371dabed8f9196e43db4484",
+  "mechanism": "Counts filtered-synonym lines by CID, joins CID to raw InChIKey14 and sums counts per key; missing keys zero. Not a measured spectrum or pathway/ligand identity claim.",
+  "remote_generator_run_sources": {
+    "written_utc": "2026-12-03T00:01:01Z",
+    "sources": [
+      {
+        "name": "CID-Synonym-filtered.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-Synonym-filtered.gz",
+        "md5_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-Synonym-filtered.gz.md5",
+        "licence": "public domain (NCBI PubChem)",
+        "version": "live Extras",
+        "kind": "mutable",
+        "build_md5": "3e8d1eacf37848ddcd608af26c4ac762",
+        "build_bytes": 1090122074,
+        "bytes": 1089996557,
+        "retrieved_utc": "2026-12-02T23:57:54Z",
+        "md5_run": "b9338a1212fefcee2a2ea22a5ae27bf5",
+        "status": "source_updated_since_build"
+      },
+      {
+        "name": "CID-InChI-Key.gz",
+        "url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-InChI-Key.gz",
+        "md5_url": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-InChI-Key.gz.md5",
+        "licence": "public domain (NCBI PubChem)",
+        "version": "live Extras",
+        "kind": "mutable",
+        "build_md5": "ab9c78e78038939842d68f6e8097ead4",
+        "build_bytes": 7391899965,
+        "bytes": 7391918850,
+        "retrieved_utc": "2026-12-03T00:00:46Z",
+        "md5_run": "4fcfaf8b08e1d684ffc2a606dc293e3d",
+        "status": "source_updated_since_build"
+      }
+    ]
+  },
+  "source_downloads_are_ncbi_extras_only": true,
+  "nist_spectra_or_test_labels_used_by_new_generator": false,
+  "mutable_sources_updated_since_local_build": true,
+  "scope": "Static full generator review and actual output manifest. Host MD5 verified by generator code at runtime. No independent re-download of 8.5GB raw primary files, or full generator rerun; candidate table hash enforced in executed version. Original development table parity not asserted after mutable upstream refresh.",
+  "summary": {
+    "rows": 57833514,
+    "cid_key_rows": 125069486,
+    "syn_total": 129122220,
+    "max_syn": 9767,
+    "definition": "syn(ik14) = sum over CIDs with InChIKey[:14] == ik14 of the number of CID-Synonym-filtered lines",
+    "seconds": 596
+  },
+  "table_pin": "dad49a04bd2a52022865cd18ee94d8c723fb3e0202262e3789fc3fef919f8b9c"
+}
