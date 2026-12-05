@@ -1,0 +1,38 @@
+{
+  "main_commit": "fd6a2ae3bb26f30bff9491681d11c8f281e3b3b0",
+  "files": {
+    "experiments/v33_bio5_m23_20261201/kaggle/casmi26-v33a-v26e-bio5-m23/source_registry.json": {
+      "sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+      "entries": 32,
+      "biological_entries": {
+        "develuse/casmi26-bio5-m234-evidence": {
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "develuse/casmi26-quantized-np-library"
+          ],
+          "evidence": "Own primary CC-BY-4.0 biological asset (Rhea rhea-reaction-smiles/rhea2ec/rhea2uniprot_sprot + Google DeepMind AlphaFold DB v6 + AlphaFill 2.1.1 3D pockets); audited in reports/bio5_m234_evidence_20261124/out/bio5_m234_audit.json; zero pandas, zero NIST.",
+          "nist_status": "excluded_by_documented_lineage"
+        }
+      }
+    },
+    "experiments/v34_mnxref_m6_20261201/kaggle/casmi26-v34a-v33a-mnxref-m6/source_registry.json": {
+      "sha256": "c990567dcfbb9c2b276c606a2c0e656f6e73b2e3cdfb7a8275610c883f500de5",
+      "entries": 33,
+      "biological_entries": {
+        "develuse/casmi26-bio5-m234-evidence": {
+          "dependencies": [
+            "competition:enveda-CASMI26-molecule-id-mass-spectra",
+            "develuse/casmi26-quantized-np-library"
+          ],
+          "evidence": "Own primary CC-BY-4.0 biological asset (Rhea rhea-reaction-smiles/rhea2ec/rhea2uniprot_sprot + Google DeepMind AlphaFold DB v6 + AlphaFill 2.1.1 3D pockets); audited in reports/bio5_m234_evidence_20261124/out/bio5_m234_audit.json; zero pandas, zero NIST.",
+          "nist_status": "excluded_by_documented_lineage"
+        },
+        "develuse/casmi26-mnxref-m6": {
+          "dependencies": [],
+          "evidence": "Own derived asset built on Kaggle by develuse/casmi26-mnxref-m6 from MetaNetX MNXref 4.5 (CC BY 4.0, metanetx.org/mnxdoc/mnxref.html) downloaded by url + sha256 (chem_prop 8463f8ee, chem_xref ba2451ff, reac_prop 8582cc18): per-InChIKey14 KEGG/MetaCyc membership flags from MNXref cross-references and MNXref reaction degree only; no KEGG or MetaCyc content; code experiments/v34_mnxref_m6_20261201/mnxref_m6.py; issue #15/#19; no NIST.",
+          "nist_status": "excluded_by_documented_lineage"
+        }
+      }
+    }
+  }
+}

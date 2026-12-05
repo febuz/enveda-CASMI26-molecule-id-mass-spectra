@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "report_sha256": "2af3232f90782258bea07fd1a5ac584f7f446080ee0007345a3f13dd7e16defb",
+  "fold_checks": [
+    {
+      "fold": 0,
+      "heldout_overlap": 0,
+      "support_count_mismatches": 0
+    },
+    {
+      "fold": 1,
+      "heldout_overlap": 0,
+      "support_count_mismatches": 0
+    },
+    {
+      "fold": 2,
+      "heldout_overlap": 0,
+      "support_count_mismatches": 0
+    },
+    {
+      "fold": 3,
+      "heldout_overlap": 0,
+      "support_count_mismatches": 0
+    },
+    {
+      "fold": 4,
+      "heldout_overlap": 0,
+      "support_count_mismatches": 0
+    }
+  ],
+  "remote_git_commit": "5d2bfff186fc01c4f13775b55f93f48d210346be",
+  "artifact_hashes": {
+    "fold_training_pathway_support_research_only.parquet": {
+      "sha256": "47e20900c28b0e00fb30870d9b94cf8a7d62a612fc602ad0f529af47cdfe2285",
+      "bytes": 58757
+    },
+    "typed_identity_pathway_annotations_research_only.parquet": {
+      "sha256": "7a4e751331531ce45d9b821471cd060af1176ffd2c438e1ef522292650600077",
+      "bytes": 529289
+    }
+  },
+  "scope": "Independent Parquet explode/group-by recomputation; no author model reproduction or ranking validation"
+}

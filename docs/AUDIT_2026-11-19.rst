@@ -7085,3 +7085,36 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
   * The final identity-bootstrap implementation sorts identities before seeded sampling. The full remote replay reproduced the model-parameter JSON hashes and all OOF point estimates. Twelve CPU tests pass, including bootstrap row-order invariance. C1 and C1b parameter artifacts remain on node2; code and aggregated evidence are in Git.
   * Both saved selections retain the baseline fallback, with production_ready=false. No C1 submission or GPU allocation was made. V26e remains the verified official reference at 0.381. Full production-panel parity, base-ranker overlap, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation remain open.
   * Evidence and replay: reports/c1_residual_20261201/RESULTAAT.md, report.json, increment_report.json, execution_metadata.json and validation.json; experiments/c1_residual_20261201/run.sh. The open V28 research issue is not closed by this screen.
+
+* *M4 source/split research diagnostic* (Codex daily worker, 01-12, 14:12 UTC; issue #19; no submission).
+
+  * Preregistered source/split feasibility control: node2 CPU 2.083 s, two threads, isolated Polars1.33.1/RDKit2026.03.3, pandas absent. Authors code read, not executed. No spectra/CASMI labels/NIST/model fit.
+  * Existing archive verified; 9,839 valid source records / 9,005 metric identities. Of 603 multi-source groups, 597 have multiple original full InChIKeys and 433 differ in source pathway annotation sets. Preserve source-specific annotations: metric-level union is research-only, not stereo-equivalence.
+  * Unsafe source-ID hash-fold control splits 493 metric identities across folds. This is not a reproduction of author compound-pathway pair CV. Five metric-key folds exclude all aliases; independent Parquet recomputation verifies zero excluded-key overlap and zero support-count mismatches in each fold.
+  * 126,256 union identity-pathway edges / 4,240 raw pathway IDs; different filtering/deduplication from paper4,055. Seed20261201 annotation-set permutation changes8,996 identities and preserves global pathway support and annotation-degree distribution. No score was measured.
+  * Current SRI licensing form separates open and limited DBs; MetaCyc is outside the two named open DBs. Limited DB redistribution is excluded. Figshare CC BY metadata does not establish inherited permission; no competition upload or derived model release. This is a conservative release decision, not a full historical legal opinion. Primary URLs/hashes in rights_summary.json.
+  * Exact production node2 submit guard bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae differs from historical17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5. Neither overwritten. Issue17 positive-GO reconciliation remains a release prerequisite.
+  * Authenticated readback14:09UTC: V26e ref59042373 COMPLETE0.381; target+2%=0.38862. V32c ref59209792 PENDING belongs to Claude, not the daily worker. Shared quota1/5 used; no DAILY-CODEX-20261201 receipt. V33a RUNNING; V34 ownership remains Claude. Quota must be refreshed before a live submission.
+  * Evidence: reports/daily_m4_20261201/{PREREG.md,report.json,verification.json,controller_receipt.json,rights_summary.json,version_row.json}. Research-only Parquets stay on node2; hashes read back locally. Chapter129 source prepared and independent reviewer requested on AgentBus; v73 untouched. No new worker candidate meets release gates from this diagnostic.
+
+
+2026-12-01 14:48 UTC — issue19 live continuation / issue17 HIGH guard risk
+----------------------------------------------------------------------------
+
+Authenticated node2: V26e0.381/ref59042373; 2%target0.38862. V32c59209792 PENDING; V33a/V34a RUNNING with existing builder; no DAILY-CODEX worker receipt. Canonical submit_own bf1453de still differs from main17b9d62b; submission_guards9ba8893d absent from main path. Synthetic helper-only calls accept no review and independent NO-GO, reject self-review; not a full guard test. No production changes, canonical hashes preserved. Positive exact-version independent GO remains required. HIGH release risk mirrored to issue17/19 and bus1160. Source registries read separately (root13 vs candidates32/33). Chapter129 review pending; v73 hashes match prior receipt. No new ranking experiment, MRR gain, submission or numbered book from this reconciliation. Evidence reports/daily_reconciliation_20261201; exact next step at16:00Amsterdam: refresh claims/status/quota and resolve reviewed issue17 gate before any own release.
+
+
+2026-12-01 15:00 UTC — issue19 release checkpoint
+-----------------------------------------------------
+
+Authenticated snapshot: V26e public0.381(ref59042373); target0.38862. V32c59209792 PENDING; V33/V34 RUNNING with Claude; quota1/5used, no DAILY-CODEX-20261201. No own valid ranked candidate and no submit call. HIGH issue17 reconciliation now covers submit_own.py, missing submission_guards.py and changed submit_fusion.py:kernel_log. Exact hashes/source diff in reports/daily_release_20261201/guard_reconciliation.json; production unchanged. Existing reviewers asked on AgentBus1167.
+
+M4 research-only; M7 rejected and M8 zero supported priority rules remain non-promoted. paper_handoff.json records chapter127-131 exact commits/source hashes and six existing manuscript/artifact hash readbacks, without a new rendering/preservation claim. At21:00 use latest complete manuscript plus reviewed evidence only. No scientific release or artificial tracking row. New report bundle/controller receipt local; dedicated-clone dirty work preserved.
+
+
+* *Daily release follow-up* (Codex worker,01-12,15:36 UTC; issue #19; no submission).
+
+  * Authenticated V26e59042373 COMPLETE0.381; relative2%target0.38862. V32c59209792 PENDING. Exact V33a/1 and V34a/1 COMPLETE, still with Claude. Shared quota1used/4remaining; no DAILY-CODEX-20261201 receipt. No independent GO issued.
+  * New main1719dcb correction retracts treating visible placeholder-output differences as a hidden-rerun LB bound. Preserve this dated correction alongside the historical gate; do not infer hidden-score equality from placeholder equality. Detailed test-set claims are main-audit evidence, not newly reproduced here. Explicit worker gate remains unwaived.
+  * HIGH issue17 canonical guard hashes remain bf1453de/9ba8893d/cc7bf669 and differ from pinned main. No canonical files changed. No eligible new own ranking: M4 rights/split research, failed M7, zero-priority-rule M8. No slot used.
+  * Evidence reports/daily_release_followup_20261201; registry/versions hashes and authenticated exact-version/receipt/quota readback. Paper21:00 must carry the correction and reviewed negative results; v73 untouched.

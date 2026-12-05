@@ -1,0 +1,110 @@
+{
+  "main_commit": "4ea0cd4fde59b596da19ed91f70f3a06d485c10e",
+  "scope": "Git source and registry readback only, not a full exact-version release/output review",
+  "files": {
+    "VERSIONS.json": {
+      "sha256": "7980c25c0f4b4a75784fc6c661568dc15c3ca16b6924db89ed5e9799a2b73078",
+      "bytes": 394660
+    },
+    "VERSIONS.csv": {
+      "sha256": "5dddf8a0ccad90732d37741338c097b3c5c10997d385436a0eb266497575e97b",
+      "bytes": 167193
+    },
+    "experiments/final_notebook/source_registry.json": {
+      "sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+      "bytes": 3637
+    },
+    "guard/submit_own.py": {
+      "canonical_sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+      "main_sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+      "matches_main": false
+    },
+    "guard/submission_guards.py": {
+      "canonical_sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+      "main_sha256": null,
+      "matches_main": false
+    },
+    "guard/submit_fusion.py": {
+      "canonical_sha256": "cc7bf66943583111350f2a5df3985dcabb3bd865a21baa68b3cd035a1cd9ba76",
+      "main_sha256": "a3a06741d83cd2521f3c12053f857745abaf6cb7bfa1259c586e0f5ce1793287",
+      "matches_main": false
+    }
+  },
+  "candidates": {
+    "casmi26-v33a-v26e-bio5-m23": {
+      "notebook.ipynb": {
+        "sha256": "746be0ac31c0895fc72a7c91c79c25c66e0093ecd5fa5df0c280a1d7d74253e1",
+        "bytes": 198302
+      },
+      "kernel-metadata.json": {
+        "sha256": "7e768faa6fdc40afe3fcc4d4d6808b865382770e4dec3f6a6c041294e223b50a",
+        "bytes": 966
+      },
+      "metadata_sources": {
+        "dataset_sources": [
+          "develuse/casmi26-ensemble-assets",
+          "develuse/casmi26-fpnet-v7-node2-a5000-20261128"
+        ],
+        "kernel_sources": [
+          "develuse/casmi26-fragment-ablation-and-audit",
+          "develuse/casmi26-canonical-structure-cache",
+          "develuse/casmi26-library-asset",
+          "develuse/casmi26-audit-v4-analysis",
+          "develuse/casmi26-h2e-rkfix",
+          "develuse/casmi26-own-prior-fast",
+          "develuse/casmi26-np-expansion-full",
+          "develuse/casmi26-own-pubchem",
+          "develuse/casmi26-quantized-np-library",
+          "develuse/casmi26-h2g-regularized-ranker",
+          "develuse/casmi26-bio5-m234-evidence"
+        ],
+        "competition_sources": [
+          "enveda-CASMI26-molecule-id-mass-spectra"
+        ]
+      },
+      "source_registry.json": {
+        "sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+        "bytes": 14995
+      },
+      "registry_entries": 32
+    },
+    "casmi26-v34a-v33a-mnxref-m6": {
+      "notebook.ipynb": {
+        "sha256": "38b14672fe66150032df8f901b9a12961c8d2a6bb03a095ebaf4d53e1848d9c5",
+        "bytes": 199719
+      },
+      "kernel-metadata.json": {
+        "sha256": "54883cbc48dc2024470b2dcf65e5954512905513798741d1aae0409265377e0b",
+        "bytes": 1002
+      },
+      "metadata_sources": {
+        "dataset_sources": [
+          "develuse/casmi26-ensemble-assets",
+          "develuse/casmi26-fpnet-v7-node2-a5000-20261128"
+        ],
+        "kernel_sources": [
+          "develuse/casmi26-fragment-ablation-and-audit",
+          "develuse/casmi26-canonical-structure-cache",
+          "develuse/casmi26-library-asset",
+          "develuse/casmi26-audit-v4-analysis",
+          "develuse/casmi26-h2e-rkfix",
+          "develuse/casmi26-own-prior-fast",
+          "develuse/casmi26-np-expansion-full",
+          "develuse/casmi26-own-pubchem",
+          "develuse/casmi26-quantized-np-library",
+          "develuse/casmi26-h2g-regularized-ranker",
+          "develuse/casmi26-bio5-m234-evidence",
+          "develuse/casmi26-mnxref-m6"
+        ],
+        "competition_sources": [
+          "enveda-CASMI26-molecule-id-mass-spectra"
+        ]
+      },
+      "source_registry.json": {
+        "sha256": "c990567dcfbb9c2b276c606a2c0e656f6e73b2e3cdfb7a8275610c883f500de5",
+        "bytes": 14946
+      },
+      "registry_entries": 33
+    }
+  }
+}

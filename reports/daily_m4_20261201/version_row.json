@@ -1,0 +1,23 @@
+{
+  "version": "M4-SPLIT-AUDIT-20261201",
+  "status": "research_only_diagnostic_pass_not_release_eligible",
+  "code_sha256": "627db6077d01c95b72ee1ba7ede6bdd5afc2b762fca59268d94a56548bdb1c11",
+  "git_commit": "fea859280be46ac07792d94e44af3be8f5e419cd",
+  "dataset_version": "Figshare27317163/v1; archive sha256 3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8",
+  "kernel_version": null,
+  "model": "No model fit: metric-identity/pathway support diagnostic",
+  "public_lb_score": null,
+  "private_lb_score": null,
+  "cv_dev_mrr25": null,
+  "cv_holdout_mrr25": null,
+  "official_submission_requested": false,
+  "official_submission_ref": null,
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "node2_tested": true,
+  "node2_runtime_seconds": 2.083059770986438,
+  "pandas_imported": false,
+  "validation_protocol": "Preregistered node2 CPU five deterministic metric-key folds; source-ID split and seeded pathway-annotation permutation controls; independent Parquet support-count recomputation; no CASMI labels/spectra or holdout score",
+  "notes": "9839 source rows/9005 identities; 493 metric identities cross naive source-ID folds; 433 alias groups disagree in source annotations. All five grouped folds zero excluded-key overlap and support mismatches. Underlying MetaCyc redistribution rights not cleared; no promotion, model fit or dual-platform validation."
+}
