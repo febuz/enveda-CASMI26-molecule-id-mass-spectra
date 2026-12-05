@@ -1,0 +1,20 @@
+{
+  "casmi_final.py": {
+    "changed_ast_nodes": [
+      "main",
+      "full"
+    ],
+    "unchanged_symbol_count": 26,
+    "before_sha256": "76a1ffbea83fd857d1b80b70bc0dce98b4a4b4e729a0792a497a7ef270faab74",
+    "after_sha256": "891c0beeb993c8e650605f6da9d66a82a57cc16908f3c432be12a124a30292b4"
+  },
+  "polars_catalogue_inference.py": {
+    "changed_ast_nodes": [
+      "candidate_fp_desc_chunk"
+    ],
+    "unchanged_symbol_count": 19,
+    "before_sha256": "9cee0c5f48f905d60981034f1c4deb47df2cc9e941da98e7bbe56be19e2ff65b",
+    "after_sha256": "b7d0a172444512bdde5a4a621f46a7fae13aef33d050f1a8b7db231ac48ed7c8"
+  },
+  "interpretation": "main AST changes only because it contains full; no other function/class AST changed. Structural audit, no model quality evidence."
+}
