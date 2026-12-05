@@ -15,6 +15,7 @@ Base: V33a public **0.385**. Robust = paired-bootstrap 90% CI excludes 0 (screen
 | 12-04 | C6 DreaMS analogs (mix), class 2 | POOL (385) | MRR@25 analog | 0.508 → 0.4808 | -0.0272 [-0.0440, -0.0114] | NO-GO |
 | 12-04 | JESTR A0 MassSpecGym inter_mlp2 w0.25 vs B0 | FRESHDEV top-60 (300) | MRR@25 W_COMP |  →  | +0.0033 [-0.0009, +0.0076] | NO-GO (CI incl 0; ~0 vs B1) |
 | 12-04 | Recall: truth in candidates (COCONUT+PubChem@300) | TIMSDEV (110) | recall |  → 0.9818 | +0.0000 | ranking is the bottleneck |
+| 12-03 | Fragment bond-cut/neutral-loss residual (issue #45), class 3 | non-MSG exact-key (108) | MRR@25 | 0.2315 → 0.2301 | -0.0014 [-0.0135, +0.0073] | NO_GO_DEV (CI95 shown; class2 -0.0149; shuffled control better); Colab=Kaggle GPU parity |
 
 ## Leaderboard (public)
 

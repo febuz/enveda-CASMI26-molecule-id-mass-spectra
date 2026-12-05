@@ -201,5 +201,20 @@
   "window": "",
   "score": 0.325,
   "verdict": "NO-GO (-0.046 vs V27f 0.371); #15 closed"
+ },
+ {
+  "kind": "screen",
+  "date": "12-03",
+  "id": "Fragment bond-cut/neutral-loss residual (issue #45), class 3",
+  "panel": "non-MSG exact-key",
+  "n": 108,
+  "metric": "MRR@25",
+  "base": 0.2315,
+  "value": 0.2301,
+  "delta": -0.0014,
+  "lo90": -0.0135,
+  "hi90": 0.0073,
+  "verdict": "NO_GO_DEV (CI95 shown; class2 -0.0149; shuffled control better); Colab=Kaggle GPU parity",
+  "ref": "#45"
  }
 ]
