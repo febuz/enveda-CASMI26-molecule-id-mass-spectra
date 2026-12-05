@@ -50,7 +50,13 @@ def main():
     excl_plain = set(json.loads(Path(a.manifest).read_text())) | set(pl.read_parquet(a.freshdev, columns=['key'])['key'].to_list()) \
         | {k[:14] for k in json.loads(Path(a.npdev).read_text())}
     usmi = sorted(set(s for s in meta['normalized_smiles'].to_list() if s))
-    with Pool(os.cpu_count()) as p: mk = dict(zip(usmi, p.map(ident, usmi, chunksize=2000)))
+    # metric-key cache (05-12, 'be 10x faster'): keyed by the train.parquet sha256, so a changed train file recomputes
+    tsha = hashlib.sha256(Path(a.train).read_bytes()).hexdigest(); cache = Path(a.train).with_name(f'metric_keys_{tsha[:16]}.parquet')
+    if cache.exists():
+        c = pl.read_parquet(cache); mk = dict(zip(c['smiles'].to_list(), c['mkey'].to_list())); log(stage='metric_key_cache', hit=True, n=len(mk))
+    else:
+        with Pool(os.cpu_count()) as p: mk = dict(zip(usmi, p.map(ident, usmi, chunksize=2000)))
+        pl.DataFrame({'smiles': list(mk), 'mkey': list(mk.values())}).write_parquet(cache); log(stage='metric_key_cache', hit=False, n=len(mk))
     meta = meta.with_columns(pl.col('normalized_smiles').replace_strict(mk, default=None).alias('mkey'))
     excl_metric = set(meta.filter(pl.col('inchikey14').is_in(sorted(excl_plain)))['mkey'].drop_nulls().to_list())
     n0 = meta.height
