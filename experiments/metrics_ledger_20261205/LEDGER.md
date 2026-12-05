@@ -34,3 +34,4 @@ Base: V33a public **0.385**. Robust = paired-bootstrap 90% CI excludes 0 (screen
 | date | model | step | metric | train | validation | gap % | note |
 |---|---|---|---|---|---|---|---|
 | 12-05 | engine 2 FPNet single (codex) | 18000 | BCE (train loss @19000 / dev-BCE @18000) | 0.1061 | 0.1341 | +26.4 | run stopped at 19.1k on fp16 overflow; fixed (#59) |
+| 12-05 | FraGNNet own pilot (2k ids, 10 epochs, A100 309 s) | 569 | spectrum CE loss (val cos@0.01 = 0.441) | 0.0156 | 0.1656 | +961.5 | gap +962%: overfits on 2k identities -> scale data (264k eligible); MassSpecGym FraGNNet ref cos ~0.52 |

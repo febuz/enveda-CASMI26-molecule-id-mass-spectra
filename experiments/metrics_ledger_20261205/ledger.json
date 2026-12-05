@@ -216,5 +216,15 @@
   "hi90": 0.0073,
   "verdict": "NO_GO_DEV (CI95 shown; class2 -0.0149; shuffled control better); Colab=Kaggle GPU parity",
   "ref": "#45"
+ },
+ {
+  "kind": "training",
+  "date": "12-05",
+  "id": "FraGNNet own pilot (2k ids, 10 epochs, A100 309 s)",
+  "step": 569,
+  "metric": "spectrum CE loss (val cos@0.01 = 0.441)",
+  "train": 0.0156,
+  "val": 0.1656,
+  "note": "gap +962%: overfits on 2k identities -> scale data (264k eligible); MassSpecGym FraGNNet ref cos ~0.52"
  }
 ]
