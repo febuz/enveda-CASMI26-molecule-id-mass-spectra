@@ -159,6 +159,15 @@ def main():
     exec(c4_s[0], {}, ns_s)
     ns_s["source_registry"]["develuse/casmi26-msp-env"] = msp_entry
     c4_s[0] = "source_registry = " + repr(ns_s["source_registry"])
+    # Claude 05-12 (V39t v2): the in-run source-policy check must cover msp-env too. v1 added it to the registry and the
+    # kernel metadata but not to validate_sources(...), so the run never checked msp-env and the canonical guard rejects
+    # the logged policy (source_policy_matches_inputs).
+    i_vs = next(i for i, l in enumerate(c4_s) if l.startswith("source_policy_report = sp.validate_sources("))
+    head, rest = c4_s[i_vs].split("sp.validate_sources(", 1)
+    refs_list = eval(rest[:rest.index("]") + 1])
+    if "develuse/casmi26-msp-env" not in refs_list:
+        refs_list.insert(len(refs_list) - 1 if refs_list and str(refs_list[-1]).startswith("competition:") else len(refs_list), "develuse/casmi26-msp-env")
+    c4_s[i_vs] = head + "sp.validate_sources(" + repr(refs_list) + rest[rest.index("]") + 1:]
     c4_new = "\n".join(c4_s) + "\n"
     compile(c4_new, "cell4.py", "exec")
     nb["cells"][4]["source"] = c4_new.splitlines(keepends=True)
@@ -294,7 +303,7 @@ def main():
         "source_policy": "passed",
         "enable_gpu": True,
         "lb_window": [0.385, 0.435],
-        "builder": "gemini",
+        "builder": "claude", "takeover_of": "gemini", "version_note": "v2: in-run source policy covers msp-env",
     }
     (OUT_DIR / "build_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(json.dumps(manifest, indent=2))

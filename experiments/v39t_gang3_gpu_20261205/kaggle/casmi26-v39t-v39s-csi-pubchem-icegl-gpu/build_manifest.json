@@ -1,8 +1,8 @@
 {
   "candidate": "V39t-V39s-CSIPubChem-ICEGL-AS355-GPU",
   "kernel_slug": "casmi26-v39t-v39s-csi-pubchem-icegl-gpu",
-  "notebook_sha256": "4ace2e21806c8799033f691b76334edbcbc4f5289fd02eea8fe927ecd1255c48",
-  "generated_notebook_sha256": "4ace2e21806c8799033f691b76334edbcbc4f5289fd02eea8fe927ecd1255c48",
+  "notebook_sha256": "c81355f5f6cb565cd4577a3943d7b15484df2a37488431daf29746b3ec0a353e",
+  "generated_notebook_sha256": "c81355f5f6cb565cd4577a3943d7b15484df2a37488431daf29746b3ec0a353e",
   "driver_sha256": "638a6b362b6bd77c9b5405ac3113714048824c44ba8bfcebdda9361094d5885e",
   "cell5_manifest_casmi_final_sha256": "638a6b362b6bd77c9b5405ac3113714048824c44ba8bfcebdda9361094d5885e",
   "manifest_exact_match": true,
@@ -17,17 +17,5 @@
   ],
   "builder": "claude",
   "takeover_of": "gemini",
-  "original_builder": "gemini",
-  "takeover_authorization": "owner 05-12: \"Neem ook het werk over van antigravity\" / \"v39t reageert mogelijk niet, neem het gewoon over\"; codex ack #1675; announced #1673/#1680",
-  "takeover_evidence": "gemini builder reproduces nb 4ace2e21 byte-for-byte (TAKEOVER_CLAUDE.md, cfa86c9); notebook content unchanged",
-  "kernel_output_audit_claude": {
-    "status": "passed",
-    "molecules": 400,
-    "degraded": 0,
-    "gpu": true,
-    "csi_prior": "6f0e566d",
-    "ice_scored": "57807/57807",
-    "gl_scored": "57178/57178",
-    "submission_sha256": "9f166d779db95f5efc5f07265661084cabb9176955c8847a5698f784f567dbf7"
-  }
+  "version_note": "v2: in-run source policy covers msp-env"
 }
