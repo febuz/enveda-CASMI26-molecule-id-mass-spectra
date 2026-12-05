@@ -22,8 +22,12 @@ Owner, 05-12: "Dien de volgende serie submissies in om boven 0,4 te scoren". Wri
   * ΔLB vs 0.385 ≥ +0.004: keep and stack;
   * ΔLB ≤ −0.004: drop;
   * otherwise a tie, and the simpler version (V39s) wins.
-* **Execution check.** The fused `submission.csv` of the full V39w kernel must be byte-identical to the fused output that
-  the test kernel (`casmi26-v39w-engine2-dryrun`) produces from the V39s output. The V39s driver is deterministic.
+* **Execution check, in two stages** (fixed before any kernel ran):
+  * (a) the V39w `submission.main.csv` (the driver output before fusion) has the same sha256 as the V39s v1 submission;
+  * (b) the fused `submission.csv` has the same sha256 as the fused output of the dry-run kernel
+    (`casmi26-v39w-engine2-dryrun`), which runs the same engine-2 step on the V39s v1 output.
+  If (a) fails, (b) proves nothing about engine 2. In that case the dry-run kernel is rerun on the V39w kernel's own
+  `.main` files, and only a byte-identical result counts as passing the execution check.
 * **Expected value.** Engine 2 is strongly informative on dev, but it is a fingerprint model like the main FPNet-v7, so
   the gain on top of the main pipeline is uncertain. Earlier dev gains did not transfer (ICE+GL, CAS9, Pad57). This probe
   measures exactly that question.
