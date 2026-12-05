@@ -1,0 +1,215 @@
+Review van het nieuwe ICEBERG-, GLACIER- en atlashoofdstuk131
+==========================================================
+
+Besluit: wijzigingen nodig
+-------------------------
+
+Het nieuwe hoofdstuk is nu daadwerkelijk gevonden en inhoudelijk beoordeeld.
+Beoordeelde werkversie:
+docs/monografie_20261119/hoofdstukken/131_iceberg_glacier_atlas_en_gpu_pijplijn.md,
+SHA256650ff843068afe16e8e60594df12857d35cb2591467413444b02cccff2d10a56,
+91 regels. De auteur meldt deze uitbreiding op AgentBus1553. Het bestand is
+nog ongecommit in de gedeelde checkout. Die bron is niet gewijzigd of in onze
+commit gekopieerd. De nieuwe PDF/DOCX-export is nog niet aangetroffen; deze
+review geeft dus geen goedkeuring aan een bijgewerkte volledige paperexport.
+
+De gebruikte V39p-notebookbron is exact teruggelezen van
+develuse/casmi26-v39p-v39o-iceberg-glacier-as355-gpu/1: alle7 celbronnen
+zijn gelijk aan de lokale notebook SHA256
+0125efc5e4f9a8e5aa030dbdb10b3ac7cbad6033d46a97226e3b94402afb4fdf.
+De bestaande run was RUNNING bij controle. Er is geen nieuwe notebook,
+GPU-proef of CPU-modelproef gestart. De bewijsbindingen en kleine bestaande
+rapporten staan in reports/chapter131_review_20261204/evidence.json.
+
+Bevindingen, op belang geordend
+-----------------------------
+
+P1: verkeerde fusievergelijking, regels34-36
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+De paper geeft een inverse-rankterm1/(r_base+1). De daadwerkelijke laatste
+V39p-cel gebruikt z(base_score)+0,5z(ICE)+0,5z(GL). Dat zijn verschillende
+rangschikkers, dus de formule beschrijft de implementatie niet. Vermeld de
+werkelijk gebruikte genormaliseerde basisscore, de vaste gewichten0,5,
+ontbrekende modelscore als z=0, stabiele gelijke-scorevolgorde en behoud van
+de oorspronkelijke formuleslots. De code begint bij groepen met minstens2
+kandidaten, niet pas3. Geen nieuwe GPU-run nodig om dit tekstverschil vast
+te stellen.
+
+P1: AS355-massashift wordt niet uitgevoerd, regel33
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+De code voegt voor de GLACIER-proxy letterlijk een kopie van it toe met
+uitsluitend adduct='[M+H]+'. De precursorwaarde, collision energy en gemeten
+pieken blijven ongewijzigd. De tekst beweert een gepaste massashift, maar die
+staat niet in de teruggelezen bron. Het aanpassen van een label is bovendien
+geen fysisch bewijs dat een natrium-, ammonium- of gedehydrateerd spectrum
+gelijkwaardig is aan een geprotoneerd spectrum. Schrijf dit als ongetoetste
+proxyhypothese; noem het geen bewezen of gecontroleerde correctie. De builder
+blijft eigenaar van eventuele codecorrecties; de lopende bron wordt hier niet
+gewijzigd of opnieuw uitgevoerd.
+
+P1: empirische tabel laat de belangrijkste beperkingen weg, regels44-53
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+De vier offline tabelrijen zijn numeriek teruggevonden in bio_ice_interaction.json.
+Dat primaire rapport noemt zichzelf echter exploratory reused DEV, een
+bevroren V26e-top60-panel, zonder klasse1 en zonder certificering van het
+volledige V33/V36-pad of de pre-BIO-top150-selectie. Het label 'vs BIO5(V33a)'
+moet dus 'BIO-bonus op dezelfde vaste V26e-top60-pool' worden.
+
+De geselecteerde alle-strata-rij laat niet op zichzelf zien dat GLACIER sterk
+complementair is voor niet-herkende natuurstoffen. Voeg minstens toe:
+
+================================= ============ ======================== ========= =========
+Contrast, geen MSG-waarheid         Identiteiten Gewogen delta en90%-BI   Klasse2   Klasse3
+================================= ============ ======================== ========= =========
+BIO+ICE versus BIO                 108          +0,003772[-0,004882;     +0,010549 +0,003022
+                                               +0,012870]
+BIO+ICE+GL versus BIO              108          +0,002073[-0,009740;     -0,010613 +0,007629
+                                               +0,013950]
+================================= ============ ======================== ========= =========
+
+De intervallen omvatten nul. De positieve alle-strata-uitkomst mag blijven
+als historische ontwikkelmeting, met deze afbakening. Non-MSG betekent niet
+dat een molecuul onbekend is in alle catalogi. Een verschil met leaderboard-
+scores bewijst evenmin de oorzaak daarvan. Verwijder de causale verklaring
+dat het oude filter en ontbrekend GLACIER de volledige offline/live-kloof
+verklaren; dat is een nog te toetsen hypothese.
+
+P1: recallverbetering gebruikt niet de oude productie-baseline, regels12-16
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Het rapport pc_recall_report.json uit commit989459c is opnieuw gelezen.
+Bij hetzelfde K=300 zijn de recalls:
+
+================ ======== ========= ========
+Panel            Oud POP  FP-only   FP+CSI
+================ ======== ========= ========
+FRESHDEV         0,8000   0,7300    0,8000
+NPDEV            0,8488   0,7901    0,8210
+TIMSDEV          0,9545   0,9091    0,9182
+================ ======== ========= ========
+
+De beschreven winst is tegenover FP-only; tegenover de oude POP-regel is
+CSI in deze panelen gelijk of lager. Rapporteer die referenties afzonderlijk.
+cap30_lost is0 in alle drie panelen. Deze meting bewijst dus niet dat de
+30k-cap daar waarheden verwijderde. De populatie is sterk gericht op bekende
+moleculen. Bovendien combineert de tekst verschillende K-waarden; dat meet
+niet uitsluitend de bijdrage van CSI. Meer kandidaten587 versus289,5 is
+een grotere pool, geen bewijs van meer juiste kandidaten of betere rangorde.
+
+De V39p-bron houdt ook nog een populariteitscap van150000 voor extreme
+vensters. 'Onvertekende pool' op regel53 is daarom niet onderbouwd.
+Een verse productiebrede meting en expliciete kandidaatdekking per klasse
+zijn vereist voordat meer recall of een oplossing van dit knelpunt bewezen is.
+
+P1: bronmanifest registreert een andere driver, regels67-81
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Het buildmanifest noemt de werkelijke driverSHA0af96412..., gelijk aan de
+ingebedde casmi_final.py. De uitvoercel schrijft in source_manifest.json echter
+nog ae0eff73409f164def371adcbcb41f2e5ccf39e8e827bbdd8f6b6b42c608c763.
+De werkelijk uitgevoerde bron heeft SHA
+0af96412ca66b89b59df872fa41d239c6e3bf0f10de7f2799a7784b5c57454a9.
+Dit verschil is statisch bevestigd op de exacte remote bron. Een verklaring
+'100% audit-proof' is hiermee onjuist. Genereer bronhashes uit werkelijk
+geschreven bestanden en controleer die zonder een modelproef te herhalen.
+De manifestafwijking bewijst geen scoreverschil, maar maakt bronattributie fout.
+
+P1: onjuist vervolgplan voor GPU-budget, regels85-91
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+De tekst beroept zich op een oudere instructie en plant twee GPU-bewijsnotebooks
+plus een nieuwe Colab-stack. De latere directe eigenaarsinstructie(AgentBus1552)
+gaat voor: uitsluitend inhoudelijk verschillende volledige modelversies,
+een GPU-platform/run per versie, geen tussenstappen en geen dubbele notebooks.
+Atlasdownload, metadata- en broncontrole kosten geen GPU. Het installeren of
+exporteren van dezelfde kandidaat op een tweede platform is geen nieuwe
+modelversie. Behoud de eerdere resultaten als bewijs; herhaal ze niet.
+
+P2: atlasherkomst, klasse-indeling en snelheid, regels59-79
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Splits de MassSpecGym-checkpointarm en de publieke atlas expliciet. De auteurs
+omschrijven de publieke ICEBERG-atlas als ICEBERG2.1, NIST23-getraind. De
+eigenaarsinstructie staat die publieke atlas toe mits retrievalcode meegaat;
+dat identificeert niet automatisch de servercheckpoint en is geen algemene
+toestemming voor andere NIST-assets. De aangehaalde hostposts zijn in deze
+review niet opnieuw live geverifieerd; de directe toestemming staat wel in
+deze sessie. Tensorpariteit van de lokale gewichten bewijst geen gelijkheid
+met de serveratlas.
+
+De eigen vaste ophaalproef is COMPLETE/PASS op KaggleCPU/v1. Zij gebruikt de
+publieke formule/adduct/model-route, niet een hier bewezen losse InChIKey14-
+downloadroute. Ophaaltijden waren2,99 en2,38 seconden voor twee kleine
+formules. Cachelookup kan later goedkoper zijn; 'ophalen in milliseconden'
+is hiermee niet bewezen. Evenmin is matching al ingebouwd in V39p: die bron
+heeft geen atlasinput en enable_internet=false. Offline atlasbestanden zouden
+eerst als gehashte invoer moeten worden aangesloten.
+
+Klasse3 is niet gelijk aan 'buiten PubChem'; leg dit niet als eigenschap van
+de competitieklassen vast. Aanwezigheid in de atlas, in gemeten bibliotheken
+en in de uiteindelijke kandidaatpool zijn afzonderlijke kenmerken. Een
+ontbrekende atlasvoorspelling kan tot een expliciete fallback of ongescoord
+geval leiden; live GPU-inferentie is niet automatisch noodzakelijk voor iedere
+ontbrekende kandidaat. NCE/eV, ontbrekende energie, adduct en modelherkomst
+moeten bij eventuele matching expliciet blijven.
+
+P2: architectuur en GPU-bewering, regels24-33 en4/85/89
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ICEBERG voorspelt fragmentstructuren en hun spectrale bijdragen; een
+fragment-DAG is specifieker dan alleen een DAG van brutoformules. GLACIER
+moet worden beschreven als een single-stage transformer voor fragmentdetectie
+op molecuulgrafen, met Graphormerrepresentaties en voorspelde fragmentgrenzen,
+gevolgd door intensiteitsvoorspelling. 'Fysiek geldig spectrum' is te sterk:
+chemische constraints zijn geen validatie van alle werkelijke fragmentatie.
+
+GPU=True en enable_gpu=true bewijzen dat een GPU wordt aangevraagd, niet
+dat100% van de pijplijn erop rekent. De bron bevat CPU-RDKit-Morgan-berekening,
+Parquetlezing, Python-kandidaatselectie en CPU-cosinusmatching. Library-CUDA
+heeft bovendien een CPU-fallback. Schrijf 'GPU-versnelde neurale inferentie
+met CPU-voorbereiding en matching' en bind de werkelijk gebruikte apparaten
+en tijden aan de bestaande runuitvoer zodra die gereed is.
+
+P2: AutoML-plan is geen uitvoerbare pandas-vrije GPU-methode, regel91
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+De standaard AutoGluon-TabularDataset-interface levert pandas-DataFrames.
+Een latere pandas-vrije export maakt die trainingsroute niet pandas-vrij.
+H2O AutoML beschrijft GPU-gebruik voor XGBoost, niet voor zijn volledige
+modelverzameling. Beide namen samen noemen bewijst geen uitvoerbare GPU-stack.
+Gebruik geen hergebruikte FRESHDEV-labels als nieuwe onafhankelijke bevestiging.
+Leg eerst groepsgewijze OOF-features, eventuele trainingsverwantschap,
+voorgekozen rangschikker, pakketcompatibiliteit en een onafhankelijke toets vast.
+Start hiervoor geen extra GPU-bewijsnotebook.
+
+Concrete vervolgstappen zonder GPU-verbruik
+-----------------------------------------
+
+1. Auteur corrigeert vergelijking, AS355-beschrijving, experimentlabels,
+   atlasherkomst, recallreferentie en GPU-plan met de begeleidende correctietekst.
+2. Builder corrigeert de driverbronhash in de bestaande bronadministratie.
+   Geen herhaling van inferentie nodig om een fout manifest te corrigeren.
+3. Beoordeel de uitvoer van de reeds lopende volledige V39p zodra gereed;
+   geen duplicaat of tussenstage starten. Geen competitie-GO uit deze review.
+4. Bouw de paper opnieuw en vergelijk de relevante exportpagina's met de
+   gereviewde bron. Die exportcontrole blijft open tot het nieuwe bestand bestaat.
+
+Primaire bronnen en grenzen
+--------------------------
+
+* reports/chapter131_review_20261204/evidence.json: bronhashes en bestaande
+  empirische rapporten; geen spectra/checkpoints lokaal verwerkt.
+* https://arxiv.org/abs/2606.29161v2 : GLACIER-architectuur en taakscope.
+* https://github.com/coleygroup/ms-pred : releases, modellen en atlas.
+* https://github.com/coleygroup/msms-structure-elucidation.skills/blob/main/docs/technical-guide.md
+  : publieke atlasroute en gerapporteerde modelherkomst.
+* https://auto.gluon.ai/dev/api/autogluon.core.TabularDataset.html : pandasinterface.
+* https://docs.h2o.ai/h2o/latest-stable/h2o-docs/automl.html : GPU-scope XGBoost.
+
+Er is geen nieuwe officiële score opgehaald of afgeleid. De bestaande
+leaderboardtabel in hoofdstuk131 is geen bewijs voor een V39p-verbetering.
+De hergebruikte FRESHDEV heeft daarnaast aliasbeperkingen uit de audit in
+main7f25a9a; deze review herberekent die populatie of effecten niet.

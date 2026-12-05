@@ -1,0 +1,26 @@
+Changes: 55 files, 174 symbols
+Affected processes: 3
+Risk level: medium
+
+Changed symbols:
+  undefined BASE → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined ROOT → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined row → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined report → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined profile → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined assets → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined slug → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined setup → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined relative → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined target → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined invoke → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined cells → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined meta → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined lock → experiments/approved_inputs_20261203/build_notebooks.py
+  undefined wheel → experiments/approved_inputs_20261203/build_notebooks.py
+  ... and 159 more
+
+Affected execution flows:
+  • Main → Metric_key (4 steps) — changed: main, _add, hits, metric_key
+  • Main → Digest (3 steps) — changed: main, file, digest
+  • Main → Spectral_cosine (3 steps) — changed: main, hits, spectral_cosine

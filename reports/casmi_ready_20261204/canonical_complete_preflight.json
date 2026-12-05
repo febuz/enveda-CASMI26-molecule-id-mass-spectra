@@ -1,0 +1,447 @@
+{
+  "utc": "2026-12-03T23:13:49.028397+00:00",
+  "agent": "codex",
+  "label": "V39j-V33a-VT-Frozen-Sources",
+  "kernel": "develuse/casmi26-v39j-v33a-vt-frozen-sources",
+  "kernel_version": 2,
+  "notebook_sha256": "41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533",
+  "checks": {
+    "commit_mode": true,
+    "winner_logged": true,
+    "done_passed": true,
+    "all_molecules": true,
+    "no_degraded_fallback": true,
+    "no_full_limit": true,
+    "own_prior_loaded": true,
+    "no_pandas": true,
+    "no_traceback": true,
+    "zero_trust_guard": true,
+    "source_policy_passed": true,
+    "no_third_party_dataset": true,
+    "source_policy_matches_inputs": true,
+    "output_ids_match_official_sample": true,
+    "output_detail_matches_csv": true,
+    "output_smiles_valid_rdkit_2026_03_3": true,
+    "output_metric_keys_unique": true,
+    "output_candidate_counts_1_to_25": true,
+    "output_hash_matches_kernel_audit": true,
+    "output_audit_passed": true,
+    "output_no_degraded_fallback": true,
+    "output_no_full_limit": true,
+    "output_source_policy_passed": true,
+    "kernel_output_audit_complete": true,
+    "daily_quota_available": false,
+    "no_duplicate_submission": true,
+    "builder_matches_submitter": true,
+    "reviewer_not_submitter": true,
+    "bus_claim_verified": true
+  },
+  "contingency_details": {
+    "duplicate": {
+      "local_receipt_duplicates": [],
+      "live_kaggle_duplicates": []
+    },
+    "builder": {
+      "submitter": "codex",
+      "builder": "codex",
+      "builder_source": "build_manifest.json:builder",
+      "via_handoff": false
+    },
+    "reviewer": {
+      "submitter": "codex",
+      "reviewer_conflict": null
+    },
+    "bus_claim": {
+      "latest_claim": {
+        "offset": 1455,
+        "ts": "2026-12-03T18:42:28Z",
+        "age_minutes": 271.35
+      },
+      "min_wait_minutes": 10.0,
+      "wait_satisfied": true,
+      "objections_after_claim": []
+    }
+  },
+  "runtime_projection": {
+    "available": true,
+    "accelerator": "CPU (9h wall-clock limit)",
+    "commit_seconds": 5342.0,
+    "commit_hours": 1.48,
+    "commit_molecules": 400,
+    "est_s_per_mol": 13.22,
+    "max_full_molecules_before_7p5h_budget": 2038,
+    "max_molecules_before_9h_hard_limit": 2447,
+    "tail_fallback_risk_at_1000_mols": false,
+    "projections": {
+      "400": {
+        "est_hours": 1.48,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "600": {
+        "est_hours": 2.22,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "800": {
+        "est_hours": 2.95,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1000": {
+        "est_hours": 3.69,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1200": {
+        "est_hours": 4.42,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      },
+      "1500": {
+        "est_hours": 5.52,
+        "within_7p5h_full": true,
+        "within_9h_hard": true
+      }
+    }
+  },
+  "done_report": {
+    "t": 5342,
+    "stage": "done",
+    "status": "passed",
+    "molecules": 400,
+    "degraded": 0,
+    "full_limit": 0,
+    "winner": "R+fp",
+    "w_pop": 0.15,
+    "pop_keys": 724680,
+    "expansion_products": 2764724,
+    "expansion_median_per_molecule": 245.0,
+    "expansion_gated_molecules": 0,
+    "pubchem_median_per_molecule": 289.5,
+    "t2_median_per_molecule": 0.0,
+    "gpu": false,
+    "ranker_mode": "E5_specR4",
+    "fpnet_use_tf_mlp_mean": true,
+    "csi_logodds_blend": 0.5,
+    "lowrisk_approved_integration": true,
+    "extlib_cleared": {
+      "fired": 0,
+      "moved": 0,
+      "inserted": 0,
+      "already_rank1": 0,
+      "protected": 0,
+      "no_key": 0,
+      "loaded": 307836,
+      "sources": {
+        "massbank_rows_total": 139744,
+        "massbank_sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+        "massbank": 113686,
+        "gnps_rows_total": 198581,
+        "gnps_nist14_matches_cleared_763616": 0,
+        "gnps_excluded_by_allowlist": 510,
+        "gnps": 198071
+      }
+    },
+    "foldsafe_fpnet": {
+      "folds_loaded": [
+        "fpnet_fold0.pt",
+        "fpnet_fold1.pt",
+        "fpnet_fold2.pt",
+        "fpnet_fold3.pt",
+        "fpnet_fold4.pt"
+      ],
+      "mols_scored": 103,
+      "skipped_lock": 297,
+      "w": 0.55
+    },
+    "vt_tier": {
+      "mols_hit": 400,
+      "total_added": 15317,
+      "capped": 169
+    },
+    "overlay_764460_clean": {
+      "applied": 400,
+      "r1_promoted": 1,
+      "r2_25_reordered": 400
+    },
+    "csi_prior": {
+      "status": "computed",
+      "source": "competition training library refs.parquet",
+      "source_sha256": "e5a44c9054c255a75945aed489f344df8211a0bddec6131aaf61e7cc8ba0f67e",
+      "eligible_unique_smiles": 276605,
+      "selected_smiles": 25000,
+      "valid_rdkit_molecules": 25000,
+      "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+      "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+      "prior_dtype": "float64",
+      "fingerprint": "Morgan radius=2 fpSize=4096",
+      "smoothing_alpha": 1.0,
+      "seed": 42,
+      "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+      "blend": 0.5
+    },
+    "h2e_ens_spec": false,
+    "bio5_11100": true,
+    "bio5_w": 0.28,
+    "pandas_imported": false,
+    "input_repairs": 0,
+    "submission_sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
+    "seconds": 5342.202433066,
+    "fast_v2_exact": true
+  },
+  "kernel_output_audit": {
+    "downloaded_files": [
+      "approved_source_hashes.json",
+      "casmi26-v39j-v33a-vt-frozen-sources.log",
+      "molecule_detail.jsonl",
+      "source_manifest.json",
+      "source_policy_report.json",
+      "submission.csv",
+      "submission_audit.json"
+    ],
+    "submission_sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
+    "official_sample_ids": 400,
+    "output_rows": 400,
+    "detail_rows": 400,
+    "candidate_count_min": 25,
+    "candidate_count_max": 25,
+    "rdkit_version": "2026.03.3",
+    "submission_audit": {
+      "status": "passed",
+      "molecules": 400,
+      "degraded": 0,
+      "full_limit": 0,
+      "winner": "R+fp",
+      "w_pop": 0.15,
+      "pop_keys": 724680,
+      "expansion_products": 2764724,
+      "expansion_median_per_molecule": 245.0,
+      "expansion_gated_molecules": 0,
+      "pubchem_median_per_molecule": 289.5,
+      "t2_median_per_molecule": 0.0,
+      "gpu": false,
+      "ranker_mode": "E5_specR4",
+      "fpnet_use_tf_mlp_mean": true,
+      "csi_logodds_blend": 0.5,
+      "lowrisk_approved_integration": true,
+      "extlib_cleared": {
+        "fired": 0,
+        "moved": 0,
+        "inserted": 0,
+        "already_rank1": 0,
+        "protected": 0,
+        "no_key": 0,
+        "loaded": 307836,
+        "sources": {
+          "massbank_rows_total": 139744,
+          "massbank_sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+          "massbank": 113686,
+          "gnps_rows_total": 198581,
+          "gnps_nist14_matches_cleared_763616": 0,
+          "gnps_excluded_by_allowlist": 510,
+          "gnps": 198071
+        }
+      },
+      "foldsafe_fpnet": {
+        "folds_loaded": [
+          "fpnet_fold0.pt",
+          "fpnet_fold1.pt",
+          "fpnet_fold2.pt",
+          "fpnet_fold3.pt",
+          "fpnet_fold4.pt"
+        ],
+        "mols_scored": 103,
+        "skipped_lock": 297,
+        "w": 0.55
+      },
+      "vt_tier": {
+        "mols_hit": 400,
+        "total_added": 15317,
+        "capped": 169
+      },
+      "overlay_764460_clean": {
+        "applied": 400,
+        "r1_promoted": 1,
+        "r2_25_reordered": 400
+      },
+      "csi_prior": {
+        "status": "computed",
+        "source": "competition training library refs.parquet",
+        "source_sha256": "e5a44c9054c255a75945aed489f344df8211a0bddec6131aaf61e7cc8ba0f67e",
+        "eligible_unique_smiles": 276605,
+        "selected_smiles": 25000,
+        "valid_rdkit_molecules": 25000,
+        "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+        "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+        "prior_dtype": "float64",
+        "fingerprint": "Morgan radius=2 fpSize=4096",
+        "smoothing_alpha": 1.0,
+        "seed": 42,
+        "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+        "blend": 0.5
+      },
+      "h2e_ens_spec": false,
+      "bio5_11100": true,
+      "bio5_w": 0.28,
+      "pandas_imported": false,
+      "input_repairs": 0,
+      "submission_sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
+      "seconds": 5342.202433066,
+      "fast_v2_exact": true
+    },
+    "source_policy": {
+      "source_policy": "passed",
+      "registry_sha256": "660ce58adf6cd5eeac08bdaa633d9f09002f082e3a1292dfefa867ffa2a91a4d",
+      "checked_sources": [
+        "competition:enveda-CASMI26-molecule-id-mass-spectra",
+        "develuse/casmi26-audit-v4-analysis",
+        "develuse/casmi26-audit-v4-np-train",
+        "develuse/casmi26-bio5-m234-evidence",
+        "develuse/casmi26-canonical-structure-cache",
+        "develuse/casmi26-ensemble-assets",
+        "develuse/casmi26-fpnet-foldsafe-v5",
+        "develuse/casmi26-fpnet-foldsafe-v5-tf",
+        "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+        "develuse/casmi26-fragment-ablation-and-audit",
+        "develuse/casmi26-fresh-np-manifest",
+        "develuse/casmi26-h1b-nplike-llr",
+        "develuse/casmi26-h2e-rkfix",
+        "develuse/casmi26-h2g-regularized-ranker",
+        "develuse/casmi26-library-asset",
+        "develuse/casmi26-np-expansion-full",
+        "develuse/casmi26-own-prior-fast",
+        "develuse/casmi26-own-pubchem",
+        "develuse/casmi26-quantized-np-library",
+        "develuse/casmi26-v4-identity-list",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "ishankarnick/casmi26-vtpid",
+        "metric/rdkit-2026-3-3-wheel",
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "source:coconut",
+        "source:pubchem",
+        "source:vt-mit-build-code",
+        "source:vt-upstream-structures",
+        "taeyangg4/casmi26-extlib-gnps-full"
+      ],
+      "scope": "declared lineage only; asset bytes and unknown historical exposure require separate audits"
+    }
+  },
+  "inputs": [
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "develuse/casmi26-ensemble-assets",
+    "taeyangg4/casmi26-extlib-gnps-full",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+    "ishankarnick/casmi26-vt0",
+    "ishankarnick/casmi26-vtlp",
+    "ishankarnick/casmi26-vtpid",
+    "metric/rdkit-2026-3-3-wheel",
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-library-asset",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-np-expansion-full",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-h2e-rkfix",
+    "develuse/casmi26-bio5-m234-evidence",
+    "develuse/casmi26-h2g-regularized-ranker"
+  ],
+  "submissions_today_before": 5,
+  "predicted_public_lb_window": [
+    0.35,
+    0.43
+  ],
+  "third_party_inputs": {
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+      "licence": "CC BY-NC-SA 4.0; CC-*-ND records excluded",
+      "use": "external spectral library (rank-1 overlay)",
+      "conditions": [
+        "no build script bundled: keep our own rebuild script for audit",
+        "notebook asserts file sha256"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+      ]
+    },
+    "taeyangg4/casmi26-extlib-gnps-full": {
+      "licence": "CC BY-NC-SA 4.0 (record-level licence/provenance; BUILD.json, SHA256SUMS)",
+      "use": "external spectral library (rank-1 overlay)",
+      "conditions": [
+        "drop the 117 GNPS-NIST14-MATCHES rows (owner 03-12, although host 760376/763616 permit them)",
+        "notebook asserts the sha256 of every file it reads"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+        "763616: GNPS-NIST14-MATCHES allowed"
+      ]
+    },
+    "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+      "licence": "per dataset card",
+      "use": "fold-safe FPNet checkpoints (make_split.py, train_fivefold.py included)",
+      "conditions": [
+        "only after own evaluation; notebook asserts file sha256"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+      ]
+    },
+    "ishankarnick/casmi26-vt0": {
+      "licence": "per dataset card; code ishankarnick/casmi26-vt-training-code (MIT)",
+      "use": "virtual natural-product candidate tier (47.7M)",
+      "conditions": [
+        "upstream inputs casmi26-v2-pool, casmi26-v4b-models, pubchem-popularity-prior, panel benchmark documented in the source registry",
+        "notebook asserts file sha256"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+        "762314 Q6 unanswered on 03-12"
+      ]
+    },
+    "ishankarnick/casmi26-vtlp": {
+      "licence": "per dataset card; code casmi26-vt-training-code (MIT)",
+      "use": "learned prior over the virtual tier",
+      "conditions": [
+        "as vt0"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required",
+        "762314 Q6 unanswered on 03-12"
+      ]
+    },
+    "ishankarnick/casmi26-vtpid": {
+      "licence": "per dataset card; code casmi26-vt-training-code export_pid.py (MIT)",
+      "use": "parent structures of the virtual tier",
+      "conditions": [
+        "as vt0"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12) \"is now allowed\"",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+      ]
+    },
+    "metric/rdkit-2026-3-3-wheel": {
+      "licence": "RDKit BSD",
+      "use": "RDKit 2026.03.3 wheel installer",
+      "conditions": [
+        "version must equal 2026.03.3"
+      ],
+      "decision": "owner 03-12 (AUDIT 912e90f; guard route: allowlist, AskUserQuestion 03-12)",
+      "host": [
+        "760376 (Marie Killian): public datasets/checkpoints allowed if rule-compliant; code + data to reproduce all parts required"
+      ]
+    }
+  },
+  "authorized_by": "continueer de casmi competitie",
+  "award_claim": false,
+  "source_policy_snapshot_comparison": null
+}

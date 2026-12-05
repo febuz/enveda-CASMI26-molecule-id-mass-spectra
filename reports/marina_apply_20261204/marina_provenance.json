@@ -1,0 +1,39 @@
+{
+  "status": "PREPARED",
+  "record": 23467495,
+  "doi": "10.5281/zenodo.23467495",
+  "license": "CC BY-NC 4.0",
+  "attribution": "Tong et al., MARINA dataset, benchmark and checkpoints",
+  "source_url": "https://zenodo.org/records/23467495/files/MARINA-DB-raw.zip?download=1",
+  "source_archive_sha256_verified": "12087760193b0fe107eb123046c53da2deea15695c28167d4e736665a7863c1a",
+  "source_bytes": 1089709776,
+  "database_sha256": "7d45a96f8d4b6848add1226dcb970be21275dc5d890366e688642b017a6bde40",
+  "counts": {
+    "[M+H]+": {
+      "source_rows": 470897,
+      "indexed": 470897
+    },
+    "[M-H]-": {
+      "source_rows": 470897,
+      "indexed": 470897
+    }
+  },
+  "invalid_structures": 0,
+  "raw_record_fields": {
+    "[M+H]+": [
+      "SMILES",
+      "peaks"
+    ],
+    "[M-H]-": [
+      "SMILES",
+      "peaks"
+    ]
+  },
+  "collision_energy_policy": "CE-agnostic auxiliary similarity; no energy equivalence claimed",
+  "synthetic_spectra": true,
+  "spectral_predictor_reported_by_authors": "ICEBERG 2.1",
+  "runtime_seconds": 1129.982732871,
+  "prepared_utc": "2026-12-04T16:21:32.313347+00:00",
+  "gpu_used": false,
+  "official_submission": false
+}

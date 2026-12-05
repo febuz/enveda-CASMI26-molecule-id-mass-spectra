@@ -1,0 +1,34 @@
+{
+  "kernel": "develuse/casmi26-approved-source-contracts",
+  "version": 3,
+  "status": "COMPLETE",
+  "source_cells_match": true,
+  "local_raw_sha256": "e7ab23d890d937e642c5afa7ccf306843d628e9842dff8285c1929b0830b6202",
+  "functional": {
+    "status": "passed",
+    "checks": [
+      "frozen-byte inference",
+      "final CSV/detail/hash agreement",
+      "metric identity deduplication",
+      "changed source rejection",
+      "one-to-one spectral normalization",
+      "MassBank source commit lock",
+      "MassBank ND exclusion",
+      "MassBank provenance and fingerprints"
+    ],
+    "quality_status": "not_evaluated",
+    "fixtures": "one published MassBank self-match plus synthetic records; not holdout performance"
+  },
+  "additional": {
+    "actual_gnps_self_match": "passed",
+    "empty_collision_energy": "passed",
+    "quality_status": "not_evaluated"
+  },
+  "new_candidate": {
+    "new_candidate_enters_full_top25": "passed",
+    "candidate_count": 26,
+    "quality_status": "synthetic contract only"
+  },
+  "quality_status": "not_evaluated",
+  "colab_tested": false
+}

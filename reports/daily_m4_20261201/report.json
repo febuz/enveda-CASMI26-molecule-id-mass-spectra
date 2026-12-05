@@ -1,0 +1,155 @@
+{
+  "utc": "2026-12-01T14:12:10.469454+00:00",
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "rdkit": "2026.03.3",
+  "polars": "1.33.1",
+  "pandas_available": false,
+  "pandas_imported": false,
+  "script_sha256": "627db6077d01c95b72ee1ba7ede6bdd5afc2b762fca59268d94a56548bdb1c11",
+  "archive_sha256": "3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8",
+  "normalized_input_sha256": "b5f54a3b4bde304fa86305a037683b48076170200c8e6be6cfe2e2bc8ef2d8f2",
+  "compound_pathway_sha256": "b9cf6fd3d879f2152d23ce14e92274a045e56eda1cb27fa52789387af86b4d1f",
+  "source_rows": 9839,
+  "metric_identities": 9005,
+  "multi_source_metric_groups": 603,
+  "source_id_fold_control": {
+    "metric_identities_crossing_folds": 493,
+    "definition": "SHA256 source ID folds; not a reproduction of author pair CV"
+  },
+  "metric_groups_with_different_source_annotation_sets": 433,
+  "metric_groups_with_multiple_full_keys": 597,
+  "identity_pathway_edges": 126256,
+  "pathways": 4240,
+  "grouped_folds": [
+    {
+      "fold": 0,
+      "train_identities": 7189,
+      "excluded_identities": 1816,
+      "excluded_identities_in_training": 0,
+      "heldout_identity_pathway_edges": 23611,
+      "heldout_edges_without_training_support": 6,
+      "pathways_losing_all_support": 4
+    },
+    {
+      "fold": 1,
+      "train_identities": 7172,
+      "excluded_identities": 1833,
+      "excluded_identities_in_training": 0,
+      "heldout_identity_pathway_edges": 23834,
+      "heldout_edges_without_training_support": 13,
+      "pathways_losing_all_support": 9
+    },
+    {
+      "fold": 2,
+      "train_identities": 7206,
+      "excluded_identities": 1799,
+      "excluded_identities_in_training": 0,
+      "heldout_identity_pathway_edges": 23902,
+      "heldout_edges_without_training_support": 6,
+      "pathways_losing_all_support": 4
+    },
+    {
+      "fold": 3,
+      "train_identities": 7255,
+      "excluded_identities": 1750,
+      "excluded_identities_in_training": 0,
+      "heldout_identity_pathway_edges": 28921,
+      "heldout_edges_without_training_support": 11,
+      "pathways_losing_all_support": 5
+    },
+    {
+      "fold": 4,
+      "train_identities": 7198,
+      "excluded_identities": 1807,
+      "excluded_identities_in_training": 0,
+      "heldout_identity_pathway_edges": 25988,
+      "heldout_edges_without_training_support": 3,
+      "pathways_losing_all_support": 3
+    }
+  ],
+  "permutation_control": {
+    "seed": 20261201,
+    "changed_annotation_sets": 8996,
+    "pathway_global_support_preserved": true,
+    "identity_degree_distribution_preserved": true
+  },
+  "authors_source": {
+    "dataset.py": {
+      "sha256": "cf878ef6cf923bd930ec91d51c65ba47cb92e69474117d6ef7366b0d00cefef4",
+      "evidence_lines": {
+        "compounds_in_pathway =": [
+          67
+        ],
+        "compound_features.loc[compounds_in_pathway].sum()": [
+          68
+        ],
+        "unique_atom_colors = sorted(set(": [
+          39
+        ],
+        "max_compound_feature_values = compound_features.max()": [
+          92
+        ],
+        "bond_stereo=True, atom_stereo=True": [
+          173
+        ],
+        "feature_type='compound'": [
+          74
+        ],
+        "feature_type='pathway'": [
+          73
+        ]
+      }
+    },
+    "base_model.py": {
+      "sha256": "d064e17af479384ae7a27e187f14168898d1a0d5cde65dd40d371bc7267fb221",
+      "evidence_lines": {
+        "ms.StratifiedShuffleSplit(": [
+          275
+        ],
+        "random_state=np.random.RandomState()).split(self.labels, self.labels)": [
+          276
+        ],
+        "feature_type='compound'": [
+          197
+        ],
+        "feature_type='pathway'": [
+          194
+        ]
+      }
+    },
+    "mlp_predictor.py": {
+      "sha256": "7055266dbe1c575cde19901e5073d785920ab903c789647b9f43de11175ede17",
+      "evidence_lines": {
+        "left_features[left_indexes]": [
+          47
+        ]
+      }
+    }
+  },
+  "outputs_remote_only": {
+    "fold_training_pathway_support_research_only.parquet": {
+      "sha256": "47e20900c28b0e00fb30870d9b94cf8a7d62a612fc602ad0f529af47cdfe2285",
+      "bytes": 58757
+    },
+    "typed_identity_pathway_annotations_research_only.parquet": {
+      "sha256": "7a4e751331531ce45d9b821471cd060af1176ffd2c438e1ef522292650600077",
+      "bytes": 529289
+    }
+  },
+  "authors_code_executed": false,
+  "model_fit": false,
+  "casmi_labels_read": false,
+  "competition_redistribution_allowed": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "runtime_seconds": 2.083059770986438,
+  "limitations": [
+    "No MRR or candidate coverage measured",
+    "Alias annotation disagreements may reflect stereo-specific biology or annotation incompleteness",
+    "Union annotations are audit-only and not asserted biological equivalence",
+    "Train-only pathway support is not a discriminative query-candidate feature by itself",
+    "Author compound-pathway pair CV estimates a different task; no numerical reproduction",
+    "CASMI spectrum/library exclusions still require an explicit grouped OOF cohort manifest",
+    "Underlying rights remain unresolved; all derived annotations remain research-only"
+  ]
+}

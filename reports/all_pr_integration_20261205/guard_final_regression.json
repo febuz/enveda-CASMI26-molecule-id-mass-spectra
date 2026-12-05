@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "reviewer": "codex",
+  "proposal_author": "claude",
+  "bus_messages": 1685,
+  "changed_functions": [
+    "check_reviewer_separation"
+  ],
+  "unchanged_functions": 10,
+  "original_sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+  "patched_sha256": "c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e",
+  "positive_go_requirement": "unchanged; genuine independent exact-source GO remains mandatory in release callers",
+  "reviewer_did_not_modify_live_guard": true,
+  "no_submission_attempted_by_reviewer": true,
+  "results": {
+    "original:real_bus:claude": {
+      "ok": false,
+      "proof": {
+        "reason": "reviewer_cannot_submit_reviewed_notebook",
+        "submitter": "claude",
+        "reviewer_evidence": "agentbus:#1658"
+      }
+    },
+    "original:real_bus:codex": {
+      "ok": false,
+      "proof": {
+        "reason": "reviewer_cannot_submit_reviewed_notebook",
+        "submitter": "codex",
+        "reviewer_evidence": "agentbus:#1639"
+      }
+    },
+    "original:real_bus:gemini": {
+      "ok": false,
+      "proof": {
+        "reason": "reviewer_cannot_submit_reviewed_notebook",
+        "submitter": "gemini",
+        "reviewer_evidence": "agentbus:#1660"
+      }
+    },
+    "patched:real_bus:claude": {
+      "ok": true,
+      "proof": {
+        "submitter": "claude",
+        "reviewer_conflict": null
+      }
+    },
+    "patched:real_bus:codex": {
+      "ok": false,
+      "proof": {
+        "reason": "reviewer_cannot_submit_reviewed_notebook",
+        "submitter": "codex",
+        "reviewer_evidence": "agentbus:#1639"
+      }
+    },
+    "patched:real_bus:gemini": {
+      "ok": false,
+      "proof": {
+        "reason": "reviewer_cannot_submit_reviewed_notebook",
+        "submitter": "gemini",
+        "reviewer_evidence": "agentbus:#1660"
+      }
+    },
+    "actual_reports_builder": {
+      "ok": true,
+      "proof": {
+        "submitter": "claude",
+        "reviewer_conflict": null
+      }
+    },
+    "unknown_or_other_builder_still_blocked": true,
+    "report_evidence_still_blocks_even_builder": true,
+    "valid_handoff_does_not_override_real_reviewer": true,
+    "builder_ownership_fail_closed": true,
+    "unresolved_objection_still_blocks": true,
+    "claim_wait_still_enforced": true,
+    "duplicate_receipt_still_blocks": true
+  }
+}

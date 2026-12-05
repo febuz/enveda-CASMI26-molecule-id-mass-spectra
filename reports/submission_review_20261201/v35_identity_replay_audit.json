@@ -1,0 +1,508 @@
+{
+  "purpose": "Kaggle CPU audit of existing V35 predictions; exploratory, not confirmation.\n\nReproduce the production sample-standard-deviation z transform, count training\nmembership even when the truth is absent from top60, and bootstrap identities\njointly across classes. Fixed existing arms only; no weight or model fitting.\n",
+  "groups": 600,
+  "identities": 300,
+  "inference": "existing Colab predictions; no new generative model inference",
+  "selection_status": "exploratory audit on reused DEV; no release promotion or confirmation",
+  "class_weights_status": "provisional W_COMP(.20,.55), W_C2(.55,.20); no observed leaderboard delta",
+  "input_manifest": {
+    "issue": 15,
+    "purpose": "exploratory identity-grouped production-replay audit",
+    "files": {
+      "v35_base.parquet": {
+        "sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+        "bytes": 835702
+      },
+      "scores_ice.jsonl": {
+        "sha256": "21dc8591618a2a364b58452324ec833756a1212dcfbdda5dea8141a2e4721da9",
+        "bytes": 9468515
+      },
+      "scores_gl.jsonl": {
+        "sha256": "8503a311459e00e8476a0b5e922ce1b68baef0b124304601b245e110bdbc31c7",
+        "bytes": 8029112
+      }
+    }
+  },
+  "results": {
+    "ice/production/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.020237927673972228,
+        "class3": 0.026442527702949702
+      },
+      "delta_wcomp": 0.018590975771416784,
+      "delta_wc2": 0.016419365761274667,
+      "ci90_identity_bootstrap": [
+        0.011497015498792363,
+        0.02600690651060194
+      ],
+      "rank1_wins": 23,
+      "rank1_losses": 6
+    },
+    "ice/production/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": 0.024377278023508638,
+        "class3": 0.0029710863452693517
+      },
+      "delta_wcomp": 0.006509553094599871,
+      "delta_wc2": 0.014001720181983623,
+      "ci90_identity_bootstrap": [
+        -0.002635740343026728,
+        0.01591534610785194
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 2
+    },
+    "ice/production/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.017909543102358,
+        "class3": 0.039645213466644895
+      },
+      "delta_wcomp": 0.025386776027126294,
+      "delta_wc2": 0.017779291399625884,
+      "ci90_identity_bootstrap": [
+        0.015448634209369955,
+        0.03568493723855989
+      ],
+      "rank1_wins": 15,
+      "rank1_losses": 4
+    },
+    "ice/production/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": 0.021404439240153925,
+        "class3": 0.0022757257112701423
+      },
+      "delta_wcomp": 0.005532536989229364,
+      "delta_wc2": 0.012227586724338688,
+      "ci90_identity_bootstrap": [
+        -0.0016250564538243604,
+        0.013105613632576374
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 2
+    },
+    "ice/legacy_dev/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.020237927673972228,
+        "class3": 0.026442527702949702
+      },
+      "delta_wcomp": 0.018590975771416784,
+      "delta_wc2": 0.016419365761274667,
+      "ci90_identity_bootstrap": [
+        0.011513054881298796,
+        0.026189807314748174
+      ],
+      "rank1_wins": 23,
+      "rank1_losses": 6
+    },
+    "ice/legacy_dev/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": 0.024377278023508638,
+        "class3": 0.0029710863452693517
+      },
+      "delta_wcomp": 0.006509553094599871,
+      "delta_wc2": 0.014001720181983623,
+      "ci90_identity_bootstrap": [
+        -0.0023402572013026452,
+        0.015927197087960532
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 2
+    },
+    "ice/legacy_dev/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.017909543102358,
+        "class3": 0.039645213466644895
+      },
+      "delta_wcomp": 0.025386776027126294,
+      "delta_wc2": 0.017779291399625884,
+      "ci90_identity_bootstrap": [
+        0.015654568789130838,
+        0.0360306328442752
+      ],
+      "rank1_wins": 15,
+      "rank1_losses": 4
+    },
+    "ice/legacy_dev/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": 0.021404439240153925,
+        "class3": 0.0022757257112701423
+      },
+      "delta_wcomp": 0.005532536989229364,
+      "delta_wc2": 0.012227586724338688,
+      "ci90_identity_bootstrap": [
+        -0.0017630066733449695,
+        0.012933905011446529
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 2
+    },
+    "gl/production/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.003301463358560545,
+        "class3": 0.024949581124244603
+      },
+      "delta_wcomp": 0.014382562290046643,
+      "delta_wc2": 0.006805721072057221,
+      "ci90_identity_bootstrap": [
+        0.006995727775905241,
+        0.021833599278331874
+      ],
+      "rank1_wins": 16,
+      "rank1_losses": 6
+    },
+    "gl/production/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": -0.0022990236637579647,
+        "class3": 0.001717677898233454
+      },
+      "delta_wcomp": 0.00048491811127680676,
+      "delta_wc2": -0.0009209274354201899,
+      "ci90_identity_bootstrap": [
+        -0.009562800643996474,
+        0.011190038567616531
+      ],
+      "rank1_wins": 5,
+      "rank1_losses": 3
+    },
+    "gl/production/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.006451737308614708,
+        "class3": 0.038017526688875876
+      },
+      "delta_wcomp": 0.022199987140604675,
+      "delta_wc2": 0.011151960857513266,
+      "ci90_identity_bootstrap": [
+        0.01242088302557305,
+        0.032352152343941454
+      ],
+      "rank1_wins": 11,
+      "rank1_losses": 3
+    },
+    "gl/production/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": -0.002018654924275285,
+        "class3": 0.0013156681773703062
+      },
+      "delta_wcomp": 0.00031988651269861145,
+      "delta_wc2": -0.0008471265728773457,
+      "ci90_identity_bootstrap": [
+        -0.007499907265259909,
+        0.008412440736250996
+      ],
+      "rank1_wins": 5,
+      "rank1_losses": 3
+    },
+    "gl/legacy_dev/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.003301463358560545,
+        "class3": 0.024949581124244603
+      },
+      "delta_wcomp": 0.014382562290046643,
+      "delta_wc2": 0.006805721072057221,
+      "ci90_identity_bootstrap": [
+        0.007110339483359304,
+        0.022007901319541005
+      ],
+      "rank1_wins": 16,
+      "rank1_losses": 6
+    },
+    "gl/legacy_dev/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": -0.0022990236637579647,
+        "class3": 0.001717677898233454
+      },
+      "delta_wcomp": 0.00048491811127680676,
+      "delta_wc2": -0.0009209274354201899,
+      "ci90_identity_bootstrap": [
+        -0.009463791568257504,
+        0.010754371091838234
+      ],
+      "rank1_wins": 5,
+      "rank1_losses": 3
+    },
+    "gl/legacy_dev/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.006451737308614708,
+        "class3": 0.038017526688875876
+      },
+      "delta_wcomp": 0.022199987140604675,
+      "delta_wc2": 0.011151960857513266,
+      "ci90_identity_bootstrap": [
+        0.012462011886920227,
+        0.03223965368772013
+      ],
+      "rank1_wins": 11,
+      "rank1_losses": 3
+    },
+    "gl/legacy_dev/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": -0.002018654924275285,
+        "class3": 0.0013156681773703062
+      },
+      "delta_wcomp": 0.00031988651269861145,
+      "delta_wc2": -0.0008471265728773457,
+      "ci90_identity_bootstrap": [
+        -0.007232032169773571,
+        0.008268512792910155
+      ],
+      "rank1_wins": 5,
+      "rank1_losses": 3
+    },
+    "ice_gl/production/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.01632665668375387,
+        "class3": 0.041280469295639576
+      },
+      "delta_wcomp": 0.025969589449352543,
+      "delta_wc2": 0.017235755035192545,
+      "ci90_identity_bootstrap": [
+        0.015356044676457379,
+        0.036925045458583695
+      ],
+      "rank1_wins": 31,
+      "rank1_losses": 9
+    },
+    "ice_gl/production/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": 0.000591555407376662,
+        "class3": 0.00750097261126673
+      },
+      "delta_wcomp": 0.004243846017672035,
+      "delta_wc2": 0.0018255499963105103,
+      "ci90_identity_bootstrap": [
+        -0.008092311334399397,
+        0.01702874125267336
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 4
+    },
+    "ice_gl/production/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.02517765115171605,
+        "class3": 0.0602814361805993
+      },
+      "delta_wcomp": 0.03819032012967283,
+      "delta_wc2": 0.02590399536956369,
+      "ci90_identity_bootstrap": [
+        0.023774659742648693,
+        0.053350219321696694
+      ],
+      "rank1_wins": 23,
+      "rank1_losses": 5
+    },
+    "ice_gl/production/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": 0.0005194145040380448,
+        "class3": 0.005745425829906432
+      },
+      "delta_wcomp": 0.003263867107256147,
+      "delta_wc2": 0.001434763143202211,
+      "ci90_identity_bootstrap": [
+        -0.006462607039175002,
+        0.0131122787005734
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 4
+    },
+    "ice_gl/legacy_dev/all": {
+      "groups": 600,
+      "identities": 300,
+      "by_class": {
+        "class2": 300,
+        "class3": 300
+      },
+      "delta_by_class": {
+        "class2": 0.01632665668375387,
+        "class3": 0.041280469295639576
+      },
+      "delta_wcomp": 0.025969589449352543,
+      "delta_wc2": 0.017235755035192545,
+      "ci90_identity_bootstrap": [
+        0.01559662336371831,
+        0.03696013258021883
+      ],
+      "rank1_wins": 31,
+      "rank1_losses": 9
+    },
+    "ice_gl/legacy_dev/truth_not_in_msg": {
+      "groups": 216,
+      "identities": 108,
+      "by_class": {
+        "class2": 108,
+        "class3": 108
+      },
+      "delta_by_class": {
+        "class2": 0.000591555407376662,
+        "class3": 0.00750097261126673
+      },
+      "delta_wcomp": 0.004243846017672035,
+      "delta_wc2": 0.0018255499963105103,
+      "ci90_identity_bootstrap": [
+        -0.008169958670390654,
+        0.016782101932437232
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 4
+    },
+    "ice_gl/legacy_dev/truth_in_msg": {
+      "groups": 384,
+      "identities": 192,
+      "by_class": {
+        "class2": 192,
+        "class3": 192
+      },
+      "delta_by_class": {
+        "class2": 0.02517765115171605,
+        "class3": 0.0602814361805993
+      },
+      "delta_wcomp": 0.03819032012967283,
+      "delta_wc2": 0.02590399536956369,
+      "ci90_identity_bootstrap": [
+        0.023445839453266604,
+        0.05333300058410879
+      ],
+      "rank1_wins": 23,
+      "rank1_losses": 5
+    },
+    "ice_gl/legacy_dev/legacy_not_in_msg_or_absent": {
+      "groups": 264,
+      "identities": 141,
+      "by_class": {
+        "class2": 123,
+        "class3": 141
+      },
+      "delta_by_class": {
+        "class2": 0.0005194145040380448,
+        "class3": 0.005745425829906432
+      },
+      "delta_wcomp": 0.003263867107256147,
+      "delta_wc2": 0.001434763143202211,
+      "ci90_identity_bootstrap": [
+        -0.006387440102501397,
+        0.013112552550979387
+      ],
+      "rank1_wins": 8,
+      "rank1_losses": 4
+    }
+  }
+}

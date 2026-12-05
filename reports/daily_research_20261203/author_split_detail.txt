@@ -1,0 +1,149 @@
+MetaCyc/pathway_predictor/dataset.py cf878ef6cf923bd930ec91d51c65ba47cb92e69474117d6ef7366b0d00cefef4
+28:
+29: def training_set(
+30:         h5_path: str, pathway_links_path: str, molfiles_path, compound_features_key: str, pathway_features_key: str, labels_key: str,
+31:         max_compound_values_key: str, max_bond_count: int = 3):
+32:     with open(pathway_links_path, 'r') as file:
+33:         compound_to_pathways = json.load(file)
+34:     pathway_ids = sorted({pathway_id for pathway_ids in compound_to_pathways.values() for pathway_id in pathway_ids})
+62:     pathway_ids = sorted(pathway_associations.index)
+63:     log.info('Constructing the pathway features.')
+64:     all_pathway_features = list[pd.DataFrame]()
+65:     ambiguous_cols = _ambiguous_cols(compound_features)
+66:     for pathway_id in tqdm.tqdm(pathway_ids):
+67:         compounds_in_pathway = pathway_associations.loc[pathway_id]
+68:         pathway_features = compound_features.loc[compounds_in_pathway].sum().to_frame(name=pathway_id).T
+69:         # Set the ambiguity columns to represent the proportion of metabolites in the pathway category with that ambiguity.
+70:         pathway_features[ambiguous_cols] /= compounds_in_pathway.sum()
+71:         all_pathway_features.append(pathway_features)
+72:     pathway_features = pd.concat(all_pathway_features)
+73:     pathway_features, pathway_associations = _make_unique(pathway_features, pathway_associations, feature_type='pathway')
+74:     compound_features, pathway_associations = _make_unique(compound_features, pathway_associations, feature_type='compound')
+75:     log.info('Constructing the compound/pathway index to label mappings.')
+76:     # noinspection PyTypeChecker
+77:     assert all(pathway_associations.columns == compound_features.index)
+78:     # noinspection PyTypeChecker
+79:     assert all(pathway_associations.index == pathway_features.index)
+80:     pathway_indexes = np.concatenate([[pathway_idx] * len(compound_features) for pathway_idx in range(len(pathway_features))])
+81:     compound_indexes = np.concatenate([list(range(len(compound_features))) for _ in range(len(pathway_features))])
+82:     labels = np.concatenate([pathway_associations.loc[pathway_id].tolist() for pathway_id in pathway_features.index])
+83:     indexes_to_labels = np.concatenate(
+84:         (pathway_indexes.reshape((-1, 1)), compound_indexes.reshape((-1, 1)), labels.reshape((-1, 1))), axis=1)
+85:     log.info(f'{len(indexes_to_labels)} total entries in the cross-joined dataset.')
+86:     for (pathway_idx, compound_idx, label) in indexes_to_labels:
+87:         assert int(pathway_associations.iloc[pathway_idx, compound_idx]) == label
+88:     log.info('Normalizing the features.')
+89:     pathway_features = _softmax_rows(features=pathway_features, max_bond_count=max_bond_count)
+90:     pathway_features /= pathway_features.max()
+91:     compound_features = _softmax_rows(features=compound_features, max_bond_count=max_bond_count)
+92:     max_compound_feature_values = compound_features.max()
+93:     compound_features /= max_compound_feature_values
+94:     max_compound_feature_values = max_compound_feature_values.to_frame().T
+99:             ALL_COMPOUND_IDS_KEY: compound_ids, COMPOUND_SIZES_KEY: [compound_info.size for compound_info in compound_infos]})
+100:     _insert_dataset(
+101:         h5_path, dataset=pathway_features, name=pathway_features_key, attrs={
+102:             FEATURE_NAMES_KEY: list(pathway_features.columns), MERGED_PATHWAY_IDS_KEY: list(pathway_features.index),
+103:             ALL_PATHWAY_IDS_KEY: pathway_ids, PATHWAY_SIZES_KEY: [pathway_sizes[pathway_id] for pathway_id in pathway_ids]})
+104:     _insert_dataset(h5_path, dataset=indexes_to_labels, name=labels_key, dtype='int16', dtype_size=2)
+105:     _insert_dataset(
+106:         h5_path, dataset=max_compound_feature_values, name=max_compound_values_key, attrs={
+157:             used_atom_symbols.update(atom_symbols)
+158:             compound_size = len([atom_symbol for atom_symbol in atom_symbols if atom_symbol != 'H'])
+159:             has_repeat_unit = any('SRU' in line for line in mol.split('\n'))
+160:             atoms = [
+161:                 cpd.Atom(
+162:                     atom_symbol, i, atom['x'], atom['y'], atom['z'], atom['mass_difference'], atom.charge, atom['atom_stereo_parity'],
+163:                     atom['hydrogen_count'], atom['stereo_care_box'], atom['valence'], atom['h0designator'],
+238:     for bond_count in range(max_bond_count + 1):
+239:         features_by_bond_count = features.loc[:, [f'{BOND_COUNT_DELIM}{bond_count}' in col for col in features.columns]]
+240:         features_sum = features_by_bond_count.sum(axis='columns')
+241:         features_by_bond_count = features_by_bond_count.divide(features_sum, axis='rows')
+242:         features_by_bond_count = features_by_bond_count.fillna(0.0)
+243:         assert not pd.isna(features_by_bond_count).max().max().item()
+244:         normalized_features.append(features_by_bond_count)
+257:     features = features.loc[:, features.nunique() > 1]
+258:     duplicates = features[features.duplicated(keep=False)]
+259:     duplicate_groups = duplicates.groupby(duplicates.columns.tolist()).apply(
+260:         lambda group: group.index.tolist()).reset_index(drop=True).to_dict()
+261:     for duplicate_group in duplicate_groups.values():
+262:         new_id = MERGED_ID_DELIM.join(duplicate_group)
+263:         features.loc[new_id] = features.loc[duplicate_group[0]]
+267:             # The pathway associations of the merged compound are the union of the associations of each duplicate compound.
+268:             duplicate_associations = pathway_associations[duplicate_group]
+269:             duplicate_associations = duplicate_associations.sum(axis='columns').astype(bool)
+270:             pathway_associations[new_id] = duplicate_associations.tolist()
+271:             pathway_associations = pathway_associations[features.index].copy()
+272:         else:
+273:             pathway_associations.loc[new_id] = pathway_associations.loc[duplicate_group[0]]
+274:             pathway_associations = pathway_associations.loc[features.index].copy()
+275:     log.info(f'{features.shape[0]} {feature_type}s and {features.shape[1]} {feature_type} features remaining.')
+276:     assert features.duplicated().sum() == 0
+277:     assert features.T.duplicated().sum() == 0
+278:     return features, pathway_associations
+279:
+280:
+281: def _parse_bond_count(atom_color: str) -> int:
+282:     return int(atom_color.split(BOND_COUNT_DELIM)[1])
+283:
+284:
+285: def _insert_dataset(
+286:         h5_path: str, dataset: pd.DataFrame, name: str, attrs: dict[str, list[str]] | None = None, dtype: str = 'float32',
+MetaCyc/pathway_predictor/base_model.py d064e17af479384ae7a27e187f14168898d1a0d5cde65dd40d371bc7267fb221
+45:
+46:     _samplers = {
+47:         'random': samp.RandomSampler,
+48:         'tpe': samp.TPESampler,
+49:         'gen2': samp.NSGAIISampler,
+50:         'gen3': samp.NSGAIIISampler
+51:     }
+86:
+87:     @abc.abstractmethod
+88:     def _train_test_split(self, train_indexes: np.ndarray | None, test_indexes: np.ndarray | None) -> tuple:
+89:         pass
+90:
+91:     def tune_hyperparameters(
+92:             self, storage_path: str, study_name: str, hyperparam_sampler: str = 'tpe', n_trials: int = 100, n_cv_iters: int = 20,
+118:                 trial.report(value=intermediate_score, step=i)
+119:             score: float | None = None
+120:             for i, train_test_split in enumerate(tqdm.tqdm(self._cross_validation(
+121:                     n_iterations=n_cv_iters, test_size=self.test_size, start_iter=start_iter), total=n_cv_iters - start_iter)):
+122:                 result = self._fit_and_predict(train_test_split, **hyperparameters)
+123:                 cv_score = PathwayPredictor._get_score(
+124:                     y_true=result.test_y_true, y_pred=result.test_y_pred, metric_func=matthews_corrcoef)
+183:         hyperparameters = self._load_hyperparameters()
+184:         start_iter = self.results_saver.get_cv_start_iter()
+185:         for i, train_test_split in enumerate(tqdm.tqdm(self._cross_validation(
+186:                 n_iterations=n_cv_iters, test_size=self.test_size, start_iter=start_iter),
+187:                 total=n_cv_iters - start_iter)):
+188:             i += start_iter
+189:             result = self._fit_and_predict(train_test_split, **hyperparameters)
+248:     def train_final_model(self, track_resources: bool = True, n_expected_cores: int = 1) -> FitAndPredictResult:
+249:         hyperparameters = self._load_hyperparameters()
+250:         train_test_split = self._train_test_split(train_indexes=None, test_indexes=None)
+251:         tracker = gput.Tracker(n_expected_cores=n_expected_cores, time_unit='minutes') if track_resources else None
+252:         result = self._fit_and_predict(train_test_split, save_model=True, tracker=tracker, **hyperparameters)
+253:         if tracker is not None:
+254:             resource_usage = pd.DataFrame({
+269:             return json.load(file)
+270:
+271:     def _cross_validation(self, n_iterations: int, test_size: float, start_iter: int):
+272:         if self.labels is None:
+273:             raise ValueError('No labels were provided. The PathwayPredictor cannot train a model without labels.')
+274:         n_iterations -= start_iter
+275:         for train_indexes, test_indexes in ms.StratifiedShuffleSplit(
+276:                 n_splits=n_iterations, test_size=test_size, random_state=np.random.RandomState()).split(self.labels, self.labels):
+277:             yield self._train_test_split(train_indexes, test_indexes)
+278:
+279:
+280: def matthews_corrcoef(
+281:         y_true: np.ndarray = None, y_pred: np.ndarray = None, confusion_matrix: np.ndarray = None, zero_division=np.nan) -> float:
+288:         y_pred = lb.transform(y_pred)
+289:         confusion_matrix = mt.confusion_matrix(y_true, y_pred, sample_weight=None)
+290:     t_sum = confusion_matrix.sum(axis=1, dtype=np.float64)
+291:     p_sum = confusion_matrix.sum(axis=0, dtype=np.float64)
+292:     n_correct = np.trace(confusion_matrix, dtype=np.float64)
+293:     n_samples = p_sum.sum()
+294:     cov_ytyp = n_correct * n_samples - np.dot(t_sum, p_sum)
+295:     cov_ypyp = n_samples**2 - np.dot(p_sum, p_sum)
+296:     cov_ytyt = n_samples**2 - np.dot(t_sum, t_sum)
+297:

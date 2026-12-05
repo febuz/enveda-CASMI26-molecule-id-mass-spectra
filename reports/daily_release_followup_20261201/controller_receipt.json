@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-01T15:38:31.464415+00:00",
+  "outcome": "waiting",
+  "issue": 19,
+  "main_commit": "4ea0cd4fde59b596da19ed91f70f3a06d485c10e",
+  "submission_refs": [],
+  "live_snapshot_utc": "2026-12-01T15:36:50.962552+00:00",
+  "baseline": {
+    "ref": "59042373",
+    "public_score": 0.381,
+    "relative_two_percent_target": 0.38862
+  },
+  "daily_worker_refs": [],
+  "quota": "1 used / 4 remaining, authenticated CLI; not reserved",
+  "findings": [
+    "V33a/1 and V34a/1 COMPLETE from authenticated exact-version status endpoint. No GO issued by this readback.",
+    "V32c ref59209792 remains PENDING; no private score inferred.",
+    "Main1719dcb retracts interpreting placeholder-output bounds as hidden-test leaderboard bounds. Main94caacc makes bound diagnostic-only. Scientific correction is recorded, not silently turned into authorization to waive this worker prompt.",
+    "HIGH issue17 canonical guard mismatch remains in all three tracked components. Production unchanged.",
+    "M4 source/split audit is not rank evidence; M7 failed its gate; M8 supports zero priority rules. No eligible new own candidate exists."
+  ],
+  "source_scope": "No experiment, no notebook build, no submit or dry-run; small source/receipt handling only. No new release row required.",
+  "review_scope": "Not independent candidate certification. Outstanding reviewer tasks1173/1174 remain pending from this worker.",
+  "paper_handoff": "At21:00 preserve historical text and add dated main1719dcb correction; separate placeholder execution diagnostics from hidden-score evidence. Chapters128/129 still need independent review; M7/M8 negatives from130/131 remain relevant. No book generated in release phase.",
+  "next_step": "Reconcile explicit output-information gate with corrected hidden-rerun semantics and independently reviewed issue17 guard ownership; wait for a genuinely new remotely validated own ranking candidate. Then exact-SHA independent GO, >=10min claim, shared guard dry-run and immediate live quota/dedup check. Never take over V33/V34."
+}

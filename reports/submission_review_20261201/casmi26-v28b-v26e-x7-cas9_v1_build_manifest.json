@@ -1,0 +1,16 @@
+{
+  "candidate": "V28b-V26e-X7CAS9-N2000",
+  "kernel_slug": "casmi26-v28b-v26e-x7-cas9",
+  "notebook_sha256": "81bd41fc4fec4489bda38f3edc978deec9722db84b0790a0a02daa417b2f4f75",
+  "registry_path": "experiments/v28b_cas9_x7_20261201/kaggle/casmi26-v28b-v26e-x7-cas9/source_registry.json",
+  "registry_sha256": "18c76fbb1e5da70df75c0e47361d3f5ec0e94cf8160bdd3b582551f454e10c92",
+  "base": "V26e nb 62d3bbe7 (public 0.381, ref 59042373)",
+  "driver_sha256": "b55ae0c313417f9679d3f5fd55e404d840857ee2a5a019d522df9f33a3c67480",
+  "asset": "develuse/casmi26-cas9-30m-ep8-20261201",
+  "baseline_delta_guard": "passed",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "claude",
+  "single_change": "X7 H1 top-300 selection by z(v7)+1.0 z(CAS9) over top-2000 (flag-gated)",
+  "k1_parity": "cas9_k1_parity.json: Pearson 0.99999 vs training path (abl_A3 reference, same code path)"
+}

@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-01T14:13:51.994209+00:00",
+  "issue": 19,
+  "remote_report_readback_verified": true,
+  "remote_parquet_hashes_and_supports_verified": true,
+  "remote_executed_git_commit": "5d2bfff186fc01c4f13775b55f93f48d210346be",
+  "local_script_matches_remote_report": true,
+  "h2e_features": {
+    "E_bal": 57,
+    "E_spec": 55,
+    "balanced_only": [
+      "coconut",
+      "rk"
+    ],
+    "sha256": {
+      "h2e_E_bal_features.json": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+      "h2e_E_spec_features.json": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1"
+    }
+  },
+  "canonical_guard_sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+  "historical_guard_sha256": "17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5",
+  "release_eligible": false,
+  "release_blockers": [
+    "No trained/ranked candidate from this diagnostic",
+    "Underlying MetaCyc redistribution rights not cleared",
+    "Issue17 canonical positive-GO reconciliation remains open"
+  ],
+  "paper_chapter": 129,
+  "paper_state": "source prepared, independent review requested; v73 untouched",
+  "submission_refs_created_by_this_worker": [],
+  "observed_other_builder_receipts": [
+    {
+      "ref": "59209792",
+      "kernel": "develuse/casmi26-v32c-v26e-class2fit/1",
+      "status": "PENDING",
+      "public_score": null
+    }
+  ],
+  "official_baseline": {
+    "version": "V26e",
+    "ref": "59042373",
+    "public_score": 0.381,
+    "relative_two_percent_target": 0.38862
+  },
+  "metrics": {
+    "relevance": "not measured",
+    "accuracy": "not measured",
+    "timeliness": "2.083s source/split diagnostic on node2; no inference throughput claim"
+  },
+  "artifacts": {
+    "report.json": "2af3232f90782258bea07fd1a5ac584f7f446080ee0007345a3f13dd7e16defb",
+    "gitnexus_prereg.txt": "42e221f5f557234a4b3b024bcb69ff85385ebec9c266c1ddfa2649d15c0b2aa0",
+    "h2e_E_bal_features.json": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+    "remote_execution.txt": "2af3232f90782258bea07fd1a5ac584f7f446080ee0007345a3f13dd7e16defb",
+    "sri_license_fetch.jsonl": "89c04d8718ac5ce9b1054148facaa338468d978e7a45add649c578e840004ed7",
+    "PREREG.md": "84f2e74202a411e38aeb5bb9f8c26e96ee58ab567afb553b1d72e70b8a04dea7",
+    "h2e_E_spec_features.json": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1",
+    "verification.json": "4033ffbf3472819831be1648829a3f35a9b1c55d1936c8949192eae2a3a0e897",
+    "live_kaggle_snapshot.txt": "7635dc064a210c3cf25cbdfe7f9de873cb6ee27a72fc05ebf3362a8ef56d9541",
+    "rights_fetch.jsonl": "848c2f7771371fc8b3a621844276fff2c5ffe35fdbfffec9ab07fc1d766f9eb7"
+  }
+}

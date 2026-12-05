@@ -1,0 +1,35 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "utc": "2026-12-02T15:40:21.041537+00:00",
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "official_reference": {
+    "version": "V33a",
+    "ref": "59219019",
+    "status": "COMPLETE",
+    "public_score": 0.385,
+    "private_score": null
+  },
+  "resolved_result": {
+    "version": "V28b",
+    "ref": "59232085",
+    "status": "COMPLETE",
+    "public_score": 0.378,
+    "private_score": null
+  },
+  "relative_two_percent_target": 0.3927,
+  "reason": "No eligible new own candidate; M4-P1 failed fixed gate; existing V36 owned by Claude. HIGH issue17 and independent reviews remain open.",
+  "quota_snapshot": "Submissions today: 1\nLifetime submissions: 48\nRemaining today: 4\n",
+  "next_step": "Existing reviewers resolve issue17/V36 and PR33; release only a genuinely new eligible own candidate after all gates. At21:00 review V28b result and V38 negative evidence for manuscript.",
+  "hashes": {
+    "RESULTAAT.md": "e9babec142a852fa35f05903af4f925bcc8ed7829cc12d9d45ff1fd2c3ec6c70",
+    "review_readback.jsonl": "1934f467dbe1531ed0d3e7f69e4e1593d8caa178bb6392f3f79edf21250d5313",
+    "registry_readback.json": "cd67dd2e49df1c7e43b0e0d535d3fc36b91a81f87d65292bd7b0d1b91892663d",
+    "live_readback.json": "e3856986dd9b1db58b615f2a24ab6a8d54964c5f65f464940240c9e2ab786b1f",
+    "candidate_readback.json": "79daf4bf1a76fd23e3c3e1126ce7c1bd768c9511ff09d1e52d75bf3fb419f2a8",
+    "bus_readback.jsonl": "334fe4266fbe54b6bc80893228a4b9076155096c2a808a7eac1fcb56e2d3d8c5",
+    "source_registry_receipt.json": "d9c499b7a5ea76928dedb066e489a24f1bb5631fec6be6a4667305a1e78c3700"
+  },
+  "gitnexus": "Fresh index + staged detect_changes: no indexed changes; FTS404/scope warnings limit coverage. No function/class/method changed."
+}

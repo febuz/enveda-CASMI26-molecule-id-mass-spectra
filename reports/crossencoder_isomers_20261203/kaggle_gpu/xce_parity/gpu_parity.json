@@ -1,0 +1,110 @@
+{
+  "issue": 47,
+  "status": "PASS",
+  "gpu": "Tesla T4",
+  "torch_version": "2.11.0+cu130",
+  "exact_checkpoint_and_input_hashes": true,
+  "all_ranked_lists_equal": true,
+  "max_metric_difference": 0.0,
+  "models": {
+    "dual_fixed_updates": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.3476731051270207,
+          "delta": -0.1558425700896461,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.15681017960558724,
+          "delta": -0.07470026075289232,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 31.979522228000008
+    },
+    "dual_budget": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.33143298234593044,
+          "delta": -0.17208269287073635,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.14399047128657816,
+          "delta": -0.08751996907190142,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 31.03265134899999
+    },
+    "cross_fixed_updates": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.34844198468545995,
+          "delta": -0.15507369053120687,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.15508383576602527,
+          "delta": -0.07642660459245428,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 49.817786458
+    },
+    "cross_budget": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.3323738669220808,
+          "delta": -0.17114180829458606,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.14100318526789116,
+          "delta": -0.09050725509058842,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 49.63271289900001
+    },
+    "cross_shuffled_fixed_updates": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.3393132399484103,
+          "delta": -0.16420243526825654,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.15426430172345207,
+          "delta": -0.07724613863502752,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 49.279159634999985
+    },
+    "cross_shuffled_budget": {
+      "exact_all_candidate_order": true,
+      "metrics": {
+        "class2": {
+          "mrr25": 0.3302049182539491,
+          "delta": -0.17331075696271775,
+          "max_abs_difference": 0.0
+        },
+        "class3": {
+          "mrr25": 0.1404475923797819,
+          "delta": -0.09106284797869764,
+          "max_abs_difference": 0.0
+        }
+      },
+      "seconds": 49.252180880000026
+    }
+  },
+  "colab_quality_decision": "NO_GO_DEV",
+  "independent_quality_confirmation": false,
+  "official_submission": false
+}

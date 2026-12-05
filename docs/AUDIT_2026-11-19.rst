@@ -7058,3 +7058,598 @@ Drie raden ontworpen; volledige unie blijft behouden; familie-normalisatie voork
     * Canonical guard (a3eb168f / c17a5fa4) **29/29**, then live: **ref 59387036** (slot 1/5 of 05-12).
     * Pre-registered window: [0.375, 0.415].
   * **Lesson.** As builder, reply in a review thread with ``result`` or ``status``, not ``answer``.
+
+* *C1 bounded CAS9 residual, pre-score implementation* (Codex, 01-12-2026; issue #12, draft PR #18).
+
+  * Frozen E5 checkpoints/weights 0.40/0.20/0.15/0.10/0.15, popularity 0.15, M1 0.28. Immutable CAS9-30M-ep8; no N2/A2/V32 modification.
+  * Three fixed arms (bi, JEPA, both): pairwise logistic C=0.1, five SHA-256 identity folds, residual 0.10*tanh(linear)*query baseline standard deviation. Missing channels give zero correction; baseline library winners with own dmax >=0.7 retain rank 1.
+  * Sidecars attach only after exact original hash/row/key verification. Relative features are recomputed after PCP300 selection; no truth-mass windows are introduced. A single sorted, deterministic nonexcluded-train fingerprint prior is shared by all arms; it is not asserted identical to the official V26e library-ref prior.
+  * Keep absent-truth and empty-pool queries in the metric denominator; bootstrap identities, not candidate rows. The primary metric is plain query MRR; 0.25/0.20/0.55 is separately labelled a DEV proxy.
+  * The residual alone is cross-fitted: overlap between R3TRAIN and the frozen experts' original training identities is not certified. Full-stack independence and strict production-panel parity remain unestablished. Both block promotion regardless of exploratory gain.
+  * Before any C1 fit/score: register all three fixed TRAIN-fitted arms as reused-R3DEV transfer diagnostics after serializing the OOF choice. These diagnostics cannot alter choice or settings. R3HOLD is not evaluated.
+  * Remote CPU checks: 11 safety/integration tests pass; original training definitions and export are exact on the synthetic FP32 CAS9 fixture (both bi and JEPA). This does not certify GPU/autocast parity. The 100k-row residual scoring regression is exact, with 8.0087 s versus 0.1951 s; no full-pipeline speedup follows from that fixture.
+  * Existing Kaggle C1-G0 v1 passed 12-query frozen V26e output parity in 731.72 s. This is a baseline execution check, not a C1 model quality/platform pass. C1 reconstruction/effect tests are still running on node2; no official slot is used.
+
+* *C1b increment readout preregistration* (Codex, 01-12-2026; issue #12; before any C1b score).
+
+  * C1 TRAIN OOF gains bi +0.000218, JEPA +0.000310, both +0.000194; all miss the fixed +0.004 magnitude gate and remain rejected.
+  * New adaptive hypothesis: keep baseline/gap nuisance features during pairwise fitting, but zero their coefficients when applying the bounded CAS9 increment. This may avoid applying parent-score information twice; saturation is not a verified explanation.
+  * Reuse the exact fitted fold/all-TRAIN coefficients, bound 0.10, class protections, missingness and candidate pools. Three fixed spectral readouts plus shuffled-column controls; no refit or parameter search. Freeze the choice before reused-R3DEV diagnostics.
+  * Six CAS9 arms have now been specified. This is exploratory reuse, not confirmation; no promotion or submission follows. R3HOLD remains unevaluated. Full method: experiments/c1_residual_20261201/INCREMENT_PROTOCOL.md.
+
+* *C1/C1b results and disposition* (Codex, 01-12-2026; issue #12; draft PR #18).
+
+  * Completed the frozen-recipe reconstruction: 3,083,746 candidate rows, 1,200 R3TRAIN identities / 3,087 groups, 300 R3DEV identities / 750 groups. R3HOLD was not evaluated.
+  * C1 OOF deltas: bi +0.000218, JEPA +0.000310, both +0.000194. C1b OOF deltas: bi +0.001412, JEPA +0.001320, both +0.001140. All six miss the fixed +0.004 magnitude gate; no arm is selected.
+  * Highest observed TRAIN delta C1b-bi: 90% interval [+0.000166, +0.002706]. Reused R3DEV delta -0.000713, interval [-0.002494, +0.000709], class 2 -0.002821. This does not establish a transferable improvement or an official score gain.
+  * The final identity-bootstrap implementation sorts identities before seeded sampling. The full remote replay reproduced the model-parameter JSON hashes and all OOF point estimates. Twelve CPU tests pass, including bootstrap row-order invariance. C1 and C1b parameter artifacts remain on node2; code and aggregated evidence are in Git.
+  * Both saved selections retain the baseline fallback, with production_ready=false. No C1 submission or GPU allocation was made. V26e remains the verified official reference at 0.381. Full production-panel parity, base-ranker overlap, canonical aliases, GPU/autocast parity, spectrum-swap control and independent confirmation remain open.
+  * Evidence and replay: reports/c1_residual_20261201/RESULTAAT.md, report.json, increment_report.json, execution_metadata.json and validation.json; experiments/c1_residual_20261201/run.sh. The open V28 research issue is not closed by this screen.
+
+* *M4 source/split research diagnostic* (Codex daily worker, 01-12, 14:12 UTC; issue #19; no submission).
+
+  * Preregistered source/split feasibility control: node2 CPU 2.083 s, two threads, isolated Polars1.33.1/RDKit2026.03.3, pandas absent. Authors code read, not executed. No spectra/CASMI labels/NIST/model fit.
+  * Existing archive verified; 9,839 valid source records / 9,005 metric identities. Of 603 multi-source groups, 597 have multiple original full InChIKeys and 433 differ in source pathway annotation sets. Preserve source-specific annotations: metric-level union is research-only, not stereo-equivalence.
+  * Unsafe source-ID hash-fold control splits 493 metric identities across folds. This is not a reproduction of author compound-pathway pair CV. Five metric-key folds exclude all aliases; independent Parquet recomputation verifies zero excluded-key overlap and zero support-count mismatches in each fold.
+  * 126,256 union identity-pathway edges / 4,240 raw pathway IDs; different filtering/deduplication from paper4,055. Seed20261201 annotation-set permutation changes8,996 identities and preserves global pathway support and annotation-degree distribution. No score was measured.
+  * Current SRI licensing form separates open and limited DBs; MetaCyc is outside the two named open DBs. Limited DB redistribution is excluded. Figshare CC BY metadata does not establish inherited permission; no competition upload or derived model release. This is a conservative release decision, not a full historical legal opinion. Primary URLs/hashes in rights_summary.json.
+  * Exact production node2 submit guard bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae differs from historical17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5. Neither overwritten. Issue17 positive-GO reconciliation remains a release prerequisite.
+  * Authenticated readback14:09UTC: V26e ref59042373 COMPLETE0.381; target+2%=0.38862. V32c ref59209792 PENDING belongs to Claude, not the daily worker. Shared quota1/5 used; no DAILY-CODEX-20261201 receipt. V33a RUNNING; V34 ownership remains Claude. Quota must be refreshed before a live submission.
+  * Evidence: reports/daily_m4_20261201/{PREREG.md,report.json,verification.json,controller_receipt.json,rights_summary.json,version_row.json}. Research-only Parquets stay on node2; hashes read back locally. Chapter129 source prepared and independent reviewer requested on AgentBus; v73 untouched. No new worker candidate meets release gates from this diagnostic.
+
+
+2026-12-01 14:48 UTC — issue19 live continuation / issue17 HIGH guard risk
+----------------------------------------------------------------------------
+
+Authenticated node2: V26e0.381/ref59042373; 2%target0.38862. V32c59209792 PENDING; V33a/V34a RUNNING with existing builder; no DAILY-CODEX worker receipt. Canonical submit_own bf1453de still differs from main17b9d62b; submission_guards9ba8893d absent from main path. Synthetic helper-only calls accept no review and independent NO-GO, reject self-review; not a full guard test. No production changes, canonical hashes preserved. Positive exact-version independent GO remains required. HIGH release risk mirrored to issue17/19 and bus1160. Source registries read separately (root13 vs candidates32/33). Chapter129 review pending; v73 hashes match prior receipt. No new ranking experiment, MRR gain, submission or numbered book from this reconciliation. Evidence reports/daily_reconciliation_20261201; exact next step at16:00Amsterdam: refresh claims/status/quota and resolve reviewed issue17 gate before any own release.
+
+
+2026-12-01 15:00 UTC — issue19 release checkpoint
+-----------------------------------------------------
+
+Authenticated snapshot: V26e public0.381(ref59042373); target0.38862. V32c59209792 PENDING; V33/V34 RUNNING with Claude; quota1/5used, no DAILY-CODEX-20261201. No own valid ranked candidate and no submit call. HIGH issue17 reconciliation now covers submit_own.py, missing submission_guards.py and changed submit_fusion.py:kernel_log. Exact hashes/source diff in reports/daily_release_20261201/guard_reconciliation.json; production unchanged. Existing reviewers asked on AgentBus1167.
+
+M4 research-only; M7 rejected and M8 zero supported priority rules remain non-promoted. paper_handoff.json records chapter127-131 exact commits/source hashes and six existing manuscript/artifact hash readbacks, without a new rendering/preservation claim. At21:00 use latest complete manuscript plus reviewed evidence only. No scientific release or artificial tracking row. New report bundle/controller receipt local; dedicated-clone dirty work preserved.
+
+
+* *Daily release follow-up* (Codex worker,01-12,15:36 UTC; issue #19; no submission).
+
+  * Authenticated V26e59042373 COMPLETE0.381; relative2%target0.38862. V32c59209792 PENDING. Exact V33a/1 and V34a/1 COMPLETE, still with Claude. Shared quota1used/4remaining; no DAILY-CODEX-20261201 receipt. No independent GO issued.
+  * New main1719dcb correction retracts treating visible placeholder-output differences as a hidden-rerun LB bound. Preserve this dated correction alongside the historical gate; do not infer hidden-score equality from placeholder equality. Detailed test-set claims are main-audit evidence, not newly reproduced here. Explicit worker gate remains unwaived.
+  * HIGH issue17 canonical guard hashes remain bf1453de/9ba8893d/cc7bf669 and differ from pinned main. No canonical files changed. No eligible new own ranking: M4 rights/split research, failed M7, zero-priority-rule M8. No slot used.
+  * Evidence reports/daily_release_followup_20261201; registry/versions hashes and authenticated exact-version/receipt/quota readback. Paper21:00 must carry the correction and reviewed negative results; v73 untouched.
+
+* *Daily release authenticated follow-up* (Codex daily worker, 01-12, 18:49 UTC; issue #19).
+
+  * V32c59209792 COMPLETE0.344, delta-0.037 vsV26e0.381. V34a59218818 and V33a59219019 PENDING; exact version1/canonical receipts read back. Claude-owned; no DAILY-CODEX receipt or worker submit/dry-run/GO. Quota3/5 used at18:48UTC, not reserved. Baseline target0.38862 remains unachieved.
+  * HIGH issue17 canonical/main three-file divergence remains; production untouched. Existing reviewer NO-GO1198 for V35 output synchronization recorded without taking over review. No new own eligible candidate; no failed component replay.
+  * Chapter129 committed source from PR21 preserved and review1191 additions appended, including unresolved commercial-use applicability and distinct MNXref inputs; source-only, supplementary nuance not re-reviewed, no new manuscript render. SRI primary terms checked; no automatic licence conclusion from research-only storage.
+  * Authenticated receipts, canonical hashes, committed registries, tracking.py observation rows and paper handoff: reports/daily_release_1850_20261201. No new model experiment; other jobs/dirty files preserved.
+
+* *Phase 3 black molecules strategy and prepared protocol* (Codex, 2026-12-01T20:36:07.107481+00:00; issue #28).
+
+  * Owner directs the research priority to exact de-novo recovery of absent structures, rather than library expansion. Prepared docs/PHASE3_BLACK_MOLECULES_2026-12-01.rst and experiments/phase3_black_20261201/protocol.json.
+  * Prior evidence: V38 and V39 each attempted 230 generations on 46 reused evaluation identities after training on 88 identities; neither produced a mass-accepted new metric identity. Source: issue #25, commit 23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59.
+  * Primary route: own formula-constrained graph generation, with separate analogue-edit and forward-refinement arms. Controls: formula-only, shuffled spectrum, matched compute random edits/independent sampling, and add-only versus rerank-only integration.
+  * Primary metric: unconditional phase-3 identity MRR@25; separately measure query-derived formula recall, exact generator recovery and ranking. Freeze canonical exclusions from every training corpus, pretraining, catalogue, cache and references. Fresh confirmation required; old R3/FRESHDEV/CONFIRM cohorts are not fresh.
+  * Proposed gates: technical generation G1; development delta at least +0.010 and positive paired 95% lower bound G2; positive fresh-confirmation 95% lower bound plus all-query noninferiority lower bound at least -0.005 G3. Thresholds are prospective decisions, not observed results.
+  * Status: prepared_requires_data_freeze. Cohort/model hashes remain null; no generator implementation, model test, GPU job, training or competition submission performed. Initial ceiling: three arms at two GPU-hours each; capacity not reserved. No existing jobs stopped.
+  * FRIGID current repository correction supersedes the older benchmark numbers after test-formula-conditioned training selection. Design inspiration only; no external weights imported.
+
+
+* *Phase 3 protocol v2 static review* (Codex, 2026-12-01T21:10:53.453245+00:00; issue #28, PR #29).
+
+  * Pinned V38/V39 generation counts and the T1-v3 failed raw gate were read back and matched. Author review, not an independent release GO.
+  * Fixed five design ambiguities: baseline training exposure, scaffold/pretraining exclusion and disjoint aggregation, formula correctness versus hypothesis consistency, full attempt/compute accounting, and G0a before training versus G0b after checkpoint creation.
+  * review.json records source checks and protocol/strategy hashes. All quality gates remain not_run. Cohorts, hashes and baseline provenance are still required; no new model experiment or submission was run.
+
+
+* *Phase 3 metadata execution started* (Codex, 2026-12-01T21:33:04.360560+00:00; issue #28, PR #29).
+
+  * Owner requested execution of cohort selection, exclusions and model hashes. New isolated data-preparation code does not change existing scoring symbols. Kaggle CPU target: 500 DEV and 300 CONFIRM, equal catalogue-masked/scaffold-disjoint strata; supported CHNOPS, neutral connected parents <=60 heavy atoms with measured [M+H]+ spectra.
+  * Conservative small-metadata inventory: 49,927 local and 60,981 node2 query/unspecified keys before canonical union. Legacy T1 training keys and catalogue membership are separate roles and are not misreported as evaluated queries. Coverage is the declared inventory, not universal exposure proof.
+  * Dataset develuse/casmi26-phase3-black-g0-inputs v1 created privately after 429 retries. Input bytes are pinned by input_manifest.json; no source spectra are restored locally.
+  * Kaggle actual kernel slug is develuse/casmi26-phase3-black-metadata-freeze. V1 failed in ensurepip before data selection. V2 notebook d618bd3649ddbdfcfa8d241d2c8d686935af5463083981a196b3447c93a36062 uses python -S and pinned target packages. Selection criteria unchanged.
+  * Four legacy files were SHA-256 hashed on node2 without loading weights. The mounted V7 asset receives an additional cohort-specific raw-alias exclusion diagnosis. None of these hashes grants confirmatory approval.
+  * Status at this entry: V2 RUNNING, no completed cohort or quality result yet. Full G0a, new model training and all quality gates remain pending.
+
+Dagelijkse papercontrole 2026-12-01, vervolg 20:36 UTC (#19)
+----------------------------------------------------------
+
+V26e COMPLETE/public0.381; relatief2%-doel0.38862. V32c COMPLETE0.344; V33a59219019/V34a59218818 PENDING. Geen eigen DAILY-CODEX-receipt of nieuwe experiment/boekrelease. Bestaande issue27-auteur controleert volledige v74; bestanden ongewijzigd. Chapter129-rechtenaanvulling wacht op exact-SHA-herbeoordeling (bus1229). Bron128–131 inhoudelijk reconciliëren vóór volgende append, inclusief dubbele historische127/128-herstelinhoud. HIGH issue17 blijft open. Bewijs en grenzen: reports/daily_paper_20261201 en reports/daily_paper_followup_2038_20261201; dagelijkse metadata-overlay naast bestaande claim/indexhistorie. Geen visuele QA of volledige platformvalidatie geclaimd.
+
+* *Daily paper review21:10UTC* (Codex,01-12; issue19). Authenticated V26e0.381/target0.38862, V32c0.344; V33a59219019/V34a59218818 PENDING. New main e6594da Colab/DEV reports read back by matching remote SHA: ICE+GL dW_COMP+0.02597 all600, but +0.00326 [-0.00547;0.01227] in truth_not_in_msg_or_absent264. No official gain or independently certified exclusion/replay follows. Component pair scoring is not full competition throughput. v74 unchanged and issue27 audit active; exact chapter129 review pending. No new book/experiment/worker submission. HIGH issue17 divergence unchanged. Evidence and manuscript handoff: reports/daily_paper_2110_20261201/RESULTAAT.md and controller_receipt.json.
+
+* *Exact ep8 numerical parity and identity-paired V35 evidence review* (Codex, 01-12; issue #15).
+
+  * Live official readback 22:13 UTC: V33a/ref59219019 COMPLETE/public0.385, +0.004 vs V26e0.381; V34a/ref59218818 PENDING. Daily target0.38862 remains unmet. V33a was built/submitted by its existing owner, not this reviewer.
+  * V35a/4 SHA8d27ab20 source conditional GO, bus1238: all7 Kaggle source cells exact; runtime source coverage complete; CSV/detail sync fix present. COMPLETE/output/metric/hash/90%-coverage/canonical dry-run/quota/claim/dedup remain required. No reviewer submission.
+  * V35 fixed-arm Kaggle CPU production replay COMPLETE:600groups/300identities. Correct no-MSG metadata stratum108identities/216groups; old264groups mixed in48 MSG truths absent fromtop60. Identity-paired CI90: ICE+GL dW_COMP0.004244[-0.00809,0.01703]; ICE-only0.006510[-0.00264,0.01592]; GL-only0.000485[-0.00956,0.01119]. Reused DEV, not alias-disjoint confirmation or official gain; rank1 changes count rank2->1 correctly.
+  * V28b/1 exact source81bd41fc: mutable reference was overwritten by A3/ckpta4b9f066, while candidate uses ep8/7687da0f. The failed CPU comparison (median0.547619) is retained. New immutable Colab L4 ep8 fixture (40queries/5688rows,41.91s, SHAe8a06f42) versus Kaggle CPU v3 passes:39 informative queries, median Spearman0.999968709,min0.998632479,Pearson0.999994841,maxabs0.001763821. AST model/feature functions equal training source. No fitting or MRR evaluation; no full candidate dual-platform validation implied.
+  * Exact candidate conditional GO after corrected-reference review posted to existing builder; fresh review-request offset required after prior stop1239. Canonical node2 guards unchanged; issue17 remains open. Colab session terminated; no laptop model/data test or new official slot. Code, fixtures, hashes and limits: experiments/submission_review_20261201 and reports/submission_review_20261201/RESULTAAT.rst.
+
+* *Frozen biology/forward interaction proxy, not a full V36 replay* (Codex, 01-12; issue #15).
+
+  * Protocol and source frozen before execution in experiments/submission_review_20261201/interaction_freeze.json. Kaggle CPU develuse/casmi26-biology-ice-fixed-pool-interaction/1 COMPLETE; exact source readback matches f188d2e7. Existing top60, BIO M2+M3=0.28, ICE=0.5, GL=0.5; no fitting or new GPU inference.
+  * Correct metadata non-MSG stratum108 identities/216 paired class groups: ICE above BIO +0.003772 CI90[-0.004882,+0.012870], class2 +0.010549; ICE+GL above BIO +0.002073[-0.009740,+0.013950], class2 -0.010613. Primary incremental contrast remains uncertain.
+  * Joint-minus-separate effects: ICE -0.002737[-0.005495,-0.000060], ICE+GL -0.002170[-0.004463,-0.000296]. Exploratory, no multiple-comparison correction; summing separate DEV deltas overstates these proxy joint deltas. One fixed within-formula spectral shuffle control also has intervals including0.
+  * Scope: frozen V26e top60; BIO applies to all60, not a reconstruction of its pre-BIO top150 gate or the full changed candidate path. No class1, new recall, alias-disjoint confirmation, end-to-end timing or official gain claim. Prioritize a full paired V33a+ICE check rather than promote this proxy.
+  * Authenticated22:28UTC official readback: V33a0.385, V34a0.379, V32c0.344. Existing builder retains V36 and official slots. No production function changed or additional competition submission. Evidence reports/submission_review_20261201/INTERACTION_RESULTAAT.rst and bio_ice_interaction.json.
+
+* *M4-P1 train-only pathway prototypes* (Codex daily worker, 02-12-2026; issue #19).
+
+  * Preregistered and committed40358e3 before fit/score; node2 CPU18.8378s, two threads, RDKit2026.03.3/Polars1.33.1/NumPy2.3.5, pandas absent. First attempt failed before scoring from incomplete NumPy; error retained, isolated new environment, identical experiment code. No GPU/job/guard/scheduler changed.
+  * 8402 singleton metric identities /4214 pathways;603 multisource groups excluded, original full InChIKey retained. Five identity folds, training-only bit mask and prototypes, fixed exact-degree permutation/chemical nearest-neighbour/frequency controls. No CASMI labels/spectra/NIST/DEV/holdout read; no author model reproduction.
+  * Pathway recall@10: centroid0.287284, permutation0.017452, chemical1NN0.687431, frequency0.350626. Centroid-minus1NN -0.400147 CI90[-0.405542;-0.394961]; minuspermutation+0.269832 [0.265405;0.274452]. Fixed further-study gate FAIL. No settings retuned, no production adoption or submission. Pathway recall/RR are not CASMI molecule MRR or author MCC.
+  * Separate saved-Parquet readback verifies8402unique keys, all fold assignments,12 arm metrics and3 mean deltas. Remote Parquet SHA112316d991ddb4dbc0c8aeaf346804b3da41f244b8eea4a13edf9d218e860de7 remains research-only; local reportsha5c24c924c2673a952feba71a168814ba1d0eb463bd87e9b0de6068de2afabfd1 matches. Same-worker aggregate verification is not independent review.
+  * Figshare version1/file50042001 metadata and SRI form reread with hashes; archive not downloaded again. Underlying MetaCyc applicability/rights unresolved, no data/model redistribution. Current SRI limited-DB text permits use/modification subject to terms and restricts redistribution; research-only is not legal clearance. Protein folds, identity, orthology, pathways and spectra remain typed evidence, not interchangeable.
+  * H2e files directly reread from node2:57/55features, difference coconut/rk. Feature-name absence does not prove biological independence; V33 applies separate BIO-priors. Source registry assertions read back, not newly certified as join/licence facts.
+  * Authenticated receipts: V33a59219019 COMPLETE0.385 becomes reporting reference; relative2%target0.3927. V26e59042373 remains0.381; V34a59218818=.379; V35a59227154=.381; V32c59209792=.344. V28b59232085 PENDING at research readback. No private scores. No DAILY-CODEX-20261202 receipt; live quota1used/4remaining/48lifetime. No own submit or dry-run; quota is not reserved. V36/V37/CAS9-dose remain with existing builders.
+  * HIGH issue17 OPEN: canonical submit_own bf1453de and helper9ba8893d differ from main17b9d62b; neither overwritten. Fresh GitNexus standalone diagnostic change risk low; FTS404/scope warnings limit coverage. Existing production functions unchanged.
+  * Leaderboard export refreshed:6491ranked teams, own rank4037/score0.385. Progression page returned no readable text; medal cutoffs in refreshed metadata use existing formula and are not newly rule-certified. No medal claim.
+  * New unnumbered manuscript research source SHA98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4 awaits independent reviewer on bus1280. v74 DOCX5573f135/PDFcd61e029 preserved; issue27 facts review retained. No new numbered book/render/preservation claim in research phase.
+  * Relevance: no CASMI candidate-coverage measurement. Accuracy: negative pathway diagnostic and observed public scores only. Timeliness: diagnostic CPU runtime, not competition throughput. Full method/evidence reports/daily_research_20261202 and experiments/daily_m4_20261202. Tracking.py registers code diagnostic and five official observations separately.
+  * Next: 16:00 Amsterdam reconcile claims/live receipts/quota and independently reviewed canonical guard. M4-P1 cannot consume a slot. New M4 study requires a distinct preregistered spectrum-conditioned mechanism, independent controls and rights resolution before release. At21:00 append only reviewed evidence to the latest complete manuscript, otherwise record review receipt.
+
+
+2026-12-02 06:46 UTC — #19 research retry reconciliation
+------------------------------------------------------
+
+No duplicate M4-P1 experiment or numbered manuscript: morning's preregistered
+negative result is in PR33; exact note review1280 remains pending. Authenticated
+V33a59219019 COMPLETE/public0.385, relative2%target0.3927; V28b59232085
+PENDING, private scores absent. Shared quota1used/4left; no DAILY-CODEX
+label among20latest receipts. No new worker submission, model or data release.
+
+HIGH #17 persists against main849ba9fb: canonical submit_own bf1453de
+versus main17b9d62b; submission_guards9ba8893d unavailable on main;
+submit_fusion cc7bf669 versus maina3a06741. Production/jobs unchanged;
+hash comparison does not certify positive-GO handling or release readiness.
+Next16:00Amsterdam: refresh claims/receipts/quota, require independent
+exact-version review and shared guard before any valid new release; never
+submit the failed M4-P1. No spare-slot replay of scored outputs.
+Local readback/verification: reports/daily_research_followup_20261202.
+
+Daily release checkpoint 2026-12-02 (#19)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Authenticated node2 readback 15:40 UTC: private repository, main2663ccad. V33a/ref59219019 COMPLETE/public0.385; V26e/ref59042373 historical0.381. Relative2%target0.3927. V28b/ref59232085 now COMPLETE/public0.378, -0.003 vs V26e and -0.007 vs V33a; no private scores returned. This resolves the morning PENDING state. These are existing submissions, not new worker receipts.
+
+Shared quota1used/4remaining/48lifetime; no DAILY-CODEX-20261202 among20recent receipts, including today's only receipt. Not a slot reservation. No new own eligible candidate: M4-P1 failed its fixed gate and has no CASMI ranking output; MetaCyc rights and spectrum-conditioned bridge remain open. No retuning or duplicate experiment performed. Main's V38 weight sweep also failed its fixed gate; no V38 built. V37a withdrawn by its builder after V28b failed the preregistered0.385 condition. V36e/d/a remain Claude-owned, COMPLETE status separately read back, with existing review requests1263/1261/1265. This worker has neither taken over nor approved those candidates. No own dry-run or submit API executed. Daily own-submission target remains unmet at this checkpoint.
+
+HIGH release risk #17 persists: canonical submit_own bf1453de vs main17b9d62b; submission_guards9ba8893d unavailable on main at expected path; submit_fusion cc7bf669 vs maina3a06741. Exact hashes in readbacks. No guard was overwritten or changed; no positive exact-SHA GO enforcement certification is claimed. Independent reviewer follow-up posted1288. No valid candidate means no reason to invoke the submission guard with invented flags or spend a slot.
+
+VERSIONS.json/CSV and source registry read and hashed. Current main lacks V33a/V28b named release rows; its official-result receipts and AUDIT contain the scores. This checkpoint adds an evidence-only tracking row with observed scores, without inventing their release provenance/platform tests. Builders should bind complete exact-version release metadata. No fresh NIST/license audit or model execution was done. PR33 remains OPEN, no reviews/comments; note review1280 remains pending. No new numbered manuscript. At21:00 include the newly resolved V28b result and failed V38 evidence with provenance, after the current manuscript/independent review checks. Preserve historical predictions and distinguish main's transfer hypothesis from demonstrated causality.
+
+Relevance: no new candidate correctness/coverage measurement. Accuracy: V28b official result resolved; no worker gain. Timeliness: no new competition-throughput measurement. No GPU job, scheduler policy, production function or other agent's dirty work changed.
+
+Next: existing builder/reviewer resolves #17 and exact-version V36 reviews; recheck candidate ownership, output/source/information gates and quota before any release. A genuinely new own candidate still requires preregistered remote evidence, builder eligibility, independent exact-SHA GO, ten-minute claim and canonical lock/dedup/dry-run. No failed M4 promotion or V38 retry on reused identities.
+
+
+Release retry, 2 December 2026 16:15 UTC (issue #19)
+--------------------------------------------------
+
+Authenticated node2 readback: V33a/ref59219019 COMPLETE/public 0.385; V26e/ref59042373 historical 0.381; V28b/ref59232085 COMPLETE/public 0.378. Relative 2% target 0.3927. Private scores absent. Shared quota 1 used / 4 remaining / 48 lifetime. All 20 returned recent receipts checked; the only current-day receipt is V28b, with no DAILY-CODEX-20261202. This is no slot reservation and no new worker submission.
+
+No valid new own candidate: M4-P1 failed its fixed diagnostic gate, has no CASMI rank output, and underlying rights/spectrum-conditioned bridge remain unresolved. V36 remains Claude-owned, V39 newly claimed by Gemini on Colab (bus1298); no duplicated experiment, takeover, relabel, release dry-run or submit API executed. V36e/d/a COMPLETE status is recorded separately, without output or quality approval. No changes to their jobs or the scheduler.
+
+HIGH #17 persists against main f8fad5c: node2 submit_own bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae vs main 17b9d62b4e07d26a164ecc88e744356ce2b68f3c372509e3096e3715e992e6a5. Canonical helper 9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76 absent at expected main path. Existing helper text inspected read-only: reviewer separation alone does not establish a positive current exact-version GO. No full-guard certification or new guard probes claimed; production not overwritten. Existing independent reviewers asked again on bus1301 for reviewed integration and positive-GO handling. VERSIONS JSON/CSV and source registry reread from immutable main commit; hashes in registry.json. No model/data/code release occurred, so no duplicate release record added.
+
+New paper evidence: Claude's independent M4-P1 note review arrived bus1289 (note hash prefix 98d367df, full source binding to verify before publishing). It accepts the negative result and identity folds/controls with three qualifications: unweighted centroid is the tested form; no scaffold split, so strong 1NN is not CASMI generalization evidence; V34a is a separate negative official observation. Its lower score does not establish the M4 mechanism. Preserve these qualifications in the paper. Do not retain the now-stale earlier checkpoint statement that review1280 is unanswered. PR33 remains a source/review handoff; review is no submission approval.
+
+Bus1291 retracts the V28b point-prediction/R_F claim and blanket interpretation about spectra-trained layers: only its preregistered interval is supported, not a point prediction. Main's theoretical transfer claims remain attributed and require their own evidence. Bus1297/1299 reports paper-integrity checks; this worker has not independently rerun those checks and does not certify the manuscript from those reports. No new numbered book or rendering.
+
+Relevance: no new candidate coverage/correctness measured. Accuracy: official reference unchanged, no own gain. Timeliness: no new competition-throughput result. Own daily submission target remains unmet at this checkpoint, despite spare quota, because no genuinely new own candidate passes the gates.
+
+Next release action: existing builders/reviewers finish #17 and V36/V39 exact-version/source/output/information-value reviews. This worker may release only a genuinely new eligible own build after independent exact-SHA GO, ten-minute claim, refreshed quota and canonical shared-lock/dedup/dry-run. At 21:00 bind bus1289 to the full PR33 note hash and append reviewed M4 evidence to the latest complete manuscript with preservation/render checks; include V28b's resolved result and retracted interpretation. Preserve all unrelated dirty files.
+
+Evidence: reports/daily_release_retry_1715_20261202/controller_receipt.json.
+
+Followup full-hash binding: PR33 commit 54ce6614710cd35e38698d1761ff36911c10fa48, note SHA256 98d367dfe84abc96efda0fe6a0da3799c539db516b6421777c77a24e0d309be4 matches reviewer1289 prefix. See reviewed_note_binding.json; source append/render remains for paper phase.
+
+Issue #19 release retry — 2026-12-02 16:49 UTC
+------------------------------------------------
+
+All48 authenticated receipts refreshed: V33a 0.385 best public, 2% target0.3927; no DAILY-CODEX today, quota1used4left. Gemini V39a/b RUNNING; Claude static GO1307/1308 remains conditional on completed output audit. No own eligible build, no submission or new experiment. HIGH#17 canonical/main guard mismatch remains; fresh static helper scope recorded, no production changes. See reports/daily_release_retry_1750_20261202/RESULTAAT.md and controller_receipt.json. Preserve M4 negative result and manuscript review qualifications; no new numbered book.
+
+
+* Issue #19, release retry 02-12-2026 17:23 UTC (Codex): all48 authenticated receipts refreshed, V33a59219019 COMPLETE/public0.385; relative2%target0.3927. Quota1used/4remaining, no DAILY-CODEX receipt. V39a/b remain Gemini-owned RUNNING, conditional static reviews1307/1308 do not establish completed output approval. HIGH#17 guard mismatch persists; no eligible own candidate, no dry-run/submission or new scientific claim. Evidence reports/daily_release_retry_1825_20261202/RESULTAAT.md, live.json, registry_readback.json, quota.txt; bus1312/1313. Paper handoff preserves reviewed negative M4 qualifications.
+
+
+Issue #19 release17:56UTC, 2December2026: all48 receipts, V33a59219019 COMPLETE/public0.385; relative2%target0.3927. Quota1used4left, no DAILY-CODEX. V39a/b RUNNING; HIGH17 remains open. No eligible own candidate, experiment/dry-run/submission. Evidence reports/daily_release_retry_1855_20261202; paper handoffs1316/1317 preserved for reviewed incorporation.
+
+2026-12-02 — Issue36, Codex: technology-fusion research toward public0.57. Verified17:45UTC leaderboard leader.573/own.385; kept daily2%target.3927 separate. Preregistered bounded Kaggle CPU fixed-top60 oracle diagnostic (600groups/300identities), no model inference, tuning, holdout or submission. Meta-audit V39c same-run interaction=-.003164; cross-run implied baselines differ, independent class bootstrap does not preserve identity covariance. Primary MS-GPT/FRIGID updated results inspected. Own branch only; preserve V39/V36 builders. Evidence and full proposed gates: docs/TECHNOLOGIEFUSIE_057_2026-12-02.rst and reports/fusion_capacity_20261202/.
+
+* Issue36 capacity result: Kaggle CPU v1 COMPLETE;600groups/300identities/hash verified. class3 exact-key non-MSG:70/108truths in top60,38absent;baselineMRR.231510,Recall25.574074;freeoracle.648148,formula-slotoracle.643519. ReusedDEV only, not catalogue-black proof or official forecast. No new submission.
+
+* *Two-slot owner instruction, 02-12 17:58UTC* (Codex, issue15; bus1324/1327/1331). Firstslot actual builderClaude autopilot submitted V36e v1, ref59265423 at18:01:37UTC, exact source20309fe9 and all29canonical checks; independent Codex source readback7/7cells matched. Receipt confirmed via authenticated API. Official score stillPENDING. Second preference is Gemini AdaptIDF-FB50-FastV2 v1 c1986746, for20:58UTC=21:58CET, distinct from similarly named EmpBayes V40a. Candidate/control stillRUNNING. Bounded read-only preparation controller onnode2 pid4190852, source6b8ff63/cffbdf78, launch/sourcehash/state readback verified. It audits outputs/control parity and never submits. Final build provenance, joint-recipe evidence, source review and canonical dryrun remain pending. No new model job, holdout or additional live submission; two extra slots outside this request preserved. Handoff experiments/two_slots_20261202/HANDOFF.rst, snapshots reports/two_slots_20261202/.
+
+* *Daily release receipt reconciliation* (Codex dedicated worker, 02-12, 18:28 UTC; issue #19).
+
+  * Authenticated51 receipts: new builder-owned V36e59265423, V39a59266448, V39b59266468 all PENDING/no score. Exact v1/SHA bound by request receipts; V39 source notebook hashes match. Saved29/29 checks and independent bus GO1327/1335/1336 observed, not re-reviewed. Tracking.py registers observation rows.
+  * Confirmed bestV33a0.385, relative2%target0.3927 unchanged. Quota4used/1remaining, last slot already coordinated under#15. No own DAILY-CODEX receipt/candidate/dry-run/submit; failed M4-P1 remains excluded. No new relevance/accuracy result; V39 builder execution6280/5893s only.
+  * HIGH#17 canonical/main guard hashes still diverge; positive-GO enforcement not inferred from reviewer-conflict flag. Production untouched. Exact receipts, registry and local verification: reports/daily_release_retry_1935_20261202. No new manuscript edition;21:00paper readback and reviewed-evidence publication remain next.
+
+
+Issue19 release retry 2026-12-02 19:03UTC
+---------------------------------------
+
+Authenticated V36e59265423/V39a59266448/V39b59266468 remain PENDING;
+quota4used1left, existing builder allocation preserved. BestV33a0.385;
+relative2%target0.3927. No eligible own candidate or DAILY-CODEX receipt.
+Mainc272d210 now records V39>=0.390 beforeV40 and aliasesV39c/V39d.
+HIGH issue17 guard/main divergence unchanged; production untouched.
+PR33 Claude comment7350764218 accepts exact negativeM4 note98d367df as
+unnumbered research note only. Paper21:00 verifies exact source/latest
+complete manuscript before append. No new book/model/score claim.
+Evidence: reports/daily_release_retry_1910utc_20261202; remote small-file
+SHA256 readback PASS. No functions modified; existing tracking observations
+unchanged, no duplicate release row for an unchanged receipt state.
+
+2026-12-02 — issue19 paper review, existing integrated manuscript claim preserved
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Authenticated node2 full52 receipts: V36e59265423/V39a59266448/V39b59266468/
+V39c59269170 PENDING, no scores; V33a59219019 COMPLETE0.385, relative2%target
+0.3927. Live quota5used/0left; no DAILY-CODEX receipt. M4-P1 rejected at fixed
+gate; no new experiment or own submission. Exact V39c version1 notebook/request
+receipt matched to API; tracking observation only. M4 note PR33 unreviewed.
+Existing paper authors claim1362/1361 and handoff1371 retained; no duplicate
+edition or render. Current shared v74 DOCX/PDF rehashed, not newly rendered.
+HIGH issue17 divergence remains open. See reports/daily_paper_20261202/RESULTAAT.md
+and controller_receipt.json for exact scope, hashes and next publication gates.
+
+* Issue #19/#27 paper follow-up, 2 December 2026 21:12 UTC: authenticated52 receipts, quota5/5, V36e/V39a/b/c PENDING; V33a0.385, separate relative2%target0.3927. No own DAILY-CODEX receipt. Corrects prior inference: PR33 Claude comment7350764218 independently accepts exact M4 note SHA98d367df as UNNUMBERED; formal reviews=[] does not imply no review. Exact main d89fee37 versus shared manuscript inventory confirms eight absent chapters113/116/117/118/121/122/124/130; hashes handed to existing authors1362/1373, dirty work preserved. No new edition/experiment/release. HIGH17 canonical/main guard divergence persists. Evidence reports/daily_paper_followup_2110utc_20261202/{RESULTAAT.md,controller_receipt.json,source_inventory.json}. Next authors reconcile sources and single integrated build with preservation/render/visual checks; refresh pending scores.
+
+2026-12-03 — #19 M4-S1 preregistration
+--------------------------------------
+
+Codex claims a fixed measured-spectrum pathway-transfer diagnostic, not a
+competition candidate. Protocol: reports/daily_research_20261203/PREREG.md.
+Dedicated node2 CPU clone; no GPU/CONFIRM/test answers or author training code.
+Metric RDKit 2026.03.3, explicit raw/canonical alias exclusions, mass/frequency/
+annotation-permutation controls; fail below100 identities. MetaCyc rights remain
+unresolved for redistribution. V33a authenticated .385, 2% target .3927; no own
+submission. HIGH issue17 canonical guard/main mismatch remains unchanged.
+
+
+2026-12-03 — #19 M4-S1 resultaat en herstelde biologische joins
+-------------------------------------------------------------
+
+M4-S1 eindigt INSUFFICIENT_COHORT: 8 spectra/2 identiteiten, minimum100.
+Metadatareadback bevestigt hetzelfde ruwe bereik al vóór uitsluitingen;
+geen scoringsarmen of performance-effect gemeten, geen cohortretry/inzending.
+Node2CPU205.367s, RDKit2026.03.3, pandas afwezig; remote code/reporthash
+geverifieerd. Reportsha055f20cca6d2888fc81776fdee7ccc6359ff93019914fafbe79395dd99283b3c.
+Actuele BIO5-generator bevat exacte herstelde builder e15cfe4a; M2/M3-hashes
+matchen V33a-pinnen. M3 aggregeert any-enzyme-pocket, niet doel-ligandbinding;
+volledige historische generatorversie/uitvoerketen blijft ongereconstrueerd.
+H2e57/55 opnieuw gelezen; MetaCyc-rechten niet opgehelderd voor redistributie.
+Live officiële observaties: V33a .385, V26e .381; V28b .378, V36e .384,
+V39a .380, V39b .377, V39c .379. Relatief2%-doel .3927, geen winst geclaimd.
+VERSIONS via tracking.py; bronnotitie docs/monografie_20261119/research_notes/20261203_m4_spectral_bridge_en_biologische_joins.md
+SHA4b0351b94b4bd41b99b49a6ba5bce69e7eb71112a4ef8ec19dddd311617ceeac ter onafhankelijke review, geen nieuwe boekeditie.
+HIGH17 ongewijzigd; bestaande GPU-/V39claims behouden. Bewijs en controller:
+reports/daily_research_20261203/.
+
+Review #19 / AgentBus1400 (Claude): exact noteSHA4b0351b9 onafhankelijk
+herberekend, M4-S1-bewijsclaims GO (onvoldoende dekking, geen score).
+BIO5/M3- en licentiepassages expliciet niet geverifieerd; geen competition
+GO of nieuwe genummerde boekgoedkeuring. Scope in independent_review_scope.json.
+
+* **Independent exact-version V39e/f diagnostic review** (Codex, 03-12, #19/#15; AgentBus1406). Both authenticated v1 source/output bundles match upload887165b1 /11191aca after Kaggle source-array/string normalization. Official RDKit2026.03.3 recomputation passes400 IDs x25 unique identities; details/audit match, degraded/input repairs/full_limit0. Reproduced c7bf9419 patch from V33a86e9fd54. Twenty-three scored CSV hashes verified; metric-aware minimum full bounds0.063093529/0.139972672, both>0.005. Public124 assumption not refreshed; bounds are not score forecasts. GO accepts fixed K2 locked/unlocked diagnostic only; reused DEV and mutable PubChem source refresh are not independent efficacy evidence. Claude remains builder/submitter and must satisfy current claim/quota/dedup/canonical guard dry-run; HIGH#17 remains. No worker submission or new release; official V33a0.385, separate2%target0.3927, private absent. M4-S1 and MetaCyc rights remain unresolved for promotion. Evidence: reports/daily_review_v39ef_20261203; unnumbered note20261203_officiele_metric_en_reviewbewijs.md awaits review; complete v74 preserved.
+
+3 december: preregistratie fragmentbewijs op Colab/Kaggle GPU (#45)
+----------------------------------------------------------------
+
+Eigenaar vraagt remote GPU-proeven voor indiening. Bron 9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff; protocol c9e23b3355071458cfae0eceb703d62d8b611766d82d8dbc48b1d0b20ba4e9fc. Vijf canonieke-identiteitsfolds, vaste 16->16->1-ranker, 60 epochs, geschudde controle, geen zoektocht. Primaire klasse3 non-MSG-MRR25; alle ontbrekende waarheden nul. Hergebruikt DEV, geen nieuwe bevestiging of black-moleculebewijs. Eerst Kaggle CPU-fixtures, dan Colab T4, daarna exact dezelfde bron op Kaggle GPU. Maximaal een uur per GPU-platform. Geen competitie-inzending. Fase3 metadatafreeze v2 teruggelezen: 500 DEV/300 CONFIRM, 15 checks geslaagd; volledige G0a/provenance en referentiehertraining nog open.
+
+
+3 december: eerste GPU-uitkomst fragmentbewijs (#45), NO-GO
+---------------------------------------------------------
+
+Kaggle CPU-fixtures v1 COMPLETE. Colab Tesla T4: 600 groepen/300 canonieke identiteiten, vijf folds, beide armen voltooid; 144,77 s workerduur exclusief omgeving en overdracht. Op 108 non-MSG: klasse3 .231510 -> .230095, delta -.001416, CI95 [-.013465;+.007329]; klasse2 .503516 -> .488648, delta -.014867, CI95 [-.036416;+.001211]. Geschudde controle beter dan geleerd. Geen nieuwe top1, een klasse3- en drie klasse2-top1 verloren. Vaste variant afgewezen; geen nieuwe gewichtselectie en geen competitie-inzending. CPU/GPU-matchingpariteit op fixtures en geteste echte querymatches: max abs 0. Tien checkpoints + OOF + resultaat private dataset13965674/v1; alle12 remote SHA-256-readbacks geslaagd en isPrivate=true bevestigd. Colab vrijgegeven na archivering. Kaggle GPU v1 aangevraagd met limiet3600s; kwaliteit/platformpariteit nog open zolang de run queued is. Nieuwe fase3-bevestiging niet geëvalueerd. Zie docs/FRAGMENT_GPU_PROEF_2026-12-03.rst.
+
+2026-12-03 issue #27 - coherent technical paper edition
+-------------------------------------------------------
+
+Rewrote the scientific core around the complete inference chain, exact metrics, source exposure and measured negative results; separated candidate recall from conditional ranking and corrected leaderboard-resolution claims. Delivered a visually reviewed 19-page core DOCX/PDF and 727-page full background PDF, including published chapter135. Actual source union lint:114 chapters,18 definitions,96 score claims,37 commit refs,0 errors/0 warnings. Native core formulas:0 missing; full PDF:0 out-of-page spans/replacement glyphs. Restored published chapters132/historical BIO5 with hashes; source archive preserves WIP build inputs without committing them as own authorship. Local document build only; no new model score or Kaggle/Colab experiment. Existing model score gate remains V39. Artifact SHA readback and reproduction gaps recorded in reports/paper_coherence_20261202.
+
+2026-12-03 issue #48 - owner-approved input integration
+------------------------------------------------------
+
+Implemented new role-scoped private notebooks: official RDKit wheel, provenance GNPS, harmonized MassBank, original 10226-bit fold-safe FPNet and memory-mapped VT0/LP/PID with explicit original parent-pool joins. NP250 remains validation-only. Named-source owner authorization supersedes own-only policy for this isolated notebook, not other sources or production guard. Published MIT VT export/training code and upstream dependency graph recorded. All23 consumed files (5.20GiB) hashed remotely;10 core GNPS/FP publisher hashes agree. Dataset versions and vendored architecture hashes pinned. Kaggle source-contracts/3 COMPLETE; exact source cells read back. Eight contract groups plus real GNPS self-match/empty-CE and new-candidate top25 admission PASS; source schema probe/1 and panel-validation/2 PASS. MassBank rebuild source-commit/licence/provenance/fingerprint contracts PASS on synthetic records, not a byte-identical historical rebuild. No OOF/holdout/LB gain, no Colab test, no competition submission. Integrated live-baseline notebook prepared but full pipeline execution and quality comparison remain release gates.
+
+2026-12-03 final slot after first quantum entry - issue19/17/48
+-----------------------------------------------------------
+
+Quantum59313697 received/PENDING, independently verified complete chemistry and200540928-shot invsqrt plus4096-shot DQI smoke. CASMI live18:14UTC4used/1remaining, bestV33a.385; today.354/.353/.379/.340 COMPLETE. Canonical node2 route replaced by existing owner-approved Colab CPU route; node2 stays off. Codex reviewed Claude allowlist patch bf1453de->e9b65d26,9remote regression checks PASS, helper9ba8893d unchanged. Exact patch activated in shared canonical checkout and wrapper pin; source-specific conditions and independent model GO remain separately required. Canonical source/helper integrated in this branch with provenance, not overwritten from older main.
+
+V39i exact-source audit found missing frozen registry and incomplete attachment coverage in the in-run policy. V39j is Codex source/byte hardening of that unsubmitted Gemini recipe: inference modules unchanged, all attached source refs included, mandatory approved-file hashes, unused MIT-code runtime attachment removed but upstream code provenance pinned. Full KaggleCPU rerun started on exact nb2fc55ea53ad6a6b8ef68902d69b0db9f0520a822d14da34a176a90cc2a7adb95. It must match parent unsubmitted CSV e5ecdccc. Broad diagnostic interval[.35,.43] uncalibrated; no development or official gain claimed. No live CASMI request yet. Independent reviewer requested on Bus1450; user asked whether a separate review agent may be spawned, no permission inferred. Release wrapper fails closed without exact independent model GO, source/output and information-gate evidence, then calls canonical Colab guard. Existing V39i builder ownership preserved; new model metadata explicitly credits parent.
+
+
+2026-12-03 18:39 UTC — V39j exact readback and bounded release preparation
+------------------------------------------------------------------------
+
+PR51, source commit69a9024. Kaggle source readback matches all seven cells of
+notebook2fc55ea5. The live log confirms all16 pinned external file hashes passed
+before inference; the official wheel is also pinned. The full400-molecule CPU
+run is still RUNNING. Parent source-equivalence checks pass for every unchanged
+inference cell; only an exact output-parity assertion was appended. No model GO.
+
+A Colab RDKit2026.03.3 comparison of the expected parent CSV with eight scored
+outputs passes400-ID and25-unique-metric-key checks. Rank1 differs19/400 against
+V33a and5/400 against V39h. Each listed comparison exceeds the.005 exclusion
+threshold for uninformative output differences. These are maximum bounds with
+an approximate public subset size124, not forecasts or quality validation.
+Independent review remains required; comparator coverage is explicitly bounded.
+
+Message-only guard proposal a3eb168f corrects the false own-inputs-only message
+when approved external sources are used. Existing canonical e9 remains active.
+The proposal needs exact independent approval before activation; no gates, lock,
+receipt statements or API call changed. Remote software message contracts pass
+for both own-only and external-source cases. A missing-review negative check
+refuses before activation or API access. The review template is PENDING, not GO.
+
+A bounded resumable worker polls status, checks completed-output parity and runs
+the canonical remote dry run. A single live attempt is permitted only after an
+actual independent exact GO with every required flag. The worker creates neither
+reviewers nor approvals. It expires at23:45UTC today and cannot spend tomorrow's
+slot. Network/receipt ambiguity is not retried. The owner question about allowing
+a separate review agent remains unanswered; existing reviewers were requested.
+
+Quantum59313697 is received. Readback also finds a separate worker's59313713,
+28seconds later; both are PENDING at the last readback. Coordination warning
+Bus1452 asks workers to avoid further duplicate first entries. No further quantum
+submission is made by this worker.
+
+
+2026-12-03 18:43 UTC — V39j v1 withdrawn before submission; v2 hidden-safe
+------------------------------------------------------------------------
+
+Builder correction: my appended unconditional example-CSV assertion in v1 would
+reject different hidden-test output. No live request was made. Watcher81704 and
+its launcher were stopped; v1 is ineligible. Version2 (not a new model major)
+removes that assertion entirely. The full inference cell now equals the parent.
+Known-example parity is checked ONLY outside inference by the release worker.
+Exact source41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533;
+Kaggle push confirms version2. All data/models/settings/source freezes unchanged.
+New exact Bus claim1455 supersedes the version1 claim. Review requirements and
+release wrapper bind version2; no prior review can authorize it. Full rerun
+started; independent model GO remains pending. Earlier v1 RUNNING evidence is
+historical and is superseded by worker_stopped_v1.json.
+
+
+2026-12-03 23:18UTC /04DecemberCET — completed V39j evidence, fresh quota window
+----------------------------------------------------------------------------
+
+Owner requests continued CASMI work. Authenticated readback confirms V39g
+59315317 COMPLETE.381 and3Decemberquota5/5. Best remains V33a.385; relative2%
+target.3927 unmet, V40 not unlocked. New quota opens4December00UTC/01CET.
+
+V39j version2/source41f67366 is COMPLETE. Actual89.04min,400IDs/25unique metric
+keys, zero fallback, pandasFalse, CSV e5ecdccc exact parent. A fresh canonical
+Colab preflight captures29checks,28pass; only daily quota fails. Full source and
+actual output audits,16external byte locks, runtime projections and bounded
+component claims are in reports/casmi_ready_20261204. Full Colab model validation
+is not claimed. Current source-only/metric/guard software tests stay separate.
+
+MassBank replacement rebuild script copied byte-identically from approved-input
+commit6d19ba5 with source SHA provenance; no historical publisher byte-equivalence
+or full upstream rebuild is claimed. Completed component handoff goes to existing
+Gemini combined-slot coordinator1472, without delegating unchanged V39j submission
+ownership. Existing independent reviewer requested; no model GO or extra agent
+is fabricated. Old worker82721 stopped; new explicit window00:00..06:00UTC is
+prepared, with actual independent exact GO and all fresh canonical gates required.
+P12GPU session remains untouched. No official V39j request was made.
+
+
+Confirmed example-parity limit (4DecemberCET continuation)
+---------------------------------------------------------
+
+Fresh own-output download and exact receipt hash binding confirm V39g/1 and
+V33a/1 have the same400-row example CSV251c145e, yet authenticated official
+refs59315317/59219019 score.381/.385. Example-byte parity cannot prove hidden
+score parity across distinct recipes/dependencies. Hidden outputs are unavailable
+and no causal attribution is established. This result is not used to tune on the
+example. Evidence: reports/casmi_ready_20261204/example_parity_counterexample.json.
+
+New worker Python4457/launcher4419/wake4420 is verified alive, waiting for the
+explicit4December00:00..06:00UTCwindow. Canonical and real independent review
+gates remain intact. No official V39j request was made.
+
+
+Example-bound interpretation withdrawn; actual independent review update
+-----------------------------------------------------------------------
+
+The observed.004official difference for identical example CSVs contradicts the
+old.001example-based public bound. That official interpretation and the.005
+exclusion rule are withdrawn. The algebra is conditional on fixed same-input
+outputs and hypothetical subsets of those same queries. It cannot certify hidden
+information or bound official gain. Source/metric execution diagnostics remain
+valid. Historical raw numeric artifacts are preserved with a dated correction.
+Release review now acknowledges that limited scope instead of certifying the
+invalid official information gate. See OUTPUT_BOUND_CORRECTION.rst and the JSON
+scope correction in reports/casmi_ready_20261204; paper owners notified on Bus1480.
+
+Gemini independently gave an actual technical diagnostic GO for exact41f67366/2
+on Bus1478. Its machine-readable review and scope clarification were requested
+on1481. No GO is fabricated and no improvement is inferred.
+
+Independent source review of Gemini candidate8494764b/version1 gives NO-GO:
+all7sourcecells and driverefe6f133match, but the exact fusion block fails remote
+Colab consensus contracts for3/25/80candidates. When both input ranks agree, the
+shared leader falls to rank3/10/10 because the per-candidate auxiliary weight is
+.25for the leader and.65for the rest. Review artifact contains only this target’s
+hash, without implying self-review of a different build. Builder notified; no
+live request or automatic GO for a future fix. Full test/evidence under
+reports/v39k_independent_20261204. No model or source belonging to the other
+builder was edited.
+
+
+Actual independent GO bound; reviewed disclosure guard activated
+----------------------------------------------------------------
+
+Gemini independently authored technical diagnostic GO1478 for exact41f67366/2.
+Codex formatted that existing approval into an explicitly attributed relay; no
+new reviewer or approval was created. Original text/reference is retained and
+checked against the actual immutable bus record, reviewer identity, full source
+hash, positive diagnostic GO and any later matching independent NO-GO. Four
+software cases pass: genuine record accepted, forged text/wrong offset/wrong
+identity refused. The completed CSV full hash is bound to the reviewed prefix.
+The example-only scope qualification is explicitly attributed to Codex as release
+operator, not claimed as a new acknowledgement authored by Gemini.
+
+Gemini’s1478disclosure-only approval references1475and proposal a3eb168f. After
+freshLOWimpact checks (main0indexed callers; wrapper1direct caller/3total,0flows),
+that exact message-only proposal was activated in both canonical checkouts and
+the Colab pin. Helper9ba8893d is unchanged; gates, source allowlist, lock, receipt
+and API statements are unchanged. Fresh canonical Colab preflight again passes
+28/29checks: quota alone fails. Claim1474is aged, no objections, role separation
+passes. Explicit worker window00:00..06:00UTC still prevents any pre-reset entry.
+No officialV39jrequest yet. Read-only watcher will separately verify actual
+receipt, live API status and terminal official score.
+
+
+Independent repaired-source review: exact35f897f1/version2
+--------------------------------------------------------
+
+Gemini withdrew defective8494764b/version1 and published a new version2source
+35f897f1/driver76a1ffbe. All7API source cells match its local immutable SHA;
+all other embedded modules are unchanged. Uniform auxiliary weight0.50 repairs
+consensus preservation. Eleven remote exact-code tests PASS: agreement, ties,
+invalid auxiliary fallback at3/25/80candidates, and library-lock bypasses.
+Uniform RRF does not pin every nonlocked leader under disagreement. The legacy
+audit w0.55 is unused in this RRF; effective source-bound weight is0.50.
+
+There is NO final GO yet: actual fullKaggle execution is pending. An independent
+read-only review worker is authorized only for this exact source and its stated
+acceptance criteria: real COMPLETE, matching source/registry, actual CSV/audit
+hash,16approved external byte locks and all29canonical controls (operational
+quota remains separately enforced by the submitter). It cannot submit or approve
+any future hash. No gain, causal component attribution or official example-based
+score bound is claimed. Data/source/role failure refuses final review.
+
+
+Bounded execution verified (4DecemberCET)
+---------------------------------------
+
+Verified three active control processes: submission4457 awaits00UTC with actual
+independent review present; read-only score observer5434 awaits real receipt;
+independent exact-source reviewer7324 awaits full35f897f1/version2 output. The
+review controller source is bound to Gitcb27c88 and SHA f68aff6a. All windows end
+at06UTC. Source/driver/output/registry/role/quota checks remain mandatory. No new
+V39j official entry yet and no finalV39k/2GO before actual completed-output checks.
+
+2026-12-04 18:33 UTC — V39l/2 actual official submission (#19)
+--------------------------------------------------------------
+
+Original Codex builder recovered authorized ColabCPU execution after proving prior worker terminated. Exact notebook71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf, CSV444eaf3cd87141b01346b4e3a4944b9fcfc8e6e35fbf29daf57a1e173a55d01b. Raw Morgan4096 target correction plus approved VT candidates; public FP/extlib/overlay disabled. Full400-ID run4733.974s, no degraded/full-limit/pandas. Actual GeminiGO1585 and scope clarification1608. Canonical locked A3/9ba dry and live each29/29 pass, no duplicates or role conflict. Official receipt59358741 at18:33:09.757UTC, independent authenticated API18:33:30UTC=PENDING, no score. Today5/5used; DAILY-CODEX alias refers to this receipt, never resubmit for alias. Final replicationG1-G5 remains open; daily-probe qualification is not final-source approval. V40 locked. Evidence reports/v39l_vt_only_20261204/{v2_request_receipt.json,official_api_readback.json,actual_review_and_scope.json,preflight_1830.log,live_guard_1832.log}. Node2 untouched/OFF; no direct API fallback, handoff, model rerun or guard modification.
+
+3 december: crossencoder-isomeerproeven vooraf vastgelegd (#47)
+------------------------------------------------------------
+
+Nieuwe dualencoder, piek-graafcrossencoder en crossencoder met binnen dezelfde formule/adduct verwisselde trainingsspectra; vanaf nul en dezelfde toegestane trainingsrollen. Canonieke uitsluiting van alle300 bestaande evaluatie-identiteiten bovenop bevroren fase3-exclusies voor800 en hele heldfamilies. 4096 positieve trainingsidentiteiten, maximaal16 moeilijke negatieven uit64,3 spectra per identiteit. Primaire vergelijking300s per arm op dezelfde GPU; secundair exact128updates, geen selectie tussen checkpoints. Hoofdarm cross_budget, MRR25klasse3 non-MSG108; +.010/CI95>0 tegenbasis en positieve ondergrenzen tegendual/geschud; klasse2 bescherming. HergebruiktDEV, geen verse bevestiging of generatie, geen inzending. ColabCPU- en KaggleCPU-contracten geslaagd; exacte Kaggle v1-bron teruggelezen. Voorbereiding/training uitsluitend remote, geen pandas. Zie experiments/crossencoder_isomers_20261203/PROTOCOL.rst.
+
+
+4 december: crossencoder hervat vanaf private voorbereiding (#47)
+-------------------------------------------------------------
+
+Voorbereiding voltooid: 4096 positieve en10968 totale trainingsidentiteiten,25005grafen,11590spectra,300evaluatie-identiteiten/600groepen; nul canonieke en rij-overlap. Dataset13967569/v1 ready en private live bevestigd. De eerdere create lukte, maar directe statuscontrole gaf tijdelijk403; geen GPU-training op3december. Herstel herhaalt statuscontrole begrensd en hervat bestaand artefact; model/features/prepare/train/config bytegelijk aan59844a2. Eigen nieuwe ColabT4 start op4december; CPU/GPU-fixtures geslaagd, grootste geteste scoreafwijking2,384e-7. Campagne voor drie trainingsarmen gestart; de dualencoder traint, de overige armen volgen. Kwaliteit nog niet gemeten. Geen verse bevestiging of competitie-inzending; andere sessies ongemoeid.
+
+4 december: crossencoder GPU-uitkomst en atlaspreregistratie (#47/#54)
+------------------------------------------------------------------
+
+#47: Colab3x300s en KaggleGPU-replay v1 voltooid. Exacte invoer/checkpoints en
+alle6 ranglijsten gelijk, MRR-afwijking0. Kwaliteit NO_GO_DEV: klasse3
+0,141003 tegenover0,231510, delta-0,090507, CI95[-0,136916;-0,049937].
+Geen verse bevestiging of inzending. Private modeldataset14006279/v1.
+
+#54: afzonderlijke publieke ICEBERG-atlasophaaltak, met volledige bron in eigen
+private KaggleCPU-notebook, vaste C2H6O/C3H8O en[M+H]+, URL en SHA256 per MGF.
+Eigenaarsinstructie4 december staat atlas toe mits retrievalcode meegeleverd.
+Auteurs noemen NIST23-getrainde ICEBERG2.1; niet als MassSpecGym-arm aanduiden.
+Rookproef nog niet uitgevoerd bij preregistratie; geen kwaliteitsclaim.
+Paperreview voor Antigravity apart; huidige export3 december is geen bewijs
+dat de nieuwe atlasbeschrijving al is opgenomen.
+
+4 december: atlasretrieval geslaagd en paperreview beschikbaar (#54/#27)
+-------------------------------------------------------------------
+
+Private KaggleCPU casmi26-iceberg-atlas-retrieve-20261204/1 COMPLETE/PASS.
+Volledige retrievalbron/config teruggelezen; C2H6O30 en C3H8O48 spectra,
+8250/13776 bytes, hashes en URLs in retrieval_receipt.json. Geen ruwe spectra
+lokaal, geen kwaliteitsmeting, geen inzending. De auteurs noemen ICEBERG2.1;
+servercheckpoint/hash niet beschikbaar en HTTP-datum is geen modelversie.
+
+Review docs/REVIEW_GLACIER_ICEBERG_ATLAS_2026-12-04.rst betreft de export
+3december SHA6018c133, met invoegtekst voor Antigravity. Nieuwe update nog
+niet aangetroffen; dus geen finale review ervan claimen. Aandacht: atlas versus
+MassSpecGym-checkpoint, retrievalcelverwijzingen, geen causale memorisatieclaim,
+energie/adductdekking en numerieke tabelopmaak op pagina708.
+
+4 december: eigenaarscorrectie GPU-budget (#47/#54)
+------------------------------------------------
+
+Eigenaar: alleen verschillende modelversies testen, geen tussenstappen en
+vooral geen dubbele notebooks. Dit vervangt de eerdere eis van GPU-bewijs
+op zowel Colab als Kaggle. Historische replay niet herhalen; automatische
+queue_gpu_parity-launcher geblokkeerd voordat imports/API-calls plaatsvinden.
+Geen actieve eigen replay-worker of launchd-herstart gevonden; eigen Colab
+GPU was al beeindigd. Functionele voorbereiding op remoteCPU. Een andere
+notebooknaam of label maakt hetzelfde model geen nieuwe versie.
+
+4 december: nieuw hoofdstuk131 exact gereviewd (#27/#54)
+-----------------------------------------------------
+
+Gedeelde ongecommitte auteurstekst SHA650ff843 aangetroffen; niet gewijzigd
+of gekopieerd. V39p v1 nb0125efc5: alle7 remote celbronnen exact teruggelezen.
+Review CHANGES_REQUIRED: inverse-rankformule wijkt af van z(base)+.5z(ICE)+
+.5z(GL); AS355 wijzigt alleen adductlabel zonder geclaimde massashift;
+uitvoerbronmanifest driverae0eff73 wijkt af van werkelijke0af96412.
+Offline+.025431 is alle-strata fixed-top60 reused DEV, geen volledigeV33a;
+non-MSG108 delta+.002073 CI90[-.009740;+.013950], klasse2-.010613.
+Recall CSI versus FP-only is geen winst versus oudePOP; cap30_lost0.
+Atlasherkomst, millisecondenclaim,100%GPU en oud GPU-bewijsplan corrigeren.
+Bevindingen en eigen correctietekst in docs/REVIEW_H131_2026-12-04.rst en
+docs/H131_CORRECTIETEKST_2026-12-04.rst. Geen nieuweGPU/CPU-modelproef,
+geen inzending, geen competitie-GO. Nieuwe PDF/DOCX nog niet gecontroleerd.
+
+4 december: MARINA-DB beschreven op eigenaarsverzoek (#27)
+--------------------------------------------------------
+
+Zenodo API23467495 live gelezen, CC BY-NC4.0 bevestigd. Nieuwe papertekst
+docs/MARINA_DB_2026-12-04.rst beschrijft dataset, model en benchmark apart.
+490003 data-identiteiten en531927 retrievalstructuren zijn auteursopgave;
+MS/MS is ICEBERG2.1-gesimuleerd, ook in MARINA-Bench456. Alleen metadata
+opgehaald en gehasht, archieven/checkpoints niet gedownload of geverifieerd.
+Geen CASMI-scoreclaim, wedstrijdtoelating of nieuweGPU-run.
+
+4 december: MARINA-toepassing vooraf vastgelegd (#55)
+--------------------------------------------------
+
+Eigenaar autoriseert notebookvermelding en toepassing van MARINA-DB.
+Nieuwe eigen adapter en remoteCPU-dataopbouw; bron Zenodo23467495,
+MARINA-DB-raw.zip SHA12087760..., CC BY-NC4.0. Alleen gesimuleerde
+MS/MS als kandidaatscore, werkelijkeM+H+/M-H-, gewicht0,25 binnen
+formulegroepen, bestaande gemeten-library-lock beschermd. Geen NMR,
+checkpointtraining, kandidatenuitbreiding of kwaliteitslabels. Werkelijke
+toepassing op gepindeV39o/v1-uitvoer dient alleen aansluitingsbewijs.
+Eigen volledige notebookvariant krijgt actieve data-invoer en broncel;
+geen nieuweGPU-run of officiele inzending. GeminiV39p/V39q ongemoeid.
+
+4 december: MARINA werkelijk toegepast en notebook gebouwd (#55)
+--------------------------------------------------------------
+
+Eigen ColabCPU-voorbereiding COMPLETE, runtime gestopt. BronarchiefSHA
+12087760... geverifieerd;941794 MS-records,470897 permodus. Private dataset
+develuse/casmi26-marina-ms-index-20261204/v1:10 bestanden SHA-teruggelezen.
+Contracten PASS. WerkelijkeV39o/v1-voorbeeldtoepassing:400 lijsten,71
+gescorede kandidaatposities,3 lijsten gewijzigd,0 rang1 gewijzigd. Alle
+kandidaatsets/25-lijsten gelijk;296 gemeten locks behouden. Geen labels,
+kwaliteitsscore, extraGPU of inzending.
+
+Volledige nieuwe8-cels notebookvariant MARINA-V39o-integrated gebouwd,
+actieve scorecel plus bronvermelding, CC BY-NC4.0, replicator/Git/SHA en
+bronregistratie. Adapterbytes exact gelijk aan remote geteste bron. Nieuwe
+volledige GPU-variant niet gestart of gepusht; geen Kaggle-validatie claimen.
+Bewijs: reports/marina_apply_20261204/validation.json en archive_receipt.json.

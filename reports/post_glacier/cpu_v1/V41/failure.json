@@ -1,0 +1,5 @@
+{
+  "version": "V41",
+  "error": "Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5 7 15 17 18",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/pilot.py\", line 375, in main\n    result = run_variant(version, records, args.output/version, args.epochs, args.budget, args.teacher, args.extra)\n  File \"/kaggle/working/pilot.py\", line 216, in run_variant\n    for mass, features in actions(row['truth_smiles']):\n                          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/pilot.py\", line 76, in actions\n    for fragment in Chem.GetMolFrags(cut, asMols=True, sanitizeFrags=True):\n                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nrdkit.Chem.rdchem.KekulizeException: Can't kekulize mol.  Unkekulized atoms: 1 2 3 4 5 7 15 17 18\n"
+}

@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-01T15:04:05.186658+00:00",
+  "phase": "release",
+  "issue": 19,
+  "outcome": "waiting",
+  "submission_refs": [],
+  "observed_other_submission_refs": [
+    "59209792"
+  ],
+  "official_baseline": {
+    "ref": "59042373",
+    "date": "2026-11-28 07:57:10.127000",
+    "description": "V26e-V26a-CSIBayesLogOdds50-FPNetV7-Node2-A5000: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; pre-registered window 0.371-0.389",
+    "status": "SubmissionStatus.COMPLETE",
+    "public_score": "0.381",
+    "private_score": ""
+  },
+  "relative_2pct_target": 0.38862,
+  "risk": "HIGH: unreconciled canonical three-file guard and missing positive-GO enforcement review",
+  "quota_used": 1,
+  "quota_remaining": 4,
+  "quota_is_reservation": false,
+  "new_model_data_experiments": false,
+  "new_manuscript": false,
+  "pending_bus_question": 1167,
+  "next_step": "On reviewer response/new validated candidate repeat exact gates and live quota; at21:00 recheck complete manuscript and append reviewed evidence only.",
+  "artifacts": {
+    "final_bus_readback.jsonl": "048174bd945d67fbb2451ac37b18c2ffc1a282080ee2f2aa16bcc5802a45108c",
+    "guard_reconciliation.json": "55dd71c0ebe496ca28bd79d5eb739d0f6d2bac69509ba0a4850faa3f10b5be6b",
+    "RESULTAAT.md": "4a57e5ac3d891a004d0be88315f4654fed64549f3671dd348630f640c49f7fb9",
+    "registry_readback.json": "0f8be97e39208d7defafcedbafa5b6309d41718c99d037ad4a0cb1a55d6009de",
+    "remote_readback.json": "c9912c5015ada59804b929471f9a5b16477609079769d46aa56727bad704a9ae",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "paper_handoff.json": "c8a79af5f144fd1ce92fb0a38ee04483a337a20de4a0b8f2f04c64bdf0a4c306"
+  },
+  "gitnexus": "Staged detect_changes ran; no indexed symbol changes. FTS extension download404 limits index capability. No existing functions/classes/methods changed; this is not full impact validation.",
+  "publication_branch": "codex/daily-m4-split-audit-20261201",
+  "publication_pr": "https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/21"
+}

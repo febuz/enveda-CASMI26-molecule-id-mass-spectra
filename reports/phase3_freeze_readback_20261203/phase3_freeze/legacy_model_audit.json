@@ -1,0 +1,23 @@
+{
+  "status": "legacy_hash_and_exclusion_diagnostic_only",
+  "assets": [
+    {
+      "config_path": "/kaggle/input/datasets/develuse/casmi26-fpnet-v7-node2-a5000-20261128/fpnet_config.json",
+      "files_sha256": {
+        "fpnet_config.json": "4d4bd18c4814a37f29d42e2b5059df3cf2ea6c48b85bfc5d54c4a829bfee4eb4",
+        "fpnet_excluded_identities.json": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+        "fpnet_mlp.pt": "c04da9b226bb4e329b9f64c389db497678f86bfcd9ca9da019dee7c63a61649b",
+        "fpnet_tf.pt": "1edcbfc1e086235e76bf62fe19dad87afd7e0bbdd8783f80815f36f45cee4ace"
+      },
+      "heldout_identities": 800,
+      "heldout_identities_not_proven_excluded_by_legacy_raw_lists": 800,
+      "exclusion_scope": "raw aliases in the competition corpus only; all upstream model provenance remains separate",
+      "allowed_for_confirmatory_comparison": false,
+      "weights_loaded": false
+    }
+  ],
+  "new_checkpoint_created": false,
+  "model_loaded": false,
+  "quality_scores": false,
+  "baseline_decision": "new_fold_retrained_V26e_recipe_control_required; legacy_output_operational_only"
+}

@@ -1,0 +1,37 @@
+{
+  "issue": 19,
+  "phase": "release",
+  "utc": "2026-12-02T18:28:45.494522+00:00",
+  "outcome": "waiting",
+  "worker_submission_refs": [],
+  "observed_other_builder_submission_refs": [
+    "59265423",
+    "59266448",
+    "59266468"
+  ],
+  "observed_status": "PENDING; no public/private score",
+  "official_best": 0.385,
+  "relative_two_percent_target": 0.3927,
+  "quota_used": 4,
+  "quota_remaining": 1,
+  "risk": "HIGH unresolved #17 guard/main divergence and enforcement integration",
+  "claim_offset": 1339,
+  "scope": "New authenticated receipt evidence and tracking.py observations only; no functions modified, model experiments, self-review or own submit",
+  "next_step": "Existing builders resolve exact V40/slot/release gates; paper21:00 refresh scores and publish reviewed evidence only. Own candidate still required for DAILY-CODEX.",
+  "hashes": {
+    "RESULTAAT.md": "b85d003116d173a92fe8f1b7d1e6ebdf02c50d24e214656a516a9bd64edeadda",
+    "registry_readback.json": "07f87b67e8893145e4473b75e1cd253e921588bfbd2b3edf61875623956e5012",
+    "bus.jsonl": "d688f3711219b392c326da396414be23c7ff79b30d00e390b287be278bdfc1e3",
+    "issue17.json": "5d3906489d019c74d079e92e0a9714f26ac29dafdafcc2d559c6355095eaeb67",
+    "live.json": "8766f94486a038c116fe4e3adfff3fa8413a1623d69e99a5e0f26be1a43a8392",
+    "version_observations.json": "12d0fb13437cef360a0932451bed858b0120d077ccc1ff9d063f6ae5853343b9",
+    "gitnexus_detect_changes.txt": "959b6d3f41bf790aeb98a58c906da554e1f3dd37b1c8ccef852d87d17f3c2f1d",
+    "issue_update.md": "2fe6361cd8233554179dfea86b42d0326088d6a89bbbd25426697ae331491441",
+    "registry_local_readback.json": "b0fcbab34a9aa735b478a7453e17792b35c5c53da295af1be957f41966b4d7ab",
+    "v36_canonical_readback.json": "f2d6882ae11e49a1c82970de67aa8b6eec1a9be9da00949b02286e033d8c279a",
+    "versioned_receipt_readback.json": "d13b5e6146abda8cb4235c385455e97524a17781efe499ab831b723c9f34c914",
+    "claims.txt": "9563a6356f02390fb82bea00b7082d10ffdfc84a56d067fbd9cfddac51c7cbbd"
+  },
+  "gitnexus": "Fresh dedicated index; staged detect_changes ran. FTS404/scope warnings limit coverage; no indexed symbols changed. No functions/classes/methods modified.",
+  "validation": "Three exact ref/kernel/SHA/status observation rows read back from JSON and CSV; all public/private scores null. git diff --cached --check passed."
+}

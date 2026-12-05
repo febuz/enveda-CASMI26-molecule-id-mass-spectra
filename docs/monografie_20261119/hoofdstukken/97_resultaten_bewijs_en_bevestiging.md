@@ -1,115 +1,94 @@
-# Centrale resultaten en onafhankelijke bevestiging
+# Resultaten en grenzen van de gevolgtrekking
 
-**De uitkomst in gewone woorden**
+De inferentieketen uit hoofdstuk 45 verbindt kandidaatbereik, conditionele rangschikking en uitvoerbaarheid. Dit hoofdstuk gebruikt diezelfde indeling om het gezamenlijke bewijs te beoordelen. De hoogste bevestigde publieke score in de hier vastgelegde meetreeks is 0,385 voor V33a. De meest directe conclusie is dat een betere ontwikkelscore of een groter model niet voldoende is om een volgende officiële verbetering te voorspellen. De experimenten moeten aanwijzen welk deel van de keten verandert en of dat verschil op dezelfde queries standhoudt.
 
-De hoogste voltooide openbare score is 0,341 voor V12. De livecontrole op 24 november toont V14, V15, V16 en V17 als PENDING; zij hebben nog geen openbare score. Nieuwe ontwikkelresultaten kunnen daarom nog niet als verdere officiële vooruitgang worden beschreven.
+## Officiële competitieuitkomsten
 
-De belangrijkste praktische les is dat we drie vragen apart moeten beantwoorden. Vinden we het juiste molecuul? Zetten we het voldoende hoog? En blijft dat voordeel bestaan wanneer de oefenidentiteiten en rekentijd veranderen? De tabellen hieronder geven per resultaat aan welke van deze vragen daadwerkelijk is onderzocht.
+| Inzending | Publieke MRR@25 | Referentie | Betekenis van de vergelijking |
+|---|---:|---|---|
+| V26e | 0,381 | Kaggle 59042373 | Operationele basis met FPNet v7 |
+| V33a | 0,385 | Kaggle 59219019 | Hoogste bevestigde uitkomst van deze meetreeks |
+| V34a | 0,379 | Kaggle 59218818 | Volledig recept met M6; lager dan V33a |
+| V35a | 0,381 | Kaggle 59227154 | V26e met forward-herordening; geen hoger totaal dan V26e |
+| V28b | 0,378 | Kaggle 59232085 | CAS9 in de toenmalige volledige X7-route; geen promotie |
+| V32c | 0,344 | Kaggle 59209792 | Klasse-2-fit van de rangschikking droeg niet over |
+| V36e | 0,384 | Kaggle 59265423 | V33a met alleen ICEBERG; geen hoger totaal dan V33a |
+| V39a | 0,380 | Kaggle 59266448 | IDF/LogOdds en formuleprior; lager dan V33a |
+| V39b | 0,377 | Kaggle 59266468 | Multi-spectrumaccumulatie; lager dan V33a |
+| V39c | 0,379 | Kaggle 59269170 | EmpBayes/Epistemic-combinatie; lager dan V33a |
 
-## Welke vraag deze synthese beantwoordt
+De tabel presenteert alleen bevestigde officiële resultaten. De actuele uitleesdatum en alle lopende inzendingen staan in het voorwerk. V39e en V39f hadden bij de uitlezing van 3 december nog geen definitieve score. Een lopend experiment wordt niet als nul gescoord en zijn verwachte winst wordt niet aan een andere rij toegevoegd.
 
-De centrale empirische vraag is of nieuwe informatie de juiste moleculaire connectiviteit hoger rangschikt op ongeziene moleculen. De officiële wedstrijdscore, een ontwikkelvergelijking en een uitvoercontrole beantwoorden elk een deel van die vraag. Dit hoofdstuk brengt de meetresultaten samen, maakt hun onderlinge grenzen expliciet en beschrijft de nog benodigde onafhankelijke bevestiging. De gegevens zijn op 24 november 2026 opnieuw via de geauthenticeerde Kaggle-API gecontroleerd.
+Een opeenvolgende totaalvergelijking is geen volledige attributie. De verschilscore V33a minus V26e is 0,004, maar de verborgen labels en de per-molecuulscorevector zijn niet beschikbaar. De twee inzendingen bewijzen hun eigen totaalscore. Een uitspraak over het afzonderlijke biologische mechanisme vraagt een gepaarde toets met dezelfde kandidaatroute, uitvoering en blootstelling. Hetzelfde geldt voor het negatieve resultaat van V28b: het toetst de volledige ingediende route en niet uitsluitend de representatiekracht van CAS9.
 
-Voor de competitie zijn V9–V13 voltooide inzendingen met een publieke MRR@25; daarnaast zijn op 23 november V14 (`58794398`, H1-PCP300) en V15 (`58795195`, H1-PCP150) officieel ingediend en nog in beoordeling (`PENDING`); ook V16 (`58801148`) en V17 (`58801152`) zijn inmiddels ingediend en staan op `PENDING`. Zie ook het versieregister. De verborgen referenties en molecuulgebonden scores zijn daarbij niet beschikbaar voor de eigen analyse. De openbare totaalscore kan daarom niet achteraf naar polariteit of stofklasse worden uitgesplitst. Zulke uitsplitsingen vragen een eigen gelabeld validatiepaneel met aantoonbare uitsluiting uit training en modelkeuze.
+## Dekking en rangschikking kwantitatief gescheiden
 
-## Centrale tabel van officiële inzendingen
+De vaste-top60-diagnose op Kaggle CPU bevat 600 groepen van 300 identiteiten. Zij hergebruikt ontwikkeldata en voorspellingen; er is geen nieuw model getraind en geen bevestigingsset geopend. De noemer bevat alle 600 verwachte cachegroepen. Ontbrekende waarheden tellen als nul, terwijl eventuele queries die al vóór de opgeslagen cache zouden zijn weggelaten met deze diagnose niet worden gecontroleerd.
 
-| Versie | Inzendingsreferentie | Publieke MRR@25 | Verandering tegenover vermelde referentie | Eerste wijziging die de vergelijking onderzoekt |
-|---|---|---|---|---|
-| V9 | 58699932 | 0,313 | Referentie | R+fp met eigen documentatieprior zonder harde bibliotheekpoort |
-| V10 | 58714147 | 0,334 | +0,021 tegenover V9 | Eenstaps biosynthetische uitbreiding met ouderprior |
-| V11 | 58726472 | 0,328 | −0,006 tegenover V10 | Uitbreiding alleen onder een bibliotheekgelijkenisdrempel |
-| V12 | 58734466 | 0,341 | +0,007 tegenover V10 | Toevoeging van de eigen PubChem-kandidatenlaag |
-| V13 | 58745805 | 0,335 | +0,001 tegenover V10 | Nulprior voor de uitbreiding in plaats van de ouderprior |
+| Panel | Identiteiten | Waarheid in top60 | Bestaande MRR@25 | Oracle bij vrij herordenen | Oracle bij behoud formuleposities |
+|---|---:|---:|---:|---:|---:|
+| Klasse 2 buiten MSG op exacte sleutel | 108 | 90 | 0,50352 | 0,83333 | 0,82407 |
+| Klasse 3 buiten MSG op exacte sleutel | 108 | 70 | 0,23151 | 0,64815 | 0,64352 |
+| Klasse 3 alle identiteiten | 300 | 229 | 0,36820 | 0,76333 | 0,75521 |
 
-De status van alle vijf inzendingen is COMPLETE. De decimalen zijn de door Kaggle gerapporteerde openbare waarden. Kleine verschillen, waaronder V13 minus V10, worden niet geïnterpreteerd alsof de volledige onzekerheid uit drie decimalen afleesbaar is. Een vergelijking op één openbaar deel kan een richting aanwijzen, maar levert geen molecuulgebonden betrouwbaarheidsinterval op.
+MSG betekent hier de gebruikte MassSpecGym-training. Buiten MSG op exacte sleutel betekent niet cataloguszwart, skeletgescheiden of onbekend aan ieder ander model. De drie rijen zijn bovendien geen disjuncte strata die bij elkaar mogen worden opgeteld.
 
-V12 heeft de hoogste waargenomen publieke score. De vooraf vastgelegde X7-adoptieregel eiste echter ten minste V10 plus 0,020, dus 0,354. De uitkomst 0,341 voldoet daar niet aan. Voor modelselectie moeten we daarom de begrippen hoogste waargenomen score en door de eigen validatiepoort gekomen kandidaat afzonderlijk blijven gebruiken. Een nieuw gekozen drempel na de uitslag zou de oorspronkelijke toets veranderen.
+In de klasse-3-rij van 108 identiteiten ontbreken 38 juiste structuren uit de top60. Daar kan geen herordening helpen. Bij 70 queries is de waarheid wel aanwezig; daarvan staan er acht buiten de eerste 25. De resterende afstand tussen huidige MRR en het vrije oracle-plafond is 0,41664 binnen dit stratum. De conditionele MRR, gegeven aanwezigheid, bedraagt ongeveer 0,3572. Die cijfers lokaliseren een groot rangschikkingsprobleem naast het dekkingsprobleem.
 
-Een eenvoudige berekening geeft de praktische omvang. De stijging V9→V10 is 0,021/0,313 = ongeveer 6,7% relatief. V10→V12 voegt 0,007/0,334 = ongeveer 2,1% toe. Deze percentages beschrijven de openbare scoreverhouding. Zij zijn geen percentages extra correct geïdentificeerde moleculen, omdat MRR meerdere rangen gewogen meetelt.
+![Figuur 97.1. Ontleding van de vaste pool in gerealiseerde MRR, nog beschikbare rangschikkingsruimte en afwezige waarheid. Dit is een oracle-diagnose op hergebruikt DEV; de segmenten voorspellen geen officiële score.](figuren/fig97_dekking_rangschikking.png)
 
-## Centrale tabel van eigen ontwikkelproeven
+Het kleine verschil tussen vrij herordenen en behoud van formuleposities laat zien dat de theoretische ruimte in deze cache grotendeels binnen de bestaande formulegroepen ligt. Dat resultaat ondersteunt onderzoek naar spectrale isomeerdiscriminatie. Het bewijst niet dat een concreet model die ruimte kan benutten, en evenmin dat generatie overbodig is. De primaire foutanalyse moet dezelfde ontleding op een volledige, query-afgeleide productie-evaluatie herhalen.
 
-| Proef | Populatie en maat | Waargenomen resultaat | Bewijsstatus |
-|---|---|---|---|
-| T9-E1 | 300 hergebruikte NP DEV-identiteiten; echte novel-conditie | MRR novel 0,128; top-1 ongeveer 9,7%; gemapte winst +0,066. Dit is de ongecorrigeerde behandeling: de teruggevonden waarheid hield eigen documentatieprior en COCONUT-vlag. Gecorrigeerd, zoals productie het doet: MRR novel 0,037 en vertaalde winst ongeveer +0,017, overeenkomend met de officiële +0,021 | Ontwikkelbewijs, geen verse bevestiging (correctie 23-11, zcode). *Correctie 24-11:* rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de conclusie blijft staan. Het gaat wel om hergebruikte DEV-panelen zonder onafhankelijke bevestiging (AUDIT, "HX-00 result"; bus #282) |
-| X2 unieke toewijzing | Dezelfde NP DEV-bron; twintig pseudo-testtrekkingen | Gemiddelde MRR-winst +0,001667 | Doorgangsdrempel 0,011 niet gehaald |
-| X4 gelijk kanaalgemiddelde | Hergebruikte NP DEV; minimum van vooraf vastgelegde mengproxies | Schoon −0,06408; verstoord −0,06626 | Verworpen in deze evaluatie |
-| X5 rang-1-bescherming | Gekruiste selectie over DEV-helften | Minimum schone proxy +0,002278; verstoord 0,00000 | Doorgangsdrempel niet gehaald |
-| Fingerprint-staart | Hergebruikte NP DEV; rang 1 en top-25-lidmaatschap behouden | Minimum schone proxy −0,02486; verstoord −0,03028 | Verworpen in deze evaluatie |
-| Fragment-staart | Dezelfde uitgangslijst en populatie | Minimum schone proxy −0,02188; verstoord −0,02432 | Verworpen in deze evaluatie |
-| Begrensde tweede generatiestap | Eerder gebruikte held-out NP-identiteiten; kandidaatdekking | Eén extra geregenereerde structuur bij 3.521.789 extra kandidaten | Verkennende dekking, ranking niet gemeten |
+## Aanvullende modellen en interactie
 
-Voor deze tabel zijn de resultaten direct gelezen uit `docs/AUDIT_2026-11-19.rst`, `reports/competitor_checks_20261123/out/x_experiments.json`, `reports/tail_reorder_20261123/out/tail_reorder.json` en `reports/two_step_probe/np_expansion_manifest.json`. De laatste rij meet de kandidaatgenerator en heeft geen MRR-uitkomst. Het ontbreken van een rankingmeting krijgt daarom geen numerieke nul.
+De gepaarde ontwikkelproef met multi-spectrumaccumulatie en fingerprintweging laat zien waarom de som van losse winsten geen ensemblevoorspelling is. Binnen één run veranderde W_COMP met +0,002961 voor accumulatie, +0,005135 voor fingerprintweging en +0,004932 voor beide. De interactie $I_{AB}$ is op basis van de afgeronde puntwaarden -0,003164. Bovenop fingerprintweging levert de extra accumulatie in die run dus -0,000203 op.
 
-In gewone woorden leverde de grote tweede generatie vrijwel geen extra antwoorden op. De twee staartproeven behielden de eerste keuze, maar zetten sommige juiste antwoorden op lagere vervolgposities. De negatieve MRR-verandering volgt daaruit zonder dat top-1 hoeft te veranderen. Deze mechanische verklaring moet in een molecuulgebonden foutanalyse worden getoetst voordat specifieke chemische oorzaken worden aangewezen.
+De klasse-effecten verschillen: de gecombineerde arm verschoof klasse 2 met -0,012658 en klasse 3 met +0,013571. Onder de alternatieve W_C2-weging was de verandering -0,004248. Daarmee zijn de veronderstelde populatiemix en de afhankelijkheid tussen klassen wezenlijk voor de gevolgtrekking. W_COMP en W_C2 zijn gevoeligheidsanalyses, geen gemeten verborgen competitiegewichten.
 
-## Voorspelling tegenover realiteit
+De gebruikte V39b/V39c-experimentbestanden bevatten daarnaast twee beperkingen. Hun bootstrap trekt klassen afzonderlijk en behoudt daardoor niet de samenhang van dezelfde identiteit tussen klassen. Bovendien verschillen de gereconstrueerde referenties tussen ontwikkelruns. Binnen-run-puntcontrasten blijven leesbaar, maar de referentie moet worden vastgezet voordat een cross-run-interactie of een smalle positieve ondergrens als bevestiging wordt gebruikt. De experiment-ID's in deze alinea zijn historische bestandsnamen en geen nieuwe officiële modelnamen.
 
-De prospectieve scoreverwachting voor T9 gebruikte een mengmodel. Laat $\Delta m_1$ en $\Delta m_2$ de verandering in bekende en catalogusgedekte groepen zijn, en $m_3$ de MRR in de nieuwe, door generatie teruggevonden groep. De gebruikte vertaling was
+De eerdere BIO/forward-proef geeft een tweede aanwijzing voor overlappende informatie. Op 108 exact-key non-MSG-identiteiten was ICEBERG bovenop BIO +0,003772, met een identiteitsbootstrapinterval van -0,004882 tot +0,012870. ICEBERG plus GLACIER bovenop BIO gaf +0,002073, met interval -0,009740 tot +0,013950. Deze intervallen omvatten nul. De analyse gebruikt een beperkte bestaande top60 en reconstrueert niet de volledige V33a-kandidaatroute of de oorspronkelijke top150-poort. De uitkomst rechtvaardigt een complete integratietoets; zij bevestigt geen algemene forward-winst.
 
-$$
-\Delta\widehat L=0.25\Delta m_1+0.20\Delta m_2+0.55m_3.
-$$
+## Uitvoeringsbewijs en modelbewijs
 
-Deze gewichten zijn aannamen voor een leaderboardproxy. Zij zijn geen waargenomen aandelen van de verborgen evaluatiepopulatie. Iedere voorspellingsfout kan dus voortkomen uit een andere groepsmix, lagere kandidaatdekking, lagere conditionele rangschikking of een combinatie daarvan.
+De numerieke CAS9-pariteit werd opnieuw vastgesteld nadat bleek dat een gedeeld referentiebestand door een andere ablatierun was overschreven. De nieuwe referentie gebruikte het exacte ep8-checkpoint en de geordende invoer. Op 40 queries, waarvan één een singleton, gaf de CPU/GPU-vergelijking voor de 39 informatieve queries een mediane Spearman-correlatie van 0,999968709 en een minimum van 0,998632479. De referentie en het checkpoint zijn afzonderlijk gehasht. Dit is bewijs voor een beperkte uitvoeringstoets, niet voor een nieuw generalisatieresultaat.
 
-| Versie | Vooraf geregistreerde verwachting | Officiële uitkomst | Afwijking of venstercontrole |
-|---|---|---|---|
-| V9 | Oorspronkelijk 0,317; bijgewerkt vóór indiening naar circa 0,305; venster 0,29–0,35 | 0,313 | +0,008 tegenover bijgewerkte verwachting; binnen venster |
-| V10 | Middelpunt 0,369; venster 0,349–0,389 | 0,334 | −0,035 tegenover middelpunt; 0,015 onder ondergrens |
-| V11 | Middelpunt 0,371; venster 0,351–0,391 | 0,328 | −0,043 tegenover middelpunt; 0,023 onder ondergrens |
-| V12 | Alleen breed venster 0,30–0,45 | 0,341 | Binnen venster; geen nauwkeurige puntvoorspelling |
-| V13 | Alleen breed venster 0,30–0,39 | 0,335 | Binnen venster; geen nauwkeurige puntvoorspelling |
+De FastV2-controle van de V33a-uitvoering liet een andere grens zien. De volledige CSV was niet byte-identiek. Een onafhankelijke herlezing vond dezelfde eerste keuze voor alle 400 voorbeeldqueries, dezelfde top5-sets voor alle 400 en dezelfde top25-sets voor 399. Dertien volledige geordende lijsten verschilden. Een auditveld met de tekst fast_v2_exact verandert deze uitkomst niet. Een gecombineerd vervolgmodel moet daarom als een gewijzigd volledig recept worden besproken, niet als een zuivere scorerablatie op een bewezen identieke uitvoering.
 
-De T9-vensters volgen uit 0,303 plus de gemapte DEV-winst van 0,066 of 0,068, met een marge van 0,020. De bron is de vóór indiening beschreven regel in `docs/AUDIT_2026-11-19.rst`. Het V9-voorspellingsverloop staat in `docs/LEADERBOARD_MODEL_CALIBRATION_2026-11-22.md`. Een prognose bijwerken op basis van een eerdere inzending is adaptieve kalibratie en moet als zodanig worden gerapporteerd. De oorspronkelijke en aangepaste waarden blijven beide zichtbaar.
+Ook deze zichtbare uitvoerverschillen begrenzen het verborgen leaderboardverschil niet. Het voorbeeldbestand en de verborgen heruitvoering bevatten niet dezelfde queries. Zichtbare uitvoercontrole is geschikt om bestandconsistentie, bronversies, invarianten en uitvoerbaarheid te toetsen. Zij is ongeschikt om zonder verborgen labels de officiële effectgrootte te berekenen.
 
-De twee gemiste T9-vensters wijzen op overschatting van overdracht naar de publieke competitiepopulatie. Ze bewijzen niet welk mechanisme de afwijking veroorzaakte. Voor een gerichte diagnose moeten we de totale score ontleden op een eigen externe populatie met bekende labels. Een nauwkeurige fit van deze vijf historische punten zou juist weinig overtuigen, omdat de varianten sterk verwant zijn en de gegevens al bekend zijn.
+## Wat de precisie van het klassement wel zegt
 
-Een bruikbare decompositie is
+Voor een ongewogen publieke MRR over $n_{\mathrm{pub}}$ queries verandert één query die van rang $r$ naar $s$ gaat de score met
 
 $$
-L=\sum_{g=1}^{G}w_g\,c_g\,a_g,
+\Delta L_q=\frac{1}{n_{\mathrm{pub}}}\left(\frac{\mathbf{1}(s\le25)}{s}-\frac{\mathbf{1}(r\le25)}{r}\right).
 $$
 
-waar $w_g$ het groepsaandeel is, $c_g$ de kans dat de juiste identiteit in de kandidaatset zit en $a_g$ de verwachte wederkerige rang is, gegeven aanwezigheid. Deze vergelijking laat drie verschillende onderzoeksvragen zien. Een andere meetbron verandert mogelijk $w_g$; een nieuwe catalogus verandert $c_g$; een betere scorer verandert $a_g$. Een verandering in totale MRR alleen kan deze factoren niet identificeren.
+Bij een ontbrekende identiteit stellen we de rang oneindig en de bijbehorende term nul. Een overgang van rang 1 naar afwezig heeft grootte $1/n_{\mathrm{pub}}$; van rang 1 naar 2 de helft daarvan. Dit is een maximale bijdrage van één query, geen kleinste mogelijke scorestap. De overgang van rang 24 naar 25 heeft slechts grootte $1/(600n_{\mathrm{pub}})$. De drie getoonde decimalen zijn bovendien een afzonderlijke afrondingsconventie. Het exacte aantal publiek gescoorde verborgen queries is in deze analyse niet vastgesteld.
 
-## Bewijsregister per hoofdclaim
+Een kleine totaaldelta kan dus uit weinig grote rangwisselingen of uit veel kleine wisselingen bestaan. Zonder de verborgen scorevector identificeren we die verdeling niet. Evenmin mag ieder klein negatief resultaat automatisch als ruis worden weggewuifd. De systematische richting van meerdere vooraf vastgelegde fouten, gekoppeld aan hun ontwikkelopzet, blijft relevante informatie voor de volgende proef.
 
-| Claim | Primaire projectbron | Wat de bron ondersteunt | Open begrenzing |
-|---|---|---|---|
-| V10 behaalt 0,334 en V12 0,341 | Kaggle-ref 58714147 en 58734466; officiële API-readback op 23 november | Openbare score en status van concrete inzendingen | Geen beschikbare verborgen molecuullabels of onafhankelijke externe effectschatting |
-| Inzendingsvensters bestonden in de gebruikte receipts | `reports/hindsight_audit_20261123/evidence.json` en daarin genoemde `v1_request_receipt.json`-bestanden | Vastgelegde vensters, referenties, indieningstijden en huidige receipthashes | Zelfgeschreven bestanden en huidige hashes leveren op zichzelf geen onafhankelijke historische tijdsverankering |
-| X4-fusie schaadt deze DEV-evaluatie | `reports/competitor_checks_20261123/out/x_experiments.json` | Gemeten gepaarde verschillen en klasse-2-interval | Ontwikkeldata zijn hergebruikt en de uitkomst is geen universeel oordeel over ensembles |
-| Behoud van top-1 garandeert geen MRR-winst | `reports/tail_reorder_20261123/out/tail_reorder.json` en de vaste scoreconstructie in de worker | Negatieve MRR-uitkomst onder behoud van eerste keuze | Dit is een brede staartproef, geen exacte formuleblokkenreproductie |
-| Meer eenstapsouders leverden geen extra regeneratie op | X8-sectie van `docs/AUDIT_2026-11-19.rst` | 81/324 in beide armen van dezelfde run | Andere reacties, bronnen of meerstapsroutes zijn hiermee niet uitgesloten |
-| De NAS-uitvoer biedt nog geen onafhankelijke NP-bevestiging | `reports/nas_colab_review/fpnet_report.json`, `nas_report.json` en `review.json` | Productiestatus, interne scores en blootstellingsbeperkingen | De uitsluitlijst is leeg en de rapporthelft beïnvloedde checkpointselectie |
-| Herkomstbeleid is in de nieuwe generator ingebouwd | `experiments/final_notebook/source_policy.py` en `reports/source_policy_20261123/README.md` | Validatie van gedeclareerde bronafhankelijkheden en negatieve fixtures | Documentaire bronverklaring controleert niet automatisch alle feitelijke assetbytes |
+De vier afgeronde toevoegingen aan de V33a-lijn geven inmiddels geen officiële verbetering. Dat versterkt de praktische noodzaak om ontwikkelwinst op de volledige keten te bevestigen. Het vormt geen geïsoleerde causale ontleding: V39c combineert meerdere aanpassingen, en de vaak genoemde ontwikkelwinst +0,00606 betrof de afzonderlijke EmpBayes-arm, niet het volledige gezamenlijke inzendingsrecept. De officiële score 0,379 mag daarom niet worden gebruikt om één van die onderdelen afzonderlijk te waarderen.
 
-De claim krijgt in de machineleesbare uitbreiding bij voorkeur de velden claim-ID, formulering, bronpad of openbare URL, bronhash, datasetmanifest, modelhash, evaluatiesplit, metriek, noemer, onzekerheid, status en datum. Een bron die ontbreekt krijgt een expliciete ontbreekreden. De status van een claim wordt bij nieuwe gegevens aangepast zonder de oorspronkelijke meting te overschrijven.
+De reproduceerbaarheidsaudit van 3 december begrenst daarnaast de claim dat alle gewichten en assets volledig opnieuw kunnen worden opgebouwd. De genoemde ontbrekende Git-registratie van trainingscode, derdepartijherkomst van cache en cohortselectie en rollende upstreambronnen blijven open punten. De scoretabel bewijst daardoor de waargenomen competitieuitkomst, maar geen afgeronde audit van onafhankelijke bronherkomst of hertrainbaarheid.
 
-## Onafhankelijke bevestiging als hoofdexperiment
+## Bevestiging van de volgende integratie
 
-Het volgende hoofdexperiment begint met een definitief baseline-artefact en één challenger. De keuze welke variant die rollen krijgt, gebeurt uitsluitend op ontwikkelgegevens en wordt vóór het openen van de bevestiging vastgelegd. De keuze kan de hoogste publieke score betreffen, maar dan moet het openbare resultaat als selectie-informatie worden geregistreerd. Het bevestigingspaneel moet daar onafhankelijk van zijn.
+De vervolgstap is een vooraf bevroren productie-evaluatie met minimaal vier gepaarde armen: bestaande route, alleen aanvullende kandidaten, alleen aanvullende rangschikking en beide. Zij meet volledige poolrecall, Recall@25, top1, MRR@25, foutoverlap, nieuwe juiste identiteiten en regressies. Formule- en adductinferentie blijven onderdeel van de keten. Geen primaire query krijgt de ware formule, een geïnjecteerde waarheid of bijzondere documentatiekenmerken.
 
-De steekproefeenheid is de molecuulidentiteit onder de gepinde RDKit-metric. Alle spectra en bekende canonieke aliassen van een identiteit vallen samen in training of evaluatie. Daarnaast worden de relevante scaffolds, bronnen en waar mogelijk instrumentcampagnes gegroepeerd. De beoogde populatie wordt vooraf benoemd, zodat een evaluatie op catalogusgedekte natuurproducten niet als volledige de-novo-identificatie wordt gepresenteerd.
+Alle spectra en klassen van een identiteit worden gezamenlijk gebootstrapt. De training van de referentie, de inverse encoder, de molecuultoren, de generator en het forwardmodel krijgt een aantoonbare uitsluitcontrole. Een catalogue-masked cohort en een scaffold-disjoint cohort beantwoorden verschillende generalisatievragen en worden apart gerapporteerd. De huidige niet-MSG-cache vervangt geen van beide.
 
-De positieve trainingslijst, fingerprintpretraining, rangschikkertraining, bronbibliotheek en kandidaatcatalogus krijgen afzonderlijke blootstellingsvelden. Een model met onbekende externe pretraining kan niet zonder voorbehoud als ongezien worden aangemerkt. Voor de huidige productie-NAS moeten eerst expliciete evaluatie-uitsluitingen worden toegepast tijdens een nieuwe training. Het best presterende checkpoint mag daarna uitsluitend op het ontwikkeldeel worden gekozen. Het bevestigingsdeel blijft gesloten tot de uiteindelijke kandidaat en alle drempels vaststaan.
+Een formulebegrensde generator wordt eerst beoordeeld op geldigheid en nieuwe exacte identiteiten bij een totaal voorstelbudget, inclusief dubbele, ongeldige en afgebroken voorstellen. Forwardgestuurde correctie wordt vergeleken met evenveel extra onafhankelijke monsters en willekeurige toegestane wijzigingen. De eerder gemeten generatiepilots leverden nog nul massa-geaccepteerde voorstellen. De architectuur is daarom een onderzoeksroute, geen gevestigde productieverbetering. DiffMS en de actuele MS-GPT-versie bieden mechanismen om te toetsen; hun bekende-formulebenchmarks zijn geen directe voorspelling van CASMI.
 
-Laat voor identiteit $i$ de wederkerige rang van challenger en baseline respectievelijk $u_i^C$ en $u_i^B$ zijn. De gepaarde verandering is
+## Conclusie
 
-$$
-\widehat\Delta_{\mathrm{MRR}}=\frac{1}{N}\sum_{i=1}^{N}(u_i^C-u_i^B).
-$$
+Het gezamenlijke bewijs ondersteunt één heldere onderzoeksvolgorde. Kandidaten moeten bereikbaar worden zonder gunstiger labels of herkomstkenmerken dan de productie heeft. Aanvullende modellen moeten daarna aantoonbaar andere rangfouten oplossen op dezelfde queries. Pas een bevestigde verbetering van het volledige recept, binnen hetzelfde meetcontract en met gemeten middelengebruik, motiveert promotie. De officiële uitkomst en het gecontroleerde experiment blijven daarbij verschillende bewijssoorten.
 
-Bootstrapresampling trekt identiteiten, met alle bijbehorende spectra en condities gezamenlijk. Een tweede gevoeligheidsanalyse trekt scaffoldclusters. Het bevestigingsinterval beschrijft de gekozen externe populatie en corrigeert geen eerder adaptief hergebruik van datzelfde panel. Een kleine steekproef kan een klein effect onbeslist laten. De benodigde omvang wordt daarom op basis van de variatie van gepaarde verschillen en een vooraf gekozen minimaal relevant effect berekend, niet met een universele MDE-aanname.
+Het hoogste bevestigde publieke resultaat van deze herziening is 0,385. Een niveau van 0,57 is geen afleiding uit de huidige ontwikkelwinsten. De vaste-pooldiagnose geeft wel een concrete reden om isomeerdiscriminatie en generatie gezamenlijk te onderzoeken. Daarmee volgt de volgende stap uit de gemeten foutstructuur, in plaats van uit de optelsom van modelnamen.
 
-De vooraf te bevriezen promotiegrenzen sluiten aan op de bestaande onderzoeksafspraken. De ondergrens van het gepaarde 95%-interval voor MRR-winst moet boven nul liggen. De ondergrenzen voor top-1 en stress-MRR moeten ten minste −0,005 zijn. Voor beschermde groepen wordt een verlies van meer dan 0,010 vooraf als onaanvaardbaar vastgelegd. Voor kleine groepen wordt onzekerheid expliciet gerapporteerd; brede intervallen rechtvaardigen geen uitspraak van behoud.
+## Herleidbare bronnen van de synthese
 
-Fingerprint-RMSE wordt alleen berekend als beide varianten dezelfde bitdefinitie en de benodigde probabilistische uitvoer bieden. Voor een rangschikkingswijziging met identieke fingerprints is die foutmaat gelijk gebleven. Een stijging van MRR kan dan worden toegeschreven aan de gewijzigde volgorde binnen de gecontroleerde vergelijking, terwijl de fingerprintmodule zelf geen nieuwe voorspellingswinst heeft laten zien.
+De officiële rijen zijn gekoppeld aan hun Kaggle-referenties in het voorwerk en aan de geauthenticeerde uitlezing in het herzieningsverslag. De capaciteitsdiagnose is vastgelegd in reports/fusion_capacity_20261202/capacity_audit.json, broncommit 25546e7. De interactiecontrole staat in interaction_meta_audit.json in dezelfde map. De BIO/forward- en ep8-pariteitsproeven staan in reports/reviews/codex_submission_20261201. De FastV2-vergelijking gebruikt de oorspronkelijke V33a-CSV met SHA-256 251c145e en de controle-CSV met SHA-256 8b7ce193; dit zijn afgekorte herkenningscodes, de volledige hashes staan in het bewijsregister.
 
-## Wat het hoofdexperiment moet opleveren
-
-De oplevering bestaat uit een bronmanifest, een uitsluitmanifest, de twee vastgezette modelconfiguraties, een complete molecuulgebonden scoretabel en een kort besluit. Die tabel bewaart ook mislukte of niet-ondersteunde inputs, met reden en dezelfde oorspronkelijke noemer. Voor iedere relevante subgroep worden aantallen, gemiddelde verschillen en onzekerheid getoond. De officiële competitie-uitkomst wordt daarna als afzonderlijke externe meetbron toegevoegd.
-
-In gewone woorden krijgen beide modellen precies dezelfde nieuwe toets, nadat alle ontwikkelkeuzes zijn gemaakt. Het antwoord op die toets bepaalt of de challenger voldoende bewijs heeft voor verbetering. Als de uitslag onbeslist is, blijft het resultaat onbeslist. Dat levert een sterker onderzoeksverslag op dan achteraf de gunstigste groepen, checkpointversies of drempels uitzoeken.
+Methodologische literatuur: [DiffMS](https://proceedings.mlr.press/v267/bohde25a.html) beschrijft formulebegrensde graafgeneratie; [MS-GPT v2](https://arxiv.org/abs/2607.23607v2) bespreekt de mismatch tussen berekende en voorspelde fingerprints; [MassSpecGym in the Wild v2](https://arxiv.org/abs/2606.19624v2) analyseert blootstelling, shortcuts en metriekafwijkingen. Deze bronnen motiveren controles en architectuurkeuzen. Hun benchmarkuitkomsten worden hier niet als eigen gemeten resultaten gerapporteerd.

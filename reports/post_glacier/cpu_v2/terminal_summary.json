@@ -1,0 +1,212 @@
+{
+  "checked_utc": "2026-12-01T20:04:13.265216+00:00",
+  "kernel": "develuse/casmi26-post-glacier-five-pilots-cpu",
+  "kernel_version": 2,
+  "whole_kernel_status": "develuse/casmi26-post-glacier-five-pilots-cpu has status \"KernelWorkerStatus.ERROR\"",
+  "completed_prototypes": [
+    "V37",
+    "V38",
+    "V39",
+    "V40",
+    "V41"
+  ],
+  "source_sha256": "48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629",
+  "paired_ablations": {
+    "V40_mask_vs_plain": {
+      "R3DEV": {
+        "identities": 21,
+        "delta": -0.0029967616924138664,
+        "ci95": [
+          -0.009035409035409038,
+          0.0009768009768009772
+        ],
+        "scope": "exploratory reused R3 identities, fresh confirmation required"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "delta": -0.00342857142857143,
+        "ci95": [
+          -0.008571428571428574,
+          0.0
+        ],
+        "scope": "exploratory reused R3 identities, fresh confirmation required"
+      }
+    },
+    "V40_same_molecule_simulation": {
+      "status": "not_tested"
+    },
+    "V40_extra_molecules": {
+      "status": "not_tested"
+    }
+  },
+  "teacher_failure": {
+    "status": "not_validated",
+    "error": "Command '['/kaggle/tmp/msp/env/bin/python3.12', '/kaggle/working/export_teacher.py', '--data', '/kaggle/input/datasets/develuse/casmi26-post-glacier-pilots/queries.jsonl', '--output', '/kaggle/working/teacher.jsonl', '--environment', '/kaggle/tmp/msp', '--extra', '/kaggle/input/datasets/develuse/casmi26-post-glacier-pilots/extra.jsonl']' returned non-zero exit status 1."
+  },
+  "scores": {
+    "V37": {
+      "R3DEV": {
+        "identities": 21,
+        "panels": 54,
+        "mrr25": 0.012453904120570788,
+        "baseline_mrr25": 0.1624905517762661,
+        "candidate_recall": 0.5952380952380952,
+        "top1": 0.0,
+        "delta": -0.1500366476556953,
+        "delta_ci95": [
+          -0.26226065931423076,
+          -0.06021367301129213
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "panels": 63,
+        "mrr25": 0.012529790660225441,
+        "baseline_mrr25": 0.09154970760233919,
+        "candidate_recall": 0.36,
+        "top1": 0.0,
+        "delta": -0.07901991694211374,
+        "delta_ci95": [
+          -0.1777764789388931,
+          -0.00943859649122807
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      }
+    },
+    "V38": {
+      "R3DEV": {
+        "identities": 21,
+        "panels": 54,
+        "mrr25": 0.00873015873015873,
+        "baseline_mrr25": 0.1624905517762661,
+        "candidate_recall": 0.5952380952380952,
+        "top1": 0.0,
+        "delta": -0.15376039304610734,
+        "delta_ci95": [
+          -0.26606859410430844,
+          -0.06386054421768714
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "panels": 63,
+        "mrr25": 0.05276190476190476,
+        "baseline_mrr25": 0.09154970760233919,
+        "candidate_recall": 0.36,
+        "top1": 0.04,
+        "delta": -0.03878780284043442,
+        "delta_ci95": [
+          -0.1536454887218045,
+          0.08072424812030063
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      }
+    },
+    "V39": {
+      "R3DEV": {
+        "identities": 21,
+        "panels": 54,
+        "mrr25": 0.00873015873015873,
+        "baseline_mrr25": 0.1624905517762661,
+        "candidate_recall": 0.5952380952380952,
+        "top1": 0.0,
+        "delta": -0.15376039304610734,
+        "delta_ci95": [
+          -0.26606859410430844,
+          -0.06386054421768714
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "panels": 63,
+        "mrr25": 0.05276190476190476,
+        "baseline_mrr25": 0.09154970760233919,
+        "candidate_recall": 0.36,
+        "top1": 0.04,
+        "delta": -0.03878780284043442,
+        "delta_ci95": [
+          -0.1536454887218045,
+          0.08072424812030063
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      }
+    },
+    "V40": {
+      "R3DEV": {
+        "identities": 21,
+        "panels": 54,
+        "mrr25": 0.005733397037744864,
+        "baseline_mrr25": 0.1624905517762661,
+        "candidate_recall": 0.5952380952380952,
+        "top1": 0.0,
+        "delta": -0.1567571547385212,
+        "delta_ci95": [
+          -0.26747375036971316,
+          -0.06820293836598186
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "panels": 63,
+        "mrr25": 0.04933333333333333,
+        "baseline_mrr25": 0.09154970760233919,
+        "candidate_recall": 0.36,
+        "top1": 0.04,
+        "delta": -0.04221637426900585,
+        "delta_ci95": [
+          -0.1568830409356725,
+          0.07623903508771923
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      }
+    },
+    "V41": {
+      "R3DEV": {
+        "identities": 21,
+        "panels": 54,
+        "mrr25": 0.09533910533910533,
+        "baseline_mrr25": 0.1624905517762661,
+        "candidate_recall": 0.5952380952380952,
+        "top1": 0.07142857142857142,
+        "delta": -0.06715144643716071,
+        "delta_ci95": [
+          -0.2001717944753659,
+          0.0583904521404521
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      },
+      "R3HOLD": {
+        "identities": 25,
+        "panels": 63,
+        "mrr25": 0.046969696969696974,
+        "baseline_mrr25": 0.09154970760233919,
+        "candidate_recall": 0.36,
+        "top1": 0.04,
+        "delta": -0.044580010632642206,
+        "delta_ci95": [
+          -0.16632210260499736,
+          0.0653030303030303
+        ],
+        "baseline": "FPNet64 original order",
+        "scope": "exploratory reused R3 identities, conditional FPNet shortlist"
+      }
+    }
+  },
+  "official_submission": false,
+  "release_status": "research_only",
+  "gpu_tested": false,
+  "colab_tested": false
+}

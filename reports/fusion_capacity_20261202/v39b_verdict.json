@@ -1,0 +1,208 @@
+{
+  "experiment": "v39b_deep_bayesian_pooling_and_structural_levers_vs_v33a_20261202",
+  "label": "FRESHDEV end-to-end DEV-transfer screen paired directly vs V33a (0.385); exploratory, not blind confirmation, not Kaggle LB",
+  "confirm200_opened": false,
+  "pandas_imported": false,
+  "rdkit_version": "2026.03.3",
+  "best_fp_arm": "B2a_IDF50_LogOdds50",
+  "best_fb_arm": "B1_FormulaBayes_w100",
+  "vs_V33a_Base": {
+    "B2a_IDF50_LogOdds50": {
+      "cand_wcomp": 0.3348,
+      "d_wcomp": 0.004988,
+      "lo90": -2e-06,
+      "hi90": 0.010262,
+      "d_wc2": -0.001131,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.00617,
+        "class3": 0.011313
+      },
+      "wins": 57,
+      "losses": 43
+    },
+    "B2b_TriBlend_30_30_40": {
+      "cand_wcomp": 0.33324,
+      "d_wcomp": 0.003428,
+      "lo90": -0.002122,
+      "hi90": 0.008827,
+      "d_wc2": -0.000361,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.003368,
+        "class3": 0.007458
+      },
+      "wins": 56,
+      "losses": 39
+    },
+    "B3a_Tversky35_65_LogOdds": {
+      "cand_wcomp": 0.328923,
+      "d_wcomp": -0.000889,
+      "lo90": -0.003494,
+      "hi90": 0.001531,
+      "d_wc2": 0.00131,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.003423,
+        "class3": -0.002861
+      },
+      "wins": 46,
+      "losses": 35
+    },
+    "B3b_Tversky65_35_LogOdds": {
+      "cand_wcomp": 0.327972,
+      "d_wcomp": -0.00184,
+      "lo90": -0.004129,
+      "hi90": 0.000195,
+      "d_wc2": 0.000408,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.002256,
+        "class3": -0.004166
+      },
+      "wins": 33,
+      "losses": 38
+    },
+    "B5a_LogOpinionPool_S1d": {
+      "cand_wcomp": 0.332462,
+      "d_wcomp": 0.00265,
+      "lo90": -0.001531,
+      "hi90": 0.007209,
+      "d_wc2": -0.000215,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.00247,
+        "class3": 0.005717
+      },
+      "wins": 29,
+      "losses": 21
+    },
+    "B5b_SoftMaxEvidPool_S1d": {
+      "cand_wcomp": 0.327461,
+      "d_wcomp": -0.002351,
+      "lo90": -0.005956,
+      "hi90": 0.001175,
+      "d_wc2": -0.002678,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.003819,
+        "class3": -0.002887
+      },
+      "wins": 16,
+      "losses": 26
+    },
+    "B5c_BayesAccumPool_S1d": {
+      "cand_wcomp": 0.334018,
+      "d_wcomp": 0.004206,
+      "lo90": 0.000729,
+      "hi90": 0.008386,
+      "d_wc2": -0.000197,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.003618,
+        "class3": 0.008963
+      },
+      "wins": 45,
+      "losses": 27
+    },
+    "B5d_SoftMaxEvid_TriBlend": {
+      "cand_wcomp": 0.329627,
+      "d_wcomp": -0.000185,
+      "lo90": -0.005257,
+      "hi90": 0.004743,
+      "d_wc2": -0.001738,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.0035,
+        "class3": 0.000936
+      },
+      "wins": 48,
+      "losses": 41
+    },
+    "B5e_LogOpinion_TriBlend": {
+      "cand_wcomp": 0.334201,
+      "d_wcomp": 0.004389,
+      "lo90": -0.001551,
+      "hi90": 0.010544,
+      "d_wc2": -9.8e-05,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.003549,
+        "class3": 0.009271
+      },
+      "wins": 58,
+      "losses": 44
+    },
+    "B1_FormulaBayes_w040": {
+      "cand_wcomp": 0.330035,
+      "d_wcomp": 0.000223,
+      "lo90": 2.8e-05,
+      "hi90": 0.000468,
+      "d_wc2": 0.000143,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.000129,
+        "class3": 0.000358
+      },
+      "wins": 8,
+      "losses": 1
+    },
+    "B1_FormulaBayes_w070": {
+      "cand_wcomp": 0.330049,
+      "d_wcomp": 0.000237,
+      "lo90": -4e-06,
+      "hi90": 0.000513,
+      "d_wc2": 0.000228,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.000296,
+        "class3": 0.000324
+      },
+      "wins": 9,
+      "losses": 2
+    },
+    "B1_FormulaBayes_w100": {
+      "cand_wcomp": 0.330095,
+      "d_wcomp": 0.000283,
+      "lo90": -8.6e-05,
+      "hi90": 0.000691,
+      "d_wc2": 0.000509,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.000852,
+        "class3": 0.000205
+      },
+      "wins": 9,
+      "losses": 2
+    },
+    "B4_ConfGated_BIO5": {
+      "cand_wcomp": 0.327938,
+      "d_wcomp": -0.001874,
+      "lo90": -0.003905,
+      "hi90": -0.00027,
+      "d_wc2": -0.002169,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.003116,
+        "class3": -0.002275
+      },
+      "wins": 8,
+      "losses": 17
+    },
+    "B6_BestFP_Plus_FormulaBayes": {
+      "cand_wcomp": 0.335449,
+      "d_wcomp": 0.005637,
+      "lo90": 0.000584,
+      "hi90": 0.010882,
+      "d_wc2": -0.000347,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.005022,
+        "class3": 0.012075
+      },
+      "wins": 59,
+      "losses": 41
+    }
+  },
+  "elapsed_s": 336.7
+}

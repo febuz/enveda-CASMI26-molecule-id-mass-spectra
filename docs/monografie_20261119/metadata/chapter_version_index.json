@@ -8574,6 +8574,139 @@
       "sha256": "d45cf837f8eaa963994843ad0296a9fd67e9b608fee35b3bac8823b7c1c41f16",
       "version_references": [],
       "managed_current_facts": false
+    },
+    {
+      "chapter": "124",
+      "path": "docs/monografie_20261119/hoofdstukken/124_r3_cohortmetadata_en_timsTOF_validatie.md",
+      "sha256": "e2d46344a5bcc9ffae93439cf2a7c122ee273271124c1b4c53fd0d1fefe2ed66",
+      "version_references": [
+        {
+          "version_token": "V28",
+          "line": 46,
+          "context": "Een aanvullende controle van de CAS9-featureprovider vond een implementatieverschil tussen de trainingsroute en de CPU-overlay die voor inferentie in V28 werd gebruikt. In PyTorch 2.6 staat het MultiheadAttention-fastpath standaard aan. Bij CPU-inferentie zonder CUDA-autocast werd dit pad genomen terwijl CAS9 een per-head **float-attentionmasker** gebruikt. ",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V28",
+          "line": 50,
+          "context": "De fout raakt routes die CAS9 met dit float-masker op CPU uitvoeren. Pad57 en FPNet gebruiken alleen een booleaanse padding-masker en zijn volgens de audit niet geraakt; ook de CAS9-molecuultoren (MLP) is niet geraakt. Daarom zijn de V28-CAS9-resultaten op BLIND/timsTOF en de 37-query-FRESHDEV-smoke via de overlay **ongeldig voor CAS9**. Dit verklaart op zic",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V28",
+          "line": 52,
+          "context": "De operationele regel is nu expliciet: elke CAS9-CPU- of inferentieroute schakelt de PyTorch-MHA-fastpath uit en slaagt voor een K1-pariteitscontrole tegen de trainingsroute voordat CAS9-scores in een evaluatie worden gebruikt. De R3-featureprovider bevat deze instelling. Dit is een geldigheidsfix, geen aangetoonde MRR-winst; de CAS9-featurekolommen uit de e",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V28",
+          "line": 52,
+          "context": "De operationele regel is nu expliciet: elke CAS9-CPU- of inferentieroute schakelt de PyTorch-MHA-fastpath uit en slaagt voor een K1-pariteitscontrole tegen de trainingsroute voordat CAS9-scores in een evaluatie worden gebruikt. De R3-featureprovider bevat deze instelling. Dit is een geldigheidsfix, geen aangetoonde MRR-winst; de CAS9-featurekolommen uit de e",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V28",
+          "line": 77,
+          "context": "| De eerdere CAS9 CPU-overlay-meting is een geldige CAS9-score | Nee: MHA-fastpath veroorzaakte een implementatieverschil; de betrokken V28-CAS9-metingen zijn ongeldig |",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        }
+      ],
+      "managed_current_facts": false
+    },
+    {
+      "chapter": "113",
+      "path": "docs/monografie_20261119/hoofdstukken/113_vijfvoudige_biologische_inferentie_met_structuurinformatie.md",
+      "sha256": "c92c6a24af43adb602edfab7ba195d0a4c4ee580f6d0b2888e59855abbb7393e",
+      "version_references": [
+        {
+          "version_token": "V17",
+          "line": 17,
+          "context": "Voor attributie gebruiken we een bevroren referentie met dezelfde vragen, kandidaten, chemische kenmerken, scores en beslisregels. Productie-V17 is daarbij een concrete versie met productie-MLP en transformer. Zijn identiteit blijft behouden; een gewijzigde checkpointbundel is een andere evaluatievariant. De gecontroleerde varianten V17-FS en V17-FS-MLP moet",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 17,
+          "context": "Voor attributie gebruiken we een bevroren referentie met dezelfde vragen, kandidaten, chemische kenmerken, scores en beslisregels. Productie-V17 is daarbij een concrete versie met productie-MLP en transformer. Zijn identiteit blijft behouden; een gewijzigde checkpointbundel is een andere evaluatievariant. De gecontroleerde varianten V17-FS en V17-FS-MLP moet",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 17,
+          "context": "Voor attributie gebruiken we een bevroren referentie met dezelfde vragen, kandidaten, chemische kenmerken, scores en beslisregels. Productie-V17 is daarbij een concrete versie met productie-MLP en transformer. Zijn identiteit blijft behouden; een gewijzigde checkpointbundel is een andere evaluatievariant. De gecontroleerde varianten V17-FS en V17-FS-MLP moet",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 17,
+          "context": "Voor attributie gebruiken we een bevroren referentie met dezelfde vragen, kandidaten, chemische kenmerken, scores en beslisregels. Productie-V17 is daarbij een concrete versie met productie-MLP en transformer. Zijn identiteit blijft behouden; een gewijzigde checkpointbundel is een andere evaluatievariant. De gecontroleerde varianten V17-FS en V17-FS-MLP moet",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 19,
+          "context": "Dit onderscheid geldt ook voor de eerste BIO5-diagnostiek. Het rapport noemt als referentie expliciet H2e_ens_spec op HX-00 DEV, niet productie-V17. Het is bruikbaar ontwikkelbewijs voor het mechanisme, maar geen rechtstreekse V18-versus-V17-bevestiging. Het onderzoeksregister moet de naam van de daadwerkelijke referentie dragen, ook wanneer een vereenvoudig",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V18",
+          "line": 19,
+          "context": "Dit onderscheid geldt ook voor de eerste BIO5-diagnostiek. Het rapport noemt als referentie expliciet H2e_ens_spec op HX-00 DEV, niet productie-V17. Het is bruikbaar ontwikkelbewijs voor het mechanisme, maar geen rechtstreekse V18-versus-V17-bevestiging. Het onderzoeksregister moet de naam van de daadwerkelijke referentie dragen, ook wanneer een vereenvoudig",
+          "score_fact_registered": false,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 19,
+          "context": "Dit onderscheid geldt ook voor de eerste BIO5-diagnostiek. Het rapport noemt als referentie expliciet H2e_ens_spec op HX-00 DEV, niet productie-V17. Het is bruikbaar ontwikkelbewijs voor het mechanisme, maar geen rechtstreekse V18-versus-V17-bevestiging. Het onderzoeksregister moet de naam van de daadwerkelijke referentie dragen, ook wanneer een vereenvoudig",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        },
+        {
+          "version_token": "V17",
+          "line": 240,
+          "context": "Een veel onderzocht molecuul heeft vaker een taxonomielabel, enzymrelatie, structuurverwijzing en pathwayvermelding. Het bestaande V17 bevat al een documentatieprior. Een biologische module kan daardoor bestaande bekendheid opnieuw belonen.",
+          "score_fact_registered": true,
+          "semantic_scope": "review_required_historical_or_current_or_feature_family",
+          "auto_replace": false
+        }
+      ],
+      "managed_current_facts": false
+    },
+    {
+      "chapter": "132",
+      "path": "docs/monografie_20261119/hoofdstukken/132_vijf_eigen_modellen_na_glacier.md",
+      "sha256": "98f3a94f661cd25c247b557ad47a694df79adf161ff93a5709696cd8f4427050",
+      "version_references": [
+        "V37",
+        "V38",
+        "V39",
+        "V40",
+        "V41"
+      ],
+      "managed_current_facts": false
     }
   ],
   "notes": [

@@ -1,0 +1,168 @@
+{
+  "experiment": "v39_unique_levers_paired_vs_v33a_20261202",
+  "label": "FRESHDEV end-to-end DEV-transfer screen paired directly vs V33a (0.385 exact recipe); exploratory, not blind confirmation, not Kaggle LB",
+  "confirm200_opened": false,
+  "pandas_imported": false,
+  "rdkit_version": "2026.03.3",
+  "n_val_brier_skill_specs": 8000,
+  "used_combo_parts": [
+    "A3_V7_TriBlend"
+  ],
+  "vs_V33a_Base": {
+    "A1_CSI_BrierSkill": {
+      "cand_wcomp": 0.327002,
+      "d_wcomp": -0.005013,
+      "lo90": -0.009249,
+      "hi90": -0.000937,
+      "d_wc2": -0.007808,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.012541,
+        "class3": -0.004554
+      },
+      "wins": 44,
+      "losses": 62
+    },
+    "A2_V6V7_ProbEns_S1d": {
+      "cand_wcomp": 0.328677,
+      "d_wcomp": -0.003338,
+      "lo90": -0.006369,
+      "hi90": -0.00052,
+      "d_wc2": -0.00564,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.009274,
+        "class3": -0.002697
+      },
+      "wins": 31,
+      "losses": 44
+    },
+    "A3_V7_TriBlend": {
+      "cand_wcomp": 0.333519,
+      "d_wcomp": 0.001504,
+      "lo90": -0.003147,
+      "hi90": 0.006252,
+      "d_wc2": -0.000693,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.002597,
+        "class3": 0.003679
+      },
+      "wins": 50,
+      "losses": 36
+    },
+    "A4_V6V7_TriBrier": {
+      "cand_wcomp": 0.329687,
+      "d_wcomp": -0.002328,
+      "lo90": -0.006432,
+      "hi90": 0.001792,
+      "d_wc2": -0.005281,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.009291,
+        "class3": -0.000854
+      },
+      "wins": 47,
+      "losses": 55
+    },
+    "A5_FormulaBayes_w10": {
+      "cand_wcomp": 0.332158,
+      "d_wcomp": 0.000143,
+      "lo90": 2.3e-05,
+      "hi90": 0.00029,
+      "d_wc2": 0.000327,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.000577,
+        "class3": 5e-05
+      },
+      "wins": 5,
+      "losses": 0
+    },
+    "A5_FormulaBayes_w20": {
+      "cand_wcomp": 0.332192,
+      "d_wcomp": 0.000177,
+      "lo90": 4.7e-05,
+      "hi90": 0.000344,
+      "d_wc2": 0.00034,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.000577,
+        "class3": 0.000112
+      },
+      "wins": 6,
+      "losses": 0
+    },
+    "A6_Bio5Prop_w10": {
+      "cand_wcomp": 0.33187,
+      "d_wcomp": -0.000145,
+      "lo90": -0.000451,
+      "hi90": 1.5e-05,
+      "d_wc2": -5.3e-05,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.0,
+        "class3": -0.000264
+      },
+      "wins": 1,
+      "losses": 1
+    },
+    "A6_Bio5Prop_w20": {
+      "cand_wcomp": 0.331374,
+      "d_wcomp": -0.000641,
+      "lo90": -0.001532,
+      "hi90": -2.6e-05,
+      "d_wc2": -0.001392,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.002429,
+        "class3": -0.000282
+      },
+      "wins": 1,
+      "losses": 5
+    },
+    "A7_LeaderSafeMMR_l15": {
+      "cand_wcomp": 0.331773,
+      "d_wcomp": -0.000243,
+      "lo90": -0.000983,
+      "hi90": 0.000419,
+      "d_wc2": -0.000155,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.000139,
+        "class3": -0.000391
+      },
+      "wins": 16,
+      "losses": 16
+    },
+    "A7_LeaderSafeMMR_l30": {
+      "cand_wcomp": 0.331606,
+      "d_wcomp": -0.000409,
+      "lo90": -0.001443,
+      "hi90": 0.000545,
+      "d_wc2": 0.000337,
+      "d_class": {
+        "class1": 0.0,
+        "class2": 0.001018,
+        "class3": -0.001114
+      },
+      "wins": 28,
+      "losses": 23
+    },
+    "A8_BestCombo": {
+      "cand_wcomp": 0.333519,
+      "d_wcomp": 0.001504,
+      "lo90": -0.00328,
+      "hi90": 0.006265,
+      "d_wc2": -0.000693,
+      "d_class": {
+        "class1": 0.0,
+        "class2": -0.002597,
+        "class3": 0.003679
+      },
+      "wins": 50,
+      "losses": 36
+    }
+  },
+  "elapsed_s": 388.3
+}

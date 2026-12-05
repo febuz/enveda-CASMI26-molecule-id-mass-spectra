@@ -1,0 +1,17 @@
+{
+  "version": "2026-12-03.approved-input-integration",
+  "status": "functional_pass_research_not_release",
+  "code_sha256": "42edcc641a6e7a32db4cae1a2783c0dd74feafb698531ca3663fdbfcbc69e090",
+  "git_commit": "170838584bc788ce41187923f427175c2f1ad4bc",
+  "model": "approved_source_supplemental_RRF_research",
+  "kernel_version": "develuse/casmi26-approved-source-contracts/3",
+  "dataset_version": "{'metric/rdkit-2026-3-3-wheel': 1, 'taeyangg4/casmi26-extlib-gnps-full': 1, 'dmitriigluzdov/casmi26-fold-safe-fpnet': 5, 'samartalwar/casmi-2026-spectral-library-massbankharmonized': 1, 'ishankarnick/casmi26-vt0': 1, 'ishankarnick/casmi26-vtlp': 2, 'ishankarnick/casmi26-vtpid': 1, 'ishankarnick/casmi26-vt-training-code': 3, 'ahmedberatozer/casmi26-v2-pool': 1, 'dmitriigluzdov/casmi26-natural-product-panel-benchmark': 10, 'ahmedberatozer/casmi26-v3-models': 4, 'ahmedberatozer/casmi26-v4b-models': 4, 'dmitriigluzdov/casmi26-pubchem-popularity-prior': 13}",
+  "local_tested": false,
+  "kaggle_tested": true,
+  "colab_tested": false,
+  "official_submission_requested": false,
+  "validation_protocol": "Kaggle CPU published-array self-match and synthetic contracts only: full FP five-checkpoint scoring, VT0/LP/PID mapping, GNPS/MassBank matching, frozen-file inference, tampered hash rejection, CSV/detail/hash agreement, stereo metric dedup, empty CE and MassBank rebuild ND filter. Separate NP panel250 split/input-audit checks PASS. No OOF or holdout quality result.",
+  "notes": "Private integrated V39e/1 rerun notebook prepared; source SHA cafaa0428a805fd9be64038886df9acb0b7bd458393568dd230eaf5ea3d2f6c5. Complete baseline+supplement pipeline not yet executed. Owner approved named8 sources plus VT MIT build code; transitive parent pool and architecture evidenced. No production guard overwrite or competition submission. See issue48 and reports/approved_inputs_20261203/final_remote_receipt.json.",
+  "code_source_path": "experiments/approved_inputs_20261203/runtime.py",
+  "git_binding_scope": "Publication commit contains exact Kaggle-tested runtime bytes; not an invented historical execution commit"
+}

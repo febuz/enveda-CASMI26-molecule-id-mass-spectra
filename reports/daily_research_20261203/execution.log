@@ -1,0 +1,36 @@
+548d03b81b312edf412f6adcef44bf7439c0074b
+bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910  experiments/daily_m4_20261203/spectral_bridge.py
+ce03470b3fc6ddc1a550369fbb77970ed5f1c6baf564e14eb502c9c084df02b7  reports/daily_research_20261203/PREREG.md
+{
+  "utc": "2026-12-03T07:48:18.968514+00:00",
+  "code_sha256": "bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910",
+  "inputs": {
+    "/home/knight2/casmi26/data/train.parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "/mnt/pmem1/casmi26/research_ext/metacyc_20261201/data/normalized_metacyc_research_only.parquet": "b5f54a3b4bde304fa86305a037683b48076170200c8e6be6cfe2e2bc8ef2d8f2",
+    "/mnt/pmem1/casmi26/research_ext/metacyc_20261201/data/MetaCyc.zip": "3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8",
+    "/mnt/pmem1/casmi26/runs/r3/data/casmi26-fpnet-foldsafe-v5/fpnet/fpnet_excluded_identities.json": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+    "/mnt/pmem1/casmi26/research_ext/metacyc_20261202/checkout/reports/fresh_np_manifest/fresh_np_exclude_keys.json": "d8b9f5239f2d5a35bc74a80394bd7c7db260b4cbb812c7c7e243d3e347f935d7"
+  },
+  "rdkit": "2026.03.3",
+  "numpy": "2.3.5",
+  "polars": "1.33.1",
+  "pandas_available": false,
+  "connectivity_prefilter": true,
+  "eligible_spectra": 8,
+  "eligible_identities": 2,
+  "evaluated_identities": 2,
+  "excluded_raw_keys": 3110,
+  "excluded_canonical_keys": 3340,
+  "exclusion_structure_count": 3312,
+  "source_spectral_library": "competition train.parquet:enveda-180:positive:[M+H]+",
+  "nist_spectra_read_for_prediction": false,
+  "test_or_confirm_labels_read": false,
+  "authors_code_executed": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "redistribution_cleared": false,
+  "casmi_mrr_measured": false,
+  "status": "INSUFFICIENT_COHORT",
+  "further_study_gate_passed": false,
+  "runtime_seconds": 205.3671727660112
+}

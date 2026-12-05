@@ -1,0 +1,60 @@
+{
+  "authorization": "Owner explicitly authorizes named low-risk and mitigated VT assets, 2026-12-03",
+  "approval_evidence": "User-provided host discussion assertions; no independent host certification claimed",
+  "inference_sources": [
+    "metric/rdkit-2026-3-3-wheel",
+    "taeyangg4/casmi26-extlib-gnps-full",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "ishankarnick/casmi26-vt0",
+    "ishankarnick/casmi26-vtlp",
+    "ishankarnick/casmi26-vtpid",
+    "ishankarnick/casmi26-vt-training-code",
+    "ahmedberatozer/casmi26-v2-pool"
+  ],
+  "validation_only_sources": [
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark"
+  ],
+  "code_sources": {
+    "ahmedberatozer/casmi26-v3-models": [
+      "code/casmi/fpnet.py",
+      "code/casmi/chem.py"
+    ]
+  },
+  "dependencies": {
+    "ishankarnick/casmi26-vt0": [
+      "ahmedberatozer/casmi26-v2-pool",
+      "ahmedberatozer/casmi26-v4b-models/code/casmi/derive.py"
+    ],
+    "ishankarnick/casmi26-vtlp": [
+      "ishankarnick/casmi26-vt0",
+      "ishankarnick/casmi26-vt-training-code",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "RDKit Contrib NP_Score/publicnp.model.gz"
+    ],
+    "ishankarnick/casmi26-vtpid": [
+      "ishankarnick/casmi26-vt0",
+      "ahmedberatozer/casmi26-v2-pool",
+      "ishankarnick/casmi26-vt-training-code"
+    ],
+    "dmitriigluzdov/casmi26-fold-safe-fpnet": [
+      "competition train.parquet",
+      "ahmedberatozer/casmi26-v3-models",
+      "ahmedberatozer/casmi26-v2-pool/fp_bits.npy"
+    ]
+  },
+  "exceptions": {
+    "taeyangg4/casmi26-extlib-gnps-full": {
+      "GNPS-NIST14-MATCHES": 117,
+      "scope": "Only publisher full variant and owner-cited discussions 763616 and 760376; no blanket NIST permission"
+    }
+  },
+  "quality_gate": "Research weights not OOF-selected; functional pass is not production release",
+  "vt_alignment": "Frozen original byte hashes and published export_pid.py; rebuilding pool changes parent/row ordering",
+  "source_sha256": {
+    "vendor/casmi/fpnet.py": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+    "vendor/casmi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/casmi/chem.py": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1"
+  }
+}

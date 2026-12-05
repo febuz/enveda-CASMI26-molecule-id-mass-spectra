@@ -1,0 +1,40 @@
+{
+  "reviewed_at_utc": "2026-12-01T21:10:53.453245+00:00",
+  "issue": 28,
+  "review_type": "author_static_review_and_primary_evidence_readback",
+  "independent_release_review": false,
+  "protocol_version": 2,
+  "protocol_sha256": "7158f0ab5f0378ff48e01a2505e9c92a797e8c419f9d287c64929d9b999265d0",
+  "strategy_sha256": "a03298680d12cf43f4c0c9022a36db14fd18fdf59c53317cf6c35ceb24ceac64",
+  "checks": {
+    "V38_evidence_matches_pinned_source": true,
+    "V39_evidence_matches_pinned_source": true,
+    "T1v3_delta_and_failed_raw_gate_match": true,
+    "prospective_status_preserved": true,
+    "pilot_budget_consistent": true,
+    "baseline_overlap_audit_still_pending": true,
+    "training_and_evaluation_freezes_separated": true,
+    "hypothesis_mass_not_treated_as_true_formula": true,
+    "search_budget_includes_failures_and_refinement": true,
+    "no_confirmation_claim": true
+  },
+  "resolved_findings": [
+    "Frozen V26e is not automatically leak-free on a new cohort; require evidence or a separately registered fold-retrained control.",
+    "Scaffold exclusions apply to every model including decoder pretraining; novelty strata are disjoint and weights must be frozen.",
+    "Mass acceptance under a hypothesis is not true-formula recall; downstream spectrum controls freeze formula hypotheses.",
+    "Invalid, duplicate, aborted and refinement proposals all consume the shared query budget; matched compute requires explicit timing policy.",
+    "Pretraining registration G0a and post-training checkpoint/parity G0b are separate to avoid a circular training prerequisite."
+  ],
+  "execution_readiness": "not_ready_for_training_before_G0a",
+  "new_model_tests": false,
+  "new_gpu_jobs": false,
+  "official_submission": false,
+  "open_dependencies": [
+    "cohort_and_exposure_manifests",
+    "baseline_choice_and_training_overlap_proof",
+    "all_required_hashes",
+    "stratum_counts_and_weights",
+    "supported_chemistry_and_mass_policy",
+    "runtime_policy_and_capacity"
+  ]
+}

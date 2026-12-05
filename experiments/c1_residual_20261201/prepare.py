@@ -1,0 +1,141 @@
+"""Remote-only reconstruction of frozen E5 scores and row-verified CAS9 features.
+
+This is explicitly NOT a claim of production-panel numeric parity.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+from residual import attach_sidecar
+
+
+def sha(path):
+    with Path(path).open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', type=Path, default=Path('/mnt/pmem1/casmi26'))
+    ap.add_argument('--out', type=Path, required=True)
+    args = ap.parse_args()
+    assert not str(args.root).startswith('/Users/'), 'Remote tests only'
+    args.out.mkdir(parents=True, exist_ok=True)
+    r3 = args.root/'runs/r3'
+    sys.path[:0] = [str(r3/'src'), str(r3/'code')]
+    import lightgbm as lgb
+    import torch
+    from analyze_v3 import with_gid
+    from analyze_h2b import prep_panel
+    from corrected_panels import fix_rk
+    from r3_e5_retrain import s1d_v7
+    from score_v24_holdout import add_m1
+    from rdkit import Chem, rdBase
+    from rdkit.Chem import rdFingerprintGenerator
+    assert rdBase.rdkitVersion == '2026.03.3', rdBase.rdkitVersion
+    assert sys.modules.get('pandas') is None
+    torch.set_num_threads(8)
+    torch.backends.mha.set_fastpath_enabled(False)
+    start = time.monotonic()
+    log = lambda **x: print(json.dumps({'seconds': round(time.monotonic()-start, 2), **x}), flush=True)
+    data = args.root/'runs/s1v7/data'
+    train = Path('/home/knight2/casmi26/data/train.parquet')
+    v7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out')
+    excluded = set(json.loads((v7/'fpnet_excluded_identities.json').read_text()))
+    manifest = pl.read_parquet(r3/'r3_manifest.parquet')
+    assert set(manifest['key'].to_list()) <= excluded
+    # Freeze deterministic prior across all arms and parts. Never sample after an unsorted unique.
+    mols = (pl.scan_parquet(train).select('inchikey', 'normalized_smiles')
+            .filter(~pl.col('inchikey').str.slice(0, 14).is_in(sorted(excluded)))
+            .select('normalized_smiles').drop_nulls().unique().sort('normalized_smiles').collect()['normalized_smiles'].to_list())
+    rng = np.random.default_rng(42)
+    selected = sorted(rng.choice(mols, min(25000, len(mols)), replace=False).tolist())
+    generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)
+    counts = np.zeros(4096, dtype=np.float64)
+    valid = 0
+    for smiles in selected:
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is not None:
+            counts[np.asarray(generator.GetFingerprint(mol).GetOnBits(), dtype=int)] += 1
+            valid += 1
+    pi = np.clip((counts + 1)/(valid + 2), 1e-4, 1-1e-4)
+    np.save(args.out/'fixed_bit_prior.npy', pi)
+    prior = {'sha256': sha(args.out/'fixed_bit_prior.npy'), 'selected_smiles_sha256': hashlib.sha256('\n'.join(selected).encode()).hexdigest(),
+             'eligible': len(mols), 'valid_selected': valid, 'scope': 'fixed deterministic nonexcluded-train prior; not proven identical to V26e library-ref prior'}
+    log(stage='prior', **prior)
+    pop = (pl.read_csv(data/'casmi26-own-prior-fast/out/own_pool_popularity.csv', columns=['inchikey14', 'pop'],
+                       schema_overrides={'inchikey14': pl.String, 'pop': pl.Float64})
+           .drop_nulls().group_by('inchikey14').agg(pl.col('pop').max()))
+    ppop = dict(pl.read_parquet(data/'casmi26-own-prior-fast/out/own_pool_popularity.parquet', columns=['std_ik14', 'pop'])
+                .group_by('std_ik14').agg(pl.col('pop').max()).iter_rows())
+    meta = next((data/'casmi26-quantized-np-library').rglob('meta.parquet'))
+    mask = np.load(meta.parent/'kingdom_mask.npy').astype(np.uint8)
+    km = {k: int(v) for k, v in zip(pl.read_parquet(meta, columns=['ik14'])['ik14'], mask) if int(v) & 15}
+    roots = {'P': ('casmi26-audit-v4-analysis', 'Rplusfp'), 'B': ('casmi26-h2e-rkfix', 'E_bal'),
+             'S': ('casmi26-h2e-rkfix', 'E_spec'), 'R4b': ('casmi26-h2g-regularized-ranker', 'R4_extratrees_bal'),
+             'R4s': ('casmi26-h2g-regularized-ranker', 'R4_extratrees_spec')}
+    models, hashes = {}, {}
+    for key, (root, name) in roots.items():
+        folder = next(p.parent for p in (data/root).rglob('features.json') if p.parent.name == name)
+        files = sorted(folder.glob('classmixed_ranker_seed*.txt'))
+        assert len(files) == 3
+        models[key] = (json.loads((folder/'features.json').read_text()), [lgb.Booster(model_file=str(p)) for p in files])
+        hashes[key] = {p.name: sha(p) for p in files + [folder/'features.json']}
+    engine_path = data/'casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt'
+    engine = lgb.Booster(model_file=str(engine_path))
+    records = []
+    weights = {'P': .40, 'B': .20, 'S': .15, 'R4b': .10, 'R4s': .15}
+    for part in sorted((r3/'panels').glob('p*')):
+        result_path = args.out/(part.name+'.parquet')
+        if result_path.exists():
+            raise RuntimeError('Refusing to overwrite an existing reconstruction: '+str(result_path))
+        frames = []
+        for panel in sorted((part/'panels').glob('*.parquet')):
+            digest = sha(panel)
+            side = args.root/'runs/c1_evidence_20261201/row_keyed'/part.name/panel.name
+            frames.append(attach_sidecar(pl.read_parquet(panel), pl.read_parquet(side), digest))
+            records.append({'panel': str(panel), 'sha256': digest, 'sidecar_sha256': sha(side)})
+        raw = with_gid(pl.concat(frames, how='vertical_relaxed')).filter(pl.col('cond') == 'clean')
+        raw = raw.join(manifest.select('key', 'cohort'), on='key', how='left', validate='m:1')
+        assert raw['cohort'].null_count() == 0
+        # R3HOLD is kept closed, including feature reconstruction/model prediction.
+        raw = raw.filter(pl.col('cohort').is_in(['R3TRAIN', 'R3DEV']))
+        universe = raw.select('gid', 'key', 'cls', 'mid', 'catv', 'cond', 'cohort').unique()
+        universe.write_parquet(args.out/(part.name+'_universe.parquet'))
+        group_rows = {r['mid']: [int(x) for x in r['rows']] for f in part.glob('groups_*.parquet') for r in pl.read_parquet(f).to_dicts()}
+        mids = set(raw['mid'].unique())
+        group_rows = {m: rows for m, rows in group_rows.items() if m in mids}
+        raw = raw.with_columns(pl.Series('fp_mlp', s1d_v7(raw, group_rows, train, v7, pi, log)))
+        frame = prep_panel(fix_rk(raw, engine), pop, ppop, mode='h1_pcp300')
+        t2 = pl.col('t2').fill_null('').cast(pl.String) != ''
+        parents = frame.filter(~t2).select('gid', 'cand_key').unique().with_columns(pl.lit(True).alias('_parent_present'))
+        frame = frame.join(parents, left_on=['gid', 'parent_key'], right_on=['gid', 'cand_key'], how='left', maintain_order='left')
+        frame = frame.filter(~(t2 & pl.col('_parent_present').fill_null(False)))
+        for key, (features, boosters) in models.items():
+            score = np.mean([b.predict(frame.select(features).to_numpy().astype(np.float32), num_threads=8) for b in boosters], axis=0)
+            frame = frame.with_columns(pl.Series('_s'+key, score)).with_columns(
+                ((pl.col('_s'+key)-pl.col('_s'+key).mean().over('gid')) /
+                 (pl.col('_s'+key).std(ddof=0).over('gid')+1e-9)).alias('_z'+key))
+        frame = frame.with_columns((sum(weights[k]*pl.col('_z'+k) for k in weights)+.15*pl.col('pop_e1')).alias('_e5'))
+        frame = frame.with_columns(pl.Series('baseline', add_m1(frame, '_e5', km, .28)))
+        frame = frame.select(pl.col('gid').alias('_group'), 'key', 'cls', 'mid', 'catv', 'cond', 'cohort', 'cand_key', 'label', 'dmax', 'baseline', 'cas9_bi', 'cas9_jepa')
+        before = frame.height
+        frame = frame.sort(['_group', 'baseline', 'cand_key'], descending=[False, True, False], maintain_order=True).unique(subset=['_group', 'cand_key'], keep='first', maintain_order=True)
+        frame.write_parquet(result_path)
+        log(stage='part', part=part.name, rows=frame.height, duplicate_candidates_removed=before-frame.height, groups=frame['_group'].n_unique())
+    report = {'status': 'exploratory_frozen_recipe_reconstruction', 'production_panel_parity': False, 'holdout_opened': False,
+              'prior': prior, 'ranker_hashes': hashes, 'source_files': records, 'seconds': time.monotonic()-start,
+              'code_sha256': sha(__file__), 'pandas_imported': sys.modules.get('pandas') is not None}
+    (args.out/'preparation.json').write_text(json.dumps(report, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()

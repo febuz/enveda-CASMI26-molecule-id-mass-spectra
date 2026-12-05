@@ -1,0 +1,33 @@
+Changes: 932 files, 4804 symbols
+Affected processes: 29
+Risk level: critical
+
+Changed symbols:
+  undefined CASMI26 project rules → AGENTS.md
+  undefined Owner GPU budget override, 4 December 2026 → AGENTS.md
+  undefined add_chapter → docs/monografie_20261119/build_monografie.py
+  undefined Onderzoeksvraag en bijdrage → docs/monografie_20261119/hoofdstukken/00_voorspraak.md
+  undefined Een meetbaar onderscheid → docs/monografie_20261119/hoofdstukken/00_voorspraak.md
+  undefined De concrete bijdrage → docs/monografie_20261119/hoofdstukken/00_voorspraak.md
+  undefined Grenzen en leesafspraak → docs/monografie_20261119/hoofdstukken/00_voorspraak.md
+  undefined 120. V28: van vaste scoremengsels naar betrouwbaarheidsbewuste rangschikking → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.1 Van één gewicht naar een toetsbare keuze → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.2 Wat V27 wel en niet heeft aangetoond → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.3 De V28-meta-rangschikker → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.4 Voorwaardelijk gebruik van de V27f-score → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.5 Vouwopzet en foutpreventie → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 120.6 Beslisregel en bewijsstatus → docs/monografie_20261119/hoofdstukken/120_v28_betrouwbaarheidsbewuste_rangschikking.md
+  undefined 124. R3-cohortmetadata en de grenzen van timsTOF-validatie → docs/monografie_20261119/hoofdstukken/124_r3_cohortmetadata_en_timsTOF_validatie.md
+  ... and 4789 more
+
+Affected execution flows:
+  • Infer → Fp (5 steps) — changed: infer, rank
+  • Infer → Formula_mass (5 steps) — changed: infer, query_groups
+  • Infer → Fp (5 steps) — changed: infer, rank
+  • Infer → Formula_mass (5 steps) — changed: infer, query_groups
+  • Main → Metric_key (4 steps) — changed: main, _add, hits, metric_key
+  • Infer → Clean_peaks (4 steps) — changed: infer, neighbours
+  • Infer → Clean_peaks (4 steps) — changed: infer, neighbours
+  • Main → _validate_panel (4 steps) — changed: main, evaluate, _query_metrics, _validate_panel
+  • Main → _means (4 steps) — changed: main, evaluate, _stratified_table, _means
+  • Main → Group_indices (4 steps) — changed: feature_matrix, group_indices, main, fit

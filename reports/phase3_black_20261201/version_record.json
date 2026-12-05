@@ -1,0 +1,18 @@
+{
+  "version": "2026-12-01.phase3-black.g0.v2",
+  "status": "running_kaggle_cpu_metadata_freeze",
+  "model": "Canonical cohort metadata selector; no predictive model",
+  "code_sha256": "0cc853a0806364ba4898e225e275a4dade74499e6ac40879b29a418fab0ca34b",
+  "notebook_sha256": "d618bd3649ddbdfcfa8d241d2c8d686935af5463083981a196b3447c93a36062",
+  "code_source_path": "experiments/phase3_black_20261201/freeze_cohort.py",
+  "kernel": "develuse/casmi26-phase3-black-metadata-freeze",
+  "kernel_version": 2,
+  "dataset_version": "develuse/casmi26-phase3-black-g0-inputs v1; mounted source content hashes checked by worker",
+  "validation_protocol": "Remote metadata-only target 500 DEV/300 CONFIRM; canonical alias, scaffold-family and structure-pretraining exclusion assertions. No predictive quality evaluation.",
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "local_tested": false,
+  "pandas_imported": false,
+  "official_submission_requested": false,
+  "notes": "V1 ensurepip bootstrap failed before selection; V2 isolated python -S target packages. Legacy weights hashed only. No new model trained or score claimed."
+}

@@ -1,0 +1,29 @@
+# M4-S1 afgerond: onvoldoende spectrum/pathway-dekking (#19)
+
+De vooraf geregistreerde proef eindigt met **INSUFFICIENT_COHORT**, niet met een gemeten positief of negatief modeleffect. De vaste bronselectie levert 8 spectra van 2 chemische identiteiten op; de ondergrens was 100. Daarom zijn de vijf folds, spectrum-/massa-/permutatie-/frequentiearmen en bootstrap niet gescoord. Geen CASMI MRR, candidate recall of verbeteringsclaim; geen nieuw notebook of inzending. De afgesproken bronselectie en uitsluitingen zijn niet versoepeld.
+
+De aparte metadatareadback bevestigt dat de overlap al vóór de ruwe uitsluitingen 8 spectra / 2 identiteiten bedraagt. Het tekort ontstaat dus al bij de combinatie van de gekozen Enveda-bron, positieve [M+H]+-spectra en het MetaCyc-connectiviteitsprefilter; de uitsluitingen verklaren deze ruwe telling niet. Dit is geen volledige tautomeerdekking of een uitspraak over alle beschikbare spectra. Andere bronnen staan uitsluitend als metadatatellingen in attrition.json; zij zijn niet gebruikt voor voorspelling en hun gebruik/rechten zijn daarmee niet vrijgegeven.
+
+Uitvoering: node2 CPU, 205,367 seconden, RDKit 2026.03.3, NumPy 2.3.5, Polars 1.33.1, geïsoleerde omgeving zonder pandas, maximaal twee threads, nice15, timeout600s, 8GiB adresruimte. Geen GPU-job gewijzigd. Commit548d03b bevat de preregistratie vóór de run; bronsha bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910. Reportsha055f20cca6d2888fc81776fdee7ccc6359ff93019914fafbe79395dd99283b3c is gelijk aan de remote readback. De aparte verificatie controleert report/codehash en het minimumcohort; er is geen per-identiteitsvoorspelling geproduceerd. Dit is uitvoerverificatie door dezelfde worker, geen onafhankelijke wetenschappelijke review. Geen Kaggle-/Colab-validatie geclaimd.
+
+## Herstelde biologische bewijsroute
+
+De ongecommitte gedeelde builder build_bio5_m234_evidence.py is alleen gelezen, niet gewijzigd of gecommit. Zijn SHA e15cfe4a63d8520a36a13ba2d7850ff03330e57ef815ea114c0ec26bfc7ff7d0 is exact gelijk aan de ingebedde builder in de actueel geauthenticeerd opgehaalde Kaggle-generator (notebooksha26f6d02c). Remote M2/M3-Parquethashes komen overeen met de twee V33a-builderpinnen. Dit herstelt een concrete bronrelatie, maar reconstrueert nog niet de volledige historische generator-versie/uitvoerketen.
+
+De route is: Rhea-reactie-SMILES → compound-connectiviteitssleutel → reaction master → EC/Swiss-Prot-enzymen → AlphaFold/AlphaFill-metadata → aggregatie per compound. De M3-aggregatie gebruikt ten hoogste de eerste acht lexicale enzymvertegenwoordigers en markeert has_afill_pocket zodra die enzymen samen een transplantatie hebben. Zij controleert in die aggregatie niet of het getransplanteerde ligand de doelcompound is. Dat is een proxy, geen bevestigde compoundbinding of gemeten MS/MS. De bekeken smi_to_ik14 gebruikt een directe InChIKey14 zonder de officiële tautomeerprocedure; het effect daarvan op de feitelijke joins is nog niet gemeten. Geen reparatie van het gescoorde model op basis van deze statische aanwijzing.
+
+H2e is opnieuw direct van node2 gelezen: E_bal57/E_spec55, 55 gemeenschappelijk, alleen coconut/rk verschillen. Naamafwezigheid sluit biologische post-rankerpriors niet uit. De auteurscode van Huckvale/Moseley is als tekst geïnspecteerd: dataset.py maakt pathway-aggregaten en compound/pathway-paren; base_model.py gebruikt StratifiedShuffleSplit op labels. Dat is niet onze gegroepeerde identiteitsproef en bewijst geen CASMI-generaliseerbaarheid. De auteurscode is niet uitgevoerd en hun MCC is geen CASMI MRR.
+
+Figshare-v1metadata blijft CC BY4.0 aangeven. De geraadpleegde SRI Limited Database-voorwaarden beperken redistributie; toepasselijkheid/inherited rights blijven onopgelost. Geen formulier geaccepteerd, broncorrespondentie verzonden of MetaCyc-data/model geüpload. Bronnen en hashes staan in source_snapshot.json.
+
+## Officiële stand en vervolg
+
+De geauthenticeerde eerste readback bevat52 lifetime receipts, vandaag0/5 gebruikt, geen DAILY-CODEX-20261203. V33a/ref59219019 blijft COMPLETE0,385; V26e/ref59042373 is0,381. De uitslagen van gisteren zijn V28b0,378, V36e0,384, V39a0,380, V39b0,377, V39c0,379; alle vijf onder V33a. De relatieve dagelijkse2%-doelwaarde is0,3927 en is geen waarneming. Openbare en private scores blijven gescheiden; de private velden zijn leeg. Geen eigen submission receipt.
+
+HIGH issue17 is live OPEN: canonical node2 guardsha bf1453de verschilt van main17b9d62b; rolenscheiding alleen bewijst geen positieve GO. Niets overschreven. De nieuwe standalone worker heeft GitNexus-risico LOW na indexverversing; FTS404/scopewaarschuwingen begrenzen dekking. Bestaande productiecode bleef ongewijzigd.
+
+Relevantie: een brongebonden overlap van2 identiteiten, geen competitie-candidate recall. Accuratie: niet gescoord wegens onvoldoende cohort. Tijdigheid:205,367s diagnostische CPU-uitvoering, geen competitie-throughput. De vorige negatieve M4-P1-structuurproef blijft ongewijzigd; vandaag wordt geen verworpen component gereactiveerd.
+
+Nieuw manuscriptbewijs staat uitsluitend als ongenummerde research note ter beoordeling. De waargenomen complete editie v74 blijft behouden; geen nieuwe boek-/render-/paragraafbehoudclaim. Vervolg: bestaande reviewer beoordeelt de exacte note-SHA; eerst bronrechten en spectrum/pathway-dekking vastleggen vóór een eventuele afzonderlijk geregistreerde bron-domeinproef. Bij de releasefase claims, quota, receipts en issue17 opnieuw lezen. Zonder geldige nieuwe eigen kandidaat geen dagelijkse inzending forceren.
+
+Reviewreadback AgentBus1400: Claude heeft de exacte notitiehash onafhankelijk herberekend en geeft GO voor de M4-S1-bewijsclaims. BIO5/M3- en licentiepassages zijn expliciet niet door hem geverifieerd. Geen competition GO of toestemming voor een nieuwe genummerde boekeditie. Volledige scope: independent_review_scope.json.

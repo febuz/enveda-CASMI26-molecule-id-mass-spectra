@@ -1,0 +1,156 @@
+{
+  "audit_kernel_output": {
+    "target": {
+      "id": "Function:experiments/final_notebook/submit_own.py:audit_kernel_output",
+      "name": "audit_kernel_output",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/submit_own.py"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 1,
+      "modules_affected": 1
+    },
+    "affected_processes": [
+      {
+        "name": "main",
+        "type": "Function",
+        "filePath": "experiments/final_notebook/submit_own.py",
+        "affected_process_count": 1,
+        "total_hits": 1,
+        "earliest_broken_step": 1
+      }
+    ],
+    "affected_modules": [
+      {
+        "name": "Final_notebook",
+        "hits": 1,
+        "impact": "direct"
+      }
+    ],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "Function:experiments/final_notebook/submit_own.py:main",
+          "name": "main",
+          "filePath": "experiments/final_notebook/submit_own.py",
+          "relationType": "CALLS",
+          "confidence": 0.85
+        }
+      ]
+    }
+  },
+  "find_kernel_metadata": {
+    "target": {
+      "id": "Function:experiments/final_notebook/submit_own.py:find_kernel_metadata",
+      "name": "find_kernel_metadata",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/submit_own.py"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 1,
+      "modules_affected": 1
+    },
+    "affected_processes": [
+      {
+        "name": "main",
+        "type": "Function",
+        "filePath": "experiments/final_notebook/submit_own.py",
+        "affected_process_count": 1,
+        "total_hits": 1,
+        "earliest_broken_step": 1
+      }
+    ],
+    "affected_modules": [
+      {
+        "name": "Final_notebook",
+        "hits": 1,
+        "impact": "direct"
+      }
+    ],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "Function:experiments/final_notebook/submit_own.py:main",
+          "name": "main",
+          "filePath": "experiments/final_notebook/submit_own.py",
+          "relationType": "CALLS",
+          "confidence": 0.85
+        }
+      ]
+    }
+  },
+  "main": {
+    "target": {
+      "id": "Function:experiments/final_notebook/submit_own.py:main",
+      "name": "main",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/submit_own.py"
+    },
+    "direction": "upstream",
+    "impactedCount": 0,
+    "risk": "LOW",
+    "summary": {
+      "direct": 0,
+      "processes_affected": 0,
+      "modules_affected": 0
+    },
+    "affected_processes": [],
+    "affected_modules": [],
+    "byDepth": {}
+  },
+  "pass_criteria": {
+    "target": {
+      "id": "Function:experiments/final_notebook/submit_own.py:pass_criteria",
+      "name": "pass_criteria",
+      "type": "Function",
+      "filePath": "experiments/final_notebook/submit_own.py"
+    },
+    "direction": "upstream",
+    "impactedCount": 1,
+    "risk": "LOW",
+    "summary": {
+      "direct": 1,
+      "processes_affected": 1,
+      "modules_affected": 1
+    },
+    "affected_processes": [
+      {
+        "name": "main",
+        "type": "Function",
+        "filePath": "experiments/final_notebook/submit_own.py",
+        "affected_process_count": 1,
+        "total_hits": 1,
+        "earliest_broken_step": 1
+      }
+    ],
+    "affected_modules": [
+      {
+        "name": "Final_notebook",
+        "hits": 1,
+        "impact": "direct"
+      }
+    ],
+    "byDepth": {
+      "1": [
+        {
+          "depth": 1,
+          "id": "Function:experiments/final_notebook/submit_own.py:main",
+          "name": "main",
+          "filePath": "experiments/final_notebook/submit_own.py",
+          "relationType": "CALLS",
+          "confidence": 0.85
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "example_csv_sha256": "251c145eb2d151407e157cf7409c41751c3bc08e145b6cab453ac43ca5d52496",
+  "byte_identical_example_outputs": true,
+  "molecules": 400,
+  "A": {
+    "kernel": "develuse/casmi26-v33a-v26e-bio5-m23/1",
+    "official_ref": 59219019,
+    "official_score": 0.385
+  },
+  "B": {
+    "kernel": "develuse/casmi26-v39g-v33a-own-extclean-primary/1",
+    "official_ref": 59315317,
+    "official_score": 0.381
+  },
+  "observed_official_delta": -0.004,
+  "interpretation": "Example-output byte parity is not proof of hidden-rerun score parity between distinct recipes/dependencies. No hidden output is available and no cause/effect attribution is established. This result cannot tune a model on the example test."
+}

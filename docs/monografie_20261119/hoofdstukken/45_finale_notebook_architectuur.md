@@ -1,207 +1,121 @@
-# De architectuur van het finale wedstrijdnotebook
+# De volledige inferentieketen
 
-## Doel van dit hoofdstuk
+De onderzoeksvraag uit hoofdstuk 5 wordt operationeel gemaakt door een functie die alle spectra van één molecuul omzet in maximaal 25 unieke kandidaatidentiteiten. De score ontstaat pas aan het einde van deze keten. Een nauwkeuriger deelmodel kan het eindresultaat alleen verbeteren als het de relevante kandidaten bereikt, aanvullende informatie levert en binnen het uitvoeringsbudget beschikbaar is. Dit hoofdstuk beschrijft die afhankelijkheden voor de vastgelegde V33a-basis en onderscheidt daarvan de latere forward- en CAS9-proeven.
 
-Een wedstrijdinzending is in deze competitie geen bestand met antwoorden, maar een programma. Kaggle voert het notebook opnieuw uit op een verborgen testset, zonder internet, binnen negen uur, op een machine met een beperkte hoeveelheid geheugen en rekenkracht. Een methode die in een onderzoeksomgeving werkt, maar in die omgeving faalt, levert niets op. In dit project faalden twee vroege inzendingen precies daarom: ze draaiden zonder problemen op de zichtbare testset en faalden op de verborgen.
+## Query en chemisch identiteitcontract
 
-Dit hoofdstuk beschrijft hoe het finale notebook is opgebouwd: welke codeblokken het bevat, welke gegevens en modellen het gebruikt, welke berekeningen op de grafische processor en welke op de centrale processor plaatsvinden, en hoe het zich beschermt tegen tijdgebrek en onverwachte invoer. Het hoofdstuk is tegelijk ontwerp en verantwoording. Elk blok krijgt een beschrijving van zijn taak, zijn invoer en uitvoer, zijn kosten, en de toets die bewijst dat het correct werkt. De volgorde van de blokken volgt de volgorde van uitvoering.
+Schrijf de query als $q=(S_q,a_q,z_q,e_q)$, waarin $S_q$ de beschikbare spectra bevat, $a_q$ de adductinformatie, $z_q$ de bijbehorende lading en $e_q$ de beschikbare botsingsenergieën. Een query kan verschillende acquisities en polariteiten hebben. Niet elk metadata-element is voor elk spectrum ingevuld; ontbrekende waarden worden volgens een vast invoercontract afgehandeld en geteld. Het aantal spectra is geen extra gewicht in de uiteindelijke MRR. De ranglijst hoort bij de molecuulidentiteit.
 
-## Randvoorwaarden van de uitvoeringsomgeving
+De scorer vergelijkt geen letterlijke SMILES. We definiëren
 
-Vijf eigenschappen van de Kaggle-omgeving bepalen het ontwerp.
+$$
+\kappa(G)=\operatorname{IK14}\bigl(\operatorname{Taut}_{2026.03.3}(\operatorname{RemoveStereo}(G))\bigr).
+$$
 
-**Geen internet.** Alle software die niet standaard in de Kaggle-omgeving zit, en alle modellen en gegevens, moeten als Kaggle-dataset of als uitvoer van een ander notebook worden meegeleverd. Dat geldt voor de vastgelegde RDKit-versie, de gewichten van de neurale netwerken, de getrainde rangschikkers en de vooraf gebouwde bibliotheken.
+Hier is $G$ een geldige molecuulstructuur, Taut de vastgelegde tautomeercanonisatie en IK14 het eerste blok van de InChIKey. Deze bewerkingen worden in de genoemde volgorde uitgevoerd. De outputcontrole berekent de sleutel opnieuw uit de werkelijk ingediende tekenreeks. Een sleutel die eerder in een cache is opgeslagen, vervangt die eindcontrole niet. De cache mag alleen een aantoonbaar equivalente berekening versnellen.
 
-**Verborgen heruitvoering met andere invoer.** De zichtbare testset is een plaatsvervanger, getrokken uit de trainingsdata. Bij de beoordeling wordt het notebook opnieuw uitgevoerd met een verborgen testset die groter of kleiner kan zijn en andere moleculen bevat. Het notebook mag dus geen enkele aanname doen over het aantal moleculen, de identificatiecodes of de inhoud van de testset.
+Uit de ionmassa volgt een hypothese voor de neutrale massa. Algemeen geldt $m/z=(M+\Delta_a)/|z|$, dus $M=|z|(m/z)-\Delta_a$, met $\Delta_a$ de volgens het adductcontract gesigneerde massa-aanpassing. Deze vergelijking veronderstelt dat adduct en lading correct zijn geïnterpreteerd. Een kandidaat die door een fout daarin buiten het zoekvenster valt, kan later niet door betere rangschikking worden gerepareerd. De primaire evaluatie gebruikt daarom query-afgeleide massa- en adducthypothesen, geen massa of formule uit het referentieantwoord.
 
-**Een tijdslimiet van negen uur.** Bij overschrijding wordt de uitvoering afgebroken en is er geen score. Het notebook moet daarom zijn eigen tijd bewaken en tijdig overschakelen op een eenvoudiger pad.
+## Kandidaten en voorselectie
 
-**Beperkt geheugen.** Een standaardmachine met grafische processor heeft ongeveer 29 gigabyte werkgeheugen en één of twee grafische processors met elk 15 à 16 gigabyte. Een bibliotheek van een miljoen spectra, honderdduizenden kandidaatstructuren en de bijbehorende kenmerken passen erin, maar alleen als tussenresultaten tijdig worden vrijgegeven.
+De operationele verzameling ontstaat uit de aanwezige structuurcatalogus, de eigen PubChem-laag en de vastgelegde chemische uitbreiding. Noem de na ontdubbeling beschikbare verzameling $C(q)$. Goedkope compatibiliteit en documentatie begrenzen vervolgens het aantal kandidaten waarvoor dure kenmerken worden berekend. De overblijvende verzameling schrijven we als $C_K(q)$; $K$ benoemt de afkapgrens van deze specifieke stap en is niet automatisch gelijk aan de uiteindelijke lijstlengte 25.
 
-**Een beperkt rekenquotum.** Elke uitvoering met grafische processor tijdens het ontwikkelen telt mee voor een wekelijks quotum van zes uur. De beoordelingsrun op de verborgen testset is een aparte uitvoering. Het notebook moet daarom twee modi kennen: een snelle modus tijdens het vastleggen, die alleen controleert dat alles werkt en een geldig bestand schrijft, en een volledige modus bij de beoordeling.
+Dit onderscheid maakt de foutanalyse reproduceerbaar. We registreren of de waarheid in $C(q)$ zit, of zij de voorselectie $C_K(q)$ overleeft en welke rang zij uiteindelijk krijgt. Een hogere dekking vóór voorselectie kan samengaan met een lagere dekking erna. Extra structuren concurreren immers om dezelfde plaatsen en om hetzelfde rekenbudget. Het is daarom onjuist een catalogusuitbreiding uitsluitend op het aantal toegevoegde moleculen te beoordelen.
 
-## Overzicht van de blokken
+Documentatie geeft in deze keten een statistische voorafvoorkeur. Zij is geen aanvullende spectrale waarneming. De gebruikte herkomst, publicatie- en biologische kenmerken krijgen een vaste definitie en worden ook berekend voor de nieuw toegevoegde kandidaten. Een evaluatie die de juiste kandidaat bijzondere bronvlaggen of documentatie laat behouden terwijl productie die kenmerken niet heeft, meet een ander probleem. Het panelcontract uit hoofdstuk 112 bewaakt juist deze overgang tussen ontwikkelrepresentatie en productie.
 
-Het notebook bestaat uit elf blokken, in vier fasen.
+## Spectraal bewijs en voorspelde fingerprints
 
-| Fase | Blok | Taak | Processor |
-|---|---|---|---|
-| Voorbereiding | 0 | Configuratie, modusdetectie, tijdbewaking | – |
-| | 1 | Offline software, versie- en hashcontrole | CPU |
-| | 2 | Invoer lezen en valideren | CPU |
-| Kandidaten | 3 | Kandidaatstructuren per molecuul | CPU, 4 processen |
-| | 4 | Kandidaatvingerafdrukken en descriptoren | CPU, 4 processen |
-| Bewijs | 5 | Bibliotheekzoektocht | GPU |
-| | 6 | Entropie-overeenkomst op de beste treffers | CPU |
-| | 7 | Vingerafdruknetwerk | GPU |
-| | 8 | Fragmentatiekenmerken | CPU, 4 processen, parallel aan 5 en 7 |
-| Beslissing | 9 | Kenmerken samenvoegen en rangschikken | CPU |
-| | 10 | Poort voor sterke treffers, eindvolgorde, controle en wegschrijven | CPU |
+De referentiebibliotheek levert overeenkomsten tussen experimentele spectra. De productiecode legt normalisatie, massaschaal, top-k-selectie en omgang met polariteit vast; een andere keuze daarin verandert de betekenis van de overeenkomst. Spectrale gelijkheid garandeert bovendien geen unieke constitutionele structuur. Isomeren kunnen veel fragmenten delen. Omgekeerd kan dezelfde structuur door energie, adduct of instrument een ander fragmentpatroon tonen. Bibliotheekscore en meetcontext moeten daarom gezamenlijk worden geïnterpreteerd.
 
-Het belangrijkste structurele principe is de **verwerking per fase in plaats van per molecuul**. De eerste productieversie verwerkte één molecuul tegelijk: kandidaten zoeken, bibliotheek doorzoeken, kenmerken berekenen, rangschikken, en dan het volgende molecuul. Dat is eenvoudig, maar het maakt slecht gebruik van een grafische processor, die efficiënt is bij grote batches en inefficiënt bij duizenden kleine opdrachten. Het finale notebook verwerkt daarom per fase alle moleculen tegelijk. De bibliotheekzoektocht doorzoekt alle testspectra in een paar grote batches. Het vingerafdruknetwerk voorspelt alle spectra in één doorgang. Pas de rangschikking, die per molecuul een aparte groep kandidaten heeft, werkt weer per groep, maar die is goedkoop.
+Het inverse model voorspelt per bit $j$ een fingerprintkans $p_j(q)$. Een kandidaat heeft een berekende bitvector $b(G)$. De verwachte overlap kan als een zachte Tanimoto-compatibiliteit worden geschreven:
 
-Een tweede principe is **overlap van CPU- en GPU-werk**. De fragmentatiekenmerken worden met RDKit op de centrale processor berekend. Dat is per kandidaat duur en vormt in de eerste productieversie het grootste deel van de rekentijd. Deze berekening wordt direct na blok 3 in een pool van vier processen gestart. Terwijl die processen draaien, voert de grafische processor de bibliotheekzoektocht en het vingerafdruknetwerk uit. Pas in blok 9 wordt op de fragmentresultaten gewacht.
+$$
+T_p(q,G)=\frac{\sum_j p_j(q)b_j(G)}{\sum_j p_j(q)+\sum_j b_j(G)-\sum_j p_j(q)b_j(G)+\varepsilon}.
+$$
 
-## Blok 0: configuratie en modusdetectie
+De kleine positieve $\varepsilon$ voorkomt delen door nul. Alle termen zijn dimensieloos. Deze score vergelijkt een kansvector met een binaire structuurrepresentatie. Zij is geen posterior-kans dat de gehele structuur correct is. In de operationele FPNet-v7-route worden de transformer- en MLP-voorspellingen gecombineerd; de concrete volgorde van middelen, afkappen en typeconversie hoort bij het vastgelegde recept.
 
-```python
-from pathlib import Path
-import os, time, json
-T0 = time.monotonic()
-BUDGET = 8.0 * 3600                      # harde grens ruim onder de 9 uur
-INPUT, WORK = Path('/kaggle/input'), Path('/kaggle/working')
-TEST = next(INPUT.rglob('test.parquet'))
-VISIBLE_SHA = '...'                       # sha256 van de zichtbare plaatsvervanger, vastgelegd bij het bouwen
-IS_RERUN = bool(os.getenv('KAGGLE_IS_COMPETITION_RERUN')) or sha256(TEST) != VISIBLE_SHA
-MODE = 'full' if IS_RERUN else os.environ.get('CASMI_COMMIT_MODE', 'smoke')
-def remaining(): return BUDGET - (time.monotonic() - T0)
-```
+Naast overlap gebruiken we een Bernoulli-log-likelihoodratio tegenover trainingsfrequenties $\pi_j$:
 
-Dit blok legt alle instellingen op één plaats vast: het tijdsbudget, de paden en de modus. De modus `smoke` bij het vastleggen verwerkt een klein aantal zichtbare moleculen door de volledige keten, zodat elk blok minstens één keer is uitgevoerd, en schrijft een geldig bestand. De modus `full` verwerkt alle moleculen. Kaggle zet bij de beoordelingsrun een omgevingsvariabele; openbare wedstrijdnotebooks gebruiken die op dezelfde manier. Omdat het ontbreken van die variabele niet tot een lege beoordeling mag leiden, controleert het notebook daarnaast de hash van het testbestand. Wijkt die af van de bij het bouwen vastgelegde hash van de zichtbare plaatsvervanger, dan is het per definitie een andere testset en draait de volledige keten. De fout die hier moet worden vermeden is asymmetrisch: een onterechte volledige run tijdens het vastleggen kost alleen quotum, een onterechte snelle run tijdens de beoordeling kost de hele score.
+$$
+\ell(q,G)=\sum_j\left[b_j(G)\log\frac{p_j(q)}{\pi_j}+(1-b_j(G))\log\frac{1-p_j(q)}{1-\pi_j}\right].
+$$
 
-De tijdbewaking is een functie die in elk later blok wordt aangeroepen. Elk blok heeft een eigen begrote tijd, en als de resterende tijd onder een drempel zakt, schakelt het notebook over op het eenvoudiger pad van blok 10.
+Kansen worden vóór de logaritme van nul en één weggehouden. De vergelijking beloont overeenstemming op minder algemene bits anders dan op veelvoorkomende bits. Een probabilistische interpretatie vraagt echter gekalibreerde kansen en conditionele bitonafhankelijkheid. Morgan-bits delen substructuren en zijn gecorreleerd. In deze toepassing is de ratio daarom een compatibiliteitskenmerk, niet zonder verdere validatie een exact Bayesiaans bewijs.
 
-## Blok 1: offline software en integriteitscontrole
+De multi-spectrumaccumulatie van V39b werkt op een andere plaats in de keten dan een kandidaatpoolafhankelijke bitprior. Per inverse modelfamilie combineert zij de logits van bruikbare acquisities. Schrijf $p_{ij}$ voor de kans voor bit $j$ uit acquisitie $i$, $n_q$ voor het aantal bruikbare acquisities en $w_i$ voor de genormaliseerde gewichten, met $\sum_i w_i=1$. Het vastgelegde recept is
 
-Dit blok installeert de vastgelegde RDKit-versie uit een meegeleverd wielbestand, en controleert voor elk meegeleverd model en elke bibliotheek de SHA-256-hash tegen een manifest. De metriek van de wedstrijd hangt af van de RDKit-versie, omdat de tautomeercanonisatie tussen versies kan verschillen. Een andere versie kan dus andere sleutels opleveren en daarmee correcte antwoorden als fout laten tellen. Het notebook weigert door te gaan als een hash niet klopt, omdat een stil verwisselde modelversie erger is dan een zichtbare fout.
+$$
+a_j(q)=\operatorname{logit}(\pi_j)+\sqrt{\min(n_q,4)}\sum_i w_i\left[\operatorname{logit}(p_{ij})-\operatorname{logit}(\pi_j)\right],\qquad \widehat p_j(q)=\operatorname{sigmoid}(a_j(q)).
+$$
 
-## Blok 2: invoer lezen en valideren
+De gewichten hangen logaritmisch af van het aantal bruikbare pieken. Bij één acquisitie valt de formule terug op de oorspronkelijke kans. De wortelfactor is een expliciete temperingskeuze en verzadigt bij twee; zij volgt niet uit een bewijs dat de spectra onafhankelijke waarnemingen zijn. De V39c-variant verandert daarentegen de bitprior op basis van de kandidaatpool en weegt meningsverschil tussen inverse modellen mee. Een uitslag van V39b is dus geen geïsoleerde toets van het EmpBayes-onderdeel van V39c. Beide wijzigingen vragen hun eigen volledige en gezamenlijke evaluatie.
 
-De testset wordt met Polars gelezen. Ontbrekende of ongeldige velden worden gerepareerd volgens vaste regels: pieken met niet-positieve of oneindige waarden worden verwijderd, een ontbrekende ionisatiemodus wordt uit het adduct afgeleid, en een molecuul zonder bruikbare precursormassa krijgt een kandidatenlijst uit de breedste zoektocht. Elke reparatie wordt geteld en in het uitvoeringsverslag opgenomen. Het blok maakt geen aanname over het aantal moleculen of spectra.
+Ook de referentiepopulatie van $\pi_j$ doet ertoe. De operationele prior wordt uit een vastgelegde trainingsbron geschat en gehasht. In een bevestigende fold moet die schatting uitsluitend toegestane trainingsidentiteiten gebruiken. De V39-onderzoeksvarianten toetsen onder meer een kandidaatpoolafhankelijke prior en een afzwakking van bits waar de twee inverse modellen van mening verschillen. Hun losse ontwikkelresultaten bewijzen niet de winst van de gezamenlijke variant.
 
-## Blok 3: kandidaatstructuren
+## Rangschikking en biologische kenmerken
 
-Voor elk molecuul wordt de neutrale massa berekend uit de precursormassa en het adduct, als mediaan over de spectra van dat molecuul. De kandidaten zijn alle structuren in de catalogus, de trainingsstructuren en COCONUT, binnen 30 ppm met een minimum van 0,003 dalton. Elke kandidaat krijgt de wedstrijdsleutel: de eerste veertien tekens van de InChIKey na verwijdering van stereochemie en tautomeercanonisatie met de vastgelegde RDKit-versie. Kandidaten met dezelfde sleutel worden samengevoegd. De oorspronkelijke structuurtekenreeks wordt bewaard voor de uitvoer, omdat de wedstrijd de sleutel opnieuw uit die tekenreeks berekent.
+Voor iedere kandidaat verzamelen we een kenmerkvector $x(q,G)$ met onder meer bibliotheekcompatibiliteit, fingerprintcompatibiliteit, fragmentinformatie, massa-afwijking en documentatie. De rangschikker berekent een score $h_\theta(x)$; een ensemble combineert meerdere dergelijke scorers. De V33a-referentie gebruikt de bevroren E5-gewichten 0,40/0,20/0,15/0,10/0,15 en BIO5-gewicht 0,28. De featurevolgorde, expertbestanden en gewichten zijn samen onderdeel van het model. Een correct checkpoint met een andere kolomvolgorde is geen correct uitgevoerde referentie.
 
-De canonisatie is de duurste stap van dit blok. Een vooraf berekende cache met de sleutel voor elke structuur in de catalogus maakt haar vrijwel gratis. De cache bevat alleen structuurinformatie en geen enkele gegevens over de testset.
+Een rankingdoelfunctie leert relatieve volgorde binnen een querygroep. De resulterende getallen zijn dus niet automatisch gekalibreerde kansen. De BIO5 M2/M3-kenmerken veranderen de relatieve voorkeur voor biologisch gedocumenteerde kandidaten. De testquery bevat geen bewezen organisme of extract waarmee de herkomst van de stof kan worden vastgesteld. De biologische laag is hier een documentatiekenmerk. Haar scorewinst kan niet zonder een gerichte controletest als bewijs voor een enzymatisch mechanisme worden gelezen.
 
-## Blok 4: kandidaatvingerafdrukken en descriptoren
+Deze afbakening verbindt het operationele model met de algemene Bayes-redenering. De identiteit heeft een kans gegeven spectrum en context, maar het vervangen van log-likelihood en log-prior door afzonderlijk gestandaardiseerde scores maakt hun som nog geen exact posterior-model. De paper vermeldt daarom zowel de inspiratie als de feitelijke scoreconstructie. De gebruikte code, de gewichten en de uitsluitingen bepalen welke constructie werkelijk is getest.
 
-Voor elke unieke kandidaatstructuur worden de Morgan-vingerafdruk met 4.096 bits en de moleculaire descriptoren berekend. Dit gebeurt één keer per structuur, ook als zij bij meerdere moleculen als kandidaat voorkomt. De vingerafdrukken worden als bitmatrix in het geheugen gehouden voor blok 7.
+## Voorwaarts fragmentatiebewijs
 
-## Blok 5: bibliotheekzoektocht op de grafische processor
+Een forwardmodel voorspelt uit een kandidaatstructuur fragmenten of pieken onder een benoemd adduct en een benoemde energie. Het levert een tweede richting van compatibiliteit: kan deze kandidaat het gemeten spectrum verklaren? De proeven met ICEBERG en GLACIER gebruiken zulke voorspellingen als aanvullende scores voor een beperkte kandidatenpool. Het forwardmodel creëert in deze proeven geen nieuwe uiteindelijke molecuulstructuren.
 
-Dit is het blok met de grootste winst door de grafische processor. De bibliotheek bevat ruim een miljoen referentiespectra, elk als ijle vector van ongeveer 48.000 vakken: fragmentmassa's in vakken van 0,1 dalton, dezelfde massa's met een halve vakbreedte verschoven, en neutrale verliezen, met in totaal ongeveer 72 miljoen niet-nul-waarden. Op de centrale processor kost een zoektocht van één spectrum tegen deze bibliotheek ongeveer een tiende seconde. Op de grafische processor wordt een batch van honderden spectra in één matrixvermenigvuldiging verwerkt.
+De geïmplementeerde herordening in de V35/V36-lijn werkt binnen dezelfde formulegroep. Voor elke groep worden basis- en forwardcompatibiliteit gestandaardiseerd; de vastgelegde constructie gebruikt $z(s)+0{,}5z(f_{\mathrm{ICE}})+0{,}5z(f_{\mathrm{GL}})$, of alleen de aanwezige ICE-term. Alleen ondersteunde invoer wordt gescoord. Ontbrekende voorspellingen moeten worden onderscheiden van een gemeten slechte overeenkomst. De herordening behoudt de door de formulegroep bezette posities, zodat zij een tussen formules verkeerd toegewezen plaats niet kan herstellen.
 
-```python
-import torch
-L = torch.sparse_csr_tensor(crow, col, val, size=(n_lib, n_bins), device='cuda')   # fp32
-def search(Q_batch, keep_mask, k=256):
-    S = (Q_batch @ L.T).to_dense()          # [batch, n_lib], fp32 cosine (beide genormaliseerd)
-    S[:, ~keep_mask] = 0.                    # polariteit per query apart toegepast
-    top = torch.topk(S, k, dim=1)            # beste treffers per spectrum
-    return top.values.cpu(), top.indices.cpu()
-```
+Deze constructie heeft een duidelijk experimenteel bereik: zij toetst de rangschikking van al aanwezige kandidaten. Een positieve verandering daarin bewijst geen verbetering van kandidaatdekking. Omgekeerd kan een full-pipelineverschil meer omvatten dan deze herordening alleen. Hoofdstuk 97 behandelt daarom de vaste-pooldiagnose en de officiële inzendingen afzonderlijk.
 
-De bibliotheek wordt niet tijdens de uitvoering opgebouwd, maar vooraf als Kaggle-dataset meegeleverd, in het formaat dat direct op de grafische processor kan worden geladen. Dat bespaart de acht minuten die de opbouw uit de trainingsdata kost. Het geheugengebruik is ongeveer 600 megabyte voor de bibliotheek, plus een tussenresultaat van een gigabyte per batch van 256 spectra. Dat past ruim op een grafische processor van 16 gigabyte.
+## CAS9 als aanvullende compatibiliteitsfunctie
 
-De scores worden in 32-bit precisie berekend. De beslissing in blok 10, of een treffer boven de drempel van 0,7 ligt, moet exact overeenkomen met de beslissing in de toetsopzet waarop die drempel is gekozen. Een 16-bit berekening kan scores rond de drempel net aan de andere kant laten uitvallen. De toets voor dit blok is een pariteitscontrole: voor een vaste set spectra moeten de beste 256 treffers op de grafische processor gelijk zijn aan die van de referentie-implementatie op de centrale processor, die in de toetsopzet is gebruikt. Bij gelijke scores mag de volgorde verschillen; de toets vergelijkt daarom verzamelingen, en per treffer de score binnen een tolerantie van 10⁻⁵.
+CAS9 gebruikt twee encoders. De spectrumtoren maakt van piekmassa, neutraal verlies, intensiteit en meetcontext een vector; de molecuultoren verwerkt de berekende structuurrepresentatie. De hier onderzochte 30M-configuratie gebruikt acht transformerlagen, modelbreedte 512 en acht attentionhoofden. De molecuulinvoer heeft 6323 componenten: 4096 Morgan-bits met radius 2, 2048 met radius 3, 167 MACCS-bits en twaalf descriptoren. De molecuultoren heeft breedte 1024 en twee residuele blokken. Beide torens projecteren naar 512 dimensies en normaliseren de uitvoer op L2-norm.
 
-## Blok 6: entropie-overeenkomst
+De kernscore kan daardoor worden geschreven als
 
-Voor de beste 32 treffers van elk spectrum wordt de entropie-overeenkomst berekend volgens Li en collega's. Deze berekening werkt op de oorspronkelijke pieken in plaats van op vakken, en heeft daarom de pieklijsten van de bibliotheekspectra nodig. Die worden als compacte reeksen van m/z- en intensiteitswaarden met een indexvector meegeleverd. Het blok draait op de centrale processor; met 32 vergelijkingen per spectrum en enkele duizenden testspectra kost het minder dan een minuut.
+$$
+s_{\mathrm{CAS9}}(q,G)=\frac{f_\theta(S_q)^{\mathsf{T}}g_\phi(G)}{\tau},\qquad \|f_\theta\|_2=\|g_\phi\|_2=1.
+$$
 
-## Blok 7: het vingerafdruknetwerk
+De schaal $1/\tau$ is leerbaar. De spectrumattention gebruikt daarnaast een per-hoofd bias uit Fourierkenmerken van paarsgewijze massaverschillen. Het model heeft een aanvullende fingerprintkop en een predictor voor de relatie tussen structuurrepresentatie en spectrumcontext. Deze beschrijving volgt de concrete CAS9-implementatie; zij impliceert niet dat een toekomstige graafdecoder al aanwezig is.
 
-Het vingerafdruknetwerk voorspelt voor elk testspectrum de kans op elk van de 4.096 vingerafdrukbits. Alle spectra worden in één batchreeks verwerkt.
+Contrastieve training kan de compatibiliteit van juiste paren verhogen tegenover moeilijke onjuiste kandidaten, waaronder structuurverwanten met dezelfde formule. Bij training zijn labels voor zulke paren toegestaan. Bij evaluatie blijft de kandidaatroute query-afgeleid. Alle aliassen en spectra van een held-out identiteit moeten buiten de training blijven; gedeelde skeletten vragen een afzonderlijke generalisatietoets. Een gunstig resultaat in een vooraf aangeboden isomerenpool is daardoor nog geen end-to-end-identificatieresultaat.
 
-```python
-model = load_fpnet(FPNET_DIR / 'fpnet_mlp.pt', cfg).cuda().eval()     # fp32-gewichten
-with torch.inference_mode():
-    P = torch.cat([torch.sigmoid(model(*batch)) for batch in loader(spectra, bs=2048)])
-P_mol = segment_mean(P, molecule_index)                               # [n_mol, 4096]
-# kansgewogen Tanimoto met elke kandidaat van het molecuul
-inter = (P_mol[cand_mol] * FP_cand).sum(1)
-fp_sim = inter / (P_mol[cand_mol].sum(1) + FP_cand.sum(1) - inter)
-```
+De eerdere CPU/GPU-pariteitsdiagnose onderstreept dat de architectuur alleen niet de implementatie vastlegt. Een overschreven referentiebestand gaf een misleidende foutmelding. Een nieuwe, onveranderlijke referentie met het exacte ep8-checkpoint gaf voor 39 informatieve queries een mediane rangcorrelatie van 0,999968709; één singleton werd apart behandeld. Dit bevestigt numerieke uitvoeringscompatibiliteit voor die fixture. Het voorspelt geen leaderboardwinst. De officiële V28b-score van 0,378 blijft een resultaat van de hele toenmalige kandidaatroute, niet een geïsoleerd oordeel over CAS9.
 
-Als zowel het perceptron als de transformer de toetsopzet doorstaan, worden hun kansen gemiddeld. De berekening gebeurt in 32-bit precisie. Bij enkele duizenden spectra kost dit op de grafische processor enkele seconden en op de centrale processor enkele minuten; het blok heeft daardoor een natuurlijke terugvaloptie als de grafische processor onverhoopt niet beschikbaar is.
+## Herleidbaarheid en reproduceerbaarheid
 
-## Blok 8: fragmentatiekenmerken
+Een manifest met de hashes van de gebruikte bestanden maakt het mogelijk te controleren welke bytes een uitvoering heeft gelezen. Dat bewijst nog niet dat die bytes opnieuw uit de beschreven bron kunnen worden opgebouwd. We onderscheiden daarom herhaalbare inferentie met bestaande gewichten, reproduceerbare training en herbouw van de dataketen. Voor ieder niveau zijn andere gegevens nodig: uitvoeromgeving en checkpoint; trainingscode, splits, seeds en instellingen; en vastgelegde bronreleases met downloadchecksums.
 
-Voor elke kandidaat worden de fragmentatiekenmerken berekend: de oorspronkelijke versie met enkelvoudige breuken, en de tweede versie met enkelvoudige en tweevoudige breuken inclusief ringbindingen, spaarzaamheidsweging en waterstofverschuivingen. Dit is het rekenintensiefste deel van het notebook en draait in een pool van vier processen. Het wordt direct na blok 3 gestart, zodat het overlapt met blokken 5 tot 7. De hypothesen per structuur worden in een cache gehouden, omdat dezelfde structuur bij meerdere moleculen kan voorkomen.
+De projectaudit van 3 december heeft voor de V39e/V39f-afhankelijkheidsketen concrete gaten vastgelegd. Het FPNet-v7-trainingsscript was volgens die audit nog niet in Git opgenomen, hoewel de gewichten en trainingsmanifesten aanwezig waren. De canonieke structuurcache was mede opgebouwd uit de dataset rishavae/casmi-2026-candidate-database. Die cache bewaart normalisaties en sleutels; zij is geen spectrumvoorspeller, maar haar herkomst hoort wel bij het bronregister. Ook gebruikte de selectie van FRESHDEV/CONFIRM-identiteiten een prior uit een derdepartijdataset. Dat is een selectieafhankelijkheid, ook wanneer de rijen geen trainingsinput vormen.
 
-## Blok 9: samenvoegen en rangschikken
+Daarnaast waren enkele upstreamdownloads rollende bronnen zonder volledig vastgelegde release. Een vastgelegd uitvoerbestand kan daardoor integer zijn terwijl een nieuwe databouw andere bytes oplevert. De paper behandelt deze punten als open reproduceerbaarheidsbevindingen. De benaming eigen asset betekent een eigen upload of bouwstap; zij bewijst op zichzelf geen volledig onafhankelijke bronketen. Een bronbeleid dat uitsluitend gedeclareerde namen valideert, kan een onvolledige declaratie niet automatisch ontdekken. De audit staat in docs/REPRODUCIBILITY_AUDIT_V39_2026-12-03.md, commit 44bb9ba; zij is geen bewijs dat de genoemde gaten inmiddels zijn opgelost.
 
-Alle kenmerken komen per kandidaat in één tabel: de analoge zoekscore, de directe bibliotheekovereenkomst met de marge tot de tweede treffer en het aantal spectra met een treffer, de entropie-overeenkomst, de fragmentkenmerken van beide versies, de descriptoren, en de vingerafdrukovereenkomst. De klassengemengde rangschikker, een LightGBM-model met het LambdaRank-doel, getraind op de trainingspanelen van de toetsopzet met drie willekeurige startwaarden, voorspelt een score per kandidaat. De drie voorspellingen worden gemiddeld. De rangschikker draait op de centrale processor; bij enkele honderdduizenden kandidaten kost dat seconden.
+## Evaluatie van de hele keten
 
-## Blok 10: poort, eindvolgorde en uitvoer
+Voor een vaste evaluatiepopulatie schrijven we $Z_q=1$ als de juiste identiteit in $C_K(q)$ zit en anders nul. Definieer $R_K=\mathbb E[Z_q]$ en $A_K=\mathbb E[u_q\mid Z_q=1]$. Omdat $u_q=0$ wanneer de waarheid ontbreekt, volgt exact
 
-De regel voor sterke treffers, of een opvolger die op de toetsopzet is gekozen, wordt toegepast. De kandidaten worden geordend, opnieuw gecontroleerd op unieke wedstrijdsleutels berekend uit de uitvoertekenreeks, en aangevuld tot maximaal 25. Het bestand wordt eerst onder een tijdelijke naam geschreven, opnieuw ingelezen en gecontroleerd: elke testidentificatie precies één keer, geen lege velden, alle tekenreeksen geldig. Pas daarna krijgt het bestand de definitieve naam.
+$$
+L=\mathbb E[u_q]=R_K A_K.
+$$
 
-Dit blok bevat ook het **terugvalpad**. Als de tijdbewaking aangeeft dat de resterende tijd niet voldoende is voor de volledige keten, worden de overgebleven moleculen gerangschikt op de directe bibliotheekovereenkomst en, als die ontbreekt, op de vingerafdrukovereenkomst. Beide zijn dan al berekend, omdat de GPU-blokken alle moleculen in één keer verwerken. Het terugvalpad levert altijd een geldig bestand op. Het aantal moleculen dat dit pad nam, staat in het uitvoeringsverslag.
+Bij $R_K=0$ nemen we $A_K=0$ als conventie. Deze identiteit veronderstelt dezelfde populatie, kandidaatdefinitie en weging aan beide kanten. Zij laat zien welke informatie een losse MRR niet bevat. Een verbetering kan uit hogere dekking, betere conditionele rangschikking of beide voortkomen. Tijdigheid wordt daarnaast gemeten als totale walltime en piekgeheugen, inclusief laden, voorbereiden en wegschrijven. Een snelheid van een los neuronaal blok vervangt die meting niet.
 
-## De datasets van de inzending
+Het geschikte integratie-experiment gebruikt dezelfde queries voor vier armen: referentie, alleen nieuwe kandidaten, alleen een gewijzigde rangschikker en beide. Met scores $L_0,L_A,L_B,L_{AB}$ is de interactie
 
-Het notebook gebruikt uitsluitend gegevens waarvan de herkomst en de licentie zijn vastgelegd.
+$$
+I_{AB}=L_{AB}-L_A-L_B+L_0.
+$$
 
-| Dataset | Inhoud | Herkomst | Gebruik |
-|---|---|---|---|
-| Wedstrijddata | train.parquet: 2,54 miljoen spectra van ruim 275.000 identiteiten uit openbare bibliotheken en de enveda-bibliotheken | Organisatie | Bron van bibliotheek, trainingsdata voor de netwerken en de rangschikker |
-| COCONUT, editie november 2026 | 479.689 natuurproductstructuren | Openbare database, CC0 | Kandidatencatalogus |
-| RDKit 2026.03.3 | Cheminformatica, vastgelegde versie | Officieel wiel | Wedstrijdmetriek, vingerafdrukken, fragmentatie |
-| Afgeleide bibliotheek | Meervoudige spectrale bibliotheek, ijle matrix en pieklijsten | Afgeleid van train.parquet | Blokken 5 en 6 |
-| Structuurcache | Wedstrijdsleutel per catalogusstructuur | Afgeleid van catalogus | Blok 3 |
-| Vingerafdruknetwerken | Gewichten van perceptron en transformer, 32-bit | Getraind op train.parquet | Blok 7 |
-| Rangschikkers | Drie LightGBM-modellen | Getraind op klassengesimuleerde panelen uit train.parquet | Blok 9 |
+Een negatieve interactie betekent dat de gezamenlijke winst onder de som van de losse winsten ligt. Zij bewijst op zichzelf niet dat het ene model chemisch fout redeneert; beide modellen kunnen dezelfde succesvolle gevallen aanspreken. Rapporteer daarom ook foutoverlap, nieuwe juiste identiteiten en regressies. Een identiteitsbootstrap trekt alle spectra en klassen van een identiteit gezamenlijk. Afzonderlijke trekkingen per klasse verliezen de tussen-klassenafhankelijkheid.
 
-De organisatie bevestigde in het wedstrijdforum dat artefacten die uit de trainingsdata zijn afgeleid, en openbare databases zoals COCONUT en PubChem, mogen worden gebruikt. Elke afgeleide dataset heeft een manifest met de hash van elk bestand, de versie van de code die het bestand maakte, en een verwijzing naar de notebookuitvoering waarin het is gemaakt.
+## Uitvoering en vrijgave
 
-## Toetsen per blok
+Het notebook is een offline programma met gedeclareerde datasets, software en modellen. Alle versie- en bronhashes worden voor uitvoering gecontroleerd. De huidige vrijgave verlangt dat de complete vastgelegde run alle verwachte queries verwerkt zonder beperkte full-limit en zonder gedegradeerde terugval. Een snelle smoke-run blijft nuttig tijdens ontwikkeling, maar vervangt die complete vrijgavetoets niet. Het aantal zichtbare voorbeeldmoleculen wordt niet als aanname in de verborgen inferentiecode gebruikt.
 
-Elk blok heeft een vaste toets die bij elke nieuwe versie wordt uitgevoerd, in de snelle modus bij het vastleggen.
+De laatste stap schrijft CSV, detailbestand en audit uit dezelfde eindlijst. De controle herleest het bestand, herberekent de metricidentiteiten en controleert unieke query-ID's, geldige structuren, maximaal 25 antwoorden, ontdubbeling en de overeenkomst tussen bestand en hash. Daarmee wordt voorkomen dat een nieuwe rangorde in het CSV staat terwijl het detailbestand nog een eerdere volgorde beschrijft. Een snellere implementatie die enkele posities verandert wordt als nieuwe uitvoering gerapporteerd; het label byte-identiek vergt daadwerkelijk gelijke bytes.
 
-- Blok 1: alle hashes kloppen; de RDKit-versie is de vastgelegde.
-- Blok 2: een testset met verwisselde identificatiecodes, een gehalveerd aantal moleculen en opzettelijk beschadigde pieken levert een geldig bestand op met precies de juiste identificatiecodes.
-- Blok 3: voor een vaste set moleculen zijn de kandidatenlijsten gelijk aan die van de referentie-implementatie.
-- Blok 5: de pariteitscontrole tegen de CPU-referentie.
-- Blok 7: de voorspellingen zijn gelijk aan die van de trainingsomgeving binnen een tolerantie van 10⁻⁵ in 32-bit precisie.
-- Blok 10: elke uitvoerregel heeft unieke, geldige sleutels; het bestand wordt na het schrijven opnieuw gelezen en gecontroleerd.
-
-Een volledige vergelijking van de score op de toetsopzet tussen het finale notebook en de onderzoeksimplementatie sluit de reeks af. Het notebook moet op de ontwikkeldata van de toetsopzet dezelfde rangen opleveren als de analyse waarop het ontwerp is gekozen.
-
-## Wat dit ontwerp oplevert
-
-Het ontwerp scheidt drie dingen die in de eerste versies door elkaar liepen: wat het model doet, hoe het snel genoeg wordt uitgevoerd, en hoe het zich beschermt tegen fouten. Elk modelonderdeel is afzonderlijk op de toetsopzet beoordeeld voordat het in het notebook komt. Elk uitvoeringsonderdeel heeft een eigen toets. En de beschermingsmechanismen, tijdbewaking, terugvalpad en uitvoercontrole, zorgen ervoor dat een onverwachte situatie leidt tot een iets lagere score in plaats van geen score.
-
-De geschatte uitvoeringstijd op de verborgen testset, uitgaande van ongeveer 400 moleculen en 1.200 spectra zoals in de zichtbare set, is ongeveer een half uur. Het grootste deel daarvan gaat naar de fragmentatiekenmerken. Dat laat ruimte voor een grotere verborgen testset en voor eventuele uitbreidingen, zoals een voorwaarts fragmentatiemodel voor de moeilijkste kandidaten.
-
-## Rekenplaatsing: zoveel mogelijk op de grafische processor, methodetoetsen op de centrale
-
-De opdrachtgever formuleerde voor de rekenplaatsing een eenvoudig principe: zware productie- en trainingsberekeningen zo efficiënt mogelijk op de grafische processor, en methodetoetsen, die alleen moeten aantonen dat een berekening klopt, op de centrale processor, waar zij geen schaars quotum kosten. Dat principe is in de code zo vertaald.
-
-**Apparaatonafhankelijke rekenkernen.** De drie rekenkernen die naar de grafische processor zijn verplaatst, zijn geschreven in PyTorch met het apparaat als parameter. De bibliotheekzoektocht vermenigvuldigt een ijle matrix van referentiespectra met een dichte batch queryvectoren en neemt de beste 256 treffers per spectrum. De entropie-overeenkomst vergelijkt een query in één bewerking met alle 32 beste bibliotheektreffers, door de afstanden tussen alle piekparen als driedimensionale tensor te berekenen en de koppeling van dichtstbijzijnde pieken met vectorbewerkingen uit te voeren. De Tanimoto-overeenkomst tussen vingerafdrukken wordt een matrixvermenigvuldiging van bitmatrices, die voor binaire vectoren exact gelijk is aan de definitie in RDKit.
-
-**Eerst de methode, dan de snelheid.** Dezelfde code draait eerst op de centrale processor, in een aparte methodetoets tegen de referentie-implementatie in numpy en RDKit die in de toetsopzet is gebruikt. Die toets meet de grootste afwijking per kern en de overlap van de beste-treffersets. Pas als de methode exact overeenkomt, draait de code op de grafische processor, waar alleen nog de numerieke precisie wordt gecontroleerd.
-
-**Precisie per bewerking.** Massa's worden in 64-bit drijvende komma vergeleken, omdat de toleranties van 0,005 tot 0,01 dalton precies dezelfde beslissingen moeten opleveren als de referentie. Scores worden in 32 bit berekend, het datatype van de referentie. Bitmatrices worden in 32 bit vermenigvuldigd; voor gehele getallen onder 2²⁴ is dat exact.
-
-**Wat bewust op de centrale processor blijft.** Het ontleden van structuren, de tautomeercanonisatie en het genereren van fragmenthypothesen gebeuren met RDKit, dat geen grafische versie heeft. Bovendien domineert juist dit deel de kosten van de fragmentkenmerken: ongeveer drie milliseconden per kandidaat voor de hypothesen, tegen enkele honderdsten van een milliseconde voor het vergelijken met de pieken. Het vergelijken naar de grafische processor verplaatsen zou dus weinig opleveren. Deze stappen draaien in een pool van processen, tegelijk met het werk op de grafische processor.
-
-**Waar de grafische processor het meeste oplevert.** Bij de inzending zelf, met enkele honderden moleculen, is de winst bescheiden: de bibliotheekzoektocht gaat van enkele minuten naar seconden. De grote winst ligt in de ontwikkeling. Het trainen van de vingerafdruknetwerken op 2,5 miljoen spectra is op een centrale processor vrijwel onhaalbaar en duurt op een T4 minder dan drie uur. Het berekenen van de kandidaatpanelen voor de toetsopzet, dat op de centrale processor uren kost, wordt met de bibliotheekzoektocht op de grafische processor aanzienlijk sneller, zodat nieuwe ideeën vaker kunnen worden getoetst.
-
-**Uitkomst van de methodetoets.** De toets op de centrale processor gebruikte een bibliotheek van 30.000 echte trainingsspectra en 64 queries uit andere rijen. De beste 256 treffers van de nieuwe zoektocht waren voor alle 64 queries dezelfde verzameling als die van de referentie, met een grootste scoreverschil van 3·10⁻⁷, de afronding van 32-bit getallen. De gebatchte entropie-overeenkomst week op 3.200 paren hoogstens 6·10⁻¹⁷ af, en de Tanimoto-overeenkomst via matrixvermenigvuldiging hoogstens 3·10⁻⁸. De toets duurde 22 seconden en verbruikte geen grafisch quotum. De methode is daarmee exact; op de grafische processor resteert alleen de precisiecontrole.
-
-**De eerste volledige uitvoeringstoets.** Het notebook draaide in de V4-configuratie op de zichtbare testset, op de centrale processor. Het bestand met antwoorden had exact dezelfde SHA-256-hash als dat van de V4-inzending, die op het klassement 0,263 scoorde. De nieuwe architectuur reproduceert de beoordeelde productieversie dus bit voor bit: de vooraf gebouwde bibliotheek van ruim een miljoen spectra, de gedeelde kenmerkcode van toetsopzet en notebook, en de configuratiegestuurde scoring. Een gekozen rangschikker of regel is daarna alleen configuratie, geen nieuwe code. De run verwerkte 400 moleculen in 34 minuten, zonder teruggevallen moleculen.
-
-## Het fusienotebook: twee pijplijnen in één sessie
-
-> **Status 21-11 (eigenaarsbesluit, zero-trust):** het fusienotebook is teruggetrokken vóór enige inzending; de kernel `casmi26-fusion-helios496` is verwijderd. Niets uit deze sectie is ooit ingediend. De tekst blijft staan als technische documentatie van het ontwerp en als leermateriaal (deadline-architectuur, terugvalgedrag); de opvolger is een fusie van eigen motoren. *Status 23-11 (eigenaar, 14:00 UTC):* de route staat niet langer afgesloten, maar buiten beschouwing tot de laatste dag (14-12), en alleen als dan GPU-capaciteit overblijft. De voorbereiding is vastgelegd in het AUDIT-dossier ("Owner decision fusion"): openbare cellen ongewijzigd, bronnen- en licentiecontrole, een ontwerp met een strikt eigen fase en een reserve van 900 s, venster 0,476–0,530. Er is nog niets gebouwd of ingediend.
-
-Naast het eigen notebook is een tweede inzendingsvorm gebouwd: het fusienotebook. Het voert het sterkste openbare notebook ongewijzigd uit en daarnaast het eigen systeem, en voegt hun antwoordlijsten samen volgens de regel uit hoofdstuk 47. De opbouw volgt uit één harde randvoorwaarde: de hele sessie, met beide systemen, moet binnen negen uur klaar zijn.
-
-**Cel 0: de sessieklok.** De eerste cel schrijft het starttijdstip van de sessie naar een bestand. Elke latere tijdsbeslissing rekent vanaf dat ene tijdstip, ook die van de openbare pijplijn.
-
-**Cel 2: het eigen systeem.** Deze cel draait als eerste het complete eigen notebook, met de blokken 0 tot en met 10 uit dit hoofdstuk, als afgeschermd subproces. De begroting is vast: dertig minuten in de verborgen herberekening en twintig minuten in de proefrun. Moleculen die buiten de begroting vallen, krijgen de eenvoudige bibliotheekscore uit blok 10. Daarom levert de cel altijd een complete lijst, of niets. De cel schrijft twee dingen weg. Het eerste is per molecuul de geordende lijst, met de officiële sleutels en de vlag voor een sterke bibliotheektreffer. Het tweede is een klein statusbestand. Dat bestand is nodig, omdat de openbare cellen hierna variabelen met dezelfde namen kunnen overschrijven. De hele cel staat in een vangconstructie: elke fout leidt tot de status "eigen systeem niet beschikbaar", nooit tot het afbreken van de sessie.
-
-**Invoer vastpinnen.** Openbare datasets bevatten kopieën van wedstrijdbestanden, zoals de testset. Een zoekopdracht naar "het eerste bestand met deze naam" kan dus de verkeerde kopie vinden. Daarom wordt elk invoerbestand gezocht onder de naam van de bron waar het vandaan moet komen. De testset wordt alleen geaccepteerd in een map die ook de trainingsset en het voorbeeldantwoord bevat.
-
-**De openbare cellen, met één ingevoegde regel.** Daarna volgen alle cellen van het openbare notebook, ongewijzigd. Direct na de cel die de openbare sessieklok start, staat één extra regel. Die zet de openbare klok op het echte begin van de sessie, min een reserve van zes minuten. Zo tellen alle openbare tijdsbewakingen mee met de tijd van het eigen systeem, en stoppen zij zes minuten eerder dan in het origineel. In die minuten kan de fusie draaien. De openbare stappen gaan met minder tijd om volgens hun eigen regels: een stap die niet klaar is, laat de vorige volgorde staan.
-
-**De bewaarcel.** Na de openbare cellen wordt het openbare antwoord gekopieerd. Het blijft ook als bestand staan op de plaats waar Kaggle het antwoord zoekt. Elke volgende stap kan het alleen vervangen door een volledig en gecontroleerd nieuw bestand.
-
-**De fusiecel.** De laatste cel voegt de twee lijsten samen. De officiële sleutels van de eigen kandidaten komen al uit het eigen systeem. Alleen de openbare kandidaten moeten nog worden genormaliseerd. Dat gebeurt parallel over de beschikbare processorkernen en, als dat in de afgeschermde omgeving niet mag, serieel. De cel heeft een harde deadline van 31.900 seconden na de start van de sessie. Is die deadline bereikt voordat alles klaar is, dan schrijft de cel niets en blijft het openbare antwoord staan. Een fusie die slaagt, schrijft eerst een tijdelijk bestand, controleert dat elke testmolecule precies één regel heeft, en vervangt pas daarna het antwoord.
-
-Het ontwerpprincipe is dat het fusienotebook in het slechtste geval het openbare notebook is, met iets minder rekentijd. Elke stap die kan falen, valt terug op het openbare antwoord in plaats van de inzending te breken. Die eigenschap is niet vanzelf ontstaan. De eerste versie liet het eigen systeem na de openbare pijplijn draaien en zou in de echte herberekening nooit aan bod zijn gekomen, zoals hoofdstuk 47 beschrijft.
-
-![Figuur 8. Tijdsverdeling van het fusienotebook in de verborgen herberekening: eerst het eigen systeem, dan de ongewijzigde openbare pijplijn, waarvan de tijdsgrenzen zes minuten zijn vervroegd, en tot slot de fusie vóór de harde deadline.](figuren/fig08_fusie_tijdlijn.png)
+Deze contracten zijn onderdeel van de wetenschappelijke methode: zij bepalen welke predictor is geëvalueerd en of een verschil aan een modelwijziging kan worden toegeschreven. De volgende hoofdstukken gebruiken ze om opeenvolgende officiële resultaten, gepaarde ontwikkelmetingen en nieuwe onderzoekshypothesen gescheiden te beoordelen.

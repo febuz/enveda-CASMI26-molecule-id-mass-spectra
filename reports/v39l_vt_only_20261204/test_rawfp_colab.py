@@ -1,0 +1,28 @@
+from pathlib import Path
+import json,numpy as np,rdkit
+from rdkit import Chem,RDLogger
+from rdkit.Chem.MolStandardize import rdMolStandardize
+assert rdkit.__version__=='2026.03.3';RDLogger.DisableLog('rdApp.*')
+OLD='def candidate_fp_desc_chunk(strings):\n    global _PCGEN_W, _GEN2048_W\n    from rdkit.Chem import Descriptors, rdMolDescriptors, rdFingerprintGenerator\n    if _PCGEN_W is None:\n        _PCGEN_W = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)\n    if _GEN2048_W is None:\n        _GEN2048_W = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=False)\n    descs = np.zeros((len(strings), 10), np.float32)\n    bits4096 = []\n    g2, g4 = (_GEN2048_W, _PCGEN_W)\n    for i, s in enumerate(strings):\n        m = Chem.MolFromSmiles(s)\n        if m is None:\n            bits4096.append(())\n            continue\n        b2 = g2.GetFingerprint(m)\n        bits4096.append(tuple(g4.GetFingerprint(m).GetOnBits()))\n        descs[i] = [Descriptors.ExactMolWt(m), Descriptors.MolLogP(m), rdMolDescriptors.CalcTPSA(m), rdMolDescriptors.CalcNumHBD(m), rdMolDescriptors.CalcNumHBA(m), rdMolDescriptors.CalcNumRings(m), rdMolDescriptors.CalcNumRotatableBonds(m), rdMolDescriptors.CalcFractionCSP3(m), m.GetNumHeavyAtoms(), b2.GetNumOnBits() / 2048.0]\n    return (descs, bits4096)';NEW='def candidate_fp_desc_chunk(strings):\n    global _PCGEN_W, _GEN2048_W\n    from rdkit.Chem import Descriptors, rdMolDescriptors, rdFingerprintGenerator\n    if _PCGEN_W is None:\n        _PCGEN_W = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)\n    if _GEN2048_W is None:\n        _GEN2048_W = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=False)\n    descs = np.zeros((len(strings), 10), np.float32)\n    bits4096 = []\n    g2, g4 = (_GEN2048_W, _PCGEN_W)\n    for i, s in enumerate(strings):\n        feature_smiles, fp_smiles = s if isinstance(s, (tuple, list)) else (s, s)\n        m = Chem.MolFromSmiles(feature_smiles)\n        if m is None:\n            bits4096.append(())\n            continue\n        fp_m = m if fp_smiles == feature_smiles else Chem.MolFromSmiles(fp_smiles) if isinstance(fp_smiles, str) else None\n        b2 = g2.GetFingerprint(m)\n        bits4096.append(tuple(g4.GetFingerprint(fp_m).GetOnBits()) if fp_m is not None else ())\n        descs[i] = [Descriptors.ExactMolWt(m), Descriptors.MolLogP(m), rdMolDescriptors.CalcTPSA(m), rdMolDescriptors.CalcNumHBD(m), rdMolDescriptors.CalcNumHBA(m), rdMolDescriptors.CalcNumRings(m), rdMolDescriptors.CalcNumRotatableBonds(m), rdMolDescriptors.CalcFractionCSP3(m), m.GetNumHeavyAtoms(), b2.GetNumOnBits() / 2048.0]\n    return (descs, bits4096)';TRAIN="def fp_chunk(smiles):\n    from rdkit import Chem, RDLogger\n    from rdkit.Chem import rdFingerprintGenerator\n    RDLogger.DisableLog('rdApp.*')\n    gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=NBITS, includeChirality=False)\n    out = np.zeros((len(smiles), NBITS // 8), np.uint8)\n    ok = np.zeros(len(smiles), bool)\n    for i, s in enumerate(smiles):\n        m = Chem.MolFromSmiles(s) if isinstance(s, str) else None\n        if m is None:\n            continue\n        bits = np.zeros(NBITS, np.uint8)\n        bits[list(gen.GetFingerprint(m).GetOnBits())] = 1\n        out[i] = np.packbits(bits)\n        ok[i] = True\n    return (out, ok)"
+def env():return {'np':np,'Chem':Chem,'_PCGEN_W':None,'_GEN2048_W':None,'NBITS':4096}
+a=env();b=env();c=env();exec(OLD,a);exec(NEW,b);exec(TRAIN,c)
+raw=['Oc1ccccn1','CC(O)=CC(C)=O','CC(=O)CC(C)=O','CC(O)=C(C)O','CCO','OCC','c1ccccc1','C[C@H](O)C(=O)O','CC(=O)O','O=c1cccc[nH]1']
+taut=rdMolStandardize.TautomerEnumerator();canon=[]
+for s in raw:
+ m=Chem.MolFromSmiles(s);assert m is not None;Chem.RemoveStereochemistry(m);canon.append(Chem.MolToSmiles(taut.Canonicalize(m),isomericSmiles=False))
+old_desc,old_bits=a['candidate_fp_desc_chunk'](canon)
+new_desc,new_bits=b['candidate_fp_desc_chunk'](list(zip(canon,raw)))
+packed,valid=c['fp_chunk'](raw);target=np.unpackbits(packed,axis=1).astype(np.float32);assert valid.all()
+C=np.zeros((len(raw),4096),np.float32)
+for i,on in enumerate(new_bits):C[i,list(on)]=1
+assert np.array_equal(C,target),'Candidate bits differ from actual training-label producer'
+assert np.array_equal(new_desc,old_desc),'Canonical descriptors changed'
+compat_desc,compat_bits=b['candidate_fp_desc_chunk'](canon);assert np.array_equal(compat_desc,old_desc) and compat_bits==old_bits
+changed=sum(tuple(x)!=tuple(y) for x,y in zip(old_bits,new_bits));assert changed>0,'Fixture did not exercise the tautomer defect'
+pr=np.random.default_rng(42).uniform(.001,.999,4096).astype(np.float32)
+tan=lambda z:(z@pr)/(pr.sum()+z.sum(1)-z@pr+1e-6)
+assert np.array_equal(tan(C),tan(target))
+llr=np.log(pr.astype(float)/(1-pr));assert np.array_equal(C.astype(float)@llr,target.astype(float)@llr)
+_,invalid=b['candidate_fp_desc_chunk']([('CCO','not_a_smiles')]);assert invalid==[()]
+result={'status':'passed','rdkit':rdkit.__version__,'fixture_structures':len(raw),'changed_tautomer_fingerprints':changed,'exact_training_target_bits':True,'canonical_descriptors_bit_identical':True,'legacy_string_input_compatible':True,'probability_tanimoto_exact_reference':True,'CSI_dense_matrix_exact_reference':True,'invalid_raw_matches_training_zero_bits':True,'scope':'Remote deterministic chemical/label-space software contracts, not CV or official score evidence'}
+Path('/content/v39l_rawfp_contracts.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))

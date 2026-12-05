@@ -1,0 +1,71 @@
+{
+  "target": {
+    "id": "Function:docs/monografie_20261119/build_monografie.py:add_chapter",
+    "name": "add_chapter",
+    "type": "Function",
+    "filePath": "docs/monografie_20261119/build_monografie.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 4,
+  "risk": "LOW",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 1,
+    "modules_affected": 1
+  },
+  "affected_processes": [
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "docs/monografie_20261119/build_monografie.py",
+      "affected_process_count": 2,
+      "total_hits": 2,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Monografie_20261119",
+      "hits": 2,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:docs/monografie_20261119/build_paper.py:main",
+        "name": "main",
+        "filePath": "docs/monografie_20261119/build_paper.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 1,
+        "id": "Function:docs/monografie_20261119/build_monografie.py:main",
+        "name": "main",
+        "filePath": "docs/monografie_20261119/build_monografie.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "File:docs/monografie_20261119/build_v18.py",
+        "name": "build_v18.py",
+        "filePath": "docs/monografie_20261119/build_v18.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      },
+      {
+        "depth": 2,
+        "id": "File:docs/monografie_20261119/build_paper.py",
+        "name": "build_paper.py",
+        "filePath": "docs/monografie_20261119/build_paper.py",
+        "relationType": "CALLS",
+        "confidence": 0.85
+      }
+    ]
+  }
+}

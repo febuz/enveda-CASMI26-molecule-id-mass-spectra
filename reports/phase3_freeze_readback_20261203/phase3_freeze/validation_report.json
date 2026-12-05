@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": {
+    "stereo_alias_same_metric_identity": true,
+    "tautomer_alias_same_metric_identity": true,
+    "acyclic_topologies_not_all_one_family": true,
+    "ring_scaffold_shared_across_substituents": true,
+    "invalid_smiles_rejected": true,
+    "metal_not_in_supported_generator_chemistry": true,
+    "exact_cohort_sizes": true,
+    "dev_confirm_identity_disjoint": true,
+    "train_test_identity_disjoint": true,
+    "all_aliases_removed_from_training": true,
+    "whole_held_families_removed_from_training": true,
+    "catalogue_masked_families_still_in_training": true,
+    "structure_pretraining_excludes_held_identities": true,
+    "structure_pretraining_excludes_held_families": true,
+    "query_manifest_has_no_structure_answers": true
+  },
+  "model_test": false,
+  "quality_scores": false
+}

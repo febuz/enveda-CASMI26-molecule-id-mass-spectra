@@ -227,6 +227,23 @@ def add_chapter(document: Document, path: Path, number=None) -> None:
         index += 1
         if not text or text.startswith("<!--"):
             continue
+        if text.startswith("```"):
+            # Preserve literal indentation and avoid interpreting code as headings/tables.
+            while index < len(lines) and not lines[index].strip().startswith("```"):
+                paragraph = document.add_paragraph(style="Normal")
+                paragraph.paragraph_format.left_indent = Cm(0.25)
+                paragraph.paragraph_format.right_indent = Cm(0.25)
+                paragraph.paragraph_format.space_before = Pt(0)
+                paragraph.paragraph_format.space_after = Pt(0)
+                paragraph.paragraph_format.line_spacing = 1.0
+                run = paragraph.add_run(lines[index] or " ")
+                run.font.name = "Courier New"
+                run.font.size = Pt(8.5)
+                index += 1
+            if index < len(lines):
+                index += 1
+            document.add_paragraph().paragraph_format.space_after = Pt(3)
+            continue
         if text.startswith("$$"):   # display LaTeX (Claude 21-11): $$...$$ on one line or a $$ ... $$ block
             if text == "$$":
                 block = []
@@ -242,7 +259,10 @@ def add_chapter(document: Document, path: Path, number=None) -> None:
         if text.startswith("# "):
             if not first_content:
                 document.add_page_break()
-            paragraph = document.add_paragraph((f"{number}   " if number is not None else "") + text[2:].strip(), style="Heading 1")
+            chapter_title = text[2:].strip()
+            if number is not None:
+                chapter_title = re.sub(rf"^{number}[.)]?\s+", "", chapter_title)
+            paragraph = document.add_paragraph((f"{number}   " if number is not None else "") + chapter_title, style="Heading 1")
             paragraph.paragraph_format.page_break_before = not first_content
             first_content = False
         elif text.startswith("### "):   # subsections (Claude 22-11): previously rendered literally

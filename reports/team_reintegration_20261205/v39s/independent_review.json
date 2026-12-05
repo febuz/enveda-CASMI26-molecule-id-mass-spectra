@@ -1,0 +1,31 @@
+{
+  "reviewer": "codex",
+  "builder_submitter": "claude",
+  "verdict": "GO diagnostic release",
+  "notebook_sha256": "0b50013f5264982ab65308e37ac9ad1405138478df8a830a6158921d022250aa",
+  "submission_sha256": "38f8b8b25f682535c1548cfaa0fe078c21ed240427146885d4b500cfaef138f2",
+  "exact_runtime_module_hashes_match": true,
+  "all_source_cells_match_authenticated_pull": true,
+  "output_rows": 400,
+  "strings_each": 25,
+  "degraded": 0,
+  "pandas_imported": false,
+  "seconds": 5997.863630875,
+  "csi_prior_matches_baseline": true,
+  "old_version_output_controls": "independent_version_outputs.json",
+  "guard_vm_proof": "independent_guard_readback.json",
+  "builder_canonical_result": "28/29, remaining objection is prior reviewer state; new claim after resolved GO, wait10min, all29 fresh checks required",
+  "coverage_table_unique_refs": 59,
+  "minimum_visible_output_bound": 0.0962,
+  "scope": "visible-output diversity only, not a bound on hidden leaderboard differences or expected improvement",
+  "open_risks": [
+    "cap3 analog tie order not proved byte-exact to baseline",
+    "more direct library decoy hits may hurt classes2/3",
+    "class1 mixture and transfer window are scenarios, not measured hidden truth",
+    "final-selection replication gaps remain open; no new source waiver"
+  ],
+  "class1": null,
+  "class2": null,
+  "class3": null,
+  "class_metrics_missing_reason": "No labeled exact-V39s end-to-end class metrics supplied; C10/C10b component screens not inherited as V39s metrics"
+}

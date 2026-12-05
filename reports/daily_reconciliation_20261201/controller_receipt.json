@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-01T14:50:16.116409+00:00",
+  "issue": 19,
+  "related_issue": 17,
+  "phase": "research continuation / release preparation",
+  "repository_private_verified": true,
+  "baseline": {
+    "ref": "59042373",
+    "public_score": 0.381,
+    "relative_two_percent_target": 0.38862
+  },
+  "new_worker_submission_refs": [],
+  "daily_codex_label_found": false,
+  "live_snapshot_utc": "2026-12-01T14:48:51.889264+00:00",
+  "quota_used_observed": 1,
+  "risk": "HIGH: canonical guard differs from main; reviewer separation is not positive-GO enforcement",
+  "probe_scope": "Existing reviewer-separation helper only; synthetic inputs; no full guard dry-run, no notebook audit or submit API, no production changes.",
+  "release_eligible": false,
+  "paper_review": "No independent chapter129 response observed through AgentBus1158; follow-up1161",
+  "latest_complete_monograph_edition_observed": 73,
+  "paper_hashes_match_prior_receipt": true,
+  "paper_hashes": {
+    "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v73.docx": "117da5cac5b05235defeddd7d95b874e6a76dee0de3a34f6830502a3feb56054",
+    "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v73.pdf": "9e01cfa278f2d683e2de55bd5b5df9917285da559f937613bf32a3c5b058a3d8"
+  },
+  "paper_publication": "No new numbered output, existing v73 unchanged; chapter129 pending independent review; M7 chapter130 handoff1155 reserved for paper phase",
+  "next_action": "At16:00Europe/Amsterdam refresh live claims/receipts/quota; resolve issue17 under independent review before any own release. Do not submit M4 source diagnostic. Review chapter129 and include reviewed new evidence in latest complete monograph at21:00.",
+  "artifact_sha256": {
+    "remote_readback.json": "1fb5ebe4608c4ff57645245fdc5aa2d823ff4fd486485365448c1f8a2469263f",
+    "main_registry_readback.json": "c58a02c2219d74bad55fe1bb1994cc01b67a63efe70984e5cb7c1aa29f64f7b6",
+    "candidate_registry_readback.json": "ffd57a34be1e44964ef77041b6598aa8e5f96e9651cfe9dac103e7aa1451e5da"
+  }
+}

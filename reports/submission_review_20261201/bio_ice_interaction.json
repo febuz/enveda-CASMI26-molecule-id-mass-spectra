@@ -1,0 +1,429 @@
+{
+  "scope": "Frozen fixed-top60 interaction diagnostic; exploratory reused DEV, issue15.\n\nBIO .28, ICE .5, GL .5. No tuning. Top60 is frozen from V26e; this intentionally\ndoes not certify the full V33/V36 candidate path or its pre-BIO top150 gate.\nBIO bonuses apply to this fixed60 panel only. Class1 is absent. No promotion.\n",
+  "groups": 600,
+  "identities": 300,
+  "selection_status": "exploratory fixed-panel interaction only; no full candidate or class1 test",
+  "fixed_weights": {
+    "bio": 0.28,
+    "ice": 0.5,
+    "gl": 0.5
+  },
+  "input_manifest": {
+    "issue": 15,
+    "purpose": "fixed-top60 biological/generative interaction proxy; no tuning",
+    "files": {
+      "v35_base.parquet": {
+        "sha256": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+        "bytes": 835702
+      },
+      "scores_ice.jsonl": {
+        "sha256": "21dc8591618a2a364b58452324ec833756a1212dcfbdda5dea8141a2e4721da9",
+        "bytes": 9468515
+      },
+      "scores_gl.jsonl": {
+        "sha256": "8503a311459e00e8476a0b5e922ce1b68baef0b124304601b245e110bdbc31c7",
+        "bytes": 8029112
+      },
+      "m2_enzyme_orthology.parquet": {
+        "sha256": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+        "bytes": 297210
+      },
+      "m3_molecule_alphafold.parquet": {
+        "sha256": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+        "bytes": 197116
+      }
+    }
+  },
+  "contrasts": {
+    "all/bio_minus_base": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.0051861059047591555,
+        0.009377527592233472
+      ],
+      "delta_wcomp": 0.006194861356680243,
+      "ci90_identity_bootstrap": [
+        0.0018351517192674318,
+        0.010709765813979047
+      ]
+    },
+    "all/ice_minus_base": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.020237927673972228,
+        0.026442527702949695
+      ],
+      "delta_wcomp": 0.01859097577141678,
+      "ci90_identity_bootstrap": [
+        0.011497015498792363,
+        0.026006906510601946
+      ]
+    },
+    "all/bio_ice_minus_bio": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.014345122422807848,
+        0.02482201370903417
+      ],
+      "delta_wcomp": 0.01652113202453036,
+      "ci90_identity_bootstrap": [
+        0.008859370258446379,
+        0.024493659059651864
+      ]
+    },
+    "all/bio_ice_gl_minus_bio": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.013407803406541467,
+        0.04136333856775032
+      ],
+      "delta_wcomp": 0.02543139689357098,
+      "ci90_identity_bootstrap": [
+        0.015157118554907265,
+        0.03592082167154417
+      ]
+    },
+    "all/bio_ice_minus_base": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.019531228327567,
+        0.03419954130126764
+      ],
+      "delta_wcomp": 0.022715993381210605,
+      "ci90_identity_bootstrap": [
+        0.014739939399116298,
+        0.03094467859324746
+      ]
+    },
+    "all/bio_ice_gl_minus_base": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.01859390931130062,
+        0.0507408661599838
+      ],
+      "delta_wcomp": 0.03162625825025122,
+      "ci90_identity_bootstrap": [
+        0.021005137735547894,
+        0.04256121216569441
+      ]
+    },
+    "all/interaction_ice": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        -0.0058928052511643845,
+        -0.0016205139939155283
+      ],
+      "delta_wcomp": -0.0020698437468864178,
+      "ci90_identity_bootstrap": [
+        -0.005404140655115214,
+        0.0012389101918491383
+      ]
+    },
+    "all/interaction_ice_gl": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        -0.0029188532772124105,
+        8.286927211075812e-05
+      ],
+      "delta_wcomp": -0.0005381925557815648,
+      "ci90_identity_bootstrap": [
+        -0.0037106388602654084,
+        0.002856441707121853
+      ]
+    },
+    "all/spectral_control_ice": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.037973723114976966,
+        0.03572684848840456
+      ],
+      "delta_wcomp": 0.027244511291617902,
+      "ci90_identity_bootstrap": [
+        0.017216835516727425,
+        0.03762566073435148
+      ]
+    },
+    "all/spectral_control_ice_gl": {
+      "identities": 300,
+      "groups": 600,
+      "delta_by_class": [
+        0.07569277511411379,
+        0.07552900764165067
+      ],
+      "delta_wcomp": 0.056679509225730625,
+      "ci90_identity_bootstrap": [
+        0.0418972872223759,
+        0.0716390863482331
+      ]
+    },
+    "truth_not_in_msg/bio_minus_base": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.014515106401071313,
+        0.012613576057203509
+      ],
+      "delta_wcomp": 0.009840488111676194,
+      "ci90_identity_bootstrap": [
+        0.0032067168289465764,
+        0.01813750839755742
+      ]
+    },
+    "truth_not_in_msg/ice_minus_base": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.024377278023508635,
+        0.0029710863452693504
+      ],
+      "delta_wcomp": 0.006509553094599872,
+      "ci90_identity_bootstrap": [
+        -0.0026357403430267287,
+        0.01591534610785194
+      ]
+    },
+    "truth_not_in_msg/bio_ice_minus_bio": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.010548860115498363,
+        0.0030224533696755927
+      ],
+      "delta_wcomp": 0.0037721213764212486,
+      "ci90_identity_bootstrap": [
+        -0.004881925596712736,
+        0.012870078284291746
+      ]
+    },
+    "truth_not_in_msg/bio_ice_gl_minus_bio": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        -0.010613405710510155,
+        0.007629166101388324
+      ],
+      "delta_wcomp": 0.002073360213661548,
+      "ci90_identity_bootstrap": [
+        -0.009739927676937037,
+        0.013950192309191293
+      ]
+    },
+    "truth_not_in_msg/bio_ice_minus_base": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.02506396651656968,
+        0.0156360294268791
+      ],
+      "delta_wcomp": 0.013612609488097442,
+      "ci90_identity_bootstrap": [
+        0.0026104354250280374,
+        0.025557043148915347
+      ]
+    },
+    "truth_not_in_msg/bio_ice_gl_minus_base": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.0039017006905611618,
+        0.02024274215859183
+      ],
+      "delta_wcomp": 0.011913848325337739,
+      "ci90_identity_bootstrap": [
+        -0.0022896401842378167,
+        0.026323630881100155
+      ]
+    },
+    "truth_not_in_msg/interaction_ice": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        -0.013828417908010272,
+        5.1367024406240095e-05
+      ],
+      "delta_wcomp": -0.0027374317181786227,
+      "ci90_identity_bootstrap": [
+        -0.005494648493777751,
+        -5.9941520467837706e-05
+      ]
+    },
+    "truth_not_in_msg/interaction_ice_gl": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        -0.011204961117886816,
+        0.00012819349012159462
+      ],
+      "delta_wcomp": -0.002170485804010486,
+      "ci90_identity_bootstrap": [
+        -0.004463236148180357,
+        -0.00029640615715983493
+      ]
+    },
+    "truth_not_in_msg/spectral_control_ice": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.012284753645047764,
+        0.01187377653751923
+      ],
+      "delta_wcomp": 0.008987527824645127,
+      "ci90_identity_bootstrap": [
+        -0.0027168046652421654,
+        0.02103460208526105
+      ]
+    },
+    "truth_not_in_msg/spectral_control_ice_gl": {
+      "identities": 108,
+      "groups": 216,
+      "delta_by_class": [
+        0.016740396684141914,
+        0.009767898876086012
+      ],
+      "delta_wcomp": 0.008720423718675688,
+      "ci90_identity_bootstrap": [
+        -0.007386174416141203,
+        0.024450312093471732
+      ]
+    },
+    "truth_in_msg/bio_minus_base": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        -6.145687441643324e-05,
+        0.007557250330687832
+      ],
+      "delta_wcomp": 0.004144196306995021,
+      "ci90_identity_bootstrap": [
+        -0.0014994630881866638,
+        0.009751483232181762
+      ]
+    },
+    "truth_in_msg/ice_minus_base": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.017909543102358,
+        0.03964521346664488
+      ],
+      "delta_wcomp": 0.02538677602712629,
+      "ci90_identity_bootstrap": [
+        0.015448634209369958,
+        0.0356849372385599
+      ]
+    },
+    "truth_in_msg/bio_ice_minus_bio": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.01648051997066943,
+        0.03708426639992337
+      ],
+      "delta_wcomp": 0.02369245051409174,
+      "ci90_identity_bootstrap": [
+        0.012937356416608559,
+        0.03535330833676172
+      ]
+    },
+    "truth_in_msg/bio_ice_gl_minus_bio": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.026919733534882997,
+        0.06033881058007895
+      ],
+      "delta_wcomp": 0.03857029252602003,
+      "ci90_identity_bootstrap": [
+        0.024337547156028917,
+        0.05341337149551461
+      ]
+    },
+    "truth_in_msg/bio_ice_minus_base": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.016419063096252996,
+        0.044641516730611196
+      ],
+      "delta_wcomp": 0.027836646821086764,
+      "ci90_identity_bootstrap": [
+        0.01720519224966808,
+        0.03895521980169327
+      ]
+    },
+    "truth_in_msg/bio_ice_gl_minus_base": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.02685827666046656,
+        0.06789606091076679
+      ],
+      "delta_wcomp": 0.04271448883301505,
+      "ci90_identity_bootstrap": [
+        0.02825129974955695,
+        0.057389545961005914
+      ]
+    },
+    "truth_in_msg/interaction_ice": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        -0.001429023131688573,
+        -0.002560947066721523
+      ],
+      "delta_wcomp": -0.0016943255130345523,
+      "ci90_identity_bootstrap": [
+        -0.006547888716448151,
+        0.003421587264885198
+      ]
+    },
+    "truth_in_msg/interaction_ice_gl": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.0017420823831669422,
+        5.737439947966265e-05
+      ],
+      "delta_wcomp": 0.00037997239634720317,
+      "ci90_identity_bootstrap": [
+        -0.004476506469641811,
+        0.005561958645971742
+      ]
+    },
+    "truth_in_msg/spectral_control_ice": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.05242376844181217,
+        0.049144201460777553
+      ],
+      "delta_wcomp": 0.03751406449179009,
+      "ci90_identity_bootstrap": [
+        0.023626048611817,
+        0.05178308581507173
+      ]
+    },
+    "truth_in_msg/spectral_control_ice_gl": {
+      "identities": 192,
+      "groups": 384,
+      "delta_by_class": [
+        0.10885348798097298,
+        0.11251963132228082
+      ],
+      "delta_wcomp": 0.08365649482344902,
+      "ci90_identity_bootstrap": [
+        0.06374239911168902,
+        0.10437038885905293
+      ]
+    }
+  }
+}

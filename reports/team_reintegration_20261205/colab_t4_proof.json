@@ -1,0 +1,72 @@
+{
+  "data": {
+    "step": "data",
+    "status": "passed",
+    "kind": "actual own training-role batch; not holdout validation",
+    "rows": 128,
+    "identities_in_preparation": 91004,
+    "selected_bits": 6710,
+    "training_roles_only": true,
+    "raw_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "fp_bits_sha256": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+    "batch_sha256": "31a3d0acc32faae8e2922ca254763b562ef4f538856e0989465547cb300df11e",
+    "seconds": 5.47,
+    "pandas_imported": false,
+    "source_hashes": {
+      "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+      "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+      "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+    }
+  },
+  "forward": {
+    "step": "forward",
+    "status": "passed",
+    "architecture": {
+      "width": 512,
+      "layers": 6,
+      "heads": 8,
+      "bits": 6710
+    },
+    "batch_shape": [
+      128,
+      6710
+    ],
+    "initial_loss": 0.21024926006793976,
+    "kind": "random initial full model; not a trained quality result",
+    "gpu": "Tesla T4",
+    "device_count": 1,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "peak_allocated_gib": 0.544,
+    "seconds": 2.533,
+    "pandas_imported": false,
+    "source_hashes": {
+      "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+      "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+      "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+    }
+  },
+  "backward": {
+    "step": "backward",
+    "status": "passed",
+    "optimizer_steps": 1,
+    "finite_gradient_norm": 0.007623264100402594,
+    "parameters_changed": true,
+    "training_loss": 0.21024926006793976,
+    "production_checkpoint_written": false,
+    "full_Kaggle_campaign_replayed": false,
+    "kind": "one training-role software/compatibility update; no holdout or ranking result",
+    "gpu": "Tesla T4",
+    "device_count": 1,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "peak_allocated_gib": 2.445,
+    "seconds": 7.293,
+    "pandas_imported": false,
+    "source_hashes": {
+      "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+      "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+      "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+    }
+  }
+}

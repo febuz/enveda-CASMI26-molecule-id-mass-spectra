@@ -1,6 +1,27 @@
 Enveda CASMI 2026 - Molecule ID From Mass Spectra
 ================================================
 
+Active integration — 5 December 2026
+------------------------------------
+
+`Cell-by-cell Dutch Colab evidence notebook <notebooks/engine2_evidence_colab.ipynb>`_
+uses internet and a lightweight T4, with pinned data/source hashes and one full
+architecture forward/backward proof. It does not duplicate the full Kaggle run.
+The private full single/merged FP training is
+`running on Kaggle <https://www.kaggle.com/code/develuse/casmi26-full-own-fp-training-20261205>`_.
+Actual completed steps and quality must be read from its output reports.
+See `integration contract <experiments/own_engine2_recovery_20261205/ARCHITECTURE_CONTRACT.md>`_.
+Verified best score remains V33a 0.385; new FP weights are unpromoted.
+The older dated results and schedule below are historical evidence.
+
+All 31 outstanding PR heads have been integrated with their commit history.
+`Integration audit <reports/all_pr_integration_20261205/>`_ records conflict
+resolutions and validation limits. The live public leader was 0.575 at
+11:14 UTC on 5 December; our verified V33a baseline remains 0.385.
+`Why the score trails and the next technical decisions <docs/WAAROM_ACHTERSTAND_2026-12-05.md>`_
+separates candidate coverage, ranking quality and operational integration.
+Historical negative experiments are retained as evidence, without activation.
+
 Private competition preparation for Edwin Hauwert, Kaggle account ``develuse``.
 The implementation is a measured retrieval baseline with experimental learned
 rerankers. No leaderboard performance or medal is claimed without an official

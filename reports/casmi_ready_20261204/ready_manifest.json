@@ -1,0 +1,69 @@
+{
+  "state": "COMPLETE_EXECUTION_AWAITING_REVIEW_AND_QUOTA",
+  "builder": "codex",
+  "submitter": "codex",
+  "submission_ownership_delegated": false,
+  "kernel": "develuse/casmi26-v39j-v33a-vt-frozen-sources/2",
+  "notebook_sha256": "41f673667ca6c1f64d0f9d81c36e06665efc6e886c57716a05440daa9c54c533",
+  "source_commit": "7855512981fa965f66f2ae29532aea387c8f8bd1",
+  "submission_sha256": "e5ecdccc54c719d20706b7e0e8e2f07d57bb7b7cc5b4fa7d8b9de97d049d7be3",
+  "official_submission_ref": null,
+  "public_lb_score": null,
+  "execution": {
+    "platform": "Kaggle CPU",
+    "molecules": 400,
+    "seconds": 5342.202433066,
+    "seconds_per_molecule": 13.355506082664999,
+    "degraded": 0,
+    "full_limit": 0,
+    "pandas_imported": false
+  },
+  "source_bytes": {
+    "pinned_external_files": 16,
+    "all_matched": true,
+    "rdkit": "2026.03.3",
+    "wheel_pinned": true,
+    "massbank_rebuild_script": "experiments/last_slot_20261203/audit/rebuild_massbank.py",
+    "massbank_rebuild_sha256": "f41a122faf02435deb6989291a00ff29e45080f2f0edba6716de2a5f4df8ba4f"
+  },
+  "mechanisms": {
+    "locked_molecules": 297,
+    "nonlocked_fp5_scored": 103,
+    "virtual_candidates_admitted": 15317,
+    "virtual_queries_hit": 400,
+    "extlib_rows": 307836,
+    "extlib_overlay_fired": 0,
+    "formula_overlay_rank1_promoted": 1
+  },
+  "relevantie": "No hidden labels; true-structure recall unavailable. Candidate counts measure admission only.",
+  "accuratie": "No official V39j score or OOF gain. Rank1 changes are not accuracy. Example RR bounds are valid only for the same example inputs; they do not bound official hidden-rerun LB differences. See formal scope correction.",
+  "tijdigheid": "89.04min CPU full commit; hidden-size timing remains projected. Full Colab model validation not claimed.",
+  "quota": {
+    "utc_2026_12_03_used": 5,
+    "remaining": 0,
+    "reset_utc": "2026-12-04T00:00:00Z",
+    "reset_cet": "2026-12-04T01:00:00+01:00"
+  },
+  "guards": {
+    "passed": 28,
+    "total": 29,
+    "failed": [
+      "daily_quota_available"
+    ],
+    "independent_model_GO": false,
+    "disclosure_patch_approval": false,
+    "not_yet_submitted": true
+  },
+  "version_gate": {
+    "best_confirmed_score": 0.385,
+    "required_for_V40": 0.39,
+    "V40_unlocked": false,
+    "relative_daily_2pct_target": 0.3927
+  },
+  "coordinator": "gemini via AgentBus1472; component evidence sent1475 and ownership clarified1476; no ownership delegation",
+  "blocked_conditions": [
+    "Fresh quota",
+    "Actual independent exact-version diagnostic release review, including proposed message-only guard patch and acknowledgement of example-only diagnostic scope",
+    "All fresh canonical gates immediately before live; no known-example output transplant"
+  ]
+}

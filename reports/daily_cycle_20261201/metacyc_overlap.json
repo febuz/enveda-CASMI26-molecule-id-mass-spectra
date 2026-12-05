@@ -1,0 +1,41 @@
+{
+  "rdkit": "2026.03.3",
+  "archive_sha256": "3ebdb2cb018f5eac53b03a741cd3f75cb0f91b01233538abbb5574b26b0e1de8",
+  "molfile_zip_sha256": "1fd737c7e52539f16a8421eb1af7c48de33ac959694d13cc8751a5c27c8b7511",
+  "compound_pathway_json_sha256": "b9cf6fd3d879f2152d23ce14e92274a045e56eda1cb27fa52789387af86b4d1f",
+  "annotated_source_ids": 10032,
+  "molfiles_with_annotation": 10032,
+  "normalization_status": [
+    {
+      "status": "invalid_key",
+      "len": 73
+    },
+    {
+      "status": "valid",
+      "len": 9839
+    },
+    {
+      "status": "invalid",
+      "len": 4
+    },
+    {
+      "status": "generic_r_group",
+      "len": 116
+    }
+  ],
+  "valid_records": 9839,
+  "unique_full_inchikey": 9833,
+  "unique_metric_key": 9005,
+  "canonical_cache_matching_metric_keys": 254,
+  "cache_scope": "Existing CASMI official-sample structure cache, not the complete PubChem universe or an independent validation cohort",
+  "cache_manifest_sha256": "a39d44b6d972fc42e8c9521d9ad68f47b11f3a680be631dfab697cb139a63e52",
+  "cache_files": 523,
+  "metric": "RDKit2026.03.3, stereo stripped, original tautomer canonicalization",
+  "training_or_ranking_run": false,
+  "competition_redistribution_allowed": false,
+  "limitations": [
+    "Structure overlap is not MS/MS coverage or MRR improvement",
+    "Stereo-specific biological links retain full InChIKey separately",
+    "Underlying MetaCyc rights remain unverified; research-only output"
+  ]
+}
