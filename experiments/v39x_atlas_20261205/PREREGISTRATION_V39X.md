@@ -60,7 +60,7 @@ The atlas carries predictions from NIST'23-trained weights, a far larger trainin
 * **Base:** V39s (0.385, nb 0b50013f), unchanged. If V39w scores ≥ 0.389 before launch, V39w becomes the base and that
   is recorded at launch.
 * **One change:** the atlas step after the driver.
-* **LB window:** [0.375, 0.435].
+* **LB window:** [0.375, 0.435], replaced on 05-12 (23:24 UTC) by [0.378, 0.405] (amendment below).
 * **Decision rule:**
   * ΔLB ≥ +0.004: keep;
   * ΔLB ≤ −0.004: drop;
@@ -74,3 +74,39 @@ The atlas carries predictions from NIST'23-trained weights, a far larger trainin
   * The atlas files are keyed to the visible test's candidate formulas.
   * If the scored test differs from the visible one, molecules without files abstain, and the probe drifts toward a tie.
   * The atlas cannot rank a structure outside PubChem; such candidates keep their main slot.
+
+## Amendment, 5 December 2026, 23:24 UTC: main top-1 frozen
+
+Written while the retrieval kernel `casmi26-atlas-fetch-20261205` was still running. No atlas similarity has been computed
+on any molecule, and no atlas output has been opened.
+
+**Why.** V39w (V39s plus the own engine-2 reranker, the same fixed RRF rule) scored 0.346, ΔLB −0.039 (ref 59405740). The
+V39w dry-run output, the only data used here, shows:
+* fusion changed the top-1 in 54 of 400 molecules;
+* **all 54 were library-locked molecules** (`library_lock` in `molecule_detail.jsonl`: the driver's own top-1 is a library
+  identity hit with direct match ≥ 0.7). That is 389 of 400 molecules in V39s; 0 of the 11 unlocked molecules flipped.
+
+The atlas is another reranker of the same 25 candidates through the same fusion rule. The V39w loss therefore says to
+protect the driver's top-1 before any atlas number exists.
+
+**Rule change (`atlas_rerank.py`, function `reorder`).**
+* The main top-1 is frozen for every molecule. Rank 0 is never a reorder slot, so it keeps engine rank 0. In the fusion it
+  then has `r_main = r_atlas = 0`, which is the unique maximum `1/3 + 0.6/3`, so it stays first.
+* The fused output is asserted. Any molecule whose top-1 moved raises, and the kernel fails.
+* The rule is one rule for all 400 molecules, not split by lock state. The 11 unlocked molecules are too few to justify a
+  second rule.
+* Ranks 2–25: as before. Scored candidates are reordered within their own slots by (−score, main rank), and unscored ones
+  keep their slot. Abstain if fewer than 2 candidates at ranks 2–25 are scored.
+* The atlas score of the top-1 is still computed, but only as a descriptive count (`atlas_top1_differs`). It is never
+  applied.
+* Checked on the V39w dry-run bundle with an adversarial, fully reversed atlas order: the top-1 moved in 0 of 400
+  molecules, and the order changed in 400.
+
+**New LB window: [0.378, 0.405].**
+* With the top-1 fixed, the probe can only move truths that sit at main ranks 2–25. At best a truth reaches rank 2
+  (+1/2 − 1/r). At worst it falls within ranks 2–25.
+* The old upper bound of 0.435 assumed top-1 changes and is no longer reachable in practice. A score outside the new window
+  points to an execution error, not to the atlas.
+
+**Unchanged:** the base (V39s 0.385, since V39w scored 0.346 < 0.389), the decision rule (±0.004), the execution check, the
+retrieval, and the similarity definition.
