@@ -1,0 +1,43 @@
+# Selectieve ranking — remote DEV-replay, 6 december 2026
+
+Kaggle `develuse/casmi26-selective-oof-20261206/1`: COMPLETE. De geauthenticeerd
+teruggelezen bron is byte-identiek aan `replay.py`, SHA-256
+`ee8d8342b893c57225a96becb1b0df30b78f66dd741a820969b1765f2cfba9db`.
+Het rapport heeft SHA-256
+`fb7b0c50b351883ea6021e5f82bc2ab8a43c869fb25902bd479432cfde89a91b`.
+De preregistratie en code zijn vóór de run vastgelegd in commit `fd7367d`.
+
+Op hergebruikte V26e-dev, 108 non-MSG exact-key-identiteiten per klasse,
+zijn klasse 1 en onafhankelijke alias-/trainingsuitsluiting niet vastgesteld.
+De 5 folds groeperen beide klassen per identiteit, niet per scaffold.
+90%-intervallen zijn gepaarde identiteit-bootstrapintervallen, descriptief
+op dit eerder gebruikte paneel. Dit is geen V39s-replay of releasebewijs.
+
+| Grootheid | Klasse 2 | Klasse 3 |
+|---|---:|---:|
+| Waarheid buiten top 60 | 18/108 | 38/108 |
+| Baseline recall@25 | 85/108 | 62/108 |
+| Baseline MRR@25, alle queries | 0,50352 | 0,23151 |
+| Baseline MRR@25, gegeven aanwezigheid top 60 | 0,60422 | 0,35719 |
+| Geleerde OOF-combinatie, delta MRR@25 | +0,00255 [-0,00393; +0,01214] | +0,00014 [-0,00058; +0,00110] |
+| Rang 1 altijd beschermd, delta MRR@25 | -0,00208 [-0,00512; -0,00005] | +0,00014 [-0,00058; +0,00110] |
+
+Geleerde rangschikking had respectievelijk 2 winst/4 verlies en 3 winst/3
+verlies; het rapport bevat geen afzonderlijk gepaard interval tegen de shuffle.
+De vaste gap-uitzondering resulteerde op dit paneel in dezelfde score als de
+geleerde arm. De methode gebruikt bestaande ICE/GL-cosines, geen nieuwe
+modelinferentie. De pool is vast: recall@60 verandert per definitie niet.
+Niet promoveren of hyperparameters op dit paneel aanpassen.
+
+Werkelijke ontbrekende onderdelen: expansie van kandidaten buiten top 60;
+klasse 1; OOF op productiegetrouwe PubChem/COCONUT/analoge panelen en onafhankelijke
+canonieke/scaffoldgescheiden bevestiging; empty-spectrum en massa+adduct-gematchte
+wrong-spectrum controles met nieuwe inferentie. Hier uitgevoerde nul- en
+shufflecontroles zijn controles op forward-scorekenmerken, geen spectra.
+De Kaggle-standaardomgeving is gebruikt; pandas-isolatie en de exacte runtime-
+pakketten zijn in dit uitvoerlog niet aangetoond. Daarmee is dit een
+exploratieve uitvoering, geen volledig vrijgegeven omgevingsvalidatie.
+De A2/A4 CAS9-hermetingen op node2 faalden met een pandas-assertie en zijn geen
+kwaliteitsbewijs. De Kaggle-own-FP-training v2 draait nog; wacht op beide
+checkpoints en een volledig rapport voordat de apart gepreregistreerde engine-2
+ranker met zijn spectrumshuffle en verdere controles wordt uitgevoerd.
