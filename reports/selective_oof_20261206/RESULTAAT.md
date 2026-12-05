@@ -34,9 +34,12 @@ klasse 1; OOF op productiegetrouwe PubChem/COCONUT/analoge panelen en onafhankel
 canonieke/scaffoldgescheiden bevestiging; empty-spectrum en massa+adduct-gematchte
 wrong-spectrum controles met nieuwe inferentie. Hier uitgevoerde nul- en
 shufflecontroles zijn controles op forward-scorekenmerken, geen spectra.
-De Kaggle-standaardomgeving is gebruikt; pandas-isolatie en de exacte runtime-
-pakketten zijn in dit uitvoerlog niet aangetoond. Daarmee is dit een
-exploratieve uitvoering, geen volledig vrijgegeven omgevingsvalidatie.
+De eerste uitvoering gebruikte de Kaggle-standaardomgeving. Een tweede CPU-run,
+`develuse/casmi26-selective-oof-isolated-20261206/1`, herhaalde dezelfde
+bron in een apart interpreterpad zonder pandas, met numpy 2.2.6, polars 1.35.2
+en scipy 1.15.3. Beide rapporten zijn byte-identiek (SHA hierboven); ook de
+queryrijen zijn byte-identiek. Dit is omgevingsreproductie, geen nieuwe cohort-
+of modelvalidatie.
 De A2/A4 CAS9-hermetingen op node2 faalden met een pandas-assertie en zijn geen
 kwaliteitsbewijs. De Kaggle-own-FP-training v2 draait nog; wacht op beide
 checkpoints en een volledig rapport voordat de apart gepreregistreerde engine-2
