@@ -1,0 +1,94 @@
+{
+ "generated_utc": "2026-12-05T13:29:49+00:00",
+ "issue": 11,
+ "by": "zcode (second session)",
+ "kernel_platform": "Kaggle CPU",
+ "manifest_path": "/kaggle/input/datasets/develuse/casmi26-ensemble-assets/validation_manifest.parquet",
+ "train_path": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+ "manifest_sha256": "178ac4383d636dafc1b63ae2b16cab66bceed3b5fb456d884ef6a30202917798",
+ "train_columns": [
+  "ingest_lib",
+  "normalized_smiles",
+  "inchikey",
+  "inchikey14",
+  "molecular_formula",
+  "ionization_mode",
+  "instrument_type",
+  "adduct",
+  "adduct_orig",
+  "precursor_mz",
+  "precursor_error_ppm",
+  "ms2_mzs",
+  "ms2_normalized_intensities",
+  "num_peaks",
+  "base_peak_intensity",
+  "collision_energy_ev",
+  "collision_energy_orig",
+  "collision_energy_orig_units"
+ ],
+ "instrument_columns": [
+  "instrument_type"
+ ],
+ "train_rows": 2539608,
+ "row_resolution": {
+  "manifest_rows": 414,
+  "fields_compared": [
+   "ingest_lib",
+   "normalized_smiles",
+   "inchikey14",
+   "molecular_formula",
+   "ionization_mode",
+   "adduct",
+   "precursor_mz"
+  ],
+  "mismatching_cells_per_field": {},
+  "all_rows_resolve_exactly": true,
+  "examples": []
+ },
+ "instrument": {
+  "columns_found": true,
+  "per_column": {
+   "instrument_type": {
+    "manifest_rows_by_value": {
+     "timsTOF": 414
+    },
+    "train_rows_by_value": {
+     "timsTOF": 1154969,
+     "Orbitrap": 745562,
+     "QTOF": 125936,
+     "LC-ESI-QTOF": 104482,
+     "ESI-QFT": 77342,
+     "LC-ESI-QFT": 55024,
+     "LC-ESI-ITFT": 45109,
+     "qTof": 33777,
+     "None": 33053,
+     "ToF": 26535,
+     "qtof": 26111,
+     "LC-ESI-QQ": 19283
+    },
+    "manifest_rows_timstof": 414,
+    "all_manifest_rows_timstof": true
+   }
+  },
+  "every_manifest_row_is_timstof": true,
+  "note": null
+ },
+ "by_ingest_lib_and_instrument": {
+  "enveda-180 | timsTOF": 221,
+  "enveda-np-examples | timsTOF": 193
+ },
+ "exposure": {
+  "exclusion_keys": 164,
+  "train_rows_whose_inchikey14_is_an_exclusion_key": 19592,
+  "distinct_exclusion_keys_present_in_train": 162,
+  "exclusion_keys_absent_from_train_by_inchikey14": [
+   "LTDUFSSFKCTHNI",
+   "UOZZDEYFDFKHQS"
+  ],
+  "limit": "matches on the raw inchikey14 only; a train row that is an alias of an identity under another key is not counted"
+ },
+ "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+ "train_bytes": 3033286496,
+ "elapsed_seconds": 60.2,
+ "pandas_imported": true
+}

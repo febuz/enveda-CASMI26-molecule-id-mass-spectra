@@ -101,3 +101,22 @@ Het werk is gekoppeld aan GitHub-issues [#4](https://github.com/febuz/enveda-CAS
 ## Aanvulling 5 december 2026 — pariteit versus kwaliteitsbewijs
 
 De 300-/120-querywaarden hierboven zijn door Claude gerapporteerde historische diagnostiek; zij zijn in de latere afsluiting van issue #10 niet integraal opnieuw uitgevoerd. Wel is een afzonderlijk, exact aan ep8 gebonden CPU/GPU-bewijs vastgelegd: 40 queries, 39 informatieve correlaties, mediane Spearman 0,999968709, maximale absolute afwijking 0,001763821. De oude mutable-NPZ-vergelijking en R3-pariteitsuitzondering blijven bewaard met hun beperkingen. Zie [broninventaris, softwareafscherming en historische annotaties](../../issue10/README.md). Numerieke pariteit bewijst geen leak-safe timsTOF-kwaliteit; dat vervolg blijft onder issue #11.
+
+## Aanvulling 5 december 2026 — eerste onafhankelijke broncontrole voor issue #11
+
+De kandidaatcohort is vervolgens op Kaggle CPU opnieuw tegen de gemounte
+officiële train-snapshot gelegd. Alle 414 manifest rijen kwamen exact overeen
+op `ingest_lib`, SMILES, beide identiteitssleutels, formule, ionisatiemodus,
+adduct en precursor-m/z. De train-snapshot bevatte 2.539.608 rijen en heeft
+SHA-256 `9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98`.
+De kolom `instrument_type` labelde alle 414 rijen als `timsTOF`.
+
+Deze controle maakt de bron en het instrument vast, maar toont juist dat de
+huidige checkpoints niet lekvrij zijn: 19.592 trainingsrijen vallen onder 162
+van de 164 ruwe/metric-uitsluitingssleutels. De nieuwe FPNet-uitsluiting,
+ranker-uitsluitingsaudit, modelbouw en paired DEV/HOLDOUT-panelen zijn daarom
+niet afgedaan. De Kaggle-omgeving rapporteerde `pandas_imported=true`; de
+worker zelf importeert uitsluitend Arrow en gebruikt geen pandas-dataframe.
+De uitkomst is vastgelegd in `reports/issue11_timstof_20261205/` en verandert
+de status van issue #11 van geblokkeerd naar gereed voor retrain, niet naar
+gesloten.
