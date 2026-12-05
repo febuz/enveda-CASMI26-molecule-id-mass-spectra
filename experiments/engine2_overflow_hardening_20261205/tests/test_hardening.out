@@ -1,0 +1,93 @@
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 40, "dev_bce": 1.0112650394439697, "best": 0.7673536539077759}
+{"phase": "single", "step": 60, "dev_bce": 0.7975143194198608, "best": 0.7673536539077759}
+{"phase": "single", "step": 80, "dev_bce": 0.8347326517105103, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 40, "dev_bce": 1.0112650394439697, "best": 0.7673536539077759}
+{"phase": "single", "step": 60, "dev_bce": 0.7975143194198608, "best": 0.7673536539077759}
+{"phase": "single", "step": 80, "dev_bce": 0.8347326517105103, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 40, "dev_bce": 0.9669413566589355, "best": 0.7673536539077759}
+{"phase": "single", "step": 60, "dev_bce": 0.8263176083564758, "best": 0.7673536539077759}
+{"phase": "single", "step": 80, "dev_bce": 0.8783614039421082, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 20, "dev_bce": 0.7673536539077759, "best": 0.7673536539077759}
+{"phase": "single", "step": 40, "dev_bce": 0.9871705770492554, "best": 0.7673536539077759}
+{"phase": "single", "step": 60, "dev_bce": 0.8452056050300598, "best": 0.7673536539077759}
+{"phase": "single", "step": 80, "dev_bce": 0.8933609127998352, "best": 0.7673536539077759}
+{
+ "G_backward_overflow:frozen": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite gradient')"
+ },
+ "G_backward_overflow:zcode": {
+  "ok": true,
+  "steps": 80,
+  "skipped": 3,
+  "forward": null,
+  "val_fp32": null,
+  "checkpoint_finite": true,
+  "final_dev_bce": 0.8347326517105103
+ },
+ "G_backward_overflow:hardened": {
+  "ok": true,
+  "steps": 80,
+  "skipped": 3,
+  "forward": 0,
+  "val_fp32": 0,
+  "checkpoint_finite": true,
+  "final_dev_bce": 0.8347326517105103
+ },
+ "F_forward_overflow_once:frozen": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite FP training loss')"
+ },
+ "F_forward_overflow_once:zcode": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite FP training loss')"
+ },
+ "F_forward_overflow_once:hardened": {
+  "ok": true,
+  "steps": 80,
+  "skipped": 1,
+  "forward": 1,
+  "val_fp32": 0,
+  "checkpoint_finite": true,
+  "final_dev_bce": 0.8783614039421082
+ },
+ "V_dev_overflow_reduced_precision:frozen": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite development loss')"
+ },
+ "V_dev_overflow_reduced_precision:zcode": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite development loss')"
+ },
+ "V_dev_overflow_reduced_precision:hardened": {
+  "ok": true,
+  "steps": 80,
+  "skipped": 0,
+  "forward": 0,
+  "val_fp32": 1,
+  "checkpoint_finite": true,
+  "final_dev_bce": 0.8933609127998352
+ },
+ "D_divergence_30_consecutive:frozen": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite FP training loss')"
+ },
+ "D_divergence_30_consecutive:zcode": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite FP training loss')"
+ },
+ "D_divergence_30_consecutive:hardened": {
+  "ok": false,
+  "error": "FloatingPointError('nonfinite FP training loss in 25 consecutive steps')"
+ }
+}
+ALL HARDENING TESTS PASSED 2.14.1+cu130
+RC=0

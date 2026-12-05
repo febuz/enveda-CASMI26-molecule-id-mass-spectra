@@ -1,0 +1,143 @@
+--- /dev/fd/11	2026-12-05 13:48:35
++++ experiments/engine2_overflow_hardening_20261205/train_proposal_hardened.py	2026-12-05 13:48:34
+@@ -15,7 +15,10 @@
+ from recovered_prepare.common import own_sha, own_write
+ from vendor.fpmodel import FPNet
+ 
++MAX_CONSECUTIVE_SKIPS = 25   # fp16 steps skipped by the GradScaler before a phase is declared broken
++RUN_STATS = {'forward_overflow_batches': 0, 'validation_fp32_fallbacks': 0}   # Claude 05-12 hardening counters
+ 
++
+ def engine2_validate(model, data, rows, merge_probability, seed, device):
+     model.eval(); total = 0.; count = 0
+     rng = np.random.default_rng(seed)
+@@ -27,7 +30,13 @@
+             with torch.autocast(device_type='cuda', dtype=torch.float16):
+                 loss = F.binary_cross_entropy_with_logits(model(*args), target)
+             if not torch.isfinite(loss):
+-                raise FloatingPointError('nonfinite development loss')
++                # Claude 05-12: fp16 activations can overflow on a single dev batch; judge it in full precision before
++                # declaring the model broken (the frozen code raised here on the first such batch).
++                with torch.autocast(device_type='cuda', enabled=False):
++                    loss = F.binary_cross_entropy_with_logits(model(*args).float(), target.float())
++                RUN_STATS['validation_fp32_fallbacks'] += 1
++                if not torch.isfinite(loss):
++                    raise FloatingPointError('nonfinite development loss (also in fp32)')
+             total += float(loss)*len(batch); count += len(batch)
+     model.train()
+     return total/count
+@@ -45,8 +54,11 @@
+     torch.save(obj, temporary); os.replace(temporary, path)
+ 
+ 
+-def engine2_train_phase(name, data, config, out, deadline, device):
++def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
++    resume = resume or {}
+     recipe = config[name]; seed = int(recipe['seed'])
++    RUN_STATS.update(forward_overflow_batches=0, validation_fp32_fallbacks=0)   # per-phase counters
++    resumed_step = 0
+     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+     rng = np.random.default_rng(seed)
+     model = FPNet(data['n_bits'], d=config['width'], layers=config['layers'], heads=config['heads']).to(device)
+@@ -58,7 +70,18 @@
+     validation_rows = engine2_sample_rows(data, 'dev', config['validation_queries'], np.random.default_rng(seed+991))
+     assert np.all(data['structure_roles'][data['meta']['iid'][validation_rows]] == 2)
+     initial = engine2_validate(model, data, validation_rows, recipe['merge_probability'], seed+37, device)
+-    best = float('inf'); selected_step = 0; steps = 0; started = time.monotonic()
++    if name in resume:   # finish from an own earlier checkpoint of this phase; it holds no optimizer state
++        saved = torch.load(resume[name], map_location='cpu', weights_only=True)
++        if (saved['phase'] != name or saved['fp_bits_sha256'] != own_sha(data['root']/'fp_bits.npy')
++                or saved['architecture']['nbits'] != data['n_bits']
++                or any(saved['architecture'][k] != config[c] for k, c in (('d', 'width'), ('layers', 'layers'), ('heads', 'heads')))):
++            raise ValueError('warm-start checkpoint does not match this phase, preparation or architecture')
++        model.load_state_dict(saved['state_dict']); resumed_step = int(saved['optimizer_step'])
++        shutil.copy2(resume[name], out/(name+'.pt'))
++        print(json.dumps({'phase': name, 'warm_start': str(resume[name]), 'step': resumed_step,
++                          'dev_bce_of_checkpoint': saved['dev_bce']}), flush=True)
++    best = float('inf'); selected_step = 0; steps = resumed_step; started = time.monotonic()
++    skipped = 0; consecutive_skips = 0; last_log = started
+     phase_deadline = min(deadline, started+recipe['max_seconds'])
+     checkpoint = out/(name+'.pt')
+     while steps < recipe['steps'] and time.monotonic() < phase_deadline-30:
+@@ -76,15 +99,30 @@
+         with torch.autocast(device_type='cuda', dtype=torch.float16):
+             loss = F.binary_cross_entropy_with_logits(model(*inputs), target)
+         if not torch.isfinite(loss):
+-            raise FloatingPointError('nonfinite FP training loss')
++            # Claude 05-12: a forward overflow on one fp16 batch is not divergence; skip the batch like an overflowed
++            # backward. Only a run of MAX_CONSECUTIVE_SKIPS nonfinite steps of either kind is fatal.
++            skipped += 1; consecutive_skips += 1; RUN_STATS['forward_overflow_batches'] += 1
++            if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
++                raise FloatingPointError('nonfinite FP training loss in %d consecutive steps' % consecutive_skips)
++            continue
+         scaler.scale(loss).backward(); scaler.unscale_(optimizer)
+         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+         if not torch.isfinite(norm):
+-            raise FloatingPointError('nonfinite gradient')
++            # Normal in fp16: the backward pass overflowed at the current loss scale. scaler.step skips this
++            # step and scaler.update halves the scale. Only a run of skipped steps is fatal. (The first campaign
++            # of 05-12 stopped on the old raise at step ~19,100, one growth interval after the scale reached 2**25.)
++            skipped += 1; consecutive_skips += 1
++            if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
++                raise FloatingPointError('nonfinite gradient in %d consecutive steps' % consecutive_skips)
++        else:
++            consecutive_skips = 0
+         scaler.step(optimizer); scaler.update(); steps += 1
+         if steps % 100 == 0:
+-            print(json.dumps({'phase': name, 'step': steps, 'loss': float(loss),
+-                              'seconds': time.monotonic()-started}), flush=True)
++            now = time.monotonic()
++            print(json.dumps({'phase': name, 'step': steps, 'loss': float(loss), 'lr': optimizer.param_groups[0]['lr'],
++                              'skipped': skipped, 'loss_scale': scaler.get_scale(),
++                              'seconds_per_100_steps': round(now-last_log, 1)}), flush=True)
++            last_log = now
+         if steps % config['validation_every'] == 0:
+             value = engine2_validate(model, data, validation_rows, recipe['merge_probability'], seed+37, device)
+             if value < best:
+@@ -102,6 +140,7 @@
+     result = {'phase': name, 'artifact_state': 'TRAINED_UNPROMOTED', 'seed': seed,
+               'steps': steps, 'selected_step': selected_step, 'dev_bce': best,
+               'initial_dev_bce': initial, 'final_dev_bce': final,
++              'overflowed_steps_skipped': skipped, 'forward_overflow_batches': RUN_STATS['forward_overflow_batches'], 'validation_fp32_fallbacks': RUN_STATS['validation_fp32_fallbacks'], 'final_loss_scale': scaler.get_scale(), 'resumed_from_step': resumed_step,
+               'checkpoint_sha256': own_sha(checkpoint), 'seconds': time.monotonic()-started,
+               'holdout_evaluated': False, 'upstream_checkpoint_loaded': False}
+     own_write(out/(name+'_training.json'), result)
+@@ -115,6 +154,8 @@
+     parser.add_argument('--prepared', required=True, type=Path)
+     parser.add_argument('--out', required=True, type=Path)
+     parser.add_argument('--config', required=True, type=Path)
++    parser.add_argument('--warm-start', action='append', default=[], metavar='PHASE=PATH',
++                        help='finish PHASE from an own earlier checkpoint of that same phase')
+     args = parser.parse_args()
+     import importlib.util
+     if importlib.util.find_spec('pandas') is not None:
+@@ -127,6 +168,7 @@
+     deadline = started+cfg['gpu_campaign_limit_seconds']-1200
+     args.out.mkdir(parents=True, exist_ok=True)
+     data = engine2_load_prepared(args.prepared, verify=True)
++    warm = dict(item.split('=', 1) for item in args.warm_start)
+     if cfg['split_salt'] != data['receipt']['split_salt']:
+         raise ValueError('configuration and prepared roles differ')
+     np.save(args.out/'bit_prior.npy', data['bit_prior'], allow_pickle=False)
+@@ -134,13 +176,18 @@
+     shutil.copy2(args.config, args.out/'config.json')
+     own_write(args.out/'feature_schema.json', {'version': 1, 'features': FEATURE_NAMES,
+                                              'fp_bits_sha256': own_sha(args.prepared/'fp_bits.npy')})
+-    results = []
++    results = []; failed = []
+     for phase in ('single', 'merged'):
+-        results.append(engine2_train_phase(phase, data, cfg, args.out, deadline, 'cuda'))
++        try:
++            results.append(engine2_train_phase(phase, data, cfg, args.out, deadline, 'cuda', warm))
++        except Exception as error:   # one failed phase must not take the other checkpoint and the report down
++            failed.append({'phase': phase, 'error': repr(error)[:300], 'seconds': time.monotonic()-started})
++            print(json.dumps({'phase': phase, 'artifact_state': 'PHASE_FAILED', **failed[-1]}), flush=True)
+     root = Path(__file__).parent
+     source_files = [Path(__file__), root/'runtime_contract.py', root/'vendor/fpmodel.py']
+     source_files += sorted((root/'recovered_prepare').glob('*.py'))
+-    report = {'state': 'FP_MODELS_TRAINED_UNPROMOTED', 'models': results,
++    report = {'state': 'FP_MODELS_TRAINED_UNPROMOTED' if not failed else 'FP_PHASE_FAILED', 'models': results,
++              'failed_phases': failed,
+               'seconds': time.monotonic()-started,
+               'remaining_campaign_seconds': max(0, cfg['gpu_campaign_limit_seconds']-(time.monotonic()-started)),
+               'torch': torch.__version__, 'cuda': torch.version.cuda,

@@ -1,0 +1,56 @@
+--- /Users/develuse/Documents/CASMI2026_zcode_20261205/experiments/zcode_engine2_proof_20261205/train_proposal.py	2026-12-05 13:06:26
++++ experiments/engine2_overflow_hardening_20261205/train_proposal_hardened.py	2026-12-05 13:48:34
+@@ -16,6 +16,7 @@
+ from vendor.fpmodel import FPNet
+ 
+ MAX_CONSECUTIVE_SKIPS = 25   # fp16 steps skipped by the GradScaler before a phase is declared broken
++RUN_STATS = {'forward_overflow_batches': 0, 'validation_fp32_fallbacks': 0}   # Claude 05-12 hardening counters
+ 
+ 
+ def engine2_validate(model, data, rows, merge_probability, seed, device):
+@@ -29,7 +30,13 @@
+             with torch.autocast(device_type='cuda', dtype=torch.float16):
+                 loss = F.binary_cross_entropy_with_logits(model(*args), target)
+             if not torch.isfinite(loss):
+-                raise FloatingPointError('nonfinite development loss')
++                # Claude 05-12: fp16 activations can overflow on a single dev batch; judge it in full precision before
++                # declaring the model broken (the frozen code raised here on the first such batch).
++                with torch.autocast(device_type='cuda', enabled=False):
++                    loss = F.binary_cross_entropy_with_logits(model(*args).float(), target.float())
++                RUN_STATS['validation_fp32_fallbacks'] += 1
++                if not torch.isfinite(loss):
++                    raise FloatingPointError('nonfinite development loss (also in fp32)')
+             total += float(loss)*len(batch); count += len(batch)
+     model.train()
+     return total/count
+@@ -50,6 +57,7 @@
+ def engine2_train_phase(name, data, config, out, deadline, device, resume=None):
+     resume = resume or {}
+     recipe = config[name]; seed = int(recipe['seed'])
++    RUN_STATS.update(forward_overflow_batches=0, validation_fp32_fallbacks=0)   # per-phase counters
+     resumed_step = 0
+     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+     rng = np.random.default_rng(seed)
+@@ -91,7 +99,12 @@
+         with torch.autocast(device_type='cuda', dtype=torch.float16):
+             loss = F.binary_cross_entropy_with_logits(model(*inputs), target)
+         if not torch.isfinite(loss):
+-            raise FloatingPointError('nonfinite FP training loss')
++            # Claude 05-12: a forward overflow on one fp16 batch is not divergence; skip the batch like an overflowed
++            # backward. Only a run of MAX_CONSECUTIVE_SKIPS nonfinite steps of either kind is fatal.
++            skipped += 1; consecutive_skips += 1; RUN_STATS['forward_overflow_batches'] += 1
++            if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
++                raise FloatingPointError('nonfinite FP training loss in %d consecutive steps' % consecutive_skips)
++            continue
+         scaler.scale(loss).backward(); scaler.unscale_(optimizer)
+         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
+         if not torch.isfinite(norm):
+@@ -127,7 +140,7 @@
+     result = {'phase': name, 'artifact_state': 'TRAINED_UNPROMOTED', 'seed': seed,
+               'steps': steps, 'selected_step': selected_step, 'dev_bce': best,
+               'initial_dev_bce': initial, 'final_dev_bce': final,
+-              'overflowed_steps_skipped': skipped, 'final_loss_scale': scaler.get_scale(), 'resumed_from_step': resumed_step,
++              'overflowed_steps_skipped': skipped, 'forward_overflow_batches': RUN_STATS['forward_overflow_batches'], 'validation_fp32_fallbacks': RUN_STATS['validation_fp32_fallbacks'], 'final_loss_scale': scaler.get_scale(), 'resumed_from_step': resumed_step,
+               'checkpoint_sha256': own_sha(checkpoint), 'seconds': time.monotonic()-started,
+               'holdout_evaluated': False, 'upstream_checkpoint_loaded': False}
+     own_write(out/(name+'_training.json'), result)
