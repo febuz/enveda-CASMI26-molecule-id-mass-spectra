@@ -41,6 +41,9 @@ def chapter_file(num):
 
 # ---------------------------------------------------------------- 1 registry
 def check_registry(reg, out):
+    nums = [c.name.split('_')[0] for c in chapters()]
+    for n in sorted({x for x in nums if nums.count(x) > 1}):
+        out.append(('warn', 'registry', 'CHAPTER_NUMBERS', f'chapter number {n} is used by {nums.count(n)} files; reference them with an explicit file'))
     for d in reg['definitions']:
         did = d['id']
         if d.get('scope') not in reg['scopes']:
@@ -54,7 +57,8 @@ def check_registry(reg, out):
                 if abs(tot - 1) > 1e-9:
                     out.append(('error', 'registry', did, f'constraint {c!r} violated: sum = {tot}'))
         for ref in d.get('defined_in', []):
-            p = chapter_file(ref['chapter'])
+            # an explicit 'file' disambiguates duplicate chapter numbers (two chapters 128 and 120 exist; Claude 05-12)
+            p = (CH/ref['file']) if ref.get('file') and (CH/ref['file']).is_file() else chapter_file(ref['chapter'])
             if p is None:
                 out.append(('error', 'registry', did, f"chapter {ref['chapter']} not found"))
             elif ref.get('heading') and not re.search(r'^#+\s+' + re.escape(ref['heading']) + r'\s*$', p.read_text(), re.M):

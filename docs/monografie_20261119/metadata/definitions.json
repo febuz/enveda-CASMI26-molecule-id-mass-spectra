@@ -29,14 +29,16 @@
       ],
       "code": [
         {
-          "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
+          "file": "archive/2026-12-05/experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
           "symbol": "rr_of",
-          "pattern": "pl.col('rank') <= 25"
+          "pattern": "pl.col('rank') <= 25",
+          "note": "moved to the archive in 2df161d (same blob)"
         },
         {
-          "file": "experiments/audit_20261119/harness.py",
+          "file": "archive/2026-12-05/experiments/audit_20261119/harness.py",
           "symbol": "rr_of",
-          "pattern": "[:25]"
+          "pattern": "[:25]",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -74,9 +76,10 @@
       ],
       "code": [
         {
-          "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
+          "file": "archive/2026-12-05/experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
           "symbol": "rr_of",
-          "pattern": "group_by(['key', 'cls']).agg(pl.col('rr').mean())"
+          "pattern": "group_by(['key', 'cls']).agg(pl.col('rr').mean())",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -152,14 +155,16 @@
       ],
       "code": [
         {
-          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py",
           "symbol": "W_COMP",
-          "pattern": "W_COMP = {'class1': .25, 'class2': .20, 'class3': .55}"
+          "pattern": "W_COMP = {'class1': .25, 'class2': .20, 'class3': .55}",
+          "note": "moved to the archive in 2df161d (same blob)"
         },
         {
-          "file": "experiments/node2_20261127/s1_dump_eval.py",
+          "file": "archive/2026-12-05/experiments/node2_20261127/s1_dump_eval.py",
           "symbol": "W_COMP",
-          "pattern": "W_COMP = {\"class1\": 0.25, \"class2\": 0.20, \"class3\": 0.55}"
+          "pattern": "W_COMP = {\"class1\": 0.25, \"class2\": 0.20, \"class3\": 0.55}",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -200,9 +205,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py",
           "symbol": "W_C2",
-          "pattern": "W_C2 = {'class1': .25, 'class2': .55, 'class3': .20}"
+          "pattern": "W_C2 = {'class1': .25, 'class2': .55, 'class3': .20}",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -264,9 +270,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
+          "file": "archive/2026-12-05/experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
           "symbol": "paired",
-          "pattern": "rng.choice(byc[k], len(byc[k])).mean()"
+          "pattern": "rng.choice(byc[k], len(byc[k])).mean()",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -356,9 +363,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
+          "file": "archive/2026-12-05/experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
           "symbol": "paired",
-          "pattern": "0 if abs(d2) < 0.003 else int(np.sign(d2))"
+          "pattern": "0 if abs(d2) < 0.003 else int(np.sign(d2))",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -429,9 +437,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
           "symbol": "main",
-          "pattern": "score = 0.40 * _zn(rank) + 0.20 * _zn(_rb) + 0.15 * _zn(_rn) + 0.10 * _zn(_r4b) + 0.15 * _zn(_r4s)"
+          "pattern": "score = 0.40 * _zn(rank) + 0.20 * _zn(_rb) + 0.15 * _zn(_rn) + 0.10 * _zn(_r4b) + 0.15 * _zn(_r4s)",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -486,19 +495,22 @@
       ],
       "code": [
         {
-          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
           "symbol": "main",
-          "pattern": "for _ci in _ord[:150]:"
+          "pattern": "for _ci in _ord[:150]:",
+          "note": "moved to the archive in 2df161d (same blob)"
         },
         {
-          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
           "symbol": "main",
-          "pattern": "_d_tot += a.bio5_w * _v2"
+          "pattern": "_d_tot += a.bio5_w * _v2",
+          "note": "moved to the archive in 2df161d (same blob)"
         },
         {
-          "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
+          "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
           "symbol": "main",
-          "pattern": "_r1 = float(np.clip(2.0 * float(np.dot(_qvec, _cvec)) - 0.35, -1.0, 1.0))"
+          "pattern": "_r1 = float(np.clip(2.0 * float(np.dot(_qvec, _cvec)) - 0.35, -1.0, 1.0))",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -543,9 +555,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v35_iceberg_glacier_20261201/msp_score.py",
+          "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/msp_score.py",
           "symbol": "cosine",
-          "pattern": "def cosine(obs, pred, ppm=10.0, abs_tol=0.01):"
+          "pattern": "def cosine(obs, pred, ppm=10.0, abs_tol=0.01):",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -585,14 +598,16 @@
       ],
       "code": [
         {
-          "file": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py",
+          "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_post_cell.py",
           "symbol": "fused",
-          "pattern": "fused = [a + .5*b + .5*c for a, b, c in zip(zs, zi, zg)]"
+          "pattern": "fused = [a + .5*b + .5*c for a, b, c in zip(zs, zi, zg)]",
+          "note": "moved to the archive in 2df161d (same blob)"
         },
         {
-          "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
+          "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py",
           "symbol": "main",
-          "pattern": "arms = {'ice': (0.5, 0.0), 'gl': (0.0, 0.5), 'ice_gl': (0.5, 0.5)}"
+          "pattern": "arms = {'ice': (0.5, 0.0), 'gl': (0.0, 0.5), 'ice_gl': (0.5, 0.5)}",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -625,9 +640,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py",
+          "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/make_driver_v28b.py",
           "symbol": "cas9_rescore",
-          "pattern": "fused = z(s_fp[idx][ok]) + 1.0*z(c[ok])"
+          "pattern": "fused = z(s_fp[idx][ok]) + 1.0*z(c[ok])",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -664,9 +680,10 @@
       ],
       "code": [
         {
-          "file": "experiments/v32_class2_probes_20261201/output_bound.py",
+          "file": "archive/2026-12-05/experiments/v32_class2_probes_20261201/output_bound.py",
           "symbol": "compare",
-          "pattern": "'bound_public': round(sum(ms[:N_PUB])/N_PUB + 0.001, 4)"
+          "pattern": "'bound_public': round(sum(ms[:N_PUB])/N_PUB + 0.001, 4)",
+          "note": "moved to the archive in 2df161d (same blob)"
         }
       ],
       "keywords": [
@@ -694,7 +711,8 @@
       "defined_in": [
         {
           "chapter": "128",
-          "heading": "Versienummers als scoredrempel"
+          "heading": "Versienummers als scoredrempel",
+          "file": "128_notatie_definities_en_de_koppeling_theorie_code.md"
         }
       ],
       "code": [

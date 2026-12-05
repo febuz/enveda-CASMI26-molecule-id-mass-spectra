@@ -1,315 +1,169 @@
 {
  "what": "paper_lint report (report only; nothing rewritten)",
- "utc": "2026-12-05T13:40:39.911359+00:00",
- "git_head": "7cdf7dc9d4dabfa5824235258e6580a5b13ff957",
- "chapters": 112,
+ "utc": "2026-12-05T14:25:22.618993+00:00",
+ "git_head": "319ddc18e2fc246e7133db46d1f5cbd2a3d592ac",
+ "chapters": 115,
  "definitions": 18,
  "score_claims_checked": 125,
  "delta_claims_checked": 4,
  "official_versions": 56,
  "commit_refs_checked": 38,
- "chapter_refs_checked": 407,
+ "chapter_refs_checked": 420,
  "counts": {
-  "error": 32,
-  "warn": 0,
+  "error": 0,
+  "warn": 2,
   "info": 0
  },
  "findings": [
   {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "RR25",
-   "msg": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "RR25",
-   "msg": "experiments/audit_20261119/harness.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "MRR25",
-   "msg": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "W_COMP",
-   "msg": "experiments/v35_iceberg_glacier_20261201/v35_eval.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "W_COMP",
-   "msg": "experiments/node2_20261127/s1_dump_eval.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "W_C2",
-   "msg": "experiments/v35_iceberg_glacier_20261201/v35_eval.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "BOOT_STRAT",
-   "msg": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "R_C2",
-   "msg": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "E5",
-   "msg": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "BIO5",
-   "msg": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "BIO5",
-   "msg": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "BIO5",
-   "msg": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "MSP_COS",
-   "msg": "experiments/v35_iceberg_glacier_20261201/msp_score.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "ICEGL_FUSION",
-   "msg": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "ICEGL_FUSION",
-   "msg": "experiments/v35_iceberg_glacier_20261201/v35_eval.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "CAS9_X7",
-   "msg": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py missing"
-  },
-  {
-   "level": "error",
-   "check": "code_anchor",
-   "where": "OUTPUT_BOUND",
-   "msg": "experiments/v32_class2_probes_20261201/output_bound.py missing"
-  },
-  {
-   "level": "error",
+   "level": "warn",
    "check": "registry",
-   "where": "VERSION_RULE",
-   "msg": "heading 'Versienummers als scoredrempel' not in 128_bio5_metacyc_en_dagelijkse_bewijsvoering.md"
+   "where": "CHAPTER_NUMBERS",
+   "msg": "chapter number 120 is used by 2 files; reference them with an explicit file"
   },
   {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "111_categorie_classifiers_kwantisatie_en:3",
-   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "115_een_voorwaarts_model_dat_werkt.md:17",
-   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "115_een_voorwaarts_model_dat_werkt.md:19",
-   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "115_een_voorwaarts_model_dat_werkt.md:305",
-   "msg": "hoofdstuk 113 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:8",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:64",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:163",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:169",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
-   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
-   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "123_cas9_literatuur_methodiek_en_toetsla:304",
-   "msg": "hoofdstuk 122 does not exist in hoofdstukken/"
-  },
-  {
-   "level": "error",
-   "check": "chapter_refs",
-   "where": "40_verwant_werk.md:45",
-   "msg": "hoofdstuk 121 does not exist in hoofdstukken/"
+   "level": "warn",
+   "check": "registry",
+   "where": "CHAPTER_NUMBERS",
+   "msg": "chapter number 128 is used by 2 files; reference them with an explicit file"
   }
  ],
  "anchors": {
   "RR25": [
    {
-    "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
-    "unresolved": true
+    "line": 42,
+    "blob_sha": "dde731466d6334990b148d5db99520d1c7278bf3",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/hybrid_campaign_20261123/hx00b_rk_leak.py"
    },
    {
-    "file": "experiments/audit_20261119/harness.py",
-    "unresolved": true
+    "line": 57,
+    "blob_sha": "c138a1d19b7c3e6ff2b6e69530a5c495da1d2800",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/audit_20261119/harness.py"
    }
   ],
   "MRR25": [
    {
-    "file": "experiments/hybrid_campaign_20261123/hx00b_rk_leak.py",
-    "unresolved": true
+    "line": 43,
+    "blob_sha": "dde731466d6334990b148d5db99520d1c7278bf3",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/hybrid_campaign_20261123/hx00b_rk_leak.py"
    }
   ],
   "LB_RES": [],
   "W_COMP": [
    {
-    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-    "unresolved": true
+    "line": 12,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py"
    },
    {
-    "file": "experiments/node2_20261127/s1_dump_eval.py",
-    "unresolved": true
+    "line": 40,
+    "blob_sha": "289f91ecce3ac8b60140a485a199b8e06397f85e",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/node2_20261127/s1_dump_eval.py"
    }
   ],
   "W_C2": [
    {
-    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-    "unresolved": true
+    "line": 12,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py"
    }
   ],
   "W_MIX_V1": [],
   "BOOT_STRAT": [
    {
-    "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
-    "unresolved": true
+    "line": 110,
+    "blob_sha": "7c820ef1ef30e387c63094f49c11c3ee2e8e0794",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v33_bio5_m23_20261201/v33_bio5_probe.py"
    }
   ],
   "BOOT_ID": [],
   "R_F": [],
   "R_C2": [
    {
-    "file": "experiments/v33_bio5_m23_20261201/v33_bio5_probe.py",
-    "unresolved": true
+    "line": 116,
+    "blob_sha": "7c820ef1ef30e387c63094f49c11c3ee2e8e0794",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v33_bio5_m23_20261201/v33_bio5_probe.py"
    }
   ],
   "KAPPA_BIO": [],
   "E5": [
    {
-    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-    "unresolved": true
+    "line": 455,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
    }
   ],
   "BIO5": [
    {
-    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-    "unresolved": true
+    "line": 471,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
    },
    {
-    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-    "unresolved": true
+    "line": 487,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
    },
    {
-    "file": "experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py",
-    "unresolved": true
+    "line": 480,
+    "blob_sha": "57ef585130971b0b385901a0a02ed757bf654bf7",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/casmi_final_v28b.py"
    }
   ],
   "MSP_COS": [
    {
-    "file": "experiments/v35_iceberg_glacier_20261201/msp_score.py",
-    "unresolved": true
+    "line": 10,
+    "blob_sha": "ab0bad26118e221ac9ad0104f6e90d910f29f1c4",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/msp_score.py"
    }
   ],
   "ICEGL_FUSION": [
    {
-    "file": "experiments/v35_iceberg_glacier_20261201/v35_post_cell.py",
-    "unresolved": true
+    "line": 158,
+    "blob_sha": "dd10d954bfce6ff5136e08e97ffd1e8e8a10feaf",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_post_cell.py"
    },
    {
-    "file": "experiments/v35_iceberg_glacier_20261201/v35_eval.py",
-    "unresolved": true
+    "line": 38,
+    "blob_sha": "4de40d498a9aace1ef5412edace271b87afd7b3f",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v35_iceberg_glacier_20261201/v35_eval.py"
    }
   ],
   "CAS9_X7": [
    {
-    "file": "experiments/v28b_cas9_x7_20261201/make_driver_v28b.py",
-    "unresolved": true
+    "line": 38,
+    "blob_sha": "cef8abc2c46043b95ecd4999301f81fecd2013ea",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v28b_cas9_x7_20261201/make_driver_v28b.py"
    }
   ],
   "OUTPUT_BOUND": [
    {
-    "file": "experiments/v32_class2_probes_20261201/output_bound.py",
-    "unresolved": true
+    "line": 50,
+    "blob_sha": "1073e59cedb495a4df7c91a32cc196dd0c06de15",
+    "committed": true,
+    "file": "archive/2026-12-05/experiments/v32_class2_probes_20261201/output_bound.py"
    }
   ],
   "VERSION_RULE": [
    {
-    "line": 200,
-    "blob_sha": "HEAD:docs/monografie_20261119/paper_lint.py",
+    "line": 204,
+    "blob_sha": "a287ce7d276898ba0303838562515f2d925933c9",
     "committed": true,
     "file": "docs/monografie_20261119/paper_lint.py"
    }
