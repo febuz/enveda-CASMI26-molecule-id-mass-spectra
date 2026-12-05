@@ -20,8 +20,14 @@ ICEBERG and GLACIER with the allowlisted MassSpecGym weights already run on GPU,
 
 The atlas carries predictions from NIST'23-trained weights, a far larger training library, and it runs on CPU.
 
-## Retrieval (`atlas_lib.py`, retrieval kernel)
-* Public endpoint only: `download_mgf?formula&adduct&model`, with model `iceberg` and model `glacier`.
+## Retrieval (`atlas_lib.py`, `atlas_fetch.py`, retrieval kernel)
+* Amended 05-12, before any similarity existed. The sizing pilot showed that per-formula `download_mgf` files are
+  5–540 MB each (~250 GB for 670 pairs × 2 models), which is too heavy for the server and for storage.
+* Retrieval therefore goes per structure: `/api/query_smiles?smiles&adduct&model`. This is the open-source webui's own
+  lookup (rogerwwww/iceberg-atlas-webui, MIT, `webui/app.py`).
+  * The server canonicalises via InChI and matches the InChIKey first block, so the lookup is stereo-agnostic.
+  * It returns every collision energy, in eV.
+  * A 403 means the structure is in the restricted NIST atlas; this is recorded and never requested further.
 * One connection, sequential, a fixed delay, a generic user agent, and at most 3 attempts on 429/5xx.
 * Pairs: the molecular formulas of the V39s top-25 candidates, with each molecule's atlas adduct.
 * Exact raw bytes are kept (gzip), with sha256, UTC, response headers and counts.
@@ -34,8 +40,7 @@ The atlas carries predictions from NIST'23-trained weights, a far larger trainin
   * no served adduct: abstain.
 * **Query:** the views with that adduct, in file order, at most 4. Peaks above precursor m/z + 0.5 are dropped.
 * **Prediction:**
-  * all atlas spectra whose InChIKey first block equals the candidate's plain key (stereo removed) or its metric key
-    (stereo removed + tautomer-canonical);
+  * the per-structure answer for the candidate SMILES, all collision energies;
   * each spectrum is normalised to max 1, then merged over collision energies by summing at m/z rounded to 4 decimals.
 
   No energy is selected. NCE and eV are not compared.

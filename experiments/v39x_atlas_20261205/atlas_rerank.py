@@ -4,14 +4,14 @@ After the main driver wrote WORK/{submission.csv, molecule_detail.jsonl, submiss
   1. Atlas adduct per molecule from the CURRENT test parquet: the first view's adduct if the atlas serves it ([M+H]+/[M-H]-),
      else the first served adduct in file order; none -> abstain (engine list = main list).
   2. Query = the views with that adduct (file order, at most 4); peaks above precursor m/z + 0.5 dropped.
-  3. Candidate prediction per model (ICEBERG, GLACIER): every atlas spectrum whose InChIKey first block equals the candidate's
-     plain or metric key, each normalised to max 1, merged over collision energies by summing intensities at m/z rounded to
-     4 decimals. Peaks above the candidate's [M+H]+/[M-H]- m/z + 0.5 dropped.
+  3. Candidate prediction per model (ICEBERG, GLACIER): the /api/query_smiles answer for the candidate SMILES (server-side
+     InChI canonicalisation, InChIKey first-block match), every collision energy normalised to max 1 and merged by summing
+     intensities at m/z rounded to 4 decimals. Peaks above the candidate's [M+H]+/[M-H]- m/z + 0.5 dropped.
   4. Similarity = greedy cosine, sqrt intensities, |dm| <= 0.01 Da; per model the mean over the query views; candidate score =
      mean over the models that have a prediction.
   5. Scored candidates are reordered by (-score, main rank) WITHIN the positions they already hold; unscored candidates keep
      their main slot. Fewer than 2 scored -> abstain. Then fusion_cell.fuse_bundle (fixed RRF 7804457).
-fp64, CPU, no pandas. Usage: python atlas_rerank.py --test T --work W --atlas DIR_WITH_atlas_receipt.json
+fp64, CPU, no pandas. Usage: python atlas_rerank.py --test T --work W --atlas DIR_WITH_atlas_receipt.json (atlas_fetch.py output)
 """
 from __future__ import annotations
 import argparse, csv, hashlib, json, sys, time
@@ -98,35 +98,28 @@ def identities(smiles, cache):
 
 
 class Atlas:
-    """Loads atlas files lazily; per (formula, adduct, model) a dict key14 -> merged prediction peaks (unprepared)."""
+    """Per-structure store from atlas_fetch.py: (smiles, adduct, model) -> merged prediction {m/z rounded to 4 dp: summed intensity}."""
     def __init__(self, root: Path):
         self.root = root; rec = json.loads((root/'atlas_receipt.json').read_text())
-        self.files = {(r['formula'], r['adduct'], r['model']): r for r in rec['files'] if r.get('status') == 'ok'}
-        self.cache, self.loaded = {}, {}
+        self.files = {(r['smiles'], r['adduct'], r['model']): r for r in rec['files'] if r.get('status') == 'ok' and r.get('file')}
+        self.loaded = {}
 
-    def predictions(self, formula, adduct, model):
-        key = (formula, adduct, model)
-        if key not in self.cache:
-            r = self.files.get(key); merged = {}
-            if r is not None:
-                path = self.root/r['file']
-                import gzip
-                raw = gzip.decompress(path.read_bytes())
-                if hashlib.sha256(raw).hexdigest() != r['sha256']:
-                    raise ValueError(f'atlas bytes differ from the receipt: {r["file"]}')
-                self.loaded[r['file']] = r['sha256']
-                for meta, peaks in atlas_lib.parse_mgf(path):
-                    k = meta.get('INCHIKEY', '')[:14]
-                    if not k or not peaks:
-                        continue
-                    top = max(p[1] for p in peaks)
-                    if top <= 0:
-                        continue
-                    acc = merged.setdefault(k, {})
-                    for mz, it in peaks:
-                        acc[round(mz, 4)] = acc.get(round(mz, 4), 0.0) + it/top
-            self.cache[key] = merged
-        return self.cache[key]
+    def prediction(self, smiles, adduct, model):
+        r = self.files.get((smiles, adduct, model))
+        if r is None:
+            return None
+        import gzip
+        body = gzip.decompress((self.root/r['file']).read_bytes())
+        if hashlib.sha256(body).hexdigest() != r['sha256']:
+            raise ValueError(f'atlas bytes differ from the receipt: {r["file"]}')
+        self.loaded[r['file']] = r['sha256']; merged = {}
+        for _ce, peaks in atlas_lib.parse_query(body):   # every collision energy; none is selected
+            top = max((x[1] for x in peaks), default=0.0)
+            if top <= 0:
+                continue
+            for mz, it in peaks:
+                merged[round(mz, 4)] = merged.get(round(mz, 4), 0.0) + it/top
+        return merged or None
 
 
 def main(argv=None):
@@ -137,7 +130,7 @@ def main(argv=None):
     detail = [json.loads(l) for l in (work/'molecule_detail.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
     queries = read_queries(a.test); cache = {}
     st = {'molecules': len(detail), 'reranked': 0, 'abstain_no_served_adduct': 0, 'abstain_lt2_scored': 0, 'candidates': 0,
-          'candidates_scored': 0, 'scored_by_model': {m: 0 for m in atlas_lib.MODELS}, 'unparsed': 0, 'formula_file_missing': 0,
+          'candidates_scored': 0, 'scored_by_model': {m: 0 for m in atlas_lib.MODELS}, 'unparsed': 0,
           'atlas_top1_differs': 0, 'order_changed': 0}
     rows = []
     for d in detail:
@@ -152,10 +145,7 @@ def main(argv=None):
             ion = ident['mass'] + (PROTON if q['adduct'] == '[M+H]+' else -PROTON)
             per_model = []
             for model in atlas_lib.MODELS:
-                if (ident['formula'], q['adduct'], model) not in atlas.files:
-                    st['formula_file_missing'] += model == atlas_lib.MODELS[0]; continue
-                preds = atlas.predictions(ident['formula'], q['adduct'], model)
-                pk = preds.get(ident['plain']) or preds.get(ident['metric'])
+                pk = atlas.prediction(smi, q['adduct'], model)
                 if not pk:
                     continue
                 c = prep(list(pk.keys()), list(pk.values()), ion + 0.5)
