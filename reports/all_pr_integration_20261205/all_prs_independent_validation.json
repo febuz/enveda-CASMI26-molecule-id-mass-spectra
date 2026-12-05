@@ -1,0 +1,4428 @@
+{
+  "created_utc": "2026-12-05T11:18:33.620668+00:00",
+  "root": "/Users/develuse/Documents/CASMI2026_all_prs_20261205",
+  "baseline": "15d814de206647dd4be18d796d1ebf3565a77c95",
+  "head": "eb8e3c36a7001d79dbfd18a81526c60fe17b2369",
+  "end_head": "eb8e3c36a7001d79dbfd18a81526c60fe17b2369",
+  "worktree_status_before": "?? .claude/\n",
+  "worktree_status_after": "?? .claude/\n",
+  "scope": "independent stdlib source/evidence structural validation only; no model execution, GPU rerun, dataset access, scientific quality or official score refresh",
+  "changed_file_count": 939,
+  "python_files": [
+    {
+      "path": "docs/monografie_20261119/build_monografie.py",
+      "sha256": "fc2b2b46547d6f0ac36987e9340d74f438b93cd58f814e0d6d12ae6e5e6ffee9",
+      "syntax": "passed",
+      "changed_top_level_symbols": [
+        "add_chapter"
+      ],
+      "old_symbol_count": 15,
+      "new_symbol_count": 15,
+      "module_ast_changed": true
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/build_notebooks.py",
+      "sha256": "487fa4de630ce6d6aca057e9138c92813289c592686d3c60f52328939749f54a",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "cell",
+        "build"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/contracts.py",
+      "sha256": "0a7a97c22e916adb898245d70b3b6f65896bfbb6db86fec128b983fd26652a2a",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/rebuild_massbank.py",
+      "sha256": "f41a122faf02435deb6989291a00ff29e45080f2f0edba6716de2a5f4df8ba4f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "parse_record",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/runtime.py",
+      "sha256": "42edcc641a6e7a32db4cae1a2783c0dd74feafb698531ca3663fdbfcbc69e090",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "digest",
+        "metric_key",
+        "spectral_cosine",
+        "Assets",
+        "VirtualTier",
+        "SpectralLibraries",
+        "FoldSafeFP",
+        "rank_fusion",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/validate_panel.py",
+      "sha256": "16aece45c7a8e2da1cb8162607b857d05cc4cb1eee2af953745d079fda505137",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "audit_panel"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/vendor/casmi/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/vendor/casmi/chem.py",
+      "sha256": "99474f23d8a67040b0c0f8c70e73592a6f7f656f50103e350ca473451e2169f1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "_ad",
+        "adduct_index",
+        "neutral_mass",
+        "precursor_mz_from_mass",
+        "adduct_delta",
+        "parse_formula",
+        "formula_mass",
+        "formula_string",
+        "_rdkit",
+        "score_key",
+        "raw_key",
+        "standardize_smiles",
+        "mol_props",
+        "_fp_gens",
+        "raw_fingerprint",
+        "struct_record",
+        "tanimoto_matrix"
+      ]
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/vendor/casmi/fpnet.py",
+      "sha256": "0ea6e372d1f045a877d350234c2ccf5d93fdd98cb23bd4c22376bf7e99547608",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "prep_peaks",
+        "SinEmb",
+        "Block",
+        "FPNet",
+        "collate",
+        "unpack_gpu",
+        "autocast_dtype",
+        "save_ckpt",
+        "load_model",
+        "ModelBank"
+      ]
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/build.py",
+      "sha256": "1a37d963c188f8e8050486aac80034c93b6b30cf505c18ea038dd178c56893e9",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/collect.py",
+      "sha256": "ba305a728be22b2d8aa98f97f992f9e2be2931eee6c877136206b3ddeabce989",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/retrieve.py",
+      "sha256": "646d179f2bf51eecf06cea767c1aa61d492bd8f8d4245a3e7cc73688dff69cec",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "atlas_retrieve_file",
+        "atlas_retrieval_main"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/check_vectorization.py",
+      "sha256": "b4bd441c1d57564b2ceac286f84403fee71aa98b281388fb9b56e9a28416e2aa",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/c1_residual_20261201/evaluate_increment.py",
+      "sha256": "eeb39eee4bcc014a2e2258c870274469ee8108f69850d32098c59afcdff2faef",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "evaluate_increment"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/numeric_parity.py",
+      "sha256": "91c7484717a6ac556895766c8ee115d85b0ff31eadf8ec6268afeba6e8445ecd",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/prepare.py",
+      "sha256": "95ac464d7b1dbf78bc98a94fb4a9a5565fc66089f4860f5fcb6ab730c9f8e2d3",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "sha",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/residual.py",
+      "sha256": "8fcdefc068e8a8b34b3908fed68442230ad678eb293a76c3f96aa3caf9307eb2",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "group_indices",
+        "identity_fold",
+        "attach_sidecar",
+        "feature_matrix",
+        "apply_c1_residual",
+        "query_metrics"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/test_bootstrap.py",
+      "sha256": "aef26b2944568d508bf5cf87791c98dcce6d4e06ae6eb2e1e6958c545dbf6070",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "BootstrapSafety"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/test_pipeline.py",
+      "sha256": "95221628420fd4d86bc0855e3d2a4ab353deed2813b62a4281f9d0cf3c8e1d7b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "PipelineSafety"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/test_residual.py",
+      "sha256": "d54905c3fce5db4d3a7410f97b76852b182080fa6f527d0e5ab9ad1cc0a638d8",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "fixture",
+        "ResidualSafety"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/test_ties.py",
+      "sha256": "16c57bb0ebd7a97f89a563c9f9f63089c625afa2221a438d3144d217e0d77b3d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "TieSafety"
+      ]
+    },
+    {
+      "path": "experiments/c1_residual_20261201/train.py",
+      "sha256": "a973d30595ee071a4a02bc71567a436be18ecffa386878fc08b63607868a2992",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "fit",
+        "metrics_with_universe",
+        "compare",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/archive.py",
+      "sha256": "d487b0e496028bd4981ea611221b80dd8ae55fd3f7775d673e76f8784aff4d09",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/bootstrap.py",
+      "sha256": "8ab740708eaca5fe17968b4bec9ffdcd48e57fee82f0ff323f78f15c573421ca",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/collect_gpu_parity.py",
+      "sha256": "1a49c30c02ae0c028085a32bf4746aa82290cc0dc51f62d4b6cde09a00ca4f20",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/enable_torch.py",
+      "sha256": "759b3f8a1d26a600e076ddbe64da7fb1a0e8368cdadb1db1d29fdf13c9f6c0fd",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/features.py",
+      "sha256": "4addfb9bb6e24ce9c937652a3a6a66b11180fa0c84d38dde4ce57ab5a609019a",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "xce_molecule",
+        "xce_identity",
+        "xce_graph",
+        "xce_peak_record"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/fetch_inputs.py",
+      "sha256": "2a2964f2980c18c473985fb5843324a0f818c84684fdcf210383136cbc035cb8",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/fixtures.py",
+      "sha256": "ca371be44f65eb358c2d960058321fdcfe8d03a8c49fb033bb22037e2210bc3f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "xce_run_fixtures"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/gpu_pipeline.py",
+      "sha256": "de067eef438f089c586e04cb8d8563f8aeea5a42377844f4391eaf7879d4521f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/model.py",
+      "sha256": "49362365e842f7668936999715f18a41df4deee1e63e6244464359251bc5acf6",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "XCEAttention",
+        "XCEBlock",
+        "CrossIsomerRanker"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/parity.py",
+      "sha256": "026c26a148a7c0511a8de15ce1921492c914626953fecf98e3e3b6ad5ebf33d7",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/prepare.py",
+      "sha256": "3d85dc4a9136692f6d7d6cdd00adc3ba79e126cd38f7840ebd43ed67f567b8ef",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "xce_prepare_data"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/queue_gpu_parity.py",
+      "sha256": "0045a640f46d06ad6a160ff45ede8264983271998a41ffd268b614dbd0c31f94",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/resume_campaign.py",
+      "sha256": "7e3180b401d6621f352f199b822eadd56e50ffc42dd158cdd96da1af4af86719",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/run_campaign.py",
+      "sha256": "7290c8154fde732d058114f9747d54e507861e900917fb2ea8283c959fcb1346",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "xce_colab_call",
+        "xce_remote_code",
+        "xce_wait_download",
+        "xce_campaign"
+      ]
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/summarize.py",
+      "sha256": "44d795f4ddf56ee0bae68924845da5348f4be06ad58454b9f8bd803da6642fdb",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/train.py",
+      "sha256": "431daae68e7739b3cce9196b0de2d24ec2a54bb141b3d4bc9b1aaf819f74b0a6",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "xce_collate_queries",
+        "xce_train_arm",
+        "xce_evaluate_model",
+        "xce_paired_interval",
+        "xce_train_main"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/controller.py",
+      "sha256": "a78a6d927f03d73eae454242df7596812c3630e38f1aadd38122b418b1f76638",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "write_json",
+        "due_phase",
+        "command",
+        "checked_artifacts",
+        "query_submissions",
+        "verify_submission_refs",
+        "existing_daily_refs",
+        "stop_worker",
+        "tick",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/inspect_metacyc.py",
+      "sha256": "e461309ef930f0424239d5fda8ac5fb910fb4bef93c4ff70568d3379e8142d7d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "inspect_metacyc"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/m4_split_audit.py",
+      "sha256": "627db6077d01c95b72ee1ba7ede6bdd5afc2b762fca59268d94a56548bdb1c11",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/metacyc_overlap.py",
+      "sha256": "54356a78c1ac125f0882a05efcaee895f5ba5682064c3ed8acfa3b657257521f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "normalize_record",
+        "metacyc_overlap"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/publish_appendix.py",
+      "sha256": "a7654d385951ae70f8f56a93ca77b3f9e2a007c779fdc4cdea1542a3a796b7cc",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "publish_appendix"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/quota_snapshot.py",
+      "sha256": "682213916982b2124e8e2129b549f39c844b1c8b17d0fa61a6ac1d9471e40a2c",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/test_controller.py",
+      "sha256": "5454b76fe845b7ba435c4f0e972a7b1501744798142f30d548d2a4827cd60bc1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "DailySafety"
+      ]
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/test_receipts.py",
+      "sha256": "5fc8d5ea00bae6080257814687c87d112ec3d2fad3393ab2ce38eaf97ebea2ad",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "ReceiptSafety"
+      ]
+    },
+    {
+      "path": "experiments/daily_m4_20261202/pathway_prototypes.py",
+      "sha256": "efa3bd3319c00455b0724f88ca6b5df635254930ccba718460207c0bd2c01bc4",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "sha",
+        "endpoint",
+        "summary",
+        "run"
+      ]
+    },
+    {
+      "path": "experiments/daily_m4_20261202/source_snapshot.py",
+      "sha256": "a9d068b9cc808497f5472a9baa05d6815a9aede03df4062d349f8300fff32154",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/daily_m4_20261202/verify_outputs.py",
+      "sha256": "195e88dd49dce6327db462592ffa182219b8b7ae799a7052fefe6aa91e04c559",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/daily_m4_20261203/spectral_bridge.py",
+      "sha256": "bf60ba450f321d68a136c50d0d3ec37bf54852d58b32df69995076b79f3ac910",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "file_hash",
+        "metric_key",
+        "pathway_recall",
+        "m4_spectral_bridge"
+      ]
+    },
+    {
+      "path": "experiments/daily_m4_20261203/verify_readback.py",
+      "sha256": "06e4083e5612ccd1663dc4cf95f422a24c88636cfbb168293952afa229d4ec95",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/decision_layer_20261201/build_contract_notebook.py",
+      "sha256": "4bdec85a4f9ed0fb360872442fc87bc30070d05cca4c7e68f073af4297b1f2e3",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/decision_layer_20261201/cascade.py",
+      "sha256": "f0064b72c29d7b38124ae875bd41ef48d5f5b6f71eb189d7e97c13e1a8ea387b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "certify_exit",
+        "exit_allowed",
+        "run_cascade",
+        "choose_heavy_model",
+        "exit_fingerprint"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/cli.py",
+      "sha256": "8737af608c4329fa7473ca0b22d9606ed797e20ad66daf1a033c151742a2b2fe",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "decision_cli"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/colab_audit.py",
+      "sha256": "ee55af6422a97155aa5392d27efe666cf2ecc1179a59b425550855b118652522",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "catnet_decision_audit"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/decision_layer.py",
+      "sha256": "4274cfcf1c51589ac8e927b042c4f555a9486fc2202053bbdd967641671a48d6",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "probability_problem",
+        "identity_partition",
+        "exact_error_upper",
+        "fit_policy",
+        "Decision",
+        "decide",
+        "candidate_plan",
+        "score_in_order",
+        "decision_json",
+        "policy_fingerprint"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/fetch_catnet_contract.py",
+      "sha256": "35143ab7ea340c303a26d5e58d3ad66dcde6af7cc12323aacc4d0680f5a39755",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/decision_layer_20261201/jev_adapter.py",
+      "sha256": "7c614bdaa60e16971dd6a353099f4ff0f9c36bc4b5744c3f632abb2e9fa87ed9",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "jev_research_request",
+        "decode_jev_replay"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/run_colab.py",
+      "sha256": "0d9cb984bfc4a968d397a2cb5184d41795a9c2f8c24ec1d9492d624209630468",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "colab_command"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/stage_catnet.py",
+      "sha256": "195fb7f71df604293c5e9a050728bb0f6fbe8c6a406ea36f2359d1f86d576f91",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "stage_catnet"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/test_cascade.py",
+      "sha256": "49e6b66b9a16ce6da1063ba9fc820bf57ad375ba05dc08107d26951392066691",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "CascadeContracts"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/test_decision.py",
+      "sha256": "825c4d394ed0f8ad26214b43557b4c457e329a728e3a1dbce6a8c3cc10f93882",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "taxonomy_rows",
+        "DecisionContracts"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/test_hardening.py",
+      "sha256": "f12ebcc4a039d702f2e418e695a1686f4fac54970e697446268e00384ef16281",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "EvidenceBindingContracts"
+      ]
+    },
+    {
+      "path": "experiments/decision_layer_20261201/test_jev.py",
+      "sha256": "d8309365c56f59de7600ba7817dfbfdefe4de0cfbe1383adf087186458f2ef2c",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "JevReplayContracts"
+      ]
+    },
+    {
+      "path": "experiments/final_notebook/submission_guards.py",
+      "sha256": "c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "file_sha256",
+        "acquire_submit_lock",
+        "load_bus_messages",
+        "_parse_utc",
+        "_matches_candidate",
+        "check_no_duplicate",
+        "check_bus_claim",
+        "detect_builder_agent",
+        "check_builder_ownership",
+        "check_reviewer_separation",
+        "estimate_rerun_from_commit"
+      ]
+    },
+    {
+      "path": "experiments/final_notebook/submit_own.py",
+      "sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
+      "syntax": "passed",
+      "changed_top_level_symbols": [
+        "audit_kernel_output",
+        "find_kernel_metadata",
+        "main",
+        "pass_criteria"
+      ],
+      "old_symbol_count": 3,
+      "new_symbol_count": 5,
+      "module_ast_changed": true
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/archive_colab.py",
+      "sha256": "e1921d3cce57c541f6a0ba0fff42957e8849655df016223c405bdf3c735e6cef",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/collect_kaggle.py",
+      "sha256": "9e17a66f9f725116bef9a0c456b2dfec4474e274f876d0805c28450213bca143",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/compare_reports.py",
+      "sha256": "ee9f8d0e7c07c31f209f61e38e2aaee7300fa8e4cac362d18b1f626069acebba",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/launch_colab.py",
+      "sha256": "312ecaea16aa02785c5bb0c32749e6b84658b2ef159216916baa9647ad4d61a1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/monitor_until_result.py",
+      "sha256": "a635048ea285a7f78397a1d2d9523921b6649edc784f9ec33f658914104db8c5",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/preflight.py",
+      "sha256": "2c9d0b95c67fb85f4508eb6522512bd8e8c3b602db2c696864037642a2f70251",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/verify_archive_colab.py",
+      "sha256": "773cff26defd4168431d31815bec5e305e89053ead38da0797cb8c42b6b92951",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/worker.py",
+      "sha256": "9d77888c50f48dac0e9f8dc34cf7150d006355c122a24bbae4621f0bdab525ff",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "fragment_gpu_features",
+        "fragment_gpu_match",
+        "fragment_gpu_identity",
+        "fragment_gpu_train",
+        "fragment_gpu_evaluate",
+        "fragment_gpu_fixtures",
+        "fragment_gpu_main"
+      ]
+    },
+    {
+      "path": "experiments/fragnnet_own_20261205/prep_mgf.py",
+      "sha256": "4aa13d62d253ef69baec2d2349df7b0ba5bd331edd8c8a018148fa17cabe6442",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "inst_class",
+        "ident",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/capacity_audit.py",
+      "sha256": "83e6266f2210a2d5f818900f9f31dd9d96daa0523e3b39e0faf02416d57a1600",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/guard_proposals_20261205/independent_regression.py",
+      "sha256": "b3e411bdbaee388294ee3e72d1e54fc09e32f7d4022acf3ae758558e6a3b4282",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/audit/rebuild_massbank.py",
+      "sha256": "f41a122faf02435deb6989291a00ff29e45080f2f0edba6716de2a5f4df8ba4f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "parse_record",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/last_slot_20261203/build_v39j.py",
+      "sha256": "a96b7f841b7fe3b6fe4bad26efc97914c23068f3cdc1a09810a03acc8d2680d1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/output_information_colab.py",
+      "sha256": "4a6fb57e948b322fdb05b6188d9f16f7ac4475fe174941991da6bfbadbc80cd9",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/proposed_disclosure_guard.py",
+      "sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "now",
+        "pass_criteria",
+        "find_kernel_metadata",
+        "audit_kernel_output",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/last_slot_20261203/release_v39j.py",
+      "sha256": "3603438dad373224c0b18d868cd8caa918bb036ed8e1de6f1be75a69595e1db3",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/test_disclosure_colab.py",
+      "sha256": "af57c53555164fd42557f5294545d01f805370a8b81c3c307edb24c84c8bb810",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/test_guard_allowlist.py",
+      "sha256": "cd3044be3b7eb4976cfc22bf75324528a0056675a7f1dc373f2d651d3240b028",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/watch_official_result.py",
+      "sha256": "665a9223884467b06de9afb8a422edc575a84897aecb1db5639679bb4c9e4cca",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/watch_release.py",
+      "sha256": "5d7d55b39d78950c605a09507c3357c4da4475f047211c1e6bb5f8148dc4791e",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/last_slot_20261203/watch_v39k2_review.py",
+      "sha256": "f68aff6a77fa3f130bd37ab63a27c45255e38224b7c6ec23cabb7ec15e99676e",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/marina_apply_20261204/apply_and_archive.py",
+      "sha256": "d95a6d2b14d756989764208065f23f5236164b3fbb4f31baf758323aa30d0962",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/marina_apply_20261204/build_notebook.py",
+      "sha256": "3241322c023591eb4cd272cef5385846794991af40ed817735eef2c57b44c976",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/marina_apply_20261204/build_replicator.py",
+      "sha256": "98303a26195f03920a6a508bb235c354cf2d81b5738ed563286e56cc70c00c48",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/marina_apply_20261204/marina_score.py",
+      "sha256": "2b6a818ebc831c6b3e1d5039d9c61ccbbb7e08d80ecaf01de61a0a6b847d70f8",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "marina_identity",
+        "marina_cosine",
+        "marina_order",
+        "marina_apply"
+      ]
+    },
+    {
+      "path": "experiments/marina_apply_20261204/pipeline.py",
+      "sha256": "c7c2376ce2163902f2b2600b8737628b605b837506d6f90c6d913d637084bf2f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "marina_cpu_pipeline"
+      ]
+    },
+    {
+      "path": "experiments/marina_apply_20261204/prepare_asset.py",
+      "sha256": "6a8e212b8343ec09ef12c27f0f90cf810044d327660c028d1bf5fd50137ee71c",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "marina_digest",
+        "marina_prepare_asset"
+      ]
+    },
+    {
+      "path": "experiments/marina_apply_20261204/run_cpu.py",
+      "sha256": "d83eea8e05910db490596ac0632ddf4d8b304becc65216d2b961be938ec2841d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "marina_colab"
+      ]
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/build_contract_notebook.py",
+      "sha256": "6cb99f678d069827b0a92475dd05bbe0c5152dd37013894be1bc994e6e75bb9b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/features.py",
+      "sha256": "fdb3c5f6083400b5e4cda0aba7ff0fc47c246c79c4428cc19a2d3c6f0fc5771f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "weighted_moments",
+        "spectrum_features",
+        "interaction_features"
+      ]
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/gpu_screen.py",
+      "sha256": "cd7ff63debe0514a3b5bd4fe03d6643c0305a250a873d8b7408182512ea36d96",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "rank_metrics",
+        "fit_pairs",
+        "score_delta",
+        "summarize",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/run_colab.py",
+      "sha256": "11a2b46f50c98619433c2b57aca858f5125911c16fc557d272e444f5cb8cc63b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "run"
+      ]
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/stage.py",
+      "sha256": "c5a96a9b8df756b71417c07ecb40e873175d4c9f8a80d8c7ed575827989b0271",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "stage"
+      ]
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/build_contract.py",
+      "sha256": "220d7325feac439ef0bb4440309512502b5e754f79be47b7d06c2bfd6e5c66ef",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/build_train.py",
+      "sha256": "03431975784d0664c4cbfb39c35b4817a7b2c36f41bb859d32e4bd5db8f4e60f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/colab_gpu_proof.py",
+      "sha256": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/monitor_gpu.py",
+      "sha256": "c78597c38dfec2b83c4aeb6d387825ec1fd830c85d9f83696e1f77067f6469cf",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/recovered_prepare/common.py",
+      "sha256": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "own_sha",
+        "own_write",
+        "own_hash",
+        "own_role",
+        "own_structure",
+        "own_peaks",
+        "own_instrument",
+        "own_energy"
+      ]
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/recovered_prepare/prepare.py",
+      "sha256": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "own_prepare"
+      ]
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/runtime_contract.py",
+      "sha256": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "engine2_candidate_features",
+        "engine2_merge_peaks",
+        "engine2_fp_rows",
+        "engine2_load_prepared",
+        "engine2_sample_rows",
+        "engine2_row_batch"
+      ]
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/test_contract.py",
+      "sha256": "6b1a0cc34457da2e4e33659a1dff47e5ddfc29ca21027803ceefe30af31a001d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/train.py",
+      "sha256": "7b792448929257592a42a5902f8a6c0f2abb7cc7f05b78d0444f2dcad6871f3c",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "engine2_validate",
+        "engine2_save_checkpoint",
+        "engine2_train_phase",
+        "engine2_train_main"
+      ]
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/vendor/fpmodel.py",
+      "sha256": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "instr_family",
+        "prep_peaks",
+        "SinEmb",
+        "Block",
+        "FPNet"
+      ]
+    },
+    {
+      "path": "experiments/paper_coherence_20261202/build_core.py",
+      "sha256": "df1f26583bdfdc5d358264e5b83aa46931821ad12ca1d68266e3f3cc7c380513",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/paper_coherence_20261202/build_revision.py",
+      "sha256": "b0ff4b157a0fe9b0ba484f14fb96a5b884276d4778804b84bf2db0830f8ef55b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/paper_coherence_20261202/make_coverage_figure.py",
+      "sha256": "1005e5356368c5b8b6bdd1f3967e0f6532dbd7797121c7d8f5bdb6c03e2ed19a",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/phase3_black_20261201/audit_legacy.py",
+      "sha256": "3497f5ecb93338a3e0263093a7a61ba845207eccf4bec8013f9bd104e5b1454e",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "phase3_attach_audit"
+      ]
+    },
+    {
+      "path": "experiments/phase3_black_20261201/build_g0_notebook.py",
+      "sha256": "4fa5697e33c9c508cdac7b73f44298eeb38feefeba826f8c4ec6b1ef1de9621a",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "phase3_build_g0_notebook"
+      ]
+    },
+    {
+      "path": "experiments/phase3_black_20261201/collect_exposure.py",
+      "sha256": "5b117ea5b4d62d8b2884dab1734b5b60998a43fc5704a090ec898ba5b2fe5587",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "phase3_collect_exposure"
+      ]
+    },
+    {
+      "path": "experiments/phase3_black_20261201/freeze_cohort.py",
+      "sha256": "0cc853a0806364ba4898e225e275a4dade74499e6ac40879b29a418fab0ca34b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "phase3_g0_sha256",
+        "phase3_metric_record",
+        "phase3_freeze_cohort"
+      ]
+    },
+    {
+      "path": "experiments/phase3_black_20261201/validate_freeze.py",
+      "sha256": "766260dedbbb7d8d2420e4bfb7269181fc8dfc8444b491253b87f6a10a766ad1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "phase3_validate_freeze"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/analyze_results.py",
+      "sha256": "5593bf94ebc9a59a0bc5e185dc86a5d56e14db8db7b41c43c555e492cee1ac37",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "paired",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/build_book.py",
+      "sha256": "40232ee33e8ca35d995d44c2db2d51b86b2f70609628a9f28c3afd81350d77cc",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/post_glacier/collect_run.py",
+      "sha256": "49fb40f91cee37304bb58a93221f9e1058e36bbc9c76c09a33a73dff40d86c8d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "command",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/export_teacher.py",
+      "sha256": "3371033db7920e1817ad3ed270161a3c64c1ed8e660995b0fc77355fdf2b5305",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "main",
+        "math_sqrt"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/launch.py",
+      "sha256": "40517295954e4150d26a06f8863bba4a795709f2d1aa73011c16df138c62242f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/post_glacier/pilot.py",
+      "sha256": "48b2852f171746132966691ec965f5c2253a19fd35db2f79326a61d4624e2629",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "Encoder",
+        "TokenModel",
+        "ActionModel",
+        "canonical",
+        "actions",
+        "summary",
+        "run_variant",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/prepare_data.py",
+      "sha256": "747a30eb345b3a21aceb2672631aea0362267c1e8eaeb7fe0fbc6c44056d80b1",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "structure",
+        "canonical_item"
+      ]
+    },
+    {
+      "path": "experiments/post_glacier/prepare_extra.py",
+      "sha256": "189b436507a4a86de79671d23647203600e19f9cb31a2fbe46ecb7ee3120a074",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/r3_e2e_20261130/build_strata_manifest.py",
+      "sha256": "87cacc9a9b2af24a5cbbbada66b784e80fa8f733300af8c29e669b964faf681c",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "file_sha256",
+        "_metadata_value",
+        "_combine_categories",
+        "build_manifest",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/r3_e2e_20261130/stratified_eval.py",
+      "sha256": "18002f4798024cb957fe5a41abcc34d9690401fa127b9be67950a68253e3b06f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "file_sha256",
+        "_validate_manifest",
+        "_validate_panel",
+        "_query_metrics",
+        "_means",
+        "_stratified_table",
+        "_stratified_delta_table",
+        "_bootstrap_delta",
+        "evaluate",
+        "_read_weights",
+        "_read_panel",
+        "_read_panels",
+        "_panel_file_provenance",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/r3_e2e_20261130/test_stratified_eval.py",
+      "sha256": "b2085a4e34f0ad9050c678f44f6488efe94c5d60b3a01d8df5cf5c27f2b0f487",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "StratifiedEvalTests"
+      ]
+    },
+    {
+      "path": "experiments/submission_review_20261201/bio_ice_interaction.py",
+      "sha256": "f188d2e7dbf3ca1e339df9d34a7c56a686f7f1582888bb931a5034e7ad412b75",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/colab_ep8_reference.py",
+      "sha256": "f695f553b65acf5d840163d666ee9a24de4e794ec0db836ad0747853d0ce7722",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/export_interaction_inputs.py",
+      "sha256": "5a98d6c7edeff02d57990221707e15ec29588e044503f711f6caff7c14e39378",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/export_parity_inputs.py",
+      "sha256": "ba481fb5676d102d7808532c80e0c301b03405b9e7f6681cfcddd8ddeaf43d2f",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/export_v35_replay.py",
+      "sha256": "0a4b1dc70792332ef07e98b14669340e99aeff2928fca7a0315127a728232f78",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/parity_check.py",
+      "sha256": "07ebedfd667b060f70a8a97756f6c567567394f4e63b6256a12343445611931b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/submission_review_20261201/v35_replay_audit.py",
+      "sha256": "be9904cbc9f6ef41b879f2d9e433229aec1b2cb5b38ee7043a6f625e133e3525",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/two_slots_20261202/prepare_second.py",
+      "sha256": "cffbdf785bb5299b4db93bc7fd1ba6bc17b103accd22bf4382c8611b21973dae",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/build.py",
+      "sha256": "388c516d9a5e6131da6840bab7fd6675a0f2b93813761d96e83399b4fcb149bd",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/canonical_guard_snapshot/source_policy.py",
+      "sha256": "680d8a28f2139af769eee9de9ebaa0ec79fd7788404a7493ffb53f05464cbe43",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "validate_sources"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/canonical_guard_snapshot/submission_guards.py",
+      "sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "file_sha256",
+        "acquire_submit_lock",
+        "load_bus_messages",
+        "_parse_utc",
+        "_matches_candidate",
+        "check_no_duplicate",
+        "check_bus_claim",
+        "detect_builder_agent",
+        "check_builder_ownership",
+        "check_reviewer_separation",
+        "estimate_rerun_from_commit"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/canonical_guard_snapshot/submission_policy_snapshot.py",
+      "sha256": "60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "embedded_registry",
+        "validate_snapshot_policy"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/canonical_guard_snapshot/submit_own.py",
+      "sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "now",
+        "pass_criteria",
+        "find_kernel_metadata",
+        "audit_kernel_output",
+        "main"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/modules/casmi_final.py",
+      "sha256": "891c0beeb993c8e650605f6da9d66a82a57cc16908f3c432be12a124a30292b4",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "load_library",
+        "fp_probabilities",
+        "main",
+        "apply_overlay_764460_clean",
+        "_fs_prep_peaks",
+        "_fs_merge_spectra",
+        "_build_fs_fpnet",
+        "run_foldsafe_fpnets",
+        "_ext_peaks",
+        "load_extlib_cleared",
+        "_mcos",
+        "extlib_best",
+        "t2_products",
+        "t2_mass",
+        "final_score",
+        "_fp4096"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/modules/polars_catalogue_inference.py",
+      "sha256": "b7d0a172444512bdde5a4a621f46a7fae13aef33d050f1a8b7db231ac48ed7c8",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "digest",
+        "official_key",
+        "load_structure_cache",
+        "identity_chunk",
+        "pubchem_fp_chunk",
+        "candidate_fp_desc_chunk",
+        "fragment_chunk",
+        "reference_exclusion_chunk",
+        "query_groups",
+        "load_baseline_catalogue",
+        "build_expanded_cache",
+        "FrozenEngine",
+        "fsfp_bits_chunk"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/modules_before/casmi_final.py",
+      "sha256": "76a1ffbea83fd857d1b80b70bc0dce98b4a4b4e729a0792a497a7ef270faab74",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "load_library",
+        "fp_probabilities",
+        "main",
+        "apply_overlay_764460_clean",
+        "_fs_prep_peaks",
+        "_fs_merge_spectra",
+        "_build_fs_fpnet",
+        "run_foldsafe_fpnets",
+        "_ext_peaks",
+        "load_extlib_cleared",
+        "_mcos",
+        "extlib_best",
+        "t2_products",
+        "t2_mass",
+        "final_score",
+        "_fp4096"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/modules_before/polars_catalogue_inference.py",
+      "sha256": "9cee0c5f48f905d60981034f1c4deb47df2cc9e941da98e7bbe56be19e2ff65b",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "digest",
+        "official_key",
+        "load_structure_cache",
+        "identity_chunk",
+        "pubchem_fp_chunk",
+        "candidate_fp_desc_chunk",
+        "fragment_chunk",
+        "reference_exclusion_chunk",
+        "query_groups",
+        "load_baseline_catalogue",
+        "build_expanded_cache",
+        "FrozenEngine",
+        "fsfp_bits_chunk"
+      ]
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/release.py",
+      "sha256": "d7f5076539ddd2339a22a962dfee7bc6071d651427e451608a1b9037a183ec98",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/wait_release.py",
+      "sha256": "d4b9c417afcc4d5f5b4b0787cf53e02910b4e2b15b45db896288613f8f9d04a4",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/test_consensus_colab.py",
+      "sha256": "8645f73e99868fce3c30bb2a43db5e32529f3a093243a13e9085b31851adc5c2",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "reports/v39k_independent_20261204/test_consensus_colab.py",
+      "sha256": "e468da9cd22a02f656e387dae958f8419a8681331088342aefd623eef1cf6cf0",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": []
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/test_rawfp_colab.py",
+      "sha256": "b87c3eae85e22d9eff40c5434dc6abf719cd0629c5af702b226bc5d17c1687b4",
+      "syntax": "passed",
+      "new_file": true,
+      "defined_symbols": [
+        "env"
+      ]
+    },
+    {
+      "path": "tools/colab_guard.py",
+      "sha256": "72ec2c67e61af0679a051b75ebb07b20a363db95df8e1e25bfc3b63cc6abe3a5",
+      "syntax": "passed",
+      "changed_top_level_symbols": [],
+      "old_symbol_count": 8,
+      "new_symbol_count": 8,
+      "module_ast_changed": true
+    }
+  ],
+  "json_parsed_count": 535,
+  "json_files": [
+    {
+      "path": "VERSIONS.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v74.evidence.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/chapter_version_index.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/daily_paper_review_2110_20261201.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/daily_research_20261202.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/daily_research_20261203.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/daily_review_followup_20261201.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/definitions.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/official_scores.json",
+      "status": "passed"
+    },
+    {
+      "path": "docs/monografie_20261119/metadata/version_facts.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/contracts/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/contracts/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/integrated/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/integrated/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/probe/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/probe/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/profile.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/smoke/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/smoke/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/source_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/validation/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/validation/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/config.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/kaggle/casmi26-iceberg-atlas-retrieve-20261204/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/kaggle/casmi26-iceberg-atlas-retrieve-20261204/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/config.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-contract-20261203/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-contract-20261203/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-gpu-parity-20261203/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-gpu-parity-20261203/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/source_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/daily_cycle_20261201/result_schema.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/decision_layer_20261201/kaggle/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/decision_layer_20261201/kaggle/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/input_hash_freeze.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-cpu-20261203/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-cpu-20261203/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-gpu-20261203/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-gpu-20261203/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/prereg.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/kaggle/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/kaggle/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/kaggle/push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/prereg.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/approved_loaded_inputs.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/approved_wheel.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/audit/PROVENANCE.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/source_registry.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/rebuild_code_provenance.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/last_slot_20261203/review_requirements.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/kaggle/casmi26-marina-v39o-integrated-20261204/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/kaggle/casmi26-marina-v39o-integrated-20261204/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/kaggle/casmi26-marina-v39o-integrated-20261204/marina_source_registry.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/kaggle/casmi26-marina-v39o-integrated-20261204/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/prepare_marina.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/marina_apply_20261204/source_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/feature_catalog.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/kaggle/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/kaggle/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/RECOVERY_MANIFEST.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-engine2-contract-20261205/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-engine2-contract-20261205/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-engine2-contract-20261205/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-own-fp-train-20261205/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-own-fp-train-20261205/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-own-fp-train-20261205/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/recovered_prepare/config.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/recovered_prepare/source_binding.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/phase3_black_20261201/kaggle_g0/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/phase3_black_20261201/kaggle_g0/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/phase3_black_20261201/protocol.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/phase3_black_20261201/review.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/configs/V37.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/configs/V38.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/configs/V39.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/configs/V40.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/configs/V41.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/kaggle/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/kaggle/pilot.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/kaggle_cpu/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/kaggle_cpu/pilot.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/post_glacier/source_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/colab_version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/identity-replay_version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/interaction_freeze.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/interaction_version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/v2_push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/v3_push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_interaction/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_interaction/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_interaction/push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_v35_replay/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_v35_replay/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_v35_replay/push_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/parity-review_version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/parity_inputs_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/submission_review_20261201/v35a_official_version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/approved_loaded_inputs.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/approved_wheel.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/canonical_guard_snapshot/PROVENANCE.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/notebook.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/source_registry.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/parent/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/parent/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/rebuild_code_provenance.json",
+      "status": "passed"
+    },
+    {
+      "path": "notebooks/engine2_evidence_colab.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/current_scores.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/guard_final_regression.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/integration_prs.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/leaderboard.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/paper_builder_ast_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/pr_review_middle.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/pr_review_old.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/all_pr_integration_20261205/pr_review_recent.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/contracts/additional_contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/contracts/contract_results.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/contracts/new_candidate_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/dataset_versions.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/final_remote_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/functional/approved_integration_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/functional/approved_loaded_inputs.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/functional/approved_wheel.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/impact_build.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/impact_fp_logits.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/impact_rank_fusion.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/impact_runtime_main.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/impact_vt_candidates.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/integrated_build.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/notebook_context.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/notebook_impact.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/probe/approved_inputs_probe.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/publisher_hash_comparison.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/ahmedberatozer__casmi26-v2-pool/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/dmitriigluzdov__casmi26-fold-safe-fpnet/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/dmitriigluzdov__casmi26-natural-product-panel-benchmark/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/ishankarnick__casmi26-vt-training-code/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/ishankarnick__casmi26-vt0/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/ishankarnick__casmi26-vtlp/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/ishankarnick__casmi26-vtpid/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/metric__rdkit-2026-3-3-wheel/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/samartalwar__casmi-2026-spectral-library-massbankharmonized/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream/taeyangg4__casmi26-extlib-gnps-full/dataset-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/upstream_text_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/validation/panel_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/approved_inputs_20261203/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/atlas_retrieval_20261204/push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/atlas_retrieval_20261204/remote/atlas_output/retrieval_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/atlas_retrieval_20261204/status.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/atlas_retrieval_20261204/validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/atlas_retrieval_20261204/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/cpu_parity.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/execution_metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/g0_execution_parity.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/increment_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/official_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/preparation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/sidecar_integrity.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/vectorization.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/c1_residual_20261201/version_row.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/actual_gemini_go_1478.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/approved_source_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/canonical_complete_preflight.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/disclosure_activation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/example_parity_counterexample.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/official_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/output_bound_scope_correction.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/post_activation_preflight_summary.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/ready_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/review_relay_software_contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/role_separation_after_cross_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/score_watcher_launch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/score_watcher_static_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/source_policy_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/submission_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/worker_launch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/worker_live_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/casmi_ready_20261204/worker_software_contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/chapter131_review_20261204/evidence.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/campaign_failure_20261203.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/colab_cpu_fixtures.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/colab_gpu_fixtures.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/colab_result.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/gpu_parity_push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/gpu_parity_status.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/gpu_parity_validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/kaggle_cpu/xce_fixtures/fixtures.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/kaggle_cpu_source_validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/kaggle_gpu/xce_parity/gpu_parity.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/models_archive_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/pipeline_exit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/prep_archive_exit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/preparation_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/prepared_archive_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/resume_20261204_launch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/resume_input_validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/crossencoder_isomers_20261203/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_cycle_20261201/metacyc_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_cycle_20261201/metacyc_overlap.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_cycle_20261201/paper_v73_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/h2e_E_bal_features.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/h2e_E_spec_features.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/publication_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/rights_summary.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_m4_20261201/version_row.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261201/daily_review_index.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261201/live_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261201/manuscript_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261201/manuscript_text_differences.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261201/source_inventory.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/issue17.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/issue27_comments.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/issue_publication.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/live_full.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/main_guard_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/pr33_comments.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/pr33_reviews.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/pr_publication.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/publication_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/source_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/v39c_versioned_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_20261202/version_observation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_2110_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_2110_20261201/live_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_2110_20261201/manuscript_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_2110_20261201/remote_evidence_verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2038_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2038_20261201/current_main_registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2038_20261201/manuscript_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2038_20261201/remote_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2038_20261201/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2110utc_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2110utc_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2110utc_20261202/publication_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2110utc_20261202/registry_and_exact_note.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_paper_followup_2110utc_20261202/source_inventory.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_reconciliation_20261201/candidate_registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_reconciliation_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_reconciliation_20261201/issue_publication.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_reconciliation_20261201/main_registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_reconciliation_20261201/remote_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/canonical_receipt_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/live_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/paper_handoff.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/source_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_1850_20261201/version_observations.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261201/guard_reconciliation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261201/paper_handoff.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261201/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261201/remote_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/candidate_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/live_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/source_registry_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_20261202/tracking_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_followup_20261201/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_followup_20261201/exact_versions.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_followup_20261201/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_followup_20261201/remote_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_followup_20261201/repository.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1715_20261202/candidates.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1715_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1715_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1715_20261202/registry.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1715_20261202/reviewed_note_binding.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/all_receipts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/candidates.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/guard_static_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1750_20261202/registry.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1825_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1825_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1825_20261202/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1855_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1855_20261202/issue17.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1855_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1855_20261202/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1910utc_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1910utc_20261202/issue17.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1910utc_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1910utc_20261202/pr33_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1910utc_20261202/remote_verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/issue17.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/live.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/registry_local_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/v36_canonical_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/version_observations.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_release_retry_1935_20261202/versioned_receipt_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/h2e_E_bal_features.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/h2e_E_spec_features.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/h2e_feature_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/live_kernel_states.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/live_receipts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/manuscript_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/official_observation_rows.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/publication_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/source_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261202/version_row.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/attrition.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/bio5_generator_ast_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/bio5_typed_join_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/guard_comparison.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/independent_review_scope.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/live_receipts_final.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/manuscript_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/medal_targets_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/official_observation_rows.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/official_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/progression_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/publication_verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/source_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_20261203/version_row.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_followup_20261202/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_research_followup_20261202/live_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/controller_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/metric_bounds.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/new_source_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/official_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/output_source_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/daily_review_v39ef_20261203/registry_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/allocation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/decision_audit_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/kaggle_contracts/decision_contract_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/l4_unavailable.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/paper_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/stage.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/decision_layer_20261201/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/background_launch_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/colab_archive_metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/colab_archive_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/colab_exit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/colab_result.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/cpu/proof_result/fixtures.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/gpu_source_validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/platform_comparison.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/prereg_publication_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fragment_gpu_proof_20261203/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/capacity_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/evidence_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/execution_binding.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/interaction_meta_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/kernel_status.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/leaderboard_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/official_submissions_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/v39_verdict.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/v39b_verdict.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/fusion_capacity_20261202/v39c_verdict.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/guard_builder_review_20261205/independent_regression.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/disclosure_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/disclosure_patch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_activation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_allowlist_contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_context.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_impact.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_pass_criteria_impact.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/guard_patch_review_static.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/independent_model_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/output_information.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/parent_source_equivalence.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v2_release_software_checks.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39i/source/casmi26-v39i-v33a-lowrisk-vt-fastv2.ipynb",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39i/source/kernel-metadata.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39j_push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39j_source_readback/audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39j_v2_push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39j_v2_source_readback/audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_launch_v1.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_launch_v2.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_live_v2_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_status_v1.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_stopped_dec3_quota.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/worker_stopped_v1.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/archive_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/controller_launch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/engineering_corrections.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/exit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/marina_application.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/marina_provenance.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/output_validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/state.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/validation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_apply_20261204/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_db_description_20261204/metadata_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/marina_db_description_20261204/zenodo_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/medal_targets.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/allocation.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/first_connection_failure.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/kaggle_contracts/contract_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/paper_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/screen_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/stage.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/moments_interactions_20261201/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/core_visual_qa.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/delivered_artifacts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/final_source_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/full_pdf_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/impact_add_chapter.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/input_capacity_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/input_snapshot_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/lint_pre_rebase.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/math_qa.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/official_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/official_readback_previous.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/pdf_layout_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/published_source_lint.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/restored_published_sources.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/input_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/launch_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/legacy_node2_model_inventory.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/v1_environment_failure.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/v1_launch_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_black_20261201/version_record.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/phase3_freeze/freeze_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/phase3_freeze/input_manifest_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/phase3_freeze/legacy_model_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/phase3_freeze/validation_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/readback_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/phase3_freeze_readback_20261203/verified_data_freeze.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/V37/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/V38/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/V39/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/V40/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/V41/failure.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v1/run_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/V37/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/V38/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/V39/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/V40/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/V41/report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/pilots/run_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/scorecard.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/teacher_failure.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/cpu_v2/terminal_summary.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/data_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/extra_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/run_claim.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/post_glacier/summary_score_correction.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/bio_ice_interaction.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/cas9_ep8_gpu_reference.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/cas9_training_source_ast.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/casmi26-v28b-v26e-x7-cas9_v1_build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/casmi26-v28b-v26e-x7-cas9_v1_source_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/casmi26-v35a-v26e-iceberg-glacier_v4_build_manifest.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/casmi26-v35a-v26e-iceberg-glacier_v4_source_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/gitnexus_precommit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/interaction_gitnexus_precommit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/interaction_source_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/latest_official_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/official_results_followup.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/official_results_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/publication_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/release_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/v28b_parity_v2_failed_reference.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/v28b_parity_v3_exact_ep8.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/v35_identity_replay_audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/v4_official_result.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/submission_review_20261201/v4_request_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/TEAM_STATE.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/colab_t4_proof.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/contract_output/engine2_contract_report.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/contract_output/engine2_contract_source_hashes.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/contract_push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/contract_verification.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/full_gpu_progress.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/full_gpu_push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/full_gpu_status.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/v39s/independent_guard_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/v39s/independent_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/team_reintegration_20261205/v39s/independent_version_outputs.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/two_slots_20261202/preparation_state_snapshot.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/two_slots_20261202/v36e_live_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/two_slots_20261202/v36e_request_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/two_slots_20261202/v36e_source_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/two_slots_20261202/worker_launch_receipt.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/consensus_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/controller_software_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/module_diff_summary.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/review_acceptance_policy.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/review_worker_launch.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/review_worker_live_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k2_independent_20261204/source_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k_independent_20261204/consensus_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k_independent_20261204/independent_review.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39k_independent_20261204/source_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/actual_independent_go.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/actual_review_and_scope.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/ast_scope.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/full_output_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/live_quota.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/official_api_readback.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/push.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/push_v2.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/rawfp_contracts.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/release_software_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/review_parser_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/runtime_qualifications.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/source_contract.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/source_contract_v2.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/source_readback/audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/source_readback_v2/audit.json",
+      "status": "passed"
+    },
+    {
+      "path": "reports/v39l_vt_only_20261204/v2_request_receipt.json",
+      "status": "passed"
+    }
+  ],
+  "historical_format_exceptions": [
+    {
+      "path": "reports/approved_inputs_20261203/detect_changes.json",
+      "sha256": "664d815f2dcb151f8edf69411921bf1202434ca7ca2261cf3100c6d1d2b12c50",
+      "actual_format": "historical plaintext GitNexus report",
+      "valid_json": false,
+      "original_source": "PR50 6d19ba5382a71e9fd119fb9634e8cf1b9b744396",
+      "scope": "exact header and SHA256 match immutable source; not a production/config JSON exemption"
+    },
+    {
+      "path": "reports/paper_coherence_20261202/detect_changes_final.json",
+      "sha256": "d71a015ac5b95d2500463abbf86b25d16939f15f1e579ed4bc80408d3cb327dd",
+      "actual_format": "historical plaintext GitNexus report",
+      "valid_json": false,
+      "original_source": "PR49 afb4c11575de264e51c6e31723e5149a13e1b943",
+      "scope": "exact header and SHA256 match immutable source; not a production/config JSON exemption"
+    }
+  ],
+  "notebooks": [
+    {
+      "path": "experiments/approved_inputs_20261203/contracts/notebook.ipynb",
+      "code_cells": 4,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/integrated/notebook.ipynb",
+      "code_cells": 7,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/probe/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/smoke/notebook.ipynb",
+      "code_cells": 2,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/approved_inputs_20261203/validation/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/atlas_retrieval_20261204/kaggle/casmi26-iceberg-atlas-retrieve-20261204/notebook.ipynb",
+      "code_cells": 2,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-contract-20261203/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/crossencoder_isomers_20261203/kaggle/casmi26-crossencoder-gpu-parity-20261203/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/decision_layer_20261201/kaggle/notebook.ipynb",
+      "code_cells": 2,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-cpu-20261203/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/fragment_gpu_proof_20261203/kaggle/casmi26-fragment-proof-gpu-20261203/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/fusion_capacity_20261202/kaggle/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/last_slot_20261203/kaggle/casmi26-v39j-v33a-vt-frozen-sources/notebook.ipynb",
+      "code_cells": 6,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/marina_apply_20261204/kaggle/casmi26-marina-v39o-integrated-20261204/notebook.ipynb",
+      "code_cells": 6,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/marina_apply_20261204/prepare_marina.ipynb",
+      "code_cells": 2,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/moments_interactions_20261201/kaggle/notebook.ipynb",
+      "code_cells": 2,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-engine2-contract-20261205/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/own_engine2_recovery_20261205/kaggle/casmi26-own-fp-train-20261205/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/phase3_black_20261201/kaggle_g0/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/post_glacier/kaggle/pilot.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/post_glacier/kaggle_cpu/pilot.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_interaction/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/submission_review_20261201/kaggle_v35_replay/notebook.ipynb",
+      "code_cells": 1,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/kaggle/casmi26-v39l-v33a-vt-only/notebook.ipynb",
+      "code_cells": 6,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "experiments/v39l_vt_only_20261204/parent/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean.ipynb",
+      "code_cells": 6,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    },
+    {
+      "path": "notebooks/engine2_evidence_colab.ipynb",
+      "code_cells": 12,
+      "execution_counters_present": 0,
+      "captured_output_cells": 12,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 7997,
+      "is_new_t4_evidence": true,
+      "mentions_actual_t4": true,
+      "passed_status_occurrences": 4,
+      "records_optimizer_step": true,
+      "captured_stage_jsons": {
+        "data": {
+          "step": "data",
+          "status": "passed",
+          "kind": "actual own training-role batch; not holdout validation",
+          "rows": 128,
+          "identities_in_preparation": 91004,
+          "selected_bits": 6710,
+          "training_roles_only": true,
+          "raw_train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+          "fp_bits_sha256": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+          "batch_sha256": "31a3d0acc32faae8e2922ca254763b562ef4f538856e0989465547cb300df11e",
+          "seconds": 5.47,
+          "pandas_imported": false,
+          "source_hashes": {
+            "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+            "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+            "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+          }
+        },
+        "forward": {
+          "step": "forward",
+          "status": "passed",
+          "architecture": {
+            "width": 512,
+            "layers": 6,
+            "heads": 8,
+            "bits": 6710
+          },
+          "batch_shape": [
+            128,
+            6710
+          ],
+          "initial_loss": 0.21024926006793976,
+          "kind": "random initial full model; not a trained quality result",
+          "gpu": "Tesla T4",
+          "device_count": 1,
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "peak_allocated_gib": 0.544,
+          "seconds": 2.533,
+          "pandas_imported": false,
+          "source_hashes": {
+            "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+            "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+            "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+          }
+        },
+        "backward": {
+          "step": "backward",
+          "status": "passed",
+          "optimizer_steps": 1,
+          "finite_gradient_norm": 0.007623264100402594,
+          "parameters_changed": true,
+          "training_loss": 0.21024926006793976,
+          "production_checkpoint_written": false,
+          "full_Kaggle_campaign_replayed": false,
+          "kind": "one training-role software/compatibility update; no holdout or ranking result",
+          "gpu": "Tesla T4",
+          "device_count": 1,
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "peak_allocated_gib": 2.445,
+          "seconds": 7.293,
+          "pandas_imported": false,
+          "source_hashes": {
+            "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+            "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+            "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+          }
+        }
+      },
+      "execution_counter_scope": "CLI export leaves execution_count null; output presence and proof payloads are checked independently without inventing counts",
+      "separate_proof_path": "reports/team_reintegration_20261205/colab_t4_proof.json",
+      "actual_source_hashes": {
+        "colab_gpu_proof.py": "6c393247fea1595d359a36d5f1cfba4c7f5815d4a93be71fe7de44a993fd4ca9",
+        "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+        "fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76"
+      },
+      "proof_checks": {
+        "data": true,
+        "forward": true,
+        "backward": true
+      },
+      "actual_full_architecture_t4_update_markers_verified": true
+    },
+    {
+      "path": "reports/last_slot_1815utc_20261203/v39i/source/casmi26-v39i-v33a-lowrisk-vt-fastv2.ipynb",
+      "code_cells": 5,
+      "execution_counters_present": 0,
+      "captured_output_cells": 0,
+      "error_outputs": [],
+      "syntax_errors": [],
+      "ipython_cells_not_ast_parsed": [],
+      "stream_bytes": 0
+    }
+  ],
+  "registry": {
+    "baseline_count": 263,
+    "integrated_count": 321,
+    "unique_keys": 321,
+    "duplicates": [],
+    "missing_baseline_keys": [],
+    "changed_baseline_published_scores": [],
+    "csv_count": 321,
+    "csv_columns": 67,
+    "csv_json_mismatch_count": 0
+  },
+  "pr_ancestry": [
+    {
+      "pr": 58,
+      "requested_exact_head": "a4a3bec9fb97749c162d0deae5a227277404ac09",
+      "resolved_head": "a4a3bec9fb97749c162d0deae5a227277404ac09",
+      "is_ancestor": true,
+      "cached_original_head": "a4a3bec9fb97749c162d0deae5a227277404ac09"
+    },
+    {
+      "pr": 57,
+      "requested_exact_head": "a54d427",
+      "resolved_head": "a54d4274953f355635032861fc9642b767039378",
+      "is_ancestor": true,
+      "cached_original_head": "12e2ce7c40a1dbcf6cf14d45121f36174d224710"
+    },
+    {
+      "pr": 53,
+      "requested_exact_head": "799f1b40d99b5fabf36120e728df806a0188fd86",
+      "resolved_head": "799f1b40d99b5fabf36120e728df806a0188fd86",
+      "is_ancestor": true,
+      "cached_original_head": "799f1b40d99b5fabf36120e728df806a0188fd86"
+    },
+    {
+      "pr": 52,
+      "requested_exact_head": "8757212158e5934cf265a4b2b0306e9459d558a9",
+      "resolved_head": "8757212158e5934cf265a4b2b0306e9459d558a9",
+      "is_ancestor": true,
+      "cached_original_head": "8757212158e5934cf265a4b2b0306e9459d558a9"
+    },
+    {
+      "pr": 51,
+      "requested_exact_head": "03dbe5f15ef1eaad33897a1fb4023996253a9cbb",
+      "resolved_head": "03dbe5f15ef1eaad33897a1fb4023996253a9cbb",
+      "is_ancestor": true,
+      "cached_original_head": "03dbe5f15ef1eaad33897a1fb4023996253a9cbb"
+    },
+    {
+      "pr": 50,
+      "requested_exact_head": "6d19ba5382a71e9fd119fb9634e8cf1b9b744396",
+      "resolved_head": "6d19ba5382a71e9fd119fb9634e8cf1b9b744396",
+      "is_ancestor": true,
+      "cached_original_head": "6d19ba5382a71e9fd119fb9634e8cf1b9b744396"
+    },
+    {
+      "pr": 49,
+      "requested_exact_head": "afb4c11575de264e51c6e31723e5149a13e1b943",
+      "resolved_head": "afb4c11575de264e51c6e31723e5149a13e1b943",
+      "is_ancestor": true,
+      "cached_original_head": "afb4c11575de264e51c6e31723e5149a13e1b943"
+    },
+    {
+      "pr": 46,
+      "requested_exact_head": "f929f61a9624cd333b9b5b8ed61cb0626983dbb7",
+      "resolved_head": "f929f61a9624cd333b9b5b8ed61cb0626983dbb7",
+      "is_ancestor": true,
+      "cached_original_head": "f929f61a9624cd333b9b5b8ed61cb0626983dbb7"
+    },
+    {
+      "pr": 44,
+      "requested_exact_head": "245ec02a90fffd45a7fa72eff9a5adbe142f4d41",
+      "resolved_head": "245ec02a90fffd45a7fa72eff9a5adbe142f4d41",
+      "is_ancestor": true,
+      "cached_original_head": "245ec02a90fffd45a7fa72eff9a5adbe142f4d41"
+    },
+    {
+      "pr": 43,
+      "requested_exact_head": "7d4db106a44816f1764d88a08f04aaa1d1a228dc",
+      "resolved_head": "7d4db106a44816f1764d88a08f04aaa1d1a228dc",
+      "is_ancestor": true,
+      "cached_original_head": "7d4db106a44816f1764d88a08f04aaa1d1a228dc"
+    },
+    {
+      "pr": 42,
+      "requested_exact_head": "23ee3bb37e2119eced0964df0bad949a44c617a7",
+      "resolved_head": "23ee3bb37e2119eced0964df0bad949a44c617a7",
+      "is_ancestor": true,
+      "cached_original_head": "23ee3bb37e2119eced0964df0bad949a44c617a7"
+    },
+    {
+      "pr": 41,
+      "requested_exact_head": "40170010d1194c83ccbee93beb85fa200eeffee3",
+      "resolved_head": "40170010d1194c83ccbee93beb85fa200eeffee3",
+      "is_ancestor": true,
+      "cached_original_head": "40170010d1194c83ccbee93beb85fa200eeffee3"
+    },
+    {
+      "pr": 39,
+      "requested_exact_head": "3b9da20e007272205fb1ec986037bc02bd2589aa",
+      "resolved_head": "3b9da20e007272205fb1ec986037bc02bd2589aa",
+      "is_ancestor": true,
+      "cached_original_head": "3b9da20e007272205fb1ec986037bc02bd2589aa"
+    },
+    {
+      "pr": 38,
+      "requested_exact_head": "effb0cf3143551d79fee95eade96c659c7d9d55b",
+      "resolved_head": "effb0cf3143551d79fee95eade96c659c7d9d55b",
+      "is_ancestor": true,
+      "cached_original_head": "effb0cf3143551d79fee95eade96c659c7d9d55b"
+    },
+    {
+      "pr": 37,
+      "requested_exact_head": "ec279ce4417edade958150e8ce9c32a1a7eb3d38",
+      "resolved_head": "ec279ce4417edade958150e8ce9c32a1a7eb3d38",
+      "is_ancestor": true,
+      "cached_original_head": "ec279ce4417edade958150e8ce9c32a1a7eb3d38"
+    },
+    {
+      "pr": 35,
+      "requested_exact_head": "3af4f7732c6d9b5d5d837c52d54e62f8421cb43b",
+      "resolved_head": "3af4f7732c6d9b5d5d837c52d54e62f8421cb43b",
+      "is_ancestor": true,
+      "cached_original_head": "3af4f7732c6d9b5d5d837c52d54e62f8421cb43b"
+    },
+    {
+      "pr": 34,
+      "requested_exact_head": "653cc54b61a343614ffe7056836310dab0c9bfaf",
+      "resolved_head": "653cc54b61a343614ffe7056836310dab0c9bfaf",
+      "is_ancestor": true,
+      "cached_original_head": "653cc54b61a343614ffe7056836310dab0c9bfaf"
+    },
+    {
+      "pr": 33,
+      "requested_exact_head": "54ce6614710cd35e38698d1761ff36911c10fa48",
+      "resolved_head": "54ce6614710cd35e38698d1761ff36911c10fa48",
+      "is_ancestor": true,
+      "cached_original_head": "54ce6614710cd35e38698d1761ff36911c10fa48"
+    },
+    {
+      "pr": 32,
+      "requested_exact_head": "9ccaab43d537c5382ea19970b92bbc1861e80f90",
+      "resolved_head": "9ccaab43d537c5382ea19970b92bbc1861e80f90",
+      "is_ancestor": true,
+      "cached_original_head": "9ccaab43d537c5382ea19970b92bbc1861e80f90"
+    },
+    {
+      "pr": 31,
+      "requested_exact_head": "4c1461b27b0c209b0069f2d40716ee5378190660",
+      "resolved_head": "4c1461b27b0c209b0069f2d40716ee5378190660",
+      "is_ancestor": true,
+      "cached_original_head": "4c1461b27b0c209b0069f2d40716ee5378190660"
+    },
+    {
+      "pr": 30,
+      "requested_exact_head": "644c92ef045a1a139af31651289feedf9a62814c",
+      "resolved_head": "644c92ef045a1a139af31651289feedf9a62814c",
+      "is_ancestor": true,
+      "cached_original_head": "644c92ef045a1a139af31651289feedf9a62814c"
+    },
+    {
+      "pr": 29,
+      "requested_exact_head": "456f639afdb8cc17a1df99a74f3f44374b6504fd",
+      "resolved_head": "456f639afdb8cc17a1df99a74f3f44374b6504fd",
+      "is_ancestor": true,
+      "cached_original_head": "456f639afdb8cc17a1df99a74f3f44374b6504fd"
+    },
+    {
+      "pr": 26,
+      "requested_exact_head": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59",
+      "resolved_head": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59",
+      "is_ancestor": true,
+      "cached_original_head": "23601bbfd3d2b0a961b7e273cbf617dcdc7bbf59"
+    },
+    {
+      "pr": 24,
+      "requested_exact_head": "40f552a54c7f93bdca3871af0141e555f9156e22",
+      "resolved_head": "40f552a54c7f93bdca3871af0141e555f9156e22",
+      "is_ancestor": true,
+      "cached_original_head": "40f552a54c7f93bdca3871af0141e555f9156e22"
+    },
+    {
+      "pr": 23,
+      "requested_exact_head": "65b791133b57b651eec99b09d34ef55135295cde",
+      "resolved_head": "65b791133b57b651eec99b09d34ef55135295cde",
+      "is_ancestor": true,
+      "cached_original_head": "65b791133b57b651eec99b09d34ef55135295cde"
+    },
+    {
+      "pr": 22,
+      "requested_exact_head": "13a3f84914c28b6298469f0722f38477e508c33d",
+      "resolved_head": "13a3f84914c28b6298469f0722f38477e508c33d",
+      "is_ancestor": true,
+      "cached_original_head": "13a3f84914c28b6298469f0722f38477e508c33d"
+    },
+    {
+      "pr": 21,
+      "requested_exact_head": "34c49c4cdbe09fefa5cbeefbf9c6f8dd0451194f",
+      "resolved_head": "34c49c4cdbe09fefa5cbeefbf9c6f8dd0451194f",
+      "is_ancestor": true,
+      "cached_original_head": "34c49c4cdbe09fefa5cbeefbf9c6f8dd0451194f"
+    },
+    {
+      "pr": 20,
+      "requested_exact_head": "85ebd06238c72f41eb740f850710d9a053745a7c",
+      "resolved_head": "85ebd06238c72f41eb740f850710d9a053745a7c",
+      "is_ancestor": true,
+      "cached_original_head": "85ebd06238c72f41eb740f850710d9a053745a7c"
+    },
+    {
+      "pr": 18,
+      "requested_exact_head": "630ed9714fb2d95cb0e0af8041640ee9ea58d711",
+      "resolved_head": "630ed9714fb2d95cb0e0af8041640ee9ea58d711",
+      "is_ancestor": true,
+      "cached_original_head": "630ed9714fb2d95cb0e0af8041640ee9ea58d711"
+    },
+    {
+      "pr": 13,
+      "requested_exact_head": "83e072c47164fe12540242d0bbf7f7a582c94a30",
+      "resolved_head": "83e072c47164fe12540242d0bbf7f7a582c94a30",
+      "is_ancestor": true,
+      "cached_original_head": "83e072c47164fe12540242d0bbf7f7a582c94a30"
+    },
+    {
+      "pr": 9,
+      "requested_exact_head": "80e4677ad579d688adead851e5878be6e0190934",
+      "resolved_head": "80e4677ad579d688adead851e5878be6e0190934",
+      "is_ancestor": true,
+      "cached_original_head": "80e4677ad579d688adead851e5878be6e0190934"
+    }
+  ],
+  "paper_sources": {
+    "historical_pr49_manifest_missing_tracked_inputs": [
+      "make_qa_sheets.py",
+      "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v73.evidence.json",
+      "hoofdstukken/113_vijfvoudige_biologische_inferentie_met_structuurinformatie.md",
+      "hoofdstukken/130_model_run_versnellingstechnieken_fastv2_en_v39_hefbomen.md",
+      "hoofdstukken/117_zeven_ontwikkelpaden_chemische_jepa_forward_ms2_en_self_distillation.md",
+      "hoofdstukken/121_cas9_scaling_and_grouped_validation.md",
+      "hoofdstukken/124_isomeren_fragmentmotieven_en_modificatieplaats.md",
+      "hoofdstukken/122_data_architectuur_cas9_v28_ensemble.md",
+      "hoofdstukken/118_literatuursynthese_en_ontbinding_van_de_kloof_0359_naar_0509.md",
+      "hoofdstukken/116_hogeresolutie_massadefect_set_transformers_en_vierlijnige_validatie.md",
+      "lesboek/build_lesboeken.py",
+      "lesboek/README.md",
+      "lesboek/make_lesboek_figures.py",
+      "rendered/page-29.png",
+      "rendered/page-15.png",
+      "rendered/page-14.png",
+      "rendered/page-28.png",
+      "rendered/page-16.png",
+      "rendered/page-17.png",
+      "rendered/page-13.png",
+      "rendered/page-12.png",
+      "rendered/page-10.png",
+      "rendered/page-38.png",
+      "rendered/page-39.png",
+      "rendered/page-11.png",
+      "rendered/page-62.png",
+      "rendered/page-1.png",
+      "rendered/page-63.png",
+      "rendered/page-49.png",
+      "rendered/page-61.png",
+      "rendered/page-3.png",
+      "rendered/page-2.png",
+      "rendered/page-60.png",
+      "rendered/page-48.png",
+      "rendered/page-64.png",
+      "rendered/page-58.png",
+      "rendered/page-6.png",
+      "rendered/page-7.png",
+      "rendered/page-59.png",
+      "rendered/page-65.png",
+      "rendered/page-67.png",
+      "rendered/page-5.png",
+      "rendered/page-4.png",
+      "rendered/page-66.png",
+      "rendered/page-57.png",
+      "rendered/page-43.png",
+      "rendered/page-9.png",
+      "rendered/page-8.png",
+      "rendered/page-42.png",
+      "rendered/page-56.png",
+      "rendered/page-68.png",
+      "rendered/page-40.png",
+      "rendered/page-54.png",
+      "rendered/page-55.png",
+      "rendered/page-41.png",
+      "rendered/page-69.png",
+      "rendered/page-45.png",
+      "rendered/page-51.png",
+      "rendered/page-50.png",
+      "rendered/page-44.png",
+      "rendered/page-52.png",
+      "rendered/page-46.png",
+      "rendered/page-47.png",
+      "rendered/page-53.png",
+      "rendered/page-34.png",
+      "rendered/page-20.png",
+      "rendered/contact-sheet.png",
+      "rendered/page-21.png",
+      "rendered/page-35.png",
+      "rendered/page-23.png",
+      "rendered/page-37.png",
+      "rendered/page-36.png",
+      "rendered/page-22.png",
+      "rendered/page-26.png",
+      "rendered/page-32.png",
+      "rendered/page-33.png",
+      "rendered/page-27.png",
+      "rendered/page-31.png",
+      "rendered/page-25.png",
+      "rendered/page-19.png",
+      "rendered/page-18.png",
+      "rendered/page-24.png",
+      "rendered/page-30.png",
+      "figuren/case101_causal_comparison.png",
+      "figuren/h113_causale_afhankelijkheden.png",
+      "figuren/h113_bewijs_lineage.png",
+      "figuren/lineage104_results.png",
+      "figuren/case101_pipeline.png",
+      "figuren/case101_causal.png",
+      "figuren/h113_bewijs_lineage.svg",
+      "figuren/h113_causale_afhankelijkheden.svg",
+      "figuren/v30_loss.png",
+      "figuren/h113_bio5_shapley.svg",
+      "figuren/h113_vijfvoudige_inferentie.svg",
+      "figuren/model102_entities.png",
+      "figuren/h113_vijfvoudige_inferentie.png",
+      "figuren/h113_bio5_shapley.png",
+      "figuren/v30_win.png",
+      "metadata/research_phase_20261123.json",
+      "metadata/instrument_strategy_20261124.json",
+      "metadata/bio5_inference_theory_20261124_v60.json",
+      "metadata/bio5_inference_theory_20261124.json",
+      "metadata/bio5_inference_theory_20261124_v56.json",
+      "metadata/bio5_inference_theory_20261124_v57.json",
+      "metadata/bio5_inference_theory_20261124_v61.json",
+      "metadata/bio5_inference_theory_20261124_v59.json",
+      "metadata/deepmind_bio_quantization_20261124.json",
+      "metadata/taxonomy_audit_20261124.json",
+      "metadata/editorial_revisions_20261124.json",
+      "metadata/bio5_inference_theory_20261124_v53.json",
+      "lesboek/middelbaar/middelbaar.md",
+      "lesboek/basisschool/basisschool.md",
+      "lesboek/figuren/lb01_pijplijn.png",
+      "lesboek/figuren/lb10_rrf.png",
+      "lesboek/figuren/fig01_klassement_ladder.png",
+      "lesboek/figuren/lb12_mengformule.png",
+      "lesboek/figuren/lb08_mrr.png",
+      "lesboek/figuren/fig07_stapeling.png",
+      "lesboek/figuren/fig03_drempel_tau.png",
+      "lesboek/figuren/spec09_adducten.png",
+      "lesboek/figuren/fig02_shapley_v4.png",
+      "lesboek/figuren/spec11_entropie.png",
+      "lesboek/figuren/spec05_verstoring.png",
+      "lesboek/figuren/fig06_fpnet_leercurven.png",
+      "lesboek/figuren/spec04_isomeren.png",
+      "lesboek/figuren/fig09_cascade.png",
+      "lesboek/figuren/spec02_energiereeks.png",
+      "lesboek/figuren/lb03_ppm_venster.png",
+      "lesboek/figuren/th01_massadefect.png",
+      "lesboek/figuren/lb06_trechter.png",
+      "lesboek/figuren/kb04_podium.png",
+      "lesboek/figuren/lb09_beslisboom.png",
+      "lesboek/figuren/lb14_klassement_v8.png",
+      "lesboek/figuren/lb02_quercetine_spectrum.png",
+      "lesboek/figuren/kb03_detective.png",
+      "lesboek/figuren/lb05_entropie.png",
+      "lesboek/figuren/kb05_speurtocht.png",
+      "lesboek/figuren/th04_rrkm_afbraak.png",
+      "lesboek/figuren/lb07_tanimoto.png",
+      "lesboek/figuren/lb13_casus.png",
+      "lesboek/figuren/lb11_leaderboard_ruis.png",
+      "lesboek/figuren/spec03_spiegel_treffer.png",
+      "lesboek/figuren/lb04_cosinus.png",
+      "lesboek/figuren/kb01_weegschaal.png",
+      "lesboek/figuren/kb02_brokstukken.png",
+      "lesboek/figuren/spec01_anatomie.png",
+      "lesboek/academisch/academisch.md",
+      "rendered/qa_sheets/pagina_46_tot_54.png",
+      "rendered/qa_sheets/pagina_19_tot_27.png",
+      "rendered/qa_sheets/pagina_55_tot_57.png",
+      "rendered/qa_sheets/pagina_37_tot_45.png",
+      "rendered/qa_sheets/pagina_10_tot_18.png",
+      "rendered/qa_sheets/pagina_01_tot_09.png",
+      "rendered/qa_sheets/pagina_28_tot_36.png"
+    ],
+    "missing_chapter_sources": [
+      "hoofdstukken/113_vijfvoudige_biologische_inferentie_met_structuurinformatie.md",
+      "hoofdstukken/130_model_run_versnellingstechnieken_fastv2_en_v39_hefbomen.md",
+      "hoofdstukken/117_zeven_ontwikkelpaden_chemische_jepa_forward_ms2_en_self_distillation.md",
+      "hoofdstukken/121_cas9_scaling_and_grouped_validation.md",
+      "hoofdstukken/124_isomeren_fragmentmotieven_en_modificatieplaats.md",
+      "hoofdstukken/122_data_architectuur_cas9_v28_ensemble.md",
+      "hoofdstukken/118_literatuursynthese_en_ontbinding_van_de_kloof_0359_naar_0509.md",
+      "hoofdstukken/116_hogeresolutie_massadefect_set_transformers_en_vierlijnige_validatie.md"
+    ],
+    "scope": "presence only; original manifest remains historical and is not rewritten or treated as full current build reproduction"
+  },
+  "warnings": [
+    {
+      "kind": "colab_cli_execution_counters_missing",
+      "path": "notebooks/engine2_evidence_colab.ipynb",
+      "captured_output_cells": 12,
+      "scope": "null counters do not imply missing execution or outputs"
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}
