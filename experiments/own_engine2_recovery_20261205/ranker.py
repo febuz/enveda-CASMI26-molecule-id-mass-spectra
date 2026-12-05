@@ -28,8 +28,6 @@ from recovered_prepare.common import ADDUCTS, own_hash, own_sha
 FEATURE_SCHEMA_SHA256 = hashlib.sha256(json.dumps(list(FEATURE_NAMES)).encode()).hexdigest()
 PPM, MIN_DA, CAP, TOP = 10.0, 0.003, 128, 25
 ELECTRON = .000548579909065
-MONO = {'H': 1.00782503223, 'C': 12.0, 'N': 14.00307400443, 'O': 15.99491461957, 'Na': 22.9897692820, 'K': 38.9637064864,
-        'Cl': 34.968852682, 'S': 31.9720711744, 'P': 30.97376199842, 'F': 18.99840316273, 'Br': 78.9183376, 'Li': 7.0160034366}
 LGB_PARAMS = {'objective': 'lambdarank', 'metric': 'ndcg', 'eval_at': [TOP], 'lambdarank_truncation_level': TOP,
               'num_leaves': 15, 'learning_rate': 0.05, 'min_data_in_leaf': 20, 'feature_fraction': 1.0, 'bagging_fraction': 1.0,
               'seed': 20261205, 'deterministic': True, 'force_row_wise': True, 'num_threads': 4, 'verbose': -1}
@@ -37,10 +35,15 @@ MAX_ROUNDS, PATIENCE = 400, 30
 
 
 def formula_mass(f):
+    """numeric_contract.formula_mass: RDKit most-common-isotope masses (exact parity, tested); NaN when unparseable."""
+    from rdkit import Chem
     parts = re.findall(r'([A-Z][a-z]?)(\d*)', f)
-    if ''.join(e+n for e, n in parts) != f or any(e not in MONO for e, _ in parts):
-        raise ValueError(f'unsupported adduct formula {f!r}')
-    return sum(MONO[e]*int(n or 1) for e, n in parts)
+    if ''.join(e+n for e, n in parts) != f:
+        return float('nan')
+    try:
+        return sum(Chem.GetPeriodicTable().GetMostCommonIsotopeMass(e)*int(n or 1) for e, n in parts)
+    except RuntimeError:
+        return float('nan')
 
 
 def neutral_mass(mz, adduct):
@@ -51,10 +54,7 @@ def neutral_mass(mz, adduct):
     parts = re.findall(r'([+-])(\d*)([A-Z][A-Za-z0-9]*)', p[2])
     if ''.join(s+n+f for s, n, f in parts) != p[2]:
         return float('nan')
-    try:
-        delta = sum((1 if s == '+' else -1)*int(n or 1)*formula_mass(f) for s, n, f in parts)
-    except ValueError:
-        return float('nan')
+    delta = sum((1 if s == '+' else -1)*int(n or 1)*formula_mass(f) for s, n, f in parts)
     n, z = int(p[1] or 1), int(p[3] or 1)*(1 if p[4] == '+' else -1)
     return (float(mz)*abs(z) - delta + z*ELECTRON)/n
 
