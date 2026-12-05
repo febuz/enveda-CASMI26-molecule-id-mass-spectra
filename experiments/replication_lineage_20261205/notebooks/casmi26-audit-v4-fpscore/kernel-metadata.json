@@ -1,0 +1,29 @@
+{
+  "id": "develuse/casmi26-audit-v4-fpscore",
+  "id_no": 146405043,
+  "title": "casmi26 audit v4 fpscore",
+  "code_file": "casmi26-audit-v4-fpscore.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-fpnet-foldsafe-v4"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

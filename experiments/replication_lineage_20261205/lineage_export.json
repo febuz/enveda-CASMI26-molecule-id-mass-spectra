@@ -1,0 +1,640 @@
+{
+ "generated_utc": "2026-12-05T13:15:04+00:00",
+ "generated_by": "zcode (second session), issue sweep 2026-12-05, issues #19 and #15, replication gap G5",
+ "purpose": "Unmodified source snapshot of every kernel in the upstream lineage of the V33a/V39m/V39n/V39o input set, so the final submission can be replicated from git.",
+ "method": "kaggle kernels pull <ref> -p <dir> -m for each of the 29 kernels listed in reports/replication_map_20261204/lineage.json; files copied byte-for-byte; nothing edited.",
+ "limits": [
+  "kaggle kernels pull returns the latest saved version, not the version a downstream submission ran against; a kernel re-pushed after a submission is exported in its newer state",
+  "last_run_time_kaggle is the time of the last run as listed by Kaggle, not a version number",
+  "exporting the notebook does not export its output artifacts; datasets and models stay in the private Kaggle assets"
+ ],
+ "summary": {
+  "kernels": 29,
+  "byte_identical_on_main_before_export": 1,
+  "missing_from_main_before_export": 28,
+  "with_internet": 5,
+  "direct_inputs_of_v39n": 7
+ },
+ "third_party_sources_in_lineage": {
+  "dmitriigluzdov/casmi26-pubchem-popularity-prior": [
+   "casmi26-fresh-np-manifest"
+  ],
+  "rishavae/casmi-2026-candidate-database": [
+   "casmi26-canonical-structure-cache"
+  ]
+ },
+ "kernels": [
+  {
+   "kernel": "develuse/casmi26-audit-v4-analysis",
+   "title": "casmi26 audit v4 analysis",
+   "notebook": "notebooks/casmi26-audit-v4-analysis/casmi26-audit-v4-analysis.ipynb",
+   "notebook_sha256": "493d29d297e89caa399de26bad6321d1bad9efc0e1457a8f103db43f82bd9418",
+   "notebook_bytes": 62354,
+   "kernel_metadata": "notebooks/casmi26-audit-v4-analysis/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 13:34:45 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-audit-v4-fpscore"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-audit-v4-fpscore",
+   "title": "casmi26 audit v4 fpscore",
+   "notebook": "notebooks/casmi26-audit-v4-fpscore/casmi26-audit-v4-fpscore.ipynb",
+   "notebook_sha256": "3d28254f4c4437b804c383df036f872121e7bedfa8ee182b170e2791d0a051dc",
+   "notebook_bytes": 133511,
+   "kernel_metadata": "notebooks/casmi26-audit-v4-fpscore/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 12:00:21 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-fpnet-foldsafe-v4"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-audit-v4-np-eval",
+   "title": "casmi26 audit v4 np eval",
+   "notebook": "notebooks/casmi26-audit-v4-np-eval/casmi26-audit-v4-np-eval.ipynb",
+   "notebook_sha256": "f696c012a56e00b6e3a5177f52ea40d9228c74499576fb10264512ffe44ae7bb",
+   "notebook_bytes": 103850,
+   "kernel_metadata": "notebooks/casmi26-audit-v4-np-eval/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 08:26:02 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-audit-v4-np-train",
+   "title": "casmi26 audit v4 np train",
+   "notebook": "notebooks/casmi26-audit-v4-np-train/casmi26-audit-v4-np-train.ipynb",
+   "notebook_sha256": "0d572a04fff9e87ebf065233f9275a83e733dbc7b9b10876eca8f4671c585996",
+   "notebook_bytes": 103853,
+   "kernel_metadata": "notebooks/casmi26-audit-v4-np-train/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 08:26:03 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-bio5-m234-evidence",
+   "title": "casmi26 bio5 m234 evidence",
+   "notebook": "notebooks/casmi26-bio5-m234-evidence/casmi26-bio5-m234-evidence.ipynb",
+   "notebook_sha256": "26f6d02c7af2f85b1590e2f162f3d2075f762c6a99d4ddbf85c2797726aee4eb",
+   "notebook_bytes": 27288,
+   "kernel_metadata": "notebooks/casmi26-bio5-m234-evidence/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-24 16:11:09 (Kaggle-tijd)",
+   "enable_internet": true,
+   "enable_gpu": false,
+   "dataset_sources": [],
+   "kernel_sources": [
+    "develuse/casmi26-quantized-np-library"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-canonical-structure-cache",
+   "title": "CASMI26 canonical structure cache",
+   "notebook": "notebooks/casmi26-canonical-structure-cache/casmi26-canonical-structure-cache.ipynb",
+   "notebook_sha256": "bb313d95bff13e2d0752e6cfdea481c75316527c68d47c9b5aee9ac3b930d561",
+   "notebook_bytes": 36830,
+   "kernel_metadata": "notebooks/casmi26-canonical-structure-cache/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-18 00:57:57 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "rishavae/casmi-2026-candidate-database",
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-fpnet-foldsafe-v4",
+   "title": "casmi26 fpnet foldsafe v4",
+   "notebook": "notebooks/casmi26-fpnet-foldsafe-v4/casmi26-fpnet-foldsafe-v4.ipynb",
+   "notebook_sha256": "4cad0be6b90ae737fb1c290d1845d3a82e32a260b772fac6d58a77969ae1c23f",
+   "notebook_bytes": 24292,
+   "kernel_metadata": "notebooks/casmi26-fpnet-foldsafe-v4/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 10:40:10 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": true,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-v4-identity-list"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-fragment-ablation-and-audit",
+   "title": "CASMI26 fragment ablation and audit",
+   "notebook": "notebooks/casmi26-fragment-ablation-and-audit/casmi26-fragment-ablation-and-audit.ipynb",
+   "notebook_sha256": "9836e91df71d1fe3a7a554f27a29a051a072ef0b515369309d28475e843e0d91",
+   "notebook_bytes": 37087,
+   "kernel_metadata": "notebooks/casmi26-fragment-ablation-and-audit/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-15 07:05:47 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": "archive/2026-12-05/reports/executed_source/audit/casmi26-fragment-ablation-and-audit.ipynb",
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-fresh-np-manifest",
+   "title": "casmi26 fresh np manifest",
+   "notebook": "notebooks/casmi26-fresh-np-manifest/casmi26-fresh-np-manifest.ipynb",
+   "notebook_sha256": "94ad61fc2d4d31e912077d833b21f56c2d823724465a21883d3f1e8087bf7a23",
+   "notebook_bytes": 79746,
+   "kernel_metadata": "notebooks/casmi26-fresh-np-manifest/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 18:35:25 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-audit-v4-np-eval",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-v4-identity-list",
+    "develuse/casmi26-audit-v4-fpscore",
+    "develuse/casmi26-audit-v4-analysis"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h1-panels-p0",
+   "title": "casmi26 h1 panels p0",
+   "notebook": "notebooks/casmi26-h1-panels-p0/casmi26-h1-panels-p0.ipynb",
+   "notebook_sha256": "70ee92cec02897b7519940e9f65fa66144ae2797e32004374168a8e1e2794fce",
+   "notebook_bytes": 215649,
+   "kernel_metadata": "notebooks/casmi26-h1-panels-p0/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 14:15:26 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h1-panels-p1",
+   "title": "casmi26 h1 panels p1",
+   "notebook": "notebooks/casmi26-h1-panels-p1/casmi26-h1-panels-p1.ipynb",
+   "notebook_sha256": "984f866323fb82ad8c20fd11de525e50f694c059be0402bc6e0ebdcd597b3a92",
+   "notebook_bytes": 215649,
+   "kernel_metadata": "notebooks/casmi26-h1-panels-p1/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 14:17:28 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h1b-nplike-llr",
+   "title": "casmi26 h1b nplike llr",
+   "notebook": "notebooks/casmi26-h1b-nplike-llr/casmi26-h1b-nplike-llr.ipynb",
+   "notebook_sha256": "a2bfc15cb087e940c88186654eb0064a3d019eb26cec173feacb7279d078405c",
+   "notebook_bytes": 108920,
+   "kernel_metadata": "notebooks/casmi26-h1b-nplike-llr/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 19:39:01 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-own-np-parents"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h2b-ranker",
+   "title": "casmi26 h2b ranker",
+   "notebook": "notebooks/casmi26-h2b-ranker/casmi26-h2b-ranker.ipynb",
+   "notebook_sha256": "79650ed4be9b2fc692cc605d796034a998cfda697eaef55af6e18588b428c0eb",
+   "notebook_bytes": 87066,
+   "kernel_metadata": "notebooks/casmi26-h2b-ranker/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 19:30:49 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-t2u-panels-p0",
+    "develuse/casmi26-t2u-panels-p1",
+    "develuse/casmi26-t2u-train-p0",
+    "develuse/casmi26-t2u-train-p1",
+    "develuse/casmi26-t2u-train-p2",
+    "develuse/casmi26-h1-panels-p0",
+    "develuse/casmi26-h1-panels-p1",
+    "develuse/casmi26-hx-00-corrected-v2-rerun"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h2e-rkfix",
+   "title": "casmi26 h2e rkfix",
+   "notebook": "notebooks/casmi26-h2e-rkfix/casmi26-h2e-rkfix.ipynb",
+   "notebook_sha256": "92c48d5bda07f89c5d8f09d7f0fee4f4525056115268760db20907c8580d18e5",
+   "notebook_bytes": 129179,
+   "kernel_metadata": "notebooks/casmi26-h2e-rkfix/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-24 01:25:02 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-t2u-panels-p0",
+    "develuse/casmi26-t2u-panels-p1",
+    "develuse/casmi26-t2u-train-p0",
+    "develuse/casmi26-t2u-train-p1",
+    "develuse/casmi26-t2u-train-p2",
+    "develuse/casmi26-h1-panels-p0",
+    "develuse/casmi26-h1-panels-p1",
+    "develuse/casmi26-h2b-ranker"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-h2g-regularized-ranker",
+   "title": "casmi26 h2g regularized ranker",
+   "notebook": "notebooks/casmi26-h2g-regularized-ranker/casmi26-h2g-regularized-ranker.ipynb",
+   "notebook_sha256": "2613dc9637b22f4df0c8e69340cee343bd92be87291898b76900308e9596a934",
+   "notebook_bytes": 158285,
+   "kernel_metadata": "notebooks/casmi26-h2g-regularized-ranker/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-25 07:55:08 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-t2u-panels-p0",
+    "develuse/casmi26-t2u-panels-p1",
+    "develuse/casmi26-t2u-train-p0",
+    "develuse/casmi26-t2u-train-p1",
+    "develuse/casmi26-t2u-train-p2",
+    "develuse/casmi26-h1-panels-p0",
+    "develuse/casmi26-h1-panels-p1",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-h2e-rkfix"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-hx-00-corrected-v2-rerun",
+   "title": "CASMI26 HX-00 corrected v2 rerun",
+   "notebook": "notebooks/casmi26-hx-00-corrected-v2-rerun/casmi26-hx-00-corrected-v2-rerun.ipynb",
+   "notebook_sha256": "c9af8278844f8a71fd5b76c62ab1d46d55032c90bc76a9a807ddfb026abc636b",
+   "notebook_bytes": 106214,
+   "kernel_metadata": "notebooks/casmi26-hx-00-corrected-v2-rerun/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-26 14:58:40 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-fresh-np-manifest",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-t2u-panels-p0",
+    "develuse/casmi26-t2u-panels-p1",
+    "develuse/casmi26-t2u-train-p0",
+    "develuse/casmi26-t2u-train-p1",
+    "develuse/casmi26-t2u-train-p2"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-library-asset",
+   "title": "casmi26 library asset",
+   "notebook": "notebooks/casmi26-library-asset/casmi26-library-asset.ipynb",
+   "notebook_sha256": "4a2d7a658ac72a391636f16a27436508b73989b56de1236f192e592985122028",
+   "notebook_bytes": 16004,
+   "kernel_metadata": "notebooks/casmi26-library-asset/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-19 15:41:57 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-np-expansion-full",
+   "title": "casmi26 np expansion full",
+   "notebook": "notebooks/casmi26-np-expansion-full/casmi26-np-expansion-full.ipynb",
+   "notebook_sha256": "2e985ee75d0ff67516ff26e80f4984828535ee5cff069be38ff27374df45a227",
+   "notebook_bytes": 47233,
+   "kernel_metadata": "notebooks/casmi26-np-expansion-full/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-22 03:09:11 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-own-np-parents",
+   "title": "casmi26 own np parents",
+   "notebook": "notebooks/casmi26-own-np-parents/casmi26-own-np-parents.ipynb",
+   "notebook_sha256": "430bf679fb2b1c44ec97efde440b1369a274469cc253621aa0b38f2cf53b9e69",
+   "notebook_bytes": 4298,
+   "kernel_metadata": "notebooks/casmi26-own-np-parents/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-22 14:55:38 (Kaggle-tijd)",
+   "enable_internet": true,
+   "enable_gpu": false,
+   "dataset_sources": [],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-own-prior-fast",
+   "title": "casmi26 own prior fast",
+   "notebook": "notebooks/casmi26-own-prior-fast/casmi26-own-prior-fast.ipynb",
+   "notebook_sha256": "89c59ca9623958786e5dba5503d7de2868c51cbcad7779b59d20069dc2948cae",
+   "notebook_bytes": 32280,
+   "kernel_metadata": "notebooks/casmi26-own-prior-fast/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-22 00:03:49 (Kaggle-tijd)",
+   "enable_internet": true,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-canonical-structure-cache"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-own-pubchem",
+   "title": "casmi26 own pubchem",
+   "notebook": "notebooks/casmi26-own-pubchem/casmi26-own-pubchem.ipynb",
+   "notebook_sha256": "f9dceae7ffb7cf53dde80e1429e8b488c34d7a5e7043665c17204c7f4af7f97c",
+   "notebook_bytes": 17114,
+   "kernel_metadata": "notebooks/casmi26-own-pubchem/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 20:23:13 (Kaggle-tijd)",
+   "enable_internet": true,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  },
+  {
+   "kernel": "develuse/casmi26-quantized-np-library",
+   "title": "casmi26 quantized np library",
+   "notebook": "notebooks/casmi26-quantized-np-library/casmi26-quantized-np-library.ipynb",
+   "notebook_sha256": "74fa15614ce7f1af0623e5c2a84eb7a0a530f50a4c8d3fc80993da32ac610329",
+   "notebook_bytes": 15710,
+   "kernel_metadata": "notebooks/casmi26-quantized-np-library/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-24 00:49:49 (Kaggle-tijd)",
+   "enable_internet": true,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fresh-np-manifest",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-h1b-nplike-llr"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t2u-panels-p0",
+   "title": "casmi26 t2u panels p0",
+   "notebook": "notebooks/casmi26-t2u-panels-p0/casmi26-t2u-panels-p0.ipynb",
+   "notebook_sha256": "25b9a79cfc7e59914889e580e8aa5674f28fcc4354948c3d44054f34fd57737f",
+   "notebook_bytes": 208911,
+   "kernel_metadata": "notebooks/casmi26-t2u-panels-p0/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 12:08:17 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t2u-panels-p1",
+   "title": "casmi26 t2u panels p1",
+   "notebook": "notebooks/casmi26-t2u-panels-p1/casmi26-t2u-panels-p1.ipynb",
+   "notebook_sha256": "1cf7b822934814ea7aeacf2a1348544d17d68497eefe0a71b910b94b8e3b698a",
+   "notebook_bytes": 208911,
+   "kernel_metadata": "notebooks/casmi26-t2u-panels-p1/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 12:08:19 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t2u-train-p0",
+   "title": "casmi26 t2u train p0",
+   "notebook": "notebooks/casmi26-t2u-train-p0/casmi26-t2u-train-p0.ipynb",
+   "notebook_sha256": "51f93f46d2e5a6a3c28f44553d1a0a9fb1bcd18b78d5d14f07f1219822ae9314",
+   "notebook_bytes": 214400,
+   "kernel_metadata": "notebooks/casmi26-t2u-train-p0/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 13:50:14 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t2u-train-p1",
+   "title": "casmi26 t2u train p1",
+   "notebook": "notebooks/casmi26-t2u-train-p1/casmi26-t2u-train-p1.ipynb",
+   "notebook_sha256": "9722d572121e8cd54362415027cea290f93ad5645acd5ba670c0c4834ba4580f",
+   "notebook_bytes": 214400,
+   "kernel_metadata": "notebooks/casmi26-t2u-train-p1/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 13:58:22 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t2u-train-p2",
+   "title": "casmi26 t2u train p2",
+   "notebook": "notebooks/casmi26-t2u-train-p2/casmi26-t2u-train-p2.ipynb",
+   "notebook_sha256": "b98f258c1d3c5d325b226aa7e1430400aec0dc5645e4b361a8ace3eedd4f4a4a",
+   "notebook_bytes": 214400,
+   "kernel_metadata": "notebooks/casmi26-t2u-train-p2/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-23 14:04:28 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-fpnet-foldsafe-v4",
+    "develuse/casmi26-t9-expansion"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-t9-expansion",
+   "title": "casmi26 t9 expansion",
+   "notebook": "notebooks/casmi26-t9-expansion/casmi26-t9-expansion.ipynb",
+   "notebook_sha256": "89f5cd9d1607d7e4e9ce4a20c2515b24509d9957ca3c4469780cf520dca9fc7f",
+   "notebook_bytes": 53769,
+   "kernel_metadata": "notebooks/casmi26-t9-expansion/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-22 00:24:33 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [
+    "develuse/casmi26-own-prior-fast"
+   ],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": false
+  },
+  {
+   "kernel": "develuse/casmi26-v4-identity-list",
+   "title": "casmi26 v4 identity list",
+   "notebook": "notebooks/casmi26-v4-identity-list/casmi26-v4-identity-list.ipynb",
+   "notebook_sha256": "983fb43670584ef307af3f4f3875b39e2c15677ee7afe8787cf7c66d489948b2",
+   "notebook_bytes": 104681,
+   "kernel_metadata": "notebooks/casmi26-v4-identity-list/kernel-metadata.json",
+   "last_run_time_kaggle": "2026-11-21 08:28:48 (Kaggle-tijd)",
+   "enable_internet": false,
+   "enable_gpu": false,
+   "dataset_sources": [
+    "develuse/casmi26-ensemble-assets"
+   ],
+   "kernel_sources": [],
+   "byte_identical_on_main_before_export": null,
+   "direct_input_of_v39n": true
+  }
+ ]
+}
