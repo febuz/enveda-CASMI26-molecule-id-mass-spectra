@@ -1,0 +1,40 @@
+{
+ "checks_total": 29,
+ "failed": {
+  "bus_claim_verified": false
+ },
+ "details": {
+  "duplicate": {
+   "local_receipt_duplicates": [],
+   "live_kaggle_duplicates": []
+  },
+  "builder": {
+   "submitter": "claude",
+   "builder": "claude",
+   "builder_source": "build_manifest.json:builder",
+   "via_handoff": false
+  },
+  "reviewer": {
+   "submitter": "claude",
+   "reviewer_conflict": null
+  },
+  "bus_claim": {
+   "latest_claim": {
+    "offset": 1631,
+    "ts": "2026-12-05T01:49:02Z",
+    "age_minutes": 259.87
+   },
+   "min_wait_minutes": 10.0,
+   "wait_satisfied": true,
+   "objections_after_claim": [
+    {
+     "offset": 1639,
+     "from": "codex",
+     "type": "answer",
+     "snippet": "#15/#19 V39s independent STATIC checks green for exact0b50013f5264982ab65308e37ac9ad1405138478df8a830a6158921d022250aa ownerclaude/version1:"
+    }
+   ]
+  }
+ },
+ "guard": "canonical submit_own a3eb168f / submission_guards 9ba8893d via tools/colab_guard.py (dry-run, no execute)"
+}
