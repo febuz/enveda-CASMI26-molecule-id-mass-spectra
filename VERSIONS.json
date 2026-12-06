@@ -11868,5 +11868,27 @@
     "production_ready": false,
     "official_submission_requested": false,
     "updated_utc": "2026-12-06T00:49:33.664333+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-06T08:18:39.945535+00:00",
+    "git_commit": "cfec24e",
+    "code_sha256": "ca84b58485913fd0506d985a7b9d1d1dc55741b9757e35768c1009f411b9de08",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-06.own-engine2-ranker-cpu-v1",
+    "model": "Own single/merged FP + frozen six-feature LambdaRank",
+    "kernel": "develuse/casmi26-engine2-ranker-20261205",
+    "kernel_version": 1,
+    "notebook_sha256": "915b438fe0c179801ff54c45f73dc6fb517b379c2f5ff17ec9207f0ffce27d88",
+    "status": "RUNNING",
+    "validation_protocol": "PREREGISTRATION_ENGINE2_INFERENCE.md; role-disjoint; one holdout after freeze; mass/shuffle/FP controls; no official submission",
+    "local_tested": false,
+    "kaggle_tested": false,
+    "gpu_used": false,
+    "notes": "CPU launch receipt149977858; exact checkpoints checked before evaluation. Actual tested unchanged sources verified independently. Scores pending.",
+    "updated_utc": "2026-12-06T08:18:39.945632+00:00"
   }
 ]
