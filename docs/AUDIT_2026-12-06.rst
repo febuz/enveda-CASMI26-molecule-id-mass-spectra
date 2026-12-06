@@ -577,3 +577,18 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * The rules contain no disclosure obligation; three teams still disclose before 07-12 23:59 UTC.
   * Disclosure draft corrected: GNPS-NIST14-MATCHES is excluded by our choice, not by a host ruling.
   * To verify: 762314 Q6 calls vt0/vtlp tables without a generator.
+
+* **Owner decision "Ja riskeer het"** (about 20:00 UTC). Yes to: GNPS-NIST14-MATCHES allowed in our policy (separate
+  PR, Codex review, owner sync; not V39aa); MIST + JESTR channels; ChEBI/LMSD coverage. The UltraMS-Search "1 of 2"
+  rule lapses; it is reconfirmed at final selection. PREREG_P1_P3 addendum 20:03 UTC (channels M/J, arms E1SM/E1SJ,
+  deciding stratum non-MSG). Disclosure draft updated and copied to the clipboard for the owner, to post before
+  07-12 23:59 UTC.
+* **FraGNNet moved to the A6000** (20:01 UTC).
+  * Second stall on the A5000 at 19:37 UTC. The USR1 dump shows the main thread at ``fragnnet_model.py:1273``
+    ``if cmf_null.any():`` (a GPU sync), with the GPU at 0% and no Xid. The first stall (18:03) looked the same.
+  * Both resumes started again from ``time-epoch=004-step=0010504`` (17:42 UTC), so the 30-min time checkpoint was
+    not written after a resume. No net progress from 17:42 to 20:00 UTC.
+  * Now: GPU0, NUMA node0 CPUs, ``FGN_CKPT_MINUTES=15``, new watchdog ``fgn_watchdog_gpu0.sh``. The old watchdog was
+    stopped; it would have restarted on GPU1.
+  * The A5000 is free for the MIST/JESTR channels. A third stall on the A6000 would point to code or data rather than
+    the board.

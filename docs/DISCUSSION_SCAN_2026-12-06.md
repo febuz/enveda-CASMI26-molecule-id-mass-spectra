@@ -54,3 +54,15 @@ into our plan?
   The inputs of the 11 top notebooks are the same everywhere (16–23 datasets); the only new ones are the
   `jnliang/casmi26-scorer-v7…v11` checkpoints (forward-fragment, isomer-cross, cross-instrument), whose lineage has not
   been checked.
+
+## E. Owner decision, 06-12 at about 20:00 UTC: "Ja riskeer het"
+* Yes to the three questions:
+  * GNPS-NIST14-MATCHES allowed;
+  * MIST and JESTR as channels;
+  * ChEBI/LMSD coverage measured.
+* Not included: the sanpier stack and the zero-trust rule, which were not asked.
+* Implementation is pre-registered in ``experiments/joint_matrix_20261206/PREREG_P1_P3.md``, addendum of 20:03 UTC.
+* The disclosure draft now lists MIST, JESTR (MassSpecGym weights), PubChemLite, ChEBI/LMSD and GNPS-NIST14-MATCHES as
+  used or under evaluation.
+* JESTR check: github.com/HassounLab/JESTR (MIT) releases pretrained weights for NPLIB1 and MassSpecGym; the public code
+  supports [M+H]+ only.

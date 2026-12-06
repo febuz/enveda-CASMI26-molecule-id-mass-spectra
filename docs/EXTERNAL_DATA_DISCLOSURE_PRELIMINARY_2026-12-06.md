@@ -4,8 +4,8 @@ This is a preliminary list of the publicly available external data, pretrained m
 use, or may use, in our Enveda CASMI 2026 submissions. We will update this post if anything is added or dropped.
 
 General:
-* No NIST, METLIN or commercial/vendor spectral libraries. By our own choice we also exclude GNPS-NIST14-MATCHES records
-  at runtime, although the hosts permit them (#745832, #763616).
+* No NIST, METLIN or commercial/vendor spectral libraries, and no models trained on them. The public GNPS library
+  GNPS-NIST14-MATCHES is used, or may be used, for library matching and training, as the hosts permit (#745832, #763616).
 * Our own models are trained on the competition `train.parquet` only, with fold-safe exclusions.
 * Our own derived datasets are rebuilt from the upstream sources below by generator notebooks (source URLs + SHA-256),
   and will be made public together with our code after the competition.
@@ -15,14 +15,17 @@ General:
 
 **2. Open chemical databases (candidate pools, priors, evidence features)**
 * PubChem (NCBI FTP, public domain): structures and a popularity prior from substance / PubMed / synonym counts.
+* PubChemLite (CC BY 4.0), permitted per host discussion #751373: candidate source and annotation prior (under evaluation).
 * COCONUT (CC0 1.0) and LOTUS (CC BY 4.0). COCONUT is permitted per host discussion #756064.
 * NPAtlas, permitted per host discussion #756064.
+* ChEBI (CC BY 4.0) and the LIPID MAPS Structure Database (CC BY 4.0), permitted per #756064: candidate pool (under
+  evaluation); LMSD also feeds our biological-evidence feature.
 * Rhea (rhea-reaction-smiles, rhea2ec, rhea2uniprot_sprot; CC BY 4.0), AlphaFold DB v6 (CC BY 4.0) and AlphaFill 2.1.1,
   for a biological-evidence feature.
 
 **3. Open MS/MS spectral libraries (NIST-clean)**
-* GNPS public spectral libraries, with record-level provenance (GNPS-NIST14-MATCHES excluded by our choice).
-  CC BY-NC-SA builds are permitted for prize-eligible solutions per host rulings #750330 and #760376.
+* GNPS public spectral libraries, with record-level provenance, including GNPS-NIST14-MATCHES (permitted per #745832,
+  #760376, #763616). CC BY-NC-SA builds are permitted for prize-eligible solutions per host rulings #750330 and #760376.
 * MassBank public releases (per-record licences; ND records excluded).
 * MSnLib (Zenodo record 21105617), used only to define an evaluation stratum, not as an inference input.
 * Public Kaggle builds of these, pinned by SHA-256:
@@ -41,6 +44,10 @@ General:
   variants on `train.parquet` only.
 * FraGNNet (github.com/FraGNNet, BSD-2-Clause code), trained by us on `train.parquet` only.
 * FIORA (github.com/BAMeScience/fiora, MIT), under evaluation.
+* MIST MassSpecGym checkpoints (Zenodo record 23303289, MIT, training code github.com/samgoldman97/mist), permitted per
+  #751373 and #742991; under evaluation.
+* JESTR (github.com/HassounLab/JESTR, MIT) with its released MassSpecGym-trained weights, permitted per #750330
+  (public checkpoint, training code and permissible data); under evaluation.
 
 **5. Other public Kaggle assets**
 * ishankarnick/casmi26-vt0, casmi26-vtlp and casmi26-vtpid (virtual natural-product tier), with the code

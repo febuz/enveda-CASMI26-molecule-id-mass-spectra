@@ -308,3 +308,50 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
     (E1SA − E1S) lo90 ≥ −0.005, and legs 1–3 pass.
   * Deploy: a Kaggle FIORA runtime kill-switch (offline env, 400 molecules × top-20 within the 9 h budget) must pass first.
 * Read once. No other weight, K or block combination is tried on these panels.
+
+## Addendum: owner decision on discussion-scan sources; channels M (MIST) and J (JESTR), arms E1SM / E1SJ; 20:03 UTC 06-12 (date -u), before any MIST or JESTR score on the r3 or FRESHDEV panels exists
+
+* **Owner decision**, 06-12 at about 20:00 UTC: "Ja riskeer het", in answer to the three questions in
+  ``docs/DISCUSSION_SCAN_2026-12-06.md``.
+  1. GNPS-NIST14-MATCHES is allowed in our own policy (host: #745832, #763616).
+     * The runtime filter and ``source_policy`` change goes in a separate PR with Codex review. The owner syncs it.
+     * It does not touch V39aa.
+     * The "UltraMS-Search in at most 1 of 2 finals" rule lapses with it; it is reconfirmed at final selection.
+  2. MIST and JESTR are built as channels.
+  3. ChEBI/LMSD pool coverage is measured.
+  * Not included: the sanpier scorer stack and the 21-11 zero-trust rule were not asked about and stay as they are.
+* **Earlier MIST evidence.** 18-11 frozen confirmation as a stand-alone ranker: holdout MRR@25 0.335 on 128 molecules,
+  delta −0.343 (CI95 −0.413 to −0.272) against the baseline of that day (VERSIONS.csv). It was never measured as an
+  added channel; this addendum measures that.
+* **Channel M.**
+  * Model: MIST MassSpecGym checkpoint, Zenodo record 23303289 (MIT), file sha256 pinned in the job report. Training
+    code: github.com/samgoldman97/mist. Host: #751373 "yes allowed", #742991.
+  * Score: m = mean over the view's query spectra of the cosine between MIST's predicted fingerprint probabilities and
+    the candidate's fingerprint, of the type MIST was trained on.
+  * Candidates: the same top-20 by E0 per view as channels F and A (``fgn_deploy_20261206/dev_k20/cands_top20.parquet``),
+    on all r3 splits and FRESHDEV.
+  * Missing: m_avail = 0 when the candidate is outside the top-20, its SMILES is invalid, or the spectrum's adduct is
+    unsupported.
+* **Channel J.**
+  * Model: JESTR (github.com/HassounLab/JESTR, MIT) with its released MassSpecGym-trained weights, sha256 pinned. Host:
+    #750330 (public checkpoint, training code and data).
+  * Score: j = mean over the view's query spectra of the cosine between the spectrum and molecule embeddings.
+  * Same candidates as M. The public code supports [M+H]+ only; other adducts give j_avail = 0.
+* **Arms.** E1SM = e_arms.py blocks [u, s, m]; E1SJ = [u, s, j]. Same rounds rule, R3TRAIN training, gate construction and
+  S3 legs as E1SA.
+* **Leakage stratum.** Both models were trained on MassSpecGym.
+  * The deciding read uses the non-MSG stratum: views whose answer IK14 is not in MassSpecGym (HF
+    roman-bushuiev/MassSpecGym, IK14 of every record, set sha256 in the report). The overlap count per panel is reported.
+  * Add-over rule vs E1S, on the non-MSG stratum: R3DEV ΔS3 ≥ +0.004 with lo90 > 0, FRESHDEV ΔS3 lo90 ≥ −0.005, and legs
+    1–3 pass.
+  * The all-views numbers are reported, not decided on.
+* **Deploy.** A Kaggle runtime kill-switch (offline env, 400 molecules × top-20 within the 9 h budget) must pass first.
+* **Deadlines.**
+  * Channel scores not complete by 09-12 12:00 UTC: the arm closes as "not measured in time".
+  * No arm after 10-12 12:00 UTC.
+* **ChEBI/LMSD coverage.**
+  * Measure: the share of R3DEV + FRESHDEV views whose answer IK14 is absent from the current candidate pool but present
+    in ChEBI ∪ LMSD with the same formula.
+  * Below 1.0% of views: recorded as measured and not adopted.
+  * At or above 1.0%: a pool extension needs its own addendum, because every channel would need re-scoring.
+* Read once. No other weight, K or block combination is tried on these panels.
