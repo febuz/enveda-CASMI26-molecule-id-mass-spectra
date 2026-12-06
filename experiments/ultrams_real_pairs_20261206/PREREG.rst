@@ -51,3 +51,14 @@ een identiek mid. De eerste audit stopte terecht op afwijkende contexten.
 Deze onvergelijkbare gevallen blijven met reden in de auditnoemer zichtbaar;
 ze worden niet samengevoegd of gebruikt voor de gepaarde kwaliteitstoets.
 Dit is labelblinde inputselectie, geen selectie op modeluitkomsten.
+
+Rekencontract vóór de eerste nieuwe kwaliteitsscore: alle armen gebruiken
+dezelfde, labelblind op metric-key gededupliceerde kandidaten (hoogste RAW,
+stabiele tie). Officiële metriclabels worden uit de querystructuur afgeleid;
+afwijkingen van oude is_truth-velden worden alleen gerapporteerd. Queries
+zonder bruikbare spectra blijven in de noemer en krijgen nul correctie.
+Voor de zelfstandige UltraMS-diagnose wordt bij onvolledige kanaaldekking
+naar RAW+ICEGL teruggevallen; de primaire toevoeging gebruikt vaste missing-
+maskers. De controle permuteert uitsluitend queries met bruikbare spectra;
+lege queries blijven leeg. De oude gemengde JSONs bevatten NP-DEV-records,
+maar die worden niet voor kenmerken, evaluatie of selectie gebruikt.
