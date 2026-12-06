@@ -95,9 +95,25 @@ tr_eids = sorted(rng.choice(_te, min(len(dev_eids), len(_te)), replace=False).to
 opt = torch.optim.AdamW([{'params': bb_params, 'lr': LR_BB}, {'params': list(head.parameters()), 'lr': LR_HEAD}], weight_decay=WD)
 steps_ep = (min(SAMPLES_EP, len(tr)) // (BS // 2)) if not SMOKE else SMOKE; total = EPOCHS * steps_ep
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / WARM if s < WARM else 0.5 * (1 + math.cos(math.pi * (s - WARM) / max(1, total - WARM))))
-d0 = formula_mrr(dev_eids, dev_specs); print(json.dumps({'stage': 'epoch0', 'dev_sel_formula_mrr': d0, 'note': 'v1 head on unmodified UltraMS (bf16)'}), flush=True)
-hist = [{'epoch': 0, 'dev_sel_formula_mrr': d0}]; t0 = time.time(); step = 0
-for ep in range(1, EPOCHS + 1):
+# Checkpoint/resume (owner 06-12: never lose more than an hour of GPU work). state_last.pt is written atomically after every
+# epoch (~30 min) with the trainable tensors, optimizer, scheduler, numpy + torch RNG states and history; a restart continues
+# at the next epoch with the identical batch stream (rng state restored after the deterministic start-up draws above).
+STATE = OUT / 'state_last.pt'; start_ep = 1; t_prev = 0.0
+if STATE.exists():
+    st = torch.load(STATE, map_location='cpu', weights_only=False)
+    sd_ = dict(ums.named_parameters())
+    with torch.no_grad():
+        for n, v in st['backbone_top'].items():
+            sd_[n].copy_(v.to(DEV))
+    head.load_state_dict(st['head']); opt.load_state_dict(st['opt']); sched.load_state_dict(st['sched'])
+    rng.bit_generator.state = st['np_rng']; torch.set_rng_state(st['torch_rng']); torch.cuda.set_rng_state(st['cuda_rng'])
+    hist, step, start_ep, t_prev = st['hist'], st['step'], st['epoch'] + 1, st['elapsed']
+    print(json.dumps({'stage': 'resumed', 'from_epoch': st['epoch'], 'step': step}), flush=True)
+else:
+    d0 = formula_mrr(dev_eids, dev_specs); print(json.dumps({'stage': 'epoch0', 'dev_sel_formula_mrr': d0, 'note': 'v1 head on unmodified UltraMS (bf16)'}), flush=True)
+    hist = [{'epoch': 0, 'dev_sel_formula_mrr': d0}]; step = 0
+t0 = time.time() - t_prev
+for ep in range(start_ep, EPOCHS + 1):
     set_train(True); tl = []
     for kb, b in enumerate(batches()):
         if SMOKE and kb >= SMOKE:
@@ -117,5 +133,11 @@ for ep in range(1, EPOCHS + 1):
                'lr_head': LR_HEAD, 'wd': WD, 'warmup': WARM, 'w_fp': W_FPU, 'tims_w': TIMS_WU, 'seed': SEED, 'autocast': 'bf16',
                'head_init': 'uhead_v1 ep04 68971f65', 'meta_dim': int(META_DIM), 'mol_dim': int(MOL_DIM), 'train_sha256_prefix': '9423f90e',
                'exclusions_sha256_prefix': '0c1b5b28', 'ultrams_sha256': U.SHA, 'trainable': TOP_NAMES}}, open(OUT / 'epochs.json', 'w'), indent=1)
+    tmp = OUT / 'state_last.pt.tmp'
+    torch.save({'epoch': ep, 'step': step, 'elapsed': time.time() - t0, 'hist': hist,
+                'backbone_top': {n: sd[n].detach().cpu() for n in TOP_NAMES}, 'head': {k: v.detach().cpu() for k, v in head.state_dict().items()},
+                'opt': opt.state_dict(), 'sched': sched.state_dict(), 'np_rng': rng.bit_generator.state,
+                'torch_rng': torch.get_rng_state(), 'cuda_rng': torch.cuda.get_rng_state()}, tmp)
+    os.replace(tmp, STATE)
 best = max(hist[1:], key=lambda r: (r['dev_sel_formula_mrr'], -r['epoch'])); json.dump(best, open(OUT / 'selected.json', 'w'))
 print(json.dumps({'stage': 'selected', **best}), flush=True)

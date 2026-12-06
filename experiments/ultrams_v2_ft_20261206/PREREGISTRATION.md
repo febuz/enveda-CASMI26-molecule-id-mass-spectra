@@ -122,3 +122,21 @@ Written before any epoch result. The single-GPU run (batch 1,024) was stopped du
 * The negatives are now per batch of 1024 (the 08:32 addendum). The v2-vs-v1 rule still decides.
 * FraGNNet training (planned for the A5000) is held until GPU1 is back. Its watcher has been stopped so it cannot start
   on a faulted device.
+
+## Addendum, 6 December 2026, 11:00 UTC: stop for device recovery, restart with checkpoint/resume (no epoch result exists)
+* **Why v2 stopped.** The A5000 needed a reset (Xid 154). `nvidia-smi -r -i 1` answered "Not Supported" for the
+  NVLink-paired board.
+* **Owner decisions:**
+  * "Now: stop v2", in favour of using the A5000 sooner;
+  * then a reboot of node2 at about 10:52 UTC.
+* **What was lost.** The single-GPU v2 run had trained about 35 minutes; its log is kept. A device recovery is not a result.
+* **New owner rule:** "never lose more than an hour of work on the gpus". Two changes follow:
+  * `ums_ft_train.py` now writes `state_last.pt` atomically after every epoch (~30 min). It contains the trainable
+    tensors, head, AdamW, scheduler, the numpy/torch/CUDA RNG states and the history. A restart continues at the next
+    epoch with the same batch stream.
+  * `ums_ft_embed_all.py` resumes from `PROG_*.json`, flushed every 200 batches.
+* **Unchanged:** schedule, seed, BS 1024 single GPU, gates and the selection rule.
+* **The restart is from scratch.** The stopped run had no optimizer state, and continuing from `ft_ep01` with a fresh
+  AdamW would change the pre-registered procedure.
+* **Status at 11:00 UTC.** After the reboot, the NVMe that holds `/media/knight2/claude-data` (Intel SSDPECKE064T8,
+  PCI 89:00.0) did not enumerate. The restart waits for that disk.
