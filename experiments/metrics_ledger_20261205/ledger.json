@@ -181,7 +181,7 @@
   "ref": "59412908",
   "window": "[0.385, 0.435]",
   "score": null,
-  "verdict": "GPU run v2"
+  "verdict": "NO SCORE: Kaggle \"exceeded the allowed runtime\" on the hidden test (GPU ICE/GL channel); runtime is a hard constraint"
  },
  {
   "kind": "training",
@@ -260,7 +260,7 @@
   "id": "V39z V39s + UltraMS U-head channel (top-1 frozen, RRF 7804457)",
   "ref": "59423157",
   "window": "[0.378, 0.405]",
-  "score": null,
-  "verdict": "PENDING; pool gate passed; tie expected (deploy simulation)"
+  "score": 0.383,
+  "verdict": "TIE: -0.002 vs V39s (abs d < 0.004) -> V39s stays; matches FRESHDEV deploy-sim (+0.0001 at lambda 0.6), not BLIND (+0.016)"
  }
 ]
