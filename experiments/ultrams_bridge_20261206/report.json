@@ -1,0 +1,59 @@
+{
+  "status": "functional_cpu_contract_passed",
+  "synthetic_only": true,
+  "real_released_checkpoint": true,
+  "quality_or_official_score_proven": false,
+  "official_gain_measured": false,
+  "gpu_used": false,
+  "model_fit": false,
+  "checkpoint_sha256": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36",
+  "model_repo": "dsadd4/UltraMS-Unsupervised",
+  "model_revision": "ecf8d5280f63cf068f8bd938761ab45d860b4e99",
+  "ultrams_version": "0.3.2.post1",
+  "torch_version": "2.6.0+cu124",
+  "dependency_versions": {
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.22.2",
+    "numpy": "2.3.1"
+  },
+  "embedding_shape": [
+    2,
+    1024
+  ],
+  "single_batch_max_difference": 6.05359673500061e-08,
+  "permutation_max_difference": 0.0,
+  "feature_names": [
+    "ultra_ice_cosine",
+    "ultra_gl_cosine",
+    "ultra_forward_mean",
+    "ultra_forward_disagreement",
+    "ultra_ice_gl_cosine",
+    "ultra_ice_available",
+    "ultra_gl_available"
+  ],
+  "feature_shape": [
+    2,
+    7
+  ],
+  "pandas_imported": false,
+  "seconds_model_load_and_contracts": 3.9484030710000297,
+  "source_sha256": {
+    "cpu_contract.py": "85e4c3cd53f0a12668b2353b3fea1344d115878749e1655cf0b8308130af5f48",
+    "bridge.py": "57898d3dcb1cea423704a53fb9ca6d4355064a7c225742be4c5d1d027cbda292"
+  },
+  "provider_source_sha256": {
+    "spectra.py": "693486ca5f69f6b1e25d78d3c7cf18ebcd9e94786c8fd4522e8186f37148d100",
+    "cli.py": "3d906acc73bbe09f828c6be3a3705968071d3f7edfd5af31c31215d92b337745",
+    "__init__.py": "953a893f5906091192a1e29ef3f7cff44d10aacf324df08aa5c22e823972de4d",
+    "inference.py": "d2e46e45daf5c90547733cdd8d1403bf2730f003ef0c16a4b5a934ae4d607490",
+    "finetune.py": "a934f51e0a50f72777f9ef0c5f8dc403556f31088156aff008ecfc2826c03ebf",
+    "_architecture.py": "498d9bfa5aedcdd3cc476b3bba1953cfa570d2c3da2cac388b4b102dca117315"
+  },
+  "limitations": [
+    "Synthetic peak arrays are not ICEBERG/GLACIER predictions",
+    "No competition spectrum or candidate scored",
+    "Embedding agreement is not calibrated identification confidence",
+    "No training-corpus overlap clearance or production integration"
+  ]
+}

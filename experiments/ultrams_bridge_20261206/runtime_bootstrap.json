@@ -1,0 +1,20 @@
+{
+  "pandas_spec_absent": true,
+  "system_site_packages": false,
+  "checkpoint_download": false,
+  "network_dependency_install": true,
+  "installed_overlay": {
+    "transformers": "4.57.6",
+    "huggingface-hub": "0.36.2",
+    "tokenizers": "0.22.2",
+    "optree": "0.18.0",
+    "charset-normalizer": "3.4.4"
+  },
+  "bootstrap_failures": [
+    "Missing torchgen before model load",
+    "Missing httpx via unsupported global HF version before model load",
+    "Missing optree before model load"
+  ],
+  "global_provider_environment_modified": false,
+  "gpu_runs": 0
+}

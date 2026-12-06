@@ -11840,5 +11840,33 @@
     "production_ready": false,
     "official_submission_requested": false,
     "updated_utc": "2026-12-06T00:38:56.889612+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-06T00:49:33.664237+00:00",
+    "git_commit": "11bb8c5",
+    "code_sha256": "57898d3dcb1cea423704a53fb9ca6d4355064a7c225742be4c5d1d027cbda292",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-06.UltraMS.candidate-bridge.cpu-contract",
+    "status": "functional_pass_only_quality_unmeasured",
+    "model": "Checkpoint-bound seven candidate-relative spectrum-embedding features; no trained ranker",
+    "dataset_version": "Synthetic arrays only; actual UltraMS-Unsupervised HF revision ecf8d5280f63cf068f8bd938761ab45d860b4e99",
+    "checkpoint_sha256": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36",
+    "kernel_version": null,
+    "platform": "node2 isolated CPU, 2Torch threads",
+    "remote_runtime_seconds": 3.9484030710000297,
+    "kaggle_tested": false,
+    "local_tested": false,
+    "remote_cpu_executed": true,
+    "cv_dev_mrr25": null,
+    "cv_holdout_mrr25": null,
+    "validation_protocol": "Real released checkpoint, two synthetic spectra: batch/single/permutation/finite outputs, candidate features, missingness, mismatched model refusal; no chemistry/retrieval evaluation",
+    "notes": "Functional interface only. No actual ICEGL predictions or competition data, no model fit, no production activation or score claim. Runtime excludes hash/bootstrap.",
+    "production_ready": false,
+    "official_submission_requested": false,
+    "updated_utc": "2026-12-06T00:49:33.664333+00:00"
   }
 ]
