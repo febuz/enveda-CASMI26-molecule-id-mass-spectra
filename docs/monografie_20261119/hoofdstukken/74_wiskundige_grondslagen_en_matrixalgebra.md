@@ -266,13 +266,13 @@ De **interactie** is $v(AB) - v(A) - v(B) + v(\varnothing)$. In klasse 1 was die
 
 ## De vertaling naar het klassement als lineaire afbeelding
 
-De verwachte klassementsscore is een gewogen som van de klassescores. Met de klassenaandelen $\boldsymbol{\alpha} = (0{,}25;\,0{,}20;\,0{,}55)^\top$ en de vector van MRR per klasse $\mathbf{m}$ is
+Een historische scenariovertaling gebruikt een gewogen som van klassescores. Met de *aangenomen* gewichten $\boldsymbol{\alpha} = (0{,}25;\,0{,}20;\,0{,}55)^\top$ en de vector van MRR per klasse $\mathbf{m}$ luidt dat scenario
 
 $$
 \widehat{\mathrm{LB}} = \boldsymbol{\alpha}^\top\big(\mathbf{m}\odot\mathbf{e}\big), \qquad \mathbf{e} = (1;\,1;\,0)^\top
 $$
 
-Daarin zet $\mathbf{e}$ klasse 3 op nul: de juiste stof staat niet in de catalogus. Voor een verschil tussen twee versies geldt door lineariteit $\Delta\widehat{\mathrm{LB}} = \boldsymbol{\alpha}^\top(\Delta\mathbf{m}\odot\mathbf{e})$. Met de holdoutverschillen van R+fp tegen V4 is dat $0{,}25\cdot 0{,}004 + 0{,}20\cdot 0{,}154 = 0{,}032$. Het klassement gaf 0,035 (V6).
+Hier codeert $\mathbf{e}$ de **aanname** dat de ware structuur voor de catalogusblinde deelconditie niet in de toenmalige kandidatenpool staat. De klasse-3-holdout verwijdert nabije referentiestructuren maar bewijst deze aanname voor de verborgen test niet (hoofdstuk 136). De gewichten zijn evenmin gemeten klassenaandelen. Binnen dit scenario geldt door lineariteit $\Delta\widehat{\mathrm{LB}} = \boldsymbol{\alpha}^\top(\Delta\mathbf{m}\odot\mathbf{e})$. Met de holdoutverschillen van R+fp tegen V4 is dat $0{,}25\cdot 0{,}004 + 0{,}20\cdot 0{,}154 = 0{,}032$. De officiële totaaldelta was 0,035 (V6 tegen V4); de overeenkomst valideert geen unieke klasseverklaring.
 
 ## Onzekerheid: bootstrap en effectieve steekproefomvang
 
