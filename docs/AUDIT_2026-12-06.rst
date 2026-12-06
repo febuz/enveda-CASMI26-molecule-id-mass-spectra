@@ -408,3 +408,30 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     within-view percentile ranks).
   * Code-path smoke on 1/20 of R3TRAIN running on node2.
   * Open question to the owner: which MassSpecGym ranker (MIST, permitted per #742991 and #751373, is the default).
+
+* *GPU incidents and recovery, 06-12 until 17:07 UTC (Claude).*
+
+  * **A5000 starved by my CPU jobs, 16:10–16:30 UTC.** GPU1 utilisation fell from 96% to 0–40%. Load reached 122 on 96
+    threads: dev DAG prep with 72 workers, plus E1U, plus the env tarball. A 30 s pause of my jobs (SIGSTOP) brought it
+    back to 86%, which confirms the cause.
+
+    Fix:
+    * DAG prep restarted, resumable, with 16 workers at nice 19, pinned to NUMA node 0. The resume check reloaded
+      1,076 files written after the last flush and redid 9 truncated ones.
+    * E1U niced to 19.
+
+    Rule from here on: my CPU jobs stay off NUMA node 1, the FraGNNet training node. Measure GPU1 after every CPU
+    launch.
+  * **FraGNNet training crashed at 16:46:41 UTC** at epoch 3, batch 5250/5260. The error was "received 0 items of ancdata",
+    then "Pin memory thread exited". The DataLoader shares tensors through file descriptors, and the fd table was full
+    at ``ulimit -n`` 1024.
+
+    Fix and recovery:
+    * ``jobs/fgn_train.sh`` now raises ``ulimit -n`` to the hard limit (1,048,576).
+    * ``done/fgn_train.rc`` was moved to ``fgn_train.rc.crash_164641Z``.
+    * Worker 1 was restarted at 17:04 UTC, pinned to node 1. run_fit_resumable resumes from
+      ``tmp_ckpt_time/time-epoch=003-step=0009438.ckpt`` (16:25 UTC): about 20 minutes of training lost, plus 18
+      minutes idle before detection.
+    * The epoch-10 ETA moves to about 23:00 UTC.
+  * **A6000.** v2_embed is done. While v2_pool runs on CPU (GPU0 idle), dreams_embed was started on GPU0 at 17:07 UTC
+    through worker.sh (lock taken). u2_scores follows on the same GPU, which has room.
