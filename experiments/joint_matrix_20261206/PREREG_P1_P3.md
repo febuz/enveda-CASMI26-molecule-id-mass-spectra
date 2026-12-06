@@ -249,3 +249,20 @@ stands and S3 is **not** applied to them.*
   (v2 replaces v1 only if LR_AU is higher on ≥ 2 of 3 sets and lower by > 0.005 on none). Only one Search-free arm goes
   to the LB: E2 if v2 wins the pool test and E2 passes S3, otherwise E1U if it passes S3.
 * **Code change.** e_arms.py gets one SPEC entry ('E1U': gate channel u, BLK('u')). E1S and E2 code paths are unchanged.
+
+## Addendum: channel D (DreaMS kNN) and arm E1UD, 16:36 UTC 06-12 (date -u), before any D, E1U, E2 or E1UD number has been read
+
+* **Why.** DreaMS is explicitly permitted by the host (#745604, #748882; MIT). A kNN channel from it needs no owner
+  exception, unlike UltraMS-Search (training set unstated).
+* **Channel D.**
+  * The s_knn.py computation, unchanged except for the embeddings: same library rule and exclusions per view_lib, K 256,
+    TEMP 0.02, Morgan r2 2048 nochiral, row weights log1p(n_peaks capped at 150).
+  * Embeddings: DreaMS (HF roman-bushuiev/DreaMS rev c81a6276, TorchScript sha df698669, 1024-d unit vectors) from
+    `experiments/dreams_20261206/dreams_embed.py`, with the project adapter's preprocessing.
+  * Domain [M+H]+ with precursor ≤ 1000. Queries or library rows outside it are missing (`d_avail = 0`).
+* **Arm E1UD** = e_arms.py with blocks [u, d]. Same rounds, R3TRAIN training, gate construction (gate channel u) and S3
+  legs 1–4 as E1S.
+* **One Search-free LB candidate, replacing the E1U addendum's E2-else-E1U rule.**
+  * Among E1U, E2 (only if v2 wins the pool test) and E1UD, the candidates are the arms that pass S3 legs 1–3.
+  * Of those, the one with the highest R3DEV ΔS3 vs E0 goes to the LB.
+  * If none passes, no Search-free arm goes to the LB.
