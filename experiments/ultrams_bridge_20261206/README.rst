@@ -36,3 +36,19 @@ De beschikbaar gestelde API codeert spectra. Een kandidaat-SMILES wordt niet
 rechtstreeks door de encoder gescoord; daarvoor is deze koppeling of een
 eigen getrainde fingerprint-/structuurhead nodig.
 https://github.com/Dsadd4/UltraMS/blob/main/src/ultrams/inference.py
+
+Omgevingscorrectie vóór de modelproef: de bestaande globale
+Transformers5.12.1/HF1.30.0 vallen buiten UltraMS' gedeclareerde grenzen.
+De eigen omgeving gebruikt daarom een aparte dependency-overlay met
+Transformers4.57.6, huggingface-hub0.36.2 en tokenizers0.22.2, via publieke
+PyPI-wheels geïnstalleerd met --no-deps --target. prepare_cpu_env.py zelf
+installeert niets via het netwerk. Het checkpoint is niet opnieuw opgehaald.
+De eerdere bootstrapmeldingen over torchgen en httpx zijn omgevingsfouten,
+geen modeluitkomsten. Geen globale bestanden of bouwersomgevingen gewijzigd.
+
+Reproduceer op node2 na prepare_cpu_env.py: zet PYTHONPATH naar de eigen
+pinned_deps-directory, CUDA_VISIBLE_DEVICES leeg, HF_HUB_OFFLINE=1,
+TRANSFORMERS_OFFLINE=1 en PYTHONDONTWRITEBYTECODE=1. Voer cpu_contract.py
+uit met de eigen env/bin/python, --checkpoint naar het bestaande model.pt
+en --out naar een nieuw JSON-rapport. Alleen code en kleine rapporten
+worden in Git bewaard; binaries en symlinks blijven op node2.
