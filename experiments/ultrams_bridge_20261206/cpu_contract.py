@@ -50,6 +50,7 @@ def run_cpu_contract():
         'quality_or_official_score_proven':False,'official_gain_measured':False,'gpu_used':False,'model_fit':False,
         'checkpoint_sha256':actual,'model_repo':'dsadd4/UltraMS-Unsupervised','model_revision':MODEL_REVISION,
         'ultrams_version':importlib.metadata.version('ultrams'),'torch_version':torch.__version__,
+        'dependency_versions':{name:importlib.metadata.version(name) for name in ('transformers','huggingface-hub','tokenizers','numpy')},
         'embedding_shape':list(emb.shape),'single_batch_max_difference':difference,'permutation_max_difference':permutation,
         'feature_names':list(FEATURES),'feature_shape':list(features.shape),'pandas_imported':'pandas' in sys.modules,
         'seconds_model_load_and_contracts':time.monotonic()-start,
