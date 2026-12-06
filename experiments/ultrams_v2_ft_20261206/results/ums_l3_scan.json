@@ -1,0 +1,313 @@
+{
+ "prereg": "PREREG_LADDER.md 08:16 UTC",
+ "selected": "all|1.0",
+ "selected_dev_mean": 0.00424,
+ "blind_selected": {
+  "delta": 0.02394,
+  "lo90": 0.02092,
+  "hi90": 0.02688,
+  "activated": 1988
+ },
+ "blind_v39z_config": {
+  "delta": 0.0162,
+  "lo90": 0.01432,
+  "hi90": 0.01814,
+  "activated": 1988
+ },
+ "adopt_selected": true,
+ "deployed_config": "all|1.0",
+ "deployed_form_gate_2of3_ge_0.004": true,
+ "results": {
+  "FRESHDEV": {
+   "nq": 297,
+   "queries_scored": 294,
+   "main_raw_mrr": 0.30832,
+   "configs": {
+    "all|0.3": {
+     "delta": 0.00168,
+     "lo90": 0.00058,
+     "hi90": 0.00277,
+     "activated": 294
+    },
+    "all|0.6": {
+     "delta": 0.00014,
+     "lo90": -0.00276,
+     "hi90": 0.00277,
+     "activated": 294
+    },
+    "all|1.0": {
+     "delta": -0.0008,
+     "lo90": -0.00568,
+     "hi90": 0.0038,
+     "activated": 294
+    },
+    "all|2.0": {
+     "delta": -0.00288,
+     "lo90": -0.01175,
+     "hi90": 0.00598,
+     "activated": 294
+    },
+    "all|reorder": {
+     "delta": -0.01172,
+     "lo90": -0.02284,
+     "hi90": -0.00111,
+     "activated": 294
+    },
+    "margin_q50|0.3": {
+     "delta": 0.00045,
+     "lo90": -0.00036,
+     "hi90": 0.00128,
+     "activated": 147
+    },
+    "margin_q50|0.6": {
+     "delta": 0.00032,
+     "lo90": -0.00129,
+     "hi90": 0.00192,
+     "activated": 147
+    },
+    "margin_q50|1.0": {
+     "delta": -0.00057,
+     "lo90": -0.00356,
+     "hi90": 0.00228,
+     "activated": 147
+    },
+    "margin_q50|2.0": {
+     "delta": -0.00178,
+     "lo90": -0.00665,
+     "hi90": 0.00319,
+     "activated": 147
+    },
+    "margin_q50|reorder": {
+     "delta": -0.00621,
+     "lo90": -0.0127,
+     "hi90": 3e-05,
+     "activated": 147
+    },
+    "margin_q25|0.3": {
+     "delta": 0.00027,
+     "lo90": -3e-05,
+     "hi90": 0.00062,
+     "activated": 74
+    },
+    "margin_q25|0.6": {
+     "delta": 9e-05,
+     "lo90": -0.00099,
+     "hi90": 0.0011,
+     "activated": 74
+    },
+    "margin_q25|1.0": {
+     "delta": 2e-05,
+     "lo90": -0.00191,
+     "hi90": 0.00206,
+     "activated": 74
+    },
+    "margin_q25|2.0": {
+     "delta": -0.00164,
+     "lo90": -0.00515,
+     "hi90": 0.00196,
+     "activated": 74
+    },
+    "margin_q25|reorder": {
+     "delta": -0.00451,
+     "lo90": -0.0096,
+     "hi90": 0.00038,
+     "activated": 74
+    }
+   }
+  },
+  "NP-DEV": {
+   "nq": 324,
+   "queries_scored": 320,
+   "main_raw_mrr": 0.28716,
+   "configs": {
+    "all|0.3": {
+     "delta": 0.00336,
+     "lo90": 0.00178,
+     "hi90": 0.00509,
+     "activated": 320
+    },
+    "all|0.6": {
+     "delta": 0.00509,
+     "lo90": 0.00127,
+     "hi90": 0.0092,
+     "activated": 320
+    },
+    "all|1.0": {
+     "delta": 0.00927,
+     "lo90": 0.00339,
+     "hi90": 0.01574,
+     "activated": 320
+    },
+    "all|2.0": {
+     "delta": 0.0056,
+     "lo90": -0.00319,
+     "hi90": 0.01509,
+     "activated": 320
+    },
+    "all|reorder": {
+     "delta": 0.00109,
+     "lo90": -0.01021,
+     "hi90": 0.01298,
+     "activated": 320
+    },
+    "margin_q50|0.3": {
+     "delta": 0.0017,
+     "lo90": 0.00049,
+     "hi90": 0.0031,
+     "activated": 160
+    },
+    "margin_q50|0.6": {
+     "delta": 0.00117,
+     "lo90": -0.00131,
+     "hi90": 0.00378,
+     "activated": 160
+    },
+    "margin_q50|1.0": {
+     "delta": 0.00435,
+     "lo90": 8e-05,
+     "hi90": 0.00897,
+     "activated": 160
+    },
+    "margin_q50|2.0": {
+     "delta": 0.00303,
+     "lo90": -0.00314,
+     "hi90": 0.00966,
+     "activated": 160
+    },
+    "margin_q50|reorder": {
+     "delta": -7e-05,
+     "lo90": -0.00753,
+     "hi90": 0.00764,
+     "activated": 160
+    },
+    "margin_q25|0.3": {
+     "delta": 0.00056,
+     "lo90": -0.00035,
+     "hi90": 0.00175,
+     "activated": 80
+    },
+    "margin_q25|0.6": {
+     "delta": -0.00071,
+     "lo90": -0.00275,
+     "hi90": 0.00137,
+     "activated": 80
+    },
+    "margin_q25|1.0": {
+     "delta": -0.0005,
+     "lo90": -0.00375,
+     "hi90": 0.00307,
+     "activated": 80
+    },
+    "margin_q25|2.0": {
+     "delta": -0.00117,
+     "lo90": -0.00571,
+     "hi90": 0.00367,
+     "activated": 80
+    },
+    "margin_q25|reorder": {
+     "delta": -0.00355,
+     "lo90": -0.00915,
+     "hi90": 0.00213,
+     "activated": 80
+    }
+   }
+  },
+  "BLIND": {
+   "nq": 2000,
+   "queries_scored": 1988,
+   "main_raw_mrr": 0.37018,
+   "configs": {
+    "all|0.3": {
+     "delta": 0.00679,
+     "lo90": 0.00595,
+     "hi90": 0.00766,
+     "activated": 1988
+    },
+    "all|0.6": {
+     "delta": 0.0162,
+     "lo90": 0.01432,
+     "hi90": 0.01814,
+     "activated": 1988
+    },
+    "all|1.0": {
+     "delta": 0.02394,
+     "lo90": 0.02092,
+     "hi90": 0.02688,
+     "activated": 1988
+    },
+    "all|2.0": {
+     "delta": 0.02856,
+     "lo90": 0.02435,
+     "hi90": 0.03273,
+     "activated": 1988
+    },
+    "all|reorder": {
+     "delta": 0.0257,
+     "lo90": 0.02088,
+     "hi90": 0.03043,
+     "activated": 1988
+    },
+    "margin_q50|0.3": {
+     "delta": 0.00395,
+     "lo90": 0.00328,
+     "hi90": 0.00464,
+     "activated": 994
+    },
+    "margin_q50|0.6": {
+     "delta": 0.00984,
+     "lo90": 0.00839,
+     "hi90": 0.01141,
+     "activated": 994
+    },
+    "margin_q50|1.0": {
+     "delta": 0.01428,
+     "lo90": 0.01197,
+     "hi90": 0.01662,
+     "activated": 994
+    },
+    "margin_q50|2.0": {
+     "delta": 0.01809,
+     "lo90": 0.01485,
+     "hi90": 0.02133,
+     "activated": 994
+    },
+    "margin_q50|reorder": {
+     "delta": 0.01729,
+     "lo90": 0.01359,
+     "hi90": 0.02098,
+     "activated": 994
+    },
+    "margin_q25|0.3": {
+     "delta": 0.00163,
+     "lo90": 0.00122,
+     "hi90": 0.00209,
+     "activated": 497
+    },
+    "margin_q25|0.6": {
+     "delta": 0.0043,
+     "lo90": 0.00332,
+     "hi90": 0.00536,
+     "activated": 497
+    },
+    "margin_q25|1.0": {
+     "delta": 0.00627,
+     "lo90": 0.00474,
+     "hi90": 0.00786,
+     "activated": 497
+    },
+    "margin_q25|2.0": {
+     "delta": 0.00814,
+     "lo90": 0.006,
+     "hi90": 0.01024,
+     "activated": 497
+    },
+    "margin_q25|reorder": {
+     "delta": 0.00854,
+     "lo90": 0.00609,
+     "hi90": 0.01105,
+     "activated": 497
+    }
+   }
+  }
+ }
+}

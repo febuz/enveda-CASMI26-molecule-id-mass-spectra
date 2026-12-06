@@ -49,3 +49,29 @@ LB probe of the best panel configuration), or once there is a mechanism-based re
   * the execution check (a)+(b);
   * a claim, 10 minutes, an independent review and the canonical guard.
 * The channel counts as fully tested only if L4 and the panels are both negative.
+
+## L3 result (run 08:17–08:18 UTC, `results/ums_l3_scan.json`)
+
+**Main RAW MRR@25:** FRESHDEV 0.3083, NP-DEV 0.2872, BLIND 0.3702.
+
+**ΔMRR on all queries** (lo90 in brackets):
+
+| λ | FRESHDEV | NP-DEV | BLIND |
+|---|---|---|---|
+| 0.3 | +0.0017 (+0.0006) | +0.0034 (+0.0018) | +0.0068 (+0.0060) |
+| 0.6 (V39z) | +0.0001 (−0.0028) | +0.0051 (+0.0013) | +0.0162 (+0.0143) |
+| **1.0** | −0.0008 (−0.0057) | **+0.0093 (+0.0034)** | **+0.0239 (+0.0209)** |
+| 2.0 | −0.0029 (−0.0118) | +0.0056 (−0.0032) | +0.0286 (+0.0244) |
+| reorder only | −0.0117 (−0.0228) | +0.0011 (−0.0102) | +0.0257 (+0.0209) |
+
+**Margin activation (q50, q25).** Not selected. Full table in the JSON.
+
+**Decision under the rule.**
+* Selected: **λ 1.0, all queries**, with a FRESHDEV and NP-DEV mean of +0.0042.
+* BLIND +0.0239 ≥ 0, and higher than λ 0.6's +0.0162, so it is adopted as the deployed configuration.
+* Deployed-form gate (≥ +0.004 on at least 2 of 3 panels): **passes**, on NP-DEV and BLIND.
+
+**Caveat, stated as measured.**
+* FRESHDEV, the panel with fresh identities that is closest in kind to the test, favours a small λ: 0.3 gives +0.0017 with
+  lo90 > 0, and λ 1.0 gives −0.0008.
+* The panels disagree in direction. V39z's LB result (λ 0.6) is the first real-test reading on this axis.
