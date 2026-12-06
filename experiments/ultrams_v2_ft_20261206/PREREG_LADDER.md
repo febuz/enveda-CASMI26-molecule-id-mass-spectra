@@ -96,3 +96,41 @@ happens:
 * the owner grants an explicit exception with a retrieval code, as for the ICEBERG atlas.
 
 The question to the authors is not sent without the owner's approval.
+
+## L2 unblocked by an owner exception, pre-registered (6 December 2026, 08:46 UTC; no L2 number exists)
+**Owner decision.** Verbatim: "you got an exception, but only for 1/2 final slots" (bus #1833).
+* The Search checkpoint may be used for panels and LB probes.
+* Of the two final selected submissions, at most one may contain it.
+* Registry entries carry `owner_exception` + `retrieval_code`.
+
+**Asset.** HF `dsadd4/UltraMS-Search`, revision `669ac09d77c10bc3971928f26b144bf2a2fbb024`, `model.pt` 836,531,103 B.
+* sha256 `b5975a2431a0a29e01930de8cf9250aa50876ee1bc877ae9806c112cb91d0c5c`, equal to the HF LFS oid and verified on node2.
+* Loaded with `weights_only`, fp32 model, TF32 matmul, as v1.
+
+**Channel S (analog propagation in Search space).**
+* **Library:** every CAS9 train row (`tr_idx`, fold-safe). No dev_sel, BLIND, FRESHDEV or NP-DEV identity is in the library, so
+  a truth can never match itself; S is analog-only.
+* **Embedding:** all train rows are embedded with Search (512-d, row-aligned, `src/ums_search_embed.py`).
+* **Query vector:** the log1p(n_peaks)-weighted mean of the query's spectrum vectors, re-normalised (the same weights as U).
+* **Neighbours:** the top k = 256 library spectra by cosine s_n, with their identities m_n.
+* **Candidate score:** S(c) = Σ_n w_n · Tanimoto_r2(c, m_n), with w_n = softmax(s_n / 0.02) over the 256 neighbours. Morgan r2 4096
+  bits; candidates via `build_pc_index.feats`, library identities via the CAS9 prefix `FP_R2_G`.
+* **Swapped control:** S computed from the query with the nearest truth mass, as for U.
+* **One configuration** (k = 256, τ = 0.02, r2). No grid.
+
+**Harness.** `src/ums_pool_test_l2.py` is the v1/v2 pool test plus the arms LR_AS (RAW + S), LR_AS_SW, LR_AUS (RAW + U + S) and
+LR_A3US.
+
+**Gates.**
+* **Primary,** for S as for U:
+  * LR_AS − LR_A0 ≥ +0.005 with lo90 > 0 on at least 2 of 3 sets;
+  * none below −0.005;
+  * swapped share ≤ 0.5.
+* **Added value over U** (decides whether S joins the deployed channel): LR_AUS − LR_AU ≥ +0.003 with lo90 > 0 on at least
+  2 of 3 sets.
+* **Deployed form:** the deployed-form gate applies to any configuration that goes to the LB.
+* **Reported, not gating:** the zcode audit asks for S against binned cosine and against a fine-tuned DreaMS. That comparison is
+  not run here; DreaMS is cancelled by the owner.
+
+**GPU queue on node2.** The Search embedding runs when the UltraMS v2 DDP training has finished, split over both GPUs (two
+row halves). The pool test follows on GPU 0.
