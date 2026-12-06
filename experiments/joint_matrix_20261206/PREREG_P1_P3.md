@@ -64,7 +64,7 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
 * The Search channel S may enter only as a separate arm, and in at most one of the two final selections (owner
   exception).
 
-## Addendum, 6 December 2026, 10:35 UTC (no E1 or gate number exists)
+## Addendum, 6 December 2026, 10:34 UTC (no E1 or gate number exists)
 * **The FRESHDEV T9 panels have only class2 and class3 views.** There are 300 queries and no class1 view: 537,821 rows and
   268,923 unique (mid, cand_key).
 * So on FRESHDEV:
