@@ -67,3 +67,14 @@ or scored.
 ## If it does not pass
 * No slot.
 * The weights are still exported as a dataset, labelled "no OOS gain" (owner wish: our own trained models on Kaggle).
+
+## Addendum, 6 December 2026, 08:33 UTC (smoke only; no epoch result exists)
+* Tokenisation finished: 2,539,608 rows; 2,440,569 valid, exactly v1's ok count.
+* Smoke run (30 steps planned) on the A6000:
+  * epoch 0 (the v1 head on the unmodified model, bf16) gives dev_sel formula-MRR 0.7695, against v1's 0.7694 in fp32/TF32, so the
+    pipeline matches v1;
+  * the first training step at batch 2,048 ran out of GPU memory (41 GB in use).
+* As pre-registered, the batch is now 1,024 (512 random + 512 hard-isomer = 128 formulas × 4).
+* With 1,000,000 samples per epoch, that is 1,953 steps per epoch.
+* `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
+* Nothing else changes.

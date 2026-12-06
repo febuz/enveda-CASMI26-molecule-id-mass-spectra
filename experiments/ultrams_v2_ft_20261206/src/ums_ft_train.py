@@ -15,7 +15,7 @@ import ums_load as U
 from ums_head_model import make_uhead
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 TOK = W / 'tok'; HEAD0 = W / 'runs/uhead_v1/uhead_ep04.pt'
-SEED = 20261207; EPOCHS = 4; SAMPLES_EP = 1_000_000; BS = 2048; K_TOP = 4; LR_BB = 2e-5; LR_HEAD = 2e-4; WD = 0.01; WARM = 300
+SEED = 20261207; EPOCHS = 4; SAMPLES_EP = 1_000_000; BS = 1024; K_TOP = 4; LR_BB = 2e-5; LR_HEAD = 2e-4; WD = 0.01; WARM = 300
 W_FPU = 0.3; TIMS_WU = 3.0
 SMOKE = int(os.environ.get('UMS_SMOKE', '0'))
 if SMOKE:
