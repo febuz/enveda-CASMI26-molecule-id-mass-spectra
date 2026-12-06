@@ -52,3 +52,17 @@ TRANSFORMERS_OFFLINE=1 en PYTHONDONTWRITEBYTECODE=1. Voer cpu_contract.py
 uit met de eigen env/bin/python, --checkpoint naar het bestaande model.pt
 en --out naar een nieuw JSON-rapport. Alleen code en kleine rapporten
 worden in Git bewaard; binaries en symlinks blijven op node2.
+
+Uitkomst: functioneel geslaagd, geen scoreclaim
+---------------------------------------------
+De echte CPU-proef is geslaagd. Twee synthetische spectra geven2x1024
+embeddings en2x7kandidaatfeatures. Batch/individueel maximaalverschil
+6,05e-8; volgordepermutatie0. De zelfcosine, ontbrekende voorspellingen,
+ongeldige queryvector en afwijkende checkpoint-SHA zijn gecontroleerd.
+Model laden en contracten duurden3,948seconden, exclusief voorafgaande
+hashcontrole, restricted-checkpoint-read en omgevingsopbouw. Geen pandas,
+GPU of fitting. De drie bootstrapproblemen en exacte dependencyversies
+staan inruntime_bootstrap.json; het brongebonden meetbewijs staat inreport.json.
+Geen voorspeld ICEBERG/GLACIER-spectrum, werkelijk kandidaatmolecuul of
+wedstrijdquery is in deze functionele proef gescoord. Productieactivatie
+en identificatiewinst zijn niet aangetoond.
