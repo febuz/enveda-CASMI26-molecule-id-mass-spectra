@@ -292,3 +292,19 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
   The owner prefers ensembles; this only stops a clearly worse one.
 * **Deploy.** H2O needs a JVM. A Kaggle CPU kill-switch (offline H2O + JVM, MOJO or in-process) must pass before a .ens
   arm can be submitted.
+
+## Addendum: A4 FIORA channel A and arm E1SA, 18:59 UTC 06-12 (date -u), before any FIORA score on the r3 or FRESHDEV panels exists
+
+* **Why.** The A4 OFAT screen (FRESHDEV top-60, ``fiora_a4_report.json``) meets the five-atlases promotion gate at the
+  pre-registered w = 0.50: non-MSG d_wcomp +0.020, lo90 +0.001 vs B0, and +0.0039 vs B1 (ICE+GL). At w = 0.25 it is
+  inconclusive (lo90 −0.002), and in the non-MSnLib stratum lo90 is −0.002 (w25) / −0.002 (w50). So promotion is
+  marginal and partly MSnLib-overlap driven. The joint-matrix read below decides.
+* **Channel A.** FIORA OS v1.0.0 (pinned e19ef82, model sha 27380712), the screen's prediction and cosine code, unchanged.
+  * Candidates: the same top-20 by E0 per view as channel F (``fgn_deploy_20261206/dev_k20/cands_top20.parquet``).
+  * a = mean over the view's query spectra of the FIORA predicted-vs-observed cosine. Candidates outside the top-20,
+    or with an invalid FIORA SMILES, are missing (``a_avail = 0``).
+* **Arm E1SA** = e_arms.py with blocks [u, s, a], same rounds rule, R3TRAIN training, gate construction and S3 legs.
+  * Add-over rule, as E1SF: replaces E1S only if R3DEV ΔS3 (E1SA − E1S) ≥ +0.004 with lo90 > 0 and FRESHDEV ΔS3
+    (E1SA − E1S) lo90 ≥ −0.005, and legs 1–3 pass.
+  * Deploy: a Kaggle FIORA runtime kill-switch (offline env, 400 molecules × top-20 within the 9 h budget) must pass first.
+* Read once. No other weight, K or block combination is tried on these panels.

@@ -511,3 +511,24 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     entries (arm E1S, Search library, ultrams-search-fetch) each carry owner_exception and retrieval_code.
   * Claude's attempt to update that one file in the main checkout was refused by the permission classifier (guard input).
     The owner makes the sync; Claude does not route around it.
+
+* *A4 FIORA screen decision under the five-atlases gate, 06-12 18:59 UTC (Claude).* Report fiora_a4_report.json (FRESHDEV
+  top-60, 472 bound groups, MSnLib proxy cache 574bc781). Gate (PREREGISTRATION §3): non-MSG d_wcomp ≥ +0.004 and
+  lo90 > 0 vs B0, and ≥ +0.002 vs B1.
+
+  * w = 0.25: d +0.0063, lo90 −0.0020; vs B1 +0.0085. Neither promote nor drop.
+  * w = 0.50: d **+0.0201**, lo90 **+0.0010**; vs B1 **+0.0039**. **Promote**, marginally.
+  * Shuffled control is negative in every stratum (real − shuffled +0.012 to +0.037, lo90 > 0), so the signal is real.
+    Non-MSnLib stratum lo90 −0.002 at both weights, so part of the gain may be FIORA's MSnLib training overlap.
+  * Next leg: channel A on the r3 + FRESHDEV panels, arm E1SA (PREREG addendum, 18:59 UTC), GPU0 job fiora_r3fd.
+
+* *FraGNNet training stalled and resumed, 06-12 18:59 UTC (Claude).* No progress line after 18:03:23 UTC (epoch 4,
+  batch 1750 of 5263). Main thread at 100% user CPU (utime +986 ticks per 10 s, no faults, no syscalls), GPU1 at 0%, data
+  workers asleep. No Xid. The normal maximum gap between progress lines is 471 s. py-spy needs root. Stopped (TERM did
+  not stop the spinning thread; KILL at 18:57 UTC, rc 137) because of the stall, **not** because of the 95% cap. Resumed
+  by a new GPU1 worker (cap95, nice 0, node-1 CPUs) from the newest checkpoint, time-epoch=004-step=0010504 (17:42 UTC).
+  About 75 min of GPU1 time lost (21 min of progress plus the stall), above the 1-hour rule; the checkpoint interval is
+  30 min, but a stall was not detected.
+  Built in: ``run_fit_resumable.py`` registers ``faulthandler`` on SIGUSR1, and ``gpu_queue/fgn_watchdog.sh``
+  (running) does the following when there is no progress for 20 min: stack dump, stop, restart from the newest
+  checkpoint, at most 3 times.
