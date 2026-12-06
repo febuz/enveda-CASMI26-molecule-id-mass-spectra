@@ -166,7 +166,7 @@ stands and S3 is **not** applied to them.*
   * **E1-gate under S3** is *not* an arm. E1/P3 are already read, so they are reported under S3 only as context, labelled
     post hoc.
 
-## Addendum, 6 December 2026, 15:50 UTC: deploy of E1S-gate as V39aa (written before any Kaggle output of V39aa exists)
+## Addendum, 6 December 2026, 15:29 UTC (date -u; first written as 15:50 by mistake): deploy of E1S-gate as V39aa (written before any Kaggle output of V39aa exists)
 *Owner: "Build it for tomorrow"; label after V39z is V39aa (owner). E1S-gate passed S3 legs 1–3 (AUDIT a8cca4f); leg 4 open.*
 * **Decision object, unchanged from the read.** Model `model_E1S.txt` 17708097, gate `gate_E1S.txt` cf3a2cd2, θ = 0.013337
   (R3TRAIN OOF). E0 = `_e5` + M1-only BIO5 (the harness `add_m1`). If p ≥ θ, the **E0 top-1** is pinned. Ranks 2–25 (or
