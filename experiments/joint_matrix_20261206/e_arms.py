@@ -57,10 +57,10 @@ def add_block(d, name, files, by_view=False):
 
 
 BLK = lambda n: [n, f'{n}_z', f'{n}_rank', f'{n}_gap', f'{n}_avail']
-SPEC = {'E1S': ('u', BLK('u') + BLK('s')), 'E2': ('u2', BLK('u2'))}
+SPEC = {'E1S': ('u', BLK('u') + BLK('s')), 'E2': ('u2', BLK('u2')), 'E1U': ('u', BLK('u'))}
 need = {'u': ('U_R3', 'U_FD', False), 's': ('S_R3', 'S_FD', True), 'u2': ('U2_R3', 'U2_FD', False)}
 inputs = {}
-for b in sorted({x for a in ARMS for x in {'E1S': ['u', 's'], 'E2': ['u2']}[a]}):
+for b in sorted({x for a in ARMS for x in {'E1S': ['u', 's'], 'E2': ['u2'], 'E1U': ['u']}[a]}):
     e_r3, e_fd, byv = need[b]; files = [os.environ[e_r3], os.environ[e_fd]]
     d = add_block(d, b, files, byv); inputs[b] = {Path(f).name: sha(f) for f in files}
 d = d.sort('_group', 'cand_key')

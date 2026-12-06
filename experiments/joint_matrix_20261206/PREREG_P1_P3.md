@@ -236,3 +236,16 @@ stands and S3 is **not** applied to them.*
     not reached by then get f missing; the count is reported.
   * K is not changed after the dev read.
 * **Prior.** Modest. FIORA A4 (forward simulation) added about nothing over ICE/GL (real vs B1: d +0.004, lo90 −0.018).
+
+## Addendum: arm E1U (Search-free counterpart), 16:16 UTC 06-12 (date -u), before any E1U number
+
+* **Why.** Search carries the owner exception (unstated training set) and may be in at most 1 of the 2 final selections.
+  The second selection needs a Search-free arm read under the same rule. E1 (P3, 12:39 UTC) was read under S1 only and
+  with p3_gate.py, not under S3.
+* **Arm E1U** = e_arms.py with blocks [u] (U-head v1 68971f65, the same scores_long_u files as E1S). Same rounds rule,
+  R3TRAIN training, gate construction (gate channel u, θ from the R3TRAIN OOF class-1 non-inferiority scan) and S3
+  legs 1–3 as E1S; leg 4 is runtime + chain.
+* **Relation to E2.** E2 (U2 replaces U) is also Search-free. Which UltraMS family is used follows the v2 pool test
+  (v2 replaces v1 only if LR_AU is higher on ≥ 2 of 3 sets and lower by > 0.005 on none). Only one Search-free arm goes
+  to the LB: E2 if v2 wins the pool test and E2 passes S3, otherwise E1U if it passes S3.
+* **Code change.** e_arms.py gets one SPEC entry ('E1U': gate channel u, BLK('u')). E1S and E2 code paths are unchanged.
