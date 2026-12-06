@@ -53,3 +53,13 @@ Alongside it:
 
 ## LB use
 Only as a single-change probe with the main top-1 frozen (V39x rule), a pre-registered window, claim → 10 minutes → guard.
+
+## Cancelled, 6 december 2026, 00:25 UTC (owner decision 06-12: "Stoppen: A6000 DrooMS, A5000 FraGNNet")
+
+The premise above, that model size had never been tested, is **wrong**. On 29-11 size was tested
+(`docs/monografie_20261119/hoofdstukken/121_cas9_scaling_and_grouped_validation.md`, AUDIT 2026-11-19 l. 5198–5290):
+* at 3 epochs, dev_sel: 30M 0.667 > 100M 0.644 > 300M 0.468;
+* CAS9-100M at lr 2e-4 with 6 epochs **diverged** (dev_sel 0.33 → 0.27, TriModal −0.045).
+
+This run used exactly that configuration. It was stopped before epoch 1: no checkpoint, no metric, run directory removed. No result is
+reported. CAS9-30M `base` (cas9_30M_ep80) remains our CAS9 model. The GPUs go to DrooMS (A6000) and FraGNNet (A5000).
