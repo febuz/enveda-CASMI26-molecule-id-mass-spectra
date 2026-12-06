@@ -1,0 +1,123 @@
+{
+  "scope": "reused reconstructed C1/E5 R3DEV; not production parity, fresh confirmation or official score",
+  "status": "no_promotion",
+  "official_gain_measured": false,
+  "queries": 750,
+  "identities": 300,
+  "baseline_identity_mrr25": 0.5036331318896974,
+  "candidate_identity_mrr25": 0.5038275763341418,
+  "identity_delta": 0.0001944444444444445,
+  "identity_delta_ci95": [
+    0.0,
+    0.0005277777777777779
+  ],
+  "shuffled_identity_delta": 0.0,
+  "classes": {
+    "class1": {
+      "queries": 150,
+      "baseline_mrr25": 0.7323205868205868,
+      "candidate_mrr25": 0.7323205868205868,
+      "delta": 0.0,
+      "control_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "class2": {
+      "queries": 300,
+      "baseline_mrr25": 0.5972628564818967,
+      "candidate_mrr25": 0.5972628564818967,
+      "delta": 0.0,
+      "control_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "class3": {
+      "queries": 300,
+      "baseline_mrr25": 0.3035414079077123,
+      "candidate_mrr25": 0.3039302967966011,
+      "delta": 0.000388888888888889,
+      "control_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0010555555555555559
+      ]
+    }
+  },
+  "contribution": {
+    "class1": {
+      "missing_target_chemistry": 2,
+      "no_usable_neighbor": 144,
+      "scored": 4
+    },
+    "class2": {
+      "missing_target_chemistry": 3,
+      "no_usable_neighbor": 274,
+      "scored": 23
+    },
+    "class3": {
+      "missing_target_chemistry": 3,
+      "no_usable_neighbor": 274,
+      "scored": 23
+    }
+  },
+  "graph": {
+    "class1": {
+      "directed_edges": 4,
+      "queries_with_edges": 4,
+      "shuffled_directed_edges": 4,
+      "shuffled_scored_queries": 4
+    },
+    "class2": {
+      "directed_edges": 32,
+      "queries_with_edges": 23,
+      "shuffled_directed_edges": 32,
+      "shuffled_scored_queries": 23
+    },
+    "class3": {
+      "directed_edges": 32,
+      "queries_with_edges": 23,
+      "shuffled_directed_edges": 32,
+      "shuffled_scored_queries": 23
+    }
+  },
+  "queries_changed": 39,
+  "top1_top2_and_candidate_set_preserved": true,
+  "missing_query_spectra": 32,
+  "valid_chemistry_keys": 7925,
+  "invalid_or_mismatched_metric_keys": 4,
+  "source_sha256": {
+    "screen.py": "bad18d54b132aa1df16bf3dea35a4a1ae6dafc6cf541334100e6da3d8cd93dbb",
+    "network.py": "3f6d085a8dd5ec0ae0fc4d00be09f3d991a31368fcc542009d0c74fa0e42c796",
+    "PREREG.rst": "f85c9f90dd9435da3d4339ba9620bbfd3dd912620d29be62947de947d8d64ec4"
+  },
+  "preparation_sha256": "3ede98f53919c7661ee957555e539c9605a2a66f31317c7903541b8b92b35359",
+  "prepared_sha256": {
+    "p00.parquet": "6d4cdc4d4680a6b8fabd1ceabfbe0a67aca13908ad17bdf0040fc62b1982ca02",
+    "p01.parquet": "4c0aca1ed5e487749c9a27f0cc94f0ef4a2f3a7500bfaa45227b346f87eb219d",
+    "p02.parquet": "f2efd635259df636f167c6d47a449e74bdef52ff41f682c80c473c2b0d09498e",
+    "p03.parquet": "31e2b4d5b85df2d6aee83fca4122c85198ca2f267fa07fa6fbb7834b581dd1db",
+    "p04.parquet": "c4c6429c398e860408608f5bc73204c728cba28173a6c62f4990dd96654026e0",
+    "p05.parquet": "f26db6e8832f9446397790cc07bdb781dbece5735ace6caf1a691d6b13cb1c9d",
+    "p06.parquet": "133407fcc14ba2bd3f4c28ac478f1dea14fcc4cf730ffe2d70a1eb5ccd5d2538",
+    "p07.parquet": "1d778a3a43607258da0361301f9aa652e4c9103e4368521f8b87826d344a277b"
+  },
+  "selected_query_rows_sha256": "57c88e1f14ccfef6aac26617ed9e881458d60822c1cf21fcdda465b44fbaa9d1",
+  "selected_spectra_sha256": "e3d6fa5fbca2d113567a1e1d1f1cee5c4e8c63b8b1b37d50a2e42bb7e658fe13",
+  "canonical_smiles_sha256": "c53486e1e010222763bc2a6f437ed963e1aabef62a8d5a0faf2424e743559159",
+  "holdout_opened": false,
+  "model_fit": false,
+  "pandas_imported": false,
+  "rdkit_version": "2026.03.3",
+  "seconds": 482.489230442,
+  "limitations": [
+    "First usable spectrum per panel group only",
+    "Upstream exposure limits inherited",
+    "Exact production parity absent",
+    "Raw generator recall unavailable",
+    "No taxonomic source inference"
+  ]
+}
