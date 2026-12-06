@@ -13,7 +13,7 @@ ap=argparse.ArgumentParser();ap.add_argument('--env',type=Path,required=True);ap
 assert str(a.env).startswith('/media/') and str(a.wheel_root).startswith('/media/')
 if not a.env.exists():venv.EnvBuilder(with_pip=False,system_site_packages=False).create(a.env)
 site=next(a.env.glob('lib/python*/site-packages'));roots=set();linked=[]
-modules=['numpy','torch','transformers','huggingface_hub','safetensors','tokenizers','packaging','requests',
+modules=['numpy','torch','torchgen','functorch','transformers','huggingface_hub','safetensors','tokenizers','packaging','requests',
          'tqdm','filelock','typing_extensions','fsspec','sympy','networkx','regex','yaml','jinja2',
          'markupsafe','mpmath','charset_normalizer','idna','certifi','urllib3']
 for name in modules+['nvidia']:
