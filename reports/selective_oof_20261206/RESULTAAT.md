@@ -56,6 +56,4 @@ en scipy 1.15.3. Beide rapporten zijn byte-identiek (SHA hierboven); ook de
 queryrijen zijn byte-identiek. Dit is omgevingsreproductie, geen nieuwe cohort-
 of modelvalidatie.
 De A2/A4 CAS9-hermetingen op node2 faalden met een pandas-assertie en zijn geen
-kwaliteitsbewijs. De Kaggle-own-FP-training v2 draait nog; wacht op beide
-checkpoints en een volledig rapport voordat de apart gepreregistreerde engine-2
-ranker met zijn spectrumshuffle en verdere controles wordt uitgevoerd.
+kwaliteitsbewijs. Ze zijn geen onderdeel van bovenstaande DEV-resultaten.
