@@ -11880,7 +11880,7 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-06.BIO5-J4.frozen-cohort-diagnostic",
-    "status": "node2_running_diagnostic_not_promoted",
+    "status": "complete_diagnostic_not_promoted",
     "code_source_path": "experiments/daily_bio5_cohort_20261206/diagnostic.py",
     "dataset_version": "Frozen FRESHDEV PubChem candidate and query parquet plus existing BIO5 M2/M3 tables; exact four SHA256 pins in preregistration",
     "kernel_version": null,
@@ -11889,7 +11889,9 @@
     "kaggle_tested": false,
     "official_submission_requested": false,
     "production_promoted": false,
-    "notes": "Running status only; no scientific result until remote completion and local hash readback. The test is diagnostic, not independent confirmation or production parity.",
-    "updated_utc": "2026-12-06T06:07:35.998282+00:00"
+    "notes": "Remote node2 diagnostic completed: fixed reused FRESHDEV PubChem pool 43179 rows/297 query denominator/294 with rows. M2/M3 scalar changes 87/64 rows; RAW top150 proxy 67/47. No MRR, candidate recall or official gain; no production parity. Local hash and accounting checks pass, independent review requested. Source registry declares BIO5 NIST excluded but full precomputed panel lineage not newly certified.",
+    "updated_utc": "2026-12-06T06:12:20.990047+00:00",
+    "node2_runtime_seconds": 508.1090261669997,
+    "report_sha256": "67221a7fef4492eb3ac0b8be331d5827b73085dfa22975b2b2e8e566c4800804"
   }
 ]
