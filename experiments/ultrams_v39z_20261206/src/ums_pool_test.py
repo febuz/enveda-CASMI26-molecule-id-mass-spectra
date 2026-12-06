@@ -121,7 +121,7 @@ def main():
                 tr = fq != k; o = np.argsort(g[tr], kind='stable'); _, cnt = np.unique(g[tr][o], return_counts=True)
                 s[fq == k] = lgb.train(prm, lgb.Dataset(Xa[tr][o], y[tr][o], group=cnt), num_boost_round=300).predict(Xa[fq == k])
             S[an] = s
-        np.savez_compressed(OUT / f'ums_pool_feats_{name}.npz', g=g, y=y, qs=qs, nq=nq, raw=raw, c9=c9, u=u, us=us, swap_q=np.array([swap[q] for q in qs]))
+        np.savez_compressed(OUT / f'ums_pool_feats_{name}.npz', g=g, y=y, qs=qs, nq=nq, raw=raw, c9=c9, u=u, us=us, swap_q=np.array([swap[q] for q in qs]), smiles=np.array(sm))
         V = {an: PT.mrr_vec(s, y, g, qs) for an, s in S.items()}
         du = PT.boot(V['LR_AU'] - V['LR_A0'], nq, rng); dus = PT.boot(V['LR_AU_SW'] - V['LR_A0'], nq, rng)
         res[name] = {'queries': nq, 'scored_queries': int(len(qs)), 'queries_with_u': int(sum(q in qu for q in qs)), 'mrr25': {an: float(v.sum() / nq) for an, v in V.items()},
