@@ -113,7 +113,7 @@ Written before any UltraMS number on any CASMI26 molecule exists. The only measu
 * **Kaggle generator** `develuse/casmi26-ultrams-unsup-fetch` v1 pushed at 01:07 UTC: `model.pt` and the wheel from the
   pinned URLs, sha256-verified (wheel `ae28da50…` = the PyPI JSON digest), plus a receipt.
 
-## Slot rule applied, 6 December 2026, 03:09 UTC
+## Slot rule applied, 6 December 2026, 03:05 UTC
 
 **Dry-run v1** (`casmi26-v39z-ultrams-dryrun`, ERROR 02:38 UTC).
 * The channel itself completed: 400 molecules reranked in 765 s on CPU.
