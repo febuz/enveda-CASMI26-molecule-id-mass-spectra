@@ -605,3 +605,26 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * Today research (2/2) and release (8/8) are used up. The next round is paper attempt 2, after about 20:37 UTC.
     R1 (V39aa) comes first.
   * V39aa stays with Claude, the builder, under the owner GO.
+
+* **Stereo audit** (owner: "submissies zonder de foute drop van stereochemiedata"; owner's meaning: key/output,
+  stereo as a model feature, stereo in pool/dedup). Run on node2 with RDKit 2026.03.3;
+  ``experiments/stereo_audit_20261206/``.
+
+  * **Labels are stereo-free.** All 277,566 unique ``normalized_smiles`` in train.parquet contain no ``@`` and no
+    ``/``. The host's ``inchikey`` has a stereo block for only 22 of 277,566 (0.008%).
+  * **Our key equals the official metric key.** On a 4,000-label sample (seed 20261206), our
+    ``IK14(Taut(RemoveStereo(m)))`` matched ``IK14(Taut(m))`` (the evaluation page's formula) 4000/4000.
+    Writing stereo-free SMILES therefore loses nothing. Adding candidate stereo to the output could only create
+    mismatches against stereo-free answers. No submission slot is spent on a stereo-output change.
+  * **Stereo as a model feature, and in dedup:** closed on mechanism. The training labels carry no stereo, so no model
+    can learn it from them. The metric is stereo-invariant. Stereo variants share the metric key, so merging them is
+    correct.
+  * **Real side finding (tautomers, not stereo).** The host column ``inchikey14`` differs from the metric key for 1.9%
+    of labels (76/4000; amide/imidic acid and keto/enol forms).
+    * ``s_knn.py`` and ``make_search_library.py`` (V39aa) key library rows by the host ``inchikey14``.
+    * At deploy time this only affects the 3-rows-per-key dedup. The Search evidence itself is a Tanimoto score over
+      SMILES fingerprints, so it is unaffected.
+    * In DEV, the class2_3 hide (``lib_key == key``) can miss the query's own spectra in about 2% of views. That
+      leaks and may inflate the S3 reads of arms with block ``s``.
+    * Fix for tomorrow's builds: key the library by the metric key. Quantify the leak before the next read. Added to
+      the Codex review (R3/R4).
