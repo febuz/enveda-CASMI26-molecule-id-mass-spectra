@@ -83,3 +83,51 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     molecules time out.
   * Restarted at 03:14:52 UTC with 40 workers; stage 03 ETA about 10.5 h. Training then goes on the A5000 (``FGN_GPU=1``,
     PR #76).
+
+* *V39x scored, 06-12 (Claude; waiter hit at 06:14 UTC).* Ref 59418480: **0.385**, ΔLB +0.000 vs V39s 0.385.
+
+  * The result is inside the window [0.378, 0.405].
+  * Decision rule (±0.004): **tie**. The simpler version, V39s, stays.
+  * 391 of 400 molecules were reordered at ranks 2–25 with no visible LB effect. This is consistent with the top-1-frozen
+    ceiling stated in the 23:24 amendment.
+  * V39z keeps V39s as its base (0.385 < 0.389). Ledger updated: V39x row added, V39z pending, V39t ref 59412908.
+
+* *V39z scored; V39t has no score, 06-12 (Claude).*
+
+  * V39z, ref 59423157: **0.383**, ΔLB −0.002 vs V39s 0.385.
+
+    * Decision rule (±0.004): **tie**, so V39s stays.
+    * This matches the FRESHDEV deploy simulation at λ 0.6 (+0.0001), not BLIND (+0.016). From here on, FRESHDEV is the
+      primary set for deployed-form decisions.
+
+  * V39t, ref 59412908: **no score**. Kaggle reports "exceeded the allowed runtime" on the hidden test.
+
+    * Every channel in a final notebook now needs a measured Kaggle runtime with margin.
+
+  * Ledger: V39z and V39t rows filled in.
+
+* *Integrated plan, 06-12 09:59 UTC (Claude; owner: "integreer het volgende in het plan").*
+  ``docs/PLAN_INTEGRATED_RANKER_2026-12-06.md``:
+
+  * a joint candidate matrix on the driver's own top-60, for labelled held-out queries;
+  * a LightGBM LambdaRank meta-ranker, out-of-fold;
+  * a confidence gate: the top-1 changes only where P(driver correct) is low;
+  * ablation E00–E07 with FRESHDEV primary.
+
+  Answer to the owner's question: a joint matrix exists at pool level (RAW/CAS9/U); there is none yet at driver level.
+  MLflow is not added; the ledger, AUDIT and receipts cover tracking. UltraMS L1/L2 now feed that matrix instead of their
+  own reorder-only LB probes.
+
+* *FIORA A4 screen, 06-12 (Claude).*
+
+  * The predictions finished (``fiora_out.mgf``). The run then crashed on an HTTP 504 from Zenodo while fetching MSnLib v7
+    (record 16984129) for the "non-MSnLib" stratum. No score had been computed.
+  * Finding: MSnLib MGFs carry the InChIKey in ``INCHIAUX=``. The script's loader reads only ``INCHIKEY=``, so even a
+    successful download would have produced an **empty** set, and the stratum would silently equal "all".
+  * The rerun (10:04 UTC, CPU, same arguments otherwise) uses a proxy cache built from the md5-verified local 28-11 copy
+    of MSnLib record 21105617:
+
+    * 18 MGFs, 46,909 InChIKey14s, both key fields;
+    * cache sha 574bc781;
+    * record 21105617 is assumed to be a superset of v7, so the stratum is stricter;
+    * the note is inside the cache JSON.
