@@ -355,3 +355,47 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
   * Below 1.0% of views: recorded as measured and not adopted.
   * At or above 1.0%: a pool extension needs its own addendum, because every channel would need re-scoring.
 * Read once. No other weight, K or block combination is tried on these panels.
+
+## Addendum, 6 December 2026, 22:17 UTC (date -u): G-test ("grotere test") and the backtest forecast for V39aa (written before any V39aa v2 output or LB score exists)
+*Owner 06-12 ~22:05 UTC: "Werk een grotere test uit die betere indicaties kan geven".*
+* **G1, LB backtest: done before this addendum.** `experiments/lb_backtest_20261206/backtest.py` reads the 50 most recent
+  submissions; the result is in `backtest_report.json`.
+  * Over 18 scored children of V33a/V39s, the window midpoint predicted +0.0081 on average; the realized mean was
+    −0.0089.
+  * 0/18 beat the parent and 15/18 were worse. The in-window rate was 0.61.
+  * The slope of realized on predicted is −0.71 through the origin (CI90 −1.22 to −0.27); the OLS slope is 0.01
+    (CI90 −1.01 to 1.36).
+  * RMSE of the window midpoint is 0.0215. RMSE of a "no change" forecast is 0.0147.
+  * **Consequence:** the dev → LB transfer of our forecasts is not "about 3× optimistic". It is indistinguishable from
+    zero, with a negative bias. Dev deltas alone are no longer used as an LB forecast.
+* **Forecast for V39aa v2 under the G1 model.** V39aa keeps the E0 top-1 in all 400 test views (v1 output:
+  `top1_changed_vs_driver` 0, `arm_order_views` 0), so only ranks 2–25 can move. Forecast:
+  * median 0.384;
+  * 80% band [0.380, 0.388];
+  * P(LB ≥ 0.389) ≈ 0.15.
+
+  **Reading:**
+  * ≥ 0.389 would be the first child in 19 to beat its parent. It falsifies the G1 zero-transfer model for top-1-preserving
+    rank 2–25 changes, and the S3 route counts as transferring.
+  * 0.381–0.388 is consistent with G1.
+  * ≤ 0.380 means that rank 2–25 reordering by the arm hurts on the test.
+
+  The pre-registered window [0.378, 0.405] and the go-live decision are unchanged (owner GO).
+* **G2, label-free test-side checks** with the V39aa v1 test dump (`arm_deploy_20261206/v39aa_out/e5_dump.parquet`, 400
+  views; labels are not used and cannot be):
+  * a. On the dev frames: does the E0 top-1 `dmax` separate lock_c1 from lock_c23 (AUC, and the share with dmax ≥ 0.99 per
+    stratum)? If AUC ≥ 0.8, the test's E0 top-1 dmax distribution gives an independent estimate p̂ of the class-1 share
+    (mixture fit), compared with the one-parameter S3 p = 0.132.
+  * b. A domain classifier, dev locked views vs test views, on view-level observables only: n_cand, E0 margin, dmax,
+    dmargin, library, and U/S top-1 gaps. 5-fold AUC; importance weights clipped at 20; Kish ESS reported.
+    Importance-weighted ΔS3 per arm (E1S, E1U, E2, E1S-gate) on pooled R3DEV + FRESHDEV.
+  * Both are diagnostics. They change no pre-registered decision.
+* **G3, variance reduction: post hoc magnitude only.**
+  * Pooled 5-fold cross-fit by identity over R3TRAIN + R3DEV + FRESHDEV: 352 lock_c23 views instead of 54 + 82.
+  * Same features and parameters as e_arms; θ nested per fold.
+  * Labelled post hoc. Decisions under the 14:28 rule are unchanged.
+  * Started only after V39aa is submitted (node2 load).
+* **R3HOLD** (300 identities in the r3 panels; not in e5full; never opened) is **not** used for exploration. It is
+  reserved for a single pre-registered read of the two final candidates, which is the owner's decision.
+* **A fresh large panel** (2,000 new fold-safe identities, about 8 h of CPU) buys variance only, not bias reduction. It has
+  the lowest priority and is not started without owner GO.
