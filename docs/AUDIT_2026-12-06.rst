@@ -355,3 +355,35 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
       FraGNNet stays a deploy candidate only if K_max ≥ 10 and the offline install of dgl/torch works on Kaggle.
   * **uhead_v3_hn dropped:** U-head v1 already builds half of every batch from same-formula train groups (hard
     negatives), and v2's backbone fine-tune does not beat v1 on dev_sel.
+
+* *Redo for a 9 h run, slots, E1U and E1SF set-up, 06-12 until 16:18 UTC (Claude; owner: "all need to be updated for GPU
+  run of 9 hours", then "cleanup laptop and continue … experiments done using submission slots").*
+
+  * **Slots (UTC 06-12).** 4 of 5 used:
+
+    * V39x 0.385, V39y 0.381, V39z 0.383;
+    * V39v (codex, 14:29) pending.
+
+    The remaining slot goes to V39aa if checks a–e pass and the chain completes before 00:00 UTC. Bus 1859.
+  * **PR #100** (source policy, owner exception) was merged at 15:14 UTC by the auto-merge workflow, without a review,
+    although it carried the no-automerge label. Main's policy (sha a8509125) equals the copy embedded in V39aa. An
+    after-the-fact independent review was requested on the bus (1859).
+  * **FraGNNet 4-vCPU benchmark** (bench_fgn_dag.py; 600 FRESHDEV top-25 candidates; taskset 2 cores + siblings):
+
+    * 0.788 molecules/s;
+    * CPU-s mean 4.92, median 0.91, p99 69;
+    * 27 molecules ≥ 29 s; 9 unscorable (1.5%).
+
+    **K = 20** fixed. The arithmetic is in PREREG addendum E1SF (cf6ccf6).
+  * **Dev DAG prep, K 20** (fgn_dag_prep.py, node2 CPU, 72 workers, resumable): 36,766 unique SMILES (R3TRAIN 25,236,
+    R3DEV 6,387, FRESHDEV 5,963). Started 16:10 UTC.
+  * **FraGNNet env for Kaggle** (build_fgn_env.sh): uv CPython 3.10 + fv site-packages + fragnnet/src as one tar.gz.
+    It is meant for develuse/casmi26-fgn-env-20261206. A Kaggle CPU kill-switch kernel (build_killswitch.py) then
+    checks the offline import, DAG equality on 50 dev SMILES, and the real Kaggle DAG throughput.
+  * **Arm E1U** (Search-free counterpart; PREREG addendum E1U 28692f3, before any number): e_arms.py 8af4917a, ARMS=E1U,
+    running on node2 CPU.
+  * **Laptop cleanup.** Removed six stale uv cached torch environments and the unpacked torch-2.15 wheel
+    (~/.cache/uv/archive-v0, regenerable), and the zcode updater cache. 15 GB free.
+
+    Owner-only items, not touched: Chrome cache 3.3 GB, old worktrees with uncommitted changes (v24_m6, wt_v32), OS
+    update snapshots. uv cache prune can't run while the multimail uv servers hold the cache lock.
