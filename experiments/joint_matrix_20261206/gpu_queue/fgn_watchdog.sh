@@ -17,13 +17,18 @@ while true; do
     if [ -f $Q/done/fgn_train.rc ] && [ "$(cat $Q/done/fgn_train.rc)" = 0 ]; then echo "train done $(date -u +%FT%TZ)"; exit 0; fi
     continue
   fi
-  age=$(( $(date +%s) - $(stat -c %Y $P) ))
+  # age = time since the last progress line, but never more than the process has been running (fix 19:00 UTC: the first
+  # version counted the stale line of the previous run and stopped a resume 90 s after it started)
+  age=$(( $(date +%s) - $(stat -c %Y $P) )); up=$(ps -o etimes= -p "$pid" | tr -d " ")
+  [ -n "$up" ] && [ "$up" -lt "$age" ] && age=$up
   [ "$age" -lt "$STALL_S" ] && continue
   n=$((n + 1))
   echo "STALL $n: no progress for ${age}s, pid $pid $(date -u +%FT%TZ)"
-  kill -USR1 "$pid"; sleep 30; kill -TERM "$pid"
+  kill -USR1 "$pid"; sleep 30; kill -TERM "$pid"; sleep 60
+  kill -0 "$pid" 2>/dev/null && { echo "TERM ignored, KILL pid $pid"; kill -KILL "$pid"; }   # 18:57 UTC: the spinning thread ignored TERM
   for i in $(seq 1 90); do [ -f $Q/done/fgn_train.rc ] && break; sleep 10; done
   [ "$n" -gt "$MAX" ] && { echo "max restarts reached, not restarting $(date -u +%FT%TZ)"; exit 2; }
+  [ -f $Q/done/fgn_train.rc ] || { echo "no rc recorded, not restarting $(date -u +%FT%TZ)"; exit 3; }
   mv $Q/done/fgn_train.rc $Q/done/fgn_train.rc.stall_$(date -u +%H%M%SZ)
   CAP95_NICE=0 setsid nohup $Q/cap95.sh taskset -c 24-47,72-95 bash $Q/worker.sh 1 fgn_train >> $Q/logs/worker1_fgn_wd.log 2>&1 < /dev/null &
   echo "restarted worker for fgn_train $(date -u +%FT%TZ)"
