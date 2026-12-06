@@ -26,7 +26,7 @@ J = '/media/knight2/claude-data/knight1/joint_matrix_20261206'
 E5F = os.environ.get('E5F', f'{J}/e5full')
 ARMS = os.environ.get('ARMS', 'E1S').split(',')
 PRM = dict(objective='lambdarank', metric='ndcg', ndcg_eval_at=[25], learning_rate=.05, num_leaves=15, min_data_in_leaf=50,
-           bagging_fraction=.8, bagging_freq=1, seed=7, verbose=-1, num_threads=40, max_bin=1023, lambdarank_truncation_level=30)
+           bagging_fraction=.8, bagging_freq=1, seed=7, verbose=-1, num_threads=int(os.environ.get('EARMS_THREADS', '40')), max_bin=1023, lambdarank_truncation_level=30)
 GP = dict(objective='binary', learning_rate=.05, num_leaves=15, min_data_in_leaf=50, bagging_fraction=.8, bagging_freq=1, seed=11, verbose=-1, num_threads=16)
 S1W = {'class1': .97, 'class2': .02, 'class3': .01}
 S3W = {'lock_c1': .128, 'lock_c23': .842, 'unlocked': .030}
