@@ -1,12 +1,17 @@
 {
   "version": "2026-12-06.own-fp-pairwise-hardneg",
   "model": "Own FP single/merged BCE+0.25 mass-hard-negative pairwise loss",
-  "status": "PREREGISTERED_CPU_CONTRACTS_PASS",
+  "status": "KAGGLE_GPU_LAUNCHED",
   "code_sha256": "e2dfff159a0ed06144cff26482930f579f05e491ae032a6e0b63f48a4803b620",
   "validation_protocol": "PREREG.rst; TRAIN-role negatives; fixed DEV for selection; no holdout; one Kaggle T4x2 venue; no auto-promote",
   "local_tested": false,
   "kaggle_tested": false,
   "node2_cpu_tested": true,
   "gpu_used": false,
-  "notes": "New objective variant, own SHA-bound single/merged parents; eight CPU contracts plus full512x6x8 architecture forward/backward pass. GPU run not started at this record."
+  "notes": "Private Kaggle T4x2 launch accepted kernel150003394. Parallel single/merged new pairwise objective, maxsession3600s, parent and receipt SHA gates, no holdout or official submission. Actual training readiness/status is recorded separately, not implied by receipt.",
+  "git_commit": "2ce034b6f55cc2b463b15868acce78d383dfc26a",
+  "kernel": "develuse/casmi26-own-fp-pairwise-20261206",
+  "kernel_version": 1,
+  "notebook_sha256": "005dd0fc59f173573644a059f8116297fa5c12dc9dfa637593430fea06bb18cb",
+  "gpu_requested": true
 }
