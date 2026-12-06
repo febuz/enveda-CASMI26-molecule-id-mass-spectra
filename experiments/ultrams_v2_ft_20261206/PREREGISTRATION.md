@@ -123,7 +123,7 @@ Written before any epoch result. The single-GPU run (batch 1,024) was stopped du
 * FraGNNet training (planned for the A5000) is held until GPU1 is back. Its watcher has been stopped so it cannot start
   on a faulted device.
 
-## Addendum, 6 December 2026, 11:00 UTC: stop for device recovery, restart with checkpoint/resume (no epoch result exists)
+## Addendum, 6 December 2026, 10:57 UTC: stop for device recovery, restart with checkpoint/resume (no epoch result exists)
 * **Why v2 stopped.** The A5000 needed a reset (Xid 154). `nvidia-smi -r -i 1` answered "Not Supported" for the
   NVLink-paired board.
 * **Owner decisions:**
@@ -138,5 +138,5 @@ Written before any epoch result. The single-GPU run (batch 1,024) was stopped du
 * **Unchanged:** schedule, seed, BS 1024 single GPU, gates and the selection rule.
 * **The restart is from scratch.** The stopped run had no optimizer state, and continuing from `ft_ep01` with a fresh
   AdamW would change the pre-registered procedure.
-* **Status at 11:00 UTC.** After the reboot, the NVMe that holds `/media/knight2/claude-data` (Intel SSDPECKE064T8,
+* **Status at 10:57 UTC.** After the reboot, the NVMe that holds `/media/knight2/claude-data` (Intel SSDPECKE064T8,
   PCI 89:00.0) did not enumerate. The restart waits for that disk.
