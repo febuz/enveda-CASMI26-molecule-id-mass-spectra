@@ -170,7 +170,8 @@ def main(argv=None):
             om += [mid] * len(cs); os_ += cs; ov += sc.tolist()
     out = pl.DataFrame({'molecule_id': om, 'cand_smiles': os_, 'score': ov}, schema={'molecule_id': pl.String, 'cand_smiles': pl.String, 'score': pl.Float64})
     out.write_parquet(a.out)
-    rep = {'stage': 'done', 'rows': out.height, 'molecules_scored': len(set(om)), 'molecules': d['molecule_id'].n_unique(),
+    # stage is not 'done': the guard parses the last "stage": "done" log line as the driver's (V39aa v1 dry run, 06-12)
+    rep = {'stage': 's_test_done', 'rows': out.height, 'molecules_scored': len(set(om)), 'molecules': d['molecule_id'].n_unique(),
            'spectra': len(spectra), 'spectra_usable': int(ok.sum()), 'replication': repl, 'library_rows': int(len(lib_rows)),
            'script_sha256': sha(__file__), 'out_sha256': sha(a.out), 'pandas_imported': bool(sys.modules.get('pandas'))}
     log(**rep)
