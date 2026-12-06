@@ -83,3 +83,14 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     molecules time out.
   * Restarted at 03:14:52 UTC with 40 workers; stage 03 ETA about 10.5 h. Training then goes on the A5000 (``FGN_GPU=1``,
     PR #76).
+
+* *BIO5-J4 preregistration* (Codex, issue #19 continuation; AgentBus 1805).
+
+  * Frozen reused FRESHDEV PubChem pool, M2/M3 source hashes, RAW proxy top-150,
+    raw-versus-metric lookup and collision controls are specified in
+    ``reports/daily_bio5_cohort_20261206/PREREG.md``. This is diagnostic only:
+    no truth labels, fitting, leaderboard forecast, production changes or
+    competition submission. The original source tables are not rekeyed.
+  * node2 CPU, two threads, 600 s limit. Inputs remain remote; no MetaCyc
+    redistribution. Grouped OOF and alias exclusions remain prerequisites to
+    any future ranking experiment, not claims about this lookup test.
