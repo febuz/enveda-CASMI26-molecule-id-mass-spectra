@@ -94,3 +94,29 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
   * The r3 rows must reproduce C1's `baseline` exactly. This is asserted, and the run aborts otherwise.
 * Unchanged: everything else in this file (groups, folds, parameters, metrics, mixtures, class-1 rule, decision rule).
 * The prior reproduces C1 (sha d95e7b3c).
+
+## Addendum, 6 December 2026, 11:57 UTC: Search channel S (no S number exists; Search embeddings still running)
+* **What S is.**
+  * UltraMS-Search (HF dsadd4/UltraMS-Search rev 669ac09d, model.pt sha b5975a24) embeds spectra (512-d, unit vectors).
+  * S scores a candidate by **spectral kNN with structure transfer**. For each usable query spectrum: the k = 256 nearest
+    library spectra by cosine s, weights softmax(s / T) with T = 0.02, and
+    S_row(c) = Σ_j w_j · Tanimoto(fp(c), fp(mol_j)).
+  * Per query: the rows are averaged with weights log1p(n_peaks), the same weighting as U.
+  * fp = RDKit Morgan radius 2, 2,048 bits, chirality off.
+  * k, T and fp are fixed here. They are not tuned on R3DEV, FRESHDEV or the LB.
+* **Library = the panel harness's own reference rule, per class view** (harness_t9 + harness_t9_r3 / harness_t9_fresh,
+  `--novel-hide truth` for both r3 and FRESHDEV):
+  * the base is train.parquet minus every spectrum of (identity, query library) for all manifest identities;
+  * then up to 3 rows per (inchikey14, ionization mode), ordered by priority (enveda-np-examples, enveda-180, pluskal_ms2,
+    rest), then |CE − 30|, then row id.
+  * **class1** views: this library as is. The truth can be present through its other libraries, as in production for a
+    library-locked molecule.
+  * **class2 / class3** views: additionally every row of the truth identity (inchikey14 = key) is hidden.
+  * Asserts: no query row is in the library; class2/3 libraries hold no row of the key.
+  * S is label-free except for this view construction, which uses the view's identity exactly as the harness does.
+* **Arm.** E1+S = E1 plus the S block (S, per-view z, rank, gap, availability), same pipeline. It is a **separate arm** with
+  E1 as its paired control. The decision rule above applies unchanged.
+* **Limits.**
+  * Search's training set is undisclosed (owner exception, at most 1 of the 2 final selections).
+  * A Kaggle deploy needs library embeddings (~0.9 GB for the harness-style library, fp16) and Search inference on the test
+    spectra. Both get a measured runtime and a replication notebook before any probe.
