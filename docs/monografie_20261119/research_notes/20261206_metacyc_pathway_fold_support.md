@@ -35,3 +35,16 @@ onderzoeker draaide de auteurscode niet. Report SHA256
 runtime 0,341 s op node2, RDKit 2026.03.3, Polars 1.33.1 en zonder pandas.
 Het rapport gebruikt reeds eerder onderzochte data: onafhankelijke
 bevestiging, Kaggle- en Colab-validatie ontbreken.
+
+## Officiële momentopname, 16:36 UTC
+
+Een nieuwe geauthenticeerde Kaggle-readback bevestigt V39x (ref 59418480)
+publiek 0,385, V39y (59419486) 0,381 en V39z (59423157) 0,383. V39v
+(59445648) staat nog PENDING zonder publieke of private score. De beste
+geverifieerde publieke referentie blijft 0,385; het afzonderlijke relatieve
+2%-doel is 0,3927. Deze resultaten zijn geen M4- of BIO5-J4-ablaties en
+bewijzen geen bijdrage van een afzonderlijk bestanddeel. Op dit moment zijn
+vier van vijf dagelijkse Kaggle-slots gebruikt. De eigenaar heeft via de
+lopende coördinatie het resterende slot aan Claude gelaten en Codex op de
+paper gericht; dit is geen inzendingsclaim. De momentopname staat in
+`reports/daily_release_20261206_1635/`.
