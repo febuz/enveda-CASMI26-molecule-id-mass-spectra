@@ -39,3 +39,13 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * V39z dry-run and live kernels pushed 02:18 UTC (live nb 12f29e9a, base V39s).
   * **Found:** ``pyarrow.parquet.read_table`` imports pandas on the competition parquet files. The V39z channel reads with
     polars. V39x's ``atlas_rerank.py`` subprocess uses ``read_table``; the driver's ``pandas_imported`` audit is unaffected.
+
+* *V39x submitted, 06-12 02:24 UTC (Claude).* Ref **59418480**.
+
+  * Independent GO from gemini for the LIVE ``source_policy.py`` sync (#1796).
+  * The sync touched that one file only, written with ``git show`` and not staged; other agents' local changes untouched.
+    sha256 680d8a28… → d8b26eaf… at 02:21 UTC.
+  * Guard 29/29, both dry-run and live. The policy report lists only ``develuse/casmi26-atlas-fetch-20261205`` as
+    host-permitted.
+  * Window [0.378, 0.405]; decision rule ±0.004 vs V39s 0.385.
+  * Receipt: ``reports/official_submission/casmi26-v39x-v39s-atlas-fusion``.
