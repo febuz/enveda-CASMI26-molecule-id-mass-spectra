@@ -1,0 +1,14 @@
+{
+  "status": "TRAINED_UNPROMOTED_REQUIRES_CONTROL_AUDIT",
+  "report_sha256": "843f7c526095db781afe36c52386fd004385c9aa1e274eaf1fd75aaa8501b14d",
+  "kernel": "develuse/casmi26-engine2-ranker-20261205/1",
+  "official_score": null,
+  "rerun_requested": false,
+  "findings": [
+    "Control random_expectation is conditional; dev_learned_all uses all queries: do not compare these directly. Matching learned conditional0.98367 versus random conditional0.93189.",
+    "beats_all_controls covers mass, FP and shuffled only; no random paired CI is included. This is not a complete implementation of the written all-controls gate.",
+    "paired_bootstrap samples query rows, not canonical identities; multiple views may share an identity. Identity-cluster intervals unavailable in this report.",
+    "Holdout mean pool size1.19;184 informative multi-candidate queries. Small-role retrieval score is not comparable to official CASMI.",
+    "No automatic rerun after opened holdout; audit immutable outputs and revise future protocol before new quality tests."
+  ]
+}
