@@ -63,3 +63,16 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
 * It goes through the normal chain: claim, 10 minutes, independent review, guard.
 * The Search channel S may enter only as a separate arm, and in at most one of the two final selections (owner
   exception).
+
+## Addendum, 6 December 2026, 10:35 UTC (no E1 or gate number exists)
+* **The FRESHDEV T9 panels have only class2 and class3 views.** There are 300 queries and no class1 view: 537,821 rows and
+  268,923 unique (mid, cand_key).
+* So on FRESHDEV:
+  * S1 (97% class 1) is undefined;
+  * class-1 non-inferiority cannot be measured.
+* The decision rule therefore becomes:
+  1. **R3DEV:** Δ S1 ≥ +0.004 with lo90 > 0, class-1 non-inferiority, and no class below −0.005.
+  2. **FRESHDEV:** the per-class Δ for class 2 and class 3 must not be below −0.005 for either class, and their mean must
+     have lo90 > 0.
+  3. Class-1 evidence comes from R3DEV only. This is stated as a limit for any probe.
+* U is scored on the FRESHDEV T9 panels in the same run as r3: one CAS9 prefix load, same head and same code.
