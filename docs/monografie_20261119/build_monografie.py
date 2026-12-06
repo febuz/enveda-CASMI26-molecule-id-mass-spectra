@@ -17,7 +17,9 @@ import latex_omml
 
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = ROOT / "hoofdstukken"
-OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-22_v19.docx"
+OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-06_v76.docx"
+EDITION = "Conceptmonografie 76 (proefschriftopmaak)"
+EDITION_DATE = date(2026, 12, 6)
 
 
 def chapter_key(path: Path) -> tuple[int, str]:
@@ -170,8 +172,8 @@ def add_cover(document: Document, total_words: int) -> None:
     metadata = document.add_table(rows=4, cols=2)
     metadata.style = "Table Grid"
     entries = [
-        ("Versie", "Conceptmonografie 30 (proefschriftopmaak)"),
-        ("Datum", date(2026, 11, 22).isoformat()),
+        ("Versie", EDITION),
+        ("Datum", EDITION_DATE.isoformat()),
         ("Omvang", f"{total_words:,} woorden in deze versie".replace(",", ".")),
         ("Status", "Onderzoek in uitvoering; resultaten en voorstellen zijn gescheiden"),
     ]

@@ -411,3 +411,94 @@ Volledige opzet, beperkingen en uitvoer staan in
 `docs/VOTINGPANELS_EN_KLASSEMETRIEKEN_2026-12-04.md` en de bijbehorende
 `reports/voting_panels_20261204`, `reports/rank_error_audit_20261202` en
 `reports/submission_class_metrics`. De bron is aangevuld; PDF niet herbouwd.
+
+
+## Ontwikkelmetingen voor rangschikking en kandidaatdekking — 6 december
+
+Deze metingen toetsen drie onderdelen van het vervolgonderzoek: rangschikking
+op de eerder gebruikte klassepanelen, bereikbaarheid bij ruimere
+massavensters, en het spectraalsignaal in het eigen vingerafdrukmodel. Ze zijn
+geen nieuwe officiële inzendingen en veranderen de historische rekening van
+0,381 niet. De score per klasse op de verborgen competitie-evaluatie blijft
+onbekend.
+
+### Selectieve rangschikking op het hergebruikte klassepaneel
+
+Een vooraf vastgelegde, vijfvoudige identiteitsgescheiden OOF-proef gebruikte
+108 hergebruikte non-MSG-identiteiten per klasse. Voor klasse 1 was geen paneel
+beschikbaar. De basispool bleef vast, zodat dit experiment geen moleculen buiten
+de top 60 kan terughalen. De intervallen zijn gepaarde bootstrapintervallen
+over identiteiten op hetzelfde ontwikkelpaneel.
+
+| Klasse | Waarheid buiten top 60 | Recall@25 basis | MRR@25 basis | Geleerde combinatie, delta MRR@25 (90%-BI) |
+|---|---:|---:|---:|---:|
+| 2 | 18/108 | 85/108 | 0,50352 | +0,00255 [−0,00393; +0,01214] |
+| 3 | 38/108 | 62/108 | 0,23151 | +0,00014 [−0,00058; +0,00110] |
+
+De intervallen omvatten nul; de geleerde combinatie is daarom niet gepromoveerd.
+Het steeds op rang 1 houden van de basisstructuur gaf voor klasse 2 een delta
+van −0,00208 [−0,00512; −0,00005]. De evaluatie gebruikte bestaande ICE- en
+GL-scores, geen nieuwe spectrale inferentie, en is geen verse bevestiging of
+productiegetrouwe test. Klasse 1, canonieke-aliasuitsluiting en
+scaffoldgescheiden bevestiging ontbreken. De uitvoer staat in
+`reports/selective_oof_20261206/RESULTAAT.md`.
+
+### Bereikbaarheid bij ruimere massavensters
+
+Een aparte toets nam één eerste bruikbare spectrumweergave voor elk van 2.705
+eigen DEV-identiteiten en vergeleek afgeleide neutrale massa met een eigen
+referentie-universum van 91.004 identiteiten. De waarheid was bij 10 ppm binnen
+de massapoel voor 2.590 identiteiten; bij 20 ppm waren dat er 2.618 en bij
+50 ppm 2.626.
+
+| Massavenster (minimum 0,003 Da) | Waarheid in de vaste massarang-60 |
+|---|---:|
+| 10 ppm | 2.590/2.705 (95,75%) |
+| 20 ppm | 2.618/2.705 (96,78%) |
+| 50 ppm | 2.626/2.705 (97,08%) |
+
+De ruimere vensters maakten in deze eigen bibliotheek 36 extra waarheden
+bereikbaar tussen 10 en 50 ppm. Dit is geen herbouw van de productiepool, geen
+klasse-uitkomst en geen rangscore. Vooral op PubChem-schaal kunnen de
+kandidaatdichtheid en de top-60-afkap anders uitvallen. De productiegetrouwe
+bron-voor-bron dekkingstoets blijft open; zie
+`reports/reachability_dev_20261206/RESULTAAT.md`.
+
+### Echte wrong-spectrumcontrole voor de eigen FP-engine
+
+De eigen single-FPNet uit trainingsrun v2, checkpoint stap 11.409, is getest op
+3.000 deterministisch geselecteerde ontwikkelgroepen. Van die groepen waren
+2.534 scorebaar met minstens twee kandidaten en de juiste identiteit in de
+massapoel. Voor elk daarvan kwam de verkeerde piekenset van een andere
+identiteit met hetzelfde adduct, instrument en ionisatiemodus, gekozen op de
+kleinste beschikbare massa-afstand. Querymetadata, kandidaatpool en scorefunctie
+bleven gelijk; de aparte nul-piekencontrole behield eveneens de querymetadata.
+
+| Voorspelling | Groepen | Top-1 | MRR | Gemiddelde kans-top-1 |
+|---|---:|---:|---:|---:|
+| Echt queryspectrum | 2.534 | 49,37% | 0,6559 | 15,78% |
+| Werkelijk spectrum van andere identiteit | 2.534 | 14,56% | 0,3740 | 15,78% |
+| Nul pieken, querymetadata behouden | 2.534 | 17,36% | 0,3691 | 15,78% |
+
+Het verschil in top-1 tussen het echte spectrum en de verkeerde spectrumcontrole
+was +34,81 procentpunt (paired identiteitsbootstrap-90%-BI [+32,72; +36,97]);
+tegenover nul pieken was het +32,00 procentpunt ([+29,82; +34,37]). Dit is
+sterk bewijs dat de eigen FP-engine op deze ontwikkelpool spectraalsignaal
+gebruikt bovenop de gematchte meetmetadata. Het is geen bewijs voor een
+leaderboardwinst: de bibliotheek is de eigen trainingsreferentie, het paneel is
+niet per CASMI-klasse uitgesplitst en voor de donor is geen maximale
+massaverschilgrens opgelegd. De checkpointstatus blijft
+`TRAINED_UNPROMOTED`. Zie
+`reports/matched_spectrum_control_20261206/RESULTAAT.md`.
+
+### Besluit voor de volgende experimenten
+
+De eigen FP-engine haalt spectraalsignaal uit de pieken, maar de geteste
+residuele OOF-combinatie liet op het hergebruikte klassepaneel geen zekere
+MRR-winst zien. Het gemeten massavenster effect is klein en beperkt tot de
+eigen referentie-universum. Daarom ondersteunen deze resultaten nog geen claim
+dat de inzending boven 0,40 komt. De eerstvolgende kwaliteitstoets moet de
+productiekandidaatgenerator per bron volgen, top-60-verlies scheiden van
+top-25-ranking en identiteiten buiten elke trainingsbron houden. Pas na die
+dekkingstoets hoort een stem- of rankermodel op een nieuwe, vooraf vastgelegde
+klasse- en scaffoldgescheiden DEV-set te worden beoordeeld.

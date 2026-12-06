@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-06",
+  "chapter": "126_actuele_scoreattributie_en_finaleonderzoek",
+  "evidence_status": "EXPLORATORY_DEV_COMPLETE_NO_LEADERBOARD_EFFECT",
+  "official_score_change": null,
+  "latest_official_score_claim_unchanged": "The experiments below do not change the historical official score ledger.",
+  "claims": [
+    {
+      "claim_id": "selective_oof_class2_20261206",
+      "section": "Selectieve rangschikking op het hergebruikte klassepaneel",
+      "version_id": "2026-12-06.selective-oof-replay",
+      "scope": "development",
+      "baseline_id": "V26e reused non-MSG exact-key panel, class 2, n=108",
+      "source_ref": "reports/selective_oof_20261206/RESULTAAT.md",
+      "observed_at": "2026-12-06",
+      "metric_definition": "identity-grouped five-fold OOF delta in MRR@25; fixed candidate pool; paired identity bootstrap 10000 replicates",
+      "denominator": 108,
+      "result": 0.002548,
+      "uncertainty": {"type": "90% paired identity bootstrap interval", "lower": -0.003931, "upper": 0.012142},
+      "review_status": "Exploratory replay on reused DEV; not independent confirmation; not promoted"
+    },
+    {
+      "claim_id": "selective_oof_class3_20261206",
+      "section": "Selectieve rangschikking op het hergebruikte klassepaneel",
+      "version_id": "2026-12-06.selective-oof-replay",
+      "scope": "development",
+      "baseline_id": "V26e reused non-MSG exact-key panel, class 3, n=108",
+      "source_ref": "reports/selective_oof_20261206/RESULTAAT.md",
+      "observed_at": "2026-12-06",
+      "metric_definition": "identity-grouped five-fold OOF delta in MRR@25; fixed candidate pool; paired identity bootstrap 10000 replicates",
+      "denominator": 108,
+      "result": 0.000144,
+      "uncertainty": {"type": "90% paired identity bootstrap interval", "lower": -0.000583, "upper": 0.001102},
+      "review_status": "Exploratory replay on reused DEV; not independent confirmation; not promoted"
+    },
+    {
+      "claim_id": "own_dev_reachability_20261206",
+      "section": "Bereikbaarheid bij ruimere massavensters",
+      "version_id": "2026-12-06.own-dev-mass-reachability",
+      "scope": "development",
+      "baseline_id": "Own 91004-identity reference universe, 2705 DEV query identities",
+      "source_ref": "reports/reachability_dev_20261206/RESULTAAT.md",
+      "observed_at": "2026-12-06",
+      "metric_definition": "Share of DEV identities whose true structure occurs within first 60 candidates after neutral-mass window and stable mass ordering",
+      "denominator": 2705,
+      "result": {"10ppm": 0.957486, "20ppm": 0.967837, "50ppm": 0.970795},
+      "uncertainty": null,
+      "review_status": "Exploratory own-library reachability; not production retrieval and no class labels"
+    },
+    {
+      "claim_id": "own_fp_true_spectrum_control_20261206",
+      "section": "Echte wrong-spectrumcontrole voor de eigen FP-engine",
+      "version_id": "2026-12-06.own-fp-matched-spectrum-control",
+      "scope": "development",
+      "baseline_id": "Own FPNet single checkpoint step 11409, same DEV query and mass candidate pool",
+      "source_ref": "reports/matched_spectrum_control_20261206/RESULTAAT.md",
+      "observed_at": "2026-12-06",
+      "metric_definition": "Top-1 MRR ranking on own DEV same-mass pool; true query peaks compared with different-identity peaks matched on adduct, instrument and mode, and zero peaks; paired identity bootstrap 2000 replicates",
+      "denominator": 2534,
+      "result": {"true_spectrum_top1": 0.493686, "wrong_spectrum_top1": 0.145620, "zero_peaks_top1": 0.173639},
+      "uncertainty": {
+        "true_minus_wrong_top1_delta": {"type": "90% paired identity bootstrap interval", "lower": 0.3272, "upper": 0.3697},
+        "true_minus_zero_top1_delta": {"type": "90% paired identity bootstrap interval", "lower": 0.2982, "upper": 0.3437}
+      },
+      "review_status": "Kaggle CPU COMPLETE, exact source pull matched; own DEV only; donor has no maximum mass-distance; checkpoint not promoted"
+    }
+  ],
+  "paper_version": "Conceptmonografie 76",
+  "paper_docx": "docs/monografie_20261119/Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-06_v76.docx",
+  "paper_docx_sha256": "a53b223e593d364319cb25f614fe09192e180bb41c492f6ba4ce8eb07554b750",
+  "paper_rendered_pages": 707,
+  "paper_lint": {"errors": 0, "warnings": 2, "warnings_preexisting": ["duplicate chapter 120", "duplicate chapter 128"]},
+  "visual_qa": "full render; all 707 pages screened in 8 contact sheets; cover and modified pages 630-633 inspected at full resolution; no new layout defects",
+  "published": false
+}
