@@ -1,0 +1,162 @@
+{
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 3.8261895246939224,
+   "train_s2m_eval": 2.2544522881507874,
+   "dev_s2m_eval": 2.2262406945228577,
+   "train_formula_mrr": 0.7018949633496924,
+   "dev_sel_formula_mrr": 0.6935666444099702,
+   "gap_pct_mrr": 1.19,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 23.099502563476562,
+   "s": 49
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.561092510656877,
+   "train_s2m_eval": 1.0272867679595947,
+   "dev_s2m_eval": 1.7349454760551453,
+   "train_formula_mrr": 0.8288484697909597,
+   "dev_sel_formula_mrr": 0.7559091709654218,
+   "gap_pct_mrr": 8.8,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 39.245357513427734,
+   "s": 99
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.8906213564222509,
+   "train_s2m_eval": 0.5845879912376404,
+   "dev_s2m_eval": 1.5394759476184845,
+   "train_formula_mrr": 0.8743294724838849,
+   "dev_sel_formula_mrr": 0.7618635761176511,
+   "gap_pct_mrr": 12.86,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 50.560604095458984,
+   "s": 147
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.6261551150950518,
+   "train_s2m_eval": 0.3788713216781616,
+   "dev_s2m_eval": 1.5164277851581573,
+   "train_formula_mrr": 0.8927856934006994,
+   "dev_sel_formula_mrr": 0.7693544141960742,
+   "gap_pct_mrr": 13.83,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 58.19549560546875,
+   "s": 196
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.49260592086748645,
+   "train_s2m_eval": 0.2740172669291496,
+   "dev_s2m_eval": 1.525170773267746,
+   "train_formula_mrr": 0.9134434132223107,
+   "dev_sel_formula_mrr": 0.7608100822252137,
+   "gap_pct_mrr": 16.71,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 64.1938705444336,
+   "s": 246
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4048589430072091,
+   "train_s2m_eval": 0.20798685774207115,
+   "dev_s2m_eval": 1.5804551541805267,
+   "train_formula_mrr": 0.9269787687585767,
+   "dev_sel_formula_mrr": 0.7664359406339937,
+   "gap_pct_mrr": 17.32,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 69.3352279663086,
+   "s": 295
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.33861224445429716,
+   "train_s2m_eval": 0.1453908272087574,
+   "dev_s2m_eval": 1.5364101827144623,
+   "train_formula_mrr": 0.9362503919062987,
+   "dev_sel_formula_mrr": 0.7680186832594347,
+   "gap_pct_mrr": 17.97,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 74.18355560302734,
+   "s": 346
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.2859053321182728,
+   "train_s2m_eval": 0.10313724353909492,
+   "dev_s2m_eval": 1.562989890575409,
+   "train_formula_mrr": 0.9484522789341083,
+   "dev_sel_formula_mrr": 0.7650782158725111,
+   "gap_pct_mrr": 19.33,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 78.76677703857422,
+   "s": 394
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.24566556988791985,
+   "train_s2m_eval": 0.07562425173819065,
+   "dev_s2m_eval": 1.599898636341095,
+   "train_formula_mrr": 0.9541506251336793,
+   "dev_sel_formula_mrr": 0.7629351326461006,
+   "gap_pct_mrr": 20.04,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 82.77525329589844,
+   "s": 443
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.2172891834920103,
+   "train_s2m_eval": 0.05775457713752985,
+   "dev_s2m_eval": 1.5886510610580444,
+   "train_formula_mrr": 0.9542738532734448,
+   "dev_sel_formula_mrr": 0.7623651915213336,
+   "gap_pct_mrr": 20.11,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 85.82530975341797,
+   "s": 491
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.20005173242904922,
+   "train_s2m_eval": 0.052125733345746994,
+   "dev_s2m_eval": 1.590821087360382,
+   "train_formula_mrr": 0.9585647202939974,
+   "dev_sel_formula_mrr": 0.7640600154740951,
+   "gap_pct_mrr": 20.29,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 87.38665771484375,
+   "s": 541
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.19292565049095586,
+   "train_s2m_eval": 0.051989613100886345,
+   "dev_s2m_eval": 1.5640937089920044,
+   "train_formula_mrr": 0.9579548179691095,
+   "dev_sel_formula_mrr": 0.7632669946680282,
+   "gap_pct_mrr": 20.32,
+   "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+   "scale": 87.6351089477539,
+   "s": 589
+  }
+ ],
+ "config": {
+  "epochs": 12,
+  "bs": 4096,
+  "lr": 0.001,
+  "wd": 0.01,
+  "w_fp": 0.3,
+  "tims_w": 3.0,
+  "seed": 20261206,
+  "meta_dim": 17,
+  "mol_dim": 6323,
+  "train_sha256_prefix": "9423f90e",
+  "exclusions_sha256_prefix": "0c1b5b28",
+  "ultrams_sha256": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36"
+ }
+}

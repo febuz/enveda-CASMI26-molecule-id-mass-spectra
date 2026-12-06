@@ -62,10 +62,10 @@ def clean(mz, it):
 
 
 def read_test(test_path, adducts):
-    import pyarrow.parquet as pq
-    names = pq.read_schema(test_path).names
-    cols = ['molecule_id', 'ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz', 'ionization_mode', 'adduct'] + (['collision_energy_ev'] if 'collision_energy_ev' in names else [])
-    t = pq.read_table(test_path, columns=cols).to_pydict(); n = len(t['molecule_id']); ad_index = {a: i for i, a in enumerate(adducts)}
+    import polars as pl   # pyarrow.parquet.read_table imports pandas on these files; polars does not (checked 06-12)
+    sch = pl.read_parquet_schema(test_path)
+    cols = ['molecule_id', 'ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz', 'ionization_mode', 'adduct'] + (['collision_energy_ev'] if 'collision_energy_ev' in sch else [])
+    t = pl.read_parquet(test_path, columns=cols).to_dict(as_series=False); n = len(t['molecule_id']); ad_index = {a: i for i, a in enumerate(adducts)}
     ce = np.full(n, np.nan)
     if 'collision_energy_ev' in t:
         for j, v in enumerate(t['collision_energy_ev']):

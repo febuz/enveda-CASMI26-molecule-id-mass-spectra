@@ -3,7 +3,7 @@ U scores (row-aligned TF32/fp16 table -> U-head) on FRESHDEV queries. Engineerin
 Usage (node2): python test_channel_parity.py POOL_DIR HEAD_DATASET_DIR ULTRAMS_DIR(model.pt + wheel) BPI_PY [N_QUERIES]"""
 import json, sys, tempfile
 from pathlib import Path
-import numpy as np, pyarrow as pa, pyarrow.parquet as pq, polars as pl
+import numpy as np, polars as pl
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / 'src')]
@@ -11,18 +11,19 @@ import ums_channel as C
 
 POOL, HEAD, UMS, BPI_PY = map(Path, sys.argv[1:5]); NQ = int(sys.argv[5]) if len(sys.argv) > 5 else 40
 TRAIN = '/home/knight2/casmi26/data/train.parquet'; SRCD = Path('/mnt/pmem1/casmi26/src')
-F = np.load(POOL / 'ums_pool_feats_FRESHDEV.npz'); g, u, sm = F['g'], F['u'], F['smiles']
+F = np.load(POOL / 'ums_pool_feats_FRESHDEV.npz', allow_pickle=True); g, u, sm = F['g'], F['u'], F['smiles']   # our own file; mids are str objects
 groups = {}
 for f in ('groups_eval0.parquet', 'groups_eval1.parquet'):
     for r in pl.read_parquet(SRCD / f).to_dicts():
         groups[str(r['mid'])] = [int(x) for x in r['rows']]
 qs = [q for q in np.unique(g) if q in groups][:NQ]
 rows = sorted({r for q in qs for r in groups[q]}); mid_of = {r: q for q in qs for r in groups[q]}
-names = pq.read_schema(TRAIN).names
-cols = ['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz', 'ionization_mode', 'adduct'] + (['collision_energy_ev'] if 'collision_energy_ev' in names else [])
-t = pq.read_table(TRAIN, columns=cols).take(pa.array(rows))
-t = t.append_column('molecule_id', pa.array([mid_of[r] for r in rows]))
-tmp = Path(tempfile.mkdtemp(prefix='claude_ums_parity_')); pq.write_table(t, tmp / 'test.parquet')
+sch = pl.read_parquet_schema(TRAIN)   # polars only: pyarrow table building imports pandas, which build_pc_index refuses
+cols = ['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz', 'ionization_mode', 'adduct'] + (['collision_energy_ev'] if 'collision_energy_ev' in sch else [])
+t = (pl.scan_parquet(TRAIN).select(cols).with_row_index('row').filter(pl.col('row').is_in(rows)).collect().sort('row')
+     .with_columns(pl.col('row').map_elements(lambda r: mid_of[int(r)], return_dtype=pl.String).alias('molecule_id')).drop('row'))
+tmp = Path(tempfile.mkdtemp(prefix='claude_ums_parity_')); t.write_parquet(tmp / 'test.parquet')
+assert 'pandas' not in sys.modules
 
 import torch
 cfg = json.loads((HEAD / 'head_config.json').read_text())
