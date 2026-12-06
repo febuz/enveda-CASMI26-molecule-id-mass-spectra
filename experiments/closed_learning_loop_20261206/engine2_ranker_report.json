@@ -1,0 +1,109 @@
+{
+  "status": "TRAINED_UNPROMOTED",
+  "device": "cpu",
+  "feature_names": [
+    "tanimoto_single",
+    "tanimoto_merged",
+    "loglik_single_mean",
+    "loglik_merged_mean",
+    "loglik_mean_prior_corrected_mean",
+    "abs_mass_ppm"
+  ],
+  "feature_schema_sha256": "16023e2e45fc0b20f0b8a224461989ef612daaab6cde22651d775c721de83b0e",
+  "lgb_params": {
+    "objective": "lambdarank",
+    "metric": "ndcg",
+    "eval_at": [
+      25
+    ],
+    "lambdarank_truncation_level": 25,
+    "num_leaves": 15,
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 20,
+    "feature_fraction": 1.0,
+    "bagging_fraction": 1.0,
+    "seed": 20261205,
+    "deterministic": true,
+    "force_row_wise": true,
+    "num_threads": 4,
+    "verbose": -1
+  },
+  "best_iteration": 32,
+  "window": {
+    "ppm": 10.0,
+    "min_da": 0.003,
+    "cap": 128,
+    "pool": "same role, all identities of that role"
+  },
+  "roles": {
+    "ranker": {
+      "queries": 5972,
+      "natural_recall": 0.9484,
+      "informative_queries": 2969,
+      "mean_pool_size": 1.96,
+      "mrr25_all": 0.90854,
+      "mrr25_conditional": 0.95794,
+      "mrr25_informative": 0.91977,
+      "top1_conditional": 0.92285
+    },
+    "dev": {
+      "queries": 999,
+      "natural_recall": 0.9399,
+      "informative_queries": 221,
+      "mean_pool_size": 1.24,
+      "mrr25_all": 0.92459,
+      "mrr25_conditional": 0.98367,
+      "mrr25_informative": 0.93062,
+      "top1_conditional": 0.96805
+    },
+    "holdout": {
+      "queries": 995,
+      "natural_recall": 0.9588,
+      "informative_queries": 184,
+      "mean_pool_size": 1.19,
+      "mrr25_all": 0.94305,
+      "mrr25_conditional": 0.98358,
+      "mrr25_informative": 0.91486,
+      "top1_conditional": 0.96855
+    }
+  },
+  "train_dev_gap_pct": -2.69,
+  "dev_controls": {
+    "mass_only": 0.8687,
+    "tanimoto_single": 0.91608,
+    "spectrum_shuffle": 0.88105,
+    "random_expectation": 0.93189
+  },
+  "dev_learned_all": 0.92459,
+  "dev_vs_controls_paired90": {
+    "mass_only": [
+      0.05589,
+      0.04746,
+      0.06473
+    ],
+    "tanimoto_single": [
+      0.00851,
+      0.00317,
+      0.01451
+    ],
+    "spectrum_shuffle": [
+      0.04354,
+      0.03579,
+      0.05197
+    ]
+  },
+  "beats_all_controls": true,
+  "hashes": {
+    "ranker.txt": "5e07ee3a319ea365235792e5670fa0ac1b57f135d00d88bcd0d82dffc8679c0f",
+    "single.pt": "b584d4a55de58b33b0a24335b0d57ad1a2bdd15204a0844cf1fae68f7a64b266",
+    "merged.pt": "3861cc0c8a9f01bc44b950bef787b3d37e569bb11262213293fadacd21471ffc",
+    "bit_prior.npy": "6fc1d0c8754b0241c5850e9d3e2cc96fd52016234c1043506e7a38173d2736af",
+    "fp_bits.npy": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+    "ranker.py": "ca84b58485913fd0506d985a7b9d1d1dc55741b9757e35768c1009f411b9de08",
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "config": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "preparation_receipt.json": "e9238d5b78b4b64ebc6db9fdb3dda63e28363512887612634b3daf770b72702c"
+  },
+  "seconds": 810.0
+}
