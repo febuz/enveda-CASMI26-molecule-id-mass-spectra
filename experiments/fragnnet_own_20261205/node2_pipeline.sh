@@ -2,7 +2,7 @@
 # FraGNNet own full-scale run on node2 (Claude, 06-12; owner 05-12: "node2 is weer beschikbaar gebruik de GPUs"; issue #15/#61).
 # Same stages and flags as full_prep.sh / run_shards.sh / fast_test.sh (Colab, 05-12), but on one machine: stage 03 runs once with
 # FRAGNNET_JOBLIB_N_JOBS workers instead of shards. Fold safety: prep_mgf.py (FPNet exclusion manifest 0c1b5b28 + FRESHDEV + NP-DEV).
-# Training only on GPU 0 (A6000); GPU 1 stays free for other agents. Usage (on node2): bash node2_pipeline.sh [from_stage]
+# Training only on GPU 0 (A6000). STOP_BEFORE_TRAIN=1 ends after stage 04 (owner 06-12: CAS9 DDP gets both GPUs first). Usage (on node2): bash node2_pipeline.sh [from_stage]
 set -o pipefail
 W=/media/knight2/claude-data/knight1/casmi26_fgn; R=$W/fragnnet; PY=$W/fv/bin/python; SYS=/media/knight2/EDS2/apps/python/bin/python3
 export WANDB_MODE=disabled MPLBACKEND=Agg TMPDIR=$W/tmp FRAGNNET_JOBLIB_N_JOBS=${NJOBS:-40} OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 POLARS_MAX_THREADS=16
@@ -33,6 +33,7 @@ if stage s04; then t0=$(date +%s)
       --frag_dp data/frag/full --split_dp data/split/casmi_full --test_frac 0.1 --val_frac 0.1 --ce_types single ramped stepped none \
       --dag_filtering False > $W/s04.log 2>&1 || { echo "FAIL 04"; grep -E ">>" $W/s04.log | tail -6; grep -v "it/s" $W/s04.log | tail -6; exit 1; }
   echo "S04 s=$(( $(date +%s)-t0 )) $(grep -E '>>' $W/s04.log | tail -4 | tr '\n' ' ')"; fi
+if [ "${STOP_BEFORE_TRAIN:-0}" = 1 ]; then echo "STOP_BEFORE_TRAIN: GPUs reserved for CAS9 DDP (owner 06-12); resume with: bash node2_pipeline.sh train"; echo "PIPELINE_DONE $(ts)"; exit 0; fi
 if stage train; then
   $PY $W/make_config.py config/spectraverse/fragnnet/cv0.yml config/casmi/full.yml --epochs ${EPOCHS:-10} --tag full --workers 16 \
       --proc data/proc/casmi_full --split data/split/casmi_full --frag data/frag/full/dags || { echo "FAIL config"; exit 1; }
