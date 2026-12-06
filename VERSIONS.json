@@ -11868,5 +11868,33 @@
     "production_ready": false,
     "official_submission_requested": false,
     "updated_utc": "2026-12-06T00:49:33.664333+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-06T08:19:27.225677+00:00",
+    "git_commit": "aa6f142",
+    "code_sha256": "d5eef372419491843e84ed21d18fa273f66cee91a06a2ba963cdc6df53637ffa",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-06.ultrams-real-forward-pairs-cpu",
+    "model": "Frozen UltraMS cosine over real ICEBERG/GLACIER predictions; fixed weight0.25",
+    "status": "NO_PROMOTION_CURRENT_CONFIGURATION",
+    "dataset_version": "aligned non-MSG raw-key-filtered reused FRESHDEV pilot; 16 identities,632 candidates",
+    "cv_dev_mrr25": 0.14765625,
+    "mrr_absolute_delta": -0.002240728021978021,
+    "mrr_delta_ci95": [
+      -0.009933035714285712,
+      0.003768887362637363
+    ],
+    "candidate_recall": 0.375,
+    "validation_protocol": "PREREG.rst; no weight tuning; paired4000bootstrap; top2/poolfixed; matched-mask shuffled control",
+    "local_tested": false,
+    "kaggle_tested": false,
+    "node2_cpu_tested": true,
+    "gpu_used": false,
+    "notes": "Real data CPU quality complete, encoder228.883s; not V39s parity or fresh confirmation. No promotion of fixed config, UltraMS family remains open. Class metrics unavailable.",
+    "updated_utc": "2026-12-06T08:19:27.225776+00:00"
   }
 ]
