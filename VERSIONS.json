@@ -11883,12 +11883,16 @@
     "kernel": "develuse/casmi26-engine2-ranker-20261205",
     "kernel_version": 1,
     "notebook_sha256": "915b438fe0c179801ff54c45f73dc6fb517b379c2f5ff17ec9207f0ffce27d88",
-    "status": "RUNNING",
-    "validation_protocol": "PREREGISTRATION_ENGINE2_INFERENCE.md; role-disjoint; one holdout after freeze; mass/shuffle/FP controls; no official submission",
+    "status": "COMPLETE_TRAINED_UNPROMOTED_CONTROL_AUDIT_PENDING",
+    "validation_protocol": "Role-disjoint small-universe mass pools; holdout opened once after freeze. No official CASMI comparison; all-controls gate incomplete and identity-cluster intervals unavailable.",
     "local_tested": false,
-    "kaggle_tested": false,
+    "kaggle_tested": true,
     "gpu_used": false,
-    "notes": "CPU launch receipt149977858; exact checkpoints checked before evaluation. Actual tested unchanged sources verified independently. Scores pending.",
-    "updated_utc": "2026-12-06T08:18:39.945632+00:00"
+    "notes": "Kaggle v1 COMPLETE. Holdout995queries/mean pool1.19/184 informative. DEV random0.93189 is conditional vs learned conditional0.98367; report beats_all_controls excludes random paired CI. No automatic replay, no competition-GO. See experiments/closed_learning_loop_20261206/engine2_control_review.json.",
+    "updated_utc": "2026-12-06T09:55:54.621159+00:00",
+    "kaggle_runtime_seconds": 810.0,
+    "cv_dev_mrr25": 0.92459,
+    "cv_holdout_mrr25": 0.94305,
+    "candidate_recall": 0.9588
   }
 ]
