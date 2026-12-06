@@ -29,7 +29,7 @@ import lightgbm as lgb
 T0 = time.monotonic(); OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); UPQ = sys.argv[2]
 R3 = '/mnt/pmem1/casmi26/runs/r3/panels'; C1 = '/mnt/pmem1/casmi26/runs/c1_residual_20261201/prepared'
 PRM = dict(objective='lambdarank', metric='ndcg', ndcg_eval_at=[25], learning_rate=.05, num_leaves=15, min_data_in_leaf=50,
-           bagging_fraction=.8, bagging_freq=1, seed=7, verbose=-1, num_threads=16, max_bin=1023, lambdarank_truncation_level=30)
+           bagging_fraction=.8, bagging_freq=1, seed=7, verbose=-1, num_threads=40, max_bin=1023, lambdarank_truncation_level=30)
 MIX = {'S1': {'class1': .97, 'class2': .02, 'class3': .01}}
 sha = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
 log = lambda **k: print(json.dumps({'t': round(time.monotonic() - T0), **k}), flush=True)
@@ -67,7 +67,7 @@ log(stage='data', rows=d.height, views=d['_group'].n_unique(), features=len(P), 
 uni = pl.scan_parquet(sorted(glob.glob(f'{E5F}/*_universe.parquet'))).select(pl.col('gid').alias('_group'), 'key', 'cls', 'cohort').unique().collect()
 
 
-def fit_predict(tr, te_list, feats, rounds=None):
+def fit_predict(tr, te_list, feats, rounds=None, save=None):
     def ds(x):
         x = x.sort('_group', 'cand_key'); g = x.group_by('_group', maintain_order=True).len()['len'].to_numpy()
         return x, lgb.Dataset(x.select(feats).to_numpy().astype(np.float32), x['label'].to_numpy(), group=g, free_raw_data=False)
@@ -81,6 +81,8 @@ def fit_predict(tr, te_list, feats, rounds=None):
             best.append(m.best_iteration)
         rounds = int(np.mean(best))
     m = lgb.train(PRM, dt, rounds)
+    if save:   # the exact R3TRAIN model read on R3DEV/FRESHDEV, kept for a deploy notebook (feature order in the json)
+        m.save_model(str(save)); Path(str(save) + '.features.json').write_text(json.dumps(feats))
     return rounds, [x.sort('_group', 'cand_key').with_columns(pl.Series('s', m.predict(x.sort('_group', 'cand_key').select(feats).to_numpy().astype(np.float32)))) for x in te_list]
 
 
@@ -138,7 +140,7 @@ arms = {'E1': P + UBLK, 'E1noU': P}
 views_dev = {'E0': view_metrics(te, 'baseline')}
 oof = []
 for arm, feats in arms.items():
-    rounds, (pdev,) = fit_predict(tr, [te], feats)
+    rounds, (pdev,) = fit_predict(tr, [te], feats, save=OUT / f'model_{arm}.txt')
     views_dev[arm] = view_metrics(pdev, 's'); res[f'{arm}_rounds'] = rounds
     pdev.select('_group', 'key', 'cls', 'mid', 'cand_key', pl.col('s').alias(f's_{arm}')).write_parquet(OUT / f'r3dev_scores_{arm}.parquet')
     keys = np.array(sorted(tr['key'].unique().to_list())); rng = np.random.default_rng(20261207); rng.shuffle(keys); parts = []

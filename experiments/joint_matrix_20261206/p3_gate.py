@@ -66,6 +66,7 @@ for k in range(5):
     vk = np.isin(kk, keys[k::5]); m = lgb.train(GP, lgb.Dataset(X(tr.filter(pl.Series(~vk))), tr['y'].to_numpy()[~vk]), 300)
     oof[vk] = m.predict(X(tr.filter(pl.Series(vk))))
 gate = lgb.train(GP, lgb.Dataset(X(tr), tr['y'].to_numpy()), 300)
+gate.save_model(str(OUT / 'gate_model.txt')); (OUT / 'gate_model.features.json').write_text(json.dumps(GF))   # kept for a deploy notebook
 V = V.with_columns(pl.Series('p', np.zeros(V.height)))
 V = V.with_columns(pl.when(pl.col('cohort') == 'R3TRAIN').then(pl.lit(0.0)).otherwise(pl.Series(gate.predict(X(V)))).alias('p'))
 V = V.join(tr.select('_group').with_columns(pl.Series('p_oof', oof)), on='_group', how='left').with_columns(pl.coalesce('p_oof', 'p').alias('p')).drop('p_oof')
