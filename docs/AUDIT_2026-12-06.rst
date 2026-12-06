@@ -83,3 +83,11 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     molecules time out.
   * Restarted at 03:14:52 UTC with 40 workers; stage 03 ETA about 10.5 h. Training then goes on the A5000 (``FGN_GPU=1``,
     PR #76).
+
+* *V39x scored, 06-12 (Claude; waiter hit at 06:14 UTC).* Ref 59418480: **0.385**, ΔLB +0.000 vs V39s 0.385.
+
+  * The result is inside the window [0.378, 0.405].
+  * Decision rule (±0.004): **tie**. The simpler version, V39s, stays.
+  * 391 of 400 molecules were reordered at ranks 2–25 with no visible LB effect. This is consistent with the top-1-frozen
+    ceiling stated in the 23:24 amendment.
+  * V39z keeps V39s as its base (0.385 < 0.389). Ledger updated: V39x row added, V39z pending, V39t ref 59412908.
