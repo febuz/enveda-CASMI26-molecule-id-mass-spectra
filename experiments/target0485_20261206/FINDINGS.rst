@@ -26,7 +26,7 @@ exclusief SSH, checkout en transfers. Geen pandas, geen fitting, geen
 geopende holdout en geen veranderde kandidaten.
 
 Het bestaande gereconstrueerde E5 R3DEV-panel omvat 750 querygroepen,
-300 identiteiten en 596.240 kandidaatringen. Identiteiten komen in
+300 identiteiten en 596.240 kandidaatregels. Identiteiten komen in
 meerdere klassen voor; de klassenoemers mogen daarom niet als afzonderlijke
 identiteiten worden opgeteld. Alle oorspronkelijke querygroepen zijn via
 het universebestand meegenomen, ook als zij leeg zouden zijn geweest.
@@ -89,3 +89,15 @@ Werkvolgorde tot de deadline
 De oorspronkelijke V39s-inzending blijft beschikbaar als referentie.
 Een nieuwe major blijft geblokkeerd totdat de huidige familie officieel
 COMPLETE minstens 0,390 haalt. Het ambitieuze doel verandert die regel niet.
+
+Teruggevonden eerdere features en beslislaag
+------------------------------------------
+
+De M7-proef van 1 december genereerde al momenten tot orde zes en
+hogere interacties. Zij draaide op Colab L4, maar alle drie armen waren
+negatief op het hergebruikte DEV-panel: -0,0064 voor lineaire kanalen,
+-0,0132 voor hogere interacties en -0,0098 voor spectrale conditionering.
+Daarom wordt die proef niet als nieuwe winst gepresenteerd of herhaald.
+Bron: archive/2026-12-05/reports/moments_interactions_20261201/RESULTAAT.md.
+Een volgende featureproef moet aantoonbaar een andere hypothese toetsen,
+zoals kandidaatgebonden fragmentfouten op productiegetrouwe querypools.

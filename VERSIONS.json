@@ -11784,5 +11784,32 @@
     "validation_protocol": "Full hidden-test-capable offline CPU execution, full_limit=0. Sample execution diagnostics only. Thresholds frozen before run.",
     "notes": "Full run launched. Baseline official score 0.385. Window 0.370-0.420. Class metrics unavailable without labels. No official receipt yet.",
     "updated_utc": "2026-12-05T19:56:31.270634+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-06T00:12:07.367082+00:00",
+    "git_commit": "cf853ea",
+    "code_sha256": "cbf340d62c84dd2c0e3507ad65fbcf277646bda29a74f7fc2a7340e695c1d949",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-06.target0485.loss-budget",
+    "status": "descriptive_diagnostic_only_not_a_release",
+    "model": "frozen reconstructed E5 error-budget and labelled oracle, no fitted model",
+    "dataset_version": "C1 preparation SHA 3ede98f53919c7661ee957555e539c9605a2a66f31317c7903541b8b92b35359",
+    "kernel_version": null,
+    "platform": "node2 CPU, Polars max4threads",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "remote_cpu_executed": true,
+    "remote_runtime_seconds": 0.4663405950004744,
+    "cv_dev_mrr25": null,
+    "cv_holdout_mrr25": null,
+    "validation_protocol": "Read-only reused R3DEV 750queries/300identities; no fitting; no holdout; no production parity; oracle uses truth only for descriptive ceiling",
+    "notes": "Historical reconstructed-panel MRR0.5068 is not a new model score. Selected-pool recall0.880; raw-generator recall null; no official improvement or submission from this diagnostic. Goal0.485 is unachieved.",
+    "production_ready": false,
+    "official_submission_requested": false,
+    "updated_utc": "2026-12-06T00:12:07.367197+00:00"
   }
 ]
