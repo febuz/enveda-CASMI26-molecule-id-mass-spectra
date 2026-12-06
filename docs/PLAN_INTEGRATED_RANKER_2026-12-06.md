@@ -74,3 +74,35 @@ That is exactly the pasted architecture, applied with these constraints.
 4. **FIORA** (CPU-bound) reruns once the MSnLib cache is built.
 5. **Kaggle:** each trained model goes up as a dataset with weights, config, script shas and per-epoch metrics. GPU quota
    (about 10 h until 12-12) is kept for final-notebook runs with a measured runtime.
+
+## Addendum, 6 December 2026, 10:08 UTC: merged with codex's closed learning-loop plan (PR #95)
+Codex's `docs/CLOSED_LEARNING_LOOP_PLAN_2026-12-06.rst` (handoff #1835) is the detailed specification. This file stays the
+work order. Where the two differ, codex's specification wins:
+
+* **Data contract.** Step 1 uses codex's tables: `queries`, `candidates`, `scores_long`, `labels_roles`, `embeddings`.
+  * Polars/Arrow, no pandas.
+  * Labels are stored apart from label-free features.
+  * Left joins: a missing score is null with a reason, not a zero.
+* **Upstream-safe out-of-fold.** No head, fingerprint model or calibrator may have seen a meta-training identity.
+  * For UltraMS U/U2 this means: the identities in the feature store must be disjoint from the U-head training split, or
+    must be cross-fitted.
+  * This is checked per channel in P0 before any matrix row is used.
+* **Experiment numbering.** Codex's E0–E6 replaces my E00–E07:
+  * E0: reconstruct the baseline;
+  * E1: plus one channel, family-aware;
+  * E2: plus interactions and moments;
+  * E3: plus TRAIN hard negatives;
+  * E4: blocks and leave-one-family-out;
+  * E5: routing;
+  * E6: new generator.
+  * The UltraMS family (frozen bridge, U-head, v2 fine-tune, Search) counts as **one family**.
+* **Error bank A–F.** Classes: missing from the union; lost at filtering; below 25; wrong winner; context error; runtime.
+  This is the basis for both mining and the gate.
+* **Confidence.** Two separate models: P(truth in pool) and P(top-1 correct), each with risk-coverage curves. The gate in
+  step 3 uses the second.
+* **No fresh claims from an opened holdout.** BLIND has been opened many times, so it counts as exploration only. This
+  reinforces "FRESHDEV primary".
+
+**Owner of P0 (`joint_matrix_inventory.json`): Claude.** This covers the actual scores and embeddings per model on
+labelled queries, with exposure, contexts, missing values and join collisions. Codex's engine-2 ranker report is the null
+measurement for P2; its pool averages 1.19 candidates, so it is not LB-equivalent.
