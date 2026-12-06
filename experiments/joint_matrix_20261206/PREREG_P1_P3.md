@@ -134,3 +134,34 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
     other difference still aborts.
   * **Sensitivity:** every paired R3DEV statistic is also reported with the 41 views excluded. If a decision differs
     between the two, the stricter outcome counts.
+
+## Addendum, 6 December 2026, 14:28 UTC: LB-calibrated deciding scenario S3 and arms E2 / E1S (no E2, E1S, U2 or S number exists)
+*Owner decision 06-12: no slot today; build the deploy for tomorrow. E1/P3 were read under S1 (no slot). Their decision
+stands and S3 is **not** applied to them.*
+* **Why S1 goes.** S1 assumes that LB ≈ 97% class1. The E0 levels contradict it: R3DEV class1 E0 is 0.732, the LB is
+  0.385. Panel lock rates (top-1 dmax ≥ 0.7, the driver's flag) are 57% in class1 views and 7–15% in class2/3. On the
+  test, 389/400 molecules are locked.
+* **Strata.** Each view gets one stratum, from its **E0** top-1 (observable at test time and identical for every arm):
+  * `lock_c1`: locked, class1 view (truth in the library);
+  * `lock_c23`: locked, class2/3 view (a strong analog, truth absent);
+  * `unlocked`.
+* **Calibration (E0 only, all cohorts pooled).** E0 MRR@25 is lock_c1 0.968 (513 views), lock_c23 0.292 (352),
+  unlocked 0.510 (3,572). Solve LB 0.385 = 0.97·[p·0.968 + (1−p)·0.292] + 0.03·0.510, which gives p = 0.132.
+* **S3 weights: lock_c1 0.128, lock_c23 0.842, unlocked 0.030.** One parameter fitted to one LB number, which is a limit.
+* **Decision rule for every arm read from now on:**
+  1. **R3DEV:** Δ S3 ≥ +0.004 with lo90 > 0 (identity bootstrap 2,000, seed 20261206).
+  2. **Class-1 non-inferiority on R3DEV, unchanged:** Δ class1 ≥ −0.002, and at most 1% of correct class1 top-1s change
+     (the V39w protection).
+  3. **FRESHDEV:** S3 over its strata (lock_c23 and unlocked, renormalised to 0.966 / 0.034) with lo90 > 0, and no class
+     below −0.005.
+  4. A measured Kaggle runtime, then the normal chain (claim, 10 min, independent review, guard).
+* **Gate θ** for every new arm is chosen on R3TRAIN OOF as the largest S3 gain under class-1 non-inferiority. It is never
+  chosen on R3DEV, FRESHDEV or the LB.
+* **New arms** (same features, folds, LightGBM parameters and rounds rule as E1; each read once on R3DEV and FRESHDEV):
+  * **E2** = E5 features + the U2 block (v2 fine-tuned UltraMS U-head, `ums_r3_scores.py` with the v2 head). U2 replaces
+    U: one UltraMS family.
+  * **E1S** = E1 + the S block (Search kNN, previous addendum). It is a separate arm, and Search may be in at most 1 of
+    the 2 final selections.
+  * **E2-gate, E1S-gate** = the P3 gate design on the respective arm, θ chosen under S3 as above.
+  * **E1-gate under S3** is *not* an arm. E1/P3 are already read, so they are reported under S3 only as context, labelled
+    post hoc.
