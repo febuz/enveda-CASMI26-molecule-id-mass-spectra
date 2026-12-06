@@ -165,3 +165,44 @@ stands and S3 is **not** applied to them.*
   * **E2-gate, E1S-gate** = the P3 gate design on the respective arm, θ chosen under S3 as above.
   * **E1-gate under S3** is *not* an arm. E1/P3 are already read, so they are reported under S3 only as context, labelled
     post hoc.
+
+## Addendum, 6 December 2026, 15:50 UTC: deploy of E1S-gate as V39aa (written before any Kaggle output of V39aa exists)
+*Owner: "Build it for tomorrow"; label after V39z is V39aa (owner). E1S-gate passed S3 legs 1–3 (AUDIT a8cca4f); leg 4 open.*
+* **Decision object, unchanged from the read.** Model `model_E1S.txt` 17708097, gate `gate_E1S.txt` cf3a2cd2, θ = 0.013337
+  (R3TRAIN OOF). E0 = `_e5` + M1-only BIO5 (the harness `add_m1`). If p ≥ θ, the **E0 top-1** is pinned. Ranks 2–25 (or
+  all ranks when p < θ) follow the arm, then the driver's output rule applies (official-key dedup, 25).
+* **Base: V39s, not V39z.** U is inside the arm, so V39z's UltraMS RRF step is not stacked on top (no double count). The
+  driver gains only `--e5-dump`. Without the flag it is byte-for-byte the V39s behaviour (patch_driver.py; patched sha
+  11ba424e).
+* **Known deviation, accepted before the run:**
+  * the pinned top-1 is the E0 top-1 (M1-only), as evaluated, not the V39s production top-1 (M1+M2+M3);
+  * the count of views where the two differ is reported;
+  * stop condition: if they differ in more than 10% of test views.
+* **Channels on the test.**
+  * U: own U-head v1 (68971f65), the V39z code, run on every dumped candidate.
+  * S: UltraMS-Search, K 256, T 0.02, Morgan r2 2048. Library = train.parquet under the s_knn.py rule with no exclusions
+    (test identities are unknown; this is the class1 rule). 1,016,866 rows, dataset develuse/casmi26-search-library-20261206.
+* **Replication evidence, before the Kaggle run:**
+  1. arm_step.py = e_arms.py on the FRESHDEV frames: arm scores identical, 6/6 arm-order views, class deltas equal.
+  2. s_test.py vs s_knn.py on FRESHDEV (class1 rule, node2 CPU): correlation 0.99999996, max |Δ| 8e-4, top-1 289/294.
+  3. Library selection re-derived exactly. Vector re-embedding of 1,024 rows: median cosine 0.99999994, min 0.999998
+     (gate ≥ 0.999).
+  4. End to end on FRESHDEV with live U (node2 CPU): U max |Δ| 3.6e-4 with the same null pattern; arm top-1 300/300 in
+     both view sets; the same 6 arm-order views as e_arms.
+* **Not proven: driver-panel = harness-panel features** (`production_panel_parity: False`). Weaker check on the Kaggle
+  output, before any submission. Stop and investigate if any of these holds:
+  * a. arm-order views (p < θ) exceed 10% of test views (dev: 1.3% R3DEV, 1.0% FRESHDEV);
+  * b. `_e5` recomputed from the dumped `_z*` and `pop_e1` differs from the dumped `_e5` by more than 1e-6;
+  * c. for any of the arm's 10 highest-gain features, the test median lies outside the [p1, p99] range of the dev frames;
+  * d. U or S coverage is below 90% of candidates (dev: 97.6%);
+  * e. E0 vs production top-1 differ in more than 10% of views (the deviation above).
+  Reported regardless: n_cand quantiles, p quantiles, kept views, top-1 changed vs V39s.
+* **Source policy.** Search, the Search library and the arm carry `owner_exception_unstated_training_set` (PR #100,
+  implementer ≠ reviewer, labelled no-automerge). V39aa is a Search-bearing candidate, so at most one such pick can be
+  among the 2 final selections.
+* **Chain:**
+  1. one Kaggle CPU commit run (runtime measurement; no GPU quota);
+  2. checks a–e;
+  3. PR #100 independent GO and merge;
+  4. claim (bus 1854), 10 min, independent review of V39aa, guard dry run, then live.
+  Earliest: tomorrow, 07-12.
