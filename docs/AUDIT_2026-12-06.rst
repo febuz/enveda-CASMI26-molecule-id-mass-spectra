@@ -1,0 +1,41 @@
+AUDIT from 2026-12-06
+=====================
+
+Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
+
+* *Status of 06-12, 02:20 UTC (Claude; issues #15, #61, #78).*
+
+  * **Erratum to AUDIT 05-12 (V39x amendment).** "Committed while the atlas fetch kernel was still running" is wrong.
+    The fetch receipt records ``finished_utc`` 23:18:50 UTC, before the 23:24 amendment. What held at 23:24: no fetch output
+    had been opened, and no atlas similarity had been computed. The rule stands. Erratum and slot-rule outcome: PR #83.
+  * **Owner decisions 06-12.**
+
+    * "vergeet DreamMS": DrooMS cancelled, no run started.
+    * "Focus v39y en v39z Op UltraMS bewijs".
+    * "ga voor de 4 hybride incl UltraMS voor inzending v39z".
+
+    CAS9-100M was stopped before epoch 1 (size was already tested on 29-11; PR #77).
+  * **V39x-V39s-AtlasFusion.**
+
+    * Dry-run and live are both COMPLETE.
+    * Execution check (a): ``submission.main.csv`` 38f8b8b2 = V39s v1. Check (b): fused 672c79ce = dry-run.
+    * Slot rule: 391/400 molecules reordered, top-1 moved in 0.
+    * Independent GO from gemini (#1787).
+    * Guard dry-run 02:07 UTC stops in ``validate_sources``. The LIVE checkout's ``source_policy.py`` (sha 680d8a28, LIVE on
+      ad50804) lacks the PR #65 ``host_permitted`` branch (main sha d8b26eaf).
+    * Not synced by me, since I am PR #65's author. An independent review was requested on the bus (#1794). Live follows
+      only after that GO, a full guard pass, and sha before/after recorded here.
+  * **UltraMS proof (PR #86 pre-registration, PR #87 scripts and results).** Asset: Unsupervised checkpoint only, rev
+    ecf8d528, ``model.pt`` 33fee6cd, Apache-2.0.
+
+    * **Primary gate passed.** LR(RAW+U) − LR(RAW): NP-DEV +0.038 (lo90 +0.016), BLIND +0.105 (lo90 +0.094), FRESHDEV +0.015
+      (lo90 −0.009).
+    * U adds over CAS9 on all three sets (lo90 > 0). U solo is weaker than RAW and CAS9 on FRESHDEV and NP-DEV.
+    * Kaggle-path parity PASS.
+    * **Descriptive, not a gate.** The deployed form (top-1 frozen, fixed RRF) is near-neutral on FRESHDEV (+0.0002). With
+      this week's pattern above, a V39z tie (±0.004) is the most likely outcome; that is stated before launch.
+    * Assets: head dataset ``develuse/casmi26-ultrams-head-20261206`` (uhead 68971f65); generator
+      ``develuse/casmi26-ultrams-unsup-fetch`` COMPLETE.
+    * V39z dry-run and live kernels pushed 02:18 UTC (live nb 12f29e9a, base V39s).
+  * **Found:** ``pyarrow.parquet.read_table`` imports pandas on the competition parquet files. The V39z channel reads with
+    polars. V39x's ``atlas_rerank.py`` subprocess uses ``read_table``; the driver's ``pandas_imported`` audit is unaffected.
