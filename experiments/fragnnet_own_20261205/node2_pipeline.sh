@@ -37,7 +37,7 @@ if [ "${STOP_BEFORE_TRAIN:-0}" = 1 ]; then echo "STOP_BEFORE_TRAIN: GPUs reserve
 if stage train; then
   $PY $W/make_config.py config/spectraverse/fragnnet/cv0.yml config/casmi/full.yml --epochs ${EPOCHS:-10} --tag full --workers 16 \
       --proc data/proc/casmi_full --split data/split/casmi_full --frag data/frag/full/dags || { echo "FAIL config"; exit 1; }
-  t0=$(date +%s); echo "TRAIN start $(ts)"
-  CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 $PY $W/run_fit.py config/casmi/full.yml casmi_full > $W/train.log 2>&1; rc=$?
+  t0=$(date +%s); echo "TRAIN start $(ts) gpu=${FGN_GPU:-0}"
+  CUDA_VISIBLE_DEVICES=${FGN_GPU:-0} OMP_NUM_THREADS=4 $PY $W/run_fit.py config/casmi/full.yml casmi_full > $W/train.log 2>&1; rc=$?
   echo "TRAIN rc=$rc s=$(( $(date +%s)-t0 ))"; grep -i -E "val_cos|cos_sim|Error|Traceback" $W/train.log | grep -v "it/s" | tail -12; fi
 echo "PIPELINE_DONE $(ts)"
