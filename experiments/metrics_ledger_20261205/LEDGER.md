@@ -26,10 +26,12 @@ Base: V33a public **0.385**. Robust = paired-bootstrap 90% CI excludes 0 (screen
 | 12-04 | V39m raw-SMILES FP | 59354664 | [0.381, 0.393] | 0.376 | -0.009 | refuted |
 | 12-04 | V39l VT raw FP (codex) | 59358741 |  | 0.376 | -0.009 | below base |
 | 12-05 | V39s library hybrid (C10) | 59387036 | [0.375, 0.415] | 0.385 | +0.000 | within window; Δ 0.000 vs V33a (class-1 screen gain did not transfer) |
-| 12-05 | V39t v2 (V39s+PubChem CSI+ICE/GL, GPU) | not yet | [0.385, 0.435] | PENDING |  | GPU run v2 |
+| 12-05 | V39t v2 (V39s+PubChem CSI+ICE/GL, GPU) | 59412908 | [0.385, 0.435] | PENDING |  | GPU run v2 |
 | 11-30 | V31 = V27g R3-A2 rankers (issue #15) | 59179053 |  | 0.325 | -0.060 | NO-GO (-0.046 vs V27f 0.371); #15 closed |
 | 12-05 | V39u FP-only PubChem shortlist (zcode; k300, popw 0, cap 150k) | 59400461 | [0.375, 0.415] | 0.378 | -0.007 | DROP: -0.007 vs V33a (rule <= -0.004); V33a selection stays (bus #1744) |
 | 12-05 | V39w V39s + own engine-2 single fusion (RRF 7804457) | 59405740 | [0.380, 0.430] | 0.346 | -0.039 | DROP: below window; -0.039 vs V39s (rule <= -0.004); all 54 top-1 flips were library-locked molecules -> V39x top-1 frozen (PR #68) |
+| 12-06 | V39x V39s + ICEBERG/GLACIER atlas fusion (top-1 frozen, RRF 7804457) | 59418480 | [0.378, 0.405] | 0.385 | +0.000 | TIE: +0.000 vs V39s (abs d < 0.004) -> simpler V39s stays; 391/400 reordered at ranks 2-25 with no LB effect |
+| 12-06 | V39z V39s + UltraMS U-head channel (top-1 frozen, RRF 7804457) | 59423157 | [0.378, 0.405] | PENDING |  | PENDING; pool gate passed; tie expected (deploy simulation) |
 
 ## Training (train vs validation, gap %)
 
