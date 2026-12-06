@@ -109,6 +109,9 @@ def main(argv=None):
     head = make_uhead(cfg['meta_dim'], cfg['mol_dim'], cfg['nbits_fp'], ResBlock)
     head.load_state_dict(torch.load(hdir / 'uhead.pt', map_location='cpu', weights_only=True)); head.eval()
     spec = importlib.util.spec_from_file_location('build_pc_index', a.bpi); BPI = importlib.util.module_from_spec(spec); spec.loader.exec_module(BPI)
+    # transformers -> sklearn -> sklearn.utils.fixes imports pandas optionally (Kaggle dry-run v1, 06-12). Block it after build_pc_index (which asserts
+    # pandas is absent) so the optional import falls back; a hard pandas dependency would fail loudly instead of passing silently.
+    sys.modules.setdefault('pandas', None)
     ums = load_ultrams(Path(a.ultrams)); col = ums.batch_converter()
     import transformers
     mids, spectra, META, npk, ok = read_test(a.test, cfg['adducts']); assert META.shape[1] == cfg['meta_dim']
@@ -156,7 +159,7 @@ def main(argv=None):
              'rule': 'PREREGISTRATION.md (ultrams_v39z_20261206): U-head cosine, log1p(n_peaks) weights, reorder within scored slots of ranks 2-25, main top-1 frozen, fixed RRF 7804457',
              'hashes': {'model.pt': UMS_SHA, 'wheel': WHEEL_SHA, 'uhead.pt': cfg['uhead_sha256'], 'ums_channel.py': sha(Path(__file__)),
                         'ums_head_model.py': sha(HERE / 'ums_head_model.py'), 'build_pc_index.py': sha(Path(a.bpi)), 'ums_engine.csv': sha(eng_csv)},
-             'pandas_imported': 'pandas' in sys.modules}
+             'pandas_imported': sys.modules.get('pandas') is not None, 'pandas_blocked': 'pandas' in sys.modules and sys.modules['pandas'] is None}
     print(json.dumps({'stage': 'ultrams', **{k: v for k, v in audit.items() if k != 'hashes'}}), flush=True)
     assert not audit['pandas_imported']
     sys.path.insert(0, str(Path(a.fusion)))
