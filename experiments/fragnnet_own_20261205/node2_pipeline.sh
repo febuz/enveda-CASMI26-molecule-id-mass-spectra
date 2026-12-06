@@ -9,6 +9,9 @@ export WANDB_MODE=disabled MPLBACKEND=Agg TMPDIR=$W/tmp FRAGNNET_JOBLIB_N_JOBS=$
 FROM=${1:-prep}; ts() { date -u +%FT%TZ; }; go=0
 stage() { [ "$1" = "$FROM" ] && go=1; [ $go = 1 ]; }
 cd $W; mkdir -p $W/tmp $R/data/raw/spectraverse $R/config/casmi
+# 03_prepare_dag_feats.py imports wandb even with --wandb_mode disabled (its check compares with "off", not a valid choice); Colab has
+# wandb preinstalled, node2's uv venv did not (s03 stopped 06-12 02:3x UTC). Installed there: uv pip install --python $PY wandb==0.23.1
+$PY -c "import wandb" 2>/dev/null || { echo "FAIL setup: wandb missing in $PY (uv pip install --python $PY wandb==0.23.1)"; exit 1; }
 ln -sf /home/knight2/casmi26/data/train.parquet $W/data/train.parquet
 [ -f $W/data/v35_base.parquet ] || cp /mnt/pmem1/casmi26/review_bio_ice_interaction_20261201/v35_base.parquet $W/data/v35_base.parquet
 echo "START $FROM $(ts) commit=$(cat $W/commit.txt) train=$(sha256sum $W/data/train.parquet | cut -c1-16) manifest=$(sha256sum $W/fpnet_excluded_identities.json | cut -c1-8)"
