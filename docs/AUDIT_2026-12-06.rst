@@ -182,3 +182,44 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * null-with-reason when a query has no vector.
 
   * **v2 training.** Epoch 0 is 0.7695 (same as v1, as expected); step 100 came at 165 s.
+
+* *node2 reboot recovery + GPU queue restart, 06-12 11:40 UTC (Claude; owner: "never lose more than an hour of work on the
+  gpus").*
+
+  * **Sequence.**
+
+    * The A5000 reset answered "Not Supported" (NVLink pair), so the owner rebooted node2 (~10:52 UTC).
+    * After that boot, the claude-data NVMe (PCI 89:00.0) did not enumerate. The owner cold-booted.
+    * node2 was unreachable 11:05–11:38 UTC. It came back with boot id ``71763f3d``: all three NVMe drives present,
+      claude-data and pmem1 mounted, both GPUs in P8, **0 Xid since boot**.
+
+  * **What was lost.**
+
+    * The v2 single-GPU training (no checkpoint existed then).
+    * E5-full prep parts p00–p02 (~10 min CPU).
+    * The FIORA CPU rerun.
+
+    The partials were moved aside, not deleted: ``runs/ft_v2_single_stopped_reboot`` and ``e5full_partial_reboot``.
+
+  * **Restart 11:40 UTC** (``resume_all.sh``):
+
+    * util logger every 10 min (``gpu_util.csv``);
+    * Xid watcher (``xid.log``);
+    * GPU0 worker: ``v2_train`` (resumable, ``state_last.pt`` per epoch);
+    * GPU1 worker: ``fiora_a4`` on CUDA;
+    * CPU chain: prepare_e5_full → E1 → P3.
+
+  * **FraGNNet checkpointing fixed before the job is claimed.**
+
+    * Upstream ``init_run`` resumes only through wandb. With wandb disabled it always restarts at epoch 0, and it checkpoints
+      only at epoch ends; the epoch time on our data has never been measured.
+    * New ``experiments/fragnnet_own_20261205/run_fit_resumable.py`` leaves the upstream code untouched and patches
+      Lightning's Trainer in-process:
+
+      * a 30-min time checkpoint;
+      * resume from the newest loadable checkpoint of the same config (config-sha marker);
+      * epoch/ETA progress log ``fgn_progress.jsonl``.
+
+    * Crash test on node2 CPU (stand-in runner, upstream callback pattern): hard kill at step 330, resume from step 278,
+      finished at step 601 (600 without the crash).
+    * ``jobs/fgn_train.sh`` uses it, with the same make_config flags as the PR76 train stage.
