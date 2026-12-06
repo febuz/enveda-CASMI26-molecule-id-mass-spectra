@@ -545,3 +545,20 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * Budget for the hidden test, about 8,000 top-20 candidates: about 2.5 h of DAGs, plus V39aa's measured 2.3 h, plus
     FraGNNet inference, so under 9 h. The hard DAG deadline of 25,000 s stays as the guard.
   * Remaining E1SF conditions: the dev read (training resumes; then DAG prep and inference), then add-over vs E1S.
+
+* *V39aa v2 pushed, 06-12 19:29 UTC (Claude).* The owner synced the main checkout's ``source_policy.py`` to a8509125 (shown
+  in his terminal). Dry run 2 at 19:25 UTC then reached the output checks. 25 of 29 passed (source policy, builder,
+  reviewer separation, claim age 41 min, no duplicates). Four failed: done_passed, no_degraded_fallback, no_full_limit,
+  own_prior_loaded.
+
+  * Cause: ``submit_own.pass_criteria`` takes the **last** log line containing ``"stage": "done"``. In V39aa that
+    is s_test.py's report line, which has no status, degraded, full_limit or pop_keys. The driver's own done line in
+    the same log reads status passed, 400 molecules, degraded 0, full_limit 0, w_pop 0.15, pop_keys 724,680.
+  * Fix in the candidate, not the guard: s_test.py logs ``"stage": "s_test_done"`` (7581f93). The rebuilt notebook
+    3bac3191 differs from v1 (24ab893b) in that one line of the embedded s_test.py; kernel-metadata and registry are
+    byte-identical. Pushed as kernel version 2 at 19:28 UTC (CPU). Stop conditions a–e are rerun on the v2 output. If
+    the v2 submission sha equals v1's (09ffd08a), the v1 check results carry over.
+  * Reported, not a stop condition: on Kaggle, s_test's Search re-embedding replication of 1,024 library rows gave
+    median cosine 0.99999994 but min 0.98865 (p01 0.99877). On node2 it was min 0.999998 (gate ≥ 0.999 in the
+    pre-Kaggle evidence). A few rows embed slightly differently on Kaggle's CPU than in the GPU-built library. The
+    effect on kNN scores is small but not zero.
