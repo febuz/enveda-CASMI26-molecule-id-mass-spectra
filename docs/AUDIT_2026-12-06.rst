@@ -289,3 +289,38 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * **Deploy replication:** ``experiments/arm_deploy_20261206/arm_step.py`` reran dedup → blocks → arm → gate on the
     FRESHDEV frame (test_arm_step_parity.py). Arm scores are identical (max diff 0.0, 420,727 rows), 6/6 arm-order views,
     and the class deltas equal the report.
+
+* *V39aa deploy build (E1S-gate), 06-12 15:00–15:45 UTC (Claude; PREREG deploy addendum 15:29 UTC, before any V39aa
+  output).*
+
+  * **Label.** V39aa: the owner said "after z go on to v39aa". Claimed on the bus at offset 1854.
+  * **Kaggle assets (all develuse/*, private).**
+
+    * ``casmi26-ultrams-search-fetch``: generator kernel; HF dsadd4/UltraMS-Search rev 669ac09d, model.pt b5975a24,
+      Apache-2.0. v1 got a short read (670.7 of 836.5 MB after an HTTP 502) and failed its sha check, as designed. v2
+      resumes short reads and is COMPLETE with the sha verified.
+    * ``casmi26-search-library-20261206``: test-time Search library (make_search_library.py), 1,016,866 rows, 275,318
+      identities, lib_es 3999683c.
+    * ``casmi26-arm-e1s-20261206``: model 17708097, gate cf3a2cd2, θ 0.013337, arm_manifest with every sha.
+
+  * **Code** (``experiments/arm_deploy_20261206``):
+
+    * patch_driver.py: V39s driver + ``--e5-dump`` only; without the flag it is unchanged.
+    * s_test.py: Search channel on the test; re-derives the library selection and re-embeds a 1,024-row sample.
+    * arm_step.py: U on every candidate, then arm, gate and the driver output rule.
+    * check_v39aa_output.py: stop conditions a–e.
+    * build_v39aa.py: notebook builder.
+
+  * **Replication** (node2 CPU; full numbers in the PREREG addendum):
+
+    * arm_step equals e_arms exactly on FRESHDEV;
+    * s_test vs s_knn: correlation 0.99999996, top-1 289/294;
+    * library selection exact; vector cosine 0.99999994;
+    * end to end with live U: U |Δ| ≤ 3.6e-4, arm top-1 300/300 in both view sets, the same 6 arm-order views.
+
+  * **Source policy.** The Search checkpoint has no stated training set, so the current policy rejects it. PR #100 adds
+    status ``owner_exception_unstated_training_set``, mirroring ed5ba08: owner_exception + retrieval_code required, and
+    the report key appears only when such a source is present. It is labelled no-automerge (auto-merge would otherwise
+    skip review) and needs an independent GO; implementer ≠ reviewer.
+  * **Laptop disk:** 16–17 GB free, below the 20 GB rule. The only file I downloaded (the 670 MB failed part) was removed
+    again. Kernel outputs go to node2.

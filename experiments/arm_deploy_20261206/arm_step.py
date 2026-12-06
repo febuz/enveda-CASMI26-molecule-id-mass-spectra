@@ -23,6 +23,8 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
+NCPU = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else max(1, os.cpu_count() or 1)   # usable CPUs (Kaggle: 4)
+
 
 def sha(p):
     with open(p, 'rb') as f:
@@ -38,10 +40,24 @@ def add_block(d, name, s, on=('molecule_id', 'cand_smiles')):
                           (pl.col(name) - pl.col(name).max().over('molecule_id')).alias(f'{name}_gap'))
 
 
-def u_scores(a, frame):
+def feats_parallel(BPI, smis):
+    """build_pc_index.feats over chunks in worker processes (fork, before any torch op); per-molecule, so identical to one call."""
+    import multiprocessing as mp
+    sys.modules['build_pc_index'] = BPI   # pickled by reference in the workers
+    chunks = [smis[i:i + 5000] for i in range(0, len(smis), 5000)]
+    with mp.get_context('fork').Pool(NCPU) as pool:
+        res = pool.map(BPI.feats, chunks)
+    if not res:
+        return BPI.feats([])
+    return ([x for r in res for x in r[0]], [x for r in res for x in r[1]], *[np.concatenate([r[k] for r in res]) for k in range(2, 7)])
+
+
+def u_scores(a, frame, BPI):
     """U-head v1 scores for every (molecule_id, cand_smiles) of the frame: ums_channel.py's code path, all candidates."""
+    allsmi = sorted(set(frame['cand_smiles'].to_list()))
+    _, _, r2, r3, mc, de, fok = feats_parallel(BPI, allsmi)   # first: forks before torch starts its thread pools
     import torch
-    torch.set_num_threads(max(1, os.cpu_count() or 1)); torch.backends.cuda.matmul.allow_tf32 = False
+    torch.set_num_threads(NCPU); torch.backends.cuda.matmul.allow_tf32 = False
     spec = importlib.util.spec_from_file_location('ums_channel', a.ums_channel); UC = importlib.util.module_from_spec(spec); spec.loader.exec_module(UC)
     sys.path[:0] = [str(Path(a.ums_channel).parent), str(Path(a.ums_channel).parent / 'src')]
     from ums_head_model import make_uhead
@@ -57,8 +73,6 @@ def u_scores(a, frame):
             return x + self.net(x)
     head = make_uhead(cfg['meta_dim'], cfg['mol_dim'], cfg['nbits_fp'], ResBlock)
     head.load_state_dict(torch.load(hdir / 'uhead.pt', map_location='cpu', weights_only=True)); head.eval()
-    spec = importlib.util.spec_from_file_location('build_pc_index', a.bpi); BPI = importlib.util.module_from_spec(spec); spec.loader.exec_module(BPI)
-    sys.modules.setdefault('pandas', None)   # as ums_channel.main: block sklearn's optional pandas import after build_pc_index
     ums = UC.load_ultrams(Path(a.ultrams)); col = ums.batch_converter()
     mids, spectra, META, npk, ok = UC.read_test(a.test, cfg['adducts']); assert META.shape[1] == cfg['meta_dim']
     Z = np.zeros((len(spectra), 512), np.float32); idx = np.flatnonzero(ok)
@@ -70,8 +84,6 @@ def u_scores(a, frame):
     for j, mid in enumerate(mids):
         if ok[j]:
             by_mol.setdefault(mid, []).append(j)
-    allsmi = sorted(set(frame['cand_smiles'].to_list()))
-    _, _, r2, r3, mc, de, fok = BPI.feats(allsmi)
     X = np.c_[np.unpackbits(r2, axis=1)[:, :4096], np.unpackbits(r3, axis=1)[:, :2048], np.unpackbits(mc, axis=1)[:, :167], de.astype(np.float32)].astype(np.float32)
     assert X.shape[1] == cfg['mol_dim']
     with torch.inference_mode():
@@ -119,6 +131,10 @@ def main(argv=None):
         ap.add_argument('--' + k, required=True)
     ap.add_argument('--s-scores'); ap.add_argument('--u2-scores')
     a = ap.parse_args(argv); t0 = time.monotonic(); work = Path(a.work); adir = Path(a.arm_dir)
+    # as ums_channel.main: build_pc_index asserts pandas is absent; load it first, then block the optional pandas imports of
+    # lightgbm / sklearn (a hard pandas dependency would then fail loudly instead of passing silently)
+    spec = importlib.util.spec_from_file_location('build_pc_index', a.bpi); BPI = importlib.util.module_from_spec(spec); spec.loader.exec_module(BPI)
+    sys.modules.setdefault('pandas', None)
     import lightgbm as lgb
     sys.path.insert(0, a.project)
     from polars_catalogue_inference import official_key
@@ -134,7 +150,7 @@ def main(argv=None):
     st = {'arm': a.arm, 'theta': theta, 'dump_rows': raw.height, 'rows_dedup': d.height, 'views': d['molecule_id'].n_unique()}
     blocks = man['blocks']
     if 'u' in blocks:
-        us, st['u'] = u_scores(a, d); d = add_block(d, 'u', us)
+        us, st['u'] = u_scores(a, d, BPI); d = add_block(d, 'u', us)
     for b, path in (('s', a.s_scores), ('u2', a.u2_scores)):
         if b in blocks:
             s = pl.read_parquet(path, columns=['molecule_id', 'cand_smiles', 'score']).rename({'score': b}).unique(['molecule_id', 'cand_smiles'])
@@ -142,7 +158,9 @@ def main(argv=None):
     st['block_coverage'] = {b: round(float(d[f'{b}_avail'].mean()), 4) for b in blocks}
     miss = [c for c in feats + ['dmax', 'dmargin', 'library'] if c not in d.columns]
     assert not miss, f'missing arm features: {miss}'
-    x, V, p = rerank(d, model, gate, feats, gf, theta, ub)
+    d.select(['molecule_id', 'cand_key', 'cand_smiles'] + [pl.col(b).alias(f'chan_{b}') for b in blocks]).write_parquet(work / f'arm_channels_{a.arm}.parquet')
+    x, V, p = rerank(d, model, gate, feats, gf, theta, ub)   # note: as in e_arms.py the arm score is written to column 's' after prediction
+    x.select('molecule_id', 'cand_key', pl.col('s').alias('arm_score'), '_r').write_parquet(work / f'arm_scores_{a.arm}.parquet')
     lists = {}
     for (mid,), g in x.select('molecule_id', 'output_smiles').group_by(['molecule_id'], maintain_order=True):
         out, seen = [], set()
@@ -179,7 +197,7 @@ def main(argv=None):
     V.write_parquet(work / f'arm_views_{a.arm}.parquet')
     audit = json.loads((work / 'submission_audit.json').read_text())
     audit.update(status='passed', submission_sha256=sha(work / 'submission.csv'), arm_step={**st, 'manifest': man, 'script_sha256': sha(__file__),
-                 'seconds': round(time.monotonic() - t0, 1), 'pandas_imported': bool(sys.modules.get('pandas'))})
+                 'seconds': round(time.monotonic() - t0, 1), 'pandas_imported': sys.modules.get('pandas') is not None})
     (work / 'submission_audit.json').write_text(json.dumps(audit, indent=1))
     print(json.dumps(audit['arm_step'] | {'manifest': None}), flush=True)
 
