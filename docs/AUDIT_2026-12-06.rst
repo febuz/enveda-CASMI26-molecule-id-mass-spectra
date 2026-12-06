@@ -131,3 +131,29 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * cache sha 574bc781;
     * record 21105617 is assumed to be a superset of v7, so the stratum is stricter;
     * the note is inside the cache JSON.
+
+* *P0 joint-matrix inventory, 06-12 (Claude; plan PR96/PR97).*
+
+  * Inputs: ``experiments/joint_matrix_20261206/p0_inventory.py``, which is read-only (node2 CPU, Polars, 8.9 s), and
+    ``joint_matrix_inventory.json``.
+  * **Driver-level substrate found: the r3 panels.** These are the E5 recipe reconstruction:
+
+    * 1,800 NP queries and 4,608,961 candidate rows, median 2,244 candidates per query;
+    * truth is in the candidates for 92.8% of queries;
+    * 75 columns: PubChem priors, library dmax/dmargin, cut/v2 fragmentation, rep, fp_mlp, emax, rk, fusion.
+
+  * C1 assigns roles: R3TRAIN has 3,087 queries and 1,200 identities; R3DEV has 750 queries and 300 identities. It also
+    carries ``cas9_bi`` and ``cas9_jepa``.
+  * **Exposure.** All 1,800 identities are in exclusions 0c1b5b28. None of them is in our CAS9 / U-head / FPNet training
+    split, so the panels are upstream-safe as far as our own training goes. External pretraining exposure is unknown and is
+    recorded as such.
+  * Limits:
+
+    * ``production_parity`` is false (no parity with the V39s driver);
+    * the query id is synthetic (``NP_<ik14>_<draw>``), so the mapping from query to spectrum rows still has to be derived
+      before U/U2/S can be added.
+
+  * UltraMS pool features (RAW/CAS9/U/US) cover FRESHDEV (294 queries, 43,179 rows), NP-DEV (320 queries, 40,718 rows) and
+    BLIND (1,988 queries, 517,956 rows), but only at pool level.
+  * Next step (P1): add the U and S channels to the r3 panels with left joins and null-with-reason, then run E0/E1 on
+    R3TRAIN → R3DEV with FRESHDEV as the check.
