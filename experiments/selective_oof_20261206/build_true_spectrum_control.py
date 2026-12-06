@@ -31,7 +31,7 @@ def sha256_file(path):
 
 single_path = MODEL_DIRS['single'] / 'single.pt'
 bits_path = data['root'] / 'fp_bits.npy'
-prior_path = data['root'] / 'bit_prior.npy'
+prior_path = MODEL_DIRS['single'] / 'bit_prior.npy'
 single_sha, bits_sha, prior_sha = sha256_file(single_path), sha256_file(bits_path), sha256_file(prior_path)
 assert single_sha == EXPECTED_SINGLE_SHA, f'onverwacht checkpoint: {single_sha}'
 assert bits_sha == EXPECTED_BITS_SHA, f'onverwacht fp_bits: {bits_sha}'
@@ -131,8 +131,8 @@ def build() -> Path:
         "kernel_sources": [PREP_SOURCE, TRAIN_SOURCE],
     })
     for cell in nb["cells"]:
-        cell["outputs"] = [] if cell["cell_type"] == "code" else cell.get("outputs", [])
         if cell["cell_type"] == "code":
+            cell["outputs"] = []
             cell["execution_count"] = None
     config = nb["cells"][1]["source"]
     nb["cells"][1]["source"] = config + [
