@@ -49,3 +49,37 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     host-permitted.
   * Window [0.378, 0.405]; decision rule ±0.004 vs V39s 0.385.
   * Receipt: ``reports/official_submission/casmi26-v39x-v39s-atlas-fusion``.
+
+* *V39z submitted, 06-12 04:53 UTC (Claude).* Ref **59423157**, slot 3/5 of 06-12.
+
+  * **Dry-run v1** (ERROR 02:38 UTC).
+
+    * The UltraMS channel completed: 400 molecules reranked in 765 s on CPU.
+    * It then stopped at its own pandas-free assertion.
+    * Importer: transformers → ``sklearn/utils/fixes.py``, which does ``try: import pandas except ImportError``.
+    * Fix (4e9e198): ``sys.modules['pandas'] = None`` after ``build_pc_index``, so sklearn's own fallback runs; a hard pandas
+      dependency would still raise.
+    * Scoring path unchanged. Checked on node2 under transformers 5.12.1; Kaggle ran 5.20.2.
+    * Live v1 would have stopped at the same point; v2 replaced it.
+  * **Dry-run v2** (COMPLETE 03:04 UTC). Slot rule (PREREGISTRATION.md, 03:05 UTC):
+
+    * main 38f8b8b2 = V39s v1; fused 4aa95359;
+    * 400/400 reordered, top-1 moved in 0, candidate sets identical;
+    * 1,213/1,213 spectra embedded; ``pandas_imported`` false.
+  * **Live v2** (COMPLETE 04:45 UTC). Execution check (a) main 38f8b8b2, (b) fused 4aa95359 = dry-run.
+  * Claim #1800 (03:05 UTC). Independent exact-SHA GO from gemini #1802, from its own download. Guard 29/29, dry-run and live.
+  * Base V39s: V39x was still unscored at launch. Window [0.378, 0.405]; decision rule ±0.004 vs 0.385. A tie is the
+    expected outcome (descriptive deploy simulation, stated before launch).
+  * Receipt: ``reports/official_submission/casmi26-v39z-v39s-ultrams`` (PR #87).
+
+* *FraGNNet on node2, 06-12 (Claude).*
+
+  * Stage 03 had stopped at 00:51 UTC. ``03_prepare_dag_feats.py`` imports ``wandb`` even with ``--wandb_mode disabled``: its
+    check compares with ``"off"``, which is not a valid choice. Colab has wandb preinstalled; node2's uv venv did not.
+  * ``wandb`` 0.23.1 installed in the venv. ``node2_pipeline.sh`` now checks for it first (PR #76).
+  * 03:07 UTC: restarted with 80 workers. node2 has 48 physical cores (96 threads), the load went to 96, and the rate fell
+    from 5.2/s to 3.7/s.
+  * That run was stopped, because the per-molecule ``max_time 30`` is wall-clock: overloading the machine changes which
+    molecules time out.
+  * Restarted at 03:14:52 UTC with 40 workers; stage 03 ETA about 10.5 h. Training then goes on the A5000 (``FGN_GPU=1``,
+    PR #76).
