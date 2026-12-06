@@ -476,13 +476,35 @@ def main():
                         uniq_jobs[job_key] = f"f{len(uniq_jobs)}"
     log(stage="fiora_jobs_union", unique_predictions=len(uniq_jobs))
 
+    # 3b. Pre-filter SMILES via isolated fiora_venv Metabolite.fragment_MOL(depth=1)
+    # so disconnected salts / edge-case SMILES do not crash fiora-predict batch-wide.
+    uniq_smiles = sorted({sm for sm, _ad, _ce in uniq_jobs})
+    sm_in_json = args.work_dir / "fiora_smiles_in.json"
+    sm_out_json = args.work_dir / "fiora_smiles_valid.json"
+    sm_in_json.write_text(json.dumps(uniq_smiles), encoding="utf-8")
+    fiora_py = fiora_bin.parent / "python"
+    prefilter_code = (
+        "import json, sys; from fiora.MOL.Metabolite import Metabolite; "
+        "sms = json.load(open(sys.argv[1])); ok = []; "
+        "\nfor sm in sms:\n"
+        "  try:\n"
+        "    m = Metabolite(sm); m.create_molecular_structure_graph(); "
+        "m.compute_graph_attributes(); m.fragment_MOL(depth=1); ok.append(sm)\n"
+        "  except Exception: pass\n"
+        "json.dump(ok, open(sys.argv[2], 'w'))"
+    )
+    subprocess.run([str(fiora_py), "-c", prefilter_code, str(sm_in_json), str(sm_out_json)], check=True)
+    valid_smiles = set(json.loads(sm_out_json.read_text(encoding="utf-8")))
+    filtered_jobs = {k: v for k, v in uniq_jobs.items() if k[0] in valid_smiles}
+    log(stage="fiora_prefilter", unique_smiles=len(uniq_smiles), valid_smiles=len(valid_smiles), filtered_jobs=len(filtered_jobs))
+
     # 4. Run isolated fiora-predict with explicit --model
     in_csv = args.work_dir / "fiora_in.csv"
     out_mgf = args.work_dir / "fiora_out.mgf"
     with in_csv.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["Name", "SMILES", "Precursor_type", "CE", "Instrument_type"])
-        for (sm, ad, ce), nm in uniq_jobs.items():
+        for (sm, ad, ce), nm in filtered_jobs.items():
             w.writerow([nm, sm, ad, ce, "HCD"])
 
     t_pred = time.monotonic()
@@ -491,7 +513,7 @@ def main():
         check=True,
     )
     preds = parse_mgf(out_mgf)
-    log(stage="fiora_predict_done", requested=len(uniq_jobs), predicted=len(preds), seconds=round(time.monotonic() - t_pred, 1))
+    log(stage="fiora_predict_done", requested=len(filtered_jobs), predicted=len(preds), seconds=round(time.monotonic() - t_pred, 1))
 
     # 5. Score real and shuffled queries + enforce equal-coverage check
     def score_arm(use_shuffled: bool):
@@ -627,6 +649,9 @@ def main():
             "bound_gids": len(bound_gids),
             "bound_qids": len(target_qids),
             "loaded_qids": len(qid_specs),
+            "unique_smiles": len(uniq_smiles),
+            "valid_fiora_smiles": len(valid_smiles),
+            "invalid_fiora_smiles": len(uniq_smiles) - len(valid_smiles),
             "real_scored_rows": int(np.isfinite(real_s).sum()),
             "shuf_scored_rows": int(np.isfinite(shuf_s).sum()),
             "equal_scored_rows": int(both_ok.sum()),
