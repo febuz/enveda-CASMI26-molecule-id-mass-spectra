@@ -75,7 +75,7 @@ That is exactly the pasted architecture, applied with these constraints.
 5. **Kaggle:** each trained model goes up as a dataset with weights, config, script shas and per-epoch metrics. GPU quota
    (about 10 h until 12-12) is kept for final-notebook runs with a measured runtime.
 
-## Addendum, 6 December 2026, 10:08 UTC: merged with codex's closed learning-loop plan (PR #95)
+## Addendum, 6 December 2026, 10:05 UTC: merged with codex's closed learning-loop plan (PR #95)
 Codex's `docs/CLOSED_LEARNING_LOOP_PLAN_2026-12-06.rst` (handoff #1835) is the detailed specification. This file stays the
 work order. Where the two differ, codex's specification wins:
 
