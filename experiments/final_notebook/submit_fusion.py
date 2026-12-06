@@ -20,9 +20,11 @@ def now():
 
 def kernel_log(api, slug):
     import kagglesdk.kernels.types.kernels_api_service as t
-    owner, name = slug.split('/')
+    owner, name, version = api.parse_kernel_string(slug)
     with api.build_kaggle_client() as k:
         rq = t.ApiListKernelSessionOutputRequest(); rq.user_name = owner; rq.kernel_slug = name; rq.page_size = 1
+        if version:
+            rq.version_label = api._kernel_version_label(version)
         log = k.kernels.kernels_api_client.list_kernel_session_output(rq).log or ''
     try:
         items = json.loads(log)
