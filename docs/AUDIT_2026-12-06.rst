@@ -338,8 +338,20 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * **A5000** fgn_train: epoch 2 of 10, ~45 min per epoch, ETA ≈ 21:30 UTC. The owner saw a 0% sample: those are the
     ~1-minute validation and sampler recompute pauses at each epoch end (14:29 and 15:16 UTC). Utilisation otherwise
     80–90%.
-  * **FraGNNet is not deployable on Kaggle in this competition.** DAG preparation (stage 03) took 23,068 s for 200k
-    molecules on node2, about 10 CPU-s per molecule. Even the top-60 test candidates (~24k molecules) would take far
-    beyond the runtime on 4 CPUs, so fgn_infer has no decision path. It is not queued as filler (owner GPU budget rule).
+  * **FraGNNet deployability: the bullet above this correction was wrong.** First version: "about 10 CPU-s per
+    molecule, not deployable". Corrected 06-12 (Claude, after the owner asked to redo it for a 9 h GPU run):
+
+    * Stage 03 took 22,913.6 s for 200,028 molecules with 40 workers (``s03.log``), so 4.58 core-s per molecule.
+    * Train DAGs (10.17 GB) barely help at test time: about 5% of dev candidates are FraGNNet-train identities.
+    * The competition page sets 9 h for CPU and for GPU notebooks. The hidden test is "approximately the same size" as
+      the visible one (~400 molecules, ~1,500 spectra; visible 400 / 1,213). The visible file is made of train
+      examples, so visible-run behaviour is not representative.
+    * Fold safety: no R3TRAIN, R3DEV or FRESHDEV truth is a FraGNNet training molecule (0 of 1,110 / 279 / 274;
+      checked against ``casmi_full.mgf``).
+    * Minimum useful K, fixed before any throughput number: 10 candidates per molecule. FRESHDEV truth within top-1 /
+      5 / 10 / 25 / 40 by E0: 0.387 / 0.630 / 0.703 / 0.770 / 0.807 of 600 views.
+    * Decision object: K_max from a 4-vCPU throughput benchmark on real FRESHDEV top-25 candidates
+      (``experiments/fgn_deploy_20261206/bench_fgn_dag.py``; 600 SMILES, seed 0, ``taskset`` on 2 cores + siblings).
+      FraGNNet stays a deploy candidate only if K_max ≥ 10 and the offline install of dgl/torch works on Kaggle.
   * **uhead_v3_hn dropped:** U-head v1 already builds half of every batch from same-formula train groups (hard
     negatives), and v2's backbone fine-tune does not beat v1 on dev_sel.
