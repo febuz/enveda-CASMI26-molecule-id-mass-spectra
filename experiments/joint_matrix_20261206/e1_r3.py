@@ -41,7 +41,7 @@ RANKERS = '/mnt/pmem1/casmi26/runs/s1v7/data'
 ROOTS = [('casmi26-audit-v4-analysis', 'Rplusfp'), ('casmi26-h2e-rkfix', 'E_bal'), ('casmi26-h2e-rkfix', 'E_spec'),
          ('casmi26-h2g-regularized-ranker', 'R4_extratrees_bal'), ('casmi26-h2g-regularized-ranker', 'R4_extratrees_spec')]   # = prepare.py roots
 FJ = [str(next(p for p in (Path(RANKERS) / r).rglob('features.json') if p.parent.name == n)) for r, n in ROOTS]
-fe = pl.scan_parquet(sorted(glob.glob(f'{E5F}/*_p*.parquet'))).filter(~pl.col('_group').is_null())
+fe = pl.scan_parquet([f for f in sorted(glob.glob(f'{E5F}/*_p*.parquet')) if not f.endswith('_universe.parquet')]).filter(~pl.col('_group').is_null())
 cols = list(fe.collect_schema().keys())
 P = sorted({c for f in FJ for c in json.load(open(f))} & set(cols)) + [c for c in cols if c[:2] in ('_s', '_z')] + [c for c in ('pop_e1', '_e5', 'baseline') if c in cols]
 assert not [c for c in P if c.startswith('truth') or c in ('label', 'exp_truth', 'truth_in_cands')], 'leaky feature'

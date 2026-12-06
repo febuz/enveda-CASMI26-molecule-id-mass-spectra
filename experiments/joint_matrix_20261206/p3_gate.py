@@ -32,7 +32,7 @@ MIX = {'class1': .97, 'class2': .02, 'class3': .01}
 sha = lambda p: hashlib.file_digest(open(p, 'rb'), 'sha256').hexdigest()
 log = lambda **k: print(json.dumps({'t': round(time.monotonic() - T0), **k}), flush=True)
 
-fe = pl.scan_parquet(sorted(glob.glob(f'{E5F}/*_p*.parquet'))).select('_group', 'key', 'cls', 'mid', 'cand_key', 'cohort', 'label', 'baseline', 'dmax', 'dmargin', 'library')
+fe = pl.scan_parquet([f for f in sorted(glob.glob(f'{E5F}/*_p*.parquet')) if not f.endswith('_universe.parquet')]).select('_group', 'key', 'cls', 'mid', 'cand_key', 'cohort', 'label', 'baseline', 'dmax', 'dmargin', 'library')
 u = pl.concat([pl.scan_parquet(p).select('mid', 'cand_key', pl.col('score').alias('u')) for p in sys.argv[3:5]])
 s1 = pl.concat([pl.scan_parquet(E1D / f).select('_group', 'cand_key', 's_E1') for f in ('r3train_oof_E1.parquet', 'r3dev_scores_E1.parquet', 'freshdev_scores_E1.parquet')])
 d = fe.join(s1, on=['_group', 'cand_key'], how='inner').join(u, on=['mid', 'cand_key'], how='left').collect()
