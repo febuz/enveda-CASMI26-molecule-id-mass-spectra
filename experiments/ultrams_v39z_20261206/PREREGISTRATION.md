@@ -98,3 +98,17 @@ Written before any UltraMS number on any CASMI26 molecule exists. The only measu
 * The head is still exported as a dataset, labelled "no OOS gain" (owner wish: our own trained models on Kaggle).
 * Codex's separate channel (query vs UltraMS embeddings of ICE/GL-predicted spectra, `ultrams-cpu-bridge-20261206`) is not
   covered by this gate. It needs its own pre-registration.
+
+## Addendum, 6 December 2026, 01:10 UTC (engineering only; still no trained head, no pool score)
+* **Transformers version.** node2's global environment has transformers 5.12.1, while the package declares `<5`. The same
+  2,000 train spectra were embedded on CPU under 5.12.1 and under 4.57.6: minimum cosine 0.99999964. The row-aligned
+  table made under 5.12.1 therefore stands. On Kaggle the wheel is installed with `--no-deps` and the image's own
+  transformers is used; the dry-run kernel records the version.
+* **Smoke run.** 30 steps on the rows embedded so far: the pipeline runs end to end (data, loss, evaluation, checkpoint,
+  selection). Its numbers are a pipeline test only and are discarded.
+* **Train/dev gap metric.** The InfoNCE eval losses are not comparable between train and dev_sel: a 4,096-row dev batch
+  holds about 10 spectra per identity, so it has far fewer unique negatives. The reported gap is therefore the same
+  formula-MRR on 2,449 sampled train identities (K ≤ 3 spectra, as dev_sel), `gap_pct_mrr`. Epoch selection is
+  unchanged: dev_sel formula-MRR.
+* **Kaggle generator** `develuse/casmi26-ultrams-unsup-fetch` v1 pushed at 01:07 UTC: `model.pt` and the wheel from the
+  pinned URLs, sha256-verified (wheel `ae28da50…` = the PyPI JSON digest), plus a receipt.
