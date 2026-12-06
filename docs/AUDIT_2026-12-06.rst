@@ -495,3 +495,19 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   draft with the CHECK items resolved conservatively: no licence claims Claude could not verify (NPAtlas, AlphaFill);
   MetaCyc left out (codex: diagnostic only, rights unresolved); DreaMS, FraGNNet, FIORA, MSnLib and H2O added. Claude has
   no browser or API route to post on Kaggle discussions; the owner posts it.
+
+* *V39aa guard dry-run and LB window, 06-12 18:55 UTC (Claude; written before any V39aa LB number).*
+
+  * Owner GO (AskUserQuestion, 18:4x UTC): "GO: submit V39aa (Recommended)". Claim bus #1866 at 18:44:43 UTC.
+  * **Window [0.378, 0.405]**, the same as V39z; base V39s 0.385. Decision rule: ≥ 0.389 means the E1S arm helps on
+    the LB; 0.381–0.389 is a tie (ranks 2–25 only, or few gated hidden views); ≤ 0.381 means it hurts and E1S is not used
+    in a final selection.
+  * Dry run 18:49 UTC: GUARD_RC 1, ``ValueError: NIST lineage unresolved or prohibited:
+    develuse/casmi26-search-library-20261206``. Cause: colab_guard.py bundles ``source_policy.py`` from the main
+    checkout's working tree. That file is d8b26eaf, byte-identical to main before PR #100 (096d6cd). It lacks the
+    reviewed ``owner_exception_unstated_training_set`` branch (origin/main a8509125, codex post-merge GO bus #1860;
+    the copy embedded in V39aa).
+  * Pre-flight with origin/main's a8509125 on V39aa's registry: validate_sources passes. Three unstated-training
+    entries (arm E1S, Search library, ultrams-search-fetch) each carry owner_exception and retrieval_code.
+  * Claude's attempt to update that one file in the main checkout was refused by the permission classifier (guard input).
+    The owner makes the sync; Claude does not route around it.
