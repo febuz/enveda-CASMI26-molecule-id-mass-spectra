@@ -28,7 +28,9 @@ if r0 > lo:
 off = 0; t0 = time.time(); done = r0 - lo; BS = int(os.environ.get('DREAMS_BS', '512'))
 for b in pq.ParquetFile(TRAIN).iter_batches(batch_size=32768, columns=['ms2_mzs', 'ms2_normalized_intensities', 'precursor_mz', 'adduct']):
     a, z = off, off + len(b); off = z
-    if z <= max(lo, r0) or a >= hi:
+    if a >= hi:
+        break
+    if z <= max(lo, r0):
         continue
     if a < r0:
         b = b.slice(r0 - a); a = r0
