@@ -206,3 +206,33 @@ stands and S3 is **not** applied to them.*
   3. PR #100 independent GO and merge;
   4. claim (bus 1854), 10 min, independent review of V39aa, guard dry run, then live.
   Earliest: tomorrow, 07-12.
+
+## Addendum: arm E1SF (FraGNNet block, A1), 16:09 UTC 06-12 (date -u), before any FraGNNet candidate score exists
+
+* **Why now.** The owner asked to redo deployability for a 9 h run. Both Kaggle limits are 9 h on 4 vCPUs. FraGNNet's
+  cost is CPU DAG preparation, not GPU.
+* **Measured cost.** `experiments/fgn_deploy_20261206/bench_fgn_dag.py`: 600 FRESHDEV top-25 candidates on 4 vCPUs
+  (2 cores + hyperthreads, node2 Xeon 8259CL). 0.788 molecules/s; mean 4.92 CPU-s, median 0.91, p99 69; 1.5% unscorable.
+* **K fixed at 20 candidates per view, by E0 baseline rank**, identical on dev and test. The minimum useful K (10) was
+  fixed before the benchmark. Arithmetic, with Kaggle 20% slower (0.63/s) and V39aa about 7,450 s:
+  * 400 molecules: 12,700 s of DAGs, about 25,000 s in total;
+  * 500 molecules: 15,900 s of DAGs, about 26,700 s in total.
+  K 25 would leave under 2,000 s at 500 molecules, so it is not used.
+* **Channel f.** FraGNNet as trained by fgn_train (selection on val_cos_sim_0.01, as the training config).
+  * f = the mean over the molecule's query spectra of FraGNNet cos_sim_0.01 between the predicted spectrum (candidate,
+    the spectrum's adduct and collision energy) and the query spectrum.
+  * f is computed only for top-20 candidates. Beyond K, or where FraGNNet cannot fragment the molecule, f is missing and
+    `f_avail = 0` (add_block convention).
+  * Fold safety, checked: no R3TRAIN, R3DEV or FRESHDEV truth is a FraGNNet training molecule (0 of 1,110 / 279 / 274).
+* **Arm E1SF** = e_arms.py with blocks [u, s, f], the same rounds rule, R3TRAIN training and gate construction as E1S
+  (gate channel u, θ from R3TRAIN OOF under the class-1 non-inferiority scan).
+* **Pass rule.** All S3 legs as for E1S (1–3 on dev, 4 runtime + chain). In addition, the channel must add over E1S:
+  R3DEV ΔS3 (E1SF − E1S) ≥ +0.004 with lo90 > 0. FRESHDEV ΔS3 (E1SF − E1S) must not be negative at its lo90 by more
+  than 0.005.
+* **Deploy conditions.**
+  * A Kaggle CPU kernel installs and imports the shipped FraGNNet environment offline, and reproduces node2 DAGs on
+    50 SMILES.
+  * The test notebook builds DAGs for test top-20 under a hard deadline of 25,000 s from notebook start. Candidates
+    not reached by then get f missing; the count is reported.
+  * K is not changed after the dev read.
+* **Prior.** Modest. FIORA A4 (forward simulation) added about nothing over ICE/GL (real vs B1: d +0.004, lo90 −0.018).
