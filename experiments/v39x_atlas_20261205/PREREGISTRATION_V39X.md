@@ -110,3 +110,14 @@ protect the driver's top-1 before any atlas number exists.
 
 **Unchanged:** the base (V39s 0.385, since V39w scored 0.346 < 0.389), the decision rule (±0.004), the execution check, the
 retrieval, and the similarity definition.
+
+## Slot rule, 6 december 2026, 00:02 UTC (owner 05-12: "als het hetzelfde resultaat geeft is het niet nuttig")
+
+Written before the dry-run kernel `casmi26-v39x-atlas-dryrun` v1 has been read; its output has not been opened.
+Compare V39x with V39s v1 (submission sha 38f8b8b2) on the dry-run's fused output:
+* **No slot** if the fused submission is byte-identical to V39s;
+* **no slot** if fewer than 40 of 400 molecules (10%) have any change in their 25-candidate order;
+* otherwise the slot is used, after the execution check (a)+(b), a claim, 10 minutes and the canonical guard.
+
+The top-1 is frozen, so these counts measure only moves at ranks 2–25. No threshold on how far candidates move, and
+nothing that needs labels.
