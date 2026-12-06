@@ -76,3 +76,21 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
      have lo90 > 0.
   3. Class-1 evidence comes from R3DEV only. This is stated as a limit for any probe.
 * U is scored on the FRESHDEV T9 panels in the same run as r3: one CAS9 prefix load, same head and same code.
+
+## Addendum, 6 December 2026, 10:44 UTC: E1 feature set made production-faithful (no E1 or gate number exists)
+* Reading C1's `prepare.py` showed that `baseline` is the full E5 recipe:
+  * fp_mlp recomputed with FPNet v7;
+  * the rk fix;
+  * the PCP300 view;
+  * five rankers (P, B, S, R4b, R4s), z-scored and weighted, plus pop_e1;
+  * the M1 prior.
+* The raw r3 panel columns are therefore *not* the features production uses (fp_mlp, rk, pop and the candidate set all
+  differ).
+* **Changes:**
+  * E1 and E1noU now use `prepare_e5_full.py`. This is C1's `prepare.py` with only four changes: all numeric columns kept;
+    the FRESHDEV T9 panels added; a new output directory; set-prefixed file names.
+  * **Features** = the union of the five rankers' feature lists, plus their per-view `_s*`/`_z*` scores, plus `pop_e1`,
+    `_e5` and `baseline`. The meta-ranker therefore sits on top of the existing ensemble.
+  * The r3 rows must reproduce C1's `baseline` exactly. This is asserted, and the run aborts otherwise.
+* Unchanged: everything else in this file (groups, folds, parameters, metrics, mixtures, class-1 rule, decision rule).
+* The prior reproduces C1 (sha d95e7b3c).
