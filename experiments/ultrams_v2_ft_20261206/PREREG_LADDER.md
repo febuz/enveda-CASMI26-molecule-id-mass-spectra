@@ -76,7 +76,7 @@ LB probe of the best panel configuration), or once there is a mechanism-based re
   lo90 > 0, and λ 1.0 gives −0.0008.
 * The panels disagree in direction. V39z's LB result (λ 0.6) is the first real-test reading on this axis.
 
-## L2 provenance check (6 December 2026, 08:41 UTC)
+## L2 provenance check (6 December 2026, 08:39 UTC)
 Sources read:
 * HF `dsadd4/UltraMS-Search` (sha 669ac09d; Apache-2.0; files `model.pt`, README). The card names no training data.
 * `docs/model-selection.md` (GitHub Dsadd4/UltraMS): "Spectrum-to-spectrum contrastive training for the UltraAtlas search model".
