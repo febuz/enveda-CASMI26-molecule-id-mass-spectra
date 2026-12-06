@@ -266,3 +266,29 @@ stands and S3 is **not** applied to them.*
   * Among E1U, E2 (only if v2 wins the pool test) and E1UD, the candidates are the arms that pass S3 legs 1–3.
   * Of those, the one with the highest R3DEV ΔS3 vs E0 goes to the LB.
   * If none passes, no Search-free arm goes to the LB.
+
+## Addendum: UltraMS stays; H2O XGBoost ensemble; owner 06-12, 16:47 UTC (date -u), before any E1SD or *.ens number
+
+The owner: "Wanneer DreaMS volledig werkt en goede score toevoeging laat zien willen we alsnog UltraMS gebruiken … We
+willen ook naast de lightgbm de H2O xgboost hebben in ensemble." (When DreaMS fully works and shows a good score gain,
+we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in an ensemble.)
+
+* **UltraMS stays.** D (DreaMS) is only added, never a replacement for U or S. The Search-bearing pick is E1S (V39aa)
+  unless arm **E1SD** (blocks [u, s, d]) passes S3 legs 1–3 and adds over E1S: R3DEV ΔS3 (E1SD − E1S) ≥ +0.004 with
+  lo90 > 0, and FRESHDEV ΔS3 (E1SD − E1S) lo90 ≥ −0.005. This is the same add-over rule as E1SF.
+* **Ensemble arms X.ens**, for X in {E1S, E1U, E1UD, E1SD, E2}:
+  * s = the within-view mean of the percentile ranks of (a) the LightGBM lambdarank score (unchanged) and (b) an H2O
+    XGBoost binomial probability of label > 0.
+  * Both are trained on R3TRAIN with the same features.
+  * H2O: h2o 3.46.0.7. Parameters: max_depth 6, learn_rate 0.05, sample_rate 0.8, col_sample_rate_per_tree 0.8,
+    seed 7, nthreads 24.
+  * ntrees: early stopping on 5 key-grouped folds (logloss, stopping_rounds 20, at most 2,000 trees), mean best
+    iteration, the same way as the LightGBM rounds rule.
+  * H2O has no learning-to-rank objective for XGBoost, so (b) is pointwise by construction.
+  * The R3TRAIN OOF for the gate uses the same 5 folds as the arm. The gate is rebuilt with the same construction.
+* **Decision.** X.ens replaces X when two conditions hold:
+  * X.ens passes S3 legs 1–3;
+  * its R3DEV and FRESHDEV ΔS3 vs E0 point estimates are each ≥ those of X − 0.002.
+  The owner prefers ensembles; this only stops a clearly worse one.
+* **Deploy.** H2O needs a JVM. A Kaggle CPU kill-switch (offline H2O + JVM, MOJO or in-process) must pass before a .ens
+  arm can be submitted.
