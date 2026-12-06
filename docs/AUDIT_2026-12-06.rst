@@ -131,3 +131,22 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * cache sha 574bc781;
     * record 21105617 is assumed to be a superset of v7, so the stratum is stricter;
     * the note is inside the cache JSON.
+
+M4 pathway-support exposure diagnostic (Codex, 06-12; #19/#61)
+----------------------------------------------------------------
+
+Preregistered on AgentBus 1814–1815. A node2 CPU diagnostic reconstructed
+the previously frozen grouped metric-identity supports using the two pinned
+research-only MetaCyc tables. 9,005 identities and 126,256 distinct
+identity–pathway edges; all five fold count tables reconcile. Each held-out
+edge necessarily contributes to global support, while 39 edges have no
+training-fold support. Edge-weighted held-out shares of global support range
+from 0.2101 to 0.2578 across folds and include the whole held-out fold; these
+are neither individual-query effects nor scores. Report SHA256
+``bcde1728d97d1e979c332f0acc3137d08d1de5a4493fbafba68bdc1605bab047``.
+Runtime 0.341 s, RDKit 2026.03.3, Polars 1.33.1, pandas absent. This is a
+counterfactual split-support audit, not a reconstruction of author CV or
+atom-color representations, a CASMI MRR estimate, independent confirmation,
+or production approval. Source rights remain unresolved; no author code or
+model was executed. Independent review requested. Details and preregistration:
+``reports/metacyc_global_support_20261206/``.
