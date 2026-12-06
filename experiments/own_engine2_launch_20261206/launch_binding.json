@@ -1,0 +1,18 @@
+{
+  "kernel": "develuse/casmi26-engine2-ranker-20261205",
+  "notebook_sha256": "915b438fe0c179801ff54c45f73dc6fb517b379c2f5ff17ec9207f0ffce27d88",
+  "ranker_sha256": "ca84b58485913fd0506d985a7b9d1d1dc55741b9757e35768c1009f411b9de08",
+  "expected_models": {
+    "single.pt": "b584d4a55de58b33b0a24335b0d57ad1a2bdd15204a0844cf1fae68f7a64b266",
+    "merged.pt": "3861cc0c8a9f01bc44b950bef787b3d37e569bb11262213293fadacd21471ffc",
+    "bit_prior.npy": "6fc1d0c8754b0241c5850e9d3e2cc96fd52016234c1043506e7a38173d2736af"
+  },
+  "expected_preparation_receipt_sha256": "e9238d5b78b4b64ebc6db9fdb3dda63e28363512887612634b3daf770b72702c",
+  "independent_source_review": "Codex reviewed Claude ranker and matched authenticated completed test notebook sources",
+  "training_kernel": "develuse/casmi26-full-own-fp-training-20261205/2",
+  "gpu": false,
+  "official_submission": false,
+  "holdout_policy": "One evaluation after ranker freeze; no automatic retry after uncertain holdout access",
+  "changed_algorithm": false,
+  "environment_delta": "Exact input/source preflight, CPU/pandas check, optree dependency link only"
+}
