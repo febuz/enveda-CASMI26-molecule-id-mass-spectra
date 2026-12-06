@@ -435,3 +435,18 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * The epoch-10 ETA moves to about 23:00 UTC.
   * **A6000.** v2_embed is done. While v2_pool runs on CPU (GPU0 idle), dreams_embed was started on GPU0 at 17:07 UTC
     through worker.sh (lock taken). u2_scores follows on the same GPU, which has room.
+
+* *V39aa Kaggle output checked, 06-12 18:44 UTC (Claude; stop conditions a–e of the deploy addendum 15:29 UTC).*
+  Kernel develuse/casmi26-v39aa-v39s-e1s-gate v1 COMPLETE (poller 18:02 UTC). CPU run: driver wall 5,775 s, arm
+  2,497 s, total about 8,385 s (2.3 h) on the visible test (400 molecules / 1,213 spectra). Report
+  ``experiments/arm_deploy_20261206/results/v39aa_check_abcde.json`` (4a77f346).
+
+  * a. arm-order views 0/400 (0.0%): pass. Gate θ 0.013337; test p quantiles min 0.024, so no visible view had p < θ.
+  * b. ``_e5`` recomputed max |Δ| 0.0: pass.
+  * c. the 10 highest-gain features all have their test median inside the dev [p1, p99]: pass.
+  * d. U and S coverage 1.00 / 1.00: pass.
+  * e. E0 vs production top-1 differ in 0/400 views: pass.
+  * Reported: top-1 changed vs V39s 0/400. Ranks 2–25 follow the arm in every view. A reconstruction from the dumped
+    ``prod`` order gives the same top-1 in 400/400 and a different 25-list in 400/400. The metric is MRR@25, so
+    V39aa is a different submission from V39s; on the hidden test the top-1 changes only where p < θ.
+  * submission sha256 09ffd08a; driver audit status passed, degraded 0.
