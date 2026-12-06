@@ -121,3 +121,25 @@ Compare V39x with V39s v1 (submission sha 38f8b8b2) on the dry-run's fused outpu
 
 The top-1 is frozen, so these counts measure only moves at ranks 2–25. No threshold on how far candidates move, and
 nothing that needs labels.
+
+## Erratum to the 23:24 amendment, 6 December 2026, 00:43 UTC
+
+The sentence "Written while the retrieval kernel `casmi26-atlas-fetch-20261205` was still running" is wrong. The kernel's
+`atlas_receipt.json` (read 06-12 00:40 UTC, the first time any fetch output was opened) records `finished_utc`
+2026-12-05T23:18:50Z, five minutes before the amendment. What was true at 23:24 UTC, and still is:
+* no fetch output had been downloaded or opened (the log download had hit a Kaggle 429);
+* no atlas similarity had been computed on any molecule; the first was computed by `casmi26-v39x-atlas-dryrun`, pushed 23:40 UTC.
+
+The top-1 freeze is derived from the V39w dry-run output only. It does not depend on any atlas content, so the rule stands.
+
+## Slot rule applied, 6 December 2026, 00:43 UTC
+
+Dry-run `casmi26-v39x-atlas-dryrun` v1 (COMPLETE 00:16 UTC), read after the slot rule above was written:
+* `submission.main.csv` sha256 `38f8b8b2…` = V39s v1: execution check (a) passes at dry-run level;
+* fused `submission.csv` sha256 `672c79ce76a1f7bc5e2d83407c9954432a31fa6d584f5d0aed443c7b79461f96`, not byte-identical to V39s;
+* 391 of 400 molecules have a changed 25-candidate order (threshold 40); 9 abstain (no served adduct); top-1 moved in 0;
+  candidate sets identical; median 19 of 25 slots moved;
+* atlas audit: 9,463 of 9,775 candidates scored (ICEBERG 9,463, GLACIER 9,451), `atlas_top1_differs` 159 (descriptive, frozen).
+
+Result: **the slot is used**, after execution check (b) on the live kernel `casmi26-v39x-v39s-atlas-fusion` (fused sha must equal
+`672c79ce…`), a claim, 10 minutes and the canonical guard.
