@@ -71,6 +71,8 @@ st = d.filter(pl.col('_r0') == 1).select('_group', pl.when(pl.col('dmax') < 0.7)
                                           .then(pl.lit('lock_c1')).otherwise(pl.lit('lock_c23')).alias('stratum'))
 uni = pl.scan_parquet(sorted(glob.glob(f'{E5F}/*_universe.parquet'))).select(pl.col('gid').alias('_group'), 'key', 'cls', 'cohort').unique().collect()
 uni = uni.join(st, on='_group', how='left').with_columns(pl.col('stratum').fill_null('unlocked'))   # views without rows: no lock
+if not os.environ.get('EARMS_SMOKE'):
+    uni.write_parquet(OUT / 'views_universe.parquet')   # for addover.py
 if os.environ.get('EARMS_SMOKE'):   # code-path smoke only: R3TRAIN split into pseudo cohorts; R3DEV/FRESHDEV are never touched
     ps = lambda c: pl.when(pl.col('key').hash(7) % 5 == 0).then(pl.lit('R3DEV')).when(pl.col('key').hash(7) % 5 == 1).then(pl.lit('FRESHDEV')).otherwise(pl.lit('R3TRAIN'))
     d = d.filter(pl.col('cohort') == 'R3TRAIN').with_columns(ps('key').alias('cohort'))
@@ -251,6 +253,8 @@ for arm in ARMS:
         A['gate']['R3DEV_vs_E0'] = stats(gated(xdv, Vdv, gate.predict(X(Vdv)), th), v0['R3DEV'], 'R3DEV')
         A['gate']['FRESHDEV_vs_E0'] = stats(gated(xfd, Vfd, gate.predict(X(Vfd)), th), v0['FRESHDEV'], 'FRESHDEV')
         A['gate']['gated_views'] = {'R3DEV': int((gate.predict(X(Vdv)) < th).sum()), 'FRESHDEV': int((gate.predict(X(Vfd)) < th).sum())}
+        for nm, (xx, VV) in (('r3dev', (xdv, Vdv)), ('freshdev', (xfd, Vfd))):   # per-view gated result, for the add-over rule (addover.py)
+            gated(xx, VV, gate.predict(X(VV)), th).write_parquet(OUT / f'{nm}_gated_views_{arm}.parquet')
     log(stage='gate', arm=arm, theta=A['gate']['theta'], dev=A['gate'].get('R3DEV_vs_E0', {}).get('delta'), fd=A['gate'].get('FRESHDEV_vs_E0', {}).get('delta'))
     res['arms'][arm] = A
 res['seconds'] = round(time.monotonic() - T0, 1); res['pandas_imported'] = 'pandas' in sys.modules
