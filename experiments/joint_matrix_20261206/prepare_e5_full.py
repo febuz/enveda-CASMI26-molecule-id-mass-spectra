@@ -6,7 +6,7 @@ This is C1's prepare.py (archive/2026-12-05/experiments/c1_residual_20261201/pre
 2. it also processes the FRESHDEV T9 panels (runs/s1v7/panels/panels_FRESHDEV_p*): cohort 'FRESHDEV', no CAS9 sidecar
    (cas9_bi/cas9_jepa null), no manifest join (all FRESHDEV identities are in exclusions 0c1b5b28);
 3. it writes to a new --out (never C1's directory);
-4. part files are prefixed with the set name.
+4. part files are prefixed with the set name; 5. resume: parts are written atomically and existing parts are skipped.
 R3HOLD stays closed exactly as in C1. This is explicitly NOT a claim of production-panel numeric parity.
 """
 from __future__ import annotations
@@ -104,8 +104,8 @@ def main():
     parts = [('r3', p) for p in sorted((r3/'panels').glob('p*'))] + [('FRESHDEV', p) for p in sorted(s1v7.glob('panels_FRESHDEV_p*'))]
     for set_name, part in parts:
         result_path = args.out/(set_name+'_'+part.name+'.parquet')
-        if result_path.exists():
-            raise RuntimeError('Refusing to overwrite an existing reconstruction: '+str(result_path))
+        if result_path.exists():   # resume (owner 06-12): part files are written atomically, so an existing one is complete
+            log(stage='part_skip_existing', part=set_name+'_'+part.name); continue
         frames = []
         for panel in sorted((part/'panels').glob('*.parquet')):
             digest = sha(panel)
@@ -148,7 +148,7 @@ def main():
         frame = frame.select([pl.col('gid').alias('_group')] + idc[1:] + num)
         before = frame.height
         frame = frame.sort(['_group', 'baseline', 'cand_key'], descending=[False, True, False], maintain_order=True).unique(subset=['_group', 'cand_key'], keep='first', maintain_order=True)
-        frame.write_parquet(result_path)
+        frame.write_parquet(str(result_path)+'.tmp'); os.replace(str(result_path)+'.tmp', result_path)
         log(stage='part', part=part.name, rows=frame.height, duplicate_candidates_removed=before-frame.height, groups=frame['_group'].n_unique())
     report = {'status': 'exploratory_frozen_recipe_reconstruction_full_features', 'sets': ['r3 (R3TRAIN, R3DEV; R3HOLD closed)', 'FRESHDEV T9'], 'base_code': 'c1 prepare.py 95ac464d', 'production_panel_parity': False, 'holdout_opened': False,
               'prior': prior, 'ranker_hashes': hashes, 'source_files': records, 'seconds': time.monotonic()-start,

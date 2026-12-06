@@ -32,8 +32,12 @@ R3 = '/mnt/pmem1/casmi26/runs/r3/panels'
 import torch
 torch.cuda.set_per_process_memory_fraction(float(os.environ.get('UMS_MEM_FRAC', '0.15')), 0)   # an OOM hits this scorer, never the v2 training on the same GPU
 sys.argv = [sys.argv[0], str(OUT / '_pool_unused'), HEAD]
-sys.path.insert(0, UMS_SRC)
-import ums_pool_test as UPT                       # loads the head on UPT.DEV; main() not run (guarded)
+# v1 (default): ums_pool_test.py with the frozen-UltraMS embeddings. v2: UMS_POOL_SRC=.../src_v2 UMS_POOL_MOD=ums_pool_test_v2
+# UMS_EMB_DIR=.../emb_v2 HEAD=ft_epXX.pt (its 'head' entry), UMS_TAG=u2, UMS_MODEL_ID=ultrams_uhead_v2_epXX.
+TAG = os.environ.get('UMS_TAG', 'u'); MODEL_ID = os.environ.get('UMS_MODEL_ID', 'ultrams_uhead_v1_ep04')
+sys.path.insert(0, UMS_SRC); sys.path.insert(0, os.environ.get('UMS_POOL_SRC', UMS_SRC))
+import importlib
+UPT = importlib.import_module(os.environ.get('UMS_POOL_MOD', 'ums_pool_test'))   # loads the head on UPT.DEV; main() not run (guarded)
 import numpy as np, polars as pl
 
 
@@ -66,20 +70,20 @@ for a, b in zip(bounds[:-1], bounds[1:]):
         Zu, wu = qu[q]
         score[a:b] = (EM[ci[a:b]] @ Zu.T) @ wu
 avail = np.isfinite(score)
-np.save(OUT / 'u_r3_score_rows.npy', score)        # raw row-aligned scores first, so a later failure loses nothing
+np.save(OUT / f'{TAG}_score_rows.npy', score)        # raw row-aligned scores first, so a later failure loses nothing
 res = cand.with_columns(
-    pl.lit('ultrams_uhead_v1_ep04').alias('model_id'), pl.lit(sha(HEAD)).alias('checkpoint_sha256'),
-    pl.lit(sha(Path(UPT.__file__))).alias('source_sha256'), pl.lit('u_cos_w').alias('score_name'),
+    pl.lit(MODEL_ID).alias('model_id'), pl.lit(sha(HEAD)).alias('checkpoint_sha256'),
+    pl.lit(sha(Path(UPT.__file__))).alias('source_sha256'), pl.lit(TAG + '_cos_w').alias('score_name'),
     pl.Series('score', score, dtype=pl.Float64).fill_nan(None), pl.Series('available', avail)).with_columns(
     pl.when(pl.col('available')).then(pl.lit(None, dtype=pl.String)).otherwise(pl.lit('no usable UltraMS query vector')).alias('missing_reason'))
 for n in SETS:
-    res.filter(pl.col('set') == n).drop('set').write_parquet(OUT / f'scores_long_u_{n}.parquet')
-meta = {'what': 'UltraMS U-head v1 ep04 scores on r3 panels (label-free)', 'rows': res.height,
+    res.filter(pl.col('set') == n).drop('set').write_parquet(OUT / f'scores_long_{TAG}_{n}.parquet')
+meta = {'what': f'UltraMS {MODEL_ID} scores on r3 + FRESHDEV T9 panels (label-free)', 'rows': res.height,
         'queries': int(cand['mid'].n_unique()), 'queries_with_vectors': len(qu), 'available_rows': int(avail.sum()),
         'unique_smiles': len(smis), 'head_sha256': sha(HEAD), 'ums_pool_test_sha256': sha(Path(UPT.__file__)),
         'script_sha256': sha(__file__), 'groups_files_sha256': {Path(f).name: sha(f) for f in gfiles},
-        'output_sha256': {n: sha(OUT / f'scores_long_u_{n}.parquet') for n in SETS},
+        'output_sha256': {n: sha(OUT / f'scores_long_{TAG}_{n}.parquet') for n in SETS}, 'model_id': MODEL_ID,
         'per_set': {n: {'rows': int((cand['set'] == n).sum()), 'available': int(avail[(cand['set'] == n).to_numpy()].sum())} for n in SETS}, 'device': str(UPT.DEV),
         'pandas_imported': 'pandas' in sys.modules, 'seconds': round(time.monotonic() - T0, 1)}
-(OUT / 'scores_long_u.json').write_text(json.dumps(meta, indent=1))
+(OUT / f'scores_long_{TAG}.json').write_text(json.dumps(meta, indent=1))
 print(json.dumps(meta), flush=True)
