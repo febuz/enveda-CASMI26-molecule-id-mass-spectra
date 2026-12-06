@@ -105,3 +105,20 @@ Written before any epoch result. The single-GPU run (batch 1,024) was stopped du
   * rank 0 takes 666 random + 664 hard;
   * rank 1 takes 358 random + 360 hard.
 * The global batch stays 2,048.
+
+## Addendum, 6 December 2026, 10:10 UTC: A5000 hardware fault; pre-registered single-GPU fallback (no epoch result exists)
+* The DDP relaunch at split 0.65/0.35 never reached a training step.
+* At 10:05:50 UTC the kernel logged, for the A5000 (PCI af:00):
+  * NVRM **Xid 154**, "GPU Reset Required";
+  * then **Xid 119**, GSP RPC timeouts, at 10:06:35 and 10:07:20.
+* Both ranks then failed in NCCL with "Cuda failure 'initialization error'". `nvidia-smi` shows GPU1 as `ERR!`. GPU0 (A6000)
+  passes a CUDA smoke test.
+* This is a device fault, not a result. The log is kept at `runs/ft_v2_ddp065_xid154/`.
+* GPU1 needs a reset (root) or a reboot. That is the owner's call; Claude does not reset hardware.
+* **As pre-registered (09:51 fallback):**
+  * v2 runs single-GPU on the A6000 at BS 1024 with `src_v2/ums_ft_train.py`, NUMA node 0;
+  * started 10:08 UTC, into `runs/ft_v2/`;
+  * schedule, seed, gates and selection rule are unchanged.
+* The negatives are now per batch of 1024 (the 08:32 addendum). The v2-vs-v1 rule still decides.
+* FraGNNet training (planned for the A5000) is held until GPU1 is back. Its watcher has been stopped so it cannot start
+  on a faulted device.
