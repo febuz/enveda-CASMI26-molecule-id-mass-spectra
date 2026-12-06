@@ -1,0 +1,24 @@
+{
+  "scope": "Label oracle on reused reconstructed E5 R3DEV, no production parity or achieved predictor",
+  "source_sha256": "2b6cd04bef568d36c82e76144dd9fe5f839c4c22c4a2fff56f5086fd753b7f76",
+  "constraint": "top2 and candidate positions26+ fixed; only positions3-25 may permute",
+  "queries": 750,
+  "baseline_mrr25": 0.5067858231199609,
+  "oracle_mrr25": 0.5497777777777777,
+  "maximum_delta": 0.04299195465781682,
+  "official_score_inference": false,
+  "classes": {
+    "class1": {
+      "queries": 150,
+      "maximum_delta": 0.022123857623857622
+    },
+    "class2": {
+      "queries": 300,
+      "maximum_delta": 0.039959365740325485
+    },
+    "class3": {
+      "queries": 300,
+      "maximum_delta": 0.056458592092287735
+    }
+  }
+}
