@@ -324,3 +324,22 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     skip review) and needs an independent GO; implementer ≠ reviewer.
   * **Laptop disk:** 16–17 GB free, below the 20 GB rule. The only file I downloaded (the 670 MB failed part) was removed
     again. Kernel outputs go to node2.
+
+* *GPU status and re-planning, 06-12 15:45 UTC (Claude).*
+
+  * **v2 (A6000)** finished 4 epochs (resumable single-GPU run):
+
+    * dev_sel formula-MRR: v1 baseline (epoch 0) 0.7695; v2 epochs 1–4: 0.7569, 0.7560, 0.7638, 0.7633;
+    * train/val gap 16.4% → 18.4% (overfitting);
+    * selected epoch 3 (selection rule).
+
+    The pre-registered decision is the pool test (v2 replaces v1 only if LR_AU is higher on ≥ 2 of 3 sets and lower by
+    > 0.005 on none). It runs next: v2_embed (running) → v2_pool → u2_scores, and then E2 (S3 rule) on CPU.
+  * **A5000** fgn_train: epoch 2 of 10, ~45 min per epoch, ETA ≈ 21:30 UTC. The owner saw a 0% sample: those are the
+    ~1-minute validation and sampler recompute pauses at each epoch end (14:29 and 15:16 UTC). Utilisation otherwise
+    80–90%.
+  * **FraGNNet is not deployable on Kaggle in this competition.** DAG preparation (stage 03) took 23,068 s for 200k
+    molecules on node2, about 10 CPU-s per molecule. Even the top-60 test candidates (~24k molecules) would take far
+    beyond the runtime on 4 CPUs, so fgn_infer has no decision path. It is not queued as filler (owner GPU budget rule).
+  * **uhead_v3_hn dropped:** U-head v1 already builds half of every batch from same-formula train groups (hard
+    negatives), and v2's backbone fine-tune does not beat v1 on dev_sel.
