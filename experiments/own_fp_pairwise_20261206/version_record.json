@@ -1,0 +1,12 @@
+{
+  "version": "2026-12-06.own-fp-pairwise-hardneg",
+  "model": "Own FP single/merged BCE+0.25 mass-hard-negative pairwise loss",
+  "status": "PREREGISTERED_CPU_CONTRACTS_PASS",
+  "code_sha256": "e2dfff159a0ed06144cff26482930f579f05e491ae032a6e0b63f48a4803b620",
+  "validation_protocol": "PREREG.rst; TRAIN-role negatives; fixed DEV for selection; no holdout; one Kaggle T4x2 venue; no auto-promote",
+  "local_tested": false,
+  "kaggle_tested": false,
+  "node2_cpu_tested": true,
+  "gpu_used": false,
+  "notes": "New objective variant, own SHA-bound single/merged parents; eight CPU contracts plus full512x6x8 architecture forward/backward pass. GPU run not started at this record."
+}
