@@ -99,7 +99,7 @@ Written before any UltraMS number on any CASMI26 molecule exists. The only measu
 * Codex's separate channel (query vs UltraMS embeddings of ICE/GL-predicted spectra, `ultrams-cpu-bridge-20261206`) is not
   covered by this gate. It needs its own pre-registration.
 
-## Addendum, 6 December 2026, 01:10 UTC (engineering only; still no trained head, no pool score)
+## Addendum, 6 December 2026, 01:08 UTC (engineering only; still no trained head, no pool score)
 * **Transformers version.** node2's global environment has transformers 5.12.1, while the package declares `<5`. The same
   2,000 train spectra were embedded on CPU under 5.12.1 and under 4.57.6: minimum cosine 0.99999964. The row-aligned
   table made under 5.12.1 therefore stands. On Kaggle the wheel is installed with `--no-deps` and the image's own
