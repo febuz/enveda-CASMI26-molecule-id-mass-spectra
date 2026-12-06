@@ -75,3 +75,24 @@ LB probe of the best panel configuration), or once there is a mechanism-based re
 * FRESHDEV, the panel with fresh identities that is closest in kind to the test, favours a small λ: 0.3 gives +0.0017 with
   lo90 > 0, and λ 1.0 gives −0.0008.
 * The panels disagree in direction. V39z's LB result (λ 0.6) is the first real-test reading on this axis.
+
+## L2 provenance check (6 December 2026, 08:41 UTC)
+Sources read:
+* HF `dsadd4/UltraMS-Search` (sha 669ac09d; Apache-2.0; files `model.pt`, README). The card names no training data.
+* `docs/model-selection.md` (GitHub Dsadd4/UltraMS): "Spectrum-to-spectrum contrastive training for the UltraAtlas search model".
+* Package README: "MSnLib, SpectraVerse, MassSpecGym and MoNA support downstream benchmarks, task-specific contrastive training and
+  UltraAtlas reference spectra."
+
+What follows:
+* The Search projection is trained on labelled public libraries from that list. The exact training set and split are not stated,
+  and the Search training code is not released.
+* No NIST is named, but the lineage is not documented to the level `excluded_by_documented_lineage` requires.
+* Contrastive training on MassSpecGym, MSnLib or MoNA identities would also expose labels of identities that may sit in our dev
+  panels.
+
+Result under the rule above: **L2 is blocked by the source rule** (a mechanism-based reason, not a drop), until one of two things
+happens:
+* the authors state the Search training set; or
+* the owner grants an explicit exception with a retrieval code, as for the ICEBERG atlas.
+
+The question to the authors is not sent without the owner's approval.
