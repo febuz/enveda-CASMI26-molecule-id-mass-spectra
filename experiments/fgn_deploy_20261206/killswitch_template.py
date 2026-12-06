@@ -1,6 +1,7 @@
 """FraGNNet offline kill-switch on Kaggle CPU (Claude, 06-12; PREREG E1SF addendum, deploy conditions).
 
-1. Extract develuse/casmi26-fgn-env-20261206 (sha256 checked against its receipt) to /tmp/fgn.
+1. Extract the env dataset (develuse/casmi26-fgn-env-p-20261206 parts, or the single-tar casmi26-fgn-env-20261206)
+   to /tmp/fgn, streaming; sha256 of the tarball checked against its receipt.
 2. In a separate Python 3.10 process (Kaggle's own torch untouched): import torch, dgl, rdkit, fragnnet; report versions.
 3. Rebuild DAGs for 50 dev SMILES and compare (nodes, edges) with node2's meta_info (embedded below).
 4. Throughput: the 600-SMILES FRESHDEV benchmark sample with Pool(nproc) -> molecules/s on this Kaggle CPU.
@@ -10,17 +11,33 @@ import hashlib, json, os, subprocess, sys, tarfile, time
 T0 = time.monotonic()
 REF = __REF__          # [[smiles, nodes, edges], ...] from node2 dev_k20/meta_info.json
 BENCH = __BENCH__      # 600 SMILES, fd_top25_sample600.txt (seed 0)
-DS = [p for p in ('/kaggle/input/casmi26-fgn-env-20261206', '/kaggle/input/datasets/develuse/casmi26-fgn-env-20261206') if os.path.isdir(p)]
+DS = [p for n in ('casmi26-fgn-env-p-20261206', 'casmi26-fgn-env-20261206')
+      for p in (f'/kaggle/input/{n}', f'/kaggle/input/datasets/develuse/{n}') if os.path.isdir(p)]
 assert DS, os.listdir('/kaggle/input'); DS = DS[0]
-rec = json.load(open(f'{DS}/receipt.json')); tgz = f'{DS}/fgn_env.tar.gz'
-h = hashlib.sha256()
-with open(tgz, 'rb') as f:
-    for b in iter(lambda: f.read(1 << 24), b''):
-        h.update(b)
-out = {'sha_ok': h.hexdigest() == rec['tar_sha256'], 'nproc': os.cpu_count(), 'affinity': len(os.sched_getaffinity(0))}
-t = time.monotonic(); os.makedirs('/tmp/fgn', exist_ok=True)
-with tarfile.open(tgz) as tf:
+rec = json.load(open(f'{DS}/receipt.json'))
+# one tar.gz, or its split parts fgn_env.partNN (Kaggle unpacks uploaded archives, so the parts carry no archive suffix)
+PARTS = [f'{DS}/fgn_env.tar.gz'] if os.path.exists(f'{DS}/fgn_env.tar.gz') else sorted(
+    f'{DS}/{f}' for f in os.listdir(DS) if f.startswith('fgn_env.part'))
+
+
+class Cat:  # the parts read in order as one stream, hashed on the way
+    def __init__(self, files): self.f, self.h, self.cur = list(files), hashlib.sha256(), None
+    def read(self, n=-1):
+        while True:
+            if self.cur is None:
+                if not self.f: return b''
+                self.cur = open(self.f.pop(0), 'rb')
+            b = self.cur.read(n if n and n > 0 else 1 << 24)
+            if b: self.h.update(b); return b
+            self.cur.close(); self.cur = None
+
+
+out = {'nproc': os.cpu_count(), 'affinity': len(os.sched_getaffinity(0)), 'parts': len(PARTS)}
+t = time.monotonic(); os.makedirs('/tmp/fgn', exist_ok=True); src = Cat(PARTS)
+with tarfile.open(fileobj=src, mode='r|gz') as tf:
     tf.extractall('/tmp/fgn')
+while src.read(1 << 24): pass  # hash any trailing bytes
+out['sha_ok'] = src.h.hexdigest() == rec['tar_sha256']
 out['extract_s'] = round(time.monotonic() - t, 1)
 PY = '/tmp/fgn/uvpython/cpython-3.10-linux-x86_64-gnu/bin/python3.10'
 ENV = dict(os.environ, PYTHONPATH='/tmp/fgn/fragnnet_src', CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
