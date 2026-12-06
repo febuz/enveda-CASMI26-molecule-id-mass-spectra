@@ -29,15 +29,17 @@ def audit_inputs():
             context=(r['smiles'],r['ionization'],r['instrument']);by_key[r['inchikey']].add(context);lookup[context]=r
         ambiguous[m]={k for k,v in by_key.items() if len(v)>1};maps[m]=lookup;key_lookup[m]=by_key
         context_counts[m]={'tsv_rows':len(tab),'unique_hdf5_identity_keys':len(by_key),'keys_with_multiple_contexts':len(ambiguous[m])}
-    records=[];spectra_needed=set();pred_needed=set()
+    records=[];spectra_needed=set();pred_needed=set();excluded=[]
     with h5py.File(pilot/'pred_run/preds.hdf5','r') as hi,h5py.File(pilot/'pred_glacier/preds.hdf5','r') as hg:
         h5={'ice':hi,'gl':hg}
         for mid in sorted(set(q['ice'])&set(q['gl'])):
             qi=q['ice'][mid];qg=q['gl'][mid];g=groups.get(mid)
             if g is None or g['key'] in msg:continue
-            if qi['rows']!=qg['rows'] or qi['adduct']!=qg['adduct'] or qi['fam']!=qg['fam']:raise ValueError('Query contexts differ')
+            if qi['rows']!=qg['rows'] or qi['adduct']!=qg['adduct'] or qi['fam']!=qg['fam']:
+                excluded.append({'mid':mid,'key':g['key'],'reason':'query_context_differs'});continue
             c=candidates['ice'].get('FRESHDEV|'+mid,[]);cg=candidates['gl'].get('FRESHDEV|'+mid,[])
-            if [(x['smiles'],x['score']) for x in c]!=[(x['smiles'],x['score']) for x in cg]:raise ValueError('Candidate pools differ')
+            if [(x['smiles'],x['score']) for x in c]!=[(x['smiles'],x['score']) for x in cg]:
+                excluded.append({'mid':mid,'key':g['key'],'reason':'candidate_pools_differ'});continue
             good=0;bad=defaultdict(int)
             for row in c:
                 for model in ('ice','gl'):
@@ -61,6 +63,7 @@ def audit_inputs():
         'source_sha256':digest(__file__),'input_sha256':{f:digest(pilot/f) for f in files},
         'group_sha256':{f:digest(a.root/'src'/f) for f in ['groups_eval0.parquet','groups_eval1.parquet']},
         'cached_context_inventory':context_counts,'queries':len(records),'identities':len({r['key'] for r in records}),
+        'non_msg_common_mid_denominator':len(records)+len(excluded),'excluded_unpaired_queries':excluded,
         'candidate_rows':sum(r['candidates'] for r in records),'valid_model_candidate_pairs':sum(r['valid_model_candidate_pairs'] for r in records),
         'unique_prediction_contexts':len(pred_needed),'query_spectra':len(spectra_needed),'records':records,
         'labels_used':False,'model_fit':False,'model_forward':False,'gpu_used':False,'official_gain_measured':False,

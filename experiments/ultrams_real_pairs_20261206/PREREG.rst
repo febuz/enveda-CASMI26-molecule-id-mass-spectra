@@ -44,3 +44,10 @@ is geen volledige canonieke blootstellingsaudit; UltraMS-pretraining-
 overlap onbekend; kleine positieve-moduscohort; geen bewijs voor negatieve
 ionen of algemene scorewinst. Uitvoering node2 CPU, max8Torch-threads,
 harde looptijdlimiet3600s en hervatbare embeddings. Geen datasets op laptop.
+
+Auditverduidelijking vóór enige kwaliteitsscore: gemeenschappelijk betekent
+identieke meetrijen, adduct, instrumentfamilie en kandidaatpool, niet alleen
+een identiek mid. De eerste audit stopte terecht op afwijkende contexten.
+Deze onvergelijkbare gevallen blijven met reden in de auditnoemer zichtbaar;
+ze worden niet samengevoegd of gebruikt voor de gepaarde kwaliteitstoets.
+Dit is labelblinde inputselectie, geen selectie op modeluitkomsten.
