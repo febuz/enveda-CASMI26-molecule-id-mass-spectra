@@ -592,3 +592,16 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     stopped; it would have restarted on GPU1.
   * The A5000 is free for the MIST/JESTR channels. A third stall on the A6000 would point to code or data rather than
     the board.
+
+* **Role swap** (owner, about 20:10 UTC): Claude takes over Codex's daily stream (#19, PR #103/#90, MetaCyc, BIO5-J4);
+  Codex reviews Claude's competition stream.
+
+  * Package: ``docs/HANDOVER_CLAUDE_TO_CODEX_REVIEW_2026-12-06.md`` (953c4b7), bus 1873, #61.
+  * The owner chose (AskUserQuestion) to put Codex's daemon ``eu.ehmac.casmi26.daily-research`` into review mode.
+    ``WORKER_PROMPT.txt`` in ``CASMI2026_daily/experiments/daily_cycle_20261201/`` was replaced by the review prompt,
+    copied here as ``docs/CODEX_REVIEW_MODE_PROMPT_2026-12-06.txt``. The original is kept as
+    ``WORKER_PROMPT.worker_mode_20261206.txt``.
+  * Controller code, schedule and gates are unchanged. Each phase run is now a review round with submission_refs [].
+  * Today research (2/2) and release (8/8) are used up. The next round is paper attempt 2, after about 20:37 UTC.
+    R1 (V39aa) comes first.
+  * V39aa stays with Claude, the builder, under the owner GO.
