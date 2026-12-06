@@ -97,3 +97,11 @@ Written before any epoch result. The single-GPU run (batch 1,024) was stopped du
   form. Either change is recorded before any epoch result.
 * **FraGNNet** training waits until this run ends, then starts on the A5000. A watcher on node2 checks that the preparation
   stage has finished and that no v2 training process remains.
+
+## Addendum, 6 December 2026, 09:51 UTC (no epoch result exists)
+* The NVLink DDP run at split 0.6/0.4 logged epoch 0 (0.7695, unchanged), then ran out of GPU memory on rank 1 (A5000, 22.5 of 23.5 GB)
+  at the first training step.
+* As pre-registered, the split is now 0.65/0.35 (`UMS_SPLIT`):
+  * rank 0 takes 666 random + 664 hard;
+  * rank 1 takes 358 random + 360 hard.
+* The global batch stays 2,048.
