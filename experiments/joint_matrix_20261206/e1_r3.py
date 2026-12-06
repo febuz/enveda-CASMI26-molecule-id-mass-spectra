@@ -112,27 +112,29 @@ def stats(tabs, a, b, B=2000):
     cls_ = t['cls'].to_numpy(); ki = np.array([kidx[k] for k in t['key'].to_list()]); dlt = (t['rr'] - t['rr_b']).to_numpy()
     def mix(w_counts):   # per-class mean deltas for identity weights w_counts (len keys)
         w = w_counts[ki]; res = {}
-        for c in ('class1', 'class2', 'class3'):
-            m = cls_ == c; res[c] = float((w[m] * dlt[m]).sum() / max(w[m].sum(), 1e-12))
-        res['S1'] = sum(MIX['S1'][c] * res[c] for c in MIX['S1'])
+        for c in ('class1', 'class2', 'class3'):   # a class absent from the cohort (FRESHDEV has no class1) gives None
+            m = cls_ == c; res[c] = float((w[m] * dlt[m]).sum() / max(w[m].sum(), 1e-12)) if m.any() else None
+        res['S1'] = sum(MIX['S1'][c] * res[c] for c in MIX['S1']) if all(res[c] is not None for c in MIX['S1']) else None
+        res['mean_c2_c3'] = (res['class2'] + res['class3']) / 2 if res['class2'] is not None and res['class3'] is not None else None
         res['S2'] = float((w * dlt).sum() / w.sum())
         return res
     point = mix(np.ones(len(keys))); rng = np.random.default_rng(20261206); boots = []
     for _ in range(B):
         boots.append(mix(np.bincount(rng.integers(0, len(keys), len(keys)), minlength=len(keys)).astype(float)))
-    ci = {k: [round(float(np.percentile([x[k] for x in boots], 5)), 4), round(float(np.percentile([x[k] for x in boots], 95)), 4)] for k in point}
+    ci = {k: [round(float(np.percentile([x[k] for x in boots], 5)), 4), round(float(np.percentile([x[k] for x in boots], 95)), 4)] for k in point if point[k] is not None}
     c1ok = t.filter((pl.col('cls') == 'class1') & pl.col('ok_b').fill_null(False))
     flips = int((c1ok['top1'] != c1ok['top1_b']).sum())
-    return {'delta': {k: round(v, 4) for k, v in point.items()}, 'ci90': ci,
+    return {'delta': {k: (round(v, 4) if v is not None else None) for k, v in point.items()}, 'ci90': ci,
             'class1_correct_top1_changed': [flips, c1ok.height, round(flips / max(c1ok.height, 1), 4)],
-            'class1_noninferior': bool(point['class1'] >= -0.002 and flips <= 0.01 * max(c1ok.height, 1))}
+            'class1_noninferior': None if point['class1'] is None else bool(point['class1'] >= -0.002 and flips <= 0.01 * max(c1ok.height, 1))}
 
 
 def levels(tabs):
     o = {}
     for n, t in tabs.items():
         per = t.group_by('cls').agg(pl.col('rr').mean()).sort('cls'); pc = dict(zip(per['cls'].to_list(), per['rr'].to_list()))
-        o[n] = {**{c: round(v, 4) for c, v in pc.items()}, 'S1': round(sum(MIX['S1'][c] * pc[c] for c in MIX['S1']), 4), 'S2': round(float(t['rr'].mean()), 4)}
+        s1 = round(sum(MIX['S1'][c] * pc[c] for c in MIX['S1']), 4) if all(c in pc for c in MIX['S1']) else None
+        o[n] = {**{c: round(v, 4) for c, v in pc.items()}, 'S1': s1, 'S2': round(float(t['rr'].mean()), 4)}
     return o
 
 
