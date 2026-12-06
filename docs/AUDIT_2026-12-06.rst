@@ -532,3 +532,16 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   Built in: ``run_fit_resumable.py`` registers ``faulthandler`` on SIGUSR1, and ``gpu_queue/fgn_watchdog.sh``
   (running) does the following when there is no progress for 20 min: stack dump, stop, restart from the newest
   checkpoint, at most 3 times.
+
+* *FraGNNet Kaggle kill-switch passed, 06-12 19:01 UTC (Claude; PREREG E1SF deploy conditions).* Kernel
+  develuse/casmi26-fgn-killswitch v1 (CPU, no internet, dataset casmi26-fgn-env-p-20261206) COMPLETE. Result
+  ``experiments/fgn_deploy_20261206/killswitch_result.json``:
+
+  * The four parts stream to the tarball: sha_ok true; extract 61 s; child Python 3.10.21 with torch 2.4.1+cu121, dgl
+    1.1.3 and rdkit 2023.09.5 alongside Kaggle's own torch.
+  * DAG equality with node2: **50/50** dev SMILES identical (nodes, edges).
+  * Throughput on Kaggle's 4 vCPUs: **0.894 mol/s** (600 FRESHDEV SMILES, 672 s; CPU-s mean 4.32, median 0.80; 9/600
+    without a DAG).
+  * Budget for the hidden test, about 8,000 top-20 candidates: about 2.5 h of DAGs, plus V39aa's measured 2.3 h, plus
+    FraGNNet inference, so under 9 h. The hard DAG deadline of 25,000 s stays as the guard.
+  * Remaining E1SF conditions: the dev read (training resumes; then DAG prep and inference), then add-over vs E1S.
