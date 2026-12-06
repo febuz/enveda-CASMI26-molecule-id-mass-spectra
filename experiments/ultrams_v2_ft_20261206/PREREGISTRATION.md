@@ -78,3 +78,22 @@ or scored.
 * With 1,000,000 samples per epoch, that is 1,953 steps per epoch.
 * `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
 * Nothing else changes.
+
+## Addendum, 6 December 2026, 08:42 UTC: NVLink DDP (owner: "Plan de UltraMS runs beter zodat we de nvlink brug benutten")
+Written before any epoch result. The single-GPU run (batch 1,024) was stopped during data setup; it had logged no step.
+* **Hardware.** Training now uses both node2 GPUs: A6000 rank 0 and A5000 rank 1, NV4 NVLink.
+  * Settings: `nvlink_env.sh`, NCCL peer-to-peer only over NVLink, each rank pinned to its GPU's CPU socket.
+  * Script: `src/ums_ft_train_ddp.py`, run with `torchrun --nproc_per_node=2`.
+* **Batch.** This restores the pre-registered global batch of 2,048 (1,024 random + 1,024 hard-isomer).
+  * Split 0.6/0.4: rank 0 takes 614 + 616, rank 1 takes 410 + 408 (whole quadruples).
+* **Negatives stay global.**
+  * Spectrum embeddings and FP logits are all-gathered over NVLink (differentiable).
+  * Every rank computes the identical global loss.
+  * Trainable gradients are all-reduced and divided by the world size, which equals the single-device gradient of the
+    2,048-batch loss.
+* **Unchanged:** the model, data, loss, learning rates, schedule (1,000,000 samples per epoch, now 976 steps per epoch, 4 epochs),
+  seed, epoch selection, gates and the Kaggle path.
+* **If the A5000 runs out of memory**, the split becomes 0.65/0.35. If that also fails, the run reverts to the single-GPU batch-1,024
+  form. Either change is recorded before any epoch result.
+* **FraGNNet** training waits until this run ends, then starts on the A5000. A watcher on node2 checks that the preparation
+  stage has finished and that no v2 training process remains.
