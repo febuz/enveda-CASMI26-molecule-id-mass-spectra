@@ -1,4 +1,4 @@
-# UltraMS proof: results (Claude, 6 December 2026, 02:2x UTC; rules in PREREGISTRATION.md)
+# UltraMS proof: results (Claude, 6 December 2026, 02:16 UTC; rules in PREREGISTRATION.md)
 
 ## U-head training (`results/epochs.json`, `results/selected.json`)
 * Embeddings: 2,440,569 of 2,539,608 train rows usable (96%); 1,466,693 + 973,876 in the two shards.
