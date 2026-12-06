@@ -79,7 +79,7 @@ or scored.
 * `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`.
 * Nothing else changes.
 
-## Addendum, 6 December 2026, 08:42 UTC: NVLink DDP (owner: "Plan de UltraMS runs beter zodat we de nvlink brug benutten")
+## Addendum, 6 December 2026, 08:36 UTC: NVLink DDP (owner: "Plan de UltraMS runs beter zodat we de nvlink brug benutten")
 Written before any epoch result. The single-GPU run (batch 1,024) was stopped during data setup; it had logged no step.
 * **Hardware.** Training now uses both node2 GPUs: A6000 rank 0 and A5000 rank 1, NV4 NVLink.
   * Settings: `nvlink_env.sh`, NCCL peer-to-peer only over NVLink, each rank pinned to its GPU's CPU socket.
