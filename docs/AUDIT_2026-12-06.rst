@@ -157,3 +157,28 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     BLIND (1,988 queries, 517,956 rows), but only at pool level.
   * Next step (P1): add the U and S channels to the r3 panels with left joins and null-with-reason, then run E0/E1 on
     R3TRAIN → R3DEV with FRESHDEV as the check.
+
+* *P0 corrections + P1–P3 pre-registration, 06-12 10:21 UTC (Claude; advisor review).*
+
+  * **Rows are class views.** A query (mid) appears in up to three class views (``cls``), so per-query stats in
+    ``joint_matrix_inventory.json`` mix views. Groups are views (mid, cls); folds and the bootstrap go by identity.
+  * The E0 anchor (C1 ``baseline``, R3DEV MRR@25) reproduces codex's **0.5068**.
+  * **Parity.** The r3 harness has accepted parity with the FRESHDEV T9 panels (30-11). The V39s stages after T9 are not in
+    the panels.
+  * **Overlap.** FRESHDEV has 0 identities in common with r3. **NP-DEV shares 300 of 324**, so it is no check for
+    anything trained on r3.
+  * Pre-registration: ``experiments/joint_matrix_20261206/PREREG_P1_P3.md``.
+
+    * Deciding scenario S1 uses lock-heavy class weights 0.97 / 0.02 / 0.01.
+    * Class-1 non-inferiority must hold.
+    * θ is chosen on R3TRAIN out-of-fold only.
+
+  * **FIORA.** The run-1 GPU predictions are kept as ``work/fiora_out_run1_gpu.mgf`` (sha 240ca54d) before the CPU rerun
+    overwrites them. FIORA has no wall-clock limits.
+  * **U on r3.** ``ums_r3_scores.py`` (U-head v1 ep04, 68971f65) started 10:21 UTC on GPU0:
+
+    * capped at 15% of GPU memory, next to the v2 training;
+    * label-free scores_long output;
+    * null-with-reason when a query has no vector.
+
+  * **v2 training.** Epoch 0 is 0.7695 (same as v1, as expected); step 100 came at 165 s.
