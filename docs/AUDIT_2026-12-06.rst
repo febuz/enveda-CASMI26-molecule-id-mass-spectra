@@ -450,3 +450,48 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     ``prod`` order gives the same top-1 in 400/400 and a different 25-list in 400/400. The metric is MRR@25, so
     V39aa is a different submission from V39s; on the hidden test the top-1 changes only where p < θ.
   * submission sha256 09ffd08a; driver audit status passed, degraded 0.
+
+* *Arm E2 (UltraMS v2 U2 block) read once under S3, 06-12 (Claude; chain_e2.sh, e_arms.py 89c041ec; recorded 18:47 UTC).*
+  Report ``experiments/joint_matrix_20261206/results/e_arms_report_E2.json`` (e3dd9a43). 357 rounds; gate θ 0.029216;
+  arm order in 33/750 R3DEV and 9/600 FRESHDEV views.
+
+  1. R3DEV ΔS3 **+0.077** [0.030, 0.142]: leg 1 met.
+  2. R3DEV class1 **−0.0066** [−0.021, +0.008], 1/103 correct top-1 changed: class-1 non-inferiority (≥ −0.002) not met.
+  3. FRESHDEV ΔS3 **+0.042** [0.012, 0.076].
+  * Pre-registered decision: E2 does not pass legs 1–3, so no slot. (E2 would also need v2 to win the pool test.)
+    Search-free candidates so far: E1U and E2 both miss only on class 1; E1UD (DreaMS) is next.
+
+* *DreaMS channel D computed, 06-12 (Claude; d_knn.py ba981281 = s_knn.py with only the embedding source and output
+  names changed, PREREG addendum channel D 16:36 UTC).* GPU0, 302 s, after dreams_embed (2,539,608 rows; ok mask =
+  [M+H]+ and precursor ≤ 1000).
+
+  * r3: 1,286/1,800 queries have a DreaMS vector (514 outside the domain); 1,356,745/1,804,439 candidate rows available
+    (75.2%); library 493,218 usable rows.
+  * FRESHDEV: 213/300 queries; 200,428/268,923 rows (74.5%).
+  * Reads E1UD and E1SD (LightGBM) started 18:47 UTC; their .ens variants follow after E1S.ens/E1U.ens (one H2O at a time).
+
+* *node2 load and the 95% CPU cap, 06-12 (Claude; owner: "alle processes mogen max 95% gebruiken om het
+  besturingssysteem ruimte te laten, bouw dat in voor alle vervolgtrainingen (beëindig niets om die reden)").*
+
+  * Cause of the slow response at 18:35 UTC: load average 281 on 96 threads, CPU pressure 48%, and both DRAM NUMA nodes
+    almost full (MemFree 1.7 GB / 0.6 GB), so kswapd0/kswapd1 ran at about 84% each. Largest single process: a
+    numerai-signals dashboard builder (42 cores, 115 GB), not started by Claude and not touched.
+  * Built in: ``gpu_queue/cap95.sh``. Every job Claude starts from now on runs in the user slice ``casmi95.slice`` with
+    CPUQuota 9,120% (95% of 96 logical CPUs, all such jobs together) at nice 19 (``CAP95_NICE=0`` for a GPU-feeding
+    main loop). Fallback without the user bus: taskset to 91 of 96 CPUs. Tested: scope in casmi95.slice, nice 19.
+  * Nothing was stopped. Claude's two running nice-0 CPU jobs (the E2 arm and the V39aa check) were reniced to 19,
+    all threads.
+  * Not capped: processes outside Claude's jobs. A machine-wide cap for every knight2 process needs root
+    (``sudo systemctl set-property user-1000.slice CPUQuota=9120%``); left to the owner.
+
+* *FraGNNet env dataset re-uploaded as parts, 06-12 (Claude).* The single 3.25 GB ``fgn_env.tar.gz`` dataset
+  (develuse/casmi26-fgn-env-20261206) stayed 403 / not listed 50 min after upload; Kaggle unpacks uploaded archives.
+  Re-uploaded as develuse/casmi26-fgn-env-p-20261206: four ``fgn_env.partNN`` files (cat in order = the tarball, sha
+  18a5a89d checked on node2). Ready 17:35 UTC; kill-switch kernel develuse/casmi26-fgn-killswitch v1 pushed (reads parts,
+  streaming sha check; 0176101).
+
+* *External-data disclosure, preliminary, 06-12 (owner: "already preliminary publish all sources to the discussion
+  thread").* Paste-ready text ``docs/EXTERNAL_DATA_DISCLOSURE_PRELIMINARY_2026-12-06.md`` (c1bdbe0), built from the
+  draft with the CHECK items resolved conservatively: no licence claims Claude could not verify (NPAtlas, AlphaFill);
+  MetaCyc left out (codex: diagnostic only, rights unresolved); DreaMS, FraGNNet, FIORA, MSnLib and H2O added. Claude has
+  no browser or API route to post on Kaggle discussions; the owner posts it.

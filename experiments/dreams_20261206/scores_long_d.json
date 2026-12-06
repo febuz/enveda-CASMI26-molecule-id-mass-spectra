@@ -1,0 +1,37 @@
+{
+ "what": "DreaMS channel D (kNN + Tanimoto transfer) on r3 + FRESHDEV T9 panels",
+ "k": 256,
+ "temperature": 0.02,
+ "fp": "morgan_r2_2048_nochiral",
+ "dreams_ckpt_sha256": "df69866990b194b27d5497e440f87f6ceca568ee512e7c22cb1f278721376f0c",
+ "dreams_revision": "c81a62766b10dd1d39fcda3edec5ef88623e5f6b",
+ "script_sha256": "ba9812817db5c5198c839dd6bc10e452d92e333c01682524baacb9d8ae0ffc67",
+ "sets": {
+  "r3": {
+   "library_rows_all": 1022532,
+   "library_rows_usable": 493218,
+   "library_identities": 187162,
+   "queries": 1800,
+   "queries_scored": 1286,
+   "queries_without_vector": 514,
+   "candidate_rows": 1804439,
+   "available_rows": 1356745,
+   "output_sha256": "0f61c49a21ad879c065c955242b7d79f4bf4f5caffbcbcaff89b6ef5f180feb9",
+   "manifest_sha256": "ef6e4ee56c9fbde8967514d81fcbf46a6d89d3c3922a68c6d138646da88757fe"
+  },
+  "FRESHDEV": {
+   "library_rows_all": 1023704,
+   "library_rows_usable": 493840,
+   "library_identities": 187518,
+   "queries": 300,
+   "queries_scored": 213,
+   "queries_without_vector": 87,
+   "candidate_rows": 268923,
+   "available_rows": 200428,
+   "output_sha256": "7f801dad8a5185f5d1693e17628b2b5549693fec452d852d99b0d672314eeac2",
+   "manifest_sha256": "7f1b08dcdec029f457c08e7d27330205aef6362285eceb4f5f9d131b43d521fd"
+  }
+ },
+ "seconds": 302.2,
+ "pandas_imported": true
+}
