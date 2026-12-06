@@ -223,3 +223,37 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * Crash test on node2 CPU (stand-in runner, upstream callback pattern): hard kill at step 330, resume from step 278,
       finished at step 601 (600 without the crash).
     * ``jobs/fgn_train.sh`` uses it, with the same make_config flags as the PR76 train stage.
+
+* *E1 meta-ranker + P3 gate on r3 / FRESHDEV, 06-12 12:39 UTC (Claude; PREREG_P1_P3.md + addenda).*
+
+  * **Runs.** E1 try 3 completed all fits but crashed while reporting FRESHDEV, which has no class1. The reporting was
+    fixed and E1 rerun (e1 rc=0 12:38, p3 rc=0 12:39). Reports:
+    ``experiments/joint_matrix_20261206/results/{e1_r3_report.json (adfc30fa), p3_gate_report.json (b45d90e0)}``.
+    Models kept on node2: model_E1 9b9dda0a, model_E1noU 515e6300, gate f4929b90.
+  * **Setup.** Rounds: E1 265, E1noU 342. U coverage 97.65% of rows. E0 on the e5full frame equals the C1-baseline E0
+    (R3DEV S2 0.5068).
+  * **R3DEV, E1 − E0:**
+
+    * class1 −0.0219 [−0.051, +0.005]; class2 +0.0074; class3 **+0.138** [0.114, 0.163];
+    * S1 **−0.0197** [−0.048, +0.007];
+    * 9 of 103 correct class1 top-1s changed, so class-1 non-inferiority **fails**.
+    * This is the V39w pattern: a large gain on novel molecules, a loss on library-locked ones.
+
+  * **FRESHDEV, E1 − E0:** class2 −0.0055, class3 +0.0976; mean of classes 2/3 +0.046 [0.029, 0.064].
+  * **UltraMS leg (E1 − E1noU):**
+
+    * R3DEV: class1 +0.011, class2 +0.015 [0.0004, 0.029], S1 +0.011 [−0.002, 0.024];
+    * FRESHDEV: class2 +0.023 [0.008, 0.038].
+    * So U helps the locked and analog classes. The 41-view parity sensitivity changes no conclusion.
+
+  * **P3 gate.**
+
+    * θ = 0.0127 (R3TRAIN OOF, the only non-inferior points are θ ≤ 0.027); OOF Brier 0.169.
+    * R3DEV: S1 **+0.0001** [−0.008, +0.008]; class1 −0.0005 (0 correct top-1s changed); class3 +0.0555. 7 views gated.
+    * FRESHDEV: class2 +0.0024, class3 +0.0428.
+
+  * **Decision (pre-registered rule): no LB slot from this line.** R3DEV S1 needs ≥ +0.004 with lo90 > 0 and gets +0.0001
+    with lo90 −0.008. The FRESHDEV leg and class-1 non-inferiority pass. The predicted LB change is about 0, a tie like
+    V39x/V39z: the gains sit in class 3, which weighs 1% on the lock-heavy LB.
+  * **Lesson.** E1 is trained on the panel mix (class1 = 22% of R3TRAIN views) and optimises novel molecules. The LB is
+    97% class 1. The next arm must target class 1 directly.
