@@ -1,0 +1,226 @@
+{
+  "bit_prior_sha256": "6fc1d0c8754b0241c5850e9d3e2cc96fd52016234c1043506e7a38173d2736af",
+  "candidate_eligible_groups": 2534,
+  "checkpoint_sha256": "b584d4a55de58b33b0a24335b0d57ad1a2bdd15204a0844cf1fae68f7a64b266",
+  "controls": {
+    "matched_wrong_spectrum": {
+      "chance_top1": 0.15783740809195354,
+      "groups": 2534,
+      "mrr": 0.37400957997673484,
+      "top1": 0.1456195737963694
+    },
+    "true_spectrum_S1": {
+      "chance_top1": 0.15783740809195354,
+      "groups": 2534,
+      "mrr": 0.655895747103069,
+      "top1": 0.4936858721389108
+    },
+    "zero_peaks_metadata_only": {
+      "chance_top1": 0.15783740809195354,
+      "groups": 2534,
+      "mrr": 0.3691141082779272,
+      "top1": 0.17363851617995266
+    }
+  },
+  "design": "TRUE_SPECTRUM_CONTROL_PREREGISTRATION.md",
+  "donor_examples": [
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 14928,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 74
+    },
+    {
+      "adduct": "[M-H]-",
+      "donor_iid": 74643,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 74
+    },
+    {
+      "adduct": "[M+CH2O2-H]-",
+      "donor_iid": 69296,
+      "donor_minus_query_neutral_mass_da": 0.00799560546875,
+      "instrument": 1,
+      "query_iid": 74
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 39512,
+      "donor_minus_query_neutral_mass_da": 0.00140380859375,
+      "instrument": 2,
+      "query_iid": 370
+    },
+    {
+      "adduct": "[M+Na]+",
+      "donor_iid": 13558,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 370
+    },
+    {
+      "adduct": "[M-H]-",
+      "donor_iid": 41013,
+      "donor_minus_query_neutral_mass_da": 14.01568603515625,
+      "instrument": 2,
+      "query_iid": 370
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 80452,
+      "donor_minus_query_neutral_mass_da": -0.00067138671875,
+      "instrument": 1,
+      "query_iid": 400
+    },
+    {
+      "adduct": "[M-H]-",
+      "donor_iid": 32602,
+      "donor_minus_query_neutral_mass_da": 0.00390625,
+      "instrument": 1,
+      "query_iid": 400
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 75111,
+      "donor_minus_query_neutral_mass_da": -0.001983642578125,
+      "instrument": 2,
+      "query_iid": 469
+    },
+    {
+      "adduct": "[M+CH2O2-H]-",
+      "donor_iid": 17658,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 559
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 55748,
+      "donor_minus_query_neutral_mass_da": 0.001190185546875,
+      "instrument": 1,
+      "query_iid": 727
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 17888,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 2,
+      "query_iid": 727
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 16037,
+      "donor_minus_query_neutral_mass_da": 0.009002685546875,
+      "instrument": 4,
+      "query_iid": 727
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 70293,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 2,
+      "query_iid": 806
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 38946,
+      "donor_minus_query_neutral_mass_da": 0.001007080078125,
+      "instrument": 1,
+      "query_iid": 1021
+    },
+    {
+      "adduct": "[M+CH2O2-H]-",
+      "donor_iid": 10249,
+      "donor_minus_query_neutral_mass_da": -0.003387451171875,
+      "instrument": 1,
+      "query_iid": 1021
+    },
+    {
+      "adduct": "[M+H]+",
+      "donor_iid": 19758,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 1134
+    },
+    {
+      "adduct": "[M+K]+",
+      "donor_iid": 19758,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 1134
+    },
+    {
+      "adduct": "[M+NH4]+",
+      "donor_iid": 9036,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 1,
+      "query_iid": 1193
+    },
+    {
+      "adduct": "[M+NH4]+",
+      "donor_iid": 9036,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 3,
+      "query_iid": 1193
+    },
+    {
+      "adduct": "[M-H]-",
+      "donor_iid": 51660,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 2,
+      "query_iid": 1231
+    },
+    {
+      "adduct": "[M+Na]+",
+      "donor_iid": 12790,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 2,
+      "query_iid": 1259
+    },
+    {
+      "adduct": "[M-H2O+H]+",
+      "donor_iid": 11315,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 4,
+      "query_iid": 1259
+    },
+    {
+      "adduct": "[M-2H2O+H]+",
+      "donor_iid": 11315,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 2,
+      "query_iid": 1259
+    },
+    {
+      "adduct": "[M-2H2O+H]+",
+      "donor_iid": 11315,
+      "donor_minus_query_neutral_mass_da": 0.0,
+      "instrument": 4,
+      "query_iid": 1259
+    }
+  ],
+  "fp_bits_sha256": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+  "holdout_evaluated": false,
+  "kernel_source_version": "develuse/casmi26-full-own-fp-training-20261205/2",
+  "matched_wrong_spectrum_donors": 2534,
+  "model_selection": false,
+  "no_same_metadata_donor": 0,
+  "official_submission": false,
+  "paired_delta_top1_vs_wrong": {
+    "delta_top1": 0.3481,
+    "hi90": 0.3697,
+    "identities": 1584,
+    "lo90": 0.3272,
+    "n": 2534
+  },
+  "paired_delta_top1_vs_zero": {
+    "delta_top1": 0.32,
+    "hi90": 0.3437,
+    "identities": 1584,
+    "lo90": 0.2982,
+    "n": 2534
+  },
+  "pandas_imported": false,
+  "query_groups_selected": 3000
+}

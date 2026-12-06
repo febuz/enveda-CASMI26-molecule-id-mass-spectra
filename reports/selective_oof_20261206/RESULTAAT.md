@@ -29,11 +29,26 @@ geleerde arm. De methode gebruikt bestaande ICE/GL-cosines, geen nieuwe
 modelinferentie. De pool is vast: recall@60 verandert per definitie niet.
 Niet promoveren of hyperparameters op dit paneel aanpassen.
 
-Werkelijke ontbrekende onderdelen: expansie van kandidaten buiten top 60;
-klasse 1; OOF op productiegetrouwe PubChem/COCONUT/analoge panelen en onafhankelijke
-canonieke/scaffoldgescheiden bevestiging; empty-spectrum en massa+adduct-gematchte
-wrong-spectrum controles met nieuwe inferentie. Hier uitgevoerde nul- en
-shufflecontroles zijn controles op forward-scorekenmerken, geen spectra.
+Werkelijke ontbrekende onderdelen: expansie van kandidaten buiten top 60 in een
+productiegetrouwe retrieval-run; klasse 1; OOF op PubChem/COCONUT/analoge panelen
+en onafhankelijke canonieke/scaffoldgescheiden bevestiging. De
+reachability-proef op eigen DEV vond 2.590/2.705 waarheden binnen 10 ppm,
+2.618/2.705 binnen 20 ppm en 2.626/2.705 binnen 50 ppm, maar mat geen
+productiepipeline of leaderboardeffect (zie
+`reports/reachability_dev_20261206/RESULTAAT.md`).
+
+De later afgeronde eigen-FP-trainingsrun v2 leverde het single-checkpoint
+stap 11.409 (`TRAINED_UNPROMOTED`). Een aparte, vooraf geregistreerde Kaggle-CPU
+meting met echte piekarrays van een andere identiteit (zelfde adduct,
+instrument en mode; dichtstbijzijnde beschikbare massa) is nu afgerond op
+2.534 eigen DEV-groepen. S1 top-1 was 49,37%, tegenover 14,56% voor de
+wrong-spectrum-arm en 17,36% voor nul pieken. De paired 90%-intervallen voor
+S1 minus wrong en S1 minus zero waren respectievelijk [+32,72; +36,97] en
+[+29,82; +34,37] procentpunt. Dit toont spectraalsignaal op de eigen DEV-pool,
+maar is geen klassepanel, geen production-PubChem-retrieval en geen
+leaderboardeffect; de controle liet geen maximumafstand voor de donor toe
+(zie `reports/matched_spectrum_control_20261206/RESULTAAT.md`).
+
 De eerste uitvoering gebruikte de Kaggle-standaardomgeving. Een tweede CPU-run,
 `develuse/casmi26-selective-oof-isolated-20261206/1`, herhaalde dezelfde
 bron in een apart interpreterpad zonder pandas, met numpy 2.2.6, polars 1.35.2

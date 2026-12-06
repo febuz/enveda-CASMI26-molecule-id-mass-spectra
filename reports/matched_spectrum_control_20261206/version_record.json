@@ -1,0 +1,94 @@
+{
+  "version": "2026-12-06.own-fp-matched-spectrum-control",
+  "status": "exploratory_dev_complete_not_promoted",
+  "model": "own single FPNet checkpoint, step 11409",
+  "dataset_version": "own prepared official-train DEV; kernel develuse/casmi26-own-fp-prepare-20261204/1",
+  "kernel_version": 2,
+  "top1": 0.4936858721389108,
+  "top5": 0.8611,
+  "kaggle_tested": true,
+  "local_tested": false,
+  "colab_tested": false,
+  "pandas_imported": false,
+  "code_sha256": "1895ae66a49363326d87cb28b5d056db1bdc9e148a1f0cad882215224a665cd7",
+  "kaggle_runtime_seconds": 1125.7,
+  "validation_protocol": "3000 deterministically selected own DEV groups; scoreable paired panel 2534 groups/1584 identities; paired true spectrum vs different-identity nearest-mass spectrum sharing adduct, instrument and mode, and zero-peaks metadata control; 90% identity bootstrap, 2000 replicates; no hard donor mass-distance threshold",
+  "notes": "True-spectrum top1 0.4937 versus matched-metadata wrong-spectrum 0.1456 and zero-peaks 0.1736. Paired 90% delta intervals [0.3272,0.3697] and [0.2982,0.3437]. DEV only, own reference pool, no class-specific panel or leaderboard effect; checkpoint remains TRAINED_UNPROMOTED. Exact pulled Kaggle notebook source cells match local source.",
+  "experiment": "matched_true_wrong_spectrum_control",
+  "preregistration": "experiments/selective_oof_20261206/TRUE_SPECTRUM_CONTROL_PREREGISTRATION.md",
+  "repository_commit_preregistered": "53c1a90",
+  "repository_commit_fixed_run_code": "ad42f3a",
+  "kaggle": {
+    "kernel": "develuse/casmi26-engine2-matched-spectrum-control-20261206",
+    "kernel_id": 150071590,
+    "version": 2,
+    "status": "COMPLETE",
+    "gpu": false,
+    "output_files": [
+      "matched_spectrum_control.json",
+      "engine2_proof_summary.json",
+      "per_query.parquet",
+      "debug_voorbeelden.json"
+    ],
+    "authenticated_pull_source_cells_equal_local": true,
+    "pulled_kernel_metadata_kernel_id": 150071590,
+    "run_log_sha256": "4babba9610218e75b2bdbc496062512b966bbdd0f93ef451d3f29bc098a2e815"
+  },
+  "notebook": {
+    "path": "experiments/selective_oof_20261206/kaggle/casmi26-engine2-matched-spectrum-control-20261206/notebook.ipynb",
+    "sha256": "1895ae66a49363326d87cb28b5d056db1bdc9e148a1f0cad882215224a665cd7",
+    "build_manifest_sha256": "43d3201f5db6b3b241833e7e98424ca21cfed68649f7b0fff93c536acf3b9045",
+    "control_output_sha256": "0c3b39df95e78dd7e10a636b8803b3a47eb1104c4375a8631363ba1836d91017",
+    "baseline_output_sha256": "877ff07e3248dec43f289377e9f6dcf246e4451af42d197e088ee27dee3f3f44"
+  },
+  "inputs": {
+    "prepared_kernel": "develuse/casmi26-own-fp-prepare-20261204/1",
+    "training_kernel": "develuse/casmi26-full-own-fp-training-20261205/2",
+    "single_checkpoint_sha256": "b584d4a55de58b33b0a24335b0d57ad1a2bdd15204a0844cf1fae68f7a64b266",
+    "fp_bits_sha256": "bab56c0e1a38cb6406b6bb6ffe9fefe884b4c651d9184bd54261f28e6a8c7876",
+    "bit_prior_sha256": "6fc1d0c8754b0241c5850e9d3e2cc96fd52016234c1043506e7a38173d2736af",
+    "runtime_contract_sha256": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "fpmodel_sha256": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "engine2_mass_sha256": "be0773a9937c8927f645c8a4dfec315464c9380f89335198c8c0e48653032751"
+  },
+  "population": {
+    "selected_groups": 3000,
+    "eligible_groups": 2534,
+    "identities_in_paired_bootstrap": 1584,
+    "donors": 2534,
+    "donor_identity_distinct": true,
+    "matching_keys": ["adduct", "instrument", "ionization_mode"],
+    "donor_rule": "nearest derivable neutral mass among distinct identities sharing matching keys",
+    "candidate_pool": "prepared own identity library, 10 ppm and 0.003 Da minimum",
+    "class_specific_casmi_panel": false
+  },
+  "metric": {
+    "top1_true_spectrum": 0.4936858721389108,
+    "top1_wrong_spectrum": 0.1456195737963694,
+    "top1_zero_peaks": 0.17363851617995266,
+    "mrr_true_spectrum": 0.655895747103069,
+    "mrr_wrong_spectrum": 0.37400957997673484,
+    "mrr_zero_peaks": 0.3691141082779272,
+    "chance_top1_mean": 0.15783740809195354,
+    "true_minus_wrong_top1_delta": {
+      "point": 0.3481,
+      "ci90": [0.3272, 0.3697]
+    },
+    "true_minus_zero_top1_delta": {
+      "point": 0.32,
+      "ci90": [0.2982, 0.3437]
+    },
+    "bootstrap": "paired identity resampling, 2000 replicates, seed 20261205"
+  },
+  "limits": [
+    "development data from the own training pipeline, not the hidden competition holdout",
+    "candidate universe is the prepared own library, not the production PubChem-scale candidate pool",
+    "wrong spectra share adduct, instrument and mode; the donor rule selects the nearest available mass but applies no hard maximum mass difference",
+    "training report state remains TRAINED_UNPROMOTED",
+    "no class-specific CASMI score and no leaderboard effect measured"
+  ],
+  "holdout_evaluated": false,
+  "model_promoted": false,
+  "official_submission": false,
+  "pandas_imported": false
+}
