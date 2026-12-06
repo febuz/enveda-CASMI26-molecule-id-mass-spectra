@@ -399,3 +399,30 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
   reserved for a single pre-registered read of the two final candidates, which is the owner's decision.
 * **A fresh large panel** (2,000 new fold-safe identities, about 8 h of CPU) buys variance only, not bias reduction. It has
   the lowest priority and is not started without owner GO.
+
+## Amendment, 6 December 2026, 22:34 UTC (date -u): the visible test.parquet is a train-copy placeholder; corrected V39aa forecast (written after submission ref 59461242 at 22:30 UTC, before its LB score exists)
+* **Finding (label-free, node2, `g_test/dup_check.py`).**
+  * All 1,213 spectra in the visible `test.parquet` (400 molecules) are byte-identical, in m/z, intensities and
+    precursor, to train spectra.
+  * Each molecule maps to exactly one train key.
+  * The V39aa output scores pseudo-MRR@25 **0.964** (top-1 0.95) against those duplicated train labels, while the LB is
+    0.385.
+  * **The LB is computed on a different, hidden test.** The visible test is a placeholder.
+* **Consequences (no decision is reopened; the submission stands):**
+  1. Every "test" statistic taken from the visible test describes the placeholder, not the scored test. This includes:
+     * "389/400 locked", the premise of S1, of S3's 0.97 locked share and of the V39w lesson;
+     * V39aa checks c and e;
+     * `kept_views 400` and `top1_changed_vs_driver 0`;
+     * the whole G2 leg (domain AUC 0.998, dmax/emax, the isomer-trap bound): **withdrawn as test evidence**.
+  2. The S3 weights have no valid anchor. The hidden test's lock rate and class mix are unknown, and the LB is the only
+     signal about them.
+  3. The 22:17 forecast's premise ("V39aa keeps the E0 top-1 in all 400 test views, only ranks 2–25 move") was wrong.
+     On the hidden test the gate can route views to arm order.
+* **Corrected forecast for V39aa (G1 empirical, 18 era children):**
+  * median 0.380;
+  * 80% band [0.354, 0.385];
+  * P(LB ≥ 0.389) ≈ 0.05, from (0+1)/(18+2).
+
+  The 22:17 forecast is kept above for the record.
+* **G4 redefined.** A "test-twin" cannot target placeholder features. The LB backtest stays the only hidden-test signal;
+  the G-test continues with dev panels plus the LB ladder (see docs/GTEST_2026-12-06.md).

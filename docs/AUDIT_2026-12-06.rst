@@ -628,3 +628,55 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
       leaks and may inflate the S3 reads of arms with block ``s``.
     * Fix for tomorrow's builds: key the library by the metric key. Quantify the leak before the next read. Added to
       the Codex review (R3/R4).
+
+* *G-test, "grotere test"* (Claude, 22:10–22:30 UTC). Owner: "Werk een grotere test uit die betere indicaties kan
+  geven". PREREG addendum 22:17 UTC (6677b43), written before the V39aa v2 output; doc ``docs/GTEST_2026-12-06.md``
+  (3017fe6).
+
+  * **G1, LB backtest** of the pre-registered windows (``experiments/lb_backtest_20261206``). Over the 18 children of
+    V33a/V39s:
+
+    * 0/18 scored above their parent;
+    * predicted +0.0081, realized −0.0089;
+    * OLS slope 0.01 (CI90 −1.01 to 1.36);
+    * a "no change" forecast beats our windows (RMSE 0.015 vs 0.022).
+
+    Our dev → LB transfer is indistinguishable from zero.
+  * **G2, label-free comparison**, V39aa test dump vs dev frames:
+
+    * the test's E0 top-1 has dmax = 1 in 95% of views and emax 1.0 at the 10th percentile;
+    * dev lock_c23 has dmax = 1 in 3% of views, dev lock_c1 in 24%;
+    * a domain classifier separates dev from test with AUC 0.998 (locked views only: 0.993), ESS 25–45.
+
+    The test regime ("top-1 is a library molecule with a perfect spectral match, about 3 such hits") is almost absent
+    from dev class 2/3, about 10 views. Importance-weighted PIN(E1S) is +0.016 (CI90 −0.002 to 0.032); this is
+    extrapolation.
+  * **G3, pooled post hoc** (R3TRAIN-OOF + R3DEV + FRESHDEV; lock_c23 352 views): PIN(E1S) ΔS3 +0.0425 (CI90 0.033 to
+    0.052), consistent across cohorts. This is a tighter interval in the wrong regime.
+  * **Proposal G4, test-twin panel:** the r3 harness with an exclusion rule and library that reproduce the test regime.
+    It is gated on a domain AUC ≤ 0.65 and needs owner GO before start (about 4–6 h of CPU). No pre-registered decision
+    changes.
+
+* *V39aa v2 submitted live* (Claude, 22:30 UTC).
+
+  * Kaggle ref 59461242, via the canonical guard: 29/29 checks, GUARD_RC 0; receipt in the main checkout's
+    ``reports/official_submission/casmi26-v39aa-v39s-e1s-gate``.
+  * Claim #1877 at 22:19:35Z; the dry-run at 22:20Z failed only on claim age.
+  * The v2 ``submission.csv`` sha 09ffd08a is identical to v1. Owner GO: "Ja, V39aa vanavond live".
+  * Search-bearing: it counts towards the at-most-1-of-2-finals rule.
+  * Note: the Search library is keyed by host ``inchikey14`` (side finding); this has no deploy effect.
+
+* *CORRECTION: the visible test.parquet is a train-copy placeholder* (Claude, 22:34 UTC).
+
+  * All 1,213 visible test spectra are byte-identical (m/z, intensities, precursor) to train spectra. Each molecule maps
+    to 1 train key.
+  * The V39aa output scores pseudo-MRR@25 0.964 against those labels, while the LB is 0.385. The LB is computed on a
+    hidden test.
+  * Void as test evidence:
+    * "389/400 locked" (basis of S1, the 0.97 locked share in S3, the V39w lesson);
+    * V39aa checks c/e;
+    * kept_views and top1_changed;
+    * G2 entirely.
+  * The S3 weights have no valid anchor.
+  * The V39aa forecast was corrected before its score: median 0.380, 80% band [0.354, 0.385], P(≥ 0.389) ≈ 0.05; PREREG
+    amendment 22:34 UTC.
