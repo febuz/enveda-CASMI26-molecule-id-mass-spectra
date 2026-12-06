@@ -387,3 +387,24 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
 
     Owner-only items, not touched: Chrome cache 3.3 GB, old worktrees with uncommitted changes (v24_m6, wt_v32), OS
     update snapshots. uv cache prune can't run while the multimail uv servers hold the cache lock.
+
+* *Arm E1U read under S3, 06-12 16:52 UTC (Claude; PREREG addendum E1U 28692f3, before any number; e_arms.py 8af4917a).*
+  Report: ``results/e_arms_report_E1U.json`` (f59a496a). 265 rounds; gate θ 0.031101; arm order in 41/750 R3DEV and
+  9/600 FRESHDEV views.
+
+  1. R3DEV ΔS3 **+0.0675** [0.033, 0.109]: pass.
+  2. R3DEV class1 **−0.0024** [−0.017, +0.013], 1/103 correct top-1s changed. The threshold is ≥ −0.002, so
+     non-inferiority **fails** by 0.0004.
+  3. FRESHDEV ΔS3 +0.0349 [0.010, 0.061], class2 +0.0024, class3 +0.0462: pass.
+
+  Strata (R3DEV): lock_c23 +0.0815, unlocked +0.0277, lock_c1 −0.015.
+
+  **Decision (pre-registered): E1U does not pass.** No LB slot. The Search-free pick (rule 0a3d474) now depends on E2
+  (only if v2 wins the pool test) and E1UD (channel D, DreaMS). E1S (V39aa) keeps class 1 non-inferior with the same U
+  block plus S, so the Search block also protects class 1.
+* *Owner 06-12: UltraMS stays; H2O XGBoost in an ensemble with the LightGBM lambdaranker.* PREREG 8f48cdf.
+
+  * e_arms.py: arms E1UD/E1SD (block d) and ``X.ens`` (H2O XGBoost binomial, ensembled with LightGBM lambdarank via
+    within-view percentile ranks).
+  * Code-path smoke on 1/20 of R3TRAIN running on node2.
+  * Open question to the owner: which MassSpecGym ranker (MIST, permitted per #742991 and #751373, is the default).

@@ -57,10 +57,11 @@ def add_block(d, name, files, by_view=False):
 
 
 BLK = lambda n: [n, f'{n}_z', f'{n}_rank', f'{n}_gap', f'{n}_avail']
-SPEC = {'E1S': ('u', BLK('u') + BLK('s')), 'E2': ('u2', BLK('u2')), 'E1U': ('u', BLK('u'))}
-need = {'u': ('U_R3', 'U_FD', False), 's': ('S_R3', 'S_FD', True), 'u2': ('U2_R3', 'U2_FD', False)}
+BLOCKS = {'E1S': ['u', 's'], 'E2': ['u2'], 'E1U': ['u'], 'E1UD': ['u', 'd'], 'E1SD': ['u', 's', 'd']}
+SPEC = {a: ('u2' if a == 'E2' else 'u', sum((BLK(b) for b in bl), [])) for a, bl in BLOCKS.items()}   # gate channel, block features
+need = {'u': ('U_R3', 'U_FD', False), 's': ('S_R3', 'S_FD', True), 'u2': ('U2_R3', 'U2_FD', False), 'd': ('D_R3', 'D_FD', True)}
 inputs = {}
-for b in sorted({x for a in ARMS for x in {'E1S': ['u', 's'], 'E2': ['u2'], 'E1U': ['u']}[a]}):
+for b in sorted({x for a in ARMS for x in BLOCKS[a.split('.')[0]]}):   # 'X.ens' = arm X + H2O XGBoost ensemble (PREREG 8f48cdf)
     e_r3, e_fd, byv = need[b]; files = [os.environ[e_r3], os.environ[e_fd]]
     d = add_block(d, b, files, byv); inputs[b] = {Path(f).name: sha(f) for f in files}
 d = d.sort('_group', 'cand_key')
@@ -73,6 +74,8 @@ uni = uni.join(st, on='_group', how='left').with_columns(pl.col('stratum').fill_
 if os.environ.get('EARMS_SMOKE'):   # code-path smoke only: R3TRAIN split into pseudo cohorts; R3DEV/FRESHDEV are never touched
     ps = lambda c: pl.when(pl.col('key').hash(7) % 5 == 0).then(pl.lit('R3DEV')).when(pl.col('key').hash(7) % 5 == 1).then(pl.lit('FRESHDEV')).otherwise(pl.lit('R3TRAIN'))
     d = d.filter(pl.col('cohort') == 'R3TRAIN').with_columns(ps('key').alias('cohort'))
+    if os.environ.get('EARMS_SMOKE_MOD'):   # smoke only: keep 1/MOD of the R3TRAIN keys (code path on a small frame)
+        d = d.filter(pl.col('key').hash(11) % int(os.environ['EARMS_SMOKE_MOD']) == 0)
     uni = uni.filter(pl.col('cohort') == 'R3TRAIN').with_columns(ps('key').alias('cohort'))
 log(stage='data', rows=d.height, views=d['_group'].n_unique(), features=len(P), arms=ARMS, inputs=inputs,
     cov={b: round(float(d[f'{b}_avail'].mean()), 4) for b in inputs})
@@ -93,6 +96,61 @@ def fit_predict(tr, te_list, feats, rounds=None, save=None):
     if save:
         m.save_model(str(save)); Path(str(save) + '.features.json').write_text(json.dumps(feats))
     return rounds, [x.sort('_group', 'cand_key').with_columns(pl.Series('s', m.predict(x.sort('_group', 'cand_key').select(feats).to_numpy().astype(np.float32)))) for x in te_list]
+
+
+H2O = dict(max_depth=6, learn_rate=0.05, sample_rate=0.8, col_sample_rate_per_tree=0.8, seed=7, booster='gbtree')
+
+
+def _h2o():
+    """H2O on a private localhost port; pandas blocked first so the client never imports it (project rule)."""
+    sys.modules.setdefault('pandas', None)
+    import h2o
+    global _H2O_UP
+    if not globals().get('_H2O_UP'):
+        _H2O_UP = True
+        h2o.init(ip='127.0.0.1', port=int(os.environ.get('H2O_PORT', '54521')), nthreads=int(os.environ.get('H2O_THREADS', '24')),
+                 max_mem_size=os.environ.get('H2O_MEM', '96G'), bind_to_localhost=True, verbose=False)
+    return h2o
+
+
+def h2o_fit_predict(tr, te_list, feats, ntrees=None):
+    """H2O XGBoost binomial (label > 0) on the same features; returns (ntrees, [p per te frame in ('_group','cand_key') order]).
+    ntrees: mean best iteration of 5 key-grouped early-stopped fits (logloss, stopping_rounds 20, max 2000), as the LightGBM rule."""
+    h2o = _h2o(); from h2o.estimators import H2OXGBoostEstimator
+    tmp = OUT / '_h2o'; tmp.mkdir(exist_ok=True)
+
+    def frame(x, name):
+        f = tmp / f'{name}.parquet'
+        x.sort('_group', 'cand_key').select(feats + ['label']).with_columns(pl.when(pl.col('label') > 0).then(pl.lit('1')).otherwise(pl.lit('0')).alias('y')).drop('label').write_parquet(f)
+        h = h2o.import_file(str(f), destination_frame=name); h['y'] = h['y'].asfactor(); return h
+
+    def pred(m, h, name):
+        o = tmp / f'{name}_pred.csv'; h2o.export_file(m.predict(h)['p1'], str(o), force=True)
+        return pl.read_csv(o)['p1'].to_numpy()
+    if ntrees is None:
+        keys = np.array(sorted(tr['key'].unique().to_list())); rng = np.random.default_rng(20261206); rng.shuffle(keys); best = []
+        for k in range(5):
+            vk = set(keys[k::5].tolist())
+            a, b = frame(tr.filter(~pl.col('key').is_in(vk)), f'cv{k}a'), frame(tr.filter(pl.col('key').is_in(vk)), f'cv{k}b')
+            m = H2OXGBoostEstimator(ntrees=2000, stopping_rounds=20, stopping_metric='logloss', score_tree_interval=10, **H2O)
+            m.train(x=feats, y='y', training_frame=a, validation_frame=b)
+            ms = m._model_json['output']['model_summary']; best.append(int(ms.cell_values[0][ms.col_header.index('number_of_trees')])); h2o.remove_all()
+        ntrees = max(1, int(np.mean(best)))
+    m = H2OXGBoostEstimator(ntrees=ntrees, **H2O); m.train(x=feats, y='y', training_frame=frame(tr, 'full'))
+    out = [pred(m, frame(x, f'te{i}'), f'te{i}') for i, x in enumerate(te_list)]
+    h2o.remove_all()
+    return ntrees, out
+
+
+def fit_predict_any(arm, tr, te_list, feats, rounds=None, ntrees=None, save=None):
+    """LightGBM lambdarank (fit_predict); for 'X.ens' also H2O XGBoost, s = within-view mean of the two percentile ranks."""
+    rounds, outs = fit_predict(tr, te_list, feats, rounds, save)
+    if not arm.endswith('.ens'):
+        return rounds, None, outs
+    ntrees, ps = h2o_fit_predict(tr, te_list, feats, ntrees)
+    pr = lambda c: pl.col(c).rank('average').over('_group') / pl.len().over('_group')
+    outs = [x.with_columns(pl.Series('s_lgb', x['s']), pl.Series('s_xgb', p)).with_columns(((pr('s_lgb') + pr('s_xgb')) / 2).alias('s')) for x, p in zip(outs, ps)]
+    return rounds, ntrees, outs
 
 
 def per_view(x, order_col):
@@ -149,15 +207,15 @@ tr = d.filter(pl.col('cohort') == 'R3TRAIN'); dev = d.filter(pl.col('cohort') ==
 res = {'what': 'arms E2/E1S + S3 gates (PREREG_P1_P3.md S3 addendum)', 'script_sha256': sha(__file__), 'features_P': P, 'inputs': inputs, 'S3_weights': S3W, 'arms': {}}
 v0 = {c: per_view(x, 'baseline') for c, x in (('R3TRAIN', tr), ('R3DEV', dev), ('FRESHDEV', fd))}
 for arm in ARMS:
-    ub, feats = SPEC[arm]; feats = P + feats
-    rounds, (pdev, pfd) = fit_predict(tr, [dev, fd], feats, save=OUT / f'model_{arm}.txt')
+    ub, feats = SPEC[arm.split('.')[0]]; feats = P + feats
+    rounds, ntrees, (pdev, pfd) = fit_predict_any(arm, tr, [dev, fd], feats, save=OUT / f'model_{arm}.txt')
     keys = np.array(sorted(tr['key'].unique().to_list())); rng = np.random.default_rng(20261207); rng.shuffle(keys); oof = []
     for k in range(5):
-        vk = set(keys[k::5].tolist()); _, (p,) = fit_predict(tr.filter(~pl.col('key').is_in(vk)), [tr.filter(pl.col('key').is_in(vk))], feats, rounds); oof.append(p)
+        vk = set(keys[k::5].tolist()); _, _, (p,) = fit_predict_any(arm, tr.filter(~pl.col('key').is_in(vk)), [tr.filter(pl.col('key').is_in(vk))], feats, rounds, ntrees); oof.append(p)
     ptr = pl.concat(oof).sort('_group', 'cand_key')
     for nm, x in (('r3train_oof', ptr), ('r3dev', pdev), ('freshdev', pfd)):
         x.select('_group', 'key', 'cls', 'mid', 'cand_key', pl.col('s').alias(f's_{arm}')).write_parquet(OUT / f'{nm}_scores_{arm}.parquet')
-    A = {'rounds': rounds, 'R3DEV_vs_E0': stats(per_view(pdev, 's'), v0['R3DEV'], 'R3DEV'), 'FRESHDEV_vs_E0': stats(per_view(pfd, 's'), v0['FRESHDEV'], 'FRESHDEV')}
+    A = {'rounds': rounds, 'h2o_ntrees': ntrees, 'R3DEV_vs_E0': stats(per_view(pdev, 's'), v0['R3DEV'], 'R3DEV'), 'FRESHDEV_vs_E0': stats(per_view(pfd, 's'), v0['FRESHDEV'], 'FRESHDEV')}
     log(stage='arm', arm=arm, rounds=rounds, dev=A['R3DEV_vs_E0']['delta'], fd=A['FRESHDEV_vs_E0']['delta'])
     # ---- gate (P3 design) on this arm, theta under S3 ----
     def views(x):
