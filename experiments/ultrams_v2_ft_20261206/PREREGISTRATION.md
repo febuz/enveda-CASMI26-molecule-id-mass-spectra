@@ -1,0 +1,69 @@
+# UltraMS v2: partial fine-tune, pre-registered (Claude, 6 December 2026, 08:06 UTC)
+
+Written before any v2 number exists. Pre-tokenisation (`src/ums_tok_all.py`) has started; no v2 model has been trained, smoke-run
+or scored.
+
+## Owner decisions (06-12)
+* /goal: "Zorg dat veel van de test van de 10 modellen naar de a5000 en a6000 gaan, zorg dat die continue actief blijven en dat
+  we snel de files benodigd op kaggle beschikbaar hebben en geupload en daar met gpu runs kunnen draaien en in de submissies
+  kunnen verwerken."
+* "Met UltraMS zijn het er nu 11."
+* v1 (`experiments/ultrams_v39z_20261206`) froze UltraMS. This is the one follow-up: the same model with its top layers
+  trained. It runs on node2's A6000.
+
+## What changes vs v1 (everything else is identical)
+* **Trainable:** the top K = 4 of the 16 BERT layers of UltraMS-Unsupervised (`model.pt` sha 33fee6cd, rev ecf8d528), plus the
+  U-head.
+  * The head is warm-started from v1's selected epoch (`uhead_ep04.pt`, sha 68971f65).
+  * Peak encoder, embeddings and the bottom 12 layers stay frozen, in eval mode.
+* **Inputs:** UltraMS's own `_prepare_spectrum` output per train row, pre-tokenised row-aligned (`src/ums_tok_all.py`, the same
+  validity rule as v1).
+* **Schedule:**
+  * 4 epochs × 1,000,000 sampled train rows (a fresh permutation per epoch);
+  * batch 2,048: 1,024 random plus 1,024 hard-isomer (256 formulas × 4);
+  * AdamW, learning rates 2e-5 for the backbone layers and 2e-4 for the head, weight decay 0.01;
+  * 300 warmup steps, then cosine; clip 2.0; bf16 autocast for the backbone; seed 20261207.
+* **Unchanged from v1:**
+  * loss: symmetric InfoNCE, timsTOF weight 3, + 0.3 FP-r2 BCE;
+  * the CAS9 fold-safe rows, the 0c1b5b28 exclusions and the identity split;
+  * the molecule tower inside the head.
+* **Kept per epoch:** the trainable backbone tensors plus the head (`ft_epXX.pt`), with train and dev_sel formula-MRR and the
+  gap in %. Epoch 0 (v1 head on the unmodified model, bf16) is logged as the reference.
+* **Epoch selection:** dev_sel formula-MRR only.
+* If the smoke run runs out of GPU memory at batch 2,048, the batch drops to 1,024 (512 + 512). That change is recorded
+  before any epoch result.
+
+## Proof (the v1 harness, unchanged)
+* All train rows are re-embedded with the selected fine-tuned model, row-aligned, as in v1.
+* `ums_pool_test.py` runs with that table and the v2 head (environment override `UMS_EMB_DIR`), on FRESHDEV 297, NP-DEV 324
+  and BLIND 2,000 with the same arms.
+* **Primary gate** (as for v1): all three conditions must hold:
+  * LR(RAW + U2) − LR(RAW) ≥ +0.005 with lo90 > 0 on at least two of the three sets;
+  * no set below −0.005;
+  * swapped share ≤ 0.5 wherever the gain is positive.
+* **v2 vs v1** (decides which head goes to Kaggle): the v2 LR_AU minus v1 LR_AU (`results/ums_pool_test.json`) per set.
+  * v2 replaces v1 only if it is higher on at least two of the three sets and lower by more than 0.005 on none.
+  * Otherwise v1 stays, and v2 is reported as "no gain over v1".
+* **Deployed-form gate** (new, applies before any LB slot for v2): the descriptive deploy simulation (`ums_deploy_sim.py` form:
+  top-1 frozen, reorder of ranks 2–25, fixed RRF 7804457) must give ΔMRR ≥ +0.004 on at least two of the three panels. Reason:
+  V39x reordered 391 of 400 molecules and scored exactly 0.385, so the slot rule (≥ 40 of 400 reordered) alone does not predict
+  LB movement.
+* **Multiple comparisons:** one configuration, one selected epoch. No second v2 configuration is trained if this one does not
+  pass.
+
+## Kaggle path
+* Dataset `develuse/casmi26-ultrams-ft-20261206`, contents:
+  * the trainable backbone tensors and the head (no copy of the unchanged `model.pt`; the existing fetch kernel provides it);
+  * config, script shas, data manifest and per-epoch metrics.
+* The channel is V39z's `ums_channel.py`. It loads `model.pt` byte-identical, overlays the K = 4 layers with an exact key and
+  shape check, and runs CPU fp32 or GPU T4, recorded in the audit.
+* An LB probe needs:
+  * the primary gate;
+  * the v2-vs-v1 rule;
+  * the deployed-form gate;
+  * a free V39 letter from the bus;
+  * then the usual dry-run, slot rule, execution check (a)+(b), claim, 10 minutes, independent review and canonical guard.
+
+## If it does not pass
+* No slot.
+* The weights are still exported as a dataset, labelled "no OOS gain" (owner wish: our own trained models on Kaggle).
