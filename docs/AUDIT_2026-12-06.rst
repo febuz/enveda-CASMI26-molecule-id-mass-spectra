@@ -257,3 +257,35 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     V39x/V39z: the gains sit in class 3, which weighs 1% on the lock-heavy LB.
   * **Lesson.** E1 is trained on the panel mix (class1 = 22% of R3TRAIN views) and optimises novel molecules. The LB is
     97% class 1. The next arm must target class 1 directly.
+
+* *Search channel S + arm E1S read under S3, 06-12 14:48 UTC (Claude; PREREG_P1_P3.md S3 addendum 89f76fc, written before
+  any E1S/S number).*
+
+  * **S (s_knn.py 41fd9f35):** done 14:37 UTC on node2 CPU (494 s, cpu_job.sh with the queue lock). r3: 1,742/1,800
+    queries scored, library 1,014,636 rows / 274,521 identities. FRESHDEV: 294/300. Row coverage 97.65%, the same as U.
+    Meta: ``results/s_knn_meta.json``.
+  * **E1S** (e_arms.py b0d5e32d, rounds 295; report ``results/e_arms_report_E1S.json`` cac65e83; model 17708097, gate
+    cf3a2cd2):
+
+    * ungated R3DEV: S3 +0.230, but class1 −0.034 and 12/103 correct class1 top-1s changed, so it fails non-inferiority.
+      It is the E1 pattern, larger.
+    * **E1S-gate**, θ = 0.013337 (R3TRAIN OOF; only 2 of 102 scan points are class-1 non-inferior, so the gate sits at
+      the low end). The E0 top-1 is pinned unless p < θ; ranks 2–25 always follow the arm. Arm order is used in 10/750
+      R3DEV and 6/600 FRESHDEV views.
+
+  * **S3 rule on E1S-gate:**
+
+    1. R3DEV ΔS3 **+0.0448** [+0.021, +0.076] ≥ +0.004 with lo90 > 0: **pass**.
+    2. R3DEV class1 +0.0029 [−0.009, +0.016], 0/103 correct top-1s changed: non-inferior, **pass**.
+    3. FRESHDEV ΔS3 **+0.0451** [+0.018, +0.076], class2 +0.0033, class3 +0.0565: **pass**.
+    4. Kaggle runtime and the normal chain: **open**.
+
+    Strata: lock_c23 +0.053 (R3DEV, 54 views), unlocked +0.027, lock_c1 −0.006 [−0.014, 0.000]. R3DEV S1 is +0.0034
+    [−0.008, +0.016]: under the old S1 this would have been a tie.
+
+  * **Limits.** S3 rests on one fitted parameter (p = 0.132 from one LB number). The gain sits in lock_c23 (strong analog,
+    truth absent), which S3 weights 0.842. If the LB has fewer lock_c23 molecules than that calibration implies, the gain
+    shrinks. Search counts as the one Search-bearing final selection (owner exception).
+  * **Deploy replication:** ``experiments/arm_deploy_20261206/arm_step.py`` reran dedup → blocks → arm → gate on the
+    FRESHDEV frame (test_arm_step_parity.py). Arm scores are identical (max diff 0.0, 420,727 rows), 6/6 arm-order views,
+    and the class deltas equal the report.
