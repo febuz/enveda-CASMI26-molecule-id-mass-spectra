@@ -562,3 +562,18 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     median cosine 0.99999994 but min 0.98865 (p01 0.99877). On node2 it was min 0.999998 (gate ≥ 0.999 in the
     pre-Kaggle evidence). A few rows embed slightly differently on Kaggle's CPU than in the GPU-built library. The
     effect on kNN scores is small but not zero.
+
+* **Discussion scan for permitted sources not yet in our plan** (owner question, 06-12, 19:50 UTC; ``date -u``).
+  Full table in ``docs/DISCUSSION_SCAN_2026-12-06.md``. Method: the discussion API gives 403, so 19 topic pages
+  and ``/rules`` were rendered one by one, plus the metadata of the 11 top public notebooks.
+
+  * Host-permitted and not in the pipeline: MIST MassSpecGym checkpoints (751373 "yes allowed"); JESTR/GLMR
+    (750330, if a public checkpoint, training code and data exist); ChEBI/LMSD as candidate pool (756064);
+    PubChemLite (751373).
+  * Owner decision: GNPS-NIST14-MATCHES is permitted for matching and training (745832, 763616), but our policy
+    excludes it. The sanpier spectrum model and scorer stack are in all top notebooks but excluded by the 21-11
+    zero-trust rule.
+  * Not ruled on: ISDB v5 (CFM-ID 4), TIMS-Bench, GNPS timsTOF/REFRAME, ChEMBL.
+  * The rules contain no disclosure obligation; three teams still disclose before 07-12 23:59 UTC.
+  * Disclosure draft corrected: GNPS-NIST14-MATCHES is excluded by our choice, not by a host ruling.
+  * To verify: 762314 Q6 calls vt0/vtlp tables without a generator.

@@ -4,8 +4,8 @@ This is a preliminary list of the publicly available external data, pretrained m
 use, or may use, in our Enveda CASMI 2026 submissions. We will update this post if anything is added or dropped.
 
 General:
-* No NIST, METLIN or commercial/vendor spectral libraries. NIST-derived records (for example GNPS-NIST14-MATCHES) are
-  excluded at runtime.
+* No NIST, METLIN or commercial/vendor spectral libraries. By our own choice we also exclude GNPS-NIST14-MATCHES records
+  at runtime, although the hosts permit them (#745832, #763616).
 * Our own models are trained on the competition `train.parquet` only, with fold-safe exclusions.
 * Our own derived datasets are rebuilt from the upstream sources below by generator notebooks (source URLs + SHA-256),
   and will be made public together with our code after the competition.
@@ -21,8 +21,8 @@ General:
   for a biological-evidence feature.
 
 **3. Open MS/MS spectral libraries (NIST-clean)**
-* GNPS public spectral libraries, with record-level provenance (GNPS-NIST14-MATCHES excluded; host rulings 760376 and
-  763616).
+* GNPS public spectral libraries, with record-level provenance (GNPS-NIST14-MATCHES excluded by our choice).
+  CC BY-NC-SA builds are permitted for prize-eligible solutions per host rulings #750330 and #760376.
 * MassBank public releases (per-record licences; ND records excluded).
 * MSnLib (Zenodo record 21105617), used only to define an evaluation stratum, not as an inference input.
 * Public Kaggle builds of these, pinned by SHA-256:
