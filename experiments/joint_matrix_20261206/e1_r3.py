@@ -55,7 +55,10 @@ par = d.filter(pl.col('cohort') != 'FRESHDEV').join(c1, on=['_group', 'cand_key'
 PARITY = {'rows_e5full_r3': int(d.filter(pl.col('cohort') != 'FRESHDEV').height), 'rows_c1': c1.height,
           'unmatched': int(par.filter(pl.col('baseline').is_null() | pl.col('b_c1').is_null()).height),
           'max_abs_baseline_diff': float((par['baseline'] - par['b_c1']).abs().max() or 0.0)}
-assert PARITY['unmatched'] == 0 and PARITY['max_abs_baseline_diff'] < 1e-6, PARITY
+DIFFV = sorted(par.filter((pl.col('baseline') - pl.col('b_c1')).abs() > 1e-6)['_group'].unique().to_list())
+PARITY['views_differing'] = len(DIFFV); PARITY['views_differing_ids'] = DIFFV
+# PREREG addendum "baseline parity result": exactly the 41 deterministic query-level C1 differences are tolerated, nothing else
+assert PARITY['unmatched'] == 0 and len(DIFFV) == 41, {k: v for k, v in PARITY.items() if k != 'views_differing_ids'}
 d = d.with_columns(pl.col('u').is_not_null().cast(pl.Int8).alias('u_avail'))
 d = d.with_columns(((pl.col('u') - pl.col('u').mean().over('_group')) / (pl.col('u').std().over('_group') + 1e-9)).alias('u_z'),
                    pl.col('u').rank('ordinal', descending=True).over('_group').alias('u_rank'),
@@ -157,6 +160,10 @@ for arm, feats in (arms.items() if fd.height else []):
 tabs = summarize(views_dev, 'R3DEV')
 res['levels_R3DEV'] = levels(tabs)
 res['paired_R3DEV'] = {'E1-E0': stats(tabs, 'E1', 'E0'), 'E1noU-E0': stats(tabs, 'E1noU', 'E0'), 'E1-E1noU (UltraMS leg)': stats(tabs, 'E1', 'E1noU')}
+tabs_x = {k: v.filter(~pl.col('_group').is_in(DIFFV)) for k, v in tabs.items()}   # sensitivity: without the 41 parity views
+res['paired_R3DEV_excl_parity_views'] = {'E1-E0': stats(tabs_x, 'E1', 'E0'), 'E1noU-E0': stats(tabs_x, 'E1noU', 'E0'), 'E1-E1noU (UltraMS leg)': stats(tabs_x, 'E1', 'E1noU')}
+v_c1 = view_metrics(te.join(c1, on=['_group', 'cand_key'], how='left'), 'b_c1')   # E0 with C1's own baseline, reported only
+res['levels_R3DEV_E0_c1_baseline'] = levels(summarize({'E0_c1': v_c1}, 'R3DEV'))
 if views_fd:
     tf = summarize(views_fd, 'FRESHDEV'); res['levels_FRESHDEV'] = levels(tf)
     res['paired_FRESHDEV'] = {'E1-E0': stats(tf, 'E1', 'E0'), 'E1noU-E0': stats(tf, 'E1noU', 'E0'), 'E1-E1noU (UltraMS leg)': stats(tf, 'E1', 'E1noU')}

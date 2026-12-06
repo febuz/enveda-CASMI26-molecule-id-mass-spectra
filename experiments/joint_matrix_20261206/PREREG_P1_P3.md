@@ -120,3 +120,17 @@ Otherwise there is **no slot**, and the result is reported as is, favourable or 
   * Search's training set is undisclosed (owner exception, at most 1 of the 2 final selections).
   * A Kaggle deploy needs library embeddings (~0.9 GB for the harness-style library, fp16) and Search inference on the test
     spectra. Both get a measured runtime and a replication notebook before any probe.
+
+## Addendum, 6 December 2026, 12:04 UTC: baseline parity result (no E1 or gate number exists)
+* The parity assert stopped E1 at load. Rows match exactly (3,083,746 r3 rows, 0 unmatched), but `baseline` differs from C1
+  in **41 of 3,837 views (12,365 rows, 0.4%)**, max |Δ| 0.086. Every other view is exact.
+* **Our side is deterministic.** The pre-reboot partial run (p00–p02) and the new run give identical `baseline` values.
+  The 41 views are whole views (all candidates differ), and the class2 and class3 views of the same query differ together.
+  So one query-level input in C1's run differs for about 20 queries. The cause is not identified.
+* **Rule from here:**
+  * E0 = e5full `baseline`, the same frame E1 is built from, so the comparison is internally consistent. The C1-baseline
+    E0 is reported next to it.
+  * The parity assert becomes: 0 unmatched rows, and the differing views are exactly these 41 (listed in the report). Any
+    other difference still aborts.
+  * **Sensitivity:** every paired R3DEV statistic is also reported with the 41 views excluded. If a decision differs
+    between the two, the stricter outcome counts.
