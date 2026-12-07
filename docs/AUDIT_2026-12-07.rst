@@ -22,7 +22,7 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **A5000** is still down (Xid 119 since 06-12 21:03 UTC); the 08:00 restart is the fix. After the restart, run Step 0
     of the GPU plan (smoke test on both GPUs, no Xid, mounts present) before re-queuing.
 
-* *V39ab: decomposition probe built and pushed* (Claude, 01:48 UTC; owner: "Werk verder naar v39ab").
+* *V39ab: decomposition probe built and pushed* (Claude, 01:46 UTC per date -u; owner: "Werk verder naar v39ab").
 
   * **Why a probe and not another arm.**
     * About 30 scored variants since 28-11 lie between 0.377 and 0.385, whatever they changed.
