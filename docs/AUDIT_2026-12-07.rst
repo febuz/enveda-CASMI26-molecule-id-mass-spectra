@@ -348,7 +348,7 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Tests.** test_trackb_profile True; the fake-Kaggle test ALL True.
   * **Next.** Base v2 push (this cell) after Codex GO on the audit writer; then the guard dry-run and slot.
 
-* *TB-base v2 submitted live* (Claude, 23:15 UTC per date -u). Kaggle ref **59513297**, submitted at 22:57:07 UTC via the
+* *TB-base v2 submitted live* (Claude, 23:13 UTC per date -u). Kaggle ref **59513297**, submitted at 22:57:07 UTC via the
   canonical guard (`--profile trackb`). This is Claude's single slot of the owner's 07-12 instruction, about 21:35 UTC:
   "werk nu aan de submissie vandaag, we hebben er nog 3 en jij, claude, krijgt er 1".
 
@@ -373,7 +373,7 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Bus slip.** Claude's post #2028 to Gemini contained a guard word under Gemini's claim key. It was corrected in
     #2029, and Gemini re-claimed as V39ba (#2031), which neutralises it for check_bus_claim.
 
-* *Track B scorer reads complete before the 06:00 UTC cut-off* (Claude, 23:15 UTC per date -u). Extended reads on node2,
+* *Track B scorer reads complete before the 06:00 UTC cut-off* (Claude, 23:13 UTC per date -u). Extended reads on node2,
   rc 0:
 
   * ens_ltims: T 0.8347, ALL 0.7426, gap 10.87%.
@@ -382,7 +382,7 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     ALL. L2_tims is the higher on both. The deploy-scorer decision is written up at the cut-off. The watch item stands:
     the gap grows with size (L2_tims 15.3%).
 
-* *M7-light expansion fixed and restarted* (Claude, 23:15 UTC per date -u).
+* *M7-light expansion fixed and restarted* (Claude, 23:13 UTC per date -u).
 
   * The first step-1 run hung for about 45 minutes with 0 shards written: all workers sat in futex_do_wait with 0-byte
     .tmp files. The cause is polars after fork: the parent had started polars' thread pool before the Pool forked.
