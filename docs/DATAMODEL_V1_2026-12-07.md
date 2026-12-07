@@ -41,7 +41,7 @@ Alle sleutels worden berekend met RDKit 2026.03.3, via één functie: `identitie
 | **Metriek** | `metric_key` | String(14) | IK14 na RemoveStereo → canonieke tautomeer | **De eenheid van rangschikking, deduplicatie, labels en inzending** |
 | Samenstelling | `formula`, `exact_mass` | String, Float64 | RDKit CalcMolFormula / CalcExactMolWt van de neutrale ouder | Massavenster, formulefilter |
 | Query | `query_id` | String | Het `molecule_id` van de competitie | Alleen als join-handle bij inferentie |
-| Spectrum | `spectrum_row_id` | String(64) | sha256 van (precursor_mz, adduct, m/z-lijst, intensiteitenlijst) | Spectra binnen een query, ook dubbele |
+| Spectrum | `spectrum_row_id` | String | Test: het competitieveld `spectrum_id`. Train (heeft geen `spectrum_id`): sha256 van (precursor_mz, adduct, m/z-lijst, intensiteitenlijst) | Spectra binnen een query, ook dubbele |
 | Hypothese | `hypothesis_id` | String(64) | sha256 van (query_id, adduct, precursor_mz) | Eén massavenster per adducthypothese |
 
 **Joinregel.**
@@ -127,7 +127,7 @@ Daarbij hoort een sidecar `structure_embeddings`:
 
 | Kolom | Type |
 |---|---|
-| `spectrum_row_id` | String(64), primaire sleutel |
+| `spectrum_row_id` | String, primaire sleutel (test: `spectrum_id`) |
 | `query_id` | String |
 | `split` | String: `train`, `dev` of `test_runtime` |
 | `adduct` | String |
@@ -143,6 +143,8 @@ Daarbij hoort een sidecar `structure_embeddings`:
 * **De verborgen test bestaat alleen tijdens Kaggle's rerun.** Er komt dus nooit een test-`spectra`-dataset: F1, F5 en F6
   zijn voor de test altijd runtime.
 * **De zichtbare `test.parquet`** is een kopie uit train en dient alleen als uitvoeringsfixture.
+* **Niet in de competitiedata:** MS1-isotopenpatroon, retentietijd en CCS. Kaders die daarop steunen, zijn hier niet
+  bruikbaar. Wel aanwezig: `adduct`, `ionization_mode`, `instrument_type`, `precursor_mz` en collision energy.
 
 ### T3 `query_hypotheses`: laag L0 van de peel
 
