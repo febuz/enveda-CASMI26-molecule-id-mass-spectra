@@ -51,3 +51,16 @@ Dev evidence only (G1: dev→LB transfer about 0); the LB decides.
 config.json and takes only final_model.pt from the second bundle. The Track B kernel must therefore load model.py,
 features.py and config.json from our bundle. A CPU runtime test in the kernel must assert that
 `features.metadata(..., '[M+CH2O2-H]-', ...)[1] == 7` for adv bundles.
+
+## Addendum S3 (02:48 UTC per date -u, before S3 or any S2 read existed)
+* **Arm S3 adv+tims_ft** (`tb_finetune.py`). S2 continued on competition spectra that are timsTOF with one of the 10
+  test adducts:
+  * lr 5e-5, up to 15 epochs, patience 3;
+  * holdout stage from S2's best_validation_model, refit stage from S2's final_model.
+* **Read.** The same stratified read, on S2's candidate sets and S2's spectra table.
+* **Rule.** S3 replaces S2 in the Track B kernel if both hold:
+  * T(S3) − T(S2) > n_T;
+  * ALL(S3) − ALL(S2) ≥ −n_ALL.
+  n is the noise band from the ts2 seeds as above.
+* **Priors.** T +0.005 to +0.03; ALL −0.01 to +0.01. The risk is forgetting non-timsTOF spectra, but the hidden test is
+  timsTOF-only, so T dominates.
