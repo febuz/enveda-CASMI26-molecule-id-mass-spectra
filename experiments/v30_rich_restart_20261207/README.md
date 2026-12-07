@@ -69,7 +69,7 @@ identiteiten en dezelfde metrisch unieke kandidaten:
 4. een controle waarin die nieuwe signalen binnen passende meetgroepen worden
    verwisseld, zonder waarheidgestuurde selectie van bronvarianten.
 
-Kies of train uitsluitend op TRAIN/DEV-OOF. Gemiddelden en bootstrap gebruiken
+Respecteer catalogusmaskering en alle canonieke evaluatie-uitsluitingen, ook bij bron-pretraining. Gebruik een ongemaskeerde bronkoppeling niet om een gemaskeerde waarheid herkenbaar te maken. Kies of train uitsluitend op TRAIN/DEV-OOF. Gemiddelden en bootstrap gebruiken
 canonieke metric-aliasgroepen. Rapporteer class2/class3 recall, top25, top1,
 conditionele MRR, ontbrekende bronnen en looptijd apart. Exacte-stereometrieken
 gelden alleen op een expliciet gespecificeerde gelabelde deelverzameling. Promotie
