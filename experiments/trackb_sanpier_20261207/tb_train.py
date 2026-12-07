@@ -14,8 +14,9 @@ Variants (one change each against v80):
   maps the two competition spellings onto the kit ids 7/8 and gives the other frequent adducts their own ids.
   The model's adduct embedding grows from 11 to len(ADDUCTS)+1 rows via config key n_adduct_ids (default 11 = kit).
 Usage: python3 -u tb_train.py VARIANT OUTDIR   (OUTDIR/work = prepare cache, OUTDIR/bundle = scorer bundle)
+Env: TB_TRAIN_SEED (ensemble member: training seed only), TB_WORK (reuse a finished prepare cache of the same variant).
 """
-import hashlib, json, shutil, sys, time
+import hashlib, json, os, shutil, sys, time
 from pathlib import Path
 
 KIT = Path('/media/knight2/claude-data/knight1/trackb_20261207/kit_dl/casmi_spectrum_model_v1')
@@ -76,6 +77,11 @@ def structure_cache(features, nbits, procs=24):
 def main():
     variant, outdir = sys.argv[1], Path(sys.argv[2]); assert variant in ('v80', 'adv'), variant
     stage, work, bundle = outdir / 'kit_staged', outdir / 'work', outdir / 'bundle'
+    shared = os.environ.get('TB_WORK')   # reuse another run's finished prepare cache (read-only memmaps)
+    if shared:
+        work = Path(shared)
+        while not ((work / 'data_audit.json').exists() and (work / 'spectra.parquet').exists()):
+            log('WAIT_SHARED_WORK', work); time.sleep(120)
     if (bundle / 'training_result.json').exists() and (bundle / 'final_model.pt').exists():
         log('DONE_ALREADY', bundle); return
     for p in (stage, bundle):   # the kit refuses an output dir with checkpoints; a rerun starts the training clean
@@ -84,6 +90,10 @@ def main():
     shutil.copytree(KIT, stage, ignore=shutil.ignore_patterns('*.pt', '*.npz', '*.parquet', '*.csv'))
     patch(stage / 'prepare.py', "'smiles':['smiles','canonical_smiles']", "'smiles':['smiles','canonical_smiles','normalized_smiles']")
     patch(stage / 'model.py', 'self.adduct=nn.Embedding(11,d)', "self.adduct=nn.Embedding(cfg.get('n_adduct_ids',11),d)")
+    # Ensemble members: training seed separate from the prepare/holdout seed, so members share one prepared cache and one
+    # holdout split (TB_TRAIN_SEED; default = kit seed, i.e. unchanged).
+    patch(stage / 'train.py', "seed_all(cfg['seed']+(1 if refit else 0));rng=np.random.default_rng(cfg['seed']+(1 if refit else 0))",
+          "_ts=cfg.get('train_seed',cfg['seed']);seed_all(_ts+(1 if refit else 0));rng=np.random.default_rng(_ts+(1 if refit else 0))")
     cfg = json.loads((KIT / 'config.json').read_text())
     if variant == 'adv':
         f = stage / 'features.py'; src = f.read_text()
@@ -106,7 +116,9 @@ def main():
     assert h.hexdigest() == TRAIN_SHA, h.hexdigest()
     cfg.update(train_path=TRAIN, work=str(work), output=str(bundle), epochs=80, holdout_hours=48.0, refit_hours=48.0,
                external_paths=[], n_adduct_ids=n_ids, trackb_variant=variant)
-    log('CFG', json.dumps({k: cfg[k] for k in ('seed', 'epochs', 'batch_size', 'steps_per_epoch', 'patience', 'width', 'layers', 'n_adduct_ids', 'trackb_variant')}))
+    if os.environ.get('TB_TRAIN_SEED'):
+        cfg['train_seed'] = int(os.environ['TB_TRAIN_SEED'])
+    log('CFG', json.dumps({k: cfg[k] for k in ('seed', 'epochs', 'batch_size', 'steps_per_epoch', 'patience', 'width', 'layers', 'n_adduct_ids', 'trackb_variant')} | {'train_seed': cfg.get('train_seed'), 'work': str(work)}))
     if (work / 'data_audit.json').exists() and (work / 'spectra.parquet').exists():
         log('PREP_REUSE', work)
     else:

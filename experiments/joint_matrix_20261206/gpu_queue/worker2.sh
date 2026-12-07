@@ -8,8 +8,10 @@
 # * A job that fails while the GPU had an Xid or is unhealthy is retried after recovery, at most MAXTRY attempts in total.
 #   A job that fails on a healthy GPU without Xid is a real failure: done/JOB.rc = rc, no retry.
 # * Same lock and done/ conventions as v1 (locks/JOB with "boot pid", done/JOB.rc), so v1 history stays valid.
-# Usage: worker2.sh GPU   (started by resume_all2.sh; one worker per GPU)
-Q=/media/knight2/claude-data/knight1/gpu_queue_20261206; G=$1; MAXTRY=${MAXTRY:-3}; mkdir -p $Q/locks $Q/done $Q/logs
+# * Lanes (added 07-12 02:30 UTC): worker2.sh GPU LANE reads queue_gpu$G$LANE.txt, so several jobs share one GPU (small
+#   models leave most of the card idle). Without LANE: queue_gpu$G.txt, as before.
+# Usage: worker2.sh GPU [LANE]   (started by resume_all2.sh)
+Q=/media/knight2/claude-data/knight1/gpu_queue_20261206; G=$1; LANE=${2:-}; QF=$Q/queue_gpu$G$LANE.txt; MAXTRY=${MAXTRY:-3}; mkdir -p $Q/locks $Q/done $Q/logs
 BOOT=$(cat /proc/sys/kernel/random/boot_id); PCI=$([ "$G" = 1 ] && echo "af:00" || echo "3b:00")
 ts() { date -u +%FT%TZ; }
 ready() {
@@ -30,7 +32,7 @@ claim() {
   return 1
 }
 next_job() {
-  grep -v -E '^\s*(#|$)' $Q/queue_gpu$G.txt 2>/dev/null | while read -r J _; do
+  grep -v -E '^\s*(#|$)' $QF 2>/dev/null | while read -r J _; do
     [ -f $Q/done/$J.rc ] && continue
     [ -f $Q/jobs/$J.sh ] || continue
     if [ -d $Q/locks/$J ]; then read ob op < $Q/locks/$J/owner 2>/dev/null
@@ -38,7 +40,7 @@ next_job() {
     echo $J; break
   done
 }
-echo "gpu$G worker2 start $(ts) boot=$BOOT pid=$$"
+echo "gpu$G$LANE worker2 start $(ts) boot=$BOOT pid=$$ queue=$QF"
 while true; do
   wait_ready
   J=$(next_job)
