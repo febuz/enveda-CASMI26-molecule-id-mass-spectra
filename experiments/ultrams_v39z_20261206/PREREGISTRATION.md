@@ -98,3 +98,47 @@ Written before any UltraMS number on any CASMI26 molecule exists. The only measu
 * The head is still exported as a dataset, labelled "no OOS gain" (owner wish: our own trained models on Kaggle).
 * Codex's separate channel (query vs UltraMS embeddings of ICE/GL-predicted spectra, `ultrams-cpu-bridge-20261206`) is not
   covered by this gate. It needs its own pre-registration.
+
+## Addendum, 6 December 2026, 01:08 UTC (engineering only; still no trained head, no pool score)
+* **Transformers version.** node2's global environment has transformers 5.12.1, while the package declares `<5`. The same
+  2,000 train spectra were embedded on CPU under 5.12.1 and under 4.57.6: minimum cosine 0.99999964. The row-aligned
+  table made under 5.12.1 therefore stands. On Kaggle the wheel is installed with `--no-deps` and the image's own
+  transformers is used; the dry-run kernel records the version.
+* **Smoke run.** 30 steps on the rows embedded so far: the pipeline runs end to end (data, loss, evaluation, checkpoint,
+  selection). Its numbers are a pipeline test only and are discarded.
+* **Train/dev gap metric.** The InfoNCE eval losses are not comparable between train and dev_sel: a 4,096-row dev batch
+  holds about 10 spectra per identity, so it has far fewer unique negatives. The reported gap is therefore the same
+  formula-MRR on 2,449 sampled train identities (K ≤ 3 spectra, as dev_sel), `gap_pct_mrr`. Epoch selection is
+  unchanged: dev_sel formula-MRR.
+* **Kaggle generator** `develuse/casmi26-ultrams-unsup-fetch` v1 pushed at 01:07 UTC: `model.pt` and the wheel from the
+  pinned URLs, sha256-verified (wheel `ae28da50…` = the PyPI JSON digest), plus a receipt.
+
+## Slot rule applied, 6 December 2026, 03:05 UTC
+
+**Dry-run v1** (`casmi26-v39z-ultrams-dryrun`, ERROR 02:38 UTC).
+* The channel itself completed: 400 molecules reranked in 765 s on CPU.
+* It then stopped at its own pandas-free assertion. The importer was transformers → `sklearn/utils/fixes.py`, which does
+  `try: import pandas except ImportError`.
+* Fix (commit 4e9e198): `sys.modules['pandas'] = None` after `build_pc_index`, so sklearn's own fallback runs. A hard pandas
+  dependency would still raise.
+* The scoring path is unchanged. Engineering only: no labels involved.
+
+**Dry-run v2** (COMPLETE 03:04 UTC). Read after the slot rule above was written. Compared with V39s v1 (`38f8b8b2`):
+* `submission.main.csv` sha256 `38f8b8b2…` = V39s v1, so execution check (a) passes at dry-run level.
+* Fused `submission.csv` sha256 `4aa95359b2decbc8fa45a6fde5f2b325f66546a5fdf2e2e8350666e75738f150`. It is not byte-identical to
+  V39s.
+* Order and candidates:
+  * 400 of 400 molecules have a changed 25-candidate order (threshold 40);
+  * top-1 moved in 0;
+  * candidate sets are identical;
+  * median 20 of 25 slots moved.
+* Channel audit:
+  * 1,213 of 1,213 spectra embedded; 10,000 of 10,000 candidates scored; 0 abstain;
+  * `u_top1_differs` 130 (descriptive, frozen);
+  * transformers 5.20.2, torch 2.11.0+cpu;
+  * `pandas_imported` false.
+* V39z vs V39x fused: 400 of 400 molecules differ in order, so the two submissions are not duplicates.
+
+**Result: the slot is used.** It follows the execution check (b) on the live kernel `casmi26-v39z-v39s-ultrams` v2 (nb
+`f4d1e100`): the fused sha must equal `4aa95359…`. Then a claim, 10 minutes, an independent review and the canonical guard.
+The base stays V39s unless V39x has scored ≥ 0.389 before launch.

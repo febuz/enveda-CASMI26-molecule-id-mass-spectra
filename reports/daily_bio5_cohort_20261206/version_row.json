@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-06.BIO5-J4.frozen-cohort-diagnostic",
+  "status": "node2_running_diagnostic_not_promoted",
+  "git_commit": "f288772773b9f171cde4fcfb1554162787afd980",
+  "code_sha256": "434ad91a863acb494b349fc26c61dfbb2a7336e6c57315ab07dee2f5d606e9ad",
+  "code_source_path": "experiments/daily_bio5_cohort_20261206/diagnostic.py",
+  "dataset_version": "Frozen FRESHDEV PubChem candidate and query parquet plus existing BIO5 M2/M3 tables; exact four SHA256 pins in preregistration",
+  "kernel_version": null,
+  "validation_protocol": "Node2 CPU, two threads, RDKit 2026.03.3, isolated pandas-free environment; preregistered raw/metric key and alias-conflict audit on reused FRESHDEV, including fixed RAW proxy top150. No labels, fitting, MRR, holdout or production promotion.",
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "official_submission_requested": false,
+  "production_promoted": false,
+  "notes": "Running status only; no scientific result until remote completion and local hash readback. The test is diagnostic, not independent confirmation or production parity."
+}
