@@ -11,6 +11,17 @@ import rdkit
 from features import moment_features
 
 
+def heavy_atom_counts(smiles):
+    # Tautomer enumeration preserves elements; omit H/isotopes/charge so this
+    # is a conservative necessary condition only, never an identity key.
+    from collections import Counter
+    from rdkit import Chem
+    mol = Chem.MolFromSmiles(smiles, sanitize=False)
+    if mol is None:
+        return None
+    return tuple(sorted(Counter(a.GetAtomicNum() for a in mol.GetAtoms() if a.GetAtomicNum()!=1).items()))
+
+
 def prepare_tpu_pilot(raw, repo, groups, out):
     assert not str(Path.cwd()).startswith('/Users/'), 'remote CPU only'
     assert rdkit.__version__ == '2026.03.3', rdkit.__version__
@@ -36,18 +47,55 @@ def prepare_tpu_pilot(raw, repo, groups, out):
     # Propagate the observed raw-ID and canonical aliases across every library row.
     banned_raw.update(str(x)[:14] for x in excluded['inchikey14'].drop_nulls())
     excluded_smiles = set(excluded['normalized_smiles'].drop_nulls())
-    banned_metric = set()
-    for s in sorted(excluded_smiles):
-        parsed = own_structure(s)
-        if parsed is not None:
-            banned_metric.add(parsed[0])
-    metadata = {'stage':'excluded','raw_exclusion_ids':len(banned_raw),
-                'metric_exclusion_ids':len(banned_metric),'panel_hashes':group_hashes}
-    print(json.dumps(metadata), flush=True)
     pf = pq.ParquetFile(raw)
     columns = ['normalized_smiles','inchikey14','precursor_mz','ms2_mzs','ms2_normalized_intensities']
     batch = next(pf.iter_batches(batch_size=65536, columns=columns)).to_pydict()
     source_rows = len(batch['normalized_smiles'])
+    possible = {s for s,k in zip(batch['normalized_smiles'],batch['inchikey14'])
+                if isinstance(s,str) and s not in excluded_smiles and str(k)[:14] not in banned_raw}
+    compositions = {heavy_atom_counts(s) for s in possible}
+    compositions.discard(None)
+    print(json.dumps({'stage':'composition_prefilter','possible_source_smiles':len(possible),
+                      'candidate_heavy_compositions':len(compositions),
+                      'excluded_source_smiles':len(excluded_smiles)}),flush=True)
+    signature = hashlib.sha256(json.dumps({'raw':config['train_sha256'],'common':own_sha(common_dir/'common.py'),
+                'panels':group_hashes,'compositions':sorted(compositions)},sort_keys=True).encode()).hexdigest()
+    cachefile=out/'exclusion_cache.jsonl'
+    cached={}
+    if cachefile.exists():
+        with cachefile.open() as stream:
+            assert json.loads(next(stream))['binding']==signature,'incompatible exclusion cache'
+            for line in stream:
+                try:
+                    item=json.loads(line);cached[item['smiles_sha256']]=item['key']
+                except json.JSONDecodeError:
+                    raise ValueError('incomplete cache; preserve and inspect before resuming')
+    else:
+        cachefile.write_text(json.dumps({'binding':signature})+'\n')
+    banned_metric = set()
+    canonicalized=0;composition_skipped=0
+    with cachefile.open('a') as cachelog:
+        for i,s in enumerate(sorted(excluded_smiles)):
+            if heavy_atom_counts(s) not in compositions:
+                composition_skipped+=1
+                continue
+            sh=hashlib.sha256(s.encode()).hexdigest()
+            if sh not in cached:
+                parsed=own_structure(s)
+                cached[sh]=parsed[0] if parsed is not None else None
+                cachelog.write(json.dumps({'smiles_sha256':sh,'key':cached[sh]})+'\n')
+                canonicalized+=1
+            if cached[sh] is not None:
+                banned_metric.add(cached[sh])
+            if canonicalized and canonicalized%100==0:
+                cachelog.flush()
+                print(json.dumps({'stage':'canonical_exclusions','visited':i+1,
+                                  'canonicalized':canonicalized,'composition_skipped':composition_skipped}),flush=True)
+    metadata = {'stage':'excluded','raw_exclusion_ids':len(banned_raw),
+                'metric_exclusion_ids':len(banned_metric),'panel_hashes':group_hashes,
+                'excluded_composition_skipped':composition_skipped,
+                'exclusion_cache_binding':signature,'exclusion_cache_sha256':own_sha(cachefile)}
+    print(json.dumps(metadata), flush=True)
     cache, counts, records, xs, ys, roles = {}, {}, [], [], [], []
     for i, s in enumerate(batch['normalized_smiles']):
         rawkey = str(batch['inchikey14'][i])[:14]

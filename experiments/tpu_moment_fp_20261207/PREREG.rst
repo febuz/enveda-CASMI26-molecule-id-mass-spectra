@@ -39,3 +39,14 @@ training and finetuning step counts, BCE/Tanimoto diagnostics, train/dev identit
 counts and overlap assertions, time and failure status. Synthetic TPU proof is
 separate. Finetuning runs only after successful full phase one; partial progress
 is resumable and never recorded as completion. No automatic promotion/submission.
+
+Technical preparation amendment before any real-data training/outcome: full
+canonicalization of 183192 excluded source SMILES was interrupted after about
+ten CPU minutes with no output/checkpoint. Restrict expensive exclusion
+canonicalization to source structures whose element-count multiset for heavy
+atoms occurs among possible pilot inputs. H/isotopes/charge are ignored in this
+prefilter, so it only skips impossible canonical matches; retained identities
+still use the exact same owned canonicalizer. No input cohort, exclusion rule,
+label, split, loss or hyperparameter changes. Cache canonical exclusion results
+against raw/common/panel/composition hashes, and print progress. The original
+attempt is retained as interrupted operational evidence, not a quality result.
