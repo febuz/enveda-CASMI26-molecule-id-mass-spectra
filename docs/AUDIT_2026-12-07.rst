@@ -135,3 +135,32 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Version rule:** no V40 (threshold 0.390). The V39ab probe keeps its label.
   * **G1:** 19 of 19 children did not beat their parent. The E1S gate had passed on R3DEV (+0.042) but missed on
     FRESHDEV (+0.006), and the LB is negative. This closes the E1S line for Track A.
+
+* *Track B results, overnight queue, idle time* (Claude, 06:26 UTC per date -u).
+
+  * **Idle time.** The Claude session hit its 5-hour usage limit (rate limit until 06:20 UTC). The queue ran on its own until
+    about 04:02 UTC, after which the GPUs were idle until 06:24 UTC.
+    * Cause: the remaining jobs (S2b/L reads, S3) stopped on a bug. Null in instrument_type (32,038 spectra) produced
+      an object array in the reuse path of tb_eval_strata.py and in tb_finetune.py.
+    * Fixed with fill_null(False). The rc files were moved to *.rc.nullbug_0628Z and the jobs requeued.
+    * Around 05:47–05:57 UTC the workers briefly saw an unhealthy GPU (owner self-healing?); they waited and continued as
+      designed. No new Xid.
+  * **TB-L (two cards, NVLink) done 03:58 UTC:** kit diagnostic 0.721 at best epoch 26 (30 holdout epochs), refit
+    26 epochs. The small arms reach about 0.663.
+  * **Registered extended read** (27,383 validation identities; A = 4 remapped test adducts, 2,523 identities):
+
+    | arm | A | B | T | ALL | train / val / gap |
+    |---|---|---|---|---|---|
+    | S1 v80 | 0.335 | 0.662 | 0.717 | 0.647 | 0.699 / 0.647 / 7.5% |
+    | S1b v80 seed 2 | 0.329 | 0.668 | 0.721 | 0.652 | 0.726 / 0.652 / 10.1% |
+    | S2 adv | 0.310 | 0.618 | 0.670 | 0.608 | 0.660 / 0.608 / 8.0% |
+
+    * S2 stopped early at epoch 43 (best 39). Its siblings ran 53–58, and S2b ran 55 with a kit diagnostic equal to v80.
+    * The S2 deficit therefore looks like a stopping artefact. The registered rule waits for S2b.
+    * The noise band of the kit diagnostic over 1,000 identities is too wide to make patience 4 reliable; that is a lesson
+      for further training.
+    * Stratum A is the weak block for every arm (about 0.33 against 0.66 for B).
+  * **Queued (L family, PREREG addendum):**
+    * L2 (512/8/8/256) in a second two-card lane d, running at the same time as L_s2 in lane c;
+    * L_tims on the A6000;
+    * S3 (S2 + timsTOF fine-tune: 823,144 spectra, 161,952 train identities) on the A5000.
