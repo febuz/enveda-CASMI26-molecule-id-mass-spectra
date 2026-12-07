@@ -1,0 +1,23 @@
+AUDIT from 2026-12-07
+=====================
+
+Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
+
+* *A6000 queue until the owner's node2 restart at 08:00* (Claude, 01:31 UTC; owner: "zet de volgende taken in werking,
+  8:00 gaan we herstarten").
+
+  * **FraGNNet training (A1)** is in its last epoch (9 of 0–9), ETA about 02:00 UTC.
+    * Val ``cos_sim_0.01``: 0.726 at the "epoch 4" end, then after the 22:01 stall resume 0.698 / 0.704 / 0.711 / 0.707.
+    * The 0.726 epoch checkpoint was overwritten by the post-resume re-run of "epoch 4".
+    * Kept copies with sha: ``/media/knight2/claude-data/knight1/fgn_ckpt_keep_20261207/``.
+  * **Next on GPU0**, job ``fgn_infer`` (worker started 01:28 UTC):
+    1. waits for the training to end;
+    2. runs a val pass on ``time-epoch=004-step=0010504`` (14 steps before the 0.726 end) and on the final epoch-best,
+       and keeps the higher one;
+    3. checks CPU/GPU parity on 30 FRESHDEV views;
+    4. runs channel f on FRESHDEV, then on r3.
+  * **Then on CPU,** ``chain_e1sf.sh`` (armed): arm E1SF into ``e_arms_v3`` and the registered add-over read against E1S.
+  * **Pre-registration:** PREREG_P1_P3 addendum of 01:28 UTC, commit 89c2a54, written before any channel-f score from the
+    trained model existed. A pass is dev-only evidence (G1).
+  * **A5000** is still down (Xid 119 since 06-12 21:03 UTC); the 08:00 restart is the fix. After the restart, run Step 0
+    of the GPU plan (smoke test on both GPUs, no Xid, mounts present) before re-queuing.
