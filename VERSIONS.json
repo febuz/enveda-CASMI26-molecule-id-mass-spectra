@@ -12185,14 +12185,19 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "2026-12-07.tpu-moment-fp.pilot",
-    "status": "remote_cpu_preparing_before_tpu_training",
+    "status": "data_ready_tpu_reallocation_pending",
     "dataset_version": "official train.parquet SHA9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
     "kernel_version": null,
     "model": "owned JAX moment-binned MLP 2060-512-256-4096; training then own finetuning",
     "kaggle_tested": false,
     "local_tested": false,
     "validation_protocol": "Owned identity split salt preserved; closed panel and NP aliases excluded; DEV diagnostic only, ranker/holdout closed; first65536 raw rows max4/identity",
-    "notes": "PR128; TPU v5e hardware and synthetic8-step optimizer proven, not yet full model training or quality validation. Source3124801 frozen before any real-data result. No official submission or quality promotion. Training1000 then finetuning500 steps max600s. No third-party checkpoint, no GPU campaign replay. Synthetic evidence experiments/tpu_moment_fp_20261207/evidence/compatibility.json.",
-    "updated_utc": "2026-12-07T22:26:57.343133+00:00"
+    "notes": "PR128; exact2065 rows,1992 TRAIN identities,65 DEV identities,zero measured canonical overlaps. Initial TPU allocation hardware/synthetic optimizer proof passed but session vanished before data transfer; actual model steps0. Replacement requested. Predictor source3124801 unchanged, preparation amendment baee612 with invariant element-count prefilter and checkpointed exclusion cache. No official score/promotion.",
+    "updated_utc": "2026-12-07T22:45:43.118235+00:00",
+    "train_identities": 1992,
+    "dev_identities": 65,
+    "prepared_rows": 2065,
+    "prepared_arrays_sha256": "0f7b00d7b1ab73fad2ea0fe7f969c15e49e88ad14ee019254f1b3556568926ad",
+    "preparation_source_sha256": "f768cd225ec4ac692207e5af65cb2b41abef1aca26e034988c011ad862c55087"
   }
 ]
