@@ -209,7 +209,7 @@ def check_version_rule(out):
     subs = sorted(json.loads(p.read_text()).get('submissions', []), key=lambda r: r.get('date') or '')
     seen = set()
     for i, r in enumerate(subs):
-        m = re.match(r'^V(\d+)([a-z]?)', r.get('version') or r.get('label') or '')
+        m = re.match(r'^V(\d+)([a-z]*)', r.get('version') or r.get('label') or '')   # two-letter suffixes (V39aa, V39ab) are distinct names
         if not m or (r.get('date') or '') < VERSION_RULE_FROM:
             continue
         n, letter, name = int(m.group(1)), m.group(2), m.group(0)
