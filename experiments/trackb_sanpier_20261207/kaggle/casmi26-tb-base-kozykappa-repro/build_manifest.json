@@ -1,0 +1,190 @@
+{
+  "builder": "claude",
+  "candidate": "TB-base-kozykappa-repro",
+  "track": "B",
+  "kernel_slug": "casmi26-tb-base-kozykappa-repro",
+  "kernel_id": "develuse/casmi26-tb-base-kozykappa-repro",
+  "notebook_sha256": "7e8fae917fbd29f5ebace768498c533f24cf5f4084aeda26329923d90e314244",
+  "generated_notebook_sha256": "7e8fae917fbd29f5ebace768498c533f24cf5f4084aeda26329923d90e314244",
+  "source_notebook": {
+    "ref": "kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12",
+    "version": 36,
+    "kernel_id_no": 149217843,
+    "sha256": "cc4a041c7318537685e791dfc1236085f6d72e1c413f74f1146819493bd8acc8",
+    "path": "experiments/trackb_sanpier_20261207/pulled/kozykappa__casmi26-lb-0-527-6-scorer-fusion-analog-n12/casmi26-lb-0-527-6-scorer-fusion-analog-n12.ipynb",
+    "tracked_in_git": false,
+    "public_lb": 0.527
+  },
+  "cells": {
+    "source": 40,
+    "built": 42,
+    "code_cells_identical": 39,
+    "added": [
+      "tb-provenance (markdown, index 0)",
+      "tb-stage-receipts (code, last)"
+    ]
+  },
+  "provenance_cell_sha256": "fe4d3f15716978f8b98472875c470c21c255cb9fac90a4aeda16400f2c8e8b0d",
+  "receipt_cell_sha256": "0d544764ceeb5af15a901766a2d5516c962f3bfd80dffddfedeeb8b6233be395",
+  "inputs_identical_to_source": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4",
+  "source_run_data_sources_verbatim": [
+    {
+      "sourceType": "competition",
+      "sourceId": 143318
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 19749666
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21146315
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21911692
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21057797
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22161749
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21147023
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21021253
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21320784
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21343139
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21575357
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21853724
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21936246
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21948928
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22924944
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21177404
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 19518628
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 20016725
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 20090231
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23332403
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23222573
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23184406
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23179485
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23361588
+    },
+    {
+      "sourceType": "kernelVersion",
+      "sourceId": 366017954
+    }
+  ],
+  "version_note": "kernel-metadata attaches inputs by slug = current versions at push time; registry kaggle_version = current version on 2026-12-07",
+  "api_evidence": {
+    "path": "experiments/trackb_sanpier_20261207/api_versions_20261207.json",
+    "sha256": "cbd3d4ac6394648f4d4615a573be5154f03de1c8973fac3fb9325834f2d4fd9e"
+  },
+  "registry_path": "experiments/trackb_sanpier_20261207/kaggle/casmi26-tb-base-kozykappa-repro/source_registry.json",
+  "registry_sha256": "1dae1caedc85dbe2e415b447c16e87b93866792d629cd64d531f48ee9d1cfda5",
+  "expected_policy_registry_sha256": "aadd25b2f56a97160632b7b746c960f588bd34d8743094b1c16b11c2ffbd296e",
+  "source_policy": "blocked: owner_exception_sanpier is not in the canonical source_policy.py (proposal source_policy_trackb.patch)",
+  "source_policy_checks": {
+    "canonical": {
+      "source_policy": "refused",
+      "error": "NIST lineage unresolved or prohibited: samartalwar/casmi-2026-spectral-library-massbankharmonized"
+    },
+    "proposal": {
+      "source_policy": "passed",
+      "registry_sha256": "aadd25b2f56a97160632b7b746c960f588bd34d8743094b1c16b11c2ffbd296e",
+      "owner_exception_sanpier": [
+        "ahmedberatozer/casmi26-glacier",
+        "ahmedberatozer/casmi26-iceberg",
+        "bgunshui/casmi26-scorer-v2-model",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "ishankarnick/casmi26-vtpid",
+        "jnliang/casmi26-scorer-v10-fwdfrag",
+        "jnliang/casmi26-scorer-v11-isomercross",
+        "jnliang/casmi26-scorer-v7-crossphys",
+        "jnliang/casmi26-scorer-v7-xinst",
+        "jnliang/casmi26-scorer-v9-fwdfrag",
+        "metric/rdkit-2026-3-3-wheel",
+        "popwenman/casmi26-scorer-train-v80",
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "sanpier/catalogue-experiment-saner",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "taeyangg4/casmi26-fr3to25-clean"
+      ],
+      "track": "B",
+      "checked_sources": 25,
+      "patched_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066"
+    },
+    "base_blob": "b5a212bcb8dfdd058056bf34f52bd619f770041b",
+    "patch_sha256": "25d8f145cff29a4716a5c1275298b6689e0de352ad26cc0785a28e35b689c96e"
+  },
+  "ours_hook": "K9 _swap_to_ours/_seed_folders (Stage 2 BUNDLE=OURS_BUNDLE; K33 VT_CFG NEURAL third entry): an ours build must load model.py/features.py/config.json from our bundle (adduct embedding 11 -> 19 rows, TB-L width 384); not implemented here",
+  "source_commit": "860c96b8c545abe08166e24925fc9b3b5a5130b6",
+  "pushed": false,
+  "submitted": false
+}
