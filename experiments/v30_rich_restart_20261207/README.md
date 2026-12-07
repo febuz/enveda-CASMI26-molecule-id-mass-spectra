@@ -100,3 +100,9 @@ opnieuw doorgerekend. De gedeelde staged GitNexus-check geeft HIGH voor acht
 samengevoegde onderzoeks-/testpaden; de individuele bestaande export heeft LOW
 upstream-impact. Daarom blijft de integratie expliciet en reviewbaar, buiten de
 lopende campagne. GPU-, Colab- en kwaliteitsvalidatie zijn niet geclaimd.
+
+De door de eigenaar aangeleverde peerfeedback is verwerkt in
+`CLASS23_PROTOCOL.md`: compound-disjuncte splits, Class 1 als bevroren controle,
+Class 2 met formuleconstructie/analoge edits/hybride unie en een zelfstandige
+Class 3-constructieroute. Kandidaatdekking en rangschikking worden apart vergeleken.
+Overeenkomst van precursor/formule alleen geeft geen Class 1-bewijs.
