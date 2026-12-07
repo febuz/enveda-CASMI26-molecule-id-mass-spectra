@@ -164,3 +164,37 @@ registered read is still pending.
 
 **Inference cost:** L3 must score the hidden test within the Kaggle T4 run budget. A runtime test on the Track B kernel
 is required before L3 enters a submission.
+
+## Addendum kernel TB-ours (09:01 UTC per date -u), registered before any Track B kernel is pushed or scored
+**Kernel:** build_tb_ours.py ARM makes develuse/casmi26-tb-ours-ARM from the verified base notebook. It has one change:
+our scorer arm (dataset develuse/casmi26-tb-scorer-ARM, tb_* file names, every sha and all 10 test-adduct ids asserted)
+replaces the public v80 scorer as the second scorer.
+* It is the second scorer of the Stage-2 neural ensemble (0.5·z(public anchor) + 0.5·z(second)) and of the
+  outside-candidate stage.
+* The VT rerank keeps v80, because its kit model has a fixed 11-row adduct embedding.
+* K9 is stored as plain source. The builder asserts that it equals the decoded upstream body plus the inserted lines.
+* The rerun has no silent fallback: assert OURS_OK, and the ours neural_ok rate must be ≥ public − 0.01.
+
+**Smoke test** (smoke_tb_own_scorer.py, node2 CPU, the kernel's own neural_scores.py):
+* L_tims: 10 timsTOF molecules in the remapped adducts, 100 rows, all neural_ok, finite scores.
+* Not an evaluation: these may be training identities.
+
+**What can and cannot be read offline:** no offline read compares our scorer with the public v80 it replaces, because the
+public refits saw our holdout identities. The LB pair base vs ours is the only test.
+
+**Slot order:**
+1. base (the reproduction must land within ±0.01 of 0.527; otherwise stop and diagnose);
+2. then ours with the scorer the registered rules selected (L_tims / ens_ltims / L2_tims / L3_tims).
+
+**Forecast:**
+* base 0.527 ± 0.01.
+* ours − base: −0.01 to +0.03, centre +0.008. The neural feature is one input among many in the stack. Offline T
+  advantage of L_tims over the v80 recipe (S1): +0.10.
+
+**Decision:**
+* ours − base ≥ +0.005: ours becomes the Track B line.
+* ours − base ≤ −0.005: the base stays, and the next scorer is not submitted without a new addendum.
+* In between: no decision; the base stays the reference.
+
+**Blocked on:** the guard profile for owner_exception_sanpier (owner sync of guard inputs; Codex review requested in bus
+#1909).
