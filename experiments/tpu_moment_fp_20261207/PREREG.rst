@@ -50,3 +50,9 @@ still use the exact same owned canonicalizer. No input cohort, exclusion rule,
 label, split, loss or hyperparameter changes. Cache canonical exclusion results
 against raw/common/panel/composition hashes, and print progress. The original
 attempt is retained as interrupted operational evidence, not a quality result.
+
+Before any real-data training outcome, also fix one diagnostic comparator:
+constant fingerprint probabilities estimated from TRAIN rows only (clipped
+1e-5..1-1e-5), scored on the same first1024 DEV rows. Compare BCE and soft
+Tanimoto with the fixed final model. This checks whether learning sparse bit
+frequencies alone explains a lower loss. It never selects or retunes a model.
