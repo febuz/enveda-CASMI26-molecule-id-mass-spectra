@@ -33,9 +33,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', type=Path, default=Path('/mnt/pmem1/casmi26'))
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--rich-retention', action='store_true', help='Preserve source payload before feature extraction; existing parts require matching sidecars')
     args = ap.parse_args()
     assert not str(args.root).startswith('/Users/'), 'Remote tests only'
     args.out.mkdir(parents=True, exist_ok=True)
+    retention_reports = []
+    if args.rich_retention:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v30_rich_restart_20261207'))
+        from retention import write_sidecar, validate_sidecar
+        from query_context import write_query_context
     r3 = args.root/'runs/r3'
     sys.path[:0] = [str(r3/'src'), str(r3/'code')]
     import lightgbm as lgb
@@ -55,6 +61,7 @@ def main():
     log = lambda **x: print(json.dumps({'seconds': round(time.monotonic()-start, 2), **x}), flush=True)
     data = args.root/'runs/s1v7/data'
     train = Path('/home/knight2/casmi26/data/train.parquet')
+    retention_train_sha = sha(train) if args.rich_retention else None
     v7 = Path('/home/knight2/casmi26/runs/fpnet_v7/out')
     excluded = set(json.loads((v7/'fpnet_excluded_identities.json').read_text()))
     manifest = pl.read_parquet(r3/'r3_manifest.parquet')
@@ -105,6 +112,9 @@ def main():
     for set_name, part in parts:
         result_path = args.out/(set_name+'_'+part.name+'.parquet')
         if result_path.exists():   # resume (owner 06-12): part files are written atomically, so an existing one is complete
+            if args.rich_retention:
+                retention_reports.append({'candidates':validate_sidecar(args.out/'retention'/(result_path.stem+'.parquet')),
+                                          'queries':validate_sidecar(args.out/'retention'/(result_path.stem+'.queries.parquet'))})
             log(stage='part_skip_existing', part=set_name+'_'+part.name); continue
         frames = []
         for panel in sorted((part/'panels').glob('*.parquet')):
@@ -130,6 +140,12 @@ def main():
         group_rows = {r['mid']: [int(x) for x in r['rows']] for f in part.glob('groups_*.parquet') for r in pl.read_parquet(f).to_dicts()}
         mids = set(raw['mid'].unique())
         group_rows = {m: rows for m, rows in group_rows.items() if m in mids}
+        if args.rich_retention:
+            part_sources = [record for record in records if record['set']==set_name and Path(record['panel']).parent.parent.name==part.name]
+            retention_reports.append({
+                'candidates':write_sidecar(raw, args.out/'retention'/(result_path.stem+'.parquet'), part_sources),
+                'queries':write_query_context(train, group_rows, args.out/'retention'/(result_path.stem+'.queries.parquet'), retention_train_sha),
+            })
         raw = raw.with_columns(pl.Series('fp_mlp', s1d_v7(raw, group_rows, train, v7, pi, log)))
         frame = prep_panel(fix_rk(raw, engine), pop, ppop, mode='h1_pcp300')
         t2 = pl.col('t2').fill_null('').cast(pl.String) != ''
@@ -152,6 +168,7 @@ def main():
         log(stage='part', part=part.name, rows=frame.height, duplicate_candidates_removed=before-frame.height, groups=frame['_group'].n_unique())
     report = {'status': 'exploratory_frozen_recipe_reconstruction_full_features', 'sets': ['r3 (R3TRAIN, R3DEV; R3HOLD closed)', 'FRESHDEV T9'], 'base_code': 'c1 prepare.py 95ac464d', 'production_panel_parity': False, 'holdout_opened': False,
               'prior': prior, 'ranker_hashes': hashes, 'source_files': records, 'seconds': time.monotonic()-start,
+              'rich_retention_requested':args.rich_retention,'retention_sidecars':retention_reports,
               'code_sha256': sha(__file__), 'pandas_imported': sys.modules.get('pandas') is not None}
     (args.out/'preparation.json').write_text(json.dumps(report, indent=2)+'\n')
 
