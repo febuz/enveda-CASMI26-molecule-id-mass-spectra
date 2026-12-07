@@ -12035,8 +12035,8 @@
     "colab_tested": false,
     "version": "V39ad",
     "model": "V39s plus Search Context Guard candidate (M1 mode; M2 diagnostic mode+adduct)",
-    "status": "CROSSWALK_COMPLETE_CPU_QUALITY_RETRY_RUNNING",
-    "dataset_version": "522709sourceSMILES ->518624metricIDs; canonicalization complete;300reusedDEV mids/690views quality retry",
+    "status": "COMPLETE_REUSED_DEV_PRIMARY_GATE_FAIL_NO_PROMOTION",
+    "dataset_version": "300reusedFRESHDEV mids x2classes;643usable/690sourceviews;canonical matchingpool",
     "validation_protocol": "PREREG.rst frozen CPU qualityscreen: M1primary, M2diagnostic; paired identity bootstrap; no CONFIRM or officialscore",
     "builder": "codex",
     "assignment_bus_offset": 1892,
@@ -12044,10 +12044,15 @@
     "node2_cpu_tested": true,
     "kaggle_tested": false,
     "gpu_used": false,
-    "quality_measured": false,
-    "notes": "Canonicalization complete1417.8s no invalid source structures. First quality run failed on6non-roundtrippable canonicalSMILES; direct-molecule recovery6cases PASS and10integritychecks PASS. quality_repaired CPU running; no quality result or promotion. Old Gemini1901GO applies before repair; review renewal needed.",
-    "updated_utc": "2026-12-07T08:55:17.574775+00:00",
-    "code_source_path": "experiments/v39ad_context_guard_20261207/context_guard.py"
+    "quality_measured": true,
+    "notes": "Primary M1-B0 macro+.004999 CI95[-.001250,+.011526], screen gate FAIL. M2diagnostic only; no posthoc selection. Source recovery6roundtrip edgecases PASS. Standalone Search not production E1S or officialscore; no promotion/submission.",
+    "updated_utc": "2026-12-07T09:15:36.792585+00:00",
+    "code_source_path": "experiments/v39ad_context_guard_20261207/context_guard.py",
+    "context_channel_macro_delta": 0.004998507048507038,
+    "context_channel_delta_ci95": [
+      -0.001249716729850244,
+      0.01152567873217254
+    ]
   },
   {
     "recorded_utc": "2026-12-07T08:55:17.565161+00:00",

@@ -88,3 +88,19 @@ fingerprintgelijkheid en afwijzing van een foutieve mapping zijn remoteCPU
 PASS. De ongewijzigde10 kwaliteitscontracten zijn opnieuw PASS. Dezelfde
 B0/M1/M2-proef draait opnieuw naar een aparte quality_repaired-directory;
 de mislukte eerste run is bewaard. Nog geen nieuwe kwaliteitspromotie.
+
+
+Afgeronde primaire kwaliteitstoets
+---------------------------------
+Alle300mids en beideklassen zijn verwerkt;643van690bronviews hebben bruikbare
+Search-vectors. Dezelfde kandidaatpool en canonieke labels zijn in allearmen
+gebruikt. M1minusB0: klasse2+0.005177, klasse3+0.004820; macro+0.004999 met
+95%-interval[-0.001250,+0.011526]. De voorafvastgelegde doorgangsregel faalt:
+het interval omvat nul. Geenpromotie of E1S-integratie.
+
+M2 blijft uitsluitend diagnostisch; de gunstigere puntwaarde is geen grond
+om na afloop van policy te wisselen. De standalone kanaalscores zijn geen
+volledige-modelscore en geen officiële wedstrijdscore. Runtime1245.7sCPU,
+geenGPU/pandas. Zesvragen zonder bruikbare vectors gebruiken perarm dezelfde
+vastebasis-terugval. Alle6serialisatierandgevallen zijn zonder kandidaatverlies
+verwerkt. Bron-/data-/embeddinghashes en klassemetrics staan in quality_report.json.
