@@ -64,3 +64,13 @@ features.py and config.json from our bundle. A CPU runtime test in the kernel mu
   n is the noise band from the ts2 seeds as above.
 * **Priors.** T +0.005 to +0.03; ALL −0.01 to +0.01. The risk is forgetting non-timsTOF spectra, but the hidden test is
   timsTOF-only, so T dominates.
+
+## Amendment (02:50 UTC per date -u)
+Made after one smoke test of the read script on a PARTIAL checkpoint of the noise arm S2b: A 0.216 on 98 identities,
+B 0.494, T 0.530, ALL 0.481. Made before any read of S1, S2, S1b, S2b, L or S3.
+* **Problem.** The kit's validation candidate sets cover only 1,000 of the 27,383 validation identities, so stratum A
+  has about 98 identities. That is too few to separate arms.
+* **Change.** The decision read becomes the **extended read**: all validation identities, with candidate sets built by the
+  same kit rule (true identity + hard pool of val_candidates − 1).
+* **Unchanged.** The kit-set read is still reported; the train-gap read compares against the extended ALL read; the noise
+  bands and rules above apply to the extended read.

@@ -14,7 +14,9 @@ For one arm (bundle with best_validation_model.pt + config.json, plus the prepar
   * ALL: every spectrum;
 * per stratum, each identity with >= 1 spectrum in the stratum is scored with the kit's formula on its kit candidate set
   (validation_candidates.npz), mean over its stratum spectra; MRR25 with pessimistic ties (kit rule);
-* train gap: the same ALL read on 2,000 seeded train identities with candidate sets built by the kit rule (hard_pools).
+* extended read: the same strata on ALL validation identities (kit candidate sets cover only 1,000);
+* train gap: the same ALL read on 2,000 seeded train identities with candidate sets built by the kit rule (hard_pools),
+  against the extended ALL read.
 Usage: python3 tb_eval_strata.py ARM_DIR WORK_DIR KIT_STAGED OUT_JSON [CONFIG_JSON]   (ARM_DIR holds best_validation_model.pt)
 """
 import json, os, pickle, sys, time
@@ -109,9 +111,13 @@ def mrr(cand_sets, mask):
 res = {'arm': str(ARM), 'work': str(WORK), 'checkpoint': 'best_validation_model.pt', 'strata': {}}
 for name, mask in strata.items():
     m, k = mrr(cands, mask); res['strata'][name] = {'mrr25': m, 'identities': k, 'spectra': int(mask.sum())}; log(name, m, k)
-rng = np.random.default_rng(20261207); tr_ids = rng.choice(data.train, 2000, replace=False)
 pools = K.hard_pools(data.mol, np.arange(len(data.mol)), cfg['val_candidates'] - 1)
+# Extended read (PREREG amendment 07-12): every validation identity, candidate sets by the kit rule (true + hard pool).
+ext = {int(i): np.r_[i, pools[int(i)]] for i in data.val}; res['strata_ext'] = {}
+for name, mask in strata.items():
+    m, k = mrr(ext, mask); res['strata_ext'][name] = {'mrr25': m, 'identities': k}; log('EXT', name, m, k)
+rng = np.random.default_rng(20261207); tr_ids = rng.choice(data.train, 2000, replace=False)
 tm, tk = mrr({int(i): np.r_[i, pools[int(i)]] for i in tr_ids}, comp)
-v = res['strata']['ALL']['mrr25']
+v = res['strata_ext']['ALL']['mrr25']   # same candidate rule as the train sample
 res['gap'] = {'train_mrr25': tm, 'train_identities': tk, 'val_mrr25': v, 'gap_pct': round(100 * (tm - v) / tm, 2) if tm else None}
 log('GAP', res['gap']); OUT.write_text(json.dumps(res, indent=1))
