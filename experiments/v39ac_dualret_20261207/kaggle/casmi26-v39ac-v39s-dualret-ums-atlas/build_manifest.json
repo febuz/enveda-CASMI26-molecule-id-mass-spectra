@@ -1,0 +1,24 @@
+{
+  "builder": "gemini",
+  "kernel_slug": "casmi26-v39ac-v39s-dualret-ums-atlas",
+  "notebook_sha256": "49f6458ef98e158f9ea340057cc7bebbb863183808d3d9f1886aae1004bbb271",
+  "enable_gpu": false,
+  "source_commit": "6060b17ed1161f8de493908de8c991d44169325a",
+  "candidate": "V39ac-V39s-DualRet-UMS-Atlas",
+  "base": "V39s nb 0b50013f",
+  "driver_patched_sha256": "11ba424e32e44022d29aa54452791177e87613a9463f6a0aa34be46d6c847cd5",
+  "source_policy_sha256": "a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1",
+  "v39ac_files": {
+    "ums_channel.py": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24",
+    "ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+    "build_pc_index.py": "5b94acf04905dd172dd9f6e21f05c3a61b5ad586b33a5c66ea77786fb975d2d2",
+    "retention_sidecar.py": "3ac7b39f9d04c20cc303d5a774f95b554d14ac6185db003c158086d2454d2e13",
+    "atlas_lib.py": "36c62075ec8bc80c9b5f9698a1698c8542a118c3f4d131a50d12a12825dbc711",
+    "atlas_rerank.py": "6a699751cd8205e038b46bb71a0419d20799a39f9523481005d282ffc89d4a18",
+    "fusion/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "registry_path": "experiments/v39ac_dualret_20261207/kaggle/casmi26-v39ac-v39s-dualret-ums-atlas/source_registry.json",
+  "registry_sha256": "21044c0131275accbb71eb103c2f2c70fbe6041ff42ee5d671b48d9df74c0d8b",
+  "expected_policy_registry_sha256": "fe6ae30e14491fc720279681089f48105602894e24695a719723d0d965022334",
+  "source_policy": "passed"
+}
