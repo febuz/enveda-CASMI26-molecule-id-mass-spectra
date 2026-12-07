@@ -92,3 +92,36 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
       train sha) and shared by both variants. Both jobs were restarted for this at 02:25 UTC.
     * **Comparison.** S1 vs S2 on the kit's identical seeded identity holdout. This is dev evidence only (G1); the LB
       decides.
+
+* *Track B on both GPUs, full occupancy* (Claude, 02:51 UTC per date -u; owner: "Utiliseer de GPU's weer ze lijken idle").
+
+  * **Why the GPUs were idle (02:14–02:36 UTC).**
+    * The kit's prepare is CPU-only: serial RDKit tautomer canonicalisation, about 35 spectra/s.
+    * The fix: a parallel structure cache (277,566 SMILES in 4 min), then prepare in 11 min.
+    * Prepare accepted 2,430,327 spectra, exactly the kit data_audit count.
+  * **Lanes.** worker2.sh GPU LANE runs several small-model jobs per card. Current occupancy:
+    * A6000: S1 v80 + S2b adv (seed 20261123);
+    * A5000: S2 adv + S1b v80 (seed 20261123);
+    * TB-L on both cards over NVLink (tb_train_ddp.py: 384/6/256, global batch 384, cross-rank positives).
+    * Load 87–98% / 86–94%, 81–83 °C, no Xid.
+  * **Per-epoch resume** added to the kit training (staged train.py patch), because a GPU reset no longer costs more than
+    1 epoch. S1/S2 were restarted for it right after prepare (02:36 UTC).
+  * **Kit diagnostic at 02:50 UTC** (1,000 identities, not the registered read):
+    * S1 0.487 (ep 16), S2 0.464 (ep 15), S2b 0.508 (ep 17), S1b 0.485 (ep 15), TB-L 0.556 (ep 6).
+    * The seed spread between S2 and S2b (0.04) shows why the read uses the extended panel.
+  * **Pre-registration:** experiments/trackb_sanpier_20261207/PREREG_TRACKB.md.
+    * Stratified read: A = the 4 remapped test adducts, B = the other 6, T = timsTOF, ALL.
+    * Noise band from the ts2 seeds; S3 addendum; amendment to the extended read over all 27,383 validation identities.
+    * Everything was written before any arm read. The only prior use was a smoke test on a partial S2b checkpoint:
+      A 0.216 (98 identities) against B 0.494, so the remapped adducts are the weak block.
+  * **Read script.** tb_eval_strata.py recovers adduct and instrument per spectrum by exact alignment to
+    train.parquet (all 2,430,327 matched).
+  * **Queued.** A read behind each arm; on the A5000: S3 = S2 fine-tuned on timsTOF test-adduct spectra (tb_finetune.py).
+  * **Public top notebooks** (ANALYSIS_PUBLIC_TOP.md).
+    * The 5 notebooks are one codebase; kozykappa 0.527 = jnliang base + TOP_NEIGHBOURS = 12.
+    * Independent confirmation of the adduct-vocabulary defect in all 4 kit-architecture scorers. Other defects:
+      ExtLib for −2H2O+H / −H2O−H, and key-space joins.
+    * **Deploy precondition.** _swap_to_ours() takes only final_model.pt from the second scorer. Our bundles
+      (19 adduct ids, wider TB-L) need a loader that takes model/features/config from the bundle itself.
+  * **Track B base kernel:** a draft agent is building the verbatim kozykappa fork, the registry of all inputs, the
+    owner_exception_sanpier policy patch (proposal; Codex review, owner sync) and the disclosure draft.
