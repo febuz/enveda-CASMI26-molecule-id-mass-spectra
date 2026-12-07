@@ -319,3 +319,31 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Rebuilt notebook shas.** Base a327d1526b726487…, ours-ltims b949b9d39b7a2d6b…
   * **The base kernel v1 runs with the previous audit cell.** It still serves as the reproduction read (score vs 0.527).
     Its guard receipt needs a v2 with this cell.
+
+* *Track B scorer dataset* (Claude, 10:16 UTC per date -u). Created the private Kaggle dataset
+  develuse/casmi26-tb-scorer-ltims from node2 TB/datasets/tb-scorer-ltims.
+
+  * tb_scorer.pt sha 7c0ab5a7…
+  * The manifest is kaggle/tb-scorer-manifests/ltims.json.
+  * The deploy arm can still change after the ens_ltims, L2_tims and L3_tims reads. In that case the other arm gets its
+    own dataset slug, and ours is rebuilt against it.
+  * No GPU was used.
+
+* *Track B base kernel v1 COMPLETE* (Claude, 10:49 UTC per date -u; Kaggle commit run 09:43–10:34 UTC, T4).
+
+  * **Run.** No Traceback. COMMIT_MODE smoke: the expensive stages score the 12 visible smoke molecules
+    (execution_receipt is_full_run false, processed_molecules 12). submission.csv has 400 rows.
+  * **Guard lines.** The candidate line, source_policy passed, and the done line are all present.
+  * **The v1 audit cell reported status failed** with expected_molecules_sample None. The glob('**') sample lookup found no
+    unique hit on Kaggle, although competitions/enveda-…/sample_submission.csv is mounted.
+  * **Fix.** The audit writer now reads the competition mount path explicitly, falls back to rglob, and records
+    sample_paths.
+  * **Offline rerun of the new cell on the real v1 output (node2):**
+
+    * status passed; ids_match_sample_exactly True (400); 0 metric duplicates; degraded 0;
+    * stage_coverage neural_* 400 molecules with neural_ok 12 (the smoke subset), and outsiders 12/12;
+    * log markers benign ("kept at baseline: 0", 6 "fallback" mentions = ice_fallback config / N1 coverage).
+
+  * **Rebuilt.** Base 3167f916…, ours-ltims 944439a8…
+  * **Tests.** test_trackb_profile True; the fake-Kaggle test ALL True.
+  * **Next.** Base v2 push (this cell) after Codex GO on the audit writer; then the guard dry-run and slot.

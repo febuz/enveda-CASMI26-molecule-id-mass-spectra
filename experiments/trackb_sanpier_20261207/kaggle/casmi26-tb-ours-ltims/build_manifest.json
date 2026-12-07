@@ -4,8 +4,8 @@
   "track": "B",
   "kernel_slug": "casmi26-tb-ours-ltims",
   "kernel_id": "develuse/casmi26-tb-ours-ltims",
-  "notebook_sha256": "b949b9d39b7a2d6bb6670382d87709d6bfa44d82252756956e4a1183161a31d5",
-  "base_notebook_sha256": "a327d1526b72648709b9ccb2ca95b2773135b305126a9ec33ce28ffc8d1722df",
+  "notebook_sha256": "944439a8a5cc774a10ef130e68adf20e37ce13ab8c6478bc9ca9e25b09ec62a1",
+  "base_notebook_sha256": "3167f916d74473db96de9d9b3de0f0fdf02b8189fd763e2743f9293b807962ea",
   "base_kernel": "develuse/casmi26-tb-base-kozykappa-repro",
   "single_change": "second scorer of Stage 2 + outside candidates: public v80 -> own arm; VT keeps v80",
   "cells_added": [
@@ -26,7 +26,7 @@
   },
   "own_cell_sha256": "85a81af6e75ded51d9aebffdb0fabe35687852380ef8b8cc7c1efca13a3e0df3",
   "vt_keep_cell_sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9",
-  "audit_cell_sha256": "9e67c31fdecbe66b22f2e0e1d5b487488ce841c06979479e8c425ec9462ba864",
+  "audit_cell_sha256": "f917ae33abfeede1d4a5cc7a94edbe8df3feae60b2b720a6997d8150d9fb146f",
   "embedded_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066",
   "source_policy_report": {
     "source_policy": "passed",
@@ -254,7 +254,7 @@
     {
       "index": 44,
       "id": "tb-audit-writer",
-      "sha256": "9e67c31fdecbe66b22f2e0e1d5b487488ce841c06979479e8c425ec9462ba864"
+      "sha256": "f917ae33abfeede1d4a5cc7a94edbe8df3feae60b2b720a6997d8150d9fb146f"
     }
   ],
   "scorer_manifest": {
@@ -281,7 +281,7 @@
   "registry_sha256": "f9eeee9451b60e08c0fa26c320aef59ece14632a328fffd2e864678c8c6bbb70",
   "source_policy": "passes only under the proposed Track B policy (source_policy_trackb.patch), embedded in the audit cell",
   "offline_comparison_note": "no offline read compares our scorer with the public v80 it replaces (the public refits saw our holdout identities); the LB pair base vs ours is the test",
-  "source_commit": "632de067d8327b5ebf2caf36fd97c17d2e61d8b5",
+  "source_commit": "8132a5df7a8d00131fd0bf1181f3cc9de82d544e",
   "pushed": false,
   "submitted": false
 }

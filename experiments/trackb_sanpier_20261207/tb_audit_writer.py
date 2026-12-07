@@ -126,12 +126,16 @@ def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
     except Exception as e:
         cover['vt_lists.json'] = {'unreadable': type(e).__name__}
     sub_sha = _h.sha256(sub.read_bytes()).hexdigest()
-    samples = [x for x in _g.glob(inp + '/**/sample_submission.csv', recursive=True) if _P(x).with_name('test.parquet').is_file()]
-    exp_ids = [r['molecule_id'] for r in _c.DictReader(open(samples[0], encoding='utf-8-sig', newline=''))] if len(samples) == 1 else None
+    # the competition's own sample (base v1 on Kaggle found no unique hit with glob('**'); the competition mount is explicit)
+    comp = 'enveda-CASMI26-molecule-id-mass-spectra'
+    samples = [str(q) for q in (_P(inp) / 'competitions' / comp / 'sample_submission.csv', _P(inp) / comp / 'sample_submission.csv') if q.is_file()]
+    if not samples:
+        samples = sorted({str(q) for q in _P(inp).rglob('sample_submission.csv') if q.with_name('test.parquet').is_file()})
+    exp_ids = [r['molecule_id'] for r in _c.DictReader(open(samples[0], encoding='utf-8-sig', newline=''))] if samples else None
     ids_exact = exp_ids is not None and len(ids) == len(set(ids)) == len(exp_ids) == len(set(exp_ids)) and set(ids) == set(exp_ids) and all(ids)
     ok = ids_exact and n_bad_count == 0 and n_bad_smiles == 0 and n_dup == 0
     audit = {'status': 'passed' if ok else 'failed', 'molecules': len(rows), 'ids_match_sample_exactly': ids_exact,
-             'expected_molecules_sample': len(exp_ids) if exp_ids is not None else None, 'submission_sha256': sub_sha,
+             'expected_molecules_sample': len(exp_ids) if exp_ids is not None else None, 'sample_paths': samples, 'submission_sha256': sub_sha,
              'stage_coverage': cover, 'consumed_receipts': consumed,
              'degraded': len(degraded_ids), 'degraded_molecule_ids': degraded_ids[:500], 'degraded_sources': {k: len(v) for k, v in fails.items()},
              'full_limit': 0, 'full_limit_note': 'not applicable: the Track B stack has no candidate-limit fallback',
