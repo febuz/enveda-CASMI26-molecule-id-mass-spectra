@@ -63,13 +63,14 @@ V39ab is op 7 december om 06:38 UTC ingediend (referentie 59479087, COMPLETE). D
 
 ## 6. Wat de uitslag beslist
 
-De vooraf vastgelegde tak $P \le 0{,}15$ is van toepassing. **Het plateau van de eigen engine zit in de onvergrendelde views: in rangschikking zonder betrouwbare bibliotheekhit en in recall.** Het zit niet in bibliotheekdekking.
+De vooraf vastgelegde tak $P \le 0{,}15$ is van toepassing. **Het grootste deel van de score van de eigen engine, en dus van de ruimte die de huidige indeling laat zien, ligt in de onvergrendelde views: in rangschikking zonder betrouwbare bibliotheekhit en in recall.** Dit is een beslisregel voor de volgorde van het werk, geen causaal bewijs tegen bibliotheekuitbreiding (zie hieronder).
 
 * **Vervolgwerk eigen engine.** Eerst recall-diagnostiek: welke poolbronnen bereiken de verborgen moleculen. Daarna onvergrendelde rangschikking.
-* **Geen prioriteit meer.** Bibliotheekdekking, zoals de beleidsroute voor GNPS-NIST14-MATCHES, krijgt geen prioriteit meer.
-* **Ruimte per groep, bij de ontwikkelsamenstelling** ($f_L = 0{,}195$, alleen ter illustratie):
+* **Lagere prioriteit.** Bibliotheekdekking, zoals de beleidsroute voor GNPS-NIST14-MATCHES, krijgt volgens de beslisregel geen voorrang meer.
+* **Ruimte per groep, bij een vaste indeling en de ontwikkelsamenstelling** ($f_L = 0{,}195$, alleen ter illustratie):
   * vergrendelde lijsten kunnen hoogstens $f_L - P \approx 0{,}075$ winnen, en dat alleen als alle vergrendelde views de juiste structuur op rang 1 krijgen;
   * onvergrendelde lijsten hebben ruimte tot $(1 - f_L) - U \approx 0{,}54$.
+* **Wat $P$ niet zegt (correctie na onafhankelijke review, AgentBus #1953).** $P$ is de *gerealiseerde* scorebijdrage van de huidige vergrendelingen. Het is geen vergrendelde molecuulfractie, geen vergrendelingsprecisie en geen aandeel van de resterende verbeterruimte. De ruimte hierboven geldt alleen bij een vaste verzameling $L$. Een nieuwe bibliotheek kan huidige onvergrendelde views juist vergrendelen; haar winst valt dan in $U$ en niet in $P$. Daarom volgt uit $P = 0{,}120$ niet dat bibliotheekdekking alleen de 31% kan verbeteren.
 * **Aansluiting bij het openbare veld.** De uitkomst past bij de reviewbevinding dat onze kandidatenpool smaller is dan die van de openbare basis (D5). Een bredere pool en sterkere rangschikking werken juist op de onvergrendelde views.
 
 ## 7. Grenzen van de meting

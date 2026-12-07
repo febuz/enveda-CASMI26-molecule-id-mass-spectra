@@ -262,7 +262,7 @@ Dezelfde fout had hoofdstuk 127 al eens gemaakt en op 1 december teruggedraaid (
 
 * Van de 0,385 van V39s komt ongeveer 31% uit vergrendelde lijsten.
 * Op de verborgen test staan in vergrendelde lijsten dus wel juiste structuren, iets wat FRESHDEV per constructie niet kan laten zien.
-* De overige 69% komt uit onvergrendelde lijsten. Daar zit het plateau.
+* De overige 69% komt uit onvergrendelde lijsten. Volgens de vooraf vastgelegde beslisregel gaat het werk daarom eerst naar recall en onvergrendelde rangschikking. Dat is een volgorde, geen bewijs dat nieuwe bibliotheken niet helpen: zij kunnen onvergrendelde views juist vergrendelen.
 
 ### Dosis en patenten: het optimum ligt bij 0,20
 
