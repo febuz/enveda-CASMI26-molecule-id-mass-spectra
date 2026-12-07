@@ -1,0 +1,549 @@
+{
+ "what": "G1 LB backtest of pre-registered windows",
+ "source": "submissions_20261206.csv",
+ "scored_submissions": 48,
+ "with_window_and_parent": 33,
+ "all": {
+  "n": 33,
+  "slope_through_origin": -0.462,
+  "slope_through_origin_ci90": [
+   -0.851,
+   -0.119
+  ],
+  "ols_slope": 0.084,
+  "ols_slope_ci90": [
+   -0.568,
+   0.839
+  ],
+  "ols_intercept": -0.0072,
+  "in_window_rate": 0.697,
+  "mean_pred": 0.0078,
+  "mean_real": -0.0065,
+  "mean_real_minus_mid": -0.0143,
+  "sd_real_minus_mid": 0.0134,
+  "share_real_gt_0": 0.152,
+  "share_real_lt_0": 0.697,
+  "rmse_window_mid": 0.0194,
+  "rmse_zero_forecast": 0.0135
+ },
+ "era_V33a_V39s": {
+  "n": 18,
+  "slope_through_origin": -0.709,
+  "slope_through_origin_ci90": [
+   -1.221,
+   -0.269
+  ],
+  "ols_slope": 0.008,
+  "ols_slope_ci90": [
+   -1.011,
+   1.361
+  ],
+  "ols_intercept": -0.009,
+  "in_window_rate": 0.611,
+  "mean_pred": 0.0081,
+  "mean_real": -0.0089,
+  "mean_real_minus_mid": -0.0171,
+  "sd_real_minus_mid": 0.0135,
+  "share_real_gt_0": 0.0,
+  "share_real_lt_0": 0.833,
+  "rmse_window_mid": 0.0215,
+  "rmse_zero_forecast": 0.0147
+ },
+ "table": [
+  {
+   "child": "V25c",
+   "parent": "V23b",
+   "parent_lb": 0.359,
+   "lb": 0.371,
+   "win": [
+    0.35,
+    0.4
+   ],
+   "mid": 0.375,
+   "pred": 0.016,
+   "real": 0.012,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V25d",
+   "parent": "V23b",
+   "parent_lb": 0.359,
+   "lb": 0.365,
+   "win": [
+    0.35,
+    0.4
+   ],
+   "mid": 0.375,
+   "pred": 0.016,
+   "real": 0.006,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V26a",
+   "parent": "V25c",
+   "parent_lb": 0.371,
+   "lb": 0.377,
+   "win": [
+    0.35,
+    0.4
+   ],
+   "mid": 0.375,
+   "pred": 0.004,
+   "real": 0.006,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V26e",
+   "parent": "V26a",
+   "parent_lb": 0.377,
+   "lb": 0.381,
+   "win": [
+    0.371,
+    0.389
+   ],
+   "mid": 0.38,
+   "pred": 0.003,
+   "real": 0.004,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V26f",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.367,
+   "win": [
+    0.38,
+    0.399
+   ],
+   "mid": 0.3895,
+   "pred": 0.0085,
+   "real": -0.014,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V26g",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.372,
+   "win": [
+    0.371,
+    0.411
+   ],
+   "mid": 0.391,
+   "pred": 0.01,
+   "real": -0.009,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V26i",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.381,
+   "win": [
+    0.373,
+    0.389
+   ],
+   "mid": 0.381,
+   "pred": 0.0,
+   "real": 0.0,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V27c",
+   "parent": "V26a",
+   "parent_lb": 0.377,
+   "lb": 0.376,
+   "win": [
+    0.372,
+    0.387
+   ],
+   "mid": 0.3795,
+   "pred": 0.0025,
+   "real": -0.001,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V27e",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.378,
+   "win": [
+    0.376,
+    0.391
+   ],
+   "mid": 0.3835,
+   "pred": 0.0025,
+   "real": -0.003,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V27f",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.371,
+   "win": [
+    0.376,
+    0.406
+   ],
+   "mid": 0.391,
+   "pred": 0.01,
+   "real": -0.01,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V28b",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.378,
+   "win": [
+    0.37,
+    0.396
+   ],
+   "mid": 0.383,
+   "pred": 0.002,
+   "real": -0.003,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V29",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.372,
+   "win": [
+    0.366,
+    0.446
+   ],
+   "mid": 0.406,
+   "pred": 0.025,
+   "real": -0.009,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V32c",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.344,
+   "win": [
+    0.372,
+    0.392
+   ],
+   "mid": 0.382,
+   "pred": 0.001,
+   "real": -0.037,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V33a",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.385,
+   "win": [
+    0.372,
+    0.392
+   ],
+   "mid": 0.382,
+   "pred": 0.001,
+   "real": 0.004,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V34a",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.379,
+   "win": [
+    0.372,
+    0.394
+   ],
+   "mid": 0.383,
+   "pred": -0.002,
+   "real": -0.006,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V35a",
+   "parent": "V26e",
+   "parent_lb": 0.381,
+   "lb": 0.381,
+   "win": [
+    0.375,
+    0.406
+   ],
+   "mid": 0.3905,
+   "pred": 0.0095,
+   "real": 0.0,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V36e",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.384,
+   "win": [
+    0.378,
+    0.414
+   ],
+   "mid": 0.396,
+   "pred": 0.011,
+   "real": -0.001,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39a",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.38,
+   "win": [
+    0.375,
+    0.405
+   ],
+   "mid": 0.39,
+   "pred": 0.005,
+   "real": -0.005,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39b",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.377,
+   "win": [
+    0.375,
+    0.405
+   ],
+   "mid": 0.39,
+   "pred": 0.005,
+   "real": -0.008,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39c",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.379,
+   "win": [
+    0.382,
+    0.408
+   ],
+   "mid": 0.395,
+   "pred": 0.01,
+   "real": -0.006,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39e",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.354,
+   "win": [
+    0.377,
+    0.4
+   ],
+   "mid": 0.3885,
+   "pred": 0.0035,
+   "real": -0.031,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39f",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.353,
+   "win": [
+    0.365,
+    0.405
+   ],
+   "mid": 0.385,
+   "pred": 0.0,
+   "real": -0.032,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39g",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.381,
+   "win": [
+    0.385,
+    0.415
+   ],
+   "mid": 0.4,
+   "pred": 0.015,
+   "real": -0.004,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39h",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.379,
+   "win": [
+    0.385,
+    0.425
+   ],
+   "mid": 0.405,
+   "pred": 0.02,
+   "real": -0.006,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39j",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.384,
+   "win": [
+    0.35,
+    0.43
+   ],
+   "mid": 0.39,
+   "pred": 0.005,
+   "real": -0.001,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39k",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.383,
+   "win": [
+    0.382,
+    0.415
+   ],
+   "mid": 0.3985,
+   "pred": 0.0135,
+   "real": -0.002,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39l",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.376,
+   "win": [
+    0.35,
+    0.43
+   ],
+   "mid": 0.39,
+   "pred": 0.005,
+   "real": -0.009,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39m",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.376,
+   "win": [
+    0.381,
+    0.393
+   ],
+   "mid": 0.387,
+   "pred": 0.002,
+   "real": -0.009,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39s",
+   "parent": "V33a",
+   "parent_lb": 0.385,
+   "lb": 0.385,
+   "win": [
+    0.375,
+    0.415
+   ],
+   "mid": 0.395,
+   "pred": 0.01,
+   "real": 0.0,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39v",
+   "parent": "V39s",
+   "parent_lb": 0.385,
+   "lb": 0.385,
+   "win": [
+    0.37,
+    0.42
+   ],
+   "mid": 0.395,
+   "pred": 0.01,
+   "real": 0.0,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39w",
+   "parent": "V39s",
+   "parent_lb": 0.385,
+   "lb": 0.346,
+   "win": [
+    0.38,
+    0.43
+   ],
+   "mid": 0.405,
+   "pred": 0.02,
+   "real": -0.039,
+   "in_window": false,
+   "hedged": false
+  },
+  {
+   "child": "V39x",
+   "parent": "V39s",
+   "parent_lb": 0.385,
+   "lb": 0.385,
+   "win": [
+    0.378,
+    0.405
+   ],
+   "mid": 0.3915,
+   "pred": 0.0065,
+   "real": 0.0,
+   "in_window": true,
+   "hedged": false
+  },
+  {
+   "child": "V39z",
+   "parent": "V39s",
+   "parent_lb": 0.385,
+   "lb": 0.383,
+   "win": [
+    0.378,
+    0.405
+   ],
+   "mid": 0.3915,
+   "pred": 0.0065,
+   "real": -0.002,
+   "in_window": true,
+   "hedged": false
+  }
+ ]
+}

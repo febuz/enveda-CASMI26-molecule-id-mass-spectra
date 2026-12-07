@@ -1,0 +1,24 @@
+{
+ "nproc": 4,
+ "affinity": 4,
+ "parts": 4,
+ "sha_ok": true,
+ "extract_s": 61.0,
+ "child_rc": 0,
+ "versions": {
+  "torch": "2.4.1+cu121",
+  "dgl": "1.1.3",
+  "rdkit": "2023.09.5",
+  "python": "3.10.21"
+ },
+ "ref_match": 50,
+ "ref_n": 50,
+ "ref_mismatch": [],
+ "bench_n": 600,
+ "bench_wall_s": 671.5,
+ "mol_per_s": 0.8935,
+ "cpu_s_mean": 4.323,
+ "cpu_s_median": 0.797,
+ "bench_none": 9,
+ "seconds": 784.4
+}

@@ -172,16 +172,16 @@
   "ref": "59387036",
   "window": "[0.375, 0.415]",
   "score": 0.385,
-  "verdict": "within window; \u0394 0.000 vs V33a (class-1 screen gain did not transfer)"
+  "verdict": "within window; Δ 0.000 vs V33a (class-1 screen gain did not transfer)"
  },
  {
   "kind": "lb",
   "date": "12-05",
   "id": "V39t v2 (V39s+PubChem CSI+ICE/GL, GPU)",
-  "ref": "not yet",
+  "ref": "59412908",
   "window": "[0.385, 0.435]",
   "score": null,
-  "verdict": "GPU run v2"
+  "verdict": "NO SCORE: Kaggle \"exceeded the allowed runtime\" on the hidden test (GPU ICE/GL channel); runtime is a hard constraint"
  },
  {
   "kind": "training",
@@ -244,5 +244,23 @@
   "window": "[0.380, 0.430]",
   "score": 0.346,
   "verdict": "DROP: below window; -0.039 vs V39s (rule <= -0.004); all 54 top-1 flips were library-locked molecules -> V39x top-1 frozen (PR #68)"
+ },
+ {
+  "kind": "lb",
+  "date": "12-06",
+  "id": "V39x V39s + ICEBERG/GLACIER atlas fusion (top-1 frozen, RRF 7804457)",
+  "ref": "59418480",
+  "window": "[0.378, 0.405]",
+  "score": 0.385,
+  "verdict": "TIE: +0.000 vs V39s (abs d < 0.004) -> simpler V39s stays; 391/400 reordered at ranks 2-25 with no LB effect"
+ },
+ {
+  "kind": "lb",
+  "date": "12-06",
+  "id": "V39z V39s + UltraMS U-head channel (top-1 frozen, RRF 7804457)",
+  "ref": "59423157",
+  "window": "[0.378, 0.405]",
+  "score": 0.383,
+  "verdict": "TIE: -0.002 vs V39s (abs d < 0.004) -> V39s stays; matches FRESHDEV deploy-sim (+0.0001 at lambda 0.6), not BLIND (+0.016)"
  }
 ]

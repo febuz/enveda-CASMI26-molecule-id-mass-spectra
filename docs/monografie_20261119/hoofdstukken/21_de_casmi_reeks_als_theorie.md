@@ -75,7 +75,7 @@ Het teken van het effect hangt dus af van één vraag: is de waarheid gemiddeld 
 
 - **Bekende onbekenden (2016).** De waarheden waren stoffen met een referentiestandaard, dus per definitie bestudeerd. De kandidatenlijsten uit ChemSpider bevatten veel obscure isomeren. $d(t) - d(c)$ is dan meestal positief, en de prior wint groot.
 - **Natuurstoffen met een domeinvreemde documentatiebron (2017).** $d(t) - d(c)$ is vaak negatief, en de prior verliest.
-- **Echte nieuwe structuren (CASMI 2026, klasse 3).** Een molecuul dat in geen catalogus staat, heeft per definitie de laagst mogelijke documentatie. Elke positieve $\beta$ werkt dan tegen de waarheid in.
+- **Catalogusblinde deelconditie van klasse 3 (CASMI 2026).** Een gegenereerde structuur die in de bevroren documentatiebron ontbreekt, krijgt in die bron de minimumwaarde. Een positieve $\beta$ bevoordeelt dan een beter gedocumenteerde concurrent bij gelijk spectraal bewijs. Dit geldt niet automatisch voor iedere scaffold-holdout van klasse 3; zie hoofdstuk 136.
 
 Het model voorspelt daarom geen vaste waarde van $\beta$. Het voorspelt een gewicht dat afhangt van de situatie: positief voor herkenning en catalogus, nul of zelfs negatief zodra de kandidaat buiten de catalogus valt. Dat is een routeringsvraag (hoofdstuk 108), geen afstelvraag.
 

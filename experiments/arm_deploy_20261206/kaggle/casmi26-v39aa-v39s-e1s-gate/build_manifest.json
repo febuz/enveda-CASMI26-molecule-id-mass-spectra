@@ -1,0 +1,32 @@
+{
+  "builder": "claude",
+  "kernel_slug": "casmi26-v39aa-v39s-e1s-gate",
+  "notebook_sha256": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+  "generated_notebook_sha256": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+  "enable_gpu": false,
+  "source_commit": "fde4c1a5b25c46149c92f4a75d6d9540d897ee27",
+  "candidate": "V39aa-V39s-E1S-gate",
+  "base": "V39s nb 0b50013f",
+  "driver_patched_sha256": "11ba424e32e44022d29aa54452791177e87613a9463f6a0aa34be46d6c847cd5",
+  "source_policy_ref": "origin/claude/source-policy-search-exception-20261206 (PR #100, needs independent GO)",
+  "source_policy_sha256": "a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1",
+  "arm_files": {
+    "ums_channel.py": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24",
+    "ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+    "build_pc_index.py": "5b94acf04905dd172dd9f6e21f05c3a61b5ad586b33a5c66ea77786fb975d2d2",
+    "s_test.py": "36a1e1ee7f058afd438fb7fcfbfdcbc788054d72843d0234c694a5b46e393f84",
+    "arm_step.py": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3"
+  },
+  "registry_added": [
+    "develuse/casmi26-arm-e1s-20261206",
+    "develuse/casmi26-search-library-20261206",
+    "develuse/casmi26-ultrams-head-20261206",
+    "develuse/casmi26-ultrams-search-fetch",
+    "develuse/casmi26-ultrams-unsup-fetch"
+  ],
+  "prereg": "experiments/joint_matrix_20261206/PREREG_P1_P3.md",
+  "registry_path": "experiments/arm_deploy_20261206/kaggle/casmi26-v39aa-v39s-e1s-gate/source_registry.json",
+  "registry_sha256": "34a794c5958b3336ba1c07d75d01e0aa150a552d0594a423dd7cef0b0254c852",
+  "expected_policy_registry_sha256": "f0a3e942f9943300a85b66fc81b00ca672de424d8d6cc20e69566a5f842c5846",
+  "source_policy": "passed"
+}
