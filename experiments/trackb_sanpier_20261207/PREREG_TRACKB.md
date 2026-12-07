@@ -317,3 +317,48 @@ These are timing changes only. The arms, recipes and models read are unchanged, 
 * **The fix.** `tb_l3_ddp_adv_r2` arms its watchdog only after both ranks have logged RESUME, or after a first new
   checkpoint. A hang during data loading is still caught by the 3-hour NCCL timeout. `tb_l3_ddp_adv_r.sh` now execs r2,
   so a worker retry runs the corrected logic.
+
+## Addendum TB-M7 (22:41 UTC per date -u), registered before the M7 measure read, before any vt0 overlap count and before any TB-M7 build
+The owner asked at about 22:35 UTC to carry out as much as possible of: measure M7, register, build an inference-only Track
+B kernel with M7, and prepare its slot. This addendum fixes the reads, the gate, the integration and the decision rule. It
+changes nothing above.
+
+**Source.** M7-light step 1 on node2 (`m7_expand_20261207/step1s`; code sha256 05759a9a…, commit 7f49f8b on
+`claude/m7-expand-20261207`; seeds_v1 sha256 1696ecb1…). 719,202 seeds (COCONUT plus train structures, minus the 300 NP-DEV
+panel keys), 30 tailoring rules applied at every matching site, one step. It is packed one row per standard IK14 into 50-Da
+bands. It is an own build (track tag A); the private dataset `develuse/casmi26-m7-expand-v1` needs a source-registry entry
+from the owner or Codex before any kernel uses it.
+
+**Reads (both before the build):**
+1. *Label-using, NP-DEV 300* (`m7_expand.py measure`): recovered panel identities overall and among the 11 with the right
+   neutral mass but no PubChem candidate; products per ±10 ppm window (median, p90), all and not in PubChem, against the
+   PubChem reference median of 4,330.
+2. *Label-free*: the share of M7 standard IK14 already present in vt0 (ishankarnick/casmi26-vt0), and which recovered
+   panel identities are also in vt0. This needs one vt0 key download on node2. If it cannot be done before the build, M7
+   rows are not de-duplicated against vt0 by key beyond what the VT stage already does, and the report says so.
+
+**Gate (all must hold, otherwise no TB-M7 build in this form):**
+* M7 recovers at least 2 of the 11 absent-from-PubChem identities.
+* If read 2 exists: at least 1 of those recovered identities is not in vt0.
+* The median number of M7 products not in PubChem per ±10 ppm window is at most 2,000. That is about vt0's own expected
+  window load (47.7M/105.9M × 4,330 ≈ 1,950), so the VT stage's load at most doubles.
+
+**Integration.** M7 rows enter the existing VT stage (K33) as a second virtual source: same scoring, same insertion rule
+(kmax 1, fill [3,8], notrestpos), same per-query caps. The route prior for M7 rows is one fixed value, the median vt0 route
+prior, with no tuning. Exact code points follow from the VT code read; nothing else changes. The parent kernel is TB-fix if it
+has scored and is not worse than base by more than 0.005; otherwise TB-base v2.
+* UltraMS is not part of TB-M7. It scored 0 on the leaderboard in Track A (V39z 0.383 and V39ac 0.383 against V39s 0.385).
+  It needs its own addendum.
+* The inverse peel is not a separate stage. The kernel uses the existing path (adduct → window → metric-key dedup →
+  scoring → top-25 export), including the K17 adduct fix if the parent is TB-fix.
+
+**Forecast:** TB-M7 − parent between −0.005 and +0.011, centre +0.002. The ceiling is set by the 3.7% of NP-DEV identities
+that are absent from PubChem, together with the low conditional rank of positional isomers.
+
+**Decision:**
+* TB-M7 − parent ≥ +0.005: TB-M7 becomes the Track B line.
+* TB-M7 − parent ≤ −0.005: the parent stays, and M7 is not resubmitted without a new addendum.
+* In between: no decision; the parent stays the reference.
+
+**Timing:** build after both reads (or after read 1 with the read-2 note). Push when a Kaggle GPU session is free. Submit
+after an exact-SHA review by a reviewer other than Claude and a synced allowlist entry, not before 8 December.
