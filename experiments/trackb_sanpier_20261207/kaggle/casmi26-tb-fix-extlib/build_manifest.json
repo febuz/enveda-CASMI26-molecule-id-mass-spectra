@@ -1,0 +1,45 @@
+{
+  "builder": "claude",
+  "candidate": "TB-fix-extlib",
+  "track": "B",
+  "kernel_slug": "casmi26-tb-fix-extlib",
+  "kernel_id": "develuse/casmi26-tb-fix-extlib",
+  "notebook_sha256": "32c61cb81949886bfb9ce54cc09616736890831a94b221b789474b131ed625bd",
+  "base_notebook_sha256": "3167f916d74473db96de9d9b3de0f0fdf02b8189fd763e2743f9293b807962ea",
+  "base_kernel": "develuse/casmi26-tb-base-kozykappa-repro",
+  "single_change": "ExtLib ADDUCT_DELTA: add [M-2H2O+H]+ and [M-H2O-H]- (were the +-proton fallback)",
+  "k17": {
+    "index": 18,
+    "upstream_sha256": "eb700fe62d7b8021ec17f3de023d2a285cb231d9ec22976c01377fb635c110e2",
+    "stored": "plain",
+    "plain_body_sha256": "07764a419aacade1137ba2412f6c657d15616c8988ddc4e337b5dab175b35cf0",
+    "inserted": "      '[M-2H2O+H]+': -35.013854,   # Track B fix (Claude 07-12): competition spelling; was the +-proton fallback\n      '[M-H2O-H]-': -19.017841,   # Track B fix (Claude 07-12): competition spelling; was the +-proton fallback\n",
+    "deltas": {
+      "[M-2H2O+H]+": -35.013854,
+      "[M-H2O-H]-": -19.017841
+    },
+    "test_adducts_covered": [
+      "[M+H]+",
+      "[M+NH4]+",
+      "[M-H2O+H]+",
+      "[M-2H2O+H]+",
+      "[M+Na]+",
+      "[M+K]+",
+      "[M-H]-",
+      "[M-H2O-H]-",
+      "[M+CH2O2-H]-",
+      "[M+Cl]-"
+    ]
+  },
+  "audit_cell_sha256": "4d9d5f129aac9b912c889ef1b0930bbdeeec12b68cfdb94af33cc7f7b43964a1",
+  "embedded_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066",
+  "source_policy_report": {
+    "source_policy": "passed",
+    "registry_sha256": "aadd25b2f56a97160632b7b746c960f588bd34d8743094b1c16b11c2ffbd296e"
+  },
+  "registry_sha256": "1dae1caedc85dbe2e415b447c16e87b93866792d629cd64d531f48ee9d1cfda5",
+  "prereg": "PREREG_TRACKB.md addendum 0.60 route (13:59 UTC 07-12): TB-fix read as a bundle against base, +-0.005",
+  "source_commit": "9185f993ccdf922a8d5a7228f814359879d41b59",
+  "pushed": false,
+  "submitted": false
+}
