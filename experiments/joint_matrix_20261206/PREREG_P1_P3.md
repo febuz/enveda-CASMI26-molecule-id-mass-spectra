@@ -458,3 +458,31 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
 * **Added 01:41 UTC (date -u), before any val pass ran: reproduction check.** The val pass on the final epoch-best
   checkpoint must reproduce the val the training logged for it (`current_score` in its ModelCheckpoint state; 0.7109192
   for `model-epoch=007`) to 1e-4. If it does not, no checkpoint is selected and the job stops.
+
+## Addendum: V39ab decomposition probe, 7 December 2026, 01:45 UTC (date -u), before the probe kernel has run and before any V39aa score exists
+
+* **Why.**
+  * G1: dev → LB transfer is about zero.
+  * About 30 scored variants since 28-11 lie between 0.377 and 0.385, whatever they changed: rerankers, new libraries,
+    ICEBERG, UltraMS, atlas fusion.
+  * The visible test is a placeholder, so only the LB can say where V39s's 0.385 comes from.
+* **Probe** `V39ab-V39s-LockOnly-PROBE` (labelled probe, not a candidate): the V39s notebook with the V39aa patched driver
+  (`--e5-dump`, output unchanged), then `experiments/arm_deploy_20261206/probe_step.py`.
+  * Locked views keep the V39s submission row byte for byte. Locked = the E0 top-1 (baseline rank 1 after the e_arms
+    dedup) has dmax ≥ 0.7.
+  * Every other view gets the single SMILES `C` (methane, mass 16 Da; the test masses are 157–1,159 Da), so it scores 0.
+  * Hence probe LB P = locked views' reciprocal-rank sum / 400. The rest of V39s's score, 0.385 − P, comes from the
+    unlocked views.
+* **Prior, not anchored.** With dev composition (19.5% locked views) and dev E0 MRRs, P would be about 0.135. The hidden
+  class mix is unknown, so the 80% band is wide: [0.04, 0.33].
+* **What each outcome decides** (for V39ac and later; the probe itself is never a final selection):
+  * **P ≥ 0.30.** At least 78% of 0.385 comes from library-locked views; the unlocked machinery adds ≤ 0.085. Next work:
+    library coverage and lock precision (spectral libraries, the GNPS-NIST14-MATCHES policy route). Unlocked rerankers
+    stop.
+  * **P ≤ 0.15.** Unlocked views carry ≥ 0.235. The plateau sits in unlocked ranking or recall. Next work: recall
+    diagnostics (pool sources reachable for hidden molecules) and unlocked ranking.
+  * **0.15 < P < 0.30.** Both matter. Split the work by the measured shares.
+* **Rules.**
+  * Live only with owner GO (it uses a slot); canonical guard; claim → 10 min → dry-run → live.
+  * The guard's content checks (1–25 valid SMILES per molecule, detail and keys match, audit passed) are met by
+    construction. Code path tested on node2 against the V39aa v2 placeholder output: 389 locked, 11 masked, audit passed.
