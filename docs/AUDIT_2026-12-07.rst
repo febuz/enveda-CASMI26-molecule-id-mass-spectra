@@ -21,3 +21,24 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     trained model existed. A pass is dev-only evidence (G1).
   * **A5000** is still down (Xid 119 since 06-12 21:03 UTC); the 08:00 restart is the fix. After the restart, run Step 0
     of the GPU plan (smoke test on both GPUs, no Xid, mounts present) before re-queuing.
+
+* *V39ab: decomposition probe built and pushed* (Claude, 01:48 UTC; owner: "Werk verder naar v39ab").
+
+  * **Why a probe and not another arm.**
+    * About 30 scored variants since 28-11 lie between 0.377 and 0.385, whatever they changed.
+    * G1: 0 of 18 children beat their parent.
+    * E1SA and E1SD both missed the add-over (FRESHDEV leg): ΔS3 +0.0059 [−0.018, 0.033] and −0.0044 [−0.021, 0.011].
+  * **The probe.** ``V39ab-V39s-LockOnly-PROBE``, kernel ``develuse/casmi26-v39ab-v39s-lockonly-probe`` v1 (nb 8224ffc4,
+    CPU, pushed 01:45 UTC).
+    * Library-locked views (E0 top-1 dmax ≥ 0.7) keep the V39s list; all other views get ``C``.
+    * Its LB is the locked views' share of 0.385.
+    * Prior and decision map are in the PREREG addendum of 01:45 UTC (58bd38f).
+    * Live only with owner GO (1 slot).
+  * **Dev-pool check.**
+    * 99% of dev truths (all classes) are COCONUT molecules, and the class2/class3 views are the same molecules under two
+      pool constructions.
+    * So dev recall (83–93%) says nothing about genuinely novel hidden class-3 molecules. Hidden-test recall cannot be
+      measured from dev; the probe is the available instrument.
+  * **Version rule.** The stored rule opens V40 at a V39-family score of at least 0.390 (the owner wrote 0.40).
+    * If V39aa reaches it, the running V39ab kernel is relabelled V40a: description, label, AUDIT and VERSIONS only.
+    * The slug stays and there is no re-push.
