@@ -199,7 +199,10 @@ def characterise(smi):
     mass = rdMolDescriptors.CalcExactMolWt(m)
     if not MASS_RANGE[0] <= mass <= MASS_RANGE[1]:
         return None
-    centres = Chem.FindMolChiralCenters(m, includeUnassigned=True, useLegacyImplementation=False)
+    try:   # the new CIP labeler can blow up on large symmetric molecules ("Digraph generation failed")
+        centres = Chem.FindMolChiralCenters(m, includeUnassigned=True, useLegacyImplementation=False)
+    except Exception:
+        centres = Chem.FindMolChiralCenters(m, includeUnassigned=True, useLegacyImplementation=True)
     return {'isomeric_smiles': smi, 'structure_key': key, 'ik14_std': key[:14], 'exact_mass': mass,
             'formula': rdMolDescriptors.CalcMolFormula(m), 'formal_charge': Chem.GetFormalCharge(m),
             'heavy_atoms': m.GetNumHeavyAtoms(), 'rings': rdMolDescriptors.CalcNumRings(m),
@@ -240,7 +243,10 @@ def _do_shard(job):
         prods = expand_smiles(seed_smiles)
         raw += len(prods)
         for smi, rules in prods.items():
-            c = characterise(smi)
+            try:
+                c = characterise(smi)
+            except Exception:
+                c = None
             if c is None or c['ik14_std'] == seed_ik14:
                 continue
             c.update(parent_ik14=seed_ik14, rules=rules, step=step, metric_key=None, source_id='m7_expand_rules_v1')
