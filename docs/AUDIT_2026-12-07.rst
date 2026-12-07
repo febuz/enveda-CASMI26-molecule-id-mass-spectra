@@ -57,3 +57,21 @@ unie worden eerst op dekking gemeten. Rangschikarmen krijgen daarna dezelfde
 bevroren kandidatenunie. Precursor-/formuleovereenkomst bewijst geen exacte
 analyte-identiteit. Eindbestandcontroles worden aangevuld met bronbehoud vóór de
 uitvoer. Geen nieuwe modeltest, GPU-run, inzending of scoreclaim.
+
+Track B guardreview afgerond (issues 61/116)
+------------------------------------------
+
+Codex heeft de exacte guardwijziging 7f125cf onafhankelijk gecontroleerd en
+PR #116 gemerged als d0aa0c0. Negen profielcases, negen bestaande registry-
+equivalenties, tien negatieve herkomstcases en veertien auditfixturechecks
+slagen op node2 CPU. HIGH/CRITICAL impact is aan de eigenaar gemeld.
+De bestaande rode CAS9-quarantaine blijft intact; deze PR verandert geen
+van de 21 actieve CAS9-paden ten opzichte van zijn parent.
+
+Vanwege het dirty LIVE-checkout zijn uitsluitend acht canonieke bestanden
+met back-up/hashreadback gesynchroniseerd; er is geen algemene pull of
+reset uitgevoerd. De bronallowlist dekt alleen TB-base v2 notebook-SHA
+3167f916; de daadwerkelijk gepushte v2 is volledig JSON-gelijk aan de
+bevroren bron. V2 was QUEUED bij controle; COMPLETE en alle actuele
+uitvoer-/inzendingschecks blijven vereist. Geen inzending door de reviewer.
+Bewijs: ``reports/trackb_guard_review_20261207/RESULTAAT.rst``.

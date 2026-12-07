@@ -1,0 +1,71 @@
+{
+ "pass_criteria": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "no_degraded_fallback": true,
+  "no_full_limit": true,
+  "no_prior": false,
+  "no_pandas": false,
+  "no_traceback": true,
+  "zero_trust_guard": true
+ },
+ "policy_logged_equals_recomputed": true,
+ "colab_guard_canon_equals_patched_modules": true,
+ "profile": {
+  "reviewed": {
+   "all_pass": true,
+   "failed": []
+  },
+  "no_entry": {
+   "all_pass": false,
+   "failed": [
+    "trackb_exact_sha_reviewed"
+   ]
+  },
+  "self_review": {
+   "all_pass": false,
+   "failed": [
+    "trackb_exact_sha_reviewed"
+   ]
+  },
+  "handoff_reviewer_is_builder": {
+   "all_pass": false,
+   "failed": [
+    "trackb_exact_sha_reviewed"
+   ]
+  },
+  "handoff_reviewer_is_agent": {
+   "all_pass": false,
+   "failed": [
+    "trackb_exact_sha_reviewed"
+   ]
+  },
+  "handoff_independent_reviewer": {
+   "all_pass": true,
+   "failed": []
+  },
+  "changed_external_cell": {
+   "all_pass": false,
+   "failed": [
+    "trackb_manifest_matches",
+    "trackb_cells_manifest_bound"
+   ]
+  },
+  "tb_cell_imports_pandas": {
+   "all_pass": false,
+   "failed": [
+    "trackb_cells_manifest_bound"
+   ]
+  },
+  "input_outside_inventory": {
+   "all_pass": false,
+   "failed": [
+    "trackb_inputs_in_inventory"
+   ]
+  }
+ },
+ "pass_criteria_kept_all_pass": true,
+ "as_expected": true
+}
