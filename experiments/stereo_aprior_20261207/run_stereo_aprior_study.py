@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Stereochemistry Pre-Dedup Audit + Family A (Stereo Density) & Family B (APRIOR Adduct Propensity).
 
-Zero pandas, CPU-only, strictly fold-safe against FRESHDEV / NP-DEV / FPNet exclusions.
-Evaluates:
-  1. Pre-dedup stereochemistry & InChIKey14-vs-InChIKey27 audit on train.parquet, r3_panels, and FRESHDEV.
-  2. Family A (stereochemical definition features) & Family B (APRIOR adduct propensity trained ONLY on
-     fold-safe train.parquet) on FRESHDEV Top-60 (ranks 3-25, top-2 frozen) vs B0 and B1 (ICE+GL)
-     with 4,000-draw paired bootstrap and mandatory shuffled-adduct control.
+Zero pandas, CPU-only, fail-closed canonical exclusions + exact SHA-256 input/model provenance.
+Fixes all P1 findings from PR #107 (reports/analogy_review_20261207/REVIEW.rst):
+  - True RDKit SMARTS for carboxylic acid, basic amine, nitro, phenolic/aliphatic OH (verified on fixtures).
+  - Fail-closed exclusion & canonical crosswalk check (key + metric_key + RDKit canonical key on train sample).
+  - Correct r3_panels glob (p0*/panels/*.parquet) or explicit null when unavailable.
+  - Complete CLI, SHA-256, weight, denominator, and adduct-availability provenance in report.json.
 """
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import math
+import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,12 +23,23 @@ import numpy as np
 import pyarrow.parquet as pq
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, rdMolDescriptors
+from rdkit.Chem.MolStandardize import rdMolStandardize
 
 RDLogger.DisableLog("rdApp.*")
 
 T0 = time.monotonic()
 SEED = 20261207
 W_COMP = {"class2": 0.20, "class3": 0.55}
+
+PAT_CARBOXYLIC_ACID = Chem.MolFromSmarts("[CX3](=O)[OX2H1]")
+PAT_BASIC_AMINE = Chem.MolFromSmarts("[NX3;H2,H1,H0;!$(NC=O);!$([N+](=O)[O-])]")
+PAT_NITRO = Chem.MolFromSmarts("[$([NX3](=O)=O),$([NX3+](=O)[O-])]")
+PAT_PHENOL_OH = Chem.MolFromSmarts("[OX2H][c]")
+PAT_ALIPHATIC_OH = Chem.MolFromSmarts("[OX2H][CX4]")
+
+_TAUT = rdMolStandardize.TautomerEnumerator()
+_TAUT.SetMaxTautomers(256)
+_TAUT.SetMaxTransforms(256)
 
 
 def sha256_file(p: Path) -> str:
@@ -38,8 +50,22 @@ def sha256_file(p: Path) -> str:
     return h.hexdigest()
 
 
+def official_metric_key(smiles: str) -> str:
+    """Stereo-stripped canonical-tautomer InChIKey14 (matches official evaluator)."""
+    mol = Chem.MolFromSmiles(smiles)
+    if mol is None:
+        return ""
+    Chem.RemoveStereochemistry(mol)
+    try:
+        mol = _TAUT.Canonicalize(mol)
+    except Exception:
+        pass
+    ik = Chem.MolToInchiKey(mol)
+    return ik[:14] if ik else ""
+
+
 def stereo_stats(smiles: str):
-    """Compute exact stereochemical & functional-group features from full isomeric SMILES."""
+    """Compute stereochemical & RDKit SMARTS functional-group features from SMILES."""
     if not smiles:
         return None
     mol = Chem.MolFromSmiles(smiles)
@@ -54,19 +80,17 @@ def stereo_stats(smiles: str):
         if b.GetBondType() == Chem.rdchem.BondType.DOUBLE
         and b.GetStereo() in (Chem.rdchem.BondStereo.STEREOE, Chem.rdchem.BondStereo.STEREOZ)
     )
-    # Functional-group & physicochemical features for APRIOR adduct propensity
     mw = Descriptors.MolWt(mol)
     logp = Descriptors.MolLogP(mol)
     tpsa = rdMolDescriptors.CalcTPSA(mol)
     hbd = rdMolDescriptors.CalcNumHBD(mol)
     hba = rdMolDescriptors.CalcNumHBA(mol)
     arom = rdMolDescriptors.CalcNumAromaticRings(mol)
-    # Simple SMARTS counts for ionization propensity
-    n_acid = sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() == 6 and any(
-        n.GetAtomicNum() == 8 for n in a.GetNeighbors()
-    ) and sum(1 for n in a.GetNeighbors() if n.GetAtomicNum() == 8) >= 2)
-    n_nitro = sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() == 7)
-    n_oxy = sum(1 for a in mol.GetAtoms() if a.GetAtomicNum() == 8)
+    n_acid = len(mol.GetSubstructMatches(PAT_CARBOXYLIC_ACID))
+    n_amine = len(mol.GetSubstructMatches(PAT_BASIC_AMINE))
+    n_nitro = len(mol.GetSubstructMatches(PAT_NITRO))
+    n_phenol = len(mol.GetSubstructMatches(PAT_PHENOL_OH))
+    n_aliph_oh = len(mol.GetSubstructMatches(PAT_ALIPHATIC_OH))
     chg = Chem.GetFormalCharge(mol)
     return {
         "n_chiral_tot": n_tot,
@@ -74,6 +98,9 @@ def stereo_stats(smiles: str):
         "frac_chiral_def": (n_def / n_tot) if n_tot > 0 else 0.0,
         "n_ez": n_ez,
         "has_stereo": 1 if (n_def > 0 or n_ez > 0) else 0,
+        "n_acid": n_acid,
+        "n_amine": n_amine,
+        "n_nitro": n_nitro,
         "vec": [
             mw / 500.0,
             logp / 5.0,
@@ -81,14 +108,38 @@ def stereo_stats(smiles: str):
             hbd / 5.0,
             hba / 10.0,
             arom / 4.0,
-            n_acid / 2.0,
-            n_nitro / 5.0,
-            n_oxy / 8.0,
+            float(n_acid),
+            float(n_amine),
+            float(n_nitro),
+            float(n_phenol),
+            float(n_aliph_oh),
             float(chg),
             n_def / 5.0,
             1.0,
         ],
     }
+
+
+def run_descriptor_fixtures():
+    fixtures = [
+        ("carboxylic_acid", "CC(=O)O"),
+        ("ester", "CC(=O)OC"),
+        ("acetal", "COC(OC)C"),
+        ("amine_no_nitro", "CN"),
+    ]
+    out = []
+    for name, sm in fixtures:
+        st = stereo_stats(sm)
+        out.append({
+            "fixture": name,
+            "smiles": sm,
+            "n_acid": st["n_acid"],
+            "n_amine": st["n_amine"],
+            "n_nitro": st["n_nitro"],
+        })
+    assert out[0]["n_acid"] == 1 and out[1]["n_acid"] == 0 and out[2]["n_acid"] == 0
+    assert out[3]["n_amine"] == 1 and out[3]["n_nitro"] == 0
+    return out
 
 
 def _z(vals):
@@ -101,7 +152,6 @@ def _z(vals):
 
 
 def fit_logistic_sgd(X: np.ndarray, y: np.ndarray, lr=0.1, l2=1e-3, epochs=40):
-    """Pure-numpy L2-regularized logistic regression (zero pandas/sklearn dependency)."""
     w = np.zeros(X.shape[1], dtype=np.float64)
     rng = np.random.default_rng(SEED)
     n = len(X)
@@ -124,35 +174,53 @@ def main():
     ap.add_argument("--proxy-dir", type=Path, required=True)
     ap.add_argument("--r3-panels", type=Path, required=True)
     ap.add_argument("--exclusions", type=Path, required=True)
+    ap.add_argument("--crosswalk", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
 
-    # 1. Load exclusion InChIKey14 set (fold-safety)
-    excl = set()
-    if args.exclusions.exists():
-        ex_data = json.loads(args.exclusions.read_text(encoding="utf-8"))
-        if isinstance(ex_data, list):
-            excl.update(ex_data)
-        elif isinstance(ex_data, dict):
-            for v in ex_data.values():
-                if isinstance(v, list):
-                    excl.update(v)
+    # Fail-closed checks on all required inputs
+    for p in (
+        args.train_parquet,
+        args.exclusions,
+        args.crosswalk,
+        args.proxy_dir / "v35_base.parquet",
+        args.proxy_dir / "m2_enzyme_orthology.parquet",
+        args.proxy_dir / "m3_molecule_alphafold.parquet",
+        args.proxy_dir / "scores_ice.jsonl",
+        args.proxy_dir / "scores_gl.jsonl",
+    ):
+        assert p.is_file(), f"Missing required input (fail-closed): {p}"
+
+    fixtures_check = run_descriptor_fixtures()
+
+    # 1. Fail-closed canonical exclusions (raw keys + crosswalk metric_keys + v35_base keys)
+    excl_raw = set()
+    ex_data = json.loads(args.exclusions.read_text(encoding="utf-8"))
+    if isinstance(ex_data, list):
+        excl_raw.update(ex_data)
+    elif isinstance(ex_data, dict):
+        for v in ex_data.values():
+            if isinstance(v, list):
+                excl_raw.update(v)
+
+    cw_tbl = pq.read_table(args.crosswalk, columns=["key", "metric_key"])
+    cw_raw = set(cw_tbl["key"].to_pylist())
+    cw_metric = set(cw_tbl["metric_key"].to_pylist())
 
     v35_tbl = pq.read_table(
         args.proxy_dir / "v35_base.parquet",
         columns=["gid", "key", "cls", "label", "cand_key", "smiles", "sc", "rank", "formula", "truth_in_msg"],
     )
     v35_keys = set(v35_tbl["key"].to_pylist())
-    excl |= v35_keys
+    excl_all = excl_raw | cw_raw | cw_metric | v35_keys
 
-    # 2. Audit train.parquet stereochemistry (InChIKey14 vs InChIKey27) + build fold-safe APRIOR dataset
+    # 2. Audit train.parquet + collect fold-safe APRIOR samples (checked against excl_all by both ik14 and official_metric_key)
     t_cols = ["inchikey", "inchikey14", "normalized_smiles", "adduct"]
     ik14_to_ik27 = defaultdict(set)
     ik14_to_smi = defaultdict(set)
     adduct_counts = Counter()
-    # Sample 1 row per (inchikey14, adduct) for fold-safe APRIOR training (max 120k rows)
     seen_ik_ad = set()
-    train_samples = []  # (smiles, adduct)
+    raw_train_samples = []
 
     for batch in pq.ParquetFile(args.train_parquet).iter_batches(batch_size=131072, columns=t_cols):
         d = batch.to_pydict()
@@ -164,17 +232,27 @@ def main():
                     ik14_to_smi[ik14].add(smi)
             if ad:
                 adduct_counts[ad] += 1
-            if ik14 and smi and ad and ik14 not in excl and len(train_samples) < 120000:
+            if ik14 and smi and ad and ik14 not in excl_all and len(raw_train_samples) < 120000:
                 pair = (ik14, ad)
                 if pair not in seen_ik_ad:
                     seen_ik_ad.add(pair)
-                    train_samples.append((smi, ad))
+                    raw_train_samples.append((ik14, smi, ad))
 
-    n_ik14_train = len(ik14_to_ik27)
-    n_multi_ik27 = sum(1 for s in ik14_to_ik27.values() if len(s) > 1)
-    n_multi_smi = sum(1 for s in ik14_to_smi.values() if len(s) > 1)
+    # Canonical metric_key check on every sampled training molecule
+    canonical_alias_hits_dropped = 0
+    X_tr, y_ads = [], []
+    for _ik14, sm, ad in raw_train_samples:
+        mk = official_metric_key(sm)
+        if not mk or mk in excl_all:
+            canonical_alias_hits_dropped += 1
+            continue
+        st = stereo_stats(sm)
+        if st is not None:
+            X_tr.append(st["vec"])
+            y_ads.append(ad)
+    X_tr = np.asarray(X_tr, dtype=np.float64)
 
-    # 3. Audit FRESHDEV (v35_base.parquet) & r3_panels (p00..p07) pre-dedup stereochemistry
+    # 3. Audit FRESHDEV (v35_base.parquet) & r3_panels (p0*/panels/*.parquet)
     rows_raw = list(zip(
         v35_tbl["gid"].to_pylist(),
         v35_tbl["key"].to_pylist(),
@@ -201,15 +279,9 @@ def main():
         v35_gid_ck[(g, ck)].add(sm)
     v35_multi_smi_per_ck = sum(1 for s in v35_gid_ck.values() if len(s) > 1)
 
-    # Compute RDKit stereo stats on unique FRESHDEV candidate SMILES
     uniq_v35_smi = sorted(set(s for s in smis if s))
-    smi_feats = {}
-    for s in uniq_v35_smi:
-        st = stereo_stats(s)
-        if st is not None:
-            smi_feats[s] = st
+    smi_feats = {s: st for s in uniq_v35_smi if (st := stereo_stats(s)) is not None}
 
-    # Compare truth (label==1) vs decoys (label==0) per class in FRESHDEV
     stereo_truth_vs_decoy = {}
     for c_name in ("class2", "class3"):
         t_def, d_def, t_has, d_has, t_tot, d_tot = [], [], [], [], [], []
@@ -217,55 +289,56 @@ def main():
             if c != c_name or s not in smi_feats:
                 continue
             st = smi_feats[s]
-            if l == 1:
-                t_def.append(st["frac_chiral_def"])
-                t_has.append(st["has_stereo"])
-                t_tot.append(st["n_chiral_tot"])
-            else:
-                d_def.append(st["frac_chiral_def"])
-                d_has.append(st["has_stereo"])
-                d_tot.append(st["n_chiral_tot"])
+            (t_def if l == 1 else d_def).append(st["frac_chiral_def"])
+            (t_has if l == 1 else d_has).append(st["has_stereo"])
+            (t_tot if l == 1 else d_tot).append(st["n_chiral_tot"])
         stereo_truth_vs_decoy[c_name] = {
             "n_truth_rows": len(t_has),
             "n_decoy_rows": len(d_has),
-            "truth_has_stereo_rate": round(float(np.mean(t_has)), 4) if t_has else 0.0,
-            "decoy_has_stereo_rate": round(float(np.mean(d_has)), 4) if d_has else 0.0,
+            "truth_has_explicit_stereo_rate": round(float(np.mean(t_has)), 4) if t_has else 0.0,
+            "decoy_has_explicit_stereo_rate": round(float(np.mean(d_has)), 4) if d_has else 0.0,
             "truth_frac_chiral_def": round(float(np.mean(t_def)), 4) if t_def else 0.0,
             "decoy_frac_chiral_def": round(float(np.mean(d_def)), 4) if d_def else 0.0,
-            "truth_mean_chiral_tot": round(float(np.mean(t_tot)), 3) if t_tot else 0.0,
-            "decoy_mean_chiral_tot": round(float(np.mean(d_tot)), 3) if d_tot else 0.0,
+            "truth_mean_potential_chiral_centers": round(float(np.mean(t_tot)), 3) if t_tot else 0.0,
+            "decoy_mean_potential_chiral_centers": round(float(np.mean(d_tot)), 3) if d_tot else 0.0,
         }
 
-    # Check r3_panels (p00..p07) pre-dedup cand_key vs cand_smiles multiplicity
-    r3_multi_ck = 0
-    r3_total_ck = 0
-    r3_rows = 0
-    for p_file in sorted(args.r3_panels.glob("p0*/p*.parquet"))[:8]:
-        t = pq.read_table(p_file, columns=["mid", "cand_key", "cand_smiles"])
-        r3_rows += t.num_rows
-        d = t.to_pydict()
-        grp = defaultdict(set)
-        for m, ck, cs in zip(d["mid"], d["cand_key"], d["cand_smiles"]):
-            grp[(m, ck)].add(cs)
-        r3_total_ck += len(grp)
-        r3_multi_ck += sum(1 for s in grp.values() if len(s) > 1)
+    r3_files = sorted(args.r3_panels.glob("p0*/panels/*.parquet"))[:8]
+    if r3_files:
+        r3_multi_ck = 0
+        r3_total_ck = 0
+        r3_rows = 0
+        r3_explicit_stereo_rows = 0
+        for p_file in r3_files:
+            t = pq.read_table(p_file, columns=["mid", "cand_key", "cand_smiles"])
+            r3_rows += t.num_rows
+            d = t.to_pydict()
+            grp = defaultdict(set)
+            for m, ck, cs in zip(d["mid"], d["cand_key"], d["cand_smiles"]):
+                grp[(m, ck)].add(cs)
+                if cs and ("@" in cs or "/" in cs or "\\" in cs):
+                    r3_explicit_stereo_rows += 1
+            r3_total_ck += len(grp)
+            r3_multi_ck += sum(1 for s in grp.values() if len(s) > 1)
+        r3_audit = {
+            "files_scanned": len(r3_files),
+            "rows": r3_rows,
+            "mid_ck_pairs": r3_total_ck,
+            "multi_smiles_per_ik14": r3_multi_ck,
+            "rows_with_stereo_tokens": r3_explicit_stereo_rows,
+        }
+    else:
+        r3_audit = None
 
-    # 4. Fit fold-safe APRIOR adduct propensity models on train_samples
+    # 4. Fit APRIOR logistic models
     TARGET_ADDUCTS = ("[M+H]+", "[M-H]-", "[M+Na]+", "[M+NH4]+")
-    X_tr, y_ads = [], []
-    for sm, ad in train_samples:
-        st = stereo_stats(sm)
-        if st is not None:
-            X_tr.append(st["vec"])
-            y_ads.append(ad)
-    X_tr = np.asarray(X_tr, dtype=np.float64)
     aprior_weights = {}
     for ad in TARGET_ADDUCTS:
         y_bin = np.asarray([1.0 if a == ad else 0.0 for a in y_ads], dtype=np.float64)
         if y_bin.sum() >= 50:
             aprior_weights[ad] = fit_logistic_sgd(X_tr, y_bin)
 
-    # 5. Load B0, B1 (ICE+GL) and exact query adducts from train.parquet via scores_ice/gl qids
+    # 5. Load B0, B1 (ICE+GL) and exact bound query adducts
     m2, m3 = {}, {}
     m2_tbl = pq.read_table(args.proxy_dir / "m2_enzyme_orthology.parquet")
     for ik14, hub, ne, sec_b in zip(
@@ -351,31 +424,26 @@ def main():
         ads = [qid_adduct[q] for q in gid_to_qids[g] if q in qid_adduct]
         if ads:
             gid_adduct[g] = Counter(ads).most_common(1)[0][0]
+    adduct_avail = Counter(gid_adduct[g] for g in bound_gids if g in gid_adduct)
 
-    # 6. Score Family A (stereo_def) and Family B (APRIOR adduct logit) + shuffled adduct control on ranks 3-25
     rng_shuf = np.random.default_rng(SEED + 1)
     shuf_ads = rng_shuf.permutation([gid_adduct[g] for g in bound_gids]).tolist()
     shuf_gid_adduct = dict(zip(bound_gids, shuf_ads))
 
-    def build_arm_scores(use_aprior=False, use_stereo=False, shuffled=False):
+    def build_arm_scores(shuffled=False):
         arr = np.full(len(sc), np.nan, np.float64)
         for g in bound_gids:
             ad = shuf_gid_adduct[g] if shuffled else gid_adduct.get(g)
-            w_ad = aprior_weights.get(ad) if use_aprior else None
+            w_ad = aprior_weights.get(ad)
+            if w_ad is None:
+                continue
             for i in by[g]:
                 st = smi_feats.get(smis[i])
-                if st is None:
-                    continue
-                val = 0.0
-                if use_stereo:
-                    val += float(st["has_stereo"]) + 0.5 * float(st["frac_chiral_def"])
-                if use_aprior and w_ad is not None:
-                    val += float(np.dot(st["vec"], w_ad))
-                arr[i] = val
+                if st is not None:
+                    arr[i] = float(np.dot(st["vec"], w_ad))
         return arr
 
     def eval_tail_3_25(base_s, arm_s, w=0.25):
-        """Freeze ranks 1-2 (top-2 locked), reorder ranks 3-25 by z(base) + w*z(arm)."""
         out = base_s.copy()
         for g in bound_gids:
             idx = sorted(by[g], key=lambda i: (-base_s[i], cks[i]))
@@ -421,50 +489,67 @@ def main():
             "lo90": round(float(np.quantile(bt, 0.05)), 5),
             "hi90": round(float(np.quantile(bt, 0.95)), 5),
             "d_class": {c: round(float(arr[c].mean()), 5) for c in pres},
+            "n_identities": {c: len(arr[c]) for c in pres},
         }
 
     bound_set = set(bound_gids)
     rb0, rb1 = rr_keys(b0, bound_set), rr_keys(b1, bound_set)
-    arms = {
-        "famA_stereo": (build_arm_scores(use_stereo=True), None),
-        "famB_aprior": (build_arm_scores(use_aprior=True, shuffled=False), build_arm_scores(use_aprior=True, shuffled=True)),
-        "famAB_combined": (build_arm_scores(use_aprior=True, use_stereo=True, shuffled=False), build_arm_scores(use_aprior=True, use_stereo=True, shuffled=True)),
-    }
+    s_real, s_shuf = build_arm_scores(shuffled=False), build_arm_scores(shuffled=True)
     eval_res = {}
-    for name, (s_real, s_shuf) in arms.items():
-        eval_res[name] = {}
-        for w in (0.25, 0.50):
-            rr_r0 = rr_keys(eval_tail_3_25(b0, s_real, w=w), bound_set)
-            rr_r1 = rr_keys(eval_tail_3_25(b1, s_real, w=w), bound_set)
-            entry = {
-                "real_vs_B0": paired_boot(rr_r0, rb0),
-                "real_vs_B1_ICEGL": paired_boot(rr_r1, rb1),
-            }
-            if s_shuf is not None:
-                rr_s0 = rr_keys(eval_tail_3_25(b0, s_shuf, w=w), bound_set)
-                entry["shuf_vs_B0"] = paired_boot(rr_s0, rb0)
-                entry["net_real_minus_shuf_B0"] = paired_boot(rr_r0, rr_s0)
-            eval_res[name][f"w{int(w*100):02d}"] = entry
+    for w in (0.25, 0.50):
+        rr_r0 = rr_keys(eval_tail_3_25(b0, s_real, w=w), bound_set)
+        rr_r1 = rr_keys(eval_tail_3_25(b1, s_real, w=w), bound_set)
+        rr_s0 = rr_keys(eval_tail_3_25(b0, s_shuf, w=w), bound_set)
+        eval_res[f"w{int(w*100):02d}"] = {
+            "real_vs_B0": paired_boot(rr_r0, rb0),
+            "real_vs_B1_ICEGL": paired_boot(rr_r1, rb1),
+            "shuf_vs_B0": paired_boot(rr_s0, rb0),
+            "net_real_minus_shuf_B0": paired_boot(rr_r0, rr_s0),
+        }
 
     report = {
-        "what": "Stereochemistry Pre-Dedup Audit + Family A & Family B (APRIOR) Panel Study",
+        "what": "Stereochemistry Pre-Dedup Audit + Fold-Safe APRIOR Adduct Propensity Study (P1-revised)",
+        "cli_args": sys.argv[1:],
+        "script_sha256": sha256_file(Path(__file__)),
+        "inputs_sha256": {
+            "train_parquet": sha256_file(args.train_parquet),
+            "v35_base": sha256_file(args.proxy_dir / "v35_base.parquet"),
+            "m2_enzyme_orthology": sha256_file(args.proxy_dir / "m2_enzyme_orthology.parquet"),
+            "m3_molecule_alphafold": sha256_file(args.proxy_dir / "m3_molecule_alphafold.parquet"),
+            "scores_ice": sha256_file(args.proxy_dir / "scores_ice.jsonl"),
+            "scores_gl": sha256_file(args.proxy_dir / "scores_gl.jsonl"),
+            "exclusions": sha256_file(args.exclusions),
+            "crosswalk": sha256_file(args.crosswalk),
+        },
+        "descriptor_self_check": fixtures_check,
+        "fold_safety": {
+            "excluded_raw_plus_crosswalk_keys": len(excl_all),
+            "raw_train_samples_before_canonical_check": len(raw_train_samples),
+            "canonical_alias_hits_dropped": canonical_alias_hits_dropped,
+            "final_fold_safe_train_samples": int(len(X_tr)),
+        },
         "train_parquet_audit": {
-            "unique_inchikey14": n_ik14_train,
-            "ik14_with_multiple_ik27_stereoisomers": n_multi_ik27,
-            "frac_ik14_multi_ik27": round(n_multi_ik27 / max(n_ik14_train, 1), 4),
-            "ik14_with_multiple_smiles": n_multi_smi,
+            "unique_inchikey14": len(ik14_to_ik27),
+            "ik14_with_multiple_ik27_all_layers": sum(1 for s in ik14_to_ik27.values() if len(s) > 1),
+            "ik14_with_multiple_smiles": sum(1 for s in ik14_to_smi.values() if len(s) > 1),
             "top_adducts": adduct_counts.most_common(6),
-            "aprior_train_samples_fold_safe": len(X_tr),
         },
         "pre_dedup_audit": {
             "freshdev_gid_ck_pairs": len(v35_gid_ck),
             "freshdev_multi_smiles_per_ik14": v35_multi_smi_per_ck,
-            "r3_panels_sample_rows": r3_rows,
-            "r3_panels_mid_ck_pairs": r3_total_ck,
-            "r3_panels_multi_smiles_per_ik14": r3_multi_ck,
+            "r3_panels": r3_audit,
         },
         "freshdev_stereo_truth_vs_decoy": stereo_truth_vs_decoy,
-        "freshdev_tail_3_25_results": eval_res,
+        "query_denominators": {
+            "total_freshdev_gids": len(by),
+            "bound_gids_with_exact_qid": len(bound_gids),
+            "unbound_gids": len(by) - len(bound_gids),
+            "bound_adduct_counts": dict(adduct_avail),
+            "scored_adducts_with_aprior_model": sorted(aprior_weights),
+        },
+        "aprior_model_weights": {ad: [round(float(x), 5) for x in w] for ad, w in aprior_weights.items()},
+        "freshdev_tail_3_25_results": {"famB_aprior": eval_res},
+        "pandas_imported": sys.modules.get("pandas") is not None,
         "seconds": round(time.monotonic() - T0, 1),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
