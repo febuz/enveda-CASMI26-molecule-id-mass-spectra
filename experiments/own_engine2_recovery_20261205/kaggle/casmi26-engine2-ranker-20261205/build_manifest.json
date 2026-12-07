@@ -1,0 +1,24 @@
+{
+  "source_commit_before_build": "68cfad6317a842aa80527a4453fda2fa65614f03",
+  "training_kernel": "develuse/casmi26-full-own-fp-training-20261205",
+  "source_hashes": {
+    "ranker.py": "ca84b58485913fd0506d985a7b9d1d1dc55741b9757e35768c1009f411b9de08",
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "vendor/NOTICE": "87ae85db3f7f84ec295f4f8ccde252ae47af5dd724ce5cd7b2bf98db9082e26e",
+    "vendor/LICENSE-SOURCE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef"
+  },
+  "competitor_checkpoints": false,
+  "official_submission": false,
+  "builder": "claude",
+  "notebook_sha256": "756de39daff967d513f7d6c839dcd7dcc7259834076cf95f8bc610a59b8fe05e",
+  "launch_requires": [
+    "training kernel COMPLETE with single.pt/merged.pt/bit_prior.npy",
+    "independent review of ranker.py"
+  ],
+  "prereg": "PREREGISTRATION_ENGINE2_INFERENCE.md"
+}

@@ -1,0 +1,209 @@
+{
+  "scope": "FRESHDEV intersection of old cached ICE/GL pilots, excludes MSG raw identity keys; no NP-DEV/BLIND evaluation",
+  "source_sha256": "29ee46c4432831e4b47c9b1ae3d2385b87b534a6c50f40e5018bfc068208d5da",
+  "input_sha256": {
+    "queries.json": "62c53be6bb22c03c3e657fc9fe03ff2956cc509426c0c6f085eca6be6a26ad09",
+    "queries_glacier.json": "e59a7af38a0f86106b3a73babe89df428c93970d2c792ccd3aecda3c4310161f",
+    "cands.json": "a575be7e38b25e4b93da563138f0a4bb4eec03db5411b040f5b2dd48fc50abb6",
+    "cands_glacier.json": "3db271e645131631061de8034c7525fda6ca0b275e495ae4c858190403bef503",
+    "cands_pilot.tsv": "550b3002f52fbc316801773e795a9572a8e355bb9119efe5a5b8da4302df85d5",
+    "cands_pilot_glacier.tsv": "95304d64ab9c50f85090e4796ad21d3af2ddeb7682e9add9d05bd68201f5d058",
+    "msg_inchikey14.txt": "6670af45296479865c04283fcfa87919604d4bed6db8f7515daea311e5012f2c",
+    "pred_run/preds.hdf5": "08f43049b20e79e742f52bcd1116354fe89103c3d21ac7b52fc371f2222e80ee",
+    "pred_glacier/preds.hdf5": "fe9f3a75c41cb25a9038dd183752652523f72915780c49406f1410e91d16dba0"
+  },
+  "group_sha256": {
+    "groups_eval0.parquet": "0e545157ff1f760db16269a6faafc9c174704a7a6fa819c6565cf52f527b4424",
+    "groups_eval1.parquet": "b661bb2c4000a1d534938a70253f57373a9bcea9a5e44ec43d8a3affb45ca930"
+  },
+  "cached_context_inventory": {
+    "ice": {
+      "tsv_rows": 13705,
+      "unique_hdf5_identity_keys": 13580,
+      "keys_with_multiple_contexts": 114
+    },
+    "gl": {
+      "tsv_rows": 11911,
+      "unique_hdf5_identity_keys": 11846,
+      "keys_with_multiple_contexts": 59
+    }
+  },
+  "queries": 16,
+  "identities": 16,
+  "non_msg_common_mid_denominator": 20,
+  "excluded_unpaired_queries": [
+    {
+      "mid": "NP_BHAUYHDLIURVPC_0",
+      "key": "BHAUYHDLIURVPC",
+      "reason": "query_context_differs"
+    },
+    {
+      "mid": "NP_LISLGICORSJAKO_0",
+      "key": "LISLGICORSJAKO",
+      "reason": "query_context_differs"
+    },
+    {
+      "mid": "NP_SIYLLGKDQZGJHK_0",
+      "key": "SIYLLGKDQZGJHK",
+      "reason": "query_context_differs"
+    },
+    {
+      "mid": "NP_VMLNPJDEXLLCQG_0",
+      "key": "VMLNPJDEXLLCQG",
+      "reason": "query_context_differs"
+    }
+  ],
+  "candidate_rows": 640,
+  "valid_model_candidate_pairs": 1250,
+  "unique_prediction_contexts": 1250,
+  "query_spectra": 21,
+  "records": [
+    {
+      "mid": "NP_AVFZOVWCLRSYKC_0",
+      "key": "AVFZOVWCLRSYKC",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 2
+    },
+    {
+      "mid": "NP_DAFOCGYVTAOKAJ_0",
+      "key": "DAFOCGYVTAOKAJ",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_JZRAOXRUPYISEN_0",
+      "key": "JZRAOXRUPYISEN",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_KMPAOJFBQSXEAI_0",
+      "key": "KMPAOJFBQSXEAI",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_LXJXRIRHZLFYRP_0",
+      "key": "LXJXRIRHZLFYRP",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 76,
+      "rejected": {
+        "ice_ambiguous_identity_context": 2,
+        "gl_ambiguous_identity_context": 2
+      },
+      "query_spectra": 0
+    },
+    {
+      "mid": "NP_MVGLREOVTAENKK_0",
+      "key": "MVGLREOVTAENKK",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 76,
+      "rejected": {
+        "ice_no_tsv_match": 2,
+        "gl_no_tsv_match": 2
+      },
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_NAZXQCRHPZZVPJ_0",
+      "key": "NAZXQCRHPZZVPJ",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_PUZLVBQOZIVDKI_0",
+      "key": "PUZLVBQOZIVDKI",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_QEUKPBTVLOOFFW_0",
+      "key": "QEUKPBTVLOOFFW",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_QGKQXZFZOIQFBI_0",
+      "key": "QGKQXZFZOIQFBI",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 3
+    },
+    {
+      "mid": "NP_RJBAXROZAXAEEM_0",
+      "key": "RJBAXROZAXAEEM",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_RWYDRASBOZUJPY_0",
+      "key": "RWYDRASBOZUJPY",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_VQSXFZXCXRKORH_0",
+      "key": "VQSXFZXCXRKORH",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 2
+    },
+    {
+      "mid": "NP_WVHVVMMOAVPNKV_0",
+      "key": "WVHVVMMOAVPNKV",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 3
+    },
+    {
+      "mid": "NP_XXEPPPIWZFICOJ_0",
+      "key": "XXEPPPIWZFICOJ",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 80,
+      "rejected": {},
+      "query_spectra": 1
+    },
+    {
+      "mid": "NP_YAHNGTQFNICUIJ_0",
+      "key": "YAHNGTQFNICUIJ",
+      "candidates": 40,
+      "valid_model_candidate_pairs": 58,
+      "rejected": {
+        "ice_ambiguous_identity_context": 22
+      },
+      "query_spectra": 1
+    }
+  ],
+  "labels_used": false,
+  "model_fit": false,
+  "model_forward": false,
+  "gpu_used": false,
+  "official_gain_measured": false,
+  "limitations": [
+    "Raw MSG key exclusion only, no full canonical exposure clearance",
+    "Cached CE20/35 not measured per-spectrum CE",
+    "Instrument is TSV-bound and not stored in HDF5 leaf; ambiguous identities rejected",
+    "No production baseline parity"
+  ]
+}

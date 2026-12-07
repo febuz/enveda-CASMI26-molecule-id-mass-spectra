@@ -1,0 +1,11 @@
+{
+  "version": "2026-12-06.own-engine2-ranker-cpu-v1",
+  "status": "COMPLETE_TRAINED_UNPROMOTED_CONTROL_AUDIT_PENDING",
+  "kaggle_tested": true,
+  "kaggle_runtime_seconds": 810.0,
+  "cv_dev_mrr25": 0.92459,
+  "cv_holdout_mrr25": 0.94305,
+  "candidate_recall": 0.9588,
+  "validation_protocol": "Role-disjoint small-universe mass pools; holdout opened once after freeze. No official CASMI comparison; all-controls gate incomplete and identity-cluster intervals unavailable.",
+  "notes": "Kaggle v1 COMPLETE. Holdout995queries/mean pool1.19/184 informative. DEV random0.93189 is conditional vs learned conditional0.98367; report beats_all_controls excludes random paired CI. No automatic replay, no competition-GO. See experiments/closed_learning_loop_20261206/engine2_control_review.json."
+}

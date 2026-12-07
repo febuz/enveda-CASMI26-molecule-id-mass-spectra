@@ -1,0 +1,38 @@
+{
+  "policy": {
+    "ppm": 10.0,
+    "minimum_mass_tolerance": 0.003,
+    "fragment_tolerance": 0.01,
+    "minimum_matched_peaks": 6,
+    "top1_cosine": 0.85,
+    "top1_margin": 0.03,
+    "support_cosine": 0.75,
+    "tail_cosine": 0.78,
+    "maximum_tail_insertions": 2,
+    "tail_insert_rank": 5
+  },
+  "inputs": {
+    "massbank": {
+      "loaded_spectra": 109787,
+      "raw_unique_smiles": 11008,
+      "massbank_rows_total": 139744,
+      "massbank_sha256": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+      "massbank": 113686
+    },
+    "gnps": {
+      "loaded_spectra": 197932,
+      "raw_unique_smiles": 149784,
+      "gnps_rows_total": 198581,
+      "gnps_excluded_by_source_allowlist": 627,
+      "gnps": 197954
+    }
+  },
+  "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+  "query_molecules": 400,
+  "input_repairs": [],
+  "molecules_with_external_hits": 3,
+  "candidate_identities": 30,
+  "seconds": 71.66483631300002,
+  "rdkit_version": "2026.03.3",
+  "labelled_quality_metrics": null
+}

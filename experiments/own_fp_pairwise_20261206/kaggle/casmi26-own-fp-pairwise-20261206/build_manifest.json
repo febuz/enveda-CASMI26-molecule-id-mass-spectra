@@ -1,0 +1,39 @@
+{
+  "source_commit_before_build": "7d8eec829ad549a25c71432f32611ee4a7fa0a3f",
+  "source_hashes": {
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "vendor/NOTICE": "87ae85db3f7f84ec295f4f8ccde252ae47af5dd724ce5cd7b2bf98db9082e26e",
+    "vendor/LICENSE-SOURCE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+    "pairwise.py": "e2dfff159a0ed06144cff26482930f579f05e491ae032a6e0b63f48a4803b620"
+  },
+  "notebook_sha256": "005dd0fc59f173573644a059f8116297fa5c12dc9dfa637593430fea06bb18cb",
+  "cpu_contract": {
+    "status": "pass",
+    "tests": [
+      "finite_differentiable_loss",
+      "masked_padding_invariant",
+      "no_negatives_bce_fallback",
+      "missing_positive_rejected",
+      "negative_role_isolation",
+      "missing_negatives_mask",
+      "rows_preserve_identity",
+      "stable_integer_identity_keys"
+    ],
+    "source_sha256": "e2dfff159a0ed06144cff26482930f579f05e491ae032a6e0b63f48a4803b620",
+    "seconds": 0.03757359399605775,
+    "torch": "2.6.0+cu124",
+    "gpu_used": false,
+    "quality_measured": false,
+    "pandas_imported": false
+  },
+  "max_session_seconds": 3600,
+  "trainer_deadline_seconds": 3300,
+  "gpu_hours_budget_max": 2.0,
+  "parent_training_kernel": "develuse/casmi26-full-own-fp-training-20261205/2",
+  "official_submission": false
+}

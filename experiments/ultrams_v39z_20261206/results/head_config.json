@@ -1,0 +1,83 @@
+{
+ "uhead_sha256": "68971f658444867acc01b670da94ae46c5d462f57c362ca222c61f93e79ba675",
+ "selected_epoch": 4,
+ "selection": "max dev_sel formula-MRR (PREREGISTRATION.md)",
+ "meta_dim": 17,
+ "mol_dim": 6323,
+ "nbits_fp": 4096,
+ "adducts": [
+  "[M+H]+",
+  "[M-H]-",
+  "[2M+Na]+",
+  "[M+Na]+",
+  "[2M+H]+",
+  "[M+CH2O2-H]-",
+  "[2M-H]-",
+  "[M+NH4]+",
+  "[M+Cl]-",
+  "[M-H2O+H]+",
+  "[M+K]+",
+  "[M]+"
+ ],
+ "adducts_source": {
+  "file": "fpnet_config.json (CAS9 META rule)",
+  "sha256": "fa13c6ee65149ff0490f84dfc36cd2e9dcdd77e0d48364e8740e41b3ee5cc7fc"
+ },
+ "meta_rule": "[P/1000, polarity +-1, nan_to_num(CE/100) (list mean), isnan(CE), adduct one-hot + other]",
+ "mol_features": "build_pc_index.feats: Morgan r2 4096 + r3 2048 + MACCS 167 + 12 scaled descriptors",
+ "ultrams": {
+  "repo": "dsadd4/UltraMS-Unsupervised",
+  "revision": "ecf8d5280f63cf068f8bd938761ab45d860b4e99",
+  "model_pt_sha256": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36",
+  "precision_train_embeddings": "TF32 matmul, stored fp16 (min cos 0.999999 vs fp32)",
+  "precision_inference": "fp32 CPU"
+ },
+ "data": {
+  "train_parquet_sha256_prefix": "9423f90e",
+  "exclusions_sha256_prefix": "0c1b5b28",
+  "split": "CAS9 fold-safe identity split h64(ik14+'fpval') % 100: 0 dev_sel, {1,2} blind, >= 3 train",
+  "seed": 20261206
+ },
+ "training": {
+  "epochs": 12,
+  "bs": 4096,
+  "lr": 0.001,
+  "wd": 0.01,
+  "w_fp": 0.3,
+  "tims_w": 3.0
+ },
+ "scripts_sha256": {
+  "ums_embed_all.py": "ef68a9ed2d80a983efa7bc672cb29834a6e02c5d59ac259ca8a6903ed5cff891",
+  "ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+  "ums_head_train.py": "0ae64a60c898467c73a29654be35a49d8fcc29f9046ecd4f1f681461faa67284",
+  "ums_load.py": "7fb02196b5398ff43431c6f9e07e01a2e8af8d741364f55564b827b67226bad5",
+  "ums_parity.py": "ea00c11f380436f69cc64428076e52e03751ac6dd9cb4861bea64b35fed63c0d",
+  "ums_pool_test.py": "086f65e8ea970c1283ec0ad933e36400099c961a6d0e4037ba578099f5561341",
+  "ums_tf32.py": "88bf04ac308f61b1449575abf689505c177ad3ef5853a755c53eee2a1c413bc6",
+  "ums_tfcheck.py": "3ee9ce4e205e647958b02778b12016955206e33dfee094b0b826fbe1ed4fbb31",
+  "run_ums_proof.sh": "737ffe56c0955c68a18264ad5297dbbbecfa75e836875c09320a5838b95955eb"
+ },
+ "metrics_selected": {
+  "epoch": 4,
+  "train_loss": 0.6261551150950518,
+  "train_s2m_eval": 0.3788713216781616,
+  "dev_s2m_eval": 1.5164277851581573,
+  "train_formula_mrr": 0.8927856934006994,
+  "dev_sel_formula_mrr": 0.7693544141960742,
+  "gap_pct_mrr": 13.83,
+  "loss_gap_note": "s2m eval losses differ in batch identity mix (dev has ~10 spectra per identity); use gap_pct_mrr",
+  "scale": 58.19549560546875,
+  "s": 196
+ },
+ "licence": "own model weights; UltraMS backbone Apache-2.0 (not included here)",
+ "pool_test": {
+  "file": "ums_pool_test.json",
+  "sha256": "e5b907415144e4bcf3240d6b4f0593883d3b4ed6565c5aaa6df2a85a6675e7be",
+  "gate": {
+   "primary_LR_AU": true,
+   "good_2of3": true,
+   "no_set_below": true,
+   "spectral_control_passed": true
+  }
+ }
+}

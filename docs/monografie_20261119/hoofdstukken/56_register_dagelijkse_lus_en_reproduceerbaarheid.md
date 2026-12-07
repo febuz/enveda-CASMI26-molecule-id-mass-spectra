@@ -82,4 +82,4 @@ Het register beschrijft wat gemeten is. Het voorspelt nog niet welk model op een
 - het verse panel van Codex;
 - de proeven van de servertraining.
 
-Met die drie wordt het register van een logboek een instrument om keuzes te onderbouwen. Het eerste voorbeeld daarvan is in dit project al zichtbaar: de vertaling met klasse 3 op nul voorspelde beide klassementspunten binnen 0,001.
+Met die drie wordt het register van een logboek een instrument om keuzes te onderbouwen. Het historische scenario waarin de catalogusblinde klasse-3-deelconditie nul bijdroeg, lag numeriek dicht bij twee vroege klassementspunten. De scenarioformule was mede na het zien van uitkomsten gekozen; die aansluiting is dus geen onafhankelijke voorspelling van de verborgen klasseverdeling (hoofdstukken 42 en 136).

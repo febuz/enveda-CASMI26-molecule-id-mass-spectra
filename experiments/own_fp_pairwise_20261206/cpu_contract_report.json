@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "tests": [
+    "finite_differentiable_loss",
+    "masked_padding_invariant",
+    "no_negatives_bce_fallback",
+    "missing_positive_rejected",
+    "negative_role_isolation",
+    "missing_negatives_mask",
+    "rows_preserve_identity",
+    "stable_integer_identity_keys"
+  ],
+  "source_sha256": "e2dfff159a0ed06144cff26482930f579f05e491ae032a6e0b63f48a4803b620",
+  "seconds": 0.03757359399605775,
+  "torch": "2.6.0+cu124",
+  "gpu_used": false,
+  "quality_measured": false,
+  "pandas_imported": false
+}
