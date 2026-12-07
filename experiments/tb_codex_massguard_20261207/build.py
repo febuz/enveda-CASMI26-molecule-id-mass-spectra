@@ -1,6 +1,7 @@
 """Own final-list modification over a frozen attributed Track B reproduction."""
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -56,6 +57,8 @@ def build():
               candidate_changes='Final stable reorder only; all incoming source SMILES retained; unknown stays eligible')
     bm['cells']={'source':40,'built':len(nb['cells']),'code_cells_identical':len(ext),
                  'added':['original attribution markdown','massguard','stage receipts','audit writer']}
+    bm['parent_source_commit']=bm.get('source_commit')
+    bm['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     (out/'build_manifest.json').write_text(json.dumps(bm,indent=2)+'\n')
     print(json.dumps({'kernel':meta['id'],'label':LABEL,'notebook_sha256':bm['notebook_sha256'],'external_cells':len(ext),'own_cells':len(own)}))
 
