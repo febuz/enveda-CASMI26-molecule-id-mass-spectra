@@ -8,7 +8,8 @@ A distinct model, not a copy of v80/adv:
   negatives as in the kit. The global batch is drawn by one shared RNG and sliced per rank, so no identity repeats across
   ranks (no false negatives among the columns);
 * gradients: per-rank loss = mean over the rank's queries; grads all_reduce(SUM)/W in one flat bucket. With equal shards
-  this is the gradient of the global-batch loss (the rule test_ddp_grad_parity.py checks; NVLink smoke 07-12 PASS);
+  this equals the gradient of the global-batch loss. NOT the rule test_ddp_grad_parity.py tests (that is the CAS9
+  global-batch formulation); equivalence here is by construction, untested (NVLink smoke 07-12 PASS covers transport only);
 * data, features, adduct vocabulary (adv, 19 ids), validation candidates and diagnostic: the adv run's prepared cache and
   staged kit (s2_adv), read-only. lr 3e-4 (kit 2e-4 at batch 96), otherwise the kit's training rules (AMP, clip 1.0,
   pos-weighted FP auxiliary loss, patience 4, refit on all identities for best_epoch epochs);

@@ -80,13 +80,14 @@ def main():
     shared = os.environ.get('TB_WORK')   # reuse another run's finished prepare cache (read-only memmaps)
     if shared:
         work = Path(shared)
-        while not ((work / 'data_audit.json').exists() and (work / 'spectra.parquet').exists()):
-            log('WAIT_SHARED_WORK', work); time.sleep(120)
     if (bundle / 'training_result.json').exists() and (bundle / 'final_model.pt').exists():
         log('DONE_ALREADY', bundle); return
-    for p in (stage, bundle):   # the kit refuses an output dir with checkpoints; a rerun starts the training clean
-        if p.exists():
-            shutil.move(str(p), str(p) + f'.partial_{int(time.time())}')
+    # Re-stage the kit on every start (deterministic patches). A bundle with resume files is kept and continued; a bundle
+    # without them (a run from before the resume patch) is moved aside, because the kit refuses checkpoints it cannot continue.
+    if stage.exists():
+        shutil.move(str(stage), str(stage) + f'.partial_{int(time.time())}')
+    if bundle.exists() and not list(bundle.glob('resume_*.pt')):
+        shutil.move(str(bundle), str(bundle) + f'.partial_{int(time.time())}')
     shutil.copytree(KIT, stage, ignore=shutil.ignore_patterns('*.pt', '*.npz', '*.parquet', '*.csv'))
     patch(stage / 'prepare.py', "'smiles':['smiles','canonical_smiles']", "'smiles':['smiles','canonical_smiles','normalized_smiles']")
     patch(stage / 'model.py', 'self.adduct=nn.Embedding(11,d)', "self.adduct=nn.Embedding(cfg.get('n_adduct_ids',11),d)")
@@ -94,6 +95,25 @@ def main():
     # holdout split (TB_TRAIN_SEED; default = kit seed, i.e. unchanged).
     patch(stage / 'train.py', "seed_all(cfg['seed']+(1 if refit else 0));rng=np.random.default_rng(cfg['seed']+(1 if refit else 0))",
           "_ts=cfg.get('train_seed',cfg['seed']);seed_all(_ts+(1 if refit else 0));rng=np.random.default_rng(_ts+(1 if refit else 0))")
+    # Per-epoch resume (owner rule "never lose more than an hour of work"; the kit has none). Each epoch saves model,
+    # optimizer, scaler, numpy/torch RNG and best/bad/history to bundle/resume_<stage>.pt; a finished stage leaves a .done
+    # marker so a restart skips it. Without a resume file the code path is the kit's.
+    patch(stage / 'train.py', "    best=-1.;best_epoch=0;bad=0;history=[];max_epochs=epochs or cfg['epochs'];stopped=False\n    for ep in range(1,max_epochs+1):\n",
+          "    best=-1.;best_epoch=0;bad=0;history=[];max_epochs=epochs or cfg['epochs'];stopped=False\n"
+          "    _ck=out/('resume_refit.pt' if refit else 'resume_holdout.pt');_ep0=0\n"
+          "    if _ck.exists():\n"
+          "        _o=torch.load(_ck,map_location='cpu',weights_only=False);model.load_state_dict(_o['model']);opt.load_state_dict(_o['opt']);scaler.load_state_dict(_o['scaler'])\n"
+          "        rng.bit_generator.state=_o['rng'];torch.set_rng_state(_o['torch_rng'])\n"
+          "        if _o.get('cuda_rng') is not None and device.type=='cuda':torch.cuda.set_rng_state_all(_o['cuda_rng'])\n"
+          "        best,best_epoch,bad,history,_ep0=_o['best'],_o['best_epoch'],_o['bad'],_o['history'],_o['ep'];print('RESUME',_ck.name,'after epoch',_ep0,flush=True)\n"
+          "    if _ck.with_suffix('.done').exists():_ep0=max_epochs;print('STAGE_DONE_ALREADY',_ck.name,flush=True)\n"
+          "    for ep in range(_ep0+1,max_epochs+1):\n")
+    patch(stage / 'train.py', "        (out/('refit_history.json' if refit else 'training_history.json')).write_text(json.dumps(history,indent=2))\n",
+          "        (out/('refit_history.json' if refit else 'training_history.json')).write_text(json.dumps(history,indent=2))\n"
+          "        atomic_save(dict(model=model.state_dict(),opt=opt.state_dict(),scaler=scaler.state_dict(),rng=rng.bit_generator.state,torch_rng=torch.get_rng_state(),"
+          "cuda_rng=torch.cuda.get_rng_state_all() if device.type=='cuda' else None,best=best,best_epoch=best_epoch,bad=bad,history=history,ep=ep),_ck)\n")
+    patch(stage / 'train.py', "    del model,opt,scaler\n", "    _ck.with_suffix('.done').write_text('done')\n    del model,opt,scaler\n")
+    patch(stage / 'train.py', "    assert not list(root.glob('*.pt')), 'Existing", "    assert not list(root.glob('*.pt')) or list(root.glob('resume_*.pt')), 'Existing")
     cfg = json.loads((KIT / 'config.json').read_text())
     if variant == 'adv':
         f = stage / 'features.py'; src = f.read_text()
@@ -109,6 +129,8 @@ def main():
             and features.metadata(500., '[M-H2O+H]+', 'positive', 20.)[1] == 8 and features.metadata(500., '[2M+Na]+', 'positive', 20.)[1] == 13
     else:
         assert n_ids == 11 and features.metadata(500., '[M+CH2O2-H]-', 'negative', 20.)[1] == 0
+    while shared and not ((work / 'data_audit.json').exists() and (work / 'spectra.parquet').exists()):
+        log('WAIT_SHARED_WORK', work); time.sleep(60)   # after staging, so patch asserts fail fast
     h = hashlib.sha256()
     with open(TRAIN, 'rb') as fh:
         for b in iter(lambda: fh.read(1 << 23), b''):
