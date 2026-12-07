@@ -164,3 +164,16 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     * L2 (512/8/8/256) in a second two-card lane d, running at the same time as L_s2 in lane c;
     * L_tims on the A6000;
     * S3 (S2 + timsTOF fine-tune: 823,144 spectra, 161,952 train identities) on the A5000.
+
+* *V39ab probe submitted live* (Claude, 06:38 UTC per date -u). Kaggle ref **59479087**, submitted at 06:37 UTC via the
+  canonical guard.
+
+  * Guard: 29/29, GUARD_RC 0, both dry-run (06:35 UTC) and live. Claim #1907 at 06:25:12Z.
+  * First submission of 07-12. The owner's GO was "GO na dry-run".
+  * Commit-run output checked: audit passed, 400 molecules, degraded 0, CSV sha 9d93c6d0 = audit. On the placeholder test,
+    389 views were locked and 11 masked; the rerun recomputes this on the hidden test.
+  * Labelled PROBE, not a candidate.
+  * Decision map (PREREG_P1_P3, 01:45 UTC): prior 0.135, band [0.04, 0.33].
+    * P ≥ 0.30 → library coverage;
+    * P ≤ 0.15 → recall and unlocked ranking;
+    * in between → split.
