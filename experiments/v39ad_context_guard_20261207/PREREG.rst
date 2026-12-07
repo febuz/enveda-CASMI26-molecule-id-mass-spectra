@@ -49,3 +49,41 @@ laat ze niet als dubbele officiële kandidaten slots innemen. Verander
 historische rapporten niet en erf hun metingen niet via deze nieuwe versie.
 Geen GPUjob buiten Claude's vierdaagse planning; alle lokale handelingen
 beperkt tot code/Git/kleine rapporten, echte tests op node2CPU via cap95.sh.
+
+Kwaliteitsscreen, bevroren vóór score-uitvoer (07-12, vervolg)
+------------------------------------------------------------
+Gebruik alle300 beschikbare DEV-mids en alle690 bronviews uit de bestaande
+FRESHDEV-T9-panelen: class2/all/clean en class3/novel/clean. Geen CONFIRM.
+Dit is hergebruikt DEV en dus uitsluitend exploratief, ook bij een positieve
+uitkomst. B0/M1/M2 krijgen exact dezelfde kandidaatsets na metric-dedup.
+Bewaar alle oorspronkelijke kandidaatrijen inclusief stereochemie als sidecar.
+Kies per metric-identiteit de lexicografisch eerste (cand_key,cand_smiles)
+als representant; ties in kanaalscores breken met de bestaande fusion-score
+(max per metric-identiteit), daarna metric-key. Ontbrekend kanaal valt in
+alle armen terug op die vaste fusion-volgorde; geen rij wordt weggelaten.
+Truth wordt opnieuw uit de querystructuur gecanonicaliseerd, niet uit de
+oude raw-key-labels. Alle bronviews van een mid moeten dezelfde metric-key
+hebben; anders faalt de proef expliciet.
+
+Sluit uit de gedeelde Search-index alle canonieke identiteiten van het hele
+DEV-manifest uit, in iedere bronbibliotheek. Dat is strenger dan productie;
+de schatting geldt voor deze bibliotheek, niet voor productiepariteit.
+Geen extra class3-Tanimoto-buurmasker: de bestaande S-proef gebruikte voor
+class2/3 novel-hide=truth; class3 betreft hier de bestaande novel-kandidaatpool,
+niet een nieuw volledig scaffold-blind of catalog-blind experiment.
+Behoud alle overige indexrijen, inclusief hun bestaande multipliciteit.
+Gebruik canonieke structuren voor de Morgan-r2/2048 transfer in alle armen;
+dit verandert de gedeelde kanaalbasis en is geen ongewijzigde S-replicatie.
+Per view log1p(min150 van bestaande num_peaks, ondergrens1); alleen bestaande
+OKS-vectoren. Onbekende context geeft ontbrekende viewsteun. Combineer alleen
+beschikbare views met hernormaliseerde gewichten en rapporteer ontbrekende
+views/queries expliciet. Geen bruikbare view: vaste fusion-terugval.
+
+Rapporteer waarheid-in-pool, MRR@25 inclusief gemiste truths (=0), conditionele
+MRR, top1/top5/top25 per klasse en arm, labelverschillen en pool-dedup.
+Primaire macrodelta is gemiddelde van de twee klasse-MRR-delta's.
+Bootstrap10000 keer met vaste seed391207 op canonieke query-identiteit;
+dezelfde resample bevat beide klassen en alle mids van die identiteit.
+Het95%-percentielinterval is beschrijvend op hergebruikt DEV. Geen gewichten,
+policies of drempels kiezen op basis van deze uitkomst. Een geslaagde screen
+vereist nog onafhankelijke review, TRAIN/OOF-integratie en runtimevalidatie.

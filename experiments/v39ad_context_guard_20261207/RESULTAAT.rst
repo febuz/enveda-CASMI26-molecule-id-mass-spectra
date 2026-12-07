@@ -35,3 +35,40 @@ per klasse vergelijken, identity-clusterintervallen en runtime op dezelfde
 pool; daarna nieuwe OOF-meta-ranker en onafhankelijke bronreview. De module
 vervangt bij een gunstige uitkomst alleen de Searchfamilie; geen extra stem.
 Rijke bronstructuren blijven behouden en finale25zijn metric-uniek.
+
+Vervolg: kwaliteitsproef daadwerkelijk gestart
+---------------------------------------------
+De CPU-contracttoets voor de kwaliteitscode is PASS (10 controles), met
+RDKit2026.03.3. Dit controleert identiteit/aliasbehoud, tautomeercanonicalisatie,
+expliciete ongeldige chemie, ranking/terugval, ontbrekende truth, deterministische
+ties, afwijzing van dubbele metric-kandidaten/partieel ontbrekende scores en
+identiteit-geclusterde bootstrap met ongelijke aantallen mids. Het zijn
+integriteitscontroles, geen modelkwaliteit of scoreverbetering.
+
+Node2 bouwt nu een aparte, hervatbare crosswalk van522709 unieke SMILES uit
+train plus de bestaande FRESHDEV-kandidaatpanelen,2042 blokken,8 workers.
+Elke shard is aan de input-/bron-/script-hashes gebonden; rijke bronstructuren
+blijven bewaard. Geen wijziging aan bestaande caches of modelcheckpoints.
+
+Een daadwerkelijke vervolgworker wacht op het voltooide, foutloze receipt en
+start dan de bevroren B0/M1/M2-proef op300 mids in beide klassen. Alle690
+bronviews worden meegenomen in de beschikbaarheidsadministratie. De worker
+controleert source-hashes en stopt bij ontbrekende/foutieve prerequisites.
+Geen oneindige automatische hertraining of inzending.
+
+Werkdirectory op node2::
+
+  /media/knight2/claude-data/knight1/codex_v39ad_context_20261207
+
+Live voortgang: canonical_crosswalk/progress.json, canonical_crosswalk.log,
+quality_pipeline_status.json en quality_pipeline.log. De ingecheckte
+progress/status-bestanden zijn momentopnames, geen live of voltooid resultaat.
+De uitkomst komt in quality/quality_report.json en quality/per_query.parquet;
+rich_candidate_sidecar.parquet bewaart alle oorspronkelijke kandidaten.
+
+Beperkingen blijven expliciet: eerder gebruikt DEV; strengere cohortbrede
+canonieke uitsluiting dan productie; canonieke fingerprints in alle armen;
+geen volledig scaffold/catalog-blind experiment; stand-alone Search-proef,
+geen gekalibreerde E1S- of officiële Kaggle-score. Geen nieuwe submissie.
+Gemini1895-bron-GO geldt voor de ongewijzigde contexthelper/metadataaudit;
+de nieuwe kwaliteitscode vraagt afzonderlijke review.
