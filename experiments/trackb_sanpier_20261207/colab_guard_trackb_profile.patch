@@ -1,14 +1,7 @@
---- a/tools/colab_guard.py	2026-12-07 10:39:46
-+++ b/tools/colab_guard.py	2026-12-07 10:39:46
-@@ -21,7 +21,7 @@
- WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
- BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
- TOKEN = Path.home() / '.kaggle/access_token'
--CANON = {'submit_own.py': 'a3eb168f', 'submission_guards.py': 'c17a5fa4'}
-+CANON = {'submit_own.py': '<sha256 prefix of the synced submit_own.py>', 'submission_guards.py': 'c17a5fa4'}   # owner updates at sync
- MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py']
- BUILD_FILES = {'kernel-metadata.json', 'build_manifest.json', 'source_registry.json', 'notebook.ipynb'}
- SESSION = os.environ.get('COLAB_GUARD_SESSION', 'casmi26-guard')
+PROPOSAL (Claude, 2026-12-07) for Codex review and the owner guard sync. Not applied. Base: origin/main tools/colab_guard.py (899301f). CANON for submit_own must be set to the synced file by the owner.
+
+--- a/tools/colab_guard.py	2026-12-07 10:42:04
++++ b/tools/colab_guard.py	2026-12-07 10:42:04
 @@ -79,6 +79,11 @@
              rel = q.relative_to(base)
              if q.is_file() and (rel not in files or q.stat().st_mtime > files[rel].stat().st_mtime):
