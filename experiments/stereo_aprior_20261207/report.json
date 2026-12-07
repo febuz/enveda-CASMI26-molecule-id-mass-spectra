@@ -1,0 +1,266 @@
+{
+  "what": "Stereochemistry Pre-Dedup Audit + Family A & Family B (APRIOR) Panel Study",
+  "train_parquet_audit": {
+    "unique_inchikey14": 275810,
+    "ik14_with_multiple_ik27_stereoisomers": 139,
+    "frac_ik14_multi_ik27": 0.0005,
+    "ik14_with_multiple_smiles": 1612,
+    "top_adducts": [
+      [
+        "[M+H]+",
+        1324585
+      ],
+      [
+        "[M-H]-",
+        465688
+      ],
+      [
+        "[2M+Na]+",
+        190033
+      ],
+      [
+        "[M+Na]+",
+        178092
+      ],
+      [
+        "[2M+H]+",
+        92041
+      ],
+      [
+        "[M+CH2O2-H]-",
+        83188
+      ]
+    ],
+    "aprior_train_samples_fold_safe": 120000
+  },
+  "pre_dedup_audit": {
+    "freshdev_gid_ck_pairs": 35974,
+    "freshdev_multi_smiles_per_ik14": 0,
+    "r3_panels_sample_rows": 0,
+    "r3_panels_mid_ck_pairs": 0,
+    "r3_panels_multi_smiles_per_ik14": 0
+  },
+  "freshdev_stereo_truth_vs_decoy": {
+    "class2": {
+      "n_truth_rows": 267,
+      "n_decoy_rows": 17720,
+      "truth_has_stereo_rate": 0.0,
+      "decoy_has_stereo_rate": 0.0,
+      "truth_frac_chiral_def": 0.0,
+      "decoy_frac_chiral_def": 0.0,
+      "truth_mean_chiral_tot": 2.854,
+      "decoy_mean_chiral_tot": 2.669
+    },
+    "class3": {
+      "n_truth_rows": 229,
+      "n_decoy_rows": 17758,
+      "truth_has_stereo_rate": 0.0,
+      "decoy_has_stereo_rate": 0.0,
+      "truth_frac_chiral_def": 0.0,
+      "decoy_frac_chiral_def": 0.0,
+      "truth_mean_chiral_tot": 2.9,
+      "decoy_mean_chiral_tot": 2.668
+    }
+  },
+  "freshdev_tail_3_25_results": {
+    "famA_stereo": {
+      "w25": {
+        "real_vs_B0": {
+          "d_wcomp": 0.0,
+          "lo90": 0.0,
+          "hi90": 0.0,
+          "d_class": {
+            "class2": 0.0,
+            "class3": 0.0
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": 0.0,
+          "lo90": 0.0,
+          "hi90": 0.0,
+          "d_class": {
+            "class2": 0.0,
+            "class3": 0.0
+          }
+        }
+      },
+      "w50": {
+        "real_vs_B0": {
+          "d_wcomp": 0.0,
+          "lo90": 0.0,
+          "hi90": 0.0,
+          "d_class": {
+            "class2": 0.0,
+            "class3": 0.0
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": 0.0,
+          "lo90": 0.0,
+          "hi90": 0.0,
+          "d_class": {
+            "class2": 0.0,
+            "class3": 0.0
+          }
+        }
+      }
+    },
+    "famB_aprior": {
+      "w25": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00067,
+          "lo90": -0.00197,
+          "hi90": 0.00056,
+          "d_class": {
+            "class2": -0.00065,
+            "class3": -0.00069
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00128,
+          "lo90": -0.00283,
+          "hi90": 3e-05,
+          "d_class": {
+            "class2": 0.0004,
+            "class3": -0.00189
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00085,
+          "lo90": -0.00214,
+          "hi90": 0.00038,
+          "d_class": {
+            "class2": -0.00103,
+            "class3": -0.00079
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": 0.00018,
+          "lo90": -0.00011,
+          "hi90": 0.00049,
+          "d_class": {
+            "class2": 0.00038,
+            "class3": 0.0001
+          }
+        }
+      },
+      "w50": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00252,
+          "lo90": -0.0049,
+          "hi90": -0.00019,
+          "d_class": {
+            "class2": -0.00113,
+            "class3": -0.00302
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00169,
+          "lo90": -0.00397,
+          "hi90": 0.0005,
+          "d_class": {
+            "class2": 0.00044,
+            "class3": -0.00246
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00207,
+          "lo90": -0.00441,
+          "hi90": 0.00026,
+          "d_class": {
+            "class2": -0.00038,
+            "class3": -0.00269
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": -0.00044,
+          "lo90": -0.00103,
+          "hi90": 0.0001,
+          "d_class": {
+            "class2": -0.00075,
+            "class3": -0.00033
+          }
+        }
+      }
+    },
+    "famAB_combined": {
+      "w25": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00067,
+          "lo90": -0.00197,
+          "hi90": 0.00056,
+          "d_class": {
+            "class2": -0.00065,
+            "class3": -0.00069
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00128,
+          "lo90": -0.00283,
+          "hi90": 3e-05,
+          "d_class": {
+            "class2": 0.0004,
+            "class3": -0.00189
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00085,
+          "lo90": -0.00214,
+          "hi90": 0.00038,
+          "d_class": {
+            "class2": -0.00103,
+            "class3": -0.00079
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": 0.00018,
+          "lo90": -0.00011,
+          "hi90": 0.00049,
+          "d_class": {
+            "class2": 0.00038,
+            "class3": 0.0001
+          }
+        }
+      },
+      "w50": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00252,
+          "lo90": -0.0049,
+          "hi90": -0.00019,
+          "d_class": {
+            "class2": -0.00113,
+            "class3": -0.00302
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00169,
+          "lo90": -0.00397,
+          "hi90": 0.0005,
+          "d_class": {
+            "class2": 0.00044,
+            "class3": -0.00246
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00207,
+          "lo90": -0.00441,
+          "hi90": 0.00026,
+          "d_class": {
+            "class2": -0.00038,
+            "class3": -0.00269
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": -0.00044,
+          "lo90": -0.00103,
+          "hi90": 0.0001,
+          "d_class": {
+            "class2": -0.00075,
+            "class3": -0.00033
+          }
+        }
+      }
+    }
+  },
+  "seconds": 149.0
+}
