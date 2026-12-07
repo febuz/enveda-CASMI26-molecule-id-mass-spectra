@@ -141,3 +141,26 @@ S2b's read is pending; its A is 0.335.
 
 **Watch item:** the train/val gap grows with model size (L 13.2%, small arms 7.5–10%). It is reported, not a decision
 criterion.
+
+## Addendum L3 (08:41 UTC per date -u), registered before L3 trains or is read
+**Why:** scale has been the strongest lever so far. Kit diagnostic: L 0.721 → L2 0.7625 at holdout epoch 46. L2's
+registered read is still pending.
+
+**Arm L3:** TB-L recipe (tb_train_ddp.py, both GPUs over NVLink, adv vocabulary, s2_adv split and candidate sets).
+* Changes: width 768, 12 layers, 12 heads, embedding 384, lr 2e-4 (L/L2 used 3e-4; lowered for the deeper model).
+* Everything else is the same.
+* Then **L3_tims:** L3 + timsTOF fine-tune (tb_finetune.py, unchanged).
+
+**Reads:** the same registered stratified read (extended read, gap).
+
+**Rules:**
+* **L3 replaces L2 as the base of the family** if L3 − L2 > n_L on T and on ALL.
+* **L3_tims replaces the current scorer** (L_tims, L2_tims or ens_ltims, whichever the earlier rules selected) if
+  L3_tims − current > n_L on T and on ALL.
+* **Change of lr or shape:** if L3 diverges (nonfinite loss) or its diagnostic stays below L2's at the same epoch after
+  20 epochs, L3 is reported as failed and not retried at another lr or shape without a new addendum.
+
+**Prior:** L3 − L2 on ALL −0.01 to +0.02. The train/val gap is reported, as for L.
+
+**Inference cost:** L3 must score the hidden test within the Kaggle T4 run budget. A runtime test on the Track B kernel
+is required before L3 enters a submission.
