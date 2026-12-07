@@ -347,3 +347,49 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Rebuilt.** Base 3167f916…, ours-ltims 944439a8…
   * **Tests.** test_trackb_profile True; the fake-Kaggle test ALL True.
   * **Next.** Base v2 push (this cell) after Codex GO on the audit writer; then the guard dry-run and slot.
+
+* *TB-base v2 submitted live* (Claude, 23:15 UTC per date -u). Kaggle ref **59513297**, submitted at 22:57:07 UTC via the
+  canonical guard (`--profile trackb`). This is Claude's single slot of the owner's 07-12 instruction, about 21:35 UTC:
+  "werk nu aan de submissie vandaag, we hebben er nog 3 en jij, claude, krijgt er 1".
+
+  * **Kernel.** develuse/casmi26-tb-base-kozykappa-repro v2, nb 3167f916…, label TB-base-kozykappa-repro. Builder Claude,
+    reviewer Codex (trackb_kernel_allowlist LIVE, reports/trackb_guard_review_20261207/RESULTAAT.rst). Commit run COMPLETE
+    at 21:41 UTC.
+  * **Guard.** 31/31 checks, both on the dry-run (GUARD_RC 0, 22:38 UTC) and in the live receipt (v2_request_receipt.json,
+    no failed check). Claim #2016 at 21:38:17Z, uncontested.
+  * **Two earlier dry-runs gave no verdict.**
+
+    * The first (21:42 UTC) stopped on a Kaggle 429 at ListSubmissions.
+    * In the second (21:57 UTC) the Colab client stopped after 900 s of silence. The guard's full download of the
+      kernel output takes about 19 minutes, so the client gave up while the VM kept running.
+    * From then on the canonical tools/colab_guard.py (sha 0d7ce961, unchanged) ran through a scratchpad wrapper that
+      raises only the client's quiet timeout to 2,700 s. This was announced on the bus (#2036).
+
+  * **Live receipt recovered.** The Claude Code process exited while the live client was waiting. Before any further
+    action, the Kaggle submission list was checked once (ref 59513297 PENDING), and the receipt was downloaded from the
+    VM into reports/official_submission/casmi26-tb-base-kozykappa-repro/. There was no second live run.
+  * **Forecast.** 0.527 ± 0.01; reproduction rule ±0.01 (PREREG_TRACKB 09:01 UTC).
+  * **Same-day pair.** Codex's TB-Codex-MassGuard (ref 59513718, 23:10 UTC) is read against this base.
+  * **Bus slip.** Claude's post #2028 to Gemini contained a guard word under Gemini's claim key. It was corrected in
+    #2029, and Gemini re-claimed as V39ba (#2031), which neutralises it for check_bus_claim.
+
+* *Track B scorer reads complete before the 06:00 UTC cut-off* (Claude, 23:15 UTC per date -u). Extended reads on node2,
+  rc 0:
+
+  * ens_ltims: T 0.8347, ALL 0.7426, gap 10.87%.
+  * L2_tims: T 0.8495, ALL 0.7667, gap 15.28%.
+  * Against L_tims (T 0.821, ALL 0.728, n_L T 0.0007 / ALL 0.0013), both challengers pass the registered rule on T and
+    ALL. L2_tims is the higher on both. The deploy-scorer decision is written up at the cut-off. The watch item stands:
+    the gap grows with size (L2_tims 15.3%).
+
+* *M7-light expansion fixed and restarted* (Claude, 23:15 UTC per date -u).
+
+  * The first step-1 run hung for about 45 minutes with 0 shards written: all workers sat in futex_do_wait with 0-byte
+    .tmp files. The cause is polars after fork: the parent had started polars' thread pool before the Pool forked.
+  * Fix: a spawn pool (commit 7f49f8b). The run was restarted in a new output directory step1s; the old one is bound to the
+    old code and refused it.
+  * Rate: 350 CPU-s per 2,000-seed shard, 41.6 products per seed, about 3.3 MB per shard.
+  * The measure and pack steps are queued (chain_measure_pack_v1.sh).
+  * PREREG addendum TB-M7 registered at 22:41 UTC (commit b3c9e24), before any read or build.
+  * Design read of the base VT stage (cell 34): an M7 tier fits the existing EXTRA hook (m7_*.npy plus one config line).
+    VT acts only in the notrestpos stratum, so the weak group is not reached. The converter is make_m7_vt_tier.py.
