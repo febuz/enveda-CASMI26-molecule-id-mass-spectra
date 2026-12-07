@@ -265,3 +265,14 @@ can be sliced by neutral mass.
 
 **Revised ceiling (judgement, not measured).** Without fusion, the band for the best Track B candidate is 0.52–0.56, and
 P(≥ 0.60) is below 10%.
+
+## Amendment to the 0.60 route (14:12 UTC per date -u), before any Track B submission
+"Same UTC day" in slot-order point 1 was meant to keep the candidates independent of one another's scores, not to delay
+any of them. It is replaced by this rule: **no Track B candidate waits for another candidate's score.**
+* **TB-base v2** is submitted as soon as three things hold: its run is COMPLETE, its tb-audit line says passed, and the
+  allowlist entry (Codex review GO #1982, PR #122) is synced to LIVE.
+* **TB-fix** (nb 32c61cb8) takes the first free Kaggle GPU session. It is submitted after its own exact-SHA review and
+  is read against base.
+* **TB-ours** is built at the scorer cut-off (8 December 06:00 UTC, unchanged), then pushed and submitted.
+
+Decision rules and forecasts are unchanged.
