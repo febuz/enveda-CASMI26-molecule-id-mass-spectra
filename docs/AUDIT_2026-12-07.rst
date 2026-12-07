@@ -226,3 +226,17 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     * Codex #1914 (design review of the guard profile): exact-SHA profile, no global relaxation. Adopted.
     * Source review of the audit writer requested (#1923).
     * Answered #1911 (location of the BIO5 files) and #1918 (my V39a* builders; no new V39a* from me).
+
+* *D1 PriorKeyAlias refuted, label-free* (Claude, 09:08 UTC per date -u; experiments/review_public_vs_ours_20261207/d1_prior_key_count.py).
+
+  * **Input:**
+    * the V39s v1 molecule_detail.jsonl (400 placeholder molecules, 10,000 listed candidates);
+    * own_pool_popularity.csv (sha 8f5de9a9…), 724,680 keys, equal to the V39s pop_keys.
+  * **Result:**
+    * alias candidates (metric key ≠ standard IK14): 54 (0.54%), none at rank 1;
+    * lost (metric key missing from the table, standard IK14 present): **0**;
+    * gained (metric key in the table, standard IK14 not): 8.
+  * **Conclusion.** The table is in metric-key space, which matches the driver's lookup (POP.get(official_key)). D1 is
+    closed with no fix.
+  * **Caveat.** The panel is the listed output, so a candidate pushed out of the list by prior 0 would be missing from it.
+    Even so, 0 lost against 8 gained points clearly to metric keys.
