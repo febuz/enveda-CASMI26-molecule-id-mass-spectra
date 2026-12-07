@@ -265,7 +265,7 @@ def _do_shard(job):
 
 def cmd_expand(a):
     import polars as pl
-    from multiprocessing import Pool
+    from multiprocessing import get_context
     rdkit_check()
     _rxns()   # fail early on a bad SMARTS
     out = Path(a.out)
@@ -287,7 +287,9 @@ def cmd_expand(a):
         bp.write_text(json.dumps(binding, indent=1))
     t = time.monotonic()
     done = 0
-    with Pool(a.workers, maxtasksperchild=20) as p:
+    # spawn, not fork: the parent has started polars' thread pool, and a forked child that writes parquet deadlocks on
+    # its inherited locks (07-12 run: all 40 workers in futex_do_wait with 0-byte .tmp shards after ~16 min of compute)
+    with get_context('spawn').Pool(a.workers, maxtasksperchild=20) as p:
         for rec in p.imap_unordered(_do_shard, [(i, sh, str(out), a.step) for i, sh in enumerate(shards)]):
             done += 1
             print(json.dumps({'progress': f'{done}/{len(shards)}', **rec, 'elapsed': round(time.monotonic() - t)}), flush=True)
