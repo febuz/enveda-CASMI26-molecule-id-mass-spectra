@@ -1,0 +1,3 @@
+# A4 FIORA OFAT screen (handoff #1765/#1781, script 240be845), single run; GPU; MSnLib proxy cache (record 21105617, INCHIAUX fix)
+[ -f /media/knight2/claude-data/knight1/fiora_a4_20261206/fiora_a4_report.json ] && { echo "report exists"; exit 0; }
+cd /media/knight2/claude-data/knight1/fiora_a4_20261206 && python3 -u run_fiora_a4_screen.py --dev cuda --data-dir /mnt/pmem1/casmi26/review_bio_ice_interaction_20261201 --train-parquet /media/knight2/claude-data/knight1/casmi26_fgn/data/train.parquet --work-dir /media/knight2/claude-data/knight1/fiora_a4_20261206/work --out /media/knight2/claude-data/knight1/fiora_a4_20261206/fiora_a4_report.json

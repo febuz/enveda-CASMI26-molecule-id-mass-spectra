@@ -1,0 +1,110 @@
+{
+ "views": 400,
+ "dump_rows": 378182,
+ "a_arm_order_share": 0.0,
+ "a_pass": true,
+ "b_e5_max_abs": 0.0,
+ "b_pass": true,
+ "d_coverage": {
+  "u": 1.0,
+  "s": 1.0
+ },
+ "d_pass": true,
+ "e_e0_vs_prod_top1_differ_share": 0.0,
+ "e_pass": true,
+ "c_top10_gain": {
+  "baseline": {
+   "test_median": 0.08346891321858627,
+   "dev_p1": -1.4048536329684258,
+   "dev_p99": 3.4730754751691153,
+   "dev_median": 0.15753927284712166,
+   "inside": true
+  },
+  "_sS": {
+   "test_median": -12.11846268904657,
+   "dev_p1": -13.443918934193274,
+   "dev_p99": -2.0897184713394354,
+   "dev_median": -9.189899506205307,
+   "inside": true
+  },
+  "pop_e1": {
+   "test_median": 1.791759469228055,
+   "dev_p1": -1.0,
+   "dev_p99": 9.106756055719611,
+   "dev_median": 1.6390573296152589,
+   "inside": true
+  },
+  "u_gap": {
+   "test_median": -0.35976768285036087,
+   "dev_p1": -0.4705792236328125,
+   "dev_p99": -0.014731526374816895,
+   "dev_median": -0.19395101070404053,
+   "inside": true
+  },
+  "_sP": {
+   "test_median": -9.226018146438523,
+   "dev_p1": -10.663614884568808,
+   "dev_p99": -1.0842496916649296,
+   "dev_median": -7.544570830991632,
+   "inside": true
+  },
+  "_e5": {
+   "test_median": 0.08346891321858627,
+   "dev_p1": -1.4048536329684258,
+   "dev_p99": 3.430802173962977,
+   "dev_median": 0.15752308099162543,
+   "inside": true
+  },
+  "_zR4b": {
+   "test_median": -0.40312086505186334,
+   "dev_p1": -1.4930363633755048,
+   "dev_p99": 3.282969509953999,
+   "dev_median": -0.27357737426081413,
+   "inside": true
+  },
+  "_zP": {
+   "test_median": -0.2369778630942561,
+   "dev_p1": -1.8169438270145573,
+   "dev_p99": 3.0523390405983135,
+   "dev_median": -0.1345290712081836,
+   "inside": true
+  },
+  "_sB": {
+   "test_median": -13.360438181513764,
+   "dev_p1": -14.469067510671993,
+   "dev_p99": -2.583646924123789,
+   "dev_median": -10.682936463275263,
+   "inside": true
+  },
+  "u_rank": {
+   "test_median": 484.0,
+   "dev_p1": 8.0,
+   "dev_p99": 2110.0,
+   "dev_median": 425.0,
+   "inside": true
+  }
+ },
+ "c_pass": true,
+ "report": {
+  "kept_views": 400,
+  "arm_order_views": 0,
+  "top1_changed_vs_driver": 0,
+  "arm_top1_differs_from_e0": 40,
+  "n_cand_quantiles": [
+   306.0,
+   438.8,
+   865.5,
+   1562.5,
+   2504.0
+  ],
+  "p_quantiles": [
+   0.024234498140004727,
+   0.28231584500318463,
+   0.9632506218602439,
+   0.9982410921296077,
+   0.9992937181075746
+  ],
+  "seconds": 1018.8
+ },
+ "all_pass": true
+}

@@ -1,0 +1,368 @@
+{
+ "what": "P0 joint-matrix inventory: existing per-query x per-candidate scores on labelled queries (node2)",
+ "exclusions_sha256": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+ "artifacts": {
+  "r3_panels": {
+   "path": "/mnt/pmem1/casmi26/runs/r3/panels",
+   "files": 72,
+   "files_sha256_of_shas": "5cdaf42c1d77d09fd41497139d39144d530d2903ea313382bae99e9930e4ef91",
+   "rows": 4608961,
+   "queries": 1800,
+   "candidates_per_query_median": 2244.0,
+   "truth_in_candidates_rate": 0.9278,
+   "queries_with_positive": 1670,
+   "columns": [
+    "mid",
+    "key",
+    "subset",
+    "split",
+    "draw",
+    "cond",
+    "cls",
+    "catv",
+    "exp_truth",
+    "n_cand",
+    "n_spectra",
+    "truth_in_cands",
+    "truth_coconut",
+    "cand_key",
+    "cand_smiles",
+    "expansion",
+    "parent_key",
+    "label",
+    "t2",
+    "truth_parent_key",
+    "truth_src",
+    "pubchem",
+    "pc_rank",
+    "pc_pop",
+    "truth_pc_pop",
+    "truth_pc_rank",
+    "pc_rank2",
+    "truth_pc_rank2",
+    "analog",
+    "library",
+    "coconut",
+    "mass_error_ppm",
+    "log_candidate_count",
+    "mass",
+    "logp",
+    "tpsa",
+    "hbd",
+    "hba",
+    "rings",
+    "rotatable",
+    "sp3",
+    "heavy",
+    "fp_density",
+    "cut_intensity_coverage",
+    "cut_peak_coverage",
+    "cut_top10_coverage",
+    "cut_log_hypotheses",
+    "cut_match_precision",
+    "loss_intensity_coverage",
+    "cut_applicable",
+    "cut_spectrum_count",
+    "v2_int1",
+    "v2_int12w",
+    "v2_peak12w",
+    "v2_top10w",
+    "v2_loghyp",
+    "v2_precision",
+    "v2_loss",
+    "v2_parsimony",
+    "rep_weighted_evidence",
+    "rep_hit_fraction",
+    "rep_support_mean",
+    "rep_unique_coverage",
+    "rep_supported_molecule_fraction",
+    "fp_mlp",
+    "dmax",
+    "dmargin",
+    "n_hit05",
+    "n_hit07",
+    "top1cnt",
+    "emax",
+    "emargin",
+    "n_ehit05",
+    "rk",
+    "fusion"
+   ],
+   "n_columns": 75,
+   "label": "label (exact metric key match, per the panel builder)",
+   "query_id": "mid = 'NP_<ik14>_<draw>' (synthetic query, not a train row); spectrum-row mapping still to derive",
+   "exposure": {
+    "identities": 1800,
+    "in_exclusions_0c1b5b28": 1800,
+    "own_train_split_mod_ge3": 0,
+    "own_dev_sel_mod0": 0,
+    "own_blind_mod12": 0,
+    "upstream_safe_vs_own_training": true
+   },
+   "production_parity": false,
+   "status": "exploratory E5 recipe reconstruction (r3 panels); feature store substrate candidate"
+  },
+  "c1_prepared": {
+   "path": "/mnt/pmem1/casmi26/runs/c1_residual_20261201/prepared",
+   "files_sha256": {
+    "p00.parquet": "6d4cdc4d4680a6b8fabd1ceabfbe0a67aca13908ad17bdf0040fc62b1982ca02",
+    "p01.parquet": "4c0aca1ed5e487749c9a27f0cc94f0ef4a2f3a7500bfaa45227b346f87eb219d",
+    "p02.parquet": "f2efd635259df636f167c6d47a449e74bdef52ff41f682c80c473c2b0d09498e",
+    "p03.parquet": "31e2b4d5b85df2d6aee83fca4122c85198ca2f267fa07fa6fbb7834b581dd1db",
+    "p04.parquet": "c4c6429c398e860408608f5bc73204c728cba28173a6c62f4990dd96654026e0",
+    "p05.parquet": "f26db6e8832f9446397790cc07bdb781dbece5735ace6caf1a691d6b13cb1c9d",
+    "p06.parquet": "133407fcc14ba2bd3f4c28ac478f1dea14fcc4cf730ffe2d70a1eb5ccd5d2538",
+    "p07.parquet": "1d778a3a43607258da0361301f9aa652e4c9103e4368521f8b87826d344a277b"
+   },
+   "columns": [
+    "_group",
+    "key",
+    "cls",
+    "mid",
+    "catv",
+    "cond",
+    "cohort",
+    "cand_key",
+    "label",
+    "dmax",
+    "baseline",
+    "cas9_bi",
+    "cas9_jepa"
+   ],
+   "roles": [
+    {
+     "cohort": "R3DEV",
+     "rows": 596240,
+     "queries": 750,
+     "identities": 300,
+     "positives": 660
+    },
+    {
+     "cohort": "R3TRAIN",
+     "rows": 2487506,
+     "queries": 3087,
+     "identities": 1200,
+     "positives": 2681
+    }
+   ],
+   "exposure": {
+    "identities": 1500,
+    "in_exclusions_0c1b5b28": 1500,
+    "own_train_split_mod_ge3": 0,
+    "own_dev_sel_mod0": 0,
+    "own_blind_mod12": 0,
+    "upstream_safe_vs_own_training": true
+   },
+   "preparation": {
+    "status": "exploratory_frozen_recipe_reconstruction",
+    "production_panel_parity": false,
+    "holdout_opened": false,
+    "code_sha256": "95ac464d7b1dbf78bc98a94fb4a9a5565fc66089f4860f5fcb6ab730c9f8e2d3"
+   }
+  },
+  "ums_pool_FRESHDEV": {
+   "path": "/media/knight2/claude-data/knight1/casmi26_ultrams/runs/pool_v1/ums_pool_feats_FRESHDEV.npz",
+   "sha256": "a0ce67e310f8a96be1d131e007662c7824d830099ca655863fc7bb31e66e6cb1",
+   "arrays": {
+    "g": [
+     [
+      43179
+     ],
+     "object"
+    ],
+    "y": [
+     [
+      43179
+     ],
+     "float64"
+    ],
+    "qs": [
+     [
+      294
+     ],
+     "object"
+    ],
+    "nq": [
+     [],
+     "int64"
+    ],
+    "raw": [
+     [
+      43179
+     ],
+     "float64"
+    ],
+    "c9": [
+     [
+      43179
+     ],
+     "float64"
+    ],
+    "u": [
+     [
+      43179
+     ],
+     "float64"
+    ],
+    "us": [
+     [
+      43179
+     ],
+     "float64"
+    ],
+    "swap_q": [
+     [
+      294
+     ],
+     "<U19"
+    ],
+    "smiles": [
+     [
+      43179
+     ],
+     "<U501"
+    ]
+   }
+  },
+  "ums_pool_NP-DEV": {
+   "path": "/media/knight2/claude-data/knight1/casmi26_ultrams/runs/pool_v1/ums_pool_feats_NP-DEV.npz",
+   "sha256": "6741db3bbd3fbdd6f4d723d6b63fd1e653dd4d183395fa6ccbcf5fe5b88f2335",
+   "arrays": {
+    "g": [
+     [
+      40718
+     ],
+     "object"
+    ],
+    "y": [
+     [
+      40718
+     ],
+     "float64"
+    ],
+    "qs": [
+     [
+      320
+     ],
+     "object"
+    ],
+    "nq": [
+     [],
+     "int64"
+    ],
+    "raw": [
+     [
+      40718
+     ],
+     "float64"
+    ],
+    "c9": [
+     [
+      40718
+     ],
+     "float64"
+    ],
+    "u": [
+     [
+      40718
+     ],
+     "float64"
+    ],
+    "us": [
+     [
+      40718
+     ],
+     "float64"
+    ],
+    "swap_q": [
+     [
+      320
+     ],
+     "<U6"
+    ],
+    "smiles": [
+     [
+      40718
+     ],
+     "<U271"
+    ]
+   }
+  },
+  "ums_pool_BLIND": {
+   "path": "/media/knight2/claude-data/knight1/casmi26_ultrams/runs/pool_v1/ums_pool_feats_BLIND.npz",
+   "sha256": "5786e02386ee056355023e6142471e753a6020fb22996a1fea52f9134788f995",
+   "arrays": {
+    "g": [
+     [
+      517956
+     ],
+     "object"
+    ],
+    "y": [
+     [
+      517956
+     ],
+     "float64"
+    ],
+    "qs": [
+     [
+      1988
+     ],
+     "object"
+    ],
+    "nq": [
+     [],
+     "int64"
+    ],
+    "raw": [
+     [
+      517956
+     ],
+     "float64"
+    ],
+    "c9": [
+     [
+      517956
+     ],
+     "float64"
+    ],
+    "u": [
+     [
+      517956
+     ],
+     "float64"
+    ],
+    "us": [
+     [
+      517956
+     ],
+     "float64"
+    ],
+    "swap_q": [
+     [
+      1988
+     ],
+     "<U6"
+    ],
+    "smiles": [
+     [
+      517956
+     ],
+     "<U477"
+    ]
+   }
+  },
+  "fiora_a4": {
+   "predictions_mgf_sha256": "240ca54d1a74df1e084ed49df36609021441a3dfbbae307c19b6032f271d7624",
+   "report": null,
+   "status": "rerun running (CPU, 06-12 10:04 UTC)"
+  }
+ },
+ "pandas_imported": false,
+ "missing_at_driver_level": [
+  "UltraMS U (v1 head), U2 (v2), S (Search) scores on the r3 panels: query->spectrum-row mapping needed",
+  "FIORA, FraGNNet, ICE/GL atlas scores on the r3 panels",
+  "production-parity check of r3 panels vs the V39s driver (production_parity false)"
+ ],
+ "seconds": 8.9
+}

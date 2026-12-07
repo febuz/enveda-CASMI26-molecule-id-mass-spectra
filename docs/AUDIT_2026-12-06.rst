@@ -131,3 +131,552 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
     * cache sha 574bc781;
     * record 21105617 is assumed to be a superset of v7, so the stratum is stricter;
     * the note is inside the cache JSON.
+
+* *P0 joint-matrix inventory, 06-12 (Claude; plan PR96/PR97).*
+
+  * Inputs: ``experiments/joint_matrix_20261206/p0_inventory.py``, which is read-only (node2 CPU, Polars, 8.9 s), and
+    ``joint_matrix_inventory.json``.
+  * **Driver-level substrate found: the r3 panels.** These are the E5 recipe reconstruction:
+
+    * 1,800 NP queries and 4,608,961 candidate rows, median 2,244 candidates per query;
+    * truth is in the candidates for 92.8% of queries;
+    * 75 columns: PubChem priors, library dmax/dmargin, cut/v2 fragmentation, rep, fp_mlp, emax, rk, fusion.
+
+  * C1 assigns roles: R3TRAIN has 3,087 queries and 1,200 identities; R3DEV has 750 queries and 300 identities. It also
+    carries ``cas9_bi`` and ``cas9_jepa``.
+  * **Exposure.** All 1,800 identities are in exclusions 0c1b5b28. None of them is in our CAS9 / U-head / FPNet training
+    split, so the panels are upstream-safe as far as our own training goes. External pretraining exposure is unknown and is
+    recorded as such.
+  * Limits:
+
+    * ``production_parity`` is false (no parity with the V39s driver);
+    * the query id is synthetic (``NP_<ik14>_<draw>``), so the mapping from query to spectrum rows still has to be derived
+      before U/U2/S can be added.
+
+  * UltraMS pool features (RAW/CAS9/U/US) cover FRESHDEV (294 queries, 43,179 rows), NP-DEV (320 queries, 40,718 rows) and
+    BLIND (1,988 queries, 517,956 rows), but only at pool level.
+  * Next step (P1): add the U and S channels to the r3 panels with left joins and null-with-reason, then run E0/E1 on
+    R3TRAIN → R3DEV with FRESHDEV as the check.
+
+* *P0 corrections + P1–P3 pre-registration, 06-12 10:21 UTC (Claude; advisor review).*
+
+  * **Rows are class views.** A query (mid) appears in up to three class views (``cls``), so per-query stats in
+    ``joint_matrix_inventory.json`` mix views. Groups are views (mid, cls); folds and the bootstrap go by identity.
+  * The E0 anchor (C1 ``baseline``, R3DEV MRR@25) reproduces codex's **0.5068**.
+  * **Parity.** The r3 harness has accepted parity with the FRESHDEV T9 panels (30-11). The V39s stages after T9 are not in
+    the panels.
+  * **Overlap.** FRESHDEV has 0 identities in common with r3. **NP-DEV shares 300 of 324**, so it is no check for
+    anything trained on r3.
+  * Pre-registration: ``experiments/joint_matrix_20261206/PREREG_P1_P3.md``.
+
+    * Deciding scenario S1 uses lock-heavy class weights 0.97 / 0.02 / 0.01.
+    * Class-1 non-inferiority must hold.
+    * θ is chosen on R3TRAIN out-of-fold only.
+
+  * **FIORA.** The run-1 GPU predictions are kept as ``work/fiora_out_run1_gpu.mgf`` (sha 240ca54d) before the CPU rerun
+    overwrites them. FIORA has no wall-clock limits.
+  * **U on r3.** ``ums_r3_scores.py`` (U-head v1 ep04, 68971f65) started 10:21 UTC on GPU0:
+
+    * capped at 15% of GPU memory, next to the v2 training;
+    * label-free scores_long output;
+    * null-with-reason when a query has no vector.
+
+  * **v2 training.** Epoch 0 is 0.7695 (same as v1, as expected); step 100 came at 165 s.
+
+* *node2 reboot recovery + GPU queue restart, 06-12 11:40 UTC (Claude; owner: "never lose more than an hour of work on the
+  gpus").*
+
+  * **Sequence.**
+
+    * The A5000 reset answered "Not Supported" (NVLink pair), so the owner rebooted node2 (~10:52 UTC).
+    * After that boot, the claude-data NVMe (PCI 89:00.0) did not enumerate. The owner cold-booted.
+    * node2 was unreachable 11:05–11:38 UTC. It came back with boot id ``71763f3d``: all three NVMe drives present,
+      claude-data and pmem1 mounted, both GPUs in P8, **0 Xid since boot**.
+
+  * **What was lost.**
+
+    * The v2 single-GPU training (no checkpoint existed then).
+    * E5-full prep parts p00–p02 (~10 min CPU).
+    * The FIORA CPU rerun.
+
+    The partials were moved aside, not deleted: ``runs/ft_v2_single_stopped_reboot`` and ``e5full_partial_reboot``.
+
+  * **Restart 11:40 UTC** (``resume_all.sh``):
+
+    * util logger every 10 min (``gpu_util.csv``);
+    * Xid watcher (``xid.log``);
+    * GPU0 worker: ``v2_train`` (resumable, ``state_last.pt`` per epoch);
+    * GPU1 worker: ``fiora_a4`` on CUDA;
+    * CPU chain: prepare_e5_full → E1 → P3.
+
+  * **FraGNNet checkpointing fixed before the job is claimed.**
+
+    * Upstream ``init_run`` resumes only through wandb. With wandb disabled it always restarts at epoch 0, and it checkpoints
+      only at epoch ends; the epoch time on our data has never been measured.
+    * New ``experiments/fragnnet_own_20261205/run_fit_resumable.py`` leaves the upstream code untouched and patches
+      Lightning's Trainer in-process:
+
+      * a 30-min time checkpoint;
+      * resume from the newest loadable checkpoint of the same config (config-sha marker);
+      * epoch/ETA progress log ``fgn_progress.jsonl``.
+
+    * Crash test on node2 CPU (stand-in runner, upstream callback pattern): hard kill at step 330, resume from step 278,
+      finished at step 601 (600 without the crash).
+    * ``jobs/fgn_train.sh`` uses it, with the same make_config flags as the PR76 train stage.
+
+* *E1 meta-ranker + P3 gate on r3 / FRESHDEV, 06-12 12:39 UTC (Claude; PREREG_P1_P3.md + addenda).*
+
+  * **Runs.** E1 try 3 completed all fits but crashed while reporting FRESHDEV, which has no class1. The reporting was
+    fixed and E1 rerun (e1 rc=0 12:38, p3 rc=0 12:39). Reports:
+    ``experiments/joint_matrix_20261206/results/{e1_r3_report.json (adfc30fa), p3_gate_report.json (b45d90e0)}``.
+    Models kept on node2: model_E1 9b9dda0a, model_E1noU 515e6300, gate f4929b90.
+  * **Setup.** Rounds: E1 265, E1noU 342. U coverage 97.65% of rows. E0 on the e5full frame equals the C1-baseline E0
+    (R3DEV S2 0.5068).
+  * **R3DEV, E1 − E0:**
+
+    * class1 −0.0219 [−0.051, +0.005]; class2 +0.0074; class3 **+0.138** [0.114, 0.163];
+    * S1 **−0.0197** [−0.048, +0.007];
+    * 9 of 103 correct class1 top-1s changed, so class-1 non-inferiority **fails**.
+    * This is the V39w pattern: a large gain on novel molecules, a loss on library-locked ones.
+
+  * **FRESHDEV, E1 − E0:** class2 −0.0055, class3 +0.0976; mean of classes 2/3 +0.046 [0.029, 0.064].
+  * **UltraMS leg (E1 − E1noU):**
+
+    * R3DEV: class1 +0.011, class2 +0.015 [0.0004, 0.029], S1 +0.011 [−0.002, 0.024];
+    * FRESHDEV: class2 +0.023 [0.008, 0.038].
+    * So U helps the locked and analog classes. The 41-view parity sensitivity changes no conclusion.
+
+  * **P3 gate.**
+
+    * θ = 0.0127 (R3TRAIN OOF, the only non-inferior points are θ ≤ 0.027); OOF Brier 0.169.
+    * R3DEV: S1 **+0.0001** [−0.008, +0.008]; class1 −0.0005 (0 correct top-1s changed); class3 +0.0555. 7 views gated.
+    * FRESHDEV: class2 +0.0024, class3 +0.0428.
+
+  * **Decision (pre-registered rule): no LB slot from this line.** R3DEV S1 needs ≥ +0.004 with lo90 > 0 and gets +0.0001
+    with lo90 −0.008. The FRESHDEV leg and class-1 non-inferiority pass. The predicted LB change is about 0, a tie like
+    V39x/V39z: the gains sit in class 3, which weighs 1% on the lock-heavy LB.
+  * **Lesson.** E1 is trained on the panel mix (class1 = 22% of R3TRAIN views) and optimises novel molecules. The LB is
+    97% class 1. The next arm must target class 1 directly.
+
+* *Search channel S + arm E1S read under S3, 06-12 14:48 UTC (Claude; PREREG_P1_P3.md S3 addendum 89f76fc, written before
+  any E1S/S number).*
+
+  * **S (s_knn.py 41fd9f35):** done 14:37 UTC on node2 CPU (494 s, cpu_job.sh with the queue lock). r3: 1,742/1,800
+    queries scored, library 1,014,636 rows / 274,521 identities. FRESHDEV: 294/300. Row coverage 97.65%, the same as U.
+    Meta: ``results/s_knn_meta.json``.
+  * **E1S** (e_arms.py b0d5e32d, rounds 295; report ``results/e_arms_report_E1S.json`` cac65e83; model 17708097, gate
+    cf3a2cd2):
+
+    * ungated R3DEV: S3 +0.230, but class1 −0.034 and 12/103 correct class1 top-1s changed, so it fails non-inferiority.
+      It is the E1 pattern, larger.
+    * **E1S-gate**, θ = 0.013337 (R3TRAIN OOF; only 2 of 102 scan points are class-1 non-inferior, so the gate sits at
+      the low end). The E0 top-1 is pinned unless p < θ; ranks 2–25 always follow the arm. Arm order is used in 10/750
+      R3DEV and 6/600 FRESHDEV views.
+
+  * **S3 rule on E1S-gate:**
+
+    1. R3DEV ΔS3 **+0.0448** [+0.021, +0.076] ≥ +0.004 with lo90 > 0: **pass**.
+    2. R3DEV class1 +0.0029 [−0.009, +0.016], 0/103 correct top-1s changed: non-inferior, **pass**.
+    3. FRESHDEV ΔS3 **+0.0451** [+0.018, +0.076], class2 +0.0033, class3 +0.0565: **pass**.
+    4. Kaggle runtime and the normal chain: **open**.
+
+    Strata: lock_c23 +0.053 (R3DEV, 54 views), unlocked +0.027, lock_c1 −0.006 [−0.014, 0.000]. R3DEV S1 is +0.0034
+    [−0.008, +0.016]: under the old S1 this would have been a tie.
+
+  * **Limits.** S3 rests on one fitted parameter (p = 0.132 from one LB number). The gain sits in lock_c23 (strong analog,
+    truth absent), which S3 weights 0.842. If the LB has fewer lock_c23 molecules than that calibration implies, the gain
+    shrinks. Search counts as the one Search-bearing final selection (owner exception).
+  * **Deploy replication:** ``experiments/arm_deploy_20261206/arm_step.py`` reran dedup → blocks → arm → gate on the
+    FRESHDEV frame (test_arm_step_parity.py). Arm scores are identical (max diff 0.0, 420,727 rows), 6/6 arm-order views,
+    and the class deltas equal the report.
+
+* *V39aa deploy build (E1S-gate), 06-12 15:00–15:45 UTC (Claude; PREREG deploy addendum 15:29 UTC, before any V39aa
+  output).*
+
+  * **Label.** V39aa: the owner said "after z go on to v39aa". Claimed on the bus at offset 1854.
+  * **Kaggle assets (all develuse/*, private).**
+
+    * ``casmi26-ultrams-search-fetch``: generator kernel; HF dsadd4/UltraMS-Search rev 669ac09d, model.pt b5975a24,
+      Apache-2.0. v1 got a short read (670.7 of 836.5 MB after an HTTP 502) and failed its sha check, as designed. v2
+      resumes short reads and is COMPLETE with the sha verified.
+    * ``casmi26-search-library-20261206``: test-time Search library (make_search_library.py), 1,016,866 rows, 275,318
+      identities, lib_es 3999683c.
+    * ``casmi26-arm-e1s-20261206``: model 17708097, gate cf3a2cd2, θ 0.013337, arm_manifest with every sha.
+
+  * **Code** (``experiments/arm_deploy_20261206``):
+
+    * patch_driver.py: V39s driver + ``--e5-dump`` only; without the flag it is unchanged.
+    * s_test.py: Search channel on the test; re-derives the library selection and re-embeds a 1,024-row sample.
+    * arm_step.py: U on every candidate, then arm, gate and the driver output rule.
+    * check_v39aa_output.py: stop conditions a–e.
+    * build_v39aa.py: notebook builder.
+
+  * **Replication** (node2 CPU; full numbers in the PREREG addendum):
+
+    * arm_step equals e_arms exactly on FRESHDEV;
+    * s_test vs s_knn: correlation 0.99999996, top-1 289/294;
+    * library selection exact; vector cosine 0.99999994;
+    * end to end with live U: U |Δ| ≤ 3.6e-4, arm top-1 300/300 in both view sets, the same 6 arm-order views.
+
+  * **Source policy.** The Search checkpoint has no stated training set, so the current policy rejects it. PR #100 adds
+    status ``owner_exception_unstated_training_set``, mirroring ed5ba08: owner_exception + retrieval_code required, and
+    the report key appears only when such a source is present. It is labelled no-automerge (auto-merge would otherwise
+    skip review) and needs an independent GO; implementer ≠ reviewer.
+  * **Laptop disk:** 16–17 GB free, below the 20 GB rule. The only file I downloaded (the 670 MB failed part) was removed
+    again. Kernel outputs go to node2.
+
+* *GPU status and re-planning, 06-12 15:45 UTC (Claude).*
+
+  * **v2 (A6000)** finished 4 epochs (resumable single-GPU run):
+
+    * dev_sel formula-MRR: v1 baseline (epoch 0) 0.7695; v2 epochs 1–4: 0.7569, 0.7560, 0.7638, 0.7633;
+    * train/val gap 16.4% → 18.4% (overfitting);
+    * selected epoch 3 (selection rule).
+
+    The pre-registered decision is the pool test (v2 replaces v1 only if LR_AU is higher on ≥ 2 of 3 sets and lower by
+    > 0.005 on none). It runs next: v2_embed (running) → v2_pool → u2_scores, and then E2 (S3 rule) on CPU.
+  * **A5000** fgn_train: epoch 2 of 10, ~45 min per epoch, ETA ≈ 21:30 UTC. The owner saw a 0% sample: those are the
+    ~1-minute validation and sampler recompute pauses at each epoch end (14:29 and 15:16 UTC). Utilisation otherwise
+    80–90%.
+  * **FraGNNet deployability: the bullet above this correction was wrong.** First version: "about 10 CPU-s per
+    molecule, not deployable". Corrected 06-12 (Claude, after the owner asked to redo it for a 9 h GPU run):
+
+    * Stage 03 took 22,913.6 s for 200,028 molecules with 40 workers (``s03.log``), so 4.58 core-s per molecule.
+    * Train DAGs (10.17 GB) barely help at test time: about 5% of dev candidates are FraGNNet-train identities.
+    * The competition page sets 9 h for CPU and for GPU notebooks. The hidden test is "approximately the same size" as
+      the visible one (~400 molecules, ~1,500 spectra; visible 400 / 1,213). The visible file is made of train
+      examples, so visible-run behaviour is not representative.
+    * Fold safety: no R3TRAIN, R3DEV or FRESHDEV truth is a FraGNNet training molecule (0 of 1,110 / 279 / 274;
+      checked against ``casmi_full.mgf``).
+    * Minimum useful K, fixed before any throughput number: 10 candidates per molecule. FRESHDEV truth within top-1 /
+      5 / 10 / 25 / 40 by E0: 0.387 / 0.630 / 0.703 / 0.770 / 0.807 of 600 views.
+    * Decision object: K_max from a 4-vCPU throughput benchmark on real FRESHDEV top-25 candidates
+      (``experiments/fgn_deploy_20261206/bench_fgn_dag.py``; 600 SMILES, seed 0, ``taskset`` on 2 cores + siblings).
+      FraGNNet stays a deploy candidate only if K_max ≥ 10 and the offline install of dgl/torch works on Kaggle.
+  * **uhead_v3_hn dropped:** U-head v1 already builds half of every batch from same-formula train groups (hard
+    negatives), and v2's backbone fine-tune does not beat v1 on dev_sel.
+
+* *Redo for a 9 h run, slots, E1U and E1SF set-up, 06-12 until 16:18 UTC (Claude; owner: "all need to be updated for GPU
+  run of 9 hours", then "cleanup laptop and continue … experiments done using submission slots").*
+
+  * **Slots (UTC 06-12).** 4 of 5 used:
+
+    * V39x 0.385, V39y 0.381, V39z 0.383;
+    * V39v (codex, 14:29) pending.
+
+    The remaining slot goes to V39aa if checks a–e pass and the chain completes before 00:00 UTC. Bus 1859.
+  * **PR #100** (source policy, owner exception) was merged at 15:14 UTC by the auto-merge workflow, without a review,
+    although it carried the no-automerge label. Main's policy (sha a8509125) equals the copy embedded in V39aa. An
+    after-the-fact independent review was requested on the bus (1859).
+  * **FraGNNet 4-vCPU benchmark** (bench_fgn_dag.py; 600 FRESHDEV top-25 candidates; taskset 2 cores + siblings):
+
+    * 0.788 molecules/s;
+    * CPU-s mean 4.92, median 0.91, p99 69;
+    * 27 molecules ≥ 29 s; 9 unscorable (1.5%).
+
+    **K = 20** fixed. The arithmetic is in PREREG addendum E1SF (cf6ccf6).
+  * **Dev DAG prep, K 20** (fgn_dag_prep.py, node2 CPU, 72 workers, resumable): 36,766 unique SMILES (R3TRAIN 25,236,
+    R3DEV 6,387, FRESHDEV 5,963). Started 16:10 UTC.
+  * **FraGNNet env for Kaggle** (build_fgn_env.sh): uv CPython 3.10 + fv site-packages + fragnnet/src as one tar.gz.
+    It is meant for develuse/casmi26-fgn-env-20261206. A Kaggle CPU kill-switch kernel (build_killswitch.py) then
+    checks the offline import, DAG equality on 50 dev SMILES, and the real Kaggle DAG throughput.
+  * **Arm E1U** (Search-free counterpart; PREREG addendum E1U 28692f3, before any number): e_arms.py 8af4917a, ARMS=E1U,
+    running on node2 CPU.
+  * **Laptop cleanup.** Removed six stale uv cached torch environments and the unpacked torch-2.15 wheel
+    (~/.cache/uv/archive-v0, regenerable), and the zcode updater cache. 15 GB free.
+
+    Owner-only items, not touched: Chrome cache 3.3 GB, old worktrees with uncommitted changes (v24_m6, wt_v32), OS
+    update snapshots. uv cache prune can't run while the multimail uv servers hold the cache lock.
+
+* *Arm E1U read under S3, 06-12 16:52 UTC (Claude; PREREG addendum E1U 28692f3, before any number; e_arms.py 8af4917a).*
+  Report: ``results/e_arms_report_E1U.json`` (f59a496a). 265 rounds; gate θ 0.031101; arm order in 41/750 R3DEV and
+  9/600 FRESHDEV views.
+
+  1. R3DEV ΔS3 **+0.0675** [0.033, 0.109]: pass.
+  2. R3DEV class1 **−0.0024** [−0.017, +0.013], 1/103 correct top-1s changed. The threshold is ≥ −0.002, so
+     non-inferiority **fails** by 0.0004.
+  3. FRESHDEV ΔS3 +0.0349 [0.010, 0.061], class2 +0.0024, class3 +0.0462: pass.
+
+  Strata (R3DEV): lock_c23 +0.0815, unlocked +0.0277, lock_c1 −0.015.
+
+  **Decision (pre-registered): E1U does not pass.** No LB slot. The Search-free pick (rule 0a3d474) now depends on E2
+  (only if v2 wins the pool test) and E1UD (channel D, DreaMS). E1S (V39aa) keeps class 1 non-inferior with the same U
+  block plus S, so the Search block also protects class 1.
+* *Owner 06-12: UltraMS stays; H2O XGBoost in an ensemble with the LightGBM lambdaranker.* PREREG 8f48cdf.
+
+  * e_arms.py: arms E1UD/E1SD (block d) and ``X.ens`` (H2O XGBoost binomial, ensembled with LightGBM lambdarank via
+    within-view percentile ranks).
+  * Code-path smoke on 1/20 of R3TRAIN running on node2.
+  * Open question to the owner: which MassSpecGym ranker (MIST, permitted per #742991 and #751373, is the default).
+
+* *GPU incidents and recovery, 06-12 until 17:07 UTC (Claude).*
+
+  * **A5000 starved by my CPU jobs, 16:10–16:30 UTC.** GPU1 utilisation fell from 96% to 0–40%. Load reached 122 on 96
+    threads: dev DAG prep with 72 workers, plus E1U, plus the env tarball. A 30 s pause of my jobs (SIGSTOP) brought it
+    back to 86%, which confirms the cause.
+
+    Fix:
+    * DAG prep restarted, resumable, with 16 workers at nice 19, pinned to NUMA node 0. The resume check reloaded
+      1,076 files written after the last flush and redid 9 truncated ones.
+    * E1U niced to 19.
+
+    Rule from here on: my CPU jobs stay off NUMA node 1, the FraGNNet training node. Measure GPU1 after every CPU
+    launch.
+  * **FraGNNet training crashed at 16:46:41 UTC** at epoch 3, batch 5250/5260. The error was "received 0 items of ancdata",
+    then "Pin memory thread exited". The DataLoader shares tensors through file descriptors, and the fd table was full
+    at ``ulimit -n`` 1024.
+
+    Fix and recovery:
+    * ``jobs/fgn_train.sh`` now raises ``ulimit -n`` to the hard limit (1,048,576).
+    * ``done/fgn_train.rc`` was moved to ``fgn_train.rc.crash_164641Z``.
+    * Worker 1 was restarted at 17:04 UTC, pinned to node 1. run_fit_resumable resumes from
+      ``tmp_ckpt_time/time-epoch=003-step=0009438.ckpt`` (16:25 UTC): about 20 minutes of training lost, plus 18
+      minutes idle before detection.
+    * The epoch-10 ETA moves to about 23:00 UTC.
+  * **A6000.** v2_embed is done. While v2_pool runs on CPU (GPU0 idle), dreams_embed was started on GPU0 at 17:07 UTC
+    through worker.sh (lock taken). u2_scores follows on the same GPU, which has room.
+
+* *V39aa Kaggle output checked, 06-12 18:44 UTC (Claude; stop conditions a–e of the deploy addendum 15:29 UTC).*
+  Kernel develuse/casmi26-v39aa-v39s-e1s-gate v1 COMPLETE (poller 18:02 UTC). CPU run: driver wall 5,775 s, arm
+  2,497 s, total about 8,385 s (2.3 h) on the visible test (400 molecules / 1,213 spectra). Report
+  ``experiments/arm_deploy_20261206/results/v39aa_check_abcde.json`` (4a77f346).
+
+  * a. arm-order views 0/400 (0.0%): pass. Gate θ 0.013337; test p quantiles min 0.024, so no visible view had p < θ.
+  * b. ``_e5`` recomputed max |Δ| 0.0: pass.
+  * c. the 10 highest-gain features all have their test median inside the dev [p1, p99]: pass.
+  * d. U and S coverage 1.00 / 1.00: pass.
+  * e. E0 vs production top-1 differ in 0/400 views: pass.
+  * Reported: top-1 changed vs V39s 0/400. Ranks 2–25 follow the arm in every view. A reconstruction from the dumped
+    ``prod`` order gives the same top-1 in 400/400 and a different 25-list in 400/400. The metric is MRR@25, so
+    V39aa is a different submission from V39s; on the hidden test the top-1 changes only where p < θ.
+  * submission sha256 09ffd08a; driver audit status passed, degraded 0.
+
+* *Arm E2 (UltraMS v2 U2 block) read once under S3, 06-12 (Claude; chain_e2.sh, e_arms.py 89c041ec; recorded 18:47 UTC).*
+  Report ``experiments/joint_matrix_20261206/results/e_arms_report_E2.json`` (e3dd9a43). 357 rounds; gate θ 0.029216;
+  arm order in 33/750 R3DEV and 9/600 FRESHDEV views.
+
+  1. R3DEV ΔS3 **+0.077** [0.030, 0.142]: leg 1 met.
+  2. R3DEV class1 **−0.0066** [−0.021, +0.008], 1/103 correct top-1 changed: class-1 non-inferiority (≥ −0.002) not met.
+  3. FRESHDEV ΔS3 **+0.042** [0.012, 0.076].
+  * Pre-registered decision: E2 does not pass legs 1–3, so no slot. (E2 would also need v2 to win the pool test.)
+    Search-free candidates so far: E1U and E2 both miss only on class 1; E1UD (DreaMS) is next.
+
+* *DreaMS channel D computed, 06-12 (Claude; d_knn.py ba981281 = s_knn.py with only the embedding source and output
+  names changed, PREREG addendum channel D 16:36 UTC).* GPU0, 302 s, after dreams_embed (2,539,608 rows; ok mask =
+  [M+H]+ and precursor ≤ 1000).
+
+  * r3: 1,286/1,800 queries have a DreaMS vector (514 outside the domain); 1,356,745/1,804,439 candidate rows available
+    (75.2%); library 493,218 usable rows.
+  * FRESHDEV: 213/300 queries; 200,428/268,923 rows (74.5%).
+  * Reads E1UD and E1SD (LightGBM) started 18:47 UTC; their .ens variants follow after E1S.ens/E1U.ens (one H2O at a time).
+
+* *node2 load and the 95% CPU cap, 06-12 (Claude; owner: "alle processes mogen max 95% gebruiken om het
+  besturingssysteem ruimte te laten, bouw dat in voor alle vervolgtrainingen (beëindig niets om die reden)").*
+
+  * Cause of the slow response at 18:35 UTC: load average 281 on 96 threads, CPU pressure 48%, and both DRAM NUMA nodes
+    almost full (MemFree 1.7 GB / 0.6 GB), so kswapd0/kswapd1 ran at about 84% each. Largest single process: a
+    numerai-signals dashboard builder (42 cores, 115 GB), not started by Claude and not touched.
+  * Built in: ``gpu_queue/cap95.sh``. Every job Claude starts from now on runs in the user slice ``casmi95.slice`` with
+    CPUQuota 9,120% (95% of 96 logical CPUs, all such jobs together) at nice 19 (``CAP95_NICE=0`` for a GPU-feeding
+    main loop). Fallback without the user bus: taskset to 91 of 96 CPUs. Tested: scope in casmi95.slice, nice 19.
+  * Nothing was stopped. Claude's two running nice-0 CPU jobs (the E2 arm and the V39aa check) were reniced to 19,
+    all threads.
+  * Not capped: processes outside Claude's jobs. A machine-wide cap for every knight2 process needs root
+    (``sudo systemctl set-property user-1000.slice CPUQuota=9120%``); left to the owner.
+
+* *FraGNNet env dataset re-uploaded as parts, 06-12 (Claude).* The single 3.25 GB ``fgn_env.tar.gz`` dataset
+  (develuse/casmi26-fgn-env-20261206) stayed 403 / not listed 50 min after upload; Kaggle unpacks uploaded archives.
+  Re-uploaded as develuse/casmi26-fgn-env-p-20261206: four ``fgn_env.partNN`` files (cat in order = the tarball, sha
+  18a5a89d checked on node2). Ready 17:35 UTC; kill-switch kernel develuse/casmi26-fgn-killswitch v1 pushed (reads parts,
+  streaming sha check; 0176101).
+
+* *External-data disclosure, preliminary, 06-12 (owner: "already preliminary publish all sources to the discussion
+  thread").* Paste-ready text ``docs/EXTERNAL_DATA_DISCLOSURE_PRELIMINARY_2026-12-06.md`` (c1bdbe0), built from the
+  draft with the CHECK items resolved conservatively: no licence claims Claude could not verify (NPAtlas, AlphaFill);
+  MetaCyc left out (codex: diagnostic only, rights unresolved); DreaMS, FraGNNet, FIORA, MSnLib and H2O added. Claude has
+  no browser or API route to post on Kaggle discussions; the owner posts it.
+
+* *V39aa guard dry-run and LB window, 06-12 18:55 UTC (Claude; written before any V39aa LB number).*
+
+  * Owner GO (AskUserQuestion, 18:4x UTC): "GO: submit V39aa (Recommended)". Claim bus #1866 at 18:44:43 UTC.
+  * **Window [0.378, 0.405]**, the same as V39z; base V39s 0.385. Decision rule: ≥ 0.389 means the E1S arm helps on
+    the LB; 0.381–0.389 is a tie (ranks 2–25 only, or few gated hidden views); ≤ 0.381 means it hurts and E1S is not used
+    in a final selection.
+  * Dry run 18:49 UTC: GUARD_RC 1, ``ValueError: NIST lineage unresolved or prohibited:
+    develuse/casmi26-search-library-20261206``. Cause: colab_guard.py bundles ``source_policy.py`` from the main
+    checkout's working tree. That file is d8b26eaf, byte-identical to main before PR #100 (096d6cd). It lacks the
+    reviewed ``owner_exception_unstated_training_set`` branch (origin/main a8509125, codex post-merge GO bus #1860;
+    the copy embedded in V39aa).
+  * Pre-flight with origin/main's a8509125 on V39aa's registry: validate_sources passes. Three unstated-training
+    entries (arm E1S, Search library, ultrams-search-fetch) each carry owner_exception and retrieval_code.
+  * Claude's attempt to update that one file in the main checkout was refused by the permission classifier (guard input).
+    The owner makes the sync; Claude does not route around it.
+
+* *A4 FIORA screen decision under the five-atlases gate, 06-12 18:59 UTC (Claude).* Report fiora_a4_report.json (FRESHDEV
+  top-60, 472 bound groups, MSnLib proxy cache 574bc781). Gate (PREREGISTRATION §3): non-MSG d_wcomp ≥ +0.004 and
+  lo90 > 0 vs B0, and ≥ +0.002 vs B1.
+
+  * w = 0.25: d +0.0063, lo90 −0.0020; vs B1 +0.0085. Neither promote nor drop.
+  * w = 0.50: d **+0.0201**, lo90 **+0.0010**; vs B1 **+0.0039**. **Promote**, marginally.
+  * Shuffled control is negative in every stratum (real − shuffled +0.012 to +0.037, lo90 > 0), so the signal is real.
+    Non-MSnLib stratum lo90 −0.002 at both weights, so part of the gain may be FIORA's MSnLib training overlap.
+  * Next leg: channel A on the r3 + FRESHDEV panels, arm E1SA (PREREG addendum, 18:59 UTC), GPU0 job fiora_r3fd.
+
+* *FraGNNet training stalled and resumed, 06-12 18:59 UTC (Claude).* No progress line after 18:03:23 UTC (epoch 4,
+  batch 1750 of 5263). Main thread at 100% user CPU (utime +986 ticks per 10 s, no faults, no syscalls), GPU1 at 0%, data
+  workers asleep. No Xid. The normal maximum gap between progress lines is 471 s. py-spy needs root. Stopped (TERM did
+  not stop the spinning thread; KILL at 18:57 UTC, rc 137) because of the stall, **not** because of the 95% cap. Resumed
+  by a new GPU1 worker (cap95, nice 0, node-1 CPUs) from the newest checkpoint, time-epoch=004-step=0010504 (17:42 UTC).
+  About 75 min of GPU1 time lost (21 min of progress plus the stall), above the 1-hour rule; the checkpoint interval is
+  30 min, but a stall was not detected.
+  Built in: ``run_fit_resumable.py`` registers ``faulthandler`` on SIGUSR1, and ``gpu_queue/fgn_watchdog.sh``
+  (running) does the following when there is no progress for 20 min: stack dump, stop, restart from the newest
+  checkpoint, at most 3 times.
+
+* *FraGNNet Kaggle kill-switch passed, 06-12 19:01 UTC (Claude; PREREG E1SF deploy conditions).* Kernel
+  develuse/casmi26-fgn-killswitch v1 (CPU, no internet, dataset casmi26-fgn-env-p-20261206) COMPLETE. Result
+  ``experiments/fgn_deploy_20261206/killswitch_result.json``:
+
+  * The four parts stream to the tarball: sha_ok true; extract 61 s; child Python 3.10.21 with torch 2.4.1+cu121, dgl
+    1.1.3 and rdkit 2023.09.5 alongside Kaggle's own torch.
+  * DAG equality with node2: **50/50** dev SMILES identical (nodes, edges).
+  * Throughput on Kaggle's 4 vCPUs: **0.894 mol/s** (600 FRESHDEV SMILES, 672 s; CPU-s mean 4.32, median 0.80; 9/600
+    without a DAG).
+  * Budget for the hidden test, about 8,000 top-20 candidates: about 2.5 h of DAGs, plus V39aa's measured 2.3 h, plus
+    FraGNNet inference, so under 9 h. The hard DAG deadline of 25,000 s stays as the guard.
+  * Remaining E1SF conditions: the dev read (training resumes; then DAG prep and inference), then add-over vs E1S.
+
+* *V39aa v2 pushed, 06-12 19:29 UTC (Claude).* The owner synced the main checkout's ``source_policy.py`` to a8509125 (shown
+  in his terminal). Dry run 2 at 19:25 UTC then reached the output checks. 25 of 29 passed (source policy, builder,
+  reviewer separation, claim age 41 min, no duplicates). Four failed: done_passed, no_degraded_fallback, no_full_limit,
+  own_prior_loaded.
+
+  * Cause: ``submit_own.pass_criteria`` takes the **last** log line containing ``"stage": "done"``. In V39aa that
+    is s_test.py's report line, which has no status, degraded, full_limit or pop_keys. The driver's own done line in
+    the same log reads status passed, 400 molecules, degraded 0, full_limit 0, w_pop 0.15, pop_keys 724,680.
+  * Fix in the candidate, not the guard: s_test.py logs ``"stage": "s_test_done"`` (7581f93). The rebuilt notebook
+    3bac3191 differs from v1 (24ab893b) in that one line of the embedded s_test.py; kernel-metadata and registry are
+    byte-identical. Pushed as kernel version 2 at 19:28 UTC (CPU). Stop conditions a–e are rerun on the v2 output. If
+    the v2 submission sha equals v1's (09ffd08a), the v1 check results carry over.
+  * Reported, not a stop condition: on Kaggle, s_test's Search re-embedding replication of 1,024 library rows gave
+    median cosine 0.99999994 but min 0.98865 (p01 0.99877). On node2 it was min 0.999998 (gate ≥ 0.999 in the
+    pre-Kaggle evidence). A few rows embed slightly differently on Kaggle's CPU than in the GPU-built library. The
+    effect on kNN scores is small but not zero.
+
+* **Discussion scan for permitted sources not yet in our plan** (owner question, 06-12, 19:50 UTC; ``date -u``).
+  Full table in ``docs/DISCUSSION_SCAN_2026-12-06.md``. Method: the discussion API gives 403, so 19 topic pages
+  and ``/rules`` were rendered one by one, plus the metadata of the 11 top public notebooks.
+
+  * Host-permitted and not in the pipeline: MIST MassSpecGym checkpoints (751373 "yes allowed"); JESTR/GLMR
+    (750330, if a public checkpoint, training code and data exist); ChEBI/LMSD as candidate pool (756064);
+    PubChemLite (751373).
+  * Owner decision: GNPS-NIST14-MATCHES is permitted for matching and training (745832, 763616), but our policy
+    excludes it. The sanpier spectrum model and scorer stack are in all top notebooks but excluded by the 21-11
+    zero-trust rule.
+  * Not ruled on: ISDB v5 (CFM-ID 4), TIMS-Bench, GNPS timsTOF/REFRAME, ChEMBL.
+  * The rules contain no disclosure obligation; three teams still disclose before 07-12 23:59 UTC.
+  * Disclosure draft corrected: GNPS-NIST14-MATCHES is excluded by our choice, not by a host ruling.
+  * To verify: 762314 Q6 calls vt0/vtlp tables without a generator.
+
+* **Owner decision "Ja riskeer het"** (about 20:00 UTC). Yes to: GNPS-NIST14-MATCHES allowed in our policy (separate
+  PR, Codex review, owner sync; not V39aa); MIST + JESTR channels; ChEBI/LMSD coverage. The UltraMS-Search "1 of 2"
+  rule lapses; it is reconfirmed at final selection. PREREG_P1_P3 addendum 20:03 UTC (channels M/J, arms E1SM/E1SJ,
+  deciding stratum non-MSG). Disclosure draft updated and copied to the clipboard for the owner, to post before
+  07-12 23:59 UTC.
+* **FraGNNet moved to the A6000** (20:01 UTC).
+  * Second stall on the A5000 at 19:37 UTC. The USR1 dump shows the main thread at ``fragnnet_model.py:1273``
+    ``if cmf_null.any():`` (a GPU sync), with the GPU at 0% and no Xid. The first stall (18:03) looked the same.
+  * Both resumes started again from ``time-epoch=004-step=0010504`` (17:42 UTC), so the 30-min time checkpoint was
+    not written after a resume. No net progress from 17:42 to 20:00 UTC.
+  * Now: GPU0, NUMA node0 CPUs, ``FGN_CKPT_MINUTES=15``, new watchdog ``fgn_watchdog_gpu0.sh``. The old watchdog was
+    stopped; it would have restarted on GPU1.
+  * The A5000 is free for the MIST/JESTR channels. A third stall on the A6000 would point to code or data rather than
+    the board.
+
+* **Role swap** (owner, about 20:10 UTC): Claude takes over Codex's daily stream (#19, PR #103/#90, MetaCyc, BIO5-J4);
+  Codex reviews Claude's competition stream.
+
+  * Package: ``docs/HANDOVER_CLAUDE_TO_CODEX_REVIEW_2026-12-06.md`` (953c4b7), bus 1873, #61.
+  * The owner chose (AskUserQuestion) to put Codex's daemon ``eu.ehmac.casmi26.daily-research`` into review mode.
+    ``WORKER_PROMPT.txt`` in ``CASMI2026_daily/experiments/daily_cycle_20261201/`` was replaced by the review prompt,
+    copied here as ``docs/CODEX_REVIEW_MODE_PROMPT_2026-12-06.txt``. The original is kept as
+    ``WORKER_PROMPT.worker_mode_20261206.txt``.
+  * Controller code, schedule and gates are unchanged. Each phase run is now a review round with submission_refs [].
+  * Today research (2/2) and release (8/8) are used up. The next round is paper attempt 2, after about 20:37 UTC.
+    R1 (V39aa) comes first.
+  * V39aa stays with Claude, the builder, under the owner GO.
+
+* **Stereo audit** (owner: "submissies zonder de foute drop van stereochemiedata"; owner's meaning: key/output,
+  stereo as a model feature, stereo in pool/dedup). Run on node2 with RDKit 2026.03.3;
+  ``experiments/stereo_audit_20261206/``.
+
+  * **Labels are stereo-free.** All 277,566 unique ``normalized_smiles`` in train.parquet contain no ``@`` and no
+    ``/``. The host's ``inchikey`` has a stereo block for only 22 of 277,566 (0.008%).
+  * **Our key equals the official metric key.** On a 4,000-label sample (seed 20261206), our
+    ``IK14(Taut(RemoveStereo(m)))`` matched ``IK14(Taut(m))`` (the evaluation page's formula) 4000/4000.
+    Writing stereo-free SMILES therefore loses nothing. Adding candidate stereo to the output could only create
+    mismatches against stereo-free answers. No submission slot is spent on a stereo-output change.
+  * **Stereo as a model feature, and in dedup:** closed on mechanism. The training labels carry no stereo, so no model
+    can learn it from them. The metric is stereo-invariant. Stereo variants share the metric key, so merging them is
+    correct.
+  * **Real side finding (tautomers, not stereo).** The host column ``inchikey14`` differs from the metric key for 1.9%
+    of labels (76/4000; amide/imidic acid and keto/enol forms).
+    * ``s_knn.py`` and ``make_search_library.py`` (V39aa) key library rows by the host ``inchikey14``.
+    * At deploy time this only affects the 3-rows-per-key dedup. The Search evidence itself is a Tanimoto score over
+      SMILES fingerprints, so it is unaffected.
+    * In DEV, the class2_3 hide (``lib_key == key``) can miss the query's own spectra in about 2% of views. That
+      leaks and may inflate the S3 reads of arms with block ``s``.
+    * Fix for tomorrow's builds: key the library by the metric key. Quantify the leak before the next read. Added to
+      the Codex review (R3/R4).
+
+* *G-test, "grotere test"* (Claude, 22:10–22:30 UTC). Owner: "Werk een grotere test uit die betere indicaties kan
+  geven". PREREG addendum 22:17 UTC (6677b43), written before the V39aa v2 output; doc ``docs/GTEST_2026-12-06.md``
+  (3017fe6).
+
+  * **G1, LB backtest** of the pre-registered windows (``experiments/lb_backtest_20261206``). Over the 18 children of
+    V33a/V39s:
+
+    * 0/18 scored above their parent;
+    * predicted +0.0081, realized −0.0089;
+    * OLS slope 0.01 (CI90 −1.01 to 1.36);
+    * a "no change" forecast beats our windows (RMSE 0.015 vs 0.022).
+
+    Our dev → LB transfer is indistinguishable from zero.
+  * **G2, label-free comparison**, V39aa test dump vs dev frames:
+
+    * the test's E0 top-1 has dmax = 1 in 95% of views and emax 1.0 at the 10th percentile;
+    * dev lock_c23 has dmax = 1 in 3% of views, dev lock_c1 in 24%;
+    * a domain classifier separates dev from test with AUC 0.998 (locked views only: 0.993), ESS 25–45.
+
+    The test regime ("top-1 is a library molecule with a perfect spectral match, about 3 such hits") is almost absent
+    from dev class 2/3, about 10 views. Importance-weighted PIN(E1S) is +0.016 (CI90 −0.002 to 0.032); this is
+    extrapolation.
+  * **G3, pooled post hoc** (R3TRAIN-OOF + R3DEV + FRESHDEV; lock_c23 352 views): PIN(E1S) ΔS3 +0.0425 (CI90 0.033 to
+    0.052), consistent across cohorts. This is a tighter interval in the wrong regime.
+  * **Proposal G4, test-twin panel:** the r3 harness with an exclusion rule and library that reproduce the test regime.
+    It is gated on a domain AUC ≤ 0.65 and needs owner GO before start (about 4–6 h of CPU). No pre-registered decision
+    changes.
+
+* *V39aa v2 submitted live* (Claude, 22:30 UTC).
+
+  * Kaggle ref 59461242, via the canonical guard: 29/29 checks, GUARD_RC 0; receipt in the main checkout's
+    ``reports/official_submission/casmi26-v39aa-v39s-e1s-gate``.
+  * Claim #1877 at 22:19:35Z; the dry-run at 22:20Z failed only on claim age.
+  * The v2 ``submission.csv`` sha 09ffd08a is identical to v1. Owner GO: "Ja, V39aa vanavond live".
+  * Search-bearing: it counts towards the at-most-1-of-2-finals rule.
+  * Note: the Search library is keyed by host ``inchikey14`` (side finding); this has no deploy effect.
+
+* *CORRECTION: the visible test.parquet is a train-copy placeholder* (Claude, 22:34 UTC).
+
+  * All 1,213 visible test spectra are byte-identical (m/z, intensities, precursor) to train spectra. Each molecule maps
+    to 1 train key.
+  * The V39aa output scores pseudo-MRR@25 0.964 against those labels, while the LB is 0.385. The LB is computed on a
+    hidden test.
+  * Void as test evidence:
+    * "389/400 locked" (basis of S1, the 0.97 locked share in S3, the V39w lesson);
+    * V39aa checks c/e;
+    * kept_views and top1_changed;
+    * G2 entirely.
+  * The S3 weights have no valid anchor.
+  * The V39aa forecast was corrected before its score: median 0.380, 80% band [0.354, 0.385], P(≥ 0.389) ≈ 0.05; PREREG
+    amendment 22:34 UTC.
