@@ -26,7 +26,7 @@ import numpy as np
 import polars as pl
 import torch
 
-ARM, WORK, STAGED, OUT = map(Path, sys.argv[1:5])
+ARMS = [Path(x) for x in sys.argv[1].split(',')]; ARM = ARMS[0]; WORK, STAGED, OUT = map(Path, sys.argv[2:5])
 TRAIN = '/home/knight2/casmi26/data/train.parquet'
 CACHE = sorted(Path('/media/knight2/claude-data/knight1/trackb_20261207/cache').glob('structure_cache_*.pkl'))
 A = ['[M+CH2O2-H]-', '[M-H2O+H]+', '[M-2H2O+H]+', '[M-H2O-H]-']
@@ -80,10 +80,18 @@ else:
 src = spec['source'].to_numpy(); comp = src == 0
 strata = {'A': comp & np.isin(s_add, A), 'B': comp & np.isin(s_add, B), 'T': comp & s_tims & np.isin(s_add, A + B), 'ALL': comp}
 
-# --- model ------------------------------------------------------------------------------------------------------------
+# --- model(s) -----------------------------------------------------------------------------------------------------------
+# ARM may be a comma-separated list (added 07-12 08:40 UTC): then each identity's candidates are scored by every model,
+# z-scored over the candidate set and averaged with equal weights (the public stack's 0.5*z + 0.5*z rule). One arm: plain
+# scores (z-scoring is monotone per identity, so the ranking is identical).
 dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-model = SpectrumCandidateModel(cfg).to(dev)
-model.load_state_dict(torch.load(ARM / 'best_validation_model.pt', map_location=dev, weights_only=True)['state_dict']); model.eval()
+MODELS = []
+for ad in ARMS:
+    c_ = json.loads(((ad / 'config.json') if (ad / 'config.json').exists() else (ad / 'config_used.json')).read_text()) if ad != ARM or len(sys.argv) <= 5 else cfg
+    m_ = SpectrumCandidateModel(c_).to(dev)
+    m_.load_state_dict(torch.load(ad / 'best_validation_model.pt', map_location=dev, weights_only=True)['state_dict']); m_.eval()
+    MODELS.append((m_, c_))
+model = MODELS[0][0]
 cands = {int(k): v for k, v in np.load(ARM / 'validation_candidates.npz').items()}
 mol_of = spec['mol_idx'].to_numpy()
 by_mol = {}
@@ -93,22 +101,25 @@ for r_, m_ in enumerate(mol_of):
 
 @torch.inference_mode()
 def mrr(cand_sets, mask):
-    rr = []; T, w, nb = cfg['temperature'], cfg['fp_score_weight'], cfg['fp_bits']
+    rr = []
     for i, ids in cand_sets.items():
         sr = np.array([r_ for r_ in by_mol.get(i, []) if mask[r_]], np.int64)
         if not len(sr):
             continue
-        zs, ps = [], []
-        for st in range(0, len(sr), cfg['batch_size']):
-            z, p = model.encode_spectra(*data.batch(sr[st:st + cfg['batch_size']], dev)); zs.append(z); ps.append(p)
-        z = torch.cat(zs).mean(0); p = torch.cat(ps).mean(0)
-        fp = torch.tensor(np.asarray(data.fp[ids]), device=dev, dtype=torch.float32)
-        s = ((model.encode_molecules(fp) @ z) / T + w * (fp @ p) / nb).cpu().numpy()
+        fp = torch.tensor(np.asarray(data.fp[ids]), device=dev, dtype=torch.float32); tot = 0.
+        for mdl, mc in MODELS:
+            zs, ps = [], []
+            for st in range(0, len(sr), cfg['batch_size']):
+                z, p = mdl.encode_spectra(*data.batch(sr[st:st + cfg['batch_size']], dev)); zs.append(z); ps.append(p)
+            z = torch.cat(zs).mean(0); p = torch.cat(ps).mean(0)
+            sc = ((mdl.encode_molecules(fp) @ z) / mc['temperature'] + mc['fp_score_weight'] * (fp @ p) / mc['fp_bits']).cpu().numpy().astype(np.float64)
+            tot = tot + (sc if len(MODELS) == 1 else (sc - sc.mean()) / (sc.std() + 1e-9))
+        s = tot
         rank = 1 + int(np.sum(s[1:] >= s[0])); rr.append(1 / rank if rank <= 25 else 0.)
     return (float(np.mean(rr)) if rr else None), len(rr)
 
 
-res = {'arm': str(ARM), 'work': str(WORK), 'checkpoint': 'best_validation_model.pt', 'strata': {}}
+res = {'arm': ','.join(map(str, ARMS)), 'work': str(WORK), 'checkpoint': 'best_validation_model.pt', 'strata': {}}
 for name, mask in strata.items():
     m, k = mrr(cands, mask); res['strata'][name] = {'mrr25': m, 'identities': k, 'spectra': int(mask.sum())}; log(name, m, k)
 pools = K.hard_pools(data.mol, np.arange(len(data.mol)), cfg['val_candidates'] - 1)

@@ -104,3 +104,40 @@ L_tims.
 * L2 − L: 0 to +0.02.
 * L_tims − L on T: 0 to +0.02.
 * n_L about 0.005.
+
+## Results and decisions, addendum tims family (08:37 UTC per date -u)
+**Extended read:**
+| arm | ALL | T | A |
+|---|---|---|---|
+| S1 | 0.647 | 0.717 | 0.335 |
+| S1b | 0.652 | 0.721 | 0.329 |
+| S2 (stopped early at epoch 43) | 0.608 | 0.670 | 0.310 |
+| S3 | 0.627 | 0.725 | 0.308 |
+| L | 0.711 | 0.784 | 0.410 |
+| L_s2 | 0.709 | 0.785 | 0.399 |
+| L_tims | 0.728 | 0.821 | 0.411 |
+
+S2b's read is pending; its A is 0.335.
+
+**Noise band n_L** (|L − L_s2|): A 0.011, B 0.000, T 0.0007, ALL 0.0013.
+
+**Decisions by the rules above:**
+* **L_tims replaces L:** T +0.0375 > 0.0007 and ALL +0.0171 ≥ −0.0013.
+* **S3 replaces S2:** T +0.055 and ALL +0.020. This is above the band from S1/S1b alone; the S2b band follows.
+* **adv vs v80 (small arms):** Δ_A(S2 − S1) = −0.025 does not exceed n, so v80 stays for the small arms. This is moot
+  for the kernel, because the L family (adv) leads by 0.06 or more on every stratum.
+
+**New arms**, registered before they train or are read:
+* **L_s2_tims:** L_s2 + timsTOF fine-tune.
+* **L2_tims:** L2 + timsTOF fine-tune.
+* **Ensemble read ens_ltims:** z-mean of L_tims and L_s2_tims, scores z-scored per identity over its candidate set (the
+  public stack's rule).
+
+**Rules:**
+* **ens_ltims becomes the Track B scorer configuration** if ens − L_tims > n_L on T and on ALL; otherwise L_tims alone.
+* **L2_tims replaces L_tims** if L2_tims − L_tims > n_L on T and on ALL. The L2 rule (L2 vs L) applies as registered.
+
+**Priors:** ens − L_tims on T +0.002 to +0.01; L2_tims − L_tims 0 to +0.015.
+
+**Watch item:** the train/val gap grows with model size (L 13.2%, small arms 7.5–10%). It is reported, not a decision
+criterion.
