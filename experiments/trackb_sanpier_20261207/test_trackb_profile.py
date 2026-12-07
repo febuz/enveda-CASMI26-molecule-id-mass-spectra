@@ -14,7 +14,8 @@ import copy, hashlib, importlib.util, json, re, shutil, subprocess, sys, tempfil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; WT = HERE.parents[1]; LIVE = Path.home() / 'Documents/CASMI2026'
-MODS = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py']
+MODS = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py', 'v39a_recipe_guard.py']
+BASE_REF = 'origin/main'   # the canonical guard modules as merged (PR #114, 899301f); the main checkout may lag
 
 
 def load(name, path):
@@ -28,12 +29,13 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         root = Path(td) / 'repo'; fn = root / 'experiments/final_notebook'; fn.mkdir(parents=True)
         for m in MODS:
-            shutil.copy2(LIVE / 'experiments/final_notebook' / m, fn / m)
+            (fn / m).write_text(subprocess.check_output(['git', 'show', f'{BASE_REF}:experiments/final_notebook/{m}'], cwd=WT, text=True))
         for patch in ('submit_own_trackb_profile.patch', 'source_policy_trackb.patch'):
             r = subprocess.run(['patch', '-s', '-p1', '-d', str(root), '-i', str(HERE / patch)], capture_output=True, text=True)
             assert r.returncode == 0, (patch, r.stdout + r.stderr)
         (root / 'experiments/registry').mkdir(parents=True)
-        shutil.copy2(LIVE / 'experiments/registry/third_party_allowlist.json', root / 'experiments/registry/')
+        (root / 'experiments/registry/third_party_allowlist.json').write_text(subprocess.check_output(
+            ['git', 'show', f'{BASE_REF}:experiments/registry/third_party_allowlist.json'], cwd=WT, text=True))
         kd = root / 'experiments/tb' / kdir.name; shutil.copytree(kdir, kd)
         sys.modules.pop('kaggle', None)
         sys.modules['submit_fusion'] = types.SimpleNamespace(kernel_log=None)   # avoid the Kaggle import; not used here
