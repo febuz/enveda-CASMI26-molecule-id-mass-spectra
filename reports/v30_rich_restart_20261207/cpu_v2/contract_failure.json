@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "enantiomers_metric_equal": true,
+    "enantiomers_representation_distinct": true,
+    "enantiomers_structure_distinct": true,
+    "legacy_fingerprint_equal": true,
+    "rich_fingerprint_distinct": true,
+    "atom_order_invariant": true,
+    "ez_metric_equal": true,
+    "ez_representations_distinct": true,
+    "ez_annotation_available": false
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/verify_contract.py\", line 116, in <module>\n    try:main()\n        ~~~~^^\n  File \"/kaggle/working/verify_contract.py\", line 35, in main\n    check('ez_annotation_available',all(r['stereo_bond_count']==1 for r in ez))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/verify_contract.py\", line 17, in check\n    raise AssertionError(name)\nAssertionError: ez_annotation_available\n"
+}

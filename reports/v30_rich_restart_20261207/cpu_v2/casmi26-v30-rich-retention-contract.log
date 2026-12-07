@@ -1,0 +1,82 @@
+[{"stream_name":"stderr","time":9.954538957,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.954695478,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.954703829,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.954708792,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.805191926,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.805245569,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.805252193,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.805256554,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.683346243999999,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":13.886906125,"data":"Processing /kaggle/input/datasets/develuse/casmi26-ensemble-assets/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":14.121655504,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":14.324550525,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":15.697401915,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":15.900030124,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stderr","time":17.329162196,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.329547997,"data":"  File \"/kaggle/working/verify_contract.py\", line 116, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.329563602,"data":"    try:main()\n"}
+,{"stream_name":"stderr","time":17.329598714,"data":"        ~~~~^^\n"}
+,{"stream_name":"stderr","time":17.329603752,"data":"  File \"/kaggle/working/verify_contract.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":17.329609067,"data":"    check('ez_annotation_available',all(r['stereo_bond_count']==1 for r in ez))\n"}
+,{"stream_name":"stderr","time":17.329613537,"data":"    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.329618401,"data":"  File \"/kaggle/working/verify_contract.py\", line 17, in check\n"}
+,{"stream_name":"stderr","time":17.329622672,"data":"    raise AssertionError(name)\n"}
+,{"stream_name":"stderr","time":17.32962653,"data":"AssertionError: ez_annotation_available\n"}
+,{"stream_name":"stderr","time":17.426564776,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.426615851,"data":"  File \"/kaggle/working/verify_contract.py\", line 116, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.426624475,"data":"    try:main()\n"}
+,{"stream_name":"stderr","time":17.426628673,"data":"        ~~~~^^\n"}
+,{"stream_name":"stderr","time":17.426632585,"data":"  File \"/kaggle/working/verify_contract.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":17.426637325,"data":"    check('ez_annotation_available',all(r['stereo_bond_count']==1 for r in ez))\n"}
+,{"stream_name":"stderr","time":17.426648587,"data":"    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.42665161,"data":"  File \"/kaggle/working/verify_contract.py\", line 17, in check\n"}
+,{"stream_name":"stderr","time":17.426693302,"data":"    raise AssertionError(name)\n"}
+,{"stream_name":"stderr","time":17.426698528,"data":"AssertionError: ez_annotation_available\n"}
+,{"stream_name":"stderr","time":17.426703226,"data":"\n"}
+,{"stream_name":"stderr","time":17.426707387,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.426711428,"data":"  File \"/kaggle/working/verify_contract.py\", line 116, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.426716455,"data":"    try:main()\n"}
+,{"stream_name":"stderr","time":17.426720939,"data":"        ~~~~^^\n"}
+,{"stream_name":"stderr","time":17.426725347,"data":"  File \"/kaggle/working/verify_contract.py\", line 35, in main\n"}
+,{"stream_name":"stderr","time":17.426729447,"data":"    check('ez_annotation_available',all(r['stereo_bond_count']==1 for r in ez))\n"}
+,{"stream_name":"stderr","time":17.426734168,"data":"    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.426738263,"data":"  File \"/kaggle/working/verify_contract.py\", line 17, in check\n"}
+,{"stream_name":"stderr","time":17.426742291,"data":"    raise AssertionError(name)\n"}
+,{"stream_name":"stderr","time":17.426746562,"data":"AssertionError: ez_annotation_available\n"}
+,{"stream_name":"stderr","time":17.857286885,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.858282547,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.85840101,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":17.858416924,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.858422512,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":17.858426872,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":17.858430732,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.858434565,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":17.858439333,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":17.858443203,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":17.85844693,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17.858450786,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":17.8584551,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17.858459086,"data":"CalledProcessError                        Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":17.858462951,"data":"/tmp/ipykernel_16/2536759900.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":17.858467534,"data":"      7 subprocess.run([sys.executable,'-m','pip','install','--no-index','--no-deps','--target','/kaggle/working/pinned',str(wheel)],check=True)\n"}
+,{"stream_name":"stderr","time":17.858472032999998,"data":"      8 env={**os.environ,'PYTHONPATH':'/kaggle/working/pinned:/kaggle/working','POLARS_MAX_THREADS':'2','OPENBLAS_NUM_THREADS':'1'}\n"}
+,{"stream_name":"stderr","time":17.858491133,"data":"----\u003e 9 subprocess.run([sys.executable,'/kaggle/working/verify_contract.py'],env=env,check=True)\n"}
+,{"stream_name":"stderr","time":17.858495813,"data":"\n"}
+,{"stream_name":"stderr","time":17.858499737,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":17.858503709,"data":"    576         retcode = process.poll()\n"}
+,{"stream_name":"stderr","time":17.858507826,"data":"    577         if check and retcode:\n"}
+,{"stream_name":"stderr","time":17.858511924,"data":"--\u003e 578             raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":17.858516289,"data":"    579                                      output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":17.858520321,"data":"    580     return CompletedProcess(process.args, retcode, stdout, stderr)\n"}
+,{"stream_name":"stderr","time":17.858524095,"data":"\n"}
+,{"stream_name":"stderr","time":17.858530746,"data":"CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/verify_contract.py']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":17.858534884,"data":"\n"}
+,{"stream_name":"stderr","time":20.989389137,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.98942954,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.195355727,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.195444983,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.183764233,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":22.27811218,"data":"[NbConvertApp] Writing 27791 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.888520155,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.540990913999998,"data":"[NbConvertApp] Writing 349878 bytes to __results__.html\n"}
+]
