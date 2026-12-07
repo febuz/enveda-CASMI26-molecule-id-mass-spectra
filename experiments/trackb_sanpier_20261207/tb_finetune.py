@@ -9,8 +9,11 @@ code (the base arm's staged, resume-patched copy):
 * refit stage (deploy model): starts from the base arm's final_model.pt; all identities with such spectra; best_epoch epochs.
 The registered comparison with S2 is tb_eval_strata.py on S3's best_validation_model.pt with S2's candidate sets.
 Usage: python3 -u tb_finetune.py BASE_ARM_DIR OUTDIR   (BASE_ARM_DIR = e.g. .../s2_adv with bundle/, work/, kit_staged/)
+Opt-in (07-12, Claude): env TB_FT_WAIT_REFIT=PATH lets the holdout stage start before the base arm has finished its refit;
+the refit stage then waits until PATH exists (the base arm's training_result.json) before it loads init_refit. Without
+the variable the staged train.py and the run are unchanged.
 """
-import hashlib, json, shutil, sys, time
+import hashlib, json, os, shutil, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -18,6 +21,9 @@ import polars as pl
 
 TEST_ADDUCTS = ['[M+H]+', '[M+NH4]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M+Na]+', '[M+K]+', '[M-H]-', '[M-H2O-H]-', '[M+CH2O2-H]-', '[M+Cl]-']
 log = lambda *a: print(time.strftime('%H:%M:%SZ', time.gmtime()), *a, flush=True)
+
+
+WAIT = os.environ.get('TB_FT_WAIT_REFIT', '')
 
 
 def main():
@@ -38,6 +44,12 @@ def main():
                      ("    ids=np.arange(len(data.mol)) if refit else data.train\n",
                       "    ids=getattr(data,'refit_ids',np.arange(len(data.mol))) if refit else data.train\n")]:
         assert src.count(old) == 1, old; src = src.replace(old, new)
+    if WAIT:   # refit stage waits for the base arm's finished refit (training_result.json) before loading init_refit
+        line = "    model=SpectrumCandidateModel(cfg).to(device);_init=cfg.get('init_refit' if refit else 'init_holdout')\n"
+        assert src.count(line) == 1
+        src = src.replace(line, "    if refit and cfg.get('wait_refit'):\n        import os as _o, time as _t\n"
+                          "        while not _o.path.exists(cfg['wait_refit']):_t.sleep(120)\n"
+                          "        print('WAITED_REFIT',cfg['wait_refit'],flush=True)\n" + line)
     tp.write_text(src)
     sys.path.insert(0, str(stage))
     import train as K   # noqa: E402
@@ -45,6 +57,8 @@ def main():
     cfg.update(work=str(base / 'work'), output=str(bundle), lr=5e-5, epochs=15, patience=3, holdout_hours=48.0, refit_hours=48.0,
                init_holdout=str(base / 'bundle' / 'best_validation_model.pt'), init_refit=str(base / 'bundle' / 'final_model.pt'),
                trackb_variant=cfg.get('trackb_variant', '?') + '+tims_ft', finetune_base=str(base))
+    if WAIT:
+        cfg['wait_refit'] = WAIT
     sm = pl.read_parquet(sm_path); keep = ((sm['instrument'] == 'timsTOF') & sm['adduct'].is_in(TEST_ADDUCTS)).fill_null(False).to_numpy()
     orig_init = K.Data.__init__
 
@@ -58,6 +72,7 @@ def main():
     log('CFG', json.dumps({k: cfg[k] for k in ('lr', 'epochs', 'patience', 'n_adduct_ids', 'trackb_variant', 'init_holdout', 'init_refit')}))
     result = K.run(cfg)
     log('TRAIN_RESULT', json.dumps(result))
+    cfg.pop('wait_refit', None)   # scheduling only, not part of the deployed config
     (bundle / 'config.json').write_text(json.dumps(cfg, indent=2)); (bundle / 'config_used.json').write_text(json.dumps(cfg, indent=2))
     for name in ('model.py', 'features.py', 'inference.py'):
         shutil.copy2(stage / name, bundle / name)

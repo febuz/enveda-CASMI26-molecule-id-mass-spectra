@@ -292,3 +292,19 @@ Decision rules and forecasts are unchanged.
 * **The L2_tims read changes timing only.** The model it reads (`best_validation_model.pt` of the holdout stage) is
   unchanged. It now starts when the holdout stage ends (job `tb_eval_l2_tims_w`, GPU1 lane b) instead of after the
   refit, so it can reach the 06:00Z cut-off. The lane-d copy is commented out, so the read runs once.
+
+## Amendment: parallel start of L3_tims and early reads (15:02 UTC per date -u, owner OK on the speed-up)
+These are timing changes only. The arms, recipes and models read are unchanged, and the decision rules are as above.
+* **L3_tims starts in parallel with L3's refit.** Job `tb_l3_tims_p` (GPU0 lane b) starts the fine-tune's holdout stage
+  as soon as L3's holdout stage has ended. That moment is when L3's `final_model.pt` appears; L3 is then refitting and
+  its `best_validation_model.pt` is final.
+  * The fine-tune's refit stage waits for L3's `training_result.json` before it loads L3's final model. This uses the new
+    opt-in `TB_FT_WAIT_REFIT` in `tb_finetune.py`; without the variable the run is unchanged.
+  * L3's `config.json` is written only at its end, so the view uses a config rebuilt by `gen_ddp_config.py`. That
+    rebuild equals the real `config.json` for L and L2 (no differing keys), and its logged keys equal L3's own CFG line.
+    The job compares it with L3's real config at the end.
+* **The L3, L3_tims and L2_tims reads start at their holdout ends.** Jobs `tb_eval_l3_ddp_adv_w` and
+  `tb_eval_l3_tims_w` run on GPU1 lane a; `tb_eval_l2_tims_w` runs on GPU1 lane b. Each passes its base config as
+  `tb_eval_strata.py`'s 5th argument. A fine-tuned config differs from its base only in training keys (checked on
+  l_tims vs l_ddp_adv).
+* **No job runs twice.** The lane-c and lane-d copies are commented out.
