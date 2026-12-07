@@ -4,8 +4,8 @@
   "track": "B",
   "kernel_slug": "casmi26-tb-base-kozykappa-repro",
   "kernel_id": "develuse/casmi26-tb-base-kozykappa-repro",
-  "notebook_sha256": "7e8fae917fbd29f5ebace768498c533f24cf5f4084aeda26329923d90e314244",
-  "generated_notebook_sha256": "7e8fae917fbd29f5ebace768498c533f24cf5f4084aeda26329923d90e314244",
+  "notebook_sha256": "a8996da06f2f9ef09ec5ba5709240a1a610a4cd02ebf775e77e164aaf891604b",
+  "generated_notebook_sha256": "a8996da06f2f9ef09ec5ba5709240a1a610a4cd02ebf775e77e164aaf891604b",
   "source_notebook": {
     "ref": "kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12",
     "version": 36,
@@ -17,15 +17,17 @@
   },
   "cells": {
     "source": 40,
-    "built": 42,
+    "built": 43,
     "code_cells_identical": 39,
     "added": [
       "tb-provenance (markdown, index 0)",
-      "tb-stage-receipts (code, last)"
+      "tb-stage-receipts (code, second last)",
+      "tb-audit-writer (code, last)"
     ]
   },
-  "provenance_cell_sha256": "fe4d3f15716978f8b98472875c470c21c255cb9fac90a4aeda16400f2c8e8b0d",
+  "provenance_cell_sha256": "cf5f006661e470664d2fd57cdafaae0bac04d9f2aa809c409d8e0515d000f1d4",
   "receipt_cell_sha256": "0d544764ceeb5af15a901766a2d5516c962f3bfd80dffddfedeeb8b6233be395",
+  "audit_cell_sha256": "63d788cb4df110eb49d50e057b5762e9e751d7bfe6612bce4a6ca9ce70995f4a",
   "inputs_identical_to_source": true,
   "enable_gpu": true,
   "enable_internet": false,
@@ -184,7 +186,7 @@
     "patch_sha256": "25d8f145cff29a4716a5c1275298b6689e0de352ad26cc0785a28e35b689c96e"
   },
   "ours_hook": "K9 _swap_to_ours/_seed_folders (Stage 2 BUNDLE=OURS_BUNDLE; K33 VT_CFG NEURAL third entry): an ours build must load model.py/features.py/config.json from our bundle (adduct embedding 11 -> 19 rows, TB-L width 384); not implemented here",
-  "source_commit": "860c96b8c545abe08166e24925fc9b3b5a5130b6",
+  "source_commit": "468e0783a90656783e79ca69767dcc20475fca15",
   "pushed": false,
   "submitted": false
 }

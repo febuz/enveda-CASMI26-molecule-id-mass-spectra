@@ -24,6 +24,7 @@ import base64, hashlib, json, lzma, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE)); import tb_audit_writer   # noqa: E402
 BASE = HERE / 'kaggle' / 'casmi26-tb-base-kozykappa-repro'
 K9_SHA = '2b0fc45d65a0d70562af31ea919431b95730c3ddf2cbad16a6bef3ef786d4d13'   # upstream V66AG code cell 8 (K9)
 VT_SHA = 'f9adc25c470147c56e5c1e6a362e57f63f84762c91e8c6e24fb00672ba0314e2'   # upstream V66AG code cell 31 (K33 VT)
@@ -37,8 +38,9 @@ I1 = ("V80_BUNDLE = OURS_BUNDLE   # Track B ours (Claude 07-12): the public v80 
       "OURS_BUNDLE = _tb_own_bundle(V80_BUNDLE)   # our scorer takes the second-scorer slot (Stage 2 + outside candidates)\n")
 A2 = "OURS_OK = score_final_lists() if OURS_BUNDLE != PUB_BUNDLE else False\n"
 I2 = ("assert OURS_OK, 'Track B ours: own scorer stage failed (no silent fallback to the public scorer alone)'\n"
-      "import pandas as _tbpd\n"
-      "_tb_ok = (_tbpd.read_parquet(ROOT / 'neural_public.parquet')['neural_ok'].mean(), _tbpd.read_parquet(ROOT / 'neural_candidate_features.parquet')['neural_ok'].mean())\n"
+      "import pyarrow.parquet as _tbpq, pyarrow.compute as _tbpc, pyarrow as _tbpa   # Track B lines use no pandas\n"
+      "_tb_ok = tuple(_tbpc.mean(_tbpc.cast(_tbpq.read_table(ROOT / _n, columns=['neural_ok']).column(0), _tbpa.float64())).as_py()\n"
+      "               for _n in ('neural_public.parquet', 'neural_candidate_features.parquet'))\n"
       "print('TB OWN neural_ok rate public %.4f ours %.4f' % _tb_ok, flush=True)\n"
       "assert _tb_ok[1] >= _tb_ok[0] - 0.01, 'Track B ours: own scorer failed on more molecules than the public scorer'\n")
 
@@ -106,9 +108,10 @@ def main():
     out_cells = cells[:k9[0]] + [code('tb-own-bundle', own_src), dict(cells[k9[0]], source=k9_src)] + cells[k9[0] + 1:vt[0]] \
         + [code('tb-vt-keep-v80', VT_KEEP)] + cells[vt[0]:]
     nb['cells'] = out_cells
-    changed = [i for i, c in enumerate(out_cells) if c.get('id') in ('tb-own-bundle', 'tb-vt-keep-v80') or src_of(c) == k9_src]
+    changed = [i for i, c in enumerate(out_cells) if c.get('id') in ('tb-own-bundle', 'tb-vt-keep-v80', 'tb-audit-writer') or src_of(c) == k9_src]
     rest = [src_of(c) for i, c in enumerate(out_cells) if i not in changed]
-    assert rest == [s for i, s in enumerate(base_cells) if i != k9[0]], 'unexpected change outside the three Track B ours cells'
+    aud = [i for i, c in enumerate(cells) if c.get('id') == 'tb-audit-writer']; assert aud == [len(cells) - 1], aud
+    assert rest == [s for i, s in enumerate(base_cells) if i not in (k9[0], aud[0])], 'unexpected change outside the Track B ours cells'
     md = out_cells[0]; assert md.get('id') == 'tb-provenance'
     md['source'] = src_of(md) + (f'\n\n**Track B ours, arm `{arm}`:** our scorer ({man["dataset"]}, tb_scorer.pt sha256 '
                                  f'{man["sha256"]["tb_scorer.pt"][:16]}…) replaces the public v80 scorer as the second scorer of the Stage-2 '
@@ -129,6 +132,8 @@ def main():
                     "(experiments/trackb_sanpier_20261207), registered reads in PREREG_TRACKB.md",
     }
     out = HERE / 'kaggle' / slug; out.mkdir(parents=True, exist_ok=True)
+    reg_bytes = (json.dumps(reg, indent=2, sort_keys=True) + '\n').encode()
+    AUDIT = tb_audit_writer.cell(f'TB-ours-{arm}', sha(reg_bytes)); assert out_cells[-1]['id'] == 'tb-audit-writer'; out_cells[-1]['source'] = AUDIT
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     (out / 'source_registry.json').write_text(json.dumps(reg, indent=2, sort_keys=True) + '\n')
@@ -137,9 +142,9 @@ def main():
         'builder': 'claude', 'candidate': f'TB-ours-{arm}', 'track': 'B', 'kernel_slug': slug, 'kernel_id': meta['id'],
         'notebook_sha256': nbsha, 'base_notebook_sha256': bman['notebook_sha256'], 'base_kernel': bman['kernel_id'],
         'single_change': 'second scorer of Stage 2 + outside candidates: public v80 -> own arm; VT keeps v80',
-        'cells_added': ['tb-own-bundle (before K9)', 'tb-vt-keep-v80 (before K33 VT)'],
+        'cells_added': ['tb-own-bundle (before K9)', 'tb-vt-keep-v80 (before K33 VT)'], 'cells_relabelled': ['tb-audit-writer (label + registry sha)'],
         'k9': {'upstream_sha256': K9_SHA, 'stored': 'plain', 'plain_body_sha256': sha(new_body), 'inserted': [I1, I2]},
-        'own_cell_sha256': sha(own_src), 'vt_keep_cell_sha256': sha(VT_KEEP),
+        'own_cell_sha256': sha(own_src), 'vt_keep_cell_sha256': sha(VT_KEEP), 'audit_cell_sha256': sha(AUDIT),
         'scorer_manifest': {'path': str(man_path.relative_to(REPO)), 'sha256': sha(man_path.read_bytes()), 'dataset': man['dataset'],
                             'tb_scorer_sha256': man['sha256']['tb_scorer.pt'], 'config': man['config']},
         'registry_sha256': sha((out / 'source_registry.json').read_bytes()),

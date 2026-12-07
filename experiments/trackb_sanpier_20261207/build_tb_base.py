@@ -32,9 +32,10 @@ patched copy (expected to pass), and records both. Nothing is pushed or submitte
 Usage: python3 build_tb_base.py   (stdlib only; from this git worktree)
 """
 from pathlib import Path
-import hashlib, importlib.util, json, subprocess, tempfile
+import hashlib, importlib.util, json, subprocess, sys, tempfile
 
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
+sys.path.insert(0, str(HERE)); import tb_audit_writer   # noqa: E402 - last cell (guard artefacts), added 07-12 09:30 UTC
 SRC_DIR = HERE / 'pulled/kozykappa__casmi26-lb-0-527-6-scorer-fusion-analog-n12'
 SRC_NB = SRC_DIR / 'casmi26-lb-0-527-6-scorer-fusion-analog-n12.ipynb'
 SRC_SHA = 'cc4a041c7318537685e791dfc1236085f6d72e1c413f74f1146819493bd8acc8'
@@ -180,8 +181,9 @@ pipeline and the sanpier scorer stack; the original credits follow in the next c
 23 datasets, the kernel source popwenman/casmi26-scorer-train-v80 and the competition, attached by slug (current versions).
 
 * Owner exception (07-12): the sanpier stack may be used in 1 of our 2 final submissions; this kernel is the Track B base.
-* Only additions: this cell and the last code cell, which writes `/kaggle/working/stage_receipts.json` (which late stages left
-  their files, with sizes, mtimes and the elapsed wall clock). It reads only and never changes `submission.csv`.
+* Only additions: this cell and the last two code cells. They write `/kaggle/working/stage_receipts.json` (which late stages
+  left their files, with sizes, mtimes and the elapsed wall clock) and the guard artefacts (`molecule_detail.jsonl`,
+  `submission_audit.json`, `source_policy_report.json`). They read only and never change `submission.csv`.
 * Third-party inputs, owners and licences (several are CC BY-NC-SA 4.0 or carry NC components): see the source registry and
   the disclosure draft in our repository, experiments/trackb_sanpier_20261207.
 """
@@ -311,11 +313,12 @@ def main():
     compile(RECEIPT, 'tb_stage_receipts', 'exec')   # syntax check only; never executed here
     nb['cells'].insert(0, {'id': 'tb-provenance', 'cell_type': 'markdown', 'metadata': {}, 'source': PROVENANCE_MD})
     nb['cells'].append({'id': 'tb-stage-receipts', 'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': RECEIPT})
+    nb['cells'].append({'id': 'tb-audit-writer', 'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': ''})   # filled below (needs the registry sha)
     for c in nb['cells']:
         if c['cell_type'] == 'code':
             c['outputs'] = []; c['execution_count'] = None
-    assert [src_of(c) for c in nb['cells'][1:-1]] == [src_of(c) for c in orig['cells']]
-    assert [c['cell_type'] for c in nb['cells'][1:-1]] == [c['cell_type'] for c in orig['cells']] and nb['metadata'] == orig['metadata']
+    assert [src_of(c) for c in nb['cells'][1:-2]] == [src_of(c) for c in orig['cells']]
+    assert [c['cell_type'] for c in nb['cells'][1:-2]] == [c['cell_type'] for c in orig['cells']] and nb['metadata'] == orig['metadata']
 
     meta = {k: v for k, v in src_meta.items() if k != 'id_no'}
     meta.update(id='develuse/' + SLUG, title='CASMI26 TB Base Kozykappa Repro', code_file='notebook.ipynb', is_private=True)
@@ -354,6 +357,8 @@ def main():
         assert all(d in registry for d in e['dependencies']), ref
 
     out = HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
+    reg_bytes = (json.dumps(registry, indent=2, sort_keys=True) + '\n').encode()
+    AUDIT = tb_audit_writer.cell(LABEL, sha(reg_bytes)); assert nb['cells'][-1]['id'] == 'tb-audit-writer'; nb['cells'][-1]['source'] = AUDIT
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     (out / 'source_registry.json').write_text(json.dumps(registry, indent=2, sort_keys=True) + '\n')
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
@@ -366,8 +371,8 @@ def main():
         'source_notebook': {'ref': SRC_REF, 'version': SRC_VERSION, 'kernel_id_no': src_meta.get('id_no'), 'sha256': SRC_SHA,
                             'path': str(SRC_NB.relative_to(REPO)), 'tracked_in_git': False, 'public_lb': 0.527},
         'cells': {'source': len(orig['cells']), 'built': len(nb['cells']), 'code_cells_identical': 39,
-                  'added': ['tb-provenance (markdown, index 0)', 'tb-stage-receipts (code, last)']},
-        'provenance_cell_sha256': sha(PROVENANCE_MD), 'receipt_cell_sha256': sha(RECEIPT),
+                  'added': ['tb-provenance (markdown, index 0)', 'tb-stage-receipts (code, second last)', 'tb-audit-writer (code, last)']},
+        'provenance_cell_sha256': sha(PROVENANCE_MD), 'receipt_cell_sha256': sha(RECEIPT), 'audit_cell_sha256': sha(AUDIT),
         'inputs_identical_to_source': True, 'enable_gpu': meta['enable_gpu'], 'enable_internet': meta['enable_internet'],
         'docker_image': meta['docker_image'], 'machine_shape': meta['machine_shape'],
         'source_run_data_sources_verbatim': orig['metadata'].get('kaggle', {}).get('dataSources'),

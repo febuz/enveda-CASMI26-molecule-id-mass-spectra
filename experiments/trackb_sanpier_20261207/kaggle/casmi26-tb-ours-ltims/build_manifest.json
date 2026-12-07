@@ -4,25 +4,29 @@
   "track": "B",
   "kernel_slug": "casmi26-tb-ours-ltims",
   "kernel_id": "develuse/casmi26-tb-ours-ltims",
-  "notebook_sha256": "1276e2dc3ce7d7f4fb4174a7d7bf92ebeca94ec15af245cf0d3ecf33925a8fdb",
-  "base_notebook_sha256": "7e8fae917fbd29f5ebace768498c533f24cf5f4084aeda26329923d90e314244",
+  "notebook_sha256": "9252e30cc97ef192a61143fcf23ded768503885531c963ddc4c77b98cc77e4ca",
+  "base_notebook_sha256": "a8996da06f2f9ef09ec5ba5709240a1a610a4cd02ebf775e77e164aaf891604b",
   "base_kernel": "develuse/casmi26-tb-base-kozykappa-repro",
   "single_change": "second scorer of Stage 2 + outside candidates: public v80 -> own arm; VT keeps v80",
   "cells_added": [
     "tb-own-bundle (before K9)",
     "tb-vt-keep-v80 (before K33 VT)"
   ],
+  "cells_relabelled": [
+    "tb-audit-writer (label + registry sha)"
+  ],
   "k9": {
     "upstream_sha256": "2b0fc45d65a0d70562af31ea919431b95730c3ddf2cbad16a6bef3ef786d4d13",
     "stored": "plain",
-    "plain_body_sha256": "669f80a1cf7ab991200ad797c39917d7c9cf5394b0c60536df5371d8413b8706",
+    "plain_body_sha256": "08fd37aabbc262d3382c3a2d2e712edf9b113eed9dfebef3928a99a39112a4e0",
     "inserted": [
       "V80_BUNDLE = OURS_BUNDLE   # Track B ours (Claude 07-12): the public v80 bundle, kept for the VT rerank only\nassert V80_BUNDLE != PUB_BUNDLE, 'Track B ours: public v80 scorer not found (the VT rerank needs it)'\nOURS_BUNDLE = _tb_own_bundle(V80_BUNDLE)   # our scorer takes the second-scorer slot (Stage 2 + outside candidates)\n",
-      "assert OURS_OK, 'Track B ours: own scorer stage failed (no silent fallback to the public scorer alone)'\nimport pandas as _tbpd\n_tb_ok = (_tbpd.read_parquet(ROOT / 'neural_public.parquet')['neural_ok'].mean(), _tbpd.read_parquet(ROOT / 'neural_candidate_features.parquet')['neural_ok'].mean())\nprint('TB OWN neural_ok rate public %.4f ours %.4f' % _tb_ok, flush=True)\nassert _tb_ok[1] >= _tb_ok[0] - 0.01, 'Track B ours: own scorer failed on more molecules than the public scorer'\n"
+      "assert OURS_OK, 'Track B ours: own scorer stage failed (no silent fallback to the public scorer alone)'\nimport pyarrow.parquet as _tbpq, pyarrow.compute as _tbpc, pyarrow as _tbpa   # Track B lines use no pandas\n_tb_ok = tuple(_tbpc.mean(_tbpc.cast(_tbpq.read_table(ROOT / _n, columns=['neural_ok']).column(0), _tbpa.float64())).as_py()\n               for _n in ('neural_public.parquet', 'neural_candidate_features.parquet'))\nprint('TB OWN neural_ok rate public %.4f ours %.4f' % _tb_ok, flush=True)\nassert _tb_ok[1] >= _tb_ok[0] - 0.01, 'Track B ours: own scorer failed on more molecules than the public scorer'\n"
     ]
   },
   "own_cell_sha256": "85a81af6e75ded51d9aebffdb0fabe35687852380ef8b8cc7c1efca13a3e0df3",
   "vt_keep_cell_sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9",
+  "audit_cell_sha256": "9b260e97045eae38d2d8131944404204c5d149924a529e6dca7627961bb7335f",
   "scorer_manifest": {
     "path": "experiments/trackb_sanpier_20261207/kaggle/tb-scorer-manifests/ltims.json",
     "sha256": "03179949dc2a615a739b24c841abacd78497811ee19fa6a772fdeae58156599d",
@@ -47,7 +51,7 @@
   "registry_sha256": "e3c1c4b1fa239c9119d4aeee6497155aa847a85643df2cf926028f6ea1479af9",
   "source_policy": "blocked: owner_exception_sanpier is not in the canonical source_policy.py (proposal source_policy_trackb.patch)",
   "offline_comparison_note": "no offline read compares our scorer with the public v80 it replaces (the public refits saw our holdout identities); the LB pair base vs ours is the test",
-  "source_commit": "8f4607df2fd3bb8fd248f3c57b1a856707828334",
+  "source_commit": "468e0783a90656783e79ca69767dcc20475fca15",
   "pushed": false,
   "submitted": false
 }
