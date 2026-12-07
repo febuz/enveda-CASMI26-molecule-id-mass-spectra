@@ -1,0 +1,20 @@
+{
+ "PROPOSAL_ONLY": "Drafted by Claude (builder) 07-12 23:2x UTC. Not approved. The owner or Codex reviews, completes the open items, sets approved_by and saves it as m7_source_registry_entry.json; build_tb_m7.py refuses anything else.",
+ "approved_by": null,
+ "kind": "dataset",
+ "owner": "develuse",
+ "track": "A",
+ "role": "M7 virtual tier for the Track B VT stage (EXTRA hook): rule-based natural-product tailoring products (30 reaction-SMARTS, one step) that are neither in the own PubChem tier nor seeds; m7_mass/off/smiles/pc/lp.npy",
+ "nist_status": "excluded_by_documented_lineage",
+ "evidence": "Generated on node2 by experiments/m7_expand_20261207/m7_expand.py (expand, commit 7f49f8b; pack) and make_m7_vt_tier.py from seeds_v1.parquet (sha256 1696ecb1...; 719,202 seeds: 469,737 from coconut_catalog.parquet sha256 4ea85337..., 249,465 from the competition train.parquet sha256 9423f90e..., minus the 300 NP-DEV panel keys). Structures are RDKit products of the seeds; no spectra, no model and no NIST input are involved. PREREG_TRACKB addendum TB-M7 (22:41 UTC 07-12).",
+ "dependencies": ["competition:enveda-CASMI26-molecule-id-mass-spectra"],
+ "data_unpinned": [],
+ "open_items_for_reviewer": [
+  "Lineage of /mnt/pmem1/casmi26/data/ensemble_assets/coconut_catalog.parquet (sha256 4ea85337...): which public COCONUT release or Kaggle dataset it came from. If it is a third-party Kaggle dataset, add it as a dependency with its own registry entry.",
+  "Licence statement for the derived structures (COCONUT licence of that release; competition data terms).",
+  "kaggle_version after the private upload (int), and the tier manifest sha256.",
+  "Replication path: generator notebook or script that rebuilds the tier from the pinned inputs (owner rule 04-12)."
+ ],
+ "licence": null,
+ "kaggle_version": null
+}
