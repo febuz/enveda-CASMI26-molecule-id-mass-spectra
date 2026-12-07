@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "spectra": 2493,
+  "cached": 0,
+  "fingerprint": {
+    "checkpoint": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36",
+    "representation": "unsupervised_normalized_cls",
+    "deps": {
+      "ultrams": "0.3.2.post1",
+      "torch": "2.6.0",
+      "transformers": "4.57.6",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "numpy": "2.3.1"
+    },
+    "encoder_source": "c67dd84b6f784f3eca96e2053a3161647c51044e479a21dd366a983b87d195b9",
+    "spectrum_input": "dc1cb3d9461a84d805202026c8ba44a3a042c66c4ba37e12bd5f4b754f7915de",
+    "provider_source": {
+      "spectra.py": "693486ca5f69f6b1e25d78d3c7cf18ebcd9e94786c8fd4522e8186f37148d100",
+      "cli.py": "3d906acc73bbe09f828c6be3a3705968071d3f7edfd5af31c31215d92b337745",
+      "__init__.py": "953a893f5906091192a1e29ef3f7cff44d10aacf324df08aa5c22e823972de4d",
+      "inference.py": "d2e46e45daf5c90547733cdd8d1403bf2730f003ef0c16a4b5a934ae4d607490",
+      "finetune.py": "a934f51e0a50f72777f9ef0c5f8dc403556f31088156aff008ecfc2826c03ebf",
+      "_architecture.py": "498d9bfa5aedcdd3cc476b3bba1953cfa570d2c3da2cac388b4b102dca117315"
+    }
+  },
+  "signature": "e596eb6214c44472d598b500e01e5baba9ebcc4df2e73e798f70dcc851a5697a",
+  "embeddings_sha256": "41b5536d272b3dcd73618926172e7748fb442d67b3f53377e9462dd7b35e2aa8",
+  "seconds": 228.88321762099804,
+  "gpu_used": false,
+  "labels_read": false,
+  "pandas_imported": false
+}
