@@ -118,6 +118,12 @@ factory.
 * gesorteerd op `exact_mass` (sorteren gaat vóór sharden);
 * **`metric_key` verplicht niet-null.** In de ruwe catalogus mag de factory hem uitstellen (tautomeerenumeratie is duur).
   Een index die naar een inzending gaat, heeft hem nodig voor dedup en labels.
+  **Uitzondering: sidecars op catalogusschaal**, zoals de M7-expansie (`experiments/m7_expand_20261207`, tientallen
+  miljoenen rijen).
+  * Deze dedupliceren op `ik14_std` en laten `metric_key` leeg.
+  * De metric-key wordt alleen berekend voor (a) de kandidaten binnen de vensters van een meting en (b) de top-25 bij de
+    export, zodat er niet twee tautomeren van dezelfde key in één lijst komen.
+  * Dat volstaat, omdat de competitie de key zelf uit de ingezonden SMILES berekent.
 
 Daarbij hoort een sidecar `structure_embeddings`:
 * kolommen `representation_key` en `emb` (`pl.Array(pl.Float16, d)`), plus `model_sha256`;
