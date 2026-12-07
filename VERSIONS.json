@@ -12174,5 +12174,27 @@
     "notes": "Official parent59461242 scored0.369 vs59387036 0.385; this row is research only, no inherited LB. Full-incumbent correction delta+.004568 95%[-.002376,+.011667] reusedDEV. Fixed-prior branch tested numerically; isolated score effect unmeasured; no promotion/submission.",
     "updated_utc": "2026-12-07T08:56:58.796130+00:00",
     "git_binding_scope": "Exact tested research worker source present in committed snapshot; not a production release"
+  },
+  {
+    "recorded_utc": "2026-12-07T21:46:07.144530+00:00",
+    "git_commit": null,
+    "code_sha256": "98689cc9162039a7fbd9e14e13f9c3b2577cf4f2236ad418cb9892815e1ec072",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "TB-Codex-MassGuard",
+    "status": "kaggle_commit_v1_started_not_officially_submitted",
+    "model": "Frozen attributed TB base plus conservative mass/adduct final reorder",
+    "dataset_version": "same frozen public source registry as TB-base 3167f916",
+    "kernel_version": 1,
+    "notebook_sha256": "61d45b821c375f152de75ebd83136fe92ad5016f254e5f2540047ba681d6dc1b",
+    "cv_dev_mrr25": null,
+    "local_tested": false,
+    "kaggle_tested": false,
+    "validation_protocol": "21 node2 CPU functional contracts; 20k train metadata check 2 conflicts; cached 400-row smoke replay unchanged, not quality; exact notebook independent review and live canonical checks pending",
+    "notes": "Owner one slot bus2012. Builder codex; no candidates/source SMILES dropped. 39 public code cells byte-identical to frozen parent. Experimental quality effect unknown.",
+    "updated_utc": "2026-12-07T21:46:07.144836+00:00"
   }
 ]
