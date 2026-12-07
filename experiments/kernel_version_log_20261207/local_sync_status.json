@@ -1,0 +1,44 @@
+{
+  "read_only": true,
+  "target": "/Users/develuse/Documents/CASMI2026",
+  "source_main_sync_role": "owner per AgentBus1932",
+  "modules": [
+    {
+      "module": "submit_own.py",
+      "local_sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
+      "required_sha256": "ec1a42afd7161de7026e7b61bf4ca7cc8d99df2d1ba9ba9ff40196ddb3cbd45b",
+      "matches": false
+    },
+    {
+      "module": "submission_guards.py",
+      "local_sha256": "c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e",
+      "required_sha256": "c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e",
+      "matches": true
+    },
+    {
+      "module": "submit_fusion.py",
+      "local_sha256": "cc7bf66943583111350f2a5df3985dcabb3bd865a21baa68b3cd035a1cd9ba76",
+      "required_sha256": "95390c102c0b7d863783e7ba8132c22f9adbb84068ef7c99e644589629a79770",
+      "matches": false
+    },
+    {
+      "module": "source_policy.py",
+      "local_sha256": "a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1",
+      "required_sha256": "a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1",
+      "matches": true
+    },
+    {
+      "module": "submission_policy_snapshot.py",
+      "local_sha256": "60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81",
+      "required_sha256": "60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81",
+      "matches": true
+    },
+    {
+      "module": "v39a_recipe_guard.py",
+      "local_sha256": null,
+      "required_sha256": "97e158caa332cce332709679ce5242fb99267968c688423dc49ef957d197e4ec",
+      "matches": false
+    }
+  ],
+  "all_match": false
+}

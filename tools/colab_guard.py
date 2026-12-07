@@ -1,6 +1,6 @@
 """Run the CANONICAL submission guard on a Colab CPU VM while node2 is off (Claude 03-12; owner decision 03-12: "Guard naar Colab-VM").
 
-The reviewed canonical guard and helper are integrated in Git. submit_own.py (sha256 a3eb168f...) and submission_guards.py (c17a5fa4...) are read from the
+The reviewed canonical guard and helper are integrated in Git. The complete MODULES set, including the V39a recipe guard, is read from the
 main checkout, hash-checked, and run on the VM with the current release inputs:
   ROOT/experiments/**/{kernel-metadata.json, build_manifest.json, source_registry.json, notebook.ipynb}   (builder + frozen registry)
   ROOT/reports/official_submission/**/*.json and ROOT/reports/**/*review*.json                           (dedup + reviewer separation)
@@ -21,8 +21,8 @@ LIVE = Path.home() / 'Documents/CASMI2026'                 # main checkout: cano
 WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
 BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
 TOKEN = Path.home() / '.kaggle/access_token'
-CANON = {'submit_own.py': 'a3eb168f', 'submission_guards.py': 'c17a5fa4'}
-MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py']
+MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py', 'v39a_recipe_guard.py']
+CANON = {'submit_own.py': 'ec1a42afd7161de7026e7b61bf4ca7cc8d99df2d1ba9ba9ff40196ddb3cbd45b', 'submission_guards.py': 'c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e', 'submit_fusion.py': '95390c102c0b7d863783e7ba8132c22f9adbb84068ef7c99e644589629a79770', 'source_policy.py': 'a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1', 'submission_policy_snapshot.py': '60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81', 'v39a_recipe_guard.py': '97e158caa332cce332709679ce5242fb99267968c688423dc49ef957d197e4ec'}
 BUILD_FILES = {'kernel-metadata.json', 'build_manifest.json', 'source_registry.json', 'notebook.ipynb'}
 SESSION = os.environ.get('COLAB_GUARD_SESSION', 'casmi26-guard')
 COLAB = [str(Path.home() / '.local/bin/colab'), '--auth=oauth2']
@@ -52,7 +52,7 @@ def check_canonical():
     fn = LIVE / 'experiments/final_notebook'
     for name, pre in CANON.items():
         h = sh256(fn / name)
-        if not h.startswith(pre):
+        if h != pre:
             sys.exit(f'refusing: {name} sha256 {h[:12]} is not the canonical {pre} (HIGH17: never run a different guard)')
     return {n: sh256(fn / n) for n in MODULES}
 
@@ -79,6 +79,37 @@ def bundle() -> bytes:
             rel = q.relative_to(base)
             if q.is_file() and (rel not in files or q.stat().st_mtime > files[rel].stat().st_mtime):
                 files[rel] = q
+        # Bind V39a evidence to the chosen build directory; never mix a
+        # contract with independently newer files from a different checkout.
+        for rel, manifest in list(files.items()):
+            if manifest.name != 'build_manifest.json':
+                continue
+            data = json.loads(manifest.read_text())
+            if 'feature_recipe_contract' not in data:
+                continue
+            folder = manifest.parent.resolve()
+            def include(descriptor):
+                path = (folder / descriptor['path']).resolve()
+                if not path.is_relative_to(folder):
+                    raise ValueError('recipe evidence escapes candidate directory')
+                if sh256(path) != descriptor['sha256']:
+                    raise ValueError('recipe evidence hash mismatch: ' + path.name)
+                target = rel.parent / path.relative_to(folder)
+                files[target] = path
+                return json.loads(path.read_text())
+            contract = include(data['feature_recipe_contract'])
+            for name in BUILD_FILES:
+                path = folder / name
+                if path.is_file():
+                    files[rel.parent / name] = path
+            metadata = json.loads((folder / 'kernel-metadata.json').read_text())
+            code = (folder / metadata['code_file']).resolve()
+            if not code.is_relative_to(folder) or sh256(code) != data.get('notebook_sha256'):
+                raise ValueError('candidate code differs from frozen build')
+            files[rel.parent / code.relative_to(folder)] = code
+            for key in ('feature_parity', 'decision_evidence', 'parent_stage_evidence'):
+                if key in contract:
+                    include(contract[key])
         for rel, p in sorted(files.items()):
             t.add(p, arcname=f'repo/{rel}')
         for p in sorted(BUS.glob('*.log')):
