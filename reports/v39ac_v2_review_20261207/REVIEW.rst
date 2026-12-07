@@ -70,3 +70,12 @@ het echte e5_dump.parquet. Hij doet geen GPU-run, herstart of submissie en
 geeft geen automatische vrijgave. Assetbinding en beslisclassificatie blijven
 aparte controles. Statussnapshot en code staan in
 experiments/parent_stage_evidence_20261207; de snapshot is geen live bewijs.
+
+Controle op het echte referentieformaat
+--------------------------------------
+De meettool heeft vervolgens de bestaande gehashte referentie met378182
+kandidaatrĳen en71 numerieke features verwerkt. De identieke referentie geeft
+nul fout; een geïnjecteerde afwijking van0.001 in precies één prod-waarde
+wordt alsFAIL gedetecteerd. Dit is een integriteitscontrole van het
+meetprogramma, niet de nog ontbrekende vergelijking met de nieuwe kandidaat.
+Zie reference_format_check_report.json.
