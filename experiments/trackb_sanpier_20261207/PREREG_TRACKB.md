@@ -198,3 +198,26 @@ public refits saw our holdout identities. The LB pair base vs ours is the only t
 
 **Blocked on:** the guard profile for owner_exception_sanpier (owner sync of guard inputs; Codex review requested in bus
 #1909).
+
+## Results and decisions, L2 and S2b (09:53 UTC per date -u; reads finished at 09:52 UTC)
+**Extended read:**
+| arm | A | B | T | ALL | gap% |
+|---|---|---|---|---|---|
+| S2 | 0.3098 | 0.6176 | 0.6698 | 0.6076 | 8.0 |
+| S2b | 0.3348 | 0.6653 | 0.7201 | 0.6513 | 9.2 |
+| L | 0.4098 | 0.7309 | 0.7839 | 0.7105 | 13.2 |
+| L2 | 0.4629 | 0.7720 | 0.8249 | 0.7507 | 16.2 |
+
+S2b was read twice: an unpinned run stalled and was killed; the pinned rerun is identical on the kit set.
+
+**Small-arm noise band** n = max(|S1 − S1b|, |S2 − S2b|): A 0.025, T 0.050, ALL 0.044. It is dominated by S2 vs S2b;
+S2 stopped at epoch 43.
+
+**Decisions by the registered rules:**
+* **adv vs v80 (small arms):** Δ_A = −0.025, not > n_A, so v80 stays. Moot (see below).
+* **S3 replaces S2** (confirmed): T +0.0552 > n_T 0.0503 and ALL +0.020 ≥ −0.044. The margin on T is only just above
+  the band. Moot.
+* **L2 replaces L as the base of the family:** T +0.0410 > n_L,T 0.0007 and ALL +0.0402 > n_L,ALL 0.0013.
+* **The deploy scorer stays L_tims for now.** Its registered challengers are ens_ltims (pending), L2_tims (after L2's
+  refit) and L3_tims.
+* **Watch item:** the train/val gap grows with size: L 13.2%, L2 16.2%.

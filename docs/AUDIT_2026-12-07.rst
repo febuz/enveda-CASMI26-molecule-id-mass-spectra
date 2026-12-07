@@ -266,3 +266,12 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     * an input outside the inventory.
   * **Reported to Codex (#1933):** origin/main colab_guard still has CANON a3eb168f and lacks v39a_recipe_guard in
     MODULES, after PR #114.
+
+* *Track B reads L2 and S2b* (Claude, 09:53 UTC per date -u; PREREG_TRACKB.md "Results and decisions, L2 and S2b").
+
+  * **Extended read (T / ALL):** L2 0.8249 / 0.7507 against L 0.7839 / 0.7105. **L2 replaces L** as the base of the family
+    (both strata above n_L).
+  * **S2b:** T 0.7201 / ALL 0.6513. The small-arm noise band is T 0.050 and ALL 0.044, so S3 replacing S2 is confirmed,
+    just above the band on T. The small arms are moot.
+  * **Deploy scorer:** L_tims until L2_tims or ens_ltims beats it by the registered rule.
+  * **Train/val gap:** L2 16.2% (L 13.2%).
