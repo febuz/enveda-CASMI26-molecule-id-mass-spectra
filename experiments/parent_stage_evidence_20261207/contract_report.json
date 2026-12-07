@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "pairing_independent_of_row_order",
+    "reject_score_swap_same_median",
+    "reject_missing_pair",
+    "reject_changed_identity",
+    "reject_changed_null",
+    "reject_duplicate_pairs",
+    "does_not_invent_asset_binding_evidence"
+  ],
+  "gpu_used": false,
+  "quality_measured": false,
+  "source_sha256": {
+    "measure.py": "0966139714f6c556bb30bea86a63b35395c9543a00b2a3898b71c6a824c86973",
+    "contract.py": "e7c6e715e92b19619311b8fa002965012fc4d39afc977c98b774f89c68060edb"
+  }
+}

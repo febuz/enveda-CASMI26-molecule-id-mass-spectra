@@ -1,0 +1,83 @@
+{
+  "status": "NO_GO_EVIDENCE_PENDING",
+  "notebook_sha256": "b87b56677e53922e7488885aada9b353fbd393b57e5b7b105b54e6a17a6e4067",
+  "build_source_sha256": "bede4d42b9a03f61299b9a96e62e9af43b1912538fb33043b88c8c2fa2fd8895",
+  "synthetic_audit_contract_pass": true,
+  "synthetic_audit_only": true,
+  "hardcoded_evidence_fields": [
+    {
+      "artifact": "out / 'parent_stage_evidence.json'",
+      "field": "status",
+      "literal": "PASS",
+      "line": 267
+    },
+    {
+      "artifact": "out / 'parent_stage_evidence.json'",
+      "field": "scope",
+      "literal": "output_neutral_parent_stage",
+      "line": 268
+    },
+    {
+      "artifact": "out / 'parent_stage_evidence.json'",
+      "field": "paired_candidates",
+      "literal": 378182,
+      "line": 273
+    },
+    {
+      "artifact": "out / 'parent_stage_evidence.json'",
+      "field": "max_abs_score_error",
+      "literal": 0.0,
+      "line": 274
+    },
+    {
+      "artifact": "out / 'feature_parity.json'",
+      "field": "status",
+      "literal": "PASS",
+      "line": 283
+    },
+    {
+      "artifact": "out / 'feature_parity.json'",
+      "field": "scope",
+      "literal": "labelled_full_production_replay",
+      "line": 284
+    },
+    {
+      "artifact": "out / 'feature_parity.json'",
+      "field": "placeholder",
+      "literal": false,
+      "line": 285
+    },
+    {
+      "artifact": "out / 'feature_parity.json'",
+      "field": "pairs",
+      "literal": 378182,
+      "line": 286
+    },
+    {
+      "artifact": "out / 'feature_parity.json'",
+      "field": "max_abs_error",
+      "literal": 0.0,
+      "line": 292
+    },
+    {
+      "artifact": "out / 'decision_evidence.json'",
+      "field": "placeholder",
+      "literal": false,
+      "line": 301
+    },
+    {
+      "artifact": "out / 'decision_evidence.json'",
+      "field": "preregistered_gate_pass",
+      "literal": true,
+      "line": 305
+    }
+  ],
+  "critical_findings": [
+    "Build-time parent parity/labelled replay metrics are constants, not measured by this builder",
+    "preregistered_gate_pass=True is asserted for the combination using constituent evidence, without its own paired validation",
+    "Exact version2 was RUNNING at independent status check; no completed output or measured replay was verified"
+  ],
+  "gpu_used": false,
+  "quality_measured": false,
+  "api_submit_calls": 0
+}

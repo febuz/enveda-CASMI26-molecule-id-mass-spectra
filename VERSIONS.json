@@ -12048,5 +12048,29 @@
     "gpu_used": false,
     "notes": "Applies V39a/all suffixes. No blind CSI change on proved unchanged V39s parent. Existing21CAS9 static-quarantine violations identical to main6060b17, not weakened. No existing notebook retraining, score promotion or submission.",
     "updated_utc": "2026-12-07T09:18:12.474973+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-07T09:59:54.626396+00:00",
+    "git_commit": null,
+    "code_sha256": "0966139714f6c556bb30bea86a63b35395c9543a00b2a3898b71c6a824c86973",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-07.V39ac-independent-evidence",
+    "model": "Independent source review and measured parent-frame evidence tool",
+    "status": "NO_GO_EVIDENCE_PENDING_WATCHER_RUNNING",
+    "code_source_path": "experiments/parent_stage_evidence_20261207/measure.py",
+    "builder": "codex-review-tool-only; notebook builder remains Gemini",
+    "local_tested": false,
+    "node2_cpu_tested": true,
+    "kaggle_tested": false,
+    "gpu_used": false,
+    "quality_measured": false,
+    "validation_protocol": "7paired-frame CPU fixtures; static exactSHA notebook/source audit and 2-view retention fixture; exactversion2 watcher9h limit",
+    "dataset_version": "synthetic measurement fixtures and code metadata; candidate runtime data pending",
+    "notes": "No model source modified or submitted. Literal PASS/replay metrics and incorrect cohortmanifest binding block release. Readonly node2 worker waits for exactV39ac2 COMPLETE then measures actualparentdump; no automaticGO.",
+    "updated_utc": "2026-12-07T09:59:54.626513+00:00"
   }
 ]
