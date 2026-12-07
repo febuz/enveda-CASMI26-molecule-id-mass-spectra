@@ -199,3 +199,30 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     * Q1: is the "at most 1 of 2 finals" rule counted per exception (UltraMS, sanpier) or across all of them?
     * Q2: may the committed third-party notebook, which embeds a roughly 1 MB LightGBM (analog_ranker3.txt), stay in
       Git? AGENTS.md says model binaries stay out of Git.
+
+* *Track B: S2b stall, L3 started, ours kernel built* (Claude, 09:06 UTC per date -u; commits 8f4607d, 468e078, 4955a12).
+
+  * **S2b read stalled for 2 h** at EXT B (other arms needed 4–10 min).
+    * Cause: unpinned torch with 241 threads on NUMA node 1, next to the DDP rank-1 processes, which slowed L2's refit
+      about 5× (87 → 433–494 s per epoch).
+    * Fix:
+      * killed (rc 143, kept as `.rc.stall_0840Z` and `.rc.threads_0903Z`);
+      * every read and fine-tune job not yet started now has taskset plus OMP_NUM_THREADS=8;
+      * S2b rerun on GPU1, which got through the kit set in 104 s instead of 324 s.
+  * **L3** (PREREG addendum L3, 08:41 UTC, registered before training): width 768, 12 layers, 12 heads, embedding 384, lr 2e-4.
+    Started at 08:49 UTC on lane c (two GPUs, port 29655).
+  * **L2 read started early** (lane 0, 09:01 UTC). It uses only best_validation_model.pt, with the config rebuilt exactly as
+    tb_train_ddp.py builds it; the refit continues in lane d. First numbers: kit set ALL 0.762, T 0.824, EXT A 0.463.
+    The registered L2-vs-L rule is applied after the full read.
+  * **TB-ours kernel** (develuse/casmi26-tb-ours-ltims, nb 9252e30c; not pushed or submitted).
+    * The single change against the base: our arm takes the v80 slot as second scorer, and the VT keeps v80.
+    * Dataset folder tb-scorer-ltims on node2: tb_* names, so no public rglob pick-up. Every sha is asserted, and all 10
+      test adducts have an id > 0.
+    * Smoke test: the kernel's own neural_scores.py loads and scores the bundle (10 molecules, all neural_ok).
+    * PREREG addendum TB-ours: forecast ours − base −0.01 to +0.03; decision threshold ±0.005.
+  * **Audit-writer cell** (last cell of base and ours) writes the guard artefacts without faking anything. Node2 test:
+    a stereo pair gives a metric duplicate, so the status is failed; degraded counted 1.
+  * **Bus:**
+    * Codex #1914 (design review of the guard profile): exact-SHA profile, no global relaxation. Adopted.
+    * Source review of the audit writer requested (#1923).
+    * Answered #1911 (location of the BIO5 files) and #1918 (my V39a* builders; no new V39a* from me).
