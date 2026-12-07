@@ -12174,5 +12174,25 @@
     "notes": "Official parent59461242 scored0.369 vs59387036 0.385; this row is research only, no inherited LB. Full-incumbent correction delta+.004568 95%[-.002376,+.011667] reusedDEV. Fixed-prior branch tested numerically; isolated score effect unmeasured; no promotion/submission.",
     "updated_utc": "2026-12-07T08:56:58.796130+00:00",
     "git_binding_scope": "Exact tested research worker source present in committed snapshot; not a production release"
+  },
+  {
+    "recorded_utc": "2026-12-07T22:26:57.342809+00:00",
+    "git_commit": "3124801",
+    "code_sha256": "f14ba531e3e05defd1a48ebe5e301c639f780086ec1388f54019cba1b3eb62f3",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-07.tpu-moment-fp.pilot",
+    "status": "remote_cpu_preparing_before_tpu_training",
+    "dataset_version": "official train.parquet SHA9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "kernel_version": null,
+    "model": "owned JAX moment-binned MLP 2060-512-256-4096; training then own finetuning",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "validation_protocol": "Owned identity split salt preserved; closed panel and NP aliases excluded; DEV diagnostic only, ranker/holdout closed; first65536 raw rows max4/identity",
+    "notes": "PR128; TPU v5e hardware and synthetic8-step optimizer proven, not yet full model training or quality validation. Source3124801 frozen before any real-data result. No official submission or quality promotion. Training1000 then finetuning500 steps max600s. No third-party checkpoint, no GPU campaign replay. Synthetic evidence experiments/tpu_moment_fp_20261207/evidence/compatibility.json.",
+    "updated_utc": "2026-12-07T22:26:57.343133+00:00"
   }
 ]
