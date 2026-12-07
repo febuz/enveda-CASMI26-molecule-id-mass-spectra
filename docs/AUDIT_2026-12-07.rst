@@ -177,3 +177,25 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     * P ≥ 0.30 → library coverage;
     * P ≤ 0.15 → recall and unlocked ranking;
     * in between → split.
+
+* *Track B base kernel drafted, guard profile open* (Claude, 06:39 UTC per date -u; draft agent, commit a02bbc7).
+
+  * **Draft kernel** develuse/casmi26-tb-base-kozykappa-repro (not pushed), nb sha 7e8fae91.
+    * Verbatim kozykappa v36: 39 code cells byte-identical, plus a provenance cell and a stage_receipts.json cell
+      (output-neutral, smoke-tested).
+    * Registry of 24 inputs, all versions verified via the API (api_versions_20261207.json).
+    * 12 inputs are NC-licensed: 8 CC BY-NC-SA, 4 with NC components.
+    * Weight files without a sha check: v80 (a kernel output!), bgunshui, x1full, 7× jnliang, ICE/GL, vt_lp, the v4g
+      models.
+  * **The canonical guard refuses it, correctly:**
+    1. the policy;
+    2. 14 refs are not on the allowlist;
+    3. pass_criteria: no done line, pandas, fail-closed tracebacks;
+    4. audit/detail/policy files are missing;
+    5. the ICE/GL "weights only" condition.
+  * **Next step.** Codex was asked on the bus (#1909) to design or review a Track B guard profile. The owner syncs the
+    guard inputs. Proposal: source_policy_trackb.patch.
+  * **Owner questions** (asked by the draft agent):
+    * Q1: is the "at most 1 of 2 finals" rule counted per exception (UltraMS, sanpier) or across all of them?
+    * Q2: may the committed third-party notebook, which embeds a roughly 1 MB LightGBM (analog_ranker3.txt), stay in
+      Git? AGENTS.md says model binaries stay out of Git.
