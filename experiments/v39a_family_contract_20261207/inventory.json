@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "owner_bus_offset": 1916,
+  "recorded_utc": "2026-12-07T09:12:11.591666+00:00",
+  "scope": "V39a plus all lowercase letter suffixes, matched case-insensitively on kernel/label/title/build candidate",
+  "historical_receipts_immutable": true,
+  "unknown_suffixes_require_contract": true,
+  "discovery_sources": [
+    "authenticated Kaggle kernels_list fuzzy search then exact family filter",
+    "local kernel metadata",
+    "AgentBus1896,1904,1919,1921"
+  ],
+  "source_validation_limit": "Discovery and builder statements are not source validation or release GO. Kaggle list current_version_number=0 was not treated as an exact kernel version.",
+  "variants": [
+    {
+      "model_label": "V39a",
+      "kernel": "develuse/casmi26-v39a-v33a-idf50-logodds50-formulabayes50",
+      "route": "legacy V33a feature mixture",
+      "required_action": "historical; any new run needs exact original training/runtime recipe",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39aa",
+      "kernel": "develuse/casmi26-v39aa-v39s-e1s-gate",
+      "route": "learned E1S + gate on E0 proxy",
+      "required_action": "blocked legacy hashes; rebuild/retrain matched full incumbent and fixed prior",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ab",
+      "kernel": "develuse/casmi26-v39ab-v39s-lockonly-probe",
+      "route": "unchanged V39s then diagnostic probe",
+      "required_action": "already submitted59479087 immutable; future versions require inherited-parent evidence",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ac",
+      "kernel": "develuse/casmi26-v39ac-v39s-dualret-e1s-atlas",
+      "route": "legacy E1S extension",
+      "required_action": "withdrawn by builder1904; blocked legacy E1S hashes",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ac",
+      "kernel": "develuse/casmi26-v39ac-v39s-stereopreserve",
+      "route": "stereo sidecar route",
+      "required_action": "needs source/recipe review and existing official metric-unique output check; no source validation inferred from title",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ac",
+      "kernel": "develuse/casmi26-v39ac-v39s-dualret-ums-atlas",
+      "route": "unchanged V39s + U/Atlas extra channels; no E1S per builder1921",
+      "required_action": "active independent build; inherited-parent contract if stage unchanged; no GO from this inventory",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ad",
+      "kernel": null,
+      "route": "standalone Search context arm",
+      "required_action": "primary gate failed: +.004999 CI95[-.001250,+.011526]; no promotion",
+      "release_approved": false
+    },
+    {
+      "model_label": "V39ae",
+      "kernel": null,
+      "route": "SOUP/R3 learned feature comparison",
+      "required_action": "node2 Claude owner; full recipe and TRAIN/OOF replay pending; no kernel inferred",
+      "release_approved": false
+    }
+  ]
+}
