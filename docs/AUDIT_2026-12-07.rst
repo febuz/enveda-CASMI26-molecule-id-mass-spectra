@@ -42,3 +42,53 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Version rule.** The stored rule opens V40 at a V39-family score of at least 0.390 (the owner wrote 0.40).
     * If V39aa reaches it, the running V39ab kernel is relabelled V40a: description, label, AUDIT and VERSIONS only.
     * The slug stays and there is no re-push.
+
+* *GPU incident, owner decisions, NVLink check, reset-proof queue, Track B training start* (Claude, 02:25 UTC per date -u).
+
+  * **Incident.**
+    * At 02:03:58 UTC, during the owner's A5000 reset, the A6000 logged Xid 74 (NVLink fatal, links 2/3) and Xid 154
+      (GPU Reset Required).
+    * The ``fgn_infer`` val pass got SIGTERM (rc 6). The rc file was moved to ``done/fgn_infer.rc.sigterm_gpureset_020328Z``.
+    * After the owner's ``gpu_recover.sh`` both GPUs report Recovery Action None (02:14 UTC). No Xid since then; no reboot.
+  * **Owner decisions (07-12).**
+    * The sanpier stack is allowed in 1 of the 2 finals; develop two tracks.
+    * "stel het FraGNNet nog even uit": ``fgn_infer`` and ``chain_e1sf.sh`` are not requeued, and the checkpoint copies
+      stay in ``fgn_ckpt_keep_20261207/``.
+    * "self-healing voor de gpu's is ingesteld via root proces ... reset 8:00 is niet meer nodig".
+  * **NVLink check** (owner proposal point 1; ``gpu_queue/nvlink_check.sh`` + ``nvlink_smoke.py``; output
+    ``/media/knight2/claude-data/knight1/nvlink_check_20261207/run1/``), verdict PASS at 02:19:53 UTC.
+    * CAS9 gradient-parity test (CPU/gloo): max abs grad diff between 1 process and 2 ranks = 2.4e-7 (limit 1e-5).
+    * Two-GPU smoke via ``source nvlink_env.sh && torchrun`` (NCCL 2.21.5, ``NCCL_P2P_LEVEL=NVL``):
+      * 8 channels via P2P/CUMEM, none via SHM/NET;
+      * all_reduce of 256 MiB: busbw 43.2 GB/s, exact;
+      * 50 DDP steps: parameters bitwise identical on both ranks;
+      * each rank pinned to its GPU's NUMA socket (48 CPUs).
+  * **Placement rule** (owner proposal points 2/3).
+    * Every two-card run starts via ``source nvlink_env.sh && torchrun``.
+    * Small models and the rest of the pipeline run one model per card: the Track B kit scorer (width 192, 3 layers),
+      R3 features, FraGNNet.
+  * **Reset-proof queue v2** (``gpu_queue/worker2.sh``, ``resume_all2.sh``, ``queue_gpu0.txt`` / ``queue_gpu1.txt``).
+    * One worker per GPU reads its queue file after every job.
+    * A new Xid or an unhealthy GPU means: wait until healthy, then continue. A job that failed during a GPU fault is
+      retried after recovery, at most 3 attempts.
+    * After a reboot, a knight2 ``@reboot`` crontab line (tag ``casmi26-gpu-queue-resume``) starts ``resume_all2.sh``.
+      * The crontab was backed up first: ``/media/knight2/claude-data/knight1/crontab_backup_20261207T*.txt``.
+      * The diff check shows the rest of the crontab unchanged (589 → 590 lines).
+    * Both workers started at 02:23:42 UTC.
+  * **Track B training** (``experiments/trackb_sanpier_20261207/tb_train.py``). The sanpier kit runs on the competition
+    ``train.parquet`` (sha 9423f90e… = kit data_audit).
+    * **TB-S1 v80 (A6000):** the popwenman v80 recipe; the control arm.
+    * **TB-S2 adv (A5000):** v80 plus the adduct vocabulary fix.
+      * The kit's ADDUCTS use the spellings ``[M+FA-H]-`` and ``[M+H-H2O]+``, which never occur in the competition data.
+      * As a result, the test adducts ``[M+CH2O2-H]-`` (83,188 train rows), ``[M-H2O+H]+`` (21,682), ``[M-2H2O+H]+``
+        (3,439) and ``[M-H2O-H]-`` (285) get adduct id 0.
+      * Id 0 is the same id the dimers get: ``[2M+Na]+`` (190,033, 99% timsTOF), ``[2M+H]+`` (92,041), ``[2M-H]-``
+        (56,172).
+      * Every public notebook built on the kit inherits this.
+      * adv keeps ids 1–10, maps the two competition spellings onto kit ids 7/8, and gives 8 frequent adducts their own
+        id (embedding 11 → 19 rows, config ``n_adduct_ids``).
+    * **Prepare speed-up.** The kit's serial ``structure()`` ran at about 35 spectra/s. It is replaced by the same
+      function computed once in parallel over the distinct SMILES (cache keyed by function source + RDKit version +
+      train sha) and shared by both variants. Both jobs were restarted for this at 02:25 UTC.
+    * **Comparison.** S1 vs S2 on the kit's identical seeded identity holdout. This is dev evidence only (G1); the LB
+      decides.
