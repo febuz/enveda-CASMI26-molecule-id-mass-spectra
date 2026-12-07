@@ -23,3 +23,10 @@ vrijgegeven. De huidige taak wijzigt geen inzendguard of allowlist en dient niet
 
 Nieuw codewerk gebeurt op `research/v30-rich-restart-20261207` in een geïsoleerde
 worktree. De zeer vuile gedeelde hoofdcheckout wordt niet opgeschoond of meegecommit.
+
+Concrete open opvolging uit readback: `fgn_infer` heeft geen completion-receipt.
+De bestaande inferentielog vermeldt een ontbrekende `val.json` en `no best checkpoint`.
+De behouden map bevat wel epoch-7- en tijdcheckpoints; `val.json` ontbrak bij
+uitlezing, er liep geen fgn_val/fgn_infer-proces en `f_r3` was leeg. Controleer
+validatie-/checkpointprovenance en de bestaande queueplaatsing voordat deze leg
+wordt hervat. De lock niet handmatig verwijderen en geen nieuwe training starten.
