@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_REUSED_DEV_CANDIDATE_COVERAGE_ONLY",
+  "summary": [
+    {
+      "cls": "class2",
+      "views": 300,
+      "raw_candidate_recall": 0.91,
+      "selected_candidate_recall": 0.91,
+      "truth_lost_in_selection": 0,
+      "truth_missing_before_selection": 27
+    },
+    {
+      "cls": "class3",
+      "views": 300,
+      "raw_candidate_recall": 0.8266666666666667,
+      "selected_candidate_recall": 0.8266666666666667,
+      "truth_lost_in_selection": 0,
+      "truth_missing_before_selection": 52
+    }
+  ],
+  "gpu_used": false,
+  "seconds": 22.387471922003897,
+  "source_sha256": "893742b0e9cb29e9cdd295e036a9971a0b6ddf82e5400580be9477adb4b5c675",
+  "crosswalk_receipt_sha256": "56e4ca853355ba8efe02db81fd93ce8c220835af05cf150ca20ad583d38dcb43",
+  "candidate_recall_sha256": "e4e85c68ccd3b2702c1f1bea491325964de062f6ce7182481cc9cfc095b55234",
+  "limitation": "Candidate presence is not ranking accuracy or official score; raw panel is not production candidate generation."
+}

@@ -11,6 +11,7 @@ import polars as pl
 from rdkit import Chem, rdBase, DataStructs, RDLogger
 from rdkit.Chem import rdFingerprintGenerator
 from context_guard import normalized_context, retrieve, transfer_scores
+from metric_fingerprint import canonical_bits
 
 BASE = Path('/media/knight2/claude-data/knight1')
 TRAIN = Path('/home/knight2/casmi26/data/train.parquet')
@@ -166,14 +167,15 @@ def main():
     print(json.dumps({'stage':'retrieval','queries':300,'usable_views':len(qrows),'library_rows':len(lib_rows)}), flush=True)
     neighbors = retrieve(qvectors, chunks(), [context(r) for r in qrows])
     generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=False)
-    fp_cache = {}
+    fp_cache = {}; fingerprint_repairs = {}
     def bits(smiles):
-        canonical = lookup[smiles][1]
-        if canonical not in fp_cache:
-            mol = Chem.MolFromSmiles(canonical)
-            assert mol is not None
-            fp_cache[canonical] = generator.GetFingerprintAsNumPy(mol).astype(np.float32)
-        return fp_cache[canonical]
+        key, canonical = lookup[smiles]
+        token = (key, canonical)
+        if token not in fp_cache:
+            fp_cache[token], reason = canonical_bits(smiles, canonical, key, generator)
+            if reason:
+                fingerprint_repairs[key] = reason
+        return fp_cache[token]
     records = []; changes = 0; pool_before = panels.height; pool_after = 0
     for g in groups.sort('mid').to_dicts():
         mid = g['mid']; all_rows = [int(r) for r in g['rows']]
@@ -214,6 +216,8 @@ def main():
         'library_rows_before':len(source_rows),'library_rows_after':len(lib_rows),
         'excluded_DEV_metric_keys':len(excluded),'seconds':time.monotonic()-started,
         'gpu_used':False,'pandas_imported':'pandas' in sys.modules,
+        'fingerprint_roundtrip_repairs':fingerprint_repairs,
+        'metric_fingerprint_sha256':sha(Path(__file__).with_name('metric_fingerprint.py')),
         'source_sha256':sha(__file__),'context_guard_sha256':sha(Path(__file__).with_name('context_guard.py')),
         'crosswalk_receipt_sha256':sha(args.crosswalk/'receipt.json'), 'manifest_sha256':sha(MANIFEST),
         'library_receipt_sha256':sha(library/'receipt.json'),

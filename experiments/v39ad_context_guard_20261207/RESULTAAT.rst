@@ -72,3 +72,19 @@ geen volledig scaffold/catalog-blind experiment; stand-alone Search-proef,
 geen gekalibreerde E1S- of officiële Kaggle-score. Geen nieuwe submissie.
 Gemini1895-bron-GO geldt voor de ongewijzigde contexthelper/metadataaudit;
 de nieuwe kwaliteitscode vraagt afzonderlijke review.
+
+Vervolg na de eerste uitvoering
+------------------------------
+De crosswalk is voltooid:522709 bronstructuren,518624 metric-identiteiten,
+geen ongeldige bronstructuren;1417.8s node2CPU. De eerste kwaliteitsscorer
+stopte op een RDKit-serialisatierandgeval:6 canonieke SMILES-strings zijn niet
+opnieuw parseerbaar, hoewel de rechtstreeks gecanonicaliseerde bronmoleculen
+wel fingerprints en dezelfde metric-key opleveren.
+
+metric_fingerprint.py herstelt dit via het oorspronkelijke bronmolecuul,
+met dezelfde RemoveStereo/TautomerEnumerator en controle van de metric-key.
+Geen kandidaat is weggelaten. Alle6 waargenomen randgevallen, normale
+fingerprintgelijkheid en afwijzing van een foutieve mapping zijn remoteCPU
+PASS. De ongewijzigde10 kwaliteitscontracten zijn opnieuw PASS. Dezelfde
+B0/M1/M2-proef draait opnieuw naar een aparte quality_repaired-directory;
+de mislukte eerste run is bewaard. Nog geen nieuwe kwaliteitspromotie.

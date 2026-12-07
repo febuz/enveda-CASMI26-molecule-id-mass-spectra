@@ -1,0 +1,147 @@
+{
+  "status": "COMPLETE_POSTHOC_REUSED_DEV_NOT_RELEASE",
+  "official_v39aa": {
+    "ref": "59461242",
+    "score": 0.369,
+    "parent_score": 0.385,
+    "delta": -0.016
+  },
+  "production_M23_formula_parity_max_abs": 8.881784197001252e-16,
+  "placeholder_E0_prod_top1_differences": 0,
+  "FD_E0_prod_top1_differences": 17,
+  "canonical_label_disagreements": 2,
+  "metric_alias_rows_collapsed": 28,
+  "summary": [
+    {
+      "method": "E0_proxy",
+      "cls": "class2",
+      "views": 300,
+      "rr25": 0.6129878977705066,
+      "top1": 0.5033333333333333,
+      "top25": 0.8533333333333334,
+      "in_pool": 0.91
+    },
+    {
+      "method": "E0_proxy",
+      "cls": "class3",
+      "views": 300,
+      "rr25": 0.3668188781462775,
+      "top1": 0.2633333333333333,
+      "top25": 0.68,
+      "in_pool": 0.8266666666666667
+    },
+    {
+      "method": "E1S_full_incumbent_counterfactual",
+      "cls": "class2",
+      "views": 300,
+      "rr25": 0.6195999827579279,
+      "top1": 0.51,
+      "top25": 0.8666666666666667,
+      "in_pool": 0.91
+    },
+    {
+      "method": "E1S_full_incumbent_counterfactual",
+      "cls": "class3",
+      "views": 300,
+      "rr25": 0.4290955409542871,
+      "top1": 0.28,
+      "top25": 0.7466666666666667,
+      "in_pool": 0.8266666666666667
+    },
+    {
+      "method": "E1S_original_gate",
+      "cls": "class2",
+      "views": 300,
+      "rr25": 0.6162666494245946,
+      "top1": 0.5033333333333333,
+      "top25": 0.8666666666666667,
+      "in_pool": 0.91
+    },
+    {
+      "method": "E1S_original_gate",
+      "cls": "class3",
+      "views": 300,
+      "rr25": 0.4232925106512567,
+      "top1": 0.27,
+      "top25": 0.7466666666666667,
+      "in_pool": 0.8266666666666667
+    },
+    {
+      "method": "full_BIO5_reconstruction",
+      "cls": "class2",
+      "views": 300,
+      "rr25": 0.6170998980996121,
+      "top1": 0.51,
+      "top25": 0.8566666666666667,
+      "in_pool": 0.91
+    },
+    {
+      "method": "full_BIO5_reconstruction",
+      "cls": "class3",
+      "views": 300,
+      "rr25": 0.3745135159159153,
+      "top1": 0.2733333333333333,
+      "top25": 0.6833333333333333,
+      "in_pool": 0.8266666666666667
+    }
+  ],
+  "paired_vs_reconstructed_incumbent": {
+    "E1S_original_gate": {
+      "class_delta": [
+        {
+          "cls": "class2",
+          "delta": -0.0008332486750174189
+        },
+        {
+          "cls": "class3",
+          "delta": 0.04877899473534147
+        }
+      ],
+      "macro_ci95": [
+        0.013098151073913381,
+        0.035099704143633864
+      ],
+      "clusters": 300
+    },
+    "E1S_full_incumbent_counterfactual": {
+      "class_delta": [
+        {
+          "cls": "class3",
+          "delta": 0.05458202503837179
+        },
+        {
+          "cls": "class2",
+          "delta": 0.0025000846583159127
+        }
+      ],
+      "macro_ci95": [
+        0.02012245381415844,
+        0.03759311991129804
+      ],
+      "clusters": 300
+    }
+  },
+  "sources_sha256": {
+    "/media/knight2/claude-data/knight1/codex_v39ad_context_20261207/v39aa_regression/diagnose.py": "6edf176c303bae3ee00bb76a3c266d3d268b9dcb05663d47ebb217a5ef511bd9",
+    "/media/knight2/claude-data/knight1/codex_v39ad_context_20261207/v39aa_regression/incumbent.py": "eaf3e950af2a3ce6d8562d66b732b00636303c3909ba62bf79d72b222ede9cb7",
+    "/media/knight2/claude-data/knight1/arm_deploy_20261206/arm_step.py": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3",
+    "/media/knight2/claude-data/knight1/codex_v39ad_context_20261207/canonical_crosswalk/receipt.json": "56e4ca853355ba8efe02db81fd93ce8c220835af05cf150ca20ad583d38dcb43",
+    "/media/knight2/claude-data/knight1/arm_deploy_20261206/v39aa_v2_out/e5_dump.parquet": "1cb76e5c1f6e149594ed3d38db6b5807f0c2ad6deecbd509347e7f2b8f6556b0",
+    "/media/knight2/claude-data/knight1/joint_matrix_20261206/e5full/FRESHDEV_panels_FRESHDEV_p0.parquet": "e0bd6817038b08435d9d13dbaa203d101c998c226bc368ef6dcbb43ecce86b50",
+    "/media/knight2/claude-data/knight1/joint_matrix_20261206/e5full/FRESHDEV_panels_FRESHDEV_p1.parquet": "86ab911c1669f0f2e6366acf947398b7caf379cc8982e28aa492ee359919405a",
+    "/media/knight2/claude-data/knight1/joint_matrix_20261206/u_r3/scores_long_u_FRESHDEV.parquet": "2201283f891d287f3dbae024cbabefa20bf7e779babb3ac9528e3e67cfeb62cf",
+    "/media/knight2/claude-data/knight1/joint_matrix_20261206/s_r3/scores_long_s_FRESHDEV.parquet": "b139cfc39362aef680f1e75ca600f105796acf7eaaa5fce1a4aad0a7dfbc103f",
+    "/mnt/pmem1/casmi26/runs/ideas/v33/m234/m2_enzyme_orthology.parquet": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "/mnt/pmem1/casmi26/runs/ideas/v33/m234/m3_molecule_alphafold.parquet": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01"
+  },
+  "seconds": 327.00328367100155,
+  "gpu_used": false,
+  "pandas_imported": false,
+  "limitations": [
+    "reused DEV, exploratory",
+    "same reconstructed E5 panel, full driver-panel parity still unproven",
+    "counterfactual gate not retrained on full incumbent target",
+    "hidden-test causal loss attribution unavailable",
+    "no model promoted or submitted"
+  ]
+}

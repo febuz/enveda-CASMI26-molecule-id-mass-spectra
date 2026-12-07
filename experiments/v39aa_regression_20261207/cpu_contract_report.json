@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    "m23_applies_only_to_original_e5_top150",
+    "actual_incumbent_pinned",
+    "unprotected_arm_order",
+    "parity_aligns_pairs_and_nulls",
+    "reject_median_preserving_swap",
+    "reject_missing_candidate",
+    "reject_duplicate_candidate",
+    "reject_availability_change"
+  ],
+  "gpu_used": false,
+  "quality_measured": false,
+  "source_sha256": {
+    "incumbent.py": "eaf3e950af2a3ce6d8562d66b732b00636303c3909ba62bf79d72b222ede9cb7",
+    "cpu_contract.py": "b73abb482336baacbeb698d083d0fe3cc8434775676bc6ed75b0014d01b95a28"
+  }
+}
