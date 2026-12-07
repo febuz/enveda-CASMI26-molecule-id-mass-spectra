@@ -96,3 +96,12 @@ Het betekent niet dat historische notebooks of alle bestaande gewichten
 zijn hertraind. Varianten zonder passende receptuur/replay blijven geblokkeerd.
 Zie inventory.json voor de feitelijk aangetroffen routes en bronstatus.
 De gewone bron-, quota-, rol-, claim-, dedup- en uitvoercontroles blijven actief.
+
+
+CI-status bij integratie
+-----------------------
+De CAS9-quarantainejob faalt op main6060b17 én op deze wijziging door exact
+dezelfde21 actieve CAS9-paden. ci_baseline_comparison.json bindt de twee
+GitHub-Actions-runs en de volledige padenlijst. Deze controle is niet
+versoepeld of uitgeschakeld. De40 eigen contractcontroles zijn afzonderlijk
+op node2CPU geslaagd; dat is geen kwaliteits- of live-submissievalidatie.
