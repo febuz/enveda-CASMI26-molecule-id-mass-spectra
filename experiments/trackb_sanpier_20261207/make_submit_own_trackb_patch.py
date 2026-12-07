@@ -22,8 +22,9 @@ def trackb_profile(a, nb_path, nb_sha, build_manifest, meta, done, allowlist):
     * no_pandas -> trackb_cells_manifest_bound: every code cell is a verbatim third-party cell listed in the build manifest
       (external_code_cells, sha256) or a Track B cell (id tb-*, listed in trackb_cells) that does not import pandas;
     * no_prior / own_prior_loaded -> trackb_priors_declared: the public priors are declared in the done line (pop_keys null).
-    Plus: the notebook sha is in the reviewed Track B allowlist for this kernel and label, entered by a reviewer != --agent,
-    and the build manifest marks track B for this exact notebook.
+    Plus: the notebook sha is in the reviewed Track B allowlist for this kernel and label, entered by a reviewer who is
+    neither --agent nor the build manifest's builder (also under a handoff), and the build manifest marks track B for this
+    exact notebook.
     """
     from source_policy import SANPIER_INVENTORY
     entry = json.loads(TRACKB_ALLOWLIST.read_text(encoding='utf-8')).get('kernels', {}).get(nb_sha) or {}
@@ -47,7 +48,8 @@ def trackb_profile(a, nb_path, nb_sha, build_manifest, meta, done, allowlist):
     third = [d for d in meta['dataset_sources'] + meta['kernel_sources'] if not d.startswith('develuse/')]
     checks = {
         'trackb_exact_sha_reviewed': bool(entry) and entry.get('kernel') == a.kernel and entry.get('label') == a.label
-                                     and entry.get('reviewer') not in (None, '', a.agent),
+                                     and bool(build_manifest.get('builder'))
+                                     and entry.get('reviewer') not in (None, '', a.agent, build_manifest.get('builder')),
         'trackb_manifest_matches': build_manifest.get('track') == 'B' and build_manifest.get('notebook_sha256') == nb_sha,
         'trackb_inputs_in_inventory': all(d in allowlist or d in SANPIER_INVENTORY for d in third),
         'trackb_cells_manifest_bound': bool(ext) and not unbound and not tb_pandas,
@@ -82,7 +84,8 @@ def main():
     rep('''     builder == --agent (unless explicit verified --handoff-offset from builder on AgentBus), and reviewer != --agent.
 ''', '''     builder == --agent (unless explicit verified --handoff-offset from builder on AgentBus), and reviewer != --agent.
   7. --profile trackb (owner 07-12: the sanpier stack in at most 1 of the 2 finals; Codex design review bus #1914):
-     only for a notebook sha listed in experiments/registry/trackb_kernel_allowlist.json by a reviewer != --agent.
+     only for a notebook sha listed in experiments/registry/trackb_kernel_allowlist.json by a reviewer who is neither
+     --agent nor the builder.
      It replaces exactly three default checks and keeps every other one (see trackb_profile below).
 ''')
     rep('[--claim-wait-minutes 10] [--dry-run]', '[--claim-wait-minutes 10] [--profile trackb] [--dry-run]')

@@ -6,7 +6,9 @@ instead of waiving checks. The verbatim public cells write none of the guard art
 what the run left behind. It READS submission.csv and never writes it; every error is caught (status 'failed'), so it
 cannot fail the scoring rerun. Fields that do not apply to a third-party stack are reported as they are, never faked:
 pandas_imported is the truth, the public priors are listed (no pop_keys 0 claim), degraded counts molecules with a
-recorded scorer input failure.
+recorded scorer input failure. Input hashes: consumed_receipts only where the consumed path is known (the neural bundles
+and the VT scorers resolved by the VT's own rule); everything else is a mounted inventory with no consumption claim
+(Codex review #1940).
 Writes /kaggle/working/{molecule_detail.jsonl, submission_audit.json, source_policy_report.json, input_hashes.json} and
 prints the candidate line, the done line and the source-policy line that submit_own parses. The source policy is the
 proposed Track B source_policy.py (source_policy_trackb.patch on the canonical blob), embedded with the frozen registry
@@ -69,26 +71,68 @@ def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
         hit = {m: txt.count(m) for m in markers if m in txt}
         if hit:
             log_marks[str(p.relative_to(w))] = hit
-    # hashes of the weight/model/table files actually mounted for the registry's inputs (hash-on-read, capped)
-    hashed, skipped, budget = {}, [], TB_AUDIT['hash_cap_bytes']
+    def fhash(p):
+        h = _h.sha256()
+        with open(p, 'rb') as fh:
+            for b in iter(lambda: fh.read(8 << 20), b''):
+                h.update(b)
+        return [_o.path.getsize(p), h.hexdigest()]
+    # (a) CONSUMED receipts, only where the consumed path is known: the three neural bundles the K9 stages loaded
+    # (PUB_BUNDLE = public anchor, V80_BUNDLE/OURS_BUNDLE = second scorer, tb_own_bundle in ours builds) and the VT scorer
+    # checkpoints resolved by the VT's own rule (shortest glob hit below /kaggle/input). Everything else is NOT covered here.
+    consumed = {}
+    for gname in ('PUB_BUNDLE', 'V80_BUNDLE', 'OURS_BUNDLE'):
+        d = globals().get(gname)
+        if d and _P(str(d)).is_dir():
+            consumed[gname] = {'dir': str(d), 'files': {q.name: fhash(q) for q in sorted(_P(str(d)).iterdir()) if q.is_file()}}
+    own = _P(work) / 'tb_own_bundle'
+    if own.is_dir():
+        consumed['tb_own_bundle'] = {'dir': str(own), 'files': {q.name: fhash(q) for q in sorted(own.iterdir()) if q.is_file()}}
+    vt = {}
+    for pat, wgt in (globals().get('VT_CFG') or {}).get('NEURAL', []) or []:
+        pat = str(pat)
+        hits = [pat] if _o.path.isabs(pat) else sorted(_g.glob(f'{inp}/**/{pat}', recursive=True), key=len)
+        vt[pat] = {'weight': wgt, 'resolved': hits[0] if hits else None, 'sha': fhash(hits[0]) if hits and _o.path.isfile(hits[0]) else None}
+    consumed['vt_neural_resolved_by_vt_rule'] = vt
+    # (b) MOUNTED inventory: every model/table file under /kaggle/input up to a cap. Says nothing about consumption.
+    mounted, skipped, budget = {}, [], TB_AUDIT['hash_cap_bytes']
     suff = ('.pt', '.pth', '.ckpt', '.bin', '.safetensors', '.txt', '.json', '.npy', '.npz', '.pkl', '.joblib', '.parquet', '.zip')
     for root in sorted(_g.glob(inp + '/*')) + sorted(_g.glob(inp + '/*/*/*')):
         for p in sorted(_P(root).rglob('*')) if _P(root).is_dir() else []:
-            if not p.is_file() or not p.name.endswith(suff) or str(p) in hashed:
+            if not p.is_file() or not p.name.endswith(suff) or str(p) in mounted:
                 continue
             sz = p.stat().st_size
             if sz > budget:
                 skipped.append([str(p), sz]); continue
-            h = _h.sha256()
-            with p.open('rb') as fh:
-                for b in iter(lambda: fh.read(8 << 20), b''):
-                    h.update(b)
-            hashed[str(p)] = [sz, h.hexdigest()]; budget -= sz
+            mounted[str(p)] = fhash(p); budget -= sz
+    # (c) per-stage scored coverage from the stage outputs themselves (molecules present / molecules with neural_ok)
+    cover = {}
+    try:
+        import pyarrow.parquet as _pq
+        for name in ('frozen_candidate_evidence.parquet', 'neural_public.parquet', 'neural_ours.parquet', 'neural_candidate_features.parquet',
+                     'outsider_public.parquet', 'outsider_ours.parquet', 'outsider_neural_features.parquet'):
+            q = w / name
+            if not q.is_file():
+                cover[name] = None; continue
+            cols = [c for c in ('molecule_id', 'neural_ok') if c in _pq.read_schema(q).names]
+            t = _pq.read_table(q, columns=cols).to_pydict(); mids = [str(x) for x in t.get('molecule_id', [])]
+            ok_m = {m for m, k in zip(mids, t.get('neural_ok', [])) if k} if 'neural_ok' in t else None
+            cover[name] = {'rows': len(mids), 'molecules': len(set(mids)), 'molecules_neural_ok': len(ok_m) if ok_m is not None else None}
+    except Exception as e:
+        cover['error'] = repr(e)[:200]
+    vl = w / 'vt_lists.json'
+    try:
+        cover['vt_lists.json'] = {'molecules': len(_j.loads(vl.read_text()))} if vl.is_file() else None
+    except Exception as e:
+        cover['vt_lists.json'] = {'unreadable': type(e).__name__}
     sub_sha = _h.sha256(sub.read_bytes()).hexdigest()
     samples = [x for x in _g.glob(inp + '/**/sample_submission.csv', recursive=True) if _P(x).with_name('test.parquet').is_file()]
-    n_exp = sum(1 for _ in _c.DictReader(open(samples[0], encoding='utf-8-sig', newline=''))) if len(samples) == 1 else None
-    ok = (len(rows) == len(set(ids)) and n_exp is not None and len(rows) == n_exp and n_bad_count == 0 and n_bad_smiles == 0 and n_dup == 0)
-    audit = {'status': 'passed' if ok else 'failed', 'molecules': len(rows), 'expected_molecules_sample': n_exp, 'submission_sha256': sub_sha,
+    exp_ids = [r['molecule_id'] for r in _c.DictReader(open(samples[0], encoding='utf-8-sig', newline=''))] if len(samples) == 1 else None
+    ids_exact = exp_ids is not None and len(ids) == len(set(ids)) == len(exp_ids) == len(set(exp_ids)) and set(ids) == set(exp_ids) and all(ids)
+    ok = ids_exact and n_bad_count == 0 and n_bad_smiles == 0 and n_dup == 0
+    audit = {'status': 'passed' if ok else 'failed', 'molecules': len(rows), 'ids_match_sample_exactly': ids_exact,
+             'expected_molecules_sample': len(exp_ids) if exp_ids is not None else None, 'submission_sha256': sub_sha,
+             'stage_coverage': cover, 'consumed_receipts': consumed,
              'degraded': len(degraded_ids), 'degraded_molecule_ids': degraded_ids[:500], 'degraded_sources': {k: len(v) for k, v in fails.items()},
              'full_limit': 0, 'full_limit_note': 'not applicable: the Track B stack has no candidate-limit fallback',
              'rows_bad_count': n_bad_count, 'rows_bad_smiles': n_bad_smiles, 'rows_metric_duplicates': n_dup,
@@ -97,7 +141,10 @@ def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
              'priors': TB_AUDIT['priors'], 'log_markers': log_marks, 'builder': 'claude', 'audit_seconds': round(_t.time() - t0, 1)}
     (w / 'submission_audit.json').write_text(_j.dumps(audit, indent=1), encoding='utf-8')
     (w / 'input_hashes.json').write_text(_j.dumps({'inputs_attached': sorted(_o.listdir(inp)) if _o.path.isdir(inp) else [],
-                                                   'hashed_files': hashed, 'hash_skipped_over_cap': skipped}, indent=1), encoding='utf-8')
+                                                   'consumed_receipts': consumed,
+                                                   'mounted_inventory': mounted, 'mounted_inventory_skipped_over_cap': skipped,
+                                                   'mounted_inventory_note': 'mounted files, NOT a consumption claim; consumed coverage beyond consumed_receipts is unknown'},
+                                                  indent=1), encoding='utf-8')
     # source policy: the embedded (proposed Track B) source_policy.py on the embedded frozen registry and this kernel's inputs;
     # the guard recomputes the same report from kernel-metadata + registry and requires equality
     import types as _ty
@@ -111,8 +158,8 @@ def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
     print(_j.dumps({'stage': 'done', 'status': audit['status'], 'molecules': len(rows), 'degraded': audit['degraded'], 'full_limit': 0,
                     'pop_keys': None, 'w_pop': None, 'priors': 'public stack priors, see submission_audit.json',
                     'pandas_imported': audit['pandas_imported'], 'submission_sha256': sub_sha, 'track': 'B'}), flush=True)
-    print('[tb-audit]', _j.dumps({k: audit[k] for k in ('status', 'molecules', 'degraded', 'rows_metric_duplicates', 'rdkit_version')}),
-          'hashed', len(hashed), 'files', flush=True)
+    print('[tb-audit]', _j.dumps({k: audit[k] for k in ('status', 'molecules', 'ids_match_sample_exactly', 'degraded', 'rows_metric_duplicates', 'rdkit_version', 'stage_coverage')}),
+          'consumed', sorted(consumed), 'mounted', len(mounted), 'files', flush=True)
 
 
 try:

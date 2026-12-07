@@ -3,12 +3,13 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
 
 --- a/experiments/final_notebook/submit_own.py
 +++ b/experiments/final_notebook/submit_own.py
-@@ -11,8 +11,11 @@
+@@ -11,8 +11,12 @@
       uncontested AgentBus claim by --agent >= --claim-wait-minutes (default 10 min) old;
    6. Contingency 2 (own build & role separation): mandatory --agent <claude|codex|gemini|zcode>,
       builder == --agent (unless explicit verified --handoff-offset from builder on AgentBus), and reviewer != --agent.
 +  7. --profile trackb (owner 07-12: the sanpier stack in at most 1 of the 2 finals; Codex design review bus #1914):
-+     only for a notebook sha listed in experiments/registry/trackb_kernel_allowlist.json by a reviewer != --agent.
++     only for a notebook sha listed in experiments/registry/trackb_kernel_allowlist.json by a reviewer who is neither
++     --agent nor the builder.
 +     It replaces exactly three default checks and keeps every other one (see trackb_profile below).
  Usage: python submit_own.py --agent gemini --kernel develuse/casmi26-v24-x --version 1 --winner R+fp --window 0.35,0.38
 -       --authorization "<owner words>" --label V24 [--handoff-offset N] [--claim-wait-minutes 10] [--dry-run]
@@ -16,7 +17,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
  """
  from pathlib import Path
  import argparse, csv, datetime, hashlib, json, re, sys
-@@ -68,6 +71,57 @@
+@@ -68,6 +72,59 @@
              'no_degraded_fallback': no_degraded_fallback, 'no_full_limit': no_full_limit,
              **({'own_prior_loaded': (done.get('pop_keys') or 0) > 0 and abs(float(done.get('w_pop') or 0)-.15) < 1e-9} if expect_prior else {'no_prior': done.get('pop_keys') == 0}), 'no_pandas': done.get('pandas_imported') is False,
              'no_traceback': 'Traceback' not in text, 'zero_trust_guard': 'zero-trust violation' not in text}, done
@@ -37,8 +38,9 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
 +    * no_pandas -> trackb_cells_manifest_bound: every code cell is a verbatim third-party cell listed in the build manifest
 +      (external_code_cells, sha256) or a Track B cell (id tb-*, listed in trackb_cells) that does not import pandas;
 +    * no_prior / own_prior_loaded -> trackb_priors_declared: the public priors are declared in the done line (pop_keys null).
-+    Plus: the notebook sha is in the reviewed Track B allowlist for this kernel and label, entered by a reviewer != --agent,
-+    and the build manifest marks track B for this exact notebook.
++    Plus: the notebook sha is in the reviewed Track B allowlist for this kernel and label, entered by a reviewer who is
++    neither --agent nor the build manifest's builder (also under a handoff), and the build manifest marks track B for this
++    exact notebook.
 +    """
 +    from source_policy import SANPIER_INVENTORY
 +    entry = json.loads(TRACKB_ALLOWLIST.read_text(encoding='utf-8')).get('kernels', {}).get(nb_sha) or {}
@@ -62,7 +64,8 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
 +    third = [d for d in meta['dataset_sources'] + meta['kernel_sources'] if not d.startswith('develuse/')]
 +    checks = {
 +        'trackb_exact_sha_reviewed': bool(entry) and entry.get('kernel') == a.kernel and entry.get('label') == a.label
-+                                     and entry.get('reviewer') not in (None, '', a.agent),
++                                     and bool(build_manifest.get('builder'))
++                                     and entry.get('reviewer') not in (None, '', a.agent, build_manifest.get('builder')),
 +        'trackb_manifest_matches': build_manifest.get('track') == 'B' and build_manifest.get('notebook_sha256') == nb_sha,
 +        'trackb_inputs_in_inventory': all(d in allowlist or d in SANPIER_INVENTORY for d in third),
 +        'trackb_cells_manifest_bound': bool(ext) and not unbound and not tb_pandas,
@@ -74,7 +77,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
  
  
  def find_kernel_metadata(kernel):
-@@ -240,6 +294,7 @@
+@@ -240,6 +297,7 @@
      p.add_argument('--handoff-offset', type=int, default=None, help='Verified AgentBus handoff offset from builder to --agent')
      p.add_argument('--claim-wait-minutes', type=float, default=10.0, help='Minimum AgentBus claim age in minutes before live submit')
      p.add_argument('--version', type=int, required=True); p.add_argument('--molecules', type=int, default=400); p.add_argument('--expect-prior', action='store_true'); p.add_argument('--dry-run', action='store_true')
@@ -82,7 +85,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
      a = p.parse_args()
      from kaggle.api.kaggle_api_extended import KaggleApi
      api = KaggleApi(); api.authenticate(); slug = a.kernel.split('/')[1]
-@@ -288,6 +343,15 @@
+@@ -288,6 +346,15 @@
          checks['source_policy_approvals_unchanged']=snapshot_policy['reachable_approvals_unchanged']
      else:
          checks['source_policy_matches_inputs'] = bool(policies) and policies[-1] == expected_policy
@@ -98,7 +101,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
  
      output_dir = out / f'v{a.version}_kernel_output'
      try:
-@@ -341,7 +405,7 @@
+@@ -341,7 +408,7 @@
                 'done_report': done, 'kernel_output_audit': output_audit,
                 'inputs': meta['dataset_sources'] + meta['kernel_sources'], 'submissions_today_before': len(today),
                 'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,
@@ -107,7 +110,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
          print(json.dumps(pre, indent=1, default=str))
          if not all(checks.values()):
              sys.exit('pre-checks failed (dry-run): nothing submitted')
-@@ -359,7 +423,7 @@
+@@ -359,7 +426,7 @@
                 'done_report': done, 'kernel_output_audit': output_audit,
                 'inputs': meta['dataset_sources'] + meta['kernel_sources'], 'submissions_today_before': len(today),
                 'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,
@@ -116,7 +119,7 @@ Base: experiments/final_notebook/submit_own.py sha256 ec1a42afd7161de7026e7b61bf
          print(json.dumps(pre, indent=1, default=str))
          if len(today) >= 5:
              sys.exit('daily limit reached: nothing submitted')
-@@ -367,6 +431,8 @@
+@@ -367,6 +434,8 @@
              sys.exit('pre-checks failed (including contingencies 1 & 2): nothing submitted')
          source_disclosure = 'approved external inputs (see receipt)' if third_party_used else 'zero-trust own inputs only'
          msg = f'{a.label}: {a.winner}{"+own-pop (own NCBI-FTP prior)" if a.expect_prior else " (no prior)"}, {source_disclosure}; diagnostic window {lo}-{hi}'

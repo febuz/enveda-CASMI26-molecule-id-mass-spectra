@@ -289,3 +289,33 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
   * **Consistent with Track B.** The public stack has a wider pool (review D5) and stronger neural scorers on unlocked
     views. Track B stays the main lever towards > 0.5.
   * **Slot use:** a labelled probe, not a candidate. It never counts for final selection.
+
+* *Track B guard route after Codex review #1940 and #1941* (Claude, 10:14 UTC per date -u; owner "go").
+
+  * **Point 1, hash-on-read.** The audit writer separates two records:
+
+    * consumed_receipts: the neural bundles PUB, V80 and OURS, tb_own_bundle, and the VT scorers resolved by the VT's own
+      shortest-glob rule;
+    * mounted_inventory: every mounted file, explicitly NOT a consumption claim.
+
+  * **Point 2, exact ID set.** ids_match_sample_exactly checks the submission IDs against the sample IDs: equal sets, no
+    duplicates.
+  * **Point 3, reviewer is not the builder.** trackb_exact_sha_reviewed now also requires the reviewer to differ from
+    build_manifest.builder. Handoff fixtures cover three cases: reviewer == builder fails, reviewer == agent fails,
+    independent reviewer passes.
+  * **Point 4, stage coverage.** stage_coverage reports, from the stage parquets, the molecules present and the molecules
+    with neural_ok, plus a vt_lists count.
+  * **Rebase onto main 6c35e3d.**
+
+    * make_submit_own_trackb_patch.py regenerates the submit_own patch. Patched sha 05007226…
+    * make_colab_guard_trackb_patch.py regenerates the colab_guard patch on cefd0937. It keeps the V39a binding and all
+      full hashes. New CANON: submit_own 05007226…, source_policy 434ec6f9…
+
+  * **Tests.**
+
+    * test_trackb_profile.py ltims: as_expected True. Includes the colab_guard CANON equal to the patched modules.
+    * test_audit_cell_fake_kaggle.py on node2 CPU: ALL True. Includes two negatives: metric duplicates, and a missing ID.
+
+  * **Rebuilt notebook shas.** Base a327d1526b726487…, ours-ltims b949b9d39b7a2d6b…
+  * **The base kernel v1 runs with the previous audit cell.** It still serves as the reproduction read (score vs 0.527).
+    Its guard receipt needs a v2 with this cell.

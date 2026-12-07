@@ -7,7 +7,9 @@ built Track B kernel dir. Then checks:
    kernel would log (embedded policy, embedded registry and references) equals the guard's recomputation from
    kernel-metadata + registry;
 2. trackb_profile passes for the reviewed exact sha, and fails for: no allowlist entry, reviewer == submitter, a changed
-   verbatim cell, a tb-* cell importing pandas, a third-party input outside the inventory.
+   verbatim cell, a tb-* cell importing pandas, a third-party input outside the inventory, and under a handoff for a reviewer
+   who is the builder or the submitting agent;
+3. colab_guard_trackb_profile.patch applies to the canonical colab_guard and its CANON equals the patched modules (full sha256).
 Usage: python3 test_trackb_profile.py [ARM]   (default ltims; stdlib only, no RDKit/Kaggle)
 """
 import copy, hashlib, importlib.util, json, re, shutil, subprocess, sys, tempfile, types
@@ -33,6 +35,12 @@ def main():
         for patch in ('submit_own_trackb_profile.patch', 'source_policy_trackb.patch'):
             r = subprocess.run(['patch', '-s', '-p1', '-d', str(root), '-i', str(HERE / patch)], capture_output=True, text=True)
             assert r.returncode == 0, (patch, r.stdout + r.stderr)
+        tg = root / 'tools'; tg.mkdir(); (tg / 'colab_guard.py').write_text(subprocess.check_output(
+            ['git', 'show', f'{BASE_REF}:tools/colab_guard.py'], cwd=WT, text=True))
+        r = subprocess.run(['patch', '-s', '-p1', '-d', str(root), '-i', str(HERE / 'colab_guard_trackb_profile.patch')], capture_output=True, text=True)
+        assert r.returncode == 0, ('colab_guard_trackb_profile.patch', r.stdout + r.stderr)
+        canon = json.loads(re.search(r"^CANON = (\{.*\})$", (tg / 'colab_guard.py').read_text(), re.M).group(1).replace("'", '"'))
+        canon_ok = canon == {m: hashlib.sha256((fn / m).read_bytes()).hexdigest() for m in MODS}
         (root / 'experiments/registry').mkdir(parents=True)
         (root / 'experiments/registry/third_party_allowlist.json').write_text(subprocess.check_output(
             ['git', 'show', f'{BASE_REF}:experiments/registry/third_party_allowlist.json'], cwd=WT, text=True))
@@ -59,7 +67,7 @@ def main():
                          json.dumps(logged)])
         pc, done = so.pass_criteria(log, label, 400, False)
         policies = [json.loads(x) for x in log.splitlines() if x.startswith('{') and '"source_policy"' in x]
-        res = {'pass_criteria': pc, 'policy_logged_equals_recomputed': policies[-1] == expected}
+        res = {'pass_criteria': pc, 'policy_logged_equals_recomputed': policies[-1] == expected, 'colab_guard_canon_equals_patched_modules': canon_ok}
         # 2. the profile
         allow = json.loads((root / 'experiments/registry/third_party_allowlist.json').read_text())['allowed']
         al = root / 'experiments/registry/trackb_kernel_allowlist.json'
@@ -70,6 +78,11 @@ def main():
             return so.trackb_profile(A, nbp, hashlib.sha256(nbp.read_bytes()).hexdigest(), bman, mt, done, allow)[0]
         ok_entry = {'kernel': meta['id'], 'label': label, 'reviewer': 'codex', 'review_ref': 'bus #test'}
         cases = {'reviewed': run(ok_entry), 'no_entry': run(None), 'self_review': run({**ok_entry, 'reviewer': 'claude'})}
+        A.agent = 'codex'   # handoff: codex submits a claude build; a claude 'review' must still fail (reviewer == builder)
+        cases['handoff_reviewer_is_builder'] = run({**ok_entry, 'reviewer': 'claude'})
+        cases['handoff_reviewer_is_agent'] = run(ok_entry)
+        cases['handoff_independent_reviewer'] = run({**ok_entry, 'reviewer': 'gemini'})
+        A.agent = 'claude'
         nb2 = copy.deepcopy(nb); i = next(e['index'] for e in bm['external_code_cells'] if e['index'] > 5)
         nb2['cells'][i]['source'] = ''.join(nb2['cells'][i]['source']) + '\n# changed\n'
         p2 = Path(td) / 'changed.ipynb'; p2.write_text(json.dumps(nb2)); cases['changed_external_cell'] = run(ok_entry, p2)
@@ -81,10 +94,11 @@ def main():
         cases['input_outside_inventory'] = run(ok_entry, mt={**meta, 'dataset_sources': meta['dataset_sources'] + ['someone/other-set']})
         res['profile'] = {k: {'all_pass': all(v.values()), 'failed': [c for c, x in v.items() if not x]} for k, v in cases.items()}
     expect = {'reviewed': True, 'no_entry': False, 'self_review': False, 'changed_external_cell': False, 'tb_cell_imports_pandas': False,
-              'input_outside_inventory': False}
+              'input_outside_inventory': False, 'handoff_reviewer_is_builder': False, 'handoff_reviewer_is_agent': False,
+              'handoff_independent_reviewer': True}
     replaced = {'no_pandas', 'no_prior', 'own_prior_loaded'}   # replaced by the profile's own checks
     res['pass_criteria_kept_all_pass'] = all(v for k, v in res['pass_criteria'].items() if k not in replaced)
-    res['as_expected'] = (res['pass_criteria_kept_all_pass'] and res['policy_logged_equals_recomputed']
+    res['as_expected'] = (res['pass_criteria_kept_all_pass'] and res['policy_logged_equals_recomputed'] and res['colab_guard_canon_equals_patched_modules']
                           and all(res['profile'][k]['all_pass'] == v for k, v in expect.items()))
     print(json.dumps(res, indent=1)); sys.exit(0 if res['as_expected'] else 1)
 
