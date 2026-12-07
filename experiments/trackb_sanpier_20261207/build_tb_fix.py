@@ -98,6 +98,10 @@ def main():
         'k17': {'index': k17[0], 'upstream_sha256': K17_SHA, 'stored': 'plain', 'plain_body_sha256': sha(new_body), 'inserted': INSERT,
                 'deltas': NEW, 'test_adducts_covered': TEST_ADDUCTS},
         'audit_cell_sha256': sha(AUDIT), 'embedded_policy_sha256': sha(POLICY_SRC),
+        # required by submit_own --profile trackb (trackb_cells_manifest_bound); missing in the first TB-fix manifest (Claude 07-12 23:2x)
+        'external_code_cells': [{'index': i, 'id': c.get('id'), 'sha256': sha(src_of(c)), **({'derived': 'K17 upstream body + Track B adduct lines'} if i == k17[0] else {})}
+                                for i, c in enumerate(cells) if c['cell_type'] == 'code' and not str(c.get('id', '')).startswith('tb-')],
+        'trackb_cells': [{'index': i, 'id': c['id'], 'sha256': sha(src_of(c))} for i, c in enumerate(cells) if str(c.get('id', '')).startswith('tb-')],
         'source_policy_report': {k: pol_rep[k] for k in ('source_policy', 'registry_sha256')},
         'registry_sha256': sha((out / 'source_registry.json').read_bytes()),
         'prereg': 'PREREG_TRACKB.md addendum 0.60 route (13:59 UTC 07-12): TB-fix read as a bundle against base, +-0.005',
