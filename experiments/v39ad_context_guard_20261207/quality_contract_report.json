@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "stereo_alias_same_metric_rich_preserved",
+    "tautomer_alias_same_metric",
+    "invalid_structure_explicit",
+    "rank_target",
+    "absent_channel_baseline_fallback",
+    "missing_truth_zero",
+    "deterministic_ties",
+    "metric_duplicates_rejected",
+    "partial_missing_scores_rejected",
+    "cluster_bootstrap_preserves_identity_multiplicity_and_classes"
+  ],
+  "seconds": 0.2068698339862749,
+  "gpu_used": false,
+  "quality_measured": false,
+  "rdkit": "2026.03.3",
+  "source_sha256": {
+    "quality_contract.py": "b7c09c1e3a620aa070d0d6143e6b535905583db314953eff40fcc3a4a56863e6",
+    "quality_screen.py": "5b377c708f9e0e864904be51ca170e9688b685aa66654133c0aed0227f0658b8",
+    "canonical_crosswalk.py": "df5dff24fbd942db67733b932052e15059e4826449f51c09ad1596d38a73e316",
+    "context_guard.py": "9c84000c057e659b3f083d970654483a34863a168bd9293705b77a9d75ed70d2"
+  }
+}
