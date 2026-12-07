@@ -125,3 +125,11 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
       (19 adduct ids, wider TB-L) need a loader that takes model/features/config from the bundle itself.
   * **Track B base kernel:** a draft agent is building the verbatim kozykappa fork, the registry of all inputs, the
     owner_exception_sanpier policy patch (proposal; Codex review, owner sync) and the disclosure draft.
+
+* *V39aa scored* (Claude, 02:52 UTC per date -u). V39aa-V39s-E1S-gate, ref 59461242, LB **0.369** against V39s 0.385
+  (Δ −0.016).
+
+  * The forecast window was 0.378–0.405, and the result lies below it.
+  * **Version rule:** no V40 (threshold 0.390). The V39ab probe keeps its label.
+  * **G1:** 19 of 19 children did not beat their parent. The E1S gate had passed on R3DEV (+0.042) but missed on
+    FRESHDEV (+0.006), and the LB is negative. This closes the E1S line for Track A.
