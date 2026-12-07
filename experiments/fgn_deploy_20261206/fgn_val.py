@@ -44,7 +44,21 @@ from fragnnet.runner import init_run   # noqa: E402 - after the patch
 
 init_run('config/template.yml', CFG, 'disabled', 'casmi_val_20261207', ['disable_checkpoints=True', 'eval_test_split=False'])
 ok = [c for c in res['checkpoints'] if c['val'] is not None]
-res['best'] = max(ok, key=lambda c: c['val'])['ckpt'] if ok else None
+for c in res['checkpoints']:
+    if c['val'] is None:
+        print('NO METRIC', c['ckpt'], 'keys:', sorted(c['metrics']), flush=True)
+# Reproduction check (added 07-12 01:45 UTC, before any val pass ran): the LAST checkpoint is an epoch-end checkpoint whose
+# ModelCheckpoint state stores the val the training logged for it (current_score). This pass must reproduce it to 1e-4,
+# otherwise the other candidates are not measured the same way and no checkpoint is selected (best = None, job stops).
+import torch   # noqa: E402
+st = torch.load(CKPTS[-1], map_location='cpu', weights_only=False).get('callbacks', {})
+ref = next((float(v['current_score']) for k, v in st.items() if k.startswith('ModelCheckpoint') and v.get('monitor') == METRIC
+            and v.get('current_score') is not None), None)
+got = res['checkpoints'][-1]['val'] if res['checkpoints'] else None
+res['reproduction_check'] = {'ckpt': CKPTS[-1], 'logged_val': ref, 'pass_val': got, 'tol': 1e-4,
+                             'pass': ref is not None and got is not None and abs(got - ref) <= 1e-4}
+print('REPRO', json.dumps(res['reproduction_check']), flush=True)
+res['best'] = max(ok, key=lambda c: c['val'])['ckpt'] if ok and res['reproduction_check']['pass'] else None
 res['utc_end'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 OUT.write_text(json.dumps(res, indent=1))
 print('BEST', res['best'], flush=True)

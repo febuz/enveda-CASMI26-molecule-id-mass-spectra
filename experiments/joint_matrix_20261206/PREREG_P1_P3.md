@@ -455,3 +455,6 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
 * **Scripts.** `gpu_queue/jobs/fgn_infer.sh` (wait for the training → val pass → parity → FRESHDEV → r3) and
   `chain_e1sf.sh` (E1SF into `e_arms_v3`). The E1S gated frames are copied from `e_arms_v2` after a content check of
   `views_universe.parquet`.
+* **Added 01:41 UTC (date -u), before any val pass ran: reproduction check.** The val pass on the final epoch-best
+  checkpoint must reproduce the val the training logged for it (`current_score` in its ModelCheckpoint state; 0.7109192
+  for `model-epoch=007`) to 1e-4. If it does not, no checkpoint is selected and the job stops.
