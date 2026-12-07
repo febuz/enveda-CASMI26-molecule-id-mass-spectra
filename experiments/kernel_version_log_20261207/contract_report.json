@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": [
+    "exact_request_owner/kernel/1",
+    "exact_request_owner/kernel/2",
+    "exact_request_owner/kernel/v2",
+    "exact_request_owner/kernel",
+    "older_version_not_silently_latest"
+  ],
+  "no_network": true,
+  "gpu_used": false,
+  "quality_measured": false,
+  "source_sha256": {
+    "submit_fusion.py": "95390c102c0b7d863783e7ba8132c22f9adbb84068ef7c99e644589629a79770",
+    "contract.py": "309b2fcf17c10bbaab9eab07d8ade4c9740223a37adf78e01497fec0438adeb8"
+  }
+}
