@@ -1,0 +1,59 @@
+Audit 7 december 2026
+====================
+
+V30-hervatting en overname relevante Claude-werkstromen
+-----------------------------------------------------
+
+Werkitem #117, bronwijziging PR #119. Eigenaar vroeg het oude V30-onderzoek te
+hervatten met beschikbare stereochemie en overige data, en Claude-chats over te
+nemen. De overdracht staat in
+``experiments/v30_rich_restart_20261207/CLAUDE_OVERDRACHT.md``. Een read-only
+queue-inventaris van 37 jobs is bewaard. Bestaande jobs zijn niet gestopt,
+gewijzigd of opnieuw gestart; geen nieuwe GPU-campagne of inzending.
+
+De nieuwe expliciete bronexport bewaart kandidaatrijen vóór feature-reductie en
+finale metric-dedup. Bronrepresentatie, volledige structurele sleutel en officiële
+metric-identiteit zijn afzonderlijk. Alle bevroren spectrumrijen krijgen hun
+originele acquisitievelden. Query-structuurannotaties staan apart van context.
+De oorspronkelijke numerieke berekeningen zijn niet vervangen.
+
+Meetbewijs: Kaggle CPU-kernel ``develuse/casmi26-v30-rich-retention-contract/3``
+COMPLETE, RDKit 2026.03.3, 42/42 controles, uitgevoerde bronhashes exact gelijk aan
+de gecommitte bronnen. Echte TRAIN-export: 35.096 kandidaatrijen,26 spectra,14
+acquisitievelden. De labelvrije bronkoppeling geeft 1.061 paren,707 met stereotokens.
+Alle 64 bevroren proefparen binden aan dezelfde metric, formule en exacte massa.
+37 paren geven een zuivere stereo-representatiewijziging en gewijzigde chirale
+kenmerken. Bronannotaties zijn geen query-waarheid. Geen modeltraining,
+kwaliteitsscore, GPU-/Colab-validatie of volledige productie-exportpariteit.
+
+De oude negatieve V30 A/B-uitkomst blijft behouden. G0a voor de afzonderlijke
+constructorlijn blijft open. Upstream-record-ID's ontbreken in de reeds afgeleide
+COCONUT-catalogus; lokale rij-ID plus catalogushash zijn wel beschikbaar. De
+catalogus is geen volledige stereovariantinventaris.
+
+GitNexus: individuele bestaande export LOW, één scriptcaller en geen geïndexeerd
+proces. De gezamenlijke staged wijziging gaf HIGH met acht onderzoeks-/testpaden.
+Dat is vooraf gemeld, de gecombineerde scope is gecontroleerd en de wijziging is
+als draft ter bronreview gepubliceerd, buiten de lopende campagne.
+
+Overdrachtsbevinding FraGNNet: in de gelezen bestaande inferentielog staan een
+ontbrekende ``val.json`` en ``no best checkpoint``. De behouden checkpointmap
+bevat epoch-7- en tijdcheckpoints, maar het validatierapport ontbrak bij uitlezing.
+Er was geen actief ``fgn_val.py``-/``fgn_infer.py``-proces en de inferentie-uitvoermap
+was leeg. Dit is een open vervolgcontrole op checkpoint-/validatieherkomst, geen
+reden om een score te verzinnen, locks te wissen of training te dupliceren.
+
+Bewijs: ``reports/v30_rich_restart_20261207/RESULTAAT.md``, ``validation.json``,
+``cpu_v3/contract_report.json``, bron- en acquisitiemanifests en queue-readback.
+
+Peerfeedback Class 2/3 verwerkt
+------------------------------
+
+De eigenaar leverde de forumreactie van Knight Fork aan. Dit is methodologische
+feedback, geen onafhankelijke replicatie van onze resultaten. Het V30-protocol
+specificeert nu compound-/alias-disjunctie, een vaste Class 1-controle en aparte
+Class 2- en Class 3-routes. Formuleconstructie, analoge graafbewerkingen en hun
+unie worden eerst op dekking gemeten. Rangschikarmen krijgen daarna dezelfde
+bevroren kandidatenunie. Precursor-/formuleovereenkomst bewijst geen exacte
+analyte-identiteit. Eindbestandcontroles worden aangevuld met bronbehoud vóór de
+uitvoer. Geen nieuwe modeltest, GPU-run, inzending of scoreclaim.

@@ -161,7 +161,7 @@ $$
 
 Hier is $r_i^{\mathrm{R+fp}}$ de rang van de kandidaat onder de rangschikker, $z_i$ de gestandaardiseerde rangschikkerscore en $\pi_i = \ln(1+n_{\mathrm{SID}}) + \ln(1+n_{\mathrm{PMID}})$ de eigen documentatieprior (hoofdstuk 74).
 
-**De vertaling klopt opnieuw.** Hoofdstuk 42 legde een vertaling van toetsscores naar het klassement vast, met klassengewichten 0,25 / 0,20 / 0,55 en klasse 3 als nul. Met de holdoutverschillen van R+fp tegen V4 voorspelt die:
+**De scenariovertaling ligt voor dit punt dicht bij de officiële verandering.** Hoofdstuk 42 rekende met aangenomen gewichten 0,25 / 0,20 / 0,55 en zette de bijdrage van de catalogusblinde deelconditie van klasse 3 op nul. Dit is een historische hypothese over bereikbaarheid, geen meting van de verborgen klasseverdeling. Met de holdoutverschillen van R+fp tegen V4 geeft zij:
 
 $$
 \Delta\widehat{\mathrm{LB}} = \boldsymbol{\alpha}^\top\left(\Delta\mathbf{m}\odot\mathbf{e}\right) = \begin{pmatrix} 0{,}25 & 0{,}20 & 0{,}55 \end{pmatrix}\begin{pmatrix} +0{,}004 \\ +0{,}154 \\ +0{,}146 \end{pmatrix}\odot\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} = 0{,}001 + 0{,}031 + 0 = 0{,}032
@@ -176,15 +176,15 @@ $$
 | **Verwacht** | | | **+0,032** |
 | **Gemeten (V6 − V4)** | | | **+0,035** |
 
-Het verschil van 0,003 ligt ruim binnen de ruis van ±0,02. Dit is het derde klassementspunt dat de vertaling reproduceert, na productie en V4. Voor het eerst is het een punt met een *andere* motor.
+Het verschil van 0,003 ligt binnen de toen gehanteerde onzekerheidsband van ongeveer ±0,02. Deze overeenstemming is nuttige kalibratie voor de historische hypothese, maar één totaalpunt identificeert de klassenaandelen of de klasse-3-dekking niet. Voor het eerst wordt hier een andere motor in hetzelfde scenario vergeleken.
 
 **Oorzaak.** De winst van de rangschikker zit vrijwel geheel in **klasse 2**: moleculen die wel in de catalogus staan, maar geen referentiespectrum hebben. Daar ordent de rangschikker isomeren met dezelfde formule beter. Hij gebruikt vingerafdrukkansen van het neurale netwerk, fragmentverklaring en analoogkenmerken, en vertrouwt niet blind op de dichtstbijzijnde bibliotheekbuur.
 
 ![Figuur 49.4. Het klasse-2-probleem: twee isomeren met dezelfde formule en een gelijkend spectrum. De rangschikker ordent zulke paren beter dan de fusiescore, en dat is de oorzaak van de +0,035 van V6.](figuren/spec04_isomeren.png)
 
-In klasse 3 is de toetswinst even groot, +0,146, maar op het klassement onzichtbaar. De juiste stof staat daar niet in de catalogus, dus een betere volgorde helpt niet.
+In de klasse-3-holdout is de *conditionele* toetswinst eveneens +0,146. De nulbijdrage in de bovenstaande vertaling volgt uit de expliciete aanname dat de ware structuur op de verborgen test voor deze deelgroep buiten de toenmalige kandidatenpool valt. De holdout verwijdert nabije referentiestructuren, maar toont die afwezigheid in de verborgen pool niet aan (hoofdstuk 136). Voor een identiteit die wel in de pool staat kan betere rangschikking dus nog steeds helpen.
 
-Hier zit de les van deze stap. **De eerste maat van de toets (*primary*) overschat het klassement systematisch. Alleen de vertaling met klasse 3 als nul voorspelt het.** De ontwikkelmaat van R+fp+V4 tegen V4 was +0,021 (c3=0, ontwikkeldeel). Het klassement gaf +0,035. De holdout zat met +0,032 dichter bij de klassementswaarde dan het meervoudig gebruikte ontwikkeldeel.
+Hier zit de les van deze stap. De primaire vaste-poolmaat beantwoordt een andere vraag dan de end-to-end-score, omdat kandidaatbereik in de eerste maat is gegarandeerd. De ontwikkelvertaling van R+fp+V4 tegen V4 was +0,021 onder dezelfde c3=0-aanname; het klassement gaf +0,035. De holdoutvertaling (+0,032) lag dichter bij dat totaalpunt dan het meervoudig gebruikte ontwikkeldeel. Zij bewijst daarmee nog geen unieke klasseverklaring.
 
 **Zero-trust kostte niets.** Op 21 november besloot de eigenaar dat inzendingen alleen eigen code, op wedstrijddata getrainde modellen en zelf gebouwde datasets uit primaire bronnen mogen bevatten. De fusie met een openbare pijplijn werd ingetrokken, en de PubChem-prior van een derde partij wordt zelf herbouwd. V6 laat zien dat de eigen motor zonder derde partij al boven V5 uitkomt.
 
@@ -219,7 +219,7 @@ Klasse 2 levert vrijwel alles. Het restje boven de voorspelling, 0,008, past bin
 
 De gemiddelde absolute fout over de vier punten is 0,005, kleiner dan de ruis op het klassement. De richting van de rest is wel consistent: de holdout onderschat de laatste stappen licht. Dat past bij de verklaring dat de testmoleculen (timsTOF, energiereeksen) iets beter bij de rangschikker passen dan de openbare bibliotheekspectra in de toets.
 
-![Figuur 49.5. Kalibratie: de vertaling met klasse 3 als nul tegen de officiële score. Productie, V4 en V7 liggen binnen de ruisband rond de diagonaal.](figuren/fig05_kalibratie_klasse3_nul.png)
+![Figuur 49.5. Historisch kalibratiescenario met nulbereik voor de catalogusblinde klasse-3-deelconditie, vergeleken met de officiële totaalscore. Productie, V4 en V7 liggen binnen de gebruikte ruisband rond de diagonaal; de verborgen klasseverdeling volgt daar niet uit.](figuren/fig05_kalibratie_klasse3_nul.png)
 
 ### Wat V6 en V7 samen leren
 
@@ -245,7 +245,7 @@ De prior is twee keer op het klassement gemeten (V8 hoort bij Codex, V9 bij Clau
 
 ## Stap 5: klasse 3 wordt bereikbaar (T9)
 
-Tot nu toe telde klasse 3, ongeveer 55% van de test, als nul. De juiste stof staat in geen enkele catalogus. T9 brengt het antwoord alsnog in de lijst.
+In het historische rekenmodel kreeg klasse 3 een *aangenomen* gewicht van 55% en, onder de catalogusblinde aanname, nul kandidaatbereik. Dat is geen waargenomen percentage van de verborgen test. T9 onderzoekt of een transformatie uit bekende ouders zulke afwezige structuren alsnog in de kandidatenlijst kan brengen.
 
 **Fase 1, de dekking.** Neem de 324 NP-ontwikkelidentiteiten uit de catalogus en uit de ouderverzameling. Pas daarna één biochemische maatwerkstap toe op de overige 479.361 COCONUT-natuurproducten. De stappen zijn hydroxylering, O-methylering en -demethylering, glucosylering, sulfatering en acetylering. Het resultaat zijn 2,76 miljoen nieuwe structuren. **24,4% van de achtergehouden identiteiten komt terug.**
 

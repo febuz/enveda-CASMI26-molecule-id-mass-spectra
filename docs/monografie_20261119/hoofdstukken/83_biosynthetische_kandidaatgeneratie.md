@@ -6,7 +6,7 @@ Stel dat we de juiste structuur voor ongeveer één op vier onbekende moleculen 
 
 Dit hoofdstuk houdt daarom twee getallen uit elkaar: de kans dat we het antwoord terugmaken en de kwaliteit van de plaats die het daarna krijgt. De menggewichten voor het vertalen naar de wedstrijd zijn scenarioaannamen. De verborgen testverdeling is niet rechtstreeks waargenomen. De herijkte foutkans in het verdunningsmodel is bovendien een samenvatting onder aannamen, geen afzonderlijk gemeten causaal effect van een catalogusvlag.
 
-Dit hoofdstuk geeft een volledige theoretische en empirische behandeling van de route die klasse 3 voor het eerst bereikbaar maakt (toets T9, hoofdstuk 49, stap 5). In de gebruikte wedstrijdproxy krijgt klasse 3 een gewicht van 55 procent; dit is geen vastgestelde fractie van de verborgen test. Zonder kandidaatdekking draagt deze groep nul bij. We formaliseren drie dingen:
+Dit hoofdstuk behandelt de route die *catalogusblinde* identiteiten bereikbaar kan maken (toets T9, hoofdstuk 49, stap 5). Dat is de strenge deelconditie van klasse 3 waarin de ware structuur niet in de bevroren kandidatenpool voorkomt. De scaffold-holdout die elders eveneens klasse 3 heet, sluit nabije analogen uit maar bewijst geen catalogusafwezigheid; hoofdstuk 136 scheidt die definities. In de gebruikte wedstrijdproxy krijgt klasse 3 een gewicht van 55 procent; dit is geen vastgestelde fractie van de verborgen test. Zonder kandidaatdekking draagt de catalogusblinde deelconditie nul bij. We formaliseren drie dingen:
 
 1. de kandidaatgeneratie als bereikbaarheid in een transformatiegraaf;
 2. de afruil tussen dekking en verdunning, met een gesloten uitdrukking;
@@ -22,7 +22,7 @@ $$
 \mathbb{E}\big[\mathrm{RR}(x)\big] = \Pr(s^\ast\in\mathcal{C})\cdot\mathbb{E}\big[\mathrm{RR}(x)\mid s^\ast\in\mathcal{C}\big]
 $$
 
-Voor klasse 3 is per definitie $\Pr(s^\ast\in\mathcal{C}_{\mathrm{cat}}) = 0$: de stof staat in geen catalogus. Hoe goed de rangschikker ook is, de bijdrage blijft nul. Dat is de formele inhoud van stelling 1 van deze monografie. Klasse 3 wordt alleen bereikbaar door $\mathcal{C}$ uit te breiden met structuren die niet in een database staan, maar wel **waarschijnlijk** zijn.
+Definieer $\mathcal{N}=\{x:s^\ast\notin\mathcal{C}_{\mathrm{cat}}\}$ voor een **bevroren** catalogusversie. Conditioneel op $x\in\mathcal{N}$ geldt $\Pr(s^\ast\in\mathcal{C}_{\mathrm{cat}}\mid x\in\mathcal{N})=0$ en kan herschikking binnen die catalogus de score niet verhogen. Dat is de formele inhoud van stelling 1 van deze monografie voor dit deelprobleem. Een harnasklasse-3-query waarvoor de waarheid toch in de catalogus staat, kan wel door een betere rangschikker verbeteren. Generatie probeert $\mathcal{N}$ bereikbaar te maken door $\mathcal{C}$ uit te breiden met geldige structuren die nog niet in de bevroren catalogus staan.
 
 ## 2. Chemische ruimte als transformatiegraaf
 
@@ -146,13 +146,13 @@ $$
 \hat{\rho}_{\mathrm{test}} = \frac{\Delta\mathrm{LB} + 0{,}0037}{0{,}55\cdot 0{,}54} = \frac{0{,}021 + 0{,}0037}{0{,}297}\approx 0{,}083
 $$
 
-Dat is ongeveer een derde van $\hat\rho_{\mathrm{DEV}} = 0{,}244$. Het ligt ruim boven het omslagpunt van 0,012. De nieuwe natuurproducten van de test liggen biosynthetisch dus verder van COCONUT dan de goed bestudeerde families uit openbare bibliotheken. Toch heeft ruim een op de twaalf een directe buur via één maatwerkstap.
+Onder de oorspronkelijke parameterisering is dit ongeveer een derde van $\hat\rho_{\mathrm{DEV}} = 0{,}244$ en groter dan het berekende omslagpunt van 0,012. Het is een **uit de totaalscore teruggerekende scenario-parameter**, geen gemeten regeneratiefractie op de verborgen test. De conclusie dat testnatuurproducten verder van COCONUT liggen, of dat één op twaalf een directe buur heeft, volgt hier niet zonder de aanvullende aannamen over conditionele rangschikking en klassengewichten. De productietrouwe herijking hieronder laat zien waarom dezelfde totaalscore ook bij een andere overdracht past.
 
 *(Correctie 23-11, herijking met gecorrigeerd paneel: met het productietrouwe $M_{3,\mathrm{corr}} \approx 0{,}152$ uit paragraaf 3 verschuift het omslagpunt naar $\rho_{\mathrm{test,corr}}^\ast = 0{,}0037/(0{,}55\cdot 0{,}152)\approx 0{,}044$ (4,4%), en geeft terugrekenen uit $\Delta\mathrm{LB} = +0{,}021$ een geïmpliceerde $\hat{\rho}_{\mathrm{test,corr}} = (0{,}021+0{,}0037)/(0{,}55\cdot 0{,}152)\approx 0{,}296$ — binnen de klassementsruis verenigbaar met $\hat\rho_{\mathrm{DEV}} = 0{,}244$. De eerdere interpretatie als een factor drie minder overdracht is daarmee niet uniek. De productietrouwe herijking maakt een andere verklaring verenigbaar met dezelfde openbare score. De lage conditionele rangschikking verdient vervolgonderzoek. Deze terugrekening bewijst niet dat de catalogusvlag het volledige verlies veroorzaakt; daarvoor is een gecontroleerde gepaarde ingreep nodig.)*
 
 *(Correctie 24-11: de kenmerken rk en fusion droegen nog de COCONUT-vlag van de waarheid. De herberekening in HX-00b verandert klasse 3 met hoogstens 0,003 en de H2b/H2c-delta's met hoogstens 0,002. De conclusies blijven staan, maar het gaat om hergebruikte DEV-panelen zonder onafhankelijke bevestiging. Bron: bus #282.)*
 
-**Wat dit voor de volgende stap betekent.** Het model zegt welke knop het meest oplevert. Bij $\hat\rho_{\mathrm{test}} = 0{,}083$ levert elk procentpunt extra dekking op de test ongeveer $0{,}55\cdot 0{,}54\cdot 0{,}01\approx +0{,}003$ op. Twee wegen vergroten de dekking:
+**Wat dit voor de volgende stap betekent.** In het oorspronkelijke scenario is kandidaatdekking de gevoeligste parameter. Bij de *aangenomen* waarden $\rho_{\mathrm{test}} = 0{,}083$, klassegewicht 0,55 en conditionele rangkwaliteit 0,54 correspondeert elk procentpunt extra dekking rekenkundig met ongeveer $0{,}55\cdot 0{,}54\cdot 0{,}01\approx +0{,}003$. Dit is geen op de verborgen test gemeten marginale winst. Twee onderzoekslijnen proberen de dekking te vergroten:
 
 - meer ouders, uit LOTUS en NPAtlas (zelf herbouwd);
 - een geleide tweede stap.
@@ -166,9 +166,9 @@ Beide moeten de verdunning onder controle houden (paragraaf 3). Daarom staan ze 
 | teruggevonden identiteiten | 81/324 = 0,250 | 81/324 = 0,250 |
 | mediane vensterdruk (±30 ppm) | 221,5 | 225 |
 
-De vooraf vastgelegde regel vroeg om $\Delta\rho \ge +0{,}03$. De gemeten $\Delta\rho$ is precies 0, dus **X8 is verworpen**. Dat klopt met de herkomst van de bronnen: COCONUT bevat LOTUS al. De extra ouders liggen dus vrijwel nooit op één maatwerkstap van een verborgen natuurproduct waar COCONUT er nog geen had.
+De vooraf vastgelegde regel vroeg om $\Delta\rho \ge +0{,}03$. De gemeten $\Delta\rho$ is precies 0 op het gebruikte ontwikkelpanel, dus **X8 is onder dit protocol verworpen**. Dit past bij de overlap tussen COCONUT en LOTUS. De meting toont niet hoe vaak extra ouders op één transformatieslag van een verborgen testnatuurproduct liggen; die identiteiten zijn onbekend.
 
-De les is scherper dan de hypothese. De ontbrekende 75% van de identiteiten ligt niet op één van de zes stappen van een **bekend** natuurproduct. Om ze te bereiken is andere chemie nodig: meer stappen of andere reacties. Meer ouders helpen niet.
+Op dit ontwikkelpanel bleef ongeveer 75% van de achtergehouden identiteiten buiten bereik van één van de zes geteste stappen uit de beschikbare ouders. Meer LOTUS-ouders verbeterden dit panel niet. Vervolgonderzoek kan meer stappen of andere reactieregels toetsen; voor de verborgen test is uit deze uitslag geen dekking af te leiden.
 
 Voor een tweede stap geeft het verdunningsmodel een harde ondergrens. Bij $N \approx 225$ en $\hat q = 0{,}0046$ geldt $E[1/R] \approx 0{,}62$. Verdubbelt $N$ zonder strafterm, dan zakt dat naar ongeveer $0{,}42$. De dekking moet dan met een factor van ongeveer $1{,}5$ stijgen om quitte te spelen. Een tweede stap komt daarom alleen in aanmerking met een eigen strafterm in de prior ($\mathrm{pop}-2\delta$). Bovendien moet hij op panelen getoetst worden en niet alleen op regeneratie.
 

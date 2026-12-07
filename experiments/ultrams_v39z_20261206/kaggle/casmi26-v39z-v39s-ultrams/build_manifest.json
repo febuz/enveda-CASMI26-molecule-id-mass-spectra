@@ -1,0 +1,30 @@
+{
+  "builder": "claude",
+  "kernel_slug": "casmi26-v39z-v39s-ultrams",
+  "notebook_sha256": "f4d1e100b5138589a9d13a9916b9806c7fa90113ceeaa7b115587ac0e55caffd",
+  "generated_notebook_sha256": "f4d1e100b5138589a9d13a9916b9806c7fa90113ceeaa7b115587ac0e55caffd",
+  "enable_gpu": false,
+  "source_commit": "4e9e1982d54ab50ce719472cb91775b771cd7c63",
+  "source_policy_ref": "V39s embedded (unchanged)",
+  "ums_files": {
+    "ums_channel.py": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24",
+    "ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+    "build_pc_index.py": "5b94acf04905dd172dd9f6e21f05c3a61b5ad586b33a5c66ea77786fb975d2d2",
+    "fusion/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "candidate": "V39z-V39s-UltraMS",
+  "base": "V39s nb 0b50013f",
+  "lb_window": [
+    0.378,
+    0.405
+  ],
+  "prereg": "experiments/ultrams_v39z_20261206/PREREGISTRATION.md",
+  "registry_added": [
+    "develuse/casmi26-ultrams-head-20261206",
+    "develuse/casmi26-ultrams-unsup-fetch"
+  ],
+  "expected_policy_registry_sha256": "5657ce35ba2ed4dc1d11d50281b66b0d06bcaebb7deda3f7edc359996adad054",
+  "registry_path": "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-v39s-ultrams/source_registry.json",
+  "registry_sha256": "050c3ef83bdf9f58c7164a65a3fbc3dbd803c485f6dd9b7d2e86cfda53d18763",
+  "source_policy": "passed"
+}

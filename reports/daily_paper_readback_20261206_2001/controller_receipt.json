@@ -1,0 +1,48 @@
+{
+  "captured_utc": "2026-12-06T20:01:16Z",
+  "issue": 19,
+  "phase": "paper",
+  "outcome": "waiting",
+  "paper_note": "docs/monografie_20261119/research_notes/20261206_paper_closeout_2001utc.rst",
+  "paper_note_sha256": "7165c752f62708094e8787716e57932e4baf0894fa8cc168fd476f4447334b27",
+  "m4_report": "reports/metacyc_global_support_20261206/report.json",
+  "m4_report_sha256": "bcde1728d97e1d979c332f0acc3137d08d1de5a4493fbafba68bdc1605bab047",
+  "m4_controller_receipt_sha256": "9dfb079e3a9a5ac356b6b60e2f02cb024326d57de0ea030426cb7c2298a6d3c3",
+  "m4_scope": "node2 CPU diagnostic on reused research data; 9005 identities, 126256 identity-pathway relations, 39 held-out edges without training-only support; no CASMI rank/MRR, model fit, Kaggle or Colab validation",
+  "independent_review": "AgentBus requests 1817 and 1819 had no response in readback through offset 1869; GitHub connector private PR comment lookup returned 404",
+  "agentbus": {
+    "claim": 1746,
+    "latest_read_offset": 1869,
+    "latest_read_window": "3h",
+    "v39aa_status_offset": 1868,
+    "v39aa_status_utc": "2026-12-06T19:29:57Z",
+    "v39aa_status": "v2 pushed; execution expected to complete later; no exact final result or Kaggle receipt in this readback"
+  },
+  "kaggle": {
+    "last_authenticated_readback_utc": "2026-12-06T16:36Z",
+    "daily_quota_at_readback": "4 used, 1 remaining",
+    "complete_public_refs": {
+      "59418480": 0.385,
+      "59419486": 0.381,
+      "59423157": 0.383
+    },
+    "pending_refs": ["59445648"],
+    "codex_owned_refs": [],
+    "best_verified_public": 0.385,
+    "relative_2pct_target": 0.3927,
+    "fresh_api_read": false
+  },
+  "manuscript": {
+    "latest_complete_seen": "v74",
+    "unverified_candidate": "v75 DOCX present on PR #103 branch; matching PDF and visual QA not verified",
+    "new_numbered_edition": false,
+    "reason": "M4 review pending; preserve complete manuscript until reviewed evidence and current source state are reconciled"
+  },
+  "workspace": {
+    "branch": "codex/daily-research-paper-20261201",
+    "head": "5e9242b9d323cb616d893658a06a4974acda016e",
+    "origin_tracking_status_at_readback": "behind 1",
+    "other_agents_dirty_work": "preserved; not staged or edited"
+  },
+  "next_step": "Get independent review for the M4 report/chapter, reconcile this branch with its remote without staging other agents' changes, and refresh authenticated Kaggle receipt/quota before any release decision."
+}

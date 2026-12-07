@@ -1,0 +1,32 @@
+{
+  "scope": "16-style audited FRESHDEV pilot intersection, not production parity",
+  "queries": 16,
+  "identities": 16,
+  "unique_spectra": 2493,
+  "candidate_rows": 632,
+  "empty_queries": 1,
+  "invalid_candidates_removed": 0,
+  "metric_alias_duplicates_removed": 8,
+  "original_label_vs_metric_disagreements": 1,
+  "audit_sha256": "00c2621569d33089dc650c7458049cc1c88fc4ecc3b3bb1e56177606dd4db3a7",
+  "input_sha256": {
+    "queries.json": "62c53be6bb22c03c3e657fc9fe03ff2956cc509426c0c6f085eca6be6a26ad09",
+    "queries_glacier.json": "e59a7af38a0f86106b3a73babe89df428c93970d2c792ccd3aecda3c4310161f",
+    "cands.json": "a575be7e38b25e4b93da563138f0a4bb4eec03db5411b040f5b2dd48fc50abb6",
+    "cands_glacier.json": "3db271e645131631061de8034c7525fda6ca0b275e495ae4c858190403bef503",
+    "cands_pilot.tsv": "550b3002f52fbc316801773e795a9572a8e355bb9119efe5a5b8da4302df85d5",
+    "cands_pilot_glacier.tsv": "95304d64ab9c50f85090e4796ad21d3af2ddeb7682e9add9d05bd68201f5d058",
+    "msg_inchikey14.txt": "6670af45296479865c04283fcfa87919604d4bed6db8f7515daea311e5012f2c",
+    "pred_run/preds.hdf5": "08f43049b20e79e742f52bcd1116354fe89103c3d21ac7b52fc371f2222e80ee",
+    "pred_glacier/preds.hdf5": "fe9f3a75c41cb25a9038dd183752652523f72915780c49406f1410e91d16dba0"
+  },
+  "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "source_sha256": "9dd8c4b5844dfa719a5a2577a9173ecc623a61ab0653b77e31f39e8f010fe888",
+  "spectra_sha256": "dc1cb3d9461a84d805202026c8ba44a3a042c66c4ba37e12bd5f4b754f7915de",
+  "evaluation_sha256": "7af2eac446d60bba5ccf7004e413c06d365b404e67ab9a58365b969e894a95c8",
+  "labels_enter_encoder": false,
+  "rdkit_version": "2026.03.3",
+  "pandas_imported": false,
+  "holdout_evaluated": false,
+  "model_fit": false
+}

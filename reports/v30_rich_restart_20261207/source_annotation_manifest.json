@@ -1,0 +1,23 @@
+{
+  "source": "COCONUT",
+  "source_version": "November 2026",
+  "license": "CC0-1.0",
+  "primary_url": "https://coconut.s3.uni-jena.de/prod/downloads/2026-11/coconut_csv_lite-11-2026.zip",
+  "primary_archive_sha256": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+  "catalogue_sha256": "4ea853373aeb24fd954dc67976936a294a0b30f53243fabcecdf40f05b12a399",
+  "catalogue_path": "/mnt/pmem1/casmi26/data/ensemble_assets/coconut_catalog.parquet",
+  "sample_sha256": "cd46393f6dbc41ef7e5e4bfcad4a771d15705256c1e669d4318e334b97399ac4",
+  "counts_before_limit": {
+    "matched_rows": 1061,
+    "annotated_source_rows": 707
+  },
+  "selected_rows": 64,
+  "limit": 64,
+  "selection": "sorted raw key and source/panel SMILES, TRAIN candidate lookup, no truth labels",
+  "upstream_record_id_available": false,
+  "catalogue_row_id_available": true,
+  "official_metric_binding_verified": false,
+  "annotation_is_query_ground_truth": false,
+  "status": "source_annotation_readiness_only_not_model_evidence",
+  "limitation": "Existing catalogue can already contain only one representative per raw key. This is not a complete stereoisomer inventory. Missing upstream record IDs remain missing."
+}
