@@ -276,3 +276,19 @@ any of them. It is replaced by this rule: **no Track B candidate waits for anoth
 * **TB-ours** is built at the scorer cut-off (8 December 06:00 UTC, unchanged), then pushed and submitted.
 
 Decision rules and forecasts are unchanged.
+
+## Addendum L3 resumed and TB-ours2 (14:19 UTC per date -u), before any L3 read
+* **L3 resumes.** The owner relayed that node2-Claude finds NVLink working: 4 links at 14 GB/s on both GPUs, and no Xid
+  since 13:00Z. L3 restarted at 14:17Z as job `tb_l3_ddp_adv_r`. It uses the same arm and recipe and resumes from the
+  epoch-20 checkpoint. Added: thread caps, and a 45-minute no-checkpoint watchdog that stops only this launcher. The
+  epoch-20 checkpoint was never read.
+* **L3 is not part of the 8 December 06:00Z cut-off,** which stays L_tims / ens_ltims / L2_tims.
+* **The L3 reads feed a later slot, TB-ours2.** Both use the existing rules: the L3 extended read, then the L3_tims read.
+  * L3_tims replaces the TB-ours scorer only if it beats it on T and ALL by more than n_L. The same rule applies to an
+    ensemble of the two best tims arms.
+  * TB-ours2 is built and submitted only if its scorer differs from TB-ours. It is read against TB-ours, with the
+    ±0.005 rule.
+  * Last useful read: 10 December 06:00 UTC.
+* **The L2_tims read changes timing only.** The model it reads (`best_validation_model.pt` of the holdout stage) is
+  unchanged. It now starts when the holdout stage ends (job `tb_eval_l2_tims_w`, GPU1 lane b) instead of after the
+  refit, so it can reach the 06:00Z cut-off. The lane-d copy is commented out, so the read runs once.
