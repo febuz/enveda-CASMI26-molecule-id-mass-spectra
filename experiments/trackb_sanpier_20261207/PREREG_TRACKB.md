@@ -221,3 +221,47 @@ S2 stopped at epoch 43.
 * **The deploy scorer stays L_tims for now.** Its registered challengers are ens_ltims (pending), L2_tims (after L2's
   refit) and L3_tims.
 * **Watch item:** the train/val gap grows with size: L 13.2%, L2 16.2%.
+
+## Addendum 0.60 route (13:59 UTC per date -u), registered before any further Track B build
+The owner asked to carry out the 0.60 route (07-12, about 13:35 UTC). This addendum fixes the slot order, the scorer
+cut-off and the next bundles. It changes none of the decision rules above.
+
+**L3 is out.** The L3 two-GPU DDP run hung after epoch 20 (last checkpoint 11:34:45Z). The kernel log shows an NVLink
+fatal error on GPU0 (Xid 74, 03:03Z) and two later faults by processes that are not ours (Xid 69 at 11:45Z, Xid 109 at
+12:41Z). It was stopped at 13:52Z and 13:57Z, and its queue lines are commented out. L3 and L3_tims were never read and
+are not deploy-scorer candidates.
+
+**Slot order.**
+1. TB-base and TB-ours are submitted on the same UTC day, so the pair is read together under one leaderboard state.
+   This replaces "ours after base has scored". The ±0.01 reproduction check on base and the ±0.005 decision on
+   ours − base are unchanged.
+2. Then TB-fix (below), read against base.
+3. Then TB-retrieval, only after its own addendum.
+
+**Deploy-scorer cut-off: 8 December 06:00 UTC.** The candidates are L_tims (default), ens_ltims and L2_tims. Whatever has
+a complete registered read by the cut-off is decided by the existing rules (gain beyond n_L on T and ALL). A read that
+is still pending at the cut-off loses to the default.
+
+**TB-fix bundle (correctness fixes only, one kernel, read as a bundle against base).** Contents are decided by
+label-free checks before the build:
+* ExtLib K17 adduct deltas for [M-2H2O+H]+ and [M-H2O-H]-. Both currently fall back to ±proton, so same-compound hits
+  are rejected by the 15 ppm gate and a lighter compound can be promoted to rank 1. Included if either adduct is present
+  in the hidden-test adduct list (it is: all 10 test adducts). The frequency in timsTOF train rows is recorded but does
+  not gate it.
+* Key-space joins (K13 DocPrior, e160 FC, E180X, UNIQ, NPX). A join is fixed only if, on the base's candidate SMILES,
+  the hit rate under the stored table key and under the computed lookup key differ by ≥ 2 percentage points. Otherwise
+  it is left alone.
+* Not included: APRIOR_KEEP1 (no gain on STRAT-era code in the public arms), any weight or threshold retune.
+* Forecast TB-fix − base: −0.005 to +0.015, centre +0.003. The decision rule is ±0.005, as for ours.
+
+**Track A fusion is dropped from the slot plan.** The V39-family driver took about 4.7k s on Kaggle CPU for 400 IDs.
+The base already runs an estimated 6.5–8 h against stage guards of 7.5–8.8 h, and its late stages fail closed silently.
+The two do not fit in one rerun.
+
+**TB-retrieval (claim on bus #1969, separate addendum before build).** Our two-tower scorer (structure tower =
+fingerprint only) scores the mass window of the PubChem tier the base already attaches, at runtime. The prerequisites
+are a fingerprint parity check against the kit's `features.structure()` on RDKit 2026.03.3 and a check that the tier
+can be sliced by neutral mass.
+
+**Revised ceiling (judgement, not measured).** Without fusion, the band for the best Track B candidate is 0.52–0.56, and
+P(≥ 0.60) is below 10%.
