@@ -12097,5 +12097,26 @@
     "notes": "Exact source hashes verified. Private dataset v2; no GPU or training; whole prepare_e5_full parity not executed. Source annotations are hypotheses, not query truth. Whole staged GitNexus risk HIGH; individual export impact LOW, opt-in and draft review before any production integration.",
     "updated_utc": "2026-12-07T12:10:16.778924+00:00",
     "git_binding_scope": "This commit contains the exact five worker source hashes from Kaggle v3; execution occurred before commit"
+  },
+  {
+    "recorded_utc": "2026-12-07T01:25:17.012982+00:00",
+    "git_commit": null,
+    "code_sha256": "1134bbcf7c75a03cccb3e6b4d05fc9366d93bdb73adbd26c25571609b7226254",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-07.class23-information-review-cpu",
+    "model": "Read-only rich-representation and canonical-exclusion review",
+    "status": "REVIEW_COMPLETE_WITH_FOLLOWUPS",
+    "dataset_version": "R3TRAIN1200/R3DEV300/FRESHDEV300 raw keys;1799metric identities",
+    "validation_protocol": "Read-only source metadata and exact-smiles lower-bound audit; independent exact-cell source review of V39aa v2; no model quality trial",
+    "node2_cpu_tested": true,
+    "local_tested": false,
+    "kaggle_tested": false,
+    "gpu_used": false,
+    "notes": "92numeric fields preserved but cand_smiles absent from E5 persisted table.127r3/20FRESHDEV group-key mismatches;0 exact-smiles self survivors;1 canonical alias pair withinR3DEV,0 canonical cross-cohort overlap. V39aa source cells match3bac3191; placeholder execution is not hidden-quality evidence. No submission or model promotion.",
+    "updated_utc": "2026-12-07T01:25:17.013088+00:00"
   }
 ]

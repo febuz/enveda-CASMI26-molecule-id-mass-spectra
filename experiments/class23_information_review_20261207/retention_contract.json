@@ -1,0 +1,42 @@
+{
+  "status": "REVIEW_REQUIREMENT_NOT_IMPLEMENTED_IN_PRODUCTION",
+  "scope": "class2/class3 rich source payload plus metric identity",
+  "immutable_source_fields": [
+    "source_record_id",
+    "original_smiles_when_available",
+    "full_inchikey_when_available",
+    "source_name",
+    "source_version",
+    "source_hash",
+    "adduct_orig",
+    "collision_energy_orig",
+    "collision_energy_orig_units",
+    "spectrum_row_ids",
+    "instrument_type"
+  ],
+  "derived_fields": [
+    "representation_id",
+    "metric_key",
+    "canonical_alias_group",
+    "feature_schema_sha256",
+    "canonicalizer_version",
+    "raw_stereo_available",
+    "tautomer_or_protonation_representation"
+  ],
+  "rules": [
+    "Derive the evaluation identity from a copy of the parsed molecule; never overwrite the source representation.",
+    "Preserve all source variants in an alias side table before deduplication; one metric candidate can have multiple representation IDs.",
+    "Fit label-free feature aggregation on TRAIN, bind source hash, avoid label-dependent best-variant selection.",
+    "Use metric alias groups consistently for exclusions, role split, truth matching and final output dedup.",
+    "Original spectrum energy/adduct and units remain addressable even when a model uses a normalized or averaged view.",
+    "Missing stereo/energy/source metadata is explicitly unknown; never reconstruct missing measurements from target labels.",
+    "Truth/debug fields remain outside the model feature allow-list.",
+    "A common benchmark identity does not establish that all rich representations are equally predictive."
+  ],
+  "required_ablation": [
+    "same pool and same metric labels; current numeric layer vs numeric plus preserved representation features",
+    "separate class2 and class3 recall/ranking; identity-cluster intervals",
+    "compute/runtime and missingness by source; no inferred hidden class mixture"
+  ],
+  "production_integration_verified": false
+}

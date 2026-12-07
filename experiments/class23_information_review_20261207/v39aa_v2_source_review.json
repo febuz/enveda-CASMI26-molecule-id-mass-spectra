@@ -1,0 +1,60 @@
+{
+  "kernel": "develuse/casmi26-v39aa-v39s-e1s-gate/2",
+  "official_ref": 59461242,
+  "official_score": null,
+  "official_status_at_review": "PENDING",
+  "local_notebook_sha256": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+  "pulled_notebook_sha256": "29426082cae31347725c0e9ae6bacec070432e86c58cc27146c90676c6649ddb",
+  "all_cell_sources_equal": true,
+  "compiled_code_cells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "enable_gpu": false,
+  "execution_status": "passed",
+  "molecules": 400,
+  "degraded": 0,
+  "full_limit": 0,
+  "submission_sha256": "09ffd08a179c6f079ba2e4a1f7c6eec8f5f358df4e8468813e851a140a05ac30",
+  "embedded_source_bindings": {
+    "ums_channel.py": {
+      "sha256": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24",
+      "byte_equal_local_paths": []
+    },
+    "ums_head_model.py": {
+      "sha256": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+      "byte_equal_local_paths": []
+    },
+    "build_pc_index.py": {
+      "sha256": "5b94acf04905dd172dd9f6e21f05c3a61b5ad586b33a5c66ea77786fb975d2d2",
+      "byte_equal_local_paths": []
+    },
+    "s_test.py": {
+      "sha256": "36a1e1ee7f058afd438fb7fcfbfdcbc788054d72843d0234c694a5b46e393f84",
+      "byte_equal_local_paths": [
+        "experiments/arm_deploy_20261206/s_test.py"
+      ]
+    },
+    "arm_step.py": {
+      "sha256": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3",
+      "byte_equal_local_paths": [
+        "experiments/arm_deploy_20261206/arm_step.py"
+      ]
+    }
+  },
+  "execution_scope": "Visible train-copy placeholder only; no accuracy, class-mixture or hidden-test domain conclusion",
+  "scientific_findings": [
+    "Checks c/e and 389/400 lock share from the placeholder cannot validate hidden class mixture or top1 lock safety.",
+    "S1/S3 weights anchored to visible data are unvalidated scenarios; their point estimates cannot be hidden-score predictions.",
+    "Search host-key vs metric-key exclusion must be audited/corrected before using class2/3 development gains as clean evidence.",
+    "Stereo-free normalized train labels do not establish that all rich candidate/provenance information can be discarded."
+  ],
+  "verdict": "EXECUTION_SOURCE_BINDING_CONFIRMED__NO_NEW_SCIENTIFIC_PROMOTION_GO",
+  "auto_submit": false,
+  "reviewer": "codex",
+  "builder_submitter": "claude"
+}
