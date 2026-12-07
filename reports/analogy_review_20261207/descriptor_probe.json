@@ -1,0 +1,32 @@
+{
+  "rdkit": "2026.03.3",
+  "source_sha256": "062d7a1c50da5ec16289d6862287ab41db90a1621f702f5e36a18ed3ef445d91",
+  "fixtures": [
+    {
+      "fixture": "carboxylic_acid",
+      "smiles": "CC(=O)O",
+      "acid_counter": 1.0,
+      "named_nitro_counter": 0.0
+    },
+    {
+      "fixture": "ester",
+      "smiles": "CC(=O)OC",
+      "acid_counter": 1.0,
+      "named_nitro_counter": 0.0
+    },
+    {
+      "fixture": "acetal",
+      "smiles": "COC(OC)C",
+      "acid_counter": 1.0,
+      "named_nitro_counter": 0.0
+    },
+    {
+      "fixture": "amine_no_nitro",
+      "smiles": "CN",
+      "acid_counter": 0.0,
+      "named_nitro_counter": 1.0
+    }
+  ],
+  "model_quality_measured": false,
+  "gpu_used": false
+}
