@@ -1,0 +1,17 @@
+{
+  "version": "V39ad",
+  "model": "V39s plus Search Context Guard candidate (M1 mode; M2 diagnostic mode+adduct)",
+  "status": "PREPARED_CPU_CONTRACTS_AND_METADATA_AUDIT_PASS_QUALITY_PENDING",
+  "code_sha256": "9c84000c057e659b3f083d970654483a34863a168bd9293705b77a9d75ed70d2",
+  "dataset_version": "32reusedFRESHDEVqueries,1013082cachedlibraryrows; metadata audit only",
+  "validation_protocol": "PREREG.rst; fixed M1 primary vsB0; M2diagnostic; no score/holdout inference from metadata",
+  "builder": "codex",
+  "assignment_bus_offset": 1892,
+  "local_tested": false,
+  "node2_cpu_tested": true,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "gpu_used": false,
+  "quality_measured": false,
+  "notes": "9CPUcontracts PASS; baseline2705/8192cross-mode, contextmask0; all32retain256neighbors. No officialscore claim or submission. ClaudeGPUplanning unchanged; independent reviewer still required."
+}

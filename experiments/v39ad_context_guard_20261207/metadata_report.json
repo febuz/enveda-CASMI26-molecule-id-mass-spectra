@@ -1,0 +1,824 @@
+{
+  "status": "METADATA_AUDIT_COMPLETE_NOT_QUALITY",
+  "source_sha256": "1bf8c0c3ca0f3440aee7f2e14034e2125c1231b0822b5c48c0cbe28f222ad39e",
+  "context_guard_sha256": "9c84000c057e659b3f083d970654483a34863a168bd9293705b77a9d75ed70d2",
+  "library_receipt_sha256": "b0175a773286bc8ca78883b7133039082d9db1a0b846f292e4d42c07b7b41920",
+  "library_rows_sha256": "a5b4165dca653b8a54cd45534325c01ec85d92964f56f3dcd016013f3f1e582d",
+  "library_vectors_sha256": "3999683c156e14c291113386ba575f9c52b1a15bca1a0186050e6b4057fd1610",
+  "checkpoint_sha256": "b5975a2431a0a29e01930de8cf9250aa50876ee1bc877ae9806c112cb91d0c5c",
+  "manifest_sha256": "7f1b08dcdec029f457c08e7d27330205aef6362285eceb4f5f9d131b43d521fd",
+  "sample_mid_sha256": "7b5459ed54add7703fd2b9424a09c5258e9378cdac6a49ce5d46de22722d641f",
+  "library_rows": 1013082,
+  "source_library_rows": 1016866,
+  "contradictory_library_context_rows": 331,
+  "exclusion": "all FRESHDEV DEV raw host keys, identical for all policies; stricter than deploy, aliases not certified",
+  "policies": {
+    "unfiltered": {
+      "queries": 32,
+      "neighbors": 8192,
+      "different_polarity": 2705,
+      "different_adduct": 3968,
+      "queries_with256neighbors": 32,
+      "per_query": [
+        {
+          "query_row": 2176592,
+          "neighbors": 256,
+          "different_polarity": 140,
+          "different_adduct": 189,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 1511220,
+          "neighbors": 256,
+          "different_polarity": 112,
+          "different_adduct": 123,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1368314,
+          "neighbors": 256,
+          "different_polarity": 97,
+          "different_adduct": 165,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1560850,
+          "neighbors": 256,
+          "different_polarity": 5,
+          "different_adduct": 68,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1411410,
+          "neighbors": 256,
+          "different_polarity": 79,
+          "different_adduct": 100,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2485804,
+          "neighbors": 256,
+          "different_polarity": 97,
+          "different_adduct": 107,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1527362,
+          "neighbors": 256,
+          "different_polarity": 82,
+          "different_adduct": 114,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1395863,
+          "neighbors": 256,
+          "different_polarity": 66,
+          "different_adduct": 67,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1237463,
+          "neighbors": 256,
+          "different_polarity": 59,
+          "different_adduct": 63,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1177703,
+          "neighbors": 256,
+          "different_polarity": 100,
+          "different_adduct": 117,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1467083,
+          "neighbors": 256,
+          "different_polarity": 133,
+          "different_adduct": 138,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2319369,
+          "neighbors": 256,
+          "different_polarity": 165,
+          "different_adduct": 243,
+          "query_polarity": "+",
+          "query_adduct": "[M+Na]+"
+        },
+        {
+          "query_row": 1463632,
+          "neighbors": 256,
+          "different_polarity": 69,
+          "different_adduct": 112,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2477897,
+          "neighbors": 256,
+          "different_polarity": 114,
+          "different_adduct": 206,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2504894,
+          "neighbors": 256,
+          "different_polarity": 73,
+          "different_adduct": 84,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1562819,
+          "neighbors": 256,
+          "different_polarity": 131,
+          "different_adduct": 136,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1266588,
+          "neighbors": 256,
+          "different_polarity": 15,
+          "different_adduct": 243,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2192510,
+          "neighbors": 256,
+          "different_polarity": 13,
+          "different_adduct": 16,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1431608,
+          "neighbors": 256,
+          "different_polarity": 49,
+          "different_adduct": 112,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1532281,
+          "neighbors": 256,
+          "different_polarity": 47,
+          "different_adduct": 53,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2157872,
+          "neighbors": 256,
+          "different_polarity": 95,
+          "different_adduct": 133,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1582633,
+          "neighbors": 256,
+          "different_polarity": 64,
+          "different_adduct": 115,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1167596,
+          "neighbors": 256,
+          "different_polarity": 178,
+          "different_adduct": 178,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1575612,
+          "neighbors": 256,
+          "different_polarity": 99,
+          "different_adduct": 110,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1318268,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 1,
+          "query_polarity": "+",
+          "query_adduct": "[M+NH4]+"
+        },
+        {
+          "query_row": 1474684,
+          "neighbors": 256,
+          "different_polarity": 7,
+          "different_adduct": 253,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1530888,
+          "neighbors": 256,
+          "different_polarity": 107,
+          "different_adduct": 107,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1455536,
+          "neighbors": 256,
+          "different_polarity": 92,
+          "different_adduct": 112,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2456768,
+          "neighbors": 256,
+          "different_polarity": 31,
+          "different_adduct": 36,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1186506,
+          "neighbors": 256,
+          "different_polarity": 144,
+          "different_adduct": 208,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 2157072,
+          "neighbors": 256,
+          "different_polarity": 138,
+          "different_adduct": 143,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2482240,
+          "neighbors": 256,
+          "different_polarity": 104,
+          "different_adduct": 116,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        }
+      ]
+    },
+    "mode": {
+      "queries": 32,
+      "neighbors": 8192,
+      "different_polarity": 0,
+      "different_adduct": 1924,
+      "queries_with256neighbors": 32,
+      "per_query": [
+        {
+          "query_row": 2176592,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 108,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 1511220,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 20,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1368314,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 106,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1560850,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 63,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1411410,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 27,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2485804,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 15,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1527362,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 47,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1395863,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 2,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1237463,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 5,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1177703,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 37,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1467083,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 16,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2319369,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 218,
+          "query_polarity": "+",
+          "query_adduct": "[M+Na]+"
+        },
+        {
+          "query_row": 1463632,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 59,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2477897,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 167,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2504894,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 20,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1562819,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 13,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1266588,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 243,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2192510,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 3,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1431608,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 76,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1532281,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 8,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2157872,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 58,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1582633,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 72,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1167596,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 8,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1575612,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 22,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1318268,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 1,
+          "query_polarity": "+",
+          "query_adduct": "[M+NH4]+"
+        },
+        {
+          "query_row": 1474684,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 253,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1530888,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 2,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1455536,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 34,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2456768,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 6,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1186506,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 181,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 2157072,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 8,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2482240,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 26,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        }
+      ]
+    },
+    "mode_adduct": {
+      "queries": 32,
+      "neighbors": 8192,
+      "different_polarity": 0,
+      "different_adduct": 0,
+      "queries_with256neighbors": 32,
+      "per_query": [
+        {
+          "query_row": 2176592,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 1511220,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1368314,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1560850,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1411410,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2485804,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1527362,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1395863,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1237463,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1177703,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1467083,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2319369,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+Na]+"
+        },
+        {
+          "query_row": 1463632,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2477897,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2504894,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1562819,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1266588,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2192510,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1431608,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1532281,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2157872,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1582633,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1167596,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1575612,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1318268,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+NH4]+"
+        },
+        {
+          "query_row": 1474684,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1530888,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "-",
+          "query_adduct": "[M-H]-"
+        },
+        {
+          "query_row": 1455536,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2456768,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 1186506,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "-",
+          "query_adduct": "[M+CH2O2-H]-"
+        },
+        {
+          "query_row": 2157072,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        },
+        {
+          "query_row": 2482240,
+          "neighbors": 256,
+          "different_polarity": 0,
+          "different_adduct": 0,
+          "query_polarity": "+",
+          "query_adduct": "[M+H]+"
+        }
+      ]
+    }
+  },
+  "retrieval_seconds": 9.21364963400265,
+  "seconds": 43.596421710004506,
+  "gpu_used": false,
+  "quality_measured": false,
+  "pandas_imported": false,
+  "limitations": [
+    "Single view per32reusedDEVqueries",
+    "Context mismatch is not proof of harmful spectral evidence",
+    "No candidate/truth ranking evaluation",
+    "No production parity or canonical clean-exposure claim",
+    "No model/head training or new embeddings"
+  ]
+}
