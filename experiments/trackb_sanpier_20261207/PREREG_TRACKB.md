@@ -74,3 +74,33 @@ B 0.494, T 0.530, ALL 0.481. Made before any read of S1, S2, S1b, S2b, L or S3.
   same kit rule (true identity + hard pool of val_candidates − 1).
 * **Unchanged.** The kit-set read is still reported; the train-gap read compares against the extended ALL read; the noise
   bands and rules above apply to the extended read.
+
+## Addendum L family (06:24 UTC per date -u)
+Written after the extended read of S1, S1b and S2 and after TB-L's training log. Before any read of L, S2b, L_s2, L2 or
+L_tims.
+
+**Known at the time of writing:**
+* S1 / S1b / S2 extended ALL = 0.647 / 0.652 / 0.608.
+* S2 stopped early at epoch 43 (best 39); the others ran 53–54. S2b ran 55.
+* TB-L kit diagnostic 0.721 (best epoch 26), against about 0.663 for the small arms.
+
+**Arms (adv features; s2_adv holdout split and candidate sets):**
+| arm | what | GPUs |
+|---|---|---|
+| L_s2 | TB-L with training seed 20261123 | 2, NVLink |
+| L2 | width 512, 8 layers, 8 heads, embedding 256 | 2, NVLink, second lane |
+| L_tims | TB-L fine-tuned on timsTOF test-adduct spectra (`tb_finetune.py` rules, as S3) | 1 |
+
+**Noise band:** n_L = |L − L_s2| per stratum (extended read).
+
+**Rules:**
+* **L2 replaces L** as the Track B scorer base if L2 − L > n_L on T and on ALL.
+* **L_tims replaces its base** if T(L_tims) − T(L) > n_L,T and ALL(L_tims) − ALL(L) ≥ −n_L,ALL.
+* **Ensemble.** L and L_s2 together (z-mean of scores) are a candidate configuration for the kernel. Their combined read
+  is computed post hoc on the same panel, then compared with the best single model, with n_L as the band.
+
+**Priors (extended read):**
+* L ALL about 0.70–0.73, versus 0.65 for v80.
+* L2 − L: 0 to +0.02.
+* L_tims − L on T: 0 to +0.02.
+* n_L about 0.005.

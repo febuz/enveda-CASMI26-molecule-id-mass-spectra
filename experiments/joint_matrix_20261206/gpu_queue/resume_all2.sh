@@ -15,7 +15,7 @@ pgrep -f "^casmi26_xid_watch" >/dev/null || {
   echo "$(ts) xid watcher started"; }
 for G in 0 1; do
   pgrep -f "^bash $Q/worker2.sh $G\$" >/dev/null || { setsid nohup bash $Q/worker2.sh $G >> $Q/worker2_gpu$G.log 2>&1 < /dev/null & echo "$(ts) gpu$G worker2 started"; }
-  for L in b c; do   # extra lanes, only if their queue file exists
+  for L in b c d; do   # extra lanes, only if their queue file exists
     [ -f $Q/queue_gpu$G$L.txt ] || continue
     pgrep -f "^bash $Q/worker2.sh $G $L\$" >/dev/null || { setsid nohup bash $Q/worker2.sh $G $L >> $Q/worker2_gpu$G$L.log 2>&1 < /dev/null & echo "$(ts) gpu$G$L worker2 started"; }
   done

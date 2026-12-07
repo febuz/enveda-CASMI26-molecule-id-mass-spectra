@@ -48,7 +48,7 @@ n = spec.height; meta = np.asarray(data.meta)
 SM = WORK / 'trackb_spectrum_meta.parquet'
 if SM.exists():
     sm = pl.read_parquet(SM); assert sm.height == n; row_of = sm['row'].to_numpy(); add = None
-    s_add = np.array(sm['adduct'].to_list(), dtype=object); s_tims = (sm['instrument'] == 'timsTOF').to_numpy(); log('ALIGN_REUSE', SM.name)
+    s_add = np.array(sm['adduct'].to_list(), dtype=object); s_tims = (sm['instrument'] == 'timsTOF').fill_null(False).to_numpy()   # null instrument -> not timsTOF; log('ALIGN_REUSE', SM.name)
 else:
     assert len(CACHE) == 1, CACHE
     cache = pickle.loads(CACHE[0].read_bytes()); key_of = {s: (v[0] if v is not None else None) for s, v in cache.items()}

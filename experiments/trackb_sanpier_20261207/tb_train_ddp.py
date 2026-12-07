@@ -29,6 +29,9 @@ from torch._utils import _flatten_dense_tensors, _unflatten_dense_tensors
 TB = Path('/media/knight2/claude-data/knight1/trackb_20261207')
 BASE = TB / 's2_adv'   # adv prepared cache + staged kit (features with the adduct vocabulary fix)
 OVR = dict(width=384, layers=6, heads=6, embedding=256, lr=3e-4, epochs=60, steps_per_epoch=500, batch_size=192)
+# Family members (added 07-12 06:30 UTC): TB_L_OVR = JSON overrides (e.g. L2 width/layers), TB_L_SEED = training seed.
+# The holdout split and candidate sets come from the s2_adv work dir, so they are the same for every member.
+OVR.update(json.loads(os.environ.get('TB_L_OVR', '{}')))
 
 r = int(os.environ['LOCAL_RANK']); W = int(os.environ['WORLD_SIZE']); assert W == 2
 cpus = os.environ.get(f'NUMA_CPUS_RANK{r}')
@@ -135,12 +138,14 @@ def main():
     cfg = json.loads((TB / 'kit_dl' / 'casmi_spectrum_model_v1' / 'config.json').read_text())   # kit config, as tb_train.py
     cfg.update(n_adduct_ids=19)   # adv vocabulary (staged features.py of s2_adv)
     cfg.update(OVR, work=str(BASE / 'work'), output=str(out), trackb_variant='L_ddp_adv', world_size=W, global_batch=OVR['batch_size'] * W)
+    if os.environ.get('TB_L_SEED'):
+        cfg['seed'] = int(os.environ['TB_L_SEED'])   # training only: split/candidates are fixed by the work dir
     while not ((BASE / 'work' / 'data_audit.json').exists() and (BASE / 'work' / 'spectra.parquet').exists()):
         log('WAIT adv prepare'); time.sleep(120)
     if (out / 'final_model.pt').exists() and (out / 'training_result.json').exists():
         log('DONE_ALREADY'); dist.destroy_process_group(); return
     torch.set_num_threads(4); data = K.Data(cfg)
-    log('CFG', json.dumps({k: cfg[k] for k in ('width', 'layers', 'heads', 'embedding', 'batch_size', 'global_batch', 'lr', 'epochs', 'n_adduct_ids')}))
+    log('CFG', json.dumps({k: cfg[k] for k in ('width', 'layers', 'heads', 'embedding', 'batch_size', 'global_batch', 'lr', 'epochs', 'n_adduct_ids', 'seed')}))
     h = stage(data, cfg, out, False, cfg['epochs'])
     res = dict(best_epoch=h['best_epoch'], best_diagnostic_mrr25=h['best'], completed_epochs=len(h['history']))
     if h['best_epoch'] > 0:

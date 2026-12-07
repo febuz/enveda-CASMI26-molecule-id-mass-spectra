@@ -45,7 +45,7 @@ def main():
     cfg.update(work=str(base / 'work'), output=str(bundle), lr=5e-5, epochs=15, patience=3, holdout_hours=48.0, refit_hours=48.0,
                init_holdout=str(base / 'bundle' / 'best_validation_model.pt'), init_refit=str(base / 'bundle' / 'final_model.pt'),
                trackb_variant=cfg.get('trackb_variant', '?') + '+tims_ft', finetune_base=str(base))
-    sm = pl.read_parquet(sm_path); keep = ((sm['instrument'] == 'timsTOF') & sm['adduct'].is_in(TEST_ADDUCTS)).to_numpy()
+    sm = pl.read_parquet(sm_path); keep = ((sm['instrument'] == 'timsTOF') & sm['adduct'].is_in(TEST_ADDUCTS)).fill_null(False).to_numpy()
     orig_init = K.Data.__init__
 
     def init(self, c):   # the kit's Data, then by_mol restricted to the fine-tune spectra
