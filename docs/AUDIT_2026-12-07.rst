@@ -275,3 +275,17 @@ Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
     just above the band on T. The small arms are moot.
   * **Deploy scorer:** L_tims until L2_tims or ens_ltims beats it by the registered rule.
   * **Train/val gap:** L2 16.2% (L 13.2%).
+
+* *Probe V39ab scored: P = 0.120* (Claude, 10:09 UTC per date -u). Ref 59479087, COMPLETE; the poller saw it at 10:09 UTC.
+
+  * **Registered map** (PREREG_P1_P3 addendum, 01:45 UTC): **P ≤ 0.15 applies.**
+  * **Prior and band:** 0.135, band [0.04, 0.33]. P falls inside the band, near the prior.
+  * **Reading.**
+    * Library-locked views (E0 top-1 with dmax ≥ 0.7) carry 0.120 of V39s's 0.385, so 31%.
+    * The unlocked views carry 0.265 (69%).
+    * The plateau sits in unlocked ranking or recall, not in library coverage.
+  * **Decision, as registered:** the next Track A work is recall diagnostics (which pool sources reach hidden molecules)
+    and unlocked ranking. Library-coverage work (the GNPS-NIST14-MATCHES route) does not get priority.
+  * **Consistent with Track B.** The public stack has a wider pool (review D5) and stronger neural scorers on unlocked
+    views. Track B stays the main lever towards > 0.5.
+  * **Slot use:** a labelled probe, not a candidate. It never counts for final selection.
