@@ -7,14 +7,19 @@ what the run left behind. It READS submission.csv and never writes it; every err
 cannot fail the scoring rerun. Fields that do not apply to a third-party stack are reported as they are, never faked:
 pandas_imported is the truth, the public priors are listed (no pop_keys 0 claim), degraded counts molecules with a
 recorded scorer input failure.
-Writes /kaggle/working/{molecule_detail.jsonl, submission_audit.json, source_policy_report.json} and prints the
-candidate line and the done line that submit_own.pass_criteria parses.
+Writes /kaggle/working/{molecule_detail.jsonl, submission_audit.json, source_policy_report.json, input_hashes.json} and
+prints the candidate line, the done line and the source-policy line that submit_own parses. The source policy is the
+proposed Track B source_policy.py (source_policy_trackb.patch on the canonical blob), embedded with the frozen registry
+and the kernel's references, so the guard's recomputation from kernel-metadata + registry must give the same report.
 """
 
 CELL = r'''# Track B audit writer (Claude 07-12): guard artefacts from what the run left behind. Reads submission.csv, never writes it;
 # any error is caught (status 'failed'), so this cell cannot fail the scoring rerun. Nothing is faked: pandas_imported is the
 # truth, the public priors are listed, degraded = molecules with a recorded scorer input failure.
 TB_AUDIT = __TB_AUDIT__
+TB_REFERENCES = __TB_REFERENCES__
+TB_REGISTRY = __TB_REGISTRY__
+TB_POLICY_SRC = __TB_POLICY_SRC__
 
 
 def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
@@ -91,10 +96,18 @@ def _tb_audit_writer(work='/kaggle/working', inp='/kaggle/input'):
              'pandas_imported': 'pandas' in _s.modules, 'pandas_scope': TB_AUDIT['pandas_scope'],
              'priors': TB_AUDIT['priors'], 'log_markers': log_marks, 'builder': 'claude', 'audit_seconds': round(_t.time() - t0, 1)}
     (w / 'submission_audit.json').write_text(_j.dumps(audit, indent=1), encoding='utf-8')
-    pol = {'source_policy': TB_AUDIT['policy_status'], 'profile': 'trackb_owner_exception_sanpier (proposal; owner syncs guard inputs)',
-           'registry_sha256': TB_AUDIT['registry_sha256'], 'inputs_attached': sorted(_o.listdir(inp)) if _o.path.isdir(inp) else [],
-           'hashed_files': hashed, 'hash_skipped_over_cap': skipped}
+    (w / 'input_hashes.json').write_text(_j.dumps({'inputs_attached': sorted(_o.listdir(inp)) if _o.path.isdir(inp) else [],
+                                                   'hashed_files': hashed, 'hash_skipped_over_cap': skipped}, indent=1), encoding='utf-8')
+    # source policy: the embedded (proposed Track B) source_policy.py on the embedded frozen registry and this kernel's inputs;
+    # the guard recomputes the same report from kernel-metadata + registry and requires equality
+    import types as _ty
+    _pm = _ty.ModuleType('tb_source_policy'); exec(compile(TB_POLICY_SRC, 'tb_source_policy', 'exec'), _pm.__dict__)
+    try:
+        pol = _pm.validate_sources(TB_REFERENCES, TB_REGISTRY)
+    except ValueError as e:
+        pol = {'source_policy': 'refused', 'error': str(e)[:300]}
     (w / 'source_policy_report.json').write_text(_j.dumps(pol, indent=1), encoding='utf-8')
+    print(_j.dumps(pol), flush=True)
     print(_j.dumps({'stage': 'done', 'status': audit['status'], 'molecules': len(rows), 'degraded': audit['degraded'], 'full_limit': 0,
                     'pop_keys': None, 'w_pop': None, 'priors': 'public stack priors, see submission_audit.json',
                     'pandas_imported': audit['pandas_imported'], 'submission_sha256': sub_sha, 'track': 'B'}), flush=True)
@@ -109,12 +122,26 @@ except Exception as _tb_e:
 '''
 
 
-def cell(label, registry_sha256, policy_status='pending_trackb_profile'):
-    import json
-    cfg = {'label': label, 'registry_sha256': registry_sha256, 'policy_status': policy_status, 'hash_cap_bytes': 20 * 1024 ** 3,
+def patched_policy_text(repo, base_blob, patch_path):
+    """Canonical source_policy.py (git blob) + source_policy_trackb.patch, as text (nothing written to the repo)."""
+    import subprocess, tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as td:
+        base = Path(td) / 'source_policy.py'
+        base.write_text(subprocess.check_output(['git', 'cat-file', '-p', base_blob], cwd=repo, text=True))
+        new = Path(td) / 'patched.py'
+        subprocess.run(['patch', '-s', '-o', str(new), str(base), str(patch_path)], check=True, capture_output=True)
+        return new.read_text()
+
+
+def cell(label, registry, references, policy_src):
+    import hashlib, json
+    reg_sha = hashlib.sha256((json.dumps(registry, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+    cfg = {'label': label, 'registry_sha256': reg_sha, 'hash_cap_bytes': 20 * 1024 ** 3,
            'pandas_scope': 'third-party cells copied verbatim from the public notebook (manifest-bound); the Track B cells use none',
            'priors': ['dmitriigluzdov/casmi26-pubchem-popularity-prior (public pipeline)', 'K13 DocPrior / mass lead (public)',
                       'VT route prior vt_lp_e1.npy (ishankarnick/casmi26-vtlp)']}
-    src = CELL.replace('__TB_AUDIT__', json.dumps(cfg))
+    src = (CELL.replace('__TB_AUDIT__', json.dumps(cfg)).replace('__TB_REFERENCES__', json.dumps(references))
+           .replace('__TB_REGISTRY__', repr(json.loads(json.dumps(registry)))).replace('__TB_POLICY_SRC__', repr(policy_src)))
     compile(src, 'tb_audit_writer', 'exec')
     return src

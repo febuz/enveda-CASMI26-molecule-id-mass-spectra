@@ -357,12 +357,12 @@ def main():
         assert all(d in registry for d in e['dependencies']), ref
 
     out = HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
-    reg_bytes = (json.dumps(registry, indent=2, sort_keys=True) + '\n').encode()
-    AUDIT = tb_audit_writer.cell(LABEL, sha(reg_bytes)); assert nb['cells'][-1]['id'] == 'tb-audit-writer'; nb['cells'][-1]['source'] = AUDIT
+    refs = refs3 + ['competition:' + c for c in meta['competition_sources']]
+    POLICY_SRC = tb_audit_writer.patched_policy_text(REPO, POLICY_BASE_BLOB, PATCH)
+    AUDIT = tb_audit_writer.cell(LABEL, registry, refs, POLICY_SRC); assert nb['cells'][-1]['id'] == 'tb-audit-writer'; nb['cells'][-1]['source'] = AUDIT
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     (out / 'source_registry.json').write_text(json.dumps(registry, indent=2, sort_keys=True) + '\n')
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
-    refs = refs3 + ['competition:' + c for c in meta['competition_sources']]
     pol = policy_checks(refs, registry)
     nbsha = sha((out / 'notebook.ipynb').read_bytes())
     manifest = {
@@ -373,6 +373,10 @@ def main():
         'cells': {'source': len(orig['cells']), 'built': len(nb['cells']), 'code_cells_identical': 39,
                   'added': ['tb-provenance (markdown, index 0)', 'tb-stage-receipts (code, second last)', 'tb-audit-writer (code, last)']},
         'provenance_cell_sha256': sha(PROVENANCE_MD), 'receipt_cell_sha256': sha(RECEIPT), 'audit_cell_sha256': sha(AUDIT),
+        'embedded_policy_sha256': sha(POLICY_SRC),
+        'external_code_cells': [{'index': i, 'id': c.get('id'), 'sha256': sha(src_of(c))} for i, c in enumerate(nb['cells'])
+                                if c['cell_type'] == 'code' and not str(c.get('id', '')).startswith('tb-')],
+        'trackb_cells': [{'index': i, 'id': c['id'], 'sha256': sha(src_of(c))} for i, c in enumerate(nb['cells']) if str(c.get('id', '')).startswith('tb-')],
         'inputs_identical_to_source': True, 'enable_gpu': meta['enable_gpu'], 'enable_internet': meta['enable_internet'],
         'docker_image': meta['docker_image'], 'machine_shape': meta['machine_shape'],
         'source_run_data_sources_verbatim': orig['metadata'].get('kaggle', {}).get('dataSources'),

@@ -1,0 +1,23 @@
+--- a/tools/colab_guard.py	2026-12-07 10:39:46
++++ b/tools/colab_guard.py	2026-12-07 10:39:46
+@@ -21,7 +21,7 @@
+ WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
+ BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
+ TOKEN = Path.home() / '.kaggle/access_token'
+-CANON = {'submit_own.py': 'a3eb168f', 'submission_guards.py': 'c17a5fa4'}
++CANON = {'submit_own.py': '<sha256 prefix of the synced submit_own.py>', 'submission_guards.py': 'c17a5fa4'}   # owner updates at sync
+ MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py']
+ BUILD_FILES = {'kernel-metadata.json', 'build_manifest.json', 'source_registry.json', 'notebook.ipynb'}
+ SESSION = os.environ.get('COLAB_GUARD_SESSION', 'casmi26-guard')
+@@ -79,6 +79,11 @@
+             rel = q.relative_to(base)
+             if q.is_file() and (rel not in files or q.stat().st_mtime > files[rel].stat().st_mtime):
+                 files[rel] = q
++        # Track B profile (proposal 07-12): the reviewed exact-SHA allowlist comes from the MAIN checkout only (owner-synced),
++        # never from a worktree, so a builder cannot enter its own kernel.
++        q = LIVE / 'experiments/registry/trackb_kernel_allowlist.json'
++        if q.is_file():
++            files[q.relative_to(LIVE)] = q
+         for rel, p in sorted(files.items()):
+             t.add(p, arcname=f'repo/{rel}')
+         for p in sorted(BUS.glob('*.log')):

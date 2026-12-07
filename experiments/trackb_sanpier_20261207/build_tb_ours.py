@@ -123,7 +123,8 @@ def main():
     assert man['dataset'] not in meta['dataset_sources']; meta['dataset_sources'] = meta['dataset_sources'] + [man['dataset']]
     reg = json.loads((BASE / 'source_registry.json').read_text())
     reg[man['dataset']] = {
-        'nist_status': 'own_trained_weights', 'track': 'B', 'kind': 'dataset', 'owner': 'develuse', 'dependencies': [],
+        'nist_status': 'excluded_by_documented_lineage', 'track': 'B', 'kind': 'dataset', 'owner': 'develuse',
+        'dependencies': ['competition:enveda-CASMI26-molecule-id-mass-spectra', 'sanpier/casmi-spectrum-model-v1'],
         'role': f'Track B scorer arm {arm}: second scorer of the Stage-2 neural ensemble and outside-candidate stage (replaces popwenman v80 there)',
         'licence': 'own; code derived from sanpier/casmi-spectrum-model-v1 (Apache-2.0); trained on competition train data only',
         'weights_pinned': {f: h for f, h in man['sha256'].items()}, 'weights_unpinned': [], 'data_unpinned': [],
@@ -132,8 +133,11 @@ def main():
                     "(experiments/trackb_sanpier_20261207), registered reads in PREREG_TRACKB.md",
     }
     out = HERE / 'kaggle' / slug; out.mkdir(parents=True, exist_ok=True)
-    reg_bytes = (json.dumps(reg, indent=2, sort_keys=True) + '\n').encode()
-    AUDIT = tb_audit_writer.cell(f'TB-ours-{arm}', sha(reg_bytes)); assert out_cells[-1]['id'] == 'tb-audit-writer'; out_cells[-1]['source'] = AUDIT
+    refs = meta['dataset_sources'] + meta['kernel_sources'] + ['competition:' + c for c in meta['competition_sources']]
+    POLICY_SRC = tb_audit_writer.patched_policy_text(REPO, 'b5a212bcb8dfdd058056bf34f52bd619f770041b', HERE / 'source_policy_trackb.patch')
+    AUDIT = tb_audit_writer.cell(f'TB-ours-{arm}', reg, refs, POLICY_SRC); assert out_cells[-1]['id'] == 'tb-audit-writer'; out_cells[-1]['source'] = AUDIT
+    pol_mod = {}; exec(compile(POLICY_SRC, 'policy', 'exec'), pol_mod); pol_rep = pol_mod['validate_sources'](refs, reg)
+    assert pol_rep['source_policy'] == 'passed', pol_rep
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     (out / 'source_registry.json').write_text(json.dumps(reg, indent=2, sort_keys=True) + '\n')
@@ -145,10 +149,14 @@ def main():
         'cells_added': ['tb-own-bundle (before K9)', 'tb-vt-keep-v80 (before K33 VT)'], 'cells_relabelled': ['tb-audit-writer (label + registry sha)'],
         'k9': {'upstream_sha256': K9_SHA, 'stored': 'plain', 'plain_body_sha256': sha(new_body), 'inserted': [I1, I2]},
         'own_cell_sha256': sha(own_src), 'vt_keep_cell_sha256': sha(VT_KEEP), 'audit_cell_sha256': sha(AUDIT),
+        'embedded_policy_sha256': sha(POLICY_SRC), 'source_policy_report': {k: pol_rep[k] for k in ('source_policy', 'registry_sha256')},
+        'external_code_cells': [{'index': i, 'id': c.get('id'), 'sha256': sha(src_of(c)), **({'derived': 'K9 upstream body + Track B lines'} if src_of(c) == k9_src else {})}
+                                for i, c in enumerate(out_cells) if c['cell_type'] == 'code' and not str(c.get('id', '')).startswith('tb-')],
+        'trackb_cells': [{'index': i, 'id': c['id'], 'sha256': sha(src_of(c))} for i, c in enumerate(out_cells) if str(c.get('id', '')).startswith('tb-')],
         'scorer_manifest': {'path': str(man_path.relative_to(REPO)), 'sha256': sha(man_path.read_bytes()), 'dataset': man['dataset'],
                             'tb_scorer_sha256': man['sha256']['tb_scorer.pt'], 'config': man['config']},
         'registry_sha256': sha((out / 'source_registry.json').read_bytes()),
-        'source_policy': bman['source_policy'],
+        'source_policy': 'passes only under the proposed Track B policy (source_policy_trackb.patch), embedded in the audit cell',
         'offline_comparison_note': 'no offline read compares our scorer with the public v80 it replaces (the public refits saw our holdout identities); the LB pair base vs ours is the test',
         'source_commit': git('rev-parse', 'HEAD').strip(), 'pushed': False, 'submitted': False,
     }

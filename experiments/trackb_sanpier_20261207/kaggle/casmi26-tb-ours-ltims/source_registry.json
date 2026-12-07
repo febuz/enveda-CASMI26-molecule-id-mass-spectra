@@ -86,13 +86,16 @@
   },
   "develuse/casmi26-tb-scorer-ltims": {
     "data_unpinned": [],
-    "dependencies": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "sanpier/casmi-spectrum-model-v1"
+    ],
     "evidence": "tb_scorer_manifest.json 03179949dc2a615a; trained on node2 by tb_train_ddp.py / tb_finetune.py (experiments/trackb_sanpier_20261207), registered reads in PREREG_TRACKB.md",
     "in_third_party_allowlist": false,
     "kaggle_version": "to be recorded at upload",
     "kind": "dataset",
     "licence": "own; code derived from sanpier/casmi-spectrum-model-v1 (Apache-2.0); trained on competition train data only",
-    "nist_status": "own_trained_weights",
+    "nist_status": "excluded_by_documented_lineage",
     "owner": "develuse",
     "role": "Track B scorer arm ltims: second scorer of the Stage-2 neural ensemble and outside-candidate stage (replaces popwenman v80 there)",
     "track": "B",
