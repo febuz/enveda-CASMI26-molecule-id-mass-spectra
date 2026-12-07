@@ -12177,7 +12177,7 @@
   },
   {
     "recorded_utc": "2026-12-07T15:57:02.149151+00:00",
-    "git_commit": null,
+    "git_commit": "1f84793",
     "code_sha256": "28f9e1037ffff09ee1efbebee2144959ed7094128eb93546384a73adce8a434c",
     "public_lb_score": null,
     "public_lb_rank": null,
@@ -12194,7 +12194,7 @@
     "local_tested": false,
     "kaggle_tested": false,
     "validation_protocol": "node2 CPU 16 synthetic contracts; no model training, no score or promotion",
-    "notes": "query_candidate_scores projection; full structure IDs preserved; LightRAG source-context binding, no generative molecular evidence; GPU queue untouched",
-    "updated_utc": "2026-12-07T15:57:02.149246+00:00"
+    "notes": "query_candidate_scores projection; full structure IDs preserved; LightRAG source-context binding, no generative molecular evidence; GPU queue untouched; actual node2 published-snapshot binding passed on 3 synthetic candidate rows, 16 features; independent LightRAG query export failed on numpy.float32 JSON serialization (bus2002), not used as ranking evidence",
+    "updated_utc": "2026-12-07T16:00:12.449251+00:00"
   }
 ]

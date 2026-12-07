@@ -12,5 +12,6 @@
   "kaggle_tested": false,
   "colab_tested": false,
   "validation_protocol": "node2 CPU 16 synthetic contracts; no model training, no score or promotion",
-  "notes": "query_candidate_scores projection; full structure IDs preserved; LightRAG source-context binding, no generative molecular evidence; GPU queue untouched"
+  "notes": "query_candidate_scores projection; full structure IDs preserved; LightRAG source-context binding, no generative molecular evidence; GPU queue untouched; actual node2 published-snapshot binding passed on 3 synthetic candidate rows, 16 features; independent LightRAG query export failed on numpy.float32 JSON serialization (bus2002), not used as ranking evidence",
+  "git_commit": "1f84793"
 }

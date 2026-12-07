@@ -22,6 +22,13 @@ niet als biologisch of spectraal bewijs ingevoerd. Voor toekomstige chemische
 graaffeatures zijn gereviewde evidence_assertions en gehashte bronartefacten
 nodig, met expliciete identiteitsbrug en split-/trackbeleid.
 
+De wedstrijdinferentie heeft geen netwerkverbinding met node2 of LightRAG
+nodig. ``rank_features`` draait op de runtime-kandidaatmatrix; broncontext en
+recept worden als bevroren, gehashte artefacten meegeleverd. Query-afhankelijke
+rangen worden ook voor de verborgen queries opnieuw berekend. De huidige
+snapshot bevat geen gevalideerde kandidaat-biologierelaties en voegt dus
+geen biologische prior toe.
+
 Gebruik op node2, met maximaal twee CPU-threads en de bestaande cap95-wrapper::
 
   python features.py --scores query_candidate_scores.parquet \
