@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all_modules_full_sha256_pinned",
+    "new_guard_dependency_included",
+    "hash_referenced_evidence_closure_packaged",
+    "selected_build_directory_not_mixed_with_newer_foreign_notebook",
+    "vm_package_contains_recipe_module",
+    "tampered_evidence_rejected",
+    "out_of_directory_evidence_rejected",
+    "wrong_canonical_guard_rejected"
+  ],
+  "no_vm_started": true,
+  "no_credentials_read": true,
+  "no_network": true,
+  "gpu_used": false,
+  "source_sha256": {
+    "colab_guard.py": "cefd093786a47b4dc9567c56ffcaafee14773875aa061b3ff2891d039c512dd7",
+    "bundle_contract.py": "ab66232e86d2636d1fea46b33b2fc4a3a6e57dfa496f5f03900b9a6b42555224"
+  }
+}
