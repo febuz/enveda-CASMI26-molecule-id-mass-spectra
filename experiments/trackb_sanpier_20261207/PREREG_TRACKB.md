@@ -308,3 +308,12 @@ These are timing changes only. The arms, recipes and models read are unchanged, 
   `tb_eval_strata.py`'s 5th argument. A fine-tuned config differs from its base only in training keys (checked on
   l_tims vs l_ddp_adv).
 * **No job runs twice.** The lane-c and lane-d copies are commented out.
+
+## Note: L3 resume stopped by its own watchdog (15:04 UTC per date -u)
+* **What happened.** The `tb_l3_ddp_adv_r` watchdog counted its 45-minute grace from the job start (14:17:20Z). Data
+  loading took 37 minutes under CPU load: rank 0 resumed only at 14:54:17Z. The watchdog therefore stopped L3 at
+  15:02:25Z, while epoch 21 was in progress. This was Claude's error. About 1 hour was lost; no checkpoint or read was
+  affected (epoch 20 remains the resume point).
+* **The fix.** `tb_l3_ddp_adv_r2` arms its watchdog only after both ranks have logged RESUME, or after a first new
+  checkpoint. A hang during data loading is still caught by the 3-hour NCCL timeout. `tb_l3_ddp_adv_r.sh` now execs r2,
+  so a worker retry runs the corrected logic.
