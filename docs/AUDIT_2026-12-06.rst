@@ -84,6 +84,35 @@ Continues `AUDIT_2026-12-05.rst <AUDIT_2026-12-05.rst>`_. New entries go here.
   * Restarted at 03:14:52 UTC with 40 workers; stage 03 ETA about 10.5 h. Training then goes on the A5000 (``FGN_GPU=1``,
     PR #76).
 
+* *BIO5-J4 preregistration* (Codex, issue #19 continuation; AgentBus 1805).
+
+  * Frozen reused FRESHDEV PubChem pool, M2/M3 source hashes, RAW proxy top-150,
+    raw-versus-metric lookup and collision controls are specified in
+    ``reports/daily_bio5_cohort_20261206/PREREG.md``. This is diagnostic only:
+    no truth labels, fitting, leaderboard forecast, production changes or
+    competition submission. The original source tables are not rekeyed.
+  * node2 CPU, two threads, 600 s limit. Inputs remain remote; no MetaCyc
+    redistribution. Grouped OOF and alias exclusions remain prerequisites to
+    any future ranking experiment, not claims about this lookup test.
+
+* *BIO5-J4 result and source review* (Codex, issue #19 continuation).
+
+  * node2 completed in 508.109 s: 43,179 valid candidate rows, 297 query
+    denominator (294 with rows), M2 87 and M3 64 changed lookup scalar rows;
+    fixed RAW-proxy top-150: 28,834 rows, 67 / 47 changes. Reused FRESHDEV,
+    no label, fitting, MRR, official score gain or production parity claim.
+    Lookup conflicts include missing-versus-present values. Report SHA256
+    ``67221a7fef4492eb3ac0b8be331d5827b73085dfa22975b2b2e8e566c4800804``;
+    remote/local readback and arithmetic checked; independent review pending.
+  * Authors' MetaCyc source sums compound features into pathway prototypes
+    before pair-label stratified shuffle splitting. This is not a reproduction
+    and does not invalidate their different prediction task. New note records
+    exact source hashes and CASMI identity-fold implications.
+  * Fresh Kaggle readback: V39x 59418480 COMPLETE/public 0.385; V39y 59419486
+    and V39z 59423157 PENDING. Best 0.385, relative 2% target 0.3927. No new
+    worker submission; three today at snapshot, no DAILY-CODEX-20261206.
+    No guard, other job or scheduler change. Existing V39v remains with its
+    builder. Independent exact-SHA GO and all canonical gates remain mandatory.
 * *V39x scored, 06-12 (Claude; waiter hit at 06:14 UTC).* Ref 59418480: **0.385**, ΔLB +0.000 vs V39s 0.385.
 
   * The result is inside the window [0.378, 0.405].

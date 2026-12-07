@@ -1,0 +1,79 @@
+{
+  "observed_utc": "2026-12-06T06:04:26.800167+00:00",
+  "source": "authenticated node2 Kaggle CLI submissions --page-size 200",
+  "rows": 69,
+  "best_public": 0.385,
+  "best_refs": [
+    "59387036",
+    "59219019"
+  ],
+  "relative_2pct_target": 0.3927,
+  "private_score": null,
+  "today_used_observed": 3,
+  "today_remaining_assuming_five": 2,
+  "today": [
+    {
+      "ref": "59423157",
+      "date": "2026-12-06 04:53:15.203000",
+      "description": "V39z-V39s-UltraMS: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.378-0.405",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "59419486",
+      "date": "2026-12-06 02:56:42.837000",
+      "description": "V39y: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.377-0.389",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "59418480",
+      "date": "2026-12-06 02:24:18.553000",
+      "description": "V39x-V39s-AtlasFusion: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.378-0.405",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    }
+  ],
+  "daily_codex_20261206_refs": [],
+  "v39w": {
+    "ref": "59405740",
+    "fileName": "submission.csv",
+    "date": "2026-12-05 19:34:48.870000",
+    "description": "V39w-V39s-Engine2Fusion: R+fp+own-pop (own NCBI-FTP prior), zero-trust own inputs only; diagnostic window 0.38-0.43",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.346",
+    "privateScore": ""
+  },
+  "v39l": {
+    "ref": "59358741",
+    "fileName": "submission.csv",
+    "date": "2026-12-04 18:33:09.757000",
+    "description": "V39l-V33a-VT-RawFP: R+fp+own-pop (own NCBI-FTP prior), approved external inputs (see receipt); diagnostic window 0.35-0.43",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": "0.376",
+    "privateScore": ""
+  },
+  "h2e_bal_features_sha256": "62e9a996237ceccc689a8aaf4986f4d1f9d3614030981a5bd4de615d17a83a6b",
+  "h2e_spec_features_sha256": "e27ab9e965b9ed7c4f3d1848dcf162d5c5b7d9ad8ade789f246f8a198d6761f1",
+  "h2e_bal_count": 57,
+  "h2e_spec_count": 55,
+  "bal_only": [
+    "coconut",
+    "rk"
+  ],
+  "feature_absence_is_not_independence": true,
+  "submit_own_node2_sha256": "bf1453deda73bb944ec22dc6d61970eb8d2138011d700895e6e8f0c9b51b86ae",
+  "submit_own_main_shared_sha256": "a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d",
+  "submission_guards_node2_sha256": "9ba8893dd950e7c0e65b7ef9087f6b51490766d71ab48140871fe5d1f01fdc76",
+  "submission_guards_main_shared_sha256": "c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e",
+  "submit_fusion_node2_shared_sha256": "cc7bf66943583111350f2a5df3985dcabb3bd865a21baa68b3cd035a1cd9ba76",
+  "submit_fusion_main_sha256": "a3a06741d83cd2521f3c12053f857745abaf6cb7bfa1259c586e0f5ce1793287",
+  "main_source_registry_sha256": "43f401bdcfc14bb25ba2ed552f0c797fcfde775c5f5867b7e25e4537cb823413",
+  "v33_source_registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "guard_positive_go": "Review separation and claim checks do not by themselves establish positive exact-version independent GO. Obtain it explicitly; no guard invocation in this diagnostic.",
+  "raw_csv_sha256": "3b169ba20a2a461c45dfdc7621c890a9327a912459f8109d8967a17cbadff44d",
+  "progression_rule_status": "Official progression page returned no readable text; formula retained from existing tracking.py, independently unverifiable in this snapshot."
+}
