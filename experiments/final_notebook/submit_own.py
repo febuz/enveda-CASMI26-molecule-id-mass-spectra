@@ -297,6 +297,14 @@ def main():
         output_checks = {'kernel_output_audit_complete': False}
         output_audit = {'error': f'{type(exc).__name__}: {str(exc)[:500]}'}
     checks.update(output_checks)
+    # Owner1916: all V39a* releases require matching training/runtime recipes,
+    # the full incumbent and real paired production-feature evidence.
+    from v39a_recipe_guard import check_recipe_contract
+    recipe_checks, recipe_details = check_recipe_contract(
+        folder=metadata_path.parent, build_manifest=build_manifest, metadata=meta,
+        kernel=a.kernel, version=a.version, label=a.label, notebook_sha256=nb_sha,
+        output_audit=output_audit)
+    checks.update(recipe_checks)
 
     def evaluate_contingencies(live_subs):
         bus_msgs = load_bus_messages()
@@ -333,7 +341,7 @@ def main():
                'done_report': done, 'kernel_output_audit': output_audit,
                'inputs': meta['dataset_sources'] + meta['kernel_sources'], 'submissions_today_before': len(today),
                'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,
-               'source_policy_snapshot_comparison': snapshot_policy}
+               'source_policy_snapshot_comparison': snapshot_policy, 'feature_recipe_contract': recipe_details}
         print(json.dumps(pre, indent=1, default=str))
         if not all(checks.values()):
             sys.exit('pre-checks failed (dry-run): nothing submitted')
@@ -351,7 +359,7 @@ def main():
                'done_report': done, 'kernel_output_audit': output_audit,
                'inputs': meta['dataset_sources'] + meta['kernel_sources'], 'submissions_today_before': len(today),
                'predicted_public_lb_window': [lo, hi], 'third_party_inputs': third_party_used, 'authorized_by': a.authorization, 'award_claim': False,
-               'source_policy_snapshot_comparison': snapshot_policy}
+               'source_policy_snapshot_comparison': snapshot_policy, 'feature_recipe_contract': recipe_details}
         print(json.dumps(pre, indent=1, default=str))
         if len(today) >= 5:
             sys.exit('daily limit reached: nothing submitted')
