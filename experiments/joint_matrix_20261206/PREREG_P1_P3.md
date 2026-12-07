@@ -426,3 +426,32 @@ we still want to use UltraMS … Alongside LightGBM, we also want H2O XGBoost in
   The 22:17 forecast is kept above for the record.
 * **G4 redefined.** A "test-twin" cannot target placeholder features. The LB backtest stays the only hidden-test signal;
   the G-test continues with dev panels plus the LB ladder (see docs/GTEST_2026-12-06.md).
+
+## Addendum: E1SF checkpoint and GPU inference, 7 December 2026, 01:28 UTC (date -u), before any channel-f score from the trained FraGNNet exists
+
+* **What went wrong with the registered selection.** The training config selects on `val_cos_sim_0.01_epoch/mean`.
+  * The best value of the run, 0.7260994, came at the end of "epoch 4" (global step about 10,518). Two independent
+    resumes from `time-epoch=004-step=0010504.ckpt` reproduced it to 7 digits, at 19:18 and 20:22 UTC.
+  * After the stall restart of 22:01 UTC, the run resumed from a mid-epoch time checkpoint (step 13,029, still labelled
+    epoch 4). It re-ran "epoch 4" and wrote the same file name, `model-epoch=004.ckpt`, with val 0.698. That file was then
+    replaced by `model-epoch=005` (0.704) and `model-epoch=007` (0.711).
+  * The 0.726 epoch-end checkpoint therefore no longer exists. Whether the post-resume values (0.698–0.711) reflect a
+    resume artefact or ordinary training dynamics is not separable.
+* **Rule, fixed now.**
+  * Candidates: `time-epoch=004-step=0010504.ckpt` (14 optimizer steps before the 0.726 epoch end) and the training's own
+    epoch-best checkpoint after the final epoch.
+  * Both get one validation pass on the config's own val split, in one process (`experiments/fgn_deploy_20261206/fgn_val.py`).
+  * Channel f uses the one with the higher `val_cos_sim_0.01`. That is the registered selection metric, measured on
+    FraGNNet's internal val split, never on R3DEV or FRESHDEV.
+  * One checkpoint, one read. No other checkpoint is scored on the dev panels.
+  * Copies with sha: `/media/knight2/claude-data/knight1/fgn_ckpt_keep_20261207/`.
+* **GPU inference.** The dev scores are computed on the A6000. Deploy scores would come from Kaggle CPU.
+  * Parity gate before the full run: the same 30 FRESHDEV views on CPU and GPU with the selected checkpoint.
+  * Pass requires identical availability and max |Δ score| ≤ 1e-3. On a fail, the run stops.
+* **Unchanged.** K = 20, the f definition, arm E1SF = blocks [u, s, f], the S3 legs and the add-over rule (16:09 UTC
+  addendum, `addover.py` with the registered S3 weights).
+* **Reading.** Per G1 (docs/GTEST_2026-12-06.md), a pass is a dev result only, not LB evidence. The read is reported per
+  stratum next to the registered S3.
+* **Scripts.** `gpu_queue/jobs/fgn_infer.sh` (wait for the training → val pass → parity → FRESHDEV → r3) and
+  `chain_e1sf.sh` (E1SF into `e_arms_v3`). The E1S gated frames are copied from `e_arms_v2` after a content check of
+  `views_universe.parquet`.
