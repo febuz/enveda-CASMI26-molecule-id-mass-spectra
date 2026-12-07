@@ -1,9 +1,10 @@
 {
   "builder": "gemini",
   "kernel_slug": "casmi26-v39ac-v39s-dualret-ums-atlas",
-  "notebook_sha256": "49f6458ef98e158f9ea340057cc7bebbb863183808d3d9f1886aae1004bbb271",
+  "version": 2,
+  "notebook_sha256": "b87b56677e53922e7488885aada9b353fbd393b57e5b7b105b54e6a17a6e4067",
   "enable_gpu": false,
-  "source_commit": "6060b17ed1161f8de493908de8c991d44169325a",
+  "source_commit": "bd87c5350b1194399fa1c772613c58a54b78b8cc",
   "candidate": "V39ac-V39s-DualRet-UMS-Atlas",
   "base": "V39s nb 0b50013f",
   "driver_patched_sha256": "11ba424e32e44022d29aa54452791177e87613a9463f6a0aa34be46d6c847cd5",
@@ -16,6 +17,10 @@
     "atlas_lib.py": "36c62075ec8bc80c9b5f9698a1698c8542a118c3f4d131a50d12a12825dbc711",
     "atlas_rerank.py": "6a699751cd8205e038b46bb71a0419d20799a39f9523481005d282ffc89d4a18",
     "fusion/fusion_cell.py": "e8ca1fb5579749f987559f7f13743ade990e4e2a5f43e756f282a06224802e79"
+  },
+  "feature_recipe_contract": {
+    "path": "feature_recipe_contract.json",
+    "sha256": "501985d78cc7f80727d50aa6054a1f85af351fc2a7fb407ffe7a69e9b2b696df"
   },
   "registry_path": "experiments/v39ac_dualret_20261207/kaggle/casmi26-v39ac-v39s-dualret-ums-atlas/source_registry.json",
   "registry_sha256": "21044c0131275accbb71eb103c2f2c70fbe6041ff42ee5d671b48d9df74c0d8b",
