@@ -87,6 +87,8 @@ def validate_production_release(args):
         path = (root / f['path']).resolve()
         if not path.is_relative_to(root.resolve()) or production_digest(path) != f['sha256']:
             raise ValueError('Recovery audit file integrity')
+        if f['role'] == 'legacy_comparison_input_v1':
+            continue
         if f['role'] == 'production_source_links_extension_v1':
             if not pq.read_schema(path).equals(LINK_SCHEMA, check_metadata=True):
                 raise ValueError('Source-link audit schema mismatch')
@@ -103,6 +105,22 @@ def validate_production_release(args):
             raise ValueError('False restoration claim')
         audit_paths.append(path)
     audit = pl.scan_parquet(audit_paths)
+    selection = json.loads((root / 'sources/pubchem_restore_targets.json').read_text())
+    target_path = root / 'sources/pubchem_restore_targets.parquet'
+    if production_digest(target_path) != selection['sha256']:
+        raise ValueError('Legacy comparison input hash')
+    legacy = pl.scan_parquet(target_path).select(pl.col('cid').alias('pubchem_cid'),
+        pl.col('smiles').alias('frozen_legacy_smiles'), pl.col('ik14').alias('frozen_legacy_ik14'))
+    if legacy.select(pl.len()).collect(engine='streaming').item() != selection['rows']:
+        raise ValueError('Frozen legacy selection count')
+    if legacy.select('pubchem_cid').unique().select(pl.len()).collect(engine='streaming').item() != selection['rows']:
+        raise ValueError('Duplicate legacy CID')
+    if audit.select('pubchem_cid').join(legacy.select('pubchem_cid'), on='pubchem_cid', how='anti').select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Recovery CID outside frozen legacy selection')
+    joined = audit.select('pubchem_cid', 'legacy_smiles', 'legacy_ik14').join(legacy, on='pubchem_cid')
+    if joined.filter(~pl.col('legacy_smiles').eq_missing(pl.col('frozen_legacy_smiles')) |
+                     ~pl.col('legacy_ik14').eq_missing(pl.col('frozen_legacy_ik14'))).select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Recovery changed the frozen legacy comparison structure')
     links = pl.scan_parquet(link_paths)
     if links.select(pl.len()).collect(engine='streaming').item() != counts['source_records']:
         raise ValueError('Source disposition audit coverage mismatch')

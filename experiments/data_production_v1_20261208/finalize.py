@@ -52,7 +52,7 @@ def finalize_production(args):
         descriptor = dict(path=str(path.relative_to(output)), sha256=production_digest(path), rows=len(rows))
         manifest['tables'].setdefault(table, []).append(descriptor)
 
-    controls = {k: [] for k in ('source_registry', 'artifacts', 'lineage_runs', 'feature_definitions')}
+    controls = {k: [] for k in ('source_registry', 'artifacts', 'lineage_runs', 'feature_definitions', 'lineage_inputs')}
     for source, binding in bindings.items():
         source_id = production_hash(['source/v1', source, binding['source_sha256']])
         artifact_id = production_hash(['artifact/v1', binding['source_sha256']])
@@ -66,11 +66,32 @@ def finalize_production(args):
         controls['artifacts'].append(dict(artifact_id=artifact_id, release_id=None, uri=SOURCES[source]['uri'],
             sha256=binding['source_sha256'], bytes=binding['source_bytes'], format='zip' if source == 'coconut' else 'gzip_tsv',
             row_count=None, producing_run_id=None))
+        controls['lineage_inputs'].append(dict(lineage_id=binding['lineage_id'], artifact_id=artifact_id, role='original_structure_export'))
         controls['lineage_runs'].append(dict(lineage_id=binding['lineage_id'], code_commit=args.code_commit,
             code_sha256=binding['code_sha256'], config_sha256=production_hash(binding['config']),
             environment_sha256=production_hash({'rdkit': binding['rdkit'], 'python': sys.version,
                 'polars': pl.__version__, 'pyarrow': pa.__version__}), machine_id='node2-CPU',
             started_utc=dt.datetime.fromisoformat(binding['started_utc']), completed_utc=stamp, status='complete'))
+    selection = json.loads((root / 'sources/pubchem_restore_targets.json').read_text())
+    for name in ('pubchem_restore_targets.parquet', 'pubchem_restore_targets.json'):
+        original = root / 'sources' / name
+        digest = production_digest(original)
+        if name.endswith('.parquet') and digest != selection['sha256']:
+            raise ValueError('Frozen legacy comparison input changed')
+        relative = 'sources/' + name
+        target = output / relative
+        target.parent.mkdir(exist_ok=True)
+        if not target.exists():
+            os.link(original, target)
+        artifact_id = production_hash(['artifact/v1', digest])
+        controls['artifacts'].append(dict(artifact_id=artifact_id, release_id=None,
+            uri='package://control/' + relative, sha256=digest, bytes=original.stat().st_size,
+            format='parquet' if name.endswith('.parquet') else 'json',
+            row_count=selection['rows'] if name.endswith('.parquet') else None, producing_run_id=None))
+        controls['lineage_inputs'].append(dict(lineage_id=bindings['pubchem']['lineage_id'],
+            artifact_id=artifact_id, role='frozen_legacy_comparison_input'))
+        manifest['files'].append(dict(path=relative, sha256=digest, role='legacy_comparison_input_v1'))
+    manifest['packaging_code_sha256'] = production_digest(__file__)
     for chiral, profile in FP_CONFIGS:
         controls['feature_definitions'].append(dict(feature_definition_id=production_hash([profile, rdBase.rdkitVersion]),
             name=profile, version='1', input_scope='structure', config_json=json.dumps(dict(radius=2, bits=4096,
