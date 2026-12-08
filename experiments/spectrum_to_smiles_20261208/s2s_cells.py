@@ -16,8 +16,9 @@ DATASETS = {
                 '97 columns (features, the 5-ranker e5 score, `baseline`, `label`); the node2 copy also has label-derived '
                 'truth_* columns, which this fold-safe copy leaves out.',
         'regenerate': [
-            'experiments/spectrum_to_smiles_20261208/generators/prepare_e5_full.py (copy of node2 joint_matrix_20261206/'
-            'prepare_e5_full.py, sha256 7940003d...): `python3 prepare_e5_full.py --out e5full` on node2, CPU, resumable per part',
+            'experiments/spectrum_to_smiles_20261208/generators/prepare_e5_full.py delegates to the canonical '
+            'joint_matrix_20261206/prepare_e5_full.py with #134 score quarantine; use a fresh --out on node2. '
+            'Historical manifest 7940003d describes the old recipe, not authorization for new sidecar scores',
             'its inputs: the r3 harness panels (node2 runs/r3/src/harness_t9.py, panels p00-p07) and s1v7 FRESHDEV panels; '
             'rankers develuse/casmi26-audit-v4-analysis, develuse/casmi26-h2e-rkfix, develuse/casmi26-h2g-regularized-ranker, '
             'develuse/casmi26-fragment-ablation-and-audit; priors develuse/casmi26-own-prior-fast (own PubChem rebuild, '

@@ -182,7 +182,7 @@ else:
     PATH = "/media/knight2/claude-data/knight1/joint_matrix_20261206/e5full/r3_p00.parquet"
     META = {"_group", "key", "cls", "mid", "catv", "cond", "cohort", "cand_key", "label",
             "draw", "n_cand", "n_spectra", "baseline"}
-    TOK = ("truth_", "inchikey", "cand_key", "cohort", "label")
+    TOK = ("truth_", "inchikey", "cand_key", "cohort", "label", "cas9")
     NUMERIC = (ST.ByteType, ST.ShortType, ST.IntegerType, ST.LongType, ST.FloatType, ST.DoubleType, ST.DecimalType)
 
     @F.udf(returnType=ST.IntegerType())
