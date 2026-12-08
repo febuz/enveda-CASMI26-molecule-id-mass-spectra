@@ -394,3 +394,59 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     16:12Z (best epoch 37, diagnostic MRR25 0.749). L2_s3 try 3 ended by a signal at 14:55Z; its follow-up s3_r is the job
     that now waits.
   * **Submissions.** TB-531 (59537462) and TB-531-fix (59546601) were still PENDING at 16:47Z.
+
+V39ag line after the A5000 run (Claude; times from date -u, commit times or the logs)
+-------------------------------------------------------------------------------------
+* **16:55:39Z, A5000 "nofix" run DONE (rc 0, 260 s; nb 4a5ccff7).**
+  * Features: 65 BASE; expansion 1,460, of which shadow pruning kept 211.
+  * OOF wcomp: incumbent 0.508 → ensemble 0.581; fused (rank-1 lock + model order, chosen on OOF) 0.542.
+  * FRESHDEV class2/3: fused +0.025 [0.019, 0.031]. Gate 3 passes.
+  * Report: experiments/v39ag_gpu_top100_20261208/report_a5000_nofix.json.
+* **Models and submission notebook.**
+  * Private dataset develuse/casmi26-v39ag-models created (command finished 16:59:16Z).
+  * Notebook casmi26-v39ag-top100-fx-gpu: 24 cells, nb 9ea667b8, spec d9713067. End-to-end on the v39aa_v2 production
+    dump: 65/65 features present, 40,000 rows, incumbent top-1 kept 400/400.
+  * Commits b27825e and f0efb8f, 17:01Z.
+* **Bus #2170 contains the word "fail"** ("on a hidden-test failure it falls back").
+  * The guard counts only posts by *other* agents made *after* a claim (submission_guards.check_bus_claim), so #2170 has
+    no effect.
+  * My bus posts now abort when a guard word matches.
+* **Owner "go" (before 17:06:13Z).** Read as: continue the V39ag path. The live GO will be asked with the leak check and
+  the parity statement attached.
+* **Class-3 leak check for the 65 features (no model fit; class3_leak_check.py, 3.50 M rows).**
+  * Library membership is clean. For class-3 truths, `library`, `dmax`, `emax`, `n_hit*`, `top1cnt` and the margins are
+    > 0 in 0% of groups, the test-time state of a novel compound. `coconut` is 0 as well.
+  * Residual: descriptors (logp, tpsa, hba) separate class-3 truths from PubChem rows somewhat more than class-2
+    truths from catalogue rows.
+  * The pop_e1 source test flags 728 of 1,457 class-3 truths and 0 of 3.50 M other rows. V39ag uses none of `pop`,
+    `parent_pop` and `pc_*`.
+* **V39ah design** (PREREG addendum 17:23 UTC, commit 8ef9107).
+  * 79 features: the 65 V39ag features, the 4 previously degenerate ones, and the ported `rep_*`, `pop`, `parent_pop`,
+    `pc_pop`, `fp_density_gap` and `grp_dmax_max`.
+  * Class-3 training correction, measured: pop_e1 = truth_pc_pop (73.4%) or truth_parent_pop − 1 (26.6%).
+  * No driver patch.
+  * Research notebook built (`--class3-fix`, nb e76fa86a). It is not run yet: GPU1 is held by s3_r and then
+    tb_cv5_f0_ddp, and both Kaggle slots are QUEUED.
+* **Owner request "werk 15 voorbeelden met veel stappen uit per klasse en per rubricatie"** (received between 17:23:37Z
+  and 17:36:48Z).
+  * Output: experiments/v39ag_gpu_top100_20261208/worked_examples/V39AG_WORKED_EXAMPLES.md, with 203 worked examples.
+    Every cell has 15, except D in class 1 (1 group exists) and D in class 2 (7).
+  * Each example has 9 steps.
+  * Rubrics: A improved / B unchanged / C worsened / D beyond the top-100 cut / E not in the pool. Selection: sha256 order.
+  * Out-of-fold, inference only, on node2 CPU.
+  * The OOF reads rebuilt from the saved models match report.json exactly (difference 0.0000). This also confirms the
+    submission notebook's loading path.
+  * Net ΔMRR per class: class 1 −0.0005, class 2 +0.0063, class 3 +0.0606.
+  * Truth not in the pool: 11.1% / 7.4% / 19.5% of class 1 / 2 / 3 groups.
+* **Kaggle at 17:36:48Z.**
+  * develuse/v39ag-fx-research v1 and finalist-1-safe-060 are both still QUEUED.
+  * The GPU quota is not the limit: 22,254 s of 75,600 s used (quotaRefreshTime 12-12).
+  * TB-531-sanpier-repro (59537462) has scored 0.531. TB-531-fix-extlib (59546601) is PENDING.
+  * Research v1 (all features) is leak-inflated by the class-3 finding; its models are not used. It holds one of the two
+    GPU sessions. Whether to cancel it is the owner's decision (rule: never cancel).
+* **Corrections.**
+  * Time labels: the PREREG addenda first said "17:05 UTC" and "17:35 UTC". They were committed at 17:01:28Z and
+    17:23:37Z; the headings now carry the commit times.
+  * Comparison: V39ba applied V39af to V39ac v2 cells 0–5, i.e. the V39s driver plus the dump, without cell 6
+    (UMS/Atlas). Its base is therefore V39s (0.385), not V39ac v2 (0.383): V39ba 0.373 is −0.012 against its base.
+  * V39ag uses the same cells 0–5, so its forecast (0.375–0.395) is centred on the V39s base, 0.385.

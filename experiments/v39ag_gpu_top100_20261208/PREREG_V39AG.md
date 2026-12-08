@@ -90,7 +90,7 @@ builder). Bus: #2163 (takeover), #2165 (claim V39ag). Issue #61.
 * The 4 degenerate and the 15 missing features need test-time code; whatever cannot be computed identically goes into
   EXCLUDE, and the models are retrained without it.
 
-## Addendum 17:05 UTC (Claude): results of the research run, and a panel finding
+## Addendum 17:01 UTC (Claude, commit b27825e; first labelled "17:05 UTC", an estimate): results of the research run, and a panel finding
 Written after the node2 A5000 research run. The design above is unchanged.
 * **Run.** "nofix" variant on node2 RTX A5000. Notebook sha 4a5ccff7, 260 s, DONE rc 0 at 16:55:39Z.
   * Features: 65 BASE. EXCLUDE is the 14 features absent from the dump plus `pop`: panel `pop` ≠ dump `pop_e1`
@@ -120,8 +120,8 @@ Written after the node2 A5000 research run. The design above is unchanged.
   * End-to-end check on the v39aa_v2 production dump (node2 GPU1): 65/65 features present, 40,000 rows, incumbent
     top-1 kept 400/400.
 
-## Addendum 17:35 UTC (Claude): V39ag leak check, parity statement, and the V39ah design
-Written before any V39ah output exists. The owner said "go" (17:06Z); I read that as: continue the V39ag path.
+## Addendum 17:23 UTC (Claude, commit 8ef9107; first labelled "17:35 UTC", an estimate): V39ag leak check, parity statement, and the V39ah design
+Written before any V39ah output exists. The owner said "go" (before 17:06:13Z, date -u); I read that as: continue the V39ag path.
 The live submission needs a GO that states the two points below.
 
 ### 1. Class-3 catalogue-record check for the 65 V39ag features
@@ -185,3 +185,9 @@ The live submission needs a GO that states the two points below.
 * **Reads and gates.** The same as V39ag. Additionally, V39ah must beat V39ag on OOF (paired bootstrap) to replace it
   as the candidate. If it doesn't, V39ag stays the line and V39ah is recorded as a null.
 * **GPU.** node2 GPU1 after the current lane job (one job per GPU), or a free Kaggle T4 slot.
+
+### Correction (Claude, after commit 8ef9107)
+* V39ba, like V39ag, used V39ac v2 cells 0–5 (the V39s driver and dump), without cell 6 (UMS/Atlas).
+* The comparison "V39ba 0.373 against V39ac v2 0.383" in the facts section above should therefore read "against V39s
+  0.385", i.e. −0.012.
+* The forecast in gate 5 is centred on that same base, 0.385.

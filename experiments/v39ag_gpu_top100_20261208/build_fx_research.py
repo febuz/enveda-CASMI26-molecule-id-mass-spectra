@@ -30,7 +30,7 @@ def code(s):
     return {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': s.strip('\n').splitlines(True)}
 
 
-def cells(exclude, degenerate, fx_src):
+def cells(exclude, degenerate, fx_src, class3_fix=False, tag='v39ag'):
     fx_sha = hashlib.sha256(fx_src.encode()).hexdigest()
     C = []
     C.append(md('''
@@ -39,7 +39,11 @@ Owner 08-12-2026: continue the line from V39af (next letter V39ag); rank 100, no
 features; feature expansion with higher-order moments and multiplications (no divisions), triple interactions and panel
 data research. This notebook trains and reads on the e5full panels only. It makes no submission; the V39ag submission
 notebook loads the models it saves. Pre-registration: experiments/v39ag_gpu_top100_20261208/PREREG_V39AG.md.
-'''))
+''' + ('''
+**V39ah (class-3 fix):** the ported features pop, parent_pop and pc_pop are corrected on class-3 truth rows before any
+use. Those rows are the truth's catalogue record in the panels; at test time a novel truth arrives through PubChem or
+expansion. The channel comes from pop_e1, which HX-00 already set test-like (PREREG addendum 17:23 UTC, commit 8ef9107).
+''' if class3_fix else '')))
     C.append(code(f'''
 import hashlib, json, os, subprocess, sys, time
 from itertools import combinations
@@ -55,10 +59,11 @@ TOK = ('truth_', 'inchikey', 'cand_key', 'cohort', 'label')
 EXCLUDE = {sorted(exclude)!r}            # panel features the test-time dump cannot compute identically
 DEGENERATE = {sorted(degenerate)!r}      # constant in the production dump while they vary in the panels
 N_INTER = 16                             # base features for pair and triple products
+CLASS3_FIX = {class3_fix!r}                    # V39ah: test-like pop / parent_pop / pc_pop on class-3 truth rows
 MIN_KEEP, MAX_KEEP, SHADOW_PCT = 48, 600, 90.0
 E5 = next(p.parent for p in Path('/kaggle/input').rglob('r3_p00.parquet'))
 OUT = Path('/kaggle/working/v39ag_fx'); OUT.mkdir(parents=True, exist_ok=True)
-REPORT = {{'k': K, 'nfold': NFOLD, 'salt': SALT, 'exclude': EXCLUDE, 'degenerate': DEGENERATE, 'n_inter': N_INTER}}
+REPORT = {{'k': K, 'nfold': NFOLD, 'salt': SALT, 'exclude': EXCLUDE, 'degenerate': DEGENERATE, 'n_inter': N_INTER, 'class3_fix': CLASS3_FIX, 'tag': {tag!r}}}
 def log(**kw):
     kw['t'] = round(time.monotonic() - T0, 1); print(json.dumps(kw, default=str), flush=True)
 '''))
@@ -77,10 +82,35 @@ ALLF = [c for c in pl.read_parquet_schema(r3[0]) if c not in META and not any(t 
 BASE = [c for c in ALLF if c not in EXCLUDE and c not in DEGENERATE]
 REPORT['features'] = dict(panel=len(ALLF), base=len(BASE), base_list=BASE)
 
+FIXCOLS = ['truth_pc_pop', 'truth_parent_pop'] if CLASS3_FIX else []
+REPORT['class3_fix_counts'] = {}
+
+def class3_fix(d, name):
+    """Class-3 truth rows: pop -> 0; the pop_e1 channel (set test-like by HX-00) picks parent_pop or pc_pop."""
+    e = 1e-6
+    c3t = (pl.col('cls') == 'class3') & (pl.col('label') > 0)
+    via_exp = c3t & ((pl.col('pop_e1') - (pl.col('truth_parent_pop') - 1.0)).abs() < e)
+    via_pc = c3t & ~via_exp & ((pl.col('pop_e1') - pl.col('truth_pc_pop')).abs() < e)
+    def unexplained(src_pc):
+        return ~(((pl.col('pop_e1') - pl.col('pop')).abs() < e) | ((pl.col('pop_e1') - (pl.col('parent_pop') - 1.0)).abs() < e)
+                 | (src_pc & ((pl.col('pop_e1') - pl.col('pc_pop')).abs() < e)))
+    n = d.select(c3t.sum().alias('c3_truths'), via_exp.sum().alias('via_expansion'), via_pc.sum().alias('via_pubchem'),
+                 unexplained(pl.col('pc_rank') > 0).sum().alias('unexplained_before')).row(0, named=True)
+    assert n['c3_truths'] == n['via_expansion'] + n['via_pubchem'], ('class-3 truth without a pop_e1 channel', name, n)
+    d = d.with_columns(pl.when(c3t).then(0.0).otherwise(pl.col('pop')).alias('pop'),
+                       pl.when(via_exp).then(pl.col('truth_parent_pop')).when(c3t).then(0.0).otherwise(pl.col('parent_pop')).alias('parent_pop'),
+                       pl.when(via_pc).then(pl.col('truth_pc_pop')).when(c3t).then(0.0).otherwise(pl.col('pc_pop')).alias('pc_pop'))
+    n['unexplained_after'] = int(d.select(unexplained((pl.col('pc_rank') > 0) | via_pc).sum()).item())
+    assert n['unexplained_after'] == 0, ('pop_e1 source test still fires after the class-3 fix', name, n)
+    REPORT['class3_fix_counts'][name] = {k: int(v) for k, v in n.items()}
+    return d.drop(FIXCOLS)
+
 def load(files, cohorts):
     out = []
     for f in files:
-        d = pl.read_parquet(f, columns=['_group', 'key', 'cls', 'cohort', 'cand_key', 'label', 'baseline'] + ALLF)
+        d = pl.read_parquet(f, columns=['_group', 'key', 'cls', 'cohort', 'cand_key', 'label', 'baseline'] + ALLF + FIXCOLS)
+        if CLASS3_FIX:
+            d = class3_fix(d, f.stem)
         d = d.filter(pl.col('cohort').is_in(cohorts))
         out.append(d.with_columns((pl.lit(f.stem + '_') + pl.col('_group').cast(pl.Utf8)).alias('qgroup')))
     d = pl.concat(out, how='vertical_relaxed')
@@ -100,7 +130,7 @@ def coverage(d):
 REPORT['coverage'] = dict(r3=coverage(R3), freshdev=coverage(FH))
 R3K = R3.filter(pl.col('brank') <= K); FHK = FH.filter(pl.col('brank') <= K)
 del R3, FH
-log(stage='panels', r3_rows=R3K.height, fresh_rows=FHK.height, base=len(BASE), coverage=REPORT['coverage'])
+log(stage='panels', r3_rows=R3K.height, fresh_rows=FHK.height, base=len(BASE), coverage=REPORT['coverage'], class3_fix=REPORT['class3_fix_counts'])
 '''))
     C.append(md('## 2. Identity folds (one identity never spans two folds; FRESHDEV stays out)'))
     C.append(code('''
@@ -381,20 +411,22 @@ def main():
     ap.add_argument('--exclude', default='')
     ap.add_argument('--degenerate', default='emargin,dmargin,st_emax_gap,st_dmax_gap')
     ap.add_argument('--out', default='')
+    ap.add_argument('--class3-fix', action='store_true', help='V39ah: correct pop / parent_pop / pc_pop on class-3 truth rows')
+    ap.add_argument('--tag', default='v39ag')
     a = ap.parse_args()
     ex = [x for x in a.exclude.split(',') if x]; dg = [x for x in a.degenerate.split(',') if x]
     fx_src = (HERE / 'fx.py').read_text()
-    nb = {'cells': cells(ex, dg, fx_src), 'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
+    nb = {'cells': cells(ex, dg, fx_src, a.class3_fix, a.tag), 'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
           'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5}
-    out = Path(a.out) if a.out else HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out) if a.out else HERE / 'kaggle' / f'casmi26-{a.tag}-fx-research'; out.mkdir(parents=True, exist_ok=True)
     b = (json.dumps(nb, indent=1) + '\n').encode(); (out / 'notebook.ipynb').write_bytes(b)
-    meta = dict(id='develuse/v39ag-fx-research', title='V39ag FX research', code_file='notebook.ipynb', language='python', kernel_type='notebook',
+    meta = dict(id=f'develuse/{a.tag}-fx-research', title=f'{a.tag[0].upper()}{a.tag[1:]} FX research', code_file='notebook.ipynb', language='python', kernel_type='notebook',
                 is_private=True, enable_gpu=True, enable_tpu=False, enable_internet=False, dataset_sources=[DATASET],
                 competition_sources=[], kernel_sources=[], model_sources=[])
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     n_code = sum(c['cell_type'] == 'code' for c in nb['cells'])
     print(json.dumps(dict(status='BUILT', notebook_sha256=hashlib.sha256(b).hexdigest(), cells=len(nb['cells']), code_cells=n_code,
-                          exclude=ex, degenerate=dg)))
+                          exclude=ex, degenerate=dg, class3_fix=a.class3_fix, tag=a.tag)))
 
 
 if __name__ == '__main__':
