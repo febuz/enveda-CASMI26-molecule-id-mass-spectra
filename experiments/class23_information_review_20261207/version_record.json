@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-07.class23-information-review-cpu",
+  "model": "Read-only rich-representation and canonical-exclusion review",
+  "status": "REVIEW_COMPLETE_WITH_FOLLOWUPS",
+  "code_sha256": "1134bbcf7c75a03cccb3e6b4d05fc9366d93bdb73adbd26c25571609b7226254",
+  "dataset_version": "R3TRAIN1200/R3DEV300/FRESHDEV300 raw keys;1799metric identities",
+  "validation_protocol": "Read-only source metadata and exact-smiles lower-bound audit; independent exact-cell source review of V39aa v2; no model quality trial",
+  "node2_cpu_tested": true,
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "gpu_used": false,
+  "notes": "92numeric fields preserved but cand_smiles absent from E5 persisted table.127r3/20FRESHDEV group-key mismatches;0 exact-smiles self survivors;1 canonical alias pair withinR3DEV,0 canonical cross-cohort overlap. V39aa source cells match3bac3191; placeholder execution is not hidden-quality evidence. No submission or model promotion."
+}

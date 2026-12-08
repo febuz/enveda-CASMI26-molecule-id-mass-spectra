@@ -1,0 +1,133 @@
+{
+  "status": "COMPLETE_EXPLORATORY_REUSED_DEV_NOT_PRODUCTION",
+  "by_policy_class": {
+    "unfiltered": {
+      "class2": {
+        "queries": 300,
+        "rr25": 0.07960787477056827,
+        "top1": 0.016666666666666666,
+        "top5": 0.15666666666666668,
+        "top25": 0.29,
+        "in_pool": 0.91,
+        "conditional_rr25": 0.08748118106655854,
+        "missing_channel": 6
+      },
+      "class3": {
+        "queries": 300,
+        "rr25": 0.07602057318326669,
+        "top1": 0.016666666666666666,
+        "top5": 0.15,
+        "top25": 0.27666666666666667,
+        "in_pool": 0.8266666666666667,
+        "conditional_rr25": 0.0919603707862097,
+        "missing_channel": 6
+      }
+    },
+    "mode": {
+      "class2": {
+        "queries": 300,
+        "rr25": 0.08478495324764673,
+        "top1": 0.02,
+        "top5": 0.16,
+        "top25": 0.31,
+        "in_pool": 0.91,
+        "conditional_rr25": 0.0931702782941173,
+        "missing_channel": 6
+      },
+      "class3": {
+        "queries": 300,
+        "rr25": 0.0808405088032023,
+        "top1": 0.02,
+        "top5": 0.15,
+        "top25": 0.2966666666666667,
+        "in_pool": 0.8266666666666667,
+        "conditional_rr25": 0.09779093806838988,
+        "missing_channel": 6
+      }
+    },
+    "mode_adduct": {
+      "class2": {
+        "queries": 300,
+        "rr25": 0.09833108537638756,
+        "top1": 0.03666666666666667,
+        "top5": 0.17666666666666667,
+        "top25": 0.32666666666666666,
+        "in_pool": 0.91,
+        "conditional_rr25": 0.10805613777625007,
+        "missing_channel": 6
+      },
+      "class3": {
+        "queries": 300,
+        "rr25": 0.09146997426527645,
+        "top1": 0.03333333333333333,
+        "top5": 0.16333333333333333,
+        "top25": 0.30666666666666664,
+        "in_pool": 0.8266666666666667,
+        "conditional_rr25": 0.11064916241767313,
+        "missing_channel": 6
+      }
+    }
+  },
+  "primary": {
+    "M1_minus_B0_macro_delta": 0.004998507048507038,
+    "class_deltas": {
+      "class2": 0.005177078477078462,
+      "class3": 0.004819935619935614
+    },
+    "ci95": [
+      -0.001249716729850244,
+      0.01152567873217254
+    ],
+    "identity_clusters": 300,
+    "bootstrap_seed": 391207,
+    "screen_gate_pass": false,
+    "promotion_allowed": false,
+    "reused_DEV": true
+  },
+  "pool_rows_before": 537821,
+  "pool_rows_after": 537787,
+  "old_label_disagreements": 2,
+  "library_rows_before": 1016866,
+  "library_rows_after": 1012859,
+  "excluded_DEV_metric_keys": 999,
+  "seconds": 1245.6626955230022,
+  "gpu_used": false,
+  "pandas_imported": false,
+  "fingerprint_roundtrip_repairs": {
+    "ZLLNOOJGQMZKBK": "canonical_smiles_roundtrip_failed",
+    "DDFMIWDLCDRFPY": "canonical_smiles_roundtrip_failed",
+    "UQDGXHLCJWQMCA": "canonical_smiles_roundtrip_failed",
+    "FMVVIULXJIZBQJ": "canonical_smiles_roundtrip_failed",
+    "GCQZFZUOKZJHPW": "canonical_smiles_roundtrip_failed",
+    "JMEBKQDUJFAMHV": "canonical_smiles_roundtrip_failed"
+  },
+  "metric_fingerprint_sha256": "af660901ea54abc23a63417d922a5622b50995109e50d7c9b5cfb9250618d0a2",
+  "source_sha256": "5b377c708f9e0e864904be51ca170e9688b685aa66654133c0aed0227f0658b8",
+  "context_guard_sha256": "9c84000c057e659b3f083d970654483a34863a168bd9293705b77a9d75ed70d2",
+  "crosswalk_receipt_sha256": "56e4ca853355ba8efe02db81fd93ce8c220835af05cf150ca20ad583d38dcb43",
+  "manifest_sha256": "7f1b08dcdec029f457c08e7d27330205aef6362285eceb4f5f9d131b43d521fd",
+  "library_receipt_sha256": "b0175a773286bc8ca78883b7133039082d9db1a0b846f292e4d42c07b7b41920",
+  "embedding_source_sha256": {
+    "ES_0_1270000.npy": "193aa878f096f7e985686d2a339473d1204cd4b6337d3e1a80c200ae785da37c",
+    "OKS_0_1270000.npy": "dd83b366338e7394208cd4612b50b36fb245cbaa4e1beae56026d079671a2a5d",
+    "ES_1270000_2539608.npy": "cd57b8f0e173048fd5d2fc1aab71165ae49d81af5e312193c1a6b4174bacb638",
+    "OKS_1270000_2539608.npy": "6b8edc5841c5ad7f6f215bfbbc27ce5e43a56988ebb0794bddd22dc8243ac1dc"
+  },
+  "embedding_receipts": {
+    "DONES_0_1270000.json": "b28628e25fda36453489b0f58c732011c9f40184a5f317a18fa9c3e4ab95d19e",
+    "DONES_1270000_2539608.json": "6427a202cb29994eac8fc11a1a5e509b9eef80741547e475169cbcb2f3708580"
+  },
+  "artifact_sha256": {
+    "rich_candidate_sidecar.parquet": "e7ed99c32640d1f04ddd34a3af07394ec68797cc58dbf1ded1b6ad690509e08c",
+    "per_query.parquet": "9663656a0c0a31223ac678ffd095eca15cd03c3369907505bbdb3a51e6ae7cfb"
+  },
+  "limitations": [
+    "reused DEV",
+    "fold-wide stricter exclusions",
+    "canonical FP shared basis",
+    "standalone Search only",
+    "not scaffold/catalog blind",
+    "no calibrated E1S reuse",
+    "no official score"
+  ]
+}

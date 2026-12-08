@@ -1,0 +1,94 @@
+{
+  "input_sha256": {
+    "candidates": "312cca451a5a60f0fc5cccfac9e7c96693bbcb6c3ac9400ea08f944cdb3d9df1",
+    "m2": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+    "queries": "e72b7ded1825f4e06c1e18d2a29f04ad16deff9294701f988679d6df4bf17bb9"
+  },
+  "no_labels_or_model_fitting": true,
+  "official_submission": false,
+  "pandas_available": false,
+  "pandas_imported": false,
+  "polars": "1.33.1",
+  "rdkit": "2026.03.3",
+  "runtime_seconds": 508.1090261669997,
+  "scope": "reused FRESHDEV PubChem pool; RAW top150 proxy, not production parity",
+  "script_sha256": "434ad91a863acb494b349fc26c61dfbb2a7336e6c57315ab07dee2f5d606e9ad",
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "summary": {
+    "all": {
+      "all_query_denominator": 297,
+      "groups_with_rows": 294,
+      "groups_with_valid": 294,
+      "groups_without_rows": 3,
+      "groups_without_valid_structure": 3,
+      "invalid_rows": 0,
+      "metric_alias_groups_multiple_raw_keys": 678,
+      "metric_keys": 40885,
+      "raw_keys": 41690,
+      "rows": 43179,
+      "smiles": 41690,
+      "tables": {
+        "m2": {
+          "affected_queries": 31,
+          "alias_groups_with_conflicting_raw_annotations": 54,
+          "changed_scalars": 87,
+          "gained_hits": 103,
+          "lost_hits": 7,
+          "metric_hits": 395,
+          "raw_hits": 299,
+          "weighted_signed_delta_mean_per_valid_row": 0.00020273211368295404
+        },
+        "m3": {
+          "affected_queries": 23,
+          "alias_groups_with_conflicting_raw_annotations": 33,
+          "changed_scalars": 64,
+          "gained_hits": 60,
+          "lost_hits": 3,
+          "metric_hits": 254,
+          "raw_hits": 197,
+          "weighted_signed_delta_mean_per_valid_row": 0.0002066535738291827
+        }
+      },
+      "unchanged_key_controls": 40929,
+      "valid_rows": 43179
+    },
+    "top150": {
+      "all_query_denominator": 297,
+      "groups_with_rows": 294,
+      "groups_with_valid": 294,
+      "groups_without_rows": 3,
+      "groups_without_valid_structure": 3,
+      "invalid_rows": 0,
+      "metric_alias_groups_multiple_raw_keys": 441,
+      "metric_keys": 27464,
+      "raw_keys": 27985,
+      "rows": 28834,
+      "smiles": 27985,
+      "tables": {
+        "m2": {
+          "affected_queries": 28,
+          "alias_groups_with_conflicting_raw_annotations": 43,
+          "changed_scalars": 67,
+          "gained_hits": 77,
+          "lost_hits": 7,
+          "metric_hits": 352,
+          "raw_hits": 282,
+          "weighted_signed_delta_mean_per_valid_row": 0.0002212331942306193
+        },
+        "m3": {
+          "affected_queries": 19,
+          "alias_groups_with_conflicting_raw_annotations": 25,
+          "changed_scalars": 47,
+          "gained_hits": 43,
+          "lost_hits": 3,
+          "metric_hits": 230,
+          "raw_hits": 190,
+          "weighted_signed_delta_mean_per_valid_row": 0.0002230136445737967
+        }
+      },
+      "unchanged_key_controls": 27275,
+      "valid_rows": 28834
+    }
+  }
+}

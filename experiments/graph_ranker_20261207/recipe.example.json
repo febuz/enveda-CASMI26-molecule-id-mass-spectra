@@ -1,0 +1,15 @@
+{
+  "status": "research example; bind actual checkpoint IDs before experiments",
+  "model_families": {
+    "fpnet_seed1": "fpnet",
+    "fpnet_seed2": "fpnet",
+    "ultrams": "ultrams",
+    "dreams": "dreams",
+    "iceberg": "forward"
+  },
+  "interactions": [
+    ["fpnet", "forward"],
+    ["ultrams", "dreams"],
+    ["fpnet", "forward", "ultrams"]
+  ]
+}

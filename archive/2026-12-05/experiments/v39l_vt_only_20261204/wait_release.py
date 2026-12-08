@@ -8,7 +8,7 @@ BASE=Path(__file__).resolve().parent;REPORT=ROOT/'reports/v39l_vt_only_20261204'
 sha='71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf'
 assert hashlib.sha256((BASE/'kaggle/casmi26-v39l-v33a-vt-only/notebook.ipynb').read_bytes()).hexdigest()==sha
 os.environ['KAGGLE_API_TOKEN']=(Path.home()/'.kaggle/access_token').read_text().strip();api=KaggleApi();api.authenticate()
-spec=importlib.util.spec_from_file_location('sg',Path.home()/'Documents/CASMI2026/experiments/final_notebook/submission_guards.py');sg=importlib.util.module_from_spec(spec);spec.loader.exec_module(sg)
+spec=importlib.util.spec_from_file_location('sg',Path.home()/'Kaggle/CASMI/CASMI2026/experiments/final_notebook/submission_guards.py');sg=importlib.util.module_from_spec(spec);spec.loader.exec_module(sg)
 start=time.monotonic();last=None;downloaded=False;asked=False
 while time.monotonic()-start<10800:
  status=str(api.kernels_status('develuse/casmi26-v39l-v33a-vt-only').status).split('.')[-1]

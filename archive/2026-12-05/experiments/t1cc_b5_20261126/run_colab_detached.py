@@ -9,7 +9,7 @@ SPLIT = sys.argv[1]; CAP = sys.argv[2] if len(sys.argv) > 2 else '300'
 WORKER = os.environ.get('WORKER', 'worker_t1cc.py'); EXTRA_UP = [x for x in os.environ.get('UPLOAD', '').split(',') if x]
 DOWNS = [x for x in os.environ.get('DOWNLOADS', '').split(',') if x]
 C = [str(Path.home()/'.local/bin/colab'), '--auth=oauth2']
-R = Path.home()/'Documents/CASMI2026'; OUT = R/f"reports/t1cc_b5_20261126/colab_{os.environ.get('TAG', SPLIT)}_cap{CAP}"; OUT.mkdir(parents=True, exist_ok=True)
+R = Path.home()/'Kaggle/CASMI/CASMI2026'; OUT = R/f"reports/t1cc_b5_20261126/colab_{os.environ.get('TAG', SPLIT)}_cap{CAP}"; OUT.mkdir(parents=True, exist_ok=True)
 CFG = OUT/'colab_session_state.json'; SESS = f"claude-t1cc-{SPLIT.lower()}-{time.strftime('%H%M%S', time.gmtime())}"
 
 

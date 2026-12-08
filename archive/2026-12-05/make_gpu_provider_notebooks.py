@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json
 ROOT=Path(__file__).parent
-REPO=Path('/Users/develuse/Documents/CASMI2026')
+REPO=Path('/Users/develuse/Kaggle/CASMI/CASMI2026')
 
 def cell(kind, text):
     c={'cell_type':kind,'metadata':{},'source':text.splitlines(True),'id':hashlib.sha256(text.encode()).hexdigest()[:12]}
