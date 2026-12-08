@@ -9,6 +9,13 @@ The paired tenth chapter adds the timsTOF metrology review and a train-export
 audit. Its aggregate evidence and reproducible protocol are in
 `experiments/timstof_metrology_20261208/`.
 
+All ten chapters now include a worked code excerpt with links to the physical
+v1 tables, pinned source and available evidence. The single companion
+[review notebook](CASMI26_code_review.ipynb) includes the executed outputs.
+It explains all 60 cells in the pinned draft and works through 15 existing
+R3DEV examples per class. It uses the same prepared candidates for each of
+the four rankings and reports top-k recall, MRR@25 and mass-residual RMSE.
+
 Review scope and original chapter hashes are in `review_coverage.json`.
 Counting uses whitespace-separated Dutch source words reviewed once, including
 the explicitly listed background chapters. English words and rewrites are
@@ -35,18 +42,23 @@ are explicitly unresolved, not silently converted into negative results.
 
 ## Rebuild and validation
 
-Run `python build_review.py` with ReportLab and pypdf installed. This writes
-paired combined Markdown, PDFs under `output/pdf`, and a validation report.
-Checks include matching chapter numbers, section structure, claim IDs, numeric
-tokens after decimal normalization, reference IDs, and the roadmap arithmetic.
-These are consistency checks, not automatic proof of translation correctness.
-Both authored language versions also received a content comparison.
+Run `python build_case_notebook.py --execute` with nbformat, nbclient and a
+Python 3 kernel to rebuild the notebook from `case_evidence.json`. Its
+arithmetic reruns on the embedded evidence. The receipt is bound to the
+original panel shards, stored scores, acquisition map and exact training
+snapshot. `collect_cases.py --help` lists the source paths needed to
+reproduce the extraction on node2 with Polars and the pinned RDKit. The
+collector has no training step and exports only anonymous case evidence.
 
-PDF visual inspection is recorded separately after rendering every page. The
-build itself does not claim that visual inspection or model evaluation passed.
+Run `python build_review.py` with ReportLab and pypdf to rebuild the combined
+Markdown and two PDFs under `output/pdf`. The builder compares section and
+claim IDs, numeric values, source links and code excerpts in both languages.
+It verifies both empirical tables against their receipts, checks the 45
+executed case outputs, and checks PDF link annotations. The content and page
+layout reviews are recorded separately in `validation.json`.
 
-The second checkpoint covers 16,802 cumulative Dutch source words. The next
-review milestone is 24,000 cumulative Dutch source words.
+The third checkpoint covers 25,048 cumulative Dutch source words. The next
+review milestone is 32,000 cumulative Dutch source words.
 
 ## Remaining work outside this document revision
 

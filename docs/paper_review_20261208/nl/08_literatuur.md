@@ -22,18 +22,33 @@ Instrumentconditionering is wel concreet te testen. Leer op gedeelde standaardve
 
 Equivariante 3D-modellen, persistent-homology-features en analysis-by-synthesis zijn onderzoeksmogelijkheden. Iedere arm krijgt een eenvoudige baseline, een vast kandidaatbudget en een negatieve controle. Een generator kan een fout van zijn forward-model leren uitbuiten; een goede overeenkomst met dezelfde simulator is daarom geen onafhankelijke bevestiging van een nieuwe structuur. Externe spectra of andere onafhankelijke waarnemingen blijven nodig.
 
-## 8.4 Primaire referenties
+## 8.4 De noemer achter benchmarkrecall
 
-R1. Bushuiev en collega's, MassSpecGym, NeurIPS 2024: https://arxiv.org/abs/2410.23326
+De historische scorer behoudt het complete query-universum met een left join. Een view waarvoor de kandidaatbron niets oplevert draagt nul bij aan MRR en blijft in de noemer staan. Dat is hetzelfde algemene meetprincipe dat bij publicaties over retrieval en blocking telt. Zo rapporteert een Recall@100 op een documentdataset een andere populatie dan CASMI-Recall@25. Vergelijk altijd de query-eenheid, het kandidaatbudget en de relevantietest voordat een resultaat als referentie dient.
 
-R2. Lee en collega's, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tabellen D.1-D.2: https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf
+```python
+def summarize(views, cohort):
+    u_ = uni.filter(pl.col('cohort') == cohort)
+    out = {}
+    for name, v in views.items():
+        out[name] = u_.join(v.select('_group', 'rr', 'top1', 'top1_ok'), on='_group', how='left').with_columns(pl.col('rr').fill_null(0.0))
+    return out
+```
 
-R3. Thirumuruganathan en collega's, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, tabel 6: https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf
+[Noemer in de scorercode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/e1_r3.py#L92-L106) · [Query-universum en resultaten](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2395) · [MassSpecGym-benchmarktaken](https://arxiv.org/abs/2410.23326v3)
 
-R4. OTTO Recommender Systems, officiële competitie: https://www.kaggle.com/competitions/otto-recommender-system
+## 8.5 Primaire referenties
+
+R1. Bushuiev en collega's, MassSpecGym, NeurIPS 2024: [Bron](https://arxiv.org/abs/2410.23326)
+
+R2. Lee en collega's, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tabellen D.1-D.2: [Bron](https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf)
+
+R3. Thirumuruganathan en collega's, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, tabel 6: [Bron](https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf)
+
+R4. OTTO Recommender Systems, officiële competitie: [Bron](https://www.kaggle.com/competitions/otto-recommender-system)
 
 Deze bronnen onderbouwen de bijbehorende taak- en benchmarkclaims. Zij vormen geen bewijs dat onze finalisten dezelfde prestaties behalen. Forumclaims en niet-geauthenticeerde versiegebonden resultaten zijn bewust geen literatuurresultaten geworden.
 
-R5. Chiral mass spectrometry: An overview: https://www.sciencedirect.com/science/article/pii/S016599361930439X
+R5. Chiral mass spectrometry: An overview: [Bron](https://www.sciencedirect.com/science/article/pii/S016599361930439X)
 
-R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: https://doi.org/10.1021/acs.chemrev.5b00688
+R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: [Bron](https://doi.org/10.1021/acs.chemrev.5b00688)

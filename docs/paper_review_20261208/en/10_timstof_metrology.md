@@ -63,18 +63,30 @@ The older R3 set had no explicitly labelled timsTOF queries in the checked manif
 
 TIMS-Bench describes ReFRAME, NIST and plant spike-in studies, including source processing, tolerance comparisons and mobility data. It offers an experimental design for studying lost peaks, co-isolation and calibration with raw or enriched measurement fields. Such laboratory tests ask a different question from structure retrieval in CASMI. Assess data provenance and possible identity overlap in advance. [R13]
 
-## 10.7 References
+## 10.7 Mass residual from a recorded acquisition
 
-R7. Meier and colleagues, Online Parallel Accumulation–Serial Fragmentation with a Novel Trapped Ion Mobility Mass Spectrometer. https://pmc.ncbi.nlm.nih.gov/articles/PMC6283298/
+The code combines the neutral monoisotopic mass with the adduct contribution, corrects for electrons and divides by absolute charge. Its signed residual is compared against a fixed broad or narrow tolerance. The case collector recalculates 105 precursor residuals against the labelled theoretical ion mass. The worked examples summarize those residuals by query as RMSE. Instrument precision requires replicates under recorded conditions and a model for shared calibration error. Section 10.4 uses its own timsTOF population and coverage experiment.
 
-R8. Gabelica and colleagues, Recommendations for reporting ion mobility mass spectrometry measurements. https://doi.org/10.1002/mas.21585
+```python
+        theory = (multiplier * rdMolDescriptors.CalcExactMolWt(mol) + delta - charge * ELECTRON) / abs(charge)
+        if math.isfinite(theory) and theory > 0:
+            errors.append(1e6 * (measured / theory - 1))
+```
 
-R9. JCGM, International Vocabulary of Metrology, terms 2.13–2.15 and 2.20–2.21. https://jcgm.bipm.org/vim/en/
+[Adduct and spectrum schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [Exact timsTOF audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [timsTOF measurements](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [Case residuals in the notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
-R10. Pang and colleagues, MetaboAnalystR 4.0, processing chimeric spectra. https://www.nature.com/articles/s41467-024-48009-6
+## 10.8 References
 
-R11. Enveda-180, calibration source at commit 2fb7a301470d3ead68769e07bdf736749f67182f. https://raw.githubusercontent.com/enveda/enveda-180/2fb7a301470d3ead68769e07bdf736749f67182f/data_processing/ms_prepper/calibration.py
+R7. Meier and colleagues, Online Parallel Accumulation–Serial Fragmentation with a Novel Trapped Ion Mobility Mass Spectrometer. [Source](https://pmc.ncbi.nlm.nih.gov/articles/PMC6283298/)
 
-R12. NIST, CODATA 2022, electron mass in atomic mass units. https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+R8. Gabelica and colleagues, Recommendations for reporting ion mobility mass spectrometry measurements. [Source](https://doi.org/10.1002/mas.21585)
 
-R13. Rajkumar and colleagues, TIMS-Bench, data release v1.0.0. https://zenodo.org/records/20816379
+R9. JCGM, International Vocabulary of Metrology, terms 2.13–2.15 and 2.20–2.21. [Source](https://jcgm.bipm.org/vim/en/)
+
+R10. Pang and colleagues, MetaboAnalystR 4.0, processing chimeric spectra. [Source](https://www.nature.com/articles/s41467-024-48009-6)
+
+R11. Enveda-180, calibration source at commit 2fb7a301470d3ead68769e07bdf736749f67182f. [Source](https://raw.githubusercontent.com/enveda/enveda-180/2fb7a301470d3ead68769e07bdf736749f67182f/data_processing/ms_prepper/calibration.py)
+
+R12. NIST, CODATA 2022, electron mass in atomic mass units. [Source](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf)
+
+R13. Rajkumar and colleagues, TIMS-Bench, data release v1.0.0. [Source](https://zenodo.org/records/20816379)
