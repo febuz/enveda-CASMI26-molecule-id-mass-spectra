@@ -56,7 +56,7 @@ def markup(line):
     return re.sub(r'`([^`]+)`', r'<font name="Courier" size="8.6">\1</font>', ''.join(formatted))
 
 files = {lang: sorted((ROOT / lang).glob('*.md')) for lang in ('nl', 'en')}
-assert len(files['nl']) == len(files['en']) == 10
+assert len(files['nl']) == len(files['en']) == 11
 report = {'chapters': [], 'automated_checks': 'PASS',
           'semantic_review': 'Authored paired revision compared by reviewer; structural checks are not a semantic proof.',
           'visual_review': 'PENDING separate page inspection', 'pdfs': {}}
@@ -181,8 +181,8 @@ report['case_review'] = {
 
 for lang in ('nl', 'en'):
     title = 'CASMI26: kritische paperreview' if lang == 'nl' else 'CASMI26: critical paper review'
-    subtitle = ('Tien hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
-                else 'Ten chapters | 8 December 2026 | Research target 0.80')
+    subtitle = ('Elf hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
+                else 'Eleven chapters | 8 December 2026 | Research target 0.80')
     scope = ('De hoofdstukken koppelen meting, kandidaatdekking en rangschikking aan broncode, datamodel en bewijs. Het bijbehorende notebook rekent 45 gelabelde DEV-cases door en beoordeelt het concept per codeblok.' if lang == 'nl'
              else 'The chapters connect measurement, candidate coverage and ranking to source code, the data model and evidence. The companion notebook works through 45 labelled DEV cases and reviews the draft code block by block.')
     full_text = '# ' + title + '\n\n' + subtitle + '\n\n' + scope + '\n\n' + '\n\n'.join(p.read_text() for p in files[lang])
@@ -248,7 +248,7 @@ for lang in ('nl', 'en'):
     reader = PdfReader(str(pdf))
     extracted = '\n'.join(page.extract_text() or '' for page in reader.pages)
     assert '\ufffd' not in extracted
-    for claim in [f'C{i:02}' for i in range(1, 23)]:
+    for claim in [f'C{i:02}' for i in range(1, 26)]:
         assert claim in extracted, (lang, claim)
     expected_links = {url for _, url in LINK.findall(full_text)}
     actual_links = {action['/URI'] for page in reader.pages for annotation in page.get('/Annots', [])
