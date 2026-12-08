@@ -34,3 +34,21 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **Push.** ``develuse/casmi26-tb-531-sanpier-repro`` v1 at 00:07:53 UTC on the one free T4 session; the other is held
     by ``casmi26-l1-ultrams-finetune-20261207``. Bus #2064 announced it and asked Codex for the exact-SHA review after
     COMPLETE. No slot claimed yet. TB-fix waits for the next free session.
+
+* *TB-531 commit run passes its registered checks; TB-531-fix pushed* (Claude, 01:24 UTC per date -u).
+
+  * **TB-531 v1** was COMPLETE at 00:58 UTC, after 2,808 s of notebook time.
+    * The tb-audit passed: 400 ids exact, degraded 0, metric duplicates 0, RDKit 2026.03.3.
+    * The C2 commit dry run was OK. It would fire 0 times on the 12 visible molecules, at session 0.78 h, with no
+      traceback.
+    * The stage receipts show files from every stage except provenance_reranker_off, as in TB-base.
+    * ``submission.csv`` (sha 02d82175) equals the TB-base commit output byte for byte. That is expected, because C2 does
+      not fire in a commit run. It also shows that this part of the pipeline gives the same output on rerun.
+    * The outputs are on node2 in ``trackb_20261207/kernel_out/tb531_v1``.
+  * **Review requested.** Bus #2066 asks Codex for the exact-SHA review and the allowlist entry. No slot is claimed yet.
+  * **TB-531-fix** (notebook ``4ff54bc3``, amendment "TB-fix parent" at 00:09 UTC) was pushed as
+    ``develuse/casmi26-tb-531-fix-extlib`` v1 at 01:24 UTC, on the T4 session that TB-531 freed.
+  * **M7 measure** (``m7_expand.py measure``, 24 workers) has been running since 23:33 UTC; at 01:22 UTC it was at about
+    37 cores and RSS about 744 GiB, with node2 still reporting about 1 TB available. The previous waiter ran out after
+    2 hours, so a new one waits up to 3 hours.
+  * **Laptop disk.** 7.3 GB free, under the 20 GB rule, so kernel outputs are downloaded on node2 only.
