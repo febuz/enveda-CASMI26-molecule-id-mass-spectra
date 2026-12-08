@@ -82,10 +82,18 @@ def validate_production_release(args):
     if counts['chemical_structure'] < 1100000 or counts['fingerprints_sparse'] != 2 * counts['chemical_structure']:
         raise ValueError('Production size/paired-feature gate')
     audit_paths = []
+    link_paths = []
     for f in manifest['files']:
         path = (root / f['path']).resolve()
         if not path.is_relative_to(root.resolve()) or production_digest(path) != f['sha256']:
             raise ValueError('Recovery audit file integrity')
+        if f['role'] == 'production_source_links_extension_v1':
+            if not pq.read_schema(path).equals(LINK_SCHEMA, check_metadata=True):
+                raise ValueError('Source-link audit schema mismatch')
+            link_paths.append(path)
+            continue
+        if f['role'] != 'stereo_recovery_audit_extension_v1':
+            raise ValueError('Unknown audit extension')
         if not pq.read_schema(path).equals(AUDIT_SCHEMA, check_metadata=True):
             raise ValueError('Recovery audit schema mismatch')
         frame = pl.read_parquet(path)
@@ -95,6 +103,27 @@ def validate_production_release(args):
             raise ValueError('False restoration claim')
         audit_paths.append(path)
     audit = pl.scan_parquet(audit_paths)
+    links = pl.scan_parquet(link_paths)
+    if links.select(pl.len()).collect(engine='streaming').item() != counts['source_records']:
+        raise ValueError('Source disposition audit coverage mismatch')
+    if links.select('source_record_id').unique().select(pl.len()).collect(engine='streaming').item() != counts['source_records']:
+        raise ValueError('Duplicate source disposition record')
+    if links.select('source_record_id').join(scans['source_records'].select('source_record_id'),
+        on='source_record_id', how='anti').select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Disposition audit missing source record')
+    if links.filter((pl.col('status') == 'accepted') != pl.col('structure_id').is_not_null()).select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Invalid source disposition/structure relationship')
+    if audit.filter(pl.col('structure_id').is_not_null()).select('source_record_id', 'structure_id').join(
+        scans['source_structure_map'].select('source_record_id', 'structure_id'),
+        on=['source_record_id', 'structure_id'], how='anti').select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Recovered structure missing its original source mapping')
+    if audit.select('source_record_id').join(scans['source_records'].select('source_record_id'),
+        on='source_record_id', how='anti').select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Recovery record missing source lineage')
+    same_cids = audit.select('source_record_id', 'pubchem_cid').join(
+        scans['source_records'].select('source_record_id', 'upstream_record_id'), on='source_record_id')
+    if same_cids.filter(pl.col('upstream_record_id') != pl.col('pubchem_cid').cast(pl.String)).select(pl.len()).collect(engine='streaming').item():
+        raise ValueError('Recovery does not refer to the same original CID')
     if audit.select('source_record_id').unique().select(pl.len()).collect(engine='streaming').item() != audit.select(pl.len()).collect(engine='streaming').item():
         raise ValueError('Duplicate recovered source record')
     bad = audit.filter(pl.col('structure_id').is_not_null()).select('structure_id').join(

@@ -139,6 +139,12 @@ def finalize_production(args):
                             evidence_level='source_record', lineage_id=binding['lineage_id']))
                 emit('source_records', records, shard)
                 emit('source_structure_map', maps, shard)
+                target = output / descriptor['path']
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if not target.exists():
+                    os.link(original, target)
+                manifest['files'].append(dict(path=descriptor['path'], sha256=descriptor['sha256'],
+                    role='production_source_links_extension_v1'))
             elif table == 'stereo_recovery_audit':
                 for row in frame.to_dicts():
                     recovery_counts[row['recovery_status']] += 1
@@ -175,6 +181,9 @@ def finalize_production(args):
                 emit('evidence_assertions', evidence, shard)
     emit('taxonomy_registry', list(taxonomy_rows.values()), 'registry')
     reconciliation = json.loads((root / 'pubchem_reconciliation.json').read_text())
+    selection = json.loads((root / 'sources/pubchem_restore_targets.json').read_text())
+    if reconciliation['targets'] != selection['rows']:
+        raise ValueError('Selected legacy CIDs are not unique')
     if reconciliation['missing']:
         raise ValueError('Original PubChem targets missing; release requires explicit reconciliation')
     report = dict(unique_structures=structure_count, fingerprint_rows=fingerprint_count,

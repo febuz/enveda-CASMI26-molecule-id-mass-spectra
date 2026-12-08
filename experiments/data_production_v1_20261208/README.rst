@@ -53,6 +53,9 @@ in production.py. Primary key: source_record_id. structure_id is a nullable
 FK into chemical_structure. It contains original CID, legacy/source SMILES,
 legacy IK14, three equality checks, assigned-before/after and unspecified-after
 counts, recovery_status and lineage_id. It is an audit, never training truth.
+The separate production_source_links extension records every source row's
+accepted/excluded/invalid/quarantined disposition and reason. Both extensions
+are included in the private control package and in the Kaggle readback checks.
 
 Statuses are restored_from_same_cid, partially_restored, restored_relative,
 source_stereo_unspecified, already_retained, not_applicable, source_mismatch.
@@ -66,9 +69,13 @@ Execution and crash recovery
 ----------------------------
 
 Run on node2 with RDKit 2026.03.3, Arrow, Polars and NumPy, under cap95/nice19.
-Use the EDS2 production root, not the nearly full pmem1 volume. Four worker
-processes are restricted to cores 25--28,73--76; no GPU or new Ada server is
-required. Shards contain 10,000 source records. SQLite WAL commits both the
+Use the EDS2 production root, not the nearly full pmem1 volume. No GPU or new
+Ada server is required. The first run used four workers; it resumed with
+sixteen workers. A subsequent per-NUMA measurement found node0 at 4.9% busy
+and node1 at 96.7%, so only our own processes moved to NUMA0 cores 2--17,50--65.
+All allocations use cap95/nice19; cores 0/1/48/49 remain excluded. Resource
+history is in execution_resources.json. Shards contain 10,000 source records.
+SQLite WAL commits both the
 global structure deduplication state and the output-file receipt in the same
 transaction AFTER atomic Parquet publication. A pre-commit crash rolls back
 the IDs and allows replacement of that uncommitted shard. A committed shard

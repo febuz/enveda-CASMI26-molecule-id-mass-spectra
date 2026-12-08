@@ -1,0 +1,32 @@
+{
+  "updated_utc": "2026-12-08T11:49:53.502630+00:00",
+  "workers": 16,
+  "affinity": "2-17,50-65",
+  "numa": 0,
+  "cap": "cap95.sh; nice19",
+  "gpu_used": false,
+  "cpu_busy_before_expansion_percent": 56.2,
+  "memory_available_kib": 598942708,
+  "producer_sha256": "d57f20b3e7d3c2f59064f172e77e658806f154407ccab2ccb72e7278489c4c65",
+  "producer_commit": "2eff25a",
+  "history": [
+    {
+      "updated_utc": "2026-12-08T11:42:12.236152+00:00",
+      "workers": 16,
+      "affinity": "25-40,73-88",
+      "numa": 1,
+      "cap": "cap95.sh; nice19",
+      "gpu_used": false,
+      "cpu_busy_before_expansion_percent": 56.2,
+      "memory_available_kib": 598942708,
+      "producer_sha256": "d57f20b3e7d3c2f59064f172e77e658806f154407ccab2ccb72e7278489c4c65",
+      "producer_commit": "2eff25a"
+    }
+  ],
+  "numa_load_before_migration": {
+    "node0": 4.9,
+    "node1": 96.7
+  },
+  "legacy_targets_affinity": "18-21,66-69",
+  "train_profile_affinity": "22-23,70-71"
+}

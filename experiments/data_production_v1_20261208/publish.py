@@ -55,9 +55,9 @@ def publish_production(args):
             files.append(dict(relative_path=descriptor['path'], packaged_path=name, sha256=descriptor['sha256']))
         package = dict(package=pack, dataset=slug, expected_initial_version=1,
             manifest_sha256=ready['manifest_sha256'], files=files,
-            release_scope=manifest['production_scope'], dependencies=[s for s in (
-                'develuse/casmi26-control-stereo-production-20261208',
-                'develuse/casmi26-m2-stereo-production-20261208') if s != slug])
+            release_scope=manifest['production_scope'], dependencies=([] if pack == 'control' else
+                ['develuse/casmi26-control-stereo-production-20261208'] +
+                ([] if pack == 'm2' else ['develuse/casmi26-m2-stereo-production-20261208'])))
         production_json(path / 'package_manifest.json', package)
         (path / 'release_manifest.json').write_bytes((release / 'manifest.json').read_bytes())
         production_json(path / 'production_report.json', json.loads((release / 'production_report.json').read_text()))
