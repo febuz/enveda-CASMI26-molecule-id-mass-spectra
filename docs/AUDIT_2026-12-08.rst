@@ -194,3 +194,6 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **Public reproduction notebook** `develuse/casmi26-tb-scorer-ltims-repro` v1 pushed (CPU).
     * Golden scores came from two node2 runs that agree; recipe L → L_tims (1 h 27 m + 36 min, diagnostic 0.8194).
     * Register C-4: both own datasets now have one.
+  * **ltims reproduction notebook v1 COMPLETE** (08:15Z). On Kaggle CPU it gives sha_ok, all adduct ids, and golden
+    scores equal to node2 (max abs diff 0.0). Both own scorer datasets are now covered by a public, passing
+    reproduction notebook.
