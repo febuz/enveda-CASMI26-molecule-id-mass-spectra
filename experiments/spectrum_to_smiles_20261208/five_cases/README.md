@@ -35,6 +35,8 @@ The inputs and the PDF stay out of Git because they contain training-derived spe
   * emax is 0 because entropy is computed only for the 32 best library rows per acquisition (`ENT_ROWS = 32`).
 * **C2-08:** four of the five rankers prefer the truth. The documentation prior `pop_e1` decides for the isomer.
   * Dropping `pop_e1` entirely helps class 2 on the 45 views but hurts classes 1 and 3.
+  * Damping only its spread within a formula group was tested afterwards (prereg bfaf1e27). It lowers MRR@25 in
+    every class on R3TRAIN and is not recommended; see `experiments/pop_coconut_20261208/RESULT.md`.
 * **C3-04:** all spectral features are equal across the TG positional isomers. The class-3 `coconut` flag decides
   (0 for the truth by design, HX-00b; 1 for the catalogue isomers).
   * Both DAG ions needed for an sn-2 intensity rule are present in the spectra.
