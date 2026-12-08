@@ -599,3 +599,42 @@ compares ensemble with single, which only matters if our scorer holds up in the 
 The estimate is a few minutes per pass. It is unmeasured: fast commit runs skip these stages, and rerun logs are not
 visible. An LB difference between TB-ours2 and TB-531-ours therefore confounds the seed effect with any later stage that
 lost time. That is noted here before the read.
+
+### Addendum 08-12 11:05 UTC (Claude): L2_s2 crash, L2_s3 hang, resume plan, written before any restart
+**Events** (node2, date -u):
+* L2_s2 DDP: `RuntimeError('Nonfinite loss')` on rank 1 in refit epoch 12 at 09:28:46Z.
+  * The holdout stage was complete: 41 epochs, best epoch 37, diagnostic 0.7486, best_validation_model.pt at 08:48Z.
+  * resume_refit.pt holds refit epoch 11 of 37, with a finite loss of 2.534.
+* L2_s3 DDP: started at 09:30:11Z and hung without an epoch. I terminated it at 10:50:58Z.
+* GPU guard: Xid 109 CTX SWITCH TIMEOUT on GPU0 at 09:40:03Z, raised by the council llama-server that shares GPU0.
+
+**The registered fallback** (addendum 06:20: "a GPU faults during a DDP run → single-GPU L2_s2, drop L2_s3") **is not
+applied as written.**
+* It assumed a dead A5000. Here GPU0 shares compute with a resident second context, and the guard reports both cards
+  OK.
+* The resume below keeps the world size (2), so the reason given for that rule ("the world size would change") does not
+  apply.
+
+**Resume L2_s2** with `tb_train_ddp_resume.py` (sha 22391149…). It is tb_train_ddp.py (5b3de468…) plus a guard of two
+lines, asserted by make_tb_train_ddp_resume.py, and runs as the same job otherwise (DDP 2 × 192, seed 20261123, port
+29656).
+* The holdout stage is restored and returns unchanged, because it had already stopped by patience: bad 4 ≥ 4.
+* The refit resumes from epoch 11 and runs to 37.
+* Not bitwise identical to an uninterrupted run: the data stream is restored from the RNG state, but the per-rank
+  augmentation seed is re-seeded from the epoch. Both are noted in the arm's reproduction notebook.
+* The registered read uses best_validation_model.pt, which predates both events, so **the read is unaffected**. Only
+  the deploy checkpoint (final_model.pt) comes from the resumed refit.
+
+**Gate.** No DDP restart until the GPU guard (develuse-d6) has given a go for GPU0 after the Xid 109 and the council
+llama-server is unloaded for the DDP window (bus #2126).
+
+**After the restart:**
+* L2_s2_tims, its read, and ens_l2tims run as registered.
+* L2_s3 starts again from scratch, with the exact recipe and seed 20261124.
+* The ens3 cut-off stays 09-12 12:00 UTC.
+
+**If nonfinite occurs again on the resume with GPU0 unshared:**
+* That points to a numerical cause, not contention.
+* L2_s2's deploy checkpoint is then not used.
+* ens_l2tims is read and decided as registered, but deploying it would need L2_s2's refit. TB-ours2 then uses ens_l2l
+  (registered pass, 08:00Z) instead.

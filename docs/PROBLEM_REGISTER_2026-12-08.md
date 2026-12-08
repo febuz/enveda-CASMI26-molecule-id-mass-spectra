@@ -62,3 +62,5 @@
 | I-3 | CatBoost CUDA query size > 1023 (V39bc) | CPU fallback (Gemini) | closed-fixed (Gemini #2087) | shadow_prune_cascade.py:292 |
 | I-4 | fine-tune hung 9 h 10 m (07-12) | fine-tunes now run under `timeout` at 2–2.5× | closed-fixed | jobs tb_l2_s*_tims_w.sh |
 | I-5 | node2 CPU contention starves a DDP rank (epoch 1 took 2,076 s against 94 s quiet) | M7 paused during DDP (its chain has no timeout); E180X resumed 07:29Z: epochs 5–7 took 94.5 / 92.8 / 90.5 s, so E180X is not a cause; bus request #2108 | in progress | AUDIT 1f81405, e52f333 |
+| I-6 | L2_s2 nonfinite loss in refit epoch 12 (09:28:46Z) and L2_s3 hang, with Xid 109 on GPU0 (09:40:03Z, council llama-server sharing GPU0) | L2_s3 terminated; resume with patience guard after d6's go and an unloaded llama-server | in progress | AUDIT 08-12 11:05; PREREG addendum 11:05; bus #2124/#2126 |
+| I-7 | Leakage: metric-key overlap between train and validation in s2_adv | ik14_overlap_check.py | **closed-refuted** (bounded) | 1 of 27,383 validation identities; effect ≤ 3.7e-5 per read, far below n_L |

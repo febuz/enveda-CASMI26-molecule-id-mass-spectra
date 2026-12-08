@@ -261,3 +261,22 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     16:00Z decision line but within the registered 09-12 12:00 cut-off.
   * **Request to d6** (cross-session): hold council generation during the 2-GPU DDP, or limit it to a short window.
     Keeping the model loaded is fine.
+
+* *Leakage check, L2_s2 crash, L2_s3 hang* (Claude, 11:05 UTC per date -u).
+
+  * **IK14 overlap of the s2_adv split** (council review point 4; `ik14_overlap_check.py`, node2, RDKit 2026.03.3):
+    * kit-key overlap between train and validation: 0;
+    * kit key equals raw IK14 for 100% of molecules; raw ≠ metric key for 0.02%;
+    * **metric-key overlap: 1 of 27,383 validation molecules** (VBVKSZNKZUEXRU ≡ IDOPCBMEBRHCHG, a tetrapyrrole
+      tautomer), which is 59 of 247,434 validation spectra.
+    * Effect bound: removing one identity moves any mean MRR by at most 1/27,382 = 3.7e-5 (T stratum: 5.6e-5). Any
+      difference between arms therefore moves by less than 1.2e-4, far below the noise band (T 0.0007, ALL 0.0013).
+      No registered decision changes, so this bound replaces the re-read.
+  * **L2_s2 crash.** Nonfinite loss on rank 1 in refit epoch 12 at 09:28:46Z. The holdout stage was complete (best
+    epoch 37, 0.7486).
+  * **L2_s3 hang.** No epoch from 09:30:11Z on. Terminated at 10:50:58Z (own torchrun pid 734050).
+  * **Xid 109 on GPU0** at 09:40:03Z, from the llama-server. The order is nonfinite, then Xid, as with L3 on 07-12.
+  * **Bus #2126 to d6:** a health verdict and llama-server unload requested; d6's socket is stale. The GPU_PROGRAM
+    update for these events was written by the parallel Claude session (913e248), by agreement.
+  * **Resume plan:** PREREG addendum 11:05 (`tb_train_ddp_resume.py`, a two-line patience guard). No restart before
+    d6's go.
