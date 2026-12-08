@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime, hashlib, json, shutil, subprocess, zipfile
 
-REPO = Path('/Users/develuse/Documents/CASMI2026')
+REPO = Path('/Users/develuse/Kaggle/CASMI/CASMI2026')
 STAGE = Path('/private/tmp/casmi_training_archive_20261116')
 READBACK = Path('/private/tmp/casmi_training_archive_readback_20261116')
 ENV_MANIFEST = Path('/private/tmp/casmi_obsolete_training_environments.json')

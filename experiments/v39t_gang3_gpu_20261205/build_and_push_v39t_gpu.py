@@ -19,7 +19,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path("/Users/develuse/Documents/CASMI2026")
+ROOT = Path("/Users/develuse/Kaggle/CASMI/CASMI2026")
 EXP_DIR = ROOT / "experiments/v39t_gang3_gpu_20261205"
 V39S_NB = EXP_DIR / "v39s_base_notebook.ipynb"
 V39S_META = EXP_DIR / "v39s_base_meta.json"

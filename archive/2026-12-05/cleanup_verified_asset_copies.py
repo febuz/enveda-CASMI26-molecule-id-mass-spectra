@@ -7,7 +7,7 @@ receipt={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'remote_
  'remote_dataset_version':manifest['version'],'manifest_sha256':hashlib.sha256((ROOT/'reports/remote_asset_manifest/manifest.json').read_bytes()).hexdigest(),
  'authorization':'User requested removal of superfluous local datasets; large assets stay on Kaggle.',
  'deleted':[],'retained_mismatch':[]}
-for folder in [Path('/Users/develuse/Documents/CASMI2026/assets'),Path('/private/tmp/casmi_rebuild/assets')]:
+for folder in [Path('/Users/develuse/Kaggle/CASMI/CASMI2026/assets'),Path('/private/tmp/casmi_rebuild/assets')]:
  for name,entry in manifest['files'].items():
   if Path(name).suffix not in {'.parquet','.npz','.whl','.zip'}:continue
   for p in [folder/name,folder/'wheels'/name] if name.endswith('.whl') else [folder/name]:

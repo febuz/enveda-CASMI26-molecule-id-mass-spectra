@@ -22,7 +22,7 @@ def submissions():
 
 def sync_registry():
  """Receipts drive the authoritative registry, never a second manual log."""
- repo=Path(os.environ.get('CASMI_REPOSITORY',str(ROOT if (ROOT/'VERSIONS.json').exists() else Path('/Users/develuse/Documents/CASMI2026'))))
+ repo=Path(os.environ.get('CASMI_REPOSITORY',str(ROOT if (ROOT/'VERSIONS.json').exists() else Path('/Users/develuse/Kaggle/CASMI/CASMI2026'))))
  for source in (ROOT/'reports/official_submission').rglob('*'):
   if source.is_file() and source.suffix in {'.json','.log'}:
    target=repo/source.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True)
