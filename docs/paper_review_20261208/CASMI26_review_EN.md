@@ -1,0 +1,293 @@
+# CASMI26: critical paper review
+
+Nine chapters | 8 December 2026 | Research target 0.80
+
+Reviewed edition of the current nine-chapter manuscript. This does not claim revision of the entire older monograph. Model results, hypotheses and unavailable evidence remain distinct.
+
+# 1. Measurement problem and target identity
+
+## 1.1 The inverse problem
+
+A tandem mass spectrum incompletely observes ions that may arise from a molecule. A molecular graph describes atoms and bonds; a conformation adds spatial coordinates. Neither describes the entire experiment. Adduct, charge, protonation site, collision energy, instrument response and possible co-isolation affect the observation. Structure elucidation therefore requires hypotheses with uncertainty. Different structures may produce highly similar spectra within measurement resolution.
+
+MassSpecGym distinguishes molecular retrieval, de novo generation and spectrum simulation. It is a benchmark and software framework, not a single ranking model. In our architecture, retrieval or M7 proposes candidates, additional models predict features or spectra, and the ranker orders candidates. These roles require separate evaluation [R1].
+
+## 1.2 Two objectives and two identities
+
+Claim C01. The recorded project contract uses RDKit 2026.03.3: remove stereochemistry, canonicalize the tautomer, then compare the first fourteen InChIKey characters. The official output contains at most 25 distinct metric keys per molecule. Contract implementation remains bound to the exact release; this paper does not replace a version-specific output audit.
+
+The project also aims to reconstruct the correct full isomeric SMILES. Preserve the original source SMILES, canonical isomeric SMILES and a separate full-structure identity. Use the metric key for grouping, rather than replacing the original structure. Tautomers, protonation states and conformers receive distinct linked states. An unspecified stereocentre is different from an experimentally established configuration.
+
+Claim C02. Preserving stereochemistry prevents information loss but does not establish stereochemical identifiability. Enantiomers are generally indistinguishable by ordinary achiral MS/MS. Diastereomers may differ, without guaranteeing that a given experiment is informative enough. When chiral evidence is unavailable, the output must retain that uncertainty. Report the stereo-insensitive competition metric separately from full-structure correctness [R5].
+
+## 1.3 Operational classes
+
+We use three research conditions. Condition 1 retains a reference spectrum of the true identity from an allowed different source. Condition 2 removes those spectra, while the true structure may remain in a frozen catalogue. Condition 3 additionally removes close reference analogues. Within the third condition, report separately whether the true structure exists in the catalogue at all.
+
+Claim C03. These research conditions are not directly observed hidden competition labels. Zero popularity does not establish structural novelty. Neither does low library similarity. Source versions, exclusion rules, labelled identities and catalogue membership define the condition. A router may use only available measurement features and must retain a general route when uncertain.
+
+## 1.4 Unit of analysis
+
+A molecule may have several spectra. Scores may originate per spectrum, but final ranking and primary evaluation operate per molecule_id. Replicates provide information, not additional votes in the primary denominator. Report molecules, spectra and candidate pairs separately. This distinction also prevents confusing the size of M7 with the row count of a feature file.
+
+
+# 2. Data model, provenance and knowledge sources
+
+## 2.1 Contract versus completed migration
+
+Claim C04. An Arrow or Polars schema does not establish migration of every producer. The earlier contract test validated a sample bundle; complete migration and joint production evidence remain separate tasks. Importing a ZeroPandas guard likewise does not establish that all dependencies work in a clean kernel. Distinguish design, source implementation, functional fixtures and actual activity in a complete run.
+
+The intended model separates spectrum_id, molecule_id, structure_id and metric_key. A spectrum has a measurement record; a molecule may have several measurements; a full structure belongs to a metric group. Candidate relations use molecule_id and structure_id. Source relations may preserve several sources per structure. Identity, measurement and provenance consequently remain independently auditable.
+
+Existing physical M1-M6 packages must not silently be renamed after conceptual research layers. The physical data model separates spectra, structure registry, fingerprints, taxonomy and model representations. The conceptual M6 layer for 3D and thermodynamics does not establish that a physical package with the same name already contains quantum-chemical data.
+
+## 2.2 Evidence per file and prediction
+
+Every consumed file needs its source URI, exact version, SHA256, byte size, acquisition time and transformation code. Models additionally require checkpoint, feature schema, preprocessing and training exclusions. Outputs record how many queries and structures each channel actually scored. A mounted directory or loaded checkpoint does not constitute an active model.
+
+Claim C05. SAFE_COMPLIANT and RISK_ON_MAX are configuration labels. They do not establish permission, licensing or reproducibility. A forum reference to a dataset does not automatically cover every derived table or checkpoint. Preserve applicable source terms and the exact competition reference per artifact. This review did not reauthenticate all previously cited forum rulings; it therefore does not retain the blanket assertion that 100% of sources are permitted.
+
+The earlier figures of 289,456 spectra and 138,299 identities likewise do not establish universal library coverage. This review lacks their bound source versions, deduplication rules and execution receipts. They remain historical source claims. New results must report unique identities under the same canonicalization and additional correct identities on a labelled panel.
+
+## 2.3 Biological knowledge as an additional prior
+
+GNPS can connect experimental spectra and structures. MetaCyc describes reactions and pathways; BRENDA enzyme relations; LOTUS biological occurrence; AlphaFold predicted protein structures. These relations have different evidence levels. A protein structure does not directly predict a small molecule's MS/MS spectrum or establish metabolite production. Without observed provenance, a candidate prior must not introduce an organism as an observed fact.
+
+LightRAG can retrieve such relations with source references. It is not a new experimental measurement. Copies originating from the same publication do not count as independent confirmations. A missing knowledge file receives an availability status; a zero score must not imply biological refutation.
+
+
+# 3. Architecture before the first selection
+
+## 3.1 The decisive boundary
+
+Claim C06. A downstream model cannot evaluate a structure that never reaches its input. This is a data-flow limitation, not an inherent limitation of subprocesses. A subprocess can read a correct shared table; in-process code can still bind it too late. In the inspected finalist builder, stage 5 calls casmi_final.main() before binding e5_dump.parquet to CTX. This order does not establish candidate construction before the first cutoff.
+
+The intended design opens one candidate registry before catalogue selection starts. Library retrieval, analogue search, virtual transformations and M7 insert structures into it. Each relation preserves original SMILES, full-structure identity, metric group, source, possible parent and generation action. Computed features and a frozen selection policy follow. On labelled data, measure truth retention before and after each cutoff.
+
+## 3.2 Required scorers and missing values
+
+Claim C07. A required model must stop when weights, required features or requested predictions are unavailable. Score tables use molecule_id and structure_id; duplicate keys, unknown structures and unexplained missing rows are contract violations. Avoid glob-first file selection without version checking. A manifest records the bytes actually consumed, including large files. A list truncated to 500 filenames does not provide complete lineage.
+
+An optional channel may be absent when the ranker was trained for that condition and receives an explicit availability mask. This differs from a measured zero score. Generic nan_to_num hides the distinction. The current allowance that zero-fills a small proportion of missing panel features therefore does not meet the intended mandatory contract.
+
+The neighbour network must read the actual ms2_mzs and ms2_normalized_intensities columns. Empty defaults for unknown column names may silently disable a module. Remove self-edges between spectra of the same molecule and limit contributions from correlated neighbours. Label test-test propagation as transductive inference and check applicable competition conditions.
+
+## 3.3 Two levels and correct export
+
+Full structures remain separately scoreable within each metric group. Select a representative using available structural evidence and record unresolved stereochemistry. Then rank metric groups for at most 25 slots. A larger group does not automatically receive additional votes merely because it contains more stereoisomers.
+
+Export follows the exact molecule_id order of sample_submission.csv. Multiple spectra for a molecule produce one row. Missing or extra IDs, invalid SMILES and duplicate metric keys are errors. Successful AST parsing establishes syntax only: the JSON tokens true and false are valid Python names but cause NameError when undefined. Therefore also execute the generated configuration in a clean Python process.
+
+
+# 4. M7: constrained generation and domain reduction
+
+## 4.1 Defining the domain
+
+Claim C08. M7 searches a bounded set of molecular graphs, not arbitrary SMILES strings. Several strings can describe one structure. Declare elements, maximum atom counts, charges, radicals, allowed states and stereochemistry handling. Call this finite target set Ω0. Distinguish the subset actually explored: a time-limited generator need not enumerate all of Ω0.
+
+The three routes are preservation of existing structures, library retrieval and generation of new structures. Preservation is a quality requirement across routes, not an independent retrieval result. M7 inserts valid new graphs with generator version, parent structure and derivation action. None of these fields establishes natural occurrence.
+
+## 4.2 Seven frameworks without double counting
+
+The discussed frameworks are chemistry, physical plausibility, quantum mechanics, electronic structure rules, stoichiometry, stability/energy and spectral consistency. They overlap: electronic rules partly belong to chemistry and quantum mechanics; stability concerns physics and quantum chemistry. Retain the seven reporting labels, but assign each concrete test one rule ID. Final rejection is the union of failed applicable hard rules.
+
+Write Ωj = Ω(j-1) ∩ Cj and Nj = |Ωj|. Total reduction is 1 - Nfinal/N0; the absolute count is N0 - Nfinal. Intermediate survival fractions multiply exactly when measured conditionally on the previous stage. Multiplying separately measured marginal pass rates assumes independence and is unjustified here. A ratio with a zero denominator is undefined.
+
+Claim C09. Distinguish PASS, FAIL, UNKNOWN and NOT_APPLICABLE. Only an applicable, justified hard FAIL removes a candidate. Missing isotope data, uncertain adducts, incomplete fragmentation and failed calculations must not automatically become FAIL. If N0 = P + U + F, with F uniquely rejected candidates and U unresolved candidates, current reduction is F/N0. Final rule decisions may produce a reduction between F/N0 and (F+U)/N0. This is a deterministic uncertainty range, not a statistical confidence interval.
+
+## 4.3 Quantifying overlap
+
+Consider 1,000 candidates: rule A rejects 160, B rejects 120, and 40 fail both. Their union rejects 240, or 24%; 760 remain. Applying A first attributes 160 and 80. Applying B first attributes 120 and 120. Total reduction is unchanged, but marginal attribution changes. With 60 unresolved candidates, possible reduction is 24% to 30%. These are illustrative counts, not CASMI measurements.
+
+For symmetric attribution of the coverage function alone, each rejected candidate failing k distinct rules can contribute 1/k to each rule. This is the Shapley attribution for this particular union game when all rule outcomes are known. In the example, A receives 140 and B receives 100. This is not an estimate of MRR impact and does not justify a causal identification claim. UNKNOWN outcomes prevent a complete point attribution.
+
+## 4.4 What historical counts do not establish
+
+The draft reports 378,182 candidate-spectrum pairs and 188,932 surviving pairs: arithmetically a 50.042% reduction. This paper review did not reproduce the original row identities, rule masks, output hashes or truth retention. The counts therefore remain a reported experiment, not verified molecular-domain reduction. A dataframe labelled as a funnel also does not establish completed quantum-chemical validation.
+
+Likewise, do not compare 2,764,724 expansion products with a non-identical CSI-prior population of 25,000. A library cap is selection, missing Atlas scores represent availability loss, and MassGuard rank demotion removes no structures. Every reduction claim specifies one starting domain, one counting unit and the same identity before and after. Also measure how many true structures each rule discards.
+
+## 4.5 Quantum chemistry as tested support
+
+Valence, atom counting and adduct mass balance are inexpensive initial tests. Conformer optimization and semi-empirical calculations follow on a shortlist. A bond dissociation energy is not an activation barrier; a ground-state energy is not a fragment intensity. Compare energies only within a consistent reaction, composition, charge, method and correction convention. SCF failure, missing parameters and uncertain transition states produce UNKNOWN.
+
+Under applicable assumptions, RRKM describes rates dependent on internal energy and state density. The instrument's collision-energy setting is not each ion's exact internal energy. Protonation site, competing pathways, detection and timescale still matter. A simple xTB descriptor must therefore not impose a hard prohibition on a measured peak without a validated error model. Quantum features merit compute when they improve MRR on fixed candidates, including unseen scaffolds, relative to their cost.
+
+Uncertainty in energy transfer and competing pathways also explicitly matters in experimental CID thermochemistry [R6].
+
+
+# 5. Models, features and controlled self-improvement
+
+## 5.1 Demonstrating active channels
+
+Claim C10. Listing UltraMS, DreaMS, MIST, JESTR, ICEBERG and GLACIER does not establish a working ensemble. Each scorer must supply an exact checkpoint, preprocessing contract and score table on shared candidate identities. The earlier L2_tims report gives T = 0.850 and ALL = 0.767 in AgentBus 2072. Without matching dataset definitions, candidate universes and metrics, these figures are neither official MRR nor evidence that 0.80 is already close.
+
+Historical panel reports mention 59 of 84 retained features, R3DEV 0.6608 and FRESHDEV 0.4578. R3DEV baselines differ between records: 0.4405 and 0.4419. Unrounded gains and significance therefore remain unconfirmed until paired query outcomes are available. A bootstrap proportion of positive differences equal to 1.0 is not automatically a frequentist p-value of 1.0. FRESHDEV repeatedly influencing model selection is development data, not untouched confirmation data.
+
+## 5.2 Features that may add information
+
+Spectral features include mass error, matched intensity, neutral-loss coverage and energy-dependent fragment consistency. Structural features include fingerprints and formula compatibility. Additional channels provide forward-spectrum scores, analogue support, instrument context and biological priors. Record source family and availability. Correlation between channels also reveals redundancy.
+
+Construct targeted interactions: forward score times fingerprint agreement, adduct times neutral-loss support, model disagreement times library margin, and popularity times spectral support. Do not blindly add every product. Fit transformations on TRAIN and select families using grouped OOF. Higher peak-distribution moments may describe spread, skewness and kurtosis; normalization, m/z range and peak selection must be fixed. Measurement-protocol differences may otherwise dominate these moments rather than chemistry.
+
+Use negative controls: shuffle spectra within a formula group, use priors alone, permute a channel within a query and remove an entire shared source family. If a biological or neural channel retains its gain without the correct spectrum, the gain may primarily reflect a prior or leakage. This differs from improved fragmentation recognition.
+
+## 5.3 Self-improvement with a frozen decision boundary
+
+The learning loop stores OOF predictions, mines hard negatives and classifies failures as generation, selection or ranking loss. Mine isomeric or isobaric negatives from the TRAIN pool. Do not use evaluation labels to retrospectively favour training negatives or generation grammars. Pseudolabels remain predictions with separate provenance and weights.
+
+A confidence model uses OOF data to estimate correct top-1 probability under the specified candidate policy. Measure calibration and risk versus coverage by instrument and condition. A large margin is not a universal probability. Routing may resolve inexpensive high-confidence cases and reserve costly scorers for uncertain cases, but requires measured error costs, measured runtime savings and a general fallback route.
+
+Every promotion requires the same frozen comparison: additional correct candidates, retained and lost correct first places, delta-MRR, interval and runtime. A model does not earn promotion because ten variants were tried and only the best DEV outcome was shown. Use a new independent confirmation set once, after freezing the selection procedure.
+
+
+# 6. Error analysis and evidence strength
+
+## 6.1 What the code supports
+
+Claim C11. The ten earlier root-cause items are code observations and research hypotheses, not a causal decomposition of the leaderboard gap. The historical scorer contains an unscaled popularity term; truncating before additional scoring may discard candidates; early metric deduplication may discard full-structure variants; a BIO5 anchor based on its own leading candidates may reinforce errors. These are concrete mechanisms to test. Their joint existence does not establish how many official points each mechanism costs.
+
+The current finalist proposals also face startup, export and integration problems. An improved CFG source representation addresses the JSON/Python confusion but requires a clean-process test. Late CTX binding does not fix the first cutoff. Existing score hooks do not establish full model inference. Tolerance for missing mandatory features remains inconsistent with the intended fail-fast contract. These are functional defects to fix before attributing performance, rather than questions for future model research.
+
+## 6.2 Comparing public notebooks
+
+The draft contains a table of ten public notebooks with reported scores around 0.465 to 0.531. This review did not completely reauthenticate their exact notebook versions, execution receipts and source files. The table is therefore not republished as a current leaderboard benchmark. Its ideas remain search directions: analogue retrieval, external spectra, adduct conditioning, virtual candidates, forward scoring and neural rank-1 replacement.
+
+Gains of +0.004, +0.009 or +0.08 from different notebooks must not be added. Sources, query distributions, candidate pools and other changes differ. A notebook improving after several changes provides evidence for that complete version, not an isolated ablation. An unchanged score likewise does not establish that every change was useless: gains and losses can cancel.
+
+## 6.3 Three error tables
+
+The first table records, per labelled molecule, which source first inserts the true metric identity and at which selection stage it disappears. The second records ranks before and after each scorer family within the same candidate pool. The third records operational failures: unavailable assets, missing score coverage, invalid identity, timeout and fallback. Keep these failure types separate.
+
+Compare Safe and Risk-On initially with identical ranker, weights, margins and tie-breaks. Change only the source set and measure differences in raw union, selected pool and official metric on the same labelled panel. Then vary ranking separately. This establishes whether a second finalist adds complementary candidates or merely different tuning.
+
+An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Accepted submission 59513718 is an execution fact, while this review did not refresh its public score. New finalists do not inherit the historical V39ac score.
+
+
+# 7. Validation, finalists and compute infrastructure
+
+## 7.1 Four evidence levels
+
+Claim C12. Distinguish static source checks, functional execution, labelled quality evaluation and official competition score. AST PASS does not establish executability; a completed kernel does not establish good ranking; a DEV gain does not establish an official score. Each record binds notebook version, source hash, data hash, candidate policy, features and checkpoints to the appropriate evidence status.
+
+Repeatedly used R3DEV and FRESHDEV panels support development when their use is documented. Do not call them untouched if they influenced model selection. Keep all spectra and canonical aliases of an identity in one split. Add scaffold and source holdouts for difficult conditions. Removing truth_* columns from inference assets is necessary but insufficient: derived features, checkpoints and generation libraries may already have seen the same truth.
+
+## 7.2 Paired measurement
+
+Report each query's reciprocal rank under baseline and new model, candidate recall before selection, after selection, at 60 and at 25, plus top-1. Compute intervals by resampling molecular identities or scaffold clusters. A pure ranking ablation uses identical candidates; a generation ablation reports the changed pool. This exposes the trade-off between greater recall and additional confusing negatives.
+
+Report counts and unavailable labels by operational condition. Unknown private class weights must not receive invented point values. One public leaderboard total cannot identify these weights. Publish mixtures only as explicit sensitivity scenarios. Report full-structure recall alongside metric recall because their truth definitions differ.
+
+## 7.3 Finalist status
+
+Finalist-1-Safe-060 and Finalist-2-RiskOn-RC9-10 name proposed execution profiles. Their names and 24 cells do not establish a score above 0.60. Earlier printed short notebook hashes are not reused: rebuilding changes the relevant bytes. Final manifests must contain the full hashes actually submitted.
+
+The earlier V39bc execution hit the CatBoost query limit: 1,136 candidates exceeded the limit of 1,023. A patched fallback or restart constitutes a new run and does not inherit successful execution. Historical progress tables marked RUNNING are therefore not retained as current results. Panel outcomes remain reported DEV measurements subject to chapter 5's limitations.
+
+## 7.4 Hardware status is time-specific
+
+AgentBus 2098 reported node2 recovery after a power cycle at 06:26 UTC on 8 December 2026, including a successful two-GPU smoke test; message 2100 describes resumed scheduling. This is a dated operational report, not our own model-quality measurement or a guarantee of later availability. Shared GPU scheduling remains with the existing queue owner.
+
+The TPU pilot has source code and prepared data. Earlier synthetic optimizer steps establish compatibility, not training on the molecular dataset. Its training session disappeared and replacement allocations failed; this evidence state contains no trained own TPU checkpoint. A zero paid Colab-unit balance alone does not establish that every free accelerator is unavailable.
+
+Record accelerator, actual backend, batch size, memory, runtime, checkpoint/resume and failure status. CPU formula enumeration and GPU neural inference are different tasks. xTB and CREST are not automatically GPU-accelerated. Useful additional information per compute second matters to ranking quality, rather than utilization alone.
+
+
+# 8. Other benchmarks and limits of analogies
+
+## 8.1 Where 95% recall has actually been reported
+
+Claim C13. Other retrieval tasks demonstrably achieve high recall, but denominators and candidate limits determine its meaning. In table D.2, XTR's base model with token budget 1,000 reports Recall@100 of 96.4% on ArguAna and 99.1% on Quora. Its average across thirteen BEIR datasets is 67.1%. These are document retrieval results, not molecular recall or MRR@25. The transferable lesson is to train the initial retrieval step for relevant candidates [R2].
+
+In table 6, DeepBlocker reports 97.1% blocking recall on structured Amazon-Google data with K = 50 and 68,200 candidate pairs. Union with the compared rule-based blocker reaches 98.8% with 77,700 pairs. This measures retention of true entity matches before matching, not final identification accuracy. The study demonstrates complementary routes and their costs; results on difficult textual data are substantially different [R3].
+
+These examples support a testable CASMI strategy: train and evaluate candidate generation separately from ranking, add routes based on jointly missed truths, and measure how many extra candidates each gain costs. They do not establish that 95% recall is attainable for unknown molecules at the same pool size. ANN recall against exact embedding neighbours is likewise not recall against the true molecular identity.
+
+## 8.2 Competitions as design lessons
+
+OTTO uses weighted Recall@20 across different recommendation actions. Its task and weighting differ from one correct molecular identity scored by reciprocal rank. Candidate union followed by ranking is a useful architectural idea, but an OTTO score must not be numerically translated into CASMI performance. The official competition page is the primary task reference [R4]. This review makes no unchecked claim of 95% OTTO recall.
+
+Every external comparison records task, dataset, split, relevant-answer count, candidate limit, metric, source and possible domain shift. An attractive percentage without those fields is not a valid comparison point. MassSpecGym remains the more relevant benchmark for chemical generalization, with separate retrieval, generation and simulation tasks [R1].
+
+## 8.3 Imagination with a falsification test
+
+Claim C14. The relation between a molecule and its spectrum is not an established AdS/CFT duality or diffeomorphism. The experiment loses information. A bidirectional model may learn consistency, but this does not establish exact invertibility. Bulk and boundary may at most serve as metaphors; they provide no evidence for a score ceiling of 0.80.
+
+Instrument conditioning is concretely testable. Learn spectral differences across instruments and energies from shared reference compounds. Exclude all spectra of confirmation identities from calibration, then compare ranking with and without correction. A fixed +0.80 ppm mass drift or asymmetric window becomes empirical only after recording calibrants, residuals and uncertainty. Deconvolution must not fabricate missing information.
+
+Equivariant 3D models, persistent-homology features and analysis-by-synthesis are research options. Each arm requires a simple baseline, fixed candidate budget and negative control. A generator may exploit errors in its forward model; agreement with that same simulator is therefore not independent confirmation of a novel structure. External spectra or other independent observations remain necessary.
+
+## 8.4 Primary references
+
+R1. Bushuiev and colleagues, MassSpecGym, NeurIPS 2024: https://arxiv.org/abs/2410.23326
+
+R2. Lee and colleagues, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tables D.1-D.2: https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf
+
+R3. Thirumuruganathan and colleagues, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, table 6: https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf
+
+R4. OTTO Recommender Systems, official competition: https://www.kaggle.com/competitions/otto-recommender-system
+
+These sources support their associated task and benchmark claims. They do not establish equivalent results for our finalists. Forum claims and unauthenticated version-specific outcomes have deliberately not become literature findings.
+
+R5. Chiral mass spectrometry: An overview: https://www.sciencedirect.com/science/article/pii/S016599361930439X
+
+R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: https://doi.org/10.1021/acs.chemrev.5b00688
+
+
+# 9. A testable route to 0.80 MRR and 95% recall
+
+## 9.1 A target, not a predicted limit
+
+Claim C15. MRR@25 of 0.80 is an ambition. This review derives no theoretical ceiling and predicts no date for reaching it. The earlier historical score table contained versions without receipts rechecked per row and causally attributed jumps to modules. It is therefore not republished as a completely verified chronology. Historical records remain in their original files; a current score table requires each row to link to an exact notebook version, source hash and official score receipt.
+
+The reported historical Track-A range around 0.383-0.385 motivates investigation; it is not a measurement of the new architecture. This paper likewise publishes no current leader score without fresh verification. The question is which measurable failures between generation and final ranking must disappear to make 0.80 possible.
+
+## 9.2 Exact decomposition
+
+Consider one labelled panel of n molecules with one correct metric identity per molecule. Let Rpool be the fraction whose identity occurs in the working pool of K candidates, with K at least 25. Let S25 be the fraction of these reached identities retained in the final top 25. Let C25 be mean reciprocal rank among top-25 hits alone. Exactly:
+
+MRR25 = Rpool × S25 × C25 = R25 × C25.
+
+This decomposition uses the same queries and assumes no independence. With zero hits, C25 is undefined and reported as null, while MRR is zero. An oracle placing every reached truth at rank 1 scores at most Rpool. Queries whose truth never enters the pool contribute zero regardless of ranker quality.
+
+Claim C16. With R25 = 0.95 and desired MRR25 = 0.80, C25 must equal 0.80/0.95 = 0.842105. This is not top-1 accuracy: it averages 1/r among hits. High recall alone is insufficient because most reached truths must rank very highly.
+
+Let T1 denote top-1 across all queries. Other top-25 hits contribute at most 1/2 each. Thus MRR25 is at most (R25 + T1)/2. These targets require T1 at least 2×0.80 - 0.95 = 0.65. Since every other hit contributes at least 1/25, the same exact R25 and MRR also imply T1 at most (25×0.80 - 0.95)/24 = 0.79375. These are necessary algebraic bounds, not predictions of our models.
+
+## 9.3 Where 95% occurs matters
+
+95% recall in the raw union differs from 95% in the final top 25. For illustration only, suppose union recall is 0.95, selection to 60 retains 98% of those truths, and selection to 25 retains 99% of the remainder. Then R25 = 0.95×0.98×0.99 = 0.92169. Reaching 0.80 MRR requires conditional reciprocal rank approximately 0.867971 and top-1 at least 0.67831.
+
+Conversely, if Rpool is only 0.75, even a perfect ranker cannot reach 0.80. Measurement therefore precedes additional complexity: determine truth coverage in the unrestricted source union, budgeted pool, top 60 and top 25. Recall without its pool boundary is insufficient for allocating resources.
+
+## 9.4 Building a recall budget
+
+For every route, preserve the set of recovered labelled truths. Route B's additional value over A is the fraction recovered by B but not A, rather than B's standalone recall. Ten correlated encoders do not provide ten independent chances. Measure jointly missed identities and group routes by training family, catalogue provenance and generation principle.
+
+A scenario illustrates costs. An extra source uniquely inserting the correct identity for 4% of all queries can add at most 0.04 MRR if every new hit receives rank 1 and no existing rank worsens. In practice, new hits often rank lower and may displace other candidates. Greater raw recall can therefore coexist with lower MRR.
+
+For structures absent from catalogues, M7 must generate genuinely new full graphs. New SMILES spellings or additional stereo assignments within the same metric group do not increase official candidate recall. Measure new metric truths, full-structure truths and generated duplicates separately. Preserve exploration for families poorly served by popularity priors, without calling a popularity quota guaranteed class-3 coverage.
+
+## 9.5 Reducing ranking loss
+
+With a fixed pool, train an OOF meta-ranker on actually available library, fingerprint, forward, analogue and instrument channels. Rare correct candidates must be able to win through spectrum-dependent evidence. Train on difficult same-formula negatives and analogues that confuse forward models. Check whether source popularity masks the explanation for improvement.
+
+A subsequent arm combines multiple energies and adducts. Gains must be measured on the same molecules with one primary evaluation row and must remain robust to missing measurement views. A view available only in training must not become an implicit requirement. Calibrate instrument and mass-error features on TRAIN standards, not hidden identities.
+
+A confidence router may reserve expensive forward or 3D calculations for queries with both high uncertainty and expected decision value. Compare routing with full execution under the same fixed time budget. Premature cheap exit may protect an incorrect library lock. Report selective top-1 errors, fallback frequency, saved runtime and effects on all remaining queries.
+
+## 9.6 What evidence does 95% require?
+
+Claim C17. Observed recall of 380 out of 400 is 95%, but does not establish population recall of at least 95%. A two-sided 95% Wilson interval has a lower bound around 92.4% under independent Bernoulli assumptions. Related molecules and shared scaffolds may further reduce effective information. Use prespecified panels, counts and cluster intervals rather than selecting favourable subpanels afterwards.
+
+To claim at least 95%, the appropriate lower confidence bound must exceed the target under a defensible sampling model. The unlabelled visible example test cannot supply that evidence. Training overlap or a repeatedly consulted DEV set also undermines nominal interval interpretation. Report null with a reason when truth is unavailable.
+
+A class average can hide deficits. Consider a purely hypothetical mixture with proportions 0.30, 0.40 and 0.30 and class MRR values 0.99, 0.80 and 0.40. The total is 0.737. Holding the first two fixed, the third must reach 0.61 to obtain 0.80. These proportions do not estimate the private test. The example only shows how a difficult subgroup can determine the aggregate target.
+
+## 9.7 Implementation and stopping criteria
+
+First repair execution contracts: clean configuration, one export row per molecule and mandatory model coverage. Then measure candidate construction before the first cutoff while preserving original full structures. Next compare source routes using the same ranker. Only then optimize ranking, confidence routing and selected quantum features. Every step receives a frozen baseline and measured time budget.
+
+Stop scaling a generation arm when it adds no correct metric identities under the agreed budget. Stop a ranking arm when its paired interval and losses of existing correct top-1 predictions do not support practical benefit. Stop a quantum arm when it improves only descriptor RMSE without downstream gain. Stop a source arm when extra rows mostly provide duplicates or correlated votes.
+
+The decision report therefore always includes raw-union recall, selection retention, top-60 recall, top-25 recall, top-1, C25, MRR25, full-structure quality and costs. Every value specifies cohort, date, source hash and evidence status. This makes 0.80 concrete: make more correct structures reachable, preserve their evidence and rank them highly early enough. Feasibility remains an experimental question.
