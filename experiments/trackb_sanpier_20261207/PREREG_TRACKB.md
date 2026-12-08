@@ -571,3 +571,31 @@ The 05:14 single-GPU plan on the A6000 applies for L2_s2. L2_s3 is then dropped.
 
 **Cut-off for ens3_l2tims.** 09-12 12:00 UTC, the latest decision that can still feed TB-ours2 (deploy and review time
 before its slot). This replaces "10-12 00:00".
+
+### Addendum 08-12 07:40 UTC (Claude): TB-ours2 build and slot gating, written before any seed result
+**Builder.** `build_tb_ours_ens.py NAME ARM1,ARM2[,ARM3]`, parent TB-531, read against TB-531-ours-l2tims.
+* The single change: the second scorer of Stage 2 and of the outside-candidate stage is the per-molecule z-mean of the
+  own arms, the same formula as `tb_eval_strata.py`.
+* The VT keeps v80.
+* Further arms are scored with hard asserts: per-arm sha, adduct ids, and a neural_ok rate ≥ public − 0.01. Nothing
+  falls back silently.
+* Harness test: `test_tb_ours_ens.py`. The z-mean equals the strata reference within 1e-6; misaligned arms and failing
+  arms raise.
+
+**Arms.** These follow the registered ensemble rule at the decision line (about 16:00Z, cut-off 09-12 12:00):
+* ens3 = l2tims, l2s2tims, l2s3tims if the ens3 read clears it;
+* ens2 if L2_s3 slips;
+* no TB-ours2 if no ensemble clears the rule.
+
+**Slot gating.** TB-ours2 gets a claim only after TB-531-ours-l2tims has an LB score, read against TB-531. TB-ours2
+compares ensemble with single, which only matters if our scorer holds up in the stack.
+
+**Runtime caveat.** Each further arm adds one final-list pass and one outsider pass before the time-budgeted stages:
+* analog loop end at 7.25 h;
+* optional stages at 7.5 h;
+* parallax/provenance at 8.55/8.65 h;
+* C2 abort at 8.9 h.
+
+The estimate is a few minutes per pass. It is unmeasured: fast commit runs skip these stages, and rerun logs are not
+visible. An LB difference between TB-ours2 and TB-531-ours therefore confounds the seed effect with any later stage that
+lost time. That is noted here before the read.
