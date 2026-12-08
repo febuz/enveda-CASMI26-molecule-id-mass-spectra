@@ -362,3 +362,59 @@ that are absent from PubChem, together with the low conditional rank of position
 
 **Timing:** build after both reads (or after read 1 with the read-2 note). Push when a Kaggle GPU session is free. Submit
 after an exact-SHA review by a reviewer other than Claude and a synced allowlist entry, not before 8 December.
+
+## Addendum TB-531 (00:05 UTC 08-12 per date -u), registered before the TB-531 build
+The owner asked (08-12, about 00:00 UTC) to prepare the next submission with what we learned on 07-12 (the micrOTOF-Q
+brochure, the timsTOF PASEF paper, evgendvorkin's EDA notebook and our m_005e53 top-25 trace). The 08-12 slots are
+shared, and this addendum claims none of them.
+
+**Source.** `sanpier/casmi26-lb-0-531-neural-rank-1-swap`, version 2.
+* Kaggle API get_kernel at 00:03:37Z: the current version is 2, and its source sha256 266918c6… equals the pulled file
+  byte for byte.
+* The title says public LB 0.531. That score was not read from the API.
+* It has the same 23 dataset sources, kernel source, competition, T4 and internet off as kozykappa v36 (our TB-base).
+* ozertuu/silver-medals-0-531 and mizeroluckygall/…-neural-rank-1-swap are byte-identical to each other (ed0d878b…).
+  They are this source plus one final-checks cell.
+
+**Byte-level diff against kozykappa v36: 40 code cells against 39.**
+1. Cell 30, the embedded analog assets. In `analog_core.py`, `TOP_NEIGHBOURS` changes from 8 to 12. The other four
+   embedded files are sha-identical, the LightGBM ranker `analog_ranker3.txt` among them. Cell 31 drops the override
+   that set 12, so the net behaviour is unchanged (N12 in both).
+2. Cell 35 (e160). The decoded body gains one line in its `finally` block, which exports `_C2_E160_STATE` (the V10, V9,
+   CrossPhys, V11, ICE and GL member scores). Nothing else changes.
+3. New cell 38, the NEURAL RANK-1 SWAP (C2, arm a).
+   * It acts only on ICE-blind lists, where neither ICE nor GL scored any candidate.
+   * The challenger has the same formula and a different metric key, and all four neural scorers rank it above the
+     leader. It takes rank 1 and the leader moves to rank 2.
+   * At most 15 lists, those with the largest agreed margin. Lists with library_max ≥ 0.825 are excluded.
+   * It starts only before 8.80 h. On any error the CSV is left byte-identical.
+   * In a commit run it is a dry run that writes c2_real_dryrun.csv.
+
+No new input and no new weights.
+
+**Build.** `build_tb_531.py`. All 40 code cells are byte for byte, and the builder asserts the three differences above.
+The added cells are the same as TB-base: a provenance markdown cell, the stage receipts (plus a C2 row) and the audit
+writer.
+
+**Forecast and read.**
+* Public 0.531 ± 0.01, the reproduction rule as for TB-base.
+* Read paired with TB-base v2 (59513297, forecast 0.527). Forecast TB-531 − TB-base: +0.004, band −0.004 to +0.010. This
+  is the C2 effect alone.
+
+**Decision.**
+* If TB-531 is within ±0.01 of 0.531 and not below TB-base − 0.005, it becomes the Track B parent. TB-fix, TB-M7 and
+  TB-ours are then rebuilt on it, each with its own amendment and a new exact-SHA review.
+* Otherwise, stop and diagnose before stacking anything on it.
+* TB-531 waits for no other score (amendment 14:12 UTC 07-12).
+
+**Commit-run checks (visible placeholder; not a score).**
+* The run is COMPLETE and the tb-audit line says passed.
+* The C2 dry run raised no exception. Its fire count is recorded, and C2_START_MAX_H was not reached.
+* The submission.csv diff against the TB-base v2 commit output is recorded, not gated.
+
+**Not changed, on purpose.**
+* E180X stays. In m_005e53 it demoted a probably synthetic, train-copy truth from rank 1 to rank 23 (VT then pushed it
+  out). That is one placeholder example against a stage that measured +0.005 on the public board.
+* No weight or threshold retune.
+
+**GPU.** One T4 session is free (`casmi26-l1-ultrams-finetune-20261207` is running). TB-531 takes it before TB-fix.
