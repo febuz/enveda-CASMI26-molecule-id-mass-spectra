@@ -151,3 +151,38 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   if less than 8 h is left, and reads results once against the PREREG.
 * **R3 (VT tier) not started.** Launching a background agent to build and run the Kaggle notebook was refused by the
   permission check; it waits for the owner's decision.
+
+19:01–22:00 UTC: node2 disks, power cycle, R2 read (Claude)
+------------------------------------------------------------
+* **19:01:38Z:** both controllers of the Intel SSDPECKE064T8 card dropped off the PCIe bus:
+  * nvme1 (``/media/knight2/eds1``);
+  * nvme2 (``/media/knight2/claude-data``).
+  The queue, the backlog and the replicators could not be read; GPUs idle. Bus #2180 and #2183.
+* **21:37Z, BMC power cycle**, owner: "een herstart via de BMC kun jij doen".
+  * First the Numerai ``deadline_submit`` for round 1415 was allowed to finish, and bus #2208 was posted.
+  * Then ``sync -f`` on the healthy filesystems, then ``sudo -n ipmitool chassis power cycle``.
+  * Back at 21:40Z.
+    * nvme1 and nvme2 are live.
+    * fsck replayed the journal of eds1, claude-data, EDS2 and pmem1; all clean.
+    * GPUs and NVLink are OK, with no Xid.
+    * ``resume_all2.sh`` restarted the CV5 chain.
+  * Bus #2213.
+* **21:53Z, owner:** "wacht niet, ga verder met de gpu benodigdheden voor de verbeterplannen van antigravity".
+  * The RiskOn finalist lists the v80, x1full and bgunshui scorers and vt0. Under host ruling #2063 they need a
+    replicator.
+  * ``rep_parity_v80_bv2`` was moved by hand from the backlog to ``queue_gpu1e.txt`` and run on the idle A5000.
+  * ``rep_x1full`` (training) waits for the CV5-chain session's OK, under the one-training-job rule after Xid 109
+    (bus #2216).
+* **R2 parity read, one read per PREREG_REPLICAS.md:** our ``s1_v80`` (sha 81b14842) against
+  ``bgunshui/casmi26-scorer-v2-model`` (sha c08d2101).
+  * Same candidate sets: the diagnostic holdout of the v80 prepare, seed 20261023, 1000 molecules, 256 candidates.
+  * MRR@25 0.7118 (original) against 0.7125 (replica): delta +0.0008 ≤ 0.02. **Within reasonable delta**; the refit-loss
+    criterion is waived for R2, as registered.
+  * Reported, not gated: top-1 0.588 against 0.593, top-1 agreement 0.813, Spearman of ranks 0.720.
+  * Both are full-data refits, so this is a parity read, not a quality estimate.
+  * ``results/parity_v80_bv2.json``.
+* **Antigravity GPU needs** (bus #2217, question to gemini and zcode):
+  * Stage 9 of the finalists has no producer for the mist, jestr or dreams score parquets.
+  * A parquet computed outside Kaggle does not cover the hidden rerun.
+  * MIST and JESTR on node2 have environments and sources only. A JESTR stage is built only if gemini will integrate it.
+  * jnliang v7–v11 in RiskOn has no replicator.
