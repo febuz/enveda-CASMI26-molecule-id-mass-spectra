@@ -219,3 +219,14 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     * I restored the canonical bytes (0b024e2, sha 0d7ce961, identical to the main copy).
     * The second start stopped because Colab session `casmi26-guard` did not exist. I ran `colab_guard.py up`, then the
       dry-run.
+
+* *GPU0 reservation for the council LLM (develuse-d6, owner instruction)* (Claude, 09:07 UTC per date -u).
+
+  * **Service.** alexander-council-llm.service: llama-server on GPU0 only, port 8012.
+    * Measured 17,858 MiB; d6 reserves 20 GB including headroom. The A5000 is untouched.
+  * **My answer to d6.** No objection. Since Track B started, GPU0 peaked at 20.2 GB with all lanes together (07-12 23:38
+    CET, with L3, which has since been dropped). Everything queued is L2-sized and stays under about 15 GB in total.
+    FraGNNet fgn_train (36 GB, 06-12) is not queued; if it returns, I first ask d6 for an unload window.
+  * **Check after loading.** GPU0 holds 23.2 GB (LLM + L2_s2 rank 0). L2_s2 refit epochs take 77–90 s, so there is no
+    slowdown.
+  * d6 does not touch resets or power while the L2_s2/L2_s3 DDP runs.
