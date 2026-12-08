@@ -544,3 +544,209 @@ where the registered arms run, and adds one seed member. Everything not mentione
   three-model ensemble is chosen over a two-model one only if it is higher on ALL by more than n_L.
 
 **Prior.** ens3_l2tims − ens_l2tims on ALL: 0 to +0.01.
+
+## Addendum: NVLink is GREEN, so the seeds run as L2 did (06:29 UTC 08-12 per date -u), before any of these arms trains or is read
+**Context.** develuse-d6 reported GREEN at 06:26 UTC after the power cycle:
+* both GPUs show Recovery Action None;
+* NVLink is 4/4 on both;
+* the NCCL all_reduce smoke runs at 43.8 GB/s;
+* there has been no Xid since boot.
+
+That restores the recipe L2 was trained with. This addendum replaces the allocation part of the previous addendum. The
+arms, the ens3 arm and the rules stay.
+
+**Seeds.**
+* **L2_s2** (seed 20261123), then **L2_s3** (seed 20261124). Each is identical to L2: two GPUs over NVLink, 2 × 192 =
+  global batch 384, `tb_train_ddp.py` with resume per epoch. Only `TB_L_SEED` differs.
+* They run one after the other in the two-GPU lane. L2 took 4 h 41 m for 50 holdout and 46 refit epochs.
+* `TB_L_SINGLE` is not used. Being exactly L2's recipe makes them true seed members.
+
+**Fine-tunes and reads.**
+* L2_s2_tims, L2_s3_tims and the reads run on the A6000 while the next DDP job runs. The A6000 has spare capacity, because
+  the A5000 paces each DDP step.
+* Fine-tunes run under `timeout` at 2 × their measured time.
+
+**Fallback.** If a GPU faults during a DDP run, the stopped seed is not resumed on one GPU. The world size would change.
+The 05:14 single-GPU plan on the A6000 applies for L2_s2. L2_s3 is then dropped.
+
+**Cut-off for ens3_l2tims.** 09-12 12:00 UTC, the latest decision that can still feed TB-ours2 (deploy and review time
+before its slot). This replaces "10-12 00:00".
+
+### Addendum 08-12 07:40 UTC (Claude): TB-ours2 build and slot gating, written before any seed result
+**Builder.** `build_tb_ours_ens.py NAME ARM1,ARM2[,ARM3]`, parent TB-531, read against TB-531-ours-l2tims.
+* The single change: the second scorer of Stage 2 and of the outside-candidate stage is the per-molecule z-mean of the
+  own arms, the same formula as `tb_eval_strata.py`.
+* The VT keeps v80.
+* Further arms are scored with hard asserts: per-arm sha, adduct ids, and a neural_ok rate ≥ public − 0.01. Nothing
+  falls back silently.
+* Harness test: `test_tb_ours_ens.py`. The z-mean equals the strata reference within 1e-6; misaligned arms and failing
+  arms raise.
+
+**Arms.** These follow the registered ensemble rule at the decision line (about 16:00Z, cut-off 09-12 12:00):
+* ens3 = l2tims, l2s2tims, l2s3tims if the ens3 read clears it;
+* ens2 if L2_s3 slips;
+* no TB-ours2 if no ensemble clears the rule.
+
+**Slot gating.** TB-ours2 gets a claim only after TB-531-ours-l2tims has an LB score, read against TB-531. TB-ours2
+compares ensemble with single, which only matters if our scorer holds up in the stack.
+
+**Runtime caveat.** Each further arm adds one final-list pass and one outsider pass before the time-budgeted stages:
+* analog loop end at 7.25 h;
+* optional stages at 7.5 h;
+* parallax/provenance at 8.55/8.65 h;
+* C2 abort at 8.9 h.
+
+The estimate is a few minutes per pass. It is unmeasured: fast commit runs skip these stages, and rerun logs are not
+visible. An LB difference between TB-ours2 and TB-531-ours therefore confounds the seed effect with any later stage that
+lost time. That is noted here before the read.
+
+### Addendum 08-12 11:05 UTC (Claude): L2_s2 crash, L2_s3 hang, resume plan, written before any restart
+**Events** (node2, date -u):
+* L2_s2 DDP: `RuntimeError('Nonfinite loss')` on rank 1 in refit epoch 12 at 09:28:46Z.
+  * The holdout stage was complete: 41 epochs, best epoch 37, diagnostic 0.7486, best_validation_model.pt at 08:48Z.
+  * resume_refit.pt holds refit epoch 11 of 37, with a finite loss of 2.534.
+* L2_s3 DDP: started at 09:30:11Z and hung without an epoch. I terminated it at 10:50:58Z.
+* GPU guard: Xid 109 CTX SWITCH TIMEOUT on GPU0 at 09:40:03Z, raised by the council llama-server that shares GPU0.
+
+**The registered fallback** (addendum 06:20: "a GPU faults during a DDP run → single-GPU L2_s2, drop L2_s3") **is not
+applied as written.**
+* It assumed a dead A5000. Here GPU0 shares compute with a resident second context, and the guard reports both cards
+  OK.
+* The resume below keeps the world size (2), so the reason given for that rule ("the world size would change") does not
+  apply.
+
+**Resume L2_s2** with `tb_train_ddp_resume.py` (sha 22391149…). It is tb_train_ddp.py (5b3de468…) plus a guard of two
+lines, asserted by make_tb_train_ddp_resume.py, and runs as the same job otherwise (DDP 2 × 192, seed 20261123, port
+29656).
+* The holdout stage is restored and returns unchanged, because it had already stopped by patience: bad 4 ≥ 4.
+* The refit resumes from epoch 11 and runs to 37.
+* Not bitwise identical to an uninterrupted run: the data stream is restored from the RNG state, but the per-rank
+  augmentation seed is re-seeded from the epoch. Both are noted in the arm's reproduction notebook.
+* The registered read uses best_validation_model.pt, which predates both events, so **the read is unaffected**. Only
+  the deploy checkpoint (final_model.pt) comes from the resumed refit.
+
+**Gate.** No DDP restart until the GPU guard (develuse-d6) has given a go for GPU0 after the Xid 109 and the council
+llama-server is unloaded for the DDP window (bus #2126).
+
+**After the restart:**
+* L2_s2_tims, its read, and ens_l2tims run as registered.
+* L2_s3 starts again from scratch, with the exact recipe and seed 20261124.
+* The ens3 cut-off stays 09-12 12:00 UTC.
+
+**If nonfinite occurs again on the resume with GPU0 unshared:**
+* That points to a numerical cause, not contention.
+* L2_s2's deploy checkpoint is then not used.
+* ens_l2tims is read and decided as registered, but deploying it would need L2_s2's refit. TB-ours2 then uses ens_l2l
+  (registered pass, 08:00Z) instead.
+
+#### Amendment 08-12 11:03 UTC (Claude): the owner lifted the gate
+* **Owner instruction (~11:00 UTC):** "pickup the gpu work that got stalled from checkpoints". This replaces the gate
+  of the 11:05 addendum, which was to wait for d6's go and an unloaded llama-server. The request to d6 (bus #2126)
+  stays open as a request; it no longer gates the restart.
+* **L2_s3** had already been restarted automatically by the queue worker (worker2.sh retry after an Xid since the
+  start of the try; try 2 at 10:52:29Z). It runs from scratch with the exact recipe (seed 20261124, port 29657); no
+  checkpoint existed. Holdout epoch 1 finished at 10:58:40Z (diagnostic 0.246, 154.6 s).
+* **L2_s2 refit resume** runs in parallel with L2_s3: `tb_l2_s2_ddp_resume` (DDP 0,1, port 29656), queued at
+  11:02Z in lane gpu1.
+  * Both DDP jobs share both GPUs symmetrically, so neither job has a single starved rank.
+  * Measured SM use of the L2_s3 ranks alone was 50–58%, so the two jobs should run at least as fast together as
+    one after the other.
+* **L2_s2_tims:** the registered fine-tune job is unchanged. It runs after the resume via waiter `tb_l2_s2_tims_w2`
+  (lane gpu0c, GPU0).
+* **Downstream jobs are unchanged.** The read waiter `tb_eval_l2_s2_tims_w` and `tb_eval_ens_l2tims` stay in lane
+  gpu0b. The L2_s3 chain (`tb_l2_s3_tims_w`, the reads, ens3) also stays as queued.
+* **If the nonfinite recurs, the rule of the 11:05 addendum applies as written.** One change: GPU0 is not unshared
+  (the llama-server is resident), so the "numerical cause" conclusion is weaker.
+
+### Addendum 08-12 11:35 UTC (Claude): CV5, cross-validation built into the L2_tims training (owner: "Bouw CV in in de trainingen")
+Written before any build or run. It changes no earlier registered decision. TB-531-fix, today's slot and the seed
+ensembles (L2_s2, L2_s3) are independent of this addendum.
+
+**Folds.**
+* The universe is all 273,833 molecules of `s2_adv/work`. All are competition identities; data_audit.json lists 0
+  external-only identities.
+* Grouping is by the metric key (InChIKey-14 after RemoveStereochemistry and the canonical tautomer, RDKit 2026.03.3,
+  `keyjoin_e180x.keys`). An unparsed key falls back to the kit key.
+* `fold = int(sha256('casmi26-cv5-20261208|' + metric14).hexdigest(), 16) % 5`.
+* Asserts:
+  * every molecule is in exactly one fold;
+  * no metric key spans two folds (this also closes the single tautomer pair found by the IK14 check).
+* Logged per fold: identities, T identities (≥ 1 competition spectrum on timsTOF with a test adduct), spectra, and the
+  overlap with the original s2_adv validation split.
+
+**Fold work dirs** (`cv5/fold{k}/work`):
+* symlinks to peaks.bin, metadata.bin, fingerprints.npy, data_audit.json and trackb_spectrum_meta.parquet of
+  `s2_adv/work`;
+* molecules.parquet and spectra.parquet rewritten with **only** the `split` column changed (asserted column by column);
+* validation_candidates.npz by the kit's own `candidate_sets` rule: truth + 255 hard-pool decoys, the first 1,000
+  validation identities.
+
+**Training, per fold k.**
+1. **Base:** the L2 recipe, unchanged in model and optimiser.
+   * DDP 2 × 192 (global 384), TB_L_OVR width 512 / 8 layers / 8 heads / embedding 256, kit seed 20261023 (the L2
+     seed), port 29658.
+   * **Holdout stage only:** early stopping on fold k's validation identities, patience 4. No refit.
+     `final_model.pt` = `best_validation_model.pt`.
+   * Trainer: `tb_train_cv.py`, generated from `tb_train_ddp_resume.py` by `make_tb_train_cv.py` with asserted
+     replacements: work dir from TB_CV_WORK, no refit stage, fold metadata in the result.
+2. **timsTOF fine-tune:** the tb_finetune recipe (lr 5e-5, ≤ 15 epochs, patience 3) from the fold's base model, on the
+   fold's work dir, holdout stage only (`refit_full = False`). Script `tb_finetune_cv.py`, generated the same way.
+3. **Read:** tb_eval_strata.py on fold k's validation identities, with fold k's work dir and candidate sets:
+   * the kit set (1,000 identities);
+   * the extended set (all validation identities of the fold);
+   * the train gap (2,000 seeded train identities of the fold).
+
+**CV score (out-of-fold).**
+* Per stratum (A, B, T, ALL) of the extended read: the identity-weighted mean over the 5 folds, which equals the mean
+  over all identities.
+* Also reported: per-fold values, the SD across folds, and per fold the train MRR, validation MRR and gap % (owner
+  rule).
+
+**Consequence (binding).** Every fold model trains on about 80% of the original s2_adv validation identities.
+* **No fold model or fold ensemble is ever read on the fixed s2_adv split.**
+* Comparisons are OOF against OOF (CV recipes) or on the leaderboard only.
+* The fixed-split decisions (ens_l2l, ens_l2tims, ens3) stay as registered.
+
+**Deploy role (conditional).** TB-ours-CV5 is the z-mean of the 5 fold fine-tune scorers in the TB-531-ours chassis
+(build_tb_ours_ens.py, extended to 5 arms). It is built only if all of these hold:
+* all 5 folds complete;
+* a Kaggle CPU smoke with 5 scorers passes, plus a runtime check;
+* a Kaggle T4 session is available before the 09-12 12:00 UTC cut-off (both sessions have been QUEUED since about
+  06:00 today);
+* a non-builder exact-SHA review passes.
+The slot comes only after TB-531-ours has scored. Fold bundles get public reproduction notebooks, as every dataset
+does.
+
+**Scheduling.**
+* Fold DDPs start only after both seed DDPs have an rc file (`tb_l2_s2_ddp_resume`, `tb_l2_s3_ddp`). This avoids a third
+  DDP context, the starved-rank stall diagnosed earlier.
+* Folds run one after another in lane gpu0d.
+* Fine-tunes run on GPU0 (lane gpu0c) after their fold's DDP.
+* Reads run after all fold DDPs have finished (lanes gpu0 and gpu1b).
+
+**Retry.** A nonfinite loss without an Xid gives up to 2 resumes from resume_holdout.pt. Evidence that this is
+meaningful: the L2_s2 resume passed refit epoch 12, the epoch of the crash, with a finite loss of 2.456 at 11:15Z.
+Resumes are not bitwise identical (the augmentation seed is re-seeded per epoch).
+
+**Expected.** About 1–1.5 h per fold DDP after about 14:30Z, so the OOF result lands in the night of 08–09 December or
+the morning of 09-12.
+
+### Addendum 08-12 14:15 UTC (Claude): Xid 109, one training job at a time, watchdog; written before any of these jobs trains or is read
+
+* **What happened (UTC).** L2_s3 try 2 slowed from about 90 s to 388 s per epoch, then stood still after epoch 9 (11:20:31Z,
+  diagnostic MRR 0.619). The L2_s2 refit resume (started next to it on the same two GPUs) wrote nothing after refit epoch 12
+  (resume_refit.pt 11:15Z). At 11:58:06Z the kernel logged Xid 109 (CTX SWITCH TIMEOUT) on GPU0 (3b:00, A6000), and the L2_s2
+  resume aborted (SIGABRT, rc 1). The lane-gpu1 worker only watches af:00, so it did not retry. GPU0 also holds the council
+  llama-server (17.8 GB, since about 09:38Z). L2_s3 try 1 (09:28–10:51Z) also hung, alone among our jobs, with the council server
+  present.
+* **Rule from now on.** One training job (DDP or fine-tune) at a time on node2. Order: L2_s3 (worker try 3, resumes from epoch 9) →
+  L2_s3 fine-tune (tb_l2_s3_tims_w, unchanged) → L2_s2 refit resume attempt 2 (`tb_l2_s2_ddp_resume2`, up to 3 tries after GPU0+1
+  smoke tests) → L2_s2 fine-tune (`tb_l2_s2_tims_w3`, the registered tb_l2_s2_tims.sh on GPU0, up to 2 tries) → L2_s3 follow-up
+  (`tb_l2_s3_ddp_r`: only if tb_l2_s3_ddp did not end rc 0; resume with the resume-guard script, then its fine-tune) → CV5 fold 0
+  DDP (after w3, the follow-up and the ens3 read, unless L2_s3 has no fine-tuned model) → fold 0 fine-tune → fold 1 DDP → … →
+  fold 4 fine-tune. Reads keep their own lanes.
+* **Watchdog** (`ops_20261208/watchdog_ddp.sh`). A torchrun of ours (ports 29656/29657/29658, trackb_20261207/tb_train*) whose job
+  log has not grown for 30 min, counted from the later of log mtime and process start, gets SIGTERM, and SIGKILL after 90 s. It
+  killed the hung L2_s3 try 2 at 14:05:13Z (log age 9,882 s).
+* **No recipe change.** Seeds, configs, the fine-tune and the CV5 design (addendum 11:35) are unchanged; only order, retries and
+  the hang watchdog are new. The CV5 OOF moves to the morning of 09-12 or later; the ens3 cut-off (09-12 12:00 UTC) is unchanged.
