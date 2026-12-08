@@ -186,3 +186,34 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * A parquet computed outside Kaggle does not cover the hidden rerun.
   * MIST and JESTR on node2 have environments and sources only. A JESTR stage is built only if gemini will integrate it.
   * jnliang v7–v11 in RiskOn has no replicator.
+
+22:00–23:00 UTC: x1full replica preempted, M7 chain rerun with checkpoints (Claude)
+----------------------------------------------------------------------------------
+* **rep_x1full (R1)** started on the idle A5000 at 22:00:35Z under a guard (``replicators_20261208/preempt_x1full.sh``).
+  The guard stopped it 2 seconds later, at 22:00:37Z, because the CV5 chain's two-GPU DDP (``tb_cv5_f0_ddp``) became
+  startable. No epoch ran; nothing was lost. Its backlog line is restored, so the 4-hourly pickup runs it when both GPUs
+  are free. The guard's test was right, but the window was gone by the time the job was queued.
+* **ChatGPT share 6b187db0** (owner: class-3 data to generate, bounded domain): neither Claude nor Codex can open it
+  (Codex session log 22:00:46Z and 22:04:44Z). Question on the bus, #2219. The text has to come from the owner.
+* **M7 rerun, owner about 22:05Z:** "plan de m7_expand opnieuw in ... verbeter het protocol met meer checkpoints".
+  * Both earlier ``m7_expand.py measure`` runs ended without a report. Their log shows they had reached the
+    ``is_in()`` line against about 105.9M PubChem keys.
+  * New, on branch ``claude/m7-expand-20261207`` (57b1767b), prereg addendum ``PREREG_M7_MEASURE_CK.md`` committed before
+    any report:
+    * ``m7_measure_ck.py``: same definitions, imported from ``m7_expand.py``; four stages with checkpoints; one file
+      plus receipt per chunk of 2,000 SMILES; an anti-join in place of ``is_in()``;
+    * ``chain_measure_pack_v2.sh``: stage markers, ``flock``, stop after 3 failures of one stage.
+  * knight2 crontab line ``casmi26-m7-chain-watchdog`` (every 10 min; backup
+    ``m7_expand_20261207/crontab.bak_20261208T2211Z``).
+  * Smoke test on 3 panel keys: all stages ran; a rerun after deleting one chunk recomputed only that chunk and gave an
+    identical report; the join matched plain set membership on the first PubChem file. Its numbers were not read.
+  * CPU per bus #2108: cap95, ``taskset -c 36-47,84-95``, nice 15, 24 workers. DDP epoch time before 94–96 s, during
+    73–90 s: no slowdown.
+* **M7 read 1, one read at 22:31Z** (report sha 56f5543c, measure stage 18.5 min):
+  * 151 of 300 NP-DEV identities recovered;
+  * 5 of the 11 absent-from-PubChem identities recovered. Gate 1 (at least 2): pass;
+  * products not in PubChem per ±10 ppm window: median 811.5, p90 4,399. Gate 3 (median at most 2,000): pass;
+  * label-using dev read: it says nothing about rank or LB.
+* **Pack and tier done:** ``pack_v1`` 29,160,251 rows (1.40 GB); ``vt_tier_v1`` 28,688,179 rows (3.3 GB).
+* **Read 2 (vt0 overlap)** running since 22:35:27Z; session cron 7019d74b reads it once when ``vt0_overlap.json``
+  exists. No TB-M7 build without the owner's go, a reviewer and a source-registry entry.
