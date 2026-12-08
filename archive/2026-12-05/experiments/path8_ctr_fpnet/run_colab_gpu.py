@@ -8,7 +8,7 @@ import json, subprocess, sys, tempfile, time
 from pathlib import Path
 
 GPU = sys.argv[1] if len(sys.argv) > 1 else 'L4'; HOURS = float(sys.argv[2]) if len(sys.argv) > 2 else 7.0
-R = Path.home()/'Documents/CASMI2026'; OUT = R/'reports/path8_20261126'; OUT.mkdir(parents=True, exist_ok=True)
+R = Path.home()/'Kaggle/CASMI/CASMI2026'; OUT = R/'reports/path8_20261126'; OUT.mkdir(parents=True, exist_ok=True)
 C = [str(Path.home()/'.local/bin/colab'), '--auth=oauth2', '--config', str(OUT/'colab_session_state.json')]
 SESS = f"claude-path8-{time.strftime('%H%M%S', time.gmtime())}"; WORKER = R/'experiments/path8_ctr_fpnet/worker_path8.py'
 

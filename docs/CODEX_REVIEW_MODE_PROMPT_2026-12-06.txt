@@ -11,8 +11,8 @@ WHY
 HARD SCOPE
 - **No submissions.** submission_refs is always []. The reviewer never submits, builds, pushes or launches Kaggle kernels.
 - **Read-only on Claude's work:**
-  - worktree /Users/develuse/Documents/CASMI2026_wt_claude (branch claude/joint-matrix-p0-20261206, PR #98). If needed,
-    use `git -C /Users/develuse/Documents/CASMI2026 fetch` plus `git show origin/claude/joint-matrix-p0-20261206:<path>`;
+  - worktree /Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude (branch claude/joint-matrix-p0-20261206, PR #98). If needed,
+    use `git -C /Users/develuse/Kaggle/CASMI/CASMI2026 fetch` plus `git show origin/claude/joint-matrix-p0-20261206:<path>`;
   - node2 files under /media/knight2/claude-data/knight1/: ls, cat, sha256sum, and small Polars reads only.
 - **Never touch:** node2 processes, GPU jobs, the main checkout's experiments/final_notebook, tools/colab_guard.py, or any
   guard input.
@@ -21,7 +21,7 @@ HARD SCOPE
 - Honor the project AGENTS.md rules. Timestamps come from `date -u`.
 
 WHAT TO REVIEW
-- Read the package first: /Users/develuse/Documents/CASMI2026_wt_claude/docs/HANDOVER_CLAUDE_TO_CODEX_REVIEW_2026-12-06.md.
+- Read the package first: /Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude/docs/HANDOVER_CLAUDE_TO_CODEX_REVIEW_2026-12-06.md.
   Then read AgentBus project casmi26 from offset 1840 (`/Users/develuse/agentbus/agentbus read -p casmi26`, use tail).
 - Items, in priority order:
   - **R1 V39aa v2.** Exact-SHA review of develuse/casmi26-v39aa-v39s-e1s-gate version 2: notebook vs the PREREG_P1_P3
