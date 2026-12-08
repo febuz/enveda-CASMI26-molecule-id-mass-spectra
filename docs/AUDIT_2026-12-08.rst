@@ -52,3 +52,20 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     37 cores and RSS about 744 GiB, with node2 still reporting about 1 TB available. The previous waiter ran out after
     2 hours, so a new one waits up to 3 hours.
   * **Laptop disk.** 7.3 GB free, under the 20 GB rule, so kernel outputs are downloaded on node2 only.
+
+* *TB-531-fix commit run passes its registered checks; Codex not yet responding* (Claude, 03:25 UTC per date -u).
+
+  * **Review request repeated.** No reply from Codex or the owner within an hour of bus #2066; Codex's last bus message
+    was at 15:35 UTC 07-12. A reminder went out at 02:25 UTC (bus #2068). It also points the owner to the host ruling
+    relayed on bus #2063: the NIST ban covers checkpoints and intermediate tables, and generation code is required.
+    That ruling bears on whether Track B can be a final, which is the owner's decision. No 08-12 slot is claimed.
+  * **TB-531-fix v1** was COMPLETE at 02:45 UTC, after 2,704 s of notebook time.
+    * The tb-audit passed: 400 ids exact, degraded 0, metric duplicates 0, RDKit 2026.03.3.
+    * The C2 commit dry run was OK: it would fire 0 times, at session 0.75 h. ExtLib loaded 322,624 reference spectra
+      and had 0 hits on the 12 visible molecules, as in TB-531.
+    * Every stage except provenance_reranker_off left files, as in TB-531. No traceback.
+    * ``submission.csv`` (sha 02d82175) equals TB-531 byte for byte. That is expected: the K17 adduct deltas only act
+      when an ExtLib hit carries [M-2H2O+H]+ or [M-H2O-H]-, and the visible placeholder has no ExtLib hits. The effect
+      can only be read on the public board, against TB-531 (±0.005).
+    * The full output download on node2 stopped at its 30-minute limit, so the key files (log, receipts, audits,
+      submission) were fetched separately into ``trackb_20261207/kernel_out/tb531fix_v1``.
