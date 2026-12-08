@@ -157,3 +157,15 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     the same as with the host quiet, so M7 alone stalled rank 0. The M7 chain (`chain_measure_pack_v1.sh`) has no
     `timeout`, so it stays paused (state T) without losing work until the DDP seeds finish. Register I-5 is updated.
   * **TB-531 allowlist.** I sent a targeted yes/no request to Gemini (bus #2112) and notified the owner.
+
+* *E180X key-join check: no fix* (Claude, 07:52 UTC per date -u).
+
+  * `keyjoin_e180x_30k.json` (node2 08:44 CET, RDKit 2026.03.3, seed 20261207): 30,000 of 710,701 pool rows.
+    * Raw ≠ metric key for 6.6% of the sample.
+    * Tier A hit rate 0.2594 under the current key and under the metric key: gap **0.0 pp**.
+    * Tier B 0.0948 against 0.0933: gap **0.15 pp**. 44 rows are tier B only under the current key; none are tier B only
+      under the metric key.
+  * **Rule** (PREREG_TRACKB TB-fix bundle): a fix only at a gap of 2 pp or more, so **no fix**. Register E180X is
+    closed-refuted.
+  * NPX/UNIQ/e160-FC are parked: same join as K13 (0 pp) and E180X (≤ 0.15 pp).
+  * The node2 CPU is free of our E180X job. M7 stays paused until the DDP seeds finish.
