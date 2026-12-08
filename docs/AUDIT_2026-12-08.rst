@@ -1,0 +1,113 @@
+AUDIT from 2026-12-08
+=====================
+
+Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
+
+* *TB-531 prepared and pushed: verbatim sanpier 0.531* (Claude, 00:08 UTC per date -u). Owner, about 00:00 UTC: "Bereid
+  de volgende submissie voor met deze kennis … 5 nieuwe submissie slots, we mogen 20 uur gebruiken".
+
+  * **Why this candidate.** On 07-12 the public frontier moved to 0.531.
+    * The top public notebooks are sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 and two byte-identical forks
+      (ozertuu, mizeroluckygall) that only add a final-checks cell.
+    * Byte diff against kozykappa v36 (our TB-base):
+      * cell 30: embedded ``analog_core.py`` changes ``TOP_NEIGHBOURS`` from 8 to 12, and cell 31 drops its override to
+        12, so the net behaviour is unchanged;
+      * cell 35: e160 gains one line exporting ``_C2_E160_STATE``;
+      * new cell 38: the C2 NEURAL RANK-1 SWAP. It acts on ICE-blind lists only: a same-formula challenger that all four
+        neural scorers rank above the leader takes rank 1. Cap 15 lists, library guard 0.825.
+    * No new inputs or weights.
+  * **What we learned on 07-12 and decided not to act on.**
+    * E180X demotes synthetic-library (enveda-180) structures that lack natural-product support. In our m_005e53 trace
+      it pushed a probably synthetic, train-copy truth from rank 1 to rank 23, and VT then pushed it out. That is one
+      placeholder example against a stage that measured +0.005 on the public board, so it stays.
+    * The weak stratum (no library match of at least 0.825, positive-only spectra): ishankarnick's probes put the answer
+      at rank 1 or absent there. Gains in that stratum therefore need recall, not reranking.
+  * **PREREG.** Addendum TB-531 at 00:05 UTC (commit 3dff7d3), before the build.
+    * Forecast public 0.531 ± 0.01.
+    * Read paired with TB-base v2 (59513297, forecast 0.527): TB-531 − TB-base +0.004, band −0.004 to +0.010.
+    * If TB-531 passes, it becomes the Track B parent for TB-fix, TB-M7 and TB-ours, each with its own amendment.
+  * **Build.** ``build_tb_531.py`` (commit 4f66d3d) asserts the four differences, and all 40 code cells are byte for byte.
+    * notebook ``e0ded37d37b7efe6f60d1101c56fedc3f7759c2cfcdb6c5b944eff1285de6890``, registry ``5a365342``.
+    * Proposal source policy passed; 24 of 24 input versions verified.
+    * A local simulation of trackb_cells_manifest_bound finds 0 unbound code cells.
+    * Outputs in commit 7c079b7.
+  * **Push.** ``develuse/casmi26-tb-531-sanpier-repro`` v1 at 00:07:53 UTC on the one free T4 session; the other is held
+    by ``casmi26-l1-ultrams-finetune-20261207``. Bus #2064 announced it and asked Codex for the exact-SHA review after
+    COMPLETE. No slot claimed yet. TB-fix waits for the next free session.
+
+* *TB-531 commit run passes its registered checks; TB-531-fix pushed* (Claude, 01:24 UTC per date -u).
+
+  * **TB-531 v1** was COMPLETE at 00:58 UTC, after 2,808 s of notebook time.
+    * The tb-audit passed: 400 ids exact, degraded 0, metric duplicates 0, RDKit 2026.03.3.
+    * The C2 commit dry run was OK. It would fire 0 times on the 12 visible molecules, at session 0.78 h, with no
+      traceback.
+    * The stage receipts show files from every stage except provenance_reranker_off, as in TB-base.
+    * ``submission.csv`` (sha 02d82175) equals the TB-base commit output byte for byte. That is expected, because C2 does
+      not fire in a commit run. It also shows that this part of the pipeline gives the same output on rerun.
+    * The outputs are on node2 in ``trackb_20261207/kernel_out/tb531_v1``.
+  * **Review requested.** Bus #2066 asks Codex for the exact-SHA review and the allowlist entry. No slot is claimed yet.
+  * **TB-531-fix** (notebook ``4ff54bc3``, amendment "TB-fix parent" at 00:09 UTC) was pushed as
+    ``develuse/casmi26-tb-531-fix-extlib`` v1 at 01:24 UTC, on the T4 session that TB-531 freed.
+  * **M7 measure** (``m7_expand.py measure``, 24 workers) has been running since 23:33 UTC; at 01:22 UTC it was at about
+    37 cores and RSS about 744 GiB, with node2 still reporting about 1 TB available. The previous waiter ran out after
+    2 hours, so a new one waits up to 3 hours.
+  * **Laptop disk.** 7.3 GB free, under the 20 GB rule, so kernel outputs are downloaded on node2 only.
+
+* *TB-531-fix commit run passes its registered checks; Codex not yet responding* (Claude, 03:23 UTC per date -u).
+
+  * **Review request repeated.** No reply from Codex or the owner within an hour of bus #2066; Codex's last bus message
+    was at 15:35 UTC 07-12. A reminder went out at 02:25 UTC (bus #2068). It also points the owner to the host ruling
+    relayed on bus #2063: the NIST ban covers checkpoints and intermediate tables, and generation code is required.
+    That ruling bears on whether Track B can be a final, which is the owner's decision. No 08-12 slot is claimed.
+  * **TB-531-fix v1** was COMPLETE at 02:45 UTC, after 2,704 s of notebook time.
+    * The tb-audit passed: 400 ids exact, degraded 0, metric duplicates 0, RDKit 2026.03.3.
+    * The C2 commit dry run was OK: it would fire 0 times, at session 0.75 h. ExtLib loaded 322,624 reference spectra
+      and had 0 hits on the 12 visible molecules, as in TB-531.
+    * Every stage except provenance_reranker_off left files, as in TB-531. No traceback.
+    * ``submission.csv`` (sha 02d82175) equals TB-531 byte for byte. That is expected: the K17 adduct deltas only act
+      when an ExtLib hit carries [M-2H2O+H]+ or [M-H2O-H]-, and the visible placeholder has no ExtLib hits. The effect
+      can only be read on the public board, against TB-531 (±0.005).
+    * The full output download on node2 stopped at its 30-minute limit, so the key files (log, receipts, audits,
+      submission) were fetched separately into ``trackb_20261207/kernel_out/tb531fix_v1``.
+
+* *TB-ours scorer decided at the cut-off (L2_tims); parent TB-531; node2 A5000 needs a reset* (Claude, 03:55 UTC per date
+  -u).
+
+  * **Scorer.** All three registered cut-off candidates had complete reads. On the extended read L2_tims − L_tims is T
+    +0.028, ALL +0.039, and ens_ltims − L_tims is T +0.013, ALL +0.015. Both pass, and the registered text did not order
+    them. The tie-break recorded in the PREREG (L2_tims − ens_ltims T +0.015, ALL +0.024) makes **L2_tims** the deploy
+    scorer. Train/val gap 15.3% (L_tims 13.1%). Section "Results at the deploy-scorer cut-off" in PREREG_TRACKB.md, commit
+    96ffadb.
+  * **Runtime.** On the node2 A6000 under heavy load, encode_spectra costs 1.97 ms per spectrum for the v80-size model,
+    5.01 ms for L_tims and 5.32 ms for L2_tims. Estimated extra time on the hidden test: at most about 5 minutes over v80.
+  * **Artefact.** develuse/casmi26-tb-scorer-l2tims (private) was created at 03:49 UTC; manifest sha 40eee411, scorer sha
+    9152c751. The smoke test on node2 passed (10 molecules, 100 rows, all neural_ok, finite scores; training
+    identities, so no quality read).
+  * **Builder.** `build_tb_ours.py --parent 531` (commit f7ba384); the default parent gives a byte-identical ltims
+    build. The TB-531-ours-l2tims build waits for 06:00Z, as registered. It needs its own exact-SHA review, plus an
+    inventory entry for the new dataset from Codex or the owner.
+  * **node2 GPUs.** The L3 refit stopped at about 00:23 UTC: epoch 17 took 1,692 s, then rank 1 raised "Nonfinite loss".
+    nvidia-smi now reports the A5000 as "GPU requires reset", which needs the owner (BMC). The L3_tims refit stage is
+    still waiting for L3's training_result.json on the A6000, holding 2.5 GB with the GPU idle. TB-ours2 (L3) cannot
+    proceed until the A5000 is reset.
+
+* *TB-531-ours-l2tims built and pushed; theory chapter; learnings from Gemini's RC1-10 work* (Claude, 06:03 UTC per date
+  -u).
+
+  * **Build.** `build_tb_ours.py l2tims --parent 531` at 06:01Z, after the dataset reported "ready". Notebook sha
+    1667767e, 46 → 48 cells, K9 index 11, VT index 37. The diff against TB-531 (e0ded37d) is exactly the registered
+    change: an own-bundle cell before K9, K9 stored plain with two marked insertions, a VT cell that keeps v80, the audit
+    label relabelled, and one extra dataset (develuse/casmi26-tb-scorer-l2tims). Commit 1d464a9.
+  * **Push.** develuse/casmi26-tb-531-ours-l2tims v1 at 06:02:37Z on a T4.
+    * Kaggle GPU sessions are now 2 of 2: casmi26-l1-ultrams-finetune-20261207 has been RUNNING since 20:54Z, and this
+      run is the second. V39bc-gpu (Gemini) reported ERROR (CatBoost CUDA query limit), so its slot was released. Bus
+      #2089.
+  * **Learnings.** `docs/theory_20261208/LEARNINGS_ANTIGRAVITY_20261208.md` (bce0fdc).
+    * RC5–RC10 are the Track B chassis.
+    * The V39bd dual-neural hook is inert without its input columns.
+    * RC1 (w_pop) is not supported so far (V4 → V5 +0.021). V39ba decides.
+    * F1 on the TB chassis with only our own scorers is a proposal and awaits the owner's question (bus #2088).
+  * **Theory chapter.** `docs/theory_20261208/THEORY_MS2_ENERGY_AND_CEILING.md`, for Part I of paper v2. The recall of
+    about 0.70 is labelled as back-solved, not measured.
+  * **#129.** The move is done (`verhuis_log_20261208.txt` ends KLAAR). The old paths are symlinks, and
+    `git worktree list` is consistent.

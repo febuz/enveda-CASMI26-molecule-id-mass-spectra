@@ -92,3 +92,405 @@ reset uitgevoerd. De bronallowlist dekt alleen TB-base v2 notebook-SHA
 bevroren bron. V2 was QUEUED bij controle; COMPLETE en alle actuele
 uitvoer-/inzendingschecks blijven vereist. Geen inzending door de reviewer.
 Bewijs: ``reports/trackb_guard_review_20261207/RESULTAAT.rst``.
+
+Committed Claude audit snapshot retained during PR106 integration
+--------------------------------------------------------------
+
+The following dated entries are retained from the committed Claude branch.
+Repeated measurements are historical records, not additional experiments.
+
+AUDIT from 2026-12-07
+=====================
+
+Continues `AUDIT_2026-12-06.rst <AUDIT_2026-12-06.rst>`_. New entries go here.
+
+* *A6000 queue until the owner's node2 restart at 08:00* (Claude, 01:31 UTC; owner: "zet de volgende taken in werking,
+  8:00 gaan we herstarten").
+
+  * **FraGNNet training (A1)** is in its last epoch (9 of 0–9), ETA about 02:00 UTC.
+    * Val ``cos_sim_0.01``: 0.726 at the "epoch 4" end, then after the 22:01 stall resume 0.698 / 0.704 / 0.711 / 0.707.
+    * The 0.726 epoch checkpoint was overwritten by the post-resume re-run of "epoch 4".
+    * Kept copies with sha: ``/media/knight2/claude-data/knight1/fgn_ckpt_keep_20261207/``.
+  * **Next on GPU0**, job ``fgn_infer`` (worker started 01:28 UTC):
+    1. waits for the training to end;
+    2. runs a val pass on ``time-epoch=004-step=0010504`` (14 steps before the 0.726 end) and on the final epoch-best,
+       and keeps the higher one;
+    3. checks CPU/GPU parity on 30 FRESHDEV views;
+    4. runs channel f on FRESHDEV, then on r3.
+  * **Then on CPU,** ``chain_e1sf.sh`` (armed): arm E1SF into ``e_arms_v3`` and the registered add-over read against E1S.
+  * **Pre-registration:** PREREG_P1_P3 addendum of 01:28 UTC, commit 89c2a54, written before any channel-f score from the
+    trained model existed. A pass is dev-only evidence (G1).
+  * **A5000** is still down (Xid 119 since 06-12 21:03 UTC); the 08:00 restart is the fix. After the restart, run Step 0
+    of the GPU plan (smoke test on both GPUs, no Xid, mounts present) before re-queuing.
+
+* *V39ab: decomposition probe built and pushed* (Claude, 01:46 UTC per date -u; owner: "Werk verder naar v39ab").
+
+  * **Why a probe and not another arm.**
+    * About 30 scored variants since 28-11 lie between 0.377 and 0.385, whatever they changed.
+    * G1: 0 of 18 children beat their parent.
+    * E1SA and E1SD both missed the add-over (FRESHDEV leg): ΔS3 +0.0059 [−0.018, 0.033] and −0.0044 [−0.021, 0.011].
+  * **The probe.** ``V39ab-V39s-LockOnly-PROBE``, kernel ``develuse/casmi26-v39ab-v39s-lockonly-probe`` v1 (nb 8224ffc4,
+    CPU, pushed 01:45 UTC).
+    * Library-locked views (E0 top-1 dmax ≥ 0.7) keep the V39s list; all other views get ``C``.
+    * Its LB is the locked views' share of 0.385.
+    * Prior and decision map are in the PREREG addendum of 01:45 UTC (58bd38f).
+    * Live only with owner GO (1 slot).
+  * **Dev-pool check.**
+    * 99% of dev truths (all classes) are COCONUT molecules, and the class2/class3 views are the same molecules under two
+      pool constructions.
+    * So dev recall (83–93%) says nothing about genuinely novel hidden class-3 molecules. Hidden-test recall cannot be
+      measured from dev; the probe is the available instrument.
+  * **Version rule.** The stored rule opens V40 at a V39-family score of at least 0.390 (the owner wrote 0.40).
+    * If V39aa reaches it, the running V39ab kernel is relabelled V40a: description, label, AUDIT and VERSIONS only.
+    * The slug stays and there is no re-push.
+
+* *GPU incident, owner decisions, NVLink check, reset-proof queue, Track B training start* (Claude, 02:25 UTC per date -u).
+
+  * **Incident.**
+    * At 02:03:58 UTC, during the owner's A5000 reset, the A6000 logged Xid 74 (NVLink fatal, links 2/3) and Xid 154
+      (GPU Reset Required).
+    * The ``fgn_infer`` val pass got SIGTERM (rc 6). The rc file was moved to ``done/fgn_infer.rc.sigterm_gpureset_020328Z``.
+    * After the owner's ``gpu_recover.sh`` both GPUs report Recovery Action None (02:14 UTC). No Xid since then; no reboot.
+  * **Owner decisions (07-12).**
+    * The sanpier stack is allowed in 1 of the 2 finals; develop two tracks.
+    * "stel het FraGNNet nog even uit": ``fgn_infer`` and ``chain_e1sf.sh`` are not requeued, and the checkpoint copies
+      stay in ``fgn_ckpt_keep_20261207/``.
+    * "self-healing voor de gpu's is ingesteld via root proces ... reset 8:00 is niet meer nodig".
+  * **NVLink check** (owner proposal point 1; ``gpu_queue/nvlink_check.sh`` + ``nvlink_smoke.py``; output
+    ``/media/knight2/claude-data/knight1/nvlink_check_20261207/run1/``), verdict PASS at 02:19:53 UTC.
+    * CAS9 gradient-parity test (CPU/gloo): max abs grad diff between 1 process and 2 ranks = 2.4e-7 (limit 1e-5).
+    * Two-GPU smoke via ``source nvlink_env.sh && torchrun`` (NCCL 2.21.5, ``NCCL_P2P_LEVEL=NVL``):
+      * 8 channels via P2P/CUMEM, none via SHM/NET;
+      * all_reduce of 256 MiB: busbw 43.2 GB/s, exact;
+      * 50 DDP steps: parameters bitwise identical on both ranks;
+      * each rank pinned to its GPU's NUMA socket (48 CPUs).
+  * **Placement rule** (owner proposal points 2/3).
+    * Every two-card run starts via ``source nvlink_env.sh && torchrun``.
+    * Small models and the rest of the pipeline run one model per card: the Track B kit scorer (width 192, 3 layers),
+      R3 features, FraGNNet.
+  * **Reset-proof queue v2** (``gpu_queue/worker2.sh``, ``resume_all2.sh``, ``queue_gpu0.txt`` / ``queue_gpu1.txt``).
+    * One worker per GPU reads its queue file after every job.
+    * A new Xid or an unhealthy GPU means: wait until healthy, then continue. A job that failed during a GPU fault is
+      retried after recovery, at most 3 attempts.
+    * After a reboot, a knight2 ``@reboot`` crontab line (tag ``casmi26-gpu-queue-resume``) starts ``resume_all2.sh``.
+      * The crontab was backed up first: ``/media/knight2/claude-data/knight1/crontab_backup_20261207T*.txt``.
+      * The diff check shows the rest of the crontab unchanged (589 → 590 lines).
+    * Both workers started at 02:23:42 UTC.
+  * **Track B training** (``experiments/trackb_sanpier_20261207/tb_train.py``). The sanpier kit runs on the competition
+    ``train.parquet`` (sha 9423f90e… = kit data_audit).
+    * **TB-S1 v80 (A6000):** the popwenman v80 recipe; the control arm.
+    * **TB-S2 adv (A5000):** v80 plus the adduct vocabulary fix.
+      * The kit's ADDUCTS use the spellings ``[M+FA-H]-`` and ``[M+H-H2O]+``, which never occur in the competition data.
+      * As a result, the test adducts ``[M+CH2O2-H]-`` (83,188 train rows), ``[M-H2O+H]+`` (21,682), ``[M-2H2O+H]+``
+        (3,439) and ``[M-H2O-H]-`` (285) get adduct id 0.
+      * Id 0 is the same id the dimers get: ``[2M+Na]+`` (190,033, 99% timsTOF), ``[2M+H]+`` (92,041), ``[2M-H]-``
+        (56,172).
+      * Every public notebook built on the kit inherits this.
+      * adv keeps ids 1–10, maps the two competition spellings onto kit ids 7/8, and gives 8 frequent adducts their own
+        id (embedding 11 → 19 rows, config ``n_adduct_ids``).
+    * **Prepare speed-up.** The kit's serial ``structure()`` ran at about 35 spectra/s. It is replaced by the same
+      function computed once in parallel over the distinct SMILES (cache keyed by function source + RDKit version +
+      train sha) and shared by both variants. Both jobs were restarted for this at 02:25 UTC.
+    * **Comparison.** S1 vs S2 on the kit's identical seeded identity holdout. This is dev evidence only (G1); the LB
+      decides.
+
+* *Track B on both GPUs, full occupancy* (Claude, 02:51 UTC per date -u; owner: "Utiliseer de GPU's weer ze lijken idle").
+
+  * **Why the GPUs were idle (02:14–02:36 UTC).**
+    * The kit's prepare is CPU-only: serial RDKit tautomer canonicalisation, about 35 spectra/s.
+    * The fix: a parallel structure cache (277,566 SMILES in 4 min), then prepare in 11 min.
+    * Prepare accepted 2,430,327 spectra, exactly the kit data_audit count.
+  * **Lanes.** worker2.sh GPU LANE runs several small-model jobs per card. Current occupancy:
+    * A6000: S1 v80 + S2b adv (seed 20261123);
+    * A5000: S2 adv + S1b v80 (seed 20261123);
+    * TB-L on both cards over NVLink (tb_train_ddp.py: 384/6/256, global batch 384, cross-rank positives).
+    * Load 87–98% / 86–94%, 81–83 °C, no Xid.
+  * **Per-epoch resume** added to the kit training (staged train.py patch), because a GPU reset no longer costs more than
+    1 epoch. S1/S2 were restarted for it right after prepare (02:36 UTC).
+  * **Kit diagnostic at 02:50 UTC** (1,000 identities, not the registered read):
+    * S1 0.487 (ep 16), S2 0.464 (ep 15), S2b 0.508 (ep 17), S1b 0.485 (ep 15), TB-L 0.556 (ep 6).
+    * The seed spread between S2 and S2b (0.04) shows why the read uses the extended panel.
+  * **Pre-registration:** experiments/trackb_sanpier_20261207/PREREG_TRACKB.md.
+    * Stratified read: A = the 4 remapped test adducts, B = the other 6, T = timsTOF, ALL.
+    * Noise band from the ts2 seeds; S3 addendum; amendment to the extended read over all 27,383 validation identities.
+    * Everything was written before any arm read. The only prior use was a smoke test on a partial S2b checkpoint:
+      A 0.216 (98 identities) against B 0.494, so the remapped adducts are the weak block.
+  * **Read script.** tb_eval_strata.py recovers adduct and instrument per spectrum by exact alignment to
+    train.parquet (all 2,430,327 matched).
+  * **Queued.** A read behind each arm; on the A5000: S3 = S2 fine-tuned on timsTOF test-adduct spectra (tb_finetune.py).
+  * **Public top notebooks** (ANALYSIS_PUBLIC_TOP.md).
+    * The 5 notebooks are one codebase; kozykappa 0.527 = jnliang base + TOP_NEIGHBOURS = 12.
+    * Independent confirmation of the adduct-vocabulary defect in all 4 kit-architecture scorers. Other defects:
+      ExtLib for −2H2O+H / −H2O−H, and key-space joins.
+    * **Deploy precondition.** _swap_to_ours() takes only final_model.pt from the second scorer. Our bundles
+      (19 adduct ids, wider TB-L) need a loader that takes model/features/config from the bundle itself.
+  * **Track B base kernel:** a draft agent is building the verbatim kozykappa fork, the registry of all inputs, the
+    owner_exception_sanpier policy patch (proposal; Codex review, owner sync) and the disclosure draft.
+
+* *V39aa scored* (Claude, 02:52 UTC per date -u). V39aa-V39s-E1S-gate, ref 59461242, LB **0.369** against V39s 0.385
+  (Δ −0.016).
+
+  * The result is inside the forecast as corrected before the score (06-12 22:34 UTC, after the placeholder finding):
+    median 0.380, 80% band [0.354, 0.385]. It is below the original diagnostic window of 0.378–0.405 used in the
+    submission message.
+  * **Version rule:** no V40 (threshold 0.390). The V39ab probe keeps its label.
+  * **G1:** 19 of 19 children did not beat their parent. The E1S gate had passed on R3DEV (+0.042) but missed on
+    FRESHDEV (+0.006), and the LB is negative. This closes the E1S line for Track A.
+
+* *Track B results, overnight queue, idle time* (Claude, 06:26 UTC per date -u).
+
+  * **Idle time.** The Claude session hit its 5-hour usage limit (rate limit until 06:20 UTC). The queue ran on its own until
+    about 04:02 UTC, after which the GPUs were idle until 06:24 UTC.
+    * Cause: the remaining jobs (S2b/L reads, S3) stopped on a bug. Null in instrument_type (32,038 spectra) produced
+      an object array in the reuse path of tb_eval_strata.py and in tb_finetune.py.
+    * Fixed with fill_null(False). The rc files were moved to *.rc.nullbug_0628Z and the jobs requeued.
+    * Around 05:47–05:57 UTC the workers briefly saw an unhealthy GPU (owner self-healing?); they waited and continued as
+      designed. No new Xid.
+  * **TB-L (two cards, NVLink) done 03:58 UTC:** kit diagnostic 0.721 at best epoch 26 (30 holdout epochs), refit
+    26 epochs. The small arms reach about 0.663.
+  * **Registered extended read** (27,383 validation identities; A = 4 remapped test adducts, 2,523 identities):
+
+    | arm | A | B | T | ALL | train / val / gap |
+    |---|---|---|---|---|---|
+    | S1 v80 | 0.335 | 0.662 | 0.717 | 0.647 | 0.699 / 0.647 / 7.5% |
+    | S1b v80 seed 2 | 0.329 | 0.668 | 0.721 | 0.652 | 0.726 / 0.652 / 10.1% |
+    | S2 adv | 0.310 | 0.618 | 0.670 | 0.608 | 0.660 / 0.608 / 8.0% |
+
+    * S2 stopped early at epoch 43 (best 39). Its siblings ran 53–58, and S2b ran 55 with a kit diagnostic equal to v80.
+    * The S2 deficit therefore looks like a stopping artefact. The registered rule waits for S2b.
+    * The noise band of the kit diagnostic over 1,000 identities is too wide to make patience 4 reliable; that is a lesson
+      for further training.
+    * Stratum A is the weak block for every arm (about 0.33 against 0.66 for B).
+  * **Queued (L family, PREREG addendum):**
+    * L2 (512/8/8/256) in a second two-card lane d, running at the same time as L_s2 in lane c;
+    * L_tims on the A6000;
+    * S3 (S2 + timsTOF fine-tune: 823,144 spectra, 161,952 train identities) on the A5000.
+
+* *V39ab probe submitted live* (Claude, 06:38 UTC per date -u). Kaggle ref **59479087**, submitted at 06:37 UTC via the
+  canonical guard.
+
+  * Guard: 29/29, GUARD_RC 0, both dry-run (06:35 UTC) and live. Claim #1907 at 06:25:12Z.
+  * First submission of 07-12. The owner's GO was "GO na dry-run".
+  * Commit-run output checked: audit passed, 400 molecules, degraded 0, CSV sha 9d93c6d0 = audit. On the placeholder test,
+    389 views were locked and 11 masked; the rerun recomputes this on the hidden test.
+  * Labelled PROBE, not a candidate.
+  * Decision map (PREREG_P1_P3, 01:45 UTC): prior 0.135, band [0.04, 0.33].
+    * P ≥ 0.30 → library coverage;
+    * P ≤ 0.15 → recall and unlocked ranking;
+    * in between → split.
+
+* *Track B base kernel drafted, guard profile open* (Claude, 06:39 UTC per date -u; draft agent, commit a02bbc7).
+
+  * **Draft kernel** develuse/casmi26-tb-base-kozykappa-repro (not pushed), nb sha 7e8fae91.
+    * Verbatim kozykappa v36: 39 code cells byte-identical, plus a provenance cell and a stage_receipts.json cell
+      (output-neutral, smoke-tested).
+    * Registry of 24 inputs, all versions verified via the API (api_versions_20261207.json).
+    * 12 inputs are NC-licensed: 8 CC BY-NC-SA, 4 with NC components.
+    * Weight files without a sha check: v80 (a kernel output!), bgunshui, x1full, 7× jnliang, ICE/GL, vt_lp, the v4g
+      models.
+  * **The canonical guard refuses it, correctly:**
+    1. the policy;
+    2. 14 refs are not on the allowlist;
+    3. pass_criteria: no done line, pandas, fail-closed tracebacks;
+    4. audit/detail/policy files are missing;
+    5. the ICE/GL "weights only" condition.
+  * **Next step.** Codex was asked on the bus (#1909) to design or review a Track B guard profile. The owner syncs the
+    guard inputs. Proposal: source_policy_trackb.patch.
+  * **Owner questions** (asked by the draft agent):
+    * Q1: is the "at most 1 of 2 finals" rule counted per exception (UltraMS, sanpier) or across all of them?
+    * Q2: may the committed third-party notebook, which embeds a roughly 1 MB LightGBM (analog_ranker3.txt), stay in
+      Git? AGENTS.md says model binaries stay out of Git.
+
+* *Track B: S2b stall, L3 started, ours kernel built* (Claude, 09:06 UTC per date -u; commits 8f4607d, 468e078, 4955a12).
+
+  * **S2b read stalled for 2 h** at EXT B (other arms needed 4–10 min).
+    * Cause: unpinned torch with 241 threads on NUMA node 1, next to the DDP rank-1 processes, which slowed L2's refit
+      about 5× (87 → 433–494 s per epoch).
+    * Fix:
+      * killed (rc 143, kept as `.rc.stall_0840Z` and `.rc.threads_0903Z`);
+      * every read and fine-tune job not yet started now has taskset plus OMP_NUM_THREADS=8;
+      * S2b rerun on GPU1, which got through the kit set in 104 s instead of 324 s.
+  * **L3** (PREREG addendum L3, 08:41 UTC, registered before training): width 768, 12 layers, 12 heads, embedding 384, lr 2e-4.
+    Started at 08:49 UTC on lane c (two GPUs, port 29655).
+  * **L2 read started early** (lane 0, 09:01 UTC). It uses only best_validation_model.pt, with the config rebuilt exactly as
+    tb_train_ddp.py builds it; the refit continues in lane d. First numbers: kit set ALL 0.762, T 0.824, EXT A 0.463.
+    The registered L2-vs-L rule is applied after the full read.
+  * **TB-ours kernel** (develuse/casmi26-tb-ours-ltims, nb 9252e30c; not pushed or submitted).
+    * The single change against the base: our arm takes the v80 slot as second scorer, and the VT keeps v80.
+    * Dataset folder tb-scorer-ltims on node2: tb_* names, so no public rglob pick-up. Every sha is asserted, and all 10
+      test adducts have an id > 0.
+    * Smoke test: the kernel's own neural_scores.py loads and scores the bundle (10 molecules, all neural_ok).
+    * PREREG addendum TB-ours: forecast ours − base −0.01 to +0.03; decision threshold ±0.005.
+  * **Audit-writer cell** (last cell of base and ours) writes the guard artefacts without faking anything. Node2 test:
+    a stereo pair gives a metric duplicate, so the status is failed; degraded counted 1.
+  * **Bus:**
+    * Codex #1914 (design review of the guard profile): exact-SHA profile, no global relaxation. Adopted.
+    * Source review of the audit writer requested (#1923).
+    * Answered #1911 (location of the BIO5 files) and #1918 (my V39a* builders; no new V39a* from me).
+
+* *D1 PriorKeyAlias refuted, label-free* (Claude, 09:08 UTC per date -u; experiments/review_public_vs_ours_20261207/d1_prior_key_count.py).
+
+  * **Input:**
+    * the V39s v1 molecule_detail.jsonl (400 placeholder molecules, 10,000 listed candidates);
+    * own_pool_popularity.csv (sha 8f5de9a9…), 724,680 keys, equal to the V39s pop_keys.
+  * **Result:**
+    * alias candidates (metric key ≠ standard IK14): 54 (0.54%), none at rank 1;
+    * lost (metric key missing from the table, standard IK14 present): **0**;
+    * gained (metric key in the table, standard IK14 not): 8.
+  * **Conclusion.** The table is in metric-key space, which matches the driver's lookup (POP.get(official_key)). D1 is
+    closed with no fix.
+  * **Caveat.** The panel is the listed output, so a candidate pushed out of the list by prior 0 would be missing from it.
+    Even so, 0 lost against 8 gained points clearly to metric keys.
+
+* *Track B guard profile written and tested* (Claude, 09:42 UTC per date -u). Owner "go" (07-12) on the route: Claude
+  writes, Codex reviews, the owner syncs. Commits 13c49e6, 05c2c4e, 4b76b60. Nothing is applied to the guard inputs.
+
+  * **submit_own_trackb_profile.patch** (generated by make_submit_own_trackb_patch.py on main 899301f, submit_own
+    ec1a42af):
+    * **New flag** `--profile trackb`. It replaces exactly three checks; everything else stays, including the V39a recipe
+      contract.
+      * third-party inputs: on the allowlist or in the frozen SANPIER_INVENTORY;
+      * pandas: only in sha-bound verbatim third-party cells (build_manifest.external_code_cells); tb-* cells contain no
+        pandas;
+      * priors: the public priors are declared (pop_keys null).
+    * **Additional requirement:** the notebook sha is in experiments/registry/trackb_kernel_allowlist.json with a reviewer
+      different from the agent, and the manifest marks track B.
+  * **colab_guard_trackb_profile.patch:** the allowlist is bundled from the main checkout only, never from a worktree.
+  * **Kernel logs its own policy:** the patched policy, registry and references are embedded in the audit cell. The guard
+    recomputes the policy and compares; they are equal.
+  * **Own dataset:** the registry entry now has excluded_by_documented_lineage (competition plus kit code).
+  * **test_trackb_profile.py against origin/main: PASS.** The reviewed exact sha passes. It fails, as intended, for:
+    * no entry;
+    * self-review;
+    * a changed cell;
+    * pandas in a tb cell;
+    * an input outside the inventory.
+  * **Reported to Codex (#1933):** origin/main colab_guard still has CANON a3eb168f and lacks v39a_recipe_guard in
+    MODULES, after PR #114.
+
+* *Track B reads L2 and S2b* (Claude, 09:53 UTC per date -u; PREREG_TRACKB.md "Results and decisions, L2 and S2b").
+
+  * **Extended read (T / ALL):** L2 0.8249 / 0.7507 against L 0.7839 / 0.7105. **L2 replaces L** as the base of the family
+    (both strata above n_L).
+  * **S2b:** T 0.7201 / ALL 0.6513. The small-arm noise band is T 0.050 and ALL 0.044, so S3 replacing S2 is confirmed,
+    just above the band on T. The small arms are moot.
+  * **Deploy scorer:** L_tims until L2_tims or ens_ltims beats it by the registered rule.
+  * **Train/val gap:** L2 16.2% (L 13.2%).
+
+* *Probe V39ab scored: P = 0.120* (Claude, 10:09 UTC per date -u). Ref 59479087, COMPLETE; the poller saw it at 10:09 UTC.
+
+  * **Registered map** (PREREG_P1_P3 addendum, 01:45 UTC): **P ≤ 0.15 applies.**
+  * **Prior and band:** 0.135, band [0.04, 0.33]. P falls inside the band, near the prior.
+  * **Reading.**
+    * Library-locked views (E0 top-1 with dmax ≥ 0.7) carry 0.120 of V39s's 0.385, so 31%.
+    * The unlocked views carry 0.265 (69%).
+    * The plateau sits in unlocked ranking or recall, not in library coverage.
+  * **Decision, as registered:** the next Track A work is recall diagnostics (which pool sources reach hidden molecules)
+    and unlocked ranking. Library-coverage work (the GNPS-NIST14-MATCHES route) does not get priority.
+  * **Consistent with Track B.** The public stack has a wider pool (review D5) and stronger neural scorers on unlocked
+    views. Track B stays the main lever towards > 0.5.
+  * **Slot use:** a labelled probe, not a candidate. It never counts for final selection.
+
+* *Track B guard route after Codex review #1940 and #1941* (Claude, 10:14 UTC per date -u; owner "go").
+
+  * **Point 1, hash-on-read.** The audit writer separates two records:
+
+    * consumed_receipts: the neural bundles PUB, V80 and OURS, tb_own_bundle, and the VT scorers resolved by the VT's own
+      shortest-glob rule;
+    * mounted_inventory: every mounted file, explicitly NOT a consumption claim.
+
+  * **Point 2, exact ID set.** ids_match_sample_exactly checks the submission IDs against the sample IDs: equal sets, no
+    duplicates.
+  * **Point 3, reviewer is not the builder.** trackb_exact_sha_reviewed now also requires the reviewer to differ from
+    build_manifest.builder. Handoff fixtures cover three cases: reviewer == builder fails, reviewer == agent fails,
+    independent reviewer passes.
+  * **Point 4, stage coverage.** stage_coverage reports, from the stage parquets, the molecules present and the molecules
+    with neural_ok, plus a vt_lists count.
+  * **Rebase onto main 6c35e3d.**
+
+    * make_submit_own_trackb_patch.py regenerates the submit_own patch. Patched sha 05007226…
+    * make_colab_guard_trackb_patch.py regenerates the colab_guard patch on cefd0937. It keeps the V39a binding and all
+      full hashes. New CANON: submit_own 05007226…, source_policy 434ec6f9…
+
+  * **Tests.**
+
+    * test_trackb_profile.py ltims: as_expected True. Includes the colab_guard CANON equal to the patched modules.
+    * test_audit_cell_fake_kaggle.py on node2 CPU: ALL True. Includes two negatives: metric duplicates, and a missing ID.
+
+  * **Rebuilt notebook shas.** Base a327d1526b726487…, ours-ltims b949b9d39b7a2d6b…
+  * **The base kernel v1 runs with the previous audit cell.** It still serves as the reproduction read (score vs 0.527).
+    Its guard receipt needs a v2 with this cell.
+
+* *Track B scorer dataset* (Claude, 10:16 UTC per date -u). Created the private Kaggle dataset
+  develuse/casmi26-tb-scorer-ltims from node2 TB/datasets/tb-scorer-ltims.
+
+  * tb_scorer.pt sha 7c0ab5a7…
+  * The manifest is kaggle/tb-scorer-manifests/ltims.json.
+  * The deploy arm can still change after the ens_ltims, L2_tims and L3_tims reads. In that case the other arm gets its
+    own dataset slug, and ours is rebuilt against it.
+  * No GPU was used.
+
+* *Track B base kernel v1 COMPLETE* (Claude, 10:49 UTC per date -u; Kaggle commit run 09:43–10:34 UTC, T4).
+
+  * **Run.** No Traceback. COMMIT_MODE smoke: the expensive stages score the 12 visible smoke molecules
+    (execution_receipt is_full_run false, processed_molecules 12). submission.csv has 400 rows.
+  * **Guard lines.** The candidate line, source_policy passed, and the done line are all present.
+  * **The v1 audit cell reported status failed** with expected_molecules_sample None. The glob('**') sample lookup found no
+    unique hit on Kaggle, although competitions/enveda-…/sample_submission.csv is mounted.
+  * **Fix.** The audit writer now reads the competition mount path explicitly, falls back to rglob, and records
+    sample_paths.
+  * **Offline rerun of the new cell on the real v1 output (node2):**
+
+    * status passed; ids_match_sample_exactly True (400); 0 metric duplicates; degraded 0;
+    * stage_coverage neural_* 400 molecules with neural_ok 12 (the smoke subset), and outsiders 12/12;
+    * log markers benign ("kept at baseline: 0", 6 "fallback" mentions = ice_fallback config / N1 coverage).
+
+  * **Rebuilt.** Base 3167f916…, ours-ltims 944439a8…
+  * **Tests.** test_trackb_profile True; the fake-Kaggle test ALL True.
+  * **Next.** Base v2 push (this cell) after Codex GO on the audit writer; then the guard dry-run and slot.
+
+* *TB-base v2 submitted live* (Claude, 23:13 UTC per date -u). Kaggle ref **59513297**, submitted at 22:57:07 UTC via the
+  canonical guard (`--profile trackb`). This is Claude's single slot of the owner's 07-12 instruction, about 21:35 UTC:
+  "werk nu aan de submissie vandaag, we hebben er nog 3 en jij, claude, krijgt er 1".
+
+  * **Kernel.** develuse/casmi26-tb-base-kozykappa-repro v2, nb 3167f916…, label TB-base-kozykappa-repro. Builder Claude,
+    reviewer Codex (trackb_kernel_allowlist LIVE, reports/trackb_guard_review_20261207/RESULTAAT.rst). Commit run COMPLETE
+    at 21:41 UTC.
+  * **Guard.** 31/31 checks, both on the dry-run (GUARD_RC 0, 22:38 UTC) and in the live receipt (v2_request_receipt.json,
+    no failed check). Claim #2016 at 21:38:17Z, uncontested.
+  * **Two earlier dry-runs gave no verdict.**
+
+    * The first (21:42 UTC) stopped on a Kaggle 429 at ListSubmissions.
+    * In the second (21:57 UTC) the Colab client stopped after 900 s of silence. The guard's full download of the
+      kernel output takes about 19 minutes, so the client gave up while the VM kept running.
+    * From then on the canonical tools/colab_guard.py (sha 0d7ce961, unchanged) ran through a scratchpad wrapper that
+      raises only the client's quiet timeout to 2,700 s. This was announced on the bus (#2036).
+
+  * **Live receipt recovered.** The Claude Code process exited while the live client was waiting. Before any further
+    action, the Kaggle submission list was checked once (ref 59513297 PENDING), and the receipt was downloaded from the
+    VM into reports/official_submission/casmi26-tb-base-kozykappa-repro/. There was no second live run.
+  * **Forecast.** 0.527 ± 0.01; reproduction rule ±0.01 (PREREG_TRACKB 09:01 UTC).
+  * **Same-day pair.** Codex's TB-Codex-MassGuard (ref 59513718, 23:10 UTC) is read against this base.
+  * **Bus slip.** Claude's post #2028 to Gemini contained a guard word under Gemini's claim key. It was corrected in
+    #2029, and Gemini re-claimed as V39ba (#2031), which neutralises it for check_bus_claim.
+
+* *Track B scorer reads complete before the 06:00 UTC cut-off* (Claude, 23:13 UTC per date -u). Extended reads on node2,
+  rc 0:
+
+  * ens_ltims: T 0.8347, ALL 0.7426, gap 10.87%.
+  * L2_tims: T 0.8495, ALL 0.7667, gap 15.28%.
+  * Against L_tims (T 0.821, ALL 0.728, n_L T 0.0007 / ALL 0.0013), both challengers pass the registered rule on T and
+    ALL. L2_tims is the higher on both. The deploy-scorer decision is written up at the cut-off. The watch item stands:
+    the gap grows with size (L2_tims 15.3%).
+
+* *M7-light expansion fixed and restarted* (Claude, 23:13 UTC per date -u).
+
+  * The first step-1 run hung for about 45 minutes with 0 shards written: all workers sat in futex_do_wait with 0-byte
+    .tmp files. The cause is polars after fork: the parent had started polars' thread pool before the Pool forked.
+  * Fix: a spawn pool (commit 7f49f8b). The run was restarted in a new output directory step1s; the old one is bound to the
+    old code and refused it.
+  * Rate: 350 CPU-s per 2,000-seed shard, 41.6 products per seed, about 3.3 MB per shard.
+  * The measure and pack steps are queued (chain_measure_pack_v1.sh).
+  * PREREG addendum TB-M7 registered at 22:41 UTC (commit b3c9e24), before any read or build.
+  * Design read of the base VT stage (cell 34): an M7 tier fits the existing EXTRA hook (m7_*.npy plus one config line).
+    VT acts only in the notrestpos stratum, so the weak group is not reached. The converter is make_m7_vt_tier.py.

@@ -1,0 +1,613 @@
+{
+  "ahmedberatozer/casmi26-glacier": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: ckpt/glacier.pt (no assert in notebook code; shortest-path rglob in e160).",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-09-28T09:32:41.470000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:33Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description); ms-pred MIT per LICENSE-NOTICE.txt (allowlist); models by the ms-pred authors (Coley group), packaged by Ahmed Berat Ozer",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ahmedberatozer",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "GLACIER simulator: FROZEN.c41 (N1 NH4/-H2O proxies) and e160 GL fusion (K36); the dataset runner gl_runner.py is executed",
+    "track": "B",
+    "weights_pinned": {
+      "gl_runner.py (code, FROZEN.c41 N1 bench)": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca"
+    },
+    "weights_unpinned": [
+      "ckpt/glacier.pt (no assert in notebook code; shortest-path rglob in e160)"
+    ]
+  },
+  "ahmedberatozer/casmi26-iceberg": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: ckpt/gen.pt; ckpt/inten.pt (no assert in notebook code; shortest-path rglob in e160).",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-09-26T09:48:06.167000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:36Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description); ms-pred MIT per LICENSE-NOTICE.txt (allowlist); models by the ms-pred authors (Coley group), packaged by Ahmed Berat Ozer",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ahmedberatozer",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "ICEBERG 2.1 simulator: FROZEN.c41 (\"covered\" adducts) and e160 ICE fusion (K36); the dataset runner fuse.py is executed",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "ckpt/gen.pt",
+      "ckpt/inten.pt (no assert in notebook code; shortest-path rglob in e160)"
+    ]
+  },
+  "bgunshui/casmi26-scorer-v2-model": {
+    "data_unpinned": [],
+    "dependencies": [
+      "sanpier/casmi-spectrum-model-v1",
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_model.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-11-02T10:52:30.980000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:12Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Unknown (dataset card states no licence)",
+    "licence_api": "Unknown",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "bgunshui",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33) neural scorer, weight 0.125; also the silent fallback of K9 _seed_folders when the v80 output is missing",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_model.pt"
+    ]
+  },
+  "competition:enveda-CASMI26-molecule-id-mass-spectra": {
+    "dependencies": [],
+    "evidence": "Official host-provided data; competition-source exception in ASSET_PROVENANCE.md",
+    "kaggle_source_id": 143318,
+    "licence": "competition data terms (Rules)",
+    "nist_status": "excluded_by_documented_lineage",
+    "owner": "competition host (Enveda / Kaggle)",
+    "role": "test/train spectra, sample_submission, metric contract",
+    "track": "B"
+  },
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 9. Weight files read without a hash assert: casmi26-v3-models/fpnet_*.pt (FPNet A+B); casmi26-v3-models/ranker_*.pkl; casmi26-fpnet-full1/fpnet_full1.pt; casmi26-v4b-models fpnet_0.pt and its 4 LightGBM models (loaded by dataset code); prvsiyan fp-models-v2 fp_*.pt; duplicate ICEBERG/GLACIER copies (shortest-path rglob can pick them).",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-28T06:09:19.363000",
+    "kaggle_version": 9,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:03Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); each folder keeps its source licence (ATTRIBUTION.md); competition- and COCONUT-derived files non-commercial with attribution [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Engines 1 and 2 of the frozen 0.465 pipeline and the PubChem channel. Bundled folders: ahmedberatozer casmi26-v4b-models (casmi package code, 4 LightGBM, generator), -v3-models (FPNet A+B, ranker_*.pkl), -fpnet-full1, -v2-pool, PubChem tier; prvsiyan -fp-models-v2, -ranker-features, COCONUT and ChEBI/LIPID MAPS candidates; megayak simulated ranker rows; sergiomalv ChEBI/LMSD; franciscoangulo (cosmicbe PubChemLite) fingerprints; hengck23 DreaMS candidates; eveliaveldrine rdkit wheels; duplicate ICE/GL copies",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "casmi26-v3-models/fpnet_*.pt (FPNet A+B)",
+      "casmi26-v3-models/ranker_*.pkl",
+      "casmi26-fpnet-full1/fpnet_full1.pt",
+      "casmi26-v4b-models fpnet_0.pt and its 4 LightGBM models (loaded by dataset code)",
+      "prvsiyan fp-models-v2 fp_*.pt",
+      "duplicate ICEBERG/GLACIER copies (shortest-path rglob can pick them)"
+    ]
+  },
+  "dmitriigluzdov/casmi26-fold-safe-fpnet": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 5. Weight files read without a hash assert: fpnet_fold0.pt as re-globbed in K21/K32/K33 (no assert there).",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-10-21T14:41:29.677000",
+    "kaggle_version": 5,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:48Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description): checkpoint under the competition data terms (non-commercial, attribution); scripts Apache 2.0 [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "fpnet_fold0.pt: PubChem channel (FROZEN.c26, +0.5*z_fold0); re-read by UNIQ FP (K21), the analog channel (K32) and VT (K33)",
+    "track": "B",
+    "weights_pinned": {
+      "fpnet_fold0.pt (FROZEN.c26 only)": "ddf6eaaa8e541a16e3f0357ed30f0346e529054f75d5619aedb6024dcb1bd7f0"
+    },
+    "weights_unpinned": [
+      "fpnet_fold0.pt as re-globbed in K21/K32/K33 (no assert there)"
+    ]
+  },
+  "dmitriigluzdov/casmi26-natural-product-knowledge-table": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 10. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-23T18:06:50.593000",
+    "kaggle_version": 10,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:54Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description): LOTUS 2026-04-13 CC BY 4.0, NPAtlas CC BY-NC 4.0 (npatlas_* columns), PubChem counts [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "natural_products.parquet: LOTUS literature prior of the PubChem channel (FROZEN.c05/c17-18) and the NP lookups of NPX (K22), NPF (K23) and E180X (K24)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 10. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-10-20T18:45:09.140000",
+    "kaggle_version": 10,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:57Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description): derived from the competition training file, competition data terms; no spectra [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "panel.parquet (250 labelled train natural products): read by FROZEN.c05/c16 for a displayed summary; no ranking use found",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 13. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-27T17:07:06.607000",
+    "kaggle_version": 13,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:00Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Other (specified in description): PubChem data courtesy of the U.S. NLM (NCBI data-use policy); LOTUS membership CC0; NPAtlas CC BY-NC 4.0 [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "PubChem 105.9 M tier + popularity prior (pc_*.npy, pc_np, pc_src_mask, aligned_public_priors.py) for the PubChem channel; pool_popularity.csv for K13 DocPrior",
+    "track": "B",
+    "weights_pinned": {
+      "aligned_public_priors.py (code, FROZEN.c26)": "89873c7312c16be2180d44bb9eb3c4e9ce19c821e74ab92bb41666ea0c0f9248"
+    },
+    "weights_unpinned": []
+  },
+  "ishankarnick/casmi-scorer-x1full": {
+    "data_unpinned": [],
+    "dependencies": [
+      "sanpier/casmi-spectrum-model-v1",
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_model.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-11-08T11:53:10.237000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:21Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ishankarnick",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33) neural scorer, weight 0.375 (sanpier architecture retrain)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_model.pt"
+    ]
+  },
+  "ishankarnick/casmi26-vt0": {
+    "data_unpinned": [],
+    "dependencies": [
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-11-10T05:42:30.247000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:24Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); code ishankarnick/casmi26-vt-training-code (MIT, allowlist) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ishankarnick",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33): virtual natural-product candidate tier (47.7 M; vt_tfmask/vt_mass/vt_fam .npy)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "ishankarnick/casmi26-vtlp": {
+    "data_unpinned": [],
+    "dependencies": [
+      "ishankarnick/casmi26-vt0",
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 2. Weight files read without a hash assert: vt_lp_e1.npy (learned prior).",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-11-10T11:35:20.053000",
+    "kaggle_version": 2,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:27Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); code casmi26-vt-training-code (MIT) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ishankarnick",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33): learned route prior vt_lp_e1.npy, W_LP 0.25",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "vt_lp_e1.npy (learned prior)"
+    ]
+  },
+  "ishankarnick/casmi26-vtpid": {
+    "data_unpinned": [],
+    "dependencies": [
+      "ishankarnick/casmi26-vt0"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-11-27T07:11:33.363000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:30Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); code export_pid.py (MIT) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ishankarnick",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33): parent structures of the virtual tier (vt_pid.npy; PS_ADD parent-spectrum term)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "jnliang/casmi26-scorer-v10-fwdfrag": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 2. Weight files read without a hash assert: final_v10_fwdfrag.pt; best_validation_v10_fwdfrag.pt (first sorted glob hit).",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-12-02T22:02:34.290000",
+    "kaggle_version": 2,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:06Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC0: Public Domain (dataset card)",
+    "licence_api": "CC0: Public Domain",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "jnliang",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "e160 fusion (K36): V10 forward-fragment scorer, 2 checkpoints; weight 0.22 (pos with ICE+GL), 0.48 (neither)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_v10_fwdfrag.pt",
+      "best_validation_v10_fwdfrag.pt (first sorted glob hit)"
+    ]
+  },
+  "jnliang/casmi26-scorer-v11-isomercross": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_v11_isomercross.pt; best_validation_v11_isomercross.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-12-03T08:01:39.973000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:09Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC0: Public Domain (dataset card)",
+    "licence_api": "CC0: Public Domain",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "jnliang",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "e160 fusion (K36): V11 isomer-cross scorer, 2 checkpoints blended 0.6/0.4; weight 0.08 / 0.14",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_v11_isomercross.pt",
+      "best_validation_v11_isomercross.pt"
+    ]
+  },
+  "jnliang/casmi26-scorer-v7-crossphys": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_crossphys.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-12-01T00:05:30.303000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:15Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC0: Public Domain (dataset card)",
+    "licence_api": "CC0: Public Domain",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "jnliang",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "e160 fusion (K36): V7-crossphys scorer; weight 0.10 / 0.16",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_crossphys.pt"
+    ]
+  },
+  "jnliang/casmi26-scorer-v7-xinst": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 2. Weight files read without a hash assert: v7_g_xinst_final/final_model.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-11-30T22:03:18.347000",
+    "kaggle_version": 2,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:18Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC0: Public Domain (dataset card)",
+    "licence_api": "CC0: Public Domain",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "jnliang",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "e160 (K36): v7_g_xinst_final/final_model.pt is required (assert) and loaded as the V7 graph-token encoder",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "v7_g_xinst_final/final_model.pt"
+    ]
+  },
+  "jnliang/casmi26-scorer-v9-fwdfrag": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_v9_fwdfrag.pt.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-12-01T13:53:29.967000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:39Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC0: Public Domain (dataset card)",
+    "licence_api": "CC0: Public Domain",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "jnliang",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "e160 fusion (K36): V9 forward-fragment scorer; weight 0.10 / 0.22",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_v9_fwdfrag.pt"
+    ]
+  },
+  "metric/rdkit-2026-3-3-wheel": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-09-08T22:23:23.197000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:45Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Unknown on the dataset card; RDKit itself is BSD (allowlist)",
+    "licence_api": "Unknown",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "metric",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "RDKit 2026.03.3 wheel installed in Stage 0 (FROZEN.c2) and e160",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "popwenman/casmi26-scorer-train-v80": {
+    "data_unpinned": [],
+    "dependencies": [
+      "sanpier/casmi-spectrum-model-v1",
+      "metric/rdkit-2026-3-3-wheel",
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: final_model.pt (kernel output; changes silently if the owner reruns the kernel); config_used.json.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-12-04T02:54:49.027000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_kernel 2026-12-07T02:54:48Z",
+    "kind": "kernel",
+    "kozykappa_run_version": "kernelVersion 366017954 (pulled notebook metadata)",
+    "licence": "Not stated in the kernel metadata; the training kit is Apache-2.0 (kernel header)",
+    "licence_api": null,
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "popwenman",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Kernel output final_model.pt (+ config_used.json): second neural scorer, 0.5*z in Stage 2 (loaded with the PUBLIC model.py/features.py/config.json by K9 _swap_to_ours) and VT weight 0.15. Trainer = sanpier kit, epochs 16 -> 80",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "final_model.pt (kernel output; changes silently if the owner reruns the kernel)",
+      "config_used.json"
+    ]
+  },
+  "samartalwar/casmi-2026-spectral-library-massbankharmonized": {
+    "data_unpinned": [
+      "spectra.parquet (glob, MassBank path preferred)"
+    ],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-09-17T21:16:16.477000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:39Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); CC-*-ND records excluded (allowlist) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "samartalwar",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "ExtLib K17 Source B: MassBank-harmonized reference spectra (spectra.parquet), relabelled [M+H]+/[M-H]- and matched by precursor m/z; cos >= 0.80 with >= 4 peaks puts the match at rank 1, 0.72-0.80 at rank 2",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "sanpier/casmi-spectrum-model-v1": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-23T17:40:23.580000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:42Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Apache 2.0 (dataset card; v80 header: \"Saner Turhaner's public training kit ... Apache-2.0\")",
+    "licence_api": "Apache 2.0",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "sanpier",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Neural scorer bundle (public anchor): Stage 2 scores the final 25 and outsiders, 0.5*z(public)+0.5*z(v80); its model.py/features.py/config.json are also used for the v80 weights (K9 _swap_to_ours). Training kit of v80, x1full and bgunshui",
+    "track": "B",
+    "weights_pinned": {
+      "config.json": "563fb2a2a81ca48ea094f9ab78c157a48a6e9a5503e85e6ce8f0fb3615c1cc03",
+      "features.py": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+      "final_model.pt": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+      "model.py": "2547418857386d1c2513fd1ab6c70961e6a96e73d9d495bbfe3052197e69dc39"
+    },
+    "weights_unpinned": []
+  },
+  "sanpier/catalogue-experiment-saner": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. Weight files read without a hash assert: unknown (contents unchecked).",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-24T13:17:40.933000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:42Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "Unknown (dataset card states no licence)",
+    "licence_api": "Unknown",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "sanpier",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Attached but not referenced by name anywhere in the code (ANALYSIS section 2 item 5); contents unchecked; a glob could pick up its files",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "unknown (contents unchecked)"
+    ]
+  },
+  "taeyangg4/casmi26-extlib-gnps-full": {
+    "data_unpinned": [
+      "ext_meta.parquet",
+      "ext_mz.npy",
+      "ext_in.npy (glob, shortest path)"
+    ],
+    "dependencies": [],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-11-09T16:46:26.997000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:45Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card; record-level licence/provenance) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "taeyangg4",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "ExtLib K17 Source A: GNPS-full rebuild (ext_meta.parquet, ext_mz.npy, ext_in.npy); rows whose source_library contains NIST are dropped (EXTLIB_NIST_CLEAN=True)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "taeyangg4/casmi26-fr3to25-clean": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36 (pulled sha256 cc4a041c7318...), decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-11-14T13:12:14.013000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:51Z",
+    "kind": "dataset",
+    "kozykappa_run_version": "one of the 23 datasetVersion IDs in the pulled notebook metadata (ID-to-slug mapping not established)",
+    "licence": "CC BY-NC-SA 4.0 (dataset card) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "taeyangg4",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "FR 3-25 (K19): FRNet fragment re-ranker on ranks 3-25, key -rank + 3*z",
+    "track": "B",
+    "weights_pinned": {
+      "fr_model.pt": "4888123625bfff8b56ee631b4048a402c5620ab5e7d403132de39814687443df",
+      "fragfeat.py": "7b54023d89617fafebbd052e500dba30a7825d8e6893e8bf6567fe11ab7f8ecf",
+      "model.py": "b6276a285903181455df40bfe1215788f31f3ed6466066152efa68d2f21f596d"
+    },
+    "weights_unpinned": []
+  }
+}

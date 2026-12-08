@@ -63,8 +63,21 @@ def run(out, w):
     DAG_DP = f'{out}/dags'; os.makedirs(DAG_DP, exist_ok=True)
     meta = json.load(open(f'{out}/meta_info.json')) if os.path.exists(f'{out}/meta_info.json') else {}
     fail = json.load(open(f'{out}/failures.json')) if os.path.exists(f'{out}/failures.json') else {}
-    todo = [(i, s) for i, s in enumerate(smis) if str(i) not in fail and
-            not os.path.exists(fu.get_dag_output_path(dag_dp=DAG_DP, mol_id=i, compress_dags=True, compress_format='bz2'))]
+    fp = lambda i: fu.get_dag_output_path(dag_dp=DAG_DP, mol_id=i, compress_dags=True, compress_format='bz2')
+    # files written after the last meta flush (a stop can leave one truncated): reload; keep if readable, else redo
+    import bz2, pickle
+    fixed = redo = 0
+    for i in range(len(smis)):
+        if str(i) in meta or str(i) in fail or not os.path.exists(fp(i)):
+            continue
+        try:
+            with bz2.open(fp(i), 'rb') as f:
+                dd = pickle.load(f)
+            meta[str(i)] = [int(dd['dag'].num_nodes), int(dd['dag'].num_edges)]; fixed += 1
+        except Exception:  # noqa: BLE001 - truncated or unreadable: delete and recompute
+            os.remove(fp(i)); redo += 1
+    todo = [(i, s) for i, s in enumerate(smis) if str(i) not in fail and not os.path.exists(fp(i))]
+    print(json.dumps({'resume_meta_recovered': fixed, 'resume_redo_unreadable': redo}), flush=True)
     print(json.dumps({'start': time.strftime('%FT%TZ', time.gmtime()), 'smiles': len(smis), 'todo': len(todo), 'workers': w}), flush=True)
     T0 = time.monotonic(); cpu = 0.; n = 0
 

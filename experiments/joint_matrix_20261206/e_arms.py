@@ -57,9 +57,9 @@ def add_block(d, name, files, by_view=False):
 
 
 BLK = lambda n: [n, f'{n}_z', f'{n}_rank', f'{n}_gap', f'{n}_avail']
-BLOCKS = {'E1S': ['u', 's'], 'E2': ['u2'], 'E1U': ['u'], 'E1UD': ['u', 'd'], 'E1SD': ['u', 's', 'd'], 'E1SA': ['u', 's', 'a']}   # E1SA: PREREG A4 addendum
+BLOCKS = {'E1S': ['u', 's'], 'E2': ['u2'], 'E1U': ['u'], 'E1UD': ['u', 'd'], 'E1SD': ['u', 's', 'd'], 'E1SA': ['u', 's', 'a'], 'E1SF': ['u', 's', 'f']}   # E1SA: PREREG A4 addendum; E1SF: PREREG E1SF addendum (16:09 UTC 06-12)
 SPEC = {a: ('u2' if a == 'E2' else 'u', sum((BLK(b) for b in bl), [])) for a, bl in BLOCKS.items()}   # gate channel, block features
-need = {'u': ('U_R3', 'U_FD', False), 's': ('S_R3', 'S_FD', True), 'u2': ('U2_R3', 'U2_FD', False), 'd': ('D_R3', 'D_FD', True), 'a': ('A_R3', 'A_FD', False)}
+need = {'u': ('U_R3', 'U_FD', False), 's': ('S_R3', 'S_FD', True), 'u2': ('U2_R3', 'U2_FD', False), 'd': ('D_R3', 'D_FD', True), 'a': ('A_R3', 'A_FD', False), 'f': ('F_R3', 'F_FD', False)}
 inputs = {}
 for b in sorted({x for a in ARMS for x in BLOCKS[a.split('.')[0]]}):   # 'X.ens' = arm X + H2O XGBoost ensemble (PREREG 8f48cdf)
     e_r3, e_fd, byv = need[b]; files = [os.environ[e_r3], os.environ[e_fd]]
