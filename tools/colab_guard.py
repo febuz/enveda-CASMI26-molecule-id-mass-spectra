@@ -17,7 +17,7 @@ from __future__ import annotations
 import hashlib, io, json, os, subprocess, sys, tarfile, tempfile, time
 from pathlib import Path
 
-LIVE = Path.home() / 'Kaggle/CASMI/CASMI2026'                 # main checkout: canonical guard files, gemini/Codex build dirs, receipts
+LIVE = Path.home() / 'Documents/CASMI2026'                 # main checkout: canonical guard files, gemini/Codex build dirs, receipts
 WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
 BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
 TOKEN = Path.home() / '.kaggle/access_token'
