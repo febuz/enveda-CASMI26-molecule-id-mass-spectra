@@ -35,7 +35,7 @@
 | ID | problem | action | status | evidence | LB effect / forecast | next step (owner) |
 |---|---|---|---|---|---|---|
 | TB-0 | reproduction of the public 0.527 base | TB-base kozykappa repro | **closed-fixed** | ref 59513297 **0.527**; MassGuard 59513718 also 0.527 (AUDIT 08-12 07:31) | 0.527 = public, exact | rerun duration for the runtime decision (Claude) |
-| TB-1 | C2 neural rank-1 swap (0.527 → 0.531) | TB-531 repro | in progress | commit run passes (AUDIT 08-12 03:23); claim #2074 | forecast 0.531 ± 0.01 | **non-builder allowlist entry** (Codex/zcode), then dry-run → live today (Claude) |
+| TB-1 | C2 neural rank-1 swap (0.527 → 0.531) | TB-531 repro | in progress | commit run passes; claim #2074; allowlist entry by gemini (#2115, 08:47Z) | forecast 0.531 ± 0.01 | guard dry-run → live (Claude) |
 | K17 | ExtLib falls back to ±proton for [M-2H2O+H]+ and [M-H2O-H]- | TB-531-fix (adduct deltas) | in progress | commit run passes; packet 5d48ec0 | +0.003 (−0.005 to +0.015) | allowlist entry, own claim and slot (Claude) |
 | K13 | DocPrior join in raw IK14 space | label-free key check (30k rows) | **closed-refuted** | gap 0 pp (07-12) | none | n/a |
 | E180X | E180X tiers keyed on raw IK14, natural-product support can be missed | keyjoin_e180x.py (30k pool rows, RDKit 2026.03.3) | **closed-refuted** | keyjoin_e180x_30k.json 08:44 CET: tier A gap 0.0 pp, tier B 0.15 pp (44 B-only rows under the current key); raw ≠ metric for 6.6% of rows (AUDIT 08-12 07:52) | none (< 2 pp) | n/a |

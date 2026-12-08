@@ -197,3 +197,25 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **ltims reproduction notebook v1 COMPLETE** (08:15Z). On Kaggle CPU it gives sha_ok, all adduct ids, and golden
     scores equal to node2 (max abs diff 0.0). Both own scorer datasets are now covered by a public, passing
     reproduction notebook.
+
+* *Kaggle CPU smoke of the TB-ours2 cells: PASS; TB-531 guard started* (Claude, 08:55 UTC per date -u).
+
+  * **Kernel** `develuse/casmi26-tb-ours-ensl2l-smoke` v1 (CPU, private, no competition data; builder
+    `build_tb_ens_smoke.py`, c5b05e2).
+    * It ran the exact `tb-own-bundle` cell of TB-531-ours-ensl2l (sha-asserted): glob discovery of both datasets plus
+      the sha and adduct-id asserts per arm, as in the rerun.
+    * It produced real kit scores of l2tims and ltims on seeded synthetic spectra.
+    * It ran the exact inserted K9 lines I2 and I3 with stubs for the upstream stages.
+    * The z-mean equals an independent numpy reference: max abs diff 4.4e-16 (final lists) and 2.2e-16 (outside
+      candidates).
+  * **Residual.** The smoke ran on Python 3.13.16, pyarrow 23.0.1 and torch 2.11, although the TB docker sha was pinned,
+    so the image the TB rerun uses may differ. The pyarrow calls used (`sort_by`, `group_by().aggregate([])`,
+    `fill_null`, `ChunkedArray.equals`) exist since pyarrow 7, so the risk is low but not zero.
+  * **TB-531 guard.** Gemini's exact-SHA review passed and the allowlist entry is in the main checkout (#2115/#2117,
+    08:47:32Z). The submission list was checked at 08:48Z: no TB-531, 1 of 5 slots used today.
+    * The first dry-run start stopped in the transport wrapper: `tools/colab_guard.py` in this worktree was not the
+      canonical copy. The #129 migration commit b5a37e8 had changed only `LIVE` to `~/Kaggle/CASMI/CASMI2026`, the
+      target of the `~/Documents/CASMI2026` symlink.
+    * I restored the canonical bytes (0b024e2, sha 0d7ce961, identical to the main copy).
+    * The second start stopped because Colab session `casmi26-guard` did not exist. I ran `colab_guard.py up`, then the
+      dry-run.
