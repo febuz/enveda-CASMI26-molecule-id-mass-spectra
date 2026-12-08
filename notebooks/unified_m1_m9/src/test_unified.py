@@ -107,6 +107,8 @@ def test_units():
     # listwise ranker arithmetic (illustrative numbers, not data): the feature that marks the positive must get a positive weight
     LW = ns["ListwiseLinear"]().fit(np.array([[1.0], [0.0], [0.0], [0.2], [1.2], [0.1]]), [1, 0, 0, 0, 1, 0], ["a", "a", "a", "b", "b", "b"])
     assert LW.w[0] > 0 and LW.n_groups == 2
+    ft = ns["M9CandidateEnergy"].formula_tier; assert [ft(None), ft(0), ft(1), ft(2), ft(3), ft(9), ft(10)] == [3, 0, 1, 1, 2, 2, 3], "natural order: formula tiers"
+    assert ns["CFG"]["m9_order"] == "natural"
     assert ns["MODULES"]["M9"].defined and ns["MODULES"]["M9"].feature_names() == ns["EXPORT_FEATS"] and "M8" in ns["DEFINITIONS"]
     # slots and hot-swap contract
     p = ns["PendingModule"]("M9", "pending"); r = p.transform(type("P", (), {"__len__": lambda s: 7})()); assert r.X.shape == (7, 0) and set(r.status.tolist()) == {0}

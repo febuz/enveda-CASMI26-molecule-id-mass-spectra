@@ -341,6 +341,7 @@ so M9 is a **recall** stage measured by recall@k with the truth **never** forced
 | 2 | channels: **A** catalogue (mass window, formula-ordered), **B** spectral neighbours (SNAS), **C** predicted fingerprint (M4 ridge) over catalogue + visible library, **D** biosynthetic generation (cell 35 operators) from B/C seeds, **E** de-novo (gated; no backend attached = empty, reported) | cell 44 |
 | 3 | validity and SMILES gate: largest fragment, uncharge, no isotopes, the hard chemical/electronic rules of M7, export round-trip `metric_identity(export) == metric_key` | cell 44 |
 | 4 | quota per channel + listwise pre-ranker to `m9_k` (100); pre-ranker trained on honest lists (each half of the fit queries built with only the other half visible) | cell 44 |
+| 4b | **natural logic order within the list** (`m9_order="natural"`): adduct/energy consistency, then formula tier, then evidence decile of the pre-ranker, then parsimony (known before generated, fewer steps), then ppm; `m9_recall.json` reports within-list MRR@25 for the natural and the score order side by side | cell 44 |
 | 5 | energy/adduct chemistry (theory chapter `docs/theory_20261208` sections 2-4): centre-of-mass energy `E_com = CE * m_N2 / (m_N2 + m_ion)`, labile bonds x E_com and x precursor survival, water-loss capacity for the dehydrated adducts, acid sites for formate/chloride/[M-H]-, basic N for [M+H]+, O-donors for Na/K | cell 43 |
 | 6 | measurement: formula recall@k, recall per channel, unique contribution, union recall, recall@25/50/100/200, list sizes; D1 catalogue as-is and D2 truth removed from catalogue and library | cell 45 |
 
@@ -356,6 +357,7 @@ ELEM_MASS = dict(C=12.0, H=1.00782503223, N=14.00307400443, O=15.99491461957, S=
 _EM = np.array([ELEM_MASS[e] for e in FORM_ELEMS]); _HSLACK = np.array([0, 1, 0, 0, 0, 0, 0, 0, 0, 0], np.int16)
 CFG.update(m9_k=100, m9_top_formulas=10, m9_quota=dict(A=30, B=15, C=25, D=15, E=0), m9_gen_seeds=4, m9_gen_frontier=60,
            m9_fit_queries=int(os.environ.get("CASMI_M9_FIT_QUERIES", 150)), m9_eval_queries=int(os.environ.get("CASMI_M9_EVAL_QUERIES", 300)),
+           m9_order="natural",                                                  # order of the M9 list: "natural" (natural_key) or "score" (pre-ranker)
            m9_window_cap=1500, m9_frag_peaks=12, m9_frag_abs_da=0.003, n2_mass=28.006148,
            m9_bounds=dict(C=80, N=12, O=30, S=4, P=3, F=6, Cl=4, Br=3, I=2))      # defaults; fit() replaces them by the visible library's maxima + margin
 
@@ -588,7 +590,7 @@ class M9CandidateEnergy(Module):
         E = []
         for nm_, fn in DENOVO_BACKENDS.items(): E += [k for k in (admit(s) for s in fn(qid, [formula_str(f) for f in top])) if k is not None]
         ranks = {c: {k: r for r, k in enumerate(dict.fromkeys(lst))} for c, lst in zip(M9_CH, (A, B, C, D, E))}
-        ctx = dict(fc, T=T, nbr=nbr, ranks=ranks, steps={k: len(GENERATED.get(k, (None, ()))[1]) for k in D})
+        ctx = dict(fc, qid=qid, T=T, nbr=nbr, ranks=ranks, steps={k: len(GENERATED.get(k, (None, ()))[1]) for k in D})
         union = sorted(set().union(*[set(r) for r in ranks.values()]))
         Fp = np.array([self._pre_feats(ctx, k) for k in union], np.float32) if union else np.zeros((0, len(PRE_FEATS)), np.float32)
         sc = self.pre.score(Fp) if self.pre is not None else -np.array([min(ranks[c].get(k, 1e9) for c in M9_CH) for k in union], float)
@@ -596,8 +598,28 @@ class M9CandidateEnergy(Module):
         for c in M9_CH:                                               # guaranteed slots per channel, then the pre-ranker fills
             sel += [k for k in list(ranks[c])[: CFG["m9_quota"].get(c, 0)] if k not in sel]
         sel = set(sel[: CFG["m9_k"]]); sel |= set([k for k in order if k not in sel][: max(0, CFG["m9_k"] - len(sel))])
-        keys = sorted(sel, key=lambda k: pos[k]); rest = [k for k in order if k not in sel]
-        ctx.update(union=union, F=Fp, keys=keys, ranked=keys + rest, channels={c: list(ranks[c]) for c in M9_CH}); self._ctx[ck] = ctx; return ctx
+        ctx.update(union=union, F=Fp, channels={c: list(ranks[c]) for c in M9_CH}, score_pos=pos)
+        nat = self.natural_order(ctx, union, sc)                  # natural logic order (see natural_key); CFG m9_order picks the list order
+        rank_of = nat if CFG["m9_order"] == "natural" else {k: pos[k] for k in union}
+        keys = sorted(sel, key=lambda k: rank_of[k]); rest = sorted((k for k in union if k not in sel), key=lambda k: rank_of[k])
+        ctx.update(keys=keys, ranked=keys + rest, natural_pos=nat); self._ctx[ck] = ctx; return ctx
+    @staticmethod
+    def formula_tier(r): return 3 if r is None else (0 if r == 0 else (1 if r < 3 else (2 if r < CFG["m9_top_formulas"] else 3)))
+    def natural_key(self, ctx, k, evidence_bucket):
+        # Natural logic order, most fundamental first:
+        #  1 physics/adduct: a candidate that cannot lose the water its adduct implies goes behind every consistent one
+        #  2 chemistry: the tier of its molecular formula (top-1, top-3, top-k, other)
+        #  3 spectrum: evidence bucket of the learned pre-ranker score (deciles within the list; ties inside a bucket are real)
+        #  4 parsimony: a known structure (catalogue/library) before a generated one, fewer tailoring steps first
+        #  5 mass error, then the key (deterministic)
+        wd = energy_features(ctx["qid"], k, ctx["qe"])[ENERGY_FEATS.index("water_deficit")]
+        known = any(k in ctx["ranks"][c] for c in ("A", "B", "C"))
+        return (int(wd > 0), self.formula_tier(ctx["frank"].get(fkey(k))), evidence_bucket, int(not known), ctx["steps"].get(k, 0),
+                round(abs(ppm(MOL[k]["mass"], ctx["nm"])), 1), k)
+    def natural_order(self, ctx, union, sc):
+        if not union: return {}
+        q = np.argsort(np.argsort(-np.asarray(sc), kind="stable"), kind="stable") / max(len(union), 1); buckets = np.minimum((q * 10).astype(int), 9)
+        o = sorted(range(len(union)), key=lambda i: self.natural_key(ctx, union[i], int(buckets[i]))); return {union[i]: r for r, i in enumerate(o)}
     def _pre_feats(self, ctx, k):
         f = fkey(k); r = ctx["frank"].get(f); R = ctx["ranks"]
         return [abs(ppm(MOL[k]["mass"], ctx["nm"])), ctx["fscore"].get(f, ctx["fmin"]), math.log1p(r) if r is not None else _RMAX, float(f in ctx["top"])] + \
@@ -645,7 +667,9 @@ def m9_recall(m9, test_pairs, n_queries=None, blind=False):
     for q in qs:
         t = truth[q]; c = m9.context(q, frozenset([t]) if blind else frozenset()); fr = c["frank"].get(fkey(t))
         inch = {ch: t in c["channels"][ch] for ch in M9_CH}; rk = c["ranked"].index(t) + 1 if t in c["ranked"] else None
-        rows.append(dict(q=q, formula_rank=None if fr is None else fr + 1, rank=rk, n_union=len(c["union"]), **{f"in_{ch}": v for ch, v in inch.items()}))
+        rows.append(dict(q=q, formula_rank=None if fr is None else fr + 1, rank=rk, n_union=len(c["union"]),
+                         rank_natural=c["natural_pos"][t] + 1 if t in c["natural_pos"] else None, rank_score=c["score_pos"][t] + 1 if t in c["score_pos"] else None,
+                         **{f"in_{ch}": v for ch, v in inch.items()}))
     df = pd.DataFrame(rows); n = len(df)
     if not n: return dict(n_queries=0)
     out = dict(n_queries=n, condition="D2 truth removed from catalogue and library" if blind else "D1 catalogue as-is",
@@ -654,6 +678,8 @@ def m9_recall(m9, test_pairs, n_queries=None, blind=False):
                channel_unique={ch: int((df[f"in_{ch}"] & ~df[[f"in_{o}" for o in M9_CH if o != ch]].any(axis=1)).sum()) for ch in M9_CH},
                union_recall=round(float(df[[f"in_{ch}" for ch in M9_CH]].any(axis=1).mean()), 4),
                recall_at={f"@{k}": round(float((df["rank"].fillna(1e9) <= k).mean()), 4) for k in (25, 50, 100, 200)},
+               order=CFG["m9_order"],
+               within_list_mrr25={o: round(float(np.where(df[c].fillna(1e9) <= 25, 1.0 / df[c].fillna(1e9), 0.0).mean()), 4) for o, c in (("natural", "rank_natural"), ("score", "rank_score"))},
                union_size=dict(median=float(df.n_union.median()), p95=float(df.n_union.quantile(0.95)), max=int(df.n_union.max())))
     cum, hit = {}, np.zeros(n, bool)
     for ch in ("A", "C", "B", "D", "E"): hit |= df[f"in_{ch}"].values; cum[ch] = round(float(hit.mean()), 4)
