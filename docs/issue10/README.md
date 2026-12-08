@@ -43,7 +43,11 @@ De GPU-autocastkeuze is uit de gecontroleerde overlaybron gereconstrueerd. De hi
 
 ## Afdwingen bij toekomstige kandidaatbouw
 
-`python tools/cas9_safety/audit.py` weigert **iedere nieuwe actieve CAS9-codeverwijzing** buiten de guard/regressietests. Een caller wordt dus ook niet vrijgegeven door alleen de guardnaam te importeren. Voor herintroductie moet de afscherming in een beoordeelde wijziging worden uitgebreid en moet de caller aantoonbaar `score_candidates` gebruiken. De CI-workflow voert de inventaris en contractregressies op iedere push/PR uit. Dit beschermt de huidige bronboom; het is geen branch-protectioninstelling en er is geen rechtstreekse pushblokkade op GitHub ingesteld.
+`python tools/cas9_safety/audit.py` blijft iedere nieuwe actieve CAS9-verwijzing blokkeren buiten de guard en regressietests. De CI-workflow voert deze controle en de contractregressies op iedere push en pull request uit. Voor herintroductie van CPU-inferentie moet de caller aantoonbaar `score_candidates` gebruiken binnen het gecontroleerde numerieke contract.
+
+Op 8 december veroorzaakten 24 paden een fout onder de oorspronkelijke tekstregel. In [issue #134](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/issues/134) is elk pad beoordeeld. `reviewed_source_uses.json` legt per bestand de SHA256 en de concrete functie vast. Twaalf bestanden verwijzen naar herkomst of hergebruiken een onderdeel buiten de spectrale attentionroute. Zeven voeren CUDA-onderzoek uit, drie bevatten diagnostiek en één bewaart checkpoints. Een verandering aan een beoordeeld bestand vraagt een nieuwe bronbeoordeling. De inventaris bewaart ook deze bestanden, met hun reden en status. De CAS9 CPU-inferentieguard blijft de beslisser voor pariteit van een checkpoint.
+
+Het resterende pad, `prepare_e5_full.py`, koppelde wel numerieke scores uit oudere R3-sidecars. De sleutels en rijen waren aan het panel gekoppeld, terwijl bewijs voor de pariteit van de specifieke scores ontbrak. Bij nieuwe E5-voorbereiding blijven `cas9_bi` en `cas9_jepa` beschikbaar als Float64-nullkolommen. Upstream CAS9-waarden worden verwijderd. Hervatten uit een partitie met zulke waarden en het laden van een featureschema dat zulke scores vraagt geven een fout. Gebruik voor nieuwe voorbereiding een schone uitvoermap. Oude onderzoeksbestanden en meetverslagen behouden hun eigen status en hashes.
 
 De guard accepteert alleen de gecontroleerde CPU-omgeving. Bij een ander checkpoint, encoder, preprocessing of PyTorch-versie volgt een nieuwe onafhankelijke fixturecontrole vóór gebruik. De oude `parity_accept.json`-uitzondering geeft geen toegang. De guard zegt niets over trainingsuitsluitingen, kandidaatdekking, MRR of scorewinst.
 
@@ -62,7 +66,8 @@ De originele bestanden en uitslagen zijn niet herschreven of verwijderd. Hoofdst
 
 ## Reproduceerbaar controleren
 
-- Broninventaris: `python tools/cas9_safety/audit.py` (alleen bronmetadata; geen modeldata).
+- Broninventaris: `python tools/cas9_safety/audit.py --output /tmp/cas9-source-inventory.json`. Zonder `--output` toont het commando de CI-status. De eerder vastgelegde `source_inventory.json` is de historische inventaris.
 - Contractregressies: `python -m unittest discover -s tests/cas9_safety -v`.
 - Nieuwe regressies draaien op Kaggle CPU via `develuse/casmi26-issue10-contract-20261205/2`; **8 tests geslaagd**, bronbestanden bytegelijk teruggelezen; zie `validation.json`.
 - De historische GPU-pariteitsrunner wordt conform eigenaarinstructie niet opnieuw gestart.
+- De reparatie van 8 december is ook getoetst op node2-CPU met een synthetische Polars-fixture. Kopieer `tests/cas9_safety/e5_projection_fixture.py` en `experiments/joint_matrix_20261206/prepare_e5_full.py` naar dezelfde tijdelijke map en voer de fixture daar uit. `e5_projection_validation_20261208.json` bevat de bronhashes en uitkomst.

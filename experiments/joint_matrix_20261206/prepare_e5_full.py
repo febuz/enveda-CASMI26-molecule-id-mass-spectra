@@ -3,11 +3,11 @@
 This is C1's prepare.py (archive/2026-12-05/experiments/c1_residual_20261201/prepare.py, code sha 95ac464d) with four changes:
 1. the final frame keeps every numeric column: all five rankers' features, _s*/_z* per ranker, pop_e1, _e5 and baseline,
    instead of only baseline;
-2. it also processes the FRESHDEV T9 panels (runs/s1v7/panels/panels_FRESHDEV_p*): cohort 'FRESHDEV', no CAS9 sidecar
-   (cas9_bi/cas9_jepa null), no manifest join (all FRESHDEV identities are in exclusions 0c1b5b28);
+2. it also processes the FRESHDEV T9 panels (runs/s1v7/panels/panels_FRESHDEV_p*), with all FRESHDEV identities in exclusions 0c1b5b28;
 3. it writes to a new --out (never C1's directory);
 4. part files are prefixed with the set name; 5. resume: parts are written atomically and existing parts are skipped.
 R3HOLD stays closed exactly as in C1. This is explicitly NOT a claim of production-panel numeric parity.
+Issue #134: both cohorts keep the legacy score columns as null. Historical CAS9 sidecars lack a parity record bound to their outputs.
 """
 from __future__ import annotations
 
@@ -21,12 +21,40 @@ from pathlib import Path
 
 import numpy as np
 import polars as pl
-from residual import attach_sidecar
+
+DISABLED_SCORE_COLUMNS = ('cas9_bi', 'cas9_jepa')
 
 
 def sha(path):
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def project_e5_panel(panel):
+    """Retain the schema without admitting archived or upstream encoder scores."""
+    prior_scores = [name for name in panel.columns if 'cas9' in name.lower()]
+    return panel.drop(prior_scores).with_columns(
+        pl.lit(None, dtype=pl.Float64).alias(name) for name in DISABLED_SCORE_COLUMNS
+    )
+
+
+def require_clean_e5_part(path):
+    """Reject cached parts carrying old encoder scores before resuming."""
+    part = pl.scan_parquet(path)
+    schema = part.collect_schema()
+    score_fields = {name: dtype for name, dtype in schema.items() if 'cas9' in name.lower()}
+    if score_fields != dict.fromkeys(DISABLED_SCORE_COLUMNS, pl.Float64):
+        raise ValueError(f'Unrecognized score schema in {path}; use a fresh --out directory')
+    nonnull = part.select(pl.col(name).is_not_null().any() for name in DISABLED_SCORE_COLUMNS).collect()
+    if any(nonnull.row(0)):
+        raise ValueError(f'Unverified encoder scores in {path}; use a fresh --out directory')
+
+
+def require_e5_feature_names(names):
+    blocked = [name for name in names if 'cas9' in name.lower()]
+    if blocked:
+        raise ValueError(f'E5 ranker requires unverified encoder features: {blocked}')
+    return names
 
 
 def main():
@@ -37,6 +65,9 @@ def main():
     args = ap.parse_args()
     assert not str(args.root).startswith('/Users/'), 'Remote tests only'
     args.out.mkdir(parents=True, exist_ok=True)
+    for cached_part in sorted(args.out.glob('*_p*.parquet')):
+        if not cached_part.name.endswith('_universe.parquet'):
+            require_clean_e5_part(cached_part)
     retention_reports = []
     if args.rich_retention:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'v30_rich_restart_20261207'))
@@ -101,10 +132,12 @@ def main():
         folder = next(p.parent for p in (data/root).rglob('features.json') if p.parent.name == name)
         files = sorted(folder.glob('classmixed_ranker_seed*.txt'))
         assert len(files) == 3
-        models[key] = (json.loads((folder/'features.json').read_text()), [lgb.Booster(model_file=str(p)) for p in files])
+        features = require_e5_feature_names(json.loads((folder/'features.json').read_text()))
+        models[key] = (features, [lgb.Booster(model_file=str(p)) for p in files])
         hashes[key] = {p.name: sha(p) for p in files + [folder/'features.json']}
     engine_path = data/'casmi26-fragment-ablation-and-audit/fragment_ablation/experimental_ranker.txt'
     engine = lgb.Booster(model_file=str(engine_path))
+    require_e5_feature_names(engine.feature_name())
     records = []
     weights = {'P': .40, 'B': .20, 'S': .15, 'R4b': .10, 'R4s': .15}
     s1v7 = args.root/'runs/s1v7/panels'
@@ -118,14 +151,8 @@ def main():
             log(stage='part_skip_existing', part=set_name+'_'+part.name); continue
         frames = []
         for panel in sorted((part/'panels').glob('*.parquet')):
-            digest = sha(panel)
-            if set_name == 'r3':
-                side = args.root/'runs/c1_evidence_20261201/row_keyed'/part.name/panel.name
-                frames.append(attach_sidecar(pl.read_parquet(panel), pl.read_parquet(side), digest))
-                records.append({'set': set_name, 'panel': str(panel), 'sha256': digest, 'sidecar_sha256': sha(side)})
-            else:
-                frames.append(pl.read_parquet(panel).with_columns(pl.lit(None, dtype=pl.Float64).alias('cas9_bi'), pl.lit(None, dtype=pl.Float64).alias('cas9_jepa')))
-                records.append({'set': set_name, 'panel': str(panel), 'sha256': digest, 'sidecar_sha256': None})
+            frames.append(project_e5_panel(pl.read_parquet(panel)))
+            records.append({'set': set_name, 'panel': str(panel), 'sha256': sha(panel), 'sidecar_sha256': None})
         raw = with_gid(pl.concat(frames, how='vertical_relaxed')).filter(pl.col('cond') == 'clean')
         if set_name == 'r3':
             raw = raw.join(manifest.select('key', 'cohort'), on='key', how='left', validate='m:1')
@@ -167,6 +194,7 @@ def main():
         frame.write_parquet(str(result_path)+'.tmp'); os.replace(str(result_path)+'.tmp', result_path)
         log(stage='part', part=part.name, rows=frame.height, duplicate_candidates_removed=before-frame.height, groups=frame['_group'].n_unique())
     report = {'status': 'exploratory_frozen_recipe_reconstruction_full_features', 'sets': ['r3 (R3TRAIN, R3DEV; R3HOLD closed)', 'FRESHDEV T9'], 'base_code': 'c1 prepare.py 95ac464d', 'production_panel_parity': False, 'holdout_opened': False,
+              'encoder_score_policy': 'legacy_columns_null; unverified_sidecars_excluded',
               'prior': prior, 'ranker_hashes': hashes, 'source_files': records, 'seconds': time.monotonic()-start,
               'rich_retention_requested':args.rich_retention,'retention_sidecars':retention_reports,
               'code_sha256': sha(__file__), 'pandas_imported': sys.modules.get('pandas') is not None}

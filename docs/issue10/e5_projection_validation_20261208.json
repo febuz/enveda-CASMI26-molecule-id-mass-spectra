@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "platform": "node2 CPU",
+  "polars": "1.33.1",
+  "checks": [
+    "keep_candidate_identity_and_non_encoder_features",
+    "null_placeholders_with_or_without_legacy_input",
+    "resume_clean_part",
+    "reject_nonnull_legacy_part",
+    "reject_malformed_schema",
+    "reject_encoder_feature_requirement",
+    "no_pandas_import"
+  ],
+  "source_sha256": "88d4a08749c50dcded2935d07bfebc8b4b71e416090725945e6b4b9b2b605ada",
+  "fixture_sha256": "04baec4e8aeb1327c1733f0140f62b8405cfa5d5941f7a8d034c6cf4f1255fc6",
+  "model_inference": false,
+  "dataset_rows_read": 0
+}
