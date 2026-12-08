@@ -57,3 +57,23 @@ opgepakt kan worden van de gpu backlog".
 * **Outside these bounds:** the result is reported as is, not tuned.
 * **Use:** the rebuilt files may replace the published ones only as a new, separately measured variant. Allowlist
   entries are written by a non-builder.
+
+### R3 addendum (08-12, 17:40 UTC; stage A running, no parity output exists yet)
+* **Operational definition of "same parent and transform".** The published vt0 has no parent column and no first-route
+  transform index. So a row counts as the same when `vt_pid` (from `ishankarnick/casmi26-vtpid`, attached for parity
+  only) and `vt_tfmask` are both equal. The denominator is the 47,702,392 published rows; unmatched rows count as
+  different. The threshold of 98.5 % is unchanged. The definition is written in the notebook before the read.
+* **Three Kaggle stages because of the CPU time of step 6** (`lp_feat full`, about 10–14 h on 4 vCPUs):
+  * A = steps 1–5 and 11, with the vt0 parity read;
+  * B = step 6, time-boxed, with a continuation run if needed;
+  * C = steps 7–10, with the vtlp parity read.
+  * A later stage is pushed only when the earlier one passes its manifest gates.
+* **Shims:**
+  * multiprocessing start method spawn, the author's macOS default; the scripts themselves are unchanged and their
+    sha256 is asserted;
+  * `--procs 4` and `--threads 4`;
+  * RDKit 2026.03.3 pinned;
+  * MLPs on CPU.
+* **Known risk to vtlp parity:** `lprior prep` samples negatives by row index, so the row order of equal-mass rows
+  changes the sample. This is reported, not fixed.
+* **One read per criterion.** A `parity_vt.json` holding only an error is not a read.
