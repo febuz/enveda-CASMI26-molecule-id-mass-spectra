@@ -1,13 +1,17 @@
 # CASMI26 paper review: paired Dutch and English edition
 
-This is a new critical revision of the nine-chapter draft in Gemini's
+This is a critical revision of the original nine-chapter draft in Gemini's
 `paper_v2_20261208` directory. It preserves that uncommitted source manuscript;
 no other agent's files are adopted into a commit. It is not a claim that the
 entire older monograph has been translated or reviewed.
 
+The paired tenth chapter adds the timsTOF metrology review and a train-export
+audit. Its aggregate evidence and reproducible protocol are in
+`experiments/timstof_metrology_20261208/`.
+
 Review scope and original chapter hashes are in `review_coverage.json`.
 Counting uses whitespace-separated Dutch source words reviewed once, including
-the two explicitly listed background chapters. English words and rewrites are
+the explicitly listed background chapters. English words and rewrites are
 not counted a second time toward the 8,000-word reporting milestone.
 
 ## Chapter review decisions
@@ -23,6 +27,7 @@ not counted a second time toward the 8,000-word reporting milestone.
 | 7 | Development versus confirmation, dated hardware reports, TPU status | C12 |
 | 8 | Primary high-recall examples with exact tasks; remove claims of holographic invertibility | C13-C14 |
 | 9 | Derive requirements for 0.80; distinguish union and top-25 recall; stopping criteria | C15-C17 |
+| 10 | Measure adduct-specific residuals and matched-fragment agreement, with scope limits on analytical precision | C18-C22 |
 
 Historical score tables and third-party notebook gains remain in the original
 draft rather than being repeated as reverified measurements. Missing receipts
@@ -40,9 +45,8 @@ Both authored language versions also received a content comparison.
 PDF visual inspection is recorded separately after rendering every page. The
 build itself does not claim that visual inspection or model evaluation passed.
 
-The next review milestone is 16,000 cumulative Dutch source words. The ledger
-must expand with actual reviewed chapters; no padding or translation double
-counting is permitted.
+The second checkpoint covers 16,802 cumulative Dutch source words. The next
+review milestone is 24,000 cumulative Dutch source words.
 
 ## Remaining work outside this document revision
 

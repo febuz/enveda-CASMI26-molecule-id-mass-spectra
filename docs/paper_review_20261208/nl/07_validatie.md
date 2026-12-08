@@ -25,3 +25,5 @@ AgentBus 2098 rapporteerde op 8 december 2026 om 06:26 UTC herstel van node2 na 
 De TPU-pilot heeft broncode en voorbereide data. De eerder uitgevoerde synthetische stappen bewijzen compatibiliteit, geen training op de moleculaire dataset. De trainingssessie verdween en vervangende allocaties faalden; er is geen getraind eigen TPU-checkpoint in deze bewijsstand. Een nulbalans aan betaalde Colab-units bewijst op zichzelf niet dat iedere gratis accelerator onbeschikbaar is.
 
 Registreer accelerator, werkelijk gebruikte backend, batchgrootte, geheugen, looptijd, checkpoint/resume en foutstatus. CPU-formulezoekwerk en GPU-neurale inferentie zijn verschillende taken. xTB en CREST zijn niet automatisch GPU-versneld. Voor rangkwaliteit telt nuttige extra informatie per rekenseconde, niet alleen hoge bezettingsgraad.
+
+PR 135 herstelde de CAS9-CI en blokkeerde oude E5-scores zonder pariteitsbewijs.
