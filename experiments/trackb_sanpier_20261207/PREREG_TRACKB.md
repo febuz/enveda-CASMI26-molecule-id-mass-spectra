@@ -730,3 +730,23 @@ Resumes are not bitwise identical (the augmentation seed is re-seeded per epoch)
 
 **Expected.** About 1–1.5 h per fold DDP after about 14:30Z, so the OOF result lands in the night of 08–09 December or
 the morning of 09-12.
+
+### Addendum 08-12 14:15 UTC (Claude): Xid 109, one training job at a time, watchdog; written before any of these jobs trains or is read
+
+* **What happened (UTC).** L2_s3 try 2 slowed from about 90 s to 388 s per epoch, then stood still after epoch 9 (11:20:31Z,
+  diagnostic MRR 0.619). The L2_s2 refit resume (started next to it on the same two GPUs) wrote nothing after refit epoch 12
+  (resume_refit.pt 11:15Z). At 11:58:06Z the kernel logged Xid 109 (CTX SWITCH TIMEOUT) on GPU0 (3b:00, A6000), and the L2_s2
+  resume aborted (SIGABRT, rc 1). The lane-gpu1 worker only watches af:00, so it did not retry. GPU0 also holds the council
+  llama-server (17.8 GB, since about 09:38Z). L2_s3 try 1 (09:28–10:51Z) also hung, alone among our jobs, with the council server
+  present.
+* **Rule from now on.** One training job (DDP or fine-tune) at a time on node2. Order: L2_s3 (worker try 3, resumes from epoch 9) →
+  L2_s3 fine-tune (tb_l2_s3_tims_w, unchanged) → L2_s2 refit resume attempt 2 (`tb_l2_s2_ddp_resume2`, up to 3 tries after GPU0+1
+  smoke tests) → L2_s2 fine-tune (`tb_l2_s2_tims_w3`, the registered tb_l2_s2_tims.sh on GPU0, up to 2 tries) → L2_s3 follow-up
+  (`tb_l2_s3_ddp_r`: only if tb_l2_s3_ddp did not end rc 0; resume with the resume-guard script, then its fine-tune) → CV5 fold 0
+  DDP (after w3, the follow-up and the ens3 read, unless L2_s3 has no fine-tuned model) → fold 0 fine-tune → fold 1 DDP → … →
+  fold 4 fine-tune. Reads keep their own lanes.
+* **Watchdog** (`ops_20261208/watchdog_ddp.sh`). A torchrun of ours (ports 29656/29657/29658, trackb_20261207/tb_train*) whose job
+  log has not grown for 30 min, counted from the later of log mtime and process start, gets SIGTERM, and SIGKILL after 90 s. It
+  killed the hung L2_s3 try 2 at 14:05:13Z (log age 9,882 s).
+* **No recipe change.** Seeds, configs, the fine-tune and the CV5 design (addendum 11:35) are unchanged; only order, retries and
+  the hang watchdog are new. The CV5 OOF moves to the morning of 09-12 or later; the ens3 cut-off (09-12 12:00 UTC) is unchanged.

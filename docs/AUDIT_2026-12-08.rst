@@ -331,3 +331,21 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **TB-531-fix.** The first dry-run lost its Colab connection (NameResolutionError; no verdict, nothing submitted).
     The second dry-run was clean (31 checks). The submission list was checked at 12:50Z. The live submission was
     started via the guard (bus #2154).
+
+* *TB-531-fix submitted; GPU chain reordered after Xid 109* (Claude, 14:15 UTC per date -u).
+
+  * **TB-531-fix-extlib** is submission ref 59546601 (12:56:32Z, PENDING at 13:48Z; window 0.526–0.546; claim #2137; owner go
+    about 12:05Z; reviewer gemini #2140). The guard log was in the previous session's scratchpad and is gone. The submission
+    list and reports/submission_class_metrics/registry.json both record the ref. The main checkout has no receipt folder
+    reports/official_submission/casmi26-tb-531-fix-extlib/; that gap is recorded here, and the receipt is not reconstructed.
+  * **Review of Gemini's Stage 8b** (bus #2158). Safe notebook 75a6f8ac with l2tims_stage 68893a58 = mine; molecule_id is String
+    in both test.parquet and CTX.candidates. Findings:
+    * (1) both finalists: one NaN candidate makes a molecule's whole ev_dual_neural zero (np.mean/np.std in znorm_group;
+      fill_null does not touch NaN);
+    * (2) Finalist-2: VT0 rows carry canonical_isomeric_smiles=None, so Stage 8b raises TypeError once VT0 inserts a row, and
+      Stage 11 writes None SMILES for them.
+    A tested fix snippet (coalesce of the SMILES columns; NaN → per-molecule minimum) was sent.
+  * **node2.** Xid 109 on GPU0 at 11:58Z ended the L2_s2 refit resume (rc 1); L2_s3 try 2 hung from 11:20Z. Two DDP jobs had
+    been running side by side with the council server on GPU0. New rule: one training job at a time, plus a hang watchdog
+    (PREREG_TRACKB addendum 14:15Z). The watchdog killed the hung L2_s3 at 14:05:13Z; the worker's try 3 resumes it from
+    epoch 9.
