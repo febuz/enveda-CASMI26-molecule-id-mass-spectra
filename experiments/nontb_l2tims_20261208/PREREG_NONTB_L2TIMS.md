@@ -46,3 +46,19 @@ FPNet-z. No parallel harness.
 
 ## Status at writing
 The stage and parity test are written. Parity is running on node2. No notebook has been built yet.
+
+## Result of the parity gates (12:51 UTC 08-12, node2 CPU, `parity_20261208.json`)
+Both gates pass. The stage may go into a notebook.
+
+| gate | result | criterion | verdict |
+|---|---|---|---|
+| exact, against the kit's inference.Scorer (40 identities) | max abs diff 2.1e-6 | < 1e-3 | pass |
+| consistency with the registered kit-set T read (657 identities) | 0.8486 against 0.8517 (Δ −0.0031) | ‖Δ‖ ≤ 0.005 | pass |
+
+**Runtime note.** The run took 3,519 s on CPU (nice 19, 16 shared cores): 657 queries × 256 candidates and about 30k
+spectra. Two parts dominate:
+* RDKit tautomer canonicalisation per unique SMILES;
+* the spectrum transformer on CPU.
+
+For about 400 hidden-test queries with about 1–3k candidates each, the Kaggle runtime has to be checked: use a GPU for
+the encoders and 4 fingerprint workers.

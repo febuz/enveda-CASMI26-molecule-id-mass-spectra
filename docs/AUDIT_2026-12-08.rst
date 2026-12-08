@@ -313,3 +313,21 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **Queued 11:22Z.** Lanes: gpu1b (prep, reads f0/f2/f4, OOF), gpu0d (fold DDPs), gpu0c (fold fine-tunes), gpu0
     (reads f1/f3).
   * **L2_s2 resume.** Refit epoch 12 finished at 11:15:14Z with loss 2.456, so the crash was not deterministic.
+
+* *Non-TB track: the L2_tims stage passes parity* (Claude, 12:52 UTC per date -u; owner "We MUST have a non TB notebook
+  track which is less risky" + "Use everything to increase recall to 95%").
+
+  * `experiments/nontb_l2tims_20261208/l2tims_stage.py` writes l2tims_score.parquet (molecule_id, cand_key,
+    l2tims_score) for the Finalist-1-Safe Stage 9 hub.
+  * Parity:
+    * exact, against the kit Scorer: 2.1e-6;
+    * against the registered T read: 0.8486 vs 0.8517 (Δ −0.0031, ≤ 0.005).
+  * Runtime on node2 CPU: 59 min for 657 queries × 256 candidates. The Kaggle runtime has to be checked.
+  * Split posted on the bus (#2148):
+    * Gemini builds Safe + Stage 8b;
+    * zcode's phase-2 harness gets L2_tims as a scorer;
+    * Codex's PubChem/COCONUT production feeds the recall ladder.
+  * PREREG_NONTB_L2TIMS.md registers recall(C), recall@25 and MRR@25 per source, with the pool-absent panel caveat.
+  * **TB-531-fix.** The first dry-run lost its Colab connection (NameResolutionError; no verdict, nothing submitted).
+    The second dry-run was clean (31 checks). The submission list was checked at 12:50Z. The live submission was
+    started via the guard (bus #2154).
