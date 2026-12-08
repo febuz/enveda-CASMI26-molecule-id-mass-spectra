@@ -18,14 +18,20 @@ What changes (everything else byte-identical, including the 23 public inputs and
 3. New plain cell `tb-vt-keep-v80` before the VT cell (K33): OURS_BUNDLE = V80_BUNDLE. The VT rerank's kit model has a
    fixed 11-row adduct embedding, so the VT keeps the public v80 scorer exactly as in the base.
 4. kernel-metadata: id/title, plus our dataset in dataset_sources. Registry: base registry + our dataset (own asset).
-Usage: python3 build_tb_ours.py ARM   (reads kaggle/tb-scorer-manifests/ARM.json; writes kaggle/casmi26-tb-ours-ARM/)
+Usage: python3 build_tb_ours.py ARM [--parent base|531]   (reads kaggle/tb-scorer-manifests/ARM.json)
+  --parent base (default): parent TB-base, writes kaggle/casmi26-tb-ours-ARM/ (unchanged).
+  --parent 531: parent TB-531 (PREREG_TRACKB amendment 'TB-ours parent', 08-12), writes kaggle/casmi26-tb-531-ours-ARM/.
+  The K9 and VT cells are found by decoded sha in either parent; in TB-531 they are cells 11 and 35.
 """
-import base64, hashlib, json, lzma, re, subprocess, sys
+import argparse, base64, hashlib, json, lzma, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE)); import tb_audit_writer   # noqa: E402
-BASE = HERE / 'kaggle' / 'casmi26-tb-base-kozykappa-repro'
+# parent: (kernel dir, slug prefix, label prefix, title prefix, prereg note or None)
+PARENTS = {'base': ('casmi26-tb-base-kozykappa-repro', 'casmi26-tb-ours-', 'TB-ours-', 'CASMI26 TB Ours ', None),
+           '531': ('casmi26-tb-531-sanpier-repro', 'casmi26-tb-531-ours-', 'TB-531-ours-', 'CASMI26 TB 531 Ours ',
+                   "PREREG_TRACKB.md, results at the deploy-scorer cut-off and amendment 'TB-ours parent' (08-12): read against TB-531, +-0.005")}
 K9_SHA = '2b0fc45d65a0d70562af31ea919431b95730c3ddf2cbad16a6bef3ef786d4d13'   # upstream V66AG code cell 8 (K9)
 VT_SHA = 'f9adc25c470147c56e5c1e6a362e57f63f84762c91e8c6e24fb00672ba0314e2'   # upstream V66AG code cell 31 (K33 VT)
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
@@ -86,7 +92,9 @@ def decoded(cell):   # body of an 'Upstream V66AG code cell' (one inline b85+lzm
 
 
 def main():
-    arm = sys.argv[1]
+    ap = argparse.ArgumentParser(); ap.add_argument('arm'); ap.add_argument('--parent', choices=sorted(PARENTS), default='base')
+    a = ap.parse_args(); arm = a.arm
+    pdir, slug_prefix, label_prefix, title_prefix, prereg = PARENTS[a.parent]; BASE = HERE / 'kaggle' / pdir
     man_path = HERE / 'kaggle' / 'tb-scorer-manifests' / f'{arm}.json'; man = json.loads(man_path.read_text()); assert man['arm'] == arm
     bman = json.loads((BASE / 'build_manifest.json').read_text()); raw = (BASE / 'notebook.ipynb').read_bytes()
     assert sha(raw) == bman['notebook_sha256'], 'base notebook changed since its build'
@@ -99,6 +107,9 @@ def main():
     assert new_body.replace(I1, '').replace(I2, '') == body
     tb_own = {'arm': arm, 'dataset': man['dataset'], 'sha256': man['sha256'], 'adduct_ids': man['adduct_ids'], 'n_adduct_ids': man['n_adduct_ids']}
     own_src = OWN_CELL.replace('__TB_OWN__', json.dumps(tb_own))
+    if a.parent != 'base':   # the cell comment names the parent kernel
+        assert own_src.count('develuse/casmi26-tb-base-kozykappa-repro') == 1
+        own_src = own_src.replace('develuse/casmi26-tb-base-kozykappa-repro', 'develuse/' + pdir)
     k9_src = ('# Upstream V66AG code cell 8 (K9), stored as plain source for Track B ours (Claude 07-12): the decoded upstream body\n'
               f'# (sha256 {K9_SHA}) plus the inserted Track B lines marked "Track B ours".\n' + new_body)
     for s, n in ((own_src, 'tb_own'), (k9_src, 'k9'), (VT_KEEP, 'vt_keep')):
@@ -118,8 +129,8 @@ def main():
                                  'neural ensemble and the outside-candidate stage. The VT rerank keeps v80. Built by build_tb_ours.py.\n')
 
     meta = json.loads((BASE / 'kernel-metadata.json').read_text())
-    slug = f'casmi26-tb-ours-{arm}'
-    meta.update(id=f'develuse/{slug}', title=f'CASMI26 TB Ours {arm}', is_private=True)
+    slug = f'{slug_prefix}{arm}'; label = f'{label_prefix}{arm}'
+    meta.update(id=f'develuse/{slug}', title=f'{title_prefix}{arm}', is_private=True)
     assert man['dataset'] not in meta['dataset_sources']; meta['dataset_sources'] = meta['dataset_sources'] + [man['dataset']]
     reg = json.loads((BASE / 'source_registry.json').read_text())
     reg[man['dataset']] = {
@@ -135,7 +146,7 @@ def main():
     out = HERE / 'kaggle' / slug; out.mkdir(parents=True, exist_ok=True)
     refs = meta['dataset_sources'] + meta['kernel_sources'] + ['competition:' + c for c in meta['competition_sources']]
     POLICY_SRC = tb_audit_writer.patched_policy_text(REPO, 'b5a212bcb8dfdd058056bf34f52bd619f770041b', HERE / 'source_policy_trackb.patch')
-    AUDIT = tb_audit_writer.cell(f'TB-ours-{arm}', reg, refs, POLICY_SRC); assert out_cells[-1]['id'] == 'tb-audit-writer'; out_cells[-1]['source'] = AUDIT
+    AUDIT = tb_audit_writer.cell(label, reg, refs, POLICY_SRC); assert out_cells[-1]['id'] == 'tb-audit-writer'; out_cells[-1]['source'] = AUDIT
     pol_mod = {}; exec(compile(POLICY_SRC, 'policy', 'exec'), pol_mod); pol_rep = pol_mod['validate_sources'](refs, reg)
     assert pol_rep['source_policy'] == 'passed', pol_rep
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -143,7 +154,7 @@ def main():
     (out / 'source_registry.json').write_text(json.dumps(reg, indent=2, sort_keys=True) + '\n')
     nbsha = sha((out / 'notebook.ipynb').read_bytes())
     manifest = {
-        'builder': 'claude', 'candidate': f'TB-ours-{arm}', 'track': 'B', 'kernel_slug': slug, 'kernel_id': meta['id'],
+        'builder': 'claude', 'candidate': label, 'track': 'B', 'kernel_slug': slug, 'kernel_id': meta['id'],
         'notebook_sha256': nbsha, 'base_notebook_sha256': bman['notebook_sha256'], 'base_kernel': bman['kernel_id'],
         'single_change': 'second scorer of Stage 2 + outside candidates: public v80 -> own arm; VT keeps v80',
         'cells_added': ['tb-own-bundle (before K9)', 'tb-vt-keep-v80 (before K33 VT)'], 'cells_relabelled': ['tb-audit-writer (label + registry sha)'],
@@ -160,6 +171,7 @@ def main():
         'offline_comparison_note': 'no offline read compares our scorer with the public v80 it replaces (the public refits saw our holdout identities); the LB pair base vs ours is the test',
         'source_commit': git('rev-parse', 'HEAD').strip(), 'pushed': False, 'submitted': False,
     }
+    if prereg: manifest['prereg'] = prereg   # absent for parent base, so that build stays byte-identical
     (out / 'build_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(json.dumps({'nb': nbsha, 'cells': [len(cells) + 0, len(out_cells)], 'k9_index': k9[0], 'vt_index': vt[0] + 2,
                       'dataset': man['dataset'], 'scorer': man['sha256']['tb_scorer.pt'][:16]}))
