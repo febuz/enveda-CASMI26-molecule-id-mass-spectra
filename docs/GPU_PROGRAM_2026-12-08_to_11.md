@@ -125,7 +125,7 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
 |---|---|---|
 | **L2_s2 DDP** (seed 20261123) | **failed** (`tb_l2_s2_ddp.rc` = 1, about 09:28Z) | Rank 1 raised `RuntimeError('Nonfinite loss')` in refit epoch 12. Earlier refit epochs slowed from 77 s to 236 s because of council-LLM inference on GPU0 (AUDIT a0d9a15). The 41-epoch holdout is complete (`best_validation_model.pt` 08:48Z); `resume_refit.pt` holds refit epoch 11 (09:24Z) |
 | L2_s2_tims (fine-tune) | not started (rc 3: "tb_l2_s2_ddp rc not 0") | depends on L2_s2 |
-| **L2_s3 DDP** (seed 20261124), pids 735044/735047 | **running but hung**: 0 epochs in 80 min, output dir `l2_s3/` empty | Only the CFG lines (09:30:11Z / 09:30:15Z). pmon: rank 0 at 99% SM and 0% memory bandwidth on GPU0, rank 1 at 0% on GPU1, both at about 100% CPU, which looks like an NCCL spin. Kernel log: **Xid 109 CTX SWITCH TIMEOUT on GPU0 at 09:40:03Z**, raised by the council llama-server (pid 652817). The council-27b server (pid 776294) still holds 17.9 GB on GPU0 |
+| **L2_s3 DDP** (seed 20261124), pids 735044/735047 | **hung, then stopped**: 0 epochs in 80 min, output dir `l2_s3/` empty. The CASMI loop session sent SIGTERM to torchrun pid 734050 at 10:50:58Z; both ranks are gone. GPU0 now holds only the llama-server (17.9 GB); GPU1 is free | Only the CFG lines (09:30:11Z / 09:30:15Z). pmon: rank 0 at 99% SM and 0% memory bandwidth on GPU0, rank 1 at 0% on GPU1, both at about 100% CPU, which looks like an NCCL spin. Kernel log: **Xid 109 CTX SWITCH TIMEOUT on GPU0 at 09:40:03Z**, raised by the council llama-server (pid 652817). The council-27b server (pid 776294) still holds 17.9 GB on GPU0 |
 | ens_l2l | done (rc 0; #2114: registered rule passes) | TB-531-ours-ensl2l is built |
 | M7 measure (CPU) | paused/resumed per AUDIT; pid 22454 running at about 7 cores | not a GPU job |
 
@@ -136,8 +136,17 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
   * So ens_l2tims can be ready by about 18:00–21:00Z if a restart happens before about 11:30Z. That is still well before
     the 09-12 12:00 ensemble line.
   * ens3 (three seeds) no longer fits before 16:00Z. It fits before 09-12 12:00 only if the node stays quiet.
+* **Timing correction.** The Xid 109 (09:40:03Z) came 11 min *after* the L2_s2 nonfinite crash (09:28:46Z). L3 on
+  07-12 followed the same order: nonfinite at 00:23Z, Xid at 01:03Z. So the Xid alone does not explain the crash; the
+  common factor is GPU0 time-slicing with the llama-server.
 * **Recovery choices.** Node2 job control stays with one session: the CASMI loop session, as agreed across sessions
   at 10:50Z.
+  * Its next steps: a GPU0 health verdict from develuse-d6 after the Xid 109, and the llama-server unloaded during our
+    DDP. Then a PREREG addendum, then the restart:
+    * L2_s2 refit resumes from `resume_refit.pt` on 2 GPUs;
+    * the L2_s2_tims holdout branch starts from `best_validation_model.pt`.
+  * The restart waits for d6's go-ahead. The AUDIT, the PREREG addendum and the problem register are written by that
+    session.
   * (a) Stop the hung L2_s3 and resume L2_s2 from `resume_refit.pt` (refit epoch 11; 35 refit epochs left, about
     1 h quiet). If the nonfinite loss returns at epoch 12, the seed is deterministic-unstable and is dropped.
   * (b) Restart L2_s3 from scratch, but only with council generation paused on GPU0 (request to d6, AUDIT a0d9a15).
