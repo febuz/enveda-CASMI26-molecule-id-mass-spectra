@@ -1,0 +1,56 @@
+{
+ "products_unique_ik14": 29160251,
+ "panel": 300,
+ "recovered_all": 151,
+ "recovered_absent_from_pubchem": 5,
+ "absent_from_pubchem": 11,
+ "recovered_keys_absent": [
+  "APEJMQOBVMLION",
+  "CHJJGSNFBQVOTG",
+  "GDSVDEUYRBIVIJ",
+  "HPNMFZURTQLUMO",
+  "PHSPJQZRQAJPPF"
+ ],
+ "window10ppm_products": {
+  "p25": 269.0,
+  "median": 837.0,
+  "p75": 2259.0,
+  "p90": 4439.7,
+  "max": 29289.0
+ },
+ "window10ppm_products_not_in_pubchem": {
+  "p25": 242.0,
+  "median": 811.5,
+  "p75": 2124.0,
+  "p90": 4398.6,
+  "max": 29183.0
+ },
+ "window10ppm_pubchem_reference": {
+  "p25": 561.8,
+  "median": 4328.5,
+  "p75": 8888.2,
+  "p90": 15152.1,
+  "max": 31734.0
+ },
+ "products_dir_manifest_sha256": "460638029b61c4d2801a742bd9808cf04bf26cdfd1c24d92417dc7c1651ce518",
+ "code_sha256": "05759a9a76f635bdb3f03806bcac54753ce195fda5b0230fc59d99347e6415b2",
+ "checkpointed": {
+  "script": "m7_measure_ck.py",
+  "script_sha256": "feb14430f674da7f90a93b2d6bde31b153f34e80cfcf15d6d2b1db40784a2ed6",
+  "binding": {
+   "products_manifest_sha256": "460638029b61c4d2801a742bd9808cf04bf26cdfd1c24d92417dc7c1651ce518",
+   "panel_sha256": "d806b28253074eefcb3fdeaae75c46995dc09f176e12eab52bc7a4f5f6b296c1",
+   "m7_expand_sha256": "05759a9a76f635bdb3f03806bcac54753ce195fda5b0230fc59d99347e6415b2",
+   "chunk_size": 2000,
+   "ppm": 10,
+   "seed": 20261208,
+   "smoke": 0
+  },
+  "smoke": 0,
+  "inwin_rows": 544200,
+  "todo_smiles": 527186,
+  "null_metric_keys": 0,
+  "in_pubchem_ik14": 15917,
+  "written": "2026-12-08T22:30:31Z"
+ }
+}
