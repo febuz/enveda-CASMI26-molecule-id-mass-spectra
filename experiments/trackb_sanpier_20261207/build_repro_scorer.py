@@ -126,9 +126,9 @@ print('dataset', DS); print('kit', KIT); print('train', TRAIN)
 try:
     import rdkit; print('rdkit', rdkit.__version__)
 except ImportError:
-    tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+    tag = f'cp{{sys.version_info.major}}{{sys.version_info.minor}}'
     whl = sorted(Path(d) / f for d, _, fs in os.walk(INP, followlinks=True) for f in fs if f.startswith('rdkit') and f.endswith('.whl') and tag in f)
-    assert whl, f'no RDKit wheel for {tag} (attach metric/rdkit-2026-3-3-wheel; the pinned image is Python 3.10)'
+    assert whl, f'no RDKit wheel for {{tag}} (attach metric/rdkit-2026-3-3-wheel; the pinned image is Python 3.10)'
     subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', str(whl[0])], check=True)
     import rdkit; print('rdkit', rdkit.__version__)
 """),
