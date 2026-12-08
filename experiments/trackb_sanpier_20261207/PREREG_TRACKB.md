@@ -657,3 +657,76 @@ llama-server is unloaded for the DDP window (bus #2126).
   gpu0b. The L2_s3 chain (`tb_l2_s3_tims_w`, the reads, ens3) also stays as queued.
 * **If the nonfinite recurs, the rule of the 11:05 addendum applies as written.** One change: GPU0 is not unshared
   (the llama-server is resident), so the "numerical cause" conclusion is weaker.
+
+### Addendum 08-12 11:35 UTC (Claude): CV5, cross-validation built into the L2_tims training (owner: "Bouw CV in in de trainingen")
+Written before any build or run. It changes no earlier registered decision. TB-531-fix, today's slot and the seed
+ensembles (L2_s2, L2_s3) are independent of this addendum.
+
+**Folds.**
+* The universe is all 273,833 molecules of `s2_adv/work`. All are competition identities; data_audit.json lists 0
+  external-only identities.
+* Grouping is by the metric key (InChIKey-14 after RemoveStereochemistry and the canonical tautomer, RDKit 2026.03.3,
+  `keyjoin_e180x.keys`). An unparsed key falls back to the kit key.
+* `fold = int(sha256('casmi26-cv5-20261208|' + metric14).hexdigest(), 16) % 5`.
+* Asserts:
+  * every molecule is in exactly one fold;
+  * no metric key spans two folds (this also closes the single tautomer pair found by the IK14 check).
+* Logged per fold: identities, T identities (≥ 1 competition spectrum on timsTOF with a test adduct), spectra, and the
+  overlap with the original s2_adv validation split.
+
+**Fold work dirs** (`cv5/fold{k}/work`):
+* symlinks to peaks.bin, metadata.bin, fingerprints.npy, data_audit.json and trackb_spectrum_meta.parquet of
+  `s2_adv/work`;
+* molecules.parquet and spectra.parquet rewritten with **only** the `split` column changed (asserted column by column);
+* validation_candidates.npz by the kit's own `candidate_sets` rule: truth + 255 hard-pool decoys, the first 1,000
+  validation identities.
+
+**Training, per fold k.**
+1. **Base:** the L2 recipe, unchanged in model and optimiser.
+   * DDP 2 × 192 (global 384), TB_L_OVR width 512 / 8 layers / 8 heads / embedding 256, kit seed 20261023 (the L2
+     seed), port 29658.
+   * **Holdout stage only:** early stopping on fold k's validation identities, patience 4. No refit.
+     `final_model.pt` = `best_validation_model.pt`.
+   * Trainer: `tb_train_cv.py`, generated from `tb_train_ddp_resume.py` by `make_tb_train_cv.py` with asserted
+     replacements: work dir from TB_CV_WORK, no refit stage, fold metadata in the result.
+2. **timsTOF fine-tune:** the tb_finetune recipe (lr 5e-5, ≤ 15 epochs, patience 3) from the fold's base model, on the
+   fold's work dir, holdout stage only (`refit_full = False`). Script `tb_finetune_cv.py`, generated the same way.
+3. **Read:** tb_eval_strata.py on fold k's validation identities, with fold k's work dir and candidate sets:
+   * the kit set (1,000 identities);
+   * the extended set (all validation identities of the fold);
+   * the train gap (2,000 seeded train identities of the fold).
+
+**CV score (out-of-fold).**
+* Per stratum (A, B, T, ALL) of the extended read: the identity-weighted mean over the 5 folds, which equals the mean
+  over all identities.
+* Also reported: per-fold values, the SD across folds, and per fold the train MRR, validation MRR and gap % (owner
+  rule).
+
+**Consequence (binding).** Every fold model trains on about 80% of the original s2_adv validation identities.
+* **No fold model or fold ensemble is ever read on the fixed s2_adv split.**
+* Comparisons are OOF against OOF (CV recipes) or on the leaderboard only.
+* The fixed-split decisions (ens_l2l, ens_l2tims, ens3) stay as registered.
+
+**Deploy role (conditional).** TB-ours-CV5 is the z-mean of the 5 fold fine-tune scorers in the TB-531-ours chassis
+(build_tb_ours_ens.py, extended to 5 arms). It is built only if all of these hold:
+* all 5 folds complete;
+* a Kaggle CPU smoke with 5 scorers passes, plus a runtime check;
+* a Kaggle T4 session is available before the 09-12 12:00 UTC cut-off (both sessions have been QUEUED since about
+  06:00 today);
+* a non-builder exact-SHA review passes.
+The slot comes only after TB-531-ours has scored. Fold bundles get public reproduction notebooks, as every dataset
+does.
+
+**Scheduling.**
+* Fold DDPs start only after both seed DDPs have an rc file (`tb_l2_s2_ddp_resume`, `tb_l2_s3_ddp`). This avoids a third
+  DDP context, the starved-rank stall diagnosed earlier.
+* Folds run one after another in lane gpu0d.
+* Fine-tunes run on GPU0 (lane gpu0c) after their fold's DDP.
+* Reads run after all fold DDPs have finished (lanes gpu0 and gpu1b).
+
+**Retry.** A nonfinite loss without an Xid gives up to 2 resumes from resume_holdout.pt. Evidence that this is
+meaningful: the L2_s2 resume passed refit epoch 12, the epoch of the crash, with a finite loss of 2.456 at 11:15Z.
+Resumes are not bitwise identical (the augmentation seed is re-seeded per epoch).
+
+**Expected.** About 1–1.5 h per fold DDP after about 14:30Z, so the OOF result lands in the night of 08–09 December or
+the morning of 09-12.
