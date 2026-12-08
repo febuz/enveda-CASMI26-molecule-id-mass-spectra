@@ -41,7 +41,7 @@
 | E180X | E180X tiers keyed on raw IK14, natural-product support can be missed | keyjoin_e180x.py | in progress | node2 rerun since 06:23Z (after the reboot) | fix only if ≥ 2 pp | read the result; fix variant only above 2 pp (Claude) |
 | NPX/UNIQ/e160-FC | same key-space question | n/a | open | n/a | n/a | after E180X (Claude) |
 | TB-own | public v80 second scorer weaker than ours | TB-531-ours-l2tims (L2_tims: extended ALL 0.767 against 0.663) | in progress | Kaggle commit run since 06:02Z (nb 1667767e) | +0.008 (−0.01 to +0.03) against TB-531 | checks, review, allowlist, slot (Claude + non-builder) |
-| TB-ens | single own scorer | seed ensemble L2_s2/L2_s3 (exact L2 recipe) | in progress | node2 DDP since 06:32:35Z; PREREG 6389240 | ens_l2tims prior 0 to +0.02 on ALL | decision 08-12 about 18:45; TB-ours2 slot 09-12 (Claude) |
+| TB-ens | single own scorer | seed ensemble L2_s2/L2_s3 (exact L2 recipe) | in progress | node2 DDP since 06:32:35Z; PREREG 6389240 | ens_l2tims prior 0 to +0.02 on ALL | decision 08-12 about 16:00Z (GPU programme); TB-ours2 slot 09-12, only after TB-531-ours has scored against TB-531 (Claude) |
 | M7 | answer at rank 1 or absent: recall of tailored natural products | M7 virtual tier | in progress | node2 measure restarted 06:23Z | gate: ≥ 2 of 11 absent recovered | pack → TB-M7 on parent 531 if the gate passes (Claude) |
 | RT | in-run training about 14 min of a 9 h rerun; late stages skipped silently | n/a | parked | PREREG 05:14 | n/a | decide after the TB-base rerun duration (Claude) |
 
@@ -61,4 +61,4 @@
 | I-2 | L3 "Nonfinite loss" during the A5000 fault | L3 dropped | closed | PREREG 05:14 |
 | I-3 | CatBoost CUDA query size > 1023 (V39bc) | CPU fallback (Gemini) | closed-fixed (Gemini #2087) | shadow_prune_cascade.py:292 |
 | I-4 | fine-tune hung 9 h 10 m (07-12) | fine-tunes now run under `timeout` at 2–2.5× | closed-fixed | jobs tb_l2_s*_tims_w.sh |
-| I-5 | node2 CPU contention starves a DDP rank (epoch 1 took 2,076 s against 94 s quiet) | our M7/E180X paused during DDP; bus request #2108 to keep heavy CPU jobs off node2 | in progress | AUDIT 1f81405 |
+| I-5 | node2 CPU contention starves a DDP rank (epoch 1 took 2,076 s against 94 s quiet) | M7 paused during DDP (its chain has no timeout); E180X resumed 07:29Z: epochs 5–7 took 94.5 / 92.8 / 90.5 s, so E180X is not a cause; bus request #2108 | in progress | AUDIT 1f81405, e52f333 |
