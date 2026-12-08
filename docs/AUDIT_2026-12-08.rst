@@ -90,3 +90,24 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     nvidia-smi now reports the A5000 as "GPU requires reset", which needs the owner (BMC). The L3_tims refit stage is
     still waiting for L3's training_result.json on the A6000, holding 2.5 GB with the GPU idle. TB-ours2 (L3) cannot
     proceed until the A5000 is reset.
+
+* *TB-531-ours-l2tims built and pushed; theory chapter; learnings from Gemini's RC1-10 work* (Claude, 06:03 UTC per date
+  -u).
+
+  * **Build.** `build_tb_ours.py l2tims --parent 531` at 06:01Z, after the dataset reported "ready". Notebook sha
+    1667767e, 46 → 48 cells, K9 index 11, VT index 37. The diff against TB-531 (e0ded37d) is exactly the registered
+    change: an own-bundle cell before K9, K9 stored plain with two marked insertions, a VT cell that keeps v80, the audit
+    label relabelled, and one extra dataset (develuse/casmi26-tb-scorer-l2tims). Commit 1d464a9.
+  * **Push.** develuse/casmi26-tb-531-ours-l2tims v1 at 06:02:37Z on a T4.
+    * Kaggle GPU sessions are now 2 of 2: casmi26-l1-ultrams-finetune-20261207 has been RUNNING since 20:54Z, and this
+      run is the second. V39bc-gpu (Gemini) reported ERROR (CatBoost CUDA query limit), so its slot was released. Bus
+      #2089.
+  * **Learnings.** `docs/theory_20261208/LEARNINGS_ANTIGRAVITY_20261208.md` (bce0fdc).
+    * RC5–RC10 are the Track B chassis.
+    * The V39bd dual-neural hook is inert without its input columns.
+    * RC1 (w_pop) is not supported so far (V4 → V5 +0.021). V39ba decides.
+    * F1 on the TB chassis with only our own scorers is a proposal and awaits the owner's question (bus #2088).
+  * **Theory chapter.** `docs/theory_20261208/THEORY_MS2_ENERGY_AND_CEILING.md`, for Part I of paper v2. The recall of
+    about 0.70 is labelled as back-solved, not measured.
+  * **#129.** The move is done (`verhuis_log_20261208.txt` ends KLAAR). The old paths are symlinks, and
+    `git worktree list` is consistent.
