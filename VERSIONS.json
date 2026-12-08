@@ -12219,5 +12219,30 @@
     "notes": "Owner one slot bus2012. Builder codex; no candidates/source SMILES dropped. 39 public code cells byte-identical to frozen parent. Experimental quality effect unknown.",
     "updated_utc": "2026-12-07T21:51:48.294612+00:00",
     "code_source_path": "experiments/tb_codex_massguard_20261207/mass_guard.py"
+  },
+  {
+    "recorded_utc": "2026-12-07T22:26:57.342809+00:00",
+    "git_commit": "3124801",
+    "code_sha256": "f14ba531e3e05defd1a48ebe5e301c639f780086ec1388f54019cba1b3eb62f3",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-07.tpu-moment-fp.pilot",
+    "status": "data_ready_waiting_for_tpu_capacity",
+    "dataset_version": "official train.parquet SHA9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "kernel_version": null,
+    "model": "owned JAX moment-binned MLP 2060-512-256-4096; training then own finetuning",
+    "kaggle_tested": false,
+    "local_tested": false,
+    "validation_protocol": "Owned identity split salt preserved; closed panel and NP aliases excluded; DEV diagnostic only, ranker/holdout closed; first65536 raw rows max4/identity",
+    "notes": "PR128; predictor untrained, actual model steps0. Initial TPU v5e hardware/synthetic8-step proof passed; runtime vanished before data transfer. Replacement v5e503; v6e backend rejected accelerator. No paid purchase or quota bypass. Exact2065 spectra1992 TRAIN/65 DEV identities preserved; prior-only diagnostic measured on65DEV rows, not MRR. Fixed1500-step training/finetuning recipe remains unchanged and ready.",
+    "updated_utc": "2026-12-07T23:00:38.223875+00:00",
+    "train_identities": 1992,
+    "dev_identities": 65,
+    "prepared_rows": 2065,
+    "prepared_arrays_sha256": "0f7b00d7b1ab73fad2ea0fe7f969c15e49e88ad14ee019254f1b3556568926ad",
+    "preparation_source_sha256": "f768cd225ec4ac692207e5af65cb2b41abef1aca26e034988c011ad862c55087"
   }
 ]

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/pmem1/casmi26/tpu_moment_fp_20261207/src/prepare.py", line 98, in <module>
+    prepare_tpu_pilot(a.raw,a.repo,a.groups,a.out)
+  File "/mnt/pmem1/casmi26/tpu_moment_fp_20261207/src/prepare.py", line 41, in prepare_tpu_pilot
+    parsed = own_structure(s)
+             ^^^^^^^^^^^^^^^^
+  File "/mnt/pmem1/casmi26/tpu_moment_fp_20261207/repo/experiments/own_engine2_recovery_20261205/recovered_prepare/common.py", line 41, in own_structure
+    mol = rdMolStandardize.TautomerEnumerator().Canonicalize(mol)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
