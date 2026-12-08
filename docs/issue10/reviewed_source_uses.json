@@ -153,6 +153,30 @@
       "sha256": "b87b56677e53922e7488885aada9b353fbd393b57e5b7b105b54e6a17a6e4067",
       "role": "reference_or_unaffected_components",
       "evidence": "Code cells 4 and 6 give U-head source attribution and embed the UltraMS head and molecular inputs. The CAS9 spectrum tower is absent from the callable channel."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/generators/prepare_e5_full.py",
+      "sha256": "e8122d281e8a23e0e71bc47d38051989fd633ad66396c0de0d79f0ffa4b6fee4",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: replaced unsafe historical sidecar-admitting copy with delegation to the canonical joint_matrix generator. That implementation projects legacy scores to null, rejects non-null/malformed resumed parts and rejects ranker schemas requesting CAS9. Historical manifest is retained as provenance, not execution approval."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/build_sw_notebook.py",
+      "sha256": "19fcb7977f0610d5587de3e68616a6d497a38146e0956f737703fb2c13580b06",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: notebook builder emits a fail-closed feature-name check rejecting CAS9 fields before any read/training. No CAS9 encoder loaded; exact generated notebook guard is covered by regression tests."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/h2o_validation/sw_pipeline.py",
+      "sha256": "140fdee4556cc28fc3de15f33e97f1c91636e2f461e5dfb1d1e5bc8ce726aa2c",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: standalone Spark diagnostic explicitly excludes CAS9 feature names along with labels/truth metadata. No CAS9 encoder or checkpoint execution; this does not certify external dataset/model parity."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/kaggle/casmi26-h2o-sparkling-water-reranker/notebook.ipynb",
+      "sha256": "8dea02e3c053673ff42d3a7388bfdf1d5370aaf87d061f804bb316ebdc8a29ba",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: generated CPU H2O notebook rejects every CAS9-named predictor in the supplied report before training. Existing historical run results do not validate these revised bytes."
     }
   ]
 }

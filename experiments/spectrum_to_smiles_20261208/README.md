@@ -59,3 +59,15 @@ it:
   19:01:38 UTC.
 
 Notebook B's Kaggle run is the first full run.
+
+## Independent safety review (#134; Codex)
+
+The historical generator copy admitted unverified score sidecars. It is now
+a delegate to the canonical quarantined generator: upstream encoder scores
+are projected to typed null columns, resumed non-null caches are rejected,
+and ranker schemas cannot request those columns. Use a fresh output directory.
+The old preparation manifest remains historical provenance; this safe recipe
+does not claim byte-identical regeneration of that historical dataset.
+H2O notebook feature lists fail closed on quarantined encoder fields, and the
+standalone diagnostic selector excludes them. Notebook source hashes changed;
+previous completed runs do not certify these revised notebook bytes.

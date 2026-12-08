@@ -83,6 +83,9 @@ files = sorted(E5.glob('r3_p0[0-7].parquet')) + sorted(E5.glob('FRESHDEV_panels_
 assert len(files) == 10, files
 schema = pl.read_parquet_schema(files[0])
 FEATS = [c for c in REP['features']['base_list'] if c in schema]
+blocked = [c for c in FEATS if 'cas9' in c.lower()]
+if blocked:
+    raise ValueError(f'Unverified encoder score features are quarantined (#134): {blocked}')
 print(len(FEATS), 'of', len(REP['features']['base_list']), 'V39ag base features present; missing:',
       [c for c in REP['features']['base_list'] if c not in schema])
 META = ['_group', 'key', 'cls', 'cohort', 'label', 'baseline', 'cand_key']
