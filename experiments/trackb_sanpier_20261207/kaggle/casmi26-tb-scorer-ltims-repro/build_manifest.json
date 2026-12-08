@@ -1,0 +1,17 @@
+{
+ "builder": "claude",
+ "arm": "ltims",
+ "dataset": "develuse/casmi26-tb-scorer-ltims",
+ "notebook_sha256": "06cd5c8c3ff734d87453de70da16f807d377cd878893923ada3217f55fd56849",
+ "sources_sha256": {
+  "tb_train.py": "401e196043b0a74930c8cd3e0f6a5533924deb6c020dec7de837f07dfad4dbd5",
+  "tb_train_ddp.py": "5b3de468735757974a117fc8ab5beceb4e1c7e97e9f2c38c608b1c325b7bbd6b",
+  "tb_eval_strata.py": "d02e96a08fbc796b7c7230739d318b8384536bd74fa711891ce9f3a4351eb2c2",
+  "tb_finetune.py": "6da8e065bd23e4ae24878c37ad75e06b5ea0a6bc452d7e1e5fd9688d3007c81f",
+  "make_tb_scorer_dataset.py": "61fcd9257d5eb1a2a1bae03b9a7fe5017083b0d81473115678e4c385fb8f81cc",
+  "gen_ddp_config.py": "c0ecfde2ef901d7b15d90489089ac4a66389bac7dfb0ce72b9b82cea79f60453",
+  "repro_verify_scorer.py": "27b050dcc3b928d577be456e137da319b25c0b1b78ce31cc92a9baa318d8bc7e"
+ },
+ "public": true,
+ "rule": "owner 08-12: public reproduction notebook per dataset at creation"
+}

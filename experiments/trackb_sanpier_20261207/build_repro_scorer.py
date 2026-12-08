@@ -51,6 +51,31 @@ RECIPES = {
         ],
         'compare': ('l2_tims/bundle/training_result.json', 'best_diagnostic_mrr25', 0.8560, 0.02),
     },
+    'ltims': {
+        'title': 'CASMI26 TB scorer ltims repro',
+        'dataset': 'develuse/casmi26-tb-scorer-ltims',
+        'what': 'L_tims: the sanpier-kit SpectrumCandidateModel at the tb_train_ddp.py default size (width 384 / 6 layers; '
+                'adv adduct vocabulary, 19 ids), trained data-parallel on competition train.parquet, then fine-tuned on '
+                'timsTOF spectra in the 10 hidden-test adducts. Member of the ens_l2l seed/size ensemble with L2_tims.',
+        'measured': [
+            'S2 adv prepare + kit training (tb_train.py adv): node2, single GPU',
+            'L (tb_train_ddp.py defaults, 2 x 192 = global batch 384, 30 holdout + 26 refit epochs): 1 h 27 m on A6000 + A5000 over NVLink; '
+            'best holdout diagnostic MRR@25 0.7210 (epoch 26)',
+            'L_tims fine-tune (tb_finetune.py, lr 5e-5, patience 3): 36 min on one GPU; holdout diagnostic MRR@25 0.8194 (epoch 8 of 11)',
+            'Registered extended read (tb_eval_strata.py, s2_adv validation candidates): T 0.821 / ALL 0.728; ens_l2l with L2_tims: T 0.854 / ALL 0.770',
+        ],
+        'steps': [
+            ('S2 adv: prepare cache + staged kit with the adduct-vocabulary fix', f'python3 -u src/tb_train.py adv {NODE2_TB}/s2_adv'),
+            ('S2 eval: writes s2_adv/work/trackb_spectrum_meta.parquet (needed by the fine-tune)',
+             f'python3 -u src/tb_eval_strata.py {NODE2_TB}/s2_adv/bundle {NODE2_TB}/s2_adv/work {NODE2_TB}/s2_adv/kit_staged {NODE2_TB}/eval/strata_s2_adv.json'),
+            ('L: two GPUs, data-parallel, default size', f'CUDA_VISIBLE_DEVICES=0,1 python3 -m torch.distributed.run --nproc_per_node=2 --master_port 29652 src/tb_train_ddp.py {NODE2_TB}/l_ddp_adv'),
+            ('view dir for the fine-tune', f'mkdir -p {NODE2_TB}/l_base_view && ln -sfn {NODE2_TB}/l_ddp_adv {NODE2_TB}/l_base_view/bundle && '
+             f'ln -sfn {NODE2_TB}/s2_adv/work {NODE2_TB}/l_base_view/work && ln -sfn {NODE2_TB}/s2_adv/kit_staged {NODE2_TB}/l_base_view/kit_staged'),
+            ('L_tims: timsTOF / test-adduct fine-tune', f'python3 -u src/tb_finetune.py {NODE2_TB}/l_base_view {NODE2_TB}/l_tims'),
+            ('package as the dataset folder', f'python3 src/make_tb_scorer_dataset.py {NODE2_TB}/l_tims/bundle ltims {NODE2_TB}/datasets/tb-scorer-ltims'),
+        ],
+        'compare': ('l_tims/bundle/training_result.json', 'best_diagnostic_mrr25', 0.8194, 0.02),
+    },
 }
 
 
