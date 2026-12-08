@@ -119,3 +119,69 @@ Written after the node2 A5000 research run. The design above is unchanged.
   * Notebook casmi26-v39ag-top100-fx-gpu: 24 cells, nb 9ea667b8, spec d9713067.
   * End-to-end check on the v39aa_v2 production dump (node2 GPU1): 65/65 features present, 40,000 rows, incumbent
     top-1 kept 400/400.
+
+## Addendum 17:35 UTC (Claude): V39ag leak check, parity statement, and the V39ah design
+Written before any V39ah output exists. The owner said "go" (17:06Z); I read that as: continue the V39ag path.
+The live submission needs a GO that states the two points below.
+
+### 1. Class-3 catalogue-record check for the 65 V39ag features
+* Script: `class3_leak_check.py`; output on node2 at `v39ag_20261208/class3_leak_check.json`. No model was fit.
+* Method: for each group, the truth's mid-rank percentile among the non-truth rows of the channel it would come
+  through at test time.
+  * Class 3: PubChem rows when truth_pc_rank > 0, otherwise expansion rows.
+  * Classes 1 and 2: catalogue rows.
+* Sample: all e5full panels, 3.50 M rows; 720 / 1,605 / 1,457 groups for classes 1 / 2 / 3.
+* **Library membership is clean.**
+  * For class-3 truths, `library`, `dmax`, `emax`, `n_hit05`, `n_hit07`, `n_ehit05`, `top1cnt`, `emargin` and
+    `dmargin` are > 0 in 0% of groups. That is the test-time state of a novel compound. Class 2 gives the same 0%;
+    class 1 gives 70–80%.
+  * `coconut` is 0 for every class-3 truth, the same as for PubChem rows.
+* **Descriptors separate class-3 truths somewhat more.** Truth percentile among PubChem rows versus among catalogue
+  rows (class 3 / class 2):
+  * logp 0.385 / 0.493; tpsa 0.640 / 0.567; hba 0.606 / 0.533; cut_log_hypotheses 0.410 / 0.484;
+  * `cut_*` > 0 for 98.9% of class-3 truths against 90.1% of PubChem rows.
+  * This reads as catalogue-like (natural-product) chemistry against PubChem chemistry. It is a prior about the test
+    distribution, not a membership flag, but it is unmeasured on the hidden test.
+* **The pop_e1 source test.** pop_e1 ∉ {pop, parent_pop − 1, pc_pop on PubChem rows} for 728 of 1,457 class-3 truths and
+  for 0 of 3.50 M other rows. V39ag uses none of `pop`, `parent_pop` and `pc_*`, so the test cannot fire inside V39ag.
+
+### 2. Parity statement (gate 4) for V39ag
+* The visible test is a train copy that self-matches the library, so the end-to-end run is an execution check only.
+* The panels used a library of at most 3 spectra per identity × polarity, minus the query's own spectra. V39s takes
+  direct/entropy scores from all train rows, and analog neighbours from the cap-3 rows.
+* For a candidate with train spectra (class-1-like), test-time `dmax`, `emax`, `n_hit*` and `top1cnt` are therefore ≥
+  their panel values.
+* The model relies on these features mostly through within-group ranks (`rank__top1cnt`, `rank__n_hit07` and
+  `rank__n_ehit05` are in the shadow top-12). Ranks are unaffected as long as the order is preserved.
+* No R3DEV replay through the driver has been run. This deviation stands as stated.
+
+### 3. V39ah (owner: "Fix the missing features")
+* **Features.** The 65 V39ag features, plus:
+  * the 4 previously degenerate features (`emargin`, `dmargin`, `st_emax_gap`, `st_dmax_gap`). The driver computes
+    them with the panel formula; the constant −1 is a visible-test artifact;
+  * the ported features: `rep_*` (5), `pop`, `parent_pop`, `pc_pop`, `fp_density_gap` and `grp_dmax_max`.
+  * Total 79. EXCLUDE: `pc_rank`, `pc_rank2`, `fusion`, `cas9_bi`, `cas9_jepa`.
+* **Exclusion reasons.**
+  * `pc_rank` and `pc_rank2`: FPNet v5 in the panels, v7 in the driver.
+  * `fusion`: computed over a different pool.
+  * `cas9_*`: missing for all FRESHDEV rows, and there is no driver path.
+* **Training-side correction (class-3 truth rows only).** Measured 08-12:
+  * Non-truth PubChem rows have pop = 0 (99.99%) and pop_e1 = pc_pop (100%).
+  * Non-truth expansion rows have pop = 0 (99.99%) and pc_pop = 0 (100%).
+  * Class-3 truths have pop > 0 (97.9%) and pc_pop = parent_pop = 0. Their pop_e1 equals truth_pc_pop (73.4%) or
+    truth_parent_pop − 1 (26.6%), together 100%.
+  * Rule: set pop to 0. If pop_e1 = truth_parent_pop − 1, set parent_pop to truth_parent_pop and pc_pop to 0.
+    Otherwise set pc_pop to truth_pc_pop and parent_pop to 0.
+  * Assert afterwards: the pop_e1 source test flags 0 rows.
+* **Test side.** No driver patch; everything is computed in the V39ag cells from the dump.
+  * Source rows: expansion = the dump's `expansion` flag; PubChem = non-expansion and |pop_e1 − POP(cand_key)| > 1e-6,
+    with POP from the same own_pool_popularity.csv as the driver.
+  * pop = POP(cand_key); parent_pop = pop_e1 + 1 on expansion rows, else 0; pc_pop = pop_e1 on PubChem rows, else 0.
+  * `fp_density_gap` and `grp_dmax_max`: over all of a molecule's dump rows, before the top-100 cut.
+  * `rep_*`: fragment_contract_v3 (byte-identical, sha 09a9b105) on the top-100 `cand_smiles`, against the
+    molecule's spectra from prepare_queries.
+  * Check: the medians of the recovered per-molecule PubChem and expansion counts equal the driver log (289.5 and 245 on
+    the visible test). Otherwise stop.
+* **Reads and gates.** The same as V39ag. Additionally, V39ah must beat V39ag on OOF (paired bootstrap) to replace it
+  as the candidate. If it doesn't, V39ag stays the line and V39ah is recorded as a null.
+* **GPU.** node2 GPU1 after the current lane job (one job per GPU), or a free Kaggle T4 slot.
