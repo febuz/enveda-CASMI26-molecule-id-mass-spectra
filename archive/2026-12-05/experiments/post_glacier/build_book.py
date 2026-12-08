@@ -13,7 +13,7 @@ MONOGRAPH = HERE.parents[1]/'docs/monografie_20261119'
 sys.path.insert(0,str(MONOGRAPH))
 from build_monografie import add_chapter
 
-base = Path('/Users/develuse/Documents/CASMI2026/docs/monografie_20261119/Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v73.docx')
+base = Path('/Users/develuse/Kaggle/CASMI/CASMI2026/docs/monografie_20261119/Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v73.docx')
 chapter = MONOGRAPH/'hoofdstukken/132_vijf_eigen_modellen_na_glacier.md'
 out = MONOGRAPH/'Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-01_v74.docx'
 document = Document(base)

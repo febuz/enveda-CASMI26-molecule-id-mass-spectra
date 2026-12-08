@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[2]
 REPORT=ROOT/'reports/v39k2_independent_20261204'
 KERNEL='develuse/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean'
 SHA='35f897f1d757e89bf4045c15760967e7e2b8cfe2de4c1fa7faf83ce80b9b7038'
-LOCAL=Path.home()/'Documents/CASMI2026/experiments/v39_extclean_20261203/kaggle/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean'
+LOCAL=Path.home()/'Kaggle/CASMI/CASMI2026/experiments/v39_extclean_20261203/kaggle/casmi26-v39k-v33a-vt47m-foldsafe-rrf-clean'
 DEADLINE=datetime.fromisoformat('2026-12-04T06:00:00+00:00')
 source=json.loads((REPORT/'source_readback.json').read_text());contracts=json.loads((REPORT/'consensus_contract.json').read_text())
 assert source['notebook_sha256']==SHA and source['all_source_cells_match'] is True

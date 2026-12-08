@@ -1,0 +1,304 @@
+{
+  "scope": "read-only repeated DEV metadata audit, exact-smiles lower bound only, no embeddings/quality or CONFIRM/HOLD evaluation",
+  "rdkit": "2026.03.3",
+  "fixtures": {
+    "tetra": {
+      "metric_identity_equal": true,
+      "rich_forms_remain_distinct": true,
+      "source_forms": [
+        "F[C@H](Cl)Br",
+        "F[C@@H](Cl)Br"
+      ],
+      "metric_key": "YNKZSBSRKWVMEZ"
+    },
+    "double": {
+      "metric_identity_equal": true,
+      "rich_forms_remain_distinct": true,
+      "source_forms": [
+        "C/C=C/C",
+        "C/C=C\\C"
+      ],
+      "metric_key": "IAQRGUVFOMOMEM"
+    },
+    "tautomer": {
+      "metric_identity_equal": true,
+      "rich_forms_remain_distinct": true,
+      "source_forms": [
+        "CC(=O)C",
+        "C=C(C)O"
+      ],
+      "metric_key": "CSCPPACGZOOCGX"
+    }
+  },
+  "sets": {
+    "r3": {
+      "queries": 1500,
+      "identities": 1500,
+      "library_rows_before_vector_mask": 1022532,
+      "group_key_differs_from_metric_queries": 127,
+      "queries_with_proven_same_smiles_survivors_before_vector_mask": 0,
+      "queries_with_own_rows_surviving_before_vector_mask": 0,
+      "examples": [
+        {
+          "mid": "NP_WPOCIZJTELRQMF_0",
+          "group_key": "WPOCIZJTELRQMF",
+          "metric_key": "KJDGFQJCHFJTRH",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_HLGFNEKJPGHMHW_0",
+          "group_key": "HLGFNEKJPGHMHW",
+          "metric_key": "GBAIZFGLWQVYIB",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_ZAWXOCUFQSQDJS_0",
+          "group_key": "ZAWXOCUFQSQDJS",
+          "metric_key": "HTLACEZDKVHAAD",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 6,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_COHYTHOBJLSHDF_0",
+          "group_key": "COHYTHOBJLSHDF",
+          "metric_key": "QQILFGKZUJYXGS",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 6,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_PJOJZHHAECOAFH_0",
+          "group_key": "PJOJZHHAECOAFH",
+          "metric_key": "SKXWDGDNWBYACJ",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_SCTQYYSQPUVRHV_0",
+          "group_key": "SCTQYYSQPUVRHV",
+          "metric_key": "BNJVESXGINOWKM",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_OOLLAFOLCSJHRE_0",
+          "group_key": "OOLLAFOLCSJHRE",
+          "metric_key": "NSCGCTPLPUDDHL",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 3,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_URQIVYYWPHFPBY_0",
+          "group_key": "URQIVYYWPHFPBY",
+          "metric_key": "DNUOEDOKNRBXTA",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 1,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_SGWAQZQVRJVNIZ_0",
+          "group_key": "SGWAQZQVRJVNIZ",
+          "metric_key": "PBOLMJPQUCBPIG",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_ANEICJWUPVGZBQ_0",
+          "group_key": "ANEICJWUPVGZBQ",
+          "metric_key": "XJNXDZKWGKVPEB",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 2,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_YYZJHCHFUGRDDU_0",
+          "group_key": "YYZJHCHFUGRDDU",
+          "metric_key": "KITHGVUAUZKLCW",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_HREPKYSNTPRGQR_0",
+          "group_key": "HREPKYSNTPRGQR",
+          "metric_key": "MRRUIEOBOGFMOE",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 1,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        }
+      ],
+      "manifest_sha256": "ef6e4ee56c9fbde8967514d81fcbf46a6d89d3c3922a68c6d138646da88757fe"
+    },
+    "FRESHDEV": {
+      "queries": 300,
+      "identities": 300,
+      "library_rows_before_vector_mask": 1023704,
+      "group_key_differs_from_metric_queries": 20,
+      "queries_with_proven_same_smiles_survivors_before_vector_mask": 0,
+      "queries_with_own_rows_surviving_before_vector_mask": 0,
+      "examples": [
+        {
+          "mid": "NP_WBGKWQHBNHJJPZ_0",
+          "group_key": "WBGKWQHBNHJJPZ",
+          "metric_key": "ZMUSCGJNJYXJBP",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 6,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_UFEOMHFPJREVTP_0",
+          "group_key": "UFEOMHFPJREVTP",
+          "metric_key": "QYKAWCWQMKYAON",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 3,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_SVJMLYUFVDMUHP_0",
+          "group_key": "SVJMLYUFVDMUHP",
+          "metric_key": "DCOAXFMVFWUZET",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_VXMOONUMYLCFJD_0",
+          "group_key": "VXMOONUMYLCFJD",
+          "metric_key": "QPOLEIZVZGWOJF",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 6,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_YZQDTLNDMAXRBG_0",
+          "group_key": "YZQDTLNDMAXRBG",
+          "metric_key": "MJROTFFCYCCLEW",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_GKLSYIMLZDYQBJ_0",
+          "group_key": "GKLSYIMLZDYQBJ",
+          "metric_key": "WGIMZJFXUGTVFX",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 1,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_RWYDRASBOZUJPY_0",
+          "group_key": "RWYDRASBOZUJPY",
+          "metric_key": "JRUMIYVQTBPEQV",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_OJLGASCOGOIOJR_0",
+          "group_key": "OJLGASCOGOIOJR",
+          "metric_key": "LFAAJKXFDFQUKR",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 2,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_LXJXRIRHZLFYRP_0",
+          "group_key": "LXJXRIRHZLFYRP",
+          "metric_key": "GNGACRATGGDKBX",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 6,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_SKHXRNHSZTXSLP_0",
+          "group_key": "SKHXRNHSZTXSLP",
+          "metric_key": "CXFMWFWTGFKEIS",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 5,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_BGHABCOWYJWZFY_0",
+          "group_key": "BGHABCOWYJWZFY",
+          "metric_key": "LZXXGXJEGWMMOJ",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 2,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        },
+        {
+          "mid": "NP_WZAUFGYINZYCKH_0",
+          "group_key": "WZAUFGYINZYCKH",
+          "metric_key": "KCFVQOCMPQQWTR",
+          "group_key_matches_metric": false,
+          "same_smiles_library_rows": 0,
+          "same_smiles_survives_class23_hide_before_vector_mask": 0,
+          "own_query_rows_surviving_before_vector_mask": 0
+        }
+      ],
+      "manifest_sha256": "7f1b08dcdec029f457c08e7d27330205aef6362285eceb4f5f9d131b43d521fd"
+    }
+  },
+  "preserved_source_metadata": {
+    "adduct": {
+      "nonnull_rows": 2539608,
+      "distinct_values": 121
+    },
+    "adduct_orig": {
+      "nonnull_rows": 2539608,
+      "distinct_values": 123
+    },
+    "collision_energy_orig": {
+      "nonnull_rows": 2219144,
+      "distinct_values": 3310
+    },
+    "collision_energy_orig_units": {
+      "nonnull_rows": 2539608,
+      "distinct_values": 4
+    },
+    "instrument_type": {
+      "nonnull_rows": 2506555,
+      "distinct_values": 83
+    }
+  },
+  "seconds": 124.39125627400063,
+  "source_sha256": "1134bbcf7c75a03cccb3e6b4d05fc9366d93bdb73adbd26c25571609b7226254",
+  "pandas_imported": false,
+  "limitations": [
+    "OKS vector usability mask not applied; survivors before that mask are not proof of used leaked neighbors",
+    "Exact-smiles lower bound only; alternate tautomer strings can escape this audit",
+    "No ranking or score improvement measured",
+    "Raw source train has already-normalized structures; absent stereochemistry cannot be reconstructed"
+  ]
+}

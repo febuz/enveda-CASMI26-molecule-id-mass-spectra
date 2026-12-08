@@ -1,0 +1,323 @@
+{
+  "what": "Stereochemistry Pre-Dedup Audit + Fold-Safe APRIOR Adduct Propensity Study (P1-revised)",
+  "cli_args": [
+    "--train-parquet",
+    "/media/knight2/claude-data/knight1/casmi26_fgn/data/train.parquet",
+    "--proxy-dir",
+    "/mnt/pmem1/casmi26/review_bio_ice_interaction_20261201",
+    "--r3-panels",
+    "/mnt/pmem1/casmi26/runs/r3/panels",
+    "--exclusions",
+    "/media/knight2/claude-data/knight1/casmi26_fgn/fpnet_excluded_identities.json",
+    "--crosswalk",
+    "/media/knight2/claude-data/knight1/codex_class23_review_20261207/identity_crosswalk.parquet",
+    "--out",
+    "/tmp/gemini_stereo_aprior_report_v2.json"
+  ],
+  "script_sha256": "f13299ba03422419e174d142d4e654a5c908dd3bcdd288f6082e7f288a194a83",
+  "inputs_sha256": {
+    "train_parquet": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "v35_base": "fee11bf77d0d49057bf9df1f252faae8687884220c179061f052d131361e9fba",
+    "m2_enzyme_orthology": "a898a78c2e61c46c175ae6914d9251a10a76bb7ff6466b94d90a880f40509e9c",
+    "m3_molecule_alphafold": "76b8e63266525f6ab2cd75b508d400cbd38a0e9f1d4c4ee1c73e99576e62cb01",
+    "scores_ice": "21dc8591618a2a364b58452324ec833756a1212dcfbdda5dea8141a2e4721da9",
+    "scores_gl": "8503a311459e00e8476a0b5e922ce1b68baef0b124304601b245e110bdbc31c7",
+    "exclusions": "0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5",
+    "crosswalk": "ebce6464dd2a8123c7d2610da8e785978041e4aa125b5f103c59bb83d26aa8da"
+  },
+  "descriptor_self_check": [
+    {
+      "fixture": "carboxylic_acid",
+      "smiles": "CC(=O)O",
+      "n_acid": 1,
+      "n_amine": 0,
+      "n_nitro": 0
+    },
+    {
+      "fixture": "ester",
+      "smiles": "CC(=O)OC",
+      "n_acid": 0,
+      "n_amine": 0,
+      "n_nitro": 0
+    },
+    {
+      "fixture": "acetal",
+      "smiles": "COC(OC)C",
+      "n_acid": 0,
+      "n_amine": 0,
+      "n_nitro": 0
+    },
+    {
+      "fixture": "amine_no_nitro",
+      "smiles": "CN",
+      "n_acid": 0,
+      "n_amine": 1,
+      "n_nitro": 0
+    }
+  ],
+  "fold_safety": {
+    "excluded_raw_plus_crosswalk_keys": 3255,
+    "raw_train_samples_before_canonical_check": 120000,
+    "canonical_alias_hits_dropped": 1,
+    "final_fold_safe_train_samples": 119999
+  },
+  "train_parquet_audit": {
+    "unique_inchikey14": 275810,
+    "ik14_with_multiple_ik27_all_layers": 139,
+    "ik14_with_multiple_smiles": 1612,
+    "top_adducts": [
+      [
+        "[M+H]+",
+        1324585
+      ],
+      [
+        "[M-H]-",
+        465688
+      ],
+      [
+        "[2M+Na]+",
+        190033
+      ],
+      [
+        "[M+Na]+",
+        178092
+      ],
+      [
+        "[2M+H]+",
+        92041
+      ],
+      [
+        "[M+CH2O2-H]-",
+        83188
+      ]
+    ]
+  },
+  "pre_dedup_audit": {
+    "freshdev_gid_ck_pairs": 35974,
+    "freshdev_multi_smiles_per_ik14": 0,
+    "r3_panels": {
+      "files_scanned": 8,
+      "rows": 542335,
+      "mid_ck_pairs": 212819,
+      "multi_smiles_per_ik14": 0,
+      "rows_with_stereo_tokens": 0
+    }
+  },
+  "freshdev_stereo_truth_vs_decoy": {
+    "class2": {
+      "n_truth_rows": 267,
+      "n_decoy_rows": 17720,
+      "truth_has_explicit_stereo_rate": 0.0,
+      "decoy_has_explicit_stereo_rate": 0.0,
+      "truth_frac_chiral_def": 0.0,
+      "decoy_frac_chiral_def": 0.0,
+      "truth_mean_potential_chiral_centers": 2.854,
+      "decoy_mean_potential_chiral_centers": 2.669
+    },
+    "class3": {
+      "n_truth_rows": 229,
+      "n_decoy_rows": 17758,
+      "truth_has_explicit_stereo_rate": 0.0,
+      "decoy_has_explicit_stereo_rate": 0.0,
+      "truth_frac_chiral_def": 0.0,
+      "decoy_frac_chiral_def": 0.0,
+      "truth_mean_potential_chiral_centers": 2.9,
+      "decoy_mean_potential_chiral_centers": 2.668
+    }
+  },
+  "query_denominators": {
+    "total_freshdev_gids": 600,
+    "bound_gids_with_exact_qid": 472,
+    "unbound_gids": 128,
+    "bound_adduct_counts": {
+      "[M+H]+": 408,
+      "[M+Na]+": 64
+    },
+    "scored_adducts_with_aprior_model": [
+      "[M+H]+",
+      "[M+NH4]+",
+      "[M+Na]+",
+      "[M-H]-"
+    ]
+  },
+  "aprior_model_weights": {
+    "[M+H]+": [
+      -0.21821,
+      0.09711,
+      -0.59867,
+      -0.71498,
+      0.13776,
+      0.03348,
+      -0.51671,
+      0.41593,
+      0.00081,
+      -0.08788,
+      0.27335,
+      0.01011,
+      0.0,
+      0.26318
+    ],
+    "[M-H]-": [
+      -0.60837,
+      -0.37005,
+      0.16936,
+      0.72451,
+      -0.28709,
+      0.21349,
+      0.63508,
+      -0.21062,
+      0.01555,
+      0.21104,
+      -0.3735,
+      -0.00472,
+      0.0,
+      -1.12297
+    ],
+    "[M+Na]+": [
+      -0.93548,
+      -0.54642,
+      -0.6731,
+      -0.42017,
+      -0.49689,
+      -0.54179,
+      -0.34859,
+      -0.43432,
+      0.00138,
+      -0.0374,
+      -0.09813,
+      -0.00162,
+      0.0,
+      -1.55892
+    ],
+    "[M+NH4]+": [
+      -1.30629,
+      -0.9025,
+      -0.92921,
+      -0.49004,
+      -0.75527,
+      -0.85273,
+      -0.28377,
+      -0.57614,
+      -0.0026,
+      -0.04727,
+      -0.1792,
+      -0.00104,
+      0.0,
+      -2.03294
+    ]
+  },
+  "freshdev_tail_3_25_results": {
+    "famB_aprior": {
+      "w25": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00066,
+          "lo90": -0.00175,
+          "hi90": 0.00042,
+          "d_class": {
+            "class2": -0.00092,
+            "class3": -0.00056
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00219,
+          "lo90": -0.00364,
+          "hi90": -0.00096,
+          "d_class": {
+            "class2": -0.0008,
+            "class3": -0.0027
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00046,
+          "lo90": -0.00148,
+          "hi90": 0.00055,
+          "d_class": {
+            "class2": -0.00119,
+            "class3": -0.0002
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": -0.00019,
+          "lo90": -0.00099,
+          "hi90": 0.00056,
+          "d_class": {
+            "class2": 0.00027,
+            "class3": -0.00036
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        }
+      },
+      "w50": {
+        "real_vs_B0": {
+          "d_wcomp": -0.00272,
+          "lo90": -0.00457,
+          "hi90": -0.00098,
+          "d_class": {
+            "class2": -0.00309,
+            "class3": -0.00258
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "real_vs_B1_ICEGL": {
+          "d_wcomp": -0.00249,
+          "lo90": -0.00431,
+          "hi90": -0.00086,
+          "d_class": {
+            "class2": -0.00135,
+            "class3": -0.00291
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "shuf_vs_B0": {
+          "d_wcomp": -0.00237,
+          "lo90": -0.00428,
+          "hi90": -0.00056,
+          "d_class": {
+            "class2": -0.0028,
+            "class3": -0.00221
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        },
+        "net_real_minus_shuf_B0": {
+          "d_wcomp": -0.00035,
+          "lo90": -0.00183,
+          "hi90": 0.00095,
+          "d_class": {
+            "class2": -0.00029,
+            "class3": -0.00037
+          },
+          "n_identities": {
+            "class2": 236,
+            "class3": 236
+          }
+        }
+      }
+    }
+  },
+  "pandas_imported": true,
+  "seconds": 1351.5
+}

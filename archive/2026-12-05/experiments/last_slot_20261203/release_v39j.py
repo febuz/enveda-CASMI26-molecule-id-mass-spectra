@@ -31,7 +31,7 @@ if args.execute:
  proposal_sha=hashlib.sha256(proposed.read_bytes()).hexdigest()
  assert review.get('guard_disclosure_sha256')==proposal_sha and review.get('guard_disclosure_approved') is True
  assert proposal_sha=='a3eb168f9e090341677ef0707f3a5a1462c89227ad581a77a5678f3330fd021d'
- shared=Path.home()/'Documents/CASMI2026'
+ shared=Path.home()/'Kaggle/CASMI/CASMI2026'
  for base in [ROOT,shared]:
   guard=base/'experiments/final_notebook/submit_own.py'
   current=hashlib.sha256(guard.read_bytes()).hexdigest()

@@ -258,6 +258,12 @@ Dezelfde fout had hoofdstuk 127 al eens gemaakt en op 1 december teruggedraaid (
 
 **Lezing van het paar.** Het verwachte verschil V39f − V39e is ongeveer +0,005: minder dan één publiek molecuul. Op een verborgen test die op FRESHDEV lijkt, kan het paar de vergrendelingsregel dus niet beslissen. De eerdere drempel van +0,008 is ingetrokken. Een verschil van ≥ +0,016 (twee moleculen) zou betekenen dat de verborgen test meer of schadelijker vergrendelingen heeft dan FRESHDEV.
 
+**Nawoord (7 december): de verborgen test kent wel terechte vergrendelingen.** De decompositieprobe V39ab (hoofdstuk 139) behield alleen de vergrendelde lijsten van V39s en zette alle andere op een antwoord dat per constructie nul scoort. Vergrendeld betekent daar: de E0-top-1 heeft een bibliotheekhit met $d_{max} \ge 0{,}7$. De probe kwam op 0,120 (referentie 59479087).
+
+* Van de 0,385 van V39s komt ongeveer 31% uit vergrendelde lijsten.
+* Op de verborgen test staan in vergrendelde lijsten dus wel juiste structuren, iets wat FRESHDEV per constructie niet kan laten zien.
+* De overige 69% komt uit onvergrendelde lijsten. Volgens de vooraf vastgelegde beslisregel gaat het werk daarom eerst naar recall en onvergrendelde rangschikking. Dat is een volgorde, geen bewijs dat nieuwe bibliotheken niet helpen: zij kunnen onvergrendelde views juist vergrendelen.
+
 ### Dosis en patenten: het optimum ligt bij 0,20
 
 Vooraf vastgelegd met $k = 6$ in de familie en $e(6) = 1{,}267$ (AUDIT bb23750). Drie armen bovenop K2, herwogen naar de test bij $f = 0{,}84$:

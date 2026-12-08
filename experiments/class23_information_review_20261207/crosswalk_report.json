@@ -1,0 +1,30 @@
+{
+  "scope": "identity metadata only, existing R3TRAIN/R3DEV/FRESHDEV; no reserved HOLD or CONFIRM predictions",
+  "source_sha256": "1e604cd273033b8adbf84e4617fcf79cc80e5fb06d024c655b1fc75567f29536",
+  "rows": 1800,
+  "raw_keys": 1800,
+  "metric_keys": 1799,
+  "canonical_identities_with_multiple_raw_keys": 1,
+  "canonical_identities_in_multiple_cohorts": 0,
+  "overlap_examples": [],
+  "cohorts": [
+    {
+      "cohort": "R3DEV",
+      "raw_keys": 300,
+      "metric_keys": 299
+    },
+    {
+      "cohort": "R3TRAIN",
+      "raw_keys": 1200,
+      "metric_keys": 1200
+    },
+    {
+      "cohort": "FRESHDEV",
+      "raw_keys": 300,
+      "metric_keys": 300
+    }
+  ],
+  "seconds": 94.47158910700091,
+  "pandas_imported": false,
+  "quality_measured": false
+}

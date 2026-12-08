@@ -1,0 +1,87 @@
+{
+  "author_code_executed": false,
+  "casmi_labels_read": false,
+  "folds": [
+    {
+      "edges_global_support_one": 2,
+      "edges_with_own_global_contribution": 23611,
+      "edges_without_train_support": 6,
+      "fold": 0,
+      "heldout_edges": 23611,
+      "heldout_identities": 1816,
+      "heldout_identities_without_pathways": 0,
+      "heldout_share_of_global_support_edge_weighted_mean": 0.21007268096467718,
+      "heldout_share_of_global_support_edge_weighted_median": 0.2048255966430632,
+      "pathways_with_heldout_contribution": 3718,
+      "train_identities": 7189
+    },
+    {
+      "edges_global_support_one": 5,
+      "edges_with_own_global_contribution": 23834,
+      "edges_without_train_support": 13,
+      "fold": 1,
+      "heldout_edges": 23834,
+      "heldout_identities": 1833,
+      "heldout_identities_without_pathways": 0,
+      "heldout_share_of_global_support_edge_weighted_mean": 0.21053518535817647,
+      "heldout_share_of_global_support_edge_weighted_median": 0.2,
+      "pathways_with_heldout_contribution": 3906,
+      "train_identities": 7172
+    },
+    {
+      "edges_global_support_one": 3,
+      "edges_with_own_global_contribution": 23902,
+      "edges_without_train_support": 6,
+      "fold": 2,
+      "heldout_edges": 23902,
+      "heldout_identities": 1799,
+      "heldout_identities_without_pathways": 0,
+      "heldout_share_of_global_support_edge_weighted_mean": 0.2145128074236372,
+      "heldout_share_of_global_support_edge_weighted_median": 0.2007163323782235,
+      "pathways_with_heldout_contribution": 3656,
+      "train_identities": 7206
+    },
+    {
+      "edges_global_support_one": 3,
+      "edges_with_own_global_contribution": 28921,
+      "edges_without_train_support": 11,
+      "fold": 3,
+      "heldout_edges": 28921,
+      "heldout_identities": 1750,
+      "heldout_identities_without_pathways": 0,
+      "heldout_share_of_global_support_edge_weighted_mean": 0.2578122389272139,
+      "heldout_share_of_global_support_edge_weighted_median": 0.22448979591836735,
+      "pathways_with_heldout_contribution": 4048,
+      "train_identities": 7255
+    },
+    {
+      "edges_global_support_one": 3,
+      "edges_with_own_global_contribution": 25988,
+      "edges_without_train_support": 3,
+      "fold": 4,
+      "heldout_edges": 25988,
+      "heldout_identities": 1807,
+      "heldout_identities_without_pathways": 0,
+      "heldout_share_of_global_support_edge_weighted_mean": 0.2285242319057759,
+      "heldout_share_of_global_support_edge_weighted_median": 0.21052631578947367,
+      "pathways_with_heldout_contribution": 3752,
+      "train_identities": 7198
+    }
+  ],
+  "identity_count": 9005,
+  "input_sha256": {
+    "annotations": "7a4e751331531ce45d9b821471cd060af1176ffd2c438e1ef522292650600077",
+    "support": "47e20900c28b0e00fb30870d9b94cf8a7d62a612fc602ad0f529af47cdfe2285"
+  },
+  "model_fit": false,
+  "pandas_available": false,
+  "pathways": 4240,
+  "polars": "1.33.1",
+  "rdkit": "2026.03.3",
+  "redistribution_cleared": false,
+  "runtime_seconds": 0.34071141900130897,
+  "scope": "previously frozen grouped identity split; membership support proxy, not author CV or CASMI MRR",
+  "script_sha256": "a353b37362b9a920d3a53eba39f65cb3abe3a91b78fa0d0b91963f8c916b3192",
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "unique_identity_pathway_edges": 126256
+}
