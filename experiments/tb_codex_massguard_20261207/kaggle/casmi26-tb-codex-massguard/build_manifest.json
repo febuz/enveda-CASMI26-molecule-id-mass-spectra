@@ -1,0 +1,412 @@
+{
+  "builder": "codex",
+  "candidate": "TB-Codex-MassGuard",
+  "track": "B",
+  "kernel_slug": "casmi26-tb-codex-massguard",
+  "kernel_id": "develuse/casmi26-tb-codex-massguard",
+  "notebook_sha256": "61d45b821c375f152de75ebd83136fe92ad5016f254e5f2540047ba681d6dc1b",
+  "generated_notebook_sha256": "61d45b821c375f152de75ebd83136fe92ad5016f254e5f2540047ba681d6dc1b",
+  "source_notebook": {
+    "ref": "kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12",
+    "version": 36,
+    "kernel_id_no": 149217843,
+    "sha256": "cc4a041c7318537685e791dfc1236085f6d72e1c413f74f1146819493bd8acc8",
+    "path": "experiments/trackb_sanpier_20261207/pulled/kozykappa__casmi26-lb-0-527-6-scorer-fusion-analog-n12/casmi26-lb-0-527-6-scorer-fusion-analog-n12.ipynb",
+    "tracked_in_git": false,
+    "public_lb": 0.527
+  },
+  "cells": {
+    "source": 40,
+    "built": 44,
+    "code_cells_identical": 39,
+    "added": [
+      "original attribution markdown",
+      "massguard",
+      "stage receipts",
+      "audit writer"
+    ]
+  },
+  "provenance_cell_sha256": "cf5f006661e470664d2fd57cdafaae0bac04d9f2aa809c409d8e0515d000f1d4",
+  "receipt_cell_sha256": "0d544764ceeb5af15a901766a2d5516c962f3bfd80dffddfedeeb8b6233be395",
+  "audit_cell_sha256": "688b6c27d544b9875cee3adc82ffc05ad61074918d07a470ece398f274ed4ea7",
+  "embedded_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066",
+  "external_code_cells": [
+    {
+      "index": 2,
+      "id": "cfb27552",
+      "sha256": "89be3f97d8474ecb16844c8d0041330f5cc4817be3a7221148b23cf9b1bd401e"
+    },
+    {
+      "index": 3,
+      "id": "a82668e3",
+      "sha256": "1264f6ea9a2121749eee4617bbc9bcc10d5917d26ca32051444f6d91a85fc1ab"
+    },
+    {
+      "index": 4,
+      "id": "6fa052e1",
+      "sha256": "1d0e178c712d5725415c48dd4960f7402d62927ce097e1cdf83f87166b58556d"
+    },
+    {
+      "index": 5,
+      "id": "cd33fea2",
+      "sha256": "614f9abe7e11e2e0cbdce674bc09f650aeeffd570b17d5b7b94b90f4cac52563"
+    },
+    {
+      "index": 6,
+      "id": "9f48b4e6",
+      "sha256": "76d635cab68dad4cea411efd6b3f8a8c9bce5ebbc8f27c8a7e7dc97066bd11bd"
+    },
+    {
+      "index": 7,
+      "id": "c802e720",
+      "sha256": "f80acc5e6c0f1778b18ae8402f92c2a99681701910cfcdd168111dc332610cf1"
+    },
+    {
+      "index": 8,
+      "id": "1926f3fb",
+      "sha256": "844a2f8384139e2328ffe9281af4f253ab653b1b24fc9765a381422e3ba755a6"
+    },
+    {
+      "index": 9,
+      "id": "55ad3d85",
+      "sha256": "1334b16747a834d1a1c0affd0451abb8ff9d44a97ad0e9e2a4a06a541cce85c7"
+    },
+    {
+      "index": 10,
+      "id": "c3e82948",
+      "sha256": "3ddbda3b3b1b1c65315de5de9a5c58dacf0ee5774e3a062f1342cba788b2eea9"
+    },
+    {
+      "index": 11,
+      "id": "dd805858",
+      "sha256": "168f2490e9dcdff9cec4fb5aa8587cbc49641698731618dee20c22d9cf180f61"
+    },
+    {
+      "index": 12,
+      "id": "644d4fc1",
+      "sha256": "8be0e1e1143f6b5e1c6185868701292532d3610690667eb9b810189835eb6c2c"
+    },
+    {
+      "index": 13,
+      "id": "9388988b",
+      "sha256": "480c088897f344abfe31d0103d6e43916cb4cb7347597a3f28154ed2625dc1e4"
+    },
+    {
+      "index": 14,
+      "id": "3d46a71b",
+      "sha256": "2f1d9acd684c21ea7b9aab2213faf3da4d0d429eb86b51784bca4fa1e8db73e6"
+    },
+    {
+      "index": 15,
+      "id": "d1ff3fc8",
+      "sha256": "9476f9166379f7482ec399f6de17b297486909b69ee952bbf40e97ebe5b0830e"
+    },
+    {
+      "index": 16,
+      "id": "cbc6314a",
+      "sha256": "f0273031c496f1121082997743e0ceadcdaec764654d4894f19a4da3e2651cd1"
+    },
+    {
+      "index": 17,
+      "id": "d87e690b",
+      "sha256": "6d66bfb117751da99adf42b2e94c98d4ed0934ac78f21ecc0bcf08f3c2e5ead6"
+    },
+    {
+      "index": 18,
+      "id": "3f782d85",
+      "sha256": "e4f99f9bc87c833ae1d6279d9bde347f6f67e9bf43076fc6ecfa1b5afcd656e8"
+    },
+    {
+      "index": 19,
+      "id": "0f6d2c0a",
+      "sha256": "17dae64deed0b3c2862a5d7d231e57a44da73b8c4a92bebc93bbf5d401ade26f"
+    },
+    {
+      "index": 20,
+      "id": "7847b3ca",
+      "sha256": "5fecde7e770ab2fb11695424c16b7b70f2e43390bf70190bad6f629f8b27df98"
+    },
+    {
+      "index": 21,
+      "id": "cf6e51c3",
+      "sha256": "91439f4afa68cfb7ce737b1e33ba2765e72e1343406c498b4c875eafa136f25e"
+    },
+    {
+      "index": 22,
+      "id": "ba92f3e8",
+      "sha256": "71e38d7df9c0d3ad40f6f5a21815ab5caecbc16dc25d22e1f57fdee388220072"
+    },
+    {
+      "index": 23,
+      "id": "bbc3ee37",
+      "sha256": "655423ab3ed7029c797d0de6487fdd361d62b18d4c8f3bee12a897bd1fe93532"
+    },
+    {
+      "index": 24,
+      "id": "744d0d55",
+      "sha256": "b86eb0b09bc32804a7182039d61d5b612d2f9d2de84800c7ea2e3c38bd150108"
+    },
+    {
+      "index": 25,
+      "id": "392bcfa1",
+      "sha256": "5d1698a01afcb70502261c59bd14fea8280ad18f6d8fd1f4e66fef959897c0fb"
+    },
+    {
+      "index": 26,
+      "id": "8b93e4db",
+      "sha256": "f471a31180c94033b5e8c601d96b5ad7d9e521144afa3f9383ff67c3abef2f92"
+    },
+    {
+      "index": 27,
+      "id": "82efecd4",
+      "sha256": "14116053c955f4c93b6028d65e5db775ff1c66a0894af6bd38a6857f0229435d"
+    },
+    {
+      "index": 28,
+      "id": "20a4dc7e",
+      "sha256": "018d2a00e562fe2d875a517ea730fb36273dfc4682892168998700af1fe6beda"
+    },
+    {
+      "index": 29,
+      "id": "c348bef1",
+      "sha256": "da41bef267efc00d9e14856a894bff4af92e203df0994f9d747d351b16418515"
+    },
+    {
+      "index": 30,
+      "id": "cd954d14",
+      "sha256": "9bf05a709b213a3e6801e6bc25966760480b7e9d6f0c0ff7a20f8b509a1d11bc"
+    },
+    {
+      "index": 31,
+      "id": "02a202b3",
+      "sha256": "dba6db7c1ca075669baeca5383bc7d9eaaf5bc7a92722c8e7b86a481bfaf3abe"
+    },
+    {
+      "index": 32,
+      "id": "fb51278f",
+      "sha256": "96b53fc4ffcaee7aeec6caed2d7f0fdf6bfccc538c5e453dfadba0179968e3f2"
+    },
+    {
+      "index": 33,
+      "id": "2af1d661",
+      "sha256": "bcc95fc4d071e836fdfbb74ddad4b85e34aa666f21a99d3e769746f16ac19c48"
+    },
+    {
+      "index": 34,
+      "id": "b0eaed96",
+      "sha256": "83d29b3d2e5bc692a9a368df835f9eaff90181b2990f458be28fbe983ceff4ee"
+    },
+    {
+      "index": 35,
+      "id": "479e6fd5",
+      "sha256": "6eec51a75b76a6831616cb18d3e6f33dc00428b2270b39eb8fcb20c6e25c5c88"
+    },
+    {
+      "index": 36,
+      "id": "50a60aaa",
+      "sha256": "44261984371b2482c6efc64735d4f6823d99c304d85cde43c5bea38e0c16754d"
+    },
+    {
+      "index": 37,
+      "id": "035e4aed",
+      "sha256": "dd26002081cb747d1ad062bf3a03d5d1faf630a17e2a9cfa45bc6dfa0bf1f141"
+    },
+    {
+      "index": 38,
+      "id": "d2c75b36",
+      "sha256": "429874b5f59bde308b741b0d6eb6a14957f68cddda5900a5411e30eeeaabb2d0"
+    },
+    {
+      "index": 39,
+      "id": "d4f1820b",
+      "sha256": "e286c48b5ac44bd20c25e1bea1b4685da09d0c9bc191bb3f66b105214834d14c"
+    },
+    {
+      "index": 40,
+      "id": "7b19f7a0",
+      "sha256": "59e4f3f06fe3bd60c5751552a72907aa9e9341d989f8ba392710620760991a40"
+    }
+  ],
+  "trackb_cells": [
+    {
+      "index": 41,
+      "id": "tb-codex-massguard",
+      "sha256": "1598bcf6576f03da87c29ea57c06a84ae62c1215f60c5f9b26210c5a3e0325d0"
+    },
+    {
+      "index": 42,
+      "id": "tb-stage-receipts",
+      "sha256": "0d544764ceeb5af15a901766a2d5516c962f3bfd80dffddfedeeb8b6233be395"
+    },
+    {
+      "index": 43,
+      "id": "tb-audit-writer",
+      "sha256": "e94db69fd2eecd8ee2b7ada9ee83412bef5734ddfa3e0d8d15c470b94e900569"
+    }
+  ],
+  "inputs_identical_to_source": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4",
+  "source_run_data_sources_verbatim": [
+    {
+      "sourceType": "competition",
+      "sourceId": 143318
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 19749666
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21146315
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21911692
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21057797
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22161749
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21147023
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21021253
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21320784
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21343139
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21575357
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21853724
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21936246
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21948928
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 22924944
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 21177404
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 19518628
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 20016725
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 20090231
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23332403
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23222573
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23184406
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23179485
+    },
+    {
+      "sourceType": "datasetVersion",
+      "sourceId": 23361588
+    },
+    {
+      "sourceType": "kernelVersion",
+      "sourceId": 366017954
+    }
+  ],
+  "version_note": "kernel-metadata attaches inputs by slug = current versions at push time; registry kaggle_version = current version on 2026-12-07",
+  "api_evidence": {
+    "path": "experiments/trackb_sanpier_20261207/api_versions_20261207.json",
+    "sha256": "cbd3d4ac6394648f4d4615a573be5154f03de1c8973fac3fb9325834f2d4fd9e"
+  },
+  "registry_path": "experiments/tb_codex_massguard_20261207/kaggle/casmi26-tb-codex-massguard/source_registry.json",
+  "registry_sha256": "1dae1caedc85dbe2e415b447c16e87b93866792d629cd64d531f48ee9d1cfda5",
+  "expected_policy_registry_sha256": "aadd25b2f56a97160632b7b746c960f588bd34d8743094b1c16b11c2ffbd296e",
+  "source_policy": "blocked: owner_exception_sanpier is not in the canonical source_policy.py (proposal source_policy_trackb.patch)",
+  "source_policy_checks": {
+    "canonical": {
+      "source_policy": "refused",
+      "error": "NIST lineage unresolved or prohibited: samartalwar/casmi-2026-spectral-library-massbankharmonized"
+    },
+    "proposal": {
+      "source_policy": "passed",
+      "registry_sha256": "aadd25b2f56a97160632b7b746c960f588bd34d8743094b1c16b11c2ffbd296e",
+      "owner_exception_sanpier": [
+        "ahmedberatozer/casmi26-glacier",
+        "ahmedberatozer/casmi26-iceberg",
+        "bgunshui/casmi26-scorer-v2-model",
+        "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+        "dmitriigluzdov/casmi26-fold-safe-fpnet",
+        "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+        "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+        "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "ishankarnick/casmi-scorer-x1full",
+        "ishankarnick/casmi26-vt0",
+        "ishankarnick/casmi26-vtlp",
+        "ishankarnick/casmi26-vtpid",
+        "jnliang/casmi26-scorer-v10-fwdfrag",
+        "jnliang/casmi26-scorer-v11-isomercross",
+        "jnliang/casmi26-scorer-v7-crossphys",
+        "jnliang/casmi26-scorer-v7-xinst",
+        "jnliang/casmi26-scorer-v9-fwdfrag",
+        "metric/rdkit-2026-3-3-wheel",
+        "popwenman/casmi26-scorer-train-v80",
+        "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "sanpier/casmi-spectrum-model-v1",
+        "sanpier/catalogue-experiment-saner",
+        "taeyangg4/casmi26-extlib-gnps-full",
+        "taeyangg4/casmi26-fr3to25-clean"
+      ],
+      "track": "B",
+      "checked_sources": 25,
+      "patched_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066"
+    },
+    "base_blob": "b5a212bcb8dfdd058056bf34f52bd619f770041b",
+    "patch_sha256": "25d8f145cff29a4716a5c1275298b6689e0de352ad26cc0785a28e35b689c96e"
+  },
+  "ours_hook": "K9 _swap_to_ours/_seed_folders (Stage 2 BUNDLE=OURS_BUNDLE; K33 VT_CFG NEURAL third entry): an ours build must load model.py/features.py/config.json from our bundle (adduct embedding 11 -> 19 rows, TB-L width 384); not implemented here",
+  "source_commit": "09242d0bfb2db03f6ebe7fb063d8be872bb8a186",
+  "pushed": false,
+  "submitted": false,
+  "base_notebook_sha256": "3167f916d74473db96de9d9b3de0f0fdf02b8189fd763e2743f9293b807962ea",
+  "massguard_source_sha256": "98689cc9162039a7fbd9e14e13f9c3b2577cf4f2236ad418cb9892815e1ec072",
+  "candidate_changes": "Final stable reorder only; all incoming source SMILES retained; unknown stays eligible",
+  "parent_source_commit": "8132a5df7a8d00131fd0bf1181f3cc9de82d544e"
+}

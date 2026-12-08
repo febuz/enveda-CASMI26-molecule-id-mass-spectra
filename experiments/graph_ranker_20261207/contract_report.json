@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "identity_rows_retained": true,
+    "family_percentile_moments": true,
+    "tie_rank_average": true,
+    "pair_and_third_order": true,
+    "finite_higher_moments": true,
+    "order_invariant": true,
+    "affine_scale_invariant": true,
+    "duplicate_seed_not_extra_vote": true,
+    "missing_not_zero_score": true,
+    "singleton_neutral_undefined_moments": true,
+    "duplicate_scores_rejected": true,
+    "label_column_rejected": true,
+    "infinite_ok_rejected": true,
+    "unknown_model_rejected": true,
+    "format_only_snapshot_difference_accepted": true,
+    "changed_snapshot_rejected": true
+  },
+  "passed": true,
+  "count": 16,
+  "gpu_used": false,
+  "quality_measured": false,
+  "fixture": "synthetic scores; no labels or experimental spectra",
+  "code_sha256": "28f9e1037ffff09ee1efbebee2144959ed7094128eb93546384a73adce8a434c"
+}

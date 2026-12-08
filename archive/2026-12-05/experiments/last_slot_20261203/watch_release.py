@@ -58,7 +58,7 @@ while True:
      result=subprocess.run([sys.executable,str(ROOT/'experiments/last_slot_20261203/release_v39j.py'),'--execute','--review',str(REVIEW)],cwd=ROOT,text=True,capture_output=True,timeout=2400)
      (REPORT/'guard_live_release.log').write_text(result.stdout+'\n'+result.stderr)
      state['release_process_returncode']=result.returncode
-     receipt=Path.home()/'Documents/CASMI2026/reports/official_submission'/SLUG/'v2_request_receipt.json'
+     receipt=Path.home()/'Kaggle/CASMI/CASMI2026/reports/official_submission'/SLUG/'v2_request_receipt.json'
      if receipt.is_file():
       rec=json.loads(receipt.read_text());state['submission_ref']=rec.get('submission_ref');state['official_submission']=bool(rec.get('submission_ref'))
       (REPORT/'official_request_receipt.json').write_bytes(receipt.read_bytes())

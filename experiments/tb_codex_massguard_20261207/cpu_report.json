@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "adduct_[M+H]+": true,
+    "adduct_[M-H]-": true,
+    "adduct_[M+Na]+": true,
+    "adduct_[M+K]+": true,
+    "adduct_[M+NH4]+": true,
+    "adduct_[M+Cl]-": true,
+    "adduct_[M+CH2O2-H]-": true,
+    "adduct_[M-H2O+H]+": true,
+    "adduct_[M-2H2O+H]+": true,
+    "adduct_[M-H2O-H]-": true,
+    "obvious_conflict": true,
+    "charged_unknown": true,
+    "salt_unknown": true,
+    "unknown_adduct_retained": true,
+    "missing_metadata_retained": true,
+    "inconsistent_views_unknown": true,
+    "isotope_unknown": true,
+    "reorders_conflict_only": true,
+    "exact_pool_preserved": true,
+    "stereo_and_isotope_strings_preserved": true,
+    "unknown_query_is_noop": true
+  },
+  "all_contracts_pass": true,
+  "contract_count": 21,
+  "labelled_train_mass_check": {
+    "rows": 20000,
+    "compatible": 14559,
+    "unknown": 5439,
+    "conflict": 2,
+    "examples": [
+      {
+        "adduct": "[M+NH4]+",
+        "precursor_mz": 1736.0073,
+        "min_abs_ppm": 945015.3800559932
+      },
+      {
+        "adduct": "[M+H]+",
+        "precursor_mz": 174.9192,
+        "min_abs_ppm": 22527.47069821967
+      }
+    ]
+  },
+  "code_sha256": "98689cc9162039a7fbd9e14e13f9c3b2577cf4f2236ad418cb9892815e1ec072",
+  "gpu_used": false,
+  "quality_measured": false,
+  "train_mass_check_is_not_ranking_validation": true
+}

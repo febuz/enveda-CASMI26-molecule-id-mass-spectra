@@ -12,7 +12,7 @@ Usage: nohup python3 autopilot_v32.py --variant a|b|c &   Log: reports/v32<varia
 from __future__ import annotations
 import argparse, contextlib, csv, datetime as dt, fcntl, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Documents/CASMI2026'
+ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Kaggle/CASMI/CASMI2026'
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v32a-v26e-m1-042', 'V32a-V26e-M1-042', '0.374,0.388', 'P1: alleen M1 0,28 -> 0,42', 'R_c2 0 [0,377; 0,385], R_F 0,382'),
      'b': ('casmi26-v32b-v26e-n2rankers-m1-028', 'V32b-V26e-N2Rankers-M1-028', '0.360,0.396', 'P2: N2-rankergewichten, M1 0,28', 'R_c2 -1 (< 0,377), R_F 0,392'),

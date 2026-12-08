@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];BASE=Path(__file__).resolve().parent
 REPORT=ROOT/'reports/v39l_vt_only_20261204';FOLDER=BASE/'kaggle/casmi26-v39l-v33a-vt-only'
 p=argparse.ArgumentParser();p.add_argument('--execute',action='store_true');args=p.parse_args()
 manifest=json.loads((FOLDER/'build_manifest.json').read_text());sha=hashlib.sha256((FOLDER/'notebook.ipynb').read_bytes()).hexdigest();assert sha==manifest['generated_notebook_sha256']=='71f669f185b76d878c1445411e73ca404491b155ebfbda706e854af4e0f260cf'
-live=Path.home()/'Documents/CASMI2026/experiments/final_notebook'
+live=Path.home()/'Kaggle/CASMI/CASMI2026/experiments/final_notebook'
 for name,entry in json.loads((BASE/'canonical_guard_snapshot/PROVENANCE.json').read_text()).items():
  assert hashlib.sha256((live/name).read_bytes()).hexdigest()==entry['sha256'],('Canonical dependency changed; reconcile first',name)
 if args.execute:

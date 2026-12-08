@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib, json
 ROOT = Path(__file__).parent
-REPO = Path('/Users/develuse/Documents/CASMI2026')
+REPO = Path('/Users/develuse/Kaggle/CASMI/CASMI2026')
 
 def main():
     code = "from pathlib import Path\nimport subprocess,sys,os,json,importlib.metadata\nWORK=Path('/kaggle/working') if Path('/kaggle/input').exists() else Path('/content/casmi26')\nWORK.mkdir(exist_ok=True)\nPROJECT=WORK/'project';PROJECT.mkdir(exist_ok=True)\n"

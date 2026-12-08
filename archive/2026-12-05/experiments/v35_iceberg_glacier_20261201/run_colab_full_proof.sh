@@ -1,9 +1,9 @@
 #!/bin/bash
 # Full proof pipeline (Claude, 01-12; issue #15): Colab A100 (fallback L4/T4) -> download scores -> node2 paired read -> report in repo.
 set -u
-HERE=~/Documents/CASMI2026_wt_v32/experiments/v35_iceberg_glacier_20261201; OUT=/private/tmp/claude-501/-Users-develuse/29d9c449-c681-4877-a7c6-4ebdd3e9d6b6/scratchpad/v35full
+HERE=~/Kaggle/CASMI/CASMI2026_wt_v32/experiments/v35_iceberg_glacier_20261201; OUT=/private/tmp/claude-501/-Users-develuse/29d9c449-c681-4877-a7c6-4ebdd3e9d6b6/scratchpad/v35full
 mkdir -p $OUT; cd $HERE
-~/Documents/CASMI2026_wt_v32/tools/colab_run_any.sh "A100 L4 T4" v35full colab_v35_full.py --keep --timeout 0 --env KAGGLE_API_TOKEN="$(cat ~/.kaggle/access_token)" > $OUT/colab.log 2>&1
+~/Kaggle/CASMI/CASMI2026_wt_v32/tools/colab_run_any.sh "A100 L4 T4" v35full colab_v35_full.py --keep --timeout 0 --env KAGGLE_API_TOKEN="$(cat ~/.kaggle/access_token)" > $OUT/colab.log 2>&1
 S=$(~/bin/colab sessions 2>&1 | grep -oE "v35full-[A-Z0-9]+" | head -1); echo "session $S"
 for f in colab_full_report.json scores_ice.jsonl scores_gl.jsonl scores_ice.report.json scores_gl.report.json; do ~/bin/colab download -s "$S" /content/out/$f $OUT/$f > /dev/null 2>&1; done
 ~/bin/colab stop -s "$S" > /dev/null 2>&1
@@ -21,4 +21,4 @@ print('coverage', r['coverage_truth_groups'])
 for arm, o_ in r['arms'].items():
     for st, x in o_.items(): print(arm, st, x['n'], x['d_class'], 'wcomp', x['d_wcomp'], [x['lo90'], x['hi90']], 'wins', x['rank1_wins'], 'losses', x['rank1_losses'])
 PY
-cp $OUT/colab_full_report.json ~/Documents/CASMI2026_wt_v32/reports/v35_colab_full_report_20261201.json; cp $OUT/v35_eval_report.json ~/Documents/CASMI2026_wt_v32/reports/v35_freshdev_eval_full_20261201.json
+cp $OUT/colab_full_report.json ~/Kaggle/CASMI/CASMI2026_wt_v32/reports/v35_colab_full_report_20261201.json; cp $OUT/v35_eval_report.json ~/Kaggle/CASMI/CASMI2026_wt_v32/reports/v35_freshdev_eval_full_20261201.json

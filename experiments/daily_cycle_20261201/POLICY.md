@@ -18,7 +18,7 @@ De controller voorkomt overlappende fasen met een lock, begrenst de agenttijd en
 
 ## Bedieningspunten
 
-- Eigen clone: `/Users/develuse/Documents/CASMI2026_daily`.
+- Eigen clone: `/Users/develuse/Kaggle/CASMI/CASMI2026_daily`.
 - Config en lokale statussen: `/Users/develuse/.local/state/casmi26-daily/`.
 - LaunchAgent: `eu.ehmac.casmi26.daily-research`.
 - Per dag en fase: `started.json`, `agent.jsonl`, `result.json` en een onafhankelijk gecontroleerde status.

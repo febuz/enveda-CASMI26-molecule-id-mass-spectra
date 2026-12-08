@@ -3,7 +3,7 @@
 # all official-submission receipts and the AgentBus Kafka segment logs, then runs submit_own with the given arguments.
 # Usage: node2_submit.sh <candidate_kernel_dir relative to repo> -- <submit_own args...>
 set -euo pipefail
-REPO=~/Documents/CASMI2026; H=knight2@192.168.1.197; K="-i $HOME/.ssh/id_ed25519"; R=/mnt/pmem1/casmi26/submit_repo
+REPO=~/Kaggle/CASMI/CASMI2026; H=knight2@192.168.1.197; K="-i $HOME/.ssh/id_ed25519"; R=/mnt/pmem1/casmi26/submit_repo
 CAND=$1; shift; [ "$1" = "--" ] && shift
 rsync -a --delete --exclude __pycache__ -e "ssh $K" $REPO/experiments/final_notebook/ $H:$R/experiments/final_notebook/
 ssh $K $H "mkdir -p $R/$CAND $R/reports/official_submission ~/agentbus/kafka/data/agents.casmi26-0"
