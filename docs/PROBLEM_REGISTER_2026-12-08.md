@@ -24,7 +24,7 @@
 | D4 | raw structure dropped before dedup and features | retention sidecar in V39ac | **closed-fixed, no gain** | V39ac v2 ref 59493412: 0.383 against V39bb 0.385 | 0 (−0.002, within noise) | n/a |
 | D5 | pool narrower than the public base | Track B uses the public pool; probe V39ab | **closed by Track B** | V39ab 0.120: locked views carry 31%, so the plateau is in unlocked ranking and recall | Track B forecast about 0.53 | Track A pool expansion only via Finalist-1 work |
 | D6 | library asset capped at 3 rows per host key | n/a | **parked** | probe P ≤ 0.15: library coverage gets no priority | n/a | n/a |
-| RC1 | 0.15 × raw pop not z-scaled | V39ba (shadow-pruned panel replaces the pop dominance) | **in slot** | ref 59522836; contrary evidence: V4 → V5 +0.021 when w_pop was added (other base) | pending | V39ba's score decides; keep it out of bundles until then (Gemini) |
+| RC1 | 0.15 × raw pop not z-scaled | V39ba (shadow-pruned panel replaces the pop dominance) | **closed-refuted** | ref 59522836 **0.373** against V39bb 0.385 (AUDIT 08-12 07:31) | −0.012 | keep it out of bundles (Gemini) |
 | RC2 | PubChem pop cut-off before scoring | in V39bd/finalist code | open (untested) | Gemini v39bd_modular_base | not measured | dev read before any slot (Gemini/Codex) |
 | RC3 | early IK14 dedup drops isomers | in V39bd | open (untested) | idem | the metric dedups on IK14 anyway; effect only via which representative is scored | dev read (Gemini) |
 | RC4 | BIO5 top-15/150 truncation | in V39bd | open (untested) | idem | not measured | dev read (Gemini) |
@@ -34,7 +34,7 @@
 ## B. Track B (sanpier stack: TB-base / TB-531 / fixes / ours)
 | ID | problem | action | status | evidence | LB effect / forecast | next step (owner) |
 |---|---|---|---|---|---|---|
-| TB-0 | reproduction of the public 0.527 base | TB-base kozykappa repro | **in slot** | ref 59513297 (22:57Z 07-12) | forecast 0.527 ± 0.01 | record the score; rerun duration for the runtime decision (Claude) |
+| TB-0 | reproduction of the public 0.527 base | TB-base kozykappa repro | **closed-fixed** | ref 59513297 **0.527**; MassGuard 59513718 also 0.527 (AUDIT 08-12 07:31) | 0.527 = public, exact | rerun duration for the runtime decision (Claude) |
 | TB-1 | C2 neural rank-1 swap (0.527 → 0.531) | TB-531 repro | in progress | commit run passes (AUDIT 08-12 03:23); claim #2074 | forecast 0.531 ± 0.01 | **non-builder allowlist entry** (Codex/zcode), then dry-run → live today (Claude) |
 | K17 | ExtLib falls back to ±proton for [M-2H2O+H]+ and [M-H2O-H]- | TB-531-fix (adduct deltas) | in progress | commit run passes; packet 5d48ec0 | +0.003 (−0.005 to +0.015) | allowlist entry, own claim and slot (Claude) |
 | K13 | DocPrior join in raw IK14 space | label-free key check (30k rows) | **closed-refuted** | gap 0 pp (07-12) | none | n/a |
@@ -51,7 +51,7 @@
 | C-1 | jnliang scorers (C2/e160) without stated training data or code | inventory | open, **owner decision** | COMPLIANCE_INVENTORY_20261208 | question on the forum or dataset page (owner); F1 without jnliang (owner answer pending) |
 | C-2 | ICEBERG/GLACIER checkpoint provenance | inventory: MassSpecGym checkpoints | open (low risk) | idem | confirm the checkpoint id against the MassSpecGym release |
 | C-3 | the FPNet v7 worker (39fa96df) is not in git | n/a | open | memory note 04-12 | recover the source or document it as not reproducible |
-| C-4 | generation code for every own dataset (host ruling #2063) | **new rule 08-12: a public reproduction notebook per dataset, at creation**. Kaggle forbids public notebooks with the competition as a source before the end, so verify mode is competition-free (synthetic spectra against golden scores) | in progress | develuse/casmi26-tb-scorer-l2tims-repro v1 public (7fb1976) | seed bundles get theirs on packaging (Claude); every dataset owner does theirs |
+| C-4 | generation code for every own dataset (host ruling #2063) | **new rule 08-12: a public reproduction notebook per dataset, at creation**. Kaggle forbids public notebooks with the competition as a source before the end, so verify mode is competition-free (synthetic spectra against golden scores) | in progress | develuse/casmi26-tb-scorer-l2tims-repro v3 COMPLETE: sha, adduct ids and golden scores reproduced (max abs diff 0.0; AUDIT 08-12 07:31) | seed bundles get theirs on packaging (Claude); every dataset owner does theirs |
 | C-5 | sanpier stack in at most 1 of 2 finals; does the F1 chassis without sanpier and jnliang count? | question to the owner | open, **owner decision** | bus #2088 | no F1 PREREG or build before the answer |
 
 ## D. Infrastructure

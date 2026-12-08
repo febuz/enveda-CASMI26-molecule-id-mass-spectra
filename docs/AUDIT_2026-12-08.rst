@@ -132,3 +132,24 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     * Keyed on the GPU programme's decision line (09-12 12:00) and the M7 slot window (09-12).
   * **ens_l2l read, partial log:** T 0.8488, ALL 0.7708, against L2_tims T 0.850 / ALL 0.767. Final numbers come from
     strata_ens_l2l.json; the registered rule needs > n_L on both T and ALL.
+
+* *Scores in: TB-base 0.527 (first 0.50-range score), V39ba 0.373; public repro notebook passes* (Claude, 07:31 UTC per date -u).
+
+  * **Kaggle submission list:**
+    * 59513297 TB-base-kozykappa-repro **0.527**: reproduces its public notebook (0.527) exactly; the ±0.01 reproduction
+      check of the plan passes.
+    * 59513718 TB-Codex-MassGuard **0.527**: equal to the base, so MassGuard moves nothing on the visible LB.
+    * 59522836 V39ba-Cascade-ShadowPrune **0.373**, against V39bb 0.385: −0.012. The shadow-pruned panel that replaces
+      the pop dominance (RC1) does not help on this base. RC1 is not supported; it stays out of the bundles.
+  * **Gap to 0.50.** Our best LB is now 0.527 (Track B). TB-531 (+C2 rank-1 swap, public 0.531) still needs its
+    non-builder allowlist entry before its slot.
+  * **Public reproduction notebook** `develuse/casmi26-tb-scorer-l2tims-repro` v3 COMPLETE (Kaggle CPU, pinned Python
+    3.10 image):
+    * sha_ok: tb_scorer.pt / tb_config.json / tb_model.py / tb_features.py equal the manifest;
+    * adduct ids of all 10 test adducts recomputed and > 0;
+    * the synthetic golden check reproduces the node2 GPU scores with **max abs diff 0.0** (25 × 10 scores).
+    * Register C-4: the pattern is proven; every new dataset gets one.
+  * **E180X resumed** at 07:29:30Z (SIGCONT, 25 own pids). Its `timeout 7200` keeps counting while the process is
+    stopped, so it would have been killed at about 08:23Z without running. M7 stays paused.
+    * The resume is a measured test. Watch the L2_s2 epoch times; pause it again if an epoch takes more than 200 s.
+    * Reference: epochs 2–4 took 94 / 319 / 123 s, with the ens_l2l read sharing the A6000.

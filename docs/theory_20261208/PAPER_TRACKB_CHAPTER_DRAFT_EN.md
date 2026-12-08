@@ -24,7 +24,7 @@ a time with our own. Each replacement is measured on a fixed holdout before any 
 ### Reproductions (receipts)
 | kernel | what | status |
 |---|---|---|
-| develuse/casmi26-tb-base-kozykappa-repro | public 0.527 notebook, rebuilt with a source registry | submitted 07-12 22:57 UTC (ref 59513297), score pending |
+| develuse/casmi26-tb-base-kozykappa-repro | public 0.527 notebook, rebuilt with a source registry | **LB 0.527** (ref 59513297): exact reproduction |
 | develuse/casmi26-tb-531-sanpier-repro (nb e0ded37d…) | + C2 neural rank-1 swap (public 0.531) | commit run passes; slot pending (non-builder allowlist entry) |
 | develuse/casmi26-tb-531-fix-extlib (nb 4ff54bc3…) | + ExtLib adduct deltas for [M-2H2O+H]+ and [M-H2O-H]- (they fell back to ±proton) | commit run passes; slot pending |
 | develuse/casmi26-tb-531-ours-l2tims (nb 1667767e…) | + our L2_tims scorer as the second scorer | commit run since 08-12 06:02 UTC |
@@ -73,7 +73,7 @@ The metric key is IK14 after RemoveStereo and the canonical tautomer. Raw ≠ me
 
 ### Reproducibility
 * Every own dataset gets a public reproduction notebook when it is created.
-* The first is develuse/casmi26-tb-scorer-l2tims-repro. Its competition-free verify mode reproduces golden scores from
+* The first is develuse/casmi26-tb-scorer-l2tims-repro. Its competition-free verify mode reproduces the node2 golden scores (max abs diff 0.0 on Kaggle CPU) from
   synthetic spectra, and its full mode holds the exact generation chain.
 
 ### Infrastructure lessons
