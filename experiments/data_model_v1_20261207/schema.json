@@ -1,0 +1,5333 @@
+{
+  "schema_version": "1.0.0",
+  "status": "physical_contract; producers migrated and validated separately",
+  "chemical_toolkit": "RDKit 2026.03.3",
+  "id_format": "lowercase SHA-256 hex of domain-separated canonical JSON; never unbound row order",
+  "parquet": {
+    "compression": "zstd",
+    "compression_level": 3,
+    "row_group_size": 65536,
+    "version": "2.6"
+  },
+  "array_format": {
+    "format": "NPY",
+    "dtype": "little-endian float16 or float32, explicitly bound in manifest",
+    "join": "artifact_id + row_index; never implicit row alignment"
+  },
+  "packages": {
+    "M1": "spectra_clean",
+    "M2": "molecule_registry",
+    "M3": "fingerprints_sparse",
+    "M4": "taxonomy_features",
+    "M5": "ultrams_embeddings",
+    "M6": "dreamms_embeddings"
+  },
+  "tables": {
+    "structure_tautomer": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_tautomer/part-*.parquet",
+      "primary_key": [
+        "tautomer_id"
+      ],
+      "columns": [
+        {
+          "name": "tautomer_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "tautomer_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "transform_rule_ids",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "parent_structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "ff10b1a59e035d8b1b5b1c780ad82868e4754fb1d5e00ebb97329e7c26975206"
+    },
+    "structure_protomer": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_protomer/part-*.parquet",
+      "primary_key": [
+        "protomer_id"
+      ],
+      "columns": [
+        {
+          "name": "protomer_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "protonation_atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "delta_protons",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "formal_charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "solution_ph",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "method_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "parent_structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "f41535aa436298087547ddaea479f4438ee1b62e88ccae43a9d55c683a42ece4"
+    },
+    "structure_isotope": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_isotope/part-*.parquet",
+      "primary_key": [
+        "isotopologue_id"
+      ],
+      "columns": [
+        {
+          "name": "isotopologue_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "labelled_atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "mass_numbers",
+          "type": "list<uint16>",
+          "nullable": false
+        },
+        {
+          "name": "abundance",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "parent_structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "f9a1904b232eb41b262cd7c09c0bf49cbf2feb8b76125ef84638312e8638963a"
+    },
+    "candidate_hypotheses": {
+      "domain": "ranking",
+      "format": "parquet",
+      "path": "data/candidate_hypotheses/part-*.parquet",
+      "primary_key": [
+        "candidate_id",
+        "hypothesis_id",
+        "generation_route"
+      ],
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "hypothesis_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "generation_route",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "candidate_id"
+          ],
+          "table": "candidate_generation",
+          "target_columns": [
+            "candidate_id"
+          ]
+        },
+        {
+          "columns": [
+            "hypothesis_id"
+          ],
+          "table": "adduct_hypotheses",
+          "target_columns": [
+            "hypothesis_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "a06cc845b4d3167e5f3ae755f2af2666e8dcd15874ca56bc142a2569311d0c8a"
+    },
+    "query_candidate_scores": {
+      "domain": "models",
+      "format": "parquet",
+      "path": "data/query_candidate_scores/part-*.parquet",
+      "primary_key": [
+        "query_id",
+        "structure_id",
+        "model_id",
+        "aggregation_policy_id"
+      ],
+      "columns": [
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "aggregation_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "contributing_candidate_ids",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "score",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "score_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "query_id"
+          ],
+          "table": "query_registry",
+          "target_columns": [
+            "query_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "c941ed37819d442c4703c0b62e485e7dba3142c7f4ab2f9ce32e13c9145e035f"
+    },
+    "artifact_locations": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/artifact_locations/part-*.parquet",
+      "primary_key": [
+        "artifact_id",
+        "uri"
+      ],
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "verified_utc",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "location_status",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "82f07a3cebf4db498936bec29760a38b52c50c5ec4eed26fae7bff99d5a7f4c8"
+    },
+    "release_artifacts": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/release_artifacts/part-*.parquet",
+      "primary_key": [
+        "release_id",
+        "relative_path"
+      ],
+      "columns": [
+        {
+          "name": "release_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "relative_path",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "table_name",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "release_id"
+          ],
+          "table": "dataset_releases",
+          "target_columns": [
+            "release_id"
+          ]
+        },
+        {
+          "columns": [
+            "artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "4ae62c28e7a8b8c05d40d0476c45184aaaca938b1d57ad939f55ce1ccc0b6f6e"
+    },
+    "lineage_outputs": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/lineage_outputs/part-*.parquet",
+      "primary_key": [
+        "lineage_id",
+        "artifact_id"
+      ],
+      "columns": [
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "output_role",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        },
+        {
+          "columns": [
+            "artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "3c6dd1119f04a6c8cd69e09d3e395e8d28f3a4e1b3a6c17479802f7437616a53"
+    },
+    "source_registry": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/source_registry/part-*.parquet",
+      "primary_key": [
+        "source_id"
+      ],
+      "columns": [
+        {
+          "name": "source_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "licence",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "policy_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "excluded_by_documented_lineage",
+            "host_permitted_nist_trained_predictions",
+            "owner_exception_unstated_training_set",
+            "owner_exception_sanpier",
+            "unreviewed",
+            "prohibited"
+          ]
+        },
+        {
+          "name": "policy_evidence_uri",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "declared_training_exposure",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [],
+      "access": "feature_or_control",
+      "schema_sha256": "f36148e9ef080a171d90df24b2878d345dc32730c0d3606a527cbb9c8fd7af75"
+    },
+    "source_records": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/source_records/part-*.parquet",
+      "primary_key": [
+        "source_record_id"
+      ],
+      "columns": [
+        {
+          "name": "source_record_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_row_ordinal",
+          "type": "uint64",
+          "nullable": true
+        },
+        {
+          "name": "upstream_record_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "record_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "record_kind",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_id"
+          ],
+          "table": "source_registry",
+          "target_columns": [
+            "source_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "a81e84a94a030762ed4d887cf9960ae9f81f3f710cf038fa1e2bc32a5d634d15"
+    },
+    "dataset_releases": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/dataset_releases/part-*.parquet",
+      "primary_key": [
+        "release_id"
+      ],
+      "columns": [
+        {
+          "name": "release_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "dataset_slug",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "dataset_version",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "schema_version",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "manifest_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "created_utc",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "visibility",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "private",
+            "public"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "access": "feature_or_control",
+      "schema_sha256": "622c64e52c30296a4fa93cec7ca9df7588e9ceb5c02db879c0533457c6ab61dd"
+    },
+    "artifacts": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/artifacts/part-*.parquet",
+      "primary_key": [
+        "artifact_id"
+      ],
+      "columns": [
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "release_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "uri",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "bytes",
+          "type": "uint64",
+          "nullable": false
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "row_count",
+          "type": "uint64",
+          "nullable": true
+        },
+        {
+          "name": "producing_run_id",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "release_id"
+          ],
+          "table": "dataset_releases",
+          "target_columns": [
+            "release_id"
+          ]
+        },
+        {
+          "columns": [
+            "producing_run_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "49153cbc2eea4361e7f28074766a3a89546c8a28759118a7ecdb65d28b632b12"
+    },
+    "lineage_runs": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/lineage_runs/part-*.parquet",
+      "primary_key": [
+        "lineage_id"
+      ],
+      "columns": [
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "code_commit",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "code_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "config_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "environment_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "machine_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "started_utc",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "completed_utc",
+          "type": "timestamp",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "planned",
+            "running",
+            "complete",
+            "failed",
+            "cancelled"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "access": "feature_or_control",
+      "schema_sha256": "d880faa58f3a41406708c7f3f25c932649cd5a5630c0bf5278684de30797258f"
+    },
+    "lineage_inputs": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/lineage_inputs/part-*.parquet",
+      "primary_key": [
+        "lineage_id",
+        "artifact_id"
+      ],
+      "columns": [
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        },
+        {
+          "columns": [
+            "artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "3f7fefd202fb2a6b5af3e1095b5e18e088f0fa627c54ae63e469a57dc599143b"
+    },
+    "feature_definitions": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/feature_definitions/part-*.parquet",
+      "primary_key": [
+        "feature_definition_id"
+      ],
+      "columns": [
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "input_scope",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "config_json",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "dimension",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "code_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "fit_split_id",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [],
+      "access": "feature_or_control",
+      "schema_sha256": "9a1d74d45f0c86beb1fbf909144d534aeeb41668b5c518c919f2c4d4bda67303"
+    },
+    "model_registry": {
+      "domain": "models",
+      "format": "parquet",
+      "path": "data/model_registry/part-*.parquet",
+      "primary_key": [
+        "model_id"
+      ],
+      "columns": [
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "family",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "weights_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "config_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "output_dimension",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "training_split_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "training_exposure",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "precision",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "fp32",
+            "fp16",
+            "bf16",
+            "tf32",
+            "int8",
+            "mixed"
+          ]
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "weights_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "config_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "feature_definition_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_id"
+          ],
+          "table": "source_registry",
+          "target_columns": [
+            "source_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "816d7ca314cc049c545e6296d8d6fee0d533a3a37d013ec6b5b01e44402bcfb2"
+    },
+    "split_membership": {
+      "domain": "training",
+      "format": "parquet",
+      "path": "data/split_membership/part-*.parquet",
+      "primary_key": [
+        "split_id",
+        "alias_group_id"
+      ],
+      "columns": [
+        {
+          "name": "split_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "alias_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "train",
+            "dev",
+            "confirm",
+            "holdout",
+            "execution_only_test",
+            "hidden_test"
+          ]
+        },
+        {
+          "name": "fold_id",
+          "type": "int16",
+          "nullable": true
+        },
+        {
+          "name": "grouping_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "training_only",
+      "schema_sha256": "26d34f0916403184c51384e66d690d50ce3d9b1170699bb678b6b08b64df0338"
+    },
+    "identity_aliases": {
+      "domain": "training",
+      "format": "parquet",
+      "path": "data/identity_aliases/part-*.parquet",
+      "primary_key": [
+        "alias_group_id",
+        "structure_id",
+        "grouping_policy_id"
+      ],
+      "columns": [
+        {
+          "name": "alias_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "grouping_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "metric_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "training_only",
+      "schema_sha256": "ffc0689ef54be0a1f3d510c0056354730300abfd9e8dd1bc28272771e33445bc"
+    },
+    "exposure_edges": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/exposure_edges/part-*.parquet",
+      "primary_key": [
+        "exposure_id"
+      ],
+      "columns": [
+        {
+          "name": "exposure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "alias_group_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "exposure_kind",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_record_id"
+          ],
+          "table": "source_records",
+          "target_columns": [
+            "source_record_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "301263eaafc3bc6c44c331c8e4a5d73f9b0f88f679fe80340e257bd004cc6cba"
+    },
+    "evidence_assertions": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/evidence_assertions/part-*.parquet",
+      "primary_key": [
+        "evidence_id"
+      ],
+      "columns": [
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "subject_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "predicate",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "object_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "assertion_text",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_level",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "hypothesis",
+            "agent_reported",
+            "source_record",
+            "contract_validated",
+            "measured_dev",
+            "measured_holdout",
+            "official_result",
+            "verified_reference",
+            "contradicted",
+            "superseded"
+          ]
+        },
+        {
+          "name": "source_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_locator",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "reviewer",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "observed_utc",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "supersedes_evidence_id",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "supersedes_evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "b419ac42d100e402ee038af93d96f3f1fd3d55413d16a1c358fd8653579d62d9"
+    },
+    "experiment_runs": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/experiment_runs/part-*.parquet",
+      "primary_key": [
+        "experiment_id"
+      ],
+      "columns": [
+        {
+          "name": "experiment_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "prereg_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "candidate_set_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "split_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "baseline_experiment_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "prereg_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        },
+        {
+          "columns": [
+            "baseline_experiment_id"
+          ],
+          "table": "experiment_runs",
+          "target_columns": [
+            "experiment_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "5ec2a79ec3956bb25e2dc69630d60ea6ffe17cecd90fee95aef071bb395e12c2"
+    },
+    "experiment_metrics": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/experiment_metrics/part-*.parquet",
+      "primary_key": [
+        "experiment_id",
+        "metric_name",
+        "stratum"
+      ],
+      "columns": [
+        {
+          "name": "experiment_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "metric_name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "stratum",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "ci_low",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "ci_high",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "n_queries",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "evidence_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "metric_scope",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "contract",
+            "dev",
+            "holdout",
+            "public_lb",
+            "private_lb",
+            "runtime",
+            "coverage"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "experiment_id"
+          ],
+          "table": "experiment_runs",
+          "target_columns": [
+            "experiment_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "809a892cec279069f21ac7edb3a2ecaac9cf76d208421c19deb11454d7bfb30e"
+    },
+    "agent_events": {
+      "domain": "control",
+      "format": "parquet",
+      "path": "data/agent_events/part-*.parquet",
+      "primary_key": [
+        "event_id"
+      ],
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "bus_topic",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "bus_offset",
+          "type": "int64",
+          "nullable": false
+        },
+        {
+          "name": "agent",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "task_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "issue_id",
+          "type": "uint32",
+          "nullable": true
+        },
+        {
+          "name": "event_utc",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "payload_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "b427ccc0609242a0b7857b2d71a8c64e32852cd9e307432442b09ffb83bba4b4"
+    },
+    "query_registry": {
+      "domain": "M1",
+      "format": "parquet",
+      "path": "data/query_registry/part-*.parquet",
+      "primary_key": [
+        "query_id"
+      ],
+      "columns": [
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "competition_molecule_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "partition",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "train",
+            "execution_only_test",
+            "hidden_test"
+          ]
+        },
+        {
+          "name": "query_group_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "2d49b831db066b4a84fbc956aaf2003e909b7444e56222e6b8fe1fa6742a679f"
+    },
+    "spectra_clean": {
+      "domain": "M1",
+      "format": "parquet",
+      "path": "data/spectra_clean/part-*.parquet",
+      "primary_key": [
+        "spectrum_id",
+        "preprocess_id"
+      ],
+      "columns": [
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "precursor_mz",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "ion_charge",
+          "type": "int16",
+          "nullable": true
+        },
+        {
+          "name": "polarity",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ]
+        },
+        {
+          "name": "adduct_raw",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_raw",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_values",
+          "type": "list<float64>",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_unit",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "eV",
+            "NCE",
+            "percent",
+            "stepped_eV",
+            "unknown"
+          ]
+        },
+        {
+          "name": "instrument_raw",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "instrument_family",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "mzs",
+          "type": "list<float64>",
+          "nullable": false
+        },
+        {
+          "name": "intensities",
+          "type": "list<float32>",
+          "nullable": false
+        },
+        {
+          "name": "retention_time_seconds",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "peak_count",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "quality_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "ok",
+            "empty",
+            "invalid",
+            "out_of_domain"
+          ]
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "query_id"
+          ],
+          "table": "query_registry",
+          "target_columns": [
+            "query_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_record_id"
+          ],
+          "table": "source_records",
+          "target_columns": [
+            "source_record_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "cef1c58bcbde2647204119fde5ce3c6fdfbe96853bcf9b648ec5e12f6f443580"
+    },
+    "adduct_hypotheses": {
+      "domain": "M1",
+      "format": "parquet",
+      "path": "data/adduct_hypotheses/part-*.parquet",
+      "primary_key": [
+        "hypothesis_id"
+      ],
+      "columns": [
+        {
+          "name": "hypothesis_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "adduct",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "multiplicity",
+          "type": "uint8",
+          "nullable": false
+        },
+        {
+          "name": "delta_mass_da",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "neutral_mass_da",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "ppm_tolerance",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "formula_hypothesis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "hypothesis_origin",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "5be8ee06a3f6bfaf71fb4ae5f9e4cfe7fa0dc50f784fd1051ee0ed41a3af6643"
+    },
+    "query_labels": {
+      "domain": "training",
+      "format": "parquet",
+      "path": "data/query_labels/part-*.parquet",
+      "primary_key": [
+        "query_id",
+        "label_policy_id"
+      ],
+      "columns": [
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "label_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "truth_structure_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "truth_metric_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "alias_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "label_level",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "connectivity",
+            "full_structure_verified",
+            "partial",
+            "unknown"
+          ]
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "query_id"
+          ],
+          "table": "query_registry",
+          "target_columns": [
+            "query_id"
+          ]
+        },
+        {
+          "columns": [
+            "truth_structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "training_only",
+      "schema_sha256": "3ad72c2d41614a886f76010db46fc03785dbe7a40b427fee1c639bbb8454fc87"
+    },
+    "molecule_registry": {
+      "domain": "M2",
+      "format": "parquet",
+      "path": "data/molecule_registry/part-*.parquet",
+      "primary_key": [
+        "molecule_id"
+      ],
+      "columns": [
+        {
+          "name": "molecule_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "entity_resolution_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preferred_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "biological_entity_evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "identity_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "biological_entity_evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "abcfa05290be856e15a211bfd3d0feddfa698fc0041d0322cf2175cb3fe87859"
+    },
+    "chemical_structure": {
+      "domain": "M2",
+      "format": "parquet",
+      "path": "data/chemical_structure/part-*.parquet",
+      "primary_key": [
+        "structure_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "molecule_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_smiles",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "isomeric_smiles",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "cxsmiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "enhanced_stereo_json",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "full_inchikey",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "inchi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "exact_mass_da",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "formal_charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "component_count",
+          "type": "uint16",
+          "nullable": false
+        },
+        {
+          "name": "atom_count",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "atom_order_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "isotope_atom_count",
+          "type": "uint16",
+          "nullable": false
+        },
+        {
+          "name": "stereo_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "complete",
+            "partial",
+            "unspecified",
+            "relative_only",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        {
+          "name": "structure_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "metric_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_policy_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "molecule_id"
+          ],
+          "table": "molecule_registry",
+          "target_columns": [
+            "molecule_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "acb18874f8db8f5c31cc72520921051fb9b7f2f334ccb7e8576fc70e411a5876"
+    },
+    "structure_connectivity": {
+      "domain": "M2",
+      "format": "parquet",
+      "path": "data/structure_connectivity/part-*.parquet",
+      "primary_key": [
+        "connectivity_id"
+      ],
+      "columns": [
+        {
+          "name": "connectivity_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "stereo_free_smiles",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "connectivity_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "0662a014ddec0d74b4960332a5d03373c474468027d6751827d8b6e899dcd48b"
+    },
+    "structure_connectivity_map": {
+      "domain": "M2",
+      "format": "parquet",
+      "path": "data/structure_connectivity_map/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "connectivity_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "connectivity_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "connectivity_id"
+          ],
+          "table": "structure_connectivity",
+          "target_columns": [
+            "connectivity_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "f378e14cb627c68cd665207f201cfed5a592aeb818f0a53fa0e14a8d5e07596c"
+    },
+    "source_structure_map": {
+      "domain": "M2",
+      "format": "parquet",
+      "path": "data/source_structure_map/part-*.parquet",
+      "primary_key": [
+        "source_record_id",
+        "structure_id"
+      ],
+      "columns": [
+        {
+          "name": "source_record_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_atom_to_canonical",
+          "type": "list<uint32>",
+          "nullable": true
+        },
+        {
+          "name": "mapping_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_level",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_record_id"
+          ],
+          "table": "source_records",
+          "target_columns": [
+            "source_record_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "2179cfb6909607a211b63cc8407f1b81a476597ca40cf5f83c9773e797cf0c05"
+    },
+    "structure_relations": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_relations/part-*.parquet",
+      "primary_key": [
+        "relation_id"
+      ],
+      "columns": [
+        {
+          "name": "relation_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id_a",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id_b",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "relation_type",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "constitutional",
+            "skeletal",
+            "positional",
+            "functional",
+            "ring_chain",
+            "tautomer",
+            "enantiomer",
+            "diastereomer",
+            "epimer",
+            "anomer",
+            "ez",
+            "atropisomer",
+            "protomer",
+            "isotopologue"
+          ]
+        },
+        {
+          "name": "same_formula",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "same_graph_state",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "same_stereo",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id_a"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id_b"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "80a309eda3a7213f2ec5b421fcb179139651b563b27c73e5f7eb05163cde2b3b"
+    },
+    "isomer_groups": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/isomer_groups/part-*.parquet",
+      "primary_key": [
+        "isomer_group_id"
+      ],
+      "columns": [
+        {
+          "name": "isomer_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "group_type",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "formula",
+            "connectivity",
+            "tautomer_family",
+            "stereo_family",
+            "scaffold"
+          ]
+        },
+        {
+          "name": "group_definition",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "cad0c3a9f0d5346f5094b14959bb5153242b191081c4870dbaa56758f780f92b"
+    },
+    "isomer_group_members": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/isomer_group_members/part-*.parquet",
+      "primary_key": [
+        "isomer_group_id",
+        "structure_id"
+      ],
+      "columns": [
+        {
+          "name": "isomer_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "isomer_group_id"
+          ],
+          "table": "isomer_groups",
+          "target_columns": [
+            "isomer_group_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "4d1bf6630358a52808096d69c3e750215942fca07838a155a2abc69a386ce2ab"
+    },
+    "structure_atoms": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_atoms/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "atom_index"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "atom_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "atomic_number",
+          "type": "uint8",
+          "nullable": false
+        },
+        {
+          "name": "isotope_mass_number",
+          "type": "uint16",
+          "nullable": false
+        },
+        {
+          "name": "formal_charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "aromatic",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "explicit_hydrogens",
+          "type": "uint8",
+          "nullable": false
+        },
+        {
+          "name": "chiral_tag",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "cip_label",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "bb7cfa1d89da2c89a4769a4362c6238db6a3be5227d0726562327a650d517263"
+    },
+    "structure_bonds": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_bonds/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "bond_index"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "bond_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "begin_atom_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "end_atom_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "bond_type",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "aromatic",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "stereo_tag",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "stereo_atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id",
+            "begin_atom_index"
+          ],
+          "table": "structure_atoms",
+          "target_columns": [
+            "structure_id",
+            "atom_index"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id",
+            "end_atom_index"
+          ],
+          "table": "structure_atoms",
+          "target_columns": [
+            "structure_id",
+            "atom_index"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "a16fe20314d2ce0eb2c000d4a5b3333094df26178619fa2fc299732e565012dc"
+    },
+    "structure_rings": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/structure_rings/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "ring_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "ring_id",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "aromatic",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "ring_system_id",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "ring_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "057213f0e4fe974008a464729fbce0184cd63548fa4c9d22d7a598b69a521df8"
+    },
+    "stereo_annotations": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/stereo_annotations/part-*.parquet",
+      "primary_key": [
+        "stereo_id"
+      ],
+      "columns": [
+        {
+          "name": "stereo_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "stereo_kind",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "atom_index",
+          "type": "uint32",
+          "nullable": true
+        },
+        {
+          "name": "bond_index",
+          "type": "uint32",
+          "nullable": true
+        },
+        {
+          "name": "configuration",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "assignment_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "assigned",
+            "relative",
+            "unspecified",
+            "unknown",
+            "inconsistent"
+          ]
+        },
+        {
+          "name": "stereo_group_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "a4e22b62a3038380a0604ecb9862c47be6b29c6e65d70583a22465a53114e938"
+    },
+    "stereo_groups": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/stereo_groups/part-*.parquet",
+      "primary_key": [
+        "stereo_group_id"
+      ],
+      "columns": [
+        {
+          "name": "stereo_group_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "group_type",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "absolute",
+            "and",
+            "or"
+          ]
+        },
+        {
+          "name": "atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "source_group_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "6dde844da8846142b84501e9fd54df22e92466a19116041f820eb2112e113bd4"
+    },
+    "chemical_scaffold": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/chemical_scaffold/part-*.parquet",
+      "primary_key": [
+        "scaffold_id"
+      ],
+      "columns": [
+        {
+          "name": "scaffold_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "scaffold_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "scaffold_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "scaffold_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "defined",
+            "acyclic",
+            "failed"
+          ]
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "8af91532e5337c39ea9914dba8f486daf7b6fc6f38e6365c269a5936b30cbf52"
+    },
+    "scaffold_matches": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/scaffold_matches/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "scaffold_id",
+        "match_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "scaffold_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "match_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "scaffold_id"
+          ],
+          "table": "chemical_scaffold",
+          "target_columns": [
+            "scaffold_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "08e8eab1a23c7fff19a154a3e72005fc590f28251fa3bf968082610be6fdfb1c"
+    },
+    "substructure_registry": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/substructure_registry/part-*.parquet",
+      "primary_key": [
+        "substructure_id"
+      ],
+      "columns": [
+        {
+          "name": "substructure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "smarts",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "substructure_kind",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "matching_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "source_id"
+          ],
+          "table": "source_registry",
+          "target_columns": [
+            "source_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "4e54988a24d44f6edfc0402da3d490e56f45faef2ee625296637b7de5aed9005"
+    },
+    "substructure_matches": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/substructure_matches/part-*.parquet",
+      "primary_key": [
+        "match_id"
+      ],
+      "columns": [
+        {
+          "name": "match_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "substructure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "bond_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "attachment_atom_indices",
+          "type": "list<uint32>",
+          "nullable": false
+        },
+        {
+          "name": "stereo_match_required",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "confidence",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "substructure_id"
+          ],
+          "table": "substructure_registry",
+          "target_columns": [
+            "substructure_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "deaa988501cfa4705d2e6c5ead68a815c8bebdc56331641b4b830686f600c761"
+    },
+    "conformer_registry": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/conformer_registry/part-*.parquet",
+      "primary_key": [
+        "conformer_id"
+      ],
+      "columns": [
+        {
+          "name": "conformer_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "coordinates_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "array_row_offset",
+          "type": "uint64",
+          "nullable": false
+        },
+        {
+          "name": "atom_count",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "atom_order_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "method_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "random_seed",
+          "type": "uint64",
+          "nullable": false
+        },
+        {
+          "name": "total_energy",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "relative_energy",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "energy_unit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "multiplicity",
+          "type": "uint16",
+          "nullable": false
+        },
+        {
+          "name": "energy_comparison_group_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "stereo_preserved",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "optimization_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "coordinates_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "b795acde323fdf57acb714d3592e1d9cc5a3a3dea6385bbda623fecc35857016"
+    },
+    "fragment_registry": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/fragment_registry/part-*.parquet",
+      "primary_key": [
+        "fragment_id"
+      ],
+      "columns": [
+        {
+          "name": "fragment_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "fragment_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "ion_charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "exact_mz",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "isotope_spec",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "identity_kind",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "formula_only",
+            "specified_graph"
+          ]
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "969cd45808e00cd1e9d8559556dc60dc1016a963ca155a24a840d762cae93896"
+    },
+    "fragment_structure_map": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/fragment_structure_map/part-*.parquet",
+      "primary_key": [
+        "fragment_map_id"
+      ],
+      "columns": [
+        {
+          "name": "fragment_map_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "fragment_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_atom_indices",
+          "type": "list<uint32>",
+          "nullable": true
+        },
+        {
+          "name": "broken_bond_indices",
+          "type": "list<uint32>",
+          "nullable": true
+        },
+        {
+          "name": "hydrogen_transfer",
+          "type": "int16",
+          "nullable": true
+        },
+        {
+          "name": "method_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "fragment_id"
+          ],
+          "table": "fragment_registry",
+          "target_columns": [
+            "fragment_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "6165693da6a9831fa73868be94cfcde9496db1ad2b43baa06e8f6fde73641835"
+    },
+    "peak_fragment_matches": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/peak_fragment_matches/part-*.parquet",
+      "primary_key": [
+        "peak_match_id"
+      ],
+      "columns": [
+        {
+          "name": "peak_match_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "peak_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "fragment_map_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "mass_error_ppm",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "assignment_weight",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "evidence_level",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "fragment_map_id"
+          ],
+          "table": "fragment_structure_map",
+          "target_columns": [
+            "fragment_map_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "1235a53c13e4ac4bd02b2fe324d03bf06975ac37d0ca5f77396680b1deadea8a"
+    },
+    "neutral_loss_matches": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/neutral_loss_matches/part-*.parquet",
+      "primary_key": [
+        "loss_match_id"
+      ],
+      "columns": [
+        {
+          "name": "loss_match_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_peak_index",
+          "type": "uint32",
+          "nullable": true
+        },
+        {
+          "name": "child_peak_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "loss_formula",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "loss_mass_da",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "method_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_level",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "2aa8ebcc321fa3e3baf6be9c99c36bc78f3ab7cda0524cdc221c9b24173833e1"
+    },
+    "bond_features": {
+      "domain": "chemistry",
+      "format": "parquet",
+      "path": "data/bond_features/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "bond_index",
+        "feature_definition_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "bond_index",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "cleavage_score",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "bond_energy",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "energy_unit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ion_charge",
+          "type": "int16",
+          "nullable": true
+        },
+        {
+          "name": "method_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id",
+            "bond_index"
+          ],
+          "table": "structure_bonds",
+          "target_columns": [
+            "structure_id",
+            "bond_index"
+          ]
+        },
+        {
+          "columns": [
+            "feature_definition_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "c5991d8ba6833768526ab310ef068c0b6b3af3d0f883344e085a1ca4f8c50571"
+    },
+    "fingerprints_sparse": {
+      "domain": "M3",
+      "format": "parquet",
+      "path": "data/fingerprints_sparse/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "feature_definition_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "packed_bits",
+          "type": "binary",
+          "nullable": false
+        },
+        {
+          "name": "bit_count",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "on_bit_count",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "feature_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "feature_definition_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "e2fd78670cb1fe9afa75b082bb148b452473a99b022abad1e6ec8952c4eb2328"
+    },
+    "descriptor_vectors": {
+      "domain": "M3",
+      "format": "parquet",
+      "path": "data/descriptor_vectors/part-*.parquet",
+      "primary_key": [
+        "structure_id",
+        "feature_definition_id"
+      ],
+      "columns": [
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "values",
+          "type": "list<float32>",
+          "nullable": false
+        },
+        {
+          "name": "missing_mask",
+          "type": "binary",
+          "nullable": false
+        },
+        {
+          "name": "feature_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "feature_definition_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "4e56c09d9f269b1f2b1c2757e6cff82568ffc1e40312b21669b6c996983964ac"
+    },
+    "taxonomy_registry": {
+      "domain": "M4",
+      "format": "parquet",
+      "path": "data/taxonomy_registry/part-*.parquet",
+      "primary_key": [
+        "taxonomy_id"
+      ],
+      "columns": [
+        {
+          "name": "taxonomy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "namespace",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "rank",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "parent_taxonomy_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "parent_taxonomy_id"
+          ],
+          "table": "taxonomy_registry",
+          "target_columns": [
+            "taxonomy_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_id"
+          ],
+          "table": "source_registry",
+          "target_columns": [
+            "source_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "c37d590a396b41e7bd86892c3009c28774d0be5a835fc49cdffed2b195b6910c"
+    },
+    "taxonomy_features": {
+      "domain": "M4",
+      "format": "parquet",
+      "path": "data/taxonomy_features/part-*.parquet",
+      "primary_key": [
+        "annotation_id"
+      ],
+      "columns": [
+        {
+          "name": "annotation_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "taxonomy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "annotation_type",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_record_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_definition_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "annotation_weight",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "taxonomy_id"
+          ],
+          "table": "taxonomy_registry",
+          "target_columns": [
+            "taxonomy_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_record_id"
+          ],
+          "table": "source_records",
+          "target_columns": [
+            "source_record_id"
+          ]
+        },
+        {
+          "columns": [
+            "feature_definition_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "530193bda63ca3d9c5c6275d53e95fb29c196ba90117d76743f44bd785ca1d0c"
+    },
+    "ultrams_embeddings": {
+      "domain": "M5",
+      "format": "parquet",
+      "path": "data/ultrams_embeddings/part-*.parquet",
+      "primary_key": [
+        "spectrum_id",
+        "preprocess_id",
+        "model_id"
+      ],
+      "columns": [
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "array_artifact_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "array_row_index",
+          "type": "uint64",
+          "nullable": true
+        },
+        {
+          "name": "embedding_dimension",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "vector_dtype",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "float16_le",
+            "float32_le"
+          ]
+        },
+        {
+          "name": "normalization",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "l2",
+            "none"
+          ]
+        },
+        {
+          "name": "embedding_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "ok",
+            "missing",
+            "failed",
+            "out_of_domain"
+          ]
+        },
+        {
+          "name": "failure_reason",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "array_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "fc039f5e5b761874c1d14e38b6ceadc92d6ae3b264d2771062354051e667e1c2"
+    },
+    "dreamms_embeddings": {
+      "domain": "M6",
+      "format": "parquet",
+      "path": "data/dreamms_embeddings/part-*.parquet",
+      "primary_key": [
+        "spectrum_id",
+        "preprocess_id",
+        "model_id"
+      ],
+      "columns": [
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "array_artifact_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "array_row_index",
+          "type": "uint64",
+          "nullable": true
+        },
+        {
+          "name": "embedding_dimension",
+          "type": "uint32",
+          "nullable": false
+        },
+        {
+          "name": "vector_dtype",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "float16_le",
+            "float32_le"
+          ]
+        },
+        {
+          "name": "normalization",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "l2",
+            "none"
+          ]
+        },
+        {
+          "name": "embedding_status",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "ok",
+            "missing",
+            "failed",
+            "out_of_domain"
+          ]
+        },
+        {
+          "name": "failure_reason",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "array_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "ce282cb2848a4b7bf2c21a5d99b54df7c38da91c7b3418d306c52a64fe4ad68d"
+    },
+    "candidate_sets": {
+      "domain": "ranking",
+      "format": "parquet",
+      "path": "data/candidate_sets/part-*.parquet",
+      "primary_key": [
+        "candidate_set_id"
+      ],
+      "columns": [
+        {
+          "name": "candidate_set_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "generation_config_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "source_release_ids",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "query_universe_sha256",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "protocol_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "580cc189bd2456a6a356ea8696f02551773344629e95a27cca9a5854ecec6543"
+    },
+    "candidate_generation": {
+      "domain": "ranking",
+      "format": "parquet",
+      "path": "data/candidate_generation/part-*.parquet",
+      "primary_key": [
+        "candidate_id"
+      ],
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "candidate_set_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "spectrum_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "preprocess_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "hypothesis_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "generation_route",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "verified_library_reference",
+            "library_proposal",
+            "formula_catalogue",
+            "analogue_graph_edit",
+            "fragment_graph_construction"
+          ]
+        },
+        {
+          "name": "proposal_evidence_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "candidate_set_id"
+          ],
+          "table": "candidate_sets",
+          "target_columns": [
+            "candidate_set_id"
+          ]
+        },
+        {
+          "columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ],
+          "table": "spectra_clean",
+          "target_columns": [
+            "spectrum_id",
+            "preprocess_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "hypothesis_id"
+          ],
+          "table": "adduct_hypotheses",
+          "target_columns": [
+            "hypothesis_id"
+          ]
+        },
+        {
+          "columns": [
+            "proposal_evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "1cb625c5a1ad8309921f8d6a4997982b2fc608d8fc9600f90163d1c77acdccc8"
+    },
+    "candidate_matrix": {
+      "domain": "ranking",
+      "format": "parquet",
+      "path": "data/candidate_matrix/part-*.parquet",
+      "primary_key": [
+        "candidate_id",
+        "feature_recipe_id"
+      ],
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "feature_recipe_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "mass_error_ppm",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "formula_agreement",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "fp_similarity",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "chiral_fp_similarity",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "ultrams_similarity",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "dreamms_similarity",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "fragment_coverage",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "neutral_loss_score",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "taxonomy_prior",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "relative_energy",
+          "type": "float64",
+          "nullable": true
+        },
+        {
+          "name": "features",
+          "type": "list<float32>",
+          "nullable": false
+        },
+        {
+          "name": "missing_mask",
+          "type": "binary",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "candidate_id"
+          ],
+          "table": "candidate_generation",
+          "target_columns": [
+            "candidate_id"
+          ]
+        },
+        {
+          "columns": [
+            "feature_recipe_id"
+          ],
+          "table": "feature_definitions",
+          "target_columns": [
+            "feature_definition_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "2a8911b1e736fe34a4fa53af59a40652fe2d3955a5b6dbdf5a6d87caf5d83455"
+    },
+    "ranking_labels": {
+      "domain": "training",
+      "format": "parquet",
+      "path": "data/ranking_labels/part-*.parquet",
+      "primary_key": [
+        "candidate_id",
+        "label_policy_id"
+      ],
+      "columns": [
+        {
+          "name": "candidate_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "label_policy_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "relevance",
+          "type": "int8",
+          "nullable": true
+        },
+        {
+          "name": "connectivity_match",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "full_structure_match",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "split_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "candidate_id"
+          ],
+          "table": "candidate_generation",
+          "target_columns": [
+            "candidate_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "training_only",
+      "schema_sha256": "32672985dc3b8732b75f76801ca8898806e18c3bfc5706a03c281330bf5c93f4"
+    },
+    "forward_predictions": {
+      "domain": "models",
+      "format": "parquet",
+      "path": "data/forward_predictions/part-*.parquet",
+      "primary_key": [
+        "prediction_id"
+      ],
+      "columns": [
+        {
+          "name": "prediction_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "adduct",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "ion_charge",
+          "type": "int16",
+          "nullable": false
+        },
+        {
+          "name": "collision_energy",
+          "type": "float64",
+          "nullable": false
+        },
+        {
+          "name": "collision_energy_unit",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "instrument_assumption",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "mzs",
+          "type": "list<float64>",
+          "nullable": false
+        },
+        {
+          "name": "intensities",
+          "type": "list<float32>",
+          "nullable": false
+        },
+        {
+          "name": "prediction_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "failure_reason",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "fa6a07450eb62ca2767f54b486ea22b946135817201248b96d2d0b7791fd9935"
+    },
+    "ranking_predictions": {
+      "domain": "models",
+      "format": "parquet",
+      "path": "data/ranking_predictions/part-*.parquet",
+      "primary_key": [
+        "scoring_run_id",
+        "candidate_id"
+      ],
+      "columns": [
+        {
+          "name": "scoring_run_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "candidate_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "model_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "score",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "prediction_status",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "candidate_id"
+          ],
+          "table": "candidate_generation",
+          "target_columns": [
+            "candidate_id"
+          ]
+        },
+        {
+          "columns": [
+            "model_id"
+          ],
+          "table": "model_registry",
+          "target_columns": [
+            "model_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "adc2cab665345f93e88f21ae5dd12314d9b979c0fd3565aaf559a6b01be2e0fd"
+    },
+    "identification_assertions": {
+      "domain": "models",
+      "format": "parquet",
+      "path": "data/identification_assertions/part-*.parquet",
+      "primary_key": [
+        "identification_id"
+      ],
+      "columns": [
+        {
+          "name": "identification_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "structure_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "identification_level",
+          "type": "string",
+          "nullable": false,
+          "enum": [
+            "unassigned",
+            "class",
+            "partial",
+            "connectivity",
+            "full_structure_verified"
+          ]
+        },
+        {
+          "name": "route_class",
+          "type": "int8",
+          "nullable": false,
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "evidence_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "calibrated_probability",
+          "type": "float32",
+          "nullable": true
+        },
+        {
+          "name": "ambiguity_structure_ids",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "query_id"
+          ],
+          "table": "query_registry",
+          "target_columns": [
+            "query_id"
+          ]
+        },
+        {
+          "columns": [
+            "structure_id"
+          ],
+          "table": "chemical_structure",
+          "target_columns": [
+            "structure_id"
+          ]
+        },
+        {
+          "columns": [
+            "evidence_id"
+          ],
+          "table": "evidence_assertions",
+          "target_columns": [
+            "evidence_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "f2f090c5ba9c5be1492c4f06264a0708ca481b3bb8f20cb29cb2e08b506f24cd"
+    },
+    "submission_rows": {
+      "domain": "release",
+      "format": "parquet",
+      "path": "data/submission_rows/part-*.parquet",
+      "primary_key": [
+        "submission_id",
+        "query_id"
+      ],
+      "columns": [
+        {
+          "name": "submission_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "competition_molecule_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "ranked_structure_ids",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "ranked_metric_keys",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "ranked_smiles",
+          "type": "list<string>",
+          "nullable": false
+        },
+        {
+          "name": "csv_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "audit_artifact_id",
+          "type": "string",
+          "nullable": false
+        },
+        {
+          "name": "lineage_id",
+          "type": "string",
+          "nullable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "query_id"
+          ],
+          "table": "query_registry",
+          "target_columns": [
+            "query_id"
+          ]
+        },
+        {
+          "columns": [
+            "csv_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "audit_artifact_id"
+          ],
+          "table": "artifacts",
+          "target_columns": [
+            "artifact_id"
+          ]
+        },
+        {
+          "columns": [
+            "lineage_id"
+          ],
+          "table": "lineage_runs",
+          "target_columns": [
+            "lineage_id"
+          ]
+        }
+      ],
+      "access": "feature_or_control",
+      "schema_sha256": "003b5938575db4b918c1af780673701b4789a4adcbbdf020219e67c74be77d13"
+    }
+  },
+  "id_rules": {
+    "encoding": "UTF-8 canonical JSON [namespace,payload], sort_keys=true, ensure_ascii=false, separators comma/colon, allow_nan=false; SHA-256 lowercase hex",
+    "artifact_id": "SHA-256 of exact file bytes; locations/releases/runs are separate many-to-many relations",
+    "query_id": "H(query/v1,[source file SHA-256,raw competition molecule_id]); never an identity key",
+    "spectrum_id": "H(spectrum/v1,[source file SHA-256,raw acquisition record ID or immutable row ordinal])",
+    "structure_id": "H(structure/v1,[structure policy ID,canonical isomeric SMILES,canonical enhanced-stereo group JSON]); preserve isotope/charge/tautomer graph state",
+    "molecule_id": "Curated entity ID only when evidenced; conservative unresolved entity H(entity/v1,structure_id), not an automatic IK14 family",
+    "connectivity_id": "H(connectivity/v1,[policy ID,canonical stereo-free graph SMILES]); retain charge/isotopes/bond orders, no tautomer collapse",
+    "source_record_id": "H(source-record/v1,[source revision ID,source artifact SHA,upstream ID or row ordinal,raw record SHA])",
+    "candidate_id": "H(candidate/v1,[candidate_set_id,spectrum_id,preprocess_id,structure_id]); adduct/routes live in candidate_hypotheses",
+    "model_id": "H(model/v1,[weights SHA,configuration SHA,feature definition ID,source revision])",
+    "lineage_id": "H(lineage/v1,[run configuration SHA,code SHA,environment SHA,machine ID,start UTC]); different executions have different lineage",
+    "policy_ids": "Hash exact algorithm/rule/config bytes and tool versions; friendly names never stand in for version-bound identities"
+  },
+  "embedding_profiles": {
+    "M5_current": {
+      "family": "UltraMS-Unsupervised",
+      "dimension": 1024,
+      "source_revision": "ecf8d5280f63cf068f8bd938761ab45d860b4e99",
+      "weights_sha256": "33fee6cde5e9847b011cb0ff1ca7c3c621db95990c0b2730597f6f434e795d36",
+      "existing_layout": "row-aligned fp16 NPY + OK mask; explicit source-file row-map migration required"
+    },
+    "M6_current": {
+      "family": "DreaMS",
+      "dimension": 1024,
+      "source_revision": "c81a62766b10dd1d39fcda3edec5ef88623e5f6b",
+      "weights_sha256": "df69866990b194b27d5497e440f87f6ceca568ee512e7c22cb1f278721376f0c",
+      "domain": "current adapter: [M+H]+ and 0 < precursor m/z <= 1000",
+      "existing_layout": "ED/OKD/DONED row-aligned shards; invalid zeros are masked, not valid features"
+    },
+    "migration_rule": "Each model/precision/preprocessing profile has a distinct ID. New M5/M6 models must declare their own dimension; never inherit a previous checkpoint result."
+  },
+  "chemical_invariants": [
+    "Original SMILES is immutable; isomeric SMILES alone does not encode every enhanced/relative stereo group. Preserve CXSMILES and explicit stereo-group mapping.",
+    "Atom/bond/ring/substructure/fragment/conformer indices refer to the canonical graph atom order identified by atom_order_sha256, never implicit source order.",
+    "Tautomers, protomers and isotopologues have explicit graph-state records; conformers share a graph state and reference separate coordinates.",
+    "Isotopologues are not ordinary constitutional isomers. Solution protomers and mass-spectral adduct hypotheses are different entities.",
+    "Scaffold/substructure policies are versioned; NP chemical classes are multilabel. Missing annotations are unknown, not negative.",
+    "No all-pairs isomer expansion. Use formula/stereo/tautomer/scaffold groups and materialize only evidenced or evaluated hard-negative relations.",
+    "Compare energies only within matched composition, charge, multiplicity, method and condition groups; geometry minimization is not a stability certificate.",
+    "Achiral MS/MS alone does not establish absolute enantiomer identity; preserve ambiguity and require orthogonal evidence for full_structure_verified.",
+    "Official metric uses stereo removal on a copy, canonical tautomer then IK14 under RDKit 2026.03.3. Never overwrite source graph or deduplicate by metric before final output.",
+    "Class-1 verified reference identity requires source-linked evidence; mass/formula agreement or a near-match is a proposal, not proof."
+  ]
+}

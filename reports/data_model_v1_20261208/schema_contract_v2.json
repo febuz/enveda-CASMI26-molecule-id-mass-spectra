@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": {
+    "all_physical_table_schemas_roundtrip": true,
+    "all_dependencies_resolved": true,
+    "reject_duplicate_pk": true,
+    "reject_bad_fk": true,
+    "reject_bad_enum": true,
+    "reject_peak_count": true,
+    "reject_negative_peak": true,
+    "reject_fingerprint_popcount": true,
+    "reject_nonfinite": true,
+    "partial_explicitly_unresolved": true,
+    "full_rejects_missing_dependency": true,
+    "inference_rejects_label_tables": true,
+    "schema_hash_binding": true,
+    "file_hash_binding": true,
+    "no_pandas": true
+  },
+  "table_count": 64,
+  "column_count": 524,
+  "schema_sha256": "b60b7cca75337fa3c6fa3e45f4f53ef2e1c9984e980f98cac8dfad6f1eab1b6f",
+  "scope": "CPU physical schema/lineage/PK/FK contracts; not chemical or ranking performance"
+}
