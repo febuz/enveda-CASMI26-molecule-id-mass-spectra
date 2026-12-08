@@ -544,3 +544,30 @@ where the registered arms run, and adds one seed member. Everything not mentione
   three-model ensemble is chosen over a two-model one only if it is higher on ALL by more than n_L.
 
 **Prior.** ens3_l2tims − ens_l2tims on ALL: 0 to +0.01.
+
+## Addendum: NVLink is GREEN, so the seeds run as L2 did (06:29 UTC 08-12 per date -u), before any of these arms trains or is read
+**Context.** develuse-d6 reported GREEN at 06:26 UTC after the power cycle:
+* both GPUs show Recovery Action None;
+* NVLink is 4/4 on both;
+* the NCCL all_reduce smoke runs at 43.8 GB/s;
+* there has been no Xid since boot.
+
+That restores the recipe L2 was trained with. This addendum replaces the allocation part of the previous addendum. The
+arms, the ens3 arm and the rules stay.
+
+**Seeds.**
+* **L2_s2** (seed 20261123), then **L2_s3** (seed 20261124). Each is identical to L2: two GPUs over NVLink, 2 × 192 =
+  global batch 384, `tb_train_ddp.py` with resume per epoch. Only `TB_L_SEED` differs.
+* They run one after the other in the two-GPU lane. L2 took 4 h 41 m for 50 holdout and 46 refit epochs.
+* `TB_L_SINGLE` is not used. Being exactly L2's recipe makes them true seed members.
+
+**Fine-tunes and reads.**
+* L2_s2_tims, L2_s3_tims and the reads run on the A6000 while the next DDP job runs. The A6000 has spare capacity, because
+  the A5000 paces each DDP step.
+* Fine-tunes run under `timeout` at 2 × their measured time.
+
+**Fallback.** If a GPU faults during a DDP run, the stopped seed is not resumed on one GPU. The world size would change.
+The 05:14 single-GPU plan on the A6000 applies for L2_s2. L2_s3 is then dropped.
+
+**Cut-off for ens3_l2tims.** 09-12 12:00 UTC, the latest decision that can still feed TB-ours2 (deploy and review time
+before its slot). This replaces "10-12 00:00".
