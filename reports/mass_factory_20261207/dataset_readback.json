@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checks": {
+    "rows_10000": true,
+    "no_source_row_duplicates": true,
+    "no_failed_rows": true,
+    "full_representation_count": true,
+    "metric_deferred": true,
+    "fp_lengths": true,
+    "candidate_structure_fk": true,
+    "candidate_query_fk": true
+  },
+  "files_verified": 48,
+  "dataset": "develuse/casmi26-mass-factory-stereo-pilot",
+  "rows": 10000,
+  "query_rows": 26,
+  "candidate_rows": 16,
+  "scope": "Kaggle CPU byte readback/PK/FK/structure checks; no ranking result"
+}

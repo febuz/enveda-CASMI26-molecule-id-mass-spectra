@@ -108,12 +108,14 @@ async def knowledge_query(root,text,top_k=8):
         for item in matches:
             name=item.get('entity_name')
             node=await rag.chunk_entity_relation_graph.get_node(name)
-            results.append({'entity_name':name,'retrieval_score':item.get('distance'),
+            value=item.get('distance')
+            results.append({'entity_name':name,'retrieval_score':float(value) if value is not None else None,
                             'description':node.get('description') if node else None,
                             'source_ids':node.get('source_id') if node else None,
                             'file_path':node.get('file_path') if node else None})
     finally:await rag.finalize_storages()
     print(json.dumps({'query':text,'fingerprint':current['fingerprint'],'results':results,
+                      'query_code_sha256':knowledge_digest(__file__),
                       'llm_calls':0,'scope':'retrieved claims; inspect evidence_level and original artefacts'},indent=2),flush=True)
 
 

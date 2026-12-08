@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0.0",
+  "schema_sha256": "b60b7cca75337fa3c6fa3e45f4f53ef2e1c9984e980f98cac8dfad6f1eab1b6f",
+  "packages": {
+    "M1": {
+      "dataset_slug": "develuse/casmi26-m1-spectra-clean-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "query_registry",
+        "spectra_clean",
+        "adduct_hypotheses"
+      ],
+      "required_dependencies": [
+        "control"
+      ],
+      "array_files": null
+    },
+    "M2": {
+      "dataset_slug": "develuse/casmi26-m2-molecule-registry-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "structure_tautomer",
+        "structure_protomer",
+        "structure_isotope",
+        "molecule_registry",
+        "chemical_structure",
+        "structure_connectivity",
+        "structure_connectivity_map",
+        "source_structure_map",
+        "structure_relations",
+        "isomer_groups",
+        "isomer_group_members",
+        "structure_atoms",
+        "structure_bonds",
+        "structure_rings",
+        "stereo_annotations",
+        "stereo_groups",
+        "chemical_scaffold",
+        "scaffold_matches",
+        "substructure_registry",
+        "substructure_matches",
+        "conformer_registry",
+        "fragment_registry",
+        "fragment_structure_map",
+        "peak_fragment_matches",
+        "neutral_loss_matches",
+        "bond_features"
+      ],
+      "required_dependencies": [
+        "control"
+      ],
+      "array_files": "coordinates/part-*.npy optional"
+    },
+    "M3": {
+      "dataset_slug": "develuse/casmi26-m3-fingerprints-sparse-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "fingerprints_sparse",
+        "descriptor_vectors"
+      ],
+      "required_dependencies": [
+        "control",
+        "M2"
+      ],
+      "array_files": null
+    },
+    "M4": {
+      "dataset_slug": "develuse/casmi26-m4-taxonomy-features-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "taxonomy_registry",
+        "taxonomy_features"
+      ],
+      "required_dependencies": [
+        "control",
+        "M2"
+      ],
+      "array_files": null
+    },
+    "M5": {
+      "dataset_slug": "develuse/casmi26-m5-ultrams-embeddings-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "ultrams_embeddings"
+      ],
+      "required_dependencies": [
+        "control",
+        "M1"
+      ],
+      "array_files": "arrays/part-*.npy"
+    },
+    "M6": {
+      "dataset_slug": "develuse/casmi26-m6-dreamms-embeddings-v1",
+      "publication_status": "planned_not_published",
+      "tables": [
+        "dreamms_embeddings"
+      ],
+      "required_dependencies": [
+        "control",
+        "M1"
+      ],
+      "array_files": "arrays/part-*.npy"
+    },
+    "control": {
+      "tables": [
+        "artifact_locations",
+        "release_artifacts",
+        "lineage_outputs",
+        "source_registry",
+        "source_records",
+        "dataset_releases",
+        "artifacts",
+        "lineage_runs",
+        "lineage_inputs",
+        "feature_definitions",
+        "exposure_edges",
+        "evidence_assertions",
+        "experiment_runs",
+        "experiment_metrics",
+        "agent_events",
+        "model_registry"
+      ],
+      "required_dependencies": [],
+      "publication_status": "planned_not_published"
+    },
+    "training": {
+      "tables": [
+        "split_membership",
+        "identity_aliases",
+        "query_labels",
+        "ranking_labels"
+      ],
+      "required_dependencies": [
+        "control",
+        "M1",
+        "M2"
+      ],
+      "publication_status": "planned_not_published"
+    },
+    "ranking": {
+      "tables": [
+        "candidate_hypotheses",
+        "candidate_sets",
+        "candidate_generation",
+        "candidate_matrix"
+      ],
+      "required_dependencies": [
+        "control",
+        "M1",
+        "M2"
+      ],
+      "publication_status": "planned_not_published"
+    },
+    "model_outputs": {
+      "tables": [
+        "query_candidate_scores",
+        "forward_predictions",
+        "ranking_predictions",
+        "identification_assertions",
+        "submission_rows"
+      ],
+      "required_dependencies": [
+        "control",
+        "M1",
+        "M2",
+        "ranking"
+      ],
+      "publication_status": "planned_not_published"
+    },
+    "model_files": {
+      "tables": [],
+      "files": [
+        "weights/*.safetensors or trusted *.pt",
+        "config/*.json",
+        "mappings/*.parquet"
+      ],
+      "required_dependencies": [
+        "control"
+      ],
+      "publication_status": "planned_not_published"
+    }
+  },
+  "dependency_rule": "Every consumed release is pinned by dataset slug, version, manifest SHA and exact file SHA. Optional feature packages are declared per recipe; missing features remain masked.",
+  "manifest_required_fields": [
+    "schema_version",
+    "schema_sha256",
+    "dataset_slug",
+    "dataset_version",
+    "code_commit",
+    "tables",
+    "files",
+    "dependencies",
+    "arrays"
+  ],
+  "array_descriptor_required_fields": [
+    "artifact_id",
+    "path",
+    "sha256",
+    "shape",
+    "dtype",
+    "normalization",
+    "model_id",
+    "preprocess_id",
+    "row_map_path",
+    "row_map_sha256"
+  ],
+  "producer_rules": [
+    "Arrow columns/order/nullability and table metadata must match schema.json.",
+    "No training-only tables are attached to an inference bundle.",
+    "No inference join on true query structure or InChIKey; spectrum/query IDs are handles only.",
+    "Different machines retain distinct lineage executions but share identity/preprocessing policies.",
+    "Raw, feature, labels, model weights and predictions are immutable separate artifacts."
+  ],
+  "actual_published_pilot": "develuse/casmi26-mass-factory-stereo-pilot/1; legacy pilot, not a complete M2 v1 release"
+}

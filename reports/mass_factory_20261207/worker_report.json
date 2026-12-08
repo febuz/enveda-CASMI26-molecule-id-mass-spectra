@@ -1,0 +1,37 @@
+{
+  "binding": {
+    "panel_sha256": "608780fb84100cc45aee86b18c3c95a21ce0bc7fe40a027b2bafe03059b6e739",
+    "source_sha256": "4ea853373aeb24fd954dc67976936a294a0b30f53243fabcecdf40f05b12a399",
+    "worker_sha256": "3c94a92270947a773db39c7cb3a17ad57a643452555a66b62f2cd9cbfd817d54",
+    "identity_sha256": "9759505f823c0fa61b0b793c5f6b06e62718c8c8ffe48288ba2260df86e564bf",
+    "workers": 1,
+    "worker_id": 0,
+    "shard_size": 250,
+    "rdkit": "2026.03.3",
+    "metric_mode": "deferred_to_evaluation_or_final_export",
+    "polars": "1.33.1",
+    "fingerprint_format": "RDKit BitVectToBinaryText, Morgan radius2 4096bits"
+  },
+  "rows": 10000,
+  "failed": 0,
+  "shards": 40,
+  "reused_shards": 0,
+  "new_rows": 10000,
+  "invocation_seconds": 158.47317124500114,
+  "new_structures_per_second": 63.10216373811248,
+  "descriptor_seconds": 155.64555387005385,
+  "write_hash_seconds": 2.6835260900115827,
+  "payload_bytes": 3866477,
+  "forward_spectra": 0,
+  "forward_status": "not_generated",
+  "stability_status": "not_measured",
+  "hardware": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_count": 96,
+    "affinity": [
+      25,
+      73
+    ]
+  },
+  "pandas_imported": false
+}
