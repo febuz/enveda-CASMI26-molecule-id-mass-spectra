@@ -35,6 +35,13 @@ NEW = {'[M-2H2O+H]+': H - 2 * H2O, '[M-H2O-H]-': -H - H2O}
 INSERT = ''.join(f"      '{a}': {d:.6f},   # Track B fix (Claude 07-12): competition spelling; was the +-proton fallback\n" for a, d in NEW.items())
 TEST_ADDUCTS = ['[M+H]+', '[M+NH4]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M+Na]+', '[M+K]+', '[M-H]-', '[M-H2O-H]-', '[M+CH2O2-H]-', '[M+Cl]-']
 SLUG, LABEL = 'casmi26-tb-fix-extlib', 'TB-fix-extlib'
+TITLE = 'CASMI26 TB Fix ExtLib'
+PREREG = 'PREREG_TRACKB.md addendum 0.60 route (13:59 UTC 07-12): TB-fix read as a bundle against base, +-0.005'
+PARENTS = {   # --parent (added 08-12 00:09 UTC, amendment "TB-fix parent"); 'base' is the default and rebuilds TB-fix unchanged
+    'base': (BASE, SLUG, LABEL, TITLE, PREREG),
+    '531': (HERE / 'kaggle' / 'casmi26-tb-531-sanpier-repro', 'casmi26-tb-531-fix-extlib', 'TB-531-fix-extlib', 'CASMI26 TB 531 Fix ExtLib',
+            'PREREG_TRACKB.md amendment TB-fix parent (00:09 UTC 08-12): TB-531-fix read against TB-531, +-0.005'),
+}
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
 git = lambda *a: subprocess.check_output(['git', *a], cwd=REPO, text=True)
@@ -52,6 +59,10 @@ def adduct_table(body):   # the ADDUCT_DELTA literal, parsed as data
 
 
 def main():
+    global BASE, SLUG, LABEL, TITLE, PREREG
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument('--parent', choices=sorted(PARENTS), default='base')
+    BASE, SLUG, LABEL, TITLE, PREREG = PARENTS[ap.parse_args().parent]
     assert abs(NEW['[M-2H2O+H]+'] - (-35.013854)) < 1e-9 and abs(NEW['[M-H2O-H]-'] - (-19.017841)) < 1e-9
     bman = json.loads((BASE / 'build_manifest.json').read_text()); raw = (BASE / 'notebook.ipynb').read_bytes()
     assert sha(raw) == bman['notebook_sha256'], 'base notebook changed since its build'
@@ -79,7 +90,7 @@ def main():
     assert rest_md == [s for i, s in enumerate(base_cells) if i not in (0, k17[0], aud[0])]
 
     meta = json.loads((BASE / 'kernel-metadata.json').read_text())
-    meta.update(id=f'develuse/{SLUG}', title='CASMI26 TB Fix ExtLib', is_private=True)
+    meta.update(id=f'develuse/{SLUG}', title=TITLE, is_private=True)
     reg = json.loads((BASE / 'source_registry.json').read_text())
     out = HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
     refs = meta['dataset_sources'] + meta['kernel_sources'] + ['competition:' + c for c in meta['competition_sources']]
@@ -104,7 +115,7 @@ def main():
         'trackb_cells': [{'index': i, 'id': c['id'], 'sha256': sha(src_of(c))} for i, c in enumerate(cells) if str(c.get('id', '')).startswith('tb-')],
         'source_policy_report': {k: pol_rep[k] for k in ('source_policy', 'registry_sha256')},
         'registry_sha256': sha((out / 'source_registry.json').read_bytes()),
-        'prereg': 'PREREG_TRACKB.md addendum 0.60 route (13:59 UTC 07-12): TB-fix read as a bundle against base, +-0.005',
+        'prereg': PREREG,
         'source_commit': git('rev-parse', 'HEAD').strip(), 'pushed': False, 'submitted': False,
     }
     (out / 'build_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

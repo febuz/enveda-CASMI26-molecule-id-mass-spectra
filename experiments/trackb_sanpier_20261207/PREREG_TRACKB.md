@@ -418,3 +418,14 @@ writer.
 * No weight or threshold retune.
 
 **GPU.** One T4 session is free (`casmi26-l1-ultrams-finetune-20261207` is running). TB-531 takes it before TB-fix.
+
+## Amendment TB-fix parent (00:09 UTC 08-12 per date -u), before any TB-531-fix build
+TB-fix (nb 32c61cb8, parent TB-base) was never pushed: no GPU session was free. It is superseded by **TB-531-fix**, which
+carries the same single fix, the ExtLib K17 adduct deltas for [M-2H2O+H]+ and [M-H2O-H]-, on the parent TB-531.
+* K17 is byte-identical between kozykappa v36 and sanpier v2, and `build_tb_fix.py --parent 531` asserts the same
+  decoded K17 sha.
+* Read against TB-531, with the same forecast and rule as TB-fix: −0.005 to +0.015, centre +0.003, decision ±0.005.
+* It is pushed on the next free T4 session and submitted after its own exact-SHA review. It does not wait for TB-531's
+  score.
+* If TB-531 fails its own reproduction check, TB-531-fix is not read as a fix effect.
+* TB-fix on TB-base is not pushed. It stays in git as the record of the earlier build.
