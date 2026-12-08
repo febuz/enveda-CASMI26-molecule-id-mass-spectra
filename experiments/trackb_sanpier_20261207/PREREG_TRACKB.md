@@ -523,3 +523,24 @@ APRIOR 99 s, NPX 80 s, Engine 1 27 s. That is about 3% of a 9-hour run; most of 
 molecules. Freezing these fits is CPU work. Each frozen model would be an uploaded intermediate artefact that needs its
 generation code (host ruling #2063), an inventory entry and a new review. It is parked until the TB-base v2 rerun time
 (submitted 22:57 UTC 07-12) shows whether runtime is binding.
+
+## Addendum: node2 restart, GPU allocation and a third L2 seed (06:20 UTC 08-12 per date -u), before any of these arms trains or is read
+**Context.** Owner, 08-12 about 06:15 UTC: node2 has been restarted; restart the trainings. This addendum changes only
+where the registered arms run, and adds one seed member. Everything not mentioned stays as in the addendum of 05:14 UTC.
+
+**Allocation**, valid only if both GPUs pass the step-0 health check of the GPU guard session (develuse-d6):
+* **A6000:** L2_s2 → L2_s2_tims, exactly as registered: one GPU, `TB_L_SINGLE=1`, global batch 384.
+* **A5000:** L2_s3 → L2_s3_tims.
+  * L2_s3 is the same recipe with training seed 20261124 (one GPU, `TB_L_SINGLE=1`, global batch 384).
+  * If batch 384 does not fit in the A5000's 24 GB, L2_s3 is not run. The recipe is not changed to make it fit.
+* **Reads** (ens_l2l first) run in a second lane on the A6000.
+* If the A5000 is not healthy, the 05:14 plan applies unchanged on the A6000 alone.
+
+**New arm.** ens3_l2tims = z-mean of L2_tims, L2_s2_tims and L2_s3_tims (best_validation_model.pt of each, extended read).
+
+**Rule** (extends the 05:14 rule, same noise band n_L):
+* ens3_l2tims competes only if L2_s3_tims exists by 10-12 00:00 UTC.
+* Among the candidates that beat L2_tims by more than n_L on T and on ALL, the one with the higher ALL wins. A
+  three-model ensemble is chosen over a two-model one only if it is higher on ALL by more than n_L.
+
+**Prior.** ens3_l2tims − ens_l2tims on ALL: 0 to +0.01.
