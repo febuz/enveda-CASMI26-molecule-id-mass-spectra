@@ -21,6 +21,25 @@ the four absent metric identities and the paired E0/E1U rank changes
 against the same case evidence. It links the review receipts and the
 resulting held-out test design.
 
+## Human review on Colab and Kaggle
+
+Open the private notebook with the corresponding account, run the cells,
+and select a class, rubric and case. The same 45 R3DEV examples are available
+on both platforms. Each class has 15 cases under each of five rubrics. Enter
+an alias and a verdict, then export at the end of the session. The CSV keeps
+the latest verdict per reviewer, case and rubric. The JSON keeps the full
+review history and the evidence hash. [Colab notebook](https://colab.research.google.com/drive/1auMa9bxJ3_LmfA0cznrBnh_-_PW286Zw) · [Kaggle notebook](https://www.kaggle.com/code/develuse/casmi26-menselijke-review-45-casussen)
+
+Kaggle attaches the private review dataset. Colab can run directly with the
+embedded evidence. To use the Drive archive, mount Drive before running the
+source cell or set `CASMI_REVIEW_BUNDLE` to the archive path. The source cell
+checks the content hash of each of the five files. Each review section links
+to the pinned evidence and its regeneration instructions. [Drive archive](https://drive.google.com/file/d/10IejaYkKAD5WqsmLSdlfKs0uY0Hz2yf5/view) · [Kaggle dataset](https://www.kaggle.com/datasets/develuse/casmi26-review-bronnen) · [Regeneration notebook](CASMI26_review_hergeneratie.ipynb)
+
+The recorded execution checks cover source hashes, case counts, outbound
+HTTPS and the review input and export workflow. The cases retain their
+original development replay scores. [Platform receipts](human_review_platforms_20261208.json)
+
 Review scope and original chapter hashes are in `review_coverage.json`.
 Counting uses whitespace-separated Dutch source words reviewed once, including
 the explicitly listed background chapters. English words and rewrites are
