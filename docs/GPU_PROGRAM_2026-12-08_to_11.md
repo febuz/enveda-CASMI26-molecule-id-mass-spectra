@@ -1,9 +1,9 @@
-# GPU training and fine-tune programme, 08-12 to 11-12 (Claude, 08-12 06:55 UTC)
+# GPU training and fine-tune programme, 08-12 to 11-12 (Claude, 08-12 06:35 UTC per node2 date -u)
 
 * **Status:** proposal for the team. node2 jobs are started per PREREG_TRACKB (addenda 4df7c5f, 25ec9a9, 6389240).
 * **Time basis:** UTC. Every estimate is a range from a measured run, and is re-posted after epoch 2 of every DDP job as
   measured epoch time × remaining epochs.
-* **T0:** GREEN from develuse-d6 at 06:26Z. The new jobs were queued at 06:50Z.
+* **T0:** GREEN from develuse-d6 at 06:26Z. The new jobs were queued at about 06:30Z. L2_s2 started at 06:32:35Z, and ens_l2l at 06:32:32Z.
 
 ## 1. Deadlines, planned backward
 | when | what | consequence for the GPUs |
@@ -33,25 +33,25 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
 **Two-GPU lane (gpu0d, NVLink)**
 | job | depends on | start | duration | end (range) | feeds |
 |---|---|---|---|---|---|
-| L2_s2 DDP, seed 20261123 (exact L2 recipe) | GREEN | 06:5x | 4 h 41 m measured (+0 to +25%) | **11:35 (11:30–12:45)** | ens_l2tims, ens3 |
-| L2_s3 DDP, seed 20261124 | L2_s2 | about 11:35 | as above | **16:20 (16:15–18:30)** | ens3 |
+| L2_s2 DDP, seed 20261123 (exact L2 recipe; at most 60 epochs, L2 stopped at 50) | GREEN | 06:32 | 4 h 41 m measured (+0 to +30%: CPU load, up to 10 extra epochs) | **11:15 (11:10–12:45)** | ens_l2tims, ens3 |
+| L2_s3 DDP, seed 20261124 | L2_s2 | about 11:15 | as above | **16:00 (15:55–18:30)** | ens3 |
 
 **A6000 lane a (gpu0): fine-tunes, each under timeout 7200 s**
 | job | depends on | start | duration | end (range) |
 |---|---|---|---|---|
-| L2_s2_tims | L2_s2 rc 0 | about 11:35 | 48 m alone; 50–80 m while sharing with the L2_s3 DDP | 12:45 (12:25–13:55) |
-| L2_s3_tims | L2_s3 rc 0 | about 16:20 | 48–80 m | 17:30 (17:10–19:50) |
+| L2_s2_tims | L2_s2 rc 0 | about 11:15 | 48 m alone; 50–80 m while sharing with the L2_s3 DDP | 12:25 (12:05–14:05) |
+| L2_s3_tims | L2_s3 rc 0 | about 16:00 | 48–80 m | 17:10 (16:45–19:50) |
 
 **A6000 lane b (gpu0b): reads, while the A5000 paces DDP**
 | job | depends on | start | duration | end (range) |
 |---|---|---|---|---|
-| ens_l2l (L2_tims + L_tims) | none | 06:5x | 55–90 m | 08:15 (07:50–08:25) |
-| read L2_s2_tims | its fine-tune holdout stage | about 12:20 | 30–47 m (+ sharing) | 13:05 |
-| ens_l2tims (L2_tims + L2_s2_tims) | that read | about 13:05 | 55–90 m | 14:00 (13:55–15:30) |
-| read L2_s3_tims | its fine-tune holdout stage | about 17:05 | 30–47 m | 17:50 |
-| ens3_l2tims (three models) | that read | about 17:50 | 60–100 m | **18:50 (18:45–21:30)** |
+| ens_l2l (L2_tims + L_tims) | none | 06:32 | 55–90 m | 07:45 (07:30–08:05) |
+| read L2_s2_tims | its fine-tune holdout stage | about 12:00 | 30–47 m (+ sharing) | 12:45 |
+| ens_l2tims (L2_tims + L2_s2_tims) | that read | about 12:45 | 55–90 m | 13:40 (13:35–15:30) |
+| read L2_s3_tims | its fine-tune holdout stage | about 16:45 | 30–47 m | 17:30 |
+| ens3_l2tims (three models) | that read | about 17:30 | 60–100 m | **18:30 (18:25–21:30)** |
 
-**Decision on the TB-ours2 scorer** (registered rule, extended read, noise band n_L): **08-12 about 19:00 (18:45–21:30).**
+**Decision on the TB-ours2 scorer** (registered rule, extended read, noise band n_L): **08-12 about 18:45 (18:30–21:30).**
 * That is ≥ 14 h before the 09-12 12:00 line.
 * The buffer covers one full DDP rerun if the A5000 faults.
 * If the A5000 faults, L2_s3 is dropped and L2_s2 follows the registered single-GPU route on the A6000 (about 6–7 h).
@@ -59,7 +59,7 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
 ## 4. Days 2–4: windows and options
 | window | A6000 | A5000 |
 |---|---|---|
-| 08-12 19:00 → 09-12 18:00 | **offered to zcode** (Gemini split #2082: DreaMS-v2, MIST, JESTR, Forward-Fragment); needs a PREREG entry and job files in a free lane | 08-12 16:20 → offered to zcode, or option O1 |
+| 08-12 18:45 → 09-12 18:00 | **offered to zcode** (Gemini split #2082: DreaMS-v2, MIST, JESTR, Forward-Fragment); needs a PREREG entry and job files in a free lane | 08-12 16:00 → offered to zcode, or option O1 |
 | if zcode has nothing queued by 08-12 20:00 | options O1–O3 below | idem |
 | 09-12 18:00 → 10-12 12:00 | confirmation reads only (TB-ours2 bundle check on the full set) | idem |
 | 11-12 | reproducibility reruns (below) | idem |
