@@ -1,0 +1,62 @@
+{
+  "groups": 3837,
+  "candidate_rows": 3083746,
+  "scored_rows": 48274,
+  "swaps": 263,
+  "threshold": 0.5,
+  "library_lock_dmax": 0.7,
+  "evidence_routes": {
+    "direct_witness_rank": {
+      "queries": 855,
+      "swaps": 58
+    },
+    "library_lock": {
+      "queries": 783,
+      "swaps": 0
+    },
+    "structure_rank": {
+      "queries": 2199,
+      "swaps": 205
+    }
+  },
+  "seconds": 1.8347,
+  "split_counts": {
+    "R3DEV": {
+      "queries": 750,
+      "swaps": 64
+    },
+    "R3TRAIN": {
+      "queries": 3087,
+      "swaps": 199
+    }
+  },
+  "model_sha256": "87e7d0fa1f1d9a949334de0153e7b5f0c2250298a7cdbb2a0a8531a8313d594e",
+  "source_panel_sha256": {
+    "p00.parquet": "6d4cdc4d4680a6b8fabd1ceabfbe0a67aca13908ad17bdf0040fc62b1982ca02",
+    "p01.parquet": "4c0aca1ed5e487749c9a27f0cc94f0ef4a2f3a7500bfaa45227b346f87eb219d",
+    "p02.parquet": "f2efd635259df636f167c6d47a449e74bdef52ff41f682c80c473c2b0d09498e",
+    "p03.parquet": "31e2b4d5b85df2d6aee83fca4122c85198ca2f267fa07fa6fbb7834b581dd1db",
+    "p04.parquet": "c4c6429c398e860408608f5bc73204c728cba28173a6c62f4990dd96654026e0",
+    "p05.parquet": "f26db6e8832f9446397790cc07bdb781dbece5735ace6caf1a691d6b13cb1c9d",
+    "p06.parquet": "133407fcc14ba2bd3f4c28ac478f1dea14fcc4cf730ffe2d70a1eb5ccd5d2538",
+    "p07.parquet": "1d778a3a43607258da0361301f9aa652e4c9103e4368521f8b87826d344a277b"
+  },
+  "shortlist_sha256": "b1006f2a899fef24e09aa40279b09f751ef1a4f0ab94efdf17bead1a6446375d",
+  "dev_ranker_receipt": {
+    "views": 750,
+    "identities": 300,
+    "changed": 64,
+    "top1_base": 0.4066666666666667,
+    "top1": 0.44,
+    "mrr_base": 0.5067858231199609,
+    "mrr25": 0.5283302675644054,
+    "mrr_delta": 0.021544444444444446,
+    "top1_wins": 25,
+    "top1_losses": 0,
+    "top25_base": 0.7826666666666666,
+    "top25": 0.7826666666666666
+  },
+  "cpu_host": "node2",
+  "inference_feature_matrix_had_labels": false,
+  "test_scope": "R3TRAIN and R3DEV operational replay; performance measured on R3DEV."
+}

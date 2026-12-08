@@ -23,6 +23,25 @@ De gepaarde 95%-bootstrapinterval voor de totale winst is [0,0126; 0,0321] over 
 
 ## Uitvoeren en hergenereren
 
-De inferentie neemt een Parquet-shortlist op _group en cand_key, met baseline_rank, dmax en de featurekolommen in de LightGBM-checkpointvolgorde. De modelhash en drempel staan in het manifest. Bij toepassing op het volledige panel draagt baseline_rank de oude rang. De uitvoer voegt de nieuwe rang toe en bewaart de overige kolommen. Het evaluatiebestand bevat de referenties en wordt pas na het voorspellen gebruikt. [Privé model en testbestanden](https://www.kaggle.com/datasets/develuse/casmi26-c104-ranking-fixture) · [Kaggle CPU-controle](https://www.kaggle.com/code/develuse/casmi26-c104-ranking-check)
+De inferentie neemt een Parquet-shortlist op _group en cand_key, met baseline_rank, dmax en de featurekolommen in de LightGBM-checkpointvolgorde. De modelhash en drempel staan in het manifest. Bij toepassing op het volledige panel draagt baseline_rank de oude rang. De uitvoer voegt de nieuwe rang toe en bewaart de overige kolommen. Het evaluatiebestand bevat de referenties en wordt pas na het voorspellen gebruikt. [Privé model en testbestanden](https://www.kaggle.com/datasets/develuse/casmi26-c104-ranking-fixture) · [Kaggle CPU-controle](https://www.kaggle.com/code/develuse/casmi26-c1-04-ranking-check)
 
 Gebruik `case_trace.py` en `replay_e5.py` met de vastgelegde R3-, E5-, FPNet- en trainingssnapshot op node2. `fit_ranking.py` schrijft de featurematrix, gewichten en evaluatiebon. `export_fixture.py` maakt de pseudonieme inferentiebundel. `check_inference.py` controleert de hash, alle 750 vergelijkingen en beide exacte C1-04-ranglijsten. `build_case_pdf.py` maakt de paper opnieuw met de twee bewaarde JSON-bonnen, ReportLab, RDKit en Poppler. [Rekenbewijs](case_trace_result.json) · [E5-bijdragen](e5_replayed.json)
+
+## Vier afzonderlijke casuspapers
+
+| Casus | Beslissing | Geverifieerd bronbewijs |
+| --- | --- | --- |
+| [C1-03 · Schimmel](../../output/pdf/casmi26_c1-03_rangdiagnose_nl.pdf) | k117 op rang 1, beschermd door de directe score 0,980477 | MoNA-rij 1509527 en QNP-rij 363013 |
+| [C2-02 · Bacterie](../../output/pdf/casmi26_c2-02_rangdiagnose_nl.pdf) | k221 op rang 1 via kandidaatchemie en spectrumfeatures | QNP-rij 459554 en nul directe match na bron- en klassefilter |
+| [C3-12 · Plant](../../output/pdf/casmi26_c3-12_rangdiagnose_nl.pdf) | k389 gaat van 3 naar 2 door BIO | QNP-rij 338242 voor k389, pluskal-rij 1973567 voor de concurrerende k526 |
+| [C3-06 · Precisie](../../output/pdf/casmi26_c3-06_rangdiagnose_nl.pdf) | Afwezig in de E5-pool, teruggevonden in de bredere QNP-massazoekruimte | Drie RIKEN-acquisities met 231,000 m/z en QNP-rij 39625 |
+
+`series_evidence.py` zoekt de referentierijen terug en reconstrueert E5 en E0 per casus. De bewijsuitvoer bevat de gemeten en berekende features per kandidaat en de exacte featurevolgorde per expert. Voor de oorspronkelijke C1-04 reproduceert acquisitie 2 de directe match met pluskal-rij 1975695. `build_series_pdfs.py` bouwt de vier documenten uit de casusdata en batchbon. [Casusbewijs](series_evidence.json) · [Beslissingen per casus](series_batch_cases.json)
+
+## Toepassing op volledige kandidaatpanels
+
+De batchlaag koppelt de kandidaten op zoekgroep en identiteit, scoort de shortlist en zet een eventuele rangwissel terug in het volledige panel. De beslisbon meldt per zoekgroep het directe bewijs, de geselecteerde topkandidaat en of een rang is gewisseld. Invoer voor de rangbeslissing bestaat uit meet- en kandidaatfeatures. Het ontwikkellabel komt alleen voor in de evaluatie.
+
+De node2-uitvoering verwerkte 3.083.746 rijen voor 3.837 zoekgroepen, inclusief 3.087 trainingsviews voor de uitvoeringstest. De beslislaag scoorde 48.274 kandidaten of 1,57% van het volledige panel. Er volgden 263 rangwissels, waarvan 64 in de afzonderlijke 750 R3DEV-views. De 783 koplopers met directe score vanaf 0,70 hielden rang 1. De batchstap kostte 1,83 seconden bij vooraf berekende features. [Batchcode](batch_rank.py) · [Batchbon](batch_receipt.json) · [Kaggle CPU-bon](kaggle_inference_receipt.json)
+
+Het massaonderzoek uit C3-06 is als afzonderlijke selectiestap toegepast op 300 R3DEV-identiteiten. Vier hadden meerdere grof gerapporteerde QQ-precursors. De gewone zoekvensters gaven bij die vier 0 catalogustreffers voor de referentie. Het getoetste afrondingsvenster gaf er 4, inclusief drie andere identiteiten. Voor C3-06 groeide de shortlist vóór klassefilters van 15 naar 954 QNP-structuren. Dit meet catalogusdekking vóór kandidaatselectie en ranking. [Precisiecode](mass_context_audit.py) · [Massa-audit](mass_context_receipt.json)

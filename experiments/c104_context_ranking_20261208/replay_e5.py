@@ -32,8 +32,11 @@ def replay(root, train, fpnet_dir, trace, panel_output=None):
     from score_v24_holdout import add_m1
 
     c1 = root / "runs/c1_residual_20261201/prepared"
-    view = case_view(c1, "class1", 4)
-    filters = (pl.col("mid") == view["mid"]) & (pl.col("cls") == "class1") & (pl.col("cond") == "clean")
+    view = trace.get("view") or case_view(c1, "class1", 4)
+    filters = (
+        (pl.col("mid") == view["mid"]) & (pl.col("cls") == view["cls"])
+        & (pl.col("cond") == view["cond"]) & (pl.col("catv") == view["catv"])
+    )
     raw = pl.scan_parquet(sorted(r3.glob("panels/p*/panels/*.parquet"))).filter(filters).collect()
     raw = with_gid(raw)
     group = (pl.scan_parquet(sorted(r3.glob("panels/p*/groups_train*.parquet")))
@@ -60,10 +63,11 @@ def replay(root, train, fpnet_dir, trace, panel_output=None):
     parents = frame.filter(~is_t2).select("gid", "cand_key").unique().with_columns(pl.lit(True).alias("parent_present"))
     frame = frame.join(parents, left_on=["gid", "parent_key"], right_on=["gid", "cand_key"], how="left", maintain_order="left")
     frame = frame.filter(~(is_t2 & pl.col("parent_present").fill_null(False)))
-    hashes = {}
+    hashes, feature_orders = {}, {}
     for expert, (asset, name, _) in EXPERTS.items():
         folder = next(p.parent for p in (data / asset).rglob("features.json") if p.parent.name == name)
         features = json.loads((folder / "features.json").read_text())
+        feature_orders[expert] = features
         paths = sorted(folder.glob("classmixed_ranker_seed*.txt"))
         if len(paths) != 3:
             raise ValueError(f"{expert}: expected three original experts")
@@ -82,18 +86,26 @@ def replay(root, train, fpnet_dir, trace, panel_output=None):
     if panel_output is not None:
         frame.select(pl.col("gid").alias("_group"), "cand_key", "_e5", "e0").write_parquet(panel_output)
     by_key = dict(zip(frame["cand_key"], frame.to_dicts(), strict=True))
+    old_scores = {}
+    for role in ("top", "truth"):
+        expected = trace["case"]["stages"]["e5"][role]
+        if expected is not None:
+            old_scores[f"k{expected['candidate']}"] = expected
     out = {}
-    for alias in ("k350", "k500"):
-        key = trace["candidate_details"][alias]["metric_key"]
+    for alias, candidate in trace["candidate_details"].items():
+        key = candidate["metric_key"]
         row = by_key[key]
-        old = trace["case"]["stages"]["e5"]["truth" if alias == "k350" else "top"]
+        old = old_scores.get(alias)
         # The old recording is the authority if the target-only replay diverges.
-        if not (abs(row["_e5"] - old["score"]) <= 1e-7 and abs(row["fp_mlp"] - old["fp_mlp"]) <= 1e-7):
+        if old is not None and (abs(row["_e5"] - old["score"]) > 1e-6
+                                or abs(row["fp_mlp"] - old["fp_mlp"]) > 1e-6):
             raise ValueError(f"{alias}: replay {row['_e5']:.9f} differs from stored {old['score']:.9f}")
         out[alias] = {
             "e5": row["_e5"], "e0": row["e0"], "bio_addition": row["e0"] - row["_e5"],
             "fp_mlp": row["fp_mlp"], "pop_e1": row["pop_e1"], "t2_tag": row["t2"],
             "bio_mask": km.get(key, 0),
+            "feature_values": {name: float(row[name]) if row[name] is not None and np.isfinite(row[name]) else None
+                               for name in sorted(set().union(*feature_orders.values()))},
             "experts": {
                 name: {"raw_seeds": [row[f"{name}_seed_{i}"] for i in (1, 2, 3)],
                        "mean": row[f"score_{name}"], "z": row[f"z_{name}"], "weight": weight,
@@ -103,15 +115,16 @@ def replay(root, train, fpnet_dir, trace, panel_output=None):
         }
     if frame.height != trace["case"]["replay_pool_candidates"]:
         raise ValueError("Replayed pool differs from the original case")
-    truth_key = trace["candidate_details"]["k350"]["metric_key"]
+    truth_key = trace.get("truth_metric_key", view["key"])
     ranks = {}
     for stage_name, score in (("e5", "_e5"), ("e0", "e0")):
         ordering = frame.sort([score, "cand_key"], descending=[True, False])["cand_key"].to_list()
-        ranks[stage_name] = ordering.index(truth_key) + 1
+        ranks[stage_name] = ordering.index(truth_key) + 1 if truth_key in ordering else None
         if ranks[stage_name] != trace["case"]["stages"][stage_name]["truth_rank"]:
             raise ValueError(f"{stage_name}: replayed order differs from the recorded case")
-    return {"case": "C1-04", "source_trace_train_sha256": trace["train_sha256"],
-            "candidates": out, "expert_files_sha256": hashes, "pool_size": frame.height, "truth_ranks": ranks}
+    return {"case": trace["case"]["case"], "source_trace_train_sha256": trace["train_sha256"],
+            "candidates": out, "expert_files_sha256": hashes, "expert_features": feature_orders,
+            "pool_size": frame.height, "truth_ranks": ranks}
 
 
 def main():

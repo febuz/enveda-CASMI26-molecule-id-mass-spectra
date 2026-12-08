@@ -12308,5 +12308,33 @@
     "kaggle_tested": true,
     "notes": "Kaggle dataset develuse/casmi26-review-bronnen v1 and review kernel develuse/casmi26-menselijke-review-45-casussen v1. Runtime receipts in docs/paper_review_20261208/human_review_platforms_20261208.json.",
     "updated_utc": "2026-12-08T18:49:44.798207+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-08T20:20:41.525903+00:00",
+    "git_commit": "c6fc74a0d103949ed0022dac89676ff4d6b595a9",
+    "code_sha256": "7f17ab62be41f3ae2f75497702c7b5f108020582b8c197c26edcd521fc54a1ef",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "c104-guarded-ranker-20261208",
+    "status": "research_replay_passed",
+    "model": "Guarded LightGBM LambdaRank top-position swap",
+    "dataset_version": 1,
+    "kernel_version": 1,
+    "class_validation_scope": "R3DEV 750 views, 300 fit-disjoint identities; 4 identity-grouped R3TRAIN folds",
+    "cv_dev_mrr25": 0.5283302675644054,
+    "top1": 0.44,
+    "top25": 0.7826666666666666,
+    "mrr_absolute_delta": 0.021544444444444446,
+    "class_count": 3,
+    "class_validation_identities": 300,
+    "validation_protocol": "R3TRAIN OOF threshold 0.50; fixed panel and label-free node2 plus Kaggle CPU inference",
+    "official_submission_requested": false,
+    "kaggle_tested": true,
+    "kaggle_runtime_seconds": 0.8432,
+    "notes": "develuse/casmi26-c1-04-ranking-check v1 and develuse/casmi26-c104-ranking-fixture v1. Model SHA 87e7d0fa1f1d9a949334de0153e7b5f0c2250298a7cdbb2a0a8531a8313d594e. CPU timer is ranking only. Paired R3DEV improvement +0.0215444; 25 top1 wins, 0 losses.",
+    "updated_utc": "2026-12-08T20:20:41.526133+00:00"
   }
 ]

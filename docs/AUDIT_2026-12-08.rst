@@ -144,3 +144,16 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   if less than 8 h is left, and reads results once against the PREREG.
 * **R3 (VT tier) not started.** Launching a background agent to build and run the Kaggle notebook was refused by the
   permission check; it waits for the owner's decision.
+
+C1-04 rankdiagnose en volledige panelreplay (Codex, issue #148)
+----------------------------------------------------------------
+
+* Het labelvrije rangmodel zet k350 na zowel E5 als E0 met BIO op rang 1 bij dezelfde 522 kandidaten.
+  Node2 en Kaggle CPU v1 reproduceren 0,5068 naar 0,5283 MRR@25 over 750 R3DEV-views, met 25 gewonnen
+  en 0 verloren eerste plaatsen.
+* De batchcontrole omvat 3.083.746 kandidaatrijen over 3.837 views. Er zijn 48.274 kandidaten opnieuw
+  gescoord. De trainingsviews dienen voor de uitvoeringstest. De kwaliteitsmeting gebruikt R3DEV.
+* Vier afzonderlijke PDF's behandelen C1-03, C2-02, C3-12 en C3-06. De bronhits zijn gekoppeld aan
+  exacte bibliotheek- of catalogusrijen. De massa-audit markeert 4 van 300 R3DEV-identiteiten en vindt
+  alle vier in het bredere QNP-venster vóór klassefilter en ranking.
+* Broncode, modelhash, cijfers en casusbewijzen staan onder ``experiments/c104_context_ranking_20261208/``.
