@@ -475,3 +475,42 @@ V39ag line after the A5000 run (Claude; times from date -u, commit times or the 
   * Research data preparation on the real panels: BASE matches the expected list, and the class-3 correction leaves
     ``unexplained_after`` at 0 in every shard. Research notebook: nb b31637f6.
   * Waiting for a GPU: node2 is busy with the DDP job on both cards, and both Kaggle slots are QUEUED.
+* **node2 data disk** (reported to the bus at offset 2180, #8).
+
+  * nvme2 (``/media/knight2/claude-data``) dropped off the PCIe bus at 19:01:38 UTC: controller down, D3cold→D0
+    impossible, device state ``dead``. The mount is emergency read-only and reads return I/O errors.
+  * Claude stopped its two own jobs there: the view-truths v2 rerun and the H2O validation, which had already ended.
+  * pmem1, EDS2 and the root disk are fine. A reboot or power cycle is the owner's call.
+
+* **Spectrum-to-SMILES notebooks** (#78, #61; commit 43c0de6; written up to 19:27Z).
+
+  * Owner requests 08-12: process Alexander's review; Colab and Kaggle; the detailed route from a training spectrum to
+    the correct SMILES (95% recall); H2O Sparkling Water; data via Drive (ehhauwert) or Kaggle, with regeneration
+    references at every data block.
+  * Dataset ``develuse/casmi26-spectrum-to-smiles-inputs`` (private, v2). Also copied to Drive
+    ``CASMI26_Colab/datasets/``.
+  * ``view_truths_v2.parquet`` (sha256 6945c552…) recomputes the pipeline mass exactly as ``harness_t9.py:326-329``
+    does (nanmedian of ``numeric_contract.neutral_mass``; numeric_contract sha256 48f93baf…).
+
+    * All class 1/2 truths are in the engine catalogue (raw_key = standard IK14, 200/200 sampled rows per file).
+    * No class 1/2 truth is missing while inside the window.
+    * Every class 1/2 miss has its pipeline mass more than 30 ppm off: 93 of 837 class-1 views and 137 of 1,800
+      class-2 views.
+    * Class-3 misses (343):
+
+      * mass more than 30 ppm off: 149;
+      * mass 10–30 ppm off: 53;
+      * in own PubChem, not selected: 131;
+      * not in own PubChem: 10.
+
+    * High-resolution views (all |precursor error| ≤ 10 ppm; 3,590 of 4,437) lose 135 truths. 122 of those are class 3
+      "in PubChem, not selected".
+
+  * Alexander's 45 cases: the four absent references are exactly the cases whose median precursor residual exceeds
+    30 ppm (−221, −241, −518, −427 ppm). Every present case is within 15.3 ppm.
+  * Kaggle runs, both CPU with internet:
+
+    * A: ``develuse/casmi26-spectrum-to-smiles-recall``. v1 stopped in section 4 because the Kaggle e5full copy
+      (97 columns) does not include the label-derived ``truth_*`` columns. Fixed in v2: the truth channel now comes
+      from view_truths_v2.
+    * B: ``develuse/casmi26-h2o-sparkling-water-reranker``, version 1.
