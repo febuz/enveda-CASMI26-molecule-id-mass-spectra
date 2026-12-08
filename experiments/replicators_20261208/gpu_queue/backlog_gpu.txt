@@ -1,0 +1,11 @@
+# CASMI26 GPU backlog (Claude 08-12). Owner 08-12: "Zorg dat er genoeg werk klaar staat en dat er via cron jobs iedere 4 uur
+# gekeken wordt of er werk opgepakt kan worden van de gpu backlog".
+# pickup_backlog.sh (knight2 crontab, every 4 h) moves lines from here, in order, into queue_gpu<G>e.txt once GPU G is free.
+# Format: JOB GPU HOURS   (GPU = 0, 1 or any; HOURS = estimate). '#' = comment. Each JOB needs jobs/JOB.sh.
+# Anyone may append; keep one line per distinct, complete model version (no duplicate runs).
+# --- replicas of third-party Track B inputs without a replicator (PREREG_REPLICAS.md, replicators_20261208) ---
+rep_parity_v80_bv2 any 0.3
+rep_x1full any 1.5
+rep_parity_x1full any 0.3
+# --- Track A: FraGNNet channel f (A1). Trained (done/fgn_train.rc = 0), but its inference was stopped by the GPU reset of 08-12 02:03Z (rc renamed .sigterm_gpureset); rerun as is ---
+fgn_infer 0 4
