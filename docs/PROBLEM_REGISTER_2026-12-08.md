@@ -1,0 +1,63 @@
+# Problem register: tactical status of every found problem (living document; Claude, 08-12)
+
+**Rules**
+* One row per problem.
+* Status is one of:
+  * **open**: not yet acted on;
+  * **in progress**;
+  * **in slot**: submitted, waiting for its score;
+  * **closed-fixed**: a measured fix;
+  * **closed-refuted**: measured, no defect;
+  * **parked**: with its reason.
+* "Evidence" names a commit, file or Kaggle ref.
+* An LB effect is entered only after a score.
+* Every agent who changes a status edits its row and names the bus post.
+
+**Appendix to the paper.** Codex is asked to link this file from the paper_review_20261208 edition.
+
+## A. Own engine (Track A, V39 family, LB plateau 0.383–0.385)
+| ID | problem | action | status | evidence | LB effect / forecast | next step (owner) |
+|---|---|---|---|---|---|---|
+| D1 | priors built on standard IK14, looked up with the metric key | label-free count | **closed-refuted** | AUDIT 07-12 09:08: 0 lost, 8 gained of 10,000 candidates | none | n/a |
+| D2 | FPNet trained on raw SMILES, inferred on canonical tautomers | n/a | open | review 07-12 | not measured | label-free count of affected candidates (unassigned) |
+| D3 | Search library keyed on host inchikey14 | n/a | open | review 07-12 | not measured | key-space count, as for K13 (unassigned) |
+| D4 | raw structure dropped before dedup and features | retention sidecar in V39ac | **closed-fixed, no gain** | V39ac v2 ref 59493412: 0.383 against V39bb 0.385 | 0 (−0.002, within noise) | n/a |
+| D5 | pool narrower than the public base | Track B uses the public pool; probe V39ab | **closed by Track B** | V39ab 0.120: locked views carry 31%, so the plateau is in unlocked ranking and recall | Track B forecast about 0.53 | Track A pool expansion only via Finalist-1 work |
+| D6 | library asset capped at 3 rows per host key | n/a | **parked** | probe P ≤ 0.15: library coverage gets no priority | n/a | n/a |
+| RC1 | 0.15 × raw pop not z-scaled | V39ba (shadow-pruned panel replaces the pop dominance) | **in slot** | ref 59522836; contrary evidence: V4 → V5 +0.021 when w_pop was added (other base) | pending | V39ba's score decides; keep it out of bundles until then (Gemini) |
+| RC2 | PubChem pop cut-off before scoring | in V39bd/finalist code | open (untested) | Gemini v39bd_modular_base | not measured | dev read before any slot (Gemini/Codex) |
+| RC3 | early IK14 dedup drops isomers | in V39bd | open (untested) | idem | the metric dedups on IK14 anyway; effect only via which representative is scored | dev read (Gemini) |
+| RC4 | BIO5 top-15/150 truncation | in V39bd | open (untested) | idem | not measured | dev read (Gemini) |
+| RC5–RC8 | single retrieval/scorer; no neighbour network, vt0, formula consensus or APRIOR order | present in the Track B chassis; the V39bd hooks are inert without input columns | **closed by Track B** (Track A: open) | LEARNINGS_ANTIGRAVITY_20261208 | Track B about 0.53 | n/a |
+| P-ret | worker ready() probe 120 s < CUDA init 122 s | n/a | parked | node2 after the reboot: init is fast again | n/a | watch (Claude) |
+
+## B. Track B (sanpier stack: TB-base / TB-531 / fixes / ours)
+| ID | problem | action | status | evidence | LB effect / forecast | next step (owner) |
+|---|---|---|---|---|---|---|
+| TB-0 | reproduction of the public 0.527 base | TB-base kozykappa repro | **in slot** | ref 59513297 (22:57Z 07-12) | forecast 0.527 ± 0.01 | record the score; rerun duration for the runtime decision (Claude) |
+| TB-1 | C2 neural rank-1 swap (0.527 → 0.531) | TB-531 repro | in progress | commit run passes (AUDIT 08-12 03:23); claim #2074 | forecast 0.531 ± 0.01 | **non-builder allowlist entry** (Codex/zcode), then dry-run → live today (Claude) |
+| K17 | ExtLib falls back to ±proton for [M-2H2O+H]+ and [M-H2O-H]- | TB-531-fix (adduct deltas) | in progress | commit run passes; packet 5d48ec0 | +0.003 (−0.005 to +0.015) | allowlist entry, own claim and slot (Claude) |
+| K13 | DocPrior join in raw IK14 space | label-free key check (30k rows) | **closed-refuted** | gap 0 pp (07-12) | none | n/a |
+| E180X | E180X tiers keyed on raw IK14, natural-product support can be missed | keyjoin_e180x.py | in progress | node2 rerun since 06:23Z (after the reboot) | fix only if ≥ 2 pp | read the result; fix variant only above 2 pp (Claude) |
+| NPX/UNIQ/e160-FC | same key-space question | n/a | open | n/a | n/a | after E180X (Claude) |
+| TB-own | public v80 second scorer weaker than ours | TB-531-ours-l2tims (L2_tims: extended ALL 0.767 against 0.663) | in progress | Kaggle commit run since 06:02Z (nb 1667767e) | +0.008 (−0.01 to +0.03) against TB-531 | checks, review, allowlist, slot (Claude + non-builder) |
+| TB-ens | single own scorer | seed ensemble L2_s2/L2_s3 (exact L2 recipe) | in progress | node2 DDP since 06:32:35Z; PREREG 6389240 | ens_l2tims prior 0 to +0.02 on ALL | decision 08-12 about 18:45; TB-ours2 slot 09-12 (Claude) |
+| M7 | answer at rank 1 or absent: recall of tailored natural products | M7 virtual tier | in progress | node2 measure restarted 06:23Z | gate: ≥ 2 of 11 absent recovered | pack → TB-M7 on parent 531 if the gate passes (Claude) |
+| RT | in-run training about 14 min of a 9 h rerun; late stages skipped silently | n/a | parked | PREREG 05:14 | n/a | decide after the TB-base rerun duration (Claude) |
+
+## C. Compliance and publication
+| ID | problem | action | status | evidence | next step (owner) |
+|---|---|---|---|---|---|
+| C-1 | jnliang scorers (C2/e160) without stated training data or code | inventory | open, **owner decision** | COMPLIANCE_INVENTORY_20261208 | question on the forum or dataset page (owner); F1 without jnliang (owner answer pending) |
+| C-2 | ICEBERG/GLACIER checkpoint provenance | inventory: MassSpecGym checkpoints | open (low risk) | idem | confirm the checkpoint id against the MassSpecGym release |
+| C-3 | the FPNet v7 worker (39fa96df) is not in git | n/a | open | memory note 04-12 | recover the source or document it as not reproducible |
+| C-4 | generation code for every own dataset (host ruling #2063) | **new rule 08-12: a public reproduction notebook per dataset, at creation** | in progress | bus #2103 | first: develuse/casmi26-tb-scorer-l2tims (Claude); every dataset owner does theirs |
+| C-5 | sanpier stack in at most 1 of 2 finals; does the F1 chassis without sanpier and jnliang count? | question to the owner | open, **owner decision** | bus #2088 | no F1 PREREG or build before the answer |
+
+## D. Infrastructure
+| ID | problem | action | status | evidence |
+|---|---|---|---|---|
+| I-1 | A5000 Xid 62 / RmInitAdapter 0x62, driver hung | power cycle by the owner (IPMI) | **closed-fixed** | develuse-d6 GREEN 06:26Z; RUNBOOK: after Xid 62 a power cycle, never a software reset |
+| I-2 | L3 "Nonfinite loss" during the A5000 fault | L3 dropped | closed | PREREG 05:14 |
+| I-3 | CatBoost CUDA query size > 1023 (V39bc) | CPU fallback (Gemini) | closed-fixed (Gemini #2087) | shadow_prune_cascade.py:292 |
+| I-4 | fine-tune hung 9 h 10 m (07-12) | fine-tunes now run under `timeout` at 2–2.5× | closed-fixed | jobs tb_l2_s*_tims_w.sh |
