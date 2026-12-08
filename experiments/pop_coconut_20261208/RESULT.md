@@ -70,11 +70,15 @@ The five PDF cases at V0 on R3DEV:
   * Damping lowers MRR@25 monotonically in λ, in every class. The only exception is +0.0018 for class 1 at λ = 0.75.
   * The more-documented isomer is more often the truth. C2-08, where the prior picks the wrong isomer, is the minority
     pattern.
-  * The class-2 gain from dropping `pop_e1` entirely in the PDF (45 views) moved only 2 views, and it does not carry
-    over. Removing just the within-group spread, A(0), already costs class 2 −0.050 on R3TRAIN.
+  * The class-2 gain from dropping `pop_e1` entirely in the PDF (45 views) moved only 2 views. The full drop was not
+    tested on R3TRAIN; the narrower A(0), which removes only the within-group spread, already costs class 2 −0.050
+    there.
+* **No grid point reaches V0 + 0.005 on R3DEV or FRESHDEV either.** This is descriptive only; the decision rule was not
+  re-applied there. It shows the outcome does not hinge on R3TRAIN possibly overlapping with ranker training.
 * **Family B is a trade-off, not a gain.**
   * Class 3 rises monotonically, by +0.017 to +0.062.
-  * Class 2 falls faster, by −0.016 to −0.106, and class 1 falls by −0.006 to −0.035. The class mean drops at every α.
+  * Class 2 falls faster, by −0.016 to −0.106, and class 1 falls by −0.006 to −0.035. On R3TRAIN the class mean
+    drops at every α.
   * The gate opens in about 60 % of all views, which is too broad.
   * Part of the class-3 gain is probably the HX-00b harness choice: the class-3 truth enters with `coconut` = 0, and the
     spec models do not use `coconut`. It is not known whether the hidden test resembles this.
