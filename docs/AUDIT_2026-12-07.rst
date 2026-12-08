@@ -58,6 +58,23 @@ bevroren kandidatenunie. Precursor-/formuleovereenkomst bewijst geen exacte
 analyte-identiteit. Eindbestandcontroles worden aangevuld met bronbehoud vóór de
 uitvoer. Geen nieuwe modeltest, GPU-run, inzending of scoreclaim.
 
+Voorbereiding massarelevante datasetfabriek (issue 120)
+----------------------------------------------------
+
+De eigenaar verduidelijkt dat de vier RTX 4000 Ada-kaarten op een afzonderlijke
+server staan die morgen online komt. De voorbereiding staat in
+``docs/MASS_RELEVANT_FACTORY_2026-12-07.rst``: broninventaris, volledige
+structuurretentie, massa-/formuleafpelling, trainingsscheiding, tabelschema's,
+een begrensde benchmark en reken-/opslagscenario's. De bestaande PubChem-pool
+met gestripte stereo volstaat niet als volledige structuurbron.
+
+FIORA's gepubliceerde 0,03 s/spectrum geldt voor een A100, niet voor een gemeten
+Ada-cluster. Op vier fictief even snelle workers kosten 10 miljoen structuren
+met drie voorspelde condities ongeveer 62,5 uur alleen aan inferentie.
+De eerdere 4-10 uur inclusief 3D/meerdere modellen is niet onderbouwd.
+Werkelijke Ada-snelheid en totale doorlooptijd blijven te meten.
+Geen dataset gegenereerd/geüpload, benchmarkworker gebouwd, model getraind of
+GPU-run gestart door deze documentatiestap. De node2-queue blijft behouden.
 Track B guardreview afgerond (issues 61/116)
 ------------------------------------------
 
