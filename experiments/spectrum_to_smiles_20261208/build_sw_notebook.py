@@ -51,8 +51,8 @@ running inside a Spark driver. It compares the reranker with the panel's own `ba
 
 **What the validation found, and how this notebook handles it**
 * `setuptools` 82+ removed `pkg_resources`, which pysparkling imports, so the notebook pins `setuptools<82`.
-* Spark 3.5 runs on Java 8/11/17, not 21. The notebook uses an existing Java 8/11/17, or downloads Temurin 17 (sha256
-  checked).
+* Spark 3.5 runs on Java 8/11/17, not 21. The notebook uses an existing Java 8/11/17, installs OpenJDK 17 with apt
+  (Kaggle and Colab run as root), or downloads Temurin 17 (sha256 checked).
 * On Java 17, H2O needs `--add-opens/--add-exports java.base/sun.net.www.protocol.http`.
 * The `h2o_pysparkling_3.5` package ships its own `h2o` module, so a preinstalled `h2o` is removed first.
 * H2O cannot restart inside the same JVM. To run again, restart the runtime.
@@ -110,13 +110,25 @@ print(json.dumps({'views': VIEWS.height, 'rows_top': TOP.height, 'views_truth_in
 '''))
     C.append(md(r'''
 ## 3. Java for Spark 3.5
-Spark 3.5 needs Java 8, 11 or 17; Java 21 is not supported. The cell below uses an existing supported Java when
-there is one. Otherwise it downloads Temurin 17 from Adoptium (about 190 MB for the JDK) and checks the archive's sha256
-before unpacking it into the working directory. This needs internet.
+Spark 3.5 needs Java 8, 11 or 17; Java 21 is not supported. The cell below tries, in this order:
+1. an existing supported Java;
+2. `apt-get install openjdk-17-jre-headless` when running as root (Kaggle and Colab are root; about 100 MB);
+3. Temurin 17 from Adoptium (about 190 MB for the JDK). Its sha256 is checked before unpacking.
+
+Steps 2 and 3 need internet. Adoptium answers 403 to Python's default client name, so the request sends a generic one.
 '''))
     C.append(code(r'''
-import re, tarfile, urllib.request
+import glob, re, tarfile, urllib.request
 SUPPORTED_JAVA = {8, 11, 17}
+UA = {'User-Agent': 'casmi26-notebook/1.0'}
+
+def _apt_java17():
+    if shutil.which('apt-get') is None or not hasattr(os, 'geteuid') or os.geteuid() != 0:
+        return None
+    subprocess.run(['apt-get', 'update', '-qq'], capture_output=True)
+    subprocess.run(['apt-get', 'install', '-y', '-qq', '--no-install-recommends', 'openjdk-17-jre-headless'], capture_output=True)
+    hits = sorted(glob.glob('/usr/lib/jvm/*17*/bin/java'))
+    return hits[0] if hits else None
 
 def java_major(java_bin):
     try:
@@ -138,12 +150,18 @@ def ensure_java(dest_dir, image='jdk'):
         if v in SUPPORTED_JAVA:
             home = str(Path(os.path.realpath(j)).parent.parent); os.environ['JAVA_HOME'] = home
             return home, v, 'existing'
+    j = _apt_java17()
+    if j and java_major(j) in SUPPORTED_JAVA:
+        home = str(Path(os.path.realpath(j)).parent.parent); os.environ['JAVA_HOME'] = home
+        os.environ['PATH'] = home + '/bin:' + os.environ['PATH']
+        return home, java_major(j), 'apt openjdk-17-jre-headless'
     api = f'https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type={image}&os=linux&vendor=eclipse'
-    with urllib.request.urlopen(api, timeout=60) as r:
+    with urllib.request.urlopen(urllib.request.Request(api, headers=UA), timeout=60) as r:
         pkg = json.load(r)[0]['binary']['package']
     dest = Path(dest_dir); dest.mkdir(parents=True, exist_ok=True); tgz = dest / pkg['name']
     if not tgz.exists():
-        urllib.request.urlretrieve(pkg['link'], tgz)
+        with urllib.request.urlopen(urllib.request.Request(pkg['link'], headers=UA), timeout=600) as r, open(tgz, 'wb') as out:
+            shutil.copyfileobj(r, out, 1 << 20)
     h = hashlib.sha256()
     with open(tgz, 'rb') as fh:
         for b in iter(lambda: fh.read(1 << 20), b''):
