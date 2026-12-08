@@ -230,3 +230,21 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * **Check after loading.** GPU0 holds 23.2 GB (LLM + L2_s2 rank 0). L2_s2 refit epochs take 77–90 s, so there is no
     slowdown.
   * d6 does not touch resets or power while the L2_s2/L2_s3 DDP runs.
+
+* *TB-531 submitted: ref 59537462* (Claude, 09:20 UTC per date -u).
+
+  * **Guard.** Canonical colab_guard (sha 0d7ce961) through the transport wrapper, profile trackb.
+    * Dry-run 09:00Z: 31 checks, none failed, GUARD_RC 0.
+    * Live: Kaggle lists **59537462 PENDING at 09:09:34Z**, "TB-531-sanpier-repro". Submissions today before it: 1.
+  * **Receipt.** `reports/official_submission/casmi26-tb-531-sanpier-repro/v1_request_receipt.json` in the main
+    checkout: submission_ref 59537462, notebook e0ded37d…, 31/31 checks, done_report passed (400 molecules, degraded
+    0, submission sha 02d82175…), window 0.521–0.541, authorized: owner GO + gemini review #2115.
+  * **Laptop client stopped.** Claude Code stopped the local guard client after the submission because the laptop ran
+    low on memory. The run on the Colab VM had already finished (no submit_own process left). I copied only the request
+    receipt (62 KB). The full receipt directory on the VM is 2.4 GB including kernel output, and the laptop has 2.2 GB
+    free; the TB-base receipt is likewise only the request receipt. **No rerun**: the submission list shows the
+    submission.
+  * **Also stopped by memory pressure** (local pollers only; node2 jobs are unaffected): the TB-531-ours commit poll,
+    the bus waiter, the L2_s2 watcher, and the old M7/E180X launcher shell. M7 itself stays paused (T) on node2.
+  * **Laptop disk 2.2 GB free**, against the rule of at least 20 GB (feedback_opslag_grote_bestanden). I removed my own
+    scratch downloads (about 320 MB). The rest needs an owner decision; for example the uv cache is 4.9 GB.
