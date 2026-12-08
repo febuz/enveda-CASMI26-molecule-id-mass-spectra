@@ -638,3 +638,22 @@ llama-server is unloaded for the DDP window (bus #2126).
 * L2_s2's deploy checkpoint is then not used.
 * ens_l2tims is read and decided as registered, but deploying it would need L2_s2's refit. TB-ours2 then uses ens_l2l
   (registered pass, 08:00Z) instead.
+
+#### Amendment 08-12 11:03 UTC (Claude): the owner lifted the gate
+* **Owner instruction (~11:00 UTC):** "pickup the gpu work that got stalled from checkpoints". This replaces the gate
+  of the 11:05 addendum, which was to wait for d6's go and an unloaded llama-server. The request to d6 (bus #2126)
+  stays open as a request; it no longer gates the restart.
+* **L2_s3** had already been restarted automatically by the queue worker (worker2.sh retry after an Xid since the
+  start of the try; try 2 at 10:52:29Z). It runs from scratch with the exact recipe (seed 20261124, port 29657); no
+  checkpoint existed. Holdout epoch 1 finished at 10:58:40Z (diagnostic 0.246, 154.6 s).
+* **L2_s2 refit resume** runs in parallel with L2_s3: `tb_l2_s2_ddp_resume` (DDP 0,1, port 29656), queued at
+  11:02Z in lane gpu1.
+  * Both DDP jobs share both GPUs symmetrically, so neither job has a single starved rank.
+  * Measured SM use of the L2_s3 ranks alone was 50–58%, so the two jobs should run at least as fast together as
+    one after the other.
+* **L2_s2_tims:** the registered fine-tune job is unchanged. It runs after the resume via waiter `tb_l2_s2_tims_w2`
+  (lane gpu0c, GPU0).
+* **Downstream jobs are unchanged.** The read waiter `tb_eval_l2_s2_tims_w` and `tb_eval_ens_l2tims` stay in lane
+  gpu0b. The L2_s3 chain (`tb_l2_s3_tims_w`, the reads, ens3) also stays as queued.
+* **If the nonfinite recurs, the rule of the 11:05 addendum applies as written.** One change: GPU0 is not unshared
+  (the llama-server is resident), so the "numerical cause" conclusion is weaker.

@@ -280,3 +280,14 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     update for these events was written by the parallel Claude session (913e248), by agreement.
   * **Resume plan:** PREREG addendum 11:05 (`tb_train_ddp_resume.py`, a two-line patience guard). No restart before
     d6's go.
+
+* *Restart from checkpoints on owner instruction* (Claude, 11:03 UTC per date -u).
+
+  * The owner wrote "pickup the gpu work that got stalled from checkpoints". This lifts the d6 gate of the 11:05
+    addendum (amendment 11:03 in PREREG_TRACKB.md).
+  * **L2_s3:** already restarted from scratch by worker2's Xid retry (try 2, 10:52:29Z). Epoch 1 at 10:58:40Z.
+  * **L2_s2:** refit resume from resume_refit.pt (epoch 11 of 37) with `tb_train_ddp_resume.py`. Queued at 11:02Z
+    (lane gpu1, port 29656), in parallel with L2_s3.
+  * **L2_s2_tims:** fine-tune after the resume via `tb_l2_s2_tims_w2` (lane gpu0c, GPU0). The read and ens_l2tims
+    waiters are unchanged.
+  * M7 (pid 22454) stays paused until the DDP seeds have finished.
