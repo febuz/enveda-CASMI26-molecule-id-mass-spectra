@@ -25,3 +25,5 @@ AgentBus 2098 reported node2 recovery after a power cycle at 06:26 UTC on 8 Dece
 The TPU pilot has source code and prepared data. Earlier synthetic optimizer steps establish compatibility, not training on the molecular dataset. Its training session disappeared and replacement allocations failed; this evidence state contains no trained own TPU checkpoint. A zero paid Colab-unit balance alone does not establish that every free accelerator is unavailable.
 
 Record accelerator, actual backend, batch size, memory, runtime, checkpoint/resume and failure status. CPU formula enumeration and GPU neural inference are different tasks. xTB and CREST are not automatically GPU-accelerated. Useful additional information per compute second matters to ranking quality, rather than utilization alone.
+
+PR 135 repaired the CAS9 CI and blocked historical E5 scores without parity evidence.

@@ -130,10 +130,10 @@
         "C12"
       ],
       "numeric_parity": "PASS",
-      "nl_sha256": "765cfa65cd95aef96d7f38b121664072bd7ef85121be5330bce1c9e377f2bf7a",
-      "en_sha256": "fa683ddc302bf55818e1364e0995a0f34ee33c22a0a3707fca5ffe6494f7c8c3",
-      "nl_words": 461,
-      "en_words": 494
+      "nl_sha256": "8eea4b5e72d25108f3a93f44d4242ef68ff6d1475724d78861dc8a59b6c7898e",
+      "en_sha256": "787411b7c156186e63a18d1e69572638bb57568b7741c1edf078fb3508945732",
+      "nl_words": 472,
+      "en_words": 508
     },
     {
       "chapter": 8,
@@ -178,13 +178,39 @@
       "en_sha256": "22bf974a18ffe1c319caa710036f67f600abc99c5f3567923a8684dcf0fe586f",
       "nl_words": 1193,
       "en_words": 1172
+    },
+    {
+      "chapter": 10,
+      "nl": "nl/10_timstof_metrologie.md",
+      "en": "en/10_timstof_metrology.md",
+      "sections": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5",
+        "10.6",
+        "10.7"
+      ],
+      "claims": [
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22"
+      ],
+      "numeric_parity": "PASS",
+      "nl_sha256": "9f6b517012b7fc36c67526fbac985414f8f269ee475d21243c7f6e4428dc3d50",
+      "en_sha256": "714a4d8cb105ac3935a1dea8960ed339ca55ea424caaca07a961075505aaa427",
+      "nl_words": 1642,
+      "en_words": 1699
     }
   ],
   "automated_checks": "PASS",
   "semantic_review": "Authored paired revision compared by reviewer; structural checks are not a semantic proof.",
   "visual_review": {
     "status": "PASS",
-    "reviewer": "codex",
+    "method": "Poppler page rendering and visual inspection of every page; text bounds checked separately.",
     "pages_inspected": {
       "nl": [
         1,
@@ -200,7 +226,12 @@
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
       ],
       "en": [
         1,
@@ -216,32 +247,44 @@
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
       ]
     },
-    "method": "Poppler page renders inspected in four-page contact sheets at 850 px per page; margins independently checked with pdfplumber.",
-    "bounds_violations": [],
-    "note": "No clipping, overlap, missing glyphs, stranded final sentences or unlabelled pages in final render."
+    "bounds_violations": {
+      "nl": [],
+      "en": []
+    }
   },
   "pdfs": {
     "nl": {
       "path": "output/pdf/CASMI26_review_NL.pdf",
-      "pages": 14,
-      "sha256": "52caae30ee7e2e3e55104c16f651c63f187c979cfd53da7bee67e0a69c98c350",
+      "pages": 19,
+      "sha256": "8af3357fe4252eaec80a7fb0611c417de30a934e7f12d70c24f393865908f084",
       "text_extraction": "PASS",
-      "bytes": 98607
+      "bytes": 111983
     },
     "en": {
       "path": "output/pdf/CASMI26_review_EN.pdf",
-      "pages": 14,
-      "sha256": "0a3a527935c28ce966bff294c3b91792a4ebc5221617600ebc5579667463201e",
+      "pages": 19,
+      "sha256": "65ffd4bb756e13971f3997c980ecf9c133cfeb2e22b4cf816bb5467ec566b6e1",
       "text_extraction": "PASS",
-      "bytes": 95756
+      "bytes": 108439
     }
   },
   "arithmetic": {
     "r25_after_selection": 0.9216899999999999,
     "required_conditional_rr": 0.8421052631578948,
     "wilson_95_lower_380_of_400": 0.9240363649362803
+  },
+  "metrology": {
+    "aggregate_sha256": "e3c698b74ca6033e27976a775efa2ec7935f15adbb62cf02b615a16a68f8dca2",
+    "diagnostic_rows": 10066,
+    "identity_overlap": 0,
+    "bilingual_table_matches_aggregate": true
   }
 }

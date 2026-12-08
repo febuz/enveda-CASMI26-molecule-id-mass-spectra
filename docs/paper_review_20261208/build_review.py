@@ -14,7 +14,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent
@@ -35,7 +35,7 @@ TITLE = ParagraphStyle('Title', parent=HEADING, fontSize=24, leading=30)
 SMALL = ParagraphStyle('Small', parent=BODY, fontSize=8.5, leading=12)
 
 files = {lang: sorted((ROOT / lang).glob('*.md')) for lang in ('nl', 'en')}
-assert len(files['nl']) == len(files['en']) == 9
+assert len(files['nl']) == len(files['en']) == 10
 report = {'chapters': [], 'automated_checks': 'PASS',
           'semantic_review': 'Authored paired revision compared by reviewer; structural checks are not a semantic proof.',
           'visual_review': 'PENDING separate page inspection', 'pdfs': {}}
@@ -73,8 +73,8 @@ for nl, en in zip(files['nl'], files['en']):
         'en_sha256': hashlib.sha256(right.encode()).hexdigest(),
         'nl_words': len(left.split()), 'en_words': len(right.split())})
 
-roadmap_nl = files['nl'][-1].read_text()
-roadmap_en = files['en'][-1].read_text()
+roadmap_nl = next(path for path in files['nl'] if path.name.startswith('09_')).read_text()
+roadmap_en = next(path for path in files['en'] if path.name.startswith('09_')).read_text()
 for number in ('0.842105', '0.79375', '0.92169', '0.867971', '0.67831', '0.737', '0.61'):
     assert number in roadmap_en and number.replace('.', ',') in roadmap_nl
 r25 = .95 * .98 * .99
@@ -93,12 +93,34 @@ report['arithmetic'] = {'r25_after_selection': r25,
     'required_conditional_rr': .8/.95,
     'wilson_95_lower_380_of_400': wilson_lower}
 
+metro_root = REPO / 'experiments' / 'timstof_metrology_20261208'
+metro_path = metro_root / 'metrology_result.json'
+metro = json.loads(metro_path.read_text())
+assert metro['status'] == 'measured_train_export_diagnostic'
+assert hashlib.sha256((metro_root / 'audit.py').read_bytes()).hexdigest() == metro['source_sha256']
+assert metro['included_metric_overlap'] == 0
+assert sum(ion['test_rows'] for ion in metro['adducts'].values()) == metro['diagnostic_rows']
+for lang, chapters in files.items():
+    chapter = next(path for path in chapters if path.name.startswith('10_')).read_text()
+    for adduct, result in metro['adducts'].items():
+        models = result['models']
+        cells = [f"{result['test_rows']:,}", f"{models['zero']['median_signed_ppm']:.2f}"]
+        cells.extend(f"{100 * models[name]['row_coverage']:.2f}%" for name in (
+            'zero', 'fixed_0p80_ppm', 'positive_electron_mass', 'fit_mda_and_scale'
+        ))
+        if lang == 'nl':
+            cells = [cell.translate(str.maketrans(',.', '.,')) for cell in cells]
+        assert '| ' + ' | '.join([adduct, *cells]) + ' |' in chapter, (lang, adduct, 'metrology table')
+report['metrology'] = {'aggregate_sha256': hashlib.sha256(metro_path.read_bytes()).hexdigest(),
+    'diagnostic_rows': metro['diagnostic_rows'], 'identity_overlap': metro['included_metric_overlap'],
+    'bilingual_table_matches_aggregate': True}
+
 for lang in ('nl', 'en'):
     title = 'CASMI26: kritische paperreview' if lang == 'nl' else 'CASMI26: critical paper review'
-    subtitle = ('Negen hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
-                else 'Nine chapters | 8 December 2026 | Research target 0.80')
-    scope = ('Gereviewde editie van het actuele negenhoofdstukkenmanuscript. Geen claim dat de volledige oudere monografie is herzien. Modelresultaten, hypotheses en ontbrekend bewijs blijven onderscheiden.' if lang == 'nl'
-             else 'Reviewed edition of the current nine-chapter manuscript. This does not claim revision of the entire older monograph. Model results, hypotheses and unavailable evidence remain distinct.')
+    subtitle = ('Tien hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
+                else 'Ten chapters | 8 December 2026 | Research target 0.80')
+    scope = ('Gereviewde editie van het actuele manuscript, aangevuld met een empirische timsTOF-audit. De hoofdstukken behandelen meting, kandidaatdekking, rangschikking en de bewijsvoering voor iedere stap.' if lang == 'nl'
+             else 'Reviewed edition of the current manuscript with an empirical timsTOF audit. The chapters cover measurement, candidate coverage, ranking and evidence for each step.')
     full_text = '# ' + title + '\n\n' + subtitle + '\n\n' + scope + '\n\n' + '\n\n'.join(p.read_text() for p in files[lang])
     combined = ROOT / ('CASMI26_review_' + lang.upper() + '.md')
     combined.write_text(full_text)
@@ -111,10 +133,27 @@ for lang in ('nl', 'en'):
     for path in files[lang]:
         story.append(PageBreak())
         for block in re.split(r'\n\s*\n', path.read_text().strip()):
+            if block.startswith('|'):
+                cells = [line.strip().strip('|').split('|') for line in block.splitlines()]
+                rows = [[Paragraph(escape(cell.strip()), SMALL) for cell in row]
+                        for row in [cells[0], *cells[2:]]]
+                widths = [120] + [(A4[0] - 228) / (len(rows[0]) - 1)] * (len(rows[0]) - 1)
+                table = Table(rows, colWidths=widths, repeatRows=1, hAlign='LEFT')
+                table.setStyle(TableStyle([
+                    ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+                    ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dce7f1')),
+                    ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f2f5f8')]),
+                    ('LINEBELOW', (0, 0), (-1, 0), .5, colors.HexColor('#64748b')),
+                    ('TOPPADDING', (0, 0), (-1, -1), 5),
+                    ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
+                ]))
+                story.extend([table, Spacer(1, 9)])
+                continue
             block = ' '.join(block.splitlines())
             if ((path.name.startswith('04_') and block.startswith('## 4.4 '))
                 or (path.name.startswith('08_') and block.startswith('## 8.4 '))
-                or (path.name.startswith('09_') and block.startswith(('## 9.4 ', '## 9.6 ')))):
+                or (path.name.startswith('09_') and block.startswith(('## 9.4 ', '## 9.6 ')))
+                or (path.name.startswith('10_') and block.startswith(('## 10.3 ', '## 10.4 ', '## 10.5 ', '## 10.7 ')))):
                 story.append(PageBreak())
             if block.startswith('## '):
                 story.append(Paragraph(escape(block[3:]), SUBHEADING))
@@ -134,7 +173,7 @@ for lang in ('nl', 'en'):
     reader = PdfReader(str(pdf))
     extracted = '\n'.join(page.extract_text() or '' for page in reader.pages)
     assert '\ufffd' not in extracted
-    for claim in [f'C{i:02}' for i in range(1, 18)]:
+    for claim in [f'C{i:02}' for i in range(1, 23)]:
         assert claim in extracted, (lang, claim)
     report['pdfs'][lang] = {'path': str(pdf.relative_to(REPO)),
         'pages': len(reader.pages), 'sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
