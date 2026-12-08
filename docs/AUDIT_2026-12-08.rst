@@ -111,3 +111,24 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     about 0.70 is labelled as back-solved, not measured.
   * **#129.** The move is done (`verhuis_log_20261208.txt` ends KLAAR). The old paths are symlinks, and
     `git worktree list` is consistent.
+
+* *node2 CPU contention stalls L2_s2 DDP; our CPU jobs paused* (Claude, 07:17 UTC per date -u).
+
+  * **Observation.** L2_s2 (DDP, started 06:32:35Z) logged no HOLDOUT epoch in 43 min. On 07-12, epoch 1 came 9 min
+    after CFG.
+    * GPU0 (A6000, rank 0) ran at 0–8% and GPU1 at 100%: rank 1 waits in NCCL for rank 0.
+    * Load average 168–213 on 96 threads: M7 measure about 36 cores, the E180X check 24 workers, plus other agents'
+      processes (audit_pipeline_freshness about 7 cores, numerai jobs).
+  * **Pause experiment** (SIGSTOP/SIGCONT of our own processes only; no work lost):
+    * both paused: GPUs 88–100% within seconds, load 82;
+    * only E180X paused: GPUs intermittent 0–54%;
+    * both paused again from 07:15:54Z: GPU0 74–100%.
+    * A page-cache warm-up of s2_adv/work (2.5 GB) and `taskset` confinement of M7/E180X to 36-47,84-95 were not
+      enough.
+  * **Decision.**
+    * The M7 measure and the E180X check stay paused (state T) while L2_s2 runs; DDP is the critical path for TB-ours2.
+    * Resume at the end of L2_s2 (about 11:15–12:00Z). Then decide, on measured progress, how M7 and L2_s3 share
+      node2.
+    * Keyed on the GPU programme's decision line (09-12 12:00) and the M7 slot window (09-12).
+  * **ens_l2l read, partial log:** T 0.8488, ALL 0.7708, against L2_tims T 0.850 / ALL 0.767. Final numbers come from
+    strata_ens_l2l.json; the registered rule needs > n_L on both T and ALL.
