@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "review_issue": 134,
+  "base_commit": "a0d78b12e039523d36635bb844c567d9f32741f9",
+  "scope": "Exact repository source review. The CPU checkpoint admission contract in tools/cas9_safety/guard.py still applies.",
+  "external_sources_inspected_on_node2": {
+    "cas9_pilot.py": "7da5c5812846b1926987db8df5303c0fb5d6d10cb398adae7ebbba440074a621",
+    "cas9_pool_test.py": "cc94c71024f4e70f90fe474a9772880076d7bd95b054dba6cb78da8f760853ec",
+    "cas9_pilot_ddp.py": "f3a7ed4af496a1e9096af33a2db104fc8eae5456b31bf54c05dc73b4f0626500",
+    "test_ddp_grad_parity.py": "6b29496eea0785a61fde08042ade00b46548a59450086bab51c719d47ccad1e4"
+  },
+  "sources": [
+    {
+      "path": "experiments/arm_deploy_20261206/arm_step.py",
+      "sha256": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Torch loads the UltraMS uhead.pt and invokes encode_uspec/encode_mol. The CAS9 reference labels a reused dense residual block."
+    },
+    {
+      "path": "experiments/arm_deploy_20261206/kaggle/casmi26-v39aa-v39s-e1s-gate/notebook.ipynb",
+      "sha256": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Code cell 4 attributes the U-head training split. Cell 6 embeds UltraMS, dense blocks and fingerprint features. No CAS9 spectrum tower is loaded."
+    },
+    {
+      "path": "experiments/cas9_100m_node2_20261206/epoch_keeper.py",
+      "sha256": "9e2590e7834ea55e36af879ac123d60736f2969e321ef4412afbb90b7965ac95",
+      "role": "checkpoint_bookkeeping",
+      "evidence": "Copies completed trainer checkpoints by epoch. map_location=cpu deserializes checkpoint metadata and tensors for bookkeeping without model inference."
+    },
+    {
+      "path": "experiments/cas9_100m_node2_20261206/run_cas9_100m.sh",
+      "sha256": "b04b508f5a695e5b3f83b929e2a998a59c17829d2e5259b1600a19ad6cfa2bd1",
+      "role": "cuda_research",
+      "evidence": "Invokes torchrun with two CUDA ranks after checking the trainer source prefix f3a7ed4a. The checked trainer selects CUDA and uses NCCL. Training scope."
+    },
+    {
+      "path": "experiments/fragnnet_own_20261205/node2_pipeline.sh",
+      "sha256": "aef3775eb84a462fc5d34d65d4bdd0dae47bf63f1e44393d69caac195f65f2e4",
+      "role": "reference_or_unaffected_components",
+      "evidence": "CAS9 is named in scheduling comments and a log message for GPU reservation. The script runs FraGNNet."
+    },
+    {
+      "path": "experiments/joint_matrix_20261206/gpu_queue/nvlink_check.sh",
+      "sha256": "fa9b9931e2d81e2d1f2cb94a0577388a5c025dd0a1b5dc758a021ec26ef95a33",
+      "role": "diagnostic_only",
+      "evidence": "Runs a synthetic linear CPU/Gloo gradient comparison and an NCCL transport smoke. The gradient fixture has no spectral attention module or chemical encoder weights."
+    },
+    {
+      "path": "experiments/joint_matrix_20261206/p0_inventory.py",
+      "sha256": "9155dc6948546c7f661883deee43ee97814b4976ce4ce3c11222719789e22c5d",
+      "role": "diagnostic_only",
+      "evidence": "Reads historical panel and NPZ metadata for a lineage inventory. Emits shapes, cohorts and digests, without scoring structures or releasing sidecar values."
+    },
+    {
+      "path": "experiments/joint_matrix_20261206/prepare_e5_full.py",
+      "sha256": "88d4a08749c50dcded2935d07bfebc8b4b71e416090725945e6b4b9b2b605ada",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "New generation reads the original panels, discards upstream CAS9 feature values, retains two typed null columns and rejects cached non-null values and ranker schemas asking for CAS9."
+    },
+    {
+      "path": "experiments/joint_matrix_20261206/ums_r3_scores.py",
+      "sha256": "c626b877ac030834d503d0f709786688ab4c83d20637c7f670b00f3aabff16d3",
+      "role": "cuda_research",
+      "evidence": "Requires a visible CUDA device for the memory limiter before importing the pool adapter. Selects U-head query and molecule arrays for scored research output."
+    },
+    {
+      "path": "experiments/trackb_sanpier_20261207/tb_train_ddp.py",
+      "sha256": "5b3de468735757974a117fc8ab5beceb4e1c7e97e9f2c38c608b1c325b7bbd6b",
+      "role": "reference_or_unaffected_components",
+      "evidence": "A docstring contrasts the gradient reduction with an earlier CAS9 DDP fixture. This script trains the Track B spectrum-candidate ranker."
+    },
+    {
+      "path": "experiments/ultrams_v2_ft_20261206/src/ums_ft_train.py",
+      "sha256": "bb22102d26673eafbd4fdba29f4c017b511d1215c93e66dd5674c08c3f7f5ccf",
+      "role": "cuda_research",
+      "evidence": "Uses the reviewed GPU-only training prefix, CUDA tensors and BF16 autocast for UltraMS fine-tuning."
+    },
+    {
+      "path": "experiments/ultrams_v2_ft_20261206/src/ums_ft_train_ddp.py",
+      "sha256": "2643a302ff3e71ffbad1ed6bc6c9ca06f26fd4ed457d054cd945caefd4a6e9a3",
+      "role": "cuda_research",
+      "evidence": "Uses the reviewed GPU-only training prefix and CUDA rank devices. The multi-rank route initializes NCCL."
+    },
+    {
+      "path": "experiments/ultrams_v2_ft_20261206/src/ums_pool_test_v2.py",
+      "sha256": "877587811dd85c5a5b68870bdd11753256a15b1adc074061065b57bf303c61ff",
+      "role": "cuda_research",
+      "evidence": "Imports the CUDA pool evaluator using the CUDA-only prefix. CAS9 comparisons are GPU research scores for the named ep80 checkpoint."
+    },
+    {
+      "path": "experiments/ultrams_v2_ft_20261206/ums_channel_v2.py",
+      "sha256": "938b0506119e81c45579249a2e7b81a2d23aaa42bacaf9ba5c4bd4f82f59875d",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Runs the UltraMS backbone and its U-head with dense residual blocks and shared metadata features. No CAS9 spectral attention is invoked."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/build_head_dataset.py",
+      "sha256": "72daf9c9b73484aac33c5a76bd7d13d312363a8674f643723914968b40169d5d",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Packages U-head assets and describes training exclusions, metadata and the molecule tower. No spectral-encoder inference."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/build_v39z.py",
+      "sha256": "a350203985b2ebe5118d00ca216d29aaf1629d7f6a417095782504fc9db78379",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Build and provenance code attributes U-head training and embeds the inspected UltraMS channel."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-ultrams-dryrun/notebook.ipynb",
+      "sha256": "e750e1185b6b8cd0fa2f0915bb27bb7adac720e197a7b3d349786e8075f42703",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Code cell 1 embeds the UltraMS U-head and molecular feature descriptions. The CPU forward call is to UltraMS."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-v39s-ultrams/notebook.ipynb",
+      "sha256": "f4d1e100b5138589a9d13a9916b9806c7fa90113ceeaa7b115587ac0e55caffd",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Code cells 4 and 6 cite the U-head training split and embed the UltraMS channel, dense blocks and molecular features."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/src/ums_deploy_sim.py",
+      "sha256": "1d67fd14f31db24155e8ac94fedcf6196828d499d7dd1d2abc19d4103671377a",
+      "role": "diagnostic_only",
+      "evidence": "Calculates descriptive metrics from previously produced GPU-pool arrays. Emits aggregate diagnostics without running the spectral encoder or making submission features."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/src/ums_head_model.py",
+      "sha256": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Defines the dense U-head accepting a residual block constructor. Contains no CAS9 spectral attention or spectral checkpoint loader."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/src/ums_head_train.py",
+      "sha256": "0ae64a60c898467c73a29654be35a49d8fcc29f9046ecd4f1f681461faa67284",
+      "role": "cuda_research",
+      "evidence": "Executes the reviewed GPU-only preparation prefix and places training tensors and the U-head on its CUDA device."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/src/ums_pool_test.py",
+      "sha256": "086f65e8ea970c1283ec0ad933e36400099c961a6d0e4037ba578099f5561341",
+      "role": "cuda_research",
+      "evidence": "Imports the CUDA pool evaluator using the CUDA-only prefix. Applies CAS9 ep80 only for research comparison inside this GPU harness."
+    },
+    {
+      "path": "experiments/ultrams_v39z_20261206/ums_channel.py",
+      "sha256": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Loads pinned UltraMS and U-head assets. The metadata rule, molecule input and dense residual block are shared, outside the affected spectral attention path."
+    },
+    {
+      "path": "experiments/v39ac_dualret_20261207/kaggle/casmi26-v39ac-v39s-dualret-ums-atlas/notebook.ipynb",
+      "sha256": "b87b56677e53922e7488885aada9b353fbd393b57e5b7b105b54e6a17a6e4067",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Code cells 4 and 6 give U-head source attribution and embed the UltraMS head and molecular inputs. The CAS9 spectrum tower is absent from the callable channel."
+    }
+  ]
+}
