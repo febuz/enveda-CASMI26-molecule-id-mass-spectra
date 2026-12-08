@@ -12,6 +12,12 @@ records the case analyses of 8 December: which of Antigravity's twenty
 points are measured, the extra case diagnoses of Codex and Antigravity, the
 preregistered test of point 14 and N1 and the label-free mass diagnostic.
 
+A Cantonese edition (`yue/`, `output/pdf/CASMI26_review_YUE.pdf`) is translated
+from the English chapters. `build_review_yue.py` first checks every chapter
+against its English source with `check_yue.py` (sections, claims, the
+identical code excerpt, links, numeric parity, references and table shapes)
+and checks glyph coverage; `YUE_GLOSSARY.md` holds the translation brief.
+
 All eleven chapters now include a worked code excerpt with links to the physical
 v1 tables, pinned source and available evidence. The single companion
 [review notebook](CASMI26_code_review.ipynb) includes the executed outputs.
