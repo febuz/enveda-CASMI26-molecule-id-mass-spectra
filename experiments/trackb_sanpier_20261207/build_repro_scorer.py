@@ -79,6 +79,33 @@ RECIPES = {
 }
 
 
+
+def l2_seed_recipe(n, seed, port, measured, compare_value):
+    """Recipe of an L2 seed member (PREREG addendum 6389240: exact L2 recipe, DDP 2 x 192, only TB_L_SEED differs).
+    measured: list of measured lines (filled from the node2 logs after training, never estimated)."""
+    arm = f'l2s{n}tims'; d = f'l2_s{n}'
+    return arm, {
+        'title': f'CASMI26 TB scorer {arm} repro',
+        'dataset': f'develuse/casmi26-tb-scorer-{arm}',
+        'what': f'L2_s{n}_tims: seed member of the L2 family (training seed {seed}; otherwise the exact L2 recipe: width 512 / 8 layers / '
+                '8 heads / embedding 256, adv adduct vocabulary, data-parallel 2 x 192 on competition train.parquet), then fine-tuned on '
+                'timsTOF spectra in the 10 hidden-test adducts. Member of the registered seed ensemble with L2_tims.',
+        'measured': measured,
+        'steps': [
+            ('S2 adv: prepare cache + staged kit with the adduct-vocabulary fix', f'python3 -u src/tb_train.py adv {NODE2_TB}/s2_adv'),
+            ('S2 eval: writes s2_adv/work/trackb_spectrum_meta.parquet (needed by the fine-tune)',
+             f'python3 -u src/tb_eval_strata.py {NODE2_TB}/s2_adv/bundle {NODE2_TB}/s2_adv/work {NODE2_TB}/s2_adv/kit_staged {NODE2_TB}/eval/strata_s2_adv.json'),
+            (f'L2_s{n}: two GPUs, data-parallel, seed {seed}',
+             f"CUDA_VISIBLE_DEVICES=0,1 TB_L_SEED={seed} TB_L_OVR='{L2_OVR}' python3 -m torch.distributed.run --nproc_per_node=2 --master_port {port} src/tb_train_ddp.py {NODE2_TB}/{d}"),
+            ('view dir for the fine-tune', f'mkdir -p {NODE2_TB}/view_{d} && ln -sfn {NODE2_TB}/{d} {NODE2_TB}/view_{d}/bundle && '
+             f'ln -sfn {NODE2_TB}/s2_adv/work {NODE2_TB}/view_{d}/work && ln -sfn {NODE2_TB}/s2_adv/kit_staged {NODE2_TB}/view_{d}/kit_staged'),
+            (f'L2_s{n}_tims: timsTOF / test-adduct fine-tune', f'python3 -u src/tb_finetune.py {NODE2_TB}/view_{d} {NODE2_TB}/{d}_tims'),
+            ('package as the dataset folder', f'python3 src/make_tb_scorer_dataset.py {NODE2_TB}/{d}_tims/bundle {arm} {NODE2_TB}/datasets/tb-scorer-{arm}'),
+        ],
+        'compare': (f'{d}_tims/bundle/training_result.json', 'best_diagnostic_mrr25', compare_value, 0.02),
+    }
+
+
 def enc(p):
     raw = p.read_bytes()
     return base64.b85encode(lzma.compress(raw)).decode(), hashlib.sha256(raw).hexdigest()
