@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os
 ROOT=Path(__file__).parent
-REPO=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Documents/CASMI2026'))
+REPO=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Kaggle/CASMI/CASMI2026'))
 def main():
  source="from pathlib import Path\nimport sys,os,json,subprocess,importlib.metadata\nWORK=Path('/kaggle/working');PROJECT=WORK/'project';PROJECT.mkdir(exist_ok=True)\n"
  for name,p in [('pipeline.py',REPO/'src/pipeline.py'),('isotope_simulation.py',ROOT/'src/isotope_simulation.py'),('build_external_benchmark.py',ROOT/'build_external_benchmark.py')]:

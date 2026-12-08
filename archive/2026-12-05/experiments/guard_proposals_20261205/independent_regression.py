@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix='casmi-guard-regression-') as tmp:
     assert results['patched:real_bus:claude']['ok'] is True
     for actor in ['codex','gemini']:
         assert results['patched:real_bus:'+actor]['ok'] is False
-    real_reports = Path.home()/'Documents/CASMI2026/reports'
+    real_reports = Path.home()/'Kaggle/CASMI/CASMI2026/reports'
     ok, proof = patched.check_reviewer_separation(agent='claude',builder='claude',
         bus_messages=messages,reports_root=real_reports,**cand)
     assert ok, proof

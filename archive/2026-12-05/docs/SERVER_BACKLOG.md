@@ -96,7 +96,7 @@ Opgesteld op 21-11, op aanwijzing van Edwin: plan schijfruimte en geheugen voor 
 **MacBook-regels.**
 
 - Geen downloads boven 100 MB per item.
-- Geen datasets in `~/Documents/CASMI2026`. De repository blijft onder 1 GB; nu 838 MB.
+- Geen datasets in `~/Kaggle/CASMI/CASMI2026`. De repository blijft onder 1 GB; nu 838 MB.
 - `reports/` bevat alleen JSON- en tekstsamenvattingen.
 - Lokaal draaien geen data- of modelexperimenten (AGENTS.md).
 

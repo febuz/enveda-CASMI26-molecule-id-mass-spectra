@@ -10,7 +10,7 @@ Usage: nohup python3 autopilot_v32.py --variant a|b|c &   Log: reports/v32<varia
 from __future__ import annotations
 import argparse, contextlib, csv, datetime as dt, fcntl, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Documents/CASMI2026'
+ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Kaggle/CASMI/CASMI2026'
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v37a-v33a-x7-cas9', 'V37a-V33a-X7CAS9-N2000', '0.377,0.407', 'V33a + CAS9 in het X7-PubChem-kanaal (de V28b-wijziging op de V33a-basis)', 'venster [0,377; 0,407]; R_F 0,403; additief 0,385 + (V28b - 0,381); slot alleen als V28b >= 0,385; adoptie bij >= 0,389 (AUDIT 5cb9922)')}
 ap = argparse.ArgumentParser(); ap.add_argument('--variant', choices=tuple(P), required=True)

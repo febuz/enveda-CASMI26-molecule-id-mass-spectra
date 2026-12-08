@@ -25,4 +25,4 @@ De eerdere onderzoekslijn is hervat vanuit de echte bestanden, niet uitsluitend 
 
 Dagritme Europe/Amsterdam: onderzoek 07:00, releasecontrole 16:00, paper 21:00. Doel maximaal één nieuwe gecontroleerde inzending per UTC-dag door deze worker, binnen gezamenlijke quota. Exacte versie, onafhankelijke GO, claim, gedeelde node2-lock, outputgrens, broncontrole en dry-run blijven verplicht. Geen belofte van een dagelijkse scorewinst of receipt zonder daadwerkelijke platformbevestiging.
 
-De aansturing draait in de eigen clone `/Users/develuse/Documents/CASMI2026_daily`, met gewone Codex-workspace-write-sandbox. Model/data-experimenten blijven remote. Mac moet aan blijven; caffeinate voorkomt alleen idle sleep. Deadline is via Kaggle-API geverifieerd: 14 december 2026 23:59 UTC.
+De aansturing draait in de eigen clone `/Users/develuse/Kaggle/CASMI/CASMI2026_daily`, met gewone Codex-workspace-write-sandbox. Model/data-experimenten blijven remote. Mac moet aan blijven; caffeinate voorkomt alleen idle sleep. Deadline is via Kaggle-API geverifieerd: 14 december 2026 23:59 UTC.

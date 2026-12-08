@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import os,time,json,subprocess
 ROOT=Path(__file__).resolve().parents[2]
 REPORT=ROOT/'reports/casmi_ready_20261204'
-RECEIPT=Path.home()/'Documents/CASMI2026/reports/official_submission/casmi26-v39j-v33a-vt-frozen-sources/v2_request_receipt.json'
+RECEIPT=Path.home()/'Kaggle/CASMI/CASMI2026/reports/official_submission/casmi26-v39j-v33a-vt-frozen-sources/v2_request_receipt.json'
 DEADLINE=datetime.fromisoformat('2026-12-04T06:00:00+00:00')
 os.environ['KAGGLE_API_TOKEN']=(Path.home()/'.kaggle/access_token').read_text().strip()
 from kaggle.api.kaggle_api_extended import KaggleApi
