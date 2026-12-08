@@ -12284,5 +12284,29 @@
     "validation_protocol": "37/37 CPU contracts; 48 dataset hashes, 8 dataset PK/FK/structure checks. 10000 valid rows, 40 shards, 158.473s node2 CPU. No real forward spectra, stability, ranking quality or GPU result.",
     "notes": "COCONUT catalogue SHA 4ea85337; full source stereo retained. 16 candidate pairs for 6 of 26 TRAIN acquisition rows are a smoke test, not recall. Legacy pilot schema needs explicit v1 migration.",
     "updated_utc": "2026-12-08T11:04:37.219282+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-08T18:49:44.798084+00:00",
+    "git_commit": "fc3acca56990175b64a0dcbbc6f3feb498191702",
+    "code_sha256": "dc511a40de74257d9878b26533a7bd5dc9f533992b1135022fbc980f256bd4b0",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": true,
+    "version": "casmi26-human-review-20261208",
+    "status": "review_only_published",
+    "model": "Human review of existing R3DEV case evidence",
+    "dataset_version": 1,
+    "kernel_version": 1,
+    "validation_protocol": "Same notebook cells on Colab CPU and Kaggle CPU. Five source SHA-256 checks, 45 cases, 225 review slots, tested save and exports, HTTPS 200 on both.",
+    "class_count": 3,
+    "class_validation_identities": 45,
+    "class_validation_scope": "Existing pseudonymous R3DEV case replay",
+    "official_submission_requested": false,
+    "local_tested": true,
+    "kaggle_tested": true,
+    "notes": "Kaggle dataset develuse/casmi26-review-bronnen v1 and review kernel develuse/casmi26-menselijke-review-45-casussen v1. Runtime receipts in docs/paper_review_20261208/human_review_platforms_20261208.json.",
+    "updated_utc": "2026-12-08T18:49:44.798207+00:00"
   }
 ]
