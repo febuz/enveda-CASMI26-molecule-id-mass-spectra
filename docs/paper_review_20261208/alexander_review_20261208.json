@@ -1,0 +1,115 @@
+{
+  "recorded_date": "2026-12-08",
+  "evidence_class": "advisory model responses with a deterministic readback of existing DEV evidence",
+  "case_source": {
+    "commit": "59781331a4b9975229dfd82caf377fdf45011c38",
+    "file": "case_evidence.json",
+    "sha256": "63d4edddd3b7e1033f994e51e1fefff2ca36637146e44bfb7a0cc647106eec56"
+  },
+  "node2_model_file_reported": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+  "initial_response": {
+    "service": "alexander-council-llm.service",
+    "host": "node2",
+    "model": "council-27b",
+    "response_id": "chatcmpl-q2XtqCwXBwF4wVRDm417ZYiojh0QnEM0",
+    "created": 1796751285,
+    "scope": "advisory review of anonymized R3DEV case observations",
+    "input_evidence_sha256": "63d4edddd3b7e1033f994e51e1fefff2ca36637146e44bfb7a0cc647106eec56",
+    "request_sha256": "c734c9844f332b1e9bea13ee506b7582eac425f4c76d2167f2d1143e39bac0f1",
+    "schema": [
+      "case",
+      "original_panel_hit",
+      "replay_pool_hit",
+      "e0_truth_rank",
+      "e1u_truth_rank",
+      "e0_top1_abs_error_ppm",
+      "e1u_top1_abs_error_ppm"
+    ],
+    "review_instruction": "Review this CASMI26 evidence as Alexander's council reviewer. Reply in Dutch in at most 320 words.\nEach row is [case_id, label_in_raw_stored_panel, label_in_prepared_pool, E0_truth_rank, E1U_truth_rank, E0_top1_absolute_mass_error_ppm, E1U_top1_absolute_mass_error_ppm].\nThe 15 cases per class were fixed by identity hash before reading the scores from an existing R3DEV development panel. E0 and E1U order the same prepared candidates. MRR@25 averages 1/rank for ranks 1–25 and 0 for missing or greater ranks; top-1 RMSE is sqrt(mean(top1_mass_error_ppm^2)).\n1. Identify the cases missing before preparation and any removed during preparation. State what the stored panel cannot tell about the upstream cause.\n2. Locate one rank-1 loss and one rank-1 gain, with case ID and ranks. Explain what RMSE versus MRR measures and bound the claims to this sample.\n3. Propose one paired, held-out experiment to separate candidate recovery from reordering. Specify what to log before and after the first cutoff and one class-1 regression check. Treat it as a proposal.\nBase the review on these derived DEV observations. Avoid hidden-class or leaderboard claims.",
+    "observations_sent": 45,
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 755,
+      "prompt_tokens": 1761,
+      "total_tokens": 2516,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "seconds": 76.41,
+    "review": "**Review van CASMI26 Bewijs (R3DEV)**\n\n**1. Ontbrekende en Verwijderde Gevallen**\nIn de ruwe opgeslagen panel zijn de gevallen C1-01, C1-08, C2-07 en C3-06 gemarkeerd als `false` voor zowel de ruwe als de voorbereide pool. Dit betekent dat deze vier gevallen ontbraken vóór de voorbereiding en tijdens de voorbereiding zijn verwijderd of niet zijn hersteld. De opgeslagen panel kan niets zeggen over de oorzakelijke factor upstream (bijv. instrumentfout, verwerkingsschil of datacorruptie), aangezien de status identiek is in beide fasen. Er zijn geen gevallen die aanwezig waren in de ruwe pool maar ontbraken in de voorbereide pool.\n\n**2. Rank-1 Verlies en Winst, plus Metrieken**\n*   **Rank-1 Verlies:** C2-10. E0 rang 1, E1U rang 2.\n*   **Rank-1 Winst:** C3-04. E0 rang 7, E1U rang 1.\n\n**RMSE vs. MRR:**\nTop-1 RMSE meet de gemiddelde kwadratische afwijking van de massafout van de *eerste* kandidaat. Het is gevoelig voor extreme fouten in de top-kandidaat, ongeacht of de juiste kandidaat op een lagere positie staat. MRR@25 meet de reciproke rang van de juiste kandidaat (1/rank), waarbij ontbrekende kandidaten 0 scoren. MRR belont het *herstellen* van de juiste kandidaat binnen de top-25, terwijl RMSE de *kwaliteit* van de top-1 voorspelling beoordeelt.\n*Beperking:* Deze conclusies gelden uitsluitend voor deze 45-gevallen DEV-steekproef. Ze zijn niet generaliseerbaar naar de volledige testset of andere klassen zonder verdere validatie.\n\n**3. Voorgesteld Paars Experiment**\nOm kandidaat-herstel te scheiden van herschikking, stel ik een **gecontroleerde cutoff-experiment** voor op een gehouden-out set.\n\n*   **Experiment:** Voer E0 en E1U uit op een nieuwe, onzichtbare testset.\n*   **Loggen vóór de eerste cutoff:** Noteer de exacte lijst van alle kandidaten die door de upstream pipeline worden gegenereerd (voorafgaand aan scoring/ranking). Dit isoleert het *herstel* (recovery).\n*   **Loggen na de eerste cutoff:** Noteer de gerangschikte lijst na toepassing van de E0/E1U scoring. Dit isoleert de *herschikking* (reordering).\n*   **Klasse-1 Regressiecheck:** Verifieer of de top-1 massafout voor klasse 1 (C1) niet significant toeneemt in E1U ten opzichte van E0, met een tolerantie van <0.5 ppm. Dit voorkomt dat verbeteringen in ranking leiden tot slechtere absolute massaschattingen voor de meest kritieke klasse.\n\nDit experiment maakt het mogelijk om te bepalen of prestatiewijzigingen voortkomen uit betere kandidaatgeneratie of puur uit betere ranking van bestaande kandidaten."
+  },
+  "followup_response": {
+    "service": "alexander-council-llm.service",
+    "host": "node2",
+    "model": "council-27b",
+    "response_id": "chatcmpl-hZof7uob0VFDj6kcRTPOiAB4hAQ4f47G",
+    "created": 1796751373,
+    "input_evidence_sha256": "63d4edddd3b7e1033f994e51e1fefff2ca36637146e44bfb7a0cc647106eec56",
+    "prior_response_sha256": "fde5b3544497bc8a945ad321881da95b94b24bf7a949e082c9e6cf6db7c62af8",
+    "request_sha256": "4631ecd9475cf79e6dfffb04bbcdfc8a59fa3866d90c11bf672f006a45407c76",
+    "review_instruction": "Herschrijf je vervolgproef voor CASMI26 in maximaal 170 Nederlandse woorden. Dit is de geverifieerde terugkoppeling.\nC1-01, C1-08, C2-07 en C3-06 ontbreken al in het vroegste opgeslagen panel. Nul aanwezige referenties vallen tijdens voorbereiding weg. De eerdere oorzaak is onbekend.\nC2-10 gaat van rang 1 naar 2 bij dezelfde top-1-massa-afwijking van 0,054200 ppm. C3-04 gaat van rang 7 naar 1 bij dezelfde 0,963117 ppm. RMSE bevat de wortel na het middelen van kwadratische fouten. Massa-compatibiliteit is een andere meetgrootheid dan structurele identificatie. Laat de onbewezen drempel van 0,5 ppm achterwege.\nGeef één concreet experimenteel ontwerp met twee kandidaatbronnen en twee rangschikkers op een nieuw vooraf bevroren gelabeld panel. Specificeer de drie meetmomenten, exacte identiteit en provenance voor de v1-tabellen, en gepaarde klasse-1-regressiemetingen op top-1 en MRR@25. Behoud originele stereochemie. Meld dat dit een te toetsen voorstel is en baseer het uitsluitend op toegestane gegevens.",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 452,
+      "prompt_tokens": 350,
+      "total_tokens": 802,
+      "prompt_tokens_details": {
+        "cached_tokens": 16
+      }
+    },
+    "seconds": 45.13,
+    "review": "Voor CASMI26 stellen we een gecontroleerd experiment voor om de inconsistenties in C2-10 en C3-04 te verifiëren. We gebruiken twee kandidaatbronnen: de oorspronkelijke v1-tabellen en een nieuw, vooraf bevroren gelabeld panel. De provenance van de v1-tabellen is exact gespecificeerd: identiteit van de datasetversie, tijdstip van generatie en hash-waarden van de bronbestanden.\n\nHet experiment omvat twee rangschikkers: een massa-afwijkingsmodel en een structurele identificatiemodel. We meten op drie momenten: (1) voorafgaand aan de evaluatie, (2) tijdens de eerste iteratie, en (3) na volledige convergentie. De metingen zijn gepaard klasse-1-regressies op top-1-accuratie en MRR@25.\n\nWe behouden de originele stereochemie van alle verbindingen. De RMSE-berekening volgt strikt de definitie: wortel van het gemiddelde van de kwadratische fouten. Massa-compatibiliteit wordt gescheiden behandeld van structurele identificatie. De onbewezen drempel van 0,5 ppm wordt niet toegepast.\n\nDit is een te toetsen voorstel, gebaseerd uitsluitend op toegestane gegevens. De afwezigheid van C1-01, C1-08, C2-07 en C3-06 in het vroegste panel wordt erkend als nul aanwezigheid, zonder oorzaak toe te schrijven. De rangwissels van C2-10 (1→2) en C3-04 (7→1) bij identieke massa-afwijkingen (0,054200 ppm en 0,963117 ppm) worden centraal onderzocht. Het doel is om de robuustheid van de rangschikking te valideren onder gecontroleerde omstandigheden, zonder externe aannames."
+  },
+  "verified_case_facts": {
+    "absent_from_original_stored_panel": [
+      "C1-01",
+      "C1-08",
+      "C2-07",
+      "C3-06"
+    ],
+    "lost_between_original_and_prepared_panel": [],
+    "paired_changes_by_class": {
+      "class1": {
+        "wins_rr25": 1,
+        "ties_rr25": 10,
+        "losses_rr25": 4,
+        "top1_gains": 0,
+        "top1_losses": 0
+      },
+      "class2": {
+        "wins_rr25": 1,
+        "ties_rr25": 9,
+        "losses_rr25": 5,
+        "top1_gains": 1,
+        "top1_losses": 2
+      },
+      "class3": {
+        "wins_rr25": 8,
+        "ties_rr25": 6,
+        "losses_rr25": 1,
+        "top1_gains": 4,
+        "top1_losses": 0
+      }
+    },
+    "example_rank_swaps": {
+      "C2-10": {
+        "e0_truth_rank": 1,
+        "e1u_truth_rank": 2,
+        "common_top1_abs_mass_error_ppm": 0.05420023202896118
+      },
+      "C3-04": {
+        "e0_truth_rank": 7,
+        "e1u_truth_rank": 1,
+        "common_top1_abs_mass_error_ppm": 0.963117241859436
+      }
+    }
+  },
+  "reviewer_corrections": [
+    "The four references were absent at both checkpoints. The cause before the earliest stored checkpoint is unresolved.",
+    "RMSE applies the square root after averaging the squared errors. It measures mass compatibility here.",
+    "Class-1 ranking regression is measured on paired top-1 correctness and MRR@25. The initial proposed 0.5 ppm threshold was unsupported.",
+    "The labelled evaluation panel supplies evaluation truth only. The adopted design crosses two allowed candidate source configurations and two fixed rankers."
+  ],
+  "followup_experiment_status": "design_only"
+}

@@ -16,6 +16,11 @@ It explains all 60 cells in the pinned draft and works through 15 existing
 R3DEV examples per class. It uses the same prepared candidates for each of
 the four rankings and reports top-k recall, MRR@25 and mass-residual RMSE.
 
+The [Alexander review on node2](ALEXANDER_REVIEW_20261208.md) verifies
+the four absent metric identities and the paired E0/E1U rank changes
+against the same case evidence. It links the review receipts and the
+resulting held-out test design.
+
 Review scope and original chapter hashes are in `review_coverage.json`.
 Counting uses whitespace-separated Dutch source words reviewed once, including
 the explicitly listed background chapters. English words and rewrites are
