@@ -1,4 +1,4 @@
-# Cells 30-45: M7 (generative engine), M8 and M9 (slots)
+# Cells 30-45: M7 (generative engine), M8 (SNAS) and M9 (top-100 candidate construction + energy chemistry)
 CELLS = []
 def md(s): CELLS.append(("markdown", s.strip("\n")))
 def code(s): CELLS.append(("code", s.strip("\n")))
@@ -120,6 +120,15 @@ OPS = {
  "O_glucosylation": "[OX2H:1]>>[O:1]C1OC(CO)C(O)C(O)C1O",
  "O_demethylation": "[OX2:1][CH3]>>[OH:1]",
  "deacetylation": "[OX2:1]C(C)=O>>[OH:1]",
+ # added for M9 channel D (alcohol/phenol OH only for conjugations; acyl conjugates are left to the catalogue)
+ "O_glucuronidation": "[OX2H;!$(OC=O):1]>>[O:1]C1OC(C(=O)O)C(O)C(O)C1O",
+ "O_sulfation": "[OX2H;!$(OC=O):1]>>[O:1]S(=O)(=O)O",
+ "O_rhamnosylation": "[OX2H;!$(OC=O):1]>>[O:1]C1OC(C)C(O)C(O)C1O",
+ "O_pentosylation": "[OX2H;!$(OC=O):1]>>[O:1]C1OCC(O)C(O)C1O",
+ "O_malonylation": "[OX2H;!$(OC=O):1]>>[O:1]C(=O)CC(=O)O",
+ "C_prenylation_aromatic": "[cH:1]>>[c:1]CC=C(C)C",
+ "alkene_reduction": "[C;!a:1]=[C;!a:2]>>[C:1][C:2]",
+ "dehydrogenation": "[CX4;H1,H2:1]-[CX4;H1,H2:2]>>[C:1]=[C:2]",
 }
 _RXN = {k: AllChem.ReactionFromSmarts(v) for k, v in OPS.items()}
 GENERATED: Dict[str, Tuple[str, tuple]] = {}            # key -> (seed key, operator chain)
@@ -249,11 +258,18 @@ structural similarity to those neighbours: `snas_w` (cosine²-weighted mean Tani
 difference is a mined biotransformation rule, Delta != 0, top-200 rules from library pairs with T >= 0.4; rules are mined with all dev identities excluded).
 No licence risk: the source is already in the competition data. Status `UNKNOWN` (evidence only).
 
-**Open naming question:** the repository also calls the later *automatic decision layer* (routing/abstention) "M8". That is a policy over finished rankings, not a feature
-module, and is not implemented here. Please confirm which meaning governs the name M8.
+**Name confirmed by the owner (8 Dec 2026): M8 = SNAS.** The automatic decision layer (routing/abstention) is a separate policy, not M8. M9 (cell 44) reuses the
+same neighbours as candidate channel B.
 """)
 code(r"""
-# Cell 39: PendingModule (slot mechanism for modules whose definition does not exist yet) and formula-difference helpers
+# Cell 39: PendingModule (slot for modules without assets, e.g. BIO4/BIO5), define_module() hot-swap, formula-difference helpers
+DEFINITIONS: Dict[str, dict] = {"M8": dict(class_="M8AnalogSupport", note="owner 2026-12-08: M8 = SNAS (monograph ch.120 section 4)")}
+def define_module(name, mod, note=""):
+    # contract check + registration for a replacement module (same slot name); used for future backends without touching the integration layer
+    assert name in MODULES or name.startswith("BIO"), "unknown slot"; assert mod.name == name, "module name must equal slot name"
+    for a in ("fit", "transform", "feature_names", "ablate"): assert callable(getattr(mod, a, None)), f"missing {a}"
+    if DATA: run_selftest(mod, *SPLIT)
+    MODULES[name] = mod; DEFINITIONS[name] = dict(class_=type(mod).__name__, note=note, time=time.strftime("%Y-%m-%dT%H:%M:%S")); return mod
 class PendingModule(Module):
     defined = False
     def __init__(self, name, note): self.name = name; self.note = note
@@ -313,36 +329,344 @@ print("neighbour leakage check passed on", min(25, len(SPLIT[1].spectra())), "he
 
 # =============================================================== M9 (42-45)
 md(r"""
-## M9 (cells 42-45): **definition pending**
-No reliable definition of M9 exists in the material I could read, so I do not invent one. Slot mechanism (`PendingModule`, cell 39), plus
-`define_module()`: the hot-swap that proves a future module is absorbed by the integration layer, the ablation harness and the
-audit without code changes elsewhere. Cell 45 demonstrates that with a throw-away dummy module, then restores the empty slot.
+## M9 Top-100 candidate construction with energy-aware chemistry (cells 42-45)
+Owner's definition (8 Dec 2026). Design: `notebooks/unified_m1_m9/TOP100_KANDIDAATCONSTRUCTIE.md`. The ceiling is `MRR@25 = recall(C) x conditional MRR`,
+so M9 is a **recall** stage measured by recall@k with the truth **never** forced into the list.
+
+| step | what | where |
+|---|---|---|
+| 1 | MS2-only molecular formula: enumeration within `ppm_hard` (C,H,N,O,S,P + one halogen type), RDBE/Senior/Kind-Fiehn filters, fragment sub-formula explanation, known-structure count, listwise ranker | cell 43 |
+| 2 | channels: **A** catalogue (mass window, formula-ordered), **B** spectral neighbours (SNAS), **C** predicted fingerprint (M4 ridge) over catalogue + visible library, **D** biosynthetic generation (cell 35 operators) from B/C seeds, **E** de-novo (gated; no backend attached = empty, reported) | cell 44 |
+| 3 | validity and SMILES gate: largest fragment, uncharge, no isotopes, the hard chemical/electronic rules of M7, export round-trip `metric_identity(export) == metric_key` | cell 44 |
+| 4 | quota per channel + listwise pre-ranker to `m9_k` (100); pre-ranker trained on honest lists (each half of the fit queries built with only the other half visible) | cell 44 |
+| 5 | energy/adduct chemistry (theory chapter `docs/theory_20261208` sections 2-4): centre-of-mass energy `E_com = CE * m_N2 / (m_N2 + m_ion)`, labile bonds x E_com and x precursor survival, water-loss capacity for the dehydrated adducts, acid sites for formate/chloride/[M-H]-, basic N for [M+H]+, O-donors for Na/K | cell 43 |
+| 6 | measurement: formula recall@k, recall per channel, unique contribution, union recall, recall@25/50/100/200, list sizes; D1 catalogue as-is and D2 truth removed from catalogue and library | cell 45 |
+
+**Exported fusion features** are provenance-free (formula score/rank and energy chemistry). Channel flags stay inside M9's own pre-ranker, because the
+dev lists of cell 5 force the truth in: a "not from the catalogue" flag would mark it (leak). Status: `SOFT_PENALTY` only for a water-loss adduct whose
+candidate cannot lose that much water; everything else `UNKNOWN`. Nothing here removes a candidate from the fusion lists.
 """)
 code(r"""
-# Cell 43: M9 slot
-register(PendingModule("M9", "definition not provided; slot is neutral"))
-print({n: ("defined" if m.defined else "PENDING") for n, m in MODULES.items()})
+# Cell 43: M9 part 1 - MS2-only formula engine, listwise linear ranker, energy/adduct chemistry
+FORM_ELEMS = ("C", "H", "N", "O", "S", "P", "F", "Cl", "Br", "I")
+ELEM_MASS = dict(C=12.0, H=1.00782503223, N=14.00307400443, O=15.99491461957, S=31.9720711744, P=30.97376199842,
+                 F=18.99840316273, Cl=34.968852682, Br=78.9183376, I=126.9044719)
+_EM = np.array([ELEM_MASS[e] for e in FORM_ELEMS]); _HSLACK = np.array([0, 1, 0, 0, 0, 0, 0, 0, 0, 0], np.int16)
+CFG.update(m9_k=100, m9_top_formulas=10, m9_quota=dict(A=30, B=15, C=25, D=15, E=0), m9_gen_seeds=4, m9_gen_frontier=60,
+           m9_fit_queries=int(os.environ.get("CASMI_M9_FIT_QUERIES", 150)), m9_eval_queries=int(os.environ.get("CASMI_M9_EVAL_QUERIES", 300)),
+           m9_window_cap=1500, m9_frag_peaks=12, m9_frag_abs_da=0.003, n2_mass=28.006148,
+           m9_bounds=dict(C=80, N=12, O=30, S=4, P=3, F=6, Cl=4, Br=3, I=2))      # defaults; fit() replaces them by the visible library's maxima + margin
+
+def fkey(key):
+    c = formula_counts(key)
+    return None if set(c) - set(FORM_ELEMS) else tuple(int(c.get(e, 0)) for e in FORM_ELEMS)
+def formula_str(v): return "".join(f"{e}{'' if n == 1 else n}" for e, n in zip(FORM_ELEMS, v) if n)
+def rdbe(V):
+    V = np.asarray(V, float); return V[:, 0] - (V[:, 1] + V[:, 6:].sum(1)) / 2.0 + (V[:, 2] + V[:, 5]) / 2.0 + 1.0
+
+_GRID: Dict[tuple, tuple] = {}
+def _hetero_grid(bounds):
+    ck = tuple(sorted(bounds.items()))
+    if ck not in _GRID:
+        nosp = np.array(np.meshgrid(*[np.arange(bounds[e] + 1) for e in ("N", "O", "S", "P")], indexing="ij")).reshape(4, -1).T
+        hal = [np.zeros(4, int)] + [np.eye(4, dtype=int)[j] * n for j, e in enumerate(("F", "Cl", "Br", "I")) for n in range(1, bounds[e] + 1)]
+        hal = np.array(hal); G = np.concatenate([np.repeat(nosp, len(hal), 0), np.tile(hal, (len(nosp), 1))], 1).astype(np.int16)   # N O S P F Cl Br I
+        _GRID[ck] = (G, G @ _EM[2:])
+    return _GRID[ck]
+
+def formula_filters(V, golden=True, integer_rdbe=True):
+    V = np.asarray(V); C, H, N, O, S, P, F, Cl, Br, I = V.T.astype(float); R = rdbe(V)
+    ok = R >= (0 if integer_rdbe else -0.5)
+    if integer_rdbe: ok &= np.abs(R - np.round(R)) < 1e-6
+    atoms = V.sum(1); ok &= (4 * C + H + 3 * N + 2 * O + 2 * S + 3 * P + F + Cl + Br + I) >= 2 * (atoms - 1)          # Senior
+    if golden:                                                                                                     # Kind & Fiehn ratios (no isotope rule: no MS1)
+        Cs = np.maximum(C, 1); ok &= (C >= 1) & (H / Cs <= 3.1) & (N / Cs <= 1.3) & (O / Cs <= 1.2) & (P / Cs <= 0.3) & (S / Cs <= 0.8)
+        ok &= (F / Cs <= 6) & (Cl / Cs <= 0.8) & (Br / Cs <= 0.8) & (I / Cs <= 0.8)
+    return ok
+
+def enumerate_formulas(nm, tol_ppm, bounds=None, abs_da=0.0, golden=True, integer_rdbe=True):
+    bounds = bounds or CFG["m9_bounds"]; G, m = _hetero_grid(bounds); tol = max(nm * tol_ppm * 1e-6, abs_da)
+    keep = m <= nm + tol; G, m = G[keep], m[keep]; out = []
+    for c in range(1 if golden else 0, bounds["C"] + 1):
+        r = nm - m - 12.0 * c
+        if not (r >= -tol).any(): break
+        h = np.rint(r / ELEM_MASS["H"]); ok = (h >= 0) & (np.abs(r - h * ELEM_MASS["H"]) <= tol)
+        if ok.any(): out.append(np.column_stack([np.full(int(ok.sum()), c, np.int16), h[ok].astype(np.int16), G[ok]]))
+    if not out: return np.zeros((0, 10), np.int16)
+    V = np.concatenate(out); return V[formula_filters(V, golden, integer_rdbe)]
+
+_FRAGF: Dict[tuple, np.ndarray] = {}
+def frag_formulas(neutral_eq_mass, bounds):
+    ck = (round(neutral_eq_mass, 3), tuple(sorted(bounds.items())))
+    if ck not in _FRAGF: _FRAGF[ck] = enumerate_formulas(neutral_eq_mass, CFG["frag_ppm"], bounds, abs_da=CFG["m9_frag_abs_da"], golden=False, integer_rdbe=False)
+    return _FRAGF[ck]
+
+WATER_REQ = {"[M-H2O+H]+": 1, "[M-2H2O+H]+": 2, "[M-H2O-H]-": 1}
+FORM_FEATS = ["abs_ppm", "rdbe", "h_c", "het_c", "n_halogen", "has_s_or_p", "frag_expl_int", "frag_expl_n", "o_minus_water_req"]
+_FT: Dict[tuple, tuple] = {}
+def formula_table(qid, bounds):
+    # candidate formulas of one query + features that need no catalogue (cached: independent of folds and exclusions)
+    ck = (qid, tuple(sorted(bounds.items())))
+    if ck in _FT: return _FT[ck]
+    rec = SPECTRA[qid]; nm = neutral_mass(rec.precursor_mz, rec.adduct); pol = polarity(rec.adduct)
+    V = enumerate_formulas(nm, CFG["ppm_hard"], bounds)
+    if not len(V): _FT[ck] = (V, np.zeros((0, len(FORM_FEATS)), np.float32)); return _FT[ck]
+    mz, it = preprocess(rec); s = mz < rec.precursor_mz - 1.5; mz, it = mz[s], it[s]; top = np.argsort(-it, kind="stable")[: CFG["m9_frag_peaks"]]
+    offs = [PROTON if pol > 0 else -PROTON] + ([ADDUCTS[rec.adduct][0]] if rec.adduct in ("[M+Na]+", "[M+K]+", "[M+Cl]-") else [])
+    expl = np.zeros(len(V)); nexp = np.zeros(len(V)); tot = float(it[top].sum()) + 1e-9
+    for j in top:
+        hit = np.zeros(len(V), bool)
+        for o in offs:
+            Fv = frag_formulas(float(mz[j] - o), bounds) if mz[j] - o > 2.0 else np.zeros((0, 10), np.int16)
+            for a in range(0, len(V), 256) if len(Fv) else ():
+                hit[a:a + 256] |= (Fv[None, :, :] <= (V[a:a + 256, None, :] + _HSLACK)).all(-1).any(1)
+        expl += hit * it[j]; nexp += hit
+    Vf = V.astype(float); Cs = np.maximum(Vf[:, 0], 1)
+    F = np.column_stack([np.abs(1e6 * ((Vf @ _EM) - nm) / nm), rdbe(V), Vf[:, 1] / Cs, Vf[:, 2:].sum(1) / Cs, Vf[:, 6:].sum(1), (Vf[:, 4] + Vf[:, 5] > 0),
+                         expl / tot, nexp, Vf[:, 3] - WATER_REQ.get(rec.adduct, 0)]).astype(np.float32)
+    _FT[ck] = (V, F); return _FT[ck]
+
+class ListwiseLinear:
+    # ListNet-style softmax cross-entropy per query on a linear score; deterministic full-batch gradient descent, no extra dependency
+    def __init__(self, l2=1e-3, iters=400, lr=0.3): self.l2, self.iters, self.lr = l2, iters, lr; self.w = None
+    def fit(self, X, y, groups):
+        X = np.asarray(X, float); y = np.asarray(y, float); _, gi = np.unique(np.asarray(groups, object).astype(str), return_inverse=True)
+        pos = np.bincount(gi, y)[gi] > 0; X, y = X[pos], y[pos]; _, gi = np.unique(gi[pos], return_inverse=True)
+        self.mu = X.mean(0) if len(X) else 0.0; self.sd = X.std(0) if len(X) else 1.0
+        if len(X): self.sd = np.where(self.sd > 0, self.sd, 1.0)
+        self.w = np.zeros(X.shape[1]); self.n_groups = int(gi.max() + 1) if len(gi) else 0
+        if not self.n_groups: return self
+        Z = (X - self.mu) / self.sd; G = self.n_groups; t = y / np.bincount(gi, y, G)[gi]
+        for _ in range(self.iters):
+            s = Z @ self.w; mx = np.full(G, -np.inf); np.maximum.at(mx, gi, s); e = np.exp(s - mx[gi]); p = e / np.bincount(gi, e, G)[gi]
+            self.w -= self.lr * (Z.T @ (p - t) / G + self.l2 * self.w)
+        return self
+    def score(self, X):
+        X = np.asarray(X, float)
+        return np.zeros(len(X)) if self.w is None or not self.n_groups else ((X - self.mu) / self.sd) @ self.w
+
+# ---- energy and adduct chemistry (theory chapter sections 2-4): features per (query, candidate)
+_E_SMARTS = {n: Chem.MolFromSmarts(s) for n, s in dict(
+    oh_aliph="[CX4][OX2H]", cooh="[CX3](=O)[OX2H1]", phenol="c[OX2H]", so3h="[SX4](=O)(=O)[OX2H1]",
+    glycosidic="[OX2;R][CX4;R][OX2;!R][#6]", ester="[#6][CX3](=O)[OX2][#6]", sulfate_ester="[#6][OX2][SX4](=O)(=O)",
+    phosphate_ester="[#6][OX2][PX4](=O)", carbonyl_o="[OX1]=[#6,#16,#15]", ether_o="[OX2]([#6])[#6]",
+    basic_n="[NX3;!$(N-C=[O,S,N]);!$(N-a);!$(N-[SX4]);!$(N#*);!$(N=*)]").items()}
+ENERGY_FEATS = ["ce_known", "e_com", "labile", "labile_x_ecom", "labile_x_survival", "dehydratable", "water_deficit", "acid_sites",
+                "acid_on_cl_fa", "acid_on_neg_h", "basic_on_pos_h", "o_donor_on_metal", "rot_bonds_per_heavy"]
+def query_energy(qid):
+    rec = SPECTRA[qid]; ce = [c for c in rec.meta.get("ce", []) if c is not None]
+    e_com = float(np.mean(ce)) * CFG["n2_mass"] / (CFG["n2_mass"] + rec.precursor_mz) if ce else 0.0      # singly charged ions
+    mz, it = preprocess(rec); j = np.abs(mz - rec.precursor_mz) < 0.02 if len(mz) else np.zeros(0, bool)
+    return dict(ce_known=float(bool(ce)), e_com=e_com, survival=float(it[j].max()) if j.any() else 0.0)
+_MOL_E: Dict[str, dict] = {}
+def mol_energy_counts(key):
+    if key not in _MOL_E:
+        m = MOL[key]["mol"]; n = {k: len(m.GetSubstructMatches(p)) for k, p in _E_SMARTS.items()}
+        n["rot_per_heavy"] = rdMolDescriptors.CalcNumRotatableBonds(m) / max(m.GetNumHeavyAtoms(), 1); _MOL_E[key] = n
+    return _MOL_E[key]
+def energy_features(qid, key, qe=None):
+    qe = qe or query_energy(qid); ad = SPECTRA[qid].adduct; n = mol_energy_counts(key)
+    labile = n["glycosidic"] + n["ester"] + n["sulfate_ester"] + n["phosphate_ester"]; dehyd = n["oh_aliph"] + n["cooh"]
+    acid = n["cooh"] + n["so3h"] + n["phenol"]
+    return [qe["ce_known"], qe["e_com"], labile, labile * qe["e_com"], labile * qe["survival"], dehyd, max(0, WATER_REQ.get(ad, 0) - dehyd), acid,
+            acid * (ad in ("[M+Cl]-", "[M+CH2O2-H]-")), acid * (ad == "[M-H]-"), n["basic_n"] * (ad == "[M+H]+"),
+            (n["carbonyl_o"] + n["ether_o"]) * (ad in ("[M+Na]+", "[M+K]+")), n["rot_per_heavy"]]
 """)
 code(r"""
-# Cell 44: define_module(): contract check + registration for the owner's future M8 / M9 implementations
-DEFINITIONS: Dict[str, dict] = {}
-def check_module_contract(mod, fit_pairs, test_pairs, upstream=None):
-    for a in ("fit", "transform", "feature_names", "ablate"): assert callable(getattr(mod, a, None)), f"missing {a}"
-    rep, _ = run_selftest(mod, fit_pairs, test_pairs, upstream); return rep
-def define_module(name, mod, note=""):
-    assert name in ("M8", "M9") or name in MODULES, "unknown slot"; assert mod.name == name, "module name must equal slot name"
-    if DATA: check_module_contract(mod, *SPLIT)
-    MODULES[name] = mod; DEFINITIONS[name] = dict(class_=type(mod).__name__, note=note, time=time.strftime("%Y-%m-%dT%H:%M:%S")); return mod
-""")
-code(r"""
-# Cell 45: M9 self-test: dummy module is absorbed and removed again
-class _Dummy(Module):
+# Cell 44: M9 part 2 - validity/SMILES gate, catalogue, channels A-E, quota + pre-ranker, the M9 module
+_UNCHARGER = rdMolStandardize.Uncharger(); _LFC = rdMolStandardize.LargestFragmentChooser()
+def standardize_smiles(smiles):
+    try:
+        m = Chem.MolFromSmiles(smiles)
+        if m is None: return None
+        m = _UNCHARGER.uncharge(_LFC.choose(m))
+        for a in m.GetAtoms(): a.SetIsotope(0)
+        return Chem.MolToSmiles(m)
+    except Exception: return None
+_GATE: Dict[str, bool] = {}
+def gate_key(key):
+    # the hard chemical + electronic rules of M7, evaluated directly, plus the export round-trip (never submit a SMILES the metric reads as another key)
+    if key not in _GATE:
+        m = MOL[key]["mol"]
+        _GATE[key] = bool(len(Chem.GetMolFrags(m)) == 1 and sum(a.GetFormalCharge() for a in m.GetAtoms()) == 0 and not _sanitize_fails(m)
+                          and all(a.GetSymbol() in ALLOWED_ELEMENTS for a in m.GetAtoms()) and Descriptors.NumRadicalElectrons(m) == 0
+                          and (metric_identity(MOL[key]["export_smiles"]) or (None,))[0] == key)
+    return _GATE[key]
+def admit(smiles):
+    s = standardize_smiles(smiles); k = register_molecule(s) if s else None
+    return k if k is not None and gate_key(k) else None
+
+class Catalog:
+    def __init__(self): self.parts = []
+    def add(self, name, path, source):
+        require_source(source); df = pd.read_parquet(path)
+        if not {"smiles", "mass"} <= set(df.columns): print(f"catalogue {name}: needs columns smiles, mass; has {list(df.columns)[:8]} -> skipped"); return
+        df = df[["smiles", "mass"]].dropna().sort_values("mass").reset_index(drop=True)
+        self.parts.append((name, df.mass.to_numpy(float), df.smiles.to_numpy(object))); print(f"catalogue {name}: {len(df)} rows")
+    def window(self, nm, tol_ppm, cap):
+        w = nm * tol_ppm * 1e-6; out = []
+        for name, m, s in self.parts:
+            lo, hi = np.searchsorted(m, nm - w), np.searchsorted(m, nm + w)
+            out += [(name, s[i]) for i in lo + np.argsort(np.abs(m[lo:hi] - nm), kind="stable")[:cap]]
+        return out
+EXTRA_CATALOGUES = [("*coconut*.parquet", "public:coconut"), ("*lotus*.parquet", "public:lotus"), ("*npatlas*.parquet", "public:npatlas")]
+CATALOG = None
+def get_catalog():
+    global CATALOG
+    if CATALOG is None:
+        CATALOG = Catalog(); CATALOG.add("competition", _find("training_candidate_catalog.parquet"), "own:competition")
+        for pat, src in EXTRA_CATALOGUES:
+            p = _find(pat, required=False)
+            if p is None: continue
+            try: CATALOG.add(src, p, src)
+            except PermissionError as e: print("catalogue blocked by profile:", e)
+    return CATALOG
+_LIB_MASS = None
+def lib_mass():
+    global _LIB_MASS
+    if _LIB_MASS is None: _LIB_MASS = np.array([MOL[k]["mass"] for k in LIB.keys], float)
+    return _LIB_MASS
+_GEN_CACHE: Dict[tuple, list] = {}
+def generate_cached(seeds, nm):
+    ck = (tuple(sorted(set(seeds))), round(nm, 4))
+    if ck not in _GEN_CACHE: _GEN_CACHE[ck] = generate(list(ck[0]), nm, max_frontier=CFG["m9_gen_frontier"]) if ck[0] else []
+    return _GEN_CACHE[ck]
+DENOVO_BACKENDS: Dict[str, Callable] = {}       # channel E: formula-conditioned generators (MSNovelist/DiffMS/MADGEN) register here once licensed and attached
+
+M9_CH = ("A", "B", "C", "D", "E"); _RMAX = math.log1p(1000.0)
+PRE_FEATS = ["abs_ppm", "formula_score", "formula_rank_log", "in_top_formulas"] + [f"in_{c}" for c in M9_CH] + [f"rank_{c}_log" for c in M9_CH] + \
+            ["tani_pred", "nbr_sim", "n_channels", "gen_steps"]
+EXPORT_FEATS = ["formula_score", "formula_rank_log", "in_top_formulas"] + ENERGY_FEATS
+
+class M9CandidateEnergy(Module):
     name = "M9"
-    def feature_names(self): return ["dummy_mass_frac"]
+    def __init__(self):
+        self.exclude = frozenset(); self.bounds = dict(CFG["m9_bounds"]); self.fr = ListwiseLinear(); self.pre = None; self.ridge = None; self._ctx = {}; self.fit_report = {}
+    def feature_names(self): return EXPORT_FEATS
+    # -- pools: catalogue window (A) and the visible training library window, both without `blind` identities
+    def _pools(self, qid, blind):
+        rec = SPECTRA[qid]; nm = neutral_mass(rec.precursor_mz, rec.adduct); A = []; seen = set()
+        for _, s in get_catalog().window(nm, CFG["ppm_hard"], CFG["m9_window_cap"]):
+            k = admit(s)
+            if k is None or k in seen or k in blind or abs(ppm(MOL[k]["mass"], nm)) > CFG["ppm_hard"]: continue
+            seen.add(k); A.append(k)
+        ok = exclusion_mask(self.exclude) & (np.abs(1e6 * (lib_mass() - nm) / nm) <= CFG["ppm_hard"])
+        L = [k for k in dict.fromkeys(LIB.keys[ok].tolist()) if k not in blind and gate_key(k)]
+        return nm, A, L
+    def _formulas(self, qid, known):
+        V, F = formula_table(qid, self.bounds)
+        X = np.column_stack([F, np.log1p([known.get(tuple(int(x) for x in v), 0) for v in V])]) if len(V) else np.zeros((0, len(FORM_FEATS) + 1))
+        s = self.fr.score(X) if self.fr.w is not None else (-X[:, 0] if len(X) else np.zeros(0))
+        o = np.argsort(-s, kind="stable"); keys = [tuple(int(x) for x in V[i]) for i in o]
+        return {k: r for r, k in enumerate(keys)}, {k: float(s[i]) for k, i in zip(keys, o)}, X
+    def fctx(self, qid, blind=frozenset()):
+        # formula context only (what transform() needs): pools -> known-structure counts per formula -> ranked formulas
+        ck = ("f", qid, blind)
+        if ck not in self._ctx:
+            nm, A0, L = self._pools(qid, blind); known = collections.Counter(fkey(k) for k in set(A0) | set(L)); frank, fscore, X = self._formulas(qid, known)
+            self._ctx[ck] = dict(nm=nm, A0=A0, L=L, X=X, frank=frank, fscore=fscore, fmin=min(fscore.values(), default=0.0) - 1.0,
+                                 top={f for f, r in frank.items() if r < CFG["m9_top_formulas"]}, qe=query_energy(qid))
+        return self._ctx[ck]
+    def context(self, qid, blind=frozenset()):
+        ck = (qid, blind)
+        if ck in self._ctx: return self._ctx[ck]
+        fc = self.fctx(qid, blind); nm, A0, L, frank, fscore, fmin, top = (fc[x] for x in ("nm", "A0", "L", "frank", "fscore", "fmin", "top"))
+        A = sorted(A0, key=lambda k: (-fscore.get(fkey(k), fmin), abs(ppm(MOL[k]["mass"], nm)), k))
+        bits = self.ridge.predict_bits(qid); tani = {}
+        def T(k):
+            if k not in tani: b = (fp_counts(k) > 0).toarray()[0].astype(np.float32); tani[k] = float(np.minimum(bits, b).sum() / (np.maximum(bits, b).sum() + 1e-9))
+            return tani[k]
+        C = sorted(set(A0) | set(L), key=lambda k: (-T(k), k))
+        idx, sims = get_neighbours(qid, self.exclude | blind); nb = [(LIB.keys[i], float(x)) for i, x in zip(idx, sims)]
+        nbr = {}
+        for k, x in nb: nbr.setdefault(k, x)
+        B = [k for k in dict.fromkeys(k for k, _ in nb) if abs(ppm(MOL[k]["mass"], nm)) <= CFG["ppm_hard"] and gate_key(k)]
+        seeds = [k for k, _ in nb[: CFG["m9_gen_seeds"]]] + C[: CFG["m9_gen_seeds"]]
+        D = sorted({k for k in generate_cached(seeds, nm) if gate_key(k)}, key=lambda k: (-T(k), k))       # generation may legitimately recover a blinded identity
+        E = []
+        for nm_, fn in DENOVO_BACKENDS.items(): E += [k for k in (admit(s) for s in fn(qid, [formula_str(f) for f in top])) if k is not None]
+        ranks = {c: {k: r for r, k in enumerate(dict.fromkeys(lst))} for c, lst in zip(M9_CH, (A, B, C, D, E))}
+        ctx = dict(fc, T=T, nbr=nbr, ranks=ranks, steps={k: len(GENERATED.get(k, (None, ()))[1]) for k in D})
+        union = sorted(set().union(*[set(r) for r in ranks.values()]))
+        Fp = np.array([self._pre_feats(ctx, k) for k in union], np.float32).reshape(len(union), -1)
+        sc = self.pre.score(Fp) if self.pre is not None else -np.array([min(ranks[c].get(k, 1e9) for c in M9_CH) for k in union], float)
+        order = [union[i] for i in np.argsort(-sc, kind="stable")]; pos = {k: i for i, k in enumerate(order)}; sel = []
+        for c in M9_CH:                                               # guaranteed slots per channel, then the pre-ranker fills
+            sel += [k for k in list(ranks[c])[: CFG["m9_quota"].get(c, 0)] if k not in sel]
+        sel = set(sel[: CFG["m9_k"]]); sel |= set([k for k in order if k not in sel][: max(0, CFG["m9_k"] - len(sel))])
+        keys = sorted(sel, key=lambda k: pos[k]); rest = [k for k in order if k not in sel]
+        ctx.update(union=union, F=Fp, keys=keys, ranked=keys + rest, channels={c: list(ranks[c]) for c in M9_CH}); self._ctx[ck] = ctx; return ctx
+    def _pre_feats(self, ctx, k):
+        f = fkey(k); r = ctx["frank"].get(f); R = ctx["ranks"]
+        return [abs(ppm(MOL[k]["mass"], ctx["nm"])), ctx["fscore"].get(f, ctx["fmin"]), math.log1p(r) if r is not None else _RMAX, float(f in ctx["top"])] + \
+               [float(k in R[c]) for c in M9_CH] + [math.log1p(R[c][k]) if k in R[c] else _RMAX for c in M9_CH] + \
+               [ctx["T"](k), ctx["nbr"].get(k, 0.0), float(sum(k in R[c] for c in M9_CH)), float(ctx["steps"].get(k, 0))]
+    def construct(self, qid, blind=frozenset()): return self.context(qid, blind)["keys"]
+    def fit(self, pairs):
+        self.exclude = exclusion_for(pairs); self._ctx = {}
+        vis = list(dict.fromkeys(LIB.keys[exclusion_mask(self.exclude)].tolist())); cnt = {e: np.array([formula_counts(k).get(e, 0) for k in vis]) for e in CFG["m9_bounds"]}
+        q = {e: (int(np.ceil(np.quantile(v, 0.999))) if len(v) else CFG["m9_bounds"][e]) for e, v in cnt.items()}
+        self.bounds = {e: min(CFG["m9_bounds"][e], q[e] + (5 if e == "C" else (1 if q[e] else 0))) for e in CFG["m9_bounds"]}   # data-driven, capped by the default grid
+        self.ridge = RidgeFPBackend().fit_library(self.exclude)
+        truth = {} if pairs.truth_key is None else dict(zip(pairs.spec_id.tolist(), pairs.truth_key.tolist()))
+        qs = sorted(truth); qs = sorted(np.random.default_rng(SEED).choice(qs, size=min(CFG["m9_fit_queries"], len(qs)), replace=False).tolist()) if qs else []
+        Xs, ys, gs = [], [], []                                      # 1) formula ranker (label = the truth's formula)
+        for q in qs:
+            X = self.fctx(q)["X"]; V, _ = formula_table(q, self.bounds); t = fkey(truth[q]); y = [tuple(int(x) for x in v) == t for v in V]
+            if len(X) and any(y): Xs.append(X); ys += y; gs += [q] * len(y)
+        self.fr = ListwiseLinear().fit(np.vstack(Xs), ys, gs) if Xs else ListwiseLinear()
+        # 2) pre-ranker on honest lists: each half of the fit queries is built with only the other half's identities visible
+        Xp, yp, gp = [], [], []; halves = (qs[0::2], qs[1::2])
+        for h, other in ((halves[0], halves[1]), (halves[1], halves[0])):
+            sub = copy.copy(self); sub._ctx = {}; sub.pre = None; sub.exclude = frozenset(DEV_KEYS - {truth[q] for q in other}); sub.ridge = RidgeFPBackend().fit_library(sub.exclude)
+            for q in h:
+                c = sub.context(q); y = [k == truth[q] for k in c["union"]]
+                if any(y): Xp.append(c["F"]); yp += y; gp += [q] * len(y)
+        self.pre = ListwiseLinear().fit(np.vstack(Xp), yp, gp) if Xp else None
+        self.fit_report = dict(fit_queries=len(qs), formula_groups=self.fr.n_groups, pre_groups=0 if self.pre is None else self.pre.n_groups, bounds=self.bounds)
+        self._ctx = {}; return self
     def transform(self, pairs, upstream=None):
-        return make_result(self.name, np.array([[MOL[k]["mass"] % 1.0] for k in pairs.mol_key]), self.feature_names())
+        F = np.zeros((len(pairs), len(EXPORT_FEATS)), np.float32); st = np.zeros(len(pairs), np.int8); pen = np.zeros(len(pairs), np.float32)
+        wd = ENERGY_FEATS.index("water_deficit")
+        for i, (sid, key) in enumerate(zip(pairs.spec_id, pairs.mol_key)):
+            c = self.fctx(sid); f = fkey(key); r = c["frank"].get(f)
+            e = energy_features(sid, key, c["qe"])
+            F[i] = [c["fscore"].get(f, c["fmin"]), math.log1p(r) if r is not None else _RMAX, float(f in c["top"])] + e
+            if e[wd] > 0: st[i] = Status.SOFT_PENALTY; pen[i] = min(e[wd] / 2.0, 1.0)
+        return make_result(self.name, F, EXPORT_FEATS, st, pen, real_assets=True)
+register(M9CandidateEnergy()); DEFINITIONS["M9"] = dict(class_="M9CandidateEnergy", note="owner 2026-12-08: top-100 candidate construction + energy chemistry")
+""")
+code(r"""
+# Cell 45: M9 measurement (truth never forced): formula recall, per-channel recall and unique contribution, recall@k, list sizes; D1 and D2
+def m9_recall(m9, test_pairs, n_queries=None, blind=False):
+    truth = dict(zip(test_pairs.spec_id.tolist(), test_pairs.truth_key.tolist())); qs = test_pairs.spectra()[: n_queries or len(truth)]; rows = []
+    for q in qs:
+        t = truth[q]; c = m9.context(q, frozenset([t]) if blind else frozenset()); fr = c["frank"].get(fkey(t))
+        inch = {ch: t in c["channels"][ch] for ch in M9_CH}; rk = c["ranked"].index(t) + 1 if t in c["ranked"] else None
+        rows.append(dict(q=q, formula_rank=None if fr is None else fr + 1, rank=rk, n_union=len(c["union"]), **{f"in_{ch}": v for ch, v in inch.items()}))
+    df = pd.DataFrame(rows); n = len(df)
+    if not n: return dict(n_queries=0)
+    out = dict(n_queries=n, condition="D2 truth removed from catalogue and library" if blind else "D1 catalogue as-is",
+               formula_recall={f"@{k}": round(float((df.formula_rank.fillna(1e9) <= k).mean()), 4) for k in (1, 3, 5, 10)},
+               channel_recall={ch: round(float(df[f"in_{ch}"].mean()), 4) for ch in M9_CH},
+               channel_unique={ch: int((df[f"in_{ch}"] & ~df[[f"in_{o}" for o in M9_CH if o != ch]].any(axis=1)).sum()) for ch in M9_CH},
+               union_recall=round(float(df[[f"in_{ch}" for ch in M9_CH]].any(axis=1).mean()), 4),
+               recall_at={f"@{k}": round(float((df["rank"].fillna(1e9) <= k).mean()), 4) for k in (25, 50, 100, 200)},
+               union_size=dict(median=float(df.n_union.median()), p95=float(df.n_union.quantile(0.95)), max=int(df.n_union.max())))
+    cum, hit = {}, np.zeros(n, bool)
+    for ch in ("A", "C", "B", "D", "E"): hit |= df[f"in_{ch}"].values; cum[ch] = round(float(hit.mean()), 4)
+    out["cumulative_recall_A_C_B_D_E"] = cum; return out
+
+M9_RECALL = {}
 if DATA:
-    _slot = MODULES["M9"]; define_module("M9", _Dummy(), note="throw-away contract demo"); assert MODULES["M9"].defined
-    rep, _ = run_selftest(MODULES["M9"], *SPLIT); print(rep)
-    MODULES["M9"] = _slot; DEFINITIONS.pop("M9"); assert not MODULES["M9"].defined; print("M9 slot restored (pending)")
+    _t = time.time(); M9_FIT = copy.deepcopy(MODULES["M9"]).fit(SPLIT[0]); print("M9 fit:", M9_FIT.fit_report, f"{time.time()-_t:.0f}s")
+    for _blind in (False, True):
+        _r = m9_recall(M9_FIT, SPLIT[1], CFG["m9_eval_queries"], blind=_blind); M9_RECALL["D2" if _blind else "D1"] = _r; print(json.dumps(_r))
+    M9_RECALL["note"] = "D3 (scaffold hold-out) not implemented yet; numbers are measurements on held-out dev identities, not forecasts"
+    (WORK / "m9_recall.json").write_text(json.dumps(M9_RECALL, indent=1, default=str))
+    _r1 = M9_FIT.transform(SPLIT[1]); _r2 = M9_FIT.transform(SPLIT[1]); _r1.validate(len(SPLIT[1])); assert (_r1.X != _r2.X).nnz == 0, "M9 non-deterministic"
+    SELFTESTS["M9"] = dict(module="M9", n_features=len(_r1.names), status_counts={Status(k).name: int(v) for k, v in zip(*np.unique(_r1.status, return_counts=True))}, real_assets=True)
+    print("M9 export features, signal:", list_percentile(_r1, SPLIT[1]))
+# real-molecule check that needs no data: caffeine's formula is enumerated and survives the filters
+_v = enumerate_formulas(194.080376, 5.0); assert (8, 10, 4, 2, 0, 0, 0, 0, 0, 0) in {tuple(int(x) for x in r) for r in _v}, "caffeine formula lost"
 """)

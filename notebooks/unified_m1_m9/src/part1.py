@@ -15,7 +15,7 @@ Without the competition inputs the notebook stops in cell 5 with a message namin
 | 1-5 | Platform, configuration, data contracts, source/licence gate, real-data loader |
 | 6-29 | M1 Spectral, M2 Molecular, M3 Taxonomic, M4 Embeddings, M5 Fragmentation, M6 Thermo/3D (4 cells each) |
 | 30-37 | M7 constraint-driven generative engine |
-| 38-45 | M8 analogue support (spectral neighbours), M9 slot |
+| 38-45 | M8 SNAS analogue support (spectral neighbours), M9 top-100 candidate construction + energy chemistry |
 | 46-49 | Cross-module integration (BIO lane, feature matrix, status aggregation) |
 | 50-53 | Atlas Fusion / LambdaRank |
 | 54-55 | GPU batching and memory management |
@@ -32,8 +32,8 @@ Without the competition inputs the notebook stops in cell 5 with a message namin
 * **Computational MS/MS line** (M1-M7). * **Biological line** `BIO1`-`BIO5` (taxonomy, enzymes, AlphaFold, metabolic network, cross-scale). `BIO1` = M3 (alias). V39 runs `BIO5-11100` (BIO1-3 on); BIO4/BIO5 stay pending.
 
 ## M8 and M9
-* **M8 = analogue support through spectral neighbours in the training library** (monograph ch. 120 section 4, features `snas_w`, `snas_max`, `snas_rule`). The repository also uses "M8" for the later *automatic decision layer* (routing/abstention, `experiments/decision_layer_20261201`). That is a policy over the ranking, not a feature module, and is **not** implemented here; it needs the owner's confirmation which meaning governs.
-* **M9: no definition exists** in the notebooks or the repository. It stays a pending slot with a hot-swap (`define_module`).
+* **M8 = SNAS**, analogue support through spectral neighbours in the training library (monograph ch. 120 section 4, features `snas_w`, `snas_max`, `snas_rule`). Confirmed by the owner (8 Dec 2026). The automatic decision layer (routing/abstention) is a different thing and is not M8.
+* **M9 = top-100 candidate construction with energy-aware chemistry** (owner, 8 Dec 2026; design in `TOP100_KANDIDAATCONSTRUCTIE.md`): MS2-only formula ranking, five candidate channels, validity/SMILES gate, quota + pre-ranker to 100, collision-energy and adduct-chemistry features, and a recall measurement in which the truth is never forced into the list.
 
 ## Profiles
 `own_only` (default): any third-party source raises `PermissionError`. `trackb_public`: Track B enters only as the ranked-list output of the verbatim public notebooks (never copied code). Several Track B components are CC BY-NC-SA 4.0 / NC.
@@ -302,7 +302,16 @@ def merge_query(qid, rows):
     ad = collections.Counter(r["adduct"] for r in ok).most_common(1)[0][0]
     mz = np.concatenate([np.asarray(r["ms2_mzs"], float) for r in ok])
     it = np.concatenate([np.asarray(r["ms2_normalized_intensities"], float) / max(float(np.max(r["ms2_normalized_intensities"])), 1e-12) for r in ok])
-    o = np.argsort(mz, kind="stable"); return SpectrumRec(qid, nm + ADDUCTS[ad][0], ad, mz[o], it[o], dict(n_spectra=len(ok)))
+    ce = [_collision_energy(r) for r in ok]                     # per spectrum; None when the column is absent (energy features then report ce_known=0)
+    o = np.argsort(mz, kind="stable"); return SpectrumRec(qid, nm + ADDUCTS[ad][0], ad, mz[o], it[o], dict(n_spectra=len(ok), ce=ce,
+                                                          instrument=sorted({str(r.get("instrument_type")) for r in ok if r.get("instrument_type") is not None})))
+def _collision_energy(row):
+    for c in ("collision_energy_ev", "collision_energy", "ce"):
+        v = row.get(c)
+        try:
+            if v is not None and np.isfinite(float(v)): return float(v)
+        except (TypeError, ValueError): pass
+    return None
 
 def load_real_data():
     require_source("own:competition"); train_p = _find("train.parquet"); cat_p = _find("training_candidate_catalog.parquet")

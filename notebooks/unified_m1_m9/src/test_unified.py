@@ -40,7 +40,7 @@ def namespace():
         exec(compile(s, f"<cell {n}>", "exec"), ns)
     for n in (2, 3, 4): run(n)
     run(5, strip_tail="DATA = load_real_data()"); ns["DATA"] = {}           # empty: cells guarded by `if DATA:` skip, nothing is fabricated
-    for n in (11, 27, 28, 31, 32, 33, 34, 35, 36, 37, 39, 44, 53): run(n)
+    for n in (11, 27, 28, 31, 32, 33, 34, 35, 36, 37, 39, 43, 44, 45, 53): run(n)
     return ns
 
 def test_units():
@@ -91,6 +91,23 @@ def test_units():
     rev = ns["funnel_from_fails"](fails, unk, order=ns["FRAMEWORKS"][::-1]); ra = {x["framework"]: x["removed_here"] for x in rev["sequential"]}
     fa = {x["framework"]: x["removed_here"] for x in fu["sequential"]}; assert (fa["chem"], fa["stoich"]) == (160, 80) and (ra["chem"], ra["stoich"]) == (120, 120) and rev["N7"] == 760
     z = ns["funnel_from_fails"]({f: np.zeros(0, bool) for f in ns["FRAMEWORKS"]}, np.zeros(0, bool)); assert z["reduction_pct"] is None, "0/0 must stay undefined"
+    # M9 (real molecules only): formula engine, filters, standardisation/gate, energy chemistry, new tailoring operators
+    import numpy as np
+    V = {tuple(int(x) for x in r) for r in ns["enumerate_formulas"](194.080376, 5.0)}
+    assert (8, 10, 4, 2, 0, 0, 0, 0, 0, 0) in V and all(ns["formula_filters"](np.array([r]))[0] for r in V)
+    assert not ns["formula_filters"](np.array([[1, 10, 0, 0, 0, 0, 0, 0, 0, 0]]))[0], "CH10 violates RDBE/H-C rules"
+    assert ns["fkey"](k) == (8, 10, 4, 2, 0, 0, 0, 0, 0, 0)
+    acetic = ns["admit"]("CC(=O)[O-].[Na+]"); assert acetic == R("CC(=O)O"), "salt -> neutral parent"
+    assert ns["admit"]("[CH3]") is None and ns["admit"]("C[Hg]C") is None, "gate removes radicals and disallowed elements"
+    salicin = R("OCc1ccccc1OC1OC(CO)C(O)C(O)C1O"); e = ns["mol_energy_counts"](salicin)
+    assert e["glycosidic"] == 1 and e["oh_aliph"] == 5 and e["cooh"] == 0, e
+    caf = ns["mol_energy_counts"](k); assert caf["glycosidic"] == 0 and caf["oh_aliph"] == 0
+    pc = R("OC(=O)C=Cc1ccc(O)cc1"); want = R("OC(=O)C=Cc1ccc(OC2OC(C(=O)O)C(O)C(O)C2O)cc1")
+    assert want in ns["generate"]([pc], ns["MOL"][want]["mass"], tol_ppm=5, max_steps=1), "glucuronidation operator"
+    # listwise ranker arithmetic (illustrative numbers, not data): the feature that marks the positive must get a positive weight
+    LW = ns["ListwiseLinear"]().fit(np.array([[1.0], [0.0], [0.0], [0.2], [1.2], [0.1]]), [1, 0, 0, 0, 1, 0], ["a", "a", "a", "b", "b", "b"])
+    assert LW.w[0] > 0 and LW.n_groups == 2
+    assert ns["MODULES"]["M9"].defined and ns["MODULES"]["M9"].feature_names() == ns["EXPORT_FEATS"] and "M8" in ns["DEFINITIONS"]
     # slots and hot-swap contract
     p = ns["PendingModule"]("M9", "pending"); r = p.transform(type("P", (), {"__len__": lambda s: 7})()); assert r.X.shape == (7, 0) and set(r.status.tolist()) == {0}
     # profile gate (own_only default)

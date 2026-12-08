@@ -185,7 +185,16 @@ def to_submission(ranked):
         g = g.sort_values("rank").drop_duplicates("mol_key").head(25); rows.append(dict(molecule_id=qid, smiles=";".join(MOL[k]["export_smiles"] for k in g.mol_key)))
     sub = pd.DataFrame(rows); assert sub.molecule_id.is_unique and all(len({metric_identity(x)[0] for x in r.split(";")}) == len(r.split(";")) for r in sub.smiles); return sub
 
-def build_test_pairs(test_df):
+def m9_pairs(m9, qids, truth=None):
+    # candidate lists built by M9 (top m9_k, truth never forced); labels only where the truth is known (dev)
+    rows = [(q, k, int(truth is not None and k == truth.get(q)), None if truth is None else truth.get(q)) for q in qids for k in m9.construct(q)]
+    d = pd.DataFrame(rows, columns=["spec_id", "mol_key", "label", "truth_key"])
+    return PairTable(d.spec_id.values.astype(object), d.mol_key.values.astype(object), d.label.values if truth is not None else None,
+                     d.truth_key.values.astype(object) if truth is not None else None)
+
+def build_test_pairs(test_df, m9=None):
+    if m9 is not None:                                            # M9 lists (top-100, five channels) when M9 is fitted
+        spectra_for_test(test_df); return m9_pairs(m9, sorted(set(test_df.molecule_id.astype(str))))
     cat = pd.read_parquet(_find("training_candidate_catalog.parquet"), columns=["smiles", "mass"]).sort_values("mass").reset_index(drop=True); cm = cat.mass.to_numpy(); rows = []
     spectra_for_test(test_df)
     for qid in sorted(set(test_df.molecule_id.astype(str))):
@@ -197,11 +206,19 @@ def build_test_pairs(test_df):
 # 1) dev outputs (always): final model fitted on SPLIT[0], ranked on the held-out SPLIT[1]
 model, fitted = fit_final(SPLIT[0]); dev_te = transform_modules(fitted, SPLIT[1]); dev_ranked = final_rank(model.predict(dev_te.dense()), dev_te)
 dev_path = WORK / "dev_ranking.csv"; dev_ranked.to_csv(dev_path, index=False); outputs = dict(dev_ranking=str(dev_path))
+# 1b) end-to-end dev estimate on M9 lists (truth NOT forced: a query whose truth is missing scores 0) = recall x conditional MRR, measured, not multiplied
+M9_E2E = None
+if "M9" in fitted and MODULES["M9"].defined:
+    _truth = dict(zip(SPLIT[1].spec_id.tolist(), SPLIT[1].truth_key.tolist())); _qs = SPLIT[1].spectra()[: CFG["m9_eval_queries"]]
+    _mp = m9_pairs(fitted["M9"], _qs, _truth); _fm = transform_modules(fitted, _mp); _ev = evaluate(apply_status(model.predict(_fm.dense()), _fm), _mp)
+    _cond = evaluate(apply_status(model.predict(dev_te.dense()), dev_te), SPLIT[1]); _cond = _cond[_cond.spec_id.isin(_qs)]
+    M9_E2E = dict(queries=len(_qs), end_to_end=summarize(_ev), mrr25_over_all_queries=round(float(_ev.mrr25.sum() / max(len(_qs), 1)), 4),   # empty lists count as 0 truth_in_m9_list=round(float(_mp.label.reshape(-1).sum() / max(len(_qs), 1)), 4),
+                  conditional_forced_truth=summarize(_cond)); print("M9 end-to-end dev:", M9_E2E)
 # 2) hidden-test submission: only inside the rerun (test.parquet present), with the pinned RDKit, and only when explicitly enabled
 test_p = _find("test.parquet", required=False)
 if os.environ.get("CASMI_WRITE_SUBMISSION") == "1":
     assert test_p is not None, "CASMI_WRITE_SUBMISSION=1 but no test.parquet"; assert RDKIT_PINNED_OK, "refusing to write a submission with an unpinned RDKit"
-    full = DATA["pairs"]; model, fitted = fit_final(full); tp = build_test_pairs(pd.read_parquet(test_p)); te = transform_modules(fitted, tp)
+    full = DATA["pairs"]; model, fitted = fit_final(full); tp = build_test_pairs(pd.read_parquet(test_p), fitted.get("M9") if MODULES["M9"].defined else None); te = transform_modules(fitted, tp)
     sub = to_submission(final_rank(model.predict(te.dense()), te)); sub_path = WORK / "submission.csv"; sub.to_csv(sub_path, index=False)
     outputs.update(submission=str(sub_path), submission_sha256=sha256_file(sub_path), submission_rows=len(sub), test_sha256=sha256_file(test_p))
 
@@ -216,7 +233,7 @@ audit = dict(schema=2, run_id=LOGGER.run_id, profile=PROFILE, scope=SCOPE, metri
     env=dict(python=sys.version.split()[0], numpy=np.__version__, lightgbm=(lgb.__version__ if HAVE_LGB else None), mlflow=(mlflow.__version__ if HAVE_MLFLOW else None), cuda_devices=N_CUDA),
     cfg_sha256=hashlib.sha256(json.dumps(CFG, sort_keys=True, default=str).encode()).hexdigest(), inputs=DATA["input_sha256"],
     modules={n: dict(defined=MODULES[n].defined, n_features=len(MODULES[n].feature_names()), selftest=SELFTESTS.get(n)) for n in active_modules()},
-    definitions=DEFINITIONS, m7_funnel=M7_FUNNEL, leakage=LEAK, ablation=ABL.to_dict("records"), module_gain=GAIN.to_dict("records"), target=TARGET,
+    definitions=DEFINITIONS, m7_funnel=M7_FUNNEL, m9_recall=M9_RECALL, m9_end_to_end=M9_E2E, leakage=LEAK, ablation=ABL.to_dict("records"), module_gain=GAIN.to_dict("records"), target=TARGET,
     untested=UNTESTED, pending_modules=[n for n in MODULES if not MODULES[n].defined], outputs=outputs)
 (WORK / "audit.json").write_text(json.dumps(audit, indent=1, default=str))
 LOGGER.log(params=dict(final="written"), artifacts=[dev_path, WORK / "audit.json", WORK / "source_policy_report.json"]); LOGGER.close()

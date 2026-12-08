@@ -45,6 +45,7 @@ sterkste filter: binnen ±10 ppm liggen meestal veel formules, maar de juiste fo
 | optioneel | MSBuddy (Apache-2.0, licentie verifiëren) als tweede stem; SIRIUS/ZODIAC alleen als de licentie het toelaat | extern, achter `require_source` |
 
 **Uitvoer:** de top-k formules per query (k = 3–10, op dev te kiezen via formula-recall@k), met een score.
+In de code: C, H, N, O, S, P plus één halogeensoort per formule. Grenzen per element: het 99,9e percentiel van de zichtbare bibliotheek plus marge, nooit boven het standaardrooster.
 **Belangrijk:** alle kanalen hieronder krijgen de formulelijst als **zachte** voorkeur. Een harde formulefilter kost recall
 zodra de juiste formule buiten de top-k valt. Die kans wordt apart gemeten.
 
@@ -150,14 +151,25 @@ Per conditie: formula-recall@k, recall@k per kanaal, unieke bijdrage per kanaal,
 Het eindgetal is recall@100 × conditionele MRR@25 binnen die 100, en dat moet gelijk zijn aan de gemeten MRR@25.
 Die controle sluit de rekensom.
 
-## 7. Plaats in de notebook (voorstel)
+## 7. Plaats in de notebook (gebouwd, 8 december 2026)
 
-M9 heeft nog geen definitie. Dit ontwerp past op die plaats: **M9 = kandidaatconstructie (top-100)**, cellen 42–45:
+De eigenaar koos: **M9 = top-100-kandidaatconstructie plus energiebewuste chemie**, en **M8 = SNAS**.
 
-* 42: markdown en de kanaaltabel;
-* 43: formule-enumeratie en de formule-ranker (stap 1);
-* 44: de kanalen A–E plus de geldigheidspoort (stappen 2 en 3);
-* 45: quota, voorselectie-ranker en de recall-meting D1–D3 (stappen 4 en 6), weggeschreven naar `m9_recall.json`.
+| cel | inhoud |
+|---|---|
+| 42 | uitleg en de stappentabel |
+| 43 | formule-engine (stap 1), listwise ranker, energie- en adductchemie |
+| 44 | geldigheidspoort, catalogus, kanalen A–E, quota en voorselectie-ranker, de module `M9CandidateEnergy` |
+| 45 | meting D1 en D2 naar `m9_recall.json`; D3 (scaffold-holdout) is nog niet gebouwd |
+| 60 | end-to-end dev-MRR@25 op M9-lijsten (`m9_end_to_end` in `audit.json`); M9-lijsten voor de verborgen test |
 
-M9 draait in de pijplijn vóór M1–M8. De nummering is een naam, geen volgorde. Dit is een voorstel. De eigenaar beslist
-of M9 deze betekenis krijgt.
+**Energiekenmerken** (theoriehoofdstuk `docs/theory_20261208`, §2–4):
+* `E_com = CE · m(N2) / (m(N2) + m_ion)`, alleen als de collision energy in de data staat (anders `ce_known = 0`);
+* labiele bindingen (glycosidisch, ester, sulfaat- en fosfaatester) maal `E_com` en maal de overleving van de precursorpiek;
+* het watertekort voor `[M-H2O+H]+`, `[M-2H2O+H]+` en `[M-H2O-H]-`: kan de kandidaat zoveel water verliezen? Zo niet, dan krijgt hij SOFT_PENALTY, nooit FAIL;
+* zure groepen bij formiaat, chloride en `[M-H]-`, basisch N bij `[M+H]+`, O-donoren bij Na/K.
+
+**Lekkagevoorkoming.** De dev-lijsten van cel 5 bevatten altijd de waarheid. Kanaalvlaggen (“komt uit de catalogus”) zouden
+die waarheid verraden. Daarom gaan alleen herkomstvrije kenmerken (formulescore, formulerang en energie) naar de fusie. De
+kanaalvlaggen worden alleen in M9's eigen voorselectie gebruikt, en die wordt getraind op eerlijke lijsten: elke helft van
+de fit-queries wordt gebouwd met alleen de andere helft zichtbaar.
