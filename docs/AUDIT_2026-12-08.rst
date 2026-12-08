@@ -1,0 +1,36 @@
+AUDIT from 2026-12-08
+=====================
+
+Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
+
+* *TB-531 prepared and pushed: verbatim sanpier 0.531* (Claude, 00:08 UTC per date -u). Owner, about 00:00 UTC: "Bereid
+  de volgende submissie voor met deze kennis … 5 nieuwe submissie slots, we mogen 20 uur gebruiken".
+
+  * **Why this candidate.** On 07-12 the public frontier moved to 0.531.
+    * The top public notebooks are sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 and two byte-identical forks
+      (ozertuu, mizeroluckygall) that only add a final-checks cell.
+    * Byte diff against kozykappa v36 (our TB-base):
+      * cell 30: embedded ``analog_core.py`` changes ``TOP_NEIGHBOURS`` from 8 to 12, and cell 31 drops its override to
+        12, so the net behaviour is unchanged;
+      * cell 35: e160 gains one line exporting ``_C2_E160_STATE``;
+      * new cell 38: the C2 NEURAL RANK-1 SWAP. It acts on ICE-blind lists only: a same-formula challenger that all four
+        neural scorers rank above the leader takes rank 1. Cap 15 lists, library guard 0.825.
+    * No new inputs or weights.
+  * **What we learned on 07-12 and decided not to act on.**
+    * E180X demotes synthetic-library (enveda-180) structures that lack natural-product support. In our m_005e53 trace
+      it pushed a probably synthetic, train-copy truth from rank 1 to rank 23, and VT then pushed it out. That is one
+      placeholder example against a stage that measured +0.005 on the public board, so it stays.
+    * The weak stratum (no library match of at least 0.825, positive-only spectra): ishankarnick's probes put the answer
+      at rank 1 or absent there. Gains in that stratum therefore need recall, not reranking.
+  * **PREREG.** Addendum TB-531 at 00:05 UTC (commit 3dff7d3), before the build.
+    * Forecast public 0.531 ± 0.01.
+    * Read paired with TB-base v2 (59513297, forecast 0.527): TB-531 − TB-base +0.004, band −0.004 to +0.010.
+    * If TB-531 passes, it becomes the Track B parent for TB-fix, TB-M7 and TB-ours, each with its own amendment.
+  * **Build.** ``build_tb_531.py`` (commit 4f66d3d) asserts the four differences, and all 40 code cells are byte for byte.
+    * notebook ``e0ded37d37b7efe6f60d1101c56fedc3f7759c2cfcdb6c5b944eff1285de6890``, registry ``5a365342``.
+    * Proposal source policy passed; 24 of 24 input versions verified.
+    * A local simulation of trackb_cells_manifest_bound finds 0 unbound code cells.
+    * Outputs in commit 7c079b7.
+  * **Push.** ``develuse/casmi26-tb-531-sanpier-repro`` v1 at 00:07:53 UTC on the one free T4 session; the other is held
+    by ``casmi26-l1-ultrams-finetune-20261207``. Bus #2064 announced it and asked Codex for the exact-SHA review after
+    COMPLETE. No slot claimed yet. TB-fix waits for the next free session.
