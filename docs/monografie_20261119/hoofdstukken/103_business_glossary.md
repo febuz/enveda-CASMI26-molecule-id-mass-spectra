@@ -2,7 +2,7 @@
 
 ## Doel en versie
 
-Deze glossary versie 1.0 legt de betekenis van de kerntermen in deze monografie vast. De definities horen bij het logische model uit hoofdstuk 102. Implementatievelden zijn voorbeelden uit de bestaande code en bestanden; de glossary introduceert geen nieuwe gemeten prestaties. De termen kunnen later als beheerde begrippen in Chemfield en LightRAG worden gepubliceerd.
+Deze glossary versie 1.1 (aanvulling 7 december 2026: BG051–BG062) legt de betekenis van de kerntermen in deze monografie vast. De definities horen bij het logische model uit hoofdstuk 102. Implementatievelden zijn voorbeelden uit de bestaande code en bestanden; de glossary introduceert geen nieuwe gemeten prestaties. De termen kunnen later als beheerde begrippen in Chemfield en LightRAG worden gepubliceerd.
 
 | Term-ID | Begrip | Definitie en gebruiksregel |
 |---|---|---|
@@ -56,6 +56,26 @@ Deze glossary versie 1.0 legt de betekenis van de kerntermen in deze monografie 
 | BG048 | Openbaar | Zonder private toegang gedeelde asset. Dit verleent op zichzelf geen herdistributierecht of toestemming voor iedere gebruiksvorm. |
 | BG049 | NIST-afleiding | Asset of checkpoint dat inhoud of training ontleent aan een uitgesloten NIST-bron. Openbare beschikbaarheid van de afleiding neemt de herkomst niet weg. |
 | BG050 | Bewijsclaim | Afgebakende uitspraak met bron, bewijsstatus, toepassingsgebied en beperkingen. Een gesigneerd record borgt integriteit, niet de waarheid van de claim. |
+
+## Aanvulling 1.1 (7 december 2026): rekenwerk en dataproductie
+
+Deze termen komen uit de GPU-jobs en de moleculenproductie op node2. Ze beschrijven hoe grote berekeningen worden
+opgedeeld, bewaakt en hervat. Het zijn werkwijzen, geen prestatieclaims.
+
+| Term-ID | Begrip | Definitie en gebruiksregel |
+|---|---|---|
+| BG051 | Shard | Vast deel van een grote rekenklus dat als één eenheid wordt verwerkt en weggeschreven, bijvoorbeeld 2.000 seeds per shard. Een shard is klein genoeg om na een storing opnieuw te draaien. Alle shards samen geven hetzelfde resultaat als één doorlopende run. |
+| BG052 | Checkpoint | Opgeslagen tussenstand waarvandaan een onderbroken berekening verdergaat zonder opnieuw te beginnen. Bij training: modelgewichten en optimizerstand na een epoch. Bij dataproductie: een voltooide shard met bon. |
+| BG053 | Shardbon | Klein bestand naast een shard met het aantal rijen, de sha256, de rekentijd en de omvang. Een herstart slaat een shard alleen over als bon en hash kloppen. |
+| BG054 | Atomair wegschrijven | Eerst naar een tijdelijk bestand schrijven en dat pas na voltooiing hernoemen. Een half geschreven bestand kan zo nooit voor een afgerond resultaat doorgaan. |
+| BG055 | Binding | Vastlegging van inputs, code-hash en shardgrootte in de uitvoermap. Een herstart met andere inputs of code in dezelfde map wordt geweigerd, zodat shards van verschillende versies nooit worden gemengd. |
+| BG056 | Kalibratiemeting (doorlooptijd) | Korte proefrun op een klein deel van het werk. Gemeten worden het tempo, de uitvoer per eenheid en de omvang. Daaruit volgen de raming van de volledige doorlooptijd en opslag en de keuze van het aantal workers. Niet te verwarren met de kalibratie van modelkansen of retentietijden (BG008). |
+| BG057 | Worker | Parallel proces dat shards verwerkt. Meer workers verkorten de doorlooptijd zolang CPU, geheugen en schijf niet de grens zijn. Op een gedeelde machine krijgen workers een lage prioriteit, zodat een GPU-training voorgaat. |
+| BG058 | Seed | Bestaande structuur waarop een expansieregel wordt toegepast. Seeds die tot een evaluatiepanel behoren, worden uitgesloten om lekkage te voorkomen. |
+| BG059 | Expansieregel | Chemische reactieregel (reactie-SMARTS) die een bekende natuurstofbewerking nabootst, zoals hydroxylering of glycosylering. De regel wordt op iedere passende positie toegepast, zodat positie-isomeren behouden blijven. Een product is een structuurhypothese, geen aangetoonde natuurstof. |
+| BG060 | Massaband | Opdeling van een structuurtabel naar neutrale massa in vaste stappen, hier 50 Da. Een massavenster hoeft dan alleen de relevante bestanden te lezen. |
+| BG061 | Sidecar | Aanvullende tabel die via een sleutel aan een bestaande dataset hangt, in plaats van die dataset opnieuw te publiceren. |
+| BG062 | Watchdog | Bewakingsproces dat een job stopt als er te lang geen nieuw checkpoint verschijnt, zodat een hangende GPU-job niet ongemerkt rekentijd blokkeert. Na een stop moet de job expliciet worden herstart en moet die herstart worden gecontroleerd. |
 
 ## Gebruik in analyses en samenwerking
 

@@ -17,12 +17,12 @@ from __future__ import annotations
 import hashlib, io, json, os, subprocess, sys, tarfile, tempfile, time
 from pathlib import Path
 
-LIVE = Path.home() / 'Documents/CASMI2026'                 # main checkout: canonical guard files, gemini/Codex build dirs, receipts
+LIVE = Path.home() / 'Kaggle/CASMI/CASMI2026'                 # main checkout: canonical guard files, gemini/Codex build dirs, receipts
 WT = Path(__file__).resolve().parents[1]                   # this worktree: Claude's build dirs and receipts
 BUS = Path.home() / 'agentbus/kafka/data/agents.casmi26-0'
 TOKEN = Path.home() / '.kaggle/access_token'
 MODULES = ['submit_own.py', 'submission_guards.py', 'submit_fusion.py', 'source_policy.py', 'submission_policy_snapshot.py', 'v39a_recipe_guard.py']
-CANON = {'submit_own.py': 'ec1a42afd7161de7026e7b61bf4ca7cc8d99df2d1ba9ba9ff40196ddb3cbd45b', 'submission_guards.py': 'c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e', 'submit_fusion.py': '95390c102c0b7d863783e7ba8132c22f9adbb84068ef7c99e644589629a79770', 'source_policy.py': 'a8509125712d98057078cdcc174533a5f3b4e910dfe8573e31c50fa168de82d1', 'submission_policy_snapshot.py': '60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81', 'v39a_recipe_guard.py': '97e158caa332cce332709679ce5242fb99267968c688423dc49ef957d197e4ec'}
+CANON = {'submit_own.py': '05007226297b23d748e263b70a26257d3fe26e241496530059a0dc81995fe536', 'submission_guards.py': 'c17a5fa495ba18092b3d3f6ed0645dbb79b200824e004e39660719b320c27d4e', 'submit_fusion.py': '95390c102c0b7d863783e7ba8132c22f9adbb84068ef7c99e644589629a79770', 'source_policy.py': '434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066', 'submission_policy_snapshot.py': '60020846cdfbbb9184f1758443362d24750b5fe4c99ff8b0e660db51e3b3da81', 'v39a_recipe_guard.py': '97e158caa332cce332709679ce5242fb99267968c688423dc49ef957d197e4ec'}
 BUILD_FILES = {'kernel-metadata.json', 'build_manifest.json', 'source_registry.json', 'notebook.ipynb'}
 SESSION = os.environ.get('COLAB_GUARD_SESSION', 'casmi26-guard')
 COLAB = [str(Path.home() / '.local/bin/colab'), '--auth=oauth2']
@@ -110,6 +110,11 @@ def bundle() -> bytes:
             for key in ('feature_parity', 'decision_evidence', 'parent_stage_evidence'):
                 if key in contract:
                     include(contract[key])
+        # Track B profile (owner 07-12; Codex #1914/#1940): the reviewed exact-SHA allowlist comes from the MAIN checkout only
+        # (owner-synced), never from a worktree, so a builder cannot enter its own kernel.
+        q = LIVE / 'experiments/registry/trackb_kernel_allowlist.json'
+        if q.is_file():
+            files[q.relative_to(LIVE)] = q
         for rel, p in sorted(files.items()):
             t.add(p, arcname=f'repo/{rel}')
         for p in sorted(BUS.glob('*.log')):

@@ -1,0 +1,58 @@
+{
+  "scope": "static tracked source audit, not model execution",
+  "same_active_paths_and_bytes": false,
+  "active_counts": {
+    "pr116": 21,
+    "main_code": 21
+  },
+  "active_paths": {
+    "pr116": {
+      "experiments/arm_deploy_20261206/arm_step.py": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3",
+      "experiments/arm_deploy_20261206/kaggle/casmi26-v39aa-v39s-e1s-gate/notebook.ipynb": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+      "experiments/cas9_100m_node2_20261206/epoch_keeper.py": "9e2590e7834ea55e36af879ac123d60736f2969e321ef4412afbb90b7965ac95",
+      "experiments/cas9_100m_node2_20261206/run_cas9_100m.sh": "b04b508f5a695e5b3f83b929e2a998a59c17829d2e5259b1600a19ad6cfa2bd1",
+      "experiments/fragnnet_own_20261205/node2_pipeline.sh": "aef3775eb84a462fc5d34d65d4bdd0dae47bf63f1e44393d69caac195f65f2e4",
+      "experiments/joint_matrix_20261206/p0_inventory.py": "9155dc6948546c7f661883deee43ee97814b4976ce4ce3c11222719789e22c5d",
+      "experiments/joint_matrix_20261206/prepare_e5_full.py": "7940003d6e17ab42f04fa9b81b69f53f805650efa9ae49e267788d2d121bc8f7",
+      "experiments/joint_matrix_20261206/ums_r3_scores.py": "c626b877ac030834d503d0f709786688ab4c83d20637c7f670b00f3aabff16d3",
+      "experiments/ultrams_v2_ft_20261206/src/ums_ft_train.py": "bb22102d26673eafbd4fdba29f4c017b511d1215c93e66dd5674c08c3f7f5ccf",
+      "experiments/ultrams_v2_ft_20261206/src/ums_ft_train_ddp.py": "2643a302ff3e71ffbad1ed6bc6c9ca06f26fd4ed457d054cd945caefd4a6e9a3",
+      "experiments/ultrams_v2_ft_20261206/src/ums_pool_test_v2.py": "877587811dd85c5a5b68870bdd11753256a15b1adc074061065b57bf303c61ff",
+      "experiments/ultrams_v2_ft_20261206/ums_channel_v2.py": "938b0506119e81c45579249a2e7b81a2d23aaa42bacaf9ba5c4bd4f82f59875d",
+      "experiments/ultrams_v39z_20261206/build_head_dataset.py": "72daf9c9b73484aac33c5a76bd7d13d312363a8674f643723914968b40169d5d",
+      "experiments/ultrams_v39z_20261206/build_v39z.py": "a350203985b2ebe5118d00ca216d29aaf1629d7f6a417095782504fc9db78379",
+      "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-ultrams-dryrun/notebook.ipynb": "e750e1185b6b8cd0fa2f0915bb27bb7adac720e197a7b3d349786e8075f42703",
+      "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-v39s-ultrams/notebook.ipynb": "f4d1e100b5138589a9d13a9916b9806c7fa90113ceeaa7b115587ac0e55caffd",
+      "experiments/ultrams_v39z_20261206/src/ums_deploy_sim.py": "1d67fd14f31db24155e8ac94fedcf6196828d499d7dd1d2abc19d4103671377a",
+      "experiments/ultrams_v39z_20261206/src/ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+      "experiments/ultrams_v39z_20261206/src/ums_head_train.py": "0ae64a60c898467c73a29654be35a49d8fcc29f9046ecd4f1f681461faa67284",
+      "experiments/ultrams_v39z_20261206/src/ums_pool_test.py": "086f65e8ea970c1283ec0ad933e36400099c961a6d0e4037ba578099f5561341",
+      "experiments/ultrams_v39z_20261206/ums_channel.py": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24"
+    },
+    "main_code": {
+      "experiments/arm_deploy_20261206/arm_step.py": "0862538d949e6ea9295375239f000a82828accb65daad719d3ccbb360c3f64c3",
+      "experiments/arm_deploy_20261206/kaggle/casmi26-v39aa-v39s-e1s-gate/notebook.ipynb": "3bac319140d01f2af8621a0e7732e3e8ebbcdf6f9a7286e7e24b3d737819b523",
+      "experiments/cas9_100m_node2_20261206/epoch_keeper.py": "9e2590e7834ea55e36af879ac123d60736f2969e321ef4412afbb90b7965ac95",
+      "experiments/cas9_100m_node2_20261206/run_cas9_100m.sh": "b04b508f5a695e5b3f83b929e2a998a59c17829d2e5259b1600a19ad6cfa2bd1",
+      "experiments/fragnnet_own_20261205/node2_pipeline.sh": "aef3775eb84a462fc5d34d65d4bdd0dae47bf63f1e44393d69caac195f65f2e4",
+      "experiments/joint_matrix_20261206/p0_inventory.py": "9155dc6948546c7f661883deee43ee97814b4976ce4ce3c11222719789e22c5d",
+      "experiments/joint_matrix_20261206/prepare_e5_full.py": "9be476fa95213c6ac31f7317f0c1d4ab9abda1ee9ea5071dcf356e0a7fc35bce",
+      "experiments/joint_matrix_20261206/ums_r3_scores.py": "c626b877ac030834d503d0f709786688ab4c83d20637c7f670b00f3aabff16d3",
+      "experiments/ultrams_v2_ft_20261206/src/ums_ft_train.py": "bb22102d26673eafbd4fdba29f4c017b511d1215c93e66dd5674c08c3f7f5ccf",
+      "experiments/ultrams_v2_ft_20261206/src/ums_ft_train_ddp.py": "2643a302ff3e71ffbad1ed6bc6c9ca06f26fd4ed457d054cd945caefd4a6e9a3",
+      "experiments/ultrams_v2_ft_20261206/src/ums_pool_test_v2.py": "877587811dd85c5a5b68870bdd11753256a15b1adc074061065b57bf303c61ff",
+      "experiments/ultrams_v2_ft_20261206/ums_channel_v2.py": "938b0506119e81c45579249a2e7b81a2d23aaa42bacaf9ba5c4bd4f82f59875d",
+      "experiments/ultrams_v39z_20261206/build_head_dataset.py": "72daf9c9b73484aac33c5a76bd7d13d312363a8674f643723914968b40169d5d",
+      "experiments/ultrams_v39z_20261206/build_v39z.py": "a350203985b2ebe5118d00ca216d29aaf1629d7f6a417095782504fc9db78379",
+      "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-ultrams-dryrun/notebook.ipynb": "e750e1185b6b8cd0fa2f0915bb27bb7adac720e197a7b3d349786e8075f42703",
+      "experiments/ultrams_v39z_20261206/kaggle/casmi26-v39z-v39s-ultrams/notebook.ipynb": "f4d1e100b5138589a9d13a9916b9806c7fa90113ceeaa7b115587ac0e55caffd",
+      "experiments/ultrams_v39z_20261206/src/ums_deploy_sim.py": "1d67fd14f31db24155e8ac94fedcf6196828d499d7dd1d2abc19d4103671377a",
+      "experiments/ultrams_v39z_20261206/src/ums_head_model.py": "4b9c093c8bf842be4e334aaa26dd66df41b412430c665a04a88fbfb38a43fdc6",
+      "experiments/ultrams_v39z_20261206/src/ums_head_train.py": "0ae64a60c898467c73a29654be35a49d8fcc29f9046ecd4f1f681461faa67284",
+      "experiments/ultrams_v39z_20261206/src/ums_pool_test.py": "086f65e8ea970c1283ec0ad933e36400099c961a6d0e4037ba578099f5561341",
+      "experiments/ultrams_v39z_20261206/ums_channel.py": "a9e90d8df4704d23311cecfc21df82653c7a82916f46eaee8a6dd4590904ff24"
+    }
+  },
+  "same_pr_parent_active_bytes": true,
+  "same_main_active_paths": true
+}

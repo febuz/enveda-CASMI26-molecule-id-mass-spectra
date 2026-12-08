@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,os
 ROOT=Path(__file__).parent
-REPO=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Documents/CASMI2026'))
+REPO=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Kaggle/CASMI/CASMI2026'))
 def md(s):return {'cell_type':'markdown','metadata':{},'source':s.splitlines(True)}
 def code(s):return {'cell_type':'code','metadata':{},'execution_count':None,'outputs':[],'source':s.splitlines(True)}
 def main():

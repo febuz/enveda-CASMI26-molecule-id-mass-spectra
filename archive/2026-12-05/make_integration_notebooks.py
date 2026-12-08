@@ -53,7 +53,7 @@ def source_writer(files):
   s+=f"p=PROJECT/{name!r};p.parent.mkdir(parents=True,exist_ok=True);p.write_text({path.read_text()!r})\n"
  return s
 
-repo=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Documents/CASMI2026'))
+repo=ROOT if (ROOT/'src/pipeline.py').exists() else Path(os.environ.get('CASMI_BASE_REPO','/Users/develuse/Kaggle/CASMI/CASMI2026'))
 files={'src/pipeline.py':repo/'src/pipeline.py','src/fragment_features.py':ROOT/'src/fragment_features.py',
  'experiments/prepare_fragment_ablation.py':ROOT/'experiments/prepare_fragment_ablation.py',
  'experiments/evaluate_fragment_ablation.py':ROOT/'experiments/evaluate_fragment_ablation.py'}

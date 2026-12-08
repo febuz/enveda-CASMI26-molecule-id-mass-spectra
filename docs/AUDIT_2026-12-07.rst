@@ -75,3 +75,20 @@ De eerdere 4-10 uur inclusief 3D/meerdere modellen is niet onderbouwd.
 Werkelijke Ada-snelheid en totale doorlooptijd blijven te meten.
 Geen dataset gegenereerd/geüpload, benchmarkworker gebouwd, model getraind of
 GPU-run gestart door deze documentatiestap. De node2-queue blijft behouden.
+Track B guardreview afgerond (issues 61/116)
+------------------------------------------
+
+Codex heeft de exacte guardwijziging 7f125cf onafhankelijk gecontroleerd en
+PR #116 gemerged als d0aa0c0. Negen profielcases, negen bestaande registry-
+equivalenties, tien negatieve herkomstcases en veertien auditfixturechecks
+slagen op node2 CPU. HIGH/CRITICAL impact is aan de eigenaar gemeld.
+De bestaande rode CAS9-quarantaine blijft intact; deze PR verandert geen
+van de 21 actieve CAS9-paden ten opzichte van zijn parent.
+
+Vanwege het dirty LIVE-checkout zijn uitsluitend acht canonieke bestanden
+met back-up/hashreadback gesynchroniseerd; er is geen algemene pull of
+reset uitgevoerd. De bronallowlist dekt alleen TB-base v2 notebook-SHA
+3167f916; de daadwerkelijk gepushte v2 is volledig JSON-gelijk aan de
+bevroren bron. V2 was QUEUED bij controle; COMPLETE en alle actuele
+uitvoer-/inzendingschecks blijven vereist. Geen inzending door de reviewer.
+Bewijs: ``reports/trackb_guard_review_20261207/RESULTAAT.rst``.

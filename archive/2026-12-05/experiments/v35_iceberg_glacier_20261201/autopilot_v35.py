@@ -9,7 +9,7 @@ Usage: nohup python3 autopilot_v32.py --variant a|b|c &   Log: reports/v32<varia
 from __future__ import annotations
 import argparse, contextlib, csv, datetime as dt, fcntl, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Documents/CASMI2026'
+ROOT = Path(__file__).resolve().parents[2]; HERE = Path(__file__).resolve().parent; LIVE = Path.home()/'Kaggle/CASMI/CASMI2026'
 BUS = str(Path.home()/'agentbus/agentbus'); REPO = 'febuz/enveda-CASMI26-molecule-id-mass-spectra'; ISSUE = '15'
 P = {'a': ('casmi26-v35a-v26e-iceberg-glacier', 'V35a-V26e-ICEBERG-GLACIER', '0.375,0.406', 'V26e + ICEBERG/GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'venster [0,375; 0,406]; adoptie alleen bij >= 0,385 (AUDIT pre-registratie V35a)'),
      'b': ('casmi26-v35b-v26e-glacier', 'V35b-V26e-GLACIER', '0.372,0.392', 'V26e + GLACIER-herrangschikking binnen dezelfde formule (eigen omgeving, GPU)', 'R_c2 0 [0,377; 0,385], R_F 0,382 (niet-MSG-stratum; AUDIT 999e1fa)')}
