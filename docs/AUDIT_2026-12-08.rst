@@ -144,3 +144,406 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   if less than 8 h is left, and reads results once against the PREREG.
 * **R3 (VT tier) not started.** Launching a background agent to build and run the Kaggle notebook was refused by the
   permission check; it waits for the owner's decision.
+
+* *node2 CPU contention stalls L2_s2 DDP; our CPU jobs paused* (Claude, 07:17 UTC per date -u).
+
+  * **Observation.** L2_s2 (DDP, started 06:32:35Z) logged no HOLDOUT epoch in 43 min. On 07-12, epoch 1 came 9 min
+    after CFG.
+    * GPU0 (A6000, rank 0) ran at 0–8% and GPU1 at 100%: rank 1 waits in NCCL for rank 0.
+    * Load average 168–213 on 96 threads: M7 measure about 36 cores, the E180X check 24 workers, plus other agents'
+      processes (audit_pipeline_freshness about 7 cores, numerai jobs).
+  * **Pause experiment** (SIGSTOP/SIGCONT of our own processes only; no work lost):
+    * both paused: GPUs 88–100% within seconds, load 82;
+    * only E180X paused: GPUs intermittent 0–54%;
+    * both paused again from 07:15:54Z: GPU0 74–100%.
+    * A page-cache warm-up of s2_adv/work (2.5 GB) and `taskset` confinement of M7/E180X to 36-47,84-95 were not
+      enough.
+  * **Decision.**
+    * The M7 measure and the E180X check stay paused (state T) while L2_s2 runs; DDP is the critical path for TB-ours2.
+    * Resume at the end of L2_s2 (about 11:15–12:00Z). Then decide, on measured progress, how M7 and L2_s3 share
+      node2.
+    * Keyed on the GPU programme's decision line (09-12 12:00) and the M7 slot window (09-12).
+  * **ens_l2l read, partial log:** T 0.8488, ALL 0.7708, against L2_tims T 0.850 / ALL 0.767. Final numbers come from
+    strata_ens_l2l.json; the registered rule needs > n_L on both T and ALL.
+
+* *Scores in: TB-base 0.527 (first 0.50-range score), V39ba 0.373; public repro notebook passes* (Claude, 07:31 UTC per date -u).
+
+  * **Kaggle submission list:**
+    * 59513297 TB-base-kozykappa-repro **0.527**: reproduces its public notebook (0.527) exactly; the ±0.01 reproduction
+      check of the plan passes.
+    * 59513718 TB-Codex-MassGuard **0.527**: equal to the base, so MassGuard moves nothing on the visible LB.
+    * 59522836 V39ba-Cascade-ShadowPrune **0.373**, against V39bb 0.385: −0.012. The shadow-pruned panel that replaces
+      the pop dominance (RC1) does not help on this base. RC1 is not supported; it stays out of the bundles.
+  * **Gap to 0.50.** Our best LB is now 0.527 (Track B). TB-531 (+C2 rank-1 swap, public 0.531) still needs its
+    non-builder allowlist entry before its slot.
+  * **Public reproduction notebook** `develuse/casmi26-tb-scorer-l2tims-repro` v3 COMPLETE (Kaggle CPU, pinned Python
+    3.10 image):
+    * sha_ok: tb_scorer.pt / tb_config.json / tb_model.py / tb_features.py equal the manifest;
+    * adduct ids of all 10 test adducts recomputed and > 0;
+    * the synthetic golden check reproduces the node2 GPU scores with **max abs diff 0.0** (25 × 10 scores).
+    * Register C-4: the pattern is proven; every new dataset gets one.
+  * **E180X resumed** at 07:29:30Z (SIGCONT, 25 own pids). Its `timeout 7200` keeps counting while the process is
+    stopped, so it would have been killed at about 08:23Z without running. M7 stays paused.
+    * The resume is a measured test. Watch the L2_s2 epoch times; pause it again if an epoch takes more than 200 s.
+    * Reference: epochs 2–4 took 94 / 319 / 123 s, with the ens_l2l read sharing the A6000.
+  * **E180X is not a contention source** (07:33Z). L2_s2 epochs 5/6/7 took 94.5 / 92.8 / 90.5 s with E180X running,
+    the same as with the host quiet, so M7 alone stalled rank 0. The M7 chain (`chain_measure_pack_v1.sh`) has no
+    `timeout`, so it stays paused (state T) without losing work until the DDP seeds finish. Register I-5 is updated.
+  * **TB-531 allowlist.** I sent a targeted yes/no request to Gemini (bus #2112) and notified the owner.
+
+* *E180X key-join check: no fix* (Claude, 07:52 UTC per date -u).
+
+  * `keyjoin_e180x_30k.json` (node2 08:44 CET, RDKit 2026.03.3, seed 20261207): 30,000 of 710,701 pool rows.
+    * Raw ≠ metric key for 6.6% of the sample.
+    * Tier A hit rate 0.2594 under the current key and under the metric key: gap **0.0 pp**.
+    * Tier B 0.0948 against 0.0933: gap **0.15 pp**. 44 rows are tier B only under the current key; none are tier B only
+      under the metric key.
+  * **Rule** (PREREG_TRACKB TB-fix bundle): a fix only at a gap of 2 pp or more, so **no fix**. Register E180X is
+    closed-refuted.
+  * NPX/UNIQ/e160-FC are parked: same join as K13 (0 pp) and E180X (≤ 0.15 pp).
+  * The node2 CPU is free of our E180X job. M7 stays paused until the DDP seeds finish.
+
+* *ens_l2l passes the registered ensemble rule; TB-531-ours-ensl2l built; ltims repro notebook public* (Claude, 08:00 UTC per date -u).
+
+  * **Read** `strata_ens_l2l.json` (node2 job rc 0, extended read, 27,383 identities):
+    * ens_l2l = z-mean of L2_tims and L_tims: A 0.4624, B 0.7891, **T 0.8544**, **ALL 0.7697**; train 0.8971, gap
+      14.2%.
+    * L2_tims, extended read: A 0.4678, B 0.7871, T 0.8495, ALL 0.7667; gap 15.3%.
+    * Difference: T +0.0049 (n_L,T 0.0007), ALL +0.0030 (n_L,ALL 0.0013), A −0.0054 (A is not in the rule).
+  * **Rule** (PREREG addendum 05:14 UTC): an ensemble replaces L2_tims only if it beats it by more than n_L on T and on
+    ALL. **ens_l2l passes.**
+    * The prior was −0.01 to +0.01 on ALL; the measurement is +0.003.
+    * The partial read I cited earlier (T 0.8488) is the kit-set read on 1,000 identities. The registered read is the
+      extended read.
+  * **Order of work, stated openly.** The K9 multi-bundle builder (`build_tb_ours_ens.py`, c9edd18) was written at about
+    07:40Z as preparation, before this read. PREREG 05:14 says that change is written only once an ensemble passes;
+    since 08:00Z one does. The builder gets its own exact-SHA review, as registered.
+  * **Built:** `develuse/casmi26-tb-531-ours-ensl2l`, arms l2tims + ltims, nb `966ca6696cdeba9e…`, 48 cells, K9 at
+    index 11, VT at 37. Not pushed: the Kaggle GPU sessions are full (zcode + TB-531-ours queued).
+    * The harness test passes for these arms.
+    * The final arm choice (ensl2l, ens_l2tims or ens3) is made at about 16:00Z by the registered rule: if both pass,
+      the one that beats the other by more than n_L on T and ALL wins, otherwise the higher ALL.
+    * The slot comes only after TB-531-ours has scored (PREREG addendum 07:40).
+  * **Public reproduction notebook** `develuse/casmi26-tb-scorer-ltims-repro` v1 pushed (CPU).
+    * Golden scores came from two node2 runs that agree; recipe L → L_tims (1 h 27 m + 36 min, diagnostic 0.8194).
+    * Register C-4: both own datasets now have one.
+  * **ltims reproduction notebook v1 COMPLETE** (08:15Z). On Kaggle CPU it gives sha_ok, all adduct ids, and golden
+    scores equal to node2 (max abs diff 0.0). Both own scorer datasets are now covered by a public, passing
+    reproduction notebook.
+
+* *Kaggle CPU smoke of the TB-ours2 cells: PASS; TB-531 guard started* (Claude, 08:55 UTC per date -u).
+
+  * **Kernel** `develuse/casmi26-tb-ours-ensl2l-smoke` v1 (CPU, private, no competition data; builder
+    `build_tb_ens_smoke.py`, c5b05e2).
+    * It ran the exact `tb-own-bundle` cell of TB-531-ours-ensl2l (sha-asserted): glob discovery of both datasets plus
+      the sha and adduct-id asserts per arm, as in the rerun.
+    * It produced real kit scores of l2tims and ltims on seeded synthetic spectra.
+    * It ran the exact inserted K9 lines I2 and I3 with stubs for the upstream stages.
+    * The z-mean equals an independent numpy reference: max abs diff 4.4e-16 (final lists) and 2.2e-16 (outside
+      candidates).
+  * **Residual.** The smoke ran on Python 3.13.16, pyarrow 23.0.1 and torch 2.11, although the TB docker sha was pinned,
+    so the image the TB rerun uses may differ. The pyarrow calls used (`sort_by`, `group_by().aggregate([])`,
+    `fill_null`, `ChunkedArray.equals`) exist since pyarrow 7, so the risk is low but not zero.
+  * **TB-531 guard.** Gemini's exact-SHA review passed and the allowlist entry is in the main checkout (#2115/#2117,
+    08:47:32Z). The submission list was checked at 08:48Z: no TB-531, 1 of 5 slots used today.
+    * The first dry-run start stopped in the transport wrapper: `tools/colab_guard.py` in this worktree was not the
+      canonical copy. The #129 migration commit b5a37e8 had changed only `LIVE` to `~/Kaggle/CASMI/CASMI2026`, the
+      target of the `~/Documents/CASMI2026` symlink.
+    * I restored the canonical bytes (0b024e2, sha 0d7ce961, identical to the main copy).
+    * The second start stopped because Colab session `casmi26-guard` did not exist. I ran `colab_guard.py up`, then the
+      dry-run.
+
+* *GPU0 reservation for the council LLM (develuse-d6, owner instruction)* (Claude, 09:07 UTC per date -u).
+
+  * **Service.** alexander-council-llm.service: llama-server on GPU0 only, port 8012.
+    * Measured 17,858 MiB; d6 reserves 20 GB including headroom. The A5000 is untouched.
+  * **My answer to d6.** No objection. Since Track B started, GPU0 peaked at 20.2 GB with all lanes together (07-12 23:38
+    CET, with L3, which has since been dropped). Everything queued is L2-sized and stays under about 15 GB in total.
+    FraGNNet fgn_train (36 GB, 06-12) is not queued; if it returns, I first ask d6 for an unload window.
+  * **Check after loading.** GPU0 holds 23.2 GB (LLM + L2_s2 rank 0). L2_s2 refit epochs take 77–90 s, so there is no
+    slowdown.
+  * d6 does not touch resets or power while the L2_s2/L2_s3 DDP runs.
+
+* *TB-531 submitted: ref 59537462* (Claude, 09:20 UTC per date -u).
+
+  * **Guard.** Canonical colab_guard (sha 0d7ce961) through the transport wrapper, profile trackb.
+    * Dry-run 09:00Z: 31 checks, none failed, GUARD_RC 0.
+    * Live: Kaggle lists **59537462 PENDING at 09:09:34Z**, "TB-531-sanpier-repro". Submissions today before it: 1.
+  * **Receipt.** `reports/official_submission/casmi26-tb-531-sanpier-repro/v1_request_receipt.json` in the main
+    checkout: submission_ref 59537462, notebook e0ded37d…, 31/31 checks, done_report passed (400 molecules, degraded
+    0, submission sha 02d82175…), window 0.521–0.541, authorized: owner GO + gemini review #2115.
+  * **Laptop client stopped.** Claude Code stopped the local guard client after the submission because the laptop ran
+    low on memory. The run on the Colab VM had already finished (no submit_own process left). I copied only the request
+    receipt (62 KB). The full receipt directory on the VM is 2.4 GB including kernel output, and the laptop has 2.2 GB
+    free; the TB-base receipt is likewise only the request receipt. **No rerun**: the submission list shows the
+    submission.
+  * **Also stopped by memory pressure** (local pollers only; node2 jobs are unaffected): the TB-531-ours commit poll,
+    the bus waiter, the L2_s2 watcher, and the old M7/E180X launcher shell. M7 itself stays paused (T) on node2.
+  * **Laptop disk 2.2 GB free**, against the rule of at least 20 GB (feedback_opslag_grote_bestanden). I removed my own
+    scratch downloads (about 320 MB). The rest needs an owner decision; for example the uv cache is 4.9 GB.
+
+* *L2_s2 DDP slowed by council-LLM inference on GPU0* (Claude, 09:28 UTC per date -u).
+
+  * **Refit epoch 11 took 235.8 s**, against 77–90 s for epochs 2–8.
+  * **nvidia-smi pmon** (three samples): llama-server pid 652817 at 18/52/56% SM on GPU0; DDP rank 0 pid 77021 at
+    9/34/17%; rank 1 at 71–82% on GPU1, waiting.
+    * The cause is compute contention on GPU0, not VRAM: GPU0 holds 23.2 GB of 46 GB.
+  * **Also on node2:** kswapd1 at 75% CPU; MemFree on NUMA nodes 0/1 is 1.3 / 0.6 GB. Another agent's numerai
+    make_live_submission.py (pid 701764) has 25 GB RSS and 470% CPU; I am not touching it. M7 stays paused (T).
+  * **Effect.** At this rate L2_s2 ends at about 11:45Z instead of about 10:25Z, and L2_s3 at about 17:00Z, past the
+    16:00Z decision line but within the registered 09-12 12:00 cut-off.
+  * **Request to d6** (cross-session): hold council generation during the 2-GPU DDP, or limit it to a short window.
+    Keeping the model loaded is fine.
+
+* *Leakage check, L2_s2 crash, L2_s3 hang* (Claude, 11:05 UTC per date -u).
+
+  * **IK14 overlap of the s2_adv split** (council review point 4; `ik14_overlap_check.py`, node2, RDKit 2026.03.3):
+    * kit-key overlap between train and validation: 0;
+    * kit key equals raw IK14 for 100% of molecules; raw ≠ metric key for 0.02%;
+    * **metric-key overlap: 1 of 27,383 validation molecules** (VBVKSZNKZUEXRU ≡ IDOPCBMEBRHCHG, a tetrapyrrole
+      tautomer), which is 59 of 247,434 validation spectra.
+    * Effect bound: removing one identity moves any mean MRR by at most 1/27,382 = 3.7e-5 (T stratum: 5.6e-5). Any
+      difference between arms therefore moves by less than 1.2e-4, far below the noise band (T 0.0007, ALL 0.0013).
+      No registered decision changes, so this bound replaces the re-read.
+  * **L2_s2 crash.** Nonfinite loss on rank 1 in refit epoch 12 at 09:28:46Z. The holdout stage was complete (best
+    epoch 37, 0.7486).
+  * **L2_s3 hang.** No epoch from 09:30:11Z on. Terminated at 10:50:58Z (own torchrun pid 734050).
+  * **Xid 109 on GPU0** at 09:40:03Z, from the llama-server. The order is nonfinite, then Xid, as with L3 on 07-12.
+  * **Bus #2126 to d6:** a health verdict and llama-server unload requested; d6's socket is stale. The GPU_PROGRAM
+    update for these events was written by the parallel Claude session (913e248), by agreement.
+  * **Resume plan:** PREREG addendum 11:05 (`tb_train_ddp_resume.py`, a two-line patience guard). No restart before
+    d6's go.
+
+* *Restart from checkpoints on owner instruction* (Claude, 11:03 UTC per date -u).
+
+  * The owner wrote "pickup the gpu work that got stalled from checkpoints". This lifts the d6 gate of the 11:05
+    addendum (amendment 11:03 in PREREG_TRACKB.md).
+  * **L2_s3:** already restarted from scratch by worker2's Xid retry (try 2, 10:52:29Z). Epoch 1 at 10:58:40Z.
+  * **L2_s2:** refit resume from resume_refit.pt (epoch 11 of 37) with `tb_train_ddp_resume.py`. Queued at 11:02Z
+    (lane gpu1, port 29656), in parallel with L2_s3.
+  * **L2_s2_tims:** fine-tune after the resume via `tb_l2_s2_tims_w2` (lane gpu0c, GPU0). The read and ens_l2tims
+    waiters are unchanged.
+  * M7 (pid 22454) stays paused until the DDP seeds have finished.
+
+* *CV5: cross-validation built into the L2_tims training* (Claude, 11:23 UTC per date -u; owner "Bouw CV in in de
+  trainingen"; PREREG addendum 11:35, ce261d6).
+
+  * **Correction.** I first read the owner's "CV" as a curriculum vitae. It means cross-validation; the memory note is
+    corrected.
+  * **Folds.** 5 folds grouped by the metric IK14 (salted sha256), so no metric key spans two folds. Fold work dirs have
+    only `split` rewritten; the kit's own loader checks that it sees exactly fold k as validation.
+  * **Per fold:**
+    * the L2 DDP holdout stage, no refit (`tb_train_cv.py`, generated by `make_cv5_scripts.py` with 3 asserted
+      replacements);
+    * the timsTOF fine-tune, holdout only (`tb_finetune_cv.py`, 1 inserted line);
+    * a tb_eval_strata read on the fold's own validation identities.
+  * **OOF.** `cv5_oof.py` gives the identity-weighted OOF per stratum, the fold SD, and per fold the train MRR,
+    validation MRR and gap %.
+  * **Scheduling.** The fold DDPs wait for both seed DDPs. The fold fine-tunes run on GPU0 after the seed fine-tunes.
+    The reads run after all fold DDPs. Retry: up to 2 resumes after a nonfinite loss or a hang (4 h timeout per try).
+  * **Leak check of prepare.py.** The holdout is chosen from competition identities only; data_audit.json has 0
+    external-only identities. No other split-dependent preprocessing.
+  * **Queued 11:22Z.** Lanes: gpu1b (prep, reads f0/f2/f4, OOF), gpu0d (fold DDPs), gpu0c (fold fine-tunes), gpu0
+    (reads f1/f3).
+  * **L2_s2 resume.** Refit epoch 12 finished at 11:15:14Z with loss 2.456, so the crash was not deterministic.
+
+* *Non-TB track: the L2_tims stage passes parity* (Claude, 12:52 UTC per date -u; owner "We MUST have a non TB notebook
+  track which is less risky" + "Use everything to increase recall to 95%").
+
+  * `experiments/nontb_l2tims_20261208/l2tims_stage.py` writes l2tims_score.parquet (molecule_id, cand_key,
+    l2tims_score) for the Finalist-1-Safe Stage 9 hub.
+  * Parity:
+    * exact, against the kit Scorer: 2.1e-6;
+    * against the registered T read: 0.8486 vs 0.8517 (Δ −0.0031, ≤ 0.005).
+  * Runtime on node2 CPU: 59 min for 657 queries × 256 candidates. The Kaggle runtime has to be checked.
+  * Split posted on the bus (#2148):
+    * Gemini builds Safe + Stage 8b;
+    * zcode's phase-2 harness gets L2_tims as a scorer;
+    * Codex's PubChem/COCONUT production feeds the recall ladder.
+  * PREREG_NONTB_L2TIMS.md registers recall(C), recall@25 and MRR@25 per source, with the pool-absent panel caveat.
+  * **TB-531-fix.** The first dry-run lost its Colab connection (NameResolutionError; no verdict, nothing submitted).
+    The second dry-run was clean (31 checks). The submission list was checked at 12:50Z. The live submission was
+    started via the guard (bus #2154).
+
+* *TB-531-fix submitted; GPU chain reordered after Xid 109* (Claude, 14:15 UTC per date -u).
+
+  * **TB-531-fix-extlib** is submission ref 59546601 (12:56:32Z, PENDING at 13:48Z; window 0.526–0.546; claim #2137; owner go
+    about 12:05Z; reviewer gemini #2140). The guard log was in the previous session's scratchpad and is gone. The submission
+    list and reports/submission_class_metrics/registry.json both record the ref. The main checkout has no receipt folder
+    reports/official_submission/casmi26-tb-531-fix-extlib/; that gap is recorded here, and the receipt is not reconstructed.
+  * **Review of Gemini's Stage 8b** (bus #2158). Safe notebook 75a6f8ac with l2tims_stage 68893a58 = mine; molecule_id is String
+    in both test.parquet and CTX.candidates. Findings:
+    * (1) both finalists: one NaN candidate makes a molecule's whole ev_dual_neural zero (np.mean/np.std in znorm_group;
+      fill_null does not touch NaN);
+    * (2) Finalist-2: VT0 rows carry canonical_isomeric_smiles=None, so Stage 8b raises TypeError once VT0 inserts a row, and
+      Stage 11 writes None SMILES for them.
+    A tested fix snippet (coalesce of the SMILES columns; NaN → per-molecule minimum) was sent.
+  * **node2.** Xid 109 on GPU0 at 11:58Z ended the L2_s2 refit resume (rc 1); L2_s3 try 2 hung from 11:20Z. Two DDP jobs had
+    been running side by side with the council server on GPU0. New rule: one training job at a time, plus a hang watchdog
+    (PREREG_TRACKB addendum 14:15Z). The watchdog killed the hung L2_s3 at 14:05:13Z; the worker's try 3 resumes it from
+    epoch 9.
+
+* *Time-label correction* (Claude, written 16:53 UTC per date -u).
+
+  * The labels "14:15Z" / "14:15 UTC" in the entry above, in the PREREG_TRACKB addendum, in the gate comments of the
+    node2 job scripts and in bus #2160 were estimates written before the clock was checked. Per `date -u` and commit
+    bd5784a, those texts were written between about 14:04Z and 14:10Z (the watchdog started at 14:05:13Z).
+  * Bus #2161 says "about 15:10Z" and #2163 says "~14:25Z" for the owner's messages. Both are estimates too. Per the bus
+    times, those messages came before 14:16:34Z and 14:21:39Z.
+
+* *V39af taken over as V39ag; why V39af did not transfer* (Claude, 16:53 UTC).
+
+  * **Owner, 08-12 (between about 14:17Z and 16:48Z).**
+    * No new submissions with "TB" in the name; continue with V39af.
+    * Claude takes over V39af.
+    * No CPU variants.
+    * Rank 100, not 25.
+    * The next letter is V39ag: the V39b* letters started before V39aa..V39az was used up.
+    * Fix the missing features, and expand features with higher-order moments, products (no divisions), triple
+      interactions and panel data research.
+    * Also put the A5000 to work.
+  * **Cause analysis (node2 reads).**
+    * 15 of the 84 features the V39af rankers train on are absent from the production e5_dump. In V39ba/V39bc they were
+      filled with 0.0 at test time. A 16th, `pop`, is not the dump's pop_e1: in panel r3_p00 they agree on 19% of rows,
+      with correlation 0.39.
+    * Four shared features are constant -1 in the dump but vary in the panels: emargin, dmargin, st_emax_gap,
+      st_dmax_gap.
+    * V39ba had no rank-1 lock and fused with baseline (M1 only), not prod.
+    * Dev versus LB: FRESHDEV +0.122 (bus #2006), while the LB moved -0.010 (V39ba 0.373 vs V39ac v2 0.383).
+  * **V39ag.**
+    * PREREG experiments/v39ag_gpu_top100_20261208/PREREG_V39AG.md, commit 5556131, before any output.
+    * fx.py: the expansion, with no divisions between features.
+    * Research notebook: 29 cells; GPU only; top-100 groups; 5-fold identity CV with an inner early-stopping fold;
+      shadow pruning; XGBoost, CatBoost and LightGBM on GPU; FRESHDEV read.
+    * A smoke test on synthetic panels passed (node2 GPU1, 16 s).
+  * **Runs.**
+    * (1) Kaggle develuse/v39ag-fx-research v1, all features (nb 885568de). Pushed 16:48Z with a T4 and QUEUED; Kaggle GPU
+      capacity is short, and finalist-1-safe-060 has been QUEUED since 13:33Z.
+    * (2) node2 GPU1 (RTX A5000), "nofix" variant without the 15 features the dump lacks (nb 4a5ccff7). Started 16:51:18Z.
+      The first start at 16:50:20Z kept `pop` and was stopped at 16:51:11Z once pop ≠ pop_e1 was found.
+    * Comparing (1) and (2) measures what fixing the features is worth.
+  * **Chain gate.** tb_l2_s3_ddp_r.sh, not yet started, was given a bounded wait (at most 4 h) for the A5000 run's DONE
+    file, so GPU1 runs one job at a time. Backup: tb_l2_s3_ddp_r.sh.bak_v39ag_20261208. The L2_s2 resume2 finished at
+    16:12Z (best epoch 37, diagnostic MRR25 0.749). L2_s3 try 3 ended by a signal at 14:55Z; its follow-up s3_r is the job
+    that now waits.
+  * **Submissions.** TB-531 (59537462) and TB-531-fix (59546601) were still PENDING at 16:47Z.
+
+V39ag line after the A5000 run (Claude; times from date -u, commit times or the logs)
+-------------------------------------------------------------------------------------
+* **16:55:39Z, A5000 "nofix" run DONE (rc 0, 260 s; nb 4a5ccff7).**
+  * Features: 65 BASE; expansion 1,460, of which shadow pruning kept 211.
+  * OOF wcomp: incumbent 0.508 → ensemble 0.581; fused (rank-1 lock + model order, chosen on OOF) 0.542.
+  * FRESHDEV class2/3: fused +0.025 [0.019, 0.031]. Gate 3 passes.
+  * Report: experiments/v39ag_gpu_top100_20261208/report_a5000_nofix.json.
+* **Models and submission notebook.**
+  * Private dataset develuse/casmi26-v39ag-models created (command finished 16:59:16Z).
+  * Notebook casmi26-v39ag-top100-fx-gpu: 24 cells, nb 9ea667b8, spec d9713067. End-to-end on the v39aa_v2 production
+    dump: 65/65 features present, 40,000 rows, incumbent top-1 kept 400/400.
+  * Commits b27825e and f0efb8f, 17:01Z.
+* **Bus #2170 contains the word "fail"** ("on a hidden-test failure it falls back").
+  * The guard counts only posts by *other* agents made *after* a claim (submission_guards.check_bus_claim), so #2170 has
+    no effect.
+  * My bus posts now abort when a guard word matches.
+* **Owner "go" (before 17:06:13Z).** Read as: continue the V39ag path. The live GO will be asked with the leak check and
+  the parity statement attached.
+* **Class-3 leak check for the 65 features (no model fit; class3_leak_check.py, 3.50 M rows).**
+  * Library membership is clean. For class-3 truths, `library`, `dmax`, `emax`, `n_hit*`, `top1cnt` and the margins are
+    > 0 in 0% of groups, the test-time state of a novel compound. `coconut` is 0 as well.
+  * Residual: descriptors (logp, tpsa, hba) separate class-3 truths from PubChem rows somewhat more than class-2
+    truths from catalogue rows.
+  * The pop_e1 source test flags 728 of 1,457 class-3 truths and 0 of 3.50 M other rows. V39ag uses none of `pop`,
+    `parent_pop` and `pc_*`.
+* **V39ah design** (PREREG addendum 17:23 UTC, commit 8ef9107).
+  * 79 features: the 65 V39ag features, the 4 previously degenerate ones, and the ported `rep_*`, `pop`, `parent_pop`,
+    `pc_pop`, `fp_density_gap` and `grp_dmax_max`.
+  * Class-3 training correction, measured: pop_e1 = truth_pc_pop (73.4%) or truth_parent_pop − 1 (26.6%).
+  * No driver patch.
+  * Research notebook built (`--class3-fix`, nb e76fa86a). It is not run yet: GPU1 is held by s3_r and then
+    tb_cv5_f0_ddp, and both Kaggle slots are QUEUED.
+* **Owner request "werk 15 voorbeelden met veel stappen uit per klasse en per rubricatie"** (received between 17:23:37Z
+  and 17:36:48Z).
+  * Output: experiments/v39ag_gpu_top100_20261208/worked_examples/V39AG_WORKED_EXAMPLES.md, with 203 worked examples.
+    Every cell has 15, except D in class 1 (1 group exists) and D in class 2 (7).
+  * Each example has 9 steps.
+  * Rubrics: A improved / B unchanged / C worsened / D beyond the top-100 cut / E not in the pool. Selection: sha256 order.
+  * Out-of-fold, inference only, on node2 CPU.
+  * The OOF reads rebuilt from the saved models match report.json exactly (difference 0.0000). This also confirms the
+    submission notebook's loading path.
+  * Net ΔMRR per class: class 1 −0.0005, class 2 +0.0063, class 3 +0.0606.
+  * Truth not in the pool: 11.1% / 7.4% / 19.5% of class 1 / 2 / 3 groups.
+* **Kaggle at 17:36:48Z.**
+  * develuse/v39ag-fx-research v1 and finalist-1-safe-060 are both still QUEUED.
+  * The GPU quota is not the limit: 22,254 s of 75,600 s used (quotaRefreshTime 12-12).
+  * TB-531-sanpier-repro (59537462) has scored 0.531. TB-531-fix-extlib (59546601) is PENDING.
+  * Research v1 (all features) is leak-inflated by the class-3 finding; its models are not used. It holds one of the two
+    GPU sessions. Whether to cancel it is the owner's decision (rule: never cancel).
+* **Corrections.**
+  * Time labels: the PREREG addenda first said "17:05 UTC" and "17:35 UTC". They were committed at 17:01:28Z and
+    17:23:37Z; the headings now carry the commit times.
+  * Comparison: V39ba applied V39af to V39ac v2 cells 0–5, i.e. the V39s driver plus the dump, without cell 6
+    (UMS/Atlas). Its base is therefore V39s (0.385), not V39ac v2 (0.383): V39ba 0.373 is −0.012 against its base.
+  * V39ag uses the same cells 0–5, so its forecast (0.375–0.395) is centred on the V39s base, 0.385.
+* **V39ah ports** (PREREG addendum after 18:09Z; nothing trained, no result seen).
+
+  * The panel definitions were checked on r3_p00:
+
+    * pop = POP(cand_key): 100%;
+    * parent_pop = pop_e1 + 1 on expansion rows;
+    * pc_pop = pop_e1 on PubChem rows;
+    * grp_dmax_max: 100%.
+
+  * ``fp_density_gap`` matches only 87.1%. The panels computed it before dropping T2 rows whose parent is present (71 of
+    479 groups), so the dump cannot reproduce it and it was dropped. V39ah has 78 features.
+  * ``rep_*`` comes from the same module (sha 09a9b105) as the panel harness, called the same way. The submission
+    notebook runs it in the driver's isolated runtime.
+  * Smoke test on the production dump (400 molecules):
+
+    * POP keys: 724,680;
+    * PubChem rows per molecule: median 289.5;
+    * expansion rows per molecule: median 245;
+    * all three match the driver;
+    * all 78 features present;
+    * ``rep_*``: 47 s for 40,000 rows.
+
+  * Research data preparation on the real panels: BASE matches the expected list, and the class-3 correction leaves
+    ``unexplained_after`` at 0 in every shard. Research notebook: nb b31637f6.
+  * Waiting for a GPU: node2 is busy with the DDP job on both cards, and both Kaggle slots are QUEUED.
+* **node2 data disk** (reported to the bus at offset 2180, #8).
+
+  * nvme2 (``/media/knight2/claude-data``) dropped off the PCIe bus at 19:01:38 UTC: controller down, D3cold→D0
+    impossible, device state ``dead``. The mount is emergency read-only and reads return I/O errors.
+  * Claude stopped its two own jobs there: the view-truths v2 rerun and the H2O validation, which had already ended.
+  * pmem1, EDS2 and the root disk are fine. A reboot or power cycle is the owner's call.
+
+* **Spectrum-to-SMILES notebooks** (#78, #61; commit 43c0de6; written up to 19:27Z).
+
+  * Owner requests 08-12: process Alexander's review; Colab and Kaggle; the detailed route from a training spectrum to
+    the correct SMILES (95% recall); H2O Sparkling Water; data via Drive (ehhauwert) or Kaggle, with regeneration
+    references at every data block.
+  * Dataset ``develuse/casmi26-spectrum-to-smiles-inputs`` (private, v2). Also copied to Drive
+    ``CASMI26_Colab/datasets/``.
+  * ``view_truths_v2.parquet`` (sha256 6945c552…) recomputes the pipeline mass exactly as ``harness_t9.py:326-329``
+    does (nanmedian of ``numeric_contract.neutral_mass``; numeric_contract sha256 48f93baf…).
+
+    * All class 1/2 truths are in the engine catalogue (raw_key = standard IK14, 200/200 sampled rows per file).
+    * No class 1/2 truth is missing while inside the window.
+    * Every class 1/2 miss has its pipeline mass more than 30 ppm off: 93 of 837 class-1 views and 137 of 1,800
+      class-2 views.
+    * Class-3 misses (343):
+
+      * mass more than 30 ppm off: 149;
+      * mass 10–30 ppm off: 53;
+      * in own PubChem, not selected: 131;
+      * not in own PubChem: 10.
+
+    * High-resolution views (all |precursor error| ≤ 10 ppm; 3,590 of 4,437) lose 135 truths. 122 of those are class 3
+      "in PubChem, not selected".
+
+  * Alexander's 45 cases: the four absent references are exactly the cases whose median precursor residual exceeds
+    30 ppm (−221, −241, −518, −427 ppm). Every present case is within 15.3 ppm.
+  * Kaggle runs, both CPU with internet:
+
+    * A: ``develuse/casmi26-spectrum-to-smiles-recall``. v1 stopped in section 4 because the Kaggle e5full copy
+      (97 columns) does not include the label-derived ``truth_*`` columns. Fixed in v2: the truth channel now comes
+      from view_truths_v2.
+    * B: ``develuse/casmi26-h2o-sparkling-water-reranker``, version 1.

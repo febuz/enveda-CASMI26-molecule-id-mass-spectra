@@ -24,6 +24,10 @@ statements. Nothing here has been verified by retraining.** The final decision i
 | dmitriigluzdov/* (4 sets) | pool, priors, NP table, FPNet | long descriptions with build code | stated | low to medium: check the FPNet training data line |
 | sanpier/catalogue-experiment-saner | catalogue | described | stated | low |
 | metric/rdkit-2026-3-3-wheel | metric RDKit | tool | n/a | none |
+| develuse/casmi26-tb-scorer-l2tims (own) | TB-531-ours second scorer (l2tims); ens_l2l member | competition train.parquet only (sanpier-kit model code, Apache-2.0; adv adduct vocabulary; timsTOF fine-tune) | public reproduction notebook develuse/casmi26-tb-scorer-l2tims-repro (golden check passes on Kaggle CPU, max abs diff 0.0); tb_scorer.pt sha256 9152c7519318d3b5… | low |
+| develuse/casmi26-tb-scorer-ltims (own) | TB-531-ours second scorer; ens_l2l member | competition train.parquet only (sanpier-kit model code, Apache-2.0; adv adduct vocabulary; timsTOF fine-tune) | public reproduction notebook develuse/casmi26-tb-scorer-ltims-repro (golden check passes on Kaggle CPU, max abs diff 0.0); tb_scorer.pt sha256 7c0ab5a7ac3fab06… | low |
+
+Own datasets (rows added 08-12 11:10 UTC, Alexander council review point 1). The guard treats develuse/* inputs as own (`third` excludes them in submit_own.py); every kernel that uses them carries a source_registry entry. Kaggle dataset versions are recorded with the reproduction notebooks.
 
 ## Consequences
 1. **ICEBERG/GLACIER are probably not NIST-trained** (MassSpecGym checkpoints). The earlier worry in bus #2063 is likely
