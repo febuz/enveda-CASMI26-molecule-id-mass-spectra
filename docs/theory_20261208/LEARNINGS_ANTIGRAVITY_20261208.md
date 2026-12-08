@@ -21,8 +21,9 @@ the evidence.
   layer works on one shared candidate matrix.
 
 ## Corrections, with evidence
-1. **RC1 ("0.15 × raw pop dominance") is contradicted by the leaderboard.**
+1. **RC1 ("0.15 × raw pop dominance") is not supported by the leaderboard so far.**
    * `CHANGELOG_DRIVER.md`, 21-11: adding `w_pop` 0.15 took the public score from 0.263 (V4) to 0.284 (V5), +0.021.
+   * That was a different base. It shows pop helped there, not that an unscaled 0.15 is right in V39.
    * Popularity is the documented Bayes tie-breaker for isomer-degenerate candidates (theory chapter, section 1).
    * Replacing it with 0.05·z(pop) is a hypothesis that could cost about 0.02. It is not a fix.
    * The live test is V39ba (ref 59522836). Its score decides RC1. Nothing should bundle the change before that.
@@ -47,10 +48,16 @@ rule the cleanest split is:
 | **F2 risk-on** | TB-531 (+ fix, + ours-l2tims, + M7 if its gate passes) | sanpier anchor, v80/L2_tims, jnliang C2/e160 | everything the public 0.531 line uses, with the provenance ledger (compliance inventory) | TB-531 claimed; TB-531-fix and TB-531-ours-l2tims ready |
 | **F1 conservative** | the same TB chassis | **all ours:** L2_tims / L_tims (and the L2 seed ensemble) in the anchor, second-scorer, C2 and e160 slots | no sanpier, no jnliang; only inputs rated low risk in `COMPLIANCE_INVENTORY_20261208.md` | to build: needs a PREREG amendment, a build, a commit run, a review and a slot |
 
-* **Why F1 can be conservative and still strong.** On the registered extended read, L2_tims scores ALL 0.767, against
-  0.663 for the v80 recipe. The C2 step that depends on jnliang is worth about +0.004 on the public board (0.527 → 0.531).
-  Replacing those slots with our own scorers should cost little.
-* **Uncertainty.** The F1 forecast is wide: 0.45–0.53. It is decided by its own slot, not by assumption.
+* **What F1 changes.** It is a chassis change, not a C2 change:
+  * jnliang feeds C2 (+0.004, from 0.527 to 0.531) and also the e160 scores inside the 0.527 base;
+  * sanpier is the Stage-2 anchor.
+* **Why F1 could still be strong.** On the registered extended read, L2_tims scores ALL 0.767, against 0.663 for the v80
+  recipe.
+* **Uncertainty.** The F1 forecast is wide and unmeasured: 0.40–0.53. It is decided by its own slot, not by assumption.
+* **Owner question, before any PREREG or build of F1.** Does a TB chassis with the sanpier and jnliang checkpoints
+  removed still count as "the sanpier stack" under the max-1-of-2 rule?
+  * The 07-12 plan had the second final as a structurally different Track A.
+  * The new goal (one risk-on final, one conservative final above 0.60) changes that.
 * **Gemini's modular V39bd stays valuable** as the documented, pandas-free architecture of our own engine, and as the
   paper's architecture chapter. Its Track A changes go through the normal PREREG → slot route, one change at a time.
   RC1 waits for V39ba.

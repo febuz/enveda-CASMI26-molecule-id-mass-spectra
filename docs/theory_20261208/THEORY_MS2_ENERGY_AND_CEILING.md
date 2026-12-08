@@ -19,12 +19,16 @@ The two factors are independent levers, and their product is a hard ceiling.
 **Where we are.**
 * Our best own scorer, L2_tims, reaches a conditional MRR of 0.77 on validation identities. That read uses the extended
   set: every validation identity, with the kit's candidate set of the truth plus a hard pool.
-* With a candidate recall near 0.70, the product is about 0.54. That matches the public frontier (0.531 for the best
-  public notebook, 0.575 for the leader).
+* **Caveat on the 0.77.** It comes from the kit's set: the truth plus a hard pool, not the full Track B pool. It probably
+  overstates conditional MRR within the full pool.
+* **Assumption, not a measurement:** a candidate recall near 0.70. That value is back-solved from the public frontier
+  (0.531 for the best public notebook, 0.575 for the leader) with the 0.77 above, so the agreement is not independent
+  evidence.
 
 **Hypothesis H1.** The public ceiling around 0.53–0.58 is mainly a recall ceiling, not a scoring ceiling.
-* **Test:** measure recall(C) of the Track B candidate lists on held-out timsTOF train identities, then compute the
-  product.
+* **Test:** measure recall(C) of the Track B candidate lists, then compute the product.
+  * Train identities are in the pool by construction, which would inflate recall. The test therefore uses identities
+    removed from every pool source, or the absent-identity counts from the M7 work (11 absent identities in its panel).
 * **Consequence:** an MRR of 0.80 needs recall ≥ 0.95 and conditional MRR ≥ 0.84 at the same time. Every percentage
   point of recall is worth about 0.77 points of MRR. A point of conditional MRR is worth only about 0.7 point.
 
