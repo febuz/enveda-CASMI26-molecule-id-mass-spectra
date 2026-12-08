@@ -89,3 +89,33 @@ builder). Bus: #2163 (takeover), #2165 (claim V39ag). Issue #61.
 * The visible test is a train-copy placeholder.
 * The 4 degenerate and the 15 missing features need test-time code; whatever cannot be computed identically goes into
   EXCLUDE, and the models are retrained without it.
+
+## Addendum 17:05 UTC (Claude): results of the research run, and a panel finding
+Written after the node2 A5000 research run. The design above is unchanged.
+* **Run.** "nofix" variant on node2 RTX A5000. Notebook sha 4a5ccff7, 260 s, DONE rc 0 at 16:55:39Z.
+  * Features: 65 BASE. EXCLUDE is the 14 features absent from the dump plus `pop`: panel `pop` ≠ dump `pop_e1`
+    (corr 0.39).
+  * Expansion: 1,460 columns; shadow pruning kept 211.
+* **OOF (5-fold identity CV, 1,500 identities), wcomp.**
+  * Incumbent 0.508. XGBoost on BASE 0.569; XGBoost on FX 0.591 (FX vs BASE +0.022 [0.015, 0.029]); CatBoost 0.560;
+    LightGBM 0.587; ensemble 0.581.
+  * Train/val gap: 24–27% for XGBoost and LightGBM, 4.6% for CatBoost.
+  * Fusion grid: the best variant is the model order with the incumbent rank-1 lock (0.542). Every lock variant
+    scores below the ensemble without a lock.
+* **FRESHDEV (class2/3).**
+  * Incumbent 0.327, ensemble 0.377.
+  * Fused (pre-registered): 0.352, +0.025 [0.019, 0.031]. Class3 rises from 0.370 to 0.415.
+  * Gate 3 passes.
+* **Panel finding** (read-only mapping by a subagent; file:line references on the bus, #2170).
+  * In e5full class-3 views, every truth row is the truth's catalogue record: pc_rank = 0 and no parent. The HX-00 fix
+    corrected only coconut and pop_e1.
+  * As a result, pop / parent_pop / pc_* together with pop_e1 identify class-3 truths in training. At test time they
+    cannot.
+  * V39ag uses none of these features. Porting them (V39ah) first requires the training-side correction: for
+    novel-truth rows, pop := 0, parent_pop := truth_parent_pop, pc_* := truth_pc_*.
+  * The Kaggle research v1 (all features) includes them. Its numbers are leak-inflated and its models are not used.
+* **Built.**
+  * Dataset develuse/casmi26-v39ag-models (private).
+  * Notebook casmi26-v39ag-top100-fx-gpu: 24 cells, nb 9ea667b8, spec d9713067.
+  * End-to-end check on the v39aa_v2 production dump (node2 GPU1): 65/65 features present, 40,000 rows, incumbent
+    top-1 kept 400/400.
