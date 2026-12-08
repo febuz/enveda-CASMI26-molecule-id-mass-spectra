@@ -74,7 +74,11 @@ def test_units():
     ids, S, _ = ns["evaluate_rules"](pt, {}); F = int(S.max()) and {r: S[i].tolist() for i, r in enumerate(ids)}
     fail = lambda rid: [v == 3 for v in F[rid]]
     assert fail("EL-1-no-unpaired-electrons") == [False, True, False, False, False]
-    assert fail("CHEM-3-net-neutral")[2] and fail("CHEM-2-single-component")[3] and fail("CHEM-4-allowed-elements")[4]
+    st = lambda rid: F[rid]
+    assert st("CHEM-3-net-neutral")[2] == 0, "permanent cation (tetramethylammonium) is real chemistry: UNKNOWN, never FAIL"
+    assert st("CHEM-2-single-component")[3] == 2, "a salt/mixture is a representation: SOFT_PENALTY"
+    assert fail("CHEM-4-allowed-elements")[4] and not any(fail("CHEM-2-single-component") + fail("CHEM-3-net-neutral"))
+    cc = ns["charge_class"]; assert [cc(ns["Chem"].MolFromSmiles(x)) for x in ("CCO", "CC(=O)[O-]", "C[N+](C)(C)C")] == [0, 1, 2]
     assert set(F["STOICH-1-precursor-mass"]) == {0} and set(F["STOICH-2-isotope-pattern"]) == {4} and set(F["STOICH-1-precursor-mass"]) == {0}, "missing evidence must be UNKNOWN / NOT_APPLICABLE, never FAIL"
     # QM-1: GFN2-xTB on real caffeine; budget 0 leaves new molecules UNKNOWN
     if ns["QUANTUM_AVAILABLE"]:
@@ -99,6 +103,7 @@ def test_units():
     assert ns["fkey"](k) == (8, 10, 4, 2, 0, 0, 0, 0, 0, 0)
     acetic = ns["admit"]("CC(=O)[O-].[Na+]"); assert acetic == R("CC(=O)O"), "salt -> neutral parent"
     assert ns["admit"]("[CH3]") is None and ns["admit"]("C[Hg]C") is None, "gate removes radicals and disallowed elements"
+    assert ns["admit"]("C[N+](C)(C)CC(=O)O") is not None, "gate keeps a permanently charged natural product (betaine-type cation)"
     salicin = R("OCc1ccccc1OC1OC(CO)C(O)C(O)C1O"); e = ns["mol_energy_counts"](salicin)
     assert e["glycosidic"] == 1 and e["oh_aliph"] == 5 and e["cooh"] == 0, e
     caf = ns["mol_energy_counts"](k); assert caf["glycosidic"] == 0 and caf["oh_aliph"] == 0

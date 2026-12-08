@@ -11,7 +11,7 @@ Every concrete test has **one rule ID in exactly one framework**, so no test is 
 
 | # | Framework | Rules here (hard = may remove a candidate) |
 |---|---|---|
-| 1 | chemical | CHEM-1 sanitisation/valence, CHEM-2 one component, CHEM-3 net-neutral parent, CHEM-4 allowed elements (all hard) |
+| 1 | chemical | CHEM-1 sanitisation/valence (hard), CHEM-2 one component (soft: a salt is a representation), CHEM-3 net charge (soft; a permanent charge such as quaternary N or flavylium is UNKNOWN), CHEM-4 elements (hard; allowed = base set plus every element of a visible training identity) |
 | 2 | physical | PHYS-1 3D embeddable (hard, failure = UNKNOWN), PHYS-2 adduct/protonation plausibility (soft) |
 | 3 | quantum-mechanical | QM-1 GFN2-xTB HOMO-LUMO gap below `qm_min_gap_ev` (soft); no tblite, over budget, no embedding or no SCF convergence = UNKNOWN |
 | 4 | electronic-structure | EL-1 no unpaired electrons in a neutral parent (hard) |
@@ -30,6 +30,7 @@ Populations are never mixed: retrieved catalogue lists and generated candidates 
 """)
 code(r"""
 # Cell 31: rule registry (one rule ID -> one framework) and evaluation
+def formula_counts_raw(key): return {e: int(n or 1) for e, n in re.findall(r"([A-Z][a-z]?)(\d*)", MOL[key]["formula"])}
 FRAMEWORKS = ("chem", "phys", "quantum", "electronic", "stoich", "stability", "spectral")
 M7_RULES: Dict[str, dict] = {}
 def rule(rule_id, framework, hard):
@@ -48,6 +49,16 @@ def evaluate_rules(pairs, upstream):
         S.append(st); Pn.append(pen)
     return ids, np.stack(S), np.stack(Pn)
 ALLOWED_ELEMENTS = {"C", "H", "N", "O", "P", "S", "F", "Cl", "Br", "I", "Se", "B", "Si"}
+if DATA:                                   # data-driven: every element of a visible training identity (never a dev truth) is allowed (e.g. As in arsenosugars)
+    for _k in dict.fromkeys(LIB.keys[exclusion_mask(DEV_KEYS)].tolist()): ALLOWED_ELEMENTS |= set(formula_counts_raw(_k))
+    print("allowed elements:", sorted(ALLOWED_ELEMENTS))
+_UNCH31 = rdMolStandardize.Uncharger()
+def charge_class(m):
+    # 0 neutral; 1 charged but neutralisable (a representation: carboxylate, protonated amine); 2 permanently charged (quaternary N, flavylium)
+    if sum(a.GetFormalCharge() for a in m.GetAtoms()) == 0: return 0
+    try: u = _UNCH31.uncharge(Chem.Mol(m))
+    except Exception: return 2
+    return 1 if sum(a.GetFormalCharge() for a in u.GetAtoms()) == 0 else 2
 """)
 code(r"""
 # Cell 32: chemical and electronic-structure rules (hard)
@@ -57,8 +68,17 @@ def _sanitize_fails(m):
     try: Chem.SanitizeMol(Chem.Mol(m)); return False
     except Exception: return True
 rule("CHEM-1-sanitize-valence", "chem", True)(lambda p, u: _per_mol(p, _sanitize_fails))
-rule("CHEM-2-single-component", "chem", True)(lambda p, u: _per_mol(p, lambda m: len(Chem.GetMolFrags(m)) != 1))
-rule("CHEM-3-net-neutral", "chem", True)(lambda p, u: _per_mol(p, lambda m: sum(a.GetFormalCharge() for a in m.GetAtoms()) != 0))
+@rule("CHEM-2-single-component", "chem", False)
+def _chem2(pairs, up):
+    # soft: a salt or solvate is a representation of the measured parent, not an impossible molecule (real data contains such truths)
+    n = np.array([len(Chem.GetMolFrags(MOL[k]["mol"])) for k in pairs.mol_key])
+    return np.where(n > 1, int(Status.SOFT_PENALTY), int(Status.HARD_PASS)).astype(np.int8), (n > 1).astype(np.float32) * 0.5
+@rule("CHEM-3-net-neutral", "chem", False)
+def _chem3(pairs, up):
+    # soft: neutralisable charge = representation (SOFT_PENALTY); permanent charge (quaternary N, flavylium) is real chemistry (UNKNOWN)
+    c = np.array([charge_class(MOL[k]["mol"]) for k in pairs.mol_key])
+    st = np.select([c == 0, c == 1], [int(Status.HARD_PASS), int(Status.SOFT_PENALTY)], int(Status.UNKNOWN)).astype(np.int8)
+    return st, (c == 1).astype(np.float32) * 0.5
 rule("CHEM-4-allowed-elements", "chem", True)(lambda p, u: _per_mol(p, lambda m: any(a.GetSymbol() not in ALLOWED_ELEMENTS for a in m.GetAtoms())))
 rule("EL-1-no-unpaired-electrons", "electronic", True)(lambda p, u: _per_mol(p, lambda m: Descriptors.NumRadicalElectrons(m) > 0))
 """)
@@ -492,7 +512,7 @@ def gate_key(key):
     # the hard chemical + electronic rules of M7, evaluated directly, plus the export round-trip (never submit a SMILES the metric reads as another key)
     if key not in _GATE:
         m = MOL[key]["mol"]
-        _GATE[key] = bool(len(Chem.GetMolFrags(m)) == 1 and sum(a.GetFormalCharge() for a in m.GetAtoms()) == 0 and not _sanitize_fails(m)
+        _GATE[key] = bool(len(Chem.GetMolFrags(m)) == 1 and charge_class(m) != 1 and not _sanitize_fails(m)
                           and all(a.GetSymbol() in ALLOWED_ELEMENTS for a in m.GetAtoms()) and Descriptors.NumRadicalElectrons(m) == 0
                           and (metric_identity(MOL[key]["export_smiles"]) or (None,))[0] == key)
     return _GATE[key]
