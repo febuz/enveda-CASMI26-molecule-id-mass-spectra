@@ -7,9 +7,12 @@ entire older monograph has been translated or reviewed.
 
 The paired tenth chapter adds the timsTOF metrology review and a train-export
 audit. Its aggregate evidence and reproducible protocol are in
-`experiments/timstof_metrology_20261208/`.
+`experiments/timstof_metrology_20261208/`. The paired eleventh chapter
+records the case analyses of 8 December: which of Antigravity's twenty
+points are measured, the extra case diagnoses of Codex and Antigravity, the
+preregistered test of point 14 and N1 and the label-free mass diagnostic.
 
-All ten chapters now include a worked code excerpt with links to the physical
+All eleven chapters now include a worked code excerpt with links to the physical
 v1 tables, pinned source and available evidence. The single companion
 [review notebook](CASMI26_code_review.ipynb) includes the executed outputs.
 It explains all 60 cells in the pinned draft and works through 15 existing
@@ -59,6 +62,7 @@ not counted a second time toward the 8,000-word reporting milestone.
 | 8 | Primary high-recall examples with exact tasks; remove claims of holographic invertibility | C13-C14 |
 | 9 | Derive requirements for 0.80; distinguish union and top-25 recall; stopping criteria | C15-C17 |
 | 10 | Measure adduct-specific residuals and matched-fragment agreement, with scope limits on analytical precision | C18-C22 |
+| 11 | Case analyses: measured C104 swap versus unmeasured or oracle-based points, preregistered test of point 14 and N1, label-free mass diagnostic, R01-R20 proposals | C23-C25 |
 
 Historical score tables and third-party notebook gains remain in the original
 draft rather than being repeated as reverified measurements. Missing receipts

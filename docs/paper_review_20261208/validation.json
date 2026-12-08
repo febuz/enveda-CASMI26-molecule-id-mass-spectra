@@ -234,75 +234,54 @@
       "en_words": 1830,
       "code_excerpt_parity": "PASS",
       "source_links": 11
+    },
+    {
+      "chapter": 11,
+      "nl": "nl/11_casussen.md",
+      "en": "en/11_cases.md",
+      "sections": [
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4",
+        "11.5",
+        "11.6",
+        "11.7",
+        "11.8"
+      ],
+      "claims": [
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "numeric_parity": "PASS",
+      "nl_sha256": "62cc1b9f59807aa9d3b9eb42decc7c7b82da8d7022684aa1df9d46ce7541653d",
+      "en_sha256": "1855be73e920c620b3df72abea670bd50009dafcae4ccfa7f856ab45d86a7112",
+      "nl_words": 2906,
+      "en_words": 3170,
+      "code_excerpt_parity": "PASS",
+      "source_links": 14
     }
   ],
   "automated_checks": "PASS",
-  "semantic_review": "Reviewed all ten chapter pairs against pinned sources, physical fields and evidence scope.",
-  "visual_review": {
-    "status": "PASS",
-    "method": "Poppler rendering and visual inspection of every page; pixels preserved for unchanged pages and text bounds checked.",
-    "pages_inspected": {
-      "nl": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "en": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-      ]
-    },
-    "bounds_violations": {
-      "nl": [],
-      "en": []
-    }
-  },
+  "semantic_review": "Authored paired revision compared by reviewer; structural checks are not a semantic proof.",
+  "visual_review": "PENDING separate page inspection",
   "pdfs": {
     "nl": {
       "path": "output/pdf/CASMI26_review_NL.pdf",
-      "pages": 18,
-      "sha256": "edd889fb5d2cd6ecef7c4df15612a418a5e83dd4fed5be34e1f559b073ec94ba",
+      "pages": 24,
+      "sha256": "0f65b425c3419f72fcf5c97bd976eb4569c0b0c6611a38696f645013a89a1166",
       "text_extraction": "PASS",
-      "distinct_clickable_source_links": 46,
-      "bytes": 137368
+      "distinct_clickable_source_links": 60,
+      "bytes": 161211
     },
     "en": {
       "path": "output/pdf/CASMI26_review_EN.pdf",
-      "pages": 17,
-      "sha256": "0b122c0c6390aa9c6dbf05d93e72eb0ce906c0b60155b529b61ca6f7b38eff74",
+      "pages": 23,
+      "sha256": "15ebda789be4fb96be30a934396036f00a79c6de1fec858b67ef4ca2fc704cbd",
       "text_extraction": "PASS",
-      "distinct_clickable_source_links": 46,
-      "bytes": 133221
+      "distinct_clickable_source_links": 60,
+      "bytes": 156298
     }
   },
   "arithmetic": {
@@ -325,10 +304,6 @@
     "evidence_sha256": "63d4edddd3b7e1033f994e51e1fefff2ca36637146e44bfb7a0cc647106eec56",
     "notebook_sha256": "5fe52051ea51a20d624a734e3d65bfbd85e0cdd49f495a8f15f327d7d940893a",
     "executed_case_outputs": 45,
-    "bilingual_table_matches_case_evidence": true,
-    "repository_blob_links_checked": 99,
-    "draft_revision": "a6dcd84ee8892ce5dcb661c0100d427cea1f8ae0",
-    "draft_cells_documented": 60,
-    "notebook_clean_kernel": "PASS"
+    "bilingual_table_matches_case_evidence": true
   }
 }
