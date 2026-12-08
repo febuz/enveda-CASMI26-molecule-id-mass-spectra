@@ -103,3 +103,19 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
 * **Device mapping.** `CUDA_DEVICE_ORDER=PCI_BUS_ID`: index 0 = A6000 (3B:00), index 1 = A5000 (AF:00), checked after
   the reboot.
 * **Measured estimates.** Re-estimated after epoch 2 of each DDP job and posted on the bus.
+
+
+## Update 07:22 UTC: measured after epoch 2 of L2_s2
+* **Epoch 1 took 2,076 s.** node2 was overloaded: load 168–213, from our M7 measure and E180X check plus other agents'
+  jobs. Rank 0 starved.
+  * Since 07:15:54Z our two CPU jobs are paused (SIGSTOP; AUDIT 1f81405).
+* **Epoch 2: 94.3 s**, against 215 s on 07-12. With about 15 s of validation per epoch:
+  * holdout of about 50 epochs ≈ 1.5 h;
+  * refit of about 46 epochs ≈ 1.1 h.
+* **New ETAs** (only if heavy CPU jobs stay off node2):
+  * L2_s2 ≈ 10:15Z (09:50–11:30);
+  * L2_s3 ≈ 13:15Z (12:45–15:30);
+  * ens3 read ≈ 15:30Z;
+  * decision about 16:00Z (15:30–19:00).
+* **M7 measure:** resumes after L2_s3, or earlier between seeds if measurements allow (expected about 13:15Z), and needs
+  about 7–8 h of CPU. Gate result about 21:00Z, so TB-M7 is still feasible on 09-12.
