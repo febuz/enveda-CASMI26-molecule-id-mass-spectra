@@ -111,3 +111,36 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     about 0.70 is labelled as back-solved, not measured.
   * **#129.** The move is done (`verhuis_log_20261208.txt` ends KLAAR). The old paths are symlinks, and
     `git worktree list` is consistent.
+
+14:29 UTC: replicas of third-party inputs and the GPU backlog cron (Claude)
+---------------------------------------------------------------------------
+* **Owner, 08-12:**
+  * "Ook moeten we eigen datasets hebben voor de notebooks die goed scoren en geen replicator notebooks hebben";
+  * "Zorg dat er genoeg werk klaar staat en dat er via cron jobs iedere 4 uur gekeken wordt of er werk opgepakt kan
+    worden van de gpu backlog".
+* **Claim:** bus #2164 claims steps S2 (x1full and bgunshui-v2 replicas) and S5 (VT tier rebuild) from the other
+  session's swap order in #2161.
+* **No jnliang replica.** That session found that no TB-531 code path loads the jnliang scorers (#2161), so they are
+  detached under S0.
+* **Pre-registration first:** ``experiments/replicators_20261208/PREREG_REPLICAS.md`` was written before any output
+  exists. It fixes the parity rules for R1 (x1full), R2 (v80 vs bgunshui-v2) and R3 (VT tier).
+* **Replica code:**
+  * ``rep_train.py``: ``tb_train.py`` unchanged, plus a refit-only ``run()`` patch, giving the x1full schedule (210
+    epochs, seed 1);
+  * ``rep_parity.py``: the kit's ``validate()`` on the v80 diagnostic holdout, with both checkpoints loaded
+    ``weights_only=True``.
+  * The originals were downloaded to node2 ``replicators_20261208/orig``. The final_model.pt sha256 prefixes are
+    x1full 67dcec2a and bv2 c08d2101.
+* **GPU backlog:**
+  * ``gpu_queue_20261206/backlog_gpu.txt`` holds 6.1 h: rep_parity_v80_bv2, rep_x1full, rep_parity_x1full and
+    fgn_infer. fgn_infer is a rerun: the GPU reset of 08-12 02:03Z stopped it.
+  * ``pickup_backlog.sh`` runs from the knight2 crontab ``0 */4 * * *`` (tag ``casmi26-gpu-backlog-pickup``; crontab
+    backup in ``replicators_20261208``).
+  * A GPU gets backlog work only when it has no pending queue job (``*ddp*`` counts for both GPUs), no compute process
+    except the llama-server, and no Xid in the last 4 h.
+  * It then gets about 4 h of work in lane ``e``, one job at a time.
+  * First run at 14:26Z: both GPUs busy with the CV5 chain, nothing moved.
+* **Session cron:** a4967f20 runs every 4 h, about 23 min after the node2 run. It reads the status, refills the backlog
+  if less than 8 h is left, and reads results once against the PREREG.
+* **R3 (VT tier) not started.** Launching a background agent to build and run the Kaggle notebook was refused by the
+  permission check; it waits for the owner's decision.
