@@ -429,3 +429,60 @@ carries the same single fix, the ExtLib K17 adduct deltas for [M-2H2O+H]+ and [M
   score.
 * If TB-531 fails its own reproduction check, TB-531-fix is not read as a fix effect.
 * TB-fix on TB-base is not pushed. It stays in git as the record of the earlier build.
+
+## Results at the deploy-scorer cut-off, and amendment TB-ours parent (03:47 UTC 08-12 per date -u), before any TB-ours-l2tims build
+**All three registered candidates for the 06:00Z cut-off have a complete read.** L_tims was read at 07:34, ens_ltims at
+21:49 and L2_tims at 22:18 UTC on 07-12 (node2 file times are CET; converted here). L3 is not part of the cut-off. Nothing
+can enter before 06:00Z, so writing the decision now changes timing only. The TB-ours-l2tims build still waits for 06:00Z,
+as registered.
+
+**Extended read** (strata_ext, every validation identity, kit candidate rule; gap = train sample of 2,000 identities):
+| arm | A | B | T | ALL | train | gap% |
+|---|---|---|---|---|---|---|
+| L_tims | 0.4105 | 0.7506 | 0.8214 | 0.7277 | 0.8371 | 13.08 |
+| L_s2_tims | 0.4056 | 0.7491 | 0.8223 | 0.7253 | 0.8146 | 10.96 |
+| ens_ltims | 0.4245 | 0.7645 | 0.8347 | 0.7426 | 0.8332 | 10.87 |
+| L2_tims | 0.4678 | 0.7871 | 0.8495 | 0.7667 | 0.9050 | 15.28 |
+
+Noise band n_L: T 0.0007, ALL 0.0013 (as registered).
+
+**Decisions by the registered rules:**
+* ens_ltims − L_tims: T +0.0133, ALL +0.0150. Both exceed n_L, so ens_ltims passes its rule.
+* L2_tims − L_tims: T +0.0281, ALL +0.0390. Both exceed n_L, so L2_tims passes its rule.
+* **The registered text does not say which wins when both pass.** Tie-break, stated here with all numbers known: the
+  candidate that beats the other by more than n_L on T and on ALL. L2_tims − ens_ltims: T +0.0148, ALL +0.0241. So
+  **L2_tims is the TB-ours deploy scorer.** An ensemble that includes L2_tims was never registered, so it is not
+  considered.
+* Reported, not decision criteria: the train/val gap of L2_tims is 15.28% (L_tims 13.08%, ens_ltims 10.87%). On the kit
+  candidate set, A is 0.482 for L2_tims against 0.491 for L2.
+
+**Deploy artefact.** L2_tims refit `final_model.pt` (sha256 9152c751…; refit 9 epochs; holdout best epoch 9,
+diagnostic 0.856). Packaged by make_tb_scorer_dataset.py as develuse/casmi26-tb-scorer-l2tims (manifest sha 40eee411…).
+`tb_model.py` and `tb_features.py` are byte-identical to those of ltims. All 10 test-adduct ids are > 0 (19-row
+embedding).
+
+**Runtime check** (bench_20261208/bench_scorer.py, sha f03ed23c…; encode_spectra, batches of 64, 96 peaks, 12,800
+synthetic spectra, node2 A6000 under load average about 266, so these are upper bounds):
+* v80-size model (kit v1: width 192, 3 layers): 1.97 ms per spectrum.
+* L_tims (width 384, 6 layers, the registered default): 5.01 ms per spectrum.
+* L2_tims (width 512, 8 layers): 5.32 ms per spectrum.
+
+The visible test has 1,213 spectra for 12 molecules, about 100 per molecule. For 400 molecules and two passes (final lists
+and outside candidates), L2_tims adds at most about 5 minutes over v80, and about 25 s over L_tims. Runtime does not
+change the choice.
+
+**Amendment: parent TB-531.** The TB-531 addendum named TB-531 the parent for TB-ours if TB-531 passes. TB-531 has no score
+yet. As with TB-531-fix, TB-ours is built on TB-531 now and read against TB-531.
+* `build_tb_ours.py --parent 531` asserts the K9 and VT cells by decoded sha, as for the base. In TB-531 they are cells
+  11 and 35. The VT-keep cell resets the bundle to v80 before cell 35, so the VT, the e160 part of cell 35 and the C2 swap
+  (cell 38, which does not reference the ours slot) all use v80, as in TB-531.
+* Kernel develuse/casmi26-tb-531-ours-l2tims, label TB-531-ours-l2tims.
+* Forecast and rule unchanged: ours − parent −0.01 to +0.03, centre +0.008; decision ±0.005.
+* Slot order: TB-531, then TB-531-fix, then TB-531-ours-l2tims. None waits for another's score. Each needs its own
+  exact-SHA review and allowlist entry from Codex or the owner.
+* The new dataset needs an inventory entry from Codex or the owner. This builder does not write the guard inputs.
+
+**L3 / TB-ours2 status.** On 08-12 the L3 refit (`tb_l3_ddp_adv_r3`) stopped at about 00:23 UTC. Epoch 17 took 1,692 s
+instead of about 200 s, and then rank 1 raised "Nonfinite loss". nvidia-smi now reports the A5000 as "GPU requires
+reset". L3 has no `training_result.json`, so the L3_tims refit stage (`TB_FT_WAIT_REFIT`) is still waiting. The L3_tims
+holdout stage ended at about 23:16 UTC on 07-12 (best epoch diagnostic 0.846). No L3 read is used here.
