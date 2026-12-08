@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": {
+    "valid_stereo_molecule": true,
+    "enantiomers_remain_distinct": true,
+    "unspecified_is_distinct": true,
+    "stereo_status_complete": true,
+    "unspecified_preserved": true,
+    "atom_order_invariance": true,
+    "same_cid_verified_recovery": true,
+    "unknown_not_claimed_restored": true,
+    "mismatched_connectivity_quarantined": true,
+    "mismatch_not_published": true,
+    "ez_distinct": true,
+    "ez_recovery": true,
+    "relative_stereo_preserved": true,
+    "isotopes_preserved": true,
+    "salt_excluded": true,
+    "metal_excluded": true,
+    "invalid_quarantined": true,
+    "full_smiles_roundtrip": true,
+    "fingerprint_distinguishes_chirality": true,
+    "nonchiral_fingerprint_equal": true,
+    "fingerprint_popcounts": true,
+    "arrow_roundtrip_chemical_structure": true,
+    "arrow_roundtrip_fingerprints_sparse": true,
+    "arrow_roundtrip_production_source_links": true,
+    "arrow_roundtrip_stereo_recovery_audit": true,
+    "no_pandas": true
+  },
+  "rdkit": "2026.03.3",
+  "code_sha256": "d57f20b3e7d3c2f59064f172e77e658806f154407ccab2ccb72e7278489c4c65"
+}

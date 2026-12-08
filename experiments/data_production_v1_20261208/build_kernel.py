@@ -15,16 +15,16 @@ sources=__SOURCES__
 base=Path('/kaggle/working/experiments')
 for name,text in sources.items():
     p=base/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
-venv.EnvBuilder(with_pip=True).create('/kaggle/working/isolated')
-python='/kaggle/working/isolated/bin/python'
-subprocess.run([python,'-m','pip','install','--quiet','rdkit==2026.03.3','polars==1.36.1','pyarrow==22.0.0','numpy==2.2.6'],check=True)
+venv.EnvBuilder(with_pip=False).create('/tmp/casmi_stereo_isolated')
+python='/tmp/casmi_stereo_isolated/bin/python'
+subprocess.run([sys.executable,'-m','pip','--python',python,'install','--quiet','rdkit==2026.03.3','polars==1.36.1','pyarrow==22.0.0','numpy==2.2.6'],check=True)
 env={**os.environ,'POLARS_MAX_THREADS':'2','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','PYTHONDONTWRITEBYTECODE':'1'}
 result=subprocess.run([python,str(base/'data_production_v1_20261208/verify_production.py')],env=env,capture_output=True,text=True)
 print(result.stdout);print(result.stderr)
 result.check_returncode()
 report=json.loads(result.stdout)
 Path('/kaggle/working/chemical_regressions.json').write_text(json.dumps(report,indent=2))
-freeze=subprocess.check_output([python,'-m','pip','freeze'],text=True)
+freeze=subprocess.check_output([sys.executable,'-m','pip','--python',python,'freeze'],text=True)
 Path('/kaggle/working/environment.txt').write_text(freeze)
 assert 'pandas' not in freeze.lower()
 '''.replace('__SOURCES__', repr(sources))

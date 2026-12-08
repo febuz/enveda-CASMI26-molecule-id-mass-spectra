@@ -12284,5 +12284,25 @@
     "validation_protocol": "37/37 CPU contracts; 48 dataset hashes, 8 dataset PK/FK/structure checks. 10000 valid rows, 40 shards, 158.473s node2 CPU. No real forward spectra, stability, ranking quality or GPU result.",
     "notes": "COCONUT catalogue SHA 4ea85337; full source stereo retained. 16 candidate pairs for 6 of 26 TRAIN acquisition rows are a smoke test, not recall. Legacy pilot schema needs explicit v1 migration.",
     "updated_utc": "2026-12-08T11:04:37.219282+00:00"
+  },
+  {
+    "recorded_utc": "2026-12-08T11:39:31.322181+00:00",
+    "git_commit": "2eff25a",
+    "code_sha256": "d57f20b3e7d3c2f59064f172e77e658806f154407ccab2ccb72e7278489c4c65",
+    "public_lb_score": null,
+    "public_lb_rank": null,
+    "private_lb_score": null,
+    "medal_indication": "unknown_no_official_rank",
+    "colab_tested": false,
+    "version": "2026-12-08.stereo-production.factory.v1",
+    "status": "production_running_not_released",
+    "model": "source-bound same-CID stereo recovery + M2/M3/M4 factory",
+    "kernel_version": "develuse/casmi26-stereo-production-contract/2",
+    "dataset_version": null,
+    "kaggle_tested": true,
+    "local_tested": false,
+    "validation_protocol": "26/26 Kaggle CPU chemical/Arrow regressions in isolated pandas-free environment; full >1.1M production and dataset readback still pending",
+    "notes": "Pinned RDKit2026.03.3. Restored source assignments require same PubChem CID, equal stereo-free graph/formula/exact mass. Unknown source stereo remains unknown. No GPU or score claim.",
+    "updated_utc": "2026-12-08T11:39:31.322338+00:00"
   }
 ]
