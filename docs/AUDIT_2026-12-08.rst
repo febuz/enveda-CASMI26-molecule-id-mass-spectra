@@ -450,3 +450,28 @@ V39ag line after the A5000 run (Claude; times from date -u, commit times or the 
   * Comparison: V39ba applied V39af to V39ac v2 cells 0–5, i.e. the V39s driver plus the dump, without cell 6
     (UMS/Atlas). Its base is therefore V39s (0.385), not V39ac v2 (0.383): V39ba 0.373 is −0.012 against its base.
   * V39ag uses the same cells 0–5, so its forecast (0.375–0.395) is centred on the V39s base, 0.385.
+* **V39ah ports** (PREREG addendum after 18:09Z; nothing trained, no result seen).
+
+  * The panel definitions were checked on r3_p00:
+
+    * pop = POP(cand_key): 100%;
+    * parent_pop = pop_e1 + 1 on expansion rows;
+    * pc_pop = pop_e1 on PubChem rows;
+    * grp_dmax_max: 100%.
+
+  * ``fp_density_gap`` matches only 87.1%. The panels computed it before dropping T2 rows whose parent is present (71 of
+    479 groups), so the dump cannot reproduce it and it was dropped. V39ah has 78 features.
+  * ``rep_*`` comes from the same module (sha 09a9b105) as the panel harness, called the same way. The submission
+    notebook runs it in the driver's isolated runtime.
+  * Smoke test on the production dump (400 molecules):
+
+    * POP keys: 724,680;
+    * PubChem rows per molecule: median 289.5;
+    * expansion rows per molecule: median 245;
+    * all three match the driver;
+    * all 78 features present;
+    * ``rep_*``: 47 s for 40,000 rows.
+
+  * Research data preparation on the real panels: BASE matches the expected list, and the class-3 correction leaves
+    ``unexplained_after`` at 0 in every shard. Research notebook: nb b31637f6.
+  * Waiting for a GPU: node2 is busy with the DDP job on both cards, and both Kaggle slots are QUEUED.

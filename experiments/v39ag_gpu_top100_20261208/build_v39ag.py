@@ -38,7 +38,110 @@ def guarded(s):
     return code('if V39AG_OK:\n    try:\n' + body + '\n    except Exception as _e:\n        _fail(_e)\n')
 
 
-def v39ag_cells(label, spec_sha, manifest):
+PORTS = ('pop', 'parent_pop', 'pc_pop', 'grp_dmax_max')
+
+PORT_MD = '''## Dump and the ported features (V39ah; PREREG addendum 17:23 UTC, commit 8ef9107)
+`pop`, `parent_pop` and `pc_pop` follow the panel definitions, computed from the driver's own inputs:
+* `pop` = POP(cand_key), from the same own_pool_popularity.csv the driver reads.
+* An expansion row is marked by the dump's `expansion` flag. A PubChem row is not expansion and has pop_e1 ≠ POP(cand_key).
+* `parent_pop` = pop_e1 + 1 on expansion rows; `pc_pop` = pop_e1 on PubChem rows; 0 otherwise.
+* `grp_dmax_max` = the largest `dmax` over all of a molecule's dump rows.
+
+Checked on the e5full panels (r3_p00, 407,879 rows): `pop` = POP(cand_key) on 100% of rows of every type; parent_pop =
+pop_e1 + 1 on expansion rows; pc_pop = pop_e1 on PubChem rows; grp_dmax_max = the group maximum of dmax on 100% of rows.
+`fp_density_gap` is not ported. The panel builder computed it before dropping T2 rows whose parent is present, and in
+71 of 479 groups the reference maximum is one of those dropped rows, so the dump cannot reproduce it. It is not in the
+spec, and a spec that asks for it fails the presence check instead of getting an approximation.
+
+The recovered row sources are checked against the driver's own report before anything is used. `rep_*` follows the cut.'''
+
+PORT_CELL = r'''
+PORT_POOL = [c for c in ('pop', 'parent_pop', 'pc_pop', 'grp_dmax_max') if c in BASE]
+REP = [c for c in BASE if c.startswith('rep_')]
+D = pl.read_parquet(WORK / 'e5_dump.parquet').with_columns(pl.col('molecule_id').cast(pl.Utf8))
+pre = [c for c in PORT_POOL + REP if c in D.columns]
+assert not pre, f'ported columns already in the dump: {pre}'
+need = ['molecule_id', 'cand_key', 'cand_smiles', 'output_smiles', 'expansion', 'pop_e1', 'dmax', 'baseline', 'prod']
+need += [c for c in BASE if c not in PORT_POOL + REP]
+missing = [c for c in need if c not in D.columns]
+assert not missing, f'V39ah: absent from the dump, refusing to zero-fill: {missing}'
+assert D.group_by(['molecule_id', 'cand_key']).len()['len'].max() == 1, 'duplicate (molecule_id, cand_key) rows'
+POPD = (pl.read_csv(OWN_POPF[0], columns=['inchikey14', 'pop'], schema_overrides={'inchikey14': pl.String, 'pop': pl.Float64})
+        .drop_nulls().group_by('inchikey14').agg(pl.col('pop').max().alias('_pop_csv')).rename({'inchikey14': 'cand_key'}))
+D = (D.with_row_index('_ri').join(POPD, on='cand_key', how='left').sort('_ri').drop('_ri')
+       .with_columns(pl.col('_pop_csv').fill_null(0.0)))
+EPS, PARENT_DELTA = 1e-6, 1.0                      # the driver's --parent-prior-delta default (not overridden in the args)
+D = D.with_columns(((~pl.col('expansion')) & ((pl.col('pop_e1') - pl.col('_pop_csv')).abs() > EPS)).alias('_is_pc'))
+D = D.with_columns(pl.col('_pop_csv').alias('pop'),
+                   pl.when(pl.col('expansion')).then(pl.col('pop_e1') + PARENT_DELTA).otherwise(0.0).alias('parent_pop'),
+                   pl.when(pl.col('_is_pc')).then(pl.col('pop_e1')).otherwise(0.0).alias('pc_pop'),
+                   pl.col('dmax').max().over('molecule_id').alias('grp_dmax_max')).drop('_pop_csv')
+cnt = D.group_by('molecule_id').agg(pl.col('_is_pc').sum().alias('npc'), pl.col('expansion').sum().alias('nexp'))
+npc, nexp = cnt['npc'].to_numpy(), cnt['nexp'].to_numpy()
+drv = json.loads((WORK / 'submission_audit.json').read_text())
+SRC = dict(pop_keys=POPD.height, driver_pop_keys=drv.get('pop_keys'),
+           pubchem_median=float(np.median(npc)), pubchem_median_nonzero=float(np.median(npc[npc > 0])) if (npc > 0).any() else None,
+           driver_pubchem_median=drv.get('pubchem_median_per_molecule'),
+           expansion_median=float(np.median(nexp)), driver_expansion_median=drv.get('expansion_median_per_molecule'))
+assert SRC['pop_keys'] == SRC['driver_pop_keys'], ('POP table differs from the one the driver read', SRC)
+assert SRC['expansion_median'] == float(SRC['driver_expansion_median']), ('expansion rows differ from the driver', SRC)
+assert float(SRC['driver_pubchem_median']) in (SRC['pubchem_median'], SRC['pubchem_median_nonzero']), ('PubChem rows differ from the driver', SRC)
+V39AG['ported'] = dict(pool=PORT_POOL, rep=REP, source_check=SRC, pop_csv=str(OWN_POPF[0]))
+V39AG['dump'] = dict(rows=D.height, molecules=D['molecule_id'].n_unique())
+print(json.dumps({'dump': V39AG['dump'], 'source_check': SRC}))
+'''
+
+REP_MD = '''## Ported `rep_*` on the top-100 rows (fragment_contract_v3, the panels' module, sha 09a9b105)
+`score_v3` per candidate × spectrum, averaged over the molecule's spectra, exactly as the driver computes it when one of its
+rankers uses `rep_*`: on the record SMILES the driver also dumps as `cand_smiles`, with the spectra from `prepare_queries`. It runs in the driver's own isolated runtime (`python -S`, allowlisted packages, no pandas, the
+pinned RDKit), as a worker in a subprocess. The value does not depend on the pool, so computing it on the top-100 rows only
+changes nothing.'''
+
+REP_WORKER = r'''"""V39ah rep_* worker: fragment_contract_v3 on given candidate rows, in the driver's isolated runtime (no pandas).
+Args: PROJECT_DIR TEST_PARQUET ROWS_PARQUET(molecule_id, cand_smiles; contiguous per molecule) OUT_PARQUET"""
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import numpy as np
+import polars as pl
+from competition_safe_inference import prepare_queries
+from fragment_contract_v3 import fragment_chunk_v3, NAMES_V3
+test, rows_in, out = sys.argv[2:5]
+q, _ = prepare_queries(test)
+spec = {g['molecule_id'][0]: g.to_dicts() for g in q.partition_by('molecule_id', maintain_order=True)}
+R = pl.read_parquet(rows_in); mids, smis = R['molecule_id'].to_list(), R['cand_smiles'].to_list()
+V = np.zeros((R.height, len(NAMES_V3)), np.float32); i = 0
+while i < len(mids):
+    j = i
+    while j < len(mids) and mids[j] == mids[i]:
+        j += 1
+    V[i:j] = fragment_chunk_v3((smis[i:j], spec[mids[i]])); i = j
+pl.DataFrame({nm: V[:, k] for k, nm in enumerate(NAMES_V3)}).write_parquet(out)
+print(json.dumps({'rep_worker_rows': R.height, 'molecules': len(set(mids))}))
+'''
+
+REP_CELL = r'''
+import subprocess
+_v3 = (PROJECT / 'fragment_contract_v3.py').read_bytes()
+assert hashlib.sha256(_v3).hexdigest().startswith('09a9b10539cb'), 'fragment_contract_v3.py is not the panels module'
+(PROJECT / 'v39ah_rep').mkdir(exist_ok=True); REPW = PROJECT / 'v39ah_rep' / 'v39ah_rep_worker.py'
+REPW.write_text(''' + repr(REP_WORKER) + r''')
+C.select(['molecule_id', 'cand_smiles']).write_parquet(WORK / 'v39ah_rep_in.parquet')
+_t3 = time.monotonic()
+subprocess.run([sys.executable, str(PROJECT / 'isolated_catalog_runtime.py'), '--worker', str(REPW), '--pinned', str(PINNED),
+                '--extra-packages-json', json.dumps(['scipy']), '--timeout-seconds', '7200',
+                '--args-json', json.dumps([str(PROJECT), str(TEST), str(WORK / 'v39ah_rep_in.parquet'), str(WORK / 'v39ah_rep_out.parquet')])], check=True)
+RV = pl.read_parquet(WORK / 'v39ah_rep_out.parquet')
+assert RV.height == C.height and set(REP) <= set(RV.columns), (RV.height, C.height, RV.columns)
+C = C.with_columns([RV[c] for c in REP])
+miss = [c for c in BASE if c not in C.columns]
+assert not miss, f'V39ah: model features still absent after the ports: {miss}'
+V39AG['ported'].update(rep_seconds=round(time.monotonic() - _t3, 1), rep_rows=C.height,
+                       rep_q50={c: round(float(RV[c].median()), 5) for c in RV.columns})
+print(json.dumps({'rep_seconds': V39AG['ported']['rep_seconds'], 'rep_q50': V39AG['ported']['rep_q50']}))
+'''
+
+
+def v39ag_cells(label, spec_sha, manifest, ported=False):
     C = [md(f'''
 # {label}: top-100 learning-to-rank on top of the V39s driver (GPU)
 The driver above wrote `e5_dump.parquet` (one row per candidate record, all features of its rankers) and its own
@@ -194,6 +297,16 @@ print(json.dumps({'status': 'V39AG_DONE' if V39AG_OK else 'V39AG_FALLBACK_DRIVER
 * The rankers were trained on reconstructed panels; this notebook uses only features present in the production dump.
 * The visible test is a train-copy placeholder; the leaderboard is the only quality read.
 '''))
+    if ported:   # V39ah: the dump cell computes the pool-level ports; rep_* follows the cut; V39ag output stays byte-identical
+        src = lambda c: ''.join(c['source'])
+        i = next(j for j, c in enumerate(C) if c['cell_type'] == 'markdown' and src(c).startswith('## Dump: presence of every model feature'))
+        assert "D = pl.read_parquet(WORK / 'e5_dump.parquet')" in src(C[i + 1])
+        C[i:i + 2] = [md(PORT_MD), guarded(PORT_CELL)]
+        j = next(j for j, c in enumerate(C) if '# per-feature parity log' in src(c))
+        assert src(C[j]).count('for c in BASE:') == 1
+        C[j] = code(src(C[j]).replace('for c in BASE:', 'for c in [c for c in BASE if c in D.columns]:'))
+        k = next(j for j, c in enumerate(C) if "V39AG['cut'] = dict(" in src(c))
+        C[k + 1:k + 1] = [md(REP_MD), guarded(REP_CELL)]
     return C
 
 
@@ -202,8 +315,10 @@ def main():
     ap.add_argument('--models-dir', type=Path, required=True)
     ap.add_argument('--models-dataset', required=True)
     ap.add_argument('--label', default='V39ag-Top100-FX-GPU')
+    ap.add_argument('--slug', default=SLUG)
     a = ap.parse_args()
     spec_b = (a.models_dir / 'spec.json').read_bytes(); spec = json.loads(spec_b)
+    ported = any(c in spec['base'] for c in PORTS) or any(c.startswith('rep_') for c in spec['base'])
     files = ['fx.py'] + [f'{n}_f{k}.{"json" if n.startswith("xgb") else "cbm" if n.startswith("cb") else "txt"}' for n in spec['ensemble'] for k in range(spec['nfold'])]
     manifest = {f: sha((a.models_dir / f).read_bytes()) for f in files}
     nb = json.loads((V39AC_DIR / 'notebook.ipynb').read_text())
@@ -228,11 +343,11 @@ def main():
     else:
         raise SystemExit('validate_sources call not found')
     base[4]['source'] = [ln + '\n' for ln in lines]
-    nb['cells'] = base + v39ag_cells(a.label, sha(spec_b), manifest)
-    out = HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
+    nb['cells'] = base + v39ag_cells(a.label, sha(spec_b), manifest, ported)
+    out = HERE / 'kaggle' / a.slug; out.mkdir(parents=True, exist_ok=True)
     b = (json.dumps(nb, indent=1) + '\n').encode(); (out / 'notebook.ipynb').write_bytes(b)
     meta = json.loads((V39AC_DIR / 'kernel-metadata.json').read_text())
-    meta.update(id=f'develuse/{SLUG}', title=SLUG, enable_gpu=True)
+    meta.update(id=f'develuse/{a.slug}', title=a.slug, enable_gpu=True)
     if a.models_dataset not in meta['dataset_sources']:
         meta['dataset_sources'].append(a.models_dataset)
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')

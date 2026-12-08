@@ -191,3 +191,47 @@ The live submission needs a GO that states the two points below.
 * The comparison "V39ba 0.373 against V39ac v2 0.383" in the facts section above should therefore read "against V39s
   0.385", i.e. −0.012.
 * The forecast in gate 5 is centred on that same base, 0.385.
+
+## Addendum 18:10 UTC (Claude): V39ah test-side ports built and checked; `fp_density_gap` dropped (before any V39ah training or result)
+### 1. Panel definitions, checked on e5full r3_p00 (407,879 rows)
+* `pop` = POP(cand_key) on 100% of the rows of every type (expansion, PubChem, catalogue).
+* Expansion rows: `parent_pop` = pop_e1 + 1 (100%), `pc_pop` = 0. PubChem rows: `pc_pop` = pop_e1. Catalogue rows:
+  `parent_pop` = 0.
+* `grp_dmax_max` = the group maximum of `dmax`: 100%.
+* `fp_density_gap` = fp_density − group maximum: only 87.1% of rows.
+  * 71 of 479 groups differ, always more negative in the panel.
+  * Cause: `prepare_e5_full.py` computes the panel features (`prep_panel`) before it drops T2 rows whose parent is
+    present. In those 71 groups the reference maximum is one of the dropped rows, so the dump cannot reproduce it.
+  * **`fp_density_gap` is therefore excluded from V39ah (78 features, not 79).** The port code has no formula for it:
+    a spec that asks for it stops at the presence assert.
+
+### 2. `rep_*`
+* The panels' harness (`runs/r3/src/harness_t9.py`) calls `fragment_chunk_v3` from the same file (sha 09a9b105) on
+  `[r['smiles'] for r in records]`, in chunks of 128, with the view's spectra (PURIFY None).
+* The driver makes the same call with the `prepare_queries` spectra, and dumps `r['smiles']` as `cand_smiles`.
+* The submission cells run that call in the driver's isolated runtime (python -S, allowlisted packages, no pandas, the
+  pinned RDKit), as a worker in its own directory. The driver's `allowed_packages` and runtime manifest stay untouched.
+
+### 3. Smoke test on the real production dump
+Setup: v39aa_v2_out, 400 molecules; the port cells of the built notebook; node2 CPU; feature code only.
+* The POP table has 724,680 keys, as in the driver.
+* Per-molecule medians: 289.5 PubChem rows and 245 expansion rows, both equal to the driver's report.
+* After the cut all 78 features are present. `rep_*` took 47 s for 40,000 rows.
+* In the cut: 33,742 PubChem rows and 913 expansion rows out of 40,000.
+* `rep_*` medians in the dump's top 100 are higher than in the panels' top 100 (`rep_support_mean` 0.106 against
+  0.0135). This is a population difference, not a code difference: the visible test is train copies, and 84% of the cut
+  is PubChem rows. Recorded, not acted on.
+
+### 4. Research data preparation on the real panels
+The cells up to the folds, on CPU, without training:
+* BASE = 78 features, identical to the expected list.
+* Class-3 correction: every class-3 truth row is explained through expansion or PubChem; `unexplained_after` = 0 in
+  every shard.
+* Folds as in V39ag: 1,500 identities, overlap 0.
+
+### 5. Builds and gate
+* Research notebook: develuse/v39ah-fx-research, nb b31637f6, 29 cells. EXCLUDE: pc_rank, pc_rank2, fusion, cas9_bi,
+  cas9_jepa, fp_density_gap.
+* The submission notebook is built with build_v39ag.py from the trained V39ah models. Ported mode switches on from the
+  spec by itself. The V39ag notebook stays byte-identical (9ea667b8).
+* The gate is unchanged: V39ah replaces V39ag only if it beats V39ag on OOF (paired bootstrap).
