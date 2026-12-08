@@ -169,3 +169,28 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     closed-refuted.
   * NPX/UNIQ/e160-FC are parked: same join as K13 (0 pp) and E180X (≤ 0.15 pp).
   * The node2 CPU is free of our E180X job. M7 stays paused until the DDP seeds finish.
+
+* *ens_l2l passes the registered ensemble rule; TB-531-ours-ensl2l built; ltims repro notebook public* (Claude, 08:00 UTC per date -u).
+
+  * **Read** `strata_ens_l2l.json` (node2 job rc 0, extended read, 27,383 identities):
+    * ens_l2l = z-mean of L2_tims and L_tims: A 0.4624, B 0.7891, **T 0.8544**, **ALL 0.7697**; train 0.8971, gap
+      14.2%.
+    * L2_tims, extended read: A 0.4678, B 0.7871, T 0.8495, ALL 0.7667; gap 15.3%.
+    * Difference: T +0.0049 (n_L,T 0.0007), ALL +0.0030 (n_L,ALL 0.0013), A −0.0054 (A is not in the rule).
+  * **Rule** (PREREG addendum 05:14 UTC): an ensemble replaces L2_tims only if it beats it by more than n_L on T and on
+    ALL. **ens_l2l passes.**
+    * The prior was −0.01 to +0.01 on ALL; the measurement is +0.003.
+    * The partial read I cited earlier (T 0.8488) is the kit-set read on 1,000 identities. The registered read is the
+      extended read.
+  * **Order of work, stated openly.** The K9 multi-bundle builder (`build_tb_ours_ens.py`, c9edd18) was written at about
+    07:40Z as preparation, before this read. PREREG 05:14 says that change is written only once an ensemble passes;
+    since 08:00Z one does. The builder gets its own exact-SHA review, as registered.
+  * **Built:** `develuse/casmi26-tb-531-ours-ensl2l`, arms l2tims + ltims, nb `966ca6696cdeba9e…`, 48 cells, K9 at
+    index 11, VT at 37. Not pushed: the Kaggle GPU sessions are full (zcode + TB-531-ours queued).
+    * The harness test passes for these arms.
+    * The final arm choice (ensl2l, ens_l2tims or ens3) is made at about 16:00Z by the registered rule: if both pass,
+      the one that beats the other by more than n_L on T and ALL wins, otherwise the higher ALL.
+    * The slot comes only after TB-531-ours has scored (PREREG addendum 07:40).
+  * **Public reproduction notebook** `develuse/casmi26-tb-scorer-ltims-repro` v1 pushed (CPU).
+    * Golden scores came from two node2 runs that agree; recipe L → L_tims (1 h 27 m + 36 min, diagnostic 0.8194).
+    * Register C-4: both own datasets now have one.

@@ -53,6 +53,7 @@ a time with our own. Each replacement is measured on a fixed holdout before any 
 | L_s2_tims (second seed) | 0.4056 | 0.7491 | 0.8223 | 0.7253 | 0.8146 | 11.0 |
 | ens_ltims (z-mean of the two) | 0.4245 | 0.7645 | 0.8347 | 0.7426 | 0.8332 | 10.9 |
 | **L2_tims** | **0.4678** | **0.7871** | **0.8495** | **0.7667** | 0.9050 | 15.3 |
+| ens_l2l (z-mean of L2_tims and L_tims) | 0.4624 | 0.7891 | 0.8544 | 0.7697 | 0.8971 | 14.2 |
 
 * **Reference:** the public v80 recipe retrained under the same protocol reads ALL 0.663.
 * **Noise band** (seed pair): T 0.0007, ALL 0.0013.
