@@ -27,3 +27,18 @@ The TPU pilot has source code and prepared data. Earlier synthetic optimizer ste
 Record accelerator, actual backend, batch size, memory, runtime, checkpoint/resume and failure status. CPU formula enumeration and GPU neural inference are different tasks. xTB and CREST are not automatically GPU-accelerated. Useful additional information per compute second matters to ranking quality, rather than utilization alone.
 
 PR 135 repaired the CAS9 CI and blocked historical E5 scores without parity evidence.
+
+## 7.5 What a passing workflow establishes
+
+The schema fixture first writes valid output, then deliberately changes the expected schema hash and file bytes. A stop confirms that the validation catches invalid input. The CAS9 workflow and E5 fixture separately test admission of legacy scores. The structure test checked 60 cells and compiled the 47 code cells. Only the documented fixtures execute parts of the path. Full-data spectral, hardware and ranking costs are recorded in separate runs.
+
+```python
+    try:schema_validate_bundle(root);checks['schema_hash_binding']=False
+    except ValueError:checks['schema_hash_binding']=True
+    emit(data)
+    with (root/'data/spectra_clean/part-00000.parquet').open('ab') as handle:handle.write(b'corrupt')
+    try:schema_validate_bundle(root);checks['file_hash_binding']=False
+    except ValueError:checks['file_hash_binding']=True
+```
+
+[Schema fixture](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/verify_contract.py#L54-L75) · [Run evidence data model](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L716-L850) · [CAS9 main workflow](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48025603630) · [Draft fixture](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668)

@@ -19,3 +19,17 @@ The first table records, per labelled molecule, which source first inserts the t
 Compare Safe and Risk-On initially with identical ranker, weights, margins and tie-breaks. Change only the source set and measure differences in raw union, selected pool and official metric on the same labelled panel. Then vary ranking separately. This establishes whether a second finalist adds complementary candidates or merely different tuning.
 
 An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Accepted submission 59513718 is an execution fact, while this review did not refresh its public score. New finalists do not inherit the historical V39ac score.
+
+## 6.4 Where does the correct candidate disappear?
+
+The collector compares the stored upstream panel with the prepared pool. Its label is traced to the canonical structure of the mapped acquisitions. A reference missing from the first file marks an earlier pool boundary. A rank greater than 25 within the same pool marks ranking loss. In this example, 41 of the 45 references are already present in the first file and all 41 survive preparation. The first trace measures the boundary of what the old panel retained. Class 3 in this harness is a library and catalogue condition and can contain a recovered catalogue or expansion row.
+
+```python
+        recovered = [row for row in before if row["cand_key"] == truth]
+        after = panel_groups.get(case["gid"], [])
+        after_keys = {row["cand_key"] for row in after}
+        if not after_keys <= before_keys or any(row["label"] != (row["cand_key"] == truth) for row in after):
+            raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
+```
+
+[Panel construction and source flags](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels and relationships](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Candidate provenance](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)

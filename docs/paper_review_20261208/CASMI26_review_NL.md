@@ -2,7 +2,7 @@
 
 Tien hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80
 
-Gereviewde editie van het actuele manuscript, aangevuld met een empirische timsTOF-audit. De hoofdstukken behandelen meting, kandidaatdekking, rangschikking en de bewijsvoering voor iedere stap.
+De hoofdstukken koppelen meting, kandidaatdekking en rangschikking aan broncode, datamodel en bewijs. Het bijbehorende notebook rekent 45 gelabelde DEV-cases door en beoordeelt het concept per codeblok.
 
 # 1. Meetprobleem en doelidentiteit
 
@@ -30,6 +30,20 @@ Claim C03. Deze onderzoekscondities zijn geen rechtstreeks waarneembare verborge
 
 Een molecuul kan meerdere spectra hebben. Scores kunnen per spectrum ontstaan, maar de finale ranglijst en primaire evaluatie worden per molecule_id opgebouwd. Replicaten geven meer informatie, geen extra stemmen in de primaire noemer. Rapporteer moleculen, spectra en kandidaatparen afzonderlijk. Dit onderscheid is ook nodig om de omvang van M7 niet te verwarren met het aantal regels in een featurebestand.
 
+## 1.5 Van invoerstructuur naar metrische sleutel
+
+Het fragment leest een SMILES als graaf, verwijdert stereo op die lokale graaf, canoniseert de tautomeer en leidt vervolgens InChIKey14 af. De oorspronkelijke invoer en de volledige structuur blijven eerder in de keten in `chemical_structure` bewaard. De competitierang van een metrische match zegt daarmee alleen iets over de gegroepeerde identiteit. De v1-definitie en de identiteitstests tonen waar het onderscheid wordt gemaakt.
+
+```python
+  m=Chem.MolFromSmiles(s)
+  if m is None:return None
+  Chem.RemoveStereochemistry(m);m=TAUT.Canonicalize(m)
+  k=Chem.MolToInchiKey(m)
+  return (k[:14],Chem.MolToSmiles(m,isomericSmiles=False)) if k else None
+```
+
+[Metrische broncode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [Structuren en sleutels](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [Identiteitsfixture en CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Cases in het notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
+
 
 # 2. Datamodel, herkomst en kennisbronnen
 
@@ -37,9 +51,9 @@ Een molecuul kan meerdere spectra hebben. Scores kunnen per spectrum ontstaan, m
 
 Claim C04. Een Arrow- of Polars-schema bewijst nog niet dat alle producenten ernaar zijn gemigreerd. De eerdere contracttest valideerde een voorbeeldpakket; de volledige migratie en een gezamenlijk productiebewijs blijven afzonderlijke werkzaamheden. Ook het importeren van een ZeroPandas-guard bewijst niet dat alle afhankelijkheden in een schone kernel functioneren. Leg vast wat is ontworpen, wat als broncode bestaat, wat een fixture doorstaat en wat werkelijk in de volledige uitvoering actief is.
 
-Het gewenste model scheidt spectrum_id, molecule_id, structure_id en metric_key. Een spectrum heeft één meetrecord; een molecuul heeft mogelijk meerdere meetrecords; een volledige structuur hoort bij een metrische groep. Een kandidaatrelatie gebruikt molecule_id en structure_id. Een bronrelatie mag meerdere bronnen per structuur bewaren. Daardoor blijven identiteit, meting en herkomst apart controleerbaar.
+Het fysieke model heeft 64 tabellen met 524 Arrow-kolommen. De primaire sleutel van `spectra_clean` is `(spectrum_id, preprocess_id)`. De query heeft een eigen `query_id` en behoudt `competition_molecule_id`. Het interne `molecule_id` beschrijft een conservatief afgebakende chemische entiteit. `chemical_structure` bewaart de volledige graaf met oorspronkelijke en isomerische SMILES, CXSMILES, stereogroepen en lading. Het metrische veld blijft een afzonderlijke afleiding. De 15 controles van Kaggle CPU-contract v2 dekken de fysieke specificatie met fixtures. Beide machines en alle producenten moeten hun eigen migratie-uitvoer nog aantonen.
 
-De bestaande fysieke M1-M6-pakketten mogen niet stilzwijgend worden hernoemd naar de conceptuele onderzoekslagen. In het fysieke datamodel zijn spectra, structuurregister, fingerprints, taxonomie en modelrepresentaties afzonderlijke pakketten. De conceptuele M6-laag voor 3D en thermodynamica is geen bewijs dat een fysiek pakket met dezelfde naam al quantumchemische data bevat.
+De fysieke pakketten M1, M2, M3 en M4 bevatten spectra, structuren, fingerprints en taxonomie. M5 en M6 zijn respectievelijk UltraMS en DreaMS. Hun Parquet-index koppelt `(spectrum_id, preprocess_id, model_id)` expliciet aan `artifact_id` en `array_row_index` in NPY. De geometrische steunlaag gebruikt `conformer_registry` met verwijzingen naar coördinaten. Conceptnotebooks gebruiken eigen modulenamen.
 
 ## 2.2 Bewijs per bestand en voorspelling
 
@@ -54,6 +68,17 @@ De eerdere aantallen 289.456 spectra en 138.299 identiteiten zijn evenmin een un
 GNPS kan experimentele spectra verbinden met structuren. MetaCyc beschrijft reacties en pathways; BRENDA enzymrelaties; LOTUS biologische herkomst; AlphaFold voorspelde eiwitstructuren. Hun relaties hebben verschillende bewijsniveaus. Een eiwitstructuur voorspelt niet rechtstreeks het MS/MS-spectrum van een klein molecuul en bewijst geen metabolietproductie. Bij ontbrekende herkomst mag een kandidaatprior geen organisme als waargenomen feit invoeren.
 
 LightRAG kan dergelijke relaties met bronverwijzingen terugvinden. Het is geen nieuwe experimentele meting. Gekopieerde relaties uit dezelfde oorspronkelijke publicatie tellen niet als onafhankelijke bevestigingen. Een ontbrekend kennisbestand krijgt een beschikbaarheidsstatus; een nulscore mag niet suggereren dat een molecuul biologisch is weerlegd.
+
+## 2.4 Schema, herkomst en uitvoercontrole
+
+De schrijver cast de Polars-tabel naar het verwachte Arrow-schema vóór hij Parquet wegschrijft. Het schema komt uit de normatieve kolomvolgorde, datatypes, null-regels en versiehashes. De validator vergelijkt de bestanden met het manifest, controleert PK en FK, en weigert trainingstabellen in inferentiemodus. De fixture verandert doelbewust de schemahash en bestandsbytes. De private COCONUT-pilot had een afzonderlijke terugleescontrole van 48 bestanden. Het contract, deze beperkte data-uitvoer en de volledige productiemigratie krijgen eigen bewijsrecords.
+
+```python
+    arrow=frame.to_arrow().cast(expected)
+    pq.write_table(arrow,path,compression='zstd',compression_level=3,row_group_size=65536,version='2.6')
+```
+
+[Normatief schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/schema.json) · [Validator](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/validate.py#L22-L43) · [CPU-contractbewijs](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/138) · [Pilot-terugleesbewijs](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/reports/mass_factory_20261207/dataset_readback.json)
 
 
 # 3. Architectuur vóór de eerste selectie
@@ -77,6 +102,18 @@ Het buurnetwerk moet de echte kolommen ms2_mzs en ms2_normalized_intensities lez
 Binnen iedere metrische groep blijven volledige structuren afzonderlijk scorebaar. Kies een representant met de beschikbare structurele bewijskracht; leg onbesliste stereochemie vast. Rangschik vervolgens metrische groepen voor maximaal 25 slots. Een grotere groep krijgt niet automatisch meer stemmen doordat zij meer stereovarianten bevat.
 
 De export volgt exact de molecule_id-volgorde van sample_submission.csv. Een molecuul met meerdere spectra krijgt één rij. Ontbrekende of extra IDs, ongeldige SMILES en dubbele metrische sleutels zijn fouten. Een succesvolle AST-parse bewijst alleen syntactische geldigheid: JSON-woorden true en false zijn geldige Python-namen maar veroorzaken zonder definitie een NameError. Voer de gegenereerde configuratie daarom ook in een schone Python-procescontext uit.
+
+## 3.4 Koppel scores voordat je rangschikt
+
+De replay koppelt elke score op het paar `(_group, cand_key)` in het oude paneel. `validate="1:1"` detecteert dubbele kandidaatrijen en de null-controle maakt een ontbrekende verplichte score zichtbaar. De v1-migratie hoort op kandidaatsleutel te scoren, de acquisities expliciet te aggregeren en `structure_id` tot na de exacte structuurkeuze te bewaren. De top-100-bouwer in het concept gebruikt M9 vóór de eindrangschikking. De concept-export sorteert query-ID's en kiest de eerst geregistreerde SMILES per metrische sleutel. Exacte sample-ID's, uitvoervolgorde en de meest onderbouwde volledige variant vereisen een aparte end-to-end-controle.
+
+```python
+    panel = panel.join(ranks, on=pair, how="left", validate="1:1")
+    if panel["s_E1U"].null_count():
+        raise ValueError("Stored meta-ranker does not cover the paired replay pool")
+```
+
+[Kandidaatconstructie en matrix](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [Aggregatie naar query](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [Gepaarde replaycode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/collect_cases.py#L140-L151) · [Concept-export en bewijs](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [Uitvoercontract](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)
 
 
 # 4. M7: begrensde generatie en domeinreductie
@@ -115,6 +152,20 @@ RRKM beschrijft onder toepasselijke aannames snelheden afhankelijk van interne e
 
 De onzekerheid van energieoverdracht en concurrerende routes is ook bij experimentele CID-thermochemie expliciet relevant [R6].
 
+## 4.6 De regelfunnel in code
+
+Iedere regel retourneert een status per uniek query-kandidaatpaar. Alleen toepasselijke harde fouten worden per kader verenigd. De code telt overlappende fouten éénmaal, meldt onbesliste gevallen apart en verdeelt de toerekening van een gezamenlijke fout als 1/k. De test met 1.000 denkbeeldige paren controleert 240 uitgesloten en 760 resterende paren in beide regelvolgorden. Voor een CASMI-reductie zijn bronpopulatie, regels, set-hashes en retentie van de juiste structuur uit de echte uitvoering nodig.
+
+```python
+    for r, h, st in zip(ids, hard, S):
+        if not h: continue
+        fail[M7_RULES[r]["framework"]] |= st == int(Status.HARD_FAIL); unk |= st == int(Status.UNKNOWN)
+    out = funnel_from_fails(fail, unk); rev = funnel_from_fails(fail, unk, order=FRAMEWORKS[::-1])
+    assert rev["N7"] == out["N7"], "the union cannot depend on order"
+```
+
+[Vastgepinde M7-code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/a6dcd84ee8892ce5dcb661c0100d427cea1f8ae0/notebooks/unified_m1_m9/src/part3.py#L222-L247) · [Kandidaatset en generatierelatie](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2448) · [Rekenfixture en CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668)
+
 
 # 5. Modellen, features en gecontroleerde zelfverbetering
 
@@ -140,6 +191,17 @@ Een confidence-model voorspelt op OOF de kans op een correcte top-1 onder het va
 
 Iedere promotie vraagt dezelfde bevroren vergelijking: extra juiste kandidaten, behouden juiste eerste plaatsen, verloren eerste plaatsen, delta-MRR, interval en rekentijd. Geen model promoveert doordat tien varianten zijn geprobeerd en alleen de gunstigste DEV-uitkomst wordt getoond. Een nieuwe onafhankelijke confirmatieset wordt één keer gebruikt nadat de selectieprocedure vastligt.
 
+## 5.4 Van modelscores naar één E5-score
+
+Voor ieder component leest de E5-bouwer de vaste featurevolgorde, controleert de beschikbare bron en normaliseert de score per kandidaatgroep. Het getoonde fragment combineert de groepsscores met een documentatieprior. E0 voegt daarna het historische M1-BIO-signaal toe. In de replay levert E1U een nieuwe volgorde op dezelfde kandidaten. Een groepsscore is dimensieloos en krijgt pas de betekenis van een kans na afzonderlijke kalibratie. Vergelijk een extra scorekanaal met een gepaarde arm waarin dezelfde rangschikker dat kanaal weglaat.
+
+```python
+        frame = frame.with_columns((sum(weights[k]*pl.col('_z'+k) for k in weights)+.15*pl.col('pop_e1')).alias('_e5'))
+        frame = frame.with_columns(pl.Series('baseline', add_m1(frame, '_e5', km, .28)))
+```
+
+[E5-broncode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/prepare_e5_full.py#L174-L191) · [Modelregister en features](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L519-L609) · [Voorspellingsrijen](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2611-L2646) · [E1U-audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/results/e_arms_report_E1U.json)
+
 
 # 6. Foutenanalyse en bewijssterkte
 
@@ -162,6 +224,20 @@ De eerste tabel registreert per gelabeld molecuul welke bron de ware metrische i
 Vergelijk Safe en Risk-On eerst met identieke rangschikker, gewichten, marges en tie-breaks. Verander alleen de bronset en meet het verschil in ruwe unie, geselecteerde pool en officiële metrische uitkomst op hetzelfde gelabelde panel. Verander daarna afzonderlijk de ranking. Dit maakt zichtbaar of een tweede finalist werkelijk complementaire kandidaten of alleen een andere afstelling toevoegt.
 
 Een onafhankelijke foutanalyse rapporteert ook negatieve uitkomsten. De historische MassGuard-uitvoering wijzigde geen zichtbare top-25-lijsten; dat is geen bewijs van kwaliteitswinst. De geaccepteerde inzending 59513718 is een uitvoerfeit, terwijl haar actuele publieke score in deze review niet opnieuw is opgehaald. De nieuwe finalisten erven de historische V39ac-score niet.
+
+## 6.4 Waar verdwijnt de juiste kandidaat?
+
+De collector vergelijkt het onvoorbereide opgeslagen panel met de voorbereide pool. Het label wordt herleid uit de canonieke structuur van de gemapte acquisities. Een ontbrekende referentie in het eerste bestand markeert een eerdere poolgrens. Een rang groter dan 25 in dezelfde pool markeert rangverlies. In deze demonstratie zijn 41 van de 45 referenties al aanwezig in het eerste bestand en blijven die 41 na voorbereiding aanwezig. De eerste trace meet de grens van wat het oude panel opsloeg. Klasse 3 in dit harnas is een bibliotheek- en catalogusconditie en kan een teruggevonden catalogus- of uitbreidingsrij bevatten.
+
+```python
+        recovered = [row for row in before if row["cand_key"] == truth]
+        after = panel_groups.get(case["gid"], [])
+        after_keys = {row["cand_key"] for row in after}
+        if not after_keys <= before_keys or any(row["label"] != (row["cand_key"] == truth) for row in after):
+            raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
+```
+
+[Panelconstructie en bronvlaggen](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels en relaties](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Herkomst per kandidaat](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 casusrecords](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)
 
 
 # 7. Validatie, finalisten en rekeninfrastructuur
@@ -194,6 +270,21 @@ Registreer accelerator, werkelijk gebruikte backend, batchgrootte, geheugen, loo
 
 PR 135 herstelde de CAS9-CI en blokkeerde oude E5-scores zonder pariteitsbewijs.
 
+## 7.5 Wat een geslaagde workflow aantoont
+
+De schemafixture legt eerst de normale uitvoer vast en verandert daarna bewust de verwachte schemahash en bytes. Een stop bevestigt dat de controle een verkeerde input herkent. De CAS9-workflow en E5-fixture toetsen afzonderlijk de toegang tot legacy scores. De structuurtest controleerde 60 cellen en compileerde de 47 codecellen. Slechts de genoemde fixtures voeren delen van de route uit. Spectrale, hardware- en rankingkosten op volledige data worden in eigen runs vastgelegd.
+
+```python
+    try:schema_validate_bundle(root);checks['schema_hash_binding']=False
+    except ValueError:checks['schema_hash_binding']=True
+    emit(data)
+    with (root/'data/spectra_clean/part-00000.parquet').open('ab') as handle:handle.write(b'corrupt')
+    try:schema_validate_bundle(root);checks['file_hash_binding']=False
+    except ValueError:checks['file_hash_binding']=True
+```
+
+[Schemafixture](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/verify_contract.py#L54-L75) · [Datamodel voor uitvoeringsbewijs](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L716-L850) · [CAS9-hoofdworkflow](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48025603630) · [Laatste conceptfixture](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668)
+
 
 # 8. Andere benchmarks en grenzen van analogieën
 
@@ -219,21 +310,36 @@ Instrumentconditionering is wel concreet te testen. Leer op gedeelde standaardve
 
 Equivariante 3D-modellen, persistent-homology-features en analysis-by-synthesis zijn onderzoeksmogelijkheden. Iedere arm krijgt een eenvoudige baseline, een vast kandidaatbudget en een negatieve controle. Een generator kan een fout van zijn forward-model leren uitbuiten; een goede overeenkomst met dezelfde simulator is daarom geen onafhankelijke bevestiging van een nieuwe structuur. Externe spectra of andere onafhankelijke waarnemingen blijven nodig.
 
-## 8.4 Primaire referenties
+## 8.4 De noemer achter benchmarkrecall
 
-R1. Bushuiev en collega's, MassSpecGym, NeurIPS 2024: https://arxiv.org/abs/2410.23326
+De historische scorer behoudt het complete query-universum met een left join. Een view waarvoor de kandidaatbron niets oplevert draagt nul bij aan MRR en blijft in de noemer staan. Dat is hetzelfde algemene meetprincipe dat bij publicaties over retrieval en blocking telt. Zo rapporteert een Recall@100 op een documentdataset een andere populatie dan CASMI-Recall@25. Vergelijk altijd de query-eenheid, het kandidaatbudget en de relevantietest voordat een resultaat als referentie dient.
 
-R2. Lee en collega's, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tabellen D.1-D.2: https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf
+```python
+def summarize(views, cohort):
+    u_ = uni.filter(pl.col('cohort') == cohort)
+    out = {}
+    for name, v in views.items():
+        out[name] = u_.join(v.select('_group', 'rr', 'top1', 'top1_ok'), on='_group', how='left').with_columns(pl.col('rr').fill_null(0.0))
+    return out
+```
 
-R3. Thirumuruganathan en collega's, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, tabel 6: https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf
+[Noemer in de scorercode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/e1_r3.py#L92-L106) · [Query-universum en resultaten](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2395) · [MassSpecGym-benchmarktaken](https://arxiv.org/abs/2410.23326v3)
 
-R4. OTTO Recommender Systems, officiële competitie: https://www.kaggle.com/competitions/otto-recommender-system
+## 8.5 Primaire referenties
+
+R1. Bushuiev en collega's, MassSpecGym, NeurIPS 2024: [Bron](https://arxiv.org/abs/2410.23326)
+
+R2. Lee en collega's, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tabellen D.1-D.2: [Bron](https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf)
+
+R3. Thirumuruganathan en collega's, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, tabel 6: [Bron](https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf)
+
+R4. OTTO Recommender Systems, officiële competitie: [Bron](https://www.kaggle.com/competitions/otto-recommender-system)
 
 Deze bronnen onderbouwen de bijbehorende taak- en benchmarkclaims. Zij vormen geen bewijs dat onze finalisten dezelfde prestaties behalen. Forumclaims en niet-geauthenticeerde versiegebonden resultaten zijn bewust geen literatuurresultaten geworden.
 
-R5. Chiral mass spectrometry: An overview: https://www.sciencedirect.com/science/article/pii/S016599361930439X
+R5. Chiral mass spectrometry: An overview: [Bron](https://www.sciencedirect.com/science/article/pii/S016599361930439X)
 
-R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: https://doi.org/10.1021/acs.chemrev.5b00688
+R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: [Bron](https://doi.org/10.1021/acs.chemrev.5b00688)
 
 
 # 9. Een toetsbare route naar 0,80 MRR en 95% recall
@@ -293,6 +399,29 @@ Eerst herstellen we de uitvoercontracten: schone configuratie, één exportregel
 Een generatiearm stopt met opschalen wanneer hij onder het afgesproken budget geen aanvullende juiste metrische identiteiten terugvindt. Een rankingarm stopt wanneer zijn paired interval en verlies aan bestaande juiste top-1 geen praktisch voordeel ondersteunen. Een quantumarm stopt wanneer hij alleen zijn eigen descriptor-RMSE verbetert zonder downstreamwinst. Een bronarm stopt wanneer extra rijen vooral duplicaten of gecorreleerde stemmen leveren.
 
 Het beslisrapport toont daarom altijd ruwe-unie-recall, selectie-retentie, top-60-recall, top-25-recall, top-1, C25, MRR25, volledige-structuurkwaliteit en kosten. Iedere waarde noemt cohort, datum, bronhash en bewijsstatus. Dit maakt het doel van 0,80 concreet: meer juiste structuren daadwerkelijk bereikbaar maken, hun bewijs behouden en hen vroeg genoeg hoog rangschikken. De haalbaarheid blijft een experimentele vraag.
+
+## 9.8 Gepaarde uitkomsten en RMSE
+
+We lezen 15 verschillende schone R3DEV-views per klasse uit een gedeclareerd panel van 750 views. De hashselectie wordt vóór rangschikking toegepast. Het codefragment toont hoe R25 en MRR per query worden berekend. In het notebook geeft de eerste missing kandidaat nul RR. Voor RMSE middelen we de gekwadrateerde absolute massa-afwijking van rang 1 over de views met een geldige waarde en nemen daarna de wortel. Per case staan rang, reciproke bijdrage, de massafout en haar gekwadrateerde bijdrage naast elkaar.
+
+```python
+def rr_at_25(rank):
+    return 1.0 / rank if rank is not None and 1 <= rank <= 25 else 0.0
+
+def rmse(errors):
+    values = [value for value in errors if value is not None]
+    return sqrt(mean(value ** 2 for value in values)) if values else None
+```
+
+[Uitvoerbaar notebook met alle cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Herkomst en 45 casusrecords](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [Metriekvelden en scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+
+| Klasse | In pool | Massa MRR | Massa RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 13/15 | 0,0044 | 0,653 | 0,5957 | 1,400 | 0,5779 | 4,494 |
+| 2 | 14/15 | 0,0000 | 0,725 | 0,6911 | 1,918 | 0,6284 | 2,280 |
+| 3 | 14/15 | 0,0039 | 0,866 | 0,2318 | 3,595 | 0,4400 | 3,595 |
+
+MRR is MRR@25. De RMSE-kolommen zijn in ppm. Sorteren op massa wint op zijn eigen residu en levert weinig juiste identiteiten hoog in de lijst. E1U brengt in deze kleine selectie klasse 3 vaker naar voren en verliest tegenover E0 in klasse 1 en 2. De 45 cases vormen bewust een gelijkgewogen demonstratie. De conclusie betreft een gepaarde replay van deze views met vaste kandidaten.
 
 
 # 10. timsTOF-meetafwijkingen en precisie
@@ -360,18 +489,30 @@ De oudere R3-set had geen expliciet als timsTOF gelabelde queries in de gecontro
 
 TIMS-Bench beschrijft ReFRAME-, NIST- en plant-spike-in-proeven, inclusief bronverwerking, tolerantievergelijkingen en mobiliteitsgegevens. Dit biedt een onderzoeksopzet om verloren pieken, co-isolatie en kalibratie te testen met beschikbare ruwe of verrijkte meetvelden. Een dergelijke laboratoriumtoets stelt een andere vraag dan structuurretrieval in CASMI. Beoordeel vooraf dataherkomst en mogelijke identiteitsoverlap. [R13]
 
-## 10.7 Bronnen
+## 10.7 Massaresidu uit een werkelijke acquisitie
 
-R7. Meier en collega's, Online Parallel Accumulation–Serial Fragmentation with a Novel Trapped Ion Mobility Mass Spectrometer. https://pmc.ncbi.nlm.nih.gov/articles/PMC6283298/
+De code combineert de neutrale monoisotopische massa met de adductbijdrage, corrigeert voor elektronen en deelt door de absolute lading. Het getekende residu wordt vergeleken met een vaste brede of smalle tolerantie. De casuscollector herberekent 105 precursorresiduen tegen de gelabelde theoretische ionmassa. De RMSE in de casusuitwerking vat deze residuen per query samen. Instrumentprecisie vraagt herhaalmetingen onder vastgelegde condities en een model voor gedeelde kalibratiefout. Hoofdstuk 10.4 gebruikt zijn eigen timsTOF-populatie en dekkingsproef.
 
-R8. Gabelica en collega's, Recommendations for reporting ion mobility mass spectrometry measurements. https://doi.org/10.1002/mas.21585
+```python
+        theory = (multiplier * rdMolDescriptors.CalcExactMolWt(mol) + delta - charge * ELECTRON) / abs(charge)
+        if math.isfinite(theory) and theory > 0:
+            errors.append(1e6 * (measured / theory - 1))
+```
 
-R9. JCGM, International Vocabulary of Metrology, begrippen 2.13–2.15 en 2.20–2.21. https://jcgm.bipm.org/vim/en/
+[Adduct- en spectraschema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [Exacte timsTOF-audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [Meetuitvoer timsTOF](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [Residuen per casus in notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
-R10. Pang en collega's, MetaboAnalystR 4.0, verwerking van chimerische spectra. https://www.nature.com/articles/s41467-024-48009-6
+## 10.8 Bronnen
 
-R11. Enveda-180, kalibratiebron op commit 2fb7a301470d3ead68769e07bdf736749f67182f. https://raw.githubusercontent.com/enveda/enveda-180/2fb7a301470d3ead68769e07bdf736749f67182f/data_processing/ms_prepper/calibration.py
+R7. Meier en collega's, Online Parallel Accumulation–Serial Fragmentation with a Novel Trapped Ion Mobility Mass Spectrometer. [Bron](https://pmc.ncbi.nlm.nih.gov/articles/PMC6283298/)
 
-R12. NIST, CODATA 2022, elektronenmassa uitgedrukt in atomaire massa-eenheden. https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf
+R8. Gabelica en collega's, Recommendations for reporting ion mobility mass spectrometry measurements. [Bron](https://doi.org/10.1002/mas.21585)
 
-R13. Rajkumar en collega's, TIMS-Bench, datarelease v1.0.0. https://zenodo.org/records/20816379
+R9. JCGM, International Vocabulary of Metrology, begrippen 2.13–2.15 en 2.20–2.21. [Bron](https://jcgm.bipm.org/vim/en/)
+
+R10. Pang en collega's, MetaboAnalystR 4.0, verwerking van chimerische spectra. [Bron](https://www.nature.com/articles/s41467-024-48009-6)
+
+R11. Enveda-180, kalibratiebron op commit 2fb7a301470d3ead68769e07bdf736749f67182f. [Bron](https://raw.githubusercontent.com/enveda/enveda-180/2fb7a301470d3ead68769e07bdf736749f67182f/data_processing/ms_prepper/calibration.py)
+
+R12. NIST, CODATA 2022, elektronenmassa uitgedrukt in atomaire massa-eenheden. [Bron](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf)
+
+R13. Rajkumar en collega's, TIMS-Bench, datarelease v1.0.0. [Bron](https://zenodo.org/records/20816379)
