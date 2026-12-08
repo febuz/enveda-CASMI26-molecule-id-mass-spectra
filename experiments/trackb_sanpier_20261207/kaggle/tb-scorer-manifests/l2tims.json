@@ -1,0 +1,64 @@
+{
+  "arm": "l2tims",
+  "dataset": "develuse/casmi26-tb-scorer-l2tims",
+  "builder": "claude",
+  "track": "B",
+  "sha256": {
+    "tb_scorer.pt": "9152c7519318d3b57948e69de48bde68928039c609005d5480d8dfbb69311d34",
+    "tb_config.json": "9af47c5d436f8d94a3446cdbed7b91e161b3cfacabfe54eef0a083440da2d700",
+    "tb_model.py": "09cdc9d3e8be8e0e1d3546436cbea67297cfb101c36abb8784bad24f453ba3ae",
+    "tb_features.py": "664ef9f1038167105ef9a8d78867717f615d9c25957f5c97fbc96163e189035c"
+  },
+  "adduct_ids": {
+    "[M+H]+": 1,
+    "[M+NH4]+": 5,
+    "[M-H2O+H]+": 8,
+    "[M-2H2O+H]+": 11,
+    "[M+Na]+": 3,
+    "[M+K]+": 4,
+    "[M-H]-": 2,
+    "[M-H2O-H]-": 12,
+    "[M+CH2O2-H]-": 7,
+    "[M+Cl]-": 6
+  },
+  "n_adduct_ids": 19,
+  "config": {
+    "width": 512,
+    "layers": 8,
+    "heads": 8,
+    "embedding": 256,
+    "fp_bits": 2048,
+    "max_peaks": 96,
+    "min_peaks": 3,
+    "temperature": 0.1,
+    "fp_score_weight": 2.0,
+    "seed": 20261023,
+    "trackb_variant": "L_ddp_adv+tims_ft",
+    "lr": 5e-05,
+    "epochs": 15
+  },
+  "training_result": {
+    "best_epoch": 9,
+    "best_diagnostic_mrr25": 0.855979898989899,
+    "completed_epochs": 12,
+    "time_budget_exhausted": false,
+    "refit": {
+      "best_epoch": 0,
+      "best_diagnostic_mrr25": null,
+      "completed_epochs": 9,
+      "time_budget_exhausted": false
+    },
+    "final_model_training": "full data, including former validation identities; DO NOT evaluate this model on that holdout"
+  },
+  "source": {
+    "arm_dir": "/media/knight2/claude-data/knight1/trackb_20261207/l2_tims/bundle",
+    "files": {
+      "tb_scorer.pt": "final_model.pt",
+      "tb_config.json": "config.json",
+      "tb_model.py": "model.py",
+      "tb_features.py": "features.py"
+    }
+  },
+  "deploy_checkpoint": "final_model.pt (refit on all identities for best_epoch epochs); its holdout read is the registered read of best_validation_model.pt",
+  "licence_note": "model.py/features.py derive from sanpier/casmi-spectrum-model-v1 (Apache-2.0); weights trained by us on the competition train data"
+}
