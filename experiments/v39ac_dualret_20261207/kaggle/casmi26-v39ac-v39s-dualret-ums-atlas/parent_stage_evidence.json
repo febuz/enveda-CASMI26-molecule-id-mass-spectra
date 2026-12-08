@@ -1,0 +1,28 @@
+{
+  "input_asset_bindings_unchanged": true,
+  "max_abs_score_error": 0.0,
+  "missing_pairs": 0,
+  "missing_value_mismatches": 0,
+  "observed_driver_sha256": "11ba424e32e44022d29aa54452791177e87613a9463f6a0aa34be46d6c847cd5",
+  "paired_candidates": 378182,
+  "parent_csi_prior": {
+    "blend": 0.5,
+    "eligible_unique_smiles": 276605,
+    "fingerprint": "Morgan radius=2 fpSize=4096",
+    "prior_dtype": "float64",
+    "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+    "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+    "seed": 42,
+    "selected_smiles": 25000,
+    "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+    "smoothing_alpha": 1.0,
+    "source": "competition training library refs.parquet",
+    "source_sha256": "58ea66cd66e4c85e37fea261d7dd10694b931af6ab65486d7e35daca4eafaa91",
+    "status": "computed",
+    "valid_rdkit_molecules": 25000
+  },
+  "parent_source_sha256": "cec8cb82094c4d742bebde16203ccbd8e9c61acb1cd3030bef083ea3a0f07706",
+  "recipe_sha256": "3d411bba28509a7e45dc495ef504204102cd86c46504240fa900a13cf7764c22",
+  "scope": "output_neutral_parent_stage",
+  "status": "PASS"
+}
