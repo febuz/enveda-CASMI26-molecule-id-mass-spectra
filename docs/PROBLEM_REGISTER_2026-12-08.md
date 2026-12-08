@@ -51,7 +51,7 @@
 | C-1 | jnliang scorers (C2/e160) without stated training data or code | inventory | open, **owner decision** | COMPLIANCE_INVENTORY_20261208 | question on the forum or dataset page (owner); F1 without jnliang (owner answer pending) |
 | C-2 | ICEBERG/GLACIER checkpoint provenance | inventory: MassSpecGym checkpoints | open (low risk) | idem | confirm the checkpoint id against the MassSpecGym release |
 | C-3 | the FPNet v7 worker (39fa96df) is not in git | n/a | open | memory note 04-12 | recover the source or document it as not reproducible |
-| C-4 | generation code for every own dataset (host ruling #2063) | **new rule 08-12: a public reproduction notebook per dataset, at creation** | in progress | bus #2103 | first: develuse/casmi26-tb-scorer-l2tims (Claude); every dataset owner does theirs |
+| C-4 | generation code for every own dataset (host ruling #2063) | **new rule 08-12: a public reproduction notebook per dataset, at creation**. Kaggle forbids public notebooks with the competition as a source before the end, so verify mode is competition-free (synthetic spectra against golden scores) | in progress | develuse/casmi26-tb-scorer-l2tims-repro v1 public (7fb1976) | seed bundles get theirs on packaging (Claude); every dataset owner does theirs |
 | C-5 | sanpier stack in at most 1 of 2 finals; does the F1 chassis without sanpier and jnliang count? | question to the owner | open, **owner decision** | bus #2088 | no F1 PREREG or build before the answer |
 
 ## D. Infrastructure
@@ -61,3 +61,4 @@
 | I-2 | L3 "Nonfinite loss" during the A5000 fault | L3 dropped | closed | PREREG 05:14 |
 | I-3 | CatBoost CUDA query size > 1023 (V39bc) | CPU fallback (Gemini) | closed-fixed (Gemini #2087) | shadow_prune_cascade.py:292 |
 | I-4 | fine-tune hung 9 h 10 m (07-12) | fine-tunes now run under `timeout` at 2–2.5× | closed-fixed | jobs tb_l2_s*_tims_w.sh |
+| I-5 | node2 CPU contention starves a DDP rank (epoch 1 took 2,076 s against 94 s quiet) | our M7/E180X paused during DDP; bus request #2108 to keep heavy CPU jobs off node2 | in progress | AUDIT 1f81405 |
