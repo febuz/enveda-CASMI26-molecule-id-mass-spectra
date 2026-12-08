@@ -33,7 +33,8 @@ OVR = dict(width=384, layers=6, heads=6, embedding=256, lr=3e-4, epochs=60, step
 # The holdout split and candidate sets come from the s2_adv work dir, so they are the same for every member.
 OVR.update(json.loads(os.environ.get('TB_L_OVR', '{}')))
 
-r = int(os.environ['LOCAL_RANK']); W = int(os.environ['WORLD_SIZE']); assert W == 2
+r = int(os.environ['LOCAL_RANK']); W = int(os.environ['WORLD_SIZE'])
+assert W == 2 or (W == 1 and os.environ.get('TB_L_SINGLE') == '1'), W   # 08-12: single-GPU runs (A5000 down) need TB_L_SINGLE=1
 cpus = os.environ.get(f'NUMA_CPUS_RANK{r}')
 if cpus:
     s = set()

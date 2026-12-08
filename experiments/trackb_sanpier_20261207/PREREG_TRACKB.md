@@ -486,3 +486,40 @@ yet. As with TB-531-fix, TB-ours is built on TB-531 now and read against TB-531.
 instead of about 200 s, and then rank 1 raised "Nonfinite loss". nvidia-smi now reports the A5000 as "GPU requires
 reset". L3 has no `training_result.json`, so the L3_tims refit stage (`TB_FT_WAIT_REFIT`) is still waiting. The L3_tims
 holdout stage ended at about 23:16 UTC on 07-12 (best epoch diagnostic 0.846). No L3 read is used here.
+
+## Addendum: L3 dropped; ens_l2l and the L2 seed ensemble for TB-ours2 (05:14 UTC 08-12 per date -u), before any of these arms trains or is read
+Owner, 08-12 about 05:05 UTC: use the A5000 and A6000 to the full; prepare and upload everything that may be needed.
+
+**L3 and L3_tims are dropped.**
+* The L3 refit stopped on a hardware fault (A5000 Xid 62/154 "GPU Reset Required" at about 01:03 UTC; rank 1 raised
+  "Nonfinite loss" first, at about 00:23 UTC) and has no refit result.
+* On the kit set L3 reads below L2 (ALL 0.752 vs 0.762, T 0.814 vs 0.824). The L3_tims holdout diagnostic is 0.846,
+  below L2_tims's 0.856.
+* The waiting L3_tims refit (lane 0b) and the waiting L3_tims read (gpu1 lane) are stopped. No L3 read enters any
+  decision.
+
+**New arms** (s2_adv split and candidate sets; reads with tb_eval_strata.py, extended read; noise band n_L as registered):
+1. **ens_l2l** = z-mean of L2_tims and L_tims (best_validation_model.pt of each, each with its own config). This needs no
+   training, and the read takes about an hour.
+2. **L2_s2** = L2 (width 512, 8 layers, 8 heads, embedding 256) with training seed 20261123, on ONE GPU (the A6000; the
+   A5000 is down). The same global batch as L2 (384 = 1 × 384 instead of 2 × 192) via `TB_L_SINGLE=1` in
+   tb_train_ddp.py; everything else as L2. It is a seed member, not a replication of L2.
+3. **L2_s2_tims** = L2_s2 fine-tuned on timsTOF test-adduct spectra (tb_finetune.py, as l2_tims).
+4. **ens_l2tims** = z-mean of L2_tims and L2_s2_tims.
+
+**Rules:**
+* An ensemble replaces the TB-ours scorer (L2_tims) only if it beats L2_tims by more than n_L on T and on ALL. If both
+  ensembles pass, the one that beats the other by more than n_L on T and on ALL wins. Otherwise the one with the higher
+  ALL wins.
+* Deployment needs a change to K9 so that the second-scorer slot scores two bundles and z-means them, as in the read.
+  That change is written only if an ensemble passes, and it gets its own exact-SHA review.
+* TB-ours2 is read against TB-ours (TB-531-ours-l2tims) at ±0.005. The last useful read stays 10-12 06:00 UTC.
+
+**Priors:** ens_l2l − L2_tims on ALL −0.01 to +0.01 (L_tims is clearly weaker); ens_l2tims − L2_tims on ALL 0 to +0.02
+(ens_ltims gave +0.015 over L_tims).
+
+**Not done, with reasons.** In-run training in TB-531 takes about 14 minutes: Engine 2 rankers 621 s (fit plus features),
+APRIOR 99 s, NPX 80 s, Engine 1 27 s. That is about 3% of a 9-hour run; most of the run is inference on the hidden
+molecules. Freezing these fits is CPU work. Each frozen model would be an uploaded intermediate artefact that needs its
+generation code (host ruling #2063), an inventory entry and a new review. It is parked until the TB-base v2 rerun time
+(submitted 22:57 UTC 07-12) shows whether runtime is binding.
