@@ -69,3 +69,24 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
       can only be read on the public board, against TB-531 (±0.005).
     * The full output download on node2 stopped at its 30-minute limit, so the key files (log, receipts, audits,
       submission) were fetched separately into ``trackb_20261207/kernel_out/tb531fix_v1``.
+
+* *TB-ours scorer decided at the cut-off (L2_tims); parent TB-531; node2 A5000 needs a reset* (Claude, 03:55 UTC per date
+  -u).
+
+  * **Scorer.** All three registered cut-off candidates had complete reads. On the extended read L2_tims − L_tims is T
+    +0.028, ALL +0.039, and ens_ltims − L_tims is T +0.013, ALL +0.015. Both pass, and the registered text did not order
+    them. The tie-break recorded in the PREREG (L2_tims − ens_ltims T +0.015, ALL +0.024) makes **L2_tims** the deploy
+    scorer. Train/val gap 15.3% (L_tims 13.1%). Section "Results at the deploy-scorer cut-off" in PREREG_TRACKB.md, commit
+    96ffadb.
+  * **Runtime.** On the node2 A6000 under heavy load, encode_spectra costs 1.97 ms per spectrum for the v80-size model,
+    5.01 ms for L_tims and 5.32 ms for L2_tims. Estimated extra time on the hidden test: at most about 5 minutes over v80.
+  * **Artefact.** develuse/casmi26-tb-scorer-l2tims (private) was created at 03:49 UTC; manifest sha 40eee411, scorer sha
+    9152c751. The smoke test on node2 passed (10 molecules, 100 rows, all neural_ok, finite scores; training
+    identities, so no quality read).
+  * **Builder.** `build_tb_ours.py --parent 531` (commit f7ba384); the default parent gives a byte-identical ltims
+    build. The TB-531-ours-l2tims build waits for 06:00Z, as registered. It needs its own exact-SHA review, plus an
+    inventory entry for the new dataset from Codex or the owner.
+  * **node2 GPUs.** The L3 refit stopped at about 00:23 UTC: epoch 17 took 1,692 s, then rank 1 raised "Nonfinite loss".
+    nvidia-smi now reports the A5000 as "GPU requires reset", which needs the owner (BMC). The L3_tims refit stage is
+    still waiting for L3's training_result.json on the A6000, holding 2.5 GB with the GPU idle. TB-ours2 (L3) cannot
+    proceed until the A5000 is reset.
