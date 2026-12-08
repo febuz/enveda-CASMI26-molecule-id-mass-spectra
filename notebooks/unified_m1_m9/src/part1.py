@@ -162,8 +162,13 @@ MODULES: Dict[str, Module] = {}
 def register(mod: Module): MODULES[mod.name] = mod; return mod
 
 PROTON = 1.007276466622; H_ATOM = 1.00782503223; ELECTRON = 0.000548579909
-ADDUCTS = {"[M+H]+": (PROTON, +1), "[M+Na]+": (22.98921677, +1), "[M+K]+": (38.9631579, +1),
-           "[M+NH4]+": (18.033823, +1), "[M-H]-": (-PROTON, -1), "[M+Cl]-": (34.969402 + ELECTRON, -1)}
+# The ten competition spellings (datamodel v1, one table for the whole pipeline). An unknown adduct is an error,
+# never a +-proton fallback: merge_query drops such rows and the loader counts them.
+H2O = 18.010564684
+ADDUCTS = {"[M+H]+": (PROTON, +1), "[M+NH4]+": (18.033823, +1), "[M-H2O+H]+": (PROTON - H2O, +1),
+           "[M-2H2O+H]+": (PROTON - 2 * H2O, +1), "[M+Na]+": (22.989218, +1), "[M+K]+": (38.963158, +1),
+           "[M-H]-": (-PROTON, -1), "[M-H2O-H]-": (-PROTON - H2O, -1), "[M+CH2O2-H]-": (44.998201, -1),
+           "[M+Cl]-": (34.969402, -1)}
 def neutral_mass(precursor_mz, adduct): return precursor_mz - ADDUCTS[adduct][0]
 def polarity(adduct): return ADDUCTS[adduct][1]
 def ppm(a, b): return 1e6 * (a - b) / b

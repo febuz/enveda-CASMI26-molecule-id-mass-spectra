@@ -50,6 +50,13 @@ def test_units():
     assert I("CC(C)=O")[0] == I("CC(O)=C")[0], "keto/enol must share a metric_key"
     assert I("not a smiles") is None
     k = R("Cn1cnc2c1c(=O)n(C)c(=O)n2C"); assert abs(ns["MOL"][k]["mass"] - 194.080376) < 1e-4 and ns["MOL"][k]["formula"] == "C8H10N4O2"   # caffeine
+    # adducts: the ten competition spellings with the datamodel-v1 deltas (tolerance 3e-6 Da), no other spelling
+    DM = {"[M+H]+": 1.007276, "[M+NH4]+": 18.033823, "[M-H2O+H]+": -17.003289, "[M-2H2O+H]+": -35.013854,
+          "[M+Na]+": 22.989218, "[M+K]+": 38.963158, "[M-H]-": -1.007276, "[M-H2O-H]-": -19.017841,
+          "[M+CH2O2-H]-": 44.998201, "[M+Cl]-": 34.969402}
+    assert set(ns["ADDUCTS"]) == set(DM), sorted(set(ns["ADDUCTS"]) ^ set(DM))
+    assert all(abs(ns["ADDUCTS"][a][0] - d) < 3e-6 for a, d in DM.items())
+    assert abs(ns["neutral_mass"](195.087652, "[M+H]+") - 194.080376) < 1e-5     # caffeine [M+H]+
     assert ns["descriptors"](k).shape == (10,) and ns["fp_matrix"]([k]).dtype.name == "uint16"
     # M6: protonation plausibility on real molecules (amine-containing vs hydrocarbon in positive mode)
     hexane = R("CCCCCC"); assert ns["conformer_stats"](hexane).shape == (8,)
