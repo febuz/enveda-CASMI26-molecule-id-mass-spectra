@@ -49,6 +49,54 @@ from typing import Optional, Dict, List, Tuple, Callable
 import numpy as np, pandas as pd
 from scipy import sparse
 
+# ---- cell harness. build.py wraps every later code cell in `with CELL(n, title):`. Each cell prints a header, its intermediate output
+#      (CELL.note), its time and peak memory, and on failure names the cell and the last good cell (earlier state stays intact: fix and re-run).
+#      Records go to WORK/trace.jsonl and CELL.table(). Debug switches (all off by default):
+#        CASMI_DEBUG=1             small sizes everywhere (queries, folds, budgets) for a fast end-to-end pass
+#        CASMI_STOP_AFTER=N        stop cleanly after cell N (headless runs; interactively just run cells one by one)
+#        CASMI_SKIP_MISSING_OWN=1  debug only: a cell whose own asset is missing is SKIPPED and recorded instead of stopping the run;
+#                                  a run with skipped cells can never write a submission (cell 60)
+DEBUG = os.environ.get("CASMI_DEBUG") == "1"
+STOP_AFTER = int(os.environ.get("CASMI_STOP_AFTER") or 0)
+SKIP_MISSING_OWN = DEBUG and os.environ.get("CASMI_SKIP_MISSING_OWN") == "1"
+class StopNotebook(Exception): pass
+def _short(v, n=160):
+    if isinstance(v, float): v = round(v, 4)
+    if isinstance(v, dict): v = {k: (round(x, 4) if isinstance(x, float) else x) for k, x in v.items()}
+    s = str(v); return s if len(s) <= n else s[: n - 3] + "..."
+def _peak_mb():
+    try:
+        import resource; return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1)
+    except Exception: return None
+class _CellRun:
+    def __init__(self): self.log, self.skipped, self.last_ok, self.stopped, self.n, self.title, self.out = [], [], None, False, None, "", {}
+    def __call__(self, n, title): self.n, self.title = n, title; return self
+    def __enter__(self):
+        if self.stopped: raise StopNotebook(f"run stopped after cell {STOP_AFTER} (CASMI_STOP_AFTER); unset it to continue")
+        self.t0 = time.time(); self.out = {}; print(f"\n== Cell {self.n} | {self.title}", flush=True); return self
+    def note(self, **kv):
+        # structured intermediate output of the running cell (also written to the trace)
+        self.out.update(kv); print("   -> " + "; ".join(f"{k}={_short(v)}" for k, v in kv.items()), flush=True)
+    def __exit__(self, et, ev, tb):
+        dt = round(time.time() - self.t0, 2); rec = dict(cell=self.n, title=self.title, seconds=dt, peak_mb=_peak_mb(), out={k: _short(v, 400) for k, v in self.out.items()})
+        if et is None:
+            rec["status"] = "ok"; self.last_ok = self.n; print(f"   ok {dt:.1f}s, peak {rec['peak_mb']} MB", flush=True)
+        elif SKIP_MISSING_OWN and issubclass(et, FileNotFoundError):
+            rec.update(status="SKIPPED", reason=str(ev)[:300]); self.skipped.append(self.n); print(f"   SKIPPED (debug, own asset missing): {ev}", flush=True)
+        else:
+            rec.update(status="FAILED", error=f"{et.__name__}: {str(ev)[:500]}")
+            print(f"   FAILED in cell {self.n} ({self.title}) after {dt:.1f}s: {et.__name__}: {ev}\n   last good cell: {self.last_ok}. "
+                  f"Earlier state is intact: fix the cause and re-run this cell.", flush=True)
+        self.log.append(rec)
+        try:
+            with open(Path(globals().get("WORK", ".")) / "trace.jsonl", "a") as f: f.write(json.dumps(rec, default=str) + "\n")
+        except OSError: pass
+        if et is None and STOP_AFTER and self.n >= STOP_AFTER:
+            self.stopped = True; raise StopNotebook(f"stopped after cell {self.n} as requested (CASMI_STOP_AFTER={STOP_AFTER})")
+        return rec["status"] == "SKIPPED"
+    def table(self): return pd.DataFrame(self.log)
+CELL = _CellRun()
+
 # ---- runtime bootstrap: Kaggle (inputs attached), Colab or an own machine (inputs fetched once with the Kaggle API, real data only)
 IN_KAGGLE = Path("/kaggle/working").exists(); IN_COLAB = Path("/content").exists() and not IN_KAGGLE
 COMPETITION = "enveda-CASMI26-molecule-id-mass-spectra"
@@ -89,8 +137,11 @@ CFG = dict(
     soft_penalty_weight=1.0, primary_metric="mrr25", target_score=0.70,
     n_dev_queries=int(os.environ.get("CASMI_N_QUERIES", 2000)), max_candidates=200, library_max_identities=None,
     qm_method="GFN2-xTB", qm_min_gap_ev=0.5, qm_max_heavy=60, qm_budget_per_call=2000,   # QM-1: budgeted single points (expensive evidence, top-K style)
-    use_trackb=False, trackb_dir=None, bio_flags="11100", cv_folds=4, inner_folds=3, pinned_rdkit="2026.03.3",
+    use_trackb=False, trackb_dir=None, bio_flags="11100", cv_folds=4, inner_folds=3, pinned_rdkit="2026.03.3", m7_funnel_queries=200,
 )
+if DEBUG:   # small sizes for a fast end-to-end debug pass (explicit environment values still win)
+    CFG.update(n_dev_queries=int(os.environ.get("CASMI_N_QUERIES", 120)), cv_folds=2, inner_folds=2, m7_funnel_queries=40, qm_budget_per_call=200)
+    os.environ.setdefault("CASMI_M9_FIT_QUERIES", "30"); os.environ.setdefault("CASMI_M9_EVAL_QUERIES", "40")
 try:
     import rdkit
     from rdkit import Chem, RDLogger, DataStructs
@@ -102,7 +153,8 @@ except ImportError:
 # The chemical metric is pinned. CASMI_ALLOW_RDKIT_MISMATCH=1 exists for code/unit checks only; such a run may not write a submission (cell 60).
 RDKIT_PINNED_OK = HAVE_RDKIT and rdkit.__version__ == CFG["pinned_rdkit"]
 assert RDKIT_PINNED_OK or os.environ.get("CASMI_ALLOW_RDKIT_MISMATCH") == "1", f"RDKit {getattr(rdkit, '__version__', None)} != pinned {CFG['pinned_rdkit']}"
-print(json.dumps(dict(runtime="kaggle" if IN_KAGGLE else ("colab" if IN_COLAB else "local"), profile=PROFILE, rdkit=getattr(rdkit, "__version__", None), rdkit_pinned_ok=RDKIT_PINNED_OK, input=str(INPUT), work=str(WORK))))
+(WORK / "trace.jsonl").write_text("")                       # one trace per run
+print(json.dumps(dict(debug=DEBUG, stop_after=STOP_AFTER or None, skip_missing_own=SKIP_MISSING_OWN, runtime="kaggle" if IN_KAGGLE else ("colab" if IN_COLAB else "local"), profile=PROFILE, rdkit=getattr(rdkit, "__version__", None), rdkit_pinned_ok=RDKIT_PINNED_OK, input=str(INPUT), work=str(WORK))))
 """)
 
 # ---------------------------------------------------------------- 3
@@ -285,7 +337,7 @@ def run_selftest(mod, fit_pairs, test_pairs, upstream=None):
     ab = mod.ablate(test_pairs); ab.validate(len(test_pairs)); assert ab.names == r1.names and abs(ab.X).sum() == 0
     rep = dict(module=mod.name, n_features=len(r1.names), nnz_frac=round(r1.X.nnz / max(1, r1.X.shape[0] * max(1, r1.X.shape[1])), 3),
                status_counts={Status(k).name: int(v) for k, v in zip(*np.unique(r1.status, return_counts=True))}, real_assets=r1.provenance.get("real_assets", False))
-    SELFTESTS[mod.name] = rep; return rep, r1
+    SELFTESTS[mod.name] = rep; CELL.note(**{f"{mod.name}_selftest": rep}); return rep, r1
 
 # ---- REAL data: queries from train.parquet (grouped by metric identity) and candidate lists from the mass-window catalogue
 def _find(name, required=True):
@@ -343,5 +395,8 @@ def load_real_data():
     return dict(spectra=spectra, pairs=pairs, train=df, input_sha256=dict(train=sha256_file(train_p), catalog=sha256_file(cat_p)))
 
 DATA = load_real_data()
-print(f"real data: {len(DATA['spectra'])} dev queries, {len(DATA['pairs'])} candidate pairs, {len(MOL)} molecules, train rows {len(DATA['train'])}")
+_ls = pd.Series(DATA["pairs"].spec_id).value_counts()
+CELL.note(dev_queries=len(DATA["spectra"]), candidate_pairs=len(DATA["pairs"]), molecules=len(MOL), train_rows=len(DATA["train"]),
+          list_size=dict(median=float(_ls.median()), p95=float(_ls.quantile(0.95)), max=int(_ls.max())),
+          note="dev lists = mass-window catalogue + the truth (forced; for ranker training). Honest recall is measured by M9, cell 45")
 """)

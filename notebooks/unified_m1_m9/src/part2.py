@@ -49,7 +49,9 @@ register(M1Spectral())
 """)
 code(r"""
 # Cell 8: M1 input provenance (the loader is cell 5; the hidden test exists only inside Kaggle's rerun, so test queries use the same merge_query())
-print("M1 inputs:", DATA["input_sha256"], "| queries:", len(SPECTRA), "| mean spectra/query:", round(float(np.mean([r.meta["n_spectra"] for r in SPECTRA.values()])), 2))
+CELL.note(inputs=DATA["input_sha256"], queries=len(SPECTRA), mean_spectra_per_query=round(float(np.mean([r.meta["n_spectra"] for r in SPECTRA.values()])), 2),
+          adducts=dict(collections.Counter(r.adduct for r in SPECTRA.values()).most_common()),
+          collision_energy_known=round(float(np.mean([any(c is not None for c in r.meta.get("ce", [])) for r in SPECTRA.values()])), 3) if SPECTRA else None)
 def spectra_for_test(test_df):
     # Rerun path: test.parquet rows (molecule_id, spectrum_id, adduct, precursor_mz, ms2_mzs, ms2_normalized_intensities) -> one record per molecule_id
     for qid, g in test_df.groupby("molecule_id", sort=True):
@@ -76,9 +78,23 @@ def list_percentile(res, pairs):
             if len(t) != 1 or D[ix, j].std() == 0: continue
             ps.append((D[ix, j] < D[t[0], j]).mean() + 0.5 * ((D[ix, j] == D[t[0], j]).sum() - 1) / len(ix))
         out[n] = round(float(np.mean(ps)), 3) if ps else None
-    return out
+    CELL.note(**{f"{res.module}_signal": out}); return out
 SPLIT = holdout_split(DATA["pairs"])
-rep, r = run_selftest(MODULES["M1"], *SPLIT); print(rep); print("signal:", list_percentile(r, SPLIT[1]))
+CELL.note(split=dict(fit_queries=len(SPLIT[0].spectra()), test_queries=len(SPLIT[1].spectra()), fit_pairs=len(SPLIT[0]), test_pairs=len(SPLIT[1])))
+rep, r = run_selftest(MODULES["M1"], *SPLIT); list_percentile(r, SPLIT[1])
+
+def peek_query(qid, pairs=None, top_peaks=8):
+    # debug view of one query: spectrum, adduct chemistry, candidate list and where the truth sits by mass error
+    rec = SPECTRA[qid]; nm = neutral_mass(rec.precursor_mz, rec.adduct); mz, it = preprocess(rec); o = np.argsort(-it)[:top_peaks]
+    out = dict(query=qid, adduct=rec.adduct, precursor_mz=round(rec.precursor_mz, 5), neutral_mass=round(nm, 5), n_spectra=rec.meta.get("n_spectra"),
+               collision_energy=rec.meta.get("ce"), top_peaks=[(round(float(mz[i]), 4), round(float(it[i]), 3)) for i in o])
+    pairs = pairs if pairs is not None else DATA["pairs"]; ix = np.where(pairs.spec_id == qid)[0]
+    if len(ix):
+        keys = pairs.mol_key[ix]; err = np.array([abs(ppm(MOL[k]["mass"], nm)) for k in keys]); t = pairs.truth_key[ix[0]] if pairs.truth_key is not None else None
+        out.update(n_candidates=len(ix), truth=t, truth_formula=MOL[t]["formula"] if t in MOL else None,
+                   truth_rank_by_ppm=int((err < err[list(keys).index(t)]).sum() + 1) if t in set(keys) else None)
+    for k, v in out.items(): print(f"   {k}: {v}")
+    return out
 """)
 
 # =============================================================== M2 (10-13)
@@ -128,7 +144,7 @@ def build_library(train_df, max_identities=None):
         keys.append(k); pols.append(p); rows.append(sparse.csr_matrix(v / nz)); fps.append(fp_counts(k))
     return Library(np.array(keys, object), np.array(pols, np.int8), sparse.vstack(rows).tocsr(), (sparse.vstack(fps) > 0).astype(np.float32).tocsr())
 t0 = time.time(); LIB = build_library(DATA["train"], CFG["library_max_identities"])
-print(f"library: {LIB.V.shape[0]} identity-polarity vectors, {LIB.V.nnz} nnz, {time.time()-t0:.0f}s")
+CELL.note(library_vectors=LIB.V.shape[0], identities=len(set(LIB.keys.tolist())), nnz=LIB.V.nnz, seconds=round(time.time() - t0, 1))
 
 DEV_KEYS = frozenset(DATA["pairs"].truth_key.tolist())
 def exclusion_for(fit_pairs):
@@ -152,7 +168,7 @@ def get_neighbours(qid, exclude, k=None):
 code(r"""
 # Cell 13: M2 self-test on a real molecule-grouped split (sparse uint16 CSR check)
 fpm = fp_matrix(list(MOL)[:5]); assert sparse.issparse(fpm) and fpm.dtype == np.uint16
-rep, r = run_selftest(MODULES["M2"], *SPLIT); print(rep)
+rep, r = run_selftest(MODULES["M2"], *SPLIT)
 """)
 
 # =============================================================== M3 (14-17)
@@ -197,7 +213,7 @@ print("M3 NP records with kingdom evidence:", load_np_kingdoms())
 """)
 code(r"""
 # Cell 17: M3 self-test (real split; neighbours of held-out identities never include held-out identities)
-rep, r = run_selftest(MODULES["M3"], *SPLIT); print(rep); print("signal:", list_percentile(r, SPLIT[1]))
+rep, r = run_selftest(MODULES["M3"], *SPLIT); list_percentile(r, SPLIT[1])
 """)
 
 # =============================================================== M4 (18-21)
@@ -257,7 +273,7 @@ for _b in ("dreams", "ultrams", "fpnet"):
 """)
 code(r"""
 # Cell 21: M4 self-test
-rep, r = run_selftest(MODULES["M4"], *SPLIT); print(rep); print("signal:", list_percentile(r, SPLIT[1]))
+rep, r = run_selftest(MODULES["M4"], *SPLIT); list_percentile(r, SPLIT[1])
 """)
 
 # =============================================================== M5 (22-25)
@@ -316,7 +332,7 @@ except PermissionError as e:
 code(r"""
 # Cell 25: M5 self-test
 if DATA:
-    rep, r = run_selftest(MODULES["M5"], *SPLIT); print(rep); print("signal:", list_percentile(r, SPLIT[1]))
+    rep, r = run_selftest(MODULES["M5"], *SPLIT); list_percentile(r, SPLIT[1])
 """)
 
 # =============================================================== M6 (26-29)
@@ -403,5 +419,5 @@ print("GFN2-xTB (tblite):", "available" if QUANTUM_AVAILABLE else "absent -> QM-
 code(r"""
 # Cell 29: M6 self-test
 if DATA:
-    rep, r = run_selftest(MODULES["M6"], *SPLIT); print(rep); print("signal:", {k: v for k, v in list_percentile(r, SPLIT[1]).items() if k in ("adduct_ok", "conf_entropy", "mmff_spread")})
+    rep, r = run_selftest(MODULES["M6"], *SPLIT); print("signal:", {k: v for k, v in list_percentile(r, SPLIT[1]).items() if k in ("adduct_ok", "conf_entropy", "mmff_spread")})
 """)

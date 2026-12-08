@@ -255,7 +255,7 @@ def upstream_for(pairs, fit_pairs=None):
 
 M7_FUNNEL = {}
 if DATA:
-    up = upstream_for(SPLIT[1], SPLIT[0]); rep, r = run_selftest(MODULES["M7"], *SPLIT, upstream=up); print(rep)
+    up = upstream_for(SPLIT[1], SPLIT[0]); rep, r = run_selftest(MODULES["M7"], *SPLIT, upstream=up)
     # population A: retrieved catalogue lists of the held-out queries (truth known)
     M7_FUNNEL["retrieved"] = funnel(SPLIT[1], up, "retrieved catalogue candidates (held-out dev queries)")
     # population B: ONLY the newly generated structures for a subset of held-out queries (never mixed with A)
@@ -264,7 +264,7 @@ if DATA:
     gi = np.array([(s_, k_) not in orig for s_, k_ in zip(ex.spec_id.tolist(), ex.mol_key.tolist())])
     if gi.any():
         gp = ex.take(np.where(gi)[0]); M7_FUNNEL["generated"] = funnel(gp, upstream_for(gp, SPLIT[0]), "generated candidates only")
-    for k_, v_ in M7_FUNNEL.items(): print(k_, {x: v_[x] for x in ("N0", "N7", "F", "U", "reduction_pct", "reduction_range_pct", "truth_retained", "truth_pairs") if x in v_})
+    for k_, v_ in M7_FUNNEL.items(): CELL.note(**{f"funnel_{k_}": {x: v_[x] for x in ("N0", "N7", "F", "U", "reduction_pct", "reduction_range_pct", "truth_retained", "truth_pairs") if x in v_}})
     (WORK / "m7_funnel.json").write_text(json.dumps(M7_FUNNEL, indent=1, default=str))
 # generator check on real molecules: a methylation of 4-(hydroxymethyl)phenol must be recoverable from its mass
 _seed = register_molecule("Oc1ccc(CO)cc1"); _want = register_molecule("COc1ccc(CO)cc1")
@@ -338,15 +338,15 @@ class M8AnalogSupport(Module):
             F[i] = [float((w * T).sum() / w.sum()), float(T.max()), rule, len(idx), float(sims[0])]
         return make_result(self.name, F, self._names, real_assets=True)
 register(M8AnalogSupport())
-_t = time.time(); RULES, _top = mine_rules(exclude=DEV_KEYS); print(f"{len(RULES)} biotransformation rules mined in {time.time()-_t:.0f}s; most frequent:", _top[:5])
+_t = time.time(); RULES, _top = mine_rules(exclude=DEV_KEYS); CELL.note(rules_mined=len(RULES), seconds=round(time.time() - _t, 1), most_frequent=_top[:5])
 """)
 code(r"""
 # Cell 41: M8 self-test + leakage guard (neighbours of test queries never contain test identities, nor the query itself)
-rep, r = run_selftest(MODULES["M8"], *SPLIT); print(rep); print("signal:", list_percentile(r, SPLIT[1]))
+rep, r = run_selftest(MODULES["M8"], *SPLIT); list_percentile(r, SPLIT[1])
 _ex = exclusion_for(SPLIT[0]); _test_truth = set(SPLIT[1].truth_key.tolist())
 for _q in SPLIT[1].spectra()[:25]:
     _idx, _ = get_neighbours(_q, _ex); _nk = set(LIB.keys[_idx].tolist()); assert not (_nk & _test_truth), "held-out identity leaked into neighbours"; assert _q not in _nk
-print("neighbour leakage check passed on", min(25, len(SPLIT[1].spectra())), "held-out queries")
+CELL.note(neighbour_leakage_check="passed", queries_checked=min(25, len(SPLIT[1].spectra())))
 """)
 
 # =============================================================== M9 (42-45)
@@ -707,14 +707,26 @@ def m9_recall(m9, test_pairs, n_queries=None, blind=False):
 
 M9_RECALL = {}
 if DATA:
-    _t = time.time(); M9_FIT = copy.deepcopy(MODULES["M9"]).fit(SPLIT[0]); print("M9 fit:", M9_FIT.fit_report, f"{time.time()-_t:.0f}s")
+    _t = time.time(); M9_FIT = copy.deepcopy(MODULES["M9"]).fit(SPLIT[0]); CELL.note(m9_fit=M9_FIT.fit_report, seconds=round(time.time() - _t, 1))
     for _blind in (False, True):
-        _r = m9_recall(M9_FIT, SPLIT[1], CFG["m9_eval_queries"], blind=_blind); M9_RECALL["D2" if _blind else "D1"] = _r; print(json.dumps(_r))
+        _r = m9_recall(M9_FIT, SPLIT[1], CFG["m9_eval_queries"], blind=_blind); M9_RECALL["D2" if _blind else "D1"] = _r
+        CELL.note(**{("D2" if _blind else "D1"): {x: _r.get(x) for x in ("formula_recall", "channel_recall", "channel_unique", "recall_at", "within_list_mrr25", "union_size")}})
     M9_RECALL["note"] = "D3 (scaffold hold-out) not implemented yet; numbers are measurements on held-out dev identities, not forecasts"
     (WORK / "m9_recall.json").write_text(json.dumps(M9_RECALL, indent=1, default=str))
     _r1 = M9_FIT.transform(SPLIT[1]); _r2 = M9_FIT.transform(SPLIT[1]); _r1.validate(len(SPLIT[1])); assert (_r1.X != _r2.X).nnz == 0, "M9 non-deterministic"
     SELFTESTS["M9"] = dict(module="M9", n_features=len(_r1.names), status_counts={Status(k).name: int(v) for k, v in zip(*np.unique(_r1.status, return_counts=True))}, real_assets=True)
-    print("M9 export features, signal:", list_percentile(_r1, SPLIT[1]))
+    list_percentile(_r1, SPLIT[1])
+
+def m9_peek(qid, m9=None, blind=False, top=10):
+    # debug view of M9 for one query: formula ranking, channel sizes, where the truth is, and the natural-order top of the list
+    m9 = m9 or M9_FIT; t = dict(zip(SPLIT[1].spec_id.tolist(), SPLIT[1].truth_key.tolist())).get(qid) if DATA else None
+    c = m9.context(qid, frozenset([t]) if (blind and t) else frozenset()); fr = sorted(c["frank"], key=c["frank"].get)[:5]
+    out = dict(query=qid, top_formulas=[formula_str(f) for f in fr], truth=t, truth_formula_rank=(c["frank"].get(fkey(t), -2) + 1) if t else None,
+               channels={ch: len(c["channels"][ch]) for ch in M9_CH}, union=len(c["union"]), list_len=len(c["keys"]),
+               truth_rank_natural=(c["natural_pos"].get(t, -2) + 1) if t else None, truth_rank_score=(c["score_pos"].get(t, -2) + 1) if t else None,
+               top=[(k, MOL[k]["formula"], [ch for ch in M9_CH if k in c["ranks"][ch]]) for k in c["keys"][:top]])
+    for k, v in out.items(): print(f"   {k}: {v}")
+    return out
 # real-molecule check that needs no data: caffeine's formula is enumerated and survives the filters
 _v = enumerate_formulas(194.080376, 5.0); assert (8, 10, 4, 2, 0, 0, 0, 0, 0, 0) in {tuple(int(x) for x in r) for r in _v}, "caffeine formula lost"
 """)

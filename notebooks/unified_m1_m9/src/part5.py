@@ -107,7 +107,7 @@ if DATA:
     LEAK["max_abs_feature_label_corr"] = round(float(np.nanmax(cors)), 3); assert LEAK["max_abs_feature_label_corr"] < 0.98, "a feature equals the label"
     st_all = np.concatenate([f[3].status for f in FOLDS]); LEAK["truth_hard_fail_fraction"] = float(((st_all == int(Status.HARD_FAIL)) & (y == 1)).sum() / max(y.sum(), 1))
     assert LEAK["truth_hard_fail_fraction"] == 0.0, "true molecule marked HARD_FAIL: a hard rule is too strict"
-    print(json.dumps(LEAK, indent=1))
+    CELL.note(**{k: v for k, v in LEAK.items()})
 """)
 code(r"""
 # Cell 58: ablation (full / drop-one / only-one / no-status), paired-bootstrap gain per module, 0.70 target check
@@ -139,7 +139,7 @@ if DATA:
     full = float(ABL.loc[ABL.variant == "full", CFG["primary_metric"]].iloc[0])
     TARGET = dict(metric=CFG["primary_metric"], target=CFG["target_score"], measured=full, scope=SCOPE,
                   verdict="NOT_PROVEN" if full < CFG["target_score"] else "MET_ON_DEV_MOLECULE_SPLIT_ONLY (leaderboard not asserted)")
-    print(TARGET)
+    CELL.note(target=TARGET)
     print("NOTE: dev molecule-split CV on a sample of train identities with mass-window candidate lists; MRR@25 is the competition metric (datamodel v1). Not a leaderboard score.")
 """)
 
@@ -214,11 +214,12 @@ if "M9" in fitted and MODULES["M9"].defined:
     _mp = m9_pairs(fitted["M9"], _qs, _truth); _fm = transform_modules(fitted, _mp); _ev = evaluate(apply_status(model.predict(_fm.dense()), _fm), _mp)
     _cond = evaluate(apply_status(model.predict(dev_te.dense()), dev_te), SPLIT[1]); _cond = _cond[_cond.spec_id.isin(_qs)]
     M9_E2E = dict(queries=len(_qs), end_to_end=summarize(_ev), mrr25_over_all_queries=round(float(_ev.mrr25.sum() / max(len(_qs), 1)), 4),   # empty lists count as 0 truth_in_m9_list=round(float(_mp.label.reshape(-1).sum() / max(len(_qs), 1)), 4),
-                  conditional_forced_truth=summarize(_cond)); print("M9 end-to-end dev:", M9_E2E)
+                  conditional_forced_truth=summarize(_cond)); CELL.note(m9_end_to_end=M9_E2E)
 # 2) hidden-test submission: only inside the rerun (test.parquet present), with the pinned RDKit, and only when explicitly enabled
 test_p = _find("test.parquet", required=False)
 if os.environ.get("CASMI_WRITE_SUBMISSION") == "1":
     assert test_p is not None, "CASMI_WRITE_SUBMISSION=1 but no test.parquet"; assert RDKIT_PINNED_OK, "refusing to write a submission with an unpinned RDKit"
+    assert not CELL.skipped and not DEBUG, f"refusing to write a submission from a debug run / with skipped cells {CELL.skipped}"
     full = DATA["pairs"]; model, fitted = fit_final(full); tp = build_test_pairs(pd.read_parquet(test_p), fitted.get("M9") if MODULES["M9"].defined else None); te = transform_modules(fitted, tp)
     sub = to_submission(final_rank(model.predict(te.dense()), te)); sub_path = WORK / "submission.csv"; sub.to_csv(sub_path, index=False)
     outputs.update(submission=str(sub_path), submission_sha256=sha256_file(sub_path), submission_rows=len(sub), test_sha256=sha256_file(test_p))
@@ -234,9 +235,11 @@ audit = dict(schema=2, run_id=LOGGER.run_id, profile=PROFILE, scope=SCOPE, metri
     env=dict(python=sys.version.split()[0], numpy=np.__version__, lightgbm=(lgb.__version__ if HAVE_LGB else None), mlflow=(mlflow.__version__ if HAVE_MLFLOW else None), cuda_devices=N_CUDA),
     cfg_sha256=hashlib.sha256(json.dumps(CFG, sort_keys=True, default=str).encode()).hexdigest(), inputs=DATA["input_sha256"],
     modules={n: dict(defined=MODULES[n].defined, n_features=len(MODULES[n].feature_names()), selftest=SELFTESTS.get(n)) for n in active_modules()},
-    definitions=DEFINITIONS, m7_funnel=M7_FUNNEL, m9_recall=M9_RECALL, m9_end_to_end=M9_E2E, leakage=LEAK, ablation=ABL.to_dict("records"), module_gain=GAIN.to_dict("records"), target=TARGET,
+    debug=DEBUG, skipped_cells=CELL.skipped, cell_trace=CELL.log, definitions=DEFINITIONS, m7_funnel=M7_FUNNEL, m9_recall=M9_RECALL, m9_end_to_end=M9_E2E, leakage=LEAK, ablation=ABL.to_dict("records"), module_gain=GAIN.to_dict("records"), target=TARGET,
     untested=UNTESTED, pending_modules=[n for n in MODULES if not MODULES[n].defined], outputs=outputs)
 (WORK / "audit.json").write_text(json.dumps(audit, indent=1, default=str))
 LOGGER.log(params=dict(final="written"), artifacts=[dev_path, WORK / "audit.json", WORK / "source_policy_report.json"]); LOGGER.close()
-print(json.dumps(dict(outputs=outputs, pending=audit["pending_modules"], target=TARGET["verdict"], scope=SCOPE), indent=1))
+CELL.table().to_csv(WORK / "cell_trace.csv", index=False)
+CELL.note(outputs=outputs, pending=audit["pending_modules"], target=TARGET["verdict"], scope=SCOPE, skipped_cells=CELL.skipped,
+          slowest_cells=CELL.table().nlargest(5, "seconds")[["cell", "title", "seconds"]].values.tolist())
 """)

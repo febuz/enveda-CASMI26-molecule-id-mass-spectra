@@ -145,8 +145,8 @@ if DATA:
     tr_p, te_p = SPLIT; t0 = time.time(); tr_fm, te_fm = build_fold(tr_p, te_p)
     D = te_fm.dense(); assert np.isfinite(D).all() and D.shape == (len(te_p), len(te_fm.names)); assert tr_fm.X.shape[1] == te_fm.X.shape[1]
     tr2, te2 = build_fold(tr_p, te_p); assert (te2.X != te_fm.X).nnz == 0 and (tr2.X != tr_fm.X).nnz == 0, "feature pipeline not deterministic"
-    print(f"features: train {tr_fm.X.shape}, test {te_fm.X.shape}, sparse nnz {te_fm.X.nnz}, {time.time()-t0:.1f}s")
-    print({m: len(c) for m, c in te_fm.module_cols.items()}); print("pending modules contribute 0 columns:", [m for m, c in te_fm.module_cols.items() if not c])
+    CELL.note(train_features=tr_fm.X.shape, test_features=te_fm.X.shape, nnz=te_fm.X.nnz, seconds=round(time.time() - t0, 1),
+              columns_per_module={m: len(c) for m, c in te_fm.module_cols.items()}, zero_column_modules=[m for m, c in te_fm.module_cols.items() if not c])
 """)
 
 # =============================================================== Fusion 50-53

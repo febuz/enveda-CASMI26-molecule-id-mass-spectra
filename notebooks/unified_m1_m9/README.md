@@ -18,6 +18,22 @@ Env: `CASMI_PROFILE` (`own_only`|`trackb_public`), `CASMI_N_QUERIES` (dev querie
 Ranking unit = query (`molecule_id`); identity = `metric_key` (RemoveStereochemistry -> canonical tautomer -> InChIKey[:14]); metric = **MRR@25**;
 submission = `molecule_id` + up to 25 SMILES joined by `;`, unique per `metric_key`; molecule-split everywhere (held-out identities masked from the library, ridge, neighbours and rules).
 
+## Debugging cell by cell
+Every code cell from 3 on runs inside the harness of cell 2 (`with CELL(n, title):`, added by `src/build.py`; the cell body is only indented).
+Per cell you get a header, structured intermediate output (`-> key=value`), the time and peak memory, and on failure the cell number, the error and the last good cell.
+Earlier state stays intact, so in Jupyter/Colab you fix the cause and re-run only that cell. Every record also goes to `WORK/trace.jsonl`, `WORK/cell_trace.csv` and `audit.json`.
+
+| switch | effect |
+|---|---|
+| `CASMI_DEBUG=1` | small sizes everywhere (120 queries, 2 folds, small QM/M7/M9 budgets) for a fast end-to-end pass |
+| `CASMI_STOP_AFTER=N` | stop cleanly after cell N |
+| `CASMI_SKIP_MISSING_OWN=1` | debug only: a cell whose own asset is missing is SKIPPED and recorded instead of stopping; such a run never writes a submission |
+
+Headless runner (same cells, one namespace): `python src/run_cells.py --list`, `python -i src/run_cells.py --to 45 --debug` (then inspect the state),
+`python src/run_cells.py --debug --skip-missing-own`, `--pdb` for a post-mortem in the failing cell.
+Inspection helpers: `peek_query(qid)` (cell 9: spectrum, adduct, list, truth position by mass error), `m9_peek(qid)` (cell 45: formula ranking, channels,
+truth rank in natural and score order, top of the list), `CELL.table()` (all cell records so far).
+
 ## M7: seven frameworks and the reduction funnel
 Chemical, physical, quantum-mechanical, electronic-structure, stoichiometric, stability/energy, spectral consistency. Each concrete test has one rule ID in one framework; only applicable hard FAILs remove candidates; missing evidence is UNKNOWN or NOT_APPLICABLE. Cell 37 reports per population (retrieved lists and generated candidates, never mixed): N0, sequential Nj with conditional survival, union F = N0 - N7, unresolved U, R = 100(1 - N7/N0)% with the range [F/N0, (F+U)/N0], order dependence and 1/k (Shapley) attribution, plus truth retention. Written to `m7_funnel.json` and `audit.json`. No reduction percentage exists until that cell has run on real data.
 

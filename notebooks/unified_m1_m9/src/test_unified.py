@@ -10,9 +10,8 @@ HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import nbformat
 
 def cells():
-    out = []
-    for p in ("part1", "part2", "part3", "part4", "part5"): out += importlib.import_module(p).CELLS
-    return out
+    from cells import notebook_cells
+    return notebook_cells()                 # exactly what the notebook contains (harness-wrapped)
 
 def test_structure():
     cs = cells(); assert len(cs) == 60, len(cs)
@@ -21,7 +20,10 @@ def test_structure():
     nb = nbformat.read(HERE.parent / "casmi26_unified_m1_m9.ipynb", 4); nbformat.validate(nb); assert len(nb.cells) == 60
     assert all(not c.get("outputs") for c in nb.cells if c.cell_type == "code"), "notebook must be committed without outputs"
     txt = "\n".join(s for _, s in cs).lower(); assert "def build_synthetic" not in txt and "data_mode" not in txt
-    print("structure ok: 60 cells, all compile, no synthetic code path")
+    for i, (k, s) in enumerate(cs, 1):
+        if k == "code" and i >= 3: assert s.splitlines()[0].startswith(f"# Cell {i}:") and s.splitlines()[1].startswith(f"with CELL({i}, "), i
+    assert [c.source for c in nb.cells] == [s for _, s in cs], "notebook is stale: run build.py"
+    print("structure ok: 60 cells, all compile, every code cell from 3 on runs in the harness, no synthetic code path")
 
 def test_fail_fast():
     from nbclient import NotebookClient
@@ -115,6 +117,19 @@ def test_units():
     ft = ns["M9CandidateEnergy"].formula_tier; assert [ft(None), ft(0), ft(1), ft(2), ft(3), ft(9), ft(10)] == [3, 0, 1, 1, 2, 2, 3], "natural order: formula tiers"
     assert ns["CFG"]["m9_order"] == "natural"
     assert ns["MODULES"]["M9"].defined and ns["MODULES"]["M9"].feature_names() == ns["EXPORT_FEATS"] and "M8" in ns["DEFINITIONS"]
+    # cell harness: success, failure and (debug only) skip are recorded; a failure re-raises and names the cell
+    C = ns["CELL"]; n0 = len(C.log)
+    with C(901, "harness ok"): C.note(x=1)
+    try:
+        with C(902, "harness fail"): raise ValueError("boom")
+        raise AssertionError("failure was swallowed")
+    except ValueError: pass
+    try:
+        with C(903, "missing own asset"): raise FileNotFoundError("own asset")
+        raise AssertionError("missing asset must stop a normal run")
+    except FileNotFoundError: pass
+    assert [r["status"] for r in C.log[n0:]] == ["ok", "FAILED", "FAILED"] and C.log[n0]["out"] == {"x": "1"} and not C.skipped
+    del C.log[n0:]
     # slots and hot-swap contract
     p = ns["PendingModule"]("M9", "pending"); r = p.transform(type("P", (), {"__len__": lambda s: 7})()); assert r.X.shape == (7, 0) and set(r.status.tolist()) == {0}
     # profile gate (own_only default)
