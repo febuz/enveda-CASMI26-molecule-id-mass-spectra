@@ -514,3 +514,27 @@ V39ag line after the A5000 run (Claude; times from date -u, commit times or the 
       (97 columns) does not include the label-derived ``truth_*`` columns. Fixed in v2: the truth channel now comes
       from view_truths_v2.
     * B: ``develuse/casmi26-h2o-sparkling-water-reranker``, version 1.
+* **V39ah research notebook rebuilt per the registered shift criterion** (PREREG addendum 18:15; written 19:55Z).
+
+  * Build: ``build_fx_research.py --exclude <the 6 registered> + rep_hit_fraction, rep_support_mean,
+    rep_supported_molecule_fraction, rep_unique_coverage, rep_weighted_evidence --degenerate '' --class3-fix --tag v39ah``.
+  * Result: nb 1fb0a52c, 29 cells, 73 features. A cell-by-cell diff against the registered b31637f6 shows exactly one
+    changed line, the ``EXCLUDE`` list (+5 ``rep_*``). The 4 margins stay in: ``--degenerate ''``, as in
+    b31637f6. They have a registered visible-test artifact cause.
+  * A rebuild with the default ``--degenerate`` would have dropped the margins. That build was caught by the diff and
+    not kept.
+  * Not pushed.
+
+* **Shift table for pop / parent_pop / pc_pop / grp_dmax_max: not yet computed.** The inputs of the 18:13Z
+  ``rep_*`` table were all on node2 claude-data, which died at 19:01:38 UTC: the e5full r3_p00 copy, the ports_test
+  work outputs, and the V39aa v2 ``e5_dump.parquet``. They can be rebuilt from Kaggle sources: the
+  ``develuse/casmi26-e5full-foldsafe`` dataset, the V39aa v2 kernel output, and ``develuse/casmi26-own-prior-fast``.
+  V39ah does not train before this table is in the AUDIT.
+* **node2 at 19:55:08Z** (read-only check):
+
+  * nvme2 still ``dead``; claude-data ``emergency_ro``.
+  * GPU0 A6000: 0% utilisation, 17.9 GB held by the council llama-server.
+  * GPU1 A5000: idle.
+  * No DDP or torchrun process is left.
+  * Claude's only permitted node2 write location is the dead disk, so Claude starts no node2 GPU work until the owner
+    decides: power cycle, or another write location.
