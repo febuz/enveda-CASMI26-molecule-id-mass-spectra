@@ -126,7 +126,9 @@ print('dataset', DS); print('kit', KIT); print('train', TRAIN)
 try:
     import rdkit; print('rdkit', rdkit.__version__)
 except ImportError:
-    whl = sorted(Path(d) / f for d, _, fs in os.walk(INP, followlinks=True) for f in fs if f.startswith('rdkit') and f.endswith('.whl')); assert whl, 'no RDKit available (attach metric/rdkit-2026-3-3-wheel)'
+    tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+    whl = sorted(Path(d) / f for d, _, fs in os.walk(INP, followlinks=True) for f in fs if f.startswith('rdkit') and f.endswith('.whl') and tag in f)
+    assert whl, f'no RDKit wheel for {tag} (attach metric/rdkit-2026-3-3-wheel; the pinned image is Python 3.10)'
     subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', str(whl[0])], check=True)
     import rdkit; print('rdkit', rdkit.__version__)
 """),
@@ -171,7 +173,8 @@ else:
                                         'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5}
     (out / 'notebook.ipynb').write_text(json.dumps(nb, indent=1))
     meta = {'id': f'develuse/casmi26-tb-scorer-{arm}-repro', 'title': R['title'], 'code_file': 'notebook.ipynb', 'language': 'python',
-            'kernel_type': 'notebook', 'is_private': False, 'enable_gpu': False, 'enable_tpu': False, 'enable_internet': False,
+            'kernel_type': 'notebook', 'is_private': False,
+            'docker_image': 'gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf',   # same pinned image as the TB kernels (Python 3.10, torch) 'enable_gpu': False, 'enable_tpu': False, 'enable_internet': False,
             'dataset_sources': [R['dataset'], 'sanpier/casmi-spectrum-model-v1', 'metric/rdkit-2026-3-3-wheel'],
             'competition_sources': [], 'kernel_sources': [], 'model_sources': []}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=1))
