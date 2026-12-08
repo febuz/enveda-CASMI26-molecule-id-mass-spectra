@@ -235,3 +235,38 @@ The cells up to the folds, on CPU, without training:
 * The submission notebook is built with build_v39ag.py from the trained V39ah models. Ported mode switches on from the
   spec by itself. The V39ag notebook stays byte-identical (9ea667b8).
 * The gate is unchanged: V39ah replaces V39ag only if it beats V39ag on OOF (paired bootstrap).
+
+## Addendum 18:15 UTC (Claude): correction to §3 of the previous addendum, and a test-side shift criterion for V39ah (before any V39ah training or result)
+### Correction
+The claim that the `rep_*` gap is "a population difference, not a code difference" does not hold within row type.
+Panel = non-truth rows in the top 100 of r3_p00; dump = the production dump's top 100:
+
+| Row type | Rows (panel / dump) | `rep_support_mean` median | Share > 0 | `rep_hit_fraction`: share > 0 |
+|---|---|---|---|---|
+| PubChem | 21,636 / 33,742 | 0.0226 / 0.1131 | 0.631 / 0.883 | 0.135 / 0.057 |
+| Expansion | 10,961 / 913 | 0.0293 / 0.0267 | 0.697 / 0.665 | 0.237 / 0.122 |
+| Catalogue | 14,209 / 5,345 | 0.0018 / 0.0712 | 0.519 / 0.783 | 0.212 / 0.067 |
+
+Two causes were tested and ruled out:
+* **SMILES form.** `rep_*` recomputed on `output_smiles` instead of `cand_smiles` gives the same numbers, although
+  the strings differ on 99.8% of PubChem rows.
+* **Number of spectra.** The visible test has median 3 spectra per molecule (mean 3.03), the panel views median 2
+  (mean 2.35). That is too small a difference for a 5–40× shift in the median.
+
+The cause is not identified.
+
+### Shift criterion (added to the V39ah gates; applied before training)
+* **Scope.** Each of the 13 features V39ah adds: `rep_*` (5), `pop`, `parent_pop`, `pc_pop`, `grp_dmax_max` and
+  the 4 margins.
+* **Comparison.** Within row type (PubChem, expansion, catalogue; the validated markers), between the panels' top 100
+  (non-truth rows, all r3 shards) and the production dump's top 100.
+* **Pass.** In every row type with at least 1,000 rows on both sides:
+  * the share of rows with a non-zero value differs by at most 0.10 (absolute); and
+  * the medians differ by at most a factor of 2, or both are below 0.01.
+* **Outcome.** A feature that does not pass is excluded before training. The exception is a cause registered before
+  training as a visible-test artifact. The 4 margins have one (addendum 17:23 UTC); `rep_*` does not.
+* **On the numbers above,** all five `rep_*` features fail. V39ah therefore trains without them: 73 features, unless
+  the cause is found and repaired first.
+* **The other 4 ported features** are tested in the same way before training, and the table goes into the AUDIT.
+* **Why.** The OOF gate lives entirely inside the panels and cannot see a train/test feature shift. That is how the
+  V39af dev gain (+0.122) turned into −0.012 on the LB.
