@@ -90,7 +90,8 @@ if DATA:
     prepare_cv(DATA["pairs"])
     for trp, tep, tr_fm, te_fm in FOLDS: assert not (set(trp.truth_key.tolist()) & set(tep.truth_key.tolist()))
     LEAK["folds_molecule_disjoint"] = True
-    lib_ok = all(not (set(copy.deepcopy(MODULES["M2"]).fit(trp).lib_keys) & set(tep.truth_key.tolist())) for trp, tep, _, _ in FOLDS); assert lib_ok; LEAK["m2_library_excludes_test"] = lib_ok
+    # the shared library (M3, M4, M8 and M9 channels B/C) must hide every test-fold identity from a model fitted on the training fold
+    lib_ok = all(not (set(LIB.keys[exclusion_mask(exclusion_for(trp))].tolist()) & set(tep.truth_key.tolist())) for trp, tep, _, _ in FOLDS); assert lib_ok; LEAK["shared_library_excludes_test"] = lib_ok
     s_real, allp = cv_scores(); real = summarize(evaluate(s_real, allp))
     # negative control: a model trained on within-list shuffled labels must not beat "random scores + the same status rules".
     # (Status rules carry real signal of their own, so the reference is NOT 1/list-size.)

@@ -133,35 +133,37 @@ OPS = {
 _RXN = {k: AllChem.ReactionFromSmarts(v) for k, v in OPS.items()}
 GENERATED: Dict[str, Tuple[str, tuple]] = {}            # key -> (seed key, operator chain)
 
-def apply_ops(key):
+def apply_ops_mol(mol):
     out = []
     for name, rxn in _RXN.items():
         seen = set()
-        for prods in rxn.RunReactants((MOL[key]["mol"],)):
+        for prods in rxn.RunReactants((mol,)):
             try:
                 p = prods[0]; Chem.SanitizeMol(p); s = Chem.MolToSmiles(p)
             except Exception: continue
             if s in seen: continue
-            seen.add(s); out.append((name, s))
+            seen.add(s); out.append((name, s, p))
     return out
+def apply_ops(key): return [(n, s) for n, s, _ in apply_ops_mol(MOL[key]["mol"])]
 """)
 code(r"""
 # Cell 36: generate-and-filter loop under a mass constraint (budgeted, deterministic)
 def generate(seed_keys, target_mass, tol_ppm=None, max_steps=2, max_frontier=300):
-    tol = CFG["ppm_hard"] if tol_ppm is None else tol_ppm
-    frontier = [(k, ()) for k in sorted(set(seed_keys))]; visited = set(seed_keys); hits = []
+    # cheap exact-mass check first; only products inside the window get a metric identity (tautomer canonicalisation is the expensive step).
+    # The frontier keeps the products closest in mass to the target (deterministic tie-break on SMILES).
+    tol = CFG["ppm_hard"] if tol_ppm is None else tol_ppm; seeds = sorted(set(seed_keys))
+    frontier = [(MOL[k]["mol"], k, ()) for k in seeds]; seen = {MOL[k]["smiles"] for k in seeds}; hits = []
     for _ in range(max_steps):
         nxt = []
-        for k, chain in frontier:
-            for op, smi in apply_ops(k):
-                m = Chem.MolFromSmiles(smi)
-                if m is None: continue
-                nk = register_molecule(smi)
-                if nk is None or nk in visited: continue
-                visited.add(nk); nxt.append((nk, chain + (op,)))
-                if abs(ppm(MOL[nk]["mass"], target_mass)) <= tol:
-                    hits.append(nk); GENERATED.setdefault(nk, (k, chain + (op,)))
-        frontier = sorted(nxt)[:max_frontier]
+        for mol, root, chain in frontier:
+            for op, smi, pm in apply_ops_mol(mol):
+                if smi in seen: continue
+                seen.add(smi); mass = Descriptors.ExactMolWt(pm); ch = chain + (op,)
+                if abs(ppm(mass, target_mass)) <= tol:
+                    nk = register_molecule(smi)
+                    if nk is not None and nk not in seeds: hits.append(nk); GENERATED.setdefault(nk, (root, ch))
+                nxt.append((abs(mass - target_mass), smi, pm, root, ch))
+        nxt.sort(key=lambda x: (x[0], x[1])); frontier = [(pm, root, ch) for _, _, pm, root, ch in nxt[:max_frontier]]
     return sorted(set(hits))
 
 def expand_pairs(pairs, upstream_m1=None, n_seeds=3, max_new=10):
@@ -588,7 +590,7 @@ class M9CandidateEnergy(Module):
         ranks = {c: {k: r for r, k in enumerate(dict.fromkeys(lst))} for c, lst in zip(M9_CH, (A, B, C, D, E))}
         ctx = dict(fc, T=T, nbr=nbr, ranks=ranks, steps={k: len(GENERATED.get(k, (None, ()))[1]) for k in D})
         union = sorted(set().union(*[set(r) for r in ranks.values()]))
-        Fp = np.array([self._pre_feats(ctx, k) for k in union], np.float32).reshape(len(union), -1)
+        Fp = np.array([self._pre_feats(ctx, k) for k in union], np.float32) if union else np.zeros((0, len(PRE_FEATS)), np.float32)
         sc = self.pre.score(Fp) if self.pre is not None else -np.array([min(ranks[c].get(k, 1e9) for c in M9_CH) for k in union], float)
         order = [union[i] for i in np.argsort(-sc, kind="stable")]; pos = {k: i for i, k in enumerate(order)}; sel = []
         for c in M9_CH:                                               # guaranteed slots per channel, then the pre-ranker fills
