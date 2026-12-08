@@ -27,7 +27,7 @@ NODE2_TRAIN = '/home/knight2/casmi26/data/train.parquet'
 L2_OVR = '{"width":512,"layers":8,"heads":8,"embedding":256}'
 RECIPES = {
     'l2tims': {
-        'title': 'CASMI26 TB scorer l2tims reproduction',
+        'title': 'CASMI26 TB scorer l2tims repro',
         'dataset': 'develuse/casmi26-tb-scorer-l2tims',
         'what': 'L2_tims: the sanpier-kit SpectrumCandidateModel scaled to width 512 / 8 layers / 8 heads / embedding 256 '
                 '(adv adduct vocabulary, 19 ids), trained data-parallel on competition train.parquet, then fine-tuned on '
@@ -71,6 +71,7 @@ def main():
     arm = sys.argv[1]; R = RECIPES[arm]
     man = json.loads((HERE / 'kaggle' / 'tb-scorer-manifests' / f'{arm}.json').read_text())
     src = {n: enc(HERE / n) for n in SOURCES}
+    golden = json.loads((HERE / 'kaggle' / 'tb-scorer-manifests' / f'{arm}_golden_scores.json').read_text())
     out = HERE / 'kaggle' / f'casmi26-tb-scorer-{arm}-repro'; out.mkdir(parents=True, exist_ok=True)
     measured = '\n'.join(f'* {m}' for m in R['measured'])
     steps_md = '\n'.join(f'{i}. **{t}**: `{c}`' for i, (t, c) in enumerate(R['steps'], 1))
@@ -94,9 +95,13 @@ def main():
 {shas}
 
 **Modes.**
-* `MODE = 'verify'` (default) checks the published dataset against its manifest, then scores a small sample of
-  competition spectra with the kit's own `inference.Scorer`.
-* `MODE = 'full'` runs the complete generation chain below. It needs 2 GPUs and many hours; on 2 × T4 it exceeds
+* `MODE = 'verify'` (default) checks the published dataset against its manifest, then scores fixed, seeded synthetic
+  spectra (one per test adduct) against 25 well-known public structures with the kit's own `inference.Scorer`.
+  * The scores must reproduce the golden scores written on node2 (atol 1e-2): an exact-output check of the checkpoint.
+  * Kaggle does not allow a public notebook with the competition as a source before the competition ends, so verify
+    mode needs no competition data.
+* `MODE = 'full'` runs the complete generation chain below. It needs the competition `train.parquet` (attach the
+  competition data after it ends, or run locally), 2 GPUs and many hours. On 2 × T4 it exceeds
   Kaggle's session limit, so run it on your own hardware with the same commands.
   * The last step compares the regenerated diagnostic with the published one.
   * GPU training is not bit-deterministic, so the comparison uses a delta of {R['compare'][3]}.
@@ -109,17 +114,19 @@ import hashlib, json, os, subprocess, sys, base64, lzma, shutil
 from pathlib import Path
 INP = Path('/kaggle/input'); WORK = Path('/kaggle/working')
 def _find(pattern, must=None):
-    hits = sorted(p for p in INP.rglob(pattern) if must is None or must(p))
+    hits = sorted(Path(d) / pattern for d, _, fs in os.walk(INP, followlinks=True) if pattern in fs)   # follows symlinked inputs
+    hits = [p for p in hits if must is None or must(p)]
     assert hits, f'input not found: {{pattern}}'
     return hits[0]
 DS = _find('tb_scorer_manifest.json').parent
 KIT = _find('inference.py', lambda p: (p.parent / 'prepare.py').exists() and (p.parent / 'train.py').exists()).parent
-TRAIN = _find('train.parquet', lambda p: 'enveda' in str(p).lower() or 'casmi' in str(p).lower())
+_tr = sorted(Path(d) / 'train.parquet' for d, _, fs in os.walk(INP, followlinks=True) if 'train.parquet' in fs and ('enveda' in d.lower() or 'casmi' in d.lower()))
+TRAIN = _tr[0] if _tr else None   # only needed in full mode
 print('dataset', DS); print('kit', KIT); print('train', TRAIN)
 try:
     import rdkit; print('rdkit', rdkit.__version__)
 except ImportError:
-    whl = sorted(INP.rglob('rdkit*.whl')); assert whl, 'no RDKit available (attach metric/rdkit-2026-3-3-wheel)'
+    whl = sorted(Path(d) / f for d, _, fs in os.walk(INP, followlinks=True) for f in fs if f.startswith('rdkit') and f.endswith('.whl')); assert whl, 'no RDKit available (attach metric/rdkit-2026-3-3-wheel)'
     subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', str(whl[0])], check=True)
     import rdkit; print('rdkit', rdkit.__version__)
 """),
@@ -130,19 +137,21 @@ except ImportError:
              "    raw = lzma.decompress(base64.b85decode(blob)); assert hashlib.sha256(raw).hexdigest() == sha, name\n"
              "    (SRC / name).write_bytes(raw)\n"
              "print('scripts written:', sorted(SOURCES))\n"),
-        code("""# VERIFY: published files = manifest, adduct ids > 0, strict load, finite scores with the kit's Scorer.
-r = subprocess.run([sys.executable, str(SRC / 'repro_verify_scorer.py'), str(DS), str(KIT), str(TRAIN), str(WORK / 'verify')],
+        code(f"GOLDEN_SCORES = {json.dumps(golden)}\n" + """# VERIFY: published files = manifest, adduct ids > 0, strict load, synthetic scores = node2 golden scores.
+GOLDEN = WORK / 'golden_scores.json'; GOLDEN.write_text(json.dumps(GOLDEN_SCORES))
+r = subprocess.run([sys.executable, str(SRC / 'repro_verify_scorer.py'), str(DS), str(KIT), '-', str(WORK / 'verify'), str(GOLDEN)],
                    capture_output=True, text=True)
 print(r.stdout[-4000:]); print(r.stderr[-2000:])
 assert r.returncode == 0, 'verification did not pass'
 res = json.loads(r.stdout.strip().splitlines()[-1]); json.dump(res, open(WORK / 'verify.json', 'w'), indent=1)
-assert res['sha_ok'] and res['all_true_scores_finite']
-print('VERIFY PASS', res['arm'], 'median true rank of 25 (load check, not a quality read):', res['median_true_rank_of_25'])
+assert res['sha_ok'] and res['all_true_scores_finite'] and res['golden_checked']
+print('VERIFY PASS', res['arm'], '- synthetic scores reproduce the node2 golden scores; adduct ids', res['adduct_ids'])
 """),
         code(f"""# FULL: the exact generation chain (only when MODE == 'full'; needs 2 GPUs and many hours).
 STEPS = {json.dumps(R['steps'], indent=0)}
 NODE2_TB, NODE2_TRAIN = {NODE2_TB!r}, {NODE2_TRAIN!r}
 if MODE == 'full':
+    assert TRAIN is not None, 'full mode needs the competition train.parquet attached'
     TB = WORK / 'tb'; (TB / 'kit_dl').mkdir(parents=True, exist_ok=True); (TB / 'eval').mkdir(exist_ok=True); (TB / 'cache').mkdir(exist_ok=True)
     shutil.copytree(KIT, TB / 'kit_dl' / 'casmi_spectrum_model_v1', dirs_exist_ok=True)
     for f in SRC.glob('*.py'):   # map node2 paths to this machine; nothing else in the scripts changes
@@ -164,7 +173,7 @@ else:
     meta = {'id': f'develuse/casmi26-tb-scorer-{arm}-repro', 'title': R['title'], 'code_file': 'notebook.ipynb', 'language': 'python',
             'kernel_type': 'notebook', 'is_private': False, 'enable_gpu': False, 'enable_tpu': False, 'enable_internet': False,
             'dataset_sources': [R['dataset'], 'sanpier/casmi-spectrum-model-v1', 'metric/rdkit-2026-3-3-wheel'],
-            'competition_sources': ['enveda-CASMI26-molecule-id-mass-spectra'], 'kernel_sources': [], 'model_sources': []}
+            'competition_sources': [], 'kernel_sources': [], 'model_sources': []}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=1))
     nbsha = hashlib.sha256((out / 'notebook.ipynb').read_bytes()).hexdigest()
     (out / 'build_manifest.json').write_text(json.dumps({'builder': 'claude', 'arm': arm, 'dataset': R['dataset'], 'notebook_sha256': nbsha,

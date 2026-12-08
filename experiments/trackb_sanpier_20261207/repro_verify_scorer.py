@@ -8,7 +8,11 @@ Checks a published develuse/casmi26-tb-scorer-<arm> dataset against its own mani
 * the sanpier kit's own inference.Scorer (Apache-2.0) scores competition train spectra (timsTOF, two molecules per test
   adduct), each against its true structure plus 24 other train structures. Every score must be finite.
   * These molecules may be training identities of the arm, so the printed ranks are a load check, not a quality read.
-Usage: python3 repro_verify_scorer.py DATASET_DIR KIT_DIR TRAIN_PARQUET WORKDIR   (prints one JSON line)
+Synthetic mode (TRAIN_PARQUET = '-'): Kaggle does not allow public notebooks with the competition as a source before the
+competition ends. This mode needs no competition data. It scores fixed, seeded synthetic spectra (one per test adduct)
+against 25 well-known public structures. With GOLDEN_JSON it asserts that the scores reproduce the golden scores written
+on node2 (np.allclose, atol 1e-2): an exact-output reproduction check of the published checkpoint.
+Usage: python3 repro_verify_scorer.py DATASET_DIR KIT_DIR TRAIN_PARQUET|- WORKDIR [GOLDEN_JSON]   (prints one JSON line)
 """
 import hashlib, json, shutil, sys
 from pathlib import Path
@@ -18,6 +22,13 @@ import polars as pl
 
 TEST_ADDUCTS = ['[M+H]+', '[M+NH4]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M+Na]+', '[M+K]+', '[M-H]-', '[M-H2O-H]-', '[M+CH2O2-H]-', '[M+Cl]-']
 SEED = 20261208
+PUBLIC_SMILES = ['CN1C=NC2=C1C(=O)N(C(=O)N2C)C', 'C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O', 'O=C(O)C=CC1=CC=C(O)C(O)=C1',
+                 'CC(=O)OC1=CC=CC=C1C(=O)O', 'C1=CC=C2C(=C1)C(=CN2)CC(C(=O)O)N', 'OC1C(O)C(OC(C1O)CO)OC1=CC=CC=C1', 'CC(C)CC1=CC=C(C=C1)C(C)C(=O)O',
+                 'C1=CC(=CC=C1C=CC(=O)O)O', 'COC1=C(C=CC(=C1)C=O)O', 'C1=CC(=C(C=C1CCN)O)O', 'CC12CCC3C(C1CCC2O)CCC4=CC(=O)CCC34C',
+                 'C(C1C(C(C(C(O1)O)O)O)O)O', 'C1=CC(=CC=C1O)C2=CC(=O)C3=C(C=C(C=C3O2)O)O', 'CN1CCC23C4C1CC5=C2C(=C(C=C5)O)OC3C(C=C4)O',
+                 'CC(=CCC/C(=C/CO)/C)C', 'C1CCC(CC1)NC2=CC=CC=C2', 'OC(=O)CCC(=O)O', 'NC(CCC(=O)O)C(=O)O', 'CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCCC(C)CCCC(C)CCCC(C)C',
+                 'C1=CC=C(C=C1)C=CC(=O)O', 'COC1=CC(=CC(=C1O)OC)C=CC(=O)O', 'CC(C)(C)C1=CC(=C(C(=C1)C(C)(C)C)O)C', 'C1=NC2=C(N1)C(=O)NC(=N2)N',
+                 'CCCCCCCCCCCCCCCC(=O)O', 'C1=CC=C(C=C1)CC(C(=O)O)N']
 
 
 def main():
@@ -37,6 +48,24 @@ def main():
     if man.get('adduct_ids'):
         assert {a: int(v) for a, v in man['adduct_ids'].items() if a in ids} == {a: ids[a] for a in man['adduct_ids'] if a in ids}, (ids, man['adduct_ids'])
     sc = inference.Scorer(b, 'final_model.pt', device='cuda' if __import__('torch').cuda.is_available() else 'cpu')
+    rows, golden_out = [], {}
+    if str(train) == '-':   # synthetic mode: no competition data
+        rng = np.random.default_rng(SEED)
+        for a in TEST_ADDUCTS:
+            mz = np.sort(rng.uniform(50, 450, 40)).round(4).tolist(); it = rng.uniform(0.01, 1, 40).round(4).tolist()
+            sp = [dict(mzs=mz, intensities=it, precursor_mz=460.1234, adduct=a, ionization_mode='positive' if a.endswith('+') else 'negative', collision_energy=30.0)]
+            out = sc.score_candidates(sp, PUBLIC_SMILES)
+            assert np.isfinite(out).all(), a
+            golden_out[a] = [round(float(x), 4) for x in out]
+            rows.append(dict(adduct=a, finite=int(np.isfinite(out).sum()), n=len(PUBLIC_SMILES)))
+        if len(sys.argv) > 5:
+            gold = json.loads(Path(sys.argv[5]).read_text())
+            for a in TEST_ADDUCTS:
+                assert np.allclose(golden_out[a], gold[a], atol=1e-2), (a, golden_out[a][:5], gold[a][:5])
+        (work / 'golden_scores.json').write_text(json.dumps(golden_out))
+        print(json.dumps({'arm': man['arm'], 'sha_ok': True, 'adduct_ids': ids, 'mode': 'synthetic', 'molecules': len(rows),
+                          'all_true_scores_finite': True, 'golden_checked': len(sys.argv) > 5, 'median_true_rank_of_25': None, 'rows': rows}))
+        return
     flt = (pl.col('instrument_type') == 'timsTOF') & pl.col('adduct').is_in(TEST_ADDUCTS)
     keys = pl.scan_parquet(train).filter(flt).select(pl.col('normalized_smiles').cast(pl.String), 'adduct').unique().collect()
     rng = np.random.default_rng(SEED)
