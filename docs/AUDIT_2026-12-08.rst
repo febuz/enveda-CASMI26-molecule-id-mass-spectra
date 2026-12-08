@@ -132,14 +132,21 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
   * The originals were downloaded to node2 ``replicators_20261208/orig``. The final_model.pt sha256 prefixes are
     x1full 67dcec2a and bv2 c08d2101.
 * **GPU backlog:**
-  * ``gpu_queue_20261206/backlog_gpu.txt`` holds 6.1 h: rep_parity_v80_bv2, rep_x1full, rep_parity_x1full and
-    fgn_infer. fgn_infer is a rerun: the GPU reset of 08-12 02:03Z stopped it.
+  * ``gpu_queue_20261206/backlog_gpu.txt`` holds 6.1 h: rep_parity_v80_bv2, rep_x1full and rep_parity_x1full (2.1 h).
+  * fgn_infer is parked: its last val pass hung for about 23 h before the 08-12 reset, so the cause comes first.
   * ``pickup_backlog.sh`` runs from the knight2 crontab ``0 */4 * * *`` (tag ``casmi26-gpu-backlog-pickup``; crontab
     backup in ``replicators_20261208``).
   * A GPU gets backlog work only when it has no pending queue job (``*ddp*`` counts for both GPUs), no compute process
     except the llama-server, and no Xid in the last 4 h.
   * It then gets about 4 h of work in lane ``e``, one job at a time.
   * First run at 14:26Z: both GPUs busy with the CV5 chain, nothing moved.
+* **Review fixes, 14:35Z:**
+  * lane e restarts on every run while it has a pending job (otherwise it deadlocks after a reboot);
+  * the lane-e worker runs under cap95.sh.
+* **CPU pre-flight:**
+  * the refit-only patch text occurs exactly once in the kit;
+  * both originals load strictly into the kit's SpectrumCandidateModel (x1full: epoch 210 full_refit; bv2: epoch 52
+    full_refit).
 * **Session cron:** a4967f20 runs every 4 h, about 23 min after the node2 run. It reads the status, refills the backlog
   if less than 8 h is left, and reads results once against the PREREG.
 * **R3 (VT tier) not started.** Launching a background agent to build and run the Kaggle notebook was refused by the

@@ -8,4 +8,4 @@ rep_parity_v80_bv2 any 0.3
 rep_x1full any 1.5
 rep_parity_x1full any 0.3
 # --- Track A: FraGNNet channel f (A1). Trained (done/fgn_train.rc = 0), but its inference was stopped by the GPU reset of 08-12 02:03Z (rc renamed .sigterm_gpureset); rerun as is ---
-fgn_infer 0 4
+# fgn_infer 0 4   # PARKED 14:35Z: the last val pass hung about 23 h at 'loading meta info' (07-12 03:10Z until the 08-12 02:03Z reset). A plain rerun may hang again; the hang has to be explained first, and bus #2164 asks the other session whether it parked this on purpose

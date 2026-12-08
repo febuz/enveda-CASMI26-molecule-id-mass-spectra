@@ -13,7 +13,8 @@
 #
 # For a free GPU:
 # * backlog_gpu.txt lines (JOB GPU HOURS) are appended in order to queue_gpu${G}e.txt until about 4 h of work is queued;
-# * worker2.sh G e is started if it is not running.
+# * worker2.sh G e is started under cap95.sh if it is not running. It is also restarted on every run while lane e has a
+#   pending job.
 # A lane worker runs its jobs one after another, so G gets at most one job at a time (the rule since the Xid 109).
 #
 # Outputs:
@@ -35,10 +36,17 @@ pending() {   # prints "G JOB" for every pending queued job (G = 0, 1 or B for b
   done
 }
 queued_anywhere() { grep -h -v -E '^\s*(#|$)' $Q/queue_gpu*.txt 2>/dev/null | awk '{print $1}' | grep -q -x "$1"; }
+start_e() {   # lane-e worker under cap95 (every job is then capped, also those that do not call cap95.sh themselves)
+  pgrep -f "^bash $Q/worker2.sh $1 e\$" >/dev/null && return 0
+  CAP95_NICE=0 setsid nohup $Q/cap95.sh bash $Q/worker2.sh $1 e >> $Q/worker2_gpu${1}e.log 2>&1 < /dev/null &
+  echo "$(ts) gpu$1 lane e worker started (cap95)"
+}
 P=$(pending)
 declare -A UUID; while IFS=', ' read -r i u; do UUID[$u]=$i; done < <(nvidia-smi --query-gpu=index,uuid --format=csv,noheader)
 APPS=$(nvidia-smi --query-compute-apps=gpu_uuid,pid,process_name --format=csv,noheader 2>/dev/null | grep -v llama-server)
 echo "$(ts) pickup start; pending jobs: $(echo "$P" | grep -c .)"
+# Lane e (ours): restart its worker whenever it has a pending job, before the free check (else a reboot deadlocks it).
+for G in 0 1; do echo "$P" | grep -q -x -E "($G|B) ($(grep -v -E '^\s*(#|$)' $Q/queue_gpu${G}e.txt 2>/dev/null | awk '{print $1}' | paste -sd'|' -))" && start_e $G; done
 # Restart missing lane workers only when their lane has pending work.
 for f in $Q/queue_gpu*.txt; do
   b=$(basename $f .txt); g=${b#queue_gpu}; G=${g:0:1}; L=${g:1}
@@ -66,9 +74,7 @@ for G in 0 1; do
     hours=$(awk -v a="$hours" -v b="${JH:-1}" 'BEGIN{print a+b}'); MOVED+=("\"$J->gpu$G\""); echo "$(ts) gpu$G <- $J (${JH}h)"
   done < <(grep -v -E '^\s*(#|$)' $BL)
   STATE+=("\"gpu$G\": \"free: queued ${hours} h\"")
-  if [ -f $Q/queue_gpu${G}e.txt ] && ! pgrep -f "^bash $Q/worker2.sh $G e\$" >/dev/null; then
-    setsid nohup bash $Q/worker2.sh $G e >> $Q/worker2_gpu${G}e.log 2>&1 < /dev/null & echo "$(ts) gpu$G lane e worker started"
-  fi
+  [ ${#MOVED[@]} -gt 0 ] && start_e $G
 done
 LEFT=$(grep -v -E '^\s*(#|$)' $BL | while read -r J JG JH _; do [ -f $Q/done/$J.rc ] || queued_anywhere $J || echo "${JH:-1}"; done | awk '{s+=$1} END{print s+0}')
 LOW=$(awk -v l="$LEFT" 'BEGIN{print (l<8)?"true":"false"}')
