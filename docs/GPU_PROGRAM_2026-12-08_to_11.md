@@ -119,3 +119,29 @@ after boot. That can slow data loading by up to about 20%, so the ranges below i
   * decision about 16:00Z (15:30–19:00).
 * **M7 measure:** resumes after L2_s3, or earlier between seeds if measurements allow (expected about 13:15Z), and needs
   about 7–8 h of CPU. Gate result about 21:00Z, so TB-M7 is still feasible on 09-12.
+
+## Update 10:50 UTC: current jobs (node2, date -u 10:49Z)
+| job | state | evidence |
+|---|---|---|
+| **L2_s2 DDP** (seed 20261123) | **failed** (`tb_l2_s2_ddp.rc` = 1, about 09:28Z) | Rank 1 raised `RuntimeError('Nonfinite loss')` in refit epoch 12. Earlier refit epochs slowed from 77 s to 236 s because of council-LLM inference on GPU0 (AUDIT a0d9a15). The 41-epoch holdout is complete (`best_validation_model.pt` 08:48Z); `resume_refit.pt` holds refit epoch 11 (09:24Z) |
+| L2_s2_tims (fine-tune) | not started (rc 3: "tb_l2_s2_ddp rc not 0") | depends on L2_s2 |
+| **L2_s3 DDP** (seed 20261124), pids 735044/735047 | **running but hung**: 0 epochs in 80 min, output dir `l2_s3/` empty | Only the CFG lines (09:30:11Z / 09:30:15Z). pmon: rank 0 at 99% SM and 0% memory bandwidth on GPU0, rank 1 at 0% on GPU1, both at about 100% CPU, which looks like an NCCL spin. Kernel log: **Xid 109 CTX SWITCH TIMEOUT on GPU0 at 09:40:03Z**, raised by the council llama-server (pid 652817). The council-27b server (pid 776294) still holds 17.9 GB on GPU0 |
+| ens_l2l | done (rc 0; #2114: registered rule passes) | TB-531-ours-ensl2l is built |
+| M7 measure (CPU) | paused/resumed per AUDIT; pid 22454 running at about 7 cores | not a GPU job |
+
+**What this does to the plan**
+* **ens_l2tims and ens3** cannot run until a second L2 seed completes. The decision at about 16:00Z (§3) moves.
+  * One new DDP seed takes about 2.6 h on a quiet node (measured epochs 77–94 s), and about 4.5–6 h while the council
+    LLM generates on GPU0.
+  * So ens_l2tims can be ready by about 18:00–21:00Z if a restart happens before about 11:30Z. That is still well before
+    the 09-12 12:00 ensemble line.
+  * ens3 (three seeds) no longer fits before 16:00Z. It fits before 09-12 12:00 only if the node stays quiet.
+* **Recovery choices.** Node2 job control stays with one session: the CASMI loop session, as agreed across sessions
+  at 10:50Z.
+  * (a) Stop the hung L2_s3 and resume L2_s2 from `resume_refit.pt` (refit epoch 11; 35 refit epochs left, about
+    1 h quiet). If the nonfinite loss returns at epoch 12, the seed is deterministic-unstable and is dropped.
+  * (b) Restart L2_s3 from scratch, but only with council generation paused on GPU0 (request to d6, AUDIT a0d9a15).
+  * (c) Fallback per §3: single-GPU route on the A6000 for one seed (about 6–7 h).
+* **Prevention.** No 2-GPU DDP while another process runs inference on GPU0.
+  * The Xid 109 (context-switch timeout) and the 2.6× slowdown both come from sharing GPU0.
+  * Either the council runs on the A5000 between DDP jobs, or it pauses during DDP.
