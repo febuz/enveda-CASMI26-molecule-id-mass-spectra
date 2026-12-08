@@ -380,14 +380,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--exclude', default='')
     ap.add_argument('--degenerate', default='emargin,dmargin,st_emax_gap,st_dmax_gap')
+    ap.add_argument('--out', default='')
     a = ap.parse_args()
     ex = [x for x in a.exclude.split(',') if x]; dg = [x for x in a.degenerate.split(',') if x]
     fx_src = (HERE / 'fx.py').read_text()
     nb = {'cells': cells(ex, dg, fx_src), 'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},
           'language_info': {'name': 'python'}}, 'nbformat': 4, 'nbformat_minor': 5}
-    out = HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out) if a.out else HERE / 'kaggle' / SLUG; out.mkdir(parents=True, exist_ok=True)
     b = (json.dumps(nb, indent=1) + '\n').encode(); (out / 'notebook.ipynb').write_bytes(b)
-    meta = dict(id=f'develuse/{SLUG}', title='V39ag FX research', code_file='notebook.ipynb', language='python', kernel_type='notebook',
+    meta = dict(id='develuse/v39ag-fx-research', title='V39ag FX research', code_file='notebook.ipynb', language='python', kernel_type='notebook',
                 is_private=True, enable_gpu=True, enable_tpu=False, enable_internet=False, dataset_sources=[DATASET],
                 competition_sources=[], kernel_sources=[], model_sources=[])
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')

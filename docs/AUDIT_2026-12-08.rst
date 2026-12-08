@@ -349,3 +349,48 @@ Continues `AUDIT_2026-12-07.rst <AUDIT_2026-12-07.rst>`_. New entries go here.
     been running side by side with the council server on GPU0. New rule: one training job at a time, plus a hang watchdog
     (PREREG_TRACKB addendum 14:15Z). The watchdog killed the hung L2_s3 at 14:05:13Z; the worker's try 3 resumes it from
     epoch 9.
+
+* *Time-label correction* (Claude, written 16:53 UTC per date -u).
+
+  * The labels "14:15Z" / "14:15 UTC" in the entry above, in the PREREG_TRACKB addendum, in the gate comments of the
+    node2 job scripts and in bus #2160 were estimates written before the clock was checked. Per `date -u` and commit
+    bd5784a, those texts were written between about 14:04Z and 14:10Z (the watchdog started at 14:05:13Z).
+  * Bus #2161 says "about 15:10Z" and #2163 says "~14:25Z" for the owner's messages. Both are estimates too. Per the bus
+    times, those messages came before 14:16:34Z and 14:21:39Z.
+
+* *V39af taken over as V39ag; why V39af did not transfer* (Claude, 16:53 UTC).
+
+  * **Owner, 08-12 (between about 14:17Z and 16:48Z).**
+    * No new submissions with "TB" in the name; continue with V39af.
+    * Claude takes over V39af.
+    * No CPU variants.
+    * Rank 100, not 25.
+    * The next letter is V39ag: the V39b* letters started before V39aa..V39az was used up.
+    * Fix the missing features, and expand features with higher-order moments, products (no divisions), triple
+      interactions and panel data research.
+    * Also put the A5000 to work.
+  * **Cause analysis (node2 reads).**
+    * 15 of the 84 features the V39af rankers train on are absent from the production e5_dump. In V39ba/V39bc they were
+      filled with 0.0 at test time. A 16th, `pop`, is not the dump's pop_e1: in panel r3_p00 they agree on 19% of rows,
+      with correlation 0.39.
+    * Four shared features are constant -1 in the dump but vary in the panels: emargin, dmargin, st_emax_gap,
+      st_dmax_gap.
+    * V39ba had no rank-1 lock and fused with baseline (M1 only), not prod.
+    * Dev versus LB: FRESHDEV +0.122 (bus #2006), while the LB moved -0.010 (V39ba 0.373 vs V39ac v2 0.383).
+  * **V39ag.**
+    * PREREG experiments/v39ag_gpu_top100_20261208/PREREG_V39AG.md, commit 5556131, before any output.
+    * fx.py: the expansion, with no divisions between features.
+    * Research notebook: 29 cells; GPU only; top-100 groups; 5-fold identity CV with an inner early-stopping fold;
+      shadow pruning; XGBoost, CatBoost and LightGBM on GPU; FRESHDEV read.
+    * A smoke test on synthetic panels passed (node2 GPU1, 16 s).
+  * **Runs.**
+    * (1) Kaggle develuse/v39ag-fx-research v1, all features (nb 885568de). Pushed 16:48Z with a T4 and QUEUED; Kaggle GPU
+      capacity is short, and finalist-1-safe-060 has been QUEUED since 13:33Z.
+    * (2) node2 GPU1 (RTX A5000), "nofix" variant without the 15 features the dump lacks (nb 4a5ccff7). Started 16:51:18Z.
+      The first start at 16:50:20Z kept `pop` and was stopped at 16:51:11Z once pop ≠ pop_e1 was found.
+    * Comparing (1) and (2) measures what fixing the features is worth.
+  * **Chain gate.** tb_l2_s3_ddp_r.sh, not yet started, was given a bounded wait (at most 4 h) for the A5000 run's DONE
+    file, so GPU1 runs one job at a time. Backup: tb_l2_s3_ddp_r.sh.bak_v39ag_20261208. The L2_s2 resume2 finished at
+    16:12Z (best epoch 37, diagnostic MRR25 0.749). L2_s3 try 3 ended by a signal at 14:55Z; its follow-up s3_r is the job
+    that now waits.
+  * **Submissions.** TB-531 (59537462) and TB-531-fix (59546601) were still PENDING at 16:47Z.
