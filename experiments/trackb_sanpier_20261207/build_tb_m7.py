@@ -12,7 +12,7 @@ fill [3,8], notrestpos) are unchanged. M7 rows have no parent pool pid, so their
   its cell id and is listed in external_code_cells as derived, as K17 is in TB-fix.
 * The new input develuse/casmi26-m7-vt-tier-v1 needs an APPROVED source-registry entry (approved_by owner or codex).
   This builder never writes one; see m7_source_registry_entry.proposal.json.
-Usage: python3 build_tb_m7.py --parent base|fix --tier-manifest <vt_tier_v1/manifest.json> --registry-entry <approved entry json>
+Usage: python3 build_tb_m7.py --parent base|fix|531 --tier-manifest <vt_tier_v1/manifest.json> --registry-entry <approved entry json>
 """
 import argparse, base64, hashlib, json, lzma, re, subprocess, sys
 from pathlib import Path
@@ -20,7 +20,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE)); import tb_audit_writer   # noqa: E402
 PARENTS = {'base': ('casmi26-tb-base-kozykappa-repro', 'casmi26-tb-m7-vt', 'TB-M7-VT'),
-           'fix': ('casmi26-tb-fix-extlib', 'casmi26-tb-fix-m7-vt', 'TB-fix-M7-VT')}
+           'fix': ('casmi26-tb-fix-extlib', 'casmi26-tb-fix-m7-vt', 'TB-fix-M7-VT'),
+           # 08-12 (improvement plan priority 3): parent TB-531, whose VT cell (35) is byte-identical to TB-base's (34).
+           # Building on it needs a PREREG amendment naming TB-531 as the TB-M7 parent.
+           '531': ('casmi26-tb-531-sanpier-repro', 'casmi26-tb-531-m7-vt', 'TB-531-M7-VT')}
 VT_SHA = 'f9adc25c470147c56e5c1e6a362e57f63f84762c91e8c6e24fb00672ba0314e2'   # upstream VT cell (V66AG cell 31), decoded body
 DATASET = 'develuse/casmi26-m7-vt-tier-v1'
 M7_LP = -7.6640625   # median of vt_lp_e1.npy (float16, 47,702,392 rows, sha256 3f25f53c...), node2 07-12 23:1x UTC
