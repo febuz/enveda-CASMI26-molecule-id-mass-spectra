@@ -67,3 +67,34 @@ are not in this pair.
 **Decision.**
 * **500 cases:** run them (PDFs to a new folder) only if E > 0.40, i.e. if Δuncap > +0.010.
 * **Shifted window:** reported as a separate arm. It is not part of E.
+
+## Result V5 (17:44Z per date -u; `v5_report_r3_full.json`, node2, 236 s)
+**Run.** 1,500 R3 identities (3,837 views). FPNet v5 excludes all of them.
+
+**Validity gate: passed.** The panel rule reproduces 867 of the 875 PubChem-channel truths (99.1%).
+
+**Window sizes at ±10 ppm:** median 4,761, p95 16,409, max 34,611. 5 of 1,500 windows exceed 30k, so A2 rarely applies.
+
+**Class-3 high-resolution (1,230 views):**
+
+| arm | recall | Δ vs Safe K300/q75 |
+|---|---|---|
+| panel pool (R3 harness rule) | 1,116 | +83 |
+| Safe K300, q75 (MA-C104) | 1,033 (84.0%) | — |
+| K600 | 1,071 | +38 |
+| **K1500, qK4 (Uncap)** | **1,128 (91.7%)** | **+95 (+7.7 pp)** |
+| K3000 | 1,163 | +130 |
+| full window | 1,208 | +175 (+14.2 pp) |
+| shifted window [−5.5, +1.5], K1500 | 1,027 | −6 |
+
+* The panels' PubChem rule (FP top-500 ∪ pop top-300) keeps 83 more truths than Safe's rule. Dev metrics on the e5full panels therefore overstate Safe's pool.
+* The shifted window loses 175 truths of 1,205 on R3, which has mixed instruments and no timsTOF. It is a timsTOF calibration and cannot be judged on R3.
+
+**Expectation by the registered formula:**
+* Δuncap = 0.077 × 0.33 × 0.27 − 0.003 = **+0.004** (band −0.007 to +0.014).
+* E = 0.385 + 0.004 + 0.005 = **0.394** (band about 0.37–0.41).
+* Full window: E = 0.400. Runtime about +8 h for stage 5 alone, which is not feasible.
+
+**Decision under the rule: E ≤ 0.40.**
+* The 500 cases do not run for Uncap.
+* No submission.

@@ -67,7 +67,8 @@ def fpnet_probs(groups, workers_threads):
         M = np.zeros((len(S), NPEAK), np.float32); V = np.zeros_like(M); P = np.zeros(len(S), np.float32); MT = np.zeros((len(S), cfg['meta_dim']), np.float32)
         for i, s in enumerate(S):
             pm, pv = peaks_of(s['ms2_mzs'] or [], s['ms2_normalized_intensities'] or [], s['precursor_mz']); M[i, :len(pm)] = pm; V[i, :len(pv)] = pv
-            P[i] = s['precursor_mz']; ce = s.get('collision_energy_ev'); ce = float(ce) if ce is not None and np.isfinite(ce) else np.nan
+            P[i] = s['precursor_mz']; ce = s.get('collision_energy_ev'); ce = [x for x in ce if x is not None] if isinstance(ce, list) else ce   # list column: mean, as harness_t9 l.92
+            ce = (float(np.mean(ce)) if len(ce) else None) if isinstance(ce, list) else ce; ce = float(ce) if ce is not None and np.isfinite(ce) else np.nan
             MT[i, :4] = [P[i]/1000., 1. if str(s['ionization_mode']).lower() == 'positive' else -1., 0. if np.isnan(ce) else ce/100., float(np.isnan(ce))]
             MT[i, 4+ad_index.get(s['adduct'], len(cfg['adducts']))] = 1.
         keep = V.max(1) > 0
@@ -166,7 +167,7 @@ def main():
     items = sorted(((m, {k, tk}, float(ms), probs.get(m)) for m, k, tk, ms in groups.select('mid', 'key', 'truth_metric_key', 'pipeline_mass').iter_rows()), key=lambda x: x[2])
     n = max(1, len(items)//(a.workers*4)); chunks = [items[i:i+n] for i in range(0, len(items), n)]
     rows = []
-    with get_context('fork').Pool(a.workers) as pool:
+    with get_context('spawn').Pool(a.workers) as pool:   # spawn: polars and torch thread pools are not fork-safe (fork deadlocked)
         for i, r in enumerate(pool.imap_unordered(work, chunks), 1):
             rows.extend(r)
             if i % 20 == 0:
@@ -174,7 +175,7 @@ def main():
     per = pl.from_dicts(rows, infer_schema_length=None); per.write_parquet(a.out/'v5_per_mid.parquet')
 
     # Views: join, then retention per rule.
-    v = vt.join(per, on='mid', how='left').with_columns((pl.col('ppm_abs_max') <= 10).alias('hr'),
+    v = vt.join(per, on='mid', how='inner').with_columns((pl.col('ppm_abs_max') <= 10).alias('hr'),
                                                          pl.col('truth_channel').is_in(['catalogue', 'expansion']).fill_null(False).alias('other'))
     recs = v.select('mid', 'cls', 'hr', 'other', 'in_pool', 'truth_channel', 'truth_in_w10', 'truth_in_shift', 'panel_sel',
                     'r_w10', 'rc3_w10', 'nc3_w10', 'r_shift', 'rc3_shift', 'nc3_shift', 'n_w10', 'n_shift').to_dicts()
