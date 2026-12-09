@@ -170,8 +170,33 @@ Variant chosen on R3TRAIN (988 views), reported on R3DEV (242 views). Safe = z(f
   variant, so pop-0 truths in the hidden test keep the same protection as in Safe. R3 cannot measure that part.
 * **Caveat:** the owner's 13-section list suggested lowering w_pop to 0.05. The measurement points the other way.
 * **Expectation, banded (m still unmeasured):**
-  * K300 + z100: Δretention +10.3 pp × p3 0.33 × m 0.3–0.4 = +0.010 to +0.014, with no extra rows (dilution unchanged);
+  * K300 + z100: Δretention +10.3 pp × p3 0.33 × m 0.3–0.4 = +0.010 to +0.014. The row count is unchanged, but the decoy
+    mix shifts toward popular compounds; that effect is unmeasured;
   * K1,000 + l200: +0.013 to +0.018, minus dilution from about 700 extra rows;
   * E = 0.385 + 0.005 + Δ ≈ 0.40–0.41.
 * **Decision (owner rule):** no submission (E is not close to 0.50). The 500 cases wait for a measured m, because the lower
   edge of the band is 0.400, not above it.
+
+## Result 23:2xZ: population-shift checks (round 3)
+* **Gains and losses by truth-pop quartile** (class-3 HR, truth in w10, 1,205 views; quartile edges 3.26 / 5.23 / 8.41 on
+  log pop):
+
+| | Q1 (lowest pop) | Q2 | Q3 | Q4 |
+|---|---|---|---|---|
+| K300, Safe → z100: gains / losses | 32 / 7 | 43 / 0 | 42 / 0 | 32 / 0 |
+| K1000, Safe → l200: gains / losses | 30 / 3 | 27 / 0 | 26 / 0 | 18 / 0 |
+
+  The gain is not confined to popular truths. In the lowest quartile (1 to about 25 references) it nets +25/312 (+8 pp) at
+  K300. Under a pessimistic shift, where hidden class 3 looks like Q1, Δretention ≈ +8 pp instead of +10 pp.
+* **The pop-0 quota is inert.** The own-PubChem layer holds practically no pop-0 compounds: per window n_c3 has median 0
+  and max 1 (`v5_variants_pop0_r3.json`: with the truth's pop set to 0, n_c3 has median 1 and max 2). So q = min(75, n_c3)
+  reserves nothing in Safe or in Uncap (A3). Novel pop-0 structures cannot come in through this layer under any score. In
+  the simulation (truth pop set to 0), every variant keeps the same 965/988 train and 240/242 dev, because the truth is
+  then the only pop-0 row.
+* **Indication of m** (not a measurement): the 149 views that z100 adds at K300 and that already have a panel truth_rank
+  through the catalogue have MRR@25 0.219 over all 149, counting the 62 without a rank as 0. Over the 87 with a rank it is
+  0.375; top-1 26. Catalogue-path features probably inflate this, so it is an optimistic bound.
+* **LB evidence:** no scored arm has ever changed the pop weight of the PubChem selection. The only one was w_pop 0.15 in the
+  final ranking (V5, 0.284), which is not comparable.
+* **Expectation, banded:** Δ(K300 + z100) = +8 to +10 pp × 0.33 × m 0.2–0.4 = +0.005 to +0.014; E = 0.395–0.404.
+* **Decision unchanged:** no submission, no 500 cases.

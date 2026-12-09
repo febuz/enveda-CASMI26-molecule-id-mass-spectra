@@ -28,6 +28,7 @@ R3 = Path('/mnt/pmem1/casmi26/runs/r3')
 SRC = R3/'src'; FPNET = R3/'data/casmi26-fpnet-foldsafe-v5/fpnet'; LAYER = R3/'data/casmi26-own-pubchem/out'
 TRAIN = Path('/home/knight2/casmi26/data/train.parquet')
 KS = [150, 300, 600, 1000, 1500, 3000, 10**9]
+POP0 = __import__('os').environ.get('V5_POP0') == '1'   # round 3: novel-truth simulation columns r_p0_* (v5_variants.py --pop0)
 T0 = time.monotonic()
 
 
@@ -159,6 +160,11 @@ def work(arg):
             row['panel_sel'] = bool(ranks(fp, t_idx, popv)[0] <= 500 or ranks(s_pan, t_idx, popv)[0] <= 300)
             for vn, sv in variants(np.where(fp < 0, -1., fp), popv).items():
                 row[f'r_{vn}'], row[f'rc3_{vn}'], _ = ranks(sv, t_idx, popv)
+            if POP0:   # round 3: what if this truth were novel (pop 0)? Same window, truth rows' pop set to 0, all scores recomputed.
+                pz = popv.copy(); pz[t_idx] = 0.
+                row['r_p0_w10'], row['rc3_p0_w10'], row['nc3_p0'] = ranks(zs(np.where(fp < 0, -1., fp)) + 0.1*zs(pz), t_idx, pz)
+                for vn, sv in variants(np.where(fp < 0, -1., fp), pz).items():
+                    row[f'r_p0_{vn}'], row[f'rc3_p0_{vn}'], _ = ranks(sv, t_idx, pz)
             sh = (ppm >= -5.5) & (ppm <= 1.5)
             if (is_t & sh).any():
                 idx = np.flatnonzero(sh); t2 = np.flatnonzero(is_t[idx]); row['truth_in_shift'] = True

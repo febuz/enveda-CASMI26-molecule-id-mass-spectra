@@ -28,7 +28,9 @@ def selected(r, rc3, nc3, K, Q=75):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--per', type=Path, required=True); ap.add_argument('--view-truths', type=Path, required=True)
-    ap.add_argument('--out', type=Path, required=True); a = ap.parse_args()
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--pop0', action='store_true', help='round 3: novel-truth simulation (truth pop set to 0), columns r_p0_*')
+    a = ap.parse_args(); P = 'p0_' if a.pop0 else ''
     per = pl.read_parquet(a.per); vt = pl.read_parquet(a.view_truths).filter(pl.col('file').str.starts_with('r3_'))
     files = sorted(vt['file'].unique().to_list())
     v = vt.join(per, on='mid', how='inner').with_columns(
@@ -39,8 +41,8 @@ def main():
     for r in recs:
         if not r.get('truth_in_w10'):
             for vn in VARIANTS:
-                r[f'r_{vn}'] = None
-    out = {'files': files, 'population': 'PubChem-only scenario: all cohort views; kept = truth in w10 and selected', 'cohorts': {}}
+                r[f'r_{P}{vn}'] = None
+    out = {'pop0_simulation': a.pop0, 'files': files, 'population': 'PubChem-only scenario: all cohort views; kept = truth in w10 and selected', 'cohorts': {}}
     for cohort, flt in (('class3_hr', lambda r: r['cls'] == 'class3' and r['hr']),
                         ('class3_hr_pop0', lambda r: r['cls'] == 'class3' and r['hr'] and r.get('truth_in_w10') and (r.get('truth_pop') or 0) <= 0),
                         ('hr', lambda r: r['hr'])):
@@ -49,7 +51,7 @@ def main():
             R = [r for r in recs if flt(r) and r['split'] == split]
             tab = {'views': len(R)}
             for vn in VARIANTS:
-                tab[vn] = {f'K{K}': sum(selected(r.get(f'r_{vn}'), r.get(f'rc3_{vn}'), r.get('nc3_w10'), K) for r in R) for K in KS}
+                tab[vn] = {f'K{K}': sum(selected(r.get(f'r_{P}{vn}'), r.get(f'rc3_{P}{vn}'), r.get('nc3_p0' if a.pop0 else 'nc3_w10'), K) for r in R) for K in KS}
             res[split] = tab
         choice = {}
         for K in KS:
