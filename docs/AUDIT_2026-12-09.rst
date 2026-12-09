@@ -1,0 +1,25 @@
+AUDIT 09-12-2026
+================
+
+01:17 UTC: VT replica (R3), stage A read and stage B pushed
+----------------------------------------------------------
+* **Stage A** (``develuse/casmi26-rep-vt-tier``, private, CPU): COMPLETE. Started 08-12 17:19:57Z, saved 21:47:31Z
+  (4.46 h; ``build_tier`` took 4.27 h). All steps rc 0, including ``export_tier`` and ``export_pid``.
+* **vt0 parity, one read** (``results/parity_vt_stageA.json``, sha256 abe998e5…, computed 08-12 21:47:16Z), against
+  PREREG_REPLICAS.md R3 and its addendum:
+
+  * structure set identical: 47,702,392 published, 47,702,392 rebuilt, 47,702,392 matched, 0 only on either side;
+  * row count 47,702,392: yes;
+  * same parent and transform (``vt_pid`` and ``vt_tfmask`` equal): 100.0 % of rows (rule: at least 98.5 %);
+  * **verdict: pass on all three criteria.**
+
+* **Diagnostics, not criteria:**
+
+  * only ``vt_tf_names.json`` is byte-identical; the arrays differ because the row order differs (1,423,738 rows are at
+    the same position);
+  * ``frac_same_mass`` 0.9887: 1.1 % of matched rows have a ``vt_mass`` value that is not bit-equal. Cause not examined;
+  * 519,523 rows (1.09 %) have several routes; their parent and transform still match.
+
+* **Stage B pushed at 01:17:55Z:** ``develuse/casmi26-rep-vt-feat`` version 1 (step 6, ``lp_feat full``). Stage A's
+  probe estimates 4.4 h at 4 processes if it scales linearly.
+* The vtlp criteria are not read yet; they come with stage C.

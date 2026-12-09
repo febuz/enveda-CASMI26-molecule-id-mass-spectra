@@ -1,0 +1,59 @@
+{
+ "rule": {
+  "source": "PREREG_REPLICAS.md section R3, written 08-12-2026 before any replica output; read once, reported as is",
+  "vt0": "set of structures (vt_smiles) identical; row count 47,702,392; >= 98.5 % of rows have the same parent and transform",
+  "vtlp": "Spearman rho(vt_lp_g1, rebuilt vs published) >= 0.999 and rho(vt_lp_e1) >= 0.99"
+ },
+ "stage": "A",
+ "computed_utc": "2026-12-08T21:47:16Z",
+ "vt0": {
+  "n_published": 47702392,
+  "n_rebuilt": 47702392,
+  "matched": 47702392,
+  "only_published": 0,
+  "only_rebuilt": 0,
+  "duplicate_smiles_published": 0,
+  "duplicate_smiles_rebuilt": 0,
+  "same_parent_and_transform": 47702392,
+  "frac_same_parent_and_transform": 1.0,
+  "diag": {
+   "frac_same_pid": 1.0,
+   "frac_same_tfmask": 1.0,
+   "frac_same_mass": 0.9887418014593482,
+   "frac_same_npar": 1.0,
+   "frac_same_pc": 1.0,
+   "matched_multi_route_rows": 519523,
+   "frac_multi_route_rows": 0.010890921360924627,
+   "frac_same_pid_single_route": 1.0,
+   "frac_same_pid_multi_route": 1.0,
+   "frac_same_pid_tf_single_route": 1.0,
+   "frac_same_pid_tf_multi_route": 1.0,
+   "rows_in_same_order": 1423738
+  },
+  "byte_identical": {
+   "vt_mass.npy": false,
+   "vt_off.npy": false,
+   "vt_smiles.npy": false,
+   "vt_npar.npy": false,
+   "vt_tfmask.npy": false,
+   "vt_pc.npy": false,
+   "vt_tf_names.json": true,
+   "vt_pid.npy": false
+  },
+  "unmatched_ik14_diag": {
+   "checked_published": 0,
+   "checked_rebuilt": 0,
+   "complete": true,
+   "published_with_rebuilt_key": 0,
+   "rebuilt_with_published_key": 0,
+   "examples": []
+  },
+  "criteria": {
+   "vt0_structure_set_identical": true,
+   "vt0_row_count_47702392": true,
+   "vt0_same_parent_and_transform_ge_0.985": true
+  },
+  "pass": true,
+  "seconds": 127.1
+ }
+}

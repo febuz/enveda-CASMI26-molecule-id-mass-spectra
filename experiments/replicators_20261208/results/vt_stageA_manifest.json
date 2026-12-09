@@ -1,0 +1,523 @@
+{
+ "stage": "A",
+ "slug": "develuse/casmi26-rep-vt-tier",
+ "started_utc": "2026-12-08T17:19:57Z",
+ "deadline_h": 11.0,
+ "datasets_at_push": {
+  "ishankarnick/casmi26-vt-training-code": {
+   "version": 3,
+   "licence": "MIT"
+  },
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+   "version": 9,
+   "licence": "CC BY-NC-SA 4.0 (mirror); mirrored originals: Other"
+  },
+  "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+   "version": 13,
+   "licence": "Other (specified in description)"
+  },
+  "ishankarnick/casmi26-vt0": {
+   "version": 1,
+   "licence": "CC BY-NC-SA 4.0"
+  },
+  "ishankarnick/casmi26-vtpid": {
+   "version": 1,
+   "licence": "CC BY-NC-SA 4.0"
+  }
+ },
+ "kernel_sources": [],
+ "prereg_rule": {
+  "source": "PREREG_REPLICAS.md section R3, written 08-12-2026 before any replica output; read once, reported as is",
+  "vt0": "set of structures (vt_smiles) identical; row count 47,702,392; >= 98.5 % of rows have the same parent and transform",
+  "vtlp": "Spearman rho(vt_lp_g1, rebuilt vs published) >= 0.999 and rho(vt_lp_e1) >= 0.99"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "name": "pool_cid",
+   "cmd": "python scripts/gold/pool_cid.py",
+   "start_utc": "2026-12-08T17:20:45Z",
+   "budget_s": 38652,
+   "rc": 0,
+   "seconds": 55.3,
+   "peak_rss_gb": 2.44,
+   "min_avail_gb": 31.75,
+   "end_utc": "2026-12-08T17:21:41Z",
+   "log_tail": [
+    "src 1 248440 in_pc 0.925 cid quantiles [ 17398302  53600489 119488670 136527026 139007493 154575381 166320378]",
+    "src 2 436515 in_pc 0.861 cid quantiles [  2014228  10970518  54581322 132504560 162958567 163063498 168289812]",
+    "src 3 25746 in_pc 0.911 cid quantiles [    45592    540109   9548882  45359623 101939806 135645486 163091888]",
+    "120 M: coconut 250-1000 Da with cid >= 117989",
+    "140 M: coconut 250-1000 Da with cid >= 70611",
+    "150 M: coconut 250-1000 Da with cid >= 64490",
+    "155 M: coconut 250-1000 Da with cid >= 63823",
+    "160 M: coconut 250-1000 Da with cid >= 60205",
+    "165 M: coconut 250-1000 Da with cid >= 3431",
+    "170 M: coconut 250-1000 Da with cid >= 2871"
+   ],
+   "working_gb": 0.04,
+   "status": "ok"
+  },
+  {
+   "step": 2,
+   "name": "build_tier",
+   "cmd": "python scripts/gold/build_tier.py --procs 4",
+   "start_utc": "2026-12-08T17:21:41Z",
+   "budget_s": 34096,
+   "rc": 0,
+   "seconds": 15377.1,
+   "peak_rss_gb": 2.23,
+   "min_avail_gb": 30.83,
+   "end_utc": "2026-12-08T21:37:58Z",
+   "log_tail": [
+    "140 12582288 2842 s",
+    "160 14651702 3371 s",
+    "180 16903067 3952 s",
+    "200 19252132 4573 s",
+    "220 21749946 5257 s",
+    "240 24488271 6032 s",
+    "260 27488676 6912 s",
+    "280 30915549 7964 s",
+    "300 35119028 9444 s",
+    "320 40160022 11449 s",
+    "340 45812395 13969 s",
+    "raw rows 48521872 15375 s"
+   ],
+   "working_gb": 1.59,
+   "status": "ok"
+  },
+  {
+   "step": 3,
+   "name": "merge_tier",
+   "cmd": "python scripts/gold/merge_tier.py",
+   "start_utc": "2026-12-08T21:37:58Z",
+   "budget_s": 21719,
+   "rc": 0,
+   "seconds": 201.5,
+   "peak_rss_gb": 26.79,
+   "min_avail_gb": 9.78,
+   "end_utc": "2026-12-08T21:41:20Z",
+   "log_tail": [
+    "pool raw keys 710701 differ from pool key 47193 135 s",
+    "rows 47954533 in pool 252141 early-reachable 40615863 199 s"
+   ],
+   "working_gb": 2.8,
+   "status": "ok"
+  },
+  {
+   "step": "4a",
+   "name": "tier_pc",
+   "cmd": "python scripts/gold/tier_pc.py tier0",
+   "start_utc": "2026-12-08T21:41:20Z",
+   "budget_s": 21917,
+   "rc": 0,
+   "seconds": 206.3,
+   "peak_rss_gb": 5.57,
+   "min_avail_gb": 28.4,
+   "end_utc": "2026-12-08T21:44:46Z",
+   "log_tail": [
+    "tier rows 47954533 in PubChem tier 736158 205 s"
+   ],
+   "working_gb": 1.64,
+   "status": "ok"
+  },
+  {
+   "step": "4b",
+   "name": "export_tier",
+   "cmd": "python scripts/gold/export_tier.py tier0 /kaggle/working/vt0",
+   "start_utc": "2026-12-08T21:44:46Z",
+   "budget_s": 21711,
+   "rc": 0,
+   "seconds": 10.6,
+   "peak_rss_gb": 10.96,
+   "min_avail_gb": 23.9,
+   "end_utc": "2026-12-08T21:44:57Z",
+   "log_tail": [
+    "rows 47702392 bytes 3248720002 pc 500265 check O=C(C=Cc1ccc(O)c(O)c1)OC1C(O)C(COP(=O)(O)O)OC1n1cnc2ccccc21 O=C(C=Cc1ccc(O)c(O)c1)OC1C(O)C(COP(=O)(O)O)OC1n1cnc2ccccc21"
+   ],
+   "working_gb": 6.18,
+   "status": "ok"
+  },
+  {
+   "step": 5,
+   "name": "tf_logodds",
+   "cmd": "python scripts/gold/tf_logodds.py",
+   "start_utc": "2026-12-08T21:44:57Z",
+   "budget_s": 21900,
+   "rc": 0,
+   "seconds": 11.0,
+   "peak_rss_gb": 2.18,
+   "min_avail_gb": 30.37,
+   "end_utc": "2026-12-08T21:45:08Z",
+   "log_tail": [
+    "demethyl_N             n     70137 real 0.0774 lo +2.68",
+    "dehydroxyl_arom        n    185476 real 0.0799 lo +2.72",
+    "dehydroxyl_aliph       n    546893 real 0.0597 lo +2.43",
+    "deacetyl_O             n     53104 real 0.2355 lo +3.78",
+    "dehexose               n     25496 real 0.3559 lo +4.18",
+    "depentose              n     34754 real 0.3171 lo +4.07",
+    "dedeoxyhexose          n     31556 real 0.3253 lo +4.10",
+    "demalonyl              n      1047 real 0.3114 lo +3.45",
+    "desulfate              n      2780 real 0.3874 lo +4.01",
+    "deprenyl               n      6150 real 0.3096 lo +3.93",
+    "decarboxyl             n     93880 real 0.0811 lo +2.73",
+    "demethoxy              n    159455 real 0.1632 lo +3.43"
+   ],
+   "working_gb": 6.18,
+   "status": "ok"
+  },
+  {
+   "step": 11,
+   "name": "export_pid",
+   "cmd": "python scripts/gold/export_pid.py /kaggle/working/vt0 /kaggle/working/vt0",
+   "start_utc": "2026-12-08T21:45:08Z",
+   "budget_s": 21889,
+   "rc": 0,
+   "seconds": 1.4,
+   "peak_rss_gb": 0.0,
+   "min_avail_gb": 31.64,
+   "end_utc": "2026-12-08T21:45:09Z",
+   "log_tail": [
+    "rows 47702392"
+   ],
+   "working_gb": 6.37,
+   "status": "ok"
+  },
+  {
+   "step": "6-probe",
+   "name": "lp_feat_time",
+   "cmd": "python scripts/gold/lp_feat.py time",
+   "start_utc": "2026-12-08T21:47:16Z",
+   "budget_s": 1800,
+   "rc": 0,
+   "seconds": 4.5,
+   "peak_rss_gb": 0.0,
+   "min_avail_gb": 32.44,
+   "end_utc": "2026-12-08T21:47:21Z",
+   "log_tail": [
+    "1.324 ms/row, nan rows 0, full pass on 12 procs ~ 1.47 h",
+    "{'np_score': 0.6200000047683716, 'np_conf': 0.9599999785423279, 'heavy': 32.22999954223633, 'rings': 3.8499999046325684, 'arom_rings': 2.200000047683716, 'fsp3': 0.4399999976158142, 'rot': 6.150000095367432, 'hbd': 2.509999990463257, 'hba': 6.510000228881836, 'tpsa': 106.58000183105469, 'logp': 3.200000047683716, 'n_O': 5.659999847412109, 'n_N': 1.8799999952316284, 'n_C': 24.329999923706055, 'stereo': 2.890000104904175, 'spiro': 0.07000000029802322, 'bridge': 0.23999999463558197, 'max_ring': 6.099999904632568, 'charge': 0.0, 'hetero_ratio': 0.25, 'ring_atoms_frac': 0.6000000238418579, 'n_frag': 1.0, 'n_phenol': 0.49000000953674316, 'n_alcohol': 1.190000057220459, 'n_ome_ar': 0.3400000035762787, 'n_ome_al': 0.05999999865889549, 'n_ester': 0.3700000047683716, 'n_acid': 0.17000000178813934, 'n_ketone': 0.20000000298023224, 'n_aldehyde': 0.009999999776482582, 'n_acetal': 0.27000001072883606, 'n_amide': 0.6200000047683716, 'n_amine': 0.15000000596046448, 'n_nme': 0.07999999821186066, 'n_olefin': 0.9700000286102295, 'n_epoxide': 0.0, 'n_sulfate': 0.009999999776482582, 'n_halogen': 0.11999999731779099, 'n_nitro': 0.0, 'n_acetyl': 0.10999999940395355, 'n_enol_ether': 0.10999999940395355, 'n_peroxide': 0.0, 'n_gemdiol': 0.009999999776482582, 'n_hemiacetal': 0.03999999910593033, 'n_aromatic_n': 0.8500000238418579, 'n_quat_c': 0.20999999344348907, 'n_ortho_dioxy': 0.20000000298023224, 'n_cooh_ar': 0.05000000074505806, 'n_enone': 0.25, 'n_thio': 0.23000000417232513, 'n_phos': 0.0, 'n_vinyl_oh': 0.03999999910593033}"
+   ],
+   "working_gb": 6.56,
+   "status": "ok"
+  }
+ ],
+ "inputs": {
+  "derive.py": {
+   "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/code/casmi/derive.py",
+   "bytes": 6929,
+   "sha256": "7c1e8c3afb4c17a3ae58fbc6c36fd4cfc552da97b9129c9b46cca3cdc6ee4892"
+  },
+  "pool_meta.parquet": {
+   "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/pool_meta.parquet",
+   "bytes": 36692358,
+   "sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0"
+  },
+  "pc_ik14.npy": {
+   "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/pc_ik14.npy",
+   "bytes": 1482256974,
+   "sha256": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562"
+  },
+  "pc_cid.npy": {
+   "path": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/pc_cid.npy",
+   "bytes": 423502084,
+   "sha256": "f095482422726dfdc6779d1a07785a8b3dbfb837286af7472f8c054ca5aaaf52"
+  }
+ },
+ "env": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "mem_total_gb": 33.7,
+  "disk_free_working_gb": 20.9,
+  "rdkit_before": null,
+  "rdkit_install": {
+   "source": "mirror wheel",
+   "file": "rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl",
+   "sha256": "9a21f96d92c434c32a4c0d1cc6ebde5f0e57ddbbf24cbfbfd085a3a80e1ceab3",
+   "rc": 0,
+   "log": ""
+  },
+  "rdkit": "2026.03.3",
+  "np_score_model_source": "RDKit wheel Contrib",
+  "np_score_model_sha256": "34db5b02d762e05a0243e640aee24202a5303b7ec810ced7ff929a233e082ab6",
+  "polars_check_first": {
+   "rc": 0,
+   "out": "1.35.2"
+  },
+  "polars_ok": true,
+  "polars_check": "1.35.2",
+  "versions": {
+   "numpy": "2.1.3",
+   "pandas": "2.3.3",
+   "pyarrow": "23.0.1",
+   "polars": "1.35.2",
+   "lightgbm": "4.6.0",
+   "torch": "2.11.0+cpu",
+   "sklearn": "1.6.1",
+   "psutil": "5.9.5",
+   "rdkit": "2026.03.3"
+  },
+  "later_stage_ready": {
+   "np_score": true,
+   "lightgbm_torch_sklearn": true
+  }
+ },
+ "scripts": {
+  "build_tier.py": "c23777d612b9290b143fb54ef298c922d6243c2e1986269f59753281cce9600d",
+  "export_pid.py": "5c7a9f0f1d8a6dfdcc37fa86ae00a9e5c67a4d3e1d6b21efedaa91b04dd2f0a0",
+  "export_tier.py": "17047b8fb28f9bae2ae1fee2085cd28226292d2494ec2619202c6608c9171647",
+  "gens.py": "0b76a1d6cbb1208dc068da968b920f1864bc47c5cf514f4d06207a93432af11d",
+  "lp_feat.py": "2653d7e0f02ab4e86dcb61887d994400122f85554e6c7ffdf8bfd3968bc18305",
+  "lprior.py": "18a4c667b827a1defe11c916cf684cdb79765adaf8a21eb5e2e4a722978c6b30",
+  "make_e1.py": "64406ceaa637b78a9f1aa900587b5c42cfae32bfc14c0473e9caa5b018e33404",
+  "merge_tier.py": "881cba93fd0737e1361a0037bfdeec6d63edba586372f481623bcd29a8ef34d0",
+  "pool_cid.py": "8e52936cb1b135cfd955428a07d86fd390078dd2e87ac065d9d356bd3b332c9e",
+  "pub.py": "c24846caf8893355a1565a2afb2a38493e917642ff24706bc56145ad8ea8ea4c",
+  "tf_logodds.py": "d1a5282977a4e9968036224e0e39e02d7dcfe297adce5e46223e7cce88f1fc41",
+  "tier_pc.py": "60ec9404411cbe8090559477813676709d7068ebdbab82bf3b5866f8d3dec0cd",
+  "vt_core.py": "74914e9f78e37375efa52a71572715261b97d6aa6ff1f4ac8c2e904b58e541c4",
+  "specbench_keys.parquet": "e40ed16971a1af5be0907e99a2f35fd763b2cdc7d5e17be6c7ed6a6e530da63a",
+  "README.md": "436c334daa3bafb94f24b26237bcadcb9880a544ed604a531fa047866daba3bc",
+  "LICENSE": "8b01d7b931917c2ba7fd02a786e678e6453adb56c66224f127f0884de57109bf",
+  "tools/mp_spawn_run.py (ours)": "7d70b15ae1f43b1c247979bae0f6d4ab7e2834eae75e1826d4a23047a802dc5f"
+ },
+ "outputs": {
+  "parity_align_pub2reb.npy": {
+   "bytes": 190809696,
+   "sha256": "a98a51b001094699643c6d43cf55c432ea98a4e175dae7e71d7aff790c54a96d"
+  },
+  "__notebook__.ipynb": {
+   "bytes": 80805,
+   "sha256": "675c135373b9810b1360ffa35827569d5ce413d629d471e4e9e5c279cd81e579"
+  },
+  "parity_vt.json": {
+   "bytes": 1739,
+   "sha256": "abe998e568ecbbf50cd793b551e6c7e4062eea7bdff61c471ae9aa1a2606d28e"
+  },
+  "vt0/vt_smiles.npy": {
+   "bytes": 3248720130,
+   "sha256": "655729198dcfcb08ffeeb9ce37d176488748d917139263a61e7e05763040fb9a"
+  },
+  "vt0/vt_mass.npy": {
+   "bytes": 381619264,
+   "sha256": "4f61f2e680a691b5c88d844b4aec37fef62dbaa1cabce028457be9c8e78de170"
+  },
+  "vt0/vt_off.npy": {
+   "bytes": 381619272,
+   "sha256": "65967699eaa07124f50c55d54239bcaaec40e716d2bcdb4ee02edbfe144e4247"
+  },
+  "vt0/vt_pc.npy": {
+   "bytes": 47702520,
+   "sha256": "5d2e8308c6e448e53290c465bf4ac9cc6d468c1004b5396fb94453c9b9716d64"
+  },
+  "vt0/vt_npar.npy": {
+   "bytes": 95404912,
+   "sha256": "5830425ee45ffe0f592d88d1f7c38166b05376409d62cd4b1ee4a87cb65f56c0"
+  },
+  "vt0/vt_pid.npy": {
+   "bytes": 190809696,
+   "sha256": "8d700f2c020806667d761675ed53414bb502d1311d90c5a92a5ab3e2e6936304"
+  },
+  "vt0/vt_tf_names.json": {
+   "bytes": 636,
+   "sha256": "8fc2d1f723321e2e7770a3bf7bb93d3fb0573af0f364c170bf5cc046c4b8c386"
+  },
+  "vt0/vt_tfmask.npy": {
+   "bytes": 381619264,
+   "sha256": "73e2194c14a39efba22e0d9cdec0d09471a6101cfbd63599773cf82ed5d67195"
+  },
+  "logs/merge_tier.log": {
+   "bytes": 114
+  },
+  "logs/tier_pc.log": {
+   "bytes": 48
+  },
+  "logs/export_tier.log": {
+   "bytes": 167
+  },
+  "logs/pool_cid.log": {
+   "bytes": 646
+  },
+  "logs/tf_logodds.log": {
+   "bytes": 2520
+  },
+  "logs/export_pid.log": {
+   "bytes": 14
+  },
+  "logs/build_tier.log": {
+   "bytes": 394
+  },
+  "logs/lp_feat_time.log": {
+   "bytes": 1586
+  },
+  "rep/kaggle/vt/vt_core.py": {
+   "bytes": 22111,
+   "sha256": "74914e9f78e37375efa52a71572715261b97d6aa6ff1f4ac8c2e904b58e541c4"
+  },
+  "rep/tools/mp_spawn_run.py": {
+   "bytes": 463,
+   "sha256": "7d70b15ae1f43b1c247979bae0f6d4ab7e2834eae75e1826d4a23047a802dc5f"
+  },
+  "rep/scripts/gold/gens.py": {
+   "bytes": 1133,
+   "sha256": "0b76a1d6cbb1208dc068da968b920f1864bc47c5cf514f4d06207a93432af11d"
+  },
+  "rep/scripts/gold/pub.py": {
+   "bytes": 706,
+   "sha256": "c24846caf8893355a1565a2afb2a38493e917642ff24706bc56145ad8ea8ea4c"
+  },
+  "rep/scripts/gold/make_e1.py": {
+   "bytes": 1238,
+   "sha256": "64406ceaa637b78a9f1aa900587b5c42cfae32bfc14c0473e9caa5b018e33404"
+  },
+  "rep/scripts/gold/lp_feat.py": {
+   "bytes": 6257,
+   "sha256": "2653d7e0f02ab4e86dcb61887d994400122f85554e6c7ffdf8bfd3968bc18305"
+  },
+  "rep/scripts/gold/tier_pc.py": {
+   "bytes": 865,
+   "sha256": "60ec9404411cbe8090559477813676709d7068ebdbab82bf3b5866f8d3dec0cd"
+  },
+  "rep/scripts/gold/merge_tier.py": {
+   "bytes": 2277,
+   "sha256": "881cba93fd0737e1361a0037bfdeec6d63edba586372f481623bcd29a8ef34d0"
+  },
+  "rep/scripts/gold/pool_cid.py": {
+   "bytes": 1387,
+   "sha256": "8e52936cb1b135cfd955428a07d86fd390078dd2e87ac065d9d356bd3b332c9e"
+  },
+  "rep/scripts/gold/export_tier.py": {
+   "bytes": 1969,
+   "sha256": "17047b8fb28f9bae2ae1fee2085cd28226292d2494ec2619202c6608c9171647"
+  },
+  "rep/scripts/gold/build_tier.py": {
+   "bytes": 3213,
+   "sha256": "c23777d612b9290b143fb54ef298c922d6243c2e1986269f59753281cce9600d"
+  },
+  "rep/scripts/gold/tf_logodds.py": {
+   "bytes": 926,
+   "sha256": "d1a5282977a4e9968036224e0e39e02d7dcfe297adce5e46223e7cce88f1fc41"
+  },
+  "rep/scripts/gold/export_pid.py": {
+   "bytes": 951,
+   "sha256": "5c7a9f0f1d8a6dfdcc37fa86ae00a9e5c67a4d3e1d6b21efedaa91b04dd2f0a0"
+  },
+  "rep/scripts/gold/lprior.py": {
+   "bytes": 13245,
+   "sha256": "18a4c667b827a1defe11c916cf684cdb79765adaf8a21eb5e2e4a722978c6b30"
+  },
+  "rep/scripts/gold/__pycache__/gens.cpython-313.pyc": {
+   "bytes": 2246,
+   "sha256": "877ab614d33aeb251e7f87afa705f4721bd03dd3581f7b4b1e110526204e8676"
+  },
+  "rep/scripts/gold/__pycache__/pub.cpython-313.pyc": {
+   "bytes": 1416,
+   "sha256": "ec3f35d9833f364c4474273b80b1993f22c42eb3592872b1116827accbb6c215"
+  },
+  "rep/work/gold/pool_cid.parquet": {
+   "bytes": 40380834,
+   "sha256": "fc0859e816ff58c08ef4bf9568e3cb0118ed394b1af4686bab456d4cbf3800a4"
+  },
+  "rep/work/gold/tier0.parquet": {
+   "bytes": 1203389873,
+   "sha256": "c0e3d54b9de101857857f983207f604e6f7d5331b74aabdbcc30ef4ca2d1a0e6"
+  },
+  "rep/work/gold/tier0_tf_logodds.npy": {
+   "bytes": 488,
+   "sha256": "5c21b82e768eef9736038c55b016bb721b3902b31469c2b7c17852faa48f5943"
+  },
+  "rep/work/gold/pool_rawkey.parquet": {
+   "bytes": 11266446,
+   "sha256": "922da3cdbe93fb30487ca1f2da6d6ad2d8dd7239b525746113aa4c3e480ca578"
+  },
+  "rep/work/gold/tier0_pc.npy": {
+   "bytes": 383636392,
+   "sha256": "b5e67ae6a4533b03b1a618d9c0c3d7d1ccef55b79f00e46ada13d9d596a86e73"
+  }
+ },
+ "notes": [
+  "tier0 build parts deleted after the merge (intermediate files)"
+ ],
+ "status": "complete",
+ "saved_utc": "2026-12-08T21:47:31Z",
+ "elapsed_s": 16053.8,
+ "tier0_parts": {
+  "n": 349,
+  "bytes": 1547112234
+ },
+ "parity": {
+  "rule": {
+   "source": "PREREG_REPLICAS.md section R3, written 08-12-2026 before any replica output; read once, reported as is",
+   "vt0": "set of structures (vt_smiles) identical; row count 47,702,392; >= 98.5 % of rows have the same parent and transform",
+   "vtlp": "Spearman rho(vt_lp_g1, rebuilt vs published) >= 0.999 and rho(vt_lp_e1) >= 0.99"
+  },
+  "stage": "A",
+  "computed_utc": "2026-12-08T21:47:16Z",
+  "vt0": {
+   "n_published": 47702392,
+   "n_rebuilt": 47702392,
+   "matched": 47702392,
+   "only_published": 0,
+   "only_rebuilt": 0,
+   "duplicate_smiles_published": 0,
+   "duplicate_smiles_rebuilt": 0,
+   "same_parent_and_transform": 47702392,
+   "frac_same_parent_and_transform": 1.0,
+   "diag": {
+    "frac_same_pid": 1.0,
+    "frac_same_tfmask": 1.0,
+    "frac_same_mass": 0.9887418014593482,
+    "frac_same_npar": 1.0,
+    "frac_same_pc": 1.0,
+    "matched_multi_route_rows": 519523,
+    "frac_multi_route_rows": 0.010890921360924627,
+    "frac_same_pid_single_route": 1.0,
+    "frac_same_pid_multi_route": 1.0,
+    "frac_same_pid_tf_single_route": 1.0,
+    "frac_same_pid_tf_multi_route": 1.0,
+    "rows_in_same_order": 1423738
+   },
+   "byte_identical": {
+    "vt_mass.npy": false,
+    "vt_off.npy": false,
+    "vt_smiles.npy": false,
+    "vt_npar.npy": false,
+    "vt_tfmask.npy": false,
+    "vt_pc.npy": false,
+    "vt_tf_names.json": true,
+    "vt_pid.npy": false
+   },
+   "unmatched_ik14_diag": {
+    "checked_published": 0,
+    "checked_rebuilt": 0,
+    "complete": true,
+    "published_with_rebuilt_key": 0,
+    "rebuilt_with_published_key": 0,
+    "examples": []
+   },
+   "criteria": {
+    "vt0_structure_set_identical": true,
+    "vt0_row_count_47702392": true,
+    "vt0_same_parent_and_transform_ge_0.985": true
+   },
+   "pass": true,
+   "seconds": 127.1
+  }
+ },
+ "step6_estimate": {
+  "ms_per_row_one_proc": 1.324,
+  "rows": 47954533,
+  "hours_at_4_procs_linear": 4.41
+ },
+ "row_counts": {
+  "vt0/vt_mass.npy": 47702392,
+  "vt0/vt_npar.npy": 47702392,
+  "vt0/vt_off.npy": 47702393,
+  "vt0/vt_pc.npy": 47702392,
+  "vt0/vt_pid.npy": 47702392,
+  "vt0/vt_smiles.npy": 3248720002,
+  "vt0/vt_tfmask.npy": 47702392
+ },
+ "working_gb": 6.56
+}
