@@ -750,3 +750,29 @@ the morning of 09-12.
   killed the hung L2_s3 try 2 at 14:05:13Z (log age 9,882 s).
 * **No recipe change.** Seeds, configs, the fine-tune and the CV5 design (addendum 11:35) are unchanged; only order, retries and
   the hang watchdog are new. The CV5 OOF moves to the morning of 09-12 or later; the ens3 cut-off (09-12 12:00 UTC) is unchanged.
+
+## Amendment: TB-531-ours-l2tims prior after the L2Lead score (16:53Z 09-12 per date -u), before any TB-ours score
+**Submission.** Owner 09-12 about 12:00Z: "Je mag de toegevoegde waarde eerst als submissie meten voor de TB-chasis".
+The owner waived the missing independent exact-SHA review (allowlist entry `owner-waiver`, single use). TB-531-ours-l2tims
+v1 (nb 1667767e…) goes in as slot 4 of 09-12. The live run of 12:44Z crashed on a DNS error and submitted nothing (Kaggle
+list: 3 that day). The retry started at 16:44Z. The guard window 0.521–0.561 stays as registered.
+
+**New facts, read before any TB-ours score.**
+* Finalist-1-Safe-L2Lead (ref 59597225) scored 0.179, against Safe v3's 0.382. The only change was L2_tims as the finalize
+  leader.
+* Claude session 2 found no wiring defect: a kit-Scorer recompute matches `l2tims_score` to 2e-6.
+* On the visible test (train copies, in-sample for L2) L2 top-1 is 253/400 against E5's 380/400, and MRR is 0.754 against
+  0.969.
+* E1b's 0.49 is biased toward library-like structures.
+
+**Changed prior.** The prior for ours − TB-531 moves below the registered centre of +0.008. New centre −0.005, band −0.03
+to +0.01. The decision rule ±0.005 is unchanged.
+* Below −0.005: v80 stays the second scorer, and our L2 does not enter a TB final.
+* Within ±0.005: no measurable added value.
+* Above +0.005: L2 replaces v80 only in a variant still to be registered.
+
+**Scope of the reading.** TB-ours keeps the sanpier anchor, so the result says nothing about a chassis with only our own
+scorers (F1). F1, with the anchor replaced by our L2, is expected to fall given L2's in-sample numbers; it is not built.
+
+**COMMIT_MODE.** The notebook's `COMMIT_MODE='smoke'` ranks 12 visible molecules in the commit run. The hidden rerun
+scores all molecules, the same as TB-531 (0.531). The stage coverage of 12/400 in the log is therefore not a defect.
