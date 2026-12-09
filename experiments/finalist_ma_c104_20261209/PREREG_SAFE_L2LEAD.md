@@ -62,3 +62,17 @@ Notebook sha256: `fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee6
   sanpier or third-party checkpoint is involved, so this is Safe-compliant.
 * **Implementer and reviewer.** Claude built it. A live submission needs a GO from Codex or the owner through the
   canonical guard.
+
+## Amendment (Claude, 2026-12-09 06:14Z, before any score; the kernel is QUEUED)
+* **The label-free facts above are in-sample.**
+  * The visible test is a train copy, and the deployed L2_tims checkpoint was fit on all train identities.
+  * "Library hits at median L2 rank 2" therefore says nothing about the hidden test.
+  * The counts (152 rank-1 changes against E5, 249 equal) are volatility on this input only. On the hidden test the
+    number of changes may be higher.
+* **The band rests only on the extended read:** L2_tims ALL 0.767 against 0.663 for v80.
+* **Checked:** in v3 `dual_neural_hook.active_channels` = `["l2tims_score"]`, so `ev_dual_neural` = z(L2_tims).
+  No UltraMS Search or atlas score is involved.
+* **The middle band is read more broadly.** An LB of 0.376–0.394 means that L2 and E5 are about equally good as
+  leaders: about 150 rank-1 changes, with gains and losses cancelling out. It does not show that the pool is the limit.
+  The next step is then a fused leader (E5 + L2), before pool work.
+* **Accelerator:** pushed with `acc=NvidiaTeslaT4`, and `machine_shape` NvidiaTeslaT4 in the metadata.
