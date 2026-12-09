@@ -1,0 +1,43 @@
+{
+ "pool_rows": 596240,
+ "pool_groups": 750,
+ "raw_feature_null_rows_in_pool": 0,
+ "notebook_decide": {
+  "molecules_scored": 750,
+  "shortlist_rows": 9417,
+  "gate_candidates": 115
+ },
+ "swaps_reference": 61,
+ "swaps_notebook": 61,
+ "swaps_identical": true,
+ "only_reference": [],
+ "only_notebook": [],
+ "metrics_reference_recomputed": {
+  "views": 750,
+  "changed": 61,
+  "top1_wins": 25,
+  "top1_losses": 0,
+  "mrr_base": 0.5067858231199609,
+  "mrr25": 0.5287302675644054,
+  "mrr_delta": 0.021944444444444447
+ },
+ "metrics_notebook": {
+  "views": 750,
+  "changed": 61,
+  "top1_wins": 25,
+  "top1_losses": 0,
+  "mrr_base": 0.5067858231199609,
+  "mrr25": 0.5287302675644054,
+  "mrr_delta": 0.021944444444444447
+ },
+ "metrics_refit_report": {
+  "views": 750,
+  "changed": 61,
+  "top1_wins": 25,
+  "top1_losses": 0,
+  "mrr_base": 0.5067858231199609,
+  "mrr25": 0.5287302675644054,
+  "mrr_delta": 0.021944444444444447
+ },
+ "reproduces_refit_report": true
+}
