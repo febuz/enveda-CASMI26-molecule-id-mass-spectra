@@ -16,7 +16,7 @@ from fragment_contract_v3 import fragment_chunk_v3
 NEED_V3 = False
 POP = {}
 from polars_catalogue_inference import fragment_chunk, official_key, load_structure_cache, digest
-from competition_safe_inference import SafeEngine, prepare_queries
+from competition_safe_inference import SafeEngine, prepare_queries, attach_instrument_metadata, estimate_neutral_mass
 from query_features import LibraryContext, candidate_panel
 
 
@@ -72,6 +72,7 @@ def main():
     ap.add_argument('--t2-k', type=int, default=0, help='T2 (pre-registered 23-11, T2u): query-conditioned bidirectional derivatization from the top-k library analogs (0 = off)')
     ap.add_argument('--t2-two-step-top', type=int, default=20); ap.add_argument('--t2-ppm', type=float, default=20.)
     ap.add_argument('--formula-reorder', action='store_true', help='T4 (pre-registered 23-11): slot-preserving reorder inside same-mass blocks of ranks 2-25 by 1/(3+r)+0.5/(3+r_fp)')
+    ap.add_argument('--instrument-mass-anchor', action='store_true', help='Use instrument-precision-weighted precursor mass; widen to +/-0.5 Da only when all usable acquisitions are low-resolution')
     ap.add_argument('--parent-prior-delta', type=float, default=1.0); ap.add_argument('--expansion-gate', type=float, default=None,
                     help='T9-E1c: rank expansion candidates only if the catalogue max dmax is below this value')
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
@@ -80,7 +81,9 @@ def main():
         assert a.winner.startswith(cfg['winner']), (a.winner, cfg['winner']); cfg['winner'] = a.winner
     log = lambda **k: print(json.dumps({'t': round(time.monotonic()-t0), **k}), flush=True)
     # block 1-2
-    q, input_repairs = prepare_queries(a.test); load_structure_cache(a.cache); engine = SafeEngine(a.assets, a.model)
+    q, input_repairs = prepare_queries(a.test)
+    if a.instrument_mass_anchor: q = attach_instrument_metadata(a.test, q)
+    load_structure_cache(a.cache); engine = SafeEngine(a.assets, a.model)
     if a.pop is not None:   # documentation prior (V5: +0.021 public); keyed by the scorer InChIKey14
         pt = pl.read_csv(a.pop, columns=['inchikey14', 'pop'], schema_overrides={'inchikey14': pl.String, 'pop': pl.Float64})
         POP.update({k: float(v) for k, v in pt.drop_nulls().group_by('inchikey14').agg(pl.col('pop').max()).iter_rows()})
@@ -101,8 +104,9 @@ def main():
     from rdkit import Chem
     from rdkit.Chem import rdFingerprintGenerator
     PCGEN = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)
-    def pc_window(mass):
-        tol = max(.003, abs(mass)*a.pubchem_ppm*1e-6); out = []
+    def pc_window(mass, ppm=None):
+        ppm = a.pubchem_ppm if ppm is None else float(ppm)
+        tol = max(.003, abs(mass)*ppm*1e-6); out = []
         for lo in sorted({int((mass-tol)//50*50), int((mass+tol)//50*50)}):
             if lo not in PCL:
                 f = a.pubchem_layer/f'pubchem_own_{lo:04d}.parquet'
@@ -135,16 +139,22 @@ def main():
 
     def base(mid):
         if mid not in mol:
-            masses = [m for m in (neutral_mass(s['precursor_mz'], s['adduct']) for s in spectra_by_mol[mid]) if np.isfinite(m) and m > 0]
-            mass = float(np.median(masses)); records = engine.candidates(engine.catalogue, mass)
+            mass_info = None
+            if a.instrument_mass_anchor:
+                mass_info = estimate_neutral_mass(spectra_by_mol[mid]); mass = mass_info['neutral_mass']
+                records = engine.candidates(engine.catalogue, mass, ppm=mass_info['search_ppm'])
+            else:
+                masses = [m for m in (neutral_mass(s['precursor_mz'], s['adduct']) for s in spectra_by_mol[mid]) if np.isfinite(m) and m > 0]
+                mass = float(np.median(masses)); records = engine.candidates(engine.catalogue, mass)
+            coarse_search_ppm = (mass_info['search_ppm'] if mass_info and mass_info['low_resolution_only'] else 30.)
             for r in records:
                 r['expansion'] = False
             if EXP is not None:   # catalogue wins on duplicate keys; expansion records carry their parent's documentation
-                tol = max(.003, abs(mass)*30e-6); lo_, hi_ = int(np.searchsorted(EXPM, mass-tol)), int(np.searchsorted(EXPM, mass+tol, side='right'))
+                tol = max(.003, abs(mass)*coarse_search_ppm*1e-6); lo_, hi_ = int(np.searchsorted(EXPM, mass-tol)), int(np.searchsorted(EXPM, mass+tol, side='right'))
                 ewin = EXP.slice(lo_, hi_-lo_); pk = dict(zip(ewin['smiles'].to_list(), ewin['parent_key'].to_list())); extra = []
                 if ewin.height:
                     try:
-                        extra = engine.candidates(ewin, mass)
+                        extra = engine.candidates(ewin, mass, ppm=coarse_search_ppm)
                     except ValueError:
                         extra = []
                 have = {r['key'] for r in records}
@@ -152,7 +162,8 @@ def main():
                     if r['key'] not in have:
                         r['expansion'] = True; r['parent_pop'] = PPOP.get(pk.get(r['output_smiles']), 0.); records.append(r); have.add(r['key'])
             if a.pubchem_layer is not None and mid in probs:   # X7: PubChem channel, FPNet probability-Tanimoto prefilter, top K
-                w = pc_window(mass)
+                pc_ppm = max(a.pubchem_ppm, mass_info['search_ppm']) if mass_info and mass_info['low_resolution_only'] else None
+                w = pc_window(mass, pc_ppm)
                 if w is not None and w.height:
                     pr = next(iter(probs[mid].values())) if 'ens' not in probs[mid] else probs[mid]['ens']; psum = float(pr.sum())
                     if w.height > 30000:   # memory/time bound for extreme windows: keep the best-documented 30k
@@ -173,7 +184,7 @@ def main():
                     top = np.argsort(-sc)[:pc_k]; sel = w[top.tolist()].with_columns(pl.col('mono_mass').alias('mass'), pl.lit(False).alias('coconut')).sort('mass')
                     pcpop = dict(zip(sel['smiles'].to_list(), sel['pop'].to_list()))
                     try:
-                        extra = engine.candidates(sel.select('smiles', 'mass', 'coconut'), mass)
+                        extra = engine.candidates(sel.select('smiles', 'mass', 'coconut'), mass, ppm=coarse_search_ppm)
                     except ValueError:
                         extra = []
                     have = {r['key'] for r in records}
@@ -195,12 +206,13 @@ def main():
                 t2p = {}
                 for rank, (_, smi_) in enumerate(sorted(best.values(), reverse=True)[:a.t2_k]):
                     srckey = next((k for k, v in best.items() if v[1] == smi_), None)
-                    for s2, _ in t2_products(smi_, mass, rank < a.t2_two_step_top, a.t2_ppm):
+                    t2_ppm = max(a.t2_ppm, mass_info['search_ppm']) if mass_info and mass_info['low_resolution_only'] else a.t2_ppm
+                    for s2, _ in t2_products(smi_, mass, rank < a.t2_two_step_top, t2_ppm):
                         t2p.setdefault(s2, srckey)
                 if t2p:
                     tdf = pl.DataFrame({'smiles': list(t2p), 'mass': [t2_mass(x) for x in t2p], 'coconut': [False]*len(t2p)}).drop_nulls('mass').sort('mass')
                     try:
-                        extra = engine.candidates(tdf, mass)
+                        extra = engine.candidates(tdf, mass, ppm=coarse_search_ppm)
                     except ValueError:
                         extra = []
                     have = {r['key'] for r in records}
@@ -209,7 +221,7 @@ def main():
                         if r['key'] not in have:
                             r['expansion'] = True; r['t2'] = True; r['parent_pop'] = PPOP.get(sk, 0.); records.append(r); have.add(r['key'])
                     nt2.append(sum(1 for r in records if r.get('t2')))
-            mol[mid] = {'mass': mass, 'records': records}
+            mol[mid] = {'mass': mass, 'mass_info': mass_info, 'records': records}
         return mol[mid]
 
     def full(mid):
@@ -306,7 +318,10 @@ def main():
                 out.append(records[i]['output_smiles']); keys.append(official_key(records[i]['output_smiles']))
             w.writerow({'molecule_id': mid, 'smiles': ';'.join(out)}); written += 1
             lock = bool(dm is not None and first is not None and dm[first] >= .7)   # our top-1 itself is a strong library identity hit
-            detail.write(json.dumps({'molecule_id': mid, 'smiles': out, 'keys': keys, 'library_lock': lock}) + '\n')
+            detail_row = {'molecule_id': mid, 'smiles': out, 'keys': keys, 'library_lock': lock}
+            if m['mass_info'] is not None:
+                detail_row.update(candidate_count=len(records), mass_estimate=m['mass_info'])
+            detail.write(json.dumps(detail_row) + '\n')
     engine.close(); detail.close()
     reread = pl.read_csv(tmp, schema_overrides={'molecule_id': pl.String, 'smiles': pl.String})
     assert reread.height == len(spectra_by_mol) and set(reread['molecule_id']) == set(spectra_by_mol) and not reread['smiles'].null_count()

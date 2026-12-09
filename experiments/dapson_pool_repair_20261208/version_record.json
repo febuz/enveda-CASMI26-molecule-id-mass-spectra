@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-08.dapson.instrument-mass-anchor.v1",
+  "status": "C1_01_CANDIDATE_POOL_RECOVERY_CPU_NO_RANK_CLAIM",
+  "model": "Existing frozen inference rankers with opt-in instrument-precision-weighted neutral-mass candidate search",
+  "dataset_version": "official train.parquet sha256 9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98; candidate catalogue sha256 c662cf539473cf6fadd6a1d5ef53485ea661a328568287eaed107f6353854d9a",
+  "kernel_version": "casmi26-dapson-massguard-20261208 (built, not executed)",
+  "code_sha256": "a2e5650bacf6d524bc0a42ef80c041d9c0b123a4ba4a836c8457d535291373a7",
+  "local_tested": false,
+  "kaggle_tested": false,
+  "colab_tested": false,
+  "validation_protocol": "Node2 CPU C1-01: instrument-weighted QFT anchor; nominal QQ rows retained as spectra but rejected from mass estimate; existing training-catalogue mass window checked before post-hoc identity comparison. Four query rows used as mass observations only; 135 other training spectra exist but were not scored.",
+  "official_submission_requested": false,
+  "notes": "Candidate recovery only: old median pool excludes dapson; corrected window has 14 raw training-catalogue rows / 13 metric keys and includes dapson. Post-hoc mass error -220.397 to -0.101 ppm. No full source-union pool count, rank rerun, GPU/Kaggle execution, or leaderboard score."
+}

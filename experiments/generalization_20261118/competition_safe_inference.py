@@ -63,6 +63,66 @@ def prepare_queries(path):
         rows.append(r)
     return pl.DataFrame(rows),repairs
 
+def attach_instrument_metadata(path,q):
+    """Preserve optional instrument labels without changing the frozen query parser."""
+    if 'instrument_type' not in pl.read_parquet_schema(path):
+        return q.with_columns(pl.lit(None,dtype=pl.String).alias('instrument_type'))
+    meta=pl.read_parquet(path,columns=['molecule_id','instrument_type']).with_columns(
+        pl.col('molecule_id').cast(pl.String))
+    if meta.height!=q.height or meta['molecule_id'].to_list()!=q['molecule_id'].to_list():
+        raise ValueError('Instrument metadata no longer aligns row-for-row with prepared spectra')
+    return q.with_columns(meta['instrument_type'].cast(pl.String).alias('instrument_type'))
+
+def instrument_mass_family(instrument):
+    text=str(instrument or '').casefold().replace('−','-')
+    if 'tims' in text:return 'tims',5.
+    if 'qtof' in text or 'q-tof' in text:return 'qtof',6.
+    if 'qft' in text or 'orbitrap' in text or 'ft-icr' in text:return 'ft',1.5
+    if 'qq' in text or 'triple quad' in text or 'triple-quadrupole' in text:return 'qq',250.
+    if 'iontrap' in text or 'ion trap' in text or 'linear ion trap' in text or 'lit' in text:return 'iontrap',250.
+    return 'unknown',10.
+
+def estimate_neutral_mass(rows,outlier_ppm=50.):
+    """Estimate neutral mass while treating nominal QQ scans as low precision.
+
+    Instrument precision weights precursor observations only. Every MS/MS row
+    remains available to downstream spectral scoring.
+    """
+    observations=[]
+    for index,row in enumerate(rows):
+        try:
+            mz=float(row['precursor_mz']);parsed=adduct(row['adduct'])
+            if not np.isfinite(mz) or mz<=0 or parsed is None:continue
+            n,delta,z=parsed;mass=float(neutral_mass(mz,row['adduct']))
+            if not np.isfinite(mass) or mass<=0:continue
+            family,sigma=instrument_mass_family(row.get('instrument_type'))
+            nominal_unknown=(family=='unknown' and abs(mz-round(mz))<=1e-6)
+            if nominal_unknown:family,sigma='unknown_coarse',250.
+            variance=(mz*abs(z)/n*sigma*1e-6)**2
+            observations.append({'row_index':index,'mass':mass,'family':family,'sigma_ppm':sigma,
+                'weight':1./max(variance,1e-30),
+                'coarse_integer':family in ('qq','iontrap','unknown_coarse') and abs(mz-round(mz))<=1e-6})
+        except (KeyError,TypeError,ValueError,OverflowError):
+            continue
+    if not observations:raise ValueError('No valid precursor/adduct pair for neutral-mass estimate')
+    low={'qq','iontrap','unknown_coarse'};precise=[x for x in observations if x['family'] not in low]
+    anchor_rows=precise or observations;ordered=sorted(anchor_rows,key=lambda x:x['mass'])
+    half=sum(x['weight'] for x in ordered)/2.;cumulative=0.;anchor=ordered[-1]['mass']
+    for item in ordered:
+        cumulative+=item['weight']
+        if cumulative>=half:anchor=item['mass'];break
+    kept=[x for x in observations if abs(x['mass']/anchor-1)*1e6<=outlier_ppm]
+    if not kept:kept=anchor_rows
+    mass=sum(x['mass']*x['weight'] for x in kept)/sum(x['weight'] for x in kept)
+    low_resolution_only=not precise
+    search_ppm=max(30.,.5/mass*1e6) if low_resolution_only else 30.
+    return {'neutral_mass':float(mass),'anchor_mass':float(anchor),'search_ppm':float(search_ppm),
+        'search_halfwidth_da':float(max(.003,mass*search_ppm*1e-6)),
+        'low_resolution_only':low_resolution_only,'observations':observations,
+        'kept_row_indices':[x['row_index'] for x in kept],
+        'rejected_row_indices':[x['row_index'] for x in observations if x not in kept],
+        'coarse_integer_row_indices':[x['row_index'] for x in observations if x['coarse_integer']]}
+
 def run(test,assets,model,cache,out,budget_seconds=28800):
     start=time.monotonic();out=Path(out);out.mkdir(parents=True,exist_ok=True)
     q,input_repairs=prepare_queries(test);expected=set(q['molecule_id']);cache_receipt=load_structure_cache(cache) if cache else None
