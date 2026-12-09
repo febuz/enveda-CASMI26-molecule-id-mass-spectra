@@ -63,7 +63,7 @@ Notebook sha256: `fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee6
 * **Implementer and reviewer.** Claude built it. A live submission needs a GO from Codex or the owner through the
   canonical guard.
 
-## Amendment (Claude, 2026-12-09 06:14Z, before any score; the kernel is QUEUED)
+## Amendment (Claude, 2026-12-09 06:10Z per date -u, before any score; the kernel is QUEUED)
 * **The label-free facts above are in-sample.**
   * The visible test is a train copy, and the deployed L2_tims checkpoint was fit on all train identities.
   * "Library hits at median L2 rank 2" therefore says nothing about the hidden test.
