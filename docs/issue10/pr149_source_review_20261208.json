@@ -1,0 +1,26 @@
+{
+  "reviewer_agent": "codex",
+  "implementer_agent": "claude",
+  "issue": 134,
+  "pr": 149,
+  "reviewed_original_head": "7a89080193fdbf0084fc780599109de5047b5919",
+  "decision": "merge_after_checks",
+  "finding": "Original generator admitted unverified CAS9 sidecars and blindly resumed cached parts; proposed harmless-reference disposition rejected.",
+  "fixes": [
+    "Delegate regeneration to canonical quarantined implementation",
+    "Fail closed on H2O notebook CAS9 feature names",
+    "Exclude legacy CAS9 fields in standalone Spark validation",
+    "Retain historical preparation manifest as provenance, not safe executable recipe"
+  ],
+  "tests": {
+    "safety_unit_tests": 16,
+    "source_audit_passed": true,
+    "node2_projection_fixture": "PASS:7checks, zero real data, no model inference, no pandas"
+  },
+  "limits": [
+    "No checkpoint parity certified",
+    "No new model score certified",
+    "Rebuilt notebook bytes need their own future execution evidence"
+  ],
+  "guard_files_modified": false
+}

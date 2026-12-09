@@ -1,0 +1,47 @@
+{
+  "reviewer_agent": "codex",
+  "implementer_agent": "claude",
+  "issue": 134,
+  "pr": 150,
+  "original_head": "3c867da8332eb7d17f846e2791ea1f1c7b47b083",
+  "scope": "Independent exact-source CAS9 quarantine review and merge readiness; not model promotion",
+  "inherited_fix": "PR149 repair 5527d97e applied identically; unsafe generator disposition rejected and implementation repaired",
+  "additional_reviewed_sources": [
+    [
+      "experiments/trackb_sanpier_20261207/tb_train_cv.py",
+      "reference_or_unaffected_components",
+      "Codex independent review #134/#150: CAS9 occurs only in a docstring comparing gradient-reduction conventions. Actual model is the staged Track B SpectrumCandidateModel, explicitly CUDA/NCCL. CPU torch.load restores checkpoint tensors/state, not CAS9 encoder inference. Numerical gradient parity is not certified."
+    ],
+    [
+      "experiments/trackb_sanpier_20261207/tb_train_ddp_resume.py",
+      "reference_or_unaffected_components",
+      "Codex independent review #134/#150: CAS9 occurs only in the gradient-fixture docstring. This is CUDA/NCCL Track B SpectrumCandidateModel training/resume; map_location=cpu only restores checkpoint state. Full-refit output is explicitly marked invalid for the former holdout. No CAS9 encoder is loaded or invoked."
+    ],
+    [
+      "experiments/v39ag_gpu_top100_20261208/parity_ablation.py",
+      "diagnostic_only",
+      "Codex independent review #134/#150: diagnostic comparison of historical panel feature availability, with CAS9 in a docstring and possibly historical feature schemas. Fits LightGBM diagnostic arms and writes a JSON report, not released encoder sidecars or model weights. This disposition does not admit those historical CAS9 scores to new E5 output."
+    ],
+    [
+      "experiments/v39ag_gpu_top100_20261208/kaggle/casmi26-v39ag-top100-fx-gpu/notebook.ipynb",
+      "reference_or_unaffected_components",
+      "Codex independent review #134/#150: CAS9 text is source_registry attribution for the UltraMS U-head fold split. Inspected code cells and embedded module source: no CAS9 spectrum tower import/load/call. Source/model hashes and candidate-feature assertions remain; this is not numerical checkpoint parity or permission to submit this version."
+    ],
+    [
+      "experiments/v39ag_gpu_top100_20261208/kaggle/casmi26-v39ah-fx-research/notebook.ipynb",
+      "reference_or_unaffected_components",
+      "Codex independent review #134/#150: CAS9 names are excluded predictor columns, not an encoder call. Notebook trains GPU tree rankers; no CAS9 imports/identifiers or checkpoint execution. Label-aware class-3 panel corrections are research diagnostics, not test-time labels or release-quality evidence."
+    ]
+  ],
+  "checks": {
+    "all_changed_python_notebook_ast_files": 47,
+    "new_formal_github_approval": false,
+    "reason": "Shared GitHub account is the PR author; independent reviewer is Codex agent, review retained in exact-source manifest and this record."
+  },
+  "limitations": [
+    "Track B/CUDA gradient or numerical model parity not certified",
+    "Historical/leaky V39ag research outputs are not promoted to submissions",
+    "GPU jobs were not started",
+    "Model and external data release guards remain applicable"
+  ]
+}
