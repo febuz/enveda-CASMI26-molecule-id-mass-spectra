@@ -118,3 +118,34 @@ measurements, in this order:
 * the seven frames (no candidate removal);
 * sections 8–13 (compute only);
 * `rank1_policy="ensemble"`: this is the L2Lead pattern, LB 0.179, and stays out.
+
+## Correction 18:38Z: channel attribution (V5 recount)
+**What was wrong.** The `truth_channel` heuristic in view_truths_v2 (pop columns) is not the channel through which the
+panel's truth row entered. In the e5full panels, every truth that is in the pool has `pc_rank` = 0: it entered through
+the catalogue or the expansion, and never through PubChem (via_pc = 0 of 1,116 for class-3 HR). The +95 / +175 above and
+the "m = 0.396" measurement therefore counted truths that the catalogue already supplies.
+
+**Corrected.**
+* **R3 setting** (the catalogue contains the R3 identities): uncapping recovers +32 class-3 HR truths at K1500, +57 at
+  K3000 and +98 at the full window, out of 1,230.
+* **PubChem-only retention** (the scenario for novel structures that only PubChem supplies), class-3 HR, 1,230 identities:
+
+| K | retained |
+|---|---|
+| 150 | 79.3% |
+| 300 | 82.6% |
+| 600 | 86.0% |
+| 1,000 | 89.2% |
+| 1,500 | 91.1% |
+| 3,000 | 94.1% |
+| full | 98.0% |
+
+* **m** for truths that only PubChem supplies at depth is **not measured**: they have no E5 score in any existing panel.
+  It needs a harness run with the full PubChem window on those identities.
+
+**Expectation, banded:**
+* E = 0.385 + Δuncap + 0.005, with Δuncap = Δretention × p3 × m − dilution.
+* With p3 = 0.33 and m = 0.3–0.4:
+  * K1500: +0.003 (R3 setting) to +0.011 (PubChem-only);
+  * full window: +0.011 to +0.020.
+* E = 0.39–0.41. The decision stays: no submission, and the 500 cases only after a measured m.
