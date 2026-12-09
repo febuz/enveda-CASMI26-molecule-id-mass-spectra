@@ -24,10 +24,14 @@ _C104_SRC = {src!r}
 _C104_MODEL_SHA = {sha!r}
 _C104_THRESHOLD = {thr!r}
 _c104 = _types.ModuleType("c104_stage"); exec(compile(_C104_SRC, "c104_stage.py", "exec"), _c104.__dict__)
-_c104_files = sorted(INPUT.rglob("panel_available.lgb.txt"))
-if len(_c104_files) != 1:
-    raise FileNotFoundError(f"c104 ranker model: expected 1 mounted file, found {{len(_c104_files)}}")
-_c104_bytes = _c104_files[0].read_bytes()
+_C104_MODEL_TEXT = {model!r}
+if _C104_MODEL_TEXT is None:
+    _c104_files = sorted(INPUT.rglob("panel_available.lgb.txt"))
+    if len(_c104_files) != 1:
+        raise FileNotFoundError(f"c104 ranker model: expected 1 mounted file, found {{len(_c104_files)}}")
+    _c104_bytes = _c104_files[0].read_bytes()
+else:
+    _c104_bytes = _C104_MODEL_TEXT.encode("utf-8")
 if _hl.sha256(_c104_bytes).hexdigest() != _C104_MODEL_SHA:
     raise ValueError("c104 ranker model differs from its refit receipt")
 _c104_model = _lgb.Booster(model_str=_c104_bytes.decode("utf-8"))
@@ -73,11 +77,18 @@ def main():
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--stage', type=Path, default=Path(__file__).with_name('c104_stage.py'))
     ap.add_argument('--report', type=Path, default=Path(__file__).with_name('refit') / 'refit_report.json')
+    ap.add_argument('--embed-model', type=Path, default=None, help='Embed this model text in the cell instead of reading a mounted dataset')
     a = ap.parse_args()
     nb = json.loads(a.notebook.read_text())
     report = json.loads(a.report.read_text())
     src = a.stage.read_text()
-    cell_src = CELL.format(src=src, sha=report['model_sha256'], thr=float(report['threshold']))
+    model_text = None
+    if a.embed_model:
+        raw = a.embed_model.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != report['model_sha256']:
+            raise SystemExit('Model file differs from the refit receipt')
+        model_text = raw.decode('utf-8')
+    cell_src = CELL.format(src=src, sha=report['model_sha256'], thr=float(report['threshold']), model=model_text)
     compile(cell_src, 'stage10b', 'exec')
     srcs = [''.join(c['source']) for c in nb['cells']]
     fin = next(i for i, s in enumerate(srcs) if 'CTX.finalize_cascade_and_late_dedup(' in s)
