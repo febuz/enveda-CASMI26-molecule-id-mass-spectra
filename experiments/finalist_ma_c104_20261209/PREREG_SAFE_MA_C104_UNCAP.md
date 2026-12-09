@@ -41,3 +41,29 @@ are not in this pair.
 * **Stage 9:** `signed_ppm_groups` (expected 400).
 * **Stage times.**
 * **Rank-1 changes against MA-C104** on the visible test. These are in-sample, so not a quality measure.
+
+## Amendment 17:25Z (per date -u): owner rule and decision rule, written before the V5 result
+
+**Owner (09-12, verbatim):** "Toon eerst aan met eigen berekeningen dat het beter is op Colab en Kaggle met GPU en dien alleen in als we dicht bij 0,50 komen naar verwachting, voer als we boven 0,40 uit komen naar verwachting de 500 cases uit en sla ze op in een nieuwe map de pdfs".
+
+**Submission.** None, under any V5 outcome. The highest possible centre is about 0.385 + 0.03 + 0.01, well below "close to 0.50".
+
+**Expectation formula (LB public):**
+
+  E = 0.385 (MA-C104 centre) + Δuncap + ΔV3
+
+* **ΔV3 = +0.005** (band 0 to +0.01, session 2). It cannot be measured on R3, which has 0 timsTOF.
+* **Δuncap** is built in three steps:
+  1. **Recall gain.** Δrecall = recall(w10, K1500, qK4) − recall(w10, K300, q75). Measured in `v5_retention.py`:
+     * held-out (FPNet v5 excludes all R3 identities);
+     * on class-3 high-resolution views;
+     * the "other" channels (catalogue / expansion) count as kept in both arms.
+  2. **Converted to LB** as Δuncap = Δrecall(class3_hr) × p3 × m.
+     * p3 = class-3 share of the hidden test: 0.33 (band 0.2–0.5).
+     * m = conditional MRR of a recovered truth: 0.27 (band 0.20–0.37). These are the measured PubChem-channel truths at selection rank 151–1500 in view_truths_v2.
+  3. **Dilution cost: −0.003** (band 0 to −0.01). More distractors in ranks 2–25; rank 1 is locked to the E5 leader.
+* **Validity gate.** The parity check must reproduce at least 90% of the panel's own PubChem-channel truths under the panel rule. Otherwise V5 is not valid and E keeps the centre 0.39.
+
+**Decision.**
+* **500 cases:** run them (PDFs to a new folder) only if E > 0.40, i.e. if Δuncap > +0.010.
+* **Shifted window:** reported as a separate arm. It is not part of E.
