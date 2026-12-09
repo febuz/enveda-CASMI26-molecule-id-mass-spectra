@@ -73,4 +73,4 @@ Gecontroleerd in de ingebedde code van `finalist-1-safe-060` (nb 6ae55cb8…) en
 3. **RiskOn apart:** 10, en 22 na het besluit van de eigenaar.
 4. **In het GPU-venster:** 17, 21, 23 en 28. Wat daarvan na 10-12 12:00Z klaar is, gaat alleen mee met akkoord van de eigenaar.
 
-De volgorde gaat opnieuw open zodra de scores van Safe v3 en RiskOn v1 binnen zijn.
+**Score Safe v3, 09-12 05:16Z: 0,382** (ref 59573514; verwachting 0,37–0,42). Dat is het niveau van de eigen E5-lijn (V39ac 0,383, plateau 0,377–0,385). Het bevestigt het beeld hierboven: de stapel na E5 verandert de uitkomst nauwelijks, dus rij 1 en 2 blijven voorop. De volgorde gaat opnieuw open zodra ook RiskOn v1 een score heeft.
