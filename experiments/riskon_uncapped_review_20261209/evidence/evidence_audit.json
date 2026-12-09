@@ -1,0 +1,87 @@
+{
+  "scope": "existing R3DEV feature parity and saved fold0 L2-window diagnostics",
+  "official_score": null,
+  "target_expected_official_score": 0.5,
+  "target_supported": false,
+  "feature_parity": {
+    "class1": {
+      "matched_shortlist_rows": 1870,
+      "differences": {
+        "fp_mlp": {
+          "different_rows": 1858,
+          "rows": 1870,
+          "max_abs_finite_delta": 0.2874971628189087
+        }
+      }
+    },
+    "class2": {
+      "matched_shortlist_rows": 3774,
+      "differences": {
+        "baseline_rank": {
+          "different_rows": 3,
+          "rows": 3774,
+          "max_abs_finite_delta": 1.0
+        },
+        "baseline_gap": {
+          "different_rows": 38,
+          "rows": 3774,
+          "max_abs_finite_delta": 0.0070841312408447266
+        },
+        "fp_mlp": {
+          "different_rows": 3725,
+          "rows": 3774,
+          "max_abs_finite_delta": 0.32779349386692047
+        }
+      }
+    },
+    "class3": {
+      "matched_shortlist_rows": 3773,
+      "differences": {
+        "baseline_rank": {
+          "different_rows": 5,
+          "rows": 3773,
+          "max_abs_finite_delta": 4.0
+        },
+        "baseline_gap": {
+          "different_rows": 40,
+          "rows": 3773,
+          "max_abs_finite_delta": 0.009214997291564941
+        },
+        "fp_mlp": {
+          "different_rows": 3725,
+          "rows": 3773,
+          "max_abs_finite_delta": 0.32779349386692047
+        },
+        "coconut": {
+          "different_rows": 177,
+          "rows": 3773,
+          "max_abs_finite_delta": 1.0
+        }
+      }
+    }
+  },
+  "l2_window": {
+    "queries": 150,
+    "retained_truth_at_k": {
+      "25": 129,
+      "100": 145,
+      "300": 149,
+      "600": 149
+    },
+    "additional_truth_300_to_600": 0,
+    "above_600_but_in_pool": 1,
+    "mrr25": 0.49386078229339103,
+    "prewindow_count_truncated_queries": 1,
+    "limits": [
+      "Not a measurement of legacy FPNet top300/top600 selection.",
+      "No per-candidate trace for 75 quota or 30k prefilter: causal losses unknown.",
+      "Known training-distribution selection bias; cannot forecast hidden LB.",
+      "Lock-only MRR 0.120 is a score contribution, not a measured locked-query fraction."
+    ]
+  },
+  "input_sha256": {
+    "features": "b1006f2a899fef24e09aa40279b09f751ef1a4f0ab94efdf17bead1a6446375d",
+    "dump": "aed1fcdc4eab4c6f64bcc6cea1e3172121990889e83518476877e681205d05ad",
+    "ranks": "9374da16e10bea8c8b901f2e7b59103b08ed693bb12e415dd5308ce4285ccf33"
+  }
+}

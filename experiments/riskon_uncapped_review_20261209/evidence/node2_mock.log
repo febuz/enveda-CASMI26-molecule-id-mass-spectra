@@ -1,0 +1,3 @@
+PASS: formula mock parity; all 41 rows aligned; NaN missingness; string IDs; optional structure_id; bounded batches/cache; cache off; spectral encoding once per query; worker dispatch mock; empty input; invalid configuration.
+LIMIT: NumPy tensor/worker mocks; no real checkpoint, Torch/CUDA, or spawned worker processes.
+{"candidate_batch_size": 3, "candidates": 41, "fingerprint_cache_hits": 11, "fingerprint_cache_max_items": 2, "fingerprint_cache_size": 2, "fingerprint_computations": 20, "invalid_fingerprint_rows": 14, "l2tims_stage": "scored_bounded", "max_candidate_batch_rows": 3, "molecules": 3, "scored": 21, "seconds": 0.0, "without_spectra": 1}

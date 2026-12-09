@@ -1,0 +1,43 @@
+test_all_copies_compile_clear_outputs_and_have_explicit_uncapped_flag (test_uncapped_pipeline.BuiltNotebooks.test_all_copies_compile_clear_outputs_and_have_explicit_uncapped_flag) ... ok
+test_budget_fallback_retains_each_query_and_marks_unavailable_features (test_uncapped_pipeline.MetadataAndFallback.test_budget_fallback_retains_each_query_and_marks_unavailable_features) ... ok
+test_exact_identity_and_signed_mass_are_separate_from_frozen_features (test_uncapped_pipeline.MetadataAndFallback.test_exact_identity_and_signed_mass_are_separate_from_frozen_features) ... ok
+test_metadata_does_not_invent_adduct_or_instrument (test_uncapped_pipeline.MetadataAndFallback.test_metadata_does_not_invent_adduct_or_instrument) ... ok
+test_popularity_prior_is_scale_invariant_and_finite (test_uncapped_pipeline.MetadataAndFallback.test_popularity_prior_is_scale_invariant_and_finite) ... ok
+test_actual_driver_branch_has_no_count_limit (test_uncapped_pipeline.UncappedSelection.test_actual_driver_branch_has_no_count_limit) ... ok
+test_batched_fingerprint_scores_match_dense_rule (test_uncapped_pipeline.UncappedSelection.test_batched_fingerprint_scores_match_dense_rule) ... ok
+test_missing_or_invalid_fp_predictions_choose_fallback (test_uncapped_pipeline.UncappedSelection.test_missing_or_invalid_fp_predictions_choose_fallback) ... ok
+test_mass_audit_is_read_only_and_reports_outside_without_rejection_claim (test_shared_runtime_audit.AdductAndMassAuditTests.test_mass_audit_is_read_only_and_reports_outside_without_rejection_claim) ... ok
+test_mass_audit_respects_absolute_dalton_floor_metadata (test_shared_runtime_audit.AdductAndMassAuditTests.test_mass_audit_respects_absolute_dalton_floor_metadata) ... ok
+test_missing_adduct_is_not_protonation_and_actual_single_adduct_still_works (test_shared_runtime_audit.AdductAndMassAuditTests.test_missing_adduct_is_not_protonation_and_actual_single_adduct_still_works) ... ok
+test_multiple_actual_adducts_are_deduplicated_and_unknown_is_neutral (test_shared_runtime_audit.AdductAndMassAuditTests.test_multiple_actual_adducts_are_deduplicated_and_unknown_is_neutral) ... ok
+test_no_signed_mass_does_not_reinterpret_absolute_error (test_shared_runtime_audit.MassCalibrationTests.test_no_signed_mass_does_not_reinterpret_absolute_error) ... ok
+test_nonfinite_signed_errors_remain_unknown (test_shared_runtime_audit.MassCalibrationTests.test_nonfinite_signed_errors_remain_unknown) ... ok
+test_signed_bias_unknown_instrument_and_frozen_absolute_feature (test_shared_runtime_audit.MassCalibrationTests.test_signed_bias_unknown_instrument_and_frozen_absolute_feature) ... ok
+test_legacy_columns_and_missing_precursor_allow_direct_match (test_shared_runtime_audit.NeighborGraphTests.test_legacy_columns_and_missing_precursor_allow_direct_match) ... ok
+test_schema_multiscan_polarity_and_invalid_arrays (test_shared_runtime_audit.NeighborGraphTests.test_schema_multiscan_polarity_and_invalid_arrays) ... ok
+test_all_missing_and_constant_channels_fail_fast (test_shared_runtime_audit.NeuralJoinTests.test_all_missing_and_constant_channels_fail_fast) ... ok
+test_conflicting_legacy_isomer_scores_are_rejected (test_shared_runtime_audit.NeuralJoinTests.test_conflicting_legacy_isomer_scores_are_rejected) ... ok
+test_structure_join_preserves_order_and_isomer_scores_with_coverage (test_shared_runtime_audit.NeuralJoinTests.test_structure_join_preserves_order_and_isomer_scores_with_coverage) ... ok
+test_zero_is_observed_but_nan_infinity_and_null_are_missing (test_shared_runtime_audit.NeuralJoinTests.test_zero_is_observed_but_nan_infinity_and_null_are_missing) ... ok
+test_default_guard_counts_agreement_and_blocked_changes_separately (test_shared_runtime_audit.RankOnePolicyTests.test_default_guard_counts_agreement_and_blocked_changes_separately) ... ok
+test_ensemble_bypasses_gate_and_guarded_zero_gate_allows_swap (test_shared_runtime_audit.RankOnePolicyTests.test_ensemble_bypasses_gate_and_guarded_zero_gate_allows_swap) ... ok
+test_invalid_policy_is_rejected (test_shared_runtime_audit.RankOnePolicyTests.test_invalid_policy_is_rejected) ... ok
+test_isomer_change_does_not_fake_a_connectivity_disagreement (test_shared_runtime_audit.RankOnePolicyTests.test_isomer_change_does_not_fake_a_connectivity_disagreement) ... ok
+test_vt0_uses_exact_metadata_and_real_metric_identity (test_shared_runtime_audit.VirtualCandidateTests.test_vt0_uses_exact_metadata_and_real_metric_identity) ... ERROR
+
+======================================================================
+ERROR: test_vt0_uses_exact_metadata_and_real_metric_identity (test_shared_runtime_audit.VirtualCandidateTests.test_vt0_uses_exact_metadata_and_real_metric_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/casmi_uncapped_review_20261209/test_shared_runtime_audit.py", line 299, in test_vt0_uses_exact_metadata_and_real_metric_identity
+    audit = ctx.inject_virtual_candidates_from_vt0([path], masses, max_inserts_per_query=2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/casmi_uncapped_review_20261209/patched_modules/shared_matrix_runtime.py", line 1121, in inject_virtual_candidates_from_vt0
+    for hit in filtered.collect_batches(chunk_size=4096, maintain_order=True, lazy=True, engine="streaming"):
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'LazyFrame' object has no attribute 'collect_batches'. Did you mean: 'collect_schema'?
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.756s
+
+FAILED (errors=1)
