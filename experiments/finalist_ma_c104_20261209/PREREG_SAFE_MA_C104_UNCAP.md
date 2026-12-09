@@ -98,3 +98,23 @@ are not in this pair.
 **Decision under the rule: E ≤ 0.40.**
 * The 500 cases do not run for Uncap.
 * No submission.
+
+## Amendment 18:08Z: m and dilution are measured, no longer assumed (owner: "Je hebt nog niet alle verbeteringen correct verwerkt als er maar 0,395 verwacht wordt")
+
+The 0.394 above stays on record. In the formula, m (0.27) and the dilution (−0.003) were assumptions. They are replaced by
+measurements, in this order:
+
+1. **m.** Use the panel truths that came in through the PubChem channel but fall outside Safe's K300/q75 rule. Their
+   fold-safe `truth_rank` is in view_truths_v2. Report MRR@25 and top-1, split by Safe-rule rank (301–1,500 and > 1,500).
+2. **Dilution.** Re-rank the e5full panels on `baseline` twice:
+   * with the full panel pool;
+   * with the other channels plus Safe's K300 PubChem picks only.
+
+   The ΔMRR between the two is the measured cap effect at a budget of about 800 rows, dilution included.
+3. **E** is recomputed with the measured m and dilution. The same rule still applies: 500 cases only if E > 0.40; submit only
+   if E is close to 0.50.
+
+**Not score-moving** (owner list of 09-12):
+* the seven frames (no candidate removal);
+* sections 8–13 (compute only);
+* `rank1_policy="ensemble"`: this is the L2Lead pattern, LB 0.179, and stays out.
