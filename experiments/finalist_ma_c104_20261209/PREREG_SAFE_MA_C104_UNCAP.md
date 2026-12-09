@@ -164,8 +164,7 @@ Variant chosen on R3TRAIN (988 views), reported on R3DEV (242 views). Safe = z(f
 | 3,000 | 926 | 232 | l200 | 962 | 239 |
 
 * **Train/dev gap:** none (dev ≥ train for every row), so no sign of selection overfit.
-* **The lever is the score, not the cap.** At K300, z100 gets 94.6% on dev, which is better than Safe at K3,000 (232/242 =
-  95.9% is close). l200 at K1,000 gets 97.9%, the same as the full window (98.0%), at a fraction of the rows (window median
+* **The lever is the score, not the cap.** At K300, z100 gets 94.6% on dev, close to Safe at K3,000 (232/242 = 95.9%). l200 at K1,000 gets 97.9%, the same as the full window (98.0%), at a fraction of the rows (window median
   4,761, max 34,611).
 * **Caveat, untestable on R3:** no R3 truth has pop = 0 (min truth pop = log 2; 0 of 1,293). The pop-0 quota is kept in every
   variant, so pop-0 truths in the hidden test keep the same protection as in Safe. R3 cannot measure that part.

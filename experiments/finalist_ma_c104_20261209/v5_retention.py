@@ -94,12 +94,24 @@ def zs(x):
     return (x - x.mean()) / (x.std() + 1e-9)
 
 
-def work(chunk):
+def variants(fpc, popv):
+    """Selection-score variants (round 2, 09-12): raw-pop z (Safe = z01), log-pop z, pop-only, rank sum."""
+    zf, zp, zl = zs(fpc), zs(popv), zs(np.log1p(np.maximum(popv, 0.)))
+    out = {f'z{int(w*100):03d}': zf + w*zp for w in (0.1, 0.3, 0.5, 1.0)}
+    out |= {f'l{int(w*100):03d}': zf + w*zl for w in (0.1, 0.2, 0.3, 0.5, 1.0, 2.0)}
+    out['pop'] = zl + 1e-3*zf
+    rf = np.argsort(np.argsort(-fpc, kind='stable'), kind='stable'); rp = np.argsort(np.argsort(-popv, kind='stable'), kind='stable')
+    out['rk'] = -(rf + rp).astype(np.float64)
+    return out
+
+
+def work(arg):
+    chunk, dump = arg
     from rdkit import Chem, RDLogger
     from rdkit.Chem import rdFingerprintGenerator
     RDLogger.DisableLog('rdApp.*')
     gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=4096, includeChirality=False)
-    shards, bits, res = {}, {}, []
+    shards, bits, res, dumps = {}, {}, [], []
     for mid, keys, mass, pr in chunk:
         tol = max(.003, mass*10e-6); frames = []
         for lo in sorted({int((mass-tol)//50*50), int((mass+tol)//50*50)}):
@@ -126,6 +138,14 @@ def work(chunk):
             if len(on):
                 inter = float(pr[on].sum()); fp[i] = inter/(psum+len(on)-inter+1e-6)
         popv = w['pop'].fill_null(0.).to_numpy().astype(np.float64); ppm = (w['mono_mass'].to_numpy()-mass)/mass*1e6
+        if dump:   # per window row: FP-only rank (= harness pc_rank), Safe-rule rank, pop-0 rank (dilution join, round 3)
+            s_all = zs(np.where(fp < 0, -1., fp)) + 0.1*zs(popv); n_ = len(fp)
+            rf = np.empty(n_, np.int64); rf[np.argsort(-fp, kind='stable')] = np.arange(1, n_+1)
+            rs = np.empty(n_, np.int64); rs[np.argsort(-s_all, kind='stable')] = np.arange(1, n_+1)
+            c3 = np.flatnonzero(popv <= 0); rc = np.zeros(n_, np.int64); rc[c3[np.argsort(-s_all[c3], kind='stable')]] = np.arange(1, len(c3)+1)
+            dumps.append(pl.DataFrame({'mid': [mid]*n_, 'fp_rank': rf, 'safe_rank': rs, 'c3_rank': rc, 'n_c3': [len(c3)]*n_, 'pop': popv, 'ik14': w['ik14']}))
+        if dump and dump.startswith('only|'):
+            res.append(row); continue
         is_t = np.isin(np.asarray(w['ik14'].to_list(), dtype=object), list(keys))
         row['n_w10'] = int(w.height); row['n_shift'] = int(((ppm >= -5.5) & (ppm <= 1.5)).sum())
         row['n_c3_w10'] = int((popv <= 0).sum())
@@ -137,12 +157,16 @@ def work(chunk):
             row['r_w10'], row['rc3_w10'], row['nc3_w10'] = ranks(s_safe, t_idx, popv)
             s_pan = zs(fp) + 0.3*popv
             row['panel_sel'] = bool(ranks(fp, t_idx, popv)[0] <= 500 or ranks(s_pan, t_idx, popv)[0] <= 300)
+            for vn, sv in variants(np.where(fp < 0, -1., fp), popv).items():
+                row[f'r_{vn}'], row[f'rc3_{vn}'], _ = ranks(sv, t_idx, popv)
             sh = (ppm >= -5.5) & (ppm <= 1.5)
             if (is_t & sh).any():
                 idx = np.flatnonzero(sh); t2 = np.flatnonzero(is_t[idx]); row['truth_in_shift'] = True
                 s2 = zs(np.where(fp[idx] < 0, -1., fp[idx])) + 0.1*zs(popv[idx])
                 row['r_shift'], row['rc3_shift'], row['nc3_shift'] = ranks(s2, t2, popv[idx])
         res.append(row)
+    if dump and dumps:
+        pl.concat(dumps).write_parquet(Path(dump.split('|')[-1])/f'rows_{hashlib.sha1(chunk[0][0].encode()).hexdigest()[:12]}.parquet')
     return res
 
 
@@ -155,7 +179,8 @@ def selected(r, rc3, nc3, K, Q):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--view-truths', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
-    ap.add_argument('--workers', type=int, default=48); ap.add_argument('--limit', type=int, default=0, help='smoke test: first N mids'); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--workers', type=int, default=48); ap.add_argument('--limit', type=int, default=0, help='smoke test: first N mids')
+    ap.add_argument('--dump-rows', action='store_true', help='round 3: write per-window-row ranks to OUT/rows and skip the truth/variant work'); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     vt = pl.read_parquet(a.view_truths)
     groups = pl.concat([pl.read_parquet(f) for f in sorted((R3/'panels').glob('p0*/groups_train*.parquet'))]).unique('mid', keep='first')
     mids = vt.filter(pl.col('file').str.starts_with('r3_')).group_by('mid').agg(pl.col('key').first(), pl.col('truth_metric_key').first(), pl.col('pipeline_mass').first())
@@ -168,11 +193,16 @@ def main():
     n = max(1, len(items)//(a.workers*4)); chunks = [items[i:i+n] for i in range(0, len(items), n)]
     rows = []
     with get_context('spawn').Pool(a.workers) as pool:   # spawn: polars and torch thread pools are not fork-safe (fork deadlocked)
-        for i, r in enumerate(pool.imap_unordered(work, chunks), 1):
+        dump = None
+        if a.dump_rows:
+            (a.out/'rows').mkdir(exist_ok=True); dump = 'only|' + str(a.out/'rows')
+        for i, r in enumerate(pool.imap_unordered(work, [(c, dump) for c in chunks]), 1):
             rows.extend(r)
             if i % 20 == 0:
                 log(stage='windows', chunks=i, of=len(chunks))
     per = pl.from_dicts(rows, infer_schema_length=None); per.write_parquet(a.out/'v5_per_mid.parquet')
+    if a.dump_rows:
+        log(stage='done_rows', files=len(list((a.out/'rows').glob('*.parquet')))); return
 
     # Views: join, then retention per rule.
     v = vt.join(per, on='mid', how='inner').with_columns((pl.col('ppm_abs_max') <= 10).alias('hr'),
