@@ -19,7 +19,7 @@ The owner (09-12, after batch 2) said: "Je hebt niet gekeken naar alle limitatie
 | A2 | PubChem pre-trim on windows > 30,000 rows: top 20,000 by pop plus the *first* 10,000 with pop 0 in mass order (arbitrary) | `casmi_final.py:208-209` | 30,000 | In large windows (count not logged) | A truth with pop 0 in a large window can drop out at random | Only an RDKit parse plus Morgan per extra row (about 0.1 ms) | **Remove.** Score every window row; log the window sizes. |
 | A3 | Quota for pop-0 structures | `casmi_final.py:223` | 75 of K | Yes | Protects undocumented structures inside K | None | Scale with K (75 → K/4) |
 | A4 | PubChem only for molecules with FPNet probabilities (`mid in probs`) | `casmi_final.py:204` | — | Unknown (not logged) | A molecule without FPNet output gets no PubChem candidates | None | Fallback ranked by pop alone; log the count |
-| A5 | PubChem mass window | `casmi_final.py:84,130` | ±10 ppm (catalogue and expansion ±30 ppm) | Hardly on timsTOF (visible median 2.1 ppm) | — | — | Keep, but add a log of residuals > 5 ppm |
+| A5 | PubChem mass window | `casmi_final.py:84,130` | ±10 ppm, centred on the query (catalogue and expansion ±30 ppm) | Not for recall. Session 2 on visible timsTOF: truth (cand−query)/query median −2.03 ppm, 98% negative, q01 −4.2, q99 +0.55. [−5.5, +1.5] keeps 397/400. | The window is about 2 ppm off-centre and 3× wider than needed, so the same K covers more distractors | None (lo = M·(1−5.5e-6), hi = M·(1+1.5e-6)) | Separate arm after the pair; not in Uncap |
 | A6 | Neutral mass = unweighted median over all spectra | `casmi_final.py:187` | — | On mixed instruments (panel): classes 1/2 lose 100% of their misses to mass (recall 0.852 → 0.941) | Hidden test is all timsTOF, so little effect is expected there | Fix exists: Codex C1-01 `estimate_neutral_mass` (4cffcdac), ported in `port_mass_anchor.py` | **On** |
 | A7 | Library cap 3 rows per host key for analog and CSI | `casmi_final.py:143-147` (`--library-cap`) | 2,539,608 → 1,024,873 rows (−59.6%) | Yes. Direct match uses all rows; analog/CSI uses only the cap-3 rows. | Analog evidence misses 1.5M reference spectra | GPU library kernel; memory to be measured | Measure the analog on the full library (D6) |
 | A8 | CSI bit prior on a sample | `casmi_final.py:154` | 25,000 of 276,605 unique SMILES (seed 42) | Yes (sampling) | Small (a prior averaged over bits) | About 30 s | **Use all** |
@@ -34,7 +34,7 @@ The owner (09-12, after batch 2) said: "Je hebt niet gekeken naar alle limitatie
 | B1 | Rank 1 = E5 leader (finalize lock, swap only at margin ≥ 1.25) | finalize, `leader_col=e5_unbiased` | 398/400 locked | Yes | LB: L2 as leader 0.179 against E5 0.382. The lock is right as long as no better rank-1 scorer exists. | Only rank-1 swaps validated on R3DEV: c104 (25 wins / 0 losses) |
 | B2 | Active neural channels | hub, `active_channels` | CFG lists 8; only `l2tims_score` is joined | Yes | L2 is weak (visible in-sample top-1 253/400) yet weighs 0.26 in the fusion | Reweight (ranks 2–25): lower L2's weight, measured on R3DEV |
 | B3 | Neighbor network | `shared_matrix_runtime.build_neighbor_network` | 0 edges (`UNKNOWN_NO_PEAK_COLS`), weight 0.07 | Bug | Dead channel | Fix the columns (`ms2_mzs`/`ms2_normalized_intensities`), no self-edges |
-| B4 | ppm sign | `numeric_contract.py:110` (`abs`) and `apply_bruker_timstof_error_correction` | −2 and +2 ppm score the same | Bug | Weight 0.07 | Signed ppm |
+| B4 | ppm sign | `numeric_contract.py:110` (`abs`) and `apply_bruker_timstof_error_correction` | −2 and +2 ppm score the same; prior +1.2 has the wrong sign | Bug | Session 2 V3 (a912b56c): sign recovered exactly per query, prior −2.0/σ 1.1; mass-only MRR 0.635 → 0.752 | **In Uncap** (session 2's patch, applied by `remove_limits.py --signed-ppm`) |
 | B5 | Late IK14 dedup + top 25 | finalize | 25 | Metric | — | Keep (metric definition) |
 
 ## Batch 3: the 5 removals (code + experiment)
@@ -52,3 +52,10 @@ The owner (09-12, after batch 2) said: "Je hebt niet gekeken naar alle limitatie
 **Expectation and submission rule.** Removing the limits raises pool recall, but it also adds distractors to a ranking
 that puts the truth first in only about 45% of the cases where it is in the pool (0.38 / 0.852). A variant goes to Kaggle
 only with an offline forecast above 0.50 (owner directive cap-0385), or as an owner-approved measurement submission.
+
+## Status 17:12Z
+* **Built:** `remove_limits.py` applies A2, A4, A3 and A8 to the engine, sets A1 K2 = 1,500 and applies V3.
+* **Notebook:** Safe-MA-C104-Uncap (sha 494f75be…). Receipt: `scratchpad/massfix/kernel_safe_ma_c104_uncap/remove_limits_receipt.json`; it gets copied into the repo on push.
+* **Pre-registration:** PREREG_SAFE_MA_C104_UNCAP.md, as a measurement pair with MA-C104.
+* **Not in this pair:** A7 (full library for analog), A9 (T2), A5 (shifted window) and B3 (neighbor columns). These are the next arms.
+* **Per-cap truth loss already measured (V5, view_truths_v2):** mass 230 views (classes 1/2), PubChem not selected 131, outside the PubChem window 53, not in PubChem 10. On high-resolution views: 122 / 9 / 4.
