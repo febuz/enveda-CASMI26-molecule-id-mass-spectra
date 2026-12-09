@@ -116,6 +116,24 @@
     "forecast_note": "no registered RiskOn band found; Safe used [0.37, 0.42]",
     "diagnosis": "finalize leader_col=e5_unbiased locks rank 1 to E5 in both finalists; see experiments/finalist_ma_c104_20261209/PREREG_SAFE_L2LEAD.md"
    }
+  },
+  "l2lead": {
+   "candidate": "Finalist-1-Safe-L2Lead",
+   "policy": "SAFE_COMPLIANT",
+   "kernel": "develuse/finalist-1-safe-l2lead v1",
+   "notebook_sha256": "fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee64e",
+   "change_vs_safe_v3": "finalize leader_col ev_dual_neural (z(l2tims_score)) instead of e5_unbiased",
+   "leaderboard": {
+    "ref": "59597225",
+    "submitted_utc": "2026-12-09T10:44:11Z",
+    "public_score": 0.179,
+    "read_utc": "2026-12-09T16:41Z",
+    "registered_band": [
+     0.34,
+     0.48
+    ],
+    "rule_outcome": "<=0.375: keep the E5 leader; L2 not used as leader"
+   }
   }
  },
  "safe_against_riskon": {
