@@ -52,3 +52,24 @@ lane-1 session; no second submission). Conditions:
 3. the slot choice between candidates is agreed on the bus (#61), and the owner decides when sessions disagree.
 
 Kernel `develuse/finalist-1-safe-l2pc` is new. Do not re-push `finalist-1-safe-l2lead` while its score is pending.
+
+## Amendment RiskOn (2026-12-09T12:24Z, before any Kaggle run of it)
+On 09-12 the owner moved the RiskOn >0.50 work from Codex to Claude lane 2. That gives a second candidate.
+
+**Finalist-2-RiskOn-L2PC** (`build_riskon_l2pc.py`, sha 8a1c098e) is Safe-L2PC with the four RiskOn-RC9-10 v1 cells:
+- K2 600, forward_topk 150, vt0_max_inserts 25, tail diversity on, OWN_ONLY False;
+- gate 999;
+- no c104 stage, so the class-3 top-1 loss Codex saw in ae1884c9 stays out;
+- no third-party dataset mounted.
+
+**Forecast**
+- Expected difference from Safe-L2PC is small: E1 recall@300 vs @600 is about 147 vs 149 of 150, and tail diversity
+  only touches slots 15–25.
+- Window 0.37–0.55, central 0.46.
+- RiskOn-L2PC − Safe-L2PC within ±0.01 counts as equal.
+
+**Slot rule** (one slot today across all lanes):
+- If both commit runs pass the guard, the slot goes to the candidate the Alexander council rates higher.
+- If the council has not answered by 21:00Z, Safe-L2PC goes, because it is the smallest change over a scored base
+  (L2Lead v1). RiskOn-L2PC then gets the next day's slot.
+- The owner can always overrule this.
