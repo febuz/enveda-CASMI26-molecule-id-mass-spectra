@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "built_utc": "2026-12-09T04:52:21Z",
+ "builder_sha256": "a23b8e37a10dd16e07c8ee3dfff4c5036c6d13578e9908ec52b0df018739c441",
+ "v1_pdf_sha256": "3832a2a35f2105f60906c5070e0d26d05790e17d0543070ae5ca7ed67c73de9f",
+ "pdf_sha256": "a06e91d4a388ecaab4c087bdf49b2fb84760727e610af55df95a6d7d06200012",
+ "html_sha256": "f88db094f7ae76391f69bd4d48753ca1db98eca10cebe6e3f8726b4cf646bac8",
+ "pages": 45,
+ "cases": {
+  "C1-04": {
+   "cls": "1",
+   "e0": 2,
+   "e1u": 3,
+   "c104": 1,
+   "safe": 3,
+   "safe_swapped": true,
+   "riskon": 3,
+   "riskon_swapped": true,
+   "check_gate125": 3,
+   "safe_noswap": 3,
+   "top": {
+    "alias": 372,
+    "channel": "ev_peel_xlib_consensus",
+    "value": 11.397964049328822,
+    "l2": 10,
+    "expansion": true
+   },
+   "truth": {
+    "alias": 350,
+    "l2": 51,
+    "e5": 2
+   }
+  },
+  "C1-10": {
+   "cls": "1",
+   "e0": 1,
+   "e1u": 1,
+   "c104": 1,
+   "safe": 1,
+   "safe_swapped": false,
+   "riskon": 1,
+   "riskon_swapped": false,
+   "check_gate125": 1,
+   "safe_noswap": 1,
+   "top": {
+    "alias": 393,
+    "channel": "ev_peel_xlib_consensus",
+    "value": 10.08882947316345,
+    "l2": 59,
+    "expansion": false
+   },
+   "truth": {
+    "alias": 393,
+    "l2": 59,
+    "e5": 1
+   }
+  },
+  "C1-01": {
+   "cls": "1",
+   "e0": null,
+   "e1u": null,
+   "c104": null,
+   "safe": null,
+   "safe_swapped": false,
+   "riskon": null,
+   "riskon_swapped": false,
+   "check_gate125": null,
+   "safe_noswap": null,
+   "top": {
+    "alias": 50,
+    "channel": "ev_lightrag_msil",
+    "value": 18.654758087522875,
+    "l2": 17,
+    "expansion": false
+   },
+   "truth": null
+  },
+  "C2-08": {
+   "cls": "2",
+   "e0": 2,
+   "e1u": 1,
+   "c104": 2,
+   "safe": 2,
+   "safe_swapped": false,
+   "riskon": 2,
+   "riskon_swapped": false,
+   "check_gate125": 2,
+   "safe_noswap": 2,
+   "top": {
+    "alias": 65,
+    "channel": "e5_unbiased",
+    "value": 4.169721412568476,
+    "l2": 198,
+    "expansion": false
+   },
+   "truth": {
+    "alias": 126,
+    "l2": 38,
+    "e5": 2
+   }
+  },
+  "C3-04": {
+   "cls": "3",
+   "e0": 7,
+   "e1u": 1,
+   "c104": 7,
+   "safe": 8,
+   "safe_swapped": false,
+   "riskon": 8,
+   "riskon_swapped": false,
+   "check_gate125": 8,
+   "safe_noswap": 8,
+   "top": {
+    "alias": 364,
+    "channel": "ev_peel_xlib_consensus",
+    "value": 7.827303586354221,
+    "l2": 209,
+    "expansion": false
+   },
+   "truth": {
+    "alias": 54,
+    "l2": 33,
+    "e5": 7
+   }
+  }
+ },
+ "sources_sha256": {
+  "/Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude/output/pdf/archive/v1_20261208/CASMI26_vijf_casussen_NL.html": "70b12525ffa3931a9824e91093d6ee352b3f3b053d3148995335ac401cfeaa6d",
+  "/Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude/experiments/finalist_replay_20261209/replay.py": "427438958b977153cad2cc06dc5624a24ae124ff048f50edc61f1aab0e1930e6",
+  "/Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude/experiments/five_case_v2_20261209/inputs/c1_01_receipt_4cffcdac.json": "c6b91ce29d15da820813dfbc33035b22fd2c4406a93a36acec49aea29e91a8a2",
+  "/Users/develuse/Kaggle/CASMI/worktrees/c104-context-ranking-20261208/output/pdf/v2s/cases_evidence.json": "af3d014061a396bdf1086443813343b13520da99271df51a154945e75243c1a2",
+  "/Users/develuse/Kaggle/CASMI/worktrees/c104-context-ranking-20261208/output/pdf/v2r/cases_evidence.json": "af3d014061a396bdf1086443813343b13520da99271df51a154945e75243c1a2",
+  "/Users/develuse/Kaggle/CASMI/worktrees/c104-context-ranking-20261208/output/pdf/v2s/kaggle_run_stats.json": "8b6763642ed2094fc92bb99bc54f089d01ca145e8ef5d72a0ca051239d75e3f2",
+  "/Users/develuse/Kaggle/CASMI/worktrees/c104-context-ranking-20261208/docs/paper_review_20261208/case_evidence.json": "63d4edddd3b7e1033f994e51e1fefff2ca36637146e44bfb7a0cc647106eec56",
+  "/Users/develuse/Kaggle/CASMI/CASMI2026_wt_claude/experiments/five_case_v2_20261209/inputs/models_audit.json": "310af7eaad0419d5fa393b01c0e4595bb3ee9a2c50192250f05525b5afd617bc"
+ },
+ "models_audit_included": true
+}

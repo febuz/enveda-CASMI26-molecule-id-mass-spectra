@@ -1,0 +1,81 @@
+{
+ "source": "inputs/models_audit_report_20261209.md (audit 09-12 ~04:45Z, read-only)",
+ "row": [
+  "P9",
+  "De 11 modellen (plan A0-A10 plus UltraMS; zie de volgende pagina)",
+  "alle",
+  "Op onze eigen data getraind: alleen FraGNNet en UltraMS (v2-fine-tune haalde zijn poort niet). Geen van de modellen scoort in de finalisten; daar telt alleen ons eigen L2_tims (gewicht 0,26)",
+  "Score-bestanden van buiten Kaggle bestaan niet bij de verborgen rerun: alleen stappen in het notebook tellen",
+  "Fine-tunes alleen met GO van de eigenaar en fold-veilig, vóór 10-12 12:00Z"
+ ],
+ "table": [
+  [
+   "A0 JESTR",
+   "Nee: bevroren publieke gewichten (Colab 04-12, NO-GO)",
+   "Nee",
+   "DGL heeft geen build voor Python 3.13 op Kaggle: niet haalbaar"
+  ],
+  [
+   "A1 FraGNNet",
+   "Ja: 200k identiteiten, uitsluitlijst 0c1b5b28 (alle 1.800 R3-identiteiten), 10 epochs",
+   "Nee, nooit geëvalueerd",
+   "Inferentie te traag voor 400-1.200 moleculen: niet haalbaar"
+  ],
+  [
+   "A2 DreaMS",
+   "Nee: bevroren model plus buren-lookup; eigen fine-tune nooit getraind",
+   "Nee",
+   "Add-over FRESHDEV -0,004; lek in d_knn gevonden (review Codex): niet haalbaar"
+  ],
+  [
+   "A3 ISDB-LOTUS / COCONUT",
+   "n.v.t. (databron)",
+   "Nee",
+   "Geen host-uitspraak voor ISDB"
+  ],
+  [
+   "A4 FIORA",
+   "Nee: bevroren fiora_OS_v1.0.0",
+   "Nee",
+   "Eigen scherm +0,020, add-over FRESHDEV +0,006 (niet significant). Fine-tune A5000 4-8 u (schatting): marginaal"
+  ],
+  [
+   "A5 ICEBERG/GLACIER-atlas",
+   "Nee: bevroren",
+   "Gemount, niet gescoord",
+   "V39x LB 0,385, geen winst"
+  ],
+  [
+   "A6-A10 Aziatische bronnen",
+   "n.v.t. (databronnen)",
+   "Nee",
+   "Geen nieuwe bruikbare data (#1773)"
+  ],
+  [
+   "UltraMS",
+   "Ja: U-head v1 en v2-fine-tune (bovenste 4 lagen) op 9423f90e min 0c1b5b28",
+   "Dataset gemount, niet gescoord",
+   "v2 haalde de poort niet (FRESHDEV -0,015); preregistratie staat geen tweede v2-run toe. Optie: v1-head op CPU in het notebook"
+  ]
+ ],
+ "top3": [
+  [
+   "1",
+   "L2_tims CV5 afronden (fold 4 hangt) en alle 5 foldmodellen in Stage 8b, gewicht uit de OOF",
+   "Beide GPU's, 2-3 u",
+   "Fold-veilig per constructie; eerst besluit over de hangende fold-4-run"
+  ],
+  [
+   "2",
+   "FIORA fine-tunen op 9423f90e min 0c1b5b28",
+   "A5000, 4-8 u (schatting)",
+   "Alleen als 1.200 moleculen x top-25 binnen 1 u op een T4 past en de evaluatie vóór 10-12 12:00Z slaagt"
+  ],
+  [
+   "3",
+   "UltraMS v1-head op CPU in het notebook (geen GPU nodig)",
+   "CPU",
+   "Alternatief voor JESTR, dat op Kaggle niet draait"
+  ]
+ ]
+}
