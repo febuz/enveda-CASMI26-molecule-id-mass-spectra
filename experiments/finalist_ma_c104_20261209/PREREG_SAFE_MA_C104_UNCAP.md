@@ -149,3 +149,30 @@ the "m = 0.396" measurement therefore counted truths that the catalogue already 
   * K1500: +0.003 (R3 setting) to +0.011 (PubChem-only);
   * full window: +0.011 to +0.020.
 * E = 0.39–0.41. The decision stays: no submission, and the 500 cases only after a measured m.
+
+## Result 22:1xZ: selection-score variants (V5 round 2, `v5_variants.py`, `v5_variants_r3.json`)
+Same population as the correction table above (PubChem-only scenario, class-3 HR; every view counts, kept = truth in the
+±10 ppm window and selected). Rule: Safe's selection with the score swapped; pop-0 quota q = min(75, n_c3) unchanged.
+Variant chosen on R3TRAIN (988 views), reported on R3DEV (242 views). Safe = z(fp) + 0.1·z(pop).
+
+| K | Safe train | Safe dev | chosen (on train) | chosen train | chosen dev |
+|---|---|---|---|---|---|
+| 300 | 812 (82.2%) | 204 (84.3%) | z100 = z(fp) + 1.0·z(pop) | 929 (94.0%) | 229 (94.6%) |
+| 600 | 845 | 213 | l200 = z(fp) + 2.0·z(log1p pop) | 951 | 234 (96.7%) |
+| 1,000 | 877 | 220 | l200 | 958 | 237 (97.9%) |
+| 1,500 | 898 | 222 | l200 | 958 | 237 |
+| 3,000 | 926 | 232 | l200 | 962 | 239 |
+
+* **Train/dev gap:** none (dev ≥ train for every row), so no sign of selection overfit.
+* **The lever is the score, not the cap.** At K300, z100 gets 94.6% on dev, which is better than Safe at K3,000 (232/242 =
+  95.9% is close). l200 at K1,000 gets 97.9%, the same as the full window (98.0%), at a fraction of the rows (window median
+  4,761, max 34,611).
+* **Caveat, untestable on R3:** no R3 truth has pop = 0 (min truth pop = log 2; 0 of 1,293). The pop-0 quota is kept in every
+  variant, so pop-0 truths in the hidden test keep the same protection as in Safe. R3 cannot measure that part.
+* **Caveat:** the owner's 13-section list suggested lowering w_pop to 0.05. The measurement points the other way.
+* **Expectation, banded (m still unmeasured):**
+  * K300 + z100: Δretention +10.3 pp × p3 0.33 × m 0.3–0.4 = +0.010 to +0.014, with no extra rows (dilution unchanged);
+  * K1,000 + l200: +0.013 to +0.018, minus dilution from about 700 extra rows;
+  * E = 0.385 + 0.005 + Δ ≈ 0.40–0.41.
+* **Decision (owner rule):** no submission (E is not close to 0.50). The 500 cases wait for a measured m, because the lower
+  edge of the band is 0.400, not above it.
