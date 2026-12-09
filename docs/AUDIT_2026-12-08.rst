@@ -547,3 +547,16 @@ V39ag line after the A5000 run (Claude; times from date -u, commit times or the 
       (97 columns) does not include the label-derived ``truth_*`` columns. Fixed in v2: the truth channel now comes
       from view_truths_v2.
     * B: ``develuse/casmi26-h2o-sparkling-water-reranker``, version 1.
+
+C1-04 rankdiagnose en volledige panelreplay (Codex, issue #148)
+----------------------------------------------------------------
+
+* Het labelvrije rangmodel zet k350 na zowel E5 als E0 met BIO op rang 1 bij dezelfde 522 kandidaten.
+  Node2 en Kaggle CPU v1 reproduceren 0,5068 naar 0,5283 MRR@25 over 750 R3DEV-views, met 25 gewonnen
+  en 0 verloren eerste plaatsen.
+* De batchcontrole omvat 3.083.746 kandidaatrijen over 3.837 views. Er zijn 48.274 kandidaten opnieuw
+  gescoord. De trainingsviews dienen voor de uitvoeringstest. De kwaliteitsmeting gebruikt R3DEV.
+* Vier afzonderlijke PDF's behandelen C1-03, C2-02, C3-12 en C3-06. De bronhits zijn gekoppeld aan
+  exacte bibliotheek- of catalogusrijen. De massa-audit markeert 4 van 300 R3DEV-identiteiten en vindt
+  alle vier in het bredere QNP-venster vóór klassefilter en ranking.
+* Broncode, modelhash, cijfers en casusbewijzen staan onder ``experiments/c104_context_ranking_20261208/``.
