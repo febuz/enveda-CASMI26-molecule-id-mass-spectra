@@ -46,6 +46,60 @@
     "final_l2": 10.77,
     "e5_l2": 9.2
    }
+  },
+  "riskon": {
+   "candidate": "Finalist-2-RiskOn-RC9-10",
+   "policy": "RISK_ON_MAX",
+   "log_sha256": "0b08000fb9b953436dd4aaf6d989aea6d26a09412f389a7de0b82dd2c83395e7",
+   "submission_sha256": "b261cf2763d7732c6d0a3464b3b85303dd54be434234f0d6713bbf37a82c2c50",
+   "runtime_seconds": 9217,
+   "molecules": 400,
+   "spectra": 1213,
+   "neighbor_network": {
+    "status": "UNKNOWN_NO_PEAK_COLS",
+    "edges": 0,
+    "nodes": 1213
+   },
+   "stage_seconds": {
+    "5_pool_and_e5": 5525.51,
+    "7_stability": 1032.28,
+    "8b_l2tims": 2438.24
+   },
+   "candidate_rows": 502952,
+   "median_keys_per_molecule": 1160.5,
+   "pubchem_median_per_molecule": 600.0,
+   "expansion_median_per_molecule": 245.0,
+   "vt0_injection": {
+    "status": "NO_VT0_FILES_MOUNTED",
+    "newly_inserted_vt0_rows": 0,
+    "files_scanned": 0
+   },
+   "joined_score_files": [
+    "l2tims_score"
+   ],
+   "rank1_locked": 398,
+   "rank1_margin_swaps": 2,
+   "late_ik14_dedup_removed": 6975,
+   "top1": {
+    "final_is_e5": 398,
+    "final_is_l2": 249,
+    "e5_is_l2": 248,
+    "e5_and_l2_differ": 152,
+    "differ_final_follows_e5": 150,
+    "differ_final_follows_l2": 1
+   },
+   "mean_top25_overlap": {
+    "final_e5": 22.12,
+    "final_l2": 9.95,
+    "e5_l2": 8.49
+   }
   }
+ },
+ "safe_against_riskon": {
+  "molecules": 400,
+  "same_top1": 398,
+  "identical_list": 1,
+  "same_keys_any_order": 35,
+  "mean_top25_overlap": 21.76
  }
 }
