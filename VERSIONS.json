@@ -12383,12 +12383,12 @@
     "medal_indication": "unknown_no_official_rank",
     "colab_tested": false,
     "version": "finalist-1-safe-l2lead-v1",
-    "status": "KERNEL_PUSHED_QUEUED_NOT_SUBMITTED",
+    "status": "SUBMITTED_PENDING_SCORE",
     "model": "Finalist-1-Safe-L2Lead: Safe v3 notebook (db239bc9 submitted, pulled 06414c77) with finalize leader_col=ev_dual_neural (=z(L2_tims) only), rank1_swap_margin_gate 999, Codex mass anchor 4cffcdac ported; no c104 ranker",
     "dataset_version": "Same 6 dataset_sources and 14 kernel_sources as develuse/finalist-1-safe-060 v3; L2_tims from develuse/casmi26-tb-scorer-l2tims",
     "kernel_version": "develuse/finalist-1-safe-l2lead v1 (pushed 2026-12-09T06:07:50Z, T4, offline); notebook_sha256 fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee64e",
     "validation_protocol": "PREREG experiments/finalist_ma_c104_20261209/PREREG_SAFE_L2LEAD.md (PR #162, amendment PR #163) before any score; band 0.34-0.48; label-free change counts on visible test are in-sample only; C1-01 mass receipt PASS",
-    "notes": "Diagnosis: Safe v3 = E5 because finalize locks rank 1 to the E5 leader (398/400) and ranks 2-25 by E5-dominant RRF. Live submission only via canonical guard with reviewer GO. Implementer Claude.",
-    "updated_utc": "2026-12-09T06:11:30.108081+00:00"
+    "notes": "Diagnosis: Safe v3 = E5 because finalize locks rank 1 to the E5 leader (398/400) and ranks 2-25 by E5-dominant RRF. Live submission only via canonical guard with reviewer GO. Implementer Claude. Submitted 2026-12-09T10:44Z ref 59597225 via submit_own.py (dry-run 30/30); owner exception to pause cap-0385 (\"Toch indienen\", 07:29Z). Output check: rank-1 key differs from Safe v3 in 151/400; old rank 1 kept in top-25 (median position 2).",
+    "updated_utc": "2026-12-09T10:44:47.433321+00:00"
   }
 ]

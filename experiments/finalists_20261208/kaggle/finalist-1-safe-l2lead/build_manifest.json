@@ -1,0 +1,35 @@
+{
+ "builder": "claude",
+ "candidate": "Finalist-1-Safe-L2Lead",
+ "cell_count": 26,
+ "code_cells": 13,
+ "enable_gpu": true,
+ "kernel": "develuse/finalist-1-safe-l2lead",
+ "markdown_cells": 13,
+ "notebook_sha256": "fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee64e",
+ "policy_profile": "SAFE_COMPLIANT",
+ "registry_sha256": "4459e34fc9c5a6591db4f613b19e717698983680746efa128774b2bb9d128a6c",
+ "risk_tier": "CONSERVATIVE_HOST_PERMITTED",
+ "root_causes_addressed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "derived_from": {
+  "kernel": "develuse/finalist-1-safe-060",
+  "version": 3,
+  "notebook_sha256_submitted": "db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607"
+ },
+ "changes": [
+  "finalize leader_col ev_dual_neural (z(L2_tims) only)",
+  "rank1_swap_margin_gate 999",
+  "Codex mass anchor 4cffcdac ported (port_mass_anchor.py)"
+ ],
+ "prereg": "experiments/finalist_ma_c104_20261209/PREREG_SAFE_L2LEAD.md (main PR #162/#163)"
+}
