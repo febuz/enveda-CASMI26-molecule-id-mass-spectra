@@ -1,0 +1,51 @@
+{
+ "schema": "casmi26-finalist-kaggle-run-stats-v1",
+ "runs": {
+  "safe": {
+   "candidate": "Finalist-1-Safe-060",
+   "policy": "SAFE_COMPLIANT",
+   "log_sha256": "7529c877d9202648580002a6e25b90ea29cd98a697de25a0a823d4e724d70642",
+   "submission_sha256": "2e6302ae1f19050c4520f60755f366175213fa55e9261bca4902f547c445c4c5",
+   "runtime_seconds": 8251,
+   "molecules": 400,
+   "spectra": 1213,
+   "neighbor_network": {
+    "status": "UNKNOWN_NO_PEAK_COLS",
+    "edges": 0,
+    "nodes": 1213
+   },
+   "stage_seconds": {
+    "5_pool_and_e5": 5183.48,
+    "7_stability": 741.31,
+    "8b_l2tims": 2063.29
+   },
+   "candidate_rows": 382995,
+   "median_keys_per_molecule": 868.0,
+   "pubchem_median_per_molecule": 300.0,
+   "expansion_median_per_molecule": 245.0,
+   "vt0_injection": {
+    "status": "DISABLED_BY_POLICY",
+    "newly_inserted_vt0_rows": 0
+   },
+   "joined_score_files": [
+    "l2tims_score"
+   ],
+   "rank1_locked": 398,
+   "rank1_margin_swaps": 2,
+   "late_ik14_dedup_removed": 4239,
+   "top1": {
+    "final_is_e5": 398,
+    "final_is_l2": 249,
+    "e5_is_l2": 248,
+    "e5_and_l2_differ": 152,
+    "differ_final_follows_e5": 150,
+    "differ_final_follows_l2": 1
+   },
+   "mean_top25_overlap": {
+    "final_e5": 22.2,
+    "final_l2": 10.77,
+    "e5_l2": 9.2
+   }
+  }
+ }
+}

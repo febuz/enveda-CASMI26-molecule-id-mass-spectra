@@ -4,11 +4,13 @@ Input: cases_evidence.json of export_cases.py. Output under OUT_ROOT/v2s and OUT
 * one three-page PDF per case that has a v1 rank diagnosis (file name of v1 + _v2s / _v2r), in the v1 folder layout;
 * 00_overzicht_en_performancematrix_<tag>.pdf and 01_alle_casusrapporten_<tag>.pdf;
 * cases_evidence.json and manifest.json (SHA-256 per file).
+If kaggle_run_stats.json (kaggle_run_stats.py) lies next to this script, the overview adds the label-free facts of the
+real Kaggle runs and the file is copied into both folders.
 Cases whose cv5 fold model is not finished get no PDF yet; the overview lists them as pending.
 Layout follows the v1 rank diagnoses (fonts, colours, table style). No pandas, no polars.
 Usage: python3 build_v2_pdfs.py --evidence cases_evidence.json --out-root DIR
 """
-import argparse, hashlib, json
+import argparse, hashlib, json, statistics
 from html import escape
 from io import BytesIO
 from pathlib import Path
@@ -256,19 +258,61 @@ def matrix(views, measure):
     return grid(table, [74, 30, 62, 50, 50, 56, 58, 62, WIDTH - 442])
 
 
+def kaggle_section(data, p):
+    """Label-free facts of the real run on the visible test (kaggle_run_stats.py)."""
+    found = data.get('kaggle') or {}; runs = found.get('runs') or {}; own = runs.get(p); name = PROFILE[p]['name']; other = PROFILE[p]['other']
+    story = [P('De echte run op Kaggle', 'title')]
+    if not own:
+        story.append(P(f'De run van {name} op Kaggle was bij het bouwen van dit overzicht nog niet klaar. Dit deel volgt bij een volgende verversing.'))
+        return story
+    t, o, sec, n = own['top1'], own['mean_top25_overlap'], own['stage_seconds'], own['molecules']
+    story.append(P(f"Het notebook van {name} is op Kaggle volledig gedraaid op de zichtbare testset ({n} moleculen, {own['spectra']} spectra). Die set heeft geen labels: "
+                   'de tabel zegt wie de eindlijst volgt, niet wie gelijk heeft.'))
+    rows = [['Gegeven', 'Waarde'],
+            ['Looptijd', f"{own['runtime_seconds']} s, waarvan pool en E5 (fase 5) {round(sec['5_pool_and_e5'])} s, L2_tims {round(sec['8b_l2tims'])} s en fase 7 {round(sec['7_stability'])} s"],
+            ['Kandidaatrijen / sleutels per molecuul (mediaan)', f"{own['candidate_rows']} / {fmt(own['median_keys_per_molecule'], 0)}"],
+            ['PubChem-kandidaten per molecuul (mediaan)', fmt(own['pubchem_median_per_molecule'], 0)],
+            ['Burennetwerk', f"status {own['neighbor_network']['status']}, {own['neighbor_network']['edges']} randen"],
+            ['VT0-invoeging', (own.get('vt0_injection') or {}).get('status', 'n.b.')],
+            ['Plaats 1 is de E5-koploper', f"{t['final_is_e5']} van {n} ({own['rank1_margin_swaps']} wissels door de bewijsmarge)"],
+            ['E5 en L2_tims kiezen dezelfde plaats 1', f"{t['e5_is_l2']} van {n}"],
+            ['Waar ze verschillen: eindlijst volgt E5 / volgt L2_tims', f"{t['differ_final_follows_e5']} / {t['differ_final_follows_l2']} van {t['e5_and_l2_differ']}"],
+            ['Gemiddelde overlap van de top 25', f"eindlijst met E5 {fmt(o['final_e5'], 1)}; eindlijst met L2_tims {fmt(o['final_l2'], 1)}; E5 met L2_tims {fmt(o['e5_l2'], 1)}"]]
+    board = own.get('leaderboard')
+    if board:
+        rows.append(['Leaderboard (publiek)', f"{fmt(board['public_score'], 3)} (ref {board['ref']})"])
+    story.append(grid(rows, [210, WIDTH - 210]))
+    story.append(P(f"<b>Lezing.</b> De eindlijst volgt de E5-volgorde. Het neurale kanaal weegt {fmt(data['run'][p]['evidence_weights']['ev_dual_neural'], 2)} in het bewijs, maar "
+                   f"plaats 1 wisselt alleen als het bewijs de E5-koploper met minstens {fmt(data['run'][p]['rank1_swap_margin_gate'], 2)} verslaat. Dat gebeurde in "
+                   f"{own['rank1_margin_swaps']} van de {n} moleculen. Waar E5 en L2_tims het oneens zijn over plaats 1, wint E5 dus vrijwel altijd."))
+    if not board:
+        story.append(P('<b>Verwachting.</b> De score op het leaderboard ligt dicht bij die van de eigen E5-lijn (de basis V39ac scoorde 0,383), tenzij de gewijzigde pool '
+                       'iets toevoegt. De inzending is nog niet gescoord.'))
+    both = found.get('safe_against_riskon')
+    if both:
+        story.append(P(f"<b>Safe tegenover RiskOn op Kaggle.</b> Dezelfde plaats 1 in {both['same_top1']} van {both['molecules']} moleculen; identieke lijst in "
+                       f"{both['identical_list']}; dezelfde sleutels in een andere volgorde of dezelfde volgorde in {both['same_keys_any_order']}; gemiddelde overlap van de "
+                       f"top 25: {fmt(both['mean_top25_overlap'], 1)}."))
+    elif other not in runs:
+        story.append(P(f"De run van {PROFILE[other]['name']} was nog niet klaar; de vergelijking van de twee eindlijsten volgt.", 'small'))
+    return story
+
+
 def overview(data, p, built):
     run, cases, views = data['run'], data['cases'], data['views']; meta = PROFILE[p]; tag, name = meta['tag'], meta['name']
     replayed = [c for c in cases if c['status'] == 'replayed']; pending = [c for c in cases if c['status'] == 'pending']
     scored, waiting = run['l2']['folds_scored'], run['l2']['folds_pending']; g = run['agreement_safe_riskon']
     head = run[p]['summary']['all']; d = head['finalist_vs_e0']
     story = [P(f'CASMI26 / FINALISTENREPLAY / {tag.upper()}', 'kicker'), P(f'{name} op de casussen: overzicht {tag}', 'title')]
+    live = ((data.get('kaggle') or {}).get('runs') or {}).get(p)
+    real = f" In de echte run op Kaggle blijft plaats 1 in {live['top1']['final_is_e5']} van de {live['molecules']} moleculen bij de E5-koploper." if live else ''
     if waiting:
         story.append(P(f"<b>Voorlopige stand.</b> De neurale foldmodellen voor fold {', '.join(str(x['fold']) for x in waiting)} trainen nog. Gedraaid: "
                        f"{run[p]['views']} van de 750 views en {len(replayed)} van de {len(cases)} casussen. Deze map wordt vervangen zodra de overige folds klaar zijn."))
     story.append(P(f"<b>Uitkomst.</b> Op {head['e0']['n']} gelabelde R3DEV-views haalt {name} MRR@25 <b>{fmt(head['finalist']['mrr25'], 4)}</b>, tegen "
                    f"{fmt(head['e0']['mrr25'], 4)} voor E0, de eindrang van v1. Het verschil is {fmt(d['delta_mrr25'], 4)} (95%-interval {fmt(d['ci95'][0], 4)} tot "
                    f"{fmt(d['ci95'][1], 4)}). Safe en RiskOn kiezen in {g['identical_top25_set']} van de {g['views']} views dezelfde 25 kandidaten; de rang van de "
-                   f"referentie verschilt in {g['reference_rank_differs']} views."))
+                   f"referentie verschilt in {g['reference_rank_differs']} views." + real))
     inst = run['instruments']; share = {}
     for row in inst['counts']:
         share[family(row['instrument_type'])] = share.get(family(row['instrument_type']), 0) + row['len']
@@ -276,10 +320,11 @@ def overview(data, p, built):
     diag = [f['training_result']['best_diagnostic_mrr25'] for f in scored.values()]; per = next(iter(scored.values()))['config']['val_candidates']
     none = f"Geen van de {inst['acquisitions']} spectra in de {inst['views']} R3DEV-views is een timsTOF-meting" if not inst['timstof_acquisitions'] else \
         f"Van de {inst['acquisitions']} spectra in de {inst['views']} R3DEV-views zijn er {inst['timstof_acquisitions']} timsTOF-metingen"
-    story.append(P(f"<b>Let op het domein.</b> L2_tims is een timsTOF-fijnafstemming en de verborgen testset is volledig timsTOF. {none} ({mix}). De neurale score werkt "
-                   f"hier dus buiten haar domein: op die score alleen is MRR@25 {fmt(stats([v['truth_rank_l2'] for v in views])['mrr'], 4)}, terwijl de trainer op de "
-                   f"achtergehouden fold {fmt(min(diag), 3)}" + (f" tot {fmt(max(diag), 3)}" if len(diag) > 1 else '') + f" meet ({per} kandidaten per molecuul). Deze replay "
-                   "toont wat de beslislaag met de casussen van v1 doet. Wat het neurale kanaal op de testset bijdraagt, meet ze niet."))
+    story.append(P(f"<b>Let op het domein.</b> L2_tims is een timsTOF-fijnafstemming en de verborgen testset is volledig timsTOF. {none} ({mix}). Op de neurale score "
+                   f"alleen is MRR@25 hier {fmt(stats([v['truth_rank_l2'] for v in views])['mrr'], 4)}. De trainer meet op de achtergehouden fold {fmt(min(diag), 3)}"
+                   + (f" tot {fmt(max(diag), 3)}" if len(diag) > 1 else '') + f", maar op {per} kandidaten per molecuul; de pools hier tellen mediaan "
+                   f"{fmt(statistics.median(v['pool'] for v in views), 0)} kandidaten. Welk deel van het verschil van het instrument komt en welk deel van de zwaardere pool, "
+                   "is niet gemeten. Deze replay toont wat de beslislaag met de casussen van v1 doet. Wat het neurale kanaal op de testset bijdraagt, meet ze niet."))
     story.append(P(f"<b>Wat is gedraaid.</b> Fasen 6 tot en met 11 van het notebook (<font face='Courier' size='7.5'>{run[p]['notebook_sha256'][:12]}</font>), letterlijk, op "
                    f"{run[p]['candidates']} kandidaten uit het bevroren fold-veilige kandidatenframe van v1. De neurale score komt van de cv5-foldmodellen van L2_tims "
                    "op node2 (RTX A5000): elke view is gescoord door het model dat haar identiteit niet in de training had. De kandidaatpool (fase 5) is die van v1."))
@@ -299,6 +344,7 @@ def overview(data, p, built):
     story.append(P('Verschil = gemiddelde van RR@25 finalist min RR@25 E0 per view. Het interval komt uit 10.000 gepaarde bootstraptrekkingen; een interval dat nul bevat, '
                    'toont geen verschil aan.', 'small'))
     story.append(PageBreak())
+    story += kaggle_section(data, p) + [PageBreak()]
 
     story.append(P('Casussen', 'title'))
     story.append(P('Casusselectie: referentierang vóór en na', 'heading'))
@@ -379,10 +425,11 @@ def overview(data, p, built):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--evidence', type=Path, required=True); ap.add_argument('--out-root', type=Path, required=True); a = ap.parse_args()
     data = json.loads(a.evidence.read_text()); run = data['run']; result = {}
+    live = Path(__file__).with_name('kaggle_run_stats.json'); data['kaggle'] = json.loads(live.read_text()) if live.exists() else None
     for p, meta in PROFILE.items():
         tag = meta['tag']; out = a.out_root / tag
         for old in sorted(out.rglob('*')):   # only files this builder made earlier (tagged names, manifest, evidence)
-            if old.is_file() and (old.name.endswith(f'_{tag}.pdf') or old.name in ('manifest.json', 'cases_evidence.json')):
+            if old.is_file() and (old.name.endswith(f'_{tag}.pdf') or old.name in ('manifest.json', 'cases_evidence.json', 'kaggle_run_stats.json')):
                 old.unlink()
         built = []
         for c in data['cases']:
@@ -407,9 +454,12 @@ def main():
                 writer.append(str(path))
             writer.write(str(bundle))
         (out / 'cases_evidence.json').write_bytes(a.evidence.read_bytes())
+        if live.exists():
+            (out / 'kaggle_run_stats.json').write_bytes(live.read_bytes())
         manifest = {'tag': tag, 'finalist': run[p]['candidate'], 'notebook_sha256': run[p]['notebook_sha256'], 'views_replayed': run[p]['views'],
                     'folds_scored': sorted(run['l2']['folds_scored']), 'folds_pending': [x['fold'] for x in run['l2']['folds_pending']],
                     'status': 'preliminary' if run['l2']['folds_pending'] else 'complete', 'evidence_sha256': digest(a.evidence), 'builder_sha256': digest(__file__),
+                    'kaggle_run_stats_sha256': digest(live) if live.exists() else None,
                     'overview': {'path': index.name, 'pages': index_pages, 'sha256': digest(index)},
                     'bundle': {'path': bundle.name, 'sha256': digest(bundle), 'pages': sum(n for _, n, _ in built)} if built else None,
                     'reports': [{'path': str(x.relative_to(out)), 'sha256': digest(x), 'pages': n, 'least_text_on_a_page': t} for x, n, t in built]}
