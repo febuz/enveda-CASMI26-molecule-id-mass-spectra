@@ -17,7 +17,7 @@ import latex_omml
 
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = ROOT / "hoofdstukken"
-OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-22_v19.docx"
+OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-12-10_v75.docx"   # 5mart: v75 with chapter 140 (500-case analysis)
 
 
 def chapter_key(path: Path) -> tuple[int, str]:
@@ -31,7 +31,8 @@ PARTS = [(1, 29, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (59, 89, "Deel IV", "Theorie en verdieping"),
          (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek"),
          (100, 115, "Deel VI", "Causaliteit en technische procesuitwerking"),
-         (116, 139, "Deel VII", "Finalefase: modelontwikkeling, kalibratie van het klassement en notatie")]
+         (116, 139, "Deel VII", "Finalefase: modelontwikkeling, kalibratie van het klassement en notatie"),
+         (140, 149, "Deel VIII", "De 500-casusanalyse en de geïntegreerde 5mart-aanpak")]
 FRONT = ROOT / "voorwerk"
 
 
