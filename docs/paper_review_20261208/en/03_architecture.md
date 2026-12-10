@@ -19,3 +19,15 @@ The neighbour network must read the actual ms2_mzs and ms2_normalized_intensitie
 Full structures remain separately scoreable within each metric group. Select a representative using available structural evidence and record unresolved stereochemistry. Then rank metric groups for at most 25 slots. A larger group does not automatically receive additional votes merely because it contains more stereoisomers.
 
 Export follows the exact molecule_id order of sample_submission.csv. Multiple spectra for a molecule produce one row. Missing or extra IDs, invalid SMILES and duplicate metric keys are errors. Successful AST parsing establishes syntax only: the JSON tokens true and false are valid Python names but cause NameError when undefined. Therefore also execute the generated configuration in a clean Python process.
+
+## 3.4 Join scores before ranking
+
+The replay joins every score on `(_group, cand_key)` in the legacy panel. `validate="1:1"` catches duplicate candidate rows and the null check exposes a missing mandatory score. The v1 migration scores by candidate identity, aggregates acquisitions explicitly, and retains `structure_id` until the exact structure is chosen. The draft uses M9 top-100 construction before final ranking. The draft exporter sorts query IDs and chooses the first registered SMILES per metric key. Exact sample IDs, output order and the best supported full variant require a separate end-to-end check.
+
+```python
+    panel = panel.join(ranks, on=pair, how="left", validate="1:1")
+    if panel["s_E1U"].null_count():
+        raise ValueError("Stored meta-ranker does not cover the paired replay pool")
+```
+
+[Candidate construction and matrix](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [Query aggregation](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [Paired replay code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/collect_cases.py#L140-L151) · [Draft export and evidence](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [Export contract](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)

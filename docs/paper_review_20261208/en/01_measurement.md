@@ -23,3 +23,17 @@ Claim C03. These research conditions are not directly observed hidden competitio
 ## 1.4 Unit of analysis
 
 A molecule may have several spectra. Scores may originate per spectrum, but final ranking and primary evaluation operate per molecule_id. Replicates provide information, not additional votes in the primary denominator. Report molecules, spectra and candidate pairs separately. This distinction also prevents confusing the size of M7 with the row count of a feature file.
+
+## 1.5 From source structure to metric key
+
+This excerpt reads a SMILES as a graph, removes stereo on that local graph, canonicalizes the tautomer, then derives InChIKey14. The source input and full structure remain upstream in `chemical_structure`. A competition rank based on a metric match therefore describes the grouped identity. The v1 definition and identity tests show where the distinction is introduced.
+
+```python
+  m=Chem.MolFromSmiles(s)
+  if m is None:return None
+  Chem.RemoveStereochemistry(m);m=TAUT.Canonicalize(m)
+  k=Chem.MolToInchiKey(m)
+  return (k[:14],Chem.MolToSmiles(m,isomericSmiles=False)) if k else None
+```
+
+[Metric source code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [Structures and keys](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [Identity fixture and CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Notebook cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)

@@ -22,18 +22,33 @@ Instrument conditioning is concretely testable. Learn spectral differences acros
 
 Equivariant 3D models, persistent-homology features and analysis-by-synthesis are research options. Each arm requires a simple baseline, fixed candidate budget and negative control. A generator may exploit errors in its forward model; agreement with that same simulator is therefore not independent confirmation of a novel structure. External spectra or other independent observations remain necessary.
 
-## 8.4 Primary references
+## 8.4 The denominator behind benchmark recall
 
-R1. Bushuiev and colleagues, MassSpecGym, NeurIPS 2024: https://arxiv.org/abs/2410.23326
+The historical scorer keeps the complete query universe with a left join. A view for which candidate retrieval yields no rows contributes zero to MRR and remains in the denominator. This is the general measurement principle that also matters when reading retrieval and blocking papers. Accordingly, Recall@100 in document retrieval uses a different population from CASMI Recall@25. Compare the query unit, candidate budget and relevance test before using a benchmark result as a reference.
 
-R2. Lee and colleagues, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tables D.1-D.2: https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf
+```python
+def summarize(views, cohort):
+    u_ = uni.filter(pl.col('cohort') == cohort)
+    out = {}
+    for name, v in views.items():
+        out[name] = u_.join(v.select('_group', 'rr', 'top1', 'top1_ok'), on='_group', how='left').with_columns(pl.col('rr').fill_null(0.0))
+    return out
+```
 
-R3. Thirumuruganathan and colleagues, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, table 6: https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf
+[Scorer denominator](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/e1_r3.py#L92-L106) · [Query universe and results](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2395) · [MassSpecGym benchmark tasks](https://arxiv.org/abs/2410.23326v3)
 
-R4. OTTO Recommender Systems, official competition: https://www.kaggle.com/competitions/otto-recommender-system
+## 8.5 Primary references
+
+R1. Bushuiev and colleagues, MassSpecGym, NeurIPS 2024: [Source](https://arxiv.org/abs/2410.23326)
+
+R2. Lee and colleagues, Rethinking the Role of Token Retrieval in Multi-Vector Retrieval, NeurIPS 2023, tables D.1-D.2: [Source](https://proceedings.neurips.cc/paper_files/paper/2023/file/31d997278ee9069d6721bc194174bb4c-Paper-Conference.pdf)
+
+R3. Thirumuruganathan and colleagues, Deep Learning for Blocking in Entity Matching: A Design Space Exploration, PVLDB 14(11), 2021, table 6: [Source](https://www.vldb.org/pvldb/vol14/p2459-thirumuruganathan.pdf)
+
+R4. OTTO Recommender Systems, official competition: [Source](https://www.kaggle.com/competitions/otto-recommender-system)
 
 These sources support their associated task and benchmark claims. They do not establish equivalent results for our finalists. Forum claims and unauthenticated version-specific outcomes have deliberately not become literature findings.
 
-R5. Chiral mass spectrometry: An overview: https://www.sciencedirect.com/science/article/pii/S016599361930439X
+R5. Chiral mass spectrometry: An overview: [Source](https://www.sciencedirect.com/science/article/pii/S016599361930439X)
 
-R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: https://doi.org/10.1021/acs.chemrev.5b00688
+R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: [Source](https://doi.org/10.1021/acs.chemrev.5b00688)

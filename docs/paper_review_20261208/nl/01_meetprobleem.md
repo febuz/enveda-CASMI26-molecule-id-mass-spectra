@@ -23,3 +23,17 @@ Claim C03. Deze onderzoekscondities zijn geen rechtstreeks waarneembare verborge
 ## 1.4 Meetniveau
 
 Een molecuul kan meerdere spectra hebben. Scores kunnen per spectrum ontstaan, maar de finale ranglijst en primaire evaluatie worden per molecule_id opgebouwd. Replicaten geven meer informatie, geen extra stemmen in de primaire noemer. Rapporteer moleculen, spectra en kandidaatparen afzonderlijk. Dit onderscheid is ook nodig om de omvang van M7 niet te verwarren met het aantal regels in een featurebestand.
+
+## 1.5 Van invoerstructuur naar metrische sleutel
+
+Het fragment leest een SMILES als graaf, verwijdert stereo op die lokale graaf, canoniseert de tautomeer en leidt vervolgens InChIKey14 af. De oorspronkelijke invoer en de volledige structuur blijven eerder in de keten in `chemical_structure` bewaard. De competitierang van een metrische match zegt daarmee alleen iets over de gegroepeerde identiteit. De v1-definitie en de identiteitstests tonen waar het onderscheid wordt gemaakt.
+
+```python
+  m=Chem.MolFromSmiles(s)
+  if m is None:return None
+  Chem.RemoveStereochemistry(m);m=TAUT.Canonicalize(m)
+  k=Chem.MolToInchiKey(m)
+  return (k[:14],Chem.MolToSmiles(m,isomericSmiles=False)) if k else None
+```
+
+[Metrische broncode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [Structuren en sleutels](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [Identiteitsfixture en CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Cases in het notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)

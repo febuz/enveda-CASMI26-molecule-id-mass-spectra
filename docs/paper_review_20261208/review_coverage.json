@@ -1,9 +1,9 @@
 {
   "date": "2026-12-08",
   "counting_policy": "Whitespace-separated Dutch source words read and reviewed once; English translation counted separately; rewritten words not added again. Not a claim that the full older monograph is reviewed.",
-  "nl_source_words_reviewed": 16802,
+  "nl_source_words_reviewed": 25048,
   "en_source_words_reviewed": 5180,
-  "completed_8000_word_milestones": 2,
+  "completed_8000_word_milestones": 3,
   "sources": [
     {
       "source": "nl/01_probleemstelling_fysica_en_meettheorie.md",
@@ -204,14 +204,38 @@
       "words_whitespace": 2016,
       "review_scope": "complete_background_chapter_read_and_compared_for_timstof",
       "edited_original": false
+    },
+    {
+      "source": "monografie_20261119/hoofdstukken/42_validatieprotocol_en_klassenharness.md",
+      "language": "nl",
+      "sha256": "fdc07a3fc01b5aa42ca0fe4b8de613e1903cd36457c6ac2f39d16c2f95bcda79",
+      "words_whitespace": 4518,
+      "review_scope": "complete_background_chapter_read_and_compared_for_code_and_evidence",
+      "edited_original": false
+    },
+    {
+      "source": "monografie_20261119/hoofdstukken/45_finale_notebook_architectuur.md",
+      "language": "nl",
+      "sha256": "6db96ddfa26af248af213761f24e2d088bef5dc0be120b3ed82dca559d3140e5",
+      "words_whitespace": 2174,
+      "review_scope": "complete_background_chapter_read_and_compared_for_code_and_evidence",
+      "edited_original": false
+    },
+    {
+      "source": "monografie_20261119/hoofdstukken/102_datamodel_en_datagovernance.md",
+      "language": "nl",
+      "sha256": "e6ddee28e0f3c2bdd70d1d3242ae357891b9bcc52d6785aca49445a5108aa4aa",
+      "words_whitespace": 1554,
+      "review_scope": "complete_background_chapter_read_and_compared_for_code_and_evidence",
+      "edited_original": false
     }
   ],
-  "current_edition": "Paired critical revision with ten matched chapters, including new timsTOF metrology chapter informed by five reviewed monograph chapters.",
+  "current_edition": "Ten paired chapters with code excerpts, physical data model and evidence links. One companion notebook replays 45 labelled R3DEV cases and reviews all 60 cells of the fixed draft.",
   "pending": [
     "Full finalist preselection implementation and remote functional proof",
     "Authenticated current leaderboard refresh and row-level historical score receipts",
     "Reproduction of M7 claimed counts with exact candidate identities and truth retention",
     "Complete review of older monograph beyond the seven listed chapters"
   ],
-  "prior_milestone_nl_source_words": 8820
+  "prior_milestone_nl_source_words": 16802
 }

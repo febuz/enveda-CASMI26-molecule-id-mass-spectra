@@ -21,3 +21,14 @@ De leerlus bewaart OOF-voorspellingen, zoekt moeilijke negatieven en groepeert f
 Een confidence-model voorspelt op OOF de kans op een correcte top-1 onder het vastgelegde kandidaatbeleid. Meet kalibratie en risico versus dekking per instrument en conditie. Een hoge marge is geen universele waarschijnlijkheid. De beslislaag mag goedkope hoge-zekerheidsgevallen afhandelen en dure scorers op onzekere gevallen richten, maar alleen met gemeten foutkosten, gemeten tijdwinst en een algemene fallbackroute.
 
 Iedere promotie vraagt dezelfde bevroren vergelijking: extra juiste kandidaten, behouden juiste eerste plaatsen, verloren eerste plaatsen, delta-MRR, interval en rekentijd. Geen model promoveert doordat tien varianten zijn geprobeerd en alleen de gunstigste DEV-uitkomst wordt getoond. Een nieuwe onafhankelijke confirmatieset wordt één keer gebruikt nadat de selectieprocedure vastligt.
+
+## 5.4 Van modelscores naar één E5-score
+
+Voor ieder component leest de E5-bouwer de vaste featurevolgorde, controleert de beschikbare bron en normaliseert de score per kandidaatgroep. Het getoonde fragment combineert de groepsscores met een documentatieprior. E0 voegt daarna het historische M1-BIO-signaal toe. In de replay levert E1U een nieuwe volgorde op dezelfde kandidaten. Een groepsscore is dimensieloos en krijgt pas de betekenis van een kans na afzonderlijke kalibratie. Vergelijk een extra scorekanaal met een gepaarde arm waarin dezelfde rangschikker dat kanaal weglaat.
+
+```python
+        frame = frame.with_columns((sum(weights[k]*pl.col('_z'+k) for k in weights)+.15*pl.col('pop_e1')).alias('_e5'))
+        frame = frame.with_columns(pl.Series('baseline', add_m1(frame, '_e5', km, .28)))
+```
+
+[E5-broncode](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/prepare_e5_full.py#L174-L191) · [Modelregister en features](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L519-L609) · [Voorspellingsrijen](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2611-L2646) · [E1U-audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/results/e_arms_report_E1U.json)

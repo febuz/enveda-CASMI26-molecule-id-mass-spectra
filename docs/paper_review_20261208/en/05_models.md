@@ -21,3 +21,14 @@ The learning loop stores OOF predictions, mines hard negatives and classifies fa
 A confidence model uses OOF data to estimate correct top-1 probability under the specified candidate policy. Measure calibration and risk versus coverage by instrument and condition. A large margin is not a universal probability. Routing may resolve inexpensive high-confidence cases and reserve costly scorers for uncertain cases, but requires measured error costs, measured runtime savings and a general fallback route.
 
 Every promotion requires the same frozen comparison: additional correct candidates, retained and lost correct first places, delta-MRR, interval and runtime. A model does not earn promotion because ten variants were tried and only the best DEV outcome was shown. Use a new independent confirmation set once, after freezing the selection procedure.
+
+## 5.4 From model outputs to one E5 score
+
+For every component, the E5 builder reads the fixed feature order, checks the available source and normalizes its scores within the candidate group. This excerpt combines group scores with a documentation prior. E0 then adds the historical M1 BIO signal. The replay uses E1U to obtain a new order on the same candidates. A group score is dimensionless and gains a probabilistic interpretation only after independent calibration. Compare an additional channel with a paired arm that drops it while retaining the same ranking method.
+
+```python
+        frame = frame.with_columns((sum(weights[k]*pl.col('_z'+k) for k in weights)+.15*pl.col('pop_e1')).alias('_e5'))
+        frame = frame.with_columns(pl.Series('baseline', add_m1(frame, '_e5', km, .28)))
+```
+
+[E5 source code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/prepare_e5_full.py#L174-L191) · [Model and feature registries](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L519-L609) · [Prediction records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2611-L2646) · [E1U audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/joint_matrix_20261206/results/e_arms_report_E1U.json)

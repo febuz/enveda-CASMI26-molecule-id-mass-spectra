@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+import textwrap
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
@@ -14,7 +15,9 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, Table, TableStyle
+from reportlab.platypus import (
+    KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, XPreformatted,
+)
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent
@@ -24,8 +27,8 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 FONT_ROOT = Path('/System/Library/Fonts/Supplemental')
 pdfmetrics.registerFont(TTFont('Paper', str(FONT_ROOT / 'Arial Unicode.ttf')))
 pdfmetrics.registerFont(TTFont('PaperBold', str(FONT_ROOT / 'Arial Bold.ttf')))
-BODY = ParagraphStyle('Body', fontName='Paper', fontSize=10.2, leading=13.5,
-                      spaceAfter=7, alignment=TA_LEFT, splitLongWords=True)
+BODY = ParagraphStyle('Body', fontName='Paper', fontSize=10.2, leading=13.25,
+                      spaceAfter=6.5, alignment=TA_LEFT, splitLongWords=True)
 HEADING = ParagraphStyle('Heading', parent=BODY, fontName='PaperBold',
                          fontSize=14, leading=18, spaceBefore=7, spaceAfter=12,
                          keepWithNext=True)
@@ -33,9 +36,27 @@ SUBHEADING = ParagraphStyle('Subheading', parent=HEADING, fontSize=11.4,
                             leading=15, spaceBefore=13, spaceAfter=7)
 TITLE = ParagraphStyle('Title', parent=HEADING, fontSize=24, leading=30)
 SMALL = ParagraphStyle('Small', parent=BODY, fontSize=8.5, leading=12)
+CODE = ParagraphStyle('Code', parent=BODY, fontName='Courier', fontSize=8.2, leading=11,
+                      backColor=colors.HexColor('#f0f4f8'), borderPadding=6, spaceBefore=4, spaceAfter=11)
+LINK = re.compile(r'\[([^\[\]]+)\]\((https://[^\s)]+)\)')
+FENCE = re.compile(r'(```[^\n]*\n[\s\S]*?\n```)')
+
+
+def markup(line):
+    """Render the manuscript's inline code and source links."""
+    formatted = []
+    end = 0
+    for link in LINK.finditer(line):
+        formatted.append(escape(line[end:link.start()]))
+        label, url = link.groups()
+        safe_url = escape(url, {'"': '&quot;'})
+        formatted.append(f'<link href="{safe_url}" color="#17466b"><u>{escape(label)}</u></link>')
+        end = link.end()
+    formatted.append(escape(line[end:]))
+    return re.sub(r'`([^`]+)`', r'<font name="Courier" size="8.6">\1</font>', ''.join(formatted))
 
 files = {lang: sorted((ROOT / lang).glob('*.md')) for lang in ('nl', 'en')}
-assert len(files['nl']) == len(files['en']) == 10
+assert len(files['nl']) == len(files['en']) == 11
 report = {'chapters': [], 'automated_checks': 'PASS',
           'semantic_review': 'Authored paired revision compared by reviewer; structural checks are not a semantic proof.',
           'visual_review': 'PENDING separate page inspection', 'pdfs': {}}
@@ -48,6 +69,11 @@ for nl, en in zip(files['nl'], files['en']):
     left_claims = re.findall(r'Claim (C\d+)', left)
     right_claims = re.findall(r'Claim (C\d+)', right)
     assert left_claims == right_claims, (nl.name, 'claims')
+    assert FENCE.findall(left) == FENCE.findall(right), (nl.name, 'code excerpts')
+    assert len(FENCE.findall(left)) == 1, (nl.name, 'missing code excerpt')
+    left_links = [url for _, url in LINK.findall(left)]
+    right_links = [url for _, url in LINK.findall(right)]
+    assert left_links == right_links and len(left_links) >= 3, (nl.name, 'evidence links')
     number_counts = []
     for language, text in [('nl', left), ('en', right)]:
         normalized_numbers = []
@@ -71,7 +97,8 @@ for nl, en in zip(files['nl'], files['en']):
         'sections': left_sections, 'claims': left_claims, 'numeric_parity': 'PASS',
         'nl_sha256': hashlib.sha256(left.encode()).hexdigest(),
         'en_sha256': hashlib.sha256(right.encode()).hexdigest(),
-        'nl_words': len(left.split()), 'en_words': len(right.split())})
+        'nl_words': len(left.split()), 'en_words': len(right.split()),
+        'code_excerpt_parity': 'PASS', 'source_links': len(left_links)})
 
 roadmap_nl = next(path for path in files['nl'] if path.name.startswith('09_')).read_text()
 roadmap_en = next(path for path in files['en'] if path.name.startswith('09_')).read_text()
@@ -115,12 +142,49 @@ report['metrology'] = {'aggregate_sha256': hashlib.sha256(metro_path.read_bytes(
     'diagnostic_rows': metro['diagnostic_rows'], 'identity_overlap': metro['included_metric_overlap'],
     'bilingual_table_matches_aggregate': True}
 
+case_path = ROOT / 'case_evidence.json'
+case_bytes = case_path.read_bytes()
+cases_sha = hashlib.sha256(case_bytes).hexdigest()
+case_data = json.loads(case_bytes)
+cases = case_data['cases']
+assert Counter(row['class'] for row in cases) == {'class1': 15, 'class2': 15, 'class3': 15}
+assert sum(row['replay_pool_hit'] for row in cases) == 41
+assert sum(len(row['acquisition_summary']['precursor_residuals_ppm']) for row in cases) == 105
+nb_path = ROOT / 'CASMI26_code_review.ipynb'
+notebook = json.loads(nb_path.read_text())
+assert notebook['metadata']['case_evidence_sha256'] == cases_sha
+case_outputs = []
+for cell in notebook['cells']:
+    for output in cell.get('outputs', []):
+        assert output['output_type'] != 'error'
+        case_outputs.extend(re.findall(r'^### (C[123]-\d\d)$', ''.join(
+            output.get('data', {}).get('text/markdown', [])), re.M))
+assert case_outputs == [row['case'] for row in cases]
+for number in (1, 2, 3):
+    sample = [row for row in cases if row['class'] == f'class{number}']
+    cells = [f'{sum(row["replay_pool_hit"] for row in sample)}/15']
+    for stage in ('mass', 'e0', 'e1u'):
+        values = [row['stages'][stage] for row in sample]
+        ranks = [s['truth_rank'] for s in values]
+        rr = sum(1 / rank for rank in ranks if rank is not None and rank <= 25) / len(ranks)
+        rmse = math.sqrt(sum(s['top']['abs_error_ppm'] ** 2 for s in values) / len(values))
+        cells.extend([f'{rr:.4f}', f'{rmse:.3f}'])
+    line = '| ' + ' | '.join([str(number), *cells]) + ' |'
+    assert line in roadmap_en and line.replace('.', ',') in roadmap_nl, (number, 'case ranking table')
+report['case_review'] = {
+    'cases_per_class': dict(Counter(row['class'] for row in cases)),
+    'evidence_sha256': cases_sha,
+    'notebook_sha256': hashlib.sha256(nb_path.read_bytes()).hexdigest(),
+    'executed_case_outputs': len(case_outputs),
+    'bilingual_table_matches_case_evidence': True,
+}
+
 for lang in ('nl', 'en'):
     title = 'CASMI26: kritische paperreview' if lang == 'nl' else 'CASMI26: critical paper review'
-    subtitle = ('Tien hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
-                else 'Ten chapters | 8 December 2026 | Research target 0.80')
-    scope = ('Gereviewde editie van het actuele manuscript, aangevuld met een empirische timsTOF-audit. De hoofdstukken behandelen meting, kandidaatdekking, rangschikking en de bewijsvoering voor iedere stap.' if lang == 'nl'
-             else 'Reviewed edition of the current manuscript with an empirical timsTOF audit. The chapters cover measurement, candidate coverage, ranking and evidence for each step.')
+    subtitle = ('Elf hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
+                else 'Eleven chapters | 8 December 2026 | Research target 0.80')
+    scope = ('De hoofdstukken koppelen meting, kandidaatdekking en rangschikking aan broncode, datamodel en bewijs. Het bijbehorende notebook rekent 45 gelabelde DEV-cases door en beoordeelt het concept per codeblok.' if lang == 'nl'
+             else 'The chapters connect measurement, candidate coverage and ranking to source code, the data model and evidence. The companion notebook works through 45 labelled DEV cases and reviews the draft code block by block.')
     full_text = '# ' + title + '\n\n' + subtitle + '\n\n' + scope + '\n\n' + '\n\n'.join(p.read_text() for p in files[lang])
     combined = ROOT / ('CASMI26_review_' + lang.upper() + '.md')
     combined.write_text(full_text)
@@ -130,12 +194,28 @@ for lang in ('nl', 'en'):
     for path in files[lang]:
         first_heading = path.read_text().splitlines()[0].removeprefix('# ')
         story.append(Paragraph(escape(first_heading), SMALL))
+    story.append(PageBreak())
     for path in files[lang]:
-        story.append(PageBreak())
-        for block in re.split(r'\n\s*\n', path.read_text().strip()):
+        story.append(Spacer(1, 12))
+        chunks = FENCE.split(path.read_text().strip())
+        blocks = [block for part in chunks if part.strip() for block in (
+            [part] if part.startswith('```') else re.split(r'\n\s*\n', part.strip()))]
+        for index, block in enumerate(blocks):
+            if index and blocks[index - 1].startswith('```') and LINK.match(block):
+                continue
+            if block.startswith('```'):
+                display_lines = []
+                for line in block.splitlines()[1:-1]:
+                    display_lines.extend(textwrap.wrap(line, width=97, subsequent_indent='        ',
+                        break_long_words=False, break_on_hyphens=False) or [''])
+                snippet = XPreformatted(escape('\n'.join(display_lines)), CODE)
+                links = blocks[index + 1]
+                assert LINK.match(links), (path, 'source links must follow each excerpt')
+                story.append(KeepTogether([snippet, Paragraph(markup(links), BODY)]))
+                continue
             if block.startswith('|'):
                 cells = [line.strip().strip('|').split('|') for line in block.splitlines()]
-                rows = [[Paragraph(escape(cell.strip()), SMALL) for cell in row]
+                rows = [[Paragraph(markup(cell.strip()), SMALL) for cell in row]
                         for row in [cells[0], *cells[2:]]]
                 widths = [120] + [(A4[0] - 228) / (len(rows[0]) - 1)] * (len(rows[0]) - 1)
                 table = Table(rows, colWidths=widths, repeatRows=1, hAlign='LEFT')
@@ -150,17 +230,12 @@ for lang in ('nl', 'en'):
                 story.extend([table, Spacer(1, 9)])
                 continue
             block = ' '.join(block.splitlines())
-            if ((path.name.startswith('04_') and block.startswith('## 4.4 '))
-                or (path.name.startswith('08_') and block.startswith('## 8.4 '))
-                or (path.name.startswith('09_') and block.startswith(('## 9.4 ', '## 9.6 ')))
-                or (path.name.startswith('10_') and block.startswith(('## 10.3 ', '## 10.4 ', '## 10.5 ', '## 10.7 ')))):
-                story.append(PageBreak())
             if block.startswith('## '):
                 story.append(Paragraph(escape(block[3:]), SUBHEADING))
             elif block.startswith('# '):
                 story.append(Paragraph(escape(block[2:]), HEADING))
             else:
-                story.append(Paragraph(escape(block), BODY))
+                story.append(Paragraph(markup(block), BODY))
     pdf = OUTPUT / ('CASMI26_review_' + lang.upper() + '.pdf')
     page_number = lambda canvas, document: (canvas.saveState(),
         canvas.setFont('Paper', 8),
@@ -173,11 +248,16 @@ for lang in ('nl', 'en'):
     reader = PdfReader(str(pdf))
     extracted = '\n'.join(page.extract_text() or '' for page in reader.pages)
     assert '\ufffd' not in extracted
-    for claim in [f'C{i:02}' for i in range(1, 23)]:
+    for claim in [f'C{i:02}' for i in range(1, 26)]:
         assert claim in extracted, (lang, claim)
+    expected_links = {url for _, url in LINK.findall(full_text)}
+    actual_links = {action['/URI'] for page in reader.pages for annotation in page.get('/Annots', [])
+                    if (action := annotation.get_object().get('/A')) and '/URI' in action}
+    assert expected_links <= actual_links, (lang, expected_links - actual_links)
     report['pdfs'][lang] = {'path': str(pdf.relative_to(REPO)),
         'pages': len(reader.pages), 'sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(),
-        'text_extraction': 'PASS', 'bytes': pdf.stat().st_size}
+        'text_extraction': 'PASS', 'distinct_clickable_source_links': len(actual_links),
+        'bytes': pdf.stat().st_size}
 
 (ROOT / 'validation.json').write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report['pdfs'], indent=2))

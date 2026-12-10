@@ -55,3 +55,26 @@ First repair execution contracts: clean configuration, one export row per molecu
 Stop scaling a generation arm when it adds no correct metric identities under the agreed budget. Stop a ranking arm when its paired interval and losses of existing correct top-1 predictions do not support practical benefit. Stop a quantum arm when it improves only descriptor RMSE without downstream gain. Stop a source arm when extra rows mostly provide duplicates or correlated votes.
 
 The decision report therefore always includes raw-union recall, selection retention, top-60 recall, top-25 recall, top-1, C25, MRR25, full-structure quality and costs. Every value specifies cohort, date, source hash and evidence status. This makes 0.80 concrete: make more correct structures reachable, preserve their evidence and rank them highly early enough. Feasibility remains an experimental question.
+
+## 9.8 Paired results and RMSE
+
+We read 15 distinct clean R3DEV views per class from a declared panel of 750 views. Hash-based selection precedes ranking. This excerpt shows how R25 and MRR are computed across queries. A missing candidate contributes zero RR in the notebook. For RMSE, average the squared absolute mass error of rank 1 across views with a valid value, then take the square root. Each case shows the rank, reciprocal contribution, mass error and squared contribution side by side.
+
+```python
+def rr_at_25(rank):
+    return 1.0 / rank if rank is not None and 1 <= rank <= 25 else 0.0
+
+def rmse(errors):
+    values = [value for value in errors if value is not None]
+    return sqrt(mean(value ** 2 for value in values)) if values else None
+```
+
+[Runnable notebook with all cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Lineage and 45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [Metric fields and scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+
+| Class | In pool | Mass MRR | Mass RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 13/15 | 0.0044 | 0.653 | 0.5957 | 1.400 | 0.5779 | 4.494 |
+| 2 | 14/15 | 0.0000 | 0.725 | 0.6911 | 1.918 | 0.6284 | 2.280 |
+| 3 | 14/15 | 0.0039 | 0.866 | 0.2318 | 3.595 | 0.4400 | 3.595 |
+
+MRR means MRR@25. RMSE columns are in ppm. Sorting by mass wins on its own residual and puts few correct identities high in the list. E1U moves class 3 references up more often in this small selection and loses to E0 in classes 1 and 2. The 45 cases deliberately form a class-balanced illustration. The conclusion concerns a paired replay of these views with fixed candidates.

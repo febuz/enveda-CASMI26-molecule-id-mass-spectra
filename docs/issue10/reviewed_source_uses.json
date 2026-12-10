@@ -153,6 +153,60 @@
       "sha256": "b87b56677e53922e7488885aada9b353fbd393b57e5b7b105b54e6a17a6e4067",
       "role": "reference_or_unaffected_components",
       "evidence": "Code cells 4 and 6 give U-head source attribution and embed the UltraMS head and molecular inputs. The CAS9 spectrum tower is absent from the callable channel."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/generators/prepare_e5_full.py",
+      "sha256": "e8122d281e8a23e0e71bc47d38051989fd633ad66396c0de0d79f0ffa4b6fee4",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: replaced unsafe historical sidecar-admitting copy with delegation to the canonical joint_matrix generator. That implementation projects legacy scores to null, rejects non-null/malformed resumed parts and rejects ranker schemas requesting CAS9. Historical manifest is retained as provenance, not execution approval."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/build_sw_notebook.py",
+      "sha256": "19fcb7977f0610d5587de3e68616a6d497a38146e0956f737703fb2c13580b06",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: notebook builder emits a fail-closed feature-name check rejecting CAS9 fields before any read/training. No CAS9 encoder loaded; exact generated notebook guard is covered by regression tests."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/h2o_validation/sw_pipeline.py",
+      "sha256": "140fdee4556cc28fc3de15f33e97f1c91636e2f461e5dfb1d1e5bc8ce726aa2c",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: standalone Spark diagnostic explicitly excludes CAS9 feature names along with labels/truth metadata. No CAS9 encoder or checkpoint execution; this does not certify external dataset/model parity."
+    },
+    {
+      "path": "experiments/spectrum_to_smiles_20261208/kaggle/casmi26-h2o-sparkling-water-reranker/notebook.ipynb",
+      "sha256": "8dea02e3c053673ff42d3a7388bfdf1d5370aaf87d061f804bb316ebdc8a29ba",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Codex independent review #134/#149: generated CPU H2O notebook rejects every CAS9-named predictor in the supplied report before training. Existing historical run results do not validate these revised bytes."
+    },
+    {
+      "path": "experiments/trackb_sanpier_20261207/tb_train_cv.py",
+      "sha256": "9770f5943fc3945740e5be903baba73384783be907a851393ad5322df8b3bef5",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Codex independent review #134/#150: CAS9 occurs only in a docstring comparing gradient-reduction conventions. Actual model is the staged Track B SpectrumCandidateModel, explicitly CUDA/NCCL. CPU torch.load restores checkpoint tensors/state, not CAS9 encoder inference. Numerical gradient parity is not certified."
+    },
+    {
+      "path": "experiments/trackb_sanpier_20261207/tb_train_ddp_resume.py",
+      "sha256": "22391149dc599a20803c727d21f77b873b93b33ccc8afaa58088c46a274da6d1",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Codex independent review #134/#150: CAS9 occurs only in the gradient-fixture docstring. This is CUDA/NCCL Track B SpectrumCandidateModel training/resume; map_location=cpu only restores checkpoint state. Full-refit output is explicitly marked invalid for the former holdout. No CAS9 encoder is loaded or invoked."
+    },
+    {
+      "path": "experiments/v39ag_gpu_top100_20261208/parity_ablation.py",
+      "sha256": "7e7e80c4dd2feeb6c3cb3f18157145a12990370f708679f67977e57bb1928e94",
+      "role": "diagnostic_only",
+      "evidence": "Codex independent review #134/#150: diagnostic comparison of historical panel feature availability, with CAS9 in a docstring and possibly historical feature schemas. Fits LightGBM diagnostic arms and writes a JSON report, not released encoder sidecars or model weights. This disposition does not admit those historical CAS9 scores to new E5 output."
+    },
+    {
+      "path": "experiments/v39ag_gpu_top100_20261208/kaggle/casmi26-v39ag-top100-fx-gpu/notebook.ipynb",
+      "sha256": "9ea667b8cc9c7e50ca4a91c303e1d38e0feccbe46fdfcba1a21dae58007c5207",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Codex independent review #134/#150: CAS9 text is source_registry attribution for the UltraMS U-head fold split. Inspected code cells and embedded module source: no CAS9 spectrum tower import/load/call. Source/model hashes and candidate-feature assertions remain; this is not numerical checkpoint parity or permission to submit this version."
+    },
+    {
+      "path": "experiments/v39ag_gpu_top100_20261208/kaggle/casmi26-v39ah-fx-research/notebook.ipynb",
+      "sha256": "b31637f6c26021d02cf070745fe2e8980e2209f8980ef1698e2643c23c265adf",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Codex independent review #134/#150: CAS9 names are excluded predictor columns, not an encoder call. Notebook trains GPU tree rankers; no CAS9 imports/identifiers or checkpoint execution. Label-aware class-3 panel corrections are research diagnostics, not test-time labels or release-quality evidence."
     }
   ]
 }

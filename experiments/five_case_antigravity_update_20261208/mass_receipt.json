@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "policy": "declared sigma priors: FT1.5, QTOF6, tims5, QQ/iontrap250, unknown10 ppm; ion-to-neutral variance propagation; 50ppm weighted-median anchor filter",
+  "code_sha256": "5db885d472a31a779dbdd97a3b90b9b5196b5ff985f0e87cbe82c8ae5c2d966e",
+  "numeric_contract_sha256": "48f93bafacaf09f9498b27b66833a09df7658b128c1d9eb7a551ca35e3adb5c6",
+  "cases": {
+    "C1-04": {
+      "neutral_mass": 1088.503925805213,
+      "anchor": 1088.503976452091,
+      "acquisitions": [
+        {
+          "source_row": 2383780,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 1088.503079299909,
+          "weight": 22484.569790916696,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2383799,
+          "family": "ft",
+          "sigma_ppm": 1.5,
+          "neutral_mass": 1088.503976452091,
+          "weight": 375804.16268440604,
+          "coarse_integer": false
+        }
+      ],
+      "kept_source_rows": [
+        2383780,
+        2383799
+      ],
+      "rejected_source_rows": [],
+      "qq_integer_rows": [],
+      "candidate_generation_rerun": false,
+      "ranking_rerun": false
+    },
+    "C1-10": {
+      "neutral_mass": 248.14125486352043,
+      "anchor": 248.14127645209092,
+      "acquisitions": [
+        {
+          "source_row": 2478118,
+          "family": "ft",
+          "sigma_ppm": 1.5,
+          "neutral_mass": 248.14122354790908,
+          "weight": 7159800.61321563,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478119,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 248.14122354790908,
+          "weight": 447487.5383259769,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478123,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 248.14122354790908,
+          "weight": 447487.5383259769,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478124,
+          "family": "unknown",
+          "sigma_ppm": 10.0,
+          "neutral_mass": 248.14172354790907,
+          "weight": 161094.86721497666,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478128,
+          "family": "ft",
+          "sigma_ppm": 1.5,
+          "neutral_mass": 248.14127645209092,
+          "weight": 7277001.841772223,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478129,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 248.14127645209092,
+          "weight": 454812.61511076393,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2478130,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 248.14127645209092,
+          "weight": 454812.61511076393,
+          "coarse_integer": false
+        }
+      ],
+      "kept_source_rows": [
+        2478118,
+        2478119,
+        2478123,
+        2478124,
+        2478128,
+        2478129,
+        2478130
+      ],
+      "rejected_source_rows": [],
+      "qq_integer_rows": [],
+      "candidate_generation_rerun": false,
+      "ranking_rerun": false
+    },
+    "C1-01": {
+      "neutral_mass": 248.06192354790906,
+      "anchor": 248.06192354790906,
+      "acquisitions": [
+        {
+          "source_row": 1426461,
+          "family": "ft",
+          "sigma_ppm": 1.5,
+          "neutral_mass": 248.06192354790906,
+          "weight": 7164360.491143686,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 1426474,
+          "family": "qq",
+          "sigma_ppm": 250.0,
+          "neutral_mass": 248.00727645209093,
+          "weight": 262.2563884017112,
+          "coarse_integer": true
+        },
+        {
+          "source_row": 1426475,
+          "family": "qq",
+          "sigma_ppm": 250.0,
+          "neutral_mass": 248.00727645209093,
+          "weight": 262.2563884017112,
+          "coarse_integer": true
+        },
+        {
+          "source_row": 1426478,
+          "family": "qq",
+          "sigma_ppm": 250.0,
+          "neutral_mass": 248.00727645209093,
+          "weight": 262.2563884017112,
+          "coarse_integer": true
+        }
+      ],
+      "kept_source_rows": [
+        1426461
+      ],
+      "rejected_source_rows": [
+        1426474,
+        1426475,
+        1426478
+      ],
+      "qq_integer_rows": [
+        1426474,
+        1426475,
+        1426478
+      ],
+      "candidate_generation_rerun": false,
+      "ranking_rerun": false
+    },
+    "C2-08": {
+      "neutral_mass": 158.13072354790907,
+      "anchor": 158.13072354790907,
+      "acquisitions": [
+        {
+          "source_row": 2504199,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 158.13072354790907,
+          "weight": 1096856.2339415913,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2504200,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 158.13072354790907,
+          "weight": 1096856.2339415913,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2504201,
+          "family": "qtof",
+          "sigma_ppm": 6.0,
+          "neutral_mass": 158.13072354790907,
+          "weight": 1096856.2339415913,
+          "coarse_integer": false
+        }
+      ],
+      "kept_source_rows": [
+        2504199,
+        2504200,
+        2504201
+      ],
+      "rejected_source_rows": [],
+      "qq_integer_rows": [],
+      "candidate_generation_rerun": false,
+      "ranking_rerun": false
+    },
+    "C3-04": {
+      "neutral_mass": 878.737174451909,
+      "anchor": 878.737174451909,
+      "acquisitions": [
+        {
+          "source_row": 2494662,
+          "family": "ft",
+          "sigma_ppm": 1.5,
+          "neutral_mass": 878.737174451909,
+          "weight": 552655.3402279246,
+          "coarse_integer": false
+        },
+        {
+          "source_row": 2494663,
+          "family": "iontrap",
+          "sigma_ppm": 250.0,
+          "neutral_mass": 878.737174451909,
+          "weight": 19.89559224820529,
+          "coarse_integer": false
+        }
+      ],
+      "kept_source_rows": [
+        2494662,
+        2494663
+      ],
+      "rejected_source_rows": [],
+      "qq_integer_rows": [],
+      "candidate_generation_rerun": false,
+      "ranking_rerun": false
+    }
+  }
+}
