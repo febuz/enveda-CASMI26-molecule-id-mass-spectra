@@ -1,0 +1,61 @@
+{
+ "what": "5mart v2 test commit runs: V39cd-Safe-5mart and V39ce-RiskOn-5mart pushed to Kaggle (private, CPU, offline). No submission, no claim.",
+ "owner_go": "Owner 2026-12-10 'push kernels', answering: push both kernels as a test run (private, CPU, no submission), including creating the two private datasets. Submission waits for Grok's 28 LightGBM models (PREREG_5MART amendment 2; bus 2399).",
+ "implementer": "Claude (lane1)",
+ "pushed_from": "node2 /media/knight2/claude-data/knight1/five_mart_20261210/push_v2 with Kaggle CLI 2.2.5",
+ "datasets": {
+  "develuse/casmi26-v39ag-nopope1-20261210": {
+   "created_utc": "2026-12-10T11:54:14Z (upload start; status ready 11:55:48Z)",
+   "isPrivate_readback": true,
+   "manifest_sha256": "c75de251ddffa743337354232a1e91ef7c87b7f8a4476c8c16cf75c8f4aebb8a",
+   "files": 19,
+   "download_verify": "kaggle datasets download to node2 verify_download/: 19/19 MANIFEST sha256 match, nothing missing"
+  },
+  "develuse/casmi26-v39ag-runtime-20261210": {
+   "created_utc": "2026-12-10T11:54:58Z (upload start; status ready 11:55:48Z)",
+   "isPrivate_readback": true,
+   "manifest_sha256": "f3c6a8d07456a29e58f6cfcfb0b2d8f05945c28ceb403763ac64b96b367a48a5",
+   "readme_sha256": "491f7783d55a058377d86b2f2b7a52f82bd76ffbb826f6ada139d2016a59a687",
+   "files": 2,
+   "download_verify": "2/2 MANIFEST sha256 match (wheel 54f80f521ad73f5b861d840ab8ddd8ea4855d582081646dbf8d7ed7fa89bc132)",
+   "deviation_from_build_receipt_v2": "The wheel sits at the dataset root, not under wheels/. Kaggle CLI 2.2.5 skips subdirectories by default (--dir-mode skip). The notebook finds the wheel with INPUT.rglob(<file name>) plus a sha256 check, so the location does not matter. MANIFEST key and README path were updated to match; the wheel bytes are unchanged. Local staging (gitignored) was synced to the uploaded layout."
+  }
+ },
+ "kernels": {
+  "develuse/v39cd-safe-5mart": {
+   "version": 1,
+   "pushed_utc": "2026-12-10T11:56:31Z",
+   "status_after_push": "RUNNING (11:57:27Z)",
+   "notebook": "kaggle_safe_v2/v39cd-safe-5mart.ipynb",
+   "notebook_sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815",
+   "kernel_metadata_sha256": "d9908239cee009220569bdffe8d776556cef0fd8e82ebd1a739adfd77602132d",
+   "enable_gpu": false,
+   "enable_internet": false,
+   "git_commit_of_folder": "2a14099b",
+   "expected_runtime_h": 7.0
+  },
+  "develuse/v39ce-riskon-5mart": {
+   "version": 1,
+   "pushed_utc": "2026-12-10T11:56:50Z",
+   "status_after_push": "RUNNING (11:57:38Z)",
+   "notebook": "kaggle_riskon_v2/v39ce-riskon-5mart.ipynb",
+   "notebook_sha256": "127ccbc7ca879883c8f8bd2b8d55adb3727b69ebed2fd28fbaa5979d41e5df7c",
+   "kernel_metadata_sha256": "01c44cf947077621ecdd25b81be9ba12063c2c35b54510f8ec20ba6fe95370d4",
+   "enable_gpu": false,
+   "enable_internet": false,
+   "git_commit_of_folder": "2a14099b",
+   "expected_runtime_h": 7.7
+  }
+ },
+ "acceptance_on_complete": [
+  "PREREG_5MART amendment 1 runtime rule: total runtime > 8.0 h or degraded > 0 -> not submittable (the 8.5 h time guard sits above this rule, so judge on total runtime, not on COMPLETE alone)",
+  "submission_audit.json['v39ag']: degraded null, catboost_child_ok true, ensemble_used lists xgb_fx, cb_fx, lgb_fx",
+  "submission_audit.json['time_guard']['skipped'] empty",
+  "submission_audit.json['finalize']['tail_compose']['top1_changed'] == 0",
+  "output 400/400 molecules, per-stage timings against the CPU rate (0.64 h per 100k candidates + 0.3 h)"
+ ],
+ "not_done_here": [
+  "No guard claim, dry-run or submission",
+  "Public repro notebooks for the two new datasets (standing owner rule 08-12) are queued, not yet built"
+ ]
+}
