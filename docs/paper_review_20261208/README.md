@@ -110,6 +110,16 @@ layout reviews are recorded separately in `validation.json`.
 The third checkpoint covers 25,048 cumulative Dutch source words. The next
 review milestone is 32,000 cumulative Dutch source words.
 
+## Illustrated editions
+
+`python add_illustrations.py --out <directory>` appends two figure pages to each
+verified PDF. The source chapters, link annotations and page order are preserved.
+The four figures trace the candidate pipeline, compare E5 and L2 on the same
+R3DEV pool, show the denominators of the Cat27 structure-side counts, and compare
+AlphaFill candidate coverage on the same cases. Figure values come from the
+frozen evidence snapshot. The build records source and output hashes for each
+edition. The new pages were rendered and inspected in all three languages.
+
 ## Remaining work outside this document revision
 
 The finalist preselection fixes require implementation and remote functional
