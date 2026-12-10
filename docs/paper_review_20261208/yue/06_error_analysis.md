@@ -4,7 +4,7 @@
 
 論點 C11。早前嘅十個根因項目係代碼觀察同研究假設，而唔係排行榜差距嘅因果分解。歷史評分器有一個冇縮放嘅流行度項；喺額外評分之前截斷，可能會丟棄候選結構；過早喺指標層面去重，可能會丟棄完整結構嘅變體；以自己領先候選結構為基礎嘅 BIO5 錨點，可能會強化錯誤。呢啲係具體、可以測試嘅機制。佢哋同時存在，並唔能夠確定每個機制令官方分數損失幾多分。
 
-而家嘅決賽方案建議亦面對啟動、導出同整合嘅問題。改良咗嘅 CFG 源表示解決咗 JSON/Python 混淆，但係需要做乾淨進程測試 (clean-process test)。遲綁定 CTX 解決唔到第一次截斷。現有嘅分數 hook 並唔能夠證明完整嘅模型推理。對缺失必要特徵嘅容忍度，仍然同原本預期嘅 fail-fast 約定唔一致。呢啲係功能缺陷，要喺歸因效能之前先修正，而唔係留俾將來模型研究嘅問題。
+最初嘅決賽草稿有啟動、輸出同整合問題。已完成嘅版本見最後一章。改良咗嘅 CFG 源表示解決咗 JSON/Python 混淆，但係需要做乾淨進程測試 (clean-process test)。遲綁定 CTX 解決唔到第一次截斷。現有嘅分數 hook 並唔能夠證明完整嘅模型推理。對缺失必要特徵嘅容忍度，仍然同原本預期嘅 fail-fast 約定唔一致。呢啲係功能缺陷，要喺歸因效能之前先修正，而唔係留俾將來模型研究嘅問題。
 
 ## 6.2 比較公開 notebook
 
@@ -18,7 +18,7 @@
 
 最初比較 Safe 同 Risk-On 嘅時候，要用相同嘅排名模型、權重、差距 (margin) 同打破平手規則 (tie-break)。只改來源集合，然後喺同一個有標籤嘅 panel 上，量度原始聯集、已選候選池同官方指標嘅差異。之後先單獨改變排名。咁樣就可以確定，第二個決賽方案係加入咗互補嘅候選結構，定係淨係調校唔同。
 
-獨立嘅錯誤分析亦會報告負面結果。歷史嘅 MassGuard 執行冇改變任何可見嘅 top-25 清單；呢點並唔能夠證明質素有增益。已獲接受嘅提交 59513718 係執行事實，而今次審閱冇更新佢嘅公開分數。新嘅決賽方案唔會繼承歷史 V39ac 分數。
+獨立嘅錯誤分析亦會報告負面結果。歷史嘅 MassGuard 執行冇改變任何可見嘅 top-25 清單；呢點並唔能夠證明質素有增益。提交 59513718 之後攞到公開 MRR@25 0.527，按顯示精度同 TB-base 一樣。新嘅決賽方案唔會繼承歷史 V39ac 分數。
 
 ## 6.4 正確嘅候選結構喺邊度消失？
 
@@ -32,4 +32,4 @@ collector 將儲存咗嘅上游 panel 同準備好嘅候選池比較。佢嘅標
             raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
 ```
 
-[Panel 構建同來源標記](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [標籤同關係](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [候選結構來源](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 條個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)
+[Panel 構建同來源標記](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [標籤同關係](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [候選結構來源](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 條個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json)

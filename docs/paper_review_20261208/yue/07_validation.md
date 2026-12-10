@@ -14,7 +14,7 @@
 
 ## 7.3 決賽方案狀態
 
-Finalist-1-Safe-060 同 Finalist-2-RiskOn-RC9-10 係建議嘅執行配置名稱。佢哋嘅名稱同 24 個 cell，並唔證明分數高於 0.60。早前印出嚟嘅短 notebook hash 唔會再用：重新構建會改變有關嘅 bytes。最終 manifest 必須包含實際提交嘅完整 hash。
+Finalist-1-Safe-060 同 Finalist-2-RiskOn-RC9-10 係執行配置名稱。之後嘅正式分數見最後一章。佢哋嘅名稱同 24 個 cell，並唔證明分數高於 0.60。早前印出嚟嘅短 notebook hash 唔會再用：重新構建會改變有關嘅 bytes。最終 manifest 必須包含實際提交嘅完整 hash。
 
 早前 V39bc 嘅執行撞到 CatBoost 嘅查詢上限：1,136 個候選結構超過 1,023 嘅上限。打咗補丁嘅後備方案或者重新啟動，屬於新一次運行，唔會繼承成功嘅執行。所以標住 RUNNING 嘅歷史進度表，唔會當作而家嘅結果保留。Panel 結果仍然係報告出嚟嘅 DEV 量度，受第 5 章嘅限制所約束。
 

@@ -4,7 +4,7 @@
 
 論點 C15。MRR@25 嘅 0.80 係一個抱負（ambition）。呢篇綜述冇推導任何理論上限，亦冇預測幾時可以達到。早前嗰份歷史分數表，包含一啲冇逐行重新核對收據嘅版本，仲將分數上升因果歸咎於個別模組。所以呢份表唔會再當作完全驗證過嘅時間序列重新發表。歷史記錄仍然留喺原本嘅檔案入面；而家嘅分數表要求每一行都連結到確切嘅 notebook 版本、source hash 同官方分數收據。
 
-已報告嘅歷史 Track-A 範圍約 0.383-0.385，值得去研究；但係佢唔係對新架構嘅量度。同樣地，呢篇論文冇重新驗證嘅話，都唔會發表目前領先者嘅分數。問題係：喺生成同最終排名之間，邊啲可量度嘅失敗必須消除，0.80 先有可能達到。
+已報告嘅歷史 Track-A 範圍約 0.383-0.385，值得去研究；但係佢唔係對新架構嘅量度。最後一章列出項目帳戶經核實嘅提交紀錄。問題係：喺生成同最終排名之間，邊啲可量度嘅失敗必須消除，0.80 先有可能達到。
 
 ## 9.2 精確分解
 
@@ -69,7 +69,7 @@ def rmse(errors):
     return sqrt(mean(value ** 2 for value in values)) if values else None
 ```
 
-[附所有個案嘅可運行 notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [來源脈絡同 45 個個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [指標欄位同範圍](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+[附所有個案嘅可運行 notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [來源脈絡同 45 個個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json) · [指標欄位同範圍](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
 
 | 類別 | 喺候選池入面 | 質量 MRR | 質量 RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

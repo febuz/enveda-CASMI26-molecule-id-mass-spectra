@@ -1,0 +1,246 @@
+{
+  "observed_utc": "2026-12-10T19:09:01.896574+00:00",
+  "source_files": {
+    "kaggle_csv": {
+      "name": "paper_kaggle_20261210.csv",
+      "sha256": "953d78ea6cb187f6691bf3c3f33fddc6686b8c82bc7aec18a7c3e9f530f949f4"
+    },
+    "l2_fixed_pool": {
+      "name": "leader_diagnosis.json",
+      "sha256": "98f31051434c804f08559a7c709f7ff7925d20ca9dd65fe08d0fc36280f23458"
+    },
+    "old500": {
+      "name": "old500_evidence.json",
+      "sha256": "d0ad4fd6b8e84425b719095cfab7c1057731d6ce6a823499f38b1fba2eed2c8b"
+    },
+    "cat27_summary": {
+      "name": "summary.json",
+      "sha256": "773b5761437f510d6be02a8dad97cb8710907e95307e8db81849e124c968ad1a"
+    },
+    "cat27_source_report": {
+      "name": "paper_casmi26_27cat_100k_met_addendum_20261210.html",
+      "sha256": "dbf3062f21333006d5196a3b22d45efaf96c076cb621e7a6f70e921820c82baa"
+    },
+    "g27_retrospective": {
+      "name": "g27_ranker_mrr25_provenance.json",
+      "sha256": "b14e617c58ffa888517d35d069e0480af2cfc77fc6f8eefeec4441309338198d"
+    },
+    "alphafill_455": {
+      "name": "alphafill_case_evidence_455.json",
+      "sha256": "37e4f2529087596ca5317056bcdddb19a5006c050dd96f69e13a29a136cadeae"
+    },
+    "nol2_replay": {
+      "name": "replay_receipt.json",
+      "sha256": "0d6ca7cb9bb94bc27de76ab499786adcebb7a9a4f6fe9460b83f3bd0b8e91bb2"
+    },
+    "nol2_base": {
+      "name": "weaklinks_audit.json",
+      "sha256": "32ac4121f884d674ceac3cfdc08e6a36873b8bdc0cc35b37a47b07a9699243c1"
+    }
+  },
+  "official_selected": [
+    {
+      "ref": "59636882",
+      "date": "2026-12-10 05:29:35.973000",
+      "status": "COMPLETE",
+      "public_score": "0.385",
+      "label": "V39cb-Safe-PopW",
+      "version": "V39cb"
+    },
+    {
+      "ref": "59573514",
+      "date": "2026-12-09 00:22:03.540000",
+      "status": "COMPLETE",
+      "public_score": "0.382",
+      "label": "Finalist-1-Safe-060",
+      "version": "Finalist"
+    },
+    {
+      "ref": "59576145",
+      "date": "2026-12-09 01:39:22.850000",
+      "status": "COMPLETE",
+      "public_score": "0.377",
+      "label": "Finalist-2-RiskOn-RC9-10",
+      "version": "Finalist"
+    },
+    {
+      "ref": "59597225",
+      "date": "2026-12-09 10:44:11.797000",
+      "status": "COMPLETE",
+      "public_score": "0.179",
+      "label": "Finalist-1-Safe-L2Lead",
+      "version": "Finalist"
+    },
+    {
+      "ref": "59513297",
+      "date": "2026-12-07 22:57:07.607000",
+      "status": "COMPLETE",
+      "public_score": "0.527",
+      "label": "TB-base-kozykappa-repro",
+      "version": "TB"
+    },
+    {
+      "ref": "59537462",
+      "date": "2026-12-08 09:09:34.387000",
+      "status": "COMPLETE",
+      "public_score": "0.531",
+      "label": "TB-531-sanpier-repro",
+      "version": "TB"
+    },
+    {
+      "ref": "59546601",
+      "date": "2026-12-08 12:56:32.960000",
+      "status": "COMPLETE",
+      "public_score": "0.531",
+      "label": "TB-531-fix-extlib",
+      "version": "TB"
+    },
+    {
+      "ref": "59513718",
+      "date": "2026-12-07 23:10:25.750000",
+      "status": "COMPLETE",
+      "public_score": "0.527",
+      "label": "TB-Codex-MassGuard",
+      "version": "TB"
+    }
+  ],
+  "l2_fixed_pool": {
+    "scope": "Ranking diagnostic on frozen R3DEV panels with existing out-of-fold L2 predictions; not full uncapped retrieval, not 500-case validation, not official score. Several views share identities. Checkpoint selection used fold validation, so not untouched confirmation.",
+    "missing_l2_views": 154,
+    "hashes": {
+      "l2_all/l2tims_score.parquet": "beac20a12ea36d341a096877b7d84bc8ff2ae8ba010831e14cdfbf25ca85945f",
+      "inputs/e5_dump.parquet": "aed1fcdc4eab4c6f64bcc6cea1e3172121990889e83518476877e681205d05ad",
+      "inputs/views.parquet": "a28431fab224785b36447817b65d5974692d389580bbf84778cf3d8f485e9f89"
+    },
+    "summary": {
+      "all": {
+        "views": 596,
+        "identities": 239,
+        "pool_recall": 0.8036912751677853,
+        "models": {
+          "e5": {
+            "mrr25": 0.4452306693066552,
+            "top1": 0.3573825503355705
+          },
+          "l2": {
+            "mrr25": 0.14710229471353176,
+            "top1": 0.087248322147651
+          },
+          "e5_top1_l2_tail": {
+            "mrr25": 0.39193194315698315,
+            "top1": 0.3573825503355705
+          }
+        },
+        "l2_top1_gained_vs_e5": 13,
+        "l2_top1_lost_vs_e5": 174
+      },
+      "class1": {
+        "views": 118,
+        "identities": 118,
+        "pool_recall": 0.788135593220339,
+        "models": {
+          "e5": {
+            "mrr25": 0.6646021351529826,
+            "top1": 0.6271186440677966
+          },
+          "l2": {
+            "mrr25": 0.13268422377489625,
+            "top1": 0.0847457627118644
+          },
+          "e5_top1_l2_tail": {
+            "mrr25": 0.6341101694915254,
+            "top1": 0.6271186440677966
+          }
+        },
+        "l2_top1_gained_vs_e5": 1,
+        "l2_top1_lost_vs_e5": 65
+      },
+      "class2": {
+        "views": 239,
+        "identities": 239,
+        "pool_recall": 0.8451882845188284,
+        "models": {
+          "e5": {
+            "mrr25": 0.5276217693267579,
+            "top1": 0.4309623430962343
+          },
+          "l2": {
+            "mrr25": 0.15855510143833607,
+            "top1": 0.09205020920502092
+          },
+          "e5_top1_l2_tail": {
+            "mrr25": 0.45708618805403656,
+            "top1": 0.4309623430962343
+          }
+        },
+        "l2_top1_gained_vs_e5": 4,
+        "l2_top1_lost_vs_e5": 85
+      },
+      "class3": {
+        "views": 239,
+        "identities": 239,
+        "pool_recall": 0.7698744769874477,
+        "models": {
+          "e5": {
+            "mrr25": 0.2545306447264411,
+            "top1": 0.1506276150627615
+          },
+          "l2": {
+            "mrr25": 0.14276803347307468,
+            "top1": 0.08368200836820083
+          },
+          "e5_top1_l2_tail": {
+            "mrr25": 0.20720853211986287,
+            "top1": 0.1506276150627615
+          }
+        },
+        "l2_top1_gained_vs_e5": 8,
+        "l2_top1_lost_vs_e5": 24
+      }
+    }
+  },
+  "old500_counts": {
+    "cases": 500,
+    "unique_metric_keys": 500,
+    "cohort": {
+      "R3DEV": 262,
+      "R3TRAIN": 238
+    },
+    "classes": {
+      "class1": 125,
+      "class2": 175,
+      "class3": 200
+    },
+    "candidate_witness_rows": 1658,
+    "reference_rows": 500,
+    "protected_holdout_cases": 0
+  },
+  "cat27": {
+    "all_cases": 14500,
+    "universe_members": 14500,
+    "unique_link": 312,
+    "correct_unique_link_from_source_report": 249,
+    "oracle_input": "true structure and G27 label"
+  },
+  "g27": {
+    "selected_rows_with_identity": 71,
+    "mapped_rows": 35,
+    "unmapped_rows": 36,
+    "category_count": 14
+  },
+  "alphafill_455": {
+    "cases": 455,
+    "E0_pool_recall_n": 379,
+    "E0_missing": 76,
+    "AlphaFill_reference_metric_match": 28,
+    "AlphaFill_reference_exact_isomeric_match": 8,
+    "AlphaFill_reference_mass_pass": 22,
+    "AlphaFill_only_mass_reference_at_1": 20,
+    "AlphaFill_only_fragment_reference_at_1": 20,
+    "AlphaFill_stereo_only_addition": 0,
+    "AlphaFill_correct_new_E0_key": 0,
+    "E0_union_AlphaFill_mass_recall_n": 379,
+    "missing_retrospective_scaffold_matches_nontruth": 20
+  },
+  "scope": "Internal. Aggregate evidence and primary source hashes only. No raw cases or derived case assignments."
+}

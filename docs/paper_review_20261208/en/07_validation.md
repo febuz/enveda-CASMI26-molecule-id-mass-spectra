@@ -14,7 +14,7 @@ Report counts and unavailable labels by operational condition. Unknown private c
 
 ## 7.3 Finalist status
 
-Finalist-1-Safe-060 and Finalist-2-RiskOn-RC9-10 name proposed execution profiles. Their names and 24 cells do not establish a score above 0.60. Earlier printed short notebook hashes are not reused: rebuilding changes the relevant bytes. Final manifests must contain the full hashes actually submitted.
+Finalist-1-Safe-060 and Finalist-2-RiskOn-RC9-10 name execution profiles. The final chapter records the subsequent official scores. Their names and 24 cells do not establish a score above 0.60. Earlier printed short notebook hashes are not reused: rebuilding changes the relevant bytes. Final manifests must contain the full hashes actually submitted.
 
 The earlier V39bc execution hit the CatBoost query limit: 1,136 candidates exceeded the limit of 1,023. A patched fallback or restart constitutes a new run and does not inherit successful execution. Historical progress tables marked RUNNING are therefore not retained as current results. Panel outcomes remain reported DEV measurements subject to chapter 5's limitations.
 

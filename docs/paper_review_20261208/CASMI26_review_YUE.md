@@ -1,6 +1,6 @@
 # CASMI26：批判性論文評審（粵語版）
 
-十一章 | 2026 年 12 月 8 日 | 研究目標 0.80
+十二章 | 2026 年 12 月 10 日 | 研究目標 0.80
 
 各章將量度、候選覆蓋同排名，連返原始碼、數據模型同證據。配套嘅 notebook 逐個計算 45 個有標籤嘅 DEV 個案，並且逐個代碼塊評審初稿。呢個粵語版譯自英文版；如有出入，以英文版為準。
 
@@ -42,7 +42,7 @@ MassSpecGym 區分分子檢索、從頭生成 (de novo generation) 同質譜模�
   return (k[:14],Chem.MolToSmiles(m,isomericSmiles=False)) if k else None
 ```
 
-[度量原始碼](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [結構同鍵](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [分子身份 fixture 同 CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Notebook 個案](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
+[度量原始碼](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [結構同鍵](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [分子身份 fixture 同 CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Notebook 個案](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
 
 # 2. 數據模型、溯源同知識來源
@@ -113,7 +113,7 @@ LightRAG 可以連同來源引用一齊檢索呢啲關係。佢唔係新嘅實�
         raise ValueError("Stored meta-ranker does not cover the paired replay pool")
 ```
 
-[候選構建同矩陣](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [查詢聚合](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [配對重播代碼](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/collect_cases.py#L140-L151) · [草稿匯出同證據](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [匯出合約](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)
+[候選構建同矩陣](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [查詢聚合](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [配對重播代碼](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/collect_cases.py#L140-L151) · [草稿匯出同證據](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [匯出合約](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)
 
 
 # 4. M7：受約束嘅生成同域縮減
@@ -209,7 +209,7 @@ LightRAG 可以連同來源引用一齊檢索呢啲關係。佢唔係新嘅實�
 
 論點 C11。早前嘅十個根因項目係代碼觀察同研究假設，而唔係排行榜差距嘅因果分解。歷史評分器有一個冇縮放嘅流行度項；喺額外評分之前截斷，可能會丟棄候選結構；過早喺指標層面去重，可能會丟棄完整結構嘅變體；以自己領先候選結構為基礎嘅 BIO5 錨點，可能會強化錯誤。呢啲係具體、可以測試嘅機制。佢哋同時存在，並唔能夠確定每個機制令官方分數損失幾多分。
 
-而家嘅決賽方案建議亦面對啟動、導出同整合嘅問題。改良咗嘅 CFG 源表示解決咗 JSON/Python 混淆，但係需要做乾淨進程測試 (clean-process test)。遲綁定 CTX 解決唔到第一次截斷。現有嘅分數 hook 並唔能夠證明完整嘅模型推理。對缺失必要特徵嘅容忍度，仍然同原本預期嘅 fail-fast 約定唔一致。呢啲係功能缺陷，要喺歸因效能之前先修正，而唔係留俾將來模型研究嘅問題。
+最初嘅決賽草稿有啟動、輸出同整合問題。已完成嘅版本見最後一章。改良咗嘅 CFG 源表示解決咗 JSON/Python 混淆，但係需要做乾淨進程測試 (clean-process test)。遲綁定 CTX 解決唔到第一次截斷。現有嘅分數 hook 並唔能夠證明完整嘅模型推理。對缺失必要特徵嘅容忍度，仍然同原本預期嘅 fail-fast 約定唔一致。呢啲係功能缺陷，要喺歸因效能之前先修正，而唔係留俾將來模型研究嘅問題。
 
 ## 6.2 比較公開 notebook
 
@@ -223,7 +223,7 @@ LightRAG 可以連同來源引用一齊檢索呢啲關係。佢唔係新嘅實�
 
 最初比較 Safe 同 Risk-On 嘅時候，要用相同嘅排名模型、權重、差距 (margin) 同打破平手規則 (tie-break)。只改來源集合，然後喺同一個有標籤嘅 panel 上，量度原始聯集、已選候選池同官方指標嘅差異。之後先單獨改變排名。咁樣就可以確定，第二個決賽方案係加入咗互補嘅候選結構，定係淨係調校唔同。
 
-獨立嘅錯誤分析亦會報告負面結果。歷史嘅 MassGuard 執行冇改變任何可見嘅 top-25 清單；呢點並唔能夠證明質素有增益。已獲接受嘅提交 59513718 係執行事實，而今次審閱冇更新佢嘅公開分數。新嘅決賽方案唔會繼承歷史 V39ac 分數。
+獨立嘅錯誤分析亦會報告負面結果。歷史嘅 MassGuard 執行冇改變任何可見嘅 top-25 清單；呢點並唔能夠證明質素有增益。提交 59513718 之後攞到公開 MRR@25 0.527，按顯示精度同 TB-base 一樣。新嘅決賽方案唔會繼承歷史 V39ac 分數。
 
 ## 6.4 正確嘅候選結構喺邊度消失？
 
@@ -237,7 +237,7 @@ collector 將儲存咗嘅上游 panel 同準備好嘅候選池比較。佢嘅標
             raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
 ```
 
-[Panel 構建同來源標記](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [標籤同關係](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [候選結構來源](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 條個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)
+[Panel 構建同來源標記](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [標籤同關係](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [候選結構來源](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 條個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json)
 
 
 # 7. 驗證、決賽方案同計算基礎設施
@@ -256,7 +256,7 @@ collector 將儲存咗嘅上游 panel 同準備好嘅候選池比較。佢嘅標
 
 ## 7.3 決賽方案狀態
 
-Finalist-1-Safe-060 同 Finalist-2-RiskOn-RC9-10 係建議嘅執行配置名稱。佢哋嘅名稱同 24 個 cell，並唔證明分數高於 0.60。早前印出嚟嘅短 notebook hash 唔會再用：重新構建會改變有關嘅 bytes。最終 manifest 必須包含實際提交嘅完整 hash。
+Finalist-1-Safe-060 同 Finalist-2-RiskOn-RC9-10 係執行配置名稱。之後嘅正式分數見最後一章。佢哋嘅名稱同 24 個 cell，並唔證明分數高於 0.60。早前印出嚟嘅短 notebook hash 唔會再用：重新構建會改變有關嘅 bytes。最終 manifest 必須包含實際提交嘅完整 hash。
 
 早前 V39bc 嘅執行撞到 CatBoost 嘅查詢上限：1,136 個候選結構超過 1,023 嘅上限。打咗補丁嘅後備方案或者重新啟動，屬於新一次運行，唔會繼承成功嘅執行。所以標住 RUNNING 嘅歷史進度表，唔會當作而家嘅結果保留。Panel 結果仍然係報告出嚟嘅 DEV 量度，受第 5 章嘅限制所約束。
 
@@ -348,7 +348,7 @@ R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends：[來源]
 
 論點 C15。MRR@25 嘅 0.80 係一個抱負（ambition）。呢篇綜述冇推導任何理論上限，亦冇預測幾時可以達到。早前嗰份歷史分數表，包含一啲冇逐行重新核對收據嘅版本，仲將分數上升因果歸咎於個別模組。所以呢份表唔會再當作完全驗證過嘅時間序列重新發表。歷史記錄仍然留喺原本嘅檔案入面；而家嘅分數表要求每一行都連結到確切嘅 notebook 版本、source hash 同官方分數收據。
 
-已報告嘅歷史 Track-A 範圍約 0.383-0.385，值得去研究；但係佢唔係對新架構嘅量度。同樣地，呢篇論文冇重新驗證嘅話，都唔會發表目前領先者嘅分數。問題係：喺生成同最終排名之間，邊啲可量度嘅失敗必須消除，0.80 先有可能達到。
+已報告嘅歷史 Track-A 範圍約 0.383-0.385，值得去研究；但係佢唔係對新架構嘅量度。最後一章列出項目帳戶經核實嘅提交紀錄。問題係：喺生成同最終排名之間，邊啲可量度嘅失敗必須消除，0.80 先有可能達到。
 
 ## 9.2 精確分解
 
@@ -413,7 +413,7 @@ def rmse(errors):
     return sqrt(mean(value ** 2 for value in values)) if values else None
 ```
 
-[附所有個案嘅可運行 notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [來源脈絡同 45 個個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [指標欄位同範圍](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+[附所有個案嘅可運行 notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [來源脈絡同 45 個個案記錄](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json) · [指標欄位同範圍](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
 
 | 類別 | 喺候選池入面 | 質量 MRR | 質量 RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -499,7 +499,7 @@ TIMS-Bench 描述 ReFRAME、NIST 同植物加標研究，包括來源處理、�
             errors.append(1e6 * (measured / theory - 1))
 ```
 
-[加合離子同質譜 schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [確切嘅 timsTOF 審核](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [timsTOF 量度](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [notebook 入面嘅個案殘差](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
+[加合離子同質譜 schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [確切嘅 timsTOF 審核](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [timsTOF 量度](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [notebook 入面嘅個案殘差](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
 ## 10.8 參考文獻
 
@@ -657,8 +657,67 @@ Codex 喺 node2 CPU 上運行呢個診斷，只用已量度嘅前體離子 m/z�
 
 ## 11.8 Antigravity 決賽方案同下一步
 
-Antigravity 用同一套共用代碼庫構建咗兩個決賽方案：Finalist-1-Safe-060 只用主辦方容許嘅來源同自己嘅神經 ensemble，Finalist-2-RiskOn-RC9-10 額外使用外部 checkpoint 同 vt0。兩個都未有排行榜 (leaderboard) 分數。Finalist-1 第一次喺 Kaggle 嘅執行 (v1) 喺階段 3、218 s 之後停咗：一個冇用過嘅頂層 import (shadow_prune_cascade) 經 catboost 載入咗 pandas，ZeroPandas 守門檢查 (guard) 將佢攔截。階段 0 至 2 成功。Finalist-2 仲未喺 Kaggle 啟動。
+Antigravity 用同一套共用代碼庫構建咗兩個決賽方案：Finalist-1-Safe-060 只用主辦方容許嘅來源同自己嘅神經 ensemble，Finalist-2-RiskOn-RC9-10 額外使用外部 checkpoint 同 vt0。喺嗰次個案評審嘅截點，兩個都未有排行榜 (leaderboard) 分數。之後嘅正式結果見最後一章。Finalist-1 第一次喺 Kaggle 嘅執行 (v1) 喺階段 3、218 s 之後停咗：一個冇用過嘅頂層 import (shadow_prune_cascade) 經 catboost 載入咗 pandas，ZeroPandas 守門檢查 (guard) 將佢攔截。階段 0 至 2 成功。Finalist-2 當時仲未喺 Kaggle 啟動。
 
 Antigravity 嘅本地 v2 只喺階段 8 先載入嗰個模組，而且只喺嗰個階段有權重時先載入。佢亦加入咗 L2_tims 階段 8b、一個 timsTOF 漂移校正，以及跨譜庫同逆向剝離嘅共識。根據 Antigravity，漂移校正令 FRESHDEV 上命中結果嘅 m/z RMSE 降低 22.5 %；呢點喺此處未經驗證。對 12 月 8 日 21:46 UTC 重建嘅本地 notebook 做嘅初步審閱，冇發現使用標籤、冇將 0.5·dmax 當作熵、冇 pop 阻尼，亦冇 N1。已量度嘅 C104 排名模型仲未包括喺內：呢啲 notebook 用嘅係手動設定、未量度嘅守門檢查 (guard)。
 
 下一步：Codex 已宣佈會用凍結咗嘅 C104 排名模型重播嗰 45 個審閱個案，推理時唔用標籤，並且交付 import 修正同二十個要點嘅 adapter。只有已量度嘅改進先會放入決賽方案；要點 14 同 N1 唔會放入。至於 C1-01 同 C3-06 嘅候選結構覆蓋，R01–R05 同 R08 係第一步。
+
+
+# 12. Safe、RiskOn 同分子分類嘅最新證據
+
+## 12.1 正式分數同可重做嘅比較
+
+論點 C26。2026 年 12 月 10 日用已認證嘅 Kaggle 帳戶讀返提交結果，將自家 Safe 同 RiskOn 方案，同有註明來源、重現公開流程嘅 Track B 分開。下表揀咗一啲已完成嘅提交。分數係公開 MRR@25。成套方案之間嘅分差，無法單獨量度某一個部件嘅作用。
+
+| 方案 | 提交編號 | 公開 MRR@25 |
+| --- | --- | --- |
+| V39cb-Safe-PopW | 59636882 | 0.385 |
+| Finalist-1-Safe-060 | 59573514 | 0.382 |
+| Finalist-2-RiskOn-RC9-10 | 59576145 | 0.377 |
+| Finalist-1-Safe-L2Lead | 59597225 | 0.179 |
+| TB-base-kozykappa-repro | 59513297 | 0.527 |
+| TB-531-sanpier-repro | 59537462 | 0.531 |
+| TB-531-fix-extlib | 59546601 | 0.531 |
+
+按顯示精度，Safe-PopW 追平自家路線嘅最高紀錄。Track B 重現公開方案組合，攞到更高嘅分數。按顯示精度，ExtLib 加合離子修正比 TB-531-sanpier-repro 冇可見增幅。修正可以有效，但公開排名改變嘅個案數可能不足以推高顯示分數。RiskOn-L2PC 通過輸出檢查，喺今次讀返嘅紀錄入面未有分數。NoL2 方案 V39cm 同 V39cn 有建置憑證。共用候選面板嘅開發重播係 0.48706 對 0.49109。佢哋喺重播之後改名，要透過預先登記入面記錄嘅純標籤修改追溯改名後嘅版本。今次紀錄入面兩個版本都未有正式分數。
+
+## 12.2 L2 預測點解出錯
+
+論點 C27。Safe-L2Lead 由 0.382 跌到 0.179，喺公開分割嘅 MRR 少咗 0.203。呢次比較用 L2 決定第 1 位。極高嘅換位門檻保住咗原先指定嘅首選，結果係較弱嘅排序被鎖住。原先約 0.49 嘅開發估算用咗同正式運行唔同分布嘅參考答案同干擾候選。舊計算將 LockOnly 探針嘅 0.120 當成查詢比例。呢個數係倒數名次匯總之後嘅貢獻。淨靠呢個探針，無法知道有幾多查詢被鎖住，亦無法確定鎖定以外嘅排名表現。
+
+配對重播以 239 個獨有身份嘅 596 個 R3DEV 視圖評分，各方案用同一批候選鍵。單用 E5 係 0.44523，單用 L2 係 0.14710，E5 保持第 1 位而 L2 排其餘名次係 0.39193。同 E5 比，L2 新增 13 個正確首位，但失去 174 個。呢個比較固定咗候選池。用過嚟揀 checkpoint 嘅 folds，同欠缺有代表性嘅 timsTOF 確認組別，都限制結果可唔可以轉用。喺現有集成移除一個較弱嘅加權訊號，同交畀佢決定第 1 位，係兩種唔同改動。NoL2 重播測試移除同佢嘅後續影響，呢度嘅重播測試替換。
+
+## 12.3 邊度失去候選、邊度跌排名，同需要咩數據
+
+論點 C28。用同一套身份同特徵規格，比較凍結嘅基準同改版。記錄參考答案喺中性質量換算、原始候選聯集、預選、評分合併、按評分鍵去重，同提交 top-25 之後仲喺唔喺度。如果離子形式配錯或者過早截斷，令目錄入面已有嘅結構消失，就先修正檢索或者篩選，再重新訓練。完整立體結構同佢嘅證據分開保存，輸出先按比賽鍵去重。按評分器同查詢記低缺失特徵。連接關係層級嘅分數可以支持一組結構，組內嘅立體異構體仍然可能未確定。
+
+需要嘅數據視乎邊一步出錯。如果清點證實篩選前已經冇嗰個結構，就需要外部結構資源，或者獨立驗證過嘅生成結構。如果參考答案仍然喺度但排名偏低，就優先用儀器匹配嘅標準品質譜，同加合離子、極性、碰撞能量及批次資料。由實際候選池抽負例，尤其係等質量或同分子式嘅異構體。配對來源同知名度分層，避免排名模型將目錄出現頻率當捷徑。只用訓練或校準物身份擬合質量校準，再喺分開嘅採集同批次測試。立體化學有歧義就保留不確定性，有獨立立體化學證據先用返嗰啲證據。
+
+## 12.4 500 個個案嘅紀錄支持咩
+
+論點 C29。現有紀錄有 500 個唔同評分鍵，包括 262 個 R3DEV 同 238 個 R3TRAIN 個案。第 1、2 同 3 類分別有 125、175 同 200 個個案，合共有 1,658 行候選證據。當中冇受保護 holdout 個案。呢份紀錄提供參考答案同來源，方便做配對錯誤診斷。要估計泛化能力，就要用正式運行設定重新產生候選，R3TRAIN 結果同 DEV 匯總分開，並且按身份分組排除訓練暴露，喺 R3TRAIN 用 OOF 預測評估學習組件。報告首次丟失嘅步驟、命中後名次、各類 MRR@25 同身份層級配對區間。呢份紀錄早過針對呢批個案嘅全新完整 Safe/RiskOn 測試。
+
+## 12.5 分類研究實際量度咩
+
+論點 C30。G27 按規則次序，由已知結構分派標籤。S27 用 9 個範疇同 3 個 CASMI 類別交叉分層。結構層級有 27 個根同 100,000 個葉節點。只有當質譜分類器可以泛化到未見過嘅身份而且不確定性已校準，呢個層級先可以提供候選家族先驗。硬分類門檻有可能喺質譜排名之前剪走正確分支。
+
+另一項 Cat27 分析入面，14,500 個獲選身份全部已經屬於結構集合。用真實結構同真實類別做輸入，312 個個案只配對到一個葉節點，當中 249 個配對到正確葉節點。唯一配對率係 2.15%。全部個案入面正確而唯一嘅配對率係 1.72%。唯一配對入面嘅條件準確率係 79.8%。呢幾個數字用咗唔同分母，描述嘅係由結構出發嘅流程。只睇所選通道嘅回顧 G27 分析，有 71 筆紀錄，其中 35 筆有分類標籤，分布喺 14 類。因為仲有 36 筆未配對，類別平均只適用於已配對嗰部分。質譜路由表現同提交增益仍有待驗證。配對結果同個案分派保留喺內部評審資料。
+
+## 12.6 更高分數要滿足嘅條件
+
+論點 C31。喺同一批查詢量度 recall@25 同命中個案嘅平均倒數名次。兩者相乘就係 MRR@25。如果 recall@25 係 95%，攞到 0.70 要約 0.737 嘅條件平均倒數名次，攞到 0.80 就要約 0.842。原始候選聯集嘅 recall 即使有 95%，都仍然會喺預選同最後排名入面出現流失。先凍結排名模型，測試候選恢復。之後固定聯集，用依賴加合離子嘅碎裂證據、同分子式負例同獨立質譜測試排名。兩個實驗都做完先量度交互作用。聯合方案要喺未使用嘅身份上評估，運行時間分開匯報。每類嘅目標需要評估集合已知嘅類別分層。
+
+```python
+def mrr_decomposition(ranks, k=25):
+    hits = [1 / rank for rank in ranks if rank is not None and 1 <= rank <= k]
+    recall = len(hits) / len(ranks)
+    conditional_rr = sum(hits) / len(hits) if hits else None
+    return recall, conditional_rr, sum(hits) / len(ranks)
+```
+
+[CASMI 官方評估](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/evaluation) · [Safe-L2Lead 憑證](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/dcf255e69dfa054fb16ff84361bb8c1d51b5679d/reports/official_submission/finalist-1-safe-l2lead/v1_request_receipt.json) · [NoL2 預先登記同改名](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/experiments/weaklinks_20261210/PREREG_V39CH_V39CI_NOL2.md) · [Track B 建置來源](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/experiments/trackb_sanpier_20261207/PREREG_TRACKB.md)
+
+## 12.7 AlphaFill 同缺失參考答案嘅審核
+
+論點 C32。AlphaFill 會由相關結構轉移配體姿態。CASMI 審核用咗佢嘅配體字典同化學組件參考圖。呢項審核冇用蛋白質座標推斷配體身份，亦冇驗證新嘅平衡姿態。喺 455 個個案嘅重播入面，已存檔嘅 E0 候選池包含 379 個正確評分鍵，漏咗 76 個。AlphaFill 字典匹配到 28 個參考評分鍵同 8 條完整立體化學參考 SMILES。按實測質量篩選之後剩返 22 個參考鍵。單用 AlphaFill 候選，按質量排有 20 份名單嘅參考答案排第一，按理論碎片排亦有 20 份。呢啲係各自短名單入面嘅計數。只新增候選後，聯集仍然得 379 個正確鍵。今次審核加入立體化學之後，補返嘅缺失參考答案係零，76 個之中一個都冇搵返。回顧缺失個案，有 20 個搵到相同骨架。共用骨架提供搜尋方向，仲未足以確認正確結構。之後應該喺同一批 76 個個案測試其他候選來源實際補返幾多個，並分開報告完整結構驗證。 [AlphaFill](https://doi.org/10.1038/s41592-022-01685-y)

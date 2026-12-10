@@ -1,6 +1,6 @@
 # Samenvatting
 
-Deze monografie onderzoekt hoe een systeem uit tandemmassaspectra een korte lijst van molecuulstructuren afleidt en welke verbeteringen daarvan standhouden buiten de ontwikkeldata. De centrale uitkomst is dat kandidaatdekking, rangschikking en uitvoerbaarheid afzonderlijke voorwaarden zijn. De hoogste officieel bevestigde publieke MRR@25 in de bij deze herziening vastgelegde meetreeks is 0,385 voor V33a. De onderzochte combinaties geven geen bewijs dat hun afzonderlijke ontwikkelwinsten mogen worden opgeteld. De verdere ontwikkeling richt zich daarom op aantoonbaar aanvullende spectrale informatie en formulebegrensde generatie, met dezelfde maatstaf en uitsluitregels voor alle onderdelen.
+Deze monografie onderzoekt hoe een systeem uit tandemmassaspectra een korte lijst van molecuulstructuren afleidt en welke verbeteringen daarvan standhouden buiten de ontwikkeldata. De centrale uitkomst is dat kandidaatdekking, rangschikking en uitvoerbaarheid afzonderlijke voorwaarden zijn. De Kaggle-uitlezing van 10 december 2026 geeft 0,385 voor Safe-PopW (59636882), 0,377 voor RiskOn-RC9-10 (59576145) en 0,531 voor de gecrediteerde Track B-reproductie (59546601). V33a behaalde eerder al 0,385 in de eigen ontwikkellijn. De onderzochte combinaties geven geen bewijs dat hun afzonderlijke ontwikkelwinsten mogen worden opgeteld. De verdere ontwikkeling richt zich daarom op aantoonbaar aanvullende spectrale informatie en formulebegrensde generatie, met dezelfde maatstaf en uitsluitregels voor alle onderdelen.
 
 ## Onderzoeksvraag en methode
 

@@ -1,6 +1,6 @@
 # CASMI26: critical paper review
 
-Eleven chapters | 8 December 2026 | Research target 0.80
+Twelve chapters | 10 December 2026 | Research target 0.80
 
 The chapters connect measurement, candidate coverage and ranking to source code, the data model and evidence. The companion notebook works through 45 labelled DEV cases and reviews the draft code block by block.
 
@@ -42,7 +42,7 @@ This excerpt reads a SMILES as a graph, removes stereo on that local graph, cano
   return (k[:14],Chem.MolToSmiles(m,isomericSmiles=False)) if k else None
 ```
 
-[Metric source code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [Structures and keys](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [Identity fixture and CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Notebook cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
+[Metric source code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/campaign_20261117/numeric_contract.py#L17-L25) · [Structures and keys](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1149-L1282) · [Identity fixture and CI](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/actions/runs/48110993668) · [Notebook cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
 
 # 2. Data model, provenance and knowledge sources
@@ -113,7 +113,7 @@ The replay joins every score on `(_group, cand_key)` in the legacy panel. `valid
         raise ValueError("Stored meta-ranker does not cover the paired replay pool")
 ```
 
-[Candidate construction and matrix](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [Query aggregation](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [Paired replay code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/collect_cases.py#L140-L151) · [Draft export and evidence](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [Export contract](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)
+[Candidate construction and matrix](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2364-L2511) · [Query aggregation](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L183-L226) · [Paired replay code](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/collect_cases.py#L140-L151) · [Draft export and evidence](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/pull/140) · [Export contract](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L2698-L2733)
 
 
 # 4. M7: constrained generation and domain reduction
@@ -209,7 +209,7 @@ For every component, the E5 builder reads the fixed feature order, checks the av
 
 Claim C11. The ten earlier root-cause items are code observations and research hypotheses, not a causal decomposition of the leaderboard gap. The historical scorer contains an unscaled popularity term; truncating before additional scoring may discard candidates; early metric deduplication may discard full-structure variants; a BIO5 anchor based on its own leading candidates may reinforce errors. These are concrete mechanisms to test. Their joint existence does not establish how many official points each mechanism costs.
 
-The current finalist proposals also face startup, export and integration problems. An improved CFG source representation addresses the JSON/Python confusion but requires a clean-process test. Late CTX binding does not fix the first cutoff. Existing score hooks do not establish full model inference. Tolerance for missing mandatory features remains inconsistent with the intended fail-fast contract. These are functional defects to fix before attributing performance, rather than questions for future model research.
+The finalist drafts reviewed on day one also showed startup, export and integration problems. The completed versions are documented in the final chapter. An improved CFG source representation addresses the JSON/Python confusion but requires a clean-process test. Late CTX binding does not fix the first cutoff. Existing score hooks do not establish full model inference. Tolerance for missing mandatory features remains inconsistent with the intended fail-fast contract. These are functional defects to fix before attributing performance, rather than questions for future model research.
 
 ## 6.2 Comparing public notebooks
 
@@ -223,7 +223,7 @@ The first table records, per labelled molecule, which source first inserts the t
 
 Compare Safe and Risk-On initially with identical ranker, weights, margins and tie-breaks. Change only the source set and measure differences in raw union, selected pool and official metric on the same labelled panel. Then vary ranking separately. This establishes whether a second finalist adds complementary candidates or merely different tuning.
 
-An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Accepted submission 59513718 is an execution fact, while this review did not refresh its public score. New finalists do not inherit the historical V39ac score.
+An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Submission 59513718 subsequently returned public MRR@25 of 0.527, equal to TB-base at displayed precision. New finalists do not inherit the historical V39ac score.
 
 ## 6.4 Where does the correct candidate disappear?
 
@@ -237,7 +237,7 @@ The collector compares the stored upstream panel with the prepared pool. Its lab
             raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
 ```
 
-[Panel construction and source flags](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels and relationships](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Candidate provenance](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)
+[Panel construction and source flags](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels and relationships](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Candidate provenance](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json)
 
 
 # 7. Validation, finalists and compute infrastructure
@@ -256,7 +256,7 @@ Report counts and unavailable labels by operational condition. Unknown private c
 
 ## 7.3 Finalist status
 
-Finalist-1-Safe-060 and Finalist-2-RiskOn-RC9-10 name proposed execution profiles. Their names and 24 cells do not establish a score above 0.60. Earlier printed short notebook hashes are not reused: rebuilding changes the relevant bytes. Final manifests must contain the full hashes actually submitted.
+Finalist-1-Safe-060 and Finalist-2-RiskOn-RC9-10 name execution profiles. The final chapter records the subsequent official scores. Their names and 24 cells do not establish a score above 0.60. Earlier printed short notebook hashes are not reused: rebuilding changes the relevant bytes. Final manifests must contain the full hashes actually submitted.
 
 The earlier V39bc execution hit the CatBoost query limit: 1,136 candidates exceeded the limit of 1,023. A patched fallback or restart constitutes a new run and does not inherit successful execution. Historical progress tables marked RUNNING are therefore not retained as current results. Panel outcomes remain reported DEV measurements subject to chapter 5's limitations.
 
@@ -348,7 +348,7 @@ R6. Cationic Noncovalent Interactions: Energetics and Periodic Trends: [Source](
 
 Claim C15. MRR@25 of 0.80 is an ambition. This review derives no theoretical ceiling and predicts no date for reaching it. The earlier historical score table contained versions without receipts rechecked per row and causally attributed jumps to modules. It is therefore not republished as a completely verified chronology. Historical records remain in their original files; a current score table requires each row to link to an exact notebook version, source hash and official score receipt.
 
-The reported historical Track-A range around 0.383-0.385 motivates investigation; it is not a measurement of the new architecture. This paper likewise publishes no current leader score without fresh verification. The question is which measurable failures between generation and final ranking must disappear to make 0.80 possible.
+The reported historical Track-A range around 0.383-0.385 motivates investigation; it is not a measurement of the new architecture. The final chapter records the verified submission snapshot for the project account. The question is which measurable failures between generation and final ranking must disappear to make 0.80 possible.
 
 ## 9.2 Exact decomposition
 
@@ -413,7 +413,7 @@ def rmse(errors):
     return sqrt(mean(value ** 2 for value in values)) if values else None
 ```
 
-[Runnable notebook with all cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Lineage and 45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [Metric fields and scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+[Runnable notebook with all cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Lineage and 45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json) · [Metric fields and scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
 
 | Class | In pool | Mass MRR | Mass RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -499,7 +499,7 @@ The code combines the neutral monoisotopic mass with the adduct contribution, co
             errors.append(1e6 * (measured / theory - 1))
 ```
 
-[Adduct and spectrum schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [Exact timsTOF audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [timsTOF measurements](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [Case residuals in the notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb)
+[Adduct and spectrum schema](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L931-L1068) · [Exact timsTOF audit](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/audit.py#L217-L231) · [timsTOF measurements](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/experiments/timstof_metrology_20261208/metrology_result.json) · [Case residuals in the notebook](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb)
 
 ## 10.8 References
 
@@ -657,8 +657,67 @@ Cases like C1-01 and C3-06 first need candidate coverage and only then a better 
 
 ## 11.8 Antigravity finalists and next steps
 
-Antigravity built two finalists from one shared code base: Finalist-1-Safe-060 with only host-permitted sources and an own neural ensemble, and Finalist-2-RiskOn-RC9-10 with external checkpoints and vt0 in addition. Neither has a leaderboard score. The first Kaggle run of Finalist-1 (v1) stopped after 218 s in stage 3: an unused top-level import of shadow_prune_cascade loaded pandas via catboost, and the ZeroPandas guard blocked it. Stages 0 through 2 succeeded. Finalist-2 has not yet been started on Kaggle.
+Antigravity built two finalists from one shared code base: Finalist-1-Safe-060 with only host-permitted sources and an own neural ensemble, and Finalist-2-RiskOn-RC9-10 with external checkpoints and vt0 in addition. At the time of this case review, neither had a leaderboard score. For the later official results, see the final chapter. The first Kaggle run of Finalist-1 (v1) stopped after 218 s in stage 3: an unused top-level import of shadow_prune_cascade loaded pandas via catboost, and the ZeroPandas guard blocked it. Stages 0 through 2 succeeded. Finalist-2 had yet to start on Kaggle at that time.
 
 Antigravity's local v2 loads that module only in stage 8, and only when that stage has weight. It also adds the L2_tims stage 8b, a timsTOF drift correction and a consensus of cross-library and inverse peel. According to Antigravity, the drift correction lowers the m/z RMSE of hits on FRESHDEV by 22.5 %; this has not been verified here. A preliminary review of the local notebooks, rebuilt on 8 December at 21:46 UTC, found no label use, no 0.5·dmax as entropy, no pop damping and no N1. The measured C104 ranker was not yet included: the notebooks use a hand-set, unmeasured guard.
 
 Next: Codex announced that it will replay the 45 review cases with the frozen C104 ranker, without labels at inference, and deliver the import fix and the adapter for the twenty points. Only measured improvements go into the finalists; point 14 and N1 stay out. For the candidate coverage of C1-01 and C3-06, R01–R05 and R08 are the first step.
+
+
+# 12. Current evidence from Safe, RiskOn and molecular categories
+
+## 12.1 Official scores and reproducible comparisons
+
+Claim C26. The authenticated Kaggle readback on 10 December 2026 separates the independent Safe and RiskOn recipes from Track B, which reproduces a credited public pipeline. The selected rows below are complete submissions. The score is public MRR@25. A numerical difference between bundled recipes does not isolate a component.
+
+| Recipe | Submission | Public MRR@25 |
+| --- | --- | --- |
+| V39cb-Safe-PopW | 59636882 | 0.385 |
+| Finalist-1-Safe-060 | 59573514 | 0.382 |
+| Finalist-2-RiskOn-RC9-10 | 59576145 | 0.377 |
+| Finalist-1-Safe-L2Lead | 59597225 | 0.179 |
+| TB-base-kozykappa-repro | 59513297 | 0.527 |
+| TB-531-sanpier-repro | 59537462 | 0.531 |
+| TB-531-fix-extlib | 59546601 | 0.531 |
+
+Safe-PopW matches the best recorded score of the independent line at displayed precision. Track B reproduces the public stack at a higher score. Its ExtLib adduct correction produced no visible increment over TB-531-sanpier-repro at displayed precision. This is compatible with a real correction that does not alter enough public ranks to raise the reported score. RiskOn-L2PC passed export checks and has no score in this readback. The NoL2 recipes V39cm and V39cn are bound to build receipts. Their development replay records 0.48706 against 0.49109 on the shared panel. Their names changed after replay, so the renamed build must be traced via the label-only change in the preregistration. The readback contains no official score for either.
+
+## 12.2 Why the L2 forecast failed
+
+Claim C27. The measured Safe-L2Lead change from 0.382 to 0.179 is a loss of 0.203 MRR on the public split. The comparison changed the rank-1 leader to L2. A very high replacement threshold preserved that designated leader, so the gate protected the weaker ordering. The originally reported development estimate of about 0.49 used a reference and distractor distribution unlike production. The old calculation treated 0.120 from the LockOnly probe as a query fraction. It is an aggregate reciprocal-rank contribution. The probe alone does not establish how many queries are locked or the conditional ranking quality outside the lock.
+
+A paired replay on 596 R3DEV views from 239 unique identities scored the same candidate keys. E5 alone gave 0.44523, L2 alone 0.14710, and E5 at rank 1 with L2 ordering the remaining ranks gave 0.39193. L2 gained 13 correct first places and lost 174 relative to E5. This is a fixed-pool comparison of rankings. The folds used for checkpoint selection and the absence of a representative timsTOF confirmation cohort limit transfer. Removing a weak weighted vote from an existing ensemble is a different intervention from handing it control of rank 1. The NoL2 replay addresses the former and its downstream use, while this replay addresses replacement.
+
+## 12.3 Candidate loss, rank loss and the data each needs
+
+Claim C28. Compare a frozen baseline and a variant with a common identity and feature contract. Record survival of the reference after neutral-mass conversion, raw candidate union, preselection, scorer merge, distinct metric keys and the submitted top-25. If an ion-form mismatch or an early cap removes a known catalogue structure, repair the retrieval or filter before retraining. Preserve full isomeric structures with separate evidence and deduplicate by the competition key at export. Log absent features by scorer and query. A connectivity-level score can support a connectivity group without resolving the stereoisomer inside it.
+
+The missing data depend on the failing boundary. When inventory lookup proves absence before filtering, external structural coverage or independently verified generated structures are needed. When the reference survives but ranks poorly, prioritize instrument-matched standards with adduct, polarity, collision-energy and batch metadata. Draw negatives from the same real candidate pool, particularly mass-matched or formula-matched isomers, and match source or popularity strata so the ranker cannot use a catalogue shortcut. Fit mass calibration on training or calibrant identities only, then test on distinct acquisitions and batches. For ambiguous stereo assignments, retain uncertainty and use independent stereochemical evidence where available.
+
+## 12.4 What the 500-case ledger establishes
+
+Claim C29. The existing ledger covers 500 distinct metric keys, with 262 R3DEV and 238 R3TRAIN cases. It contains 125, 175 and 200 cases in classes 1, 2 and 3, respectively, and 1,658 candidate witness rows. It includes zero protected-holdout cases. It provides reference and source records for paired error diagnosis. To estimate generalization, regenerate the candidate route under the actual production settings, keep R3TRAIN results out of the DEV aggregate and score learned components out of fold on R3TRAIN with identity-grouped exclusion. Report first-loss counts, conditional rank quality, per-class MRR@25 and identity-level paired intervals. The ledger predates a new full Safe/RiskOn run on these cases.
+
+## 12.5 What the category study measures
+
+Claim C30. G27 is an ordered rule assignment from a known structure. S27 is an evaluation stratification with 9 domains crossed with the 3 CASMI classes. The structural hierarchy has 27 roots and 100,000 leaves. It can supply a prior over candidate families only if a spectrum-side classifier generalizes to unseen identities and its uncertainty is calibrated. A hard category gate can remove the correct branch before spectral ranking.
+
+In the separate Cat27 analysis, all 14,500 selected identities already belong to the structure universe. With the true structure and true category supplied, 312 cases match exactly one leaf and 249 of those match the correct leaf. The unique-link rate is 2.15%. The correct unique-link rate among all cases is 1.72%. The conditional accuracy among unique links is 79.8%. These quantities use different denominators. They describe the structure-side procedure. The selected-channel G27 retrospective has labels for 35 of 71 records across 14 categories. With 36 unmapped records, category averages characterize only that mapped subset. Neither result verifies spectrum-side routing or a submission gain. Keep the matching results and case assignments in the internal review package.
+
+## 12.6 Requirements for higher scores
+
+Claim C31. Use the same query population to measure recall@25 and the average reciprocal rank conditional on a hit. Their product equals MRR@25. At 95% recall@25, a score of 0.70 requires conditional mean reciprocal rank of about 0.737, and 0.80 requires about 0.842. A raw-union recall of 95% leaves room for loss at pruning and final ranking. The first experiment is therefore candidate recovery with the ranker frozen. The second keeps the union fixed and tests ranking with adduct-conditioned fragmentation, same-formula negatives and independent spectra. Test their interaction only after measuring both arms. Evaluate the joint recipe on untouched identities and report runtime separately. Class-conditional targets require known class strata on the evaluation set.
+
+```python
+def mrr_decomposition(ranks, k=25):
+    hits = [1 / rank for rank in ranks if rank is not None and 1 <= rank <= k]
+    recall = len(hits) / len(ranks)
+    conditional_rr = sum(hits) / len(hits) if hits else None
+    return recall, conditional_rr, sum(hits) / len(ranks)
+```
+
+[Official CASMI evaluation](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview/evaluation) · [Safe-L2Lead receipt](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/dcf255e69dfa054fb16ff84361bb8c1d51b5679d/reports/official_submission/finalist-1-safe-l2lead/v1_request_receipt.json) · [NoL2 preregistration and rename](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/experiments/weaklinks_20261210/PREREG_V39CH_V39CI_NOL2.md) · [Track B build lineage](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/experiments/trackb_sanpier_20261207/PREREG_TRACKB.md)
+
+## 12.7 AlphaFill and the missing-reference audit
+
+Claim C32. AlphaFill transfers ligand poses from related structures. The CASMI audit used its ligand dictionary and reference chemical-component graphs. It did not infer ligand identities from protein coordinates or establish new equilibrium poses. In the 455-case replay, the archived E0 pool contained 379 correct keys and missed 76. The AlphaFill dictionary matched 28 reference metric keys and 8 full isomeric reference SMILES. After the measured-mass filter, 22 reference keys survived. The reference ranked first in 20 AlphaFill-only lists under mass ordering and in 20 under theoretical fragment ordering. These are counts within the respective short lists. The add-only union still contained 379 correct keys. Stereochemistry added zero missing references in this audit, so none of the 76 was recovered. There were 20 retrospective scaffold overlaps among missing cases. A shared scaffold suggests a search direction and does not establish a correct structure. Further candidate sources should be tested for unique recovery among the same 76 cases, with full-structure verification reported separately. [AlphaFill](https://doi.org/10.1038/s41592-022-01685-y)
