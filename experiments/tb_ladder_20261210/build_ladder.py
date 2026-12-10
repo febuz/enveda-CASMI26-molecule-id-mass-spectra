@@ -10,23 +10,26 @@ Cleanup cell: runs after tb-audit-writer and keeps only the files submit_own.aud
 stopped in that audit on a 2001-file output listing.
 Usage: python3 build_ladder.py r1|r2|r3
 """
-import hashlib, json, shutil, sys, types
+import copy, hashlib, json, shutil, sys, types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]; TB = REPO / 'experiments' / 'trackb_sanpier_20261207'
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
+sys.path.insert(0, str(HERE)); import instrument as I, cell_docs   # noqa: E402  (amendment A1.2)
 V1_SHA = '1667767e362c2dcb4c7672d9b656bb6824593c4a6b2d9a71fd888dddd7d752a1'
 PREREG = 'experiments/tb_ladder_20261210/PREREG_TB_LADDER.md'
 ENS3 = ['l2tims', 'l2tims-s2', 'l2tims-s3']
 CV5 = [f'l2tims-cv5-f{k}' for k in range(5)]
-CLEANUP = '''# ===== TB-ladder output cleanup (Claude lane2, 10-12-2026; PREREG_TB_LADDER.md) =====
+CLEANUP = '''# CELL Z | Output cleanup | guard / audit
+# ===== TB-ladder output cleanup (Claude lane2, 10-12-2026; PREREG_TB_LADDER.md) =====
 # The guard (submit_own.audit_kernel_output) lists the kernel output in one page and reads exactly the files kept below.
 # TB-531-ours v1 stopped there on a 2001-file listing, so every other entry of /kaggle/working is removed here, after the
 # audit writer has written them. No scoring logic runs in this cell.
 import shutil as _tl_sh
 from pathlib import Path as _TLP
 _tl_w = _TLP('/kaggle/working')
-_tl_keep = {'submission.csv', 'submission_audit.json', 'molecule_detail.jsonl', 'source_policy_report.json', 'source_policy_audit.json'}
+_tl_keep = {'submission.csv', 'submission_audit.json', 'molecule_detail.jsonl', 'source_policy_report.json', 'source_policy_audit.json',
+            'cell_timing.json'}   # cell_timing.json: the cell timer's rows (instrumentation, amendment A1.2)
 for _tl_n in ('submission.csv', 'submission_audit.json', 'molecule_detail.jsonl'):
     assert (_tl_w / _tl_n).is_file() and (_tl_w / _tl_n).stat().st_size > 0, ('TB-ladder cleanup: guard file missing', _tl_n)
 assert any((_tl_w / _tl_n).is_file() for _tl_n in ('source_policy_report.json', 'source_policy_audit.json')), 'TB-ladder cleanup: no source-policy audit'
@@ -47,15 +50,25 @@ CELL = lambda: {'id': 'tb-ladder-cleanup', 'cell_type': 'code', 'execution_count
 
 
 def add_cleanup(out, rung, read_against, extra):
+    """Instrumentation pass (amendment A1.2), then the cleanup cell; size and equivalence checks go into the manifest."""
     nbp = out / 'notebook.ipynb'; pre = nbp.read_bytes(); nb = json.loads(pre)
     assert nb['cells'][-1].get('id') == 'tb-audit-writer', [c.get('id') for c in nb['cells'][-2:]]
-    compile(CLEANUP, 'cleanup', 'exec'); nb['cells'].append(CELL())
-    nbp.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    nb2, rep = I.instrument(copy.deepcopy(nb), cell_docs.DOCS)
+    eq = I.equivalence(nb, nb2)
+    compile(CLEANUP, 'cleanup', 'exec')
+    nb2['cells'] += [I._md('tl-md-cleanup', cell_docs.CLEANUP_MD), CELL()]
+    size = I.size_bytes(nb2); assert size <= I.LIMIT_BYTES, ('notebook over the proven push size', size)
+    nbp.write_text(json.dumps(nb2, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     mp = out / 'build_manifest.json'; man = json.loads(mp.read_text()) if mp.exists() else {}
     man.update(extra)
-    man.update(rung=rung, prereg_ladder=PREREG, read_against=read_against, pre_cleanup_notebook_sha256=sha(pre),
-               notebook_sha256=sha(nbp.read_bytes()), cleanup_cell_sha256=sha(CLEANUP), cells=len(nb['cells']),
+    man.update(rung=rung, prereg_ladder=PREREG, read_against=read_against, pre_instrument_notebook_sha256=sha(pre),
+               notebook_sha256=sha(nbp.read_bytes()), cleanup_cell_sha256=sha(CLEANUP), cells=len(nb2['cells']),
+               instrumentation={'version': I.VERSION, 'module_sha256': sha((HERE / 'instrument.py').read_bytes()),
+                                'docs_sha256': sha((HERE / 'cell_docs.py').read_bytes()), 'timer_cell_sha256': sha(I.TIMER),
+                                'summary_cell_sha256': sha(I.SUMMARY), 'split': rep['split'], 'registry': rep.get('registry'),
+                                'equivalence': eq, 'cli_json_bytes': size, 'push_limit_note': '1,040,000 accepted / 1,049,000 rejected (10-12)'},
                pushed=False, submitted=False)
+    man.pop('pre_cleanup_notebook_sha256', None)
     mp.write_text(json.dumps(man, indent=2) + '\n')
     return man
 
@@ -96,4 +109,6 @@ if __name__ == '__main__':
     man = {'r1': r1,
            'r2': lambda: ens('R2', 'r2-ens3', ENS3, 'R1 develuse/casmi26-tb-531-ours-l2tims (v2)'),
            'r3': lambda: ens('R3', 'r3-ens3-cv5', ENS3 + CV5, 'R2 develuse/casmi26-ladder-r2-ens3')}[which]()
-    print(json.dumps({k: man.get(k) for k in ('rung', 'kernel_id', 'notebook_sha256', 'pre_cleanup_notebook_sha256', 'cells', 'read_against')}))
+    print(json.dumps({k: man.get(k) for k in ('rung', 'kernel_id', 'notebook_sha256', 'pre_instrument_notebook_sha256', 'cells', 'read_against')}),
+          'bytes', man['instrumentation']['cli_json_bytes'], 'split', [(x['cell'], len(x['ranges'])) for x in man['instrumentation']['split']],
+          'units', man['instrumentation']['equivalence'])
