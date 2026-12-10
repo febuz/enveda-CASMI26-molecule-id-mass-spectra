@@ -25,7 +25,7 @@ LIMIT_BYTES = 1_040_000   # largest size proven accepted by kaggle kernels push 
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
 WRAP = re.compile(
-    r"\A(# Upstream V66AG code cell (\d+), stored losslessly to fit the source-size limit\.)\n"
+    r"\A(# Upstream V66AG code cell (\d+)(?: \([^)\n]*\))?, stored losslessly to fit the source-size limit\.)\n"
     r"import base64 as _v66ag_b64, lzma as _v66ag_lz, hashlib as _v66ag_hash\n"
     r"_v66ag_body = _v66ag_lz\.decompress\(_v66ag_b64\.b85decode\('([^']*)'\)\)\n"
     r"assert _v66ag_hash\.sha256\(_v66ag_body\)\.hexdigest\(\) == '([0-9a-f]{64})'\n"
@@ -263,7 +263,7 @@ def executed_units(nb, inserted=('tb-cell-timer', 'tb-timing-summary', 'tb-ladde
         s = LABEL.sub('', src_of(c), count=1); m = WRAP.match(s)
         if m:
             units.append(('enc', m.group(3), m.group(4), m.group(5))); continue
-        mm = re.match(r"\A(# Upstream V66AG code cell (\d+), stored losslessly to fit the source-size limit\.\n"
+        mm = re.match(r"\A(# Upstream V66AG code cell (\d+)(?: \([^)\n]*\))?, stored losslessly to fit the source-size limit\.\n"
                       r"import base64 as _v66ag_b64, lzma as _v66ag_lz, hashlib as _v66ag_hash\n"
                       r"_v66ag_body = _v66ag_lz\.decompress\(_v66ag_b64\.b85decode\('([^']*)'\)\)\n"
                       r"assert _v66ag_hash\.sha256\(_v66ag_body\)\.hexdigest\(\) == '([0-9a-f]{64})')\n"
