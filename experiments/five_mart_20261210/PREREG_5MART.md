@@ -64,3 +64,61 @@ The commit run must show this. At more than 8 h, a fix version lowers catalog_k 
 * Implementer: Claude lane 1.
 * Exact-SHA review: Codex (implementer ≠ reviewer).
 * Submission only through the canonical guard: claim, at least 10 min, dry-run, live.
+
+## Amendment 1 (10-12, written before the push; supersedes the arm table and the selection rule above)
+
+### Owner instructions (10-12, in order)
+* "Ok! go for the submit".
+* "1 for riskon and one for safe".
+* "improve them and submit them both".
+* "update them with the latest 27category, alphafill and ultrams lightgbm models from GROK and claude to improve scores".
+* "E1U, i accept class-1 loss".
+
+**Consequence:** **two** 5mart submissions, Safe-5mart (V39cd) and RiskOn-5mart (V39ce).
+* The 500-case validation keeps running as evidence after the fact. It is no longer a gate.
+* The owner gave this GO after being told that the lower bound of ≥ 0.40 had not been shown. The band below is reported
+  honestly.
+
+### Component changes in both arms
+| Component | Decision | Evidence |
+|---|---|---|
+| E6 (feature factory + own XGBoost) | **removed** | Bus #2170 found a class-3 label leak in the e5full/R3 training panels: pop_e1 identifies the truths. E6's strongest features are the pop-group features, so its OOF gain is not trustworthy. Tuning continues as research only. |
+| L2 out of the 2–25 fusion (Codex #2339) | **not applied** | R3DEV replay over 596 views: 0.4909 against a baseline of 0.4911 (E5 0.4902). |
+| V39ag clean reranker (bus #2170) | **added** | 15 fold models (XGB/LGB/CatBoost) over the top-100, dump features only (no pop, parent_pop or pc_*). Pre-registered fused form: rank 1 locked, model order for ranks 2–25. FRESHDEV +0.025 [0.019, 0.031]. |
+| E1U, UltraMS U-only arm (bus #1864, PREREG 28692f3) | **added, as evaluated** | R3DEV dS3 +0.0675 [0.033, 0.109]; FRESHDEV +0.035 [0.010, 0.061]. Class 1 loses 0.0024, which misses the −0.002 non-inferiority bound; the owner accepts that loss. |
+| 27 categories / AlphaFill / Grok | **not available** | No trained ranking model with measured evidence exists. The 27 sections are a test plan plus a manifest. AlphaFill is at the ceiling-measurement stage. Grok has run search tasks only. |
+
+V39ag and E1U have each been measured alone. **Their combination has not been measured**, and their gains are not
+additive.
+
+### Runtime (measured basis, CPU kernels; the Kaggle GPU quota is exhausted until the weekly reset)
+* **Hidden rerun.** 400 molecules, the same as the visible test.
+* **Measured runs.**
+
+| Kernel | Hardware | Candidates | Total | Stage 5 | Stage 7 | l2tims fingerprints |
+|---|---|---|---|---|---|---|
+| Safe-Max | GPU kernel | 383k | 2.29 h | 5188 s | 727 s | 2065 s |
+| V39ca | CPU kernel | 503k | 3.24 h | 7080 s | — | 2942 s |
+
+* **PubChem window.** Median 11,486 rows per molecule (max 34,001). K1500 therefore gives about 600k PubChem rows instead
+  of 120k.
+* **Expected candidates.** Safe about 1.0–1.1M, RiskOn about 1.2M.
+* **Linear model.** About 0.64 h per 100k rows plus 0.3 h, which gives **Safe ≈ 7.0 h and RiskOn ≈ 7.7 h**, plus the
+  V39ag and E1U stages.
+* **Runtime rule.** A commit run longer than **8.0 h**, or one with `degraded` > 0, is **not** submitted. Instead, a
+  runtime-fix version of the same arm (K2 lowered to 1000) follows, which is allowed after the freeze.
+
+### Forecast (sample test is execution-only; DEV→LB transfer for reranking is historically about 0)
+| Arm | Basis | Band |
+|---|---|---|
+| Safe-5mart | Safe v3 LB 0.382; PopW/Max pool +0.005 to +0.014; V39ag 0 to +0.017; E1U −0.003 to +0.025 | **0.37–0.43**, central 0.395 |
+| RiskOn-5mart | RC9-10 LB 0.377, same additions | **0.37–0.43**, central 0.39 |
+
+* V39ag and E1U gains on the total are scaled by the class-2/3 share, and their combination is unmeasured.
+* The lower bound is below 0.40. The submission rests on the owner's explicit GO above.
+
+### Submission
+* Through the canonical guard only: claim on the bus, at least 10 min, dry-run, live.
+* Conditions: the commit run is COMPLETE, the output audit shows 400/400 with `degraded` 0, and the runtime is ≤ 8.0 h.
+* Labels: V39cd-Safe-5mart and V39ce-RiskOn-5mart.
+* This makes 3 submissions on 10-12 UTC, including PopW.
