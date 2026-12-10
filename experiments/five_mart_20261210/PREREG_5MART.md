@@ -122,3 +122,35 @@ additive.
 * Conditions: the commit run is COMPLETE, the output audit shows 400/400 with `degraded` 0, and the runtime is ≤ 8.0 h.
 * Labels: V39cd-Safe-5mart and V39ce-RiskOn-5mart.
 * This makes 3 submissions on 10-12 UTC, including PopW.
+
+## Amendment 2 (10-12, after amendment 1; before any push)
+
+### Owner (10-12)
+* "No, we need to wait till Grok work is complete and integrate the 28 lightgbm models GPU driven".
+* Consequence: **no push and no submission** until Grok's 28 LightGBM models are integrated. The 12:00Z freeze does not
+  apply to this integration.
+
+### Components
+| Component | Decision | Evidence |
+|---|---|---|
+| E1U | **out** | Its model uses `pop_e1` (2nd-largest gain share, 0.032) and `coconut`, the class-3 leak family (#2170). As evaluated it is not a rank-1 gate: it orders all ranks and pins the baseline top-1 for most views, so it cannot be composed with V39ag. The V39aa/E1S LB regression (0.369 against 0.385) came from the same bit-prior and pool-size mismatches it has. Its report intervals are 90%, not 95%. |
+| V39ag | **nopope1 variant** | Retrained on node2 GPU1 with `pop_e1` and `coconut` excluded (research notebook sha 87e55378, same e5full panels, cv5 identity folds). FRESHDEV fused vs incumbent **+0.0178 [0.0129, 0.0230]**, p>0 = 1.0. The original variant gave +0.0249 [0.0191, 0.0309], so about 70% of the gain survives. Dataset: develuse/casmi26-v39ag-nopope1-20261210 (private). |
+| Library shield | **in**, CFG `lib_shield_tau` 0.80 | Taken from the public 0.532 stack (`NEON17_LIB_SHIELD_TAU` 0.80). Molecules whose production rank 1 has dmax ≥ 0.80 keep the production order. Not measured separately: it only ever reduces changes. |
+| Grok 28 LightGBM | hook `grok28_on` (off) | Goes on only after an R3DEV measurement with fold-safe OOF, as in bus contracts 2398 and 2399. Candidate categories are already computed: `cat27_handoff`, 230k R3DEV and 850k R3TRAIN SMILES, 0 unparsable. |
+
+### V39ag variant comparison
+| FRESHDEV | Incumbent | Ensemble | Fused | xgb_fx | lgb_fx | cb_fx |
+|---|---|---|---|---|---|---|
+| Original (with `pop_e1`, `coconut`) | 0.3269 | 0.3765 | 0.3517 | 0.3847 | — | — |
+| nopope1 | 0.3269 | 0.3536 | 0.3447 | 0.369 | 0.3686 | 0.3399 |
+
+### Train/val gaps (nopope1, mean of 5 folds)
+| Model | Train | Val | Gap |
+|---|---|---|---|
+| xgb_base | 0.773 | 0.564 | 26.6% |
+| xgb_fx | 0.813 | 0.597 | 26.3% |
+| cb_fx | 0.586 | 0.572 | 2.5% |
+| lgb_fx | 0.833 | 0.599 | 27.9% |
+
+The original run's gaps were 24–27.5%, with cb_fx at 4.6%. The ensemble members stay as pre-registered: no member is
+selected on FRESHDEV.
