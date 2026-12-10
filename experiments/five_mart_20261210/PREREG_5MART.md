@@ -154,3 +154,49 @@ additive.
 
 The original run's gaps were 24–27.5%, with cb_fx at 4.6%. The ensemble members stay as pre-registered: no member is
 selected on FRESHDEV.
+
+## Amendment 3 (10-12 15:30Z, before any push of v3): V39cf-Safe-5mart-cat27zacht and V39cg-RiskOn-5mart-cat27zacht
+
+**Owner GO, 10-12.**
+- The mixture filter ("ja").
+- "Vanaf nu noemen we het zacht wegen cat27zacht, verwerk dat in de SAFE en RiskOn notebooks."
+
+**Build.**
+- Builder `build_5mart_v3.py`, exact-once edits on the pushed v2 notebooks: Safe 84cc4d96…, RiskOn 127ccbc7….
+- Receipt `build_receipt_v3.json`. Everything else is byte-identical in function.
+
+| Part | Definition | Constants (fixed now, no tuning) |
+|---|---|---|
+| Mixture filter (Stage 11, before tail_compose) | Remove multi-component SMILES at every rank, and from the V39ag windows. Neutralise a charged SMILES only when its metric key (stereo strip, tautomer, IK14) is unchanged. Never empty a list. | none |
+| cat27zacht (inside tail_compose, ranks 2+) | Order ranks 2+ by −ln(rank) + λ·w(G27). Rank 1 and the library shield (τ 0.80) are untouched; shielded molecules only log shadow counts. | λ = 0.5; w(c) = clip(ln(p_truth(c)/q_pool(c)), ±1); A = 20; G27 rules sha f766385f…; weights sha 2f0e5c1a… (`cat27zacht_weights.json`) |
+
+**Why the mixture filter is safe.**
+- 0 of 234,412 training labels are multi-component.
+- The official metric key has no largest-fragment step, so a mixture can never score.
+- On R3, removing mixtures gives Δ MRR@25 +0.0008 [0.0002, 0.0017] (R3DEV class 2/3) and +0.0014 (R3TRAIN). No view gets worse
+  (`../cat27_v2_20261210/results/g01_gain.json`).
+
+**Where the cat27zacht weights come from.**
+- p_truth: the 211 test-like enveda-np-examples identities (hash TRAIN/DEV), shrunk towards the public-library category shares.
+- q_pool: R3 top-100 window shares, with G01 excluded.
+
+**Caveats, stated in advance.**
+- The np-examples are class 1 only.
+- R3 has no timsTOF and a different category mix, so an R3 measurement of cat27zacht is not a test-like estimate.
+
+**Checks**
+- **Kaggle commit run.** Each of the following must hold:
+  - COMPLETE;
+  - runtime ≤ 8.0 h;
+  - 400/400;
+  - degraded null;
+  - `finalize.tail_compose.top1_changed == 0`;
+  - `finalize.mixture_filter.on` and `finalize.tail_compose.cat27zacht_on` both true;
+  - stage JSON `11a_mixture_filter` present.
+- **R3DEV, once node2's data disk is back.** Δ MRR@25 per class for:
+  - the mixture filter alone;
+  - cat27zacht alone;
+  - both together.
+
+  If any class loses more than 0.005, I report it to the owner with a recommendation to switch cat27zacht off (λ = 0). Nothing
+  changes silently.

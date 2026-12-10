@@ -1,0 +1,66 @@
+{
+ "builder": "build_5mart_v3.py",
+ "rules_sha256": "f766385fd12645341876a2b3c609b24f9baa920b93ee789be1eae01bc036f3fc",
+ "weights_sha256": "2f0e5c1ada1a8f57c206dbed657289f36ec7a48ed2b63ce04231bbaa47401128",
+ "lambda": 0.5,
+ "wmax": 1.0,
+ "weights_file_sha256": "f222656f0155d7ed9071b2a930e7c7a2d003ea55f5c9d476e7ee29ee64777f22",
+ "safe": {
+  "profile_src_notebook_sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815",
+  "edits": [
+   {
+    "cell": 1,
+    "what": "CFG label + mixture_filter_on + cat27zacht_*",
+    "sha256_before": "766d0221c04134ca3c23f969e0387aa13acc4f61e987f8ec14ff34ca7351db64",
+    "sha256_after": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82"
+   },
+   {
+    "cell": 25,
+    "what": "G27 module + cat27z_category + mixture_filter; cat27zacht inside tail_compose",
+    "sha256_before": "c424ab3fe90755ee1488ba30c2b243d42c4122b549080a63e96f5ff0bb00850d",
+    "sha256_after": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb"
+   },
+   {
+    "cell": 30,
+    "what": "Stage 11: mixture_filter before tail_compose",
+    "sha256_before": "0acb5d6d6cfe7ef7f866750a757d0455d55c7388e40ea794a8c207ac6fac3414",
+    "sha256_after": "d7761c86d8fe9a3cd12c6b1f4b4969a489f20cd76ad2be103886b8c7484df4c8"
+   }
+  ],
+  "notebook": "kaggle_safe_v3/v39cf-safe-5mart-cat27zacht.ipynb",
+  "notebook_sha256": "7b8a2302e9c316eb1e225783703adea04e279ba30b982e56e5c737856fb255e0",
+  "kernel_metadata_sha256": "512fa3e62eae27de9c1a9397581cab048040bf966558271db5ffbe89f266ee84",
+  "kernel_id": "develuse/v39cf-safe-5mart-cat27zacht",
+  "label": "V39cf-Safe-5mart-cat27zacht",
+  "code_cells_compiled": 17
+ },
+ "riskon": {
+  "profile_src_notebook_sha256": "127ccbc7ca879883c8f8bd2b8d55adb3727b69ebed2fd28fbaa5979d41e5df7c",
+  "edits": [
+   {
+    "cell": 1,
+    "what": "CFG label + mixture_filter_on + cat27zacht_*",
+    "sha256_before": "e69ab597333a52bed14b5b25d7f93c13d8754582e1d54e2cb1141fa1a52230bd",
+    "sha256_after": "c0b3a72b05fffa2970e68fe0f825b17cfeb02986922cfe72792d7f9b7781dab5"
+   },
+   {
+    "cell": 25,
+    "what": "G27 module + cat27z_category + mixture_filter; cat27zacht inside tail_compose",
+    "sha256_before": "c424ab3fe90755ee1488ba30c2b243d42c4122b549080a63e96f5ff0bb00850d",
+    "sha256_after": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb"
+   },
+   {
+    "cell": 30,
+    "what": "Stage 11: mixture_filter before tail_compose",
+    "sha256_before": "0acb5d6d6cfe7ef7f866750a757d0455d55c7388e40ea794a8c207ac6fac3414",
+    "sha256_after": "d7761c86d8fe9a3cd12c6b1f4b4969a489f20cd76ad2be103886b8c7484df4c8"
+   }
+  ],
+  "notebook": "kaggle_riskon_v3/v39cg-riskon-5mart-cat27zacht.ipynb",
+  "notebook_sha256": "aa73a1316b6b453ab56ca6cd60679d4c4e48f96004717eaa3279f7401008dcf9",
+  "kernel_metadata_sha256": "4fe7e0b93499df7e3e6078a5f6ebdcacb27fafba8dfba2b8a6270aed79e85216",
+  "kernel_id": "develuse/v39cg-riskon-5mart-cat27zacht",
+  "label": "V39cg-RiskOn-5mart-cat27zacht",
+  "code_cells_compiled": 17
+ }
+}
