@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: t1_structure_index
+    description: DATAMODEL_V1 T1 export (identity, composition, provenance) of the own PubChem layer.
+    columns:
+      - name: source_row_id
+        tests: [not_null]
+      - name: status
+        tests: [{accepted_values: {values: ['ok', 'error']}}]
+  - name: t2_spectra
+    description: DATAMODEL_V1 T2 (train + visible-test fixture).
+    columns:
+      - name: spectrum_row_id
+        tests: [not_null]
+      - name: split
+        tests: [{accepted_values: {values: ['train', 'test_runtime_fixture']}}]
+  - name: t3_query_hypotheses
+    description: DATAMODEL_V1 T3, L0 hypotheses with neutral mass from the single adduct table (seed adducts).
+    columns:
+      - name: hypothesis_id
+        tests: [not_null]
+  - name: t4_query_candidates_safe_v3
+    description: DATAMODEL_V1 T4 for Safe v3 (visible test).
+    columns:
+      - name: query_id
+        tests: [not_null]
+      - name: metric_key
+        tests: [not_null]
+  - name: t5_labels_r3dev
+    description: DATAMODEL_V1 T5 (R3DEV replay frame, truth rows only).
+  - name: t6_predictions_safe_v3
+    description: DATAMODEL_V1 T6 rankings (Safe v3 top-25).
+    columns:
+      - name: rank
+        tests: [not_null]
+  - name: key_audit_structure_index
+    description: Share of rows where metric_key differs from the layer's ik14 (ik14_std), per mass band (DATAMODEL_V1 §7.1).
+  - name: key_audit_pop_lookup
+    description: Coverage of Safe v3 candidate keys under each key level of own_pool_popularity (D1-type audit).
+  - name: table_usage
+    description: Exposure → table (one row per dependency), generated from the dbt graph.

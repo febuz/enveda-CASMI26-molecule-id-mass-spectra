@@ -2,8 +2,12 @@
  "purpose": "Old 500 case identities (metric_key = IK14 after RemoveStereo + canonical tautomer): exclude from the new 500 (Codex), owner 10-12.",
  "old500": {
   "extra455": 455,
-  "dev45": 45,
-  "cases": 500
+  "dev45_exported": 43,
+  "dev45_skipped_identity_mismatch": [
+   "DEV45-010 (C1-10, measured ILRJTHUJAPUSAV)",
+   "DEV45-015 (C1-15, measured WTBZNVRBNJWSPF)"
+  ],
+  "cases": 498
  },
  "exclude_metric_keys": [
   "AAGFPTSOPGCENQ",
@@ -163,6 +167,7 @@
   "IDYHKRQBCCKKSO",
   "IJWRYIURYASRRB",
   "IKGQCCPKYXSKJK",
+  "ILRJTHUJAPUSAV",
   "IQPNAANSBPBGFQ",
   "IQUGPRHKZNCHGC",
   "ISAOCJYIOMOJEB",
@@ -454,6 +459,7 @@
   "WRIPSIKIDAUKBP",
   "WSTILCLQPLCYEH",
   "WSUMGSSXAHYOFH",
+  "WTBZNVRBNJWSPF",
   "WUAZBFIPYKXGNS",
   "WVRDOLPMKOCJRJ",
   "WXUQMTRHPNOXBV",
@@ -518,7 +524,7 @@
   "ZWSIWHQVFBSRPN",
   "ZZTYPLSBNNGEIS"
  ],
- "n_exclude": 511,
+ "n_exclude": 513,
  "sources": {
   "extra455": "outputs/CASMI26/output/pdf/casmi26_455_extra_20261209/audit/casusbewijs_455.json.gz",
   "cases75": "node2 finalist_replay_20261209/src/cases.json (dev45 + 30 taxonomy)"
