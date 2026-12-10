@@ -1,0 +1,24 @@
+{
+ "builder": "claude",
+ "candidate": "V39ca-RiskOn-L2PC-E5Lead",
+ "kernel": "develuse/v39ca-riskon-l2pc-e5lead",
+ "notebook_sha256": "90619853acafd9b37938d87e741a6a641e21219a40e0a3491b37bb562582de2e",
+ "policy_profile": "RISK_ON_MAX",
+ "enable_gpu": true,
+ "derived_from": {
+  "kernel": "develuse/finalist-2-riskon-l2pc",
+  "version": 1,
+  "notebook_sha256": "8a1c098ea7fc826891dd41460503c310da9368baef7b6e507cb784b4e246d41c"
+ },
+ "changes": [
+  "finalize leader_col ev_dual_neural -> e5_unbiased",
+  "rank1_swap_margin_gate 999 -> 1.25",
+  "label V39ca-RiskOn-L2PC-E5Lead"
+ ],
+ "new_inputs": [],
+ "third_party_datasets": [],
+ "prereg": "experiments/v39ca_20261210/PREREG_V39CA.md",
+ "registry_sha256": "83d0e929442e901baf89413269be5b111d9066e4f31c03f6e51d2d6c775bb560",
+ "registry_path": "experiments/riskon_submission_20261210/kaggle/finalist-2-riskon-l2pc/source_registry.json",
+ "registry_reconstruction": "Exact literal source_registry from unchanged notebook; serialized identically to notebook write_text(json.dumps(..., indent=2)); sidecar restored 2026-12-10 by codex, original builder preserved"
+}

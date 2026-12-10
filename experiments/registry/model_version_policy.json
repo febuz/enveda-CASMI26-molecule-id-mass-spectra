@@ -1,93 +1,148 @@
 {
-  "schema_version": 1,
-  "effective_utc": "2026-12-02T18:45:00Z",
-  "owner_decision_bus_offsets": [
-    1342,
-    1343
+ "schema_version": 1,
+ "effective_utc": "2026-12-02T18:45:00Z",
+ "owner_decision_bus_offsets": [
+  1342,
+  1343
+ ],
+ "issue": 15,
+ "current_family_at_adoption": "V39",
+ "transition": {
+  "next_major": "N+1",
+  "minimum_official_public_score": "N/100",
+  "qualifying_family": "V(N)",
+  "required_status": "COMPLETE",
+  "required_evidence": [
+   "official_submission_ref",
+   "kernel",
+   "kernel_version",
+   "notebook_sha256",
+   "official_public_score",
+   "readback_utc"
   ],
-  "issue": 15,
-  "current_family_at_adoption": "V39",
-  "transition": {
-    "next_major": "N+1",
-    "minimum_official_public_score": "N/100",
-    "qualifying_family": "V(N)",
-    "required_status": "COMPLETE",
-    "required_evidence": [
-      "official_submission_ref",
-      "kernel",
-      "kernel_version",
-      "notebook_sha256",
-      "official_public_score",
-      "readback_utc"
-    ],
-    "predicted_or_dev_scores_qualify": false,
-    "pending_qualifies": false,
-    "skip_families": false
+  "predicted_or_dev_scores_qualify": false,
+  "pending_qualifies": false,
+  "skip_families": false
+ },
+ "suffix_assignment": "reserve unique next letter in registry and AgentBus before build/release",
+ "immutable_history": true,
+ "aliases": [
+  {
+   "model_version": "V39c",
+   "model_label": "V39c-V33a-EmpBayes-Epistemic-IDF50-FB50",
+   "technical_kernel": "develuse/casmi26-v40a-v33a-empbayes-epistemic",
+   "kernel_version": 1,
+   "notebook_sha256": "4e99958236280039828215ae296738e0f8c8137c78cd50bf8e65347df59c551a",
+   "builder": "gemini",
+   "assignment_bus_offset": 1342
   },
-  "suffix_assignment": "reserve unique next letter in registry and AgentBus before build/release",
-  "immutable_history": true,
-  "aliases": [
-    {
-      "model_version": "V39c",
-      "model_label": "V39c-V33a-EmpBayes-Epistemic-IDF50-FB50",
-      "technical_kernel": "develuse/casmi26-v40a-v33a-empbayes-epistemic",
-      "kernel_version": 1,
-      "notebook_sha256": "4e99958236280039828215ae296738e0f8c8137c78cd50bf8e65347df59c551a",
-      "builder": "gemini",
-      "assignment_bus_offset": 1342
-    },
-    {
-      "model_version": "V39d",
-      "model_label": "V39d-V33a-AdaptIDF-FB50-FastV2",
-      "technical_kernel": "develuse/casmi26-v40a-v33a-adaptidf-fb50-fastv2",
-      "kernel_version": 1,
-      "notebook_sha256": "c1986746610754969be93dc0f2b3a4b1651c97ca726d365bcb8a4cb5224a69fe",
-      "builder": "gemini",
-      "assignment": "Codex coordination publication after1344; reserve next free suffix"
-    },
-    {
-      "model_version": "V39e",
-      "model_label": "V39e-V33a-Knownness-K2-Lock",
-      "technical_kernel": "develuse/v39e-v33a-knownness-k2-lock",
-      "kernel_version": 1,
-      "notebook_sha256": "887165b1168bebd643ae824c315a2eda456deba7bbd8d7f9526bf129503c81f0",
-      "builder": "claude",
-      "status": "scored",
-      "reserved_utc": null,
-      "assignment": "reserved by Claude before build (AUDIT pre-registration V39e, 03-12)",
-      "official_submission_ref": "59294620",
-      "submitted_utc": "2026-12-03T08:49Z",
-      "review_go": "codex bus #1406",
-      "public_lb": 0.354
-    },
-    {
-      "model_version": "V39f",
-      "model_label": "V39f-V33a-Knownness-K2-NoLock",
-      "technical_kernel": "develuse/v39f-v33a-knownness-k2-nolock",
-      "kernel_version": 1,
-      "notebook_sha256": "11191aca3de2eebb5c58f6aa81f49491e093dad8fe173e6062e6848e46945cda",
-      "builder": "claude",
-      "status": "scored",
-      "assignment": "reserved by Claude before build (AUDIT, V39e/V39f pre-registration)",
-      "official_submission_ref": "59294690",
-      "submitted_utc": "2026-12-03T08:51Z",
-      "review_go": "codex bus #1406",
-      "public_lb": 0.353
-    },
-    {
-      "model_version": "V39ad",
-      "model_label": "V39ad-V39s-SearchContextGuard",
-      "technical_kernel": "develuse/casmi26-v39ad-v39s-context-guard",
-      "kernel_version": null,
-      "notebook_sha256": null,
-      "builder": "codex",
-      "status": "research_primary_gate_failed_no_promotion",
-      "assignment_bus_offset": 1892,
-      "reserved_utc": "2026-12-07T01:56:17Z",
-      "registry_recorded_utc": "2026-12-07T02:00:32.632961+00:00",
-      "assignment": "Owner requested V39ad; reserved on AgentBus before build. Standalone CPU module only, not a published kernel or submission.",
-      "quality_evidence": "experiments/v39ad_context_guard_20261207/quality_report.json",
-      "quality_measured": true
-    }
-  ]
+  {
+   "model_version": "V39d",
+   "model_label": "V39d-V33a-AdaptIDF-FB50-FastV2",
+   "technical_kernel": "develuse/casmi26-v40a-v33a-adaptidf-fb50-fastv2",
+   "kernel_version": 1,
+   "notebook_sha256": "c1986746610754969be93dc0f2b3a4b1651c97ca726d365bcb8a4cb5224a69fe",
+   "builder": "gemini",
+   "assignment": "Codex coordination publication after1344; reserve next free suffix"
+  },
+  {
+   "model_version": "V39e",
+   "model_label": "V39e-V33a-Knownness-K2-Lock",
+   "technical_kernel": "develuse/v39e-v33a-knownness-k2-lock",
+   "kernel_version": 1,
+   "notebook_sha256": "887165b1168bebd643ae824c315a2eda456deba7bbd8d7f9526bf129503c81f0",
+   "builder": "claude",
+   "status": "scored",
+   "reserved_utc": null,
+   "assignment": "reserved by Claude before build (AUDIT pre-registration V39e, 03-12)",
+   "official_submission_ref": "59294620",
+   "submitted_utc": "2026-12-03T08:49Z",
+   "review_go": "codex bus #1406",
+   "public_lb": 0.354
+  },
+  {
+   "model_version": "V39f",
+   "model_label": "V39f-V33a-Knownness-K2-NoLock",
+   "technical_kernel": "develuse/v39f-v33a-knownness-k2-nolock",
+   "kernel_version": 1,
+   "notebook_sha256": "11191aca3de2eebb5c58f6aa81f49491e093dad8fe173e6062e6848e46945cda",
+   "builder": "claude",
+   "status": "scored",
+   "assignment": "reserved by Claude before build (AUDIT, V39e/V39f pre-registration)",
+   "official_submission_ref": "59294690",
+   "submitted_utc": "2026-12-03T08:51Z",
+   "review_go": "codex bus #1406",
+   "public_lb": 0.353
+  },
+  {
+   "model_version": "V39ad",
+   "model_label": "V39ad-V39s-SearchContextGuard",
+   "technical_kernel": "develuse/casmi26-v39ad-v39s-context-guard",
+   "kernel_version": null,
+   "notebook_sha256": null,
+   "builder": "codex",
+   "status": "research_primary_gate_failed_no_promotion",
+   "assignment_bus_offset": 1892,
+   "reserved_utc": "2026-12-07T01:56:17Z",
+   "registry_recorded_utc": "2026-12-07T02:00:32.632961+00:00",
+   "assignment": "Owner requested V39ad; reserved on AgentBus before build. Standalone CPU module only, not a published kernel or submission.",
+   "quality_evidence": "experiments/v39ad_context_guard_20261207/quality_report.json",
+   "quality_measured": true
+  },
+  {
+   "model_version": "V39ca",
+   "model_label": "V39ca-RiskOn-L2PC-E5Lead",
+   "technical_kernel": "develuse/v39ca-riskon-l2pc-e5lead",
+   "kernel_version": null,
+   "notebook_sha256": "90619853acafd9b37938d87e741a6a641e21219a40e0a3491b37bb562582de2e",
+   "builder": "claude",
+   "status": "built_not_pushed",
+   "reserved_utc": "2026-12-10T05:04:23.451322+00:00",
+   "assignment": "Owner 10-12: version system back, V39ca as starting point; Codex RiskOn-L2PC taken over with E5 leader (PREREG_V39CA.md)."
+  },
+  {
+   "model_version": "V39cb",
+   "model_label": "V39cb-Safe-PopW",
+   "technical_kernel": "develuse/finalist-1-safe-popw",
+   "kernel_version": 1,
+   "notebook_sha256": "9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252",
+   "builder": "claude",
+   "status": "kernel_running",
+   "reserved_utc": "2026-12-10T05:04:23.451322+00:00",
+   "assignment": "Alias for the already pushed Finalist-1-Safe-PopW v1 (PREREG_SAFE_POPW.md, claim #2337)."
+  },
+  {
+   "model_version": "V39cc",
+   "model_label": "V39cc-Safe-Max",
+   "technical_kernel": "develuse/finalist-1-safe-max",
+   "kernel_version": 1,
+   "notebook_sha256": "d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17",
+   "builder": "claude",
+   "status": "kernel_running",
+   "reserved_utc": "2026-12-10T05:04:23.451322+00:00",
+   "assignment": "Alias for the already pushed Finalist-1-Safe-Max v1 (PREREG amendment, claim #2343)."
+  },
+  {
+   "model_version": "V39cd",
+   "model_label": "V39cd-Safe-5mart",
+   "technical_kernel": "develuse/finalist-1-safe-5mart",
+   "kernel_version": null,
+   "notebook_sha256": null,
+   "builder": "claude",
+   "status": "reserved",
+   "reserved_utc": "2026-12-10T05:04:23.451322+00:00",
+   "assignment": "5mart Safe profile (PREREG_5MART.md)."
+  },
+  {
+   "model_version": "V39ce",
+   "model_label": "V39ce-RiskOn-5mart",
+   "technical_kernel": "develuse/finalist-2-riskon-5mart",
+   "kernel_version": null,
+   "notebook_sha256": null,
+   "builder": "claude",
+   "status": "reserved",
+   "reserved_utc": "2026-12-10T05:04:23.451322+00:00",
+   "assignment": "5mart RiskOn profile (PREREG_5MART.md)."
+  }
+ ]
 }
