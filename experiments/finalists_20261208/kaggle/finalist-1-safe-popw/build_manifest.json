@@ -1,0 +1,39 @@
+{
+ "builder": "claude",
+ "candidate": "Finalist-1-Safe-PopW",
+ "cell_count": 26,
+ "code_cells": 13,
+ "enable_gpu": true,
+ "kernel": "develuse/finalist-1-safe-popw",
+ "markdown_cells": 13,
+ "notebook_sha256": "9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252",
+ "policy_profile": "SAFE_COMPLIANT",
+ "registry_sha256": "4459e34fc9c5a6591db4f613b19e717698983680746efa128774b2bb9d128a6c",
+ "risk_tier": "CONSERVATIVE_HOST_PERMITTED",
+ "root_causes_addressed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "derived_from": {
+  "kernel": "develuse/finalist-1-safe-060",
+  "version": 3,
+  "notebook_sha256_submitted": "db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607"
+ },
+ "changes": [
+  "PubChem selection z(fp) + popw*z(pop): V39bd 0.10 clamp lifted (embedded casmi_final.py)",
+  "CFG pubchem_popw 0.1 -> 1.0",
+  "label Finalist-1-Safe-PopW"
+ ],
+ "prereg": "experiments/finalist_ma_c104_20261209/PREREG_SAFE_POPW.md (commit f901c243, before the build)",
+ "build": {
+  "script": "experiments/finalist_ma_c104_20261209/popw_on_safe_v3.py",
+  "receipt": "experiments/finalist_ma_c104_20261209/popw_build_receipt.json"
+ }
+}
