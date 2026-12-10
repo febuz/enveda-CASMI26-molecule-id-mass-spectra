@@ -72,3 +72,36 @@ No scored arm shows a loss from a higher pop weight.
   above.
 * Not the same version as any earlier submission, and not Codex's RiskOn-L2PC (10-12).
 * Implementer: Claude lane 1. The independent review goes on the bus (#61).
+
+## Amendment 03:17Z, before the build run: second arm Finalist-1-Safe-Max (pair against Safe-PopW)
+**Owner, 10-12 03:1xZ:** "we dragen 50 fouten aan en je corrigeert ze niet ... er zijn ook nog caps aanwezig in de code
+die de score verlagen" ("we hand you 50 defects and you don't fix them ... there are still caps in the code that lower
+the score").
+
+**Arm Max = Safe-PopW plus every pool cap and defect fix that reaches the hidden test and fits the T4 runtime:**
+* **A2:** no 30k pre-trim.
+* **A4:** PubChem without FPNet probabilities (pop-only).
+* **A3:** quota max(75, K/4) (inert).
+* **A8:** CSI prior on all structures.
+* **B4 / item 10:** signed ppm in the timsTOF calibration (session 2 V3 a912b56c; sign recovered 400/400, mass-only MRR
+  0.635 → 0.752).
+* **Logging:** window sizes and molecules without probabilities.
+
+**Unchanged:**
+* K2 300. K is pre-registered as a separate pair (Max-K1000) once a GPU slot frees up.
+* c104 stays out: Codex #2306 found that the export replay scores 0.492 against a 0.507 base because of the
+  fp_mlp/coconut contract.
+* ENT_ROWS (E5 was trained on 32).
+* The ±10 ppm window.
+
+**R3DEV replay (node2):** the full Safe output gives MRR 0.4927 against E5 alone 0.4924. The fusion after E5 adds
+nothing, so the levers are the pool and E5. That is why this arm is pool fixes.
+
+**Forecast:**
+* Max − PopW = 0.000 to +0.005 (A8, signed ppm and A2/A4 are small).
+* Max band 0.378–0.400, central 0.391.
+
+**Decision:**
+* Max − PopW ≥ +0.005: Max becomes the base.
+* Within ±0.004: equal; keep Max (correctness fixes).
+* ≤ −0.005: revert to PopW.

@@ -1,0 +1,47 @@
+{
+ "source_notebook_sha256": "db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607",
+ "label": "Finalist-1-Safe-Max",
+ "popw": 1.0,
+ "k2": 300,
+ "signed_ppm_patch_sha256": "bbf43833f44ec91ade7d92c844afd32d2e837a968551145fad6cd5970fd614ff",
+ "modules": {
+  "cell": 7,
+  "casmi_final": [
+   "ec7dfc4583a437ad4b0fbc8451861e2f6685d6a128511b76ea4ae5da435b1554",
+   "fc7c9c3dc92e36adef008ef9bf6a160121cfe6a167bff1cff851b7d398562f39"
+  ],
+  "shared_matrix_runtime": [
+   "447229340b29d5ec65443d631e51b6d3f9925fde91e4c34e08bef32057548397",
+   "2a8f57b27d3bf5160194405a9c1b6c3e48621791631d0831a9564330030d5f99"
+  ],
+  "cf_edits": [
+   "PopW clamp",
+   "A2 window log list",
+   "A4 channel condition",
+   "A4 probabilities",
+   "A2 pre-trim",
+   "A4 fp score without probabilities",
+   "A3 pop-0 quota",
+   "A8 argument",
+   "A8 sample",
+   "done report"
+  ],
+  "smr_edits": [
+   "signature",
+   "signed recovery",
+   "shrinkage window centred on the prior",
+   "shrinkage weight cap",
+   "diagnostics"
+  ]
+ },
+ "calibration_cell": 13,
+ "cfg_cell": 1,
+ "stage5_cell": 11,
+ "changed_cells": [
+  1,
+  7,
+  11,
+  13
+ ],
+ "out_notebook_sha256": "d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17"
+}
