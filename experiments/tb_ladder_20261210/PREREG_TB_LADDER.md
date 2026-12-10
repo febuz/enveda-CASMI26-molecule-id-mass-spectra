@@ -55,3 +55,46 @@ Bus 2364; issues #175 #176 #177 #178.
 
 The owner's GO for the series is bus 2364 (order above). Slot ledger 10-12/11-12 is agreed with lane1 on the bus. No
 duplicate submissions.
+
+## Amendment A1 (2026-12-10T05:02Z per date -u), before any rung is pushed or scored
+**A1.1 R3 arms.** R3 uses the five CV5 fold models fine-tuned on timsTOF, arms `l2tims-cv5-f0` … `-f4`
+(develuse/casmi26-tb-scorer-l2tims-cv5-f0 … -f4, uploaded 10-12 04:34Z). These are the models of the OOF read
+`eval/cv5_oof.json`. The `l2cv5` datasets named in the table above are the pre-fine-tune L2 fold models; they stay
+uploaded but unused (#176). Build fd8157cb (commit 1c9ae5e5) already used the tims arms and was made before this amendment.
+No R3 output or score existed then: nothing had been pushed. The 8-arm harness (test_tb_ours_ens.py, builder arm limit 8)
+passed at 05:01Z.
+
+**A1.2 Instrumentation pass (owner 10-12, about 04:55Z).** Every rung gets the same non-computational pass, applied
+after the rung's own patches and before the cleanup cell:
+* A cell timer (IPython pre/post_run_cell hook) records wall time, CPU time (own process and child processes) and the
+  cumulative time against 9 h for every cell. It writes `cell_timing.json`, which the cleanup keep-set includes. It does
+  not touch `NB_T0` or any stage budget.
+* Encoded upstream cells are split into line-range parts, each executed in its own cell. The payload and its sha assert
+  are unchanged, and each part keeps the cell's future flags and compile filename. Cells 8 (pinned sources) and 34 (output
+  payloads) stay whole, as does any cell whose code reads its own source.
+* A markdown cell before each code cell gives its purpose, input → output and a category (data preparation, candidate
+  generation, scorer/ranker, fusion/re-rank, guard/audit, figure). A timing summary cell sits before the cleanup cell.
+* The audit cell embeds its registry compressed (same dict, sha-checked). This keeps the notebook under Kaggle's push
+  limit, measured on 10-12: 1,040,000 bytes accepted, 1,049,000 rejected.
+* **Equivalence test, recorded in each build manifest:**
+  * per encoded cell, the parts join byte for byte to the decoded body;
+  * the executed code sequence minus the inserted cells equals the pre-instrumentation sequence.
+* The timings are commit-run timings (12 visible molecules), not a forecast for the hidden ~400-molecule rerun.
+
+**A1.3 R4 mapping (fixed now).**
+* `ishankarnick/casmi-scorer-x1full` (VT neural weight 0.375) → develuse/casmi26-rep-scorer-x1full.
+* `bgunshui/casmi26-scorer-v2-model` (VT neural weight 0.125) → develuse/casmi26-rep-scorer-s1v80. The replica's README
+  and PREREG_REPLICAS name s1_v80 as the stand-in for bgunshui v2.
+* `popwenman/casmi26-scorer-train-v80` stays: the K9 v80 bundle and the VT 0.15 slot. It is a public training kernel, so
+  it is its own replicator, and PREREG_REPLICAS lists no replica for it. K9's `_seed_folders` still sorts it first. The
+  replicas also have `config_used.json`, but they sort after it.
+* The two VT `NEURAL` globs are replaced (each asserted once) by the replica directory names. The VT body is
+  re-encoded b85+lzma with the new sha, so the notebook does not grow. The two public datasets are detached, and their
+  registry entries are replaced by entries for the replicas.
+
+**A1.4 R5** = R4 plus the TB-M7 line from build_tb_m7.py: `VT_CFG['EXTRA'] = [['m7_mass.npy', 'm7_lp.npy']]`.
+* It needs the M7 source-registry entry approved by the owner or Codex. The open items are in
+  m7_source_registry_entry.proposal.json.
+* Without that approval R5 is not built, and the ladder ends at R4.
+
+The read rule, the forecast bands and the guard path above are unchanged.
