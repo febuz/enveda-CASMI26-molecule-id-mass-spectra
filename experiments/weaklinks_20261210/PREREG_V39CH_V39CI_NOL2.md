@@ -72,3 +72,17 @@ Projected wall time per commit run, excluding stage 8b:
 | RiskOn on CPU | ≈ 3.0 h |
 
 The Kaggle GPU quota is exhausted until 12-12. CPU runs fit well inside the 9 h limit.
+
+## Amendment, 10-12-2026 16:34Z: new version letters, content unchanged
+
+Lane1 had already announced V39ch–V39cl for its leave-one-out notebooks on the bus (#2448/#2449, 16:01Z; commit 5d8fa661). My claim #2461 (16:26Z) came later. To keep the letters unique, the NoL2 pair is renamed. None of the four had been pushed or submitted.
+
+| was | now | Kaggle slug | notebook sha256 |
+|---|---|---|---|
+| V39ch-Safe-NoL2 | **V39cm-Safe-NoL2** | develuse/v39cm-safe-nol2 | f65cdff62ac63d6c… |
+| V39ci-RiskOn-NoL2 | **V39cn-RiskOn-NoL2** | develuse/v39cn-riskon-nol2 | 1386153a00660cc1… |
+
+* The rebuild used the same `nol2_build.py`. Compared cell by cell with the V39ch/V39ci builds, only cells 0, 1, 18 and 20 differ, and only in the label text.
+* The label is only logged and exported; no module reads it. The replay receipts in `results/replay_nol2_{safe,riskon}/` were made on the V39ch/V39ci builds (6cf734a8 / 3e49b45c). They therefore apply unchanged: 0.48706 vs 0.49109.
+* The forecast and the decision rule above are unchanged.
+* Lane1's V39cj (`safe-loo-ltims`) leaves L2 out of V39cd-5mart. It tests the same component on another base.
