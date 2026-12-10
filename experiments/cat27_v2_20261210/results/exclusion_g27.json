@@ -1,0 +1,689 @@
+{
+ "population": {
+  "identities_train_dev": 234412,
+  "holdout_identities_dropped_unread": 41398,
+  "np_examples": 211,
+  "enveda180": 155607,
+  "public": 80773
+ },
+ "invariants": {
+  "all": {
+   "n": 234412,
+   "multi_component": 0,
+   "net_charge_nonzero": 431,
+   "permanent_cation": 391,
+   "element_outside_allowed": 10,
+   "unparsable": 0,
+   "mass_q": [
+    31.0,
+    172.0,
+    251.1,
+    333.2,
+    580.5,
+    910.6,
+    3399.6
+   ],
+   "mass_outside_157_1159": 2196
+  },
+  "np_examples": {
+   "n": 211,
+   "multi_component": 0,
+   "net_charge_nonzero": 0,
+   "permanent_cation": 0,
+   "element_outside_allowed": 0,
+   "unparsable": 0,
+   "mass_q": [
+    138.0,
+    150.6,
+    185.1,
+    354.2,
+    793.9,
+    1023.3,
+    1108.6
+   ],
+   "mass_outside_157_1159": 3
+  },
+  "enveda180_only": {
+   "n": 153639,
+   "multi_component": 0,
+   "net_charge_nonzero": 0,
+   "permanent_cation": 0,
+   "element_outside_allowed": 0,
+   "unparsable": 0,
+   "mass_q": [
+    235.1,
+    250.1,
+    268.1,
+    330.1,
+    391.1,
+    418.1,
+    499.2
+   ],
+   "mass_outside_157_1159": 0
+  },
+  "public": {
+   "n": 80773,
+   "multi_component": 0,
+   "net_charge_nonzero": 431,
+   "permanent_cation": 391,
+   "element_outside_allowed": 10,
+   "unparsable": 0,
+   "mass_q": [
+    31.0,
+    140.1,
+    194.0,
+    349.2,
+    837.6,
+    1122.5,
+    3399.6
+   ],
+   "mass_outside_157_1159": 2196
+  },
+  "permanent_cation_adducts": [
+   [
+    "[M]+",
+    332
+   ],
+   [
+    "[M+H]+",
+    141
+   ],
+   [
+    "[M+Na]+",
+    39
+   ],
+   [
+    "[M-H]-",
+    15
+   ],
+   [
+    "[2M+H]+",
+    10
+   ],
+   [
+    "[M+2H]2+",
+    10
+   ],
+   [
+    "[M]-",
+    9
+   ],
+   [
+    "[M+K]+",
+    6
+   ]
+  ]
+ },
+ "g27_table": [
+  {
+   "g27": "phenolic",
+   "np_k": 45,
+   "np_share": 0.2133,
+   "np_ci95": [
+    0.16,
+    0.2748
+   ],
+   "np_ub95_one_sided": 0.2649,
+   "expected_in_test_400": 85.3,
+   "ub_count_in_test_400": 106.0,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.012,
+   "public_share": 0.0641,
+   "all_share": 0.03
+  },
+  {
+   "g27": "steroid",
+   "np_k": 39,
+   "np_share": 0.1848,
+   "np_ci95": [
+    0.1349,
+    0.2439
+   ],
+   "np_ub95_one_sided": 0.2344,
+   "expected_in_test_400": 73.9,
+   "ub_count_in_test_400": 93.8,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0001,
+   "public_share": 0.0578,
+   "all_share": 0.02
+  },
+  {
+   "g27": "terpenoid",
+   "np_k": 19,
+   "np_share": 0.09,
+   "np_ci95": [
+    0.0551,
+    0.137
+   ],
+   "np_ub95_one_sided": 0.1293,
+   "expected_in_test_400": 36.0,
+   "ub_count_in_test_400": 51.7,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0318,
+   "all_share": 0.011
+  },
+  {
+   "g27": "alcohol_polyol",
+   "np_k": 15,
+   "np_share": 0.0711,
+   "np_ci95": [
+    0.0403,
+    0.1145
+   ],
+   "np_ub95_one_sided": 0.1074,
+   "expected_in_test_400": 28.4,
+   "ub_count_in_test_400": 42.9,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0145,
+   "public_share": 0.0318,
+   "all_share": 0.0204
+  },
+  {
+   "g27": "n_heterocycle",
+   "np_k": 15,
+   "np_share": 0.0711,
+   "np_ci95": [
+    0.0403,
+    0.1145
+   ],
+   "np_ub95_one_sided": 0.1074,
+   "expected_in_test_400": 28.4,
+   "ub_count_in_test_400": 42.9,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.2854,
+   "public_share": 0.1427,
+   "all_share": 0.2362
+  },
+  {
+   "g27": "oligosaccharide",
+   "np_k": 10,
+   "np_share": 0.0474,
+   "np_ci95": [
+    0.023,
+    0.0854
+   ],
+   "np_ub95_one_sided": 0.0791,
+   "expected_in_test_400": 19.0,
+   "ub_count_in_test_400": 31.6,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0246,
+   "all_share": 0.0085
+  },
+  {
+   "g27": "other",
+   "np_k": 9,
+   "np_share": 0.0427,
+   "np_ci95": [
+    0.0197,
+    0.0794
+   ],
+   "np_ub95_one_sided": 0.0733,
+   "expected_in_test_400": 17.1,
+   "ub_count_in_test_400": 29.3,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0302,
+   "public_share": 0.0353,
+   "all_share": 0.0319
+  },
+  {
+   "g27": "peptide",
+   "np_k": 9,
+   "np_share": 0.0427,
+   "np_ci95": [
+    0.0197,
+    0.0794
+   ],
+   "np_ub95_one_sided": 0.0733,
+   "expected_in_test_400": 17.1,
+   "ub_count_in_test_400": 29.3,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0664,
+   "public_share": 0.0563,
+   "all_share": 0.0629
+  },
+  {
+   "g27": "halogenated",
+   "np_k": 8,
+   "np_share": 0.0379,
+   "np_ci95": [
+    0.0165,
+    0.0733
+   ],
+   "np_ub95_one_sided": 0.0674,
+   "expected_in_test_400": 15.2,
+   "ub_count_in_test_400": 26.9,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.3057,
+   "public_share": 0.1815,
+   "all_share": 0.2629
+  },
+  {
+   "g27": "macrolide",
+   "np_k": 7,
+   "np_share": 0.0332,
+   "np_ci95": [
+    0.0134,
+    0.0672
+   ],
+   "np_ub95_one_sided": 0.0614,
+   "expected_in_test_400": 13.3,
+   "ub_count_in_test_400": 24.6,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0036,
+   "all_share": 0.0012
+  },
+  {
+   "g27": "nucleobase",
+   "np_k": 7,
+   "np_share": 0.0332,
+   "np_ci95": [
+    0.0134,
+    0.0672
+   ],
+   "np_ub95_one_sided": 0.0614,
+   "expected_in_test_400": 13.3,
+   "ub_count_in_test_400": 24.6,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0189,
+   "public_share": 0.0251,
+   "all_share": 0.021
+  },
+  {
+   "g27": "amino_acid",
+   "np_k": 6,
+   "np_share": 0.0284,
+   "np_ci95": [
+    0.0105,
+    0.0609
+   ],
+   "np_ub95_one_sided": 0.0554,
+   "expected_in_test_400": 11.4,
+   "ub_count_in_test_400": 22.1,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0537,
+   "public_share": 0.0518,
+   "all_share": 0.0531
+  },
+  {
+   "g27": "amine",
+   "np_k": 5,
+   "np_share": 0.0237,
+   "np_ci95": [
+    0.0077,
+    0.0544
+   ],
+   "np_ub95_one_sided": 0.0492,
+   "expected_in_test_400": 9.5,
+   "ub_count_in_test_400": 19.7,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0229,
+   "public_share": 0.0325,
+   "all_share": 0.0262
+  },
+  {
+   "g27": "carboxylic_acid",
+   "np_k": 5,
+   "np_share": 0.0237,
+   "np_ci95": [
+    0.0077,
+    0.0544
+   ],
+   "np_ub95_one_sided": 0.0492,
+   "expected_in_test_400": 9.5,
+   "ub_count_in_test_400": 19.7,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.017,
+   "public_share": 0.0291,
+   "all_share": 0.0212
+  },
+  {
+   "g27": "organosulfur",
+   "np_k": 5,
+   "np_share": 0.0237,
+   "np_ci95": [
+    0.0077,
+    0.0544
+   ],
+   "np_ub95_one_sided": 0.0492,
+   "expected_in_test_400": 9.5,
+   "ub_count_in_test_400": 19.7,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.1712,
+   "public_share": 0.1185,
+   "all_share": 0.153
+  },
+  {
+   "g27": "nucleotide",
+   "np_k": 3,
+   "np_share": 0.0142,
+   "np_ci95": [
+    0.0029,
+    0.041
+   ],
+   "np_ub95_one_sided": 0.0363,
+   "expected_in_test_400": 5.7,
+   "ub_count_in_test_400": 14.5,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0044,
+   "all_share": 0.0015
+  },
+  {
+   "g27": "glycerolipid",
+   "np_k": 2,
+   "np_share": 0.0095,
+   "np_ci95": [
+    0.0011,
+    0.0338
+   ],
+   "np_ub95_one_sided": 0.0295,
+   "expected_in_test_400": 3.8,
+   "ub_count_in_test_400": 11.8,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0314,
+   "all_share": 0.0108
+  },
+  {
+   "g27": "flavin_pterin",
+   "np_k": 1,
+   "np_share": 0.0047,
+   "np_ci95": [
+    0.0001,
+    0.0261
+   ],
+   "np_ub95_one_sided": 0.0223,
+   "expected_in_test_400": 1.9,
+   "ub_count_in_test_400": 8.9,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0001,
+   "all_share": 0.0
+  },
+  {
+   "g27": "porphyrin",
+   "np_k": 1,
+   "np_share": 0.0047,
+   "np_ci95": [
+    0.0001,
+    0.0261
+   ],
+   "np_ub95_one_sided": 0.0223,
+   "expected_in_test_400": 1.9,
+   "ub_count_in_test_400": 8.9,
+   "p_at_least_one_in_test_at_ub": 1.0,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0005,
+   "all_share": 0.0002
+  },
+  {
+   "g27": "aliphatic_hydrocarbon",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0001,
+   "all_share": 0.0
+  },
+  {
+   "g27": "aromatic_hydrocarbon",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0,
+   "all_share": 0.0
+  },
+  {
+   "g27": "fatty_acyl",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0184,
+   "all_share": 0.0063
+  },
+  {
+   "g27": "glycerophospholipid",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0365,
+   "all_share": 0.0126
+  },
+  {
+   "g27": "inorganic_or_multicomponent",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0002,
+   "all_share": 0.0001
+  },
+  {
+   "g27": "monosaccharide",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.0012,
+   "all_share": 0.0004
+  },
+  {
+   "g27": "organophosphorus",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0,
+   "public_share": 0.007,
+   "all_share": 0.0024
+  },
+  {
+   "g27": "sphingolipid",
+   "np_k": 0,
+   "np_share": 0.0,
+   "np_ci95": [
+    0.0,
+    0.0173
+   ],
+   "np_ub95_one_sided": 0.0141,
+   "expected_in_test_400": 0.0,
+   "ub_count_in_test_400": 5.6,
+   "p_at_least_one_in_test_at_ub": 0.997,
+   "enveda180_only_share": 0.0021,
+   "public_share": 0.0137,
+   "all_share": 0.0061
+  }
+ ],
+ "good_turing": {
+  "g27_np_examples": {
+   "n": 211,
+   "observed_nodes": 19,
+   "singletons": 2,
+   "doubletons": 1,
+   "missing_mass_N1_over_n": 0.0095,
+   "chao1_total_nodes": 21.0
+  },
+  "l2_id_np_examples": {
+   "n": 211,
+   "observed_nodes": 115,
+   "singletons": 64,
+   "doubletons": 26,
+   "missing_mass_N1_over_n": 0.3033,
+   "chao1_total_nodes": 193.8
+  },
+  "l3_id_np_examples": {
+   "n": 211,
+   "observed_nodes": 163,
+   "singletons": 125,
+   "doubletons": 30,
+   "missing_mass_N1_over_n": 0.5924,
+   "chao1_total_nodes": 423.4
+  },
+  "l4_id_np_examples": {
+   "n": 211,
+   "observed_nodes": 199,
+   "singletons": 187,
+   "doubletons": 12,
+   "missing_mass_N1_over_n": 0.8863,
+   "chao1_total_nodes": 1656.0
+  },
+  "l1_id_public_sample5000": {
+   "n": 5000,
+   "observed_nodes": 24,
+   "singletons": 1,
+   "doubletons": 1,
+   "missing_mass_N1_over_n": 0.0002,
+   "chao1_total_nodes": 24.5
+  },
+  "l2_id_public_sample5000": {
+   "n": 5000,
+   "observed_nodes": 481,
+   "singletons": 26,
+   "doubletons": 35,
+   "missing_mass_N1_over_n": 0.0052,
+   "chao1_total_nodes": 490.7
+  },
+  "l3_id_public_sample5000": {
+   "n": 5000,
+   "observed_nodes": 2387,
+   "singletons": 1279,
+   "doubletons": 581,
+   "missing_mass_N1_over_n": 0.2558,
+   "chao1_total_nodes": 3794.8
+  },
+  "l4_id_public_sample5000": {
+   "n": 5000,
+   "observed_nodes": 4192,
+   "singletons": 3737,
+   "doubletons": 324,
+   "missing_mass_N1_over_n": 0.7474,
+   "chao1_total_nodes": 25743.2
+  }
+ },
+ "np_nodes_seen_in_public_sample": {
+  "l2": 1.0,
+  "l4": 0.204
+ },
+ "pool_pressure_top100": {
+  "r3dev": {
+   "source": "/media/knight2/claude-data/knight1/cat27_handoff/cand_categories_r3dev.parquet",
+   "rows_top100": 74174,
+   "share": {
+    "phenolic": 0.144,
+    "halogenated": 0.1041,
+    "terpenoid": 0.0952,
+    "steroid": 0.0867,
+    "inorganic_or_multicomponent": 0.0829,
+    "n_heterocycle": 0.0756,
+    "alcohol_polyol": 0.0521,
+    "oligosaccharide": 0.05,
+    "other": 0.049,
+    "peptide": 0.0467,
+    "organosulfur": 0.0455,
+    "amine": 0.035,
+    "glycerolipid": 0.0343,
+    "glycerophospholipid": 0.0295,
+    "carboxylic_acid": 0.0181,
+    "amino_acid": 0.0109,
+    "nucleobase": 0.0107,
+    "nucleotide": 0.0082,
+    "sphingolipid": 0.0067,
+    "macrolide": 0.0056,
+    "fatty_acyl": 0.0043,
+    "organophosphorus": 0.0031,
+    "monosaccharide": 0.0014,
+    "porphyrin": 0.0004,
+    "aliphatic_hydrocarbon": 0.0002,
+    "flavin_pterin": 0.0001
+   }
+  },
+  "r3train": {
+   "source": "/media/knight2/claude-data/knight1/cat27_handoff/cand_categories_r3train.parquet",
+   "rows_top100": 305722,
+   "share": {
+    "phenolic": 0.1603,
+    "terpenoid": 0.0894,
+    "steroid": 0.0863,
+    "inorganic_or_multicomponent": 0.0751,
+    "halogenated": 0.0736,
+    "n_heterocycle": 0.0711,
+    "alcohol_polyol": 0.0625,
+    "other": 0.0538,
+    "oligosaccharide": 0.0521,
+    "organosulfur": 0.0477,
+    "carboxylic_acid": 0.0403,
+    "peptide": 0.0394,
+    "amine": 0.0316,
+    "glycerolipid": 0.0305,
+    "glycerophospholipid": 0.0243,
+    "amino_acid": 0.0196,
+    "fatty_acyl": 0.0087,
+    "nucleobase": 0.0082,
+    "macrolide": 0.0071,
+    "organophosphorus": 0.0058,
+    "sphingolipid": 0.0056,
+    "nucleotide": 0.0028,
+    "monosaccharide": 0.0023,
+    "aliphatic_hydrocarbon": 0.0009,
+    "porphyrin": 0.0006,
+    "aromatic_hydrocarbon": 0.0002,
+    "flavin_pterin": 0.0001
+   }
+  }
+ },
+ "seconds": 22.3
+}
