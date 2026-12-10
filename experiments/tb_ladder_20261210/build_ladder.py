@@ -49,24 +49,47 @@ print('TB-LADDER CLEANUP removed', _tl_removed, 'entries; kept', _tl_left, flush
 CELL = lambda: {'id': 'tb-ladder-cleanup', 'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': CLEANUP}
 
 
-def add_cleanup(out, rung, read_against, extra):
-    """Instrumentation pass (amendment A1.2), then the cleanup cell; size and equivalence checks go into the manifest."""
+CELL_FIELDS = ('notebook_sha256', 'external_code_cells', 'trackb_cells', 'audit_cell_sha256')   # describe the pre-instrument notebook
+
+
+def add_cleanup(out, rung, read_against, extra, patches=()):
+    """Instrumentation pass (amendment A1.2), the rung's own declared patch cells, then the cleanup cell.
+
+    The manifest's cell lists are recomputed for the final notebook in the guard's terms (submit_own.trackb_profile,
+    trackb_cells_manifest_bound; instrument.manifest_cells); the pre-instrument values move to 'pre_instrument'.
+    patches: (id of the split part to insert after, markdown text, own tb-* code cell), e.g. R4's VT scorer swap."""
     nbp = out / 'notebook.ipynb'; pre = nbp.read_bytes(); nb = json.loads(pre)
     assert nb['cells'][-1].get('id') == 'tb-audit-writer', [c.get('id') for c in nb['cells'][-2:]]
+    mp = out / 'build_manifest.json'; man = json.loads(mp.read_text())
+    assert man.get('notebook_sha256') == sha(pre) and man.get('track') == 'B', 'manifest does not describe this notebook'
     nb2, rep = I.instrument(copy.deepcopy(nb), cell_docs.DOCS)
     eq = I.equivalence(nb, nb2)
+    patch_log = []
+    for after, md, cell in patches:
+        assert cell['id'].startswith('tb-') and not I.GUARD_PANDAS.search(cell['source']); compile(cell['source'], cell['id'], 'exec')
+        k = [i for i, c in enumerate(nb2['cells']) if c.get('id') == after]; assert len(k) == 1, (after, k)
+        assert nb2['cells'][k[0] + 1].get('id') == f'{after}-p2', 'a patch goes between the first and second part of a split cell'
+        nb2['cells'][k[0] + 1:k[0] + 1] = [I._md(cell['id'].replace('tb-', 'tl-md-'), md), cell]
+        patch_log.append({'id': cell['id'], 'after': after, 'sha256': sha(cell['source'])})
     compile(CLEANUP, 'cleanup', 'exec')
     nb2['cells'] += [I._md('tl-md-cleanup', cell_docs.CLEANUP_MD), CELL()]
     size = I.size_bytes(nb2); assert size <= I.LIMIT_BYTES, ('notebook over the proven push size', size)
     nbp.write_text(json.dumps(nb2, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    mp = out / 'build_manifest.json'; man = json.loads(mp.read_text()) if mp.exists() else {}
+    nbsha = sha(nbp.read_bytes())
+    ext, tbc = I.manifest_cells(nb2, man['external_code_cells'], rep)
+    audit = [c for c in nb2['cells'] if c.get('id') == 'tb-audit-writer']; assert len(audit) == 1
+    man['pre_instrument'] = {k: man.pop(k) for k in CELL_FIELDS if k in man}
     man.update(extra)
     man.update(rung=rung, prereg_ladder=PREREG, read_against=read_against, pre_instrument_notebook_sha256=sha(pre),
-               notebook_sha256=sha(nbp.read_bytes()), cleanup_cell_sha256=sha(CLEANUP), cells=len(nb2['cells']),
+               notebook_sha256=nbsha, generated_notebook_sha256=nbsha, external_code_cells=ext, trackb_cells=tbc,
+               audit_cell_sha256=sha(I.src_of(audit[0])), patch_cells=patch_log,
+               cleanup_cell_sha256=sha(CLEANUP), cells=len(nb2['cells']),
                instrumentation={'version': I.VERSION, 'module_sha256': sha((HERE / 'instrument.py').read_bytes()),
                                 'docs_sha256': sha((HERE / 'cell_docs.py').read_bytes()), 'timer_cell_sha256': sha(I.TIMER),
                                 'summary_cell_sha256': sha(I.SUMMARY), 'split': rep['split'], 'registry': rep.get('registry'),
-                                'equivalence': eq, 'cli_json_bytes': size, 'push_limit_note': '1,040,000 accepted / 1,049,000 rejected (10-12)'},
+                                'timer_table_entries': rep['timer_table_entries'],
+                                'equivalence': {**eq, 'scope': 'pre-instrument notebook vs instrumented notebook before the patch cells'},
+                                'cli_json_bytes': size, 'push_limit_note': '1,040,000 accepted / 1,049,000 rejected (10-12)'},
                pushed=False, submitted=False)
     man.pop('pre_cleanup_notebook_sha256', None)
     mp.write_text(json.dumps(man, indent=2) + '\n')
@@ -137,31 +160,34 @@ REP = {   # sha256 of the uploaded files (node2 kaggle_upload_20261210/ds_*, 10-
 }
 
 
-def _rewrap(cell_src, new_body, note):
-    m = I.WRAP.match(cell_src); assert m, 'not an encoded upstream cell'
-    pay = base64.b85encode(lzma.compress(new_body.encode())).decode()
-    return (f"# Upstream V66AG code cell {m.group(2)} ({note}), stored losslessly to fit the source-size limit.\n"
-            "import base64 as _v66ag_b64, lzma as _v66ag_lz, hashlib as _v66ag_hash\n"
-            f"_v66ag_body = _v66ag_lz.decompress(_v66ag_b64.b85decode('{pay}'))\n"
-            f"assert _v66ag_hash.sha256(_v66ag_body).hexdigest() == '{sha(new_body.encode())}'\n"
-            f"exec(compile(_v66ag_body, '{m.group(5)}', 'exec'), globals())" + ('\n' if cell_src.endswith('\n') else ''))
+R4_CELL = """# CELL C35.R4 | TB-ladder R4: VT scorer checkpoints -> own replicas | ranker methodology (scorer inputs)
+# Amendment A1.3 (PREREG_TB_LADDER.md): the VT stage reads VT_CFG when it runs (part 2 of this cell pair), so this cell
+# swaps two of its three scorer globs in place, weights unchanged: bgunshui v2 (0.125) -> develuse/casmi26-rep-scorer-s1v80,
+# ishankarnick x1full (0.375) -> develuse/casmi26-rep-scorer-x1full. popwenman v80 (0.15) stays. Same architecture and
+# keys as the originals; parity n=1000 (a parity read, not a quality estimate): x1full 0.8570 -> 0.8597, v2 0.7118 -> 0.7125.
+_r4_swap = {%s}
+assert sorted(_e[0] for _e in VT_CFG['NEURAL'] if _e[0] in _r4_swap) == sorted(_r4_swap), VT_CFG['NEURAL']
+for _e in VT_CFG['NEURAL']:
+    _e[0] = _r4_swap.get(_e[0], _e[0])
+print('TB-ladder R4 VT scorers:', [(_e[0], _e[1]) for _e in VT_CFG['NEURAL']], flush=True)
+""" % ', '.join(f'{o!r}: {n!r}' for o, n in (("casmi26-scorer-v2-model/**/final_model.pt", "casmi26-rep-scorer-s1v80/**/final_model.pt"),
+                                            ("casmi-scorer-x1full/**/final_model.pt", "casmi26-rep-scorer-x1full/**/final_model.pt")))
+R4_MD = ('**C35.R4 · TB-ladder R4: VT scorers → own replicas** · *ranker methodology (scorer inputs)*\n\n'
+         'Runs between the VT definitions (C35.1, which sets `VT_CFG`) and the VT run (C35.2). Swaps two of the three VT scorer '
+         'checkpoints for our replicas, weights unchanged (PREREG amendment A1.3). Remove this cell to get R3\'s VT back.')
 
 
 def r4():
     out = ens_build('r4-replicas', ENS3 + CV5)
     nbp = out / 'notebook.ipynb'; pre_patch = nbp.read_bytes(); nb = json.loads(pre_patch); cells = nb['cells']
-    src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
-    dec = lambda s: lzma.decompress(base64.b85decode(I.WRAP.match(s).group(3))).decode()
+    src_of = I.src_of; dec = lambda s: lzma.decompress(base64.b85decode(I.WRAP.match(s).group(3))).decode()
     vt = [i for i, c in enumerate(cells) if I.WRAP.match(src_of(c)) and sha(dec(src_of(c)).encode()) == VT_SHA]
-    assert len(vt) == 1, vt
+    assert len(vt) == 1 and cells[vt[0]].get('id') == 'b0eaed96', vt
     body = dec(src_of(cells[vt[0]])); files = dict(re.findall(r"'([\w.]+\.py)': '([A-Za-z0-9+/=]+)'", body))
-    for name, b64 in files.items():   # the scorer names must not appear in the VT helper files, only in VT_CFG
+    for name, b64 in files.items():   # the scorer names occur only in VT_CFG (line 8), not in the VT helper files
         assert 'x1full' not in base64.b64decode(b64).decode() and 'scorer-v2-model' not in base64.b64decode(b64).decode(), name
-    new_body = body
-    for old, new in R4_GLOBS:
-        assert new_body.count(old) == 1 and new_body.count(old.strip("'").split('/')[0]) == 1, old
-        new_body = new_body.replace(old, new)
-    cells[vt[0]]['source'] = _rewrap(src_of(cells[vt[0]]), new_body, 'TB-ladder R4: replica scorer globs')
+    for old, _ in R4_GLOBS:
+        assert body.count(old) == 1 and body.split('\n')[7].count(old) == 1, old   # body line 8 = VT_CFG, in timed part 1
     meta = json.loads((out / 'kernel-metadata.json').read_text()); reg = json.loads((out / 'source_registry.json').read_text())
     for old, new in R4_DS:
         assert meta['dataset_sources'].count(old) == 1 and new not in meta['dataset_sources'], old
@@ -188,16 +214,21 @@ def r4():
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
     (out / 'source_registry.json').write_text(json.dumps(reg, indent=2, sort_keys=True) + '\n')
     mp = out / 'build_manifest.json'; man = json.loads(mp.read_text())
+    ai = len(cells) - 1
     man.update(registry_sha256=sha((out / 'source_registry.json').read_bytes()), audit_cell_sha256=sha(AUDIT),
-               source_policy_report={k: rep[k] for k in ('source_policy', 'registry_sha256')})
+               notebook_sha256=sha(nbp.read_bytes()), source_policy_report={k: rep[k] for k in ('source_policy', 'registry_sha256')},
+               trackb_cells=[x if x['id'] != 'tb-audit-writer' else {**x, 'index': ai, 'sha256': sha(AUDIT)} for x in man['trackb_cells']])
     mp.write_text(json.dumps(man, indent=2) + '\n')
+    cell = {'cell_type': 'code', 'execution_count': None, 'id': 'tb-r4-vt-replicas', 'metadata': {}, 'outputs': [], 'source': R4_CELL}
     return add_cleanup(out, 'R4', 'R3 develuse/casmi26-ladder-r3-ens3-cv5', {
         'ens_builder_substitutions': ['arm limit 3 -> 8', 'ladder slug/title/label'],
         'ens_builder_sha256': sha((TB / 'build_tb_ours_ens.py').read_bytes()),
         'r4_patch': {'prereg': 'PREREG_TB_LADDER.md amendment A1.3', 'pre_patch_notebook_sha256': sha(pre_patch),
-                     'vt_cell_index': vt[0], 'vt_upstream_sha256': VT_SHA, 'vt_patched_body_sha256': sha(new_body.encode()),
+                     'vt_cell_id': 'b0eaed96', 'vt_upstream_body_sha256': VT_SHA, 'vt_body': 'unchanged (upstream payload and sha)',
+                     'patch_cell': 'tb-r4-vt-replicas between C35.1 (VT definitions, VT_CFG) and C35.2 (VT run)',
                      'vt_glob_replacements': R4_GLOBS, 'datasets_replaced': R4_DS, 'replica_files_sha256': {k: v['files'] for k, v in REP.items()},
-                     'unchanged': 'popwenman/casmi26-scorer-train-v80 (K9 v80 bundle and VT 0.15 slot), arms ENS3+CV5 as in R3'}})
+                     'unchanged': 'popwenman/casmi26-scorer-train-v80 (K9 v80 bundle and VT 0.15 slot), arms ENS3+CV5 as in R3'}},
+                       patches=[('b0eaed96', R4_MD, cell)])
 
 
 if __name__ == '__main__':

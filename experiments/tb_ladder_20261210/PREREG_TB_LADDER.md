@@ -98,3 +98,46 @@ after the rung's own patches and before the cleanup cell:
 * Without that approval R5 is not built, and the ladder ends at R4.
 
 The read rule, the forecast bands and the guard path above are unchanged.
+
+## Amendment A2 (10-12, 05:30Z, before any push or run): guard conformance (tb-instrument-2)
+**Cause.** The canonical guard's Track B check `trackb_cells_manifest_bound` (submit_own.trackb_profile) binds every code
+cell by sha256 in one of two ways:
+- to `external_code_cells`, for verbatim or declared-derived upstream cells;
+- to `trackb_cells`, for own `tb-*` cells.
+
+The A1.2 build put a label line on every cell and left the manifest lists from before instrumentation. That left all 72
+code cells of every rung unbound, so the dry-run would have stopped every rung after a full T4 run. Nothing was pushed.
+
+**Change.** Non-computational, as in A1.2.
+- Unsplit cells stay byte-identical and carry no label line. Upstream cells keep their sha; own cells keep theirs.
+- The timer labels unsplit cells from a table of `[sha256(source)[:16], label]`, in notebook order. A cell that is not in
+  the table gets a fallback label.
+- Split parts keep their inline label. They are listed in `external_code_cells` with a `derived` note: the upstream cell
+  and its line range. This follows the reviewed precedent of the derived K9 cell (build_tb_ours.py).
+- Own cells are listed in `trackb_cells`.
+- The manifest cell lists, `audit_cell_sha256` and `generated_notebook_sha256` are recomputed for the final notebook. The
+  values from before instrumentation move to `pre_instrument`.
+- With `generated_notebook_sha256` set, `find_kernel_metadata` resolves R1, even though the v1 folder has the same kernel id.
+
+**A1.3 mechanism (R4).** The VT body stays the upstream payload, with the same sha. The scorer swap moves into one own cell,
+`tb-r4-vt-replicas`, placed between C35.1 (the VT definitions, including `VT_CFG`) and C35.2 (the VT run).
+`_vt_overlay` reads `dict(VT_CFG)` at run time. The same two globs are replaced, with the same weights, so the
+effect is the same as in A1.3.
+
+**R5 (A1.4)** will use the same mechanism: a `tb-*` cell between C35.1 and C35.2 that sets `VT_CFG['EXTRA']`.
+
+**Verification**
+- `guard_replay.py` runs the guard code from origin/main (6b82725b), with a simulated allowlist entry and done line.
+  It passes on R1–R4.
+- Negative control: the A1.2 build (4a96f9c3), R1, fails `trackb_cells_manifest_bound` with 72 unbound cells.
+- The kernel test passes.
+- `equivalence()`: 44 units identical, 35 parts compiled.
+
+**Notebooks**
+
+- R1 develuse/casmi26-tb-531-ours-l2tims: 5b1f87fcab84425fe161b13c80b35bc2598c5570060f6b850cf7a2cbe9a82d28 (1,016,970 bytes)
+- R2 develuse/casmi26-ladder-r2-ens3: 507c3dc013df2f31b6a39f852e7232512c43585118bc70ac08a2c937997662b7 (1,023,555 bytes)
+- R3 develuse/casmi26-ladder-r3-ens3-cv5: ff4b975777c8cc9b9a613955f8cf058e4420e22922b8175531b9891c6ed70c2d (1,028,013 bytes)
+- R4 develuse/casmi26-ladder-r4-replicas: 7e3a58756bcd3eda2cb4d085ef59efc753c5fb6b11fff396e99e81e13f389626 (1,030,487 bytes)
+
+The A1.2 SHAs (6b3545de, f0420eef, 39cf34cf, 8210c4df) are withdrawn. They were never pushed.

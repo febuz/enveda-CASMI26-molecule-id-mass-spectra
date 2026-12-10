@@ -10,8 +10,12 @@ The pass is non-computational:
   assert stay byte-identical, every part is compiled with the cell's filename and the body's own future flags, and the
   line numbers are kept (tracebacks point at the same lines as before).
 * The K9 driver cell (plain source) is split at five anchor statements.
-* Every code cell starts with one label line '# CELL <tag> | <title> | <category>' (read by the timer). Before every
-  original code cell there is a markdown cell with its purpose, input -> output, category and time knobs.
+* Guard contract (submit_own.py trackb_profile, trackb_cells_manifest_bound): unsplit cells stay byte-identical (upstream
+  cells keep their sha and stay in external_code_cells; own tb-* cells stay in trackb_cells). The timer finds their label in
+  a build table keyed on the cell's sha256. Only the split parts (derived from one upstream cell, listed in
+  external_code_cells with a 'derived' note, as the reviewed K9 precedent) and the added own cells carry a first-line
+  label '# CELL <tag> | <title> | <category>'. Before every original code cell there is a markdown cell with its purpose,
+  input -> output, category and time knobs.
 * The audit cell's registry literal is embedded compressed: the same dict in the same key order, sha-checked. This keeps
   the notebook under Kaggle's push limit (10-12: 1,040,000 bytes accepted, 1,049,000 rejected).
 
@@ -20,7 +24,7 @@ the inserted cells equals the original sequence. The registry dict is identical,
 """
 import ast, base64, hashlib, json, lzma, re
 
-VERSION = 'tb-instrument-1'
+VERSION = 'tb-instrument-2'
 LIMIT_BYTES = 1_040_000   # largest size proven accepted by kaggle kernels push (json.dumps as the CLI sends it)
 sha = lambda b: hashlib.sha256(b if isinstance(b, bytes) else b.encode()).hexdigest()
 src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
@@ -45,21 +49,34 @@ K9_ANCHORS = [   # (statement source prefix, statement that must follow it or No
 
 TIMER = r'''# CELL T | Cell timer | infrastructure (measurement only)
 # ===== Cell timer (Claude lane2, 10-12-2026; owner: time every cell and stay inside Kaggle's 9 h GPU limit) =====
-# Registers IPython pre/post_run_cell hooks. After every cell it prints one line: the cell label (first line of the cell),
+# Registers IPython pre/post_run_cell hooks. After every cell it prints one line: the cell label (the cell's first line if
+# it is '# CELL ...'; otherwise looked up by the cell's sha256 in the build table _TT['table']; upstream cells stay
+# byte-identical and so carry no label line),
 # wall seconds, CPU seconds of this process and of finished child processes (the pipeline stages run as subprocesses),
 # and the cumulative wall time against 9 h. Rows go to /kaggle/working/cell_timing.json. It changes no data, no ranking,
 # not NB_T0 and no stage budget; every error is caught. Commit runs score the 12 visible molecules; the hidden rerun scores
 # about 400, so per-molecule stages take longer there (the stages' own time budgets still apply).
 # _tl_split runs an encoded upstream cell in line-range parts: same payload, same sha, same filename and future flags.
-import json as _tt_json, re as _tt_re, resource as _tt_res, sys as _tt_sys, time as _tt_time
-_TT = {'t0': _tt_time.time(), 'budget_h': 9.0, 'rows': [], 'cur': None, 'path': '/kaggle/working/cell_timing.json'}
+import hashlib as _tt_hash, json as _tt_json, re as _tt_re, resource as _tt_res, sys as _tt_sys, time as _tt_time
+_TT = {'t0': _tt_time.time(), 'budget_h': 9.0, 'rows': [], 'cur': None, 'pos': 0, 'path': '/kaggle/working/cell_timing.json',
+       'table': __TT_TABLE__}   # [sha256(cell source, trailing whitespace stripped)[:16], label] in notebook order
 def _tt_cpu():
     a, b = _tt_res.getrusage(_tt_res.RUSAGE_SELF), _tt_res.getrusage(_tt_res.RUSAGE_CHILDREN)
     return a.ru_utime + a.ru_stime, b.ru_utime + b.ru_stime
 def _tt_pre(info=None, *_):
     try:
-        m = _tt_re.match(r'# CELL ([^\n]*)', getattr(info, 'raw_cell', '') or '')
-        _TT['cur'] = (m.group(1).strip() if m else '(unlabelled cell)', _tt_time.time(), _tt_cpu())
+        raw = getattr(info, 'raw_cell', '') or ''; m = _tt_re.match(r'# CELL ([^\n]*)', raw)
+        if m:
+            label = m.group(1).strip()
+        else:
+            h = _tt_hash.sha256(raw.rstrip().encode()).hexdigest()[:16]; tab = _TT['table']
+            k = next((k for k in range(_TT['pos'], len(tab)) if tab[k][0] == h), None)
+            if k is not None:
+                _TT['pos'] = k + 1
+            else:   # a re-run out of order (interactive session) still finds its label
+                k = next((k for k in range(len(tab)) if tab[k][0] == h), None)
+            label = tab[k][1] if k is not None else 'cell not in the build table: ' + (raw.strip().split('\n')[0][:70] or '(empty)')
+        _TT['cur'] = (label, _tt_time.time(), _tt_cpu())
     except Exception:
         _TT['cur'] = None
 def _tt_post(result=None, *_):
@@ -200,11 +217,11 @@ def instrument(nb, docs):
     cells = nb['cells']; assert cells[-1].get('id') == 'tb-audit-writer', [c.get('id') for c in cells[-2:]]
     for c in cells:
         assert '_tl_' not in src_of(c) and '_TT[' not in src_of(c), 'name clash with the instrumentation'
-    out, report, n_code = [], {'version': VERSION, 'split': [], 'labels': []}, 0
+    out, report, n_code, table = [], {'version': VERSION, 'split': [], 'labels': []}, 0, []
     timer_at = next(i for i, c in enumerate(cells) if c['cell_type'] == 'code')
     for i, c in enumerate(cells):
         if i == timer_at:
-            out += [_md('tl-md-timer', docs['__timer__']), _code('tb-cell-timer', TIMER)]
+            out += [_md('tl-md-timer', docs['__timer__']), _code('tb-cell-timer', TIMER)]; timer_idx = len(out) - 1
         if c['cell_type'] != 'code':
             out.append(c); continue
         n_code += 1; s = src_of(c); cid = c.get('id'); key = cid or s.strip().split('\n')[0][:60]
@@ -242,15 +259,57 @@ def instrument(nb, docs):
                                 outputs=[], execution_count=None))
             report['split'].append({'cell': tag, 'id': cid, 'kind': 'plain', 'ranges': parts})
             continue
-        src = f'# CELL {tag} | {title} | {cat}\n' + s
+        src = s   # unsplit: byte-identical (guard), labelled through the timer's sha table
         if cid == 'tb-audit-writer':
             src, report['registry'] = compact_registry(src)
+        table.append([sha(src.rstrip())[:16], f'{tag} | {title} | {cat}'])
         out.append(dict(c, source=src))
+    assert len({h for h, _ in table}) == len(table), 'two unsplit cells share a sha prefix; the timer resolves them in order'
+    out[timer_idx] = _code('tb-cell-timer', TIMER.replace('__TT_TABLE__', json.dumps(table, ensure_ascii=True)))
     out += [_md('tl-md-summary', docs['__summary__']), _code('tb-timing-summary', SUMMARY)]
     nb2 = dict(nb, cells=out)
     report['cells_before'], report['cells_after'] = len(cells), len(out)
-    report['labels'] = [LABEL.match(src_of(c)).group(0).strip() for c in out if c['cell_type'] == 'code']
+    tab = dict(table)
+    report['labels'] = [(LABEL.match(src_of(c)).group(0)[7:].strip() if LABEL.match(src_of(c)) else tab[sha(src_of(c).rstrip())[:16]])
+                        for c in out if c['cell_type'] == 'code' and c.get('id') != 'tb-cell-timer']
+    report['timer_table_entries'] = len(table)
     return nb2, report
+
+
+GUARD_PANDAS = re.compile(r'^\s*(import\s+pandas\b|from\s+pandas\b)|import\s+[\w ,]*\bpandas\b', re.M)   # = submit_own.PANDAS_IMPORT
+
+
+def manifest_cells(nb_after, pre_external, report):
+    """external_code_cells / trackb_cells for the final notebook, in the guard's terms (trackb_cells_manifest_bound).
+
+    Every non-tb code cell is either byte-identical to a pre-instrument external cell (its entry, incl. any 'derived' note,
+    is carried over) or a timed part of one split upstream cell (listed as derived, with its line range). Every tb-* cell
+    goes to trackb_cells and must not import pandas. Anything else raises."""
+    pre = {}
+    for x in pre_external:
+        pre.setdefault(x['sha256'], x)
+    parts = {}
+    for sp in report['split']:
+        n = len(sp['ranges'])
+        for j, (a, b) in enumerate(sp['ranges']):
+            pid = sp['id'] if j == 0 else f"{sp['id']}-p{j + 1}"
+            what = (f"upstream cell {sp['id']} ({sp['filename']}) lines {a}-{b}, timed part {j + 1}/{n}; payload and sha assert unchanged"
+                    if sp['kind'] == 'encoded' else f"K9 upstream body + Track B lines, lines {a}-{b}, timed part {j + 1}/{n}")
+            parts[pid] = what + ' (instrument.py split; equivalence() checks the parts join to the body)'
+    ext, tbc = [], []
+    for i, c in enumerate(nb_after['cells']):
+        if c['cell_type'] != 'code':
+            continue
+        cid, h = str(c.get('id', '')), sha(src_of(c))
+        if cid.startswith('tb-'):
+            assert not GUARD_PANDAS.search(src_of(c)), ('own cell imports pandas', cid)
+            tbc.append({'index': i, 'id': cid, 'sha256': h}); continue
+        if cid in parts:
+            ext.append({'index': i, 'id': cid, 'sha256': h, 'derived': parts.pop(cid)}); continue
+        assert h in pre, ('code cell is neither verbatim upstream nor a split part', i, cid)
+        ext.append({'index': i, 'id': cid, 'sha256': h, **({'derived': pre[h]['derived']} if 'derived' in pre[h] else {})})
+    assert not parts, ('split parts missing from the notebook', sorted(parts))
+    return ext, tbc
 
 
 def executed_units(nb, inserted=('tb-cell-timer', 'tb-timing-summary', 'tb-ladder-cleanup')):

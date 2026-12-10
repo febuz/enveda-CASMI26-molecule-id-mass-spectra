@@ -4,7 +4,10 @@ and executes it in a real Jupyter kernel (nbclient), as Kaggle does. Checks:
 * the split parts of an encoded cell run in order and keep the body's future flags (annotations stay strings in part 3);
 * a traceback from part 2 names the original filename and line;
 * the compressed registry equals the literal (same dict, same key order);
-* equivalence(): the executed code minus the instrumentation equals the original.
+* equivalence(): the executed code minus the instrumentation equals the original;
+* guard contract (tb-instrument-2): unsplit cells are byte-identical and get their timer label from the sha table; a cell
+  that is not in the table gets a fallback label; manifest_cells() binds every code cell the way submit_own.trackb_profile
+  checks it (verbatim or derived part in external_code_cells, tb-* in trackb_cells).
 Usage: uv run --no-project --with nbclient --with ipykernel --with nbformat python3 test_instrument.py
 """
 import base64, copy, hashlib, json, lzma, sys, tempfile
@@ -70,6 +73,15 @@ def main():
     nb2, rep = I.instrument(copy.deepcopy(nb), docs)
     eq = I.equivalence(nb, nb2)
     split = {x['id']: x['ranges'] for x in rep['split']}
+    before = {c['id']: c['source'] for c in nb['cells']}; after = {c['id']: c['source'] for c in nb2['cells']}
+    assert after['cfg'] == before['cfg'] and after['chk'] == before['chk'], 'unsplit cells must stay byte-identical'
+    pre_ext = [{'index': i, 'id': c['id'], 'sha256': I.sha(c['source'])} for i, c in enumerate(nb['cells'])
+               if c['cell_type'] == 'code' and not c['id'].startswith('tb-')]
+    ext, tbc = I.manifest_cells(nb2, pre_ext, rep)
+    e, t = {x['index']: x['sha256'] for x in ext}, {x['index']: x['sha256'] for x in tbc}
+    unbound = [i for i, c in enumerate(nb2['cells']) if c['cell_type'] == 'code' and not (
+        e.get(i) == I.sha(I.src_of(c)) or (t.get(i) == I.sha(I.src_of(c)) and c['id'].startswith('tb-')))]
+    assert not unbound and sum('derived' in x for x in ext) == 6, (unbound, ext)
     assert split == {'w1': [(1, 7), (8, 10), (11, 17)], 'w2': [(1, 2), (3, 4), (5, 9)]}, split
     tmp = Path(tempfile.mkdtemp(prefix='tl_instr_'))
     k = next(i for i, c in enumerate(nb2['cells']) if c.get('id') == 'tb-cell-timer')
@@ -91,8 +103,11 @@ def main():
     assert len(bad) == 1 and bad[0]['cell'].startswith('C04.3'), bad
     assert 'REG' in outs['tb-audit-writer'] and "['b/second', 'a/first']" in outs['tb-audit-writer'], outs['tb-audit-writer']
     assert '[time] C02.2' in ''.join(outs.values()), 'no [time] line for a part cell'
+    assert labels[0].startswith('cell not in the build table: _TT['), labels[0]   # the test's own inserted cell
+    assert labels[1] == 'C01 | cfg | test' and 'C03 | chk | test' in labels and 'C05 | tb-audit-writer | test' in labels, labels
     print(json.dumps({'test': 'instrument', 'equivalence': eq, 'split': split, 'timed_cells': len(rows), 'labels': labels,
-                      'traceback_names_original_cell': True, 'future_flags_kept': True, 'registry_order_kept': True}))
+                      'traceback_names_original_cell': True, 'future_flags_kept': True, 'registry_order_kept': True,
+                      'unsplit_byte_identical': True, 'guard_cells_bound': True}))
 
 
 if __name__ == '__main__':

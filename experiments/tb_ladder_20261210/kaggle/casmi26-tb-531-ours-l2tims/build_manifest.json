@@ -4,7 +4,6 @@
   "track": "B",
   "kernel_slug": "casmi26-tb-531-ours-l2tims",
   "kernel_id": "develuse/casmi26-tb-531-ours-l2tims",
-  "notebook_sha256": "6b3545dece5d90066b5d3ebf1f29f28d2dccb557870165f0086c5901e0238d62",
   "base_notebook_sha256": "e0ded37d37b7efe6f60d1101c56fedc3f7759c2cfcdb6c5b944eff1285de6890",
   "base_kernel": "develuse/casmi26-tb-531-sanpier-repro",
   "single_change": "second scorer of Stage 2 + outside candidates: public v80 -> own arm; VT keeps v80",
@@ -26,242 +25,11 @@
   },
   "own_cell_sha256": "4a20111f099167c72cd1116f88b8fc627a8a846d8bc09af01febd4c37782b898",
   "vt_keep_cell_sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9",
-  "audit_cell_sha256": "68dfe1269299a6b28a0c9d3fc8827228b0356bf519dc34541beb3dcf7fe3fb16",
   "embedded_policy_sha256": "434ec6f91b7ae2affea208eea2c8d832a2ec038b9d5568d31f82ae2307de7066",
   "source_policy_report": {
     "source_policy": "passed",
     "registry_sha256": "8ddfb433c1b2338118d7551a434fe2acc894e32329758eb65d8985288791e025"
   },
-  "external_code_cells": [
-    {
-      "index": 3,
-      "id": "cfb27552",
-      "sha256": "89be3f97d8474ecb16844c8d0041330f5cc4817be3a7221148b23cf9b1bd401e"
-    },
-    {
-      "index": 4,
-      "id": "a82668e3",
-      "sha256": "1264f6ea9a2121749eee4617bbc9bcc10d5917d26ca32051444f6d91a85fc1ab"
-    },
-    {
-      "index": 5,
-      "id": "6fa052e1",
-      "sha256": "1d0e178c712d5725415c48dd4960f7402d62927ce097e1cdf83f87166b58556d"
-    },
-    {
-      "index": 6,
-      "id": "cd33fea2",
-      "sha256": "614f9abe7e11e2e0cbdce674bc09f650aeeffd570b17d5b7b94b90f4cac52563"
-    },
-    {
-      "index": 7,
-      "id": "9f48b4e6",
-      "sha256": "76d635cab68dad4cea411efd6b3f8a8c9bce5ebbc8f27c8a7e7dc97066bd11bd"
-    },
-    {
-      "index": 8,
-      "id": "c802e720",
-      "sha256": "f80acc5e6c0f1778b18ae8402f92c2a99681701910cfcdd168111dc332610cf1"
-    },
-    {
-      "index": 9,
-      "id": "1926f3fb",
-      "sha256": "844a2f8384139e2328ffe9281af4f253ab653b1b24fc9765a381422e3ba755a6"
-    },
-    {
-      "index": 10,
-      "id": "55ad3d85",
-      "sha256": "1334b16747a834d1a1c0affd0451abb8ff9d44a97ad0e9e2a4a06a541cce85c7"
-    },
-    {
-      "index": 12,
-      "id": "c3e82948",
-      "sha256": "f6dbf832d52970b87374b7b2effa15d6b87b1ace1a91d998f1c4f26ca57c109c",
-      "derived": "K9 upstream body + Track B lines"
-    },
-    {
-      "index": 13,
-      "id": "dd805858",
-      "sha256": "168f2490e9dcdff9cec4fb5aa8587cbc49641698731618dee20c22d9cf180f61"
-    },
-    {
-      "index": 14,
-      "id": "644d4fc1",
-      "sha256": "8be0e1e1143f6b5e1c6185868701292532d3610690667eb9b810189835eb6c2c"
-    },
-    {
-      "index": 15,
-      "id": "9388988b",
-      "sha256": "480c088897f344abfe31d0103d6e43916cb4cb7347597a3f28154ed2625dc1e4"
-    },
-    {
-      "index": 16,
-      "id": "3d46a71b",
-      "sha256": "2f1d9acd684c21ea7b9aab2213faf3da4d0d429eb86b51784bca4fa1e8db73e6"
-    },
-    {
-      "index": 17,
-      "id": "d1ff3fc8",
-      "sha256": "9476f9166379f7482ec399f6de17b297486909b69ee952bbf40e97ebe5b0830e"
-    },
-    {
-      "index": 18,
-      "id": "cbc6314a",
-      "sha256": "f0273031c496f1121082997743e0ceadcdaec764654d4894f19a4da3e2651cd1"
-    },
-    {
-      "index": 19,
-      "id": "d87e690b",
-      "sha256": "6d66bfb117751da99adf42b2e94c98d4ed0934ac78f21ecc0bcf08f3c2e5ead6"
-    },
-    {
-      "index": 20,
-      "id": "3f782d85",
-      "sha256": "e4f99f9bc87c833ae1d6279d9bde347f6f67e9bf43076fc6ecfa1b5afcd656e8"
-    },
-    {
-      "index": 21,
-      "id": "0f6d2c0a",
-      "sha256": "17dae64deed0b3c2862a5d7d231e57a44da73b8c4a92bebc93bbf5d401ade26f"
-    },
-    {
-      "index": 22,
-      "id": "7847b3ca",
-      "sha256": "5fecde7e770ab2fb11695424c16b7b70f2e43390bf70190bad6f629f8b27df98"
-    },
-    {
-      "index": 23,
-      "id": "cf6e51c3",
-      "sha256": "91439f4afa68cfb7ce737b1e33ba2765e72e1343406c498b4c875eafa136f25e"
-    },
-    {
-      "index": 24,
-      "id": "ba92f3e8",
-      "sha256": "71e38d7df9c0d3ad40f6f5a21815ab5caecbc16dc25d22e1f57fdee388220072"
-    },
-    {
-      "index": 25,
-      "id": "bbc3ee37",
-      "sha256": "655423ab3ed7029c797d0de6487fdd361d62b18d4c8f3bee12a897bd1fe93532"
-    },
-    {
-      "index": 26,
-      "id": "744d0d55",
-      "sha256": "b86eb0b09bc32804a7182039d61d5b612d2f9d2de84800c7ea2e3c38bd150108"
-    },
-    {
-      "index": 27,
-      "id": "392bcfa1",
-      "sha256": "5d1698a01afcb70502261c59bd14fea8280ad18f6d8fd1f4e66fef959897c0fb"
-    },
-    {
-      "index": 28,
-      "id": "8b93e4db",
-      "sha256": "f471a31180c94033b5e8c601d96b5ad7d9e521144afa3f9383ff67c3abef2f92"
-    },
-    {
-      "index": 29,
-      "id": "82efecd4",
-      "sha256": "14116053c955f4c93b6028d65e5db775ff1c66a0894af6bd38a6857f0229435d"
-    },
-    {
-      "index": 30,
-      "id": "20a4dc7e",
-      "sha256": "018d2a00e562fe2d875a517ea730fb36273dfc4682892168998700af1fe6beda"
-    },
-    {
-      "index": 31,
-      "id": "c348bef1",
-      "sha256": "da41bef267efc00d9e14856a894bff4af92e203df0994f9d747d351b16418515"
-    },
-    {
-      "index": 32,
-      "id": "cd954d14",
-      "sha256": "9bf05a709b213a3e6801e6bc25966760480b7e9d6f0c0ff7a20f8b509a1d11bc"
-    },
-    {
-      "index": 33,
-      "id": "02a202b3",
-      "sha256": "dba6db7c1ca075669baeca5383bc7d9eaaf5bc7a92722c8e7b86a481bfaf3abe"
-    },
-    {
-      "index": 34,
-      "id": null,
-      "sha256": "2553192cadaf013bb24259b87a9002d9702a84a0c365c302b0032c1b2cb649af"
-    },
-    {
-      "index": 35,
-      "id": "2af1d661",
-      "sha256": "f150c902e55af838d4c9ff76058e6f78865d880eb10b428bc26dee1efea1c8b6"
-    },
-    {
-      "index": 37,
-      "id": "b0eaed96",
-      "sha256": "83d29b3d2e5bc692a9a368df835f9eaff90181b2990f458be28fbe983ceff4ee"
-    },
-    {
-      "index": 38,
-      "id": "479e6fd5",
-      "sha256": "6eec51a75b76a6831616cb18d3e6f33dc00428b2270b39eb8fcb20c6e25c5c88"
-    },
-    {
-      "index": 39,
-      "id": null,
-      "sha256": "44261984371b2482c6efc64735d4f6823d99c304d85cde43c5bea38e0c16754d"
-    },
-    {
-      "index": 40,
-      "id": null,
-      "sha256": "e6ba03615eb06d0ac297f94d18fb35ee73ca12c68fdf2c5d81047d2545ac7e9c"
-    },
-    {
-      "index": 41,
-      "id": null,
-      "sha256": "429874b5f59bde308b741b0d6eb6a14957f68cddda5900a5411e30eeeaabb2d0"
-    },
-    {
-      "index": 42,
-      "id": null,
-      "sha256": "e286c48b5ac44bd20c25e1bea1b4685da09d0c9bc191bb3f66b105214834d14c"
-    },
-    {
-      "index": 44,
-      "id": null,
-      "sha256": "d89dd2323e1c1b3efe2259c8df3b8b3a8a49fb753655a872983976f652afb6b6"
-    },
-    {
-      "index": 45,
-      "id": null,
-      "sha256": "59e4f3f06fe3bd60c5751552a72907aa9e9341d989f8ba392710620760991a40"
-    }
-  ],
-  "trackb_cells": [
-    {
-      "index": 0,
-      "id": "tb-provenance",
-      "sha256": "cce4563ecc090f19882cd7afc9709e9630cf3f3fabb3131e0ea5d49084c5b5d7"
-    },
-    {
-      "index": 11,
-      "id": "tb-own-bundle",
-      "sha256": "4a20111f099167c72cd1116f88b8fc627a8a846d8bc09af01febd4c37782b898"
-    },
-    {
-      "index": 36,
-      "id": "tb-vt-keep-v80",
-      "sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9"
-    },
-    {
-      "index": 46,
-      "id": "tb-stage-receipts",
-      "sha256": "34a9cb5d9b7b0dda38f2cb57c4b041551ebcd7e45ebcf082d26fee23e4f740eb"
-    },
-    {
-      "index": 47,
-      "id": "tb-audit-writer",
-      "sha256": "68dfe1269299a6b28a0c9d3fc8827228b0356bf519dc34541beb3dcf7fe3fb16"
-    }
-  ],
   "scorer_manifest": {
     "path": "experiments/trackb_sanpier_20261207/kaggle/tb-scorer-manifests/l2tims.json",
     "sha256": "40eee411e6075495a11a3c2481e1a6b4b89950d75bd5bcbfa8885b0b19c8a3db",
@@ -290,19 +58,662 @@
   "pushed": false,
   "submitted": false,
   "prereg": "PREREG_TRACKB.md, results at the deploy-scorer cut-off and amendment 'TB-ours parent' (08-12): read against TB-531, +-0.005",
+  "pre_instrument": {
+    "notebook_sha256": "1667767e362c2dcb4c7672d9b656bb6824593c4a6b2d9a71fd888dddd7d752a1",
+    "external_code_cells": [
+      {
+        "index": 3,
+        "id": "cfb27552",
+        "sha256": "89be3f97d8474ecb16844c8d0041330f5cc4817be3a7221148b23cf9b1bd401e"
+      },
+      {
+        "index": 4,
+        "id": "a82668e3",
+        "sha256": "1264f6ea9a2121749eee4617bbc9bcc10d5917d26ca32051444f6d91a85fc1ab"
+      },
+      {
+        "index": 5,
+        "id": "6fa052e1",
+        "sha256": "1d0e178c712d5725415c48dd4960f7402d62927ce097e1cdf83f87166b58556d"
+      },
+      {
+        "index": 6,
+        "id": "cd33fea2",
+        "sha256": "614f9abe7e11e2e0cbdce674bc09f650aeeffd570b17d5b7b94b90f4cac52563"
+      },
+      {
+        "index": 7,
+        "id": "9f48b4e6",
+        "sha256": "76d635cab68dad4cea411efd6b3f8a8c9bce5ebbc8f27c8a7e7dc97066bd11bd"
+      },
+      {
+        "index": 8,
+        "id": "c802e720",
+        "sha256": "f80acc5e6c0f1778b18ae8402f92c2a99681701910cfcdd168111dc332610cf1"
+      },
+      {
+        "index": 9,
+        "id": "1926f3fb",
+        "sha256": "844a2f8384139e2328ffe9281af4f253ab653b1b24fc9765a381422e3ba755a6"
+      },
+      {
+        "index": 10,
+        "id": "55ad3d85",
+        "sha256": "1334b16747a834d1a1c0affd0451abb8ff9d44a97ad0e9e2a4a06a541cce85c7"
+      },
+      {
+        "index": 12,
+        "id": "c3e82948",
+        "sha256": "f6dbf832d52970b87374b7b2effa15d6b87b1ace1a91d998f1c4f26ca57c109c",
+        "derived": "K9 upstream body + Track B lines"
+      },
+      {
+        "index": 13,
+        "id": "dd805858",
+        "sha256": "168f2490e9dcdff9cec4fb5aa8587cbc49641698731618dee20c22d9cf180f61"
+      },
+      {
+        "index": 14,
+        "id": "644d4fc1",
+        "sha256": "8be0e1e1143f6b5e1c6185868701292532d3610690667eb9b810189835eb6c2c"
+      },
+      {
+        "index": 15,
+        "id": "9388988b",
+        "sha256": "480c088897f344abfe31d0103d6e43916cb4cb7347597a3f28154ed2625dc1e4"
+      },
+      {
+        "index": 16,
+        "id": "3d46a71b",
+        "sha256": "2f1d9acd684c21ea7b9aab2213faf3da4d0d429eb86b51784bca4fa1e8db73e6"
+      },
+      {
+        "index": 17,
+        "id": "d1ff3fc8",
+        "sha256": "9476f9166379f7482ec399f6de17b297486909b69ee952bbf40e97ebe5b0830e"
+      },
+      {
+        "index": 18,
+        "id": "cbc6314a",
+        "sha256": "f0273031c496f1121082997743e0ceadcdaec764654d4894f19a4da3e2651cd1"
+      },
+      {
+        "index": 19,
+        "id": "d87e690b",
+        "sha256": "6d66bfb117751da99adf42b2e94c98d4ed0934ac78f21ecc0bcf08f3c2e5ead6"
+      },
+      {
+        "index": 20,
+        "id": "3f782d85",
+        "sha256": "e4f99f9bc87c833ae1d6279d9bde347f6f67e9bf43076fc6ecfa1b5afcd656e8"
+      },
+      {
+        "index": 21,
+        "id": "0f6d2c0a",
+        "sha256": "17dae64deed0b3c2862a5d7d231e57a44da73b8c4a92bebc93bbf5d401ade26f"
+      },
+      {
+        "index": 22,
+        "id": "7847b3ca",
+        "sha256": "5fecde7e770ab2fb11695424c16b7b70f2e43390bf70190bad6f629f8b27df98"
+      },
+      {
+        "index": 23,
+        "id": "cf6e51c3",
+        "sha256": "91439f4afa68cfb7ce737b1e33ba2765e72e1343406c498b4c875eafa136f25e"
+      },
+      {
+        "index": 24,
+        "id": "ba92f3e8",
+        "sha256": "71e38d7df9c0d3ad40f6f5a21815ab5caecbc16dc25d22e1f57fdee388220072"
+      },
+      {
+        "index": 25,
+        "id": "bbc3ee37",
+        "sha256": "655423ab3ed7029c797d0de6487fdd361d62b18d4c8f3bee12a897bd1fe93532"
+      },
+      {
+        "index": 26,
+        "id": "744d0d55",
+        "sha256": "b86eb0b09bc32804a7182039d61d5b612d2f9d2de84800c7ea2e3c38bd150108"
+      },
+      {
+        "index": 27,
+        "id": "392bcfa1",
+        "sha256": "5d1698a01afcb70502261c59bd14fea8280ad18f6d8fd1f4e66fef959897c0fb"
+      },
+      {
+        "index": 28,
+        "id": "8b93e4db",
+        "sha256": "f471a31180c94033b5e8c601d96b5ad7d9e521144afa3f9383ff67c3abef2f92"
+      },
+      {
+        "index": 29,
+        "id": "82efecd4",
+        "sha256": "14116053c955f4c93b6028d65e5db775ff1c66a0894af6bd38a6857f0229435d"
+      },
+      {
+        "index": 30,
+        "id": "20a4dc7e",
+        "sha256": "018d2a00e562fe2d875a517ea730fb36273dfc4682892168998700af1fe6beda"
+      },
+      {
+        "index": 31,
+        "id": "c348bef1",
+        "sha256": "da41bef267efc00d9e14856a894bff4af92e203df0994f9d747d351b16418515"
+      },
+      {
+        "index": 32,
+        "id": "cd954d14",
+        "sha256": "9bf05a709b213a3e6801e6bc25966760480b7e9d6f0c0ff7a20f8b509a1d11bc"
+      },
+      {
+        "index": 33,
+        "id": "02a202b3",
+        "sha256": "dba6db7c1ca075669baeca5383bc7d9eaaf5bc7a92722c8e7b86a481bfaf3abe"
+      },
+      {
+        "index": 34,
+        "id": null,
+        "sha256": "2553192cadaf013bb24259b87a9002d9702a84a0c365c302b0032c1b2cb649af"
+      },
+      {
+        "index": 35,
+        "id": "2af1d661",
+        "sha256": "f150c902e55af838d4c9ff76058e6f78865d880eb10b428bc26dee1efea1c8b6"
+      },
+      {
+        "index": 37,
+        "id": "b0eaed96",
+        "sha256": "83d29b3d2e5bc692a9a368df835f9eaff90181b2990f458be28fbe983ceff4ee"
+      },
+      {
+        "index": 38,
+        "id": "479e6fd5",
+        "sha256": "6eec51a75b76a6831616cb18d3e6f33dc00428b2270b39eb8fcb20c6e25c5c88"
+      },
+      {
+        "index": 39,
+        "id": null,
+        "sha256": "44261984371b2482c6efc64735d4f6823d99c304d85cde43c5bea38e0c16754d"
+      },
+      {
+        "index": 40,
+        "id": null,
+        "sha256": "e6ba03615eb06d0ac297f94d18fb35ee73ca12c68fdf2c5d81047d2545ac7e9c"
+      },
+      {
+        "index": 41,
+        "id": null,
+        "sha256": "429874b5f59bde308b741b0d6eb6a14957f68cddda5900a5411e30eeeaabb2d0"
+      },
+      {
+        "index": 42,
+        "id": null,
+        "sha256": "e286c48b5ac44bd20c25e1bea1b4685da09d0c9bc191bb3f66b105214834d14c"
+      },
+      {
+        "index": 44,
+        "id": null,
+        "sha256": "d89dd2323e1c1b3efe2259c8df3b8b3a8a49fb753655a872983976f652afb6b6"
+      },
+      {
+        "index": 45,
+        "id": null,
+        "sha256": "59e4f3f06fe3bd60c5751552a72907aa9e9341d989f8ba392710620760991a40"
+      }
+    ],
+    "trackb_cells": [
+      {
+        "index": 0,
+        "id": "tb-provenance",
+        "sha256": "cce4563ecc090f19882cd7afc9709e9630cf3f3fabb3131e0ea5d49084c5b5d7"
+      },
+      {
+        "index": 11,
+        "id": "tb-own-bundle",
+        "sha256": "4a20111f099167c72cd1116f88b8fc627a8a846d8bc09af01febd4c37782b898"
+      },
+      {
+        "index": 36,
+        "id": "tb-vt-keep-v80",
+        "sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9"
+      },
+      {
+        "index": 46,
+        "id": "tb-stage-receipts",
+        "sha256": "34a9cb5d9b7b0dda38f2cb57c4b041551ebcd7e45ebcf082d26fee23e4f740eb"
+      },
+      {
+        "index": 47,
+        "id": "tb-audit-writer",
+        "sha256": "68dfe1269299a6b28a0c9d3fc8827228b0356bf519dc34541beb3dcf7fe3fb16"
+      }
+    ],
+    "audit_cell_sha256": "68dfe1269299a6b28a0c9d3fc8827228b0356bf519dc34541beb3dcf7fe3fb16"
+  },
   "parent_notebook_sha256": "1667767e362c2dcb4c7672d9b656bb6824593c4a6b2d9a71fd888dddd7d752a1",
   "single_change_r1": "final cleanup cell after tb-audit-writer (v2 of the unscored v1)",
   "rung": "R1",
   "prereg_ladder": "experiments/tb_ladder_20261210/PREREG_TB_LADDER.md",
   "read_against": "develuse/casmi26-tb-531-sanpier-repro (TB-531, LB 0.531)",
   "pre_instrument_notebook_sha256": "1667767e362c2dcb4c7672d9b656bb6824593c4a6b2d9a71fd888dddd7d752a1",
+  "notebook_sha256": "5b1f87fcab84425fe161b13c80b35bc2598c5570060f6b850cf7a2cbe9a82d28",
+  "generated_notebook_sha256": "5b1f87fcab84425fe161b13c80b35bc2598c5570060f6b850cf7a2cbe9a82d28",
+  "external_code_cells": [
+    {
+      "index": 6,
+      "id": "cfb27552",
+      "sha256": "89be3f97d8474ecb16844c8d0041330f5cc4817be3a7221148b23cf9b1bd401e"
+    },
+    {
+      "index": 8,
+      "id": "a82668e3",
+      "sha256": "26a76edc2ebeffb5a757f0c840c6859b248ead460734b64924619fc79e6065cd",
+      "derived": "upstream cell a82668e3 (v66ag_source_cell_1) lines 1-106, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 9,
+      "id": "a82668e3-p2",
+      "sha256": "a95106973dc13e1e51178c2ef76e1a6b007b4bfbcd46c74a6a1156af6d3f3de1",
+      "derived": "upstream cell a82668e3 (v66ag_source_cell_1) lines 107-132, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 11,
+      "id": "6fa052e1",
+      "sha256": "1d0e178c712d5725415c48dd4960f7402d62927ce097e1cdf83f87166b58556d"
+    },
+    {
+      "index": 13,
+      "id": "cd33fea2",
+      "sha256": "614f9abe7e11e2e0cbdce674bc09f650aeeffd570b17d5b7b94b90f4cac52563"
+    },
+    {
+      "index": 15,
+      "id": "9f48b4e6",
+      "sha256": "76d635cab68dad4cea411efd6b3f8a8c9bce5ebbc8f27c8a7e7dc97066bd11bd"
+    },
+    {
+      "index": 17,
+      "id": "c802e720",
+      "sha256": "f80acc5e6c0f1778b18ae8402f92c2a99681701910cfcdd168111dc332610cf1"
+    },
+    {
+      "index": 19,
+      "id": "1926f3fb",
+      "sha256": "844a2f8384139e2328ffe9281af4f253ab653b1b24fc9765a381422e3ba755a6"
+    },
+    {
+      "index": 21,
+      "id": "55ad3d85",
+      "sha256": "1334b16747a834d1a1c0affd0451abb8ff9d44a97ad0e9e2a4a06a541cce85c7"
+    },
+    {
+      "index": 25,
+      "id": "c3e82948",
+      "sha256": "eff8656d1c7c62e84286925f53a8ea1ab868be8f978ff82ef3f01d3e4840007b",
+      "derived": "K9 upstream body + Track B lines, lines 1-51, timed part 1/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 26,
+      "id": "c3e82948-p2",
+      "sha256": "79e50c75e4173cf8c703904ea81ae6d148f0363f73a3ff4b1274a9eab4373ca2",
+      "derived": "K9 upstream body + Track B lines, lines 52-59, timed part 2/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 27,
+      "id": "c3e82948-p3",
+      "sha256": "40d6a97fb63e1e2aadd609a448800c9b0cb0104389db86acf80f04337937bd37",
+      "derived": "K9 upstream body + Track B lines, lines 60-67, timed part 3/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 28,
+      "id": "c3e82948-p4",
+      "sha256": "817dd1abbad6a4a87111afc9b80b8befb71c939ac831acb8f2b4e15202f874a4",
+      "derived": "K9 upstream body + Track B lines, lines 68-92, timed part 4/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 29,
+      "id": "c3e82948-p5",
+      "sha256": "b187deb253f5cbace9b50374c1538faeac05fa03b8499250b83933cec10a3b60",
+      "derived": "K9 upstream body + Track B lines, lines 93-114, timed part 5/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 30,
+      "id": "c3e82948-p6",
+      "sha256": "5d5d1d797f17c43264332c9518633c87b6f990e7ff30f1805e3284405dc612d1",
+      "derived": "K9 upstream body + Track B lines, lines 115-126, timed part 6/6 (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 32,
+      "id": "dd805858",
+      "sha256": "168f2490e9dcdff9cec4fb5aa8587cbc49641698731618dee20c22d9cf180f61"
+    },
+    {
+      "index": 34,
+      "id": "644d4fc1",
+      "sha256": "8be0e1e1143f6b5e1c6185868701292532d3610690667eb9b810189835eb6c2c"
+    },
+    {
+      "index": 36,
+      "id": "9388988b",
+      "sha256": "480c088897f344abfe31d0103d6e43916cb4cb7347597a3f28154ed2625dc1e4"
+    },
+    {
+      "index": 38,
+      "id": "3d46a71b",
+      "sha256": "dc4d85279cfec7d87a1a44a0fa9a8393816208e807747bd7193d77b0ef446973",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 1-357, timed part 1/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 39,
+      "id": "3d46a71b-p2",
+      "sha256": "e480c77a79568738b874bab8489fb521d69613da6e522fe84b56f6134808b18c",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 358-410, timed part 2/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 40,
+      "id": "3d46a71b-p3",
+      "sha256": "1754c214ec4c15f37729391592f599675080761573958e804a997c3a611c1417",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 411-423, timed part 3/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 41,
+      "id": "3d46a71b-p4",
+      "sha256": "18aeebc83fdf76f0b92745faeb8c0b315f1b76b980b6231c4aac5cede0deccfe",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 424-432, timed part 4/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 42,
+      "id": "3d46a71b-p5",
+      "sha256": "223b95014232324c31e33edd8fb35ebbc87f7c4e805e9a6613c6bdaf2e4152c2",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 433-438, timed part 5/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 43,
+      "id": "3d46a71b-p6",
+      "sha256": "39a71c35ebeb76080721bee81704f9492d232637ba3bacc4ae78afef726c7b53",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 439-476, timed part 6/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 44,
+      "id": "3d46a71b-p7",
+      "sha256": "a527d7f2c68027eb89b64bbd4cc91e3b9050dfc89f89d968b6fc4c5da6281a50",
+      "derived": "upstream cell 3d46a71b (v66ag_source_cell_12) lines 477-492, timed part 7/7; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 46,
+      "id": "d1ff3fc8",
+      "sha256": "a6f95eab85858dd8a52e9a0705ea23a2fc2f482b9e554d6561a2e1aaccb3a814",
+      "derived": "upstream cell d1ff3fc8 (v66ag_source_cell_13) lines 1-162, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 47,
+      "id": "d1ff3fc8-p2",
+      "sha256": "d591c8d590e2d5123038e3cc483a0275d28b8fc629b4c70271d082a72b82ffe5",
+      "derived": "upstream cell d1ff3fc8 (v66ag_source_cell_13) lines 163-176, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 49,
+      "id": "cbc6314a",
+      "sha256": "5f9b6c9e64b74ec90601421448fea05ac7d3fdc7624e89a60c539f4d27d0ba7a",
+      "derived": "upstream cell cbc6314a (v66ag_source_cell_14) lines 1-491, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 50,
+      "id": "cbc6314a-p2",
+      "sha256": "d03a0fccaff9263548c83978e3141cab5f0e09a4cf98e2c0e95bd730e596ddd7",
+      "derived": "upstream cell cbc6314a (v66ag_source_cell_14) lines 492-493, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 52,
+      "id": "d87e690b",
+      "sha256": "6d66bfb117751da99adf42b2e94c98d4ed0934ac78f21ecc0bcf08f3c2e5ead6"
+    },
+    {
+      "index": 54,
+      "id": "3f782d85",
+      "sha256": "fe76ae0ddbb312deb99cff394e2f185ba410e7642d80a29f020de85666c2986b",
+      "derived": "upstream cell 3f782d85 (v66ag_source_cell_16) lines 1-522, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 55,
+      "id": "3f782d85-p2",
+      "sha256": "69d91e382067a9936a8764e634e5c5ead1bf49d5beabae3939bae60c7582f10f",
+      "derived": "upstream cell 3f782d85 (v66ag_source_cell_16) lines 523-535, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 57,
+      "id": "0f6d2c0a",
+      "sha256": "17dae64deed0b3c2862a5d7d231e57a44da73b8c4a92bebc93bbf5d401ade26f"
+    },
+    {
+      "index": 59,
+      "id": "7847b3ca",
+      "sha256": "a49a807be108ad063cb7787c776491b334c8b37644f4a7e8d0473b895e5d53da",
+      "derived": "upstream cell 7847b3ca (v66ag_source_cell_18) lines 1-411, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 60,
+      "id": "7847b3ca-p2",
+      "sha256": "53834f750dd92f3fbdee945aeb0d9d216005321731047f75dad93218f919f7b7",
+      "derived": "upstream cell 7847b3ca (v66ag_source_cell_18) lines 412-415, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 62,
+      "id": "cf6e51c3",
+      "sha256": "c1c1a04eebe69617f8b9e580addf629bcd3369d1337219b5b7dbed0e12d35378",
+      "derived": "upstream cell cf6e51c3 (v66ag_source_cell_19) lines 1-256, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 63,
+      "id": "cf6e51c3-p2",
+      "sha256": "7fc4ef88e147e6ae6bad76fa6eee7f8c9442ea0b6d009a93ebb0d073c98ab88d",
+      "derived": "upstream cell cf6e51c3 (v66ag_source_cell_19) lines 257-285, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 65,
+      "id": "ba92f3e8",
+      "sha256": "32b0556fc3e54082696e56c501c7a5deac2e17a9cb807f743af6a793004ed705",
+      "derived": "upstream cell ba92f3e8 (v66ag_source_cell_20) lines 1-589, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 66,
+      "id": "ba92f3e8-p2",
+      "sha256": "5412de139c20b3e367a4771913ac253404c0a4ed71af1b7a9b5fcda501134435",
+      "derived": "upstream cell ba92f3e8 (v66ag_source_cell_20) lines 590-611, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 68,
+      "id": "bbc3ee37",
+      "sha256": "c1f662b11830b2c23c04cfd822c4ac04cd164a2385b9514fbc13f7d078a12ddb",
+      "derived": "upstream cell bbc3ee37 (v66ag_source_cell_21) lines 1-301, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 69,
+      "id": "bbc3ee37-p2",
+      "sha256": "8506db051ec352eb466cd5d005d1c232945f83ef351b582fad325afff86f3ee9",
+      "derived": "upstream cell bbc3ee37 (v66ag_source_cell_21) lines 302-326, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 71,
+      "id": "744d0d55",
+      "sha256": "624027555237484f304faac238b2ea764ff84cea5c347b848f7de6db9b18e18d",
+      "derived": "upstream cell 744d0d55 (v66ag_source_cell_22) lines 1-192, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 72,
+      "id": "744d0d55-p2",
+      "sha256": "ef868fc497469cd3a058f53347b8ecb7e02b7327416e208ad30a9c7883afd04e",
+      "derived": "upstream cell 744d0d55 (v66ag_source_cell_22) lines 193-214, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 74,
+      "id": "392bcfa1",
+      "sha256": "699632f6f7306da241b07627d0877d1e4214baf9e3f81cc4f36ea68f2c052ab6",
+      "derived": "upstream cell 392bcfa1 (v66ag_source_cell_23) lines 1-163, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 75,
+      "id": "392bcfa1-p2",
+      "sha256": "13eed91d5e42267262e6806caff7cbb184db997fece05c5581f9ac573f016f88",
+      "derived": "upstream cell 392bcfa1 (v66ag_source_cell_23) lines 164-184, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 77,
+      "id": "8b93e4db",
+      "sha256": "f471a31180c94033b5e8c601d96b5ad7d9e521144afa3f9383ff67c3abef2f92"
+    },
+    {
+      "index": 79,
+      "id": "82efecd4",
+      "sha256": "f32e3a051cbc98a4439e5d8daa083f366c6c001075daf398733081976f110c7b",
+      "derived": "upstream cell 82efecd4 (v66ag_source_cell_25) lines 1-151, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 80,
+      "id": "82efecd4-p2",
+      "sha256": "5ee96d4cfc986a21355aa19a9646eeff539bef71df89361631320db6b7bb17a9",
+      "derived": "upstream cell 82efecd4 (v66ag_source_cell_25) lines 152-182, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 82,
+      "id": "20a4dc7e",
+      "sha256": "018d2a00e562fe2d875a517ea730fb36273dfc4682892168998700af1fe6beda"
+    },
+    {
+      "index": 84,
+      "id": "c348bef1",
+      "sha256": "da41bef267efc00d9e14856a894bff4af92e203df0994f9d747d351b16418515"
+    },
+    {
+      "index": 86,
+      "id": "cd954d14",
+      "sha256": "618d904a76744d63feedfff3e9d0363a4876eccb854db0d086bc965011d79d37",
+      "derived": "upstream cell cd954d14 (v66ag_source_cell_28) lines 1-93, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 87,
+      "id": "cd954d14-p2",
+      "sha256": "9865b315ea85cb8adc57c7dd8acd14f7b46b549358748624caf686b977def515",
+      "derived": "upstream cell cd954d14 (v66ag_source_cell_28) lines 94-116, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 89,
+      "id": "02a202b3",
+      "sha256": "6fd461d05370462eb9bafedf8ae1ed6eef74e8354d8f46473f0f3bb2be7d20e7",
+      "derived": "upstream cell 02a202b3 (v66ag_source_cell_29) lines 1-156, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 90,
+      "id": "02a202b3-p2",
+      "sha256": "e335292049ceeebfaece106fa814c74c1b628415a2224b06f5e5143ecdcdf91e",
+      "derived": "upstream cell 02a202b3 (v66ag_source_cell_29) lines 157-182, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 92,
+      "id": "",
+      "sha256": "2553192cadaf013bb24259b87a9002d9702a84a0c365c302b0032c1b2cb649af"
+    },
+    {
+      "index": 94,
+      "id": "2af1d661",
+      "sha256": "f150c902e55af838d4c9ff76058e6f78865d880eb10b428bc26dee1efea1c8b6"
+    },
+    {
+      "index": 98,
+      "id": "b0eaed96",
+      "sha256": "515298cbc9dba6607f944a75c55688e8c8c0290f85d4bd0c21c447445cb87563",
+      "derived": "upstream cell b0eaed96 (v66ag_source_cell_31) lines 1-151, timed part 1/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 99,
+      "id": "b0eaed96-p2",
+      "sha256": "d7b97187186517bf97ba5d35818b4b95298eeeaaa6f6d494746a5859bb9ef634",
+      "derived": "upstream cell b0eaed96 (v66ag_source_cell_31) lines 152-160, timed part 2/2; payload and sha assert unchanged (instrument.py split; equivalence() checks the parts join to the body)"
+    },
+    {
+      "index": 101,
+      "id": "479e6fd5",
+      "sha256": "6eec51a75b76a6831616cb18d3e6f33dc00428b2270b39eb8fcb20c6e25c5c88"
+    },
+    {
+      "index": 103,
+      "id": "",
+      "sha256": "44261984371b2482c6efc64735d4f6823d99c304d85cde43c5bea38e0c16754d"
+    },
+    {
+      "index": 105,
+      "id": "",
+      "sha256": "e6ba03615eb06d0ac297f94d18fb35ee73ca12c68fdf2c5d81047d2545ac7e9c"
+    },
+    {
+      "index": 107,
+      "id": "",
+      "sha256": "429874b5f59bde308b741b0d6eb6a14957f68cddda5900a5411e30eeeaabb2d0"
+    },
+    {
+      "index": 109,
+      "id": "",
+      "sha256": "e286c48b5ac44bd20c25e1bea1b4685da09d0c9bc191bb3f66b105214834d14c"
+    },
+    {
+      "index": 112,
+      "id": "",
+      "sha256": "d89dd2323e1c1b3efe2259c8df3b8b3a8a49fb753655a872983976f652afb6b6"
+    },
+    {
+      "index": 114,
+      "id": "",
+      "sha256": "59e4f3f06fe3bd60c5751552a72907aa9e9341d989f8ba392710620760991a40"
+    }
+  ],
+  "trackb_cells": [
+    {
+      "index": 4,
+      "id": "tb-cell-timer",
+      "sha256": "378fe6aab692f18f75d813f80c949eca58814dcfe9e7dccd2f076c3d373d605a"
+    },
+    {
+      "index": 23,
+      "id": "tb-own-bundle",
+      "sha256": "4a20111f099167c72cd1116f88b8fc627a8a846d8bc09af01febd4c37782b898"
+    },
+    {
+      "index": 96,
+      "id": "tb-vt-keep-v80",
+      "sha256": "8923392d2c993a117e8313bd0bd74d9c8dd80a61d0897d471c5f1aa1ed72d7c9"
+    },
+    {
+      "index": 116,
+      "id": "tb-stage-receipts",
+      "sha256": "34a9cb5d9b7b0dda38f2cb57c4b041551ebcd7e45ebcf082d26fee23e4f740eb"
+    },
+    {
+      "index": 118,
+      "id": "tb-audit-writer",
+      "sha256": "fc40f2b9cd0c36c4647c74d7042856ff33cea3ea4f57f0d6c1644a55fc3b347a"
+    },
+    {
+      "index": 120,
+      "id": "tb-timing-summary",
+      "sha256": "441250dae34cdd0c28ae69fed0bf11daefb63b578968f36a1bc2810ccd62c2b8"
+    },
+    {
+      "index": 122,
+      "id": "tb-ladder-cleanup",
+      "sha256": "9d6d5542ff199f744d860ad10fdebbfe8e1e0edd112d993acdb0630b826aeb40"
+    }
+  ],
+  "audit_cell_sha256": "fc40f2b9cd0c36c4647c74d7042856ff33cea3ea4f57f0d6c1644a55fc3b347a",
+  "patch_cells": [],
   "cleanup_cell_sha256": "9d6d5542ff199f744d860ad10fdebbfe8e1e0edd112d993acdb0630b826aeb40",
   "cells": 123,
   "instrumentation": {
-    "version": "tb-instrument-1",
-    "module_sha256": "63d9bce3be2e585ef7c026589d2ec018b2542e4022b1a0d132f347602650f903",
+    "version": "tb-instrument-2",
+    "module_sha256": "8c1e567d6e60a994f061fd284d8786076f28d95fe01e14c21f470aafb318fe43",
     "docs_sha256": "31bfaac6a60570b9e405a7246c15656910ba0bc14c850403b5f224d4548b1e13",
-    "timer_cell_sha256": "d14dd5c05288873657a3ccea00661f597d7f5228d6cc1df7d48477ff3dfd4e96",
+    "timer_cell_sha256": "e4675d07061eaf5be37c268687a1990ba76e19d0623417502e521e529ec443f4",
     "summary_cell_sha256": "441250dae34cdd0c28ae69fed0bf11daefb63b578968f36a1bc2810ccd62c2b8",
     "split": [
       {
@@ -617,12 +1028,14 @@
       "literal_bytes": 36319,
       "embedded_bytes": 7211
     },
+    "timer_table_entries": 28,
     "equivalence": {
       "executed_units": 44,
       "identical": true,
-      "parts_compiled": 35
+      "parts_compiled": 35,
+      "scope": "pre-instrument notebook vs instrumented notebook before the patch cells"
     },
-    "cli_json_bytes": 1015491,
+    "cli_json_bytes": 1016970,
     "push_limit_note": "1,040,000 accepted / 1,049,000 rejected (10-12)"
   }
 }
