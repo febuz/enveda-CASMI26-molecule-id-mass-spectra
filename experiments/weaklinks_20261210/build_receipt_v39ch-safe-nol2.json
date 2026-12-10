@@ -1,0 +1,87 @@
+{
+ "base_notebook_sha256": "9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252",
+ "label": "V39ch-Safe-NoL2",
+ "kernel": "develuse/v39ch-safe-nol2",
+ "edits": {
+  "cfg": {
+   "cell": 1,
+   "old_label": "CFG = {'candidate': 'Finalist-1-Safe-PopW'",
+   "ev_dual_neural": [
+    0.26,
+    0.0
+   ]
+  },
+  "stage_8b": {
+   "cell": 19,
+   "old_sha256": "b8c9eeec7fb9c34cd4e9ee6d6047aefcbe194e052e18c71adeeaa6ae4ce2bd8f"
+  },
+  "stage_9": {
+   "cell": 21,
+   "old_sha256": "293625ad2be58630bd014efc314487a924c99c6151c6bf3e1b87098b6ac426a4"
+  },
+  "stage_10": {
+   "cell": 23,
+   "removed_line": "+ 0.26 * CTX.candidates[\"ev_dual_neural\"].to_numpy()"
+  },
+  "markdown": [
+   0,
+   18,
+   20
+  ]
+ },
+ "changed_cells": [
+  0,
+  1,
+  18,
+  19,
+  20,
+  21,
+  23
+ ],
+ "out_notebook_sha256": "6cf734a89cd9b1b382c922d074c19c72b3c6690da3be6591e8900f287c3eb3b6",
+ "registry_sha256": "4459e34fc9c5a6591db4f613b19e717698983680746efa128774b2bb9d128a6c",
+ "kernel_metadata": {
+  "id": "develuse/v39ch-safe-nol2",
+  "title": "V39ch-Safe-NoL2",
+  "code_file": "v39ch-safe-nol2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+   "gpu"
+  ],
+  "dataset_sources": [
+   "develuse/casmi26-ensemble-assets",
+   "develuse/casmi26-e5full-foldsafe",
+   "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+   "develuse/casmi26-ultrams-head-20261206",
+   "develuse/casmi26-v40a-panel-weights",
+   "develuse/casmi26-tb-scorer-l2tims"
+  ],
+  "kernel_sources": [
+   "develuse/casmi26-fragment-ablation-and-audit",
+   "develuse/casmi26-canonical-structure-cache",
+   "develuse/casmi26-library-asset",
+   "develuse/casmi26-audit-v4-analysis",
+   "develuse/casmi26-own-pubchem",
+   "develuse/casmi26-own-prior-fast",
+   "develuse/casmi26-np-expansion-full",
+   "develuse/casmi26-quantized-np-library",
+   "develuse/casmi26-h2e-rkfix",
+   "develuse/casmi26-bio5-m234-evidence",
+   "develuse/casmi26-h2g-regularized-ranker",
+   "develuse/casmi26-library-asset-all",
+   "develuse/casmi26-atlas-fetch-20261205",
+   "develuse/casmi26-ultrams-unsup-fetch"
+  ],
+  "competition_sources": [
+   "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "None"
+ }
+}

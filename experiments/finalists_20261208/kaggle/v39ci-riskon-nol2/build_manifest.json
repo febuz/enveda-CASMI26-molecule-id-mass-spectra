@@ -1,0 +1,39 @@
+{
+ "builder": "claude",
+ "candidate": "V39ci-RiskOn-NoL2",
+ "kernel": "develuse/v39ci-riskon-nol2",
+ "notebook_sha256": "3e49b45c67bebf9bcbb78eeced7b4389fdd69a4741d9730df13ad4745670134d",
+ "cell_count": 26,
+ "code_cells": 13,
+ "markdown_cells": 13,
+ "enable_gpu": false,
+ "policy_profile": "RISK_ON_MAX",
+ "risk_tier": "HIGH_UPSIDE_95PCT_RECALL_TOWARD_080",
+ "registry_sha256": "03ddd1ab9e5d3d5f0e7123f2d679edb2229863219a1653e340c098e7a9a60b9a",
+ "root_causes_addressed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "derived_from": {
+  "kernel": "develuse/finalist-2-riskon-rc9-10",
+  "version": 1,
+  "notebook_sha256_submitted": "81655c4883ef5df3cc4959adab5149d9f1bd79fc954ecf28b20a33721baf98a4"
+ },
+ "changes": [
+  "L2_tims removed everywhere: stage 8b scorer stub, stage 9 hub stub (no ev_dual_neural; peel consensus falls back to e5_unbiased), pre-BIO5 0.26*L2 term dropped, finalize weight ev_dual_neural 0.26 -> 0.0",
+  "label V39ci-RiskOn-NoL2"
+ ],
+ "prereg": "experiments/weaklinks_20261210/PREREG_V39CH_V39CI_NOL2.md",
+ "build": {
+  "script": "experiments/weaklinks_20261210/nol2_build.py",
+  "receipt": "experiments/weaklinks_20261210/build_receipt_v39ci-riskon-nol2.json"
+ }
+}
