@@ -1,0 +1,703 @@
+version: 2
+
+# Generated from the 5mart inventory probe (develuse/casmi26-5mart-inventory-probe, 10-12-2026): every Parquet table group
+# mounted by Safe v3 + the 15 new datasets, with rows, columns and identifier key levels (DATAMODEL_V1 §1). Declarative lineage;
+# the node2 mirrors are queried through sources.yml.
+
+sources:
+  - name: kaggle_inputs
+    description: Runtime inventory of all mounted inputs (5mart phase 1).
+    tables:
+      - name: bio5_m234_evidence__m__alphafold_structures
+        description: "casmi26-bio5-m234-evidence / out/m#_alphafold_structures.parquet (1 files, 1,826 rows, 22 columns)"
+        meta:
+          dataset: casmi26-bio5-m234-evidence
+          role: "feature (BIO5)"
+          file_pattern: "notebooks/develuse/casmi26-bio5-m234-evidence/out/m3_alphafold_structures.parquet"
+          files: 1
+          rows: 1826
+          n_columns: 22
+          in_safe_v3: true
+          key_levels: {}
+      - name: bio5_m234_evidence__m__enzyme_orthology
+        description: "casmi26-bio5-m234-evidence / out/m#_enzyme_orthology.parquet (1 files, 10,319 rows, 14 columns)"
+        meta:
+          dataset: casmi26-bio5-m234-evidence
+          role: "feature (BIO5)"
+          file_pattern: "notebooks/develuse/casmi26-bio5-m234-evidence/out/m2_enzyme_orthology.parquet"
+          files: 1
+          rows: 10319
+          n_columns: 14
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["ik14"]}
+      - name: bio5_m234_evidence__m__molecule_alphafold
+        description: "casmi26-bio5-m234-evidence / out/m#_molecule_alphafold.parquet (1 files, 5,246 rows, 19 columns)"
+        meta:
+          dataset: casmi26-bio5-m234-evidence
+          role: "feature (BIO5)"
+          file_pattern: "notebooks/develuse/casmi26-bio5-m234-evidence/out/m3_molecule_alphafold.parquet"
+          files: 1
+          rows: 5246
+          n_columns: 19
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["ik14"]}
+      - name: bio5_m234_evidence__m__rhea_edges
+        description: "casmi26-bio5-m234-evidence / out/m#_rhea_edges.parquet (1 files, 93,992 rows, 8 columns)"
+        meta:
+          dataset: casmi26-bio5-m234-evidence
+          role: "feature (BIO5)"
+          file_pattern: "notebooks/develuse/casmi26-bio5-m234-evidence/out/m4_rhea_edges.parquet"
+          files: 1
+          rows: 93992
+          n_columns: 8
+          in_safe_v3: true
+          key_levels: {}
+      - name: c104_ranking_fixture__case_e__full
+        description: "casmi26-c104-ranking-fixture / casmi26-c104-ranking-fixture/case_e#_full.parquet (2 files, 1,044 rows, 3 columns)"
+        meta:
+          dataset: casmi26-c104-ranking-fixture
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-c104-ranking-fixture/case_e0_full.parquet"
+          files: 2
+          rows: 1044
+          n_columns: 3
+          in_safe_v3: false
+          key_levels: {"query_id": ["_group"], "metric_key": ["cand_key"]}
+      - name: c104_ranking_fixture__case_e__shortlist
+        description: "casmi26-c104-ranking-fixture / casmi26-c104-ranking-fixture/case_e#_shortlist.parquet (2 files, 24 rows, 26 columns)"
+        meta:
+          dataset: casmi26-c104-ranking-fixture
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-c104-ranking-fixture/case_e0_shortlist.parquet"
+          files: 2
+          rows: 24
+          n_columns: 26
+          in_safe_v3: false
+          key_levels: {"query_id": ["_group"], "metric_key": ["cand_key"]}
+      - name: c104_ranking_fixture__r_dev_evaluation
+        description: "casmi26-c104-ranking-fixture / casmi26-c104-ranking-fixture/r#dev_evaluation.parquet (1 files, 750 rows, 4 columns)"
+        meta:
+          dataset: casmi26-c104-ranking-fixture
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-c104-ranking-fixture/r3dev_evaluation.parquet"
+          files: 1
+          rows: 750
+          n_columns: 4
+          in_safe_v3: false
+          key_levels: {"query_id": ["_group"]}
+      - name: c104_ranking_fixture__r_dev_shortlist
+        description: "casmi26-c104-ranking-fixture / casmi26-c104-ranking-fixture/r#dev_shortlist.parquet (1 files, 9,417 rows, 26 columns)"
+        meta:
+          dataset: casmi26-c104-ranking-fixture
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-c104-ranking-fixture/r3dev_shortlist.parquet"
+          files: 1
+          rows: 9417
+          n_columns: 26
+          in_safe_v3: false
+          key_levels: {"query_id": ["_group"], "metric_key": ["cand_key"]}
+      - name: canonical_structure_cache__coconut_coconut_pure_shard
+        description: "casmi26-canonical-structure-cache / structure_cache/filtered_catalogue/coconut_coconut_pure_shard_#.parquet (1 files, 26,498 rows, 3 columns)"
+        meta:
+          dataset: casmi26-canonical-structure-cache
+          role: "identity (T1)"
+          file_pattern: "notebooks/develuse/casmi26-canonical-structure-cache/structure_cache/filtered_catalogue/coconut_coconut_pure_shard_01.parquet"
+          files: 1
+          rows: 26498
+          n_columns: 3
+          in_safe_v3: true
+          key_levels: {}
+      - name: canonical_structure_cache__pubchem_pubchem_pure_shard
+        description: "casmi26-canonical-structure-cache / structure_cache/filtered_catalogue/pubchem_pubchem_pure_shard_#.parquet (8 files, 1,491,172 rows, 3 columns)"
+        meta:
+          dataset: casmi26-canonical-structure-cache
+          role: "identity (T1)"
+          file_pattern: "notebooks/develuse/casmi26-canonical-structure-cache/structure_cache/filtered_catalogue/pubchem_pubchem_pure_shard_01.parquet"
+          files: 8
+          rows: 1491172
+          n_columns: 3
+          in_safe_v3: true
+          key_levels: {}
+      - name: canonical_structure_cache__canonical_structures
+        description: "casmi26-canonical-structure-cache / structure_cache/structures/canonical_structures_#.parquet (523 files, 1,605,181 rows, 3 columns)"
+        meta:
+          dataset: casmi26-canonical-structure-cache
+          role: "identity (T1)"
+          file_pattern: "notebooks/develuse/casmi26-canonical-structure-cache/structure_cache/structures/canonical_structures_00001.parquet"
+          files: 523
+          rows: 1605181
+          n_columns: 3
+          in_safe_v3: true
+          key_levels: {"metric_key": ["metric_key"]}
+      - name: catalog_fp_20261207__catalog_subset
+        description: "casmi26-catalog-fp-20261207 / casmi26-catalog-fp-20261207/catalog_subset.parquet (1 files, 9,021,886 rows, 4 columns)"
+        meta:
+          dataset: casmi26-catalog-fp-20261207
+          role: "candidate source (vt0-derived)"
+          file_pattern: "datasets/develuse/casmi26-catalog-fp-20261207/catalog_subset.parquet"
+          files: 1
+          rows: 9021886
+          n_columns: 4
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_control
+        description: "casmi26-control-stereo-production-20261208 / payload/data/artifacts/part-control.parquet (1 files, 4 rows, 8 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/artifacts/part-control.parquet"
+          files: 1
+          rows: 4
+          n_columns: 8
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_empty
+        description: "casmi26-control-stereo-production-20261208 / payload/data/dataset_releases/part-empty.parquet (1 files, 0 rows, 7 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/dataset_releases/part-empty.parquet"
+          files: 1
+          rows: 0
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_coconut
+        description: "casmi26-control-stereo-production-20261208 / payload/data/evidence_assertions/part-coconut-#.parquet (74 files, 3,640,733 rows, 11 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/evidence_assertions/part-coconut-000000.parquet"
+          files: 74
+          rows: 3640733
+          n_columns: 11
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_pubchem
+        description: "casmi26-control-stereo-production-20261208 / payload/data/evidence_assertions/part-pubchem-#.parquet (150 files, 0 rows, 11 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/evidence_assertions/part-pubchem-000000.parquet"
+          files: 150
+          rows: 0
+          n_columns: 11
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_control_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/feature_definitions/part-control.parquet (1 files, 3 rows, 8 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/feature_definitions/part-control.parquet"
+          files: 1
+          rows: 3
+          n_columns: 8
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_control_x_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/lineage_inputs/part-control.parquet (1 files, 4 rows, 3 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/lineage_inputs/part-control.parquet"
+          files: 1
+          rows: 4
+          n_columns: 3
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_control_x_x_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/lineage_runs/part-control.parquet (1 files, 2 rows, 9 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/lineage_runs/part-control.parquet"
+          files: 1
+          rows: 2
+          n_columns: 9
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__coconut
+        description: "casmi26-control-stereo-production-20261208 / payload/data/production_source_links/coconut-#.parquet (74 files, 738,793 rows, 9 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/production_source_links/coconut-000000.parquet"
+          files: 74
+          rows: 738793
+          n_columns: 9
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__pubchem
+        description: "casmi26-control-stereo-production-20261208 / payload/data/production_source_links/pubchem-#.parquet (150 files, 1,500,000 rows, 9 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/production_source_links/pubchem-000000.parquet"
+          files: 150
+          rows: 1500000
+          n_columns: 9
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_coconut_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/source_records/part-coconut-#.parquet (74 files, 738,793 rows, 7 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/source_records/part-coconut-000000.parquet"
+          files: 74
+          rows: 738793
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_pubchem_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/source_records/part-pubchem-#.parquet (150 files, 1,500,000 rows, 7 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/source_records/part-pubchem-000000.parquet"
+          files: 150
+          rows: 1500000
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__part_control_x_x_x_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/source_registry/part-control.parquet (1 files, 2 rows, 7 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/source_registry/part-control.parquet"
+          files: 1
+          rows: 2
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: control_stereo_production_20261208__coconut_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/stereo_recovery_audit/coconut-#.parquet (74 files, 0 rows, 14 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/stereo_recovery_audit/coconut-000000.parquet"
+          files: 74
+          rows: 0
+          n_columns: 14
+          in_safe_v3: false
+          key_levels: {"cid": ["pubchem_cid"]}
+      - name: control_stereo_production_20261208__pubchem_x
+        description: "casmi26-control-stereo-production-20261208 / payload/data/stereo_recovery_audit/pubchem-#.parquet (150 files, 1,499,989 rows, 14 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/data/stereo_recovery_audit/pubchem-000000.parquet"
+          files: 150
+          rows: 1499989
+          n_columns: 14
+          in_safe_v3: false
+          key_levels: {"cid": ["pubchem_cid"]}
+      - name: control_stereo_production_20261208__pubchem_restore_targets
+        description: "casmi26-control-stereo-production-20261208 / payload/sources/pubchem_restore_targets.parquet (1 files, 1,500,000 rows, 4 columns)"
+        meta:
+          dataset: casmi26-control-stereo-production-20261208
+          role: "provenance"
+          file_pattern: "datasets/develuse/casmi26-control-stereo-production-20261208/payload/sources/pubchem_restore_targets.parquet"
+          files: 1
+          rows: 1500000
+          n_columns: 4
+          in_safe_v3: false
+          key_levels: {"cid": ["cid"], "ik14_std": ["ik14"]}
+      - name: e5full_foldsafe__freshdev_panels_freshdev_p
+        description: "casmi26-e5full-foldsafe / casmi26-e5full-foldsafe/FRESHDEV_panels_FRESHDEV_p#.parquet (2 files, 420,727 rows, 97 columns)"
+        meta:
+          dataset: casmi26-e5full-foldsafe
+          role: "training panels"
+          file_pattern: "datasets/develuse/casmi26-e5full-foldsafe/FRESHDEV_panels_FRESHDEV_p0.parquet"
+          files: 2
+          rows: 420727
+          n_columns: 97
+          in_safe_v3: true
+          key_levels: {"query_id": ["_group", "mid"], "metric_key": ["key", "cand_key"]}
+      - name: e5full_foldsafe__r__p
+        description: "casmi26-e5full-foldsafe / casmi26-e5full-foldsafe/r#_p#.parquet (8 files, 3,083,746 rows, 97 columns)"
+        meta:
+          dataset: casmi26-e5full-foldsafe
+          role: "training panels"
+          file_pattern: "datasets/develuse/casmi26-e5full-foldsafe/r3_p00.parquet"
+          files: 8
+          rows: 3083746
+          n_columns: 97
+          in_safe_v3: true
+          key_levels: {"query_id": ["_group", "mid"], "metric_key": ["key", "cand_key"]}
+      - name: ensemble_assets__candidate_pairs
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/candidate_pairs.parquet (1 files, 32,139 rows, 21 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/candidate_pairs.parquet"
+          files: 1
+          rows: 32139
+          n_columns: 21
+          in_safe_v3: true
+          key_levels: {"query_id": ["molecule_id"], "metric_key": ["key"]}
+      - name: ensemble_assets__coconut_catalog
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/coconut_catalog.parquet (1 files, 479,689 rows, 5 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/coconut_catalog.parquet"
+          files: 1
+          rows: 479689
+          n_columns: 5
+          in_safe_v3: true
+          key_levels: {}
+      - name: ensemble_assets__parity_fixture
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/parity_fixture.parquet (1 files, 8 rows, 7 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/parity_fixture.parquet"
+          files: 1
+          rows: 8
+          n_columns: 7
+          in_safe_v3: true
+          key_levels: {"spectrum_row_id": ["row_id"], "query_id": ["molecule_id"]}
+      - name: ensemble_assets__references
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/references.parquet (1 files, 120,000 rows, 9 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/references.parquet"
+          files: 1
+          rows: 120000
+          n_columns: 9
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["inchikey14"], "spectrum_row_id": ["row_id"]}
+      - name: ensemble_assets__training_candidate_catalog
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/training_candidate_catalog.parquet (1 files, 275,810 rows, 5 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/training_candidate_catalog.parquet"
+          files: 1
+          rows: 275810
+          n_columns: 5
+          in_safe_v3: true
+          key_levels: {}
+      - name: ensemble_assets__validation_manifest
+        description: "casmi26-ensemble-assets / casmi26-ensemble-assets/validation_manifest.parquet (1 files, 414 rows, 12 columns)"
+        meta:
+          dataset: casmi26-ensemble-assets
+          role: "candidate source + library"
+          file_pattern: "datasets/develuse/casmi26-ensemble-assets/validation_manifest.parquet"
+          files: 1
+          rows: 414
+          n_columns: 12
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["inchikey14"], "spectrum_row_id": ["row_id"], "query_id": ["molecule_id"]}
+      - name: fragment_ablation_and_audit__manifest
+        description: "casmi26-fragment-ablation-and-audit / fragment_ablation/manifest.parquet (1 files, 742 rows, 12 columns)"
+        meta:
+          dataset: casmi26-fragment-ablation-and-audit
+          role: "model (E5 PROD)"
+          file_pattern: "notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/manifest.parquet"
+          files: 1
+          rows: 742
+          n_columns: 12
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["inchikey14"], "spectrum_row_id": ["row_id"], "query_id": ["molecule_id"]}
+      - name: fragment_ablation_and_audit__pairs
+        description: "casmi26-fragment-ablation-and-audit / fragment_ablation/pairs.parquet (1 files, 59,709 rows, 29 columns)"
+        meta:
+          dataset: casmi26-fragment-ablation-and-audit
+          role: "model (E5 PROD)"
+          file_pattern: "notebooks/develuse/casmi26-fragment-ablation-and-audit/fragment_ablation/pairs.parquet"
+          files: 1
+          rows: 59709
+          n_columns: 29
+          in_safe_v3: true
+          key_levels: {"query_id": ["molecule_id"], "metric_key": ["key"]}
+      - name: library_asset__refs
+        description: "casmi26-library-asset / library/refs.parquet (1 files, 1,024,873 rows, 5 columns)"
+        meta:
+          dataset: casmi26-library-asset
+          role: "library features"
+          file_pattern: "notebooks/develuse/casmi26-library-asset/library/refs.parquet"
+          files: 1
+          rows: 1024873
+          n_columns: 5
+          in_safe_v3: true
+          key_levels: {"spectrum_row_id": ["row_id"], "ik14_std": ["inchikey14"]}
+      - name: library_asset_all__refs
+        description: "casmi26-library-asset-all / library_all/refs.parquet (1 files, 2,539,608 rows, 5 columns)"
+        meta:
+          dataset: casmi26-library-asset-all
+          role: "library features"
+          file_pattern: "notebooks/develuse/casmi26-library-asset-all/library_all/refs.parquet"
+          files: 1
+          rows: 2539608
+          n_columns: 5
+          in_safe_v3: true
+          key_levels: {"spectrum_row_id": ["row_id"], "ik14_std": ["inchikey14"]}
+      - name: m2_stereo_production_20261208__part_coconut
+        description: "casmi26-m2-stereo-production-20261208 / payload/data/chemical_structure/part-coconut-#.parquet (74 files, 704,457 rows, 20 columns)"
+        meta:
+          dataset: casmi26-m2-stereo-production-20261208
+          role: "identity (T1, stereo)"
+          file_pattern: "datasets/develuse/casmi26-m2-stereo-production-20261208/payload/data/chemical_structure/part-coconut-000000.parquet"
+          files: 74
+          rows: 704457
+          n_columns: 20
+          in_safe_v3: false
+          key_levels: {"query_id": ["molecule_id"], "structure_key (27)": ["full_inchikey"], "metric_key": ["metric_key"]}
+      - name: m2_stereo_production_20261208__part_pubchem
+        description: "casmi26-m2-stereo-production-20261208 / payload/data/chemical_structure/part-pubchem-#.parquet (150 files, 1,393,141 rows, 20 columns)"
+        meta:
+          dataset: casmi26-m2-stereo-production-20261208
+          role: "identity (T1, stereo)"
+          file_pattern: "datasets/develuse/casmi26-m2-stereo-production-20261208/payload/data/chemical_structure/part-pubchem-000000.parquet"
+          files: 150
+          rows: 1393141
+          n_columns: 20
+          in_safe_v3: false
+          key_levels: {"query_id": ["molecule_id"], "structure_key (27)": ["full_inchikey"], "metric_key": ["metric_key"]}
+      - name: m2_stereo_production_20261208__part_empty
+        description: "casmi26-m2-stereo-production-20261208 / payload/data/molecule_registry/part-empty.parquet (1 files, 0 rows, 6 columns)"
+        meta:
+          dataset: casmi26-m2-stereo-production-20261208
+          role: "identity (T1, stereo)"
+          file_pattern: "datasets/develuse/casmi26-m2-stereo-production-20261208/payload/data/molecule_registry/part-empty.parquet"
+          files: 1
+          rows: 0
+          n_columns: 6
+          in_safe_v3: false
+          key_levels: {"query_id": ["molecule_id"]}
+      - name: m2_stereo_production_20261208__part_coconut_x
+        description: "casmi26-m2-stereo-production-20261208 / payload/data/source_structure_map/part-coconut-#.parquet (74 files, 704,473 rows, 6 columns)"
+        meta:
+          dataset: casmi26-m2-stereo-production-20261208
+          role: "identity (T1, stereo)"
+          file_pattern: "datasets/develuse/casmi26-m2-stereo-production-20261208/payload/data/source_structure_map/part-coconut-000000.parquet"
+          files: 74
+          rows: 704473
+          n_columns: 6
+          in_safe_v3: false
+          key_levels: {}
+      - name: m2_stereo_production_20261208__part_pubchem_x
+        description: "casmi26-m2-stereo-production-20261208 / payload/data/source_structure_map/part-pubchem-#.parquet (150 files, 1,437,862 rows, 6 columns)"
+        meta:
+          dataset: casmi26-m2-stereo-production-20261208
+          role: "identity (T1, stereo)"
+          file_pattern: "datasets/develuse/casmi26-m2-stereo-production-20261208/payload/data/source_structure_map/part-pubchem-000000.parquet"
+          files: 150
+          rows: 1437862
+          n_columns: 6
+          in_safe_v3: false
+          key_levels: {}
+      - name: m3_stereo_production_20261208__part_coconut
+        description: "casmi26-m3-stereo-production-20261208 / payload/data/fingerprints_sparse/part-coconut-#.parquet (74 files, 1,408,914 rows, 7 columns)"
+        meta:
+          dataset: casmi26-m3-stereo-production-20261208
+          role: "feature (fingerprints)"
+          file_pattern: "datasets/develuse/casmi26-m3-stereo-production-20261208/payload/data/fingerprints_sparse/part-coconut-000000.parquet"
+          files: 74
+          rows: 1408914
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: m3_stereo_production_20261208__part_pubchem
+        description: "casmi26-m3-stereo-production-20261208 / payload/data/fingerprints_sparse/part-pubchem-#.parquet (150 files, 2,786,282 rows, 7 columns)"
+        meta:
+          dataset: casmi26-m3-stereo-production-20261208
+          role: "feature (fingerprints)"
+          file_pattern: "datasets/develuse/casmi26-m3-stereo-production-20261208/payload/data/fingerprints_sparse/part-pubchem-000000.parquet"
+          files: 150
+          rows: 2786282
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: m4_stereo_production_20261208__part_coconut
+        description: "casmi26-m4-stereo-production-20261208 / payload/data/taxonomy_features/part-coconut-#.parquet (74 files, 3,640,733 rows, 9 columns)"
+        meta:
+          dataset: casmi26-m4-stereo-production-20261208
+          role: "feature (taxonomy)"
+          file_pattern: "datasets/develuse/casmi26-m4-stereo-production-20261208/payload/data/taxonomy_features/part-coconut-000000.parquet"
+          files: 74
+          rows: 3640733
+          n_columns: 9
+          in_safe_v3: false
+          key_levels: {}
+      - name: m4_stereo_production_20261208__part_pubchem
+        description: "casmi26-m4-stereo-production-20261208 / payload/data/taxonomy_features/part-pubchem-#.parquet (150 files, 0 rows, 9 columns)"
+        meta:
+          dataset: casmi26-m4-stereo-production-20261208
+          role: "feature (taxonomy)"
+          file_pattern: "datasets/develuse/casmi26-m4-stereo-production-20261208/payload/data/taxonomy_features/part-pubchem-000000.parquet"
+          files: 150
+          rows: 0
+          n_columns: 9
+          in_safe_v3: false
+          key_levels: {}
+      - name: m4_stereo_production_20261208__part_registry
+        description: "casmi26-m4-stereo-production-20261208 / payload/data/taxonomy_registry/part-registry.parquet (1 files, 2,260 rows, 7 columns)"
+        meta:
+          dataset: casmi26-m4-stereo-production-20261208
+          role: "feature (taxonomy)"
+          file_pattern: "datasets/develuse/casmi26-m4-stereo-production-20261208/payload/data/taxonomy_registry/part-registry.parquet"
+          files: 1
+          rows: 2260
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {}
+      - name: mass_factory_stereo_pilot__query_candidates
+        description: "casmi26-mass-factory-stereo-pilot / casmi26-mass-factory-stereo-pilot/query_candidates.parquet (1 files, 16 rows, 7 columns)"
+        meta:
+          dataset: casmi26-mass-factory-stereo-pilot
+          role: "pilot"
+          file_pattern: "datasets/develuse/casmi26-mass-factory-stereo-pilot/query_candidates.parquet"
+          files: 1
+          rows: 16
+          n_columns: 7
+          in_safe_v3: false
+          key_levels: {"query_id": ["query_id"], "spectrum_row_id": ["source_row_id"], "representation_key": ["representation_key"]}
+      - name: mass_factory_stereo_pilot__query_hypotheses
+        description: "casmi26-mass-factory-stereo-pilot / casmi26-mass-factory-stereo-pilot/query_hypotheses.parquet (1 files, 26 rows, 3 columns)"
+        meta:
+          dataset: casmi26-mass-factory-stereo-pilot
+          role: "pilot"
+          file_pattern: "datasets/develuse/casmi26-mass-factory-stereo-pilot/query_hypotheses.parquet"
+          files: 1
+          rows: 26
+          n_columns: 3
+          in_safe_v3: false
+          key_levels: {"query_id": ["query_id"]}
+      - name: mass_factory_stereo_pilot__structures
+        description: "casmi26-mass-factory-stereo-pilot / casmi26-mass-factory-stereo-pilot/structures-#.parquet (40 files, 10,000 rows, 27 columns)"
+        meta:
+          dataset: casmi26-mass-factory-stereo-pilot
+          role: "pilot"
+          file_pattern: "datasets/develuse/casmi26-mass-factory-stereo-pilot/structures-00000.parquet"
+          files: 40
+          rows: 10000
+          n_columns: 27
+          in_safe_v3: false
+          key_levels: {"spectrum_row_id": ["source_row_id"], "representation_key": ["representation_key"], "structure_key (27)": ["structure_key"], "metric_key": ["metric_key"]}
+      - name: np_expansion_full__np_expansion
+        description: "casmi26-np-expansion-full / out/np_expansion_#.parquet (20 files, 2,764,724 rows, 6 columns)"
+        meta:
+          dataset: casmi26-np-expansion-full
+          role: "candidate source"
+          file_pattern: "notebooks/develuse/casmi26-np-expansion-full/out/np_expansion_0000.parquet"
+          files: 20
+          rows: 2764724
+          n_columns: 6
+          in_safe_v3: true
+          key_levels: {}
+      - name: own_prior_fast__own_pool_popularity
+        description: "casmi26-own-prior-fast / out/own_pool_popularity.parquet (1 files, 754,296 rows, 16 columns)"
+        meta:
+          dataset: casmi26-own-prior-fast
+          role: "feature (prior)"
+          file_pattern: "notebooks/develuse/casmi26-own-prior-fast/out/own_pool_popularity.parquet"
+          files: 1
+          rows: 754296
+          n_columns: 16
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["std_ik14", "inchikey14"], "metric_key": ["metric_key"], "cid": ["pubchem_cid"]}
+      - name: own_pubchem__own_pool_popularity
+        description: "casmi26-own-pubchem / out/own_pool_popularity.parquet (1 files, 754,296 rows, 17 columns)"
+        meta:
+          dataset: casmi26-own-pubchem
+          role: "candidate source (T1)"
+          file_pattern: "notebooks/develuse/casmi26-own-pubchem/out/own_pool_popularity.parquet"
+          files: 1
+          rows: 754296
+          n_columns: 17
+          in_safe_v3: true
+          key_levels: {"metric_key": ["metric_key"], "ik14_std": ["std_ik14", "inchikey14"], "cid": ["pubchem_cid"]}
+      - name: own_pubchem__pubchem_own
+        description: "casmi26-own-pubchem / out/pubchem_own_#.parquet (39 files, 102,780,720 rows, 14 columns)"
+        meta:
+          dataset: casmi26-own-pubchem
+          role: "candidate source (T1)"
+          file_pattern: "notebooks/develuse/casmi26-own-pubchem/out/pubchem_own_0050.parquet"
+          files: 39
+          rows: 102780720
+          n_columns: 14
+          in_safe_v3: true
+          key_levels: {"cid": ["cid"], "ik14_std": ["ik14"]}
+      - name: quantized_np_library__meta
+        description: "casmi26-quantized-np-library / out/meta.parquet (1 files, 478,914 rows, 2 columns)"
+        meta:
+          dataset: casmi26-quantized-np-library
+          role: "feature (BIO5)"
+          file_pattern: "notebooks/develuse/casmi26-quantized-np-library/out/meta.parquet"
+          files: 1
+          rows: 478914
+          n_columns: 2
+          in_safe_v3: true
+          key_levels: {"ik14_std": ["ik14"]}
+      - name: v30_rich_readiness__candidates
+        description: "casmi26-v30-rich-readiness / casmi26-v30-rich-readiness/candidates.parquet (1 files, 35,096 rows, 79 columns)"
+        meta:
+          dataset: casmi26-v30-rich-readiness
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-v30-rich-readiness/candidates.parquet"
+          files: 1
+          rows: 35096
+          n_columns: 79
+          in_safe_v3: false
+          key_levels: {"query_id": ["mid", "gid"], "metric_key": ["key", "cand_key"]}
+      - name: v30_rich_readiness__queries
+        description: "casmi26-v30-rich-readiness / casmi26-v30-rich-readiness/queries.parquet (1 files, 26 rows, 19 columns)"
+        meta:
+          dataset: casmi26-v30-rich-readiness
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-v30-rich-readiness/queries.parquet"
+          files: 1
+          rows: 26
+          n_columns: 19
+          in_safe_v3: false
+          key_levels: {"query_id": ["mid"], "spectrum_row_id": ["spectrum_row_id"]}
+      - name: v30_rich_readiness__queries_labels
+        description: "casmi26-v30-rich-readiness / casmi26-v30-rich-readiness/queries.labels.parquet (1 files, 26 rows, 6 columns)"
+        meta:
+          dataset: casmi26-v30-rich-readiness
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-v30-rich-readiness/queries.labels.parquet"
+          files: 1
+          rows: 26
+          n_columns: 6
+          in_safe_v3: false
+          key_levels: {"query_id": ["mid"], "spectrum_row_id": ["spectrum_row_id"], "structure_key (27)": ["inchikey"], "ik14_std": ["inchikey14"]}
+      - name: v30_rich_readiness__source_annotation_candidates
+        description: "casmi26-v30-rich-readiness / casmi26-v30-rich-readiness/source_annotation_candidates.parquet (1 files, 64 rows, 6 columns)"
+        meta:
+          dataset: casmi26-v30-rich-readiness
+          role: "evaluation fixture"
+          file_pattern: "datasets/develuse/casmi26-v30-rich-readiness/source_annotation_candidates.parquet"
+          files: 1
+          rows: 64
+          n_columns: 6
+          in_safe_v3: false
+          key_levels: {}
+      - name: competition__test
+        description: "competition / /test.parquet (1 files, 1,213 rows, 12 columns)"
+        meta:
+          dataset: competition
+          role: "host data"
+          file_pattern: "competitions/enveda-CASMI26-molecule-id-mass-spectra/test.parquet"
+          files: 1
+          rows: 1213
+          n_columns: 12
+          in_safe_v3: true
+          key_levels: {"query_id": ["molecule_id"], "spectrum_row_id": ["spectrum_id"]}
+      - name: competition__train
+        description: "competition / /train.parquet (1 files, 2,539,608 rows, 18 columns)"
+        meta:
+          dataset: competition
+          role: "host data"
+          file_pattern: "competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet"
+          files: 1
+          rows: 2539608
+          n_columns: 18
+          in_safe_v3: true
+          key_levels: {"structure_key (27)": ["inchikey"], "ik14_std": ["inchikey14"]}
