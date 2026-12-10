@@ -26,11 +26,28 @@ Bronnen: de officiële databeschrijving van Kaggle en een eigen meting op train.
 | steroïde / terpenoïde / oligosacharide | 18,5% / 9,0% / 4,7% | 0% / 0% / 0% |
 | gehalogeneerd / N-heterocyclisch | 3,8% / 7,1% | 30,6% / 28,5% |
 
-**Conclusie: de verborgen test volgt het recept van np-examples, niet dat van enveda-180.**
-- De publiek/privé-splitsing (ongeveer 34/66) is een willekeurige verdeling van dezelfde circa 400 moleculen. Het privé-deel
-  heeft dus dezelfde samenstelling, op enkele procentpunten na.
-- De kans dat het privé-deel vooral uit enveda-180-stoffen bestaat, schat ik op minder dan 5%.
-- De kans dat het op hetzelfde timsTOF-platform is gemeten, is vrijwel 100%.
+**Conclusie (aangescherpt na review)**
+
+- **Verwerking.** De verborgen test is verwerkt volgens het testrecept van de host. Dat recept zie je ook terug in
+  np-examples, maar niet in de enveda-180-spectra van de training.
+  - Adducten, de knip op precursor + 2 Da en de minimale base peak zijn filters die de host op de test toepast. Een
+    enveda-180-stof die door dat recept gaat, voldoet er net zo goed aan.
+  - De pijplijn van enveda-180 richt zich ook op [M-H2O+H]+, [M-H4O2+H]+ (= [M-2H2O+H]+) en [M-H2O-H]-. Toch bevat de
+    Zenodo-release geen H2O-verliesadducten. Dat is zwak bewijs.
+  - De rijen 1–4 van de tabel zeggen dus iets over de verwerking, niet over de herkomst van de stoffen. De chemische rijen
+    vergelijken np-examples met enveda-180, niet de test met enveda-180.
+- **Herkomst: direct bewijs.**
+  1. De host geeft massa's tot 1.159 Da op, terwijl enveda-180 bij 499 Da ophoudt. Een deel van de test is dus zeker geen
+     enveda-180.
+  2. De host noemt een focus op natuurstoffen en daarop lijkende stoffen.
+  3. Sinds de Zenodo-release (mei 2026) heeft elke enveda-180-stof publieke spectra. Zo'n stof zou klasse 1 zijn, met spectra
+     van hetzelfde platform in train.
+- **Wat de traindata niet kan laten zien.** Het aandeel enveda-180 in de test is uit train niet te meten.
+- **Mijn oordeel, geen berekend getal.**
+  - Bij een standaard willekeurige publiek/privé-splitsing (circa 34/66) van dezelfde circa 400 moleculen heeft het privé-deel
+    dezelfde samenstelling als het publieke deel.
+  - Dat het privé-deel vooral uit enveda-180-stoffen bestaat, acht ik onwaarschijnlijk: minder dan 5%.
+  - Hetzelfde timsTOF-platform staat vast; de host zegt dat zelf.
 
 ## 2. Bewijsbaar uitsluitbaar met de traindata alleen: invarianten van de labelpijplijn
 
@@ -42,6 +59,15 @@ Bronnen: de officiële databeschrijving van Kaggle en een eigen meting op train.
 
 - De juiste kandidaat is in **0 van de 3.341** R3-gevallen G01 of meercomponentig.
 - De host vermeldt [M]+ niet als testadduct, dus een permanent kation kan geen testlabel zijn.
+- **Wat "bewijsbaar" hier betekent.** Het is een invariant van de traininglabels, samen met de verklaring van de host dat de
+  labels op dezelfde manier met RDKit zijn gestandaardiseerd.
+- **De officiële metric.** `metric_key` (src/fragment_inference.py; AGENTS.md) verwijdert stereochemie, canonicaliseert
+  tautomeren en neemt dan de IK14. Een grootste-fragment- of neutralisatiestap zit er niet in.
+  - Een mengsel-SMILES krijgt daardoor een andere IK14 dan elk molecuul uit één component. Het kan dus nooit scoren:
+    weglaten is veilig.
+  - Een carboxylaat of ammoniumion deelt de IK14 met de neutrale vorm, omdat de protonering buiten het eerste InChIKey-blok
+    valt. Voor geladen kandidaten is de juiste actie neutraliseren en dedupliceren, niet weglaten.
+- **Basis van de meting.** Gemeten op de rank_e5-volgorde, niet op de V39ag-volgorde die in het notebook draait.
 
 **Gemeten effect van weglaten (base = rank_e5, bootstrap over identiteiten):**
 
@@ -92,10 +118,14 @@ Good-Turing missing mass, oftewel de kans dat een nieuwe testachtige structuur i
 
 ## 5. Gevolgen
 
-1. **Filter in het notebook** (meercomponentig en geladen). De winst is klein en er is geen verliezer. Er geldt een freeze,
-   dus dit vraagt een besluit van de eigenaar.
-2. **Validatie herwegen** naar het testachtige categorieprofiel (poststratificatie op np-examples). R3 bevat 0 timsTOF-spectra
-   en heeft een andere categoriemix.
+1. **Filter in het notebook.**
+   - Meercomponentige kandidaten weglaten; geladen kandidaten neutraliseren en dedupliceren op de metric-sleutel.
+   - De winst is klein en er is geen verliezer.
+   - Er geldt een freeze, dus dit vraagt een besluit van de eigenaar.
+2. **Herwegen naar het testachtige categorieprofiel alleen beschrijvend.**
+   - De np-examples zijn allemaal klasse 1, dus het profiel dekt klasse 2 en 3 niet.
+   - Achteraf herwegen om de drempel van +0,030 te halen is een forking path en telt niet als gate.
+   - R3 bevat 0 timsTOF-spectra en heeft een andere categoriemix.
 3. **Referentiespectra harmoniseren** met het testrecept: pieken boven precursor + 2 Da knippen en base peak < 1.000 laten
    vallen. Bij enveda-180 heeft 24,5% van de spectra zulke pieken.
 4. **Extra features.** Niet bouwen op de chemie van enveda-180, want dat is de verkeerde populatie. Wel bouwen op het
