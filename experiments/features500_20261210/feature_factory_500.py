@@ -281,7 +281,10 @@ def mrr25(scores, labels, groups):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--frame', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
-    ap.add_argument('--workers', type=int, default=48); ap.add_argument('--no-cv', action='store_true'); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--workers', type=int, default=48); ap.add_argument('--no-cv', action='store_true'); ap.add_argument('--no-screen', action='store_true')
+    ap.add_argument('--drop-regex', default='', help='drop base and new features whose name matches (e.g. simulation artefacts: expansion|coconut|nat)')
+    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    import re; DROP = re.compile(a.drop_regex) if a.drop_regex else None
     e5 = pl.read_parquet(a.frame / 'e5_dump.parquet'); spec = pl.read_parquet(a.frame / 'dev_test.parquet')
     smiles = e5['cand_smiles'].unique().drop_nulls().to_list(); log(stage='inputs', rows=e5.height, smiles=len(smiles))
     st = struct_table(smiles, a.workers); log(stage='rdkit', rows=st.height)
@@ -292,7 +295,7 @@ def main():
     views = pl.read_parquet(a.frame / 'views.parquet').select(pl.col('_group').alias('molecule_id'), 'fold', 'cls')
     D = F.join(lab, on=['molecule_id', 'cand_key'], how='left').with_columns(pl.col('label').fill_null(0)).join(views, on='molecule_id', how='left')
     D = D.filter(pl.col('fold').is_not_null()).sort('molecule_id')
-    names = [c['name'] for c in cat]
+    names = [c['name'] for c in cat if not (DROP and DROP.search(c['name']))]
     # univariate screen
     pos_views = D.group_by('molecule_id').agg(pl.col('label').max().alias('has')).filter(pl.col('has') > 0)['molecule_id']
     U = D.filter(pl.col('molecule_id').is_in(pos_views))
@@ -302,7 +305,7 @@ def main():
     W = tru.join(lead, on='molecule_id').join(pct.rename({n: n + '__pct' for n in names}), on='molecule_id')
     tr, te = W.filter(pl.col('fold') <= 2), W.filter(pl.col('fold') >= 3)
     rows = []
-    for c in cat:
+    for c in ([] if a.no_screen else [c for c in cat if c['name'] in set(names)]):
         n = c['name']
         def stats(X, sign):
             wrong = X.filter(pl.col('lead_is_truth') == 0)
@@ -315,12 +318,15 @@ def main():
         f_tr, p_tr = (f_p, p_p) if sign > 0 else (f_n, p_n); f_te, p_te = stats(te, sign)
         rows.append({**c, 'direction': '+' if sign > 0 else '-', 'pct_train': p_tr, 'pct_test': p_te, 'flip_train': f_tr, 'flip_test': f_te,
                      'nonnull': float(D.select(pl.col(n).is_not_null().mean()).item()), 'nonzero': float(D.select((pl.col(n).fill_null(0) != 0).mean()).item())})
-    S = pl.from_dicts(rows).sort('flip_test', descending=True, nulls_last=True); S.write_csv(a.out / 'screen_500.csv')
+    S = pl.from_dicts(rows).sort('flip_test', descending=True, nulls_last=True) if rows else pl.DataFrame({'name': [], 'family': [], 'order': [], 'direction': [], 'pct_test': [], 'flip_test': [], 'flip_train': []})
+    if rows:
+        S.write_csv(a.out / 'screen_500.csv')
     log(stage='screen', views_train=tr.height, views_test=te.height, wrong_lead_test=te.filter(pl.col('lead_is_truth') == 0).height)
     res = {'univariate_top20': S.head(20).select('name', 'family', 'order', 'direction', 'pct_test', 'flip_test', 'flip_train').to_dicts()}
     if not a.no_cv:
         import lightgbm as lgb
         base = [c for c in e5.columns if c not in ('molecule_id', 'cand_key', 'cand_smiles', 'output_smiles', 'ci') and e5[c].dtype.is_numeric()] + ['expansion']
+        base = [c for c in base if not (DROP and DROP.search(c))]; res['n_base'] = len(base); res['n_new'] = len(names); res['drop_regex'] = a.drop_regex
         D2 = D.with_columns(pl.col('expansion').cast(pl.Float32))
         cv = []
         for k in range(5):
