@@ -47,21 +47,18 @@ def groups_of(q):
 
 
 def zq(s, starts, ends):
-    out = np.empty_like(s, dtype=np.float64)
-    for a, b in zip(starts, ends):
-        x = s[a:b]; out[a:b] = (x - x.mean()) / (x.std() + 1e-9)
-    return out
+    """per-query z-score, vectorised (segments [starts[i], ends[i]) are contiguous and cover the array)."""
+    s = np.asarray(s, dtype=np.float64); n = ends - starts
+    m = np.add.reduceat(s, starts) / n; v = np.add.reduceat(s * s, starts) / n - m * m
+    return (s - np.repeat(m, n)) / (np.sqrt(np.maximum(np.repeat(v, n), 0.0)) + 1e-9)
 
 
 def rr_per_query(s, y, starts, ends):
-    rr = np.zeros(len(starts))
-    for i, (a, b) in enumerate(zip(starts, ends)):
-        yy = y[a:b]
-        if yy.max() <= 0:
-            continue
-        t = s[a:b][yy > 0].max(); r = int((s[a:b] > t).sum()) + 1
-        rr[i] = 1.0 / r if r <= 25 else 0.0
-    return rr
+    """reciprocal rank (<=25, else 0) of the best-scored truth per query, vectorised; rank = 1 + #(score > truth score)."""
+    s = np.asarray(s, dtype=np.float64); n = ends - starts
+    t = np.maximum.reduceat(np.where(np.asarray(y) > 0, s, -np.inf), starts)
+    r = 1 + np.add.reduceat((s > np.repeat(t, n)).astype(np.int64), starts)
+    return np.where(np.isfinite(t) & (r <= 25), 1.0 / r, 0.0)
 
 
 def fit_predict(Xtr, ytr, qtr, Xte, params, device):

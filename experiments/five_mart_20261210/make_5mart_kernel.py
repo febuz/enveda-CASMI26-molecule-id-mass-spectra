@@ -29,11 +29,14 @@ def closure(registry, refs):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--notebook', type=Path, required=True); ap.add_argument('--profile', choices=['safe', 'riskon'], required=True)
-    ap.add_argument('--e6-dataset', required=True); ap.add_argument('--e6-evidence', required=True); ap.add_argument('--out', type=Path, required=True); a = ap.parse_args()
+    ap.add_argument('--e6-dataset', required=True); ap.add_argument('--e6-evidence', required=True); ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--gpu', action='store_true', help='GPU kernel (default CPU while the weekly GPU quota is exhausted)'); a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     slug = 'finalist-1-safe-5mart' if a.profile == 'safe' else 'finalist-2-riskon-5mart'; title = 'Finalist-1-Safe-5mart' if a.profile == 'safe' else 'Finalist-2-RiskOn-5mart'
     md = json.load(open(MAX_DIR / 'kernel-metadata.json'))
     md.update({'id': f'develuse/{slug}', 'title': title, 'code_file': f'{slug}.ipynb'})
+    if not a.gpu:   # Kaggle weekly GPU quota (45 h) reached 10-12 05:27Z: CPU kernel; notebook has CPU fallbacks (8b, E6 xgboost-cpu)
+        md['enable_gpu'] = False; md.pop('machine_shape', None); md['keywords'] = [k for k in md.get('keywords', []) if k != 'gpu']
     md['dataset_sources'] = sorted(set(md['dataset_sources']) | {'develuse/casmi26-catalog-fp-20261207', 'develuse/casmi26-tb-scorer-ltims', a.e6_dataset})
     reg = json.load(open(MAX_DIR / 'source_registry.json'))
     tb_all = {}
@@ -54,7 +57,7 @@ def main():
     (a.out / 'kernel-metadata.json').write_text(json.dumps(md, indent=2) + '\n'); (a.out / 'source_registry.json').write_text(json.dumps(reg, indent=2) + '\n')
     nbj = json.loads((a.out / f'{slug}.ipynb').read_text())
     bm = json.load(open(MAX_DIR / 'build_manifest.json'))
-    bm.update({'candidate': title, 'kernel': md['id'], 'notebook_sha256': hashlib.sha256((a.out / f'{slug}.ipynb').read_bytes()).hexdigest(), 'cell_count': len(nbj['cells']),
+    bm.update({'enable_gpu': bool(a.gpu), 'candidate': title, 'kernel': md['id'], 'notebook_sha256': hashlib.sha256((a.out / f'{slug}.ipynb').read_bytes()).hexdigest(), 'cell_count': len(nbj['cells']),
                'code_cells': sum(c['cell_type'] == 'code' for c in nbj['cells']), 'markdown_cells': sum(c['cell_type'] == 'markdown' for c in nbj['cells']),
                'registry_sha256': hashlib.sha256((a.out / 'source_registry.json').read_bytes()).hexdigest(), 'policy_profile': 'SAFE_COMPLIANT' if a.profile == 'safe' else 'RISK_ON_MAX',
                'changes': ['5mart: Safe-Max + catalog-fp channel (catalog_vt, K 1700) + PubChem K1500 with window sidecar + E6 stage (feature factory + own xgboost) + ltims (shared fps) + hub',

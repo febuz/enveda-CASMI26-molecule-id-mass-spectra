@@ -18,11 +18,27 @@ from e6_crossfit import groups_of, log, rr_per_query, zq
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--frame-dir', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
-    ap.add_argument('--trials', type=int, default=24); ap.add_argument('--nthread', type=int, default=8); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    ap.add_argument('--trials', type=int, default=24); ap.add_argument('--nthread', type=int, default=8)
+    ap.add_argument('--storage', default=None, help='shared Optuna storage (sqlite) so several GPUs tune one study')
+    ap.add_argument('--study', default='e6'); ap.add_argument('--role', choices=['main', 'worker'], default='main'); ap.add_argument('--total-trials', type=int, default=0)
+    a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
     import optuna, xgboost as xgb, cupy as cp
     feats = json.loads((a.frame_dir / 'e6_frame_features.json').read_text())['features']
-    D = pl.read_parquet(a.frame_dir / 'e6_frame.parquet').sort('molecule_id'); log(stage='frame', rows=D.height, features=len(feats))
-    X = cp.asarray(D.select(feats).to_numpy().astype(np.float32)); y = D['label'].to_numpy().astype(np.float32)   # whole matrix resident on the GPU
+    import pyarrow.parquet as pq
+    D = pl.read_parquet(a.frame_dir / 'e6_frame.parquet', columns=['molecule_id', 'cand_key', 'cohort', 'fold', 'cls', 'key', 'label', '_e5'])
+    assert D['molecule_id'].is_sorted(), 'frame must be sorted by molecule_id (e6_h2o.py writes it sorted)'
+    cache = a.frame_dir / 'e6_X_f32.npy'
+    if cache.exists():   # one host->GPU copy from a contiguous float32 cache
+        X = cp.asarray(np.load(cache, mmap_mode='r'))
+    else:
+        tab = pq.read_table(a.frame_dir / 'e6_frame.parquet', columns=feats); X = cp.empty((tab.num_rows, len(feats)), dtype=cp.float32, order='F')
+        for j, c in enumerate(feats):   # column-wise host->GPU copy: no wide host matrix, the GPU holds the only full copy
+            X[:, j] = cp.asarray(tab.column(c).to_numpy(zero_copy_only=False).astype(np.float32))
+        del tab; X = cp.ascontiguousarray(X)
+        if a.role == 'main':
+            tmp = cache.with_suffix('.tmp.npy'); np.save(tmp, cp.asnumpy(X)); tmp.rename(cache)
+    log(stage='frame', rows=D.height, features=len(feats))
+    y = D['label'].to_numpy().astype(np.float32)   # whole matrix resident on the GPU
     y_g = cp.asarray(y); log(stage='gpu_matrix', gb=round(X.nbytes / 1e9, 2))
     q = D['molecule_id'].to_numpy(); qc = np.unique(q, return_inverse=True)[1].astype(np.int64); fold = D['fold'].to_numpy(); coh = D['cohort'].to_numpy()
     e5 = D['_e5'].to_numpy().astype(np.float64); starts, ends = groups_of(qc)
@@ -59,7 +75,12 @@ def main():
                 best = (g, float(alpha))
         t.set_user_attr('alpha', best[1]); log(stage='trial', n=t.number, gain=round(best[0], 4), alpha=best[1], params=params)
         return best[0]
-    st = optuna.create_study(direction='maximize', sampler=optuna.samplers.TPESampler(seed=20261210)); st.optimize(objective, n_trials=a.trials)
+    st = optuna.create_study(direction='maximize', sampler=optuna.samplers.TPESampler(seed=20261210 + (a.role == 'worker')), storage=a.storage, study_name=a.study, load_if_exists=True)
+    st.optimize(objective, n_trials=a.trials)
+    if a.role == 'worker':
+        log(stage='worker_done', trials=len(st.trials)); return
+    while a.total_trials and len([t for t in st.trials if t.state.is_finished()]) < a.total_trials:
+        time.sleep(30)
     bp = dict(st.best_params); alpha = st.best_trial.user_attrs['alpha']; log(stage='tuned', best=bp, alpha=alpha, train_gain=round(st.best_value, 4))
     oof = cv(bp, np.ones(len(starts), bool)); rr = blend_rr(oof, alpha); rr6 = rr_per_query(np.where(np.isnan(oof), -1e9, oof), y, starts, ends)
     rng = np.random.default_rng(20261210); res = {'engine': 'native xgboost rank:ndcg on GPU (cached frame)', 'alpha': alpha, 'params': bp, 'features': len(feats), 'cohorts': {}}
