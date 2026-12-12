@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Copies the case index from the working folder into this directory, without anything that holds spectra or answers per case.
+Usage: python3 tools/casusindex/kopieer.py [working folder]   Writes MANIFEST.json: what is here, and what stayed behind (name, size, sha256)."""
+import base64, gzip, hashlib, json, re, shutil, sys
+from pathlib import Path
+DOEL = Path(__file__).resolve().parent; BRON = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home()/'outputs/CASMI26/output/pdf/casmi26_455_extra_20261209')
+MEE = ['00_index.html', 'testcases15k/*.js', 'testcases15k/*.css', 'testcases15k/*.mjs', 'testcases15k/bouw/*.py', 'testcases15k/bouw/*.sh', 'testcases15k/bouw/*.mjs', 'testcases15k/bouw/*.js', 'testcases15k/kennis/*.js']
+NIET = {'testcases15k/kennis/moleculen.js': 'kandidaten, trainingsburen en het juiste antwoord per geval'}
+REDEN = [(r'^testcases15k/data/', 'spectra, kandidaten en antwoorden per geval'), (r'\.pdf$', 'rapport per geval uit de trainingsdata'), (r'^klasse_|^audit/', 'rapport per geval uit de trainingsdata')]
+KENNIS = [('lightrag_ingest.py', 'lightrag_ingest.py'), ('aanvulling.py', 'aanvulling.py'), ('kennisbewijs.json', 'kennisbewijs.json'), ('mol_graaf.py', 'mol_graaf.py'), ('maak_datasets.py', 'maak_datasets.py'), ('toets20.mjs', 'toets20.mjs'), ('vragen20.json', 'vragen20.json')]+[(f'arm_20261212/{x}', f'arm_20261212/{x}') for x in ('PREREG_KENNISGRAAF_ARM_20261212.md', 'kg_arm.py', 'toets_top.py', 'draai.sh', 'bevriezing.sha256', 'diagnose.py', 'diag2.py', 'RESULTAAT_KENNISGRAAF_ARM_20261212.md', 'uitslag/K.json', 'uitslag/K_diagnose.json')]
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+WOORD = {'SCORESCHATTING', 'BENCHMARKPOORT', 'PYTHONHASHSEED', 'PUBLICATIEPLAN'}
+def maskeer(f):
+    """Replaces InChIKey14 values quoted in report text (some are training identities) inside the packed graph file."""
+    t = f.read_text(); n = 0
+    def een(m):
+        nonlocal n
+        a = gzip.decompress(base64.b64decode(m[0])).decode(); b = re.sub(r'\b[A-Z]{14}\b', lambda x: x[0] if x[0] in WOORD else '[sleutel]', a); k = b.count('[sleutel]')-a.count('[sleutel]'); n += k
+        return base64.b64encode(gzip.compress(b.encode(), 9, mtime=0)).decode() if k else m[0]
+    t = re.sub(r'H4sI[A-Za-z0-9+/=]{40,}', een, t)
+    if n: f.write_text(t)
+    return n
+def main():
+    mee = sorted({f for p in MEE for f in BRON.glob(p) if str(f.relative_to(BRON)) not in NIET}); hier = []
+    for d in ('testcases15k', 'kennisgraaf'): shutil.rmtree(DOEL/d, ignore_errors=True)
+    for f in mee: r = f.relative_to(BRON); q = DOEL/r; q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, q); hier.append([str(r), f.stat().st_size, sha(f)])
+    for a, b in KENNIS:
+        f = Path.home()/'Kaggle/CASMI/kennisgraaf'/a
+        if f.exists(): q = DOEL/'kennisgraaf'/b; q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, q); hier.append([f'kennisgraaf/{b}', f.stat().st_size, sha(f)])
+    f = DOEL/'00_index.html'; t = f.read_text(); n = t.count('<tr data-team='); t, k = re.subn(r'(<tbody id="rijen455">).*?(</tbody>)', lambda m: m[1]+f'<tr><td colspan="8">Niet in deze kopie: {n} gevallen uit de trainingsdata, met hun PDF-rapporten.</td></tr>'+m[2], t, flags=re.S); assert k == 1 and '<tr data-team=' not in t; f.write_text(t)
+    hier[[x[0] for x in hier].index('00_index.html')][1:] = [f.stat().st_size, sha(f)]
+    gemaskeerd = []
+    for x in hier:
+        if x[0].startswith('testcases15k/kennis/') and (k := maskeer(DOEL/x[0])): x[1:] = [(DOEL/x[0]).stat().st_size, sha(DOEL/x[0])]; gemaskeerd.append([x[0], k])
+    weg = [['00_index.html: tabel rijen455', n, '', 'identiteiten uit de trainingsdata']]
+    for f in sorted(x for x in BRON.rglob('*') if x.is_file() and x not in mee and '__pycache__' not in x.parts and x.name != '.DS_Store'):
+        r = str(f.relative_to(BRON)); weg.append([r, f.stat().st_size, sha(f), NIET.get(r) or next((t for p, t in REDEN if re.search(p, r)), 'niet nodig voor de pagina')])
+    (DOEL/'MANIFEST.json').write_text(json.dumps({'hier': hier, 'gemaskeerde sleutels': gemaskeerd, 'achtergebleven': weg}, indent=0, ensure_ascii=False)+'\n'); print(len(hier), 'bestanden gekopieerd;', len(weg), 'achtergebleven,', round(sum(x[1] for x in weg if x[2])/1e6, 1), 'MB')
+if __name__ == '__main__': main()
