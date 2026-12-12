@@ -93,3 +93,66 @@ Z3 wordt met dezelfde drie standen gemeten (slot, vrij, route). De poorten G1, G
 **Keuze tussen de standen.** Van de standen die G1, G2 en G3 halen, wint de hoogste som van U-OOF (gewicht 0,5) en R3DEV (gewicht 0,5). Bij een verschil kleiner dan 0,003 gaat de voorkeur naar route, dan slot, dan vrij. De keuze wordt gemaakt op shards 00–34 en R3DEV, dus vóór het lezen van U-vast.
 
 **Vergelijking met wat er nu draait.** Het verslag geeft ook het verschil van de gekozen stand met de beste huidige lijst (V39cp of V39cq), omdat dat de winst is die een nieuwe versie echt oplevert.
+
+# Amendement A3 (12-12-2026, 11:26Z, vóór elke Z4-uitslag op meer dan shard 00)
+
+**Al gezien vóór dit amendement**, op shards 00–20 (2.119 moleculen): E5 0,6777; V39cp 0,648; V39cq 0,6737; L2-tims out-of-fold alleen 0,4932; vaste menging E5 + 0,5·L2 0,7224 (z-scores per molecuul). Van Z4 is nog niets gezien.
+
+**Waarom L2 terugkomt in de meting.** De eigenaar haalde L2 op 10-12 uit Track A, omdat het niets toevoegde. Die meting was op R3DEV, zonder timsTOF-spectra, en plaats 1 lag toen vast op E5. Set U is timsTOF, en voor elk molecuul bestaat een foldmodel dat het nooit zag. Dit amendement is alleen een meting. Een notebook met L2 wordt pas ingediend na een besluit van de eigenaar.
+
+**Nieuwe armen** (verder gelijk aan Z4c):
+* Z4N: Z4c plus vijf kenmerken van L2 min de nulscore. De nulscore is de score van dezelfde kandidaat tegen het gemiddelde van alle andere spectra met dezelfde polariteit. Wat overblijft, hangt van het spectrum af.
+* Z4L: Z4N plus vijf kenmerken van de ruwe L2-score.
+* Z4Ne: Z4N zonder de 95 kenmerken die alleen de structuur beschrijven.
+* Op R3DEV zijn de L2-kenmerken leeg, want daar is geen timsTOF.
+
+**Poort G5.** L2 telt alleen mee als de arm op U (out-of-fold, vrij) minstens +0,010 hoger scoort dan Z4c met de ondergrens boven 0. Z4N krijgt voorrang op Z4L als het verschil kleiner is dan 0,005, en Z4Ne op Z4N bij een verschil kleiner dan 0,010. Dezelfde redenering als bij Z4e: kenmerken die alleen "lijkt op de bibliotheek" zeggen, dragen waarschijnlijk niet over.
+
+**Vergelijking met de beste huidige lijst.** E5 zelf scoort op U hoger dan V39cp en V39cq. De tabel vergelijkt elke arm daarom met de beste van E5, V39cp en V39cq.
+
+**Verwachting voor de leaderboard.** L2 alleen haalt op U 73% van E5, maar op de leaderboard 46% (0,179 tegen 0,385). Winst door L2 op U telt daarom voor hooguit de helft mee in een voorspelling.
+
+**Bevestiging op U-vast.** Het ene leesmoment krijgt hooguit twee Z4-modellen: de beste arm zonder L2 en de beste arm met L2. Beide zijn dan bevroren.
+
+# Amendement A4 (12-12-2026, 12:13Z, vóór elke Z4-training op meer dan shard 00 en vóór elk resultaat op set V)
+
+**Al gezien vóór dit amendement.** Van Z4 nog niets (alleen een rooktest op shard 00, 30 rondes). Van set V geen enkel resultaat. Wel gemeten, zonder labels:
+* de natuurstofscore (RDKit NP_Score, mediaan): set U −1,48; R3DEV klasse 1 +1,10 en klasse 2 +0,44; set V +0,98;
+* hoe goed elk kenmerk set U en R3DEV uit elkaar houdt. `F_H_ctx_tims_x_abs_ppm` en `F_H_ctx_tims_x_fp_mlp` doen dat perfect (AUC 1,000), `F_G_ce_mean` met 0,870.
+
+**Waarom dit nodig is.** De verborgen test volgt volgens de organisator het recept van enveda-np-examples: natuurstoffen, gemeten op een timsTOF. Set U is timsTOF, maar voor 97% synthetisch. R3DEV is natuurstofachtig, maar niet timsTOF. Eerder droeg winst op synthetische trainingsmoleculen niet over naar het klassement (les van 28-11).
+
+## A4.1 Geen kenmerk mag de trainingsbron verraden
+Een gemengd getraind model (U + R3DEV) kan aan het instrument en aan de botsingsenergie zien uit welke set een rij komt, en dan twee rankers in één leren. Op de echte test (timsTOF) kiest het dan het gedrag van de synthetische set.
+* In **alle** Z4-armen zijn daarom leeg: de 16 kenmerken `F_H_ctx_*` en de 4 kenmerken `F_G_ce_*` (`SOURCE_FLAGS` in `z4_train.py`). Geen boom kan erop splitsen, dus aan het notebook verandert niets.
+* L2 was op R3DEV leeg (A3). Dat verraadt de bron net zo goed. L2 wordt nu ook op R3DEV out-of-fold berekend. De nulscore is voor alle sets de score tegen het gemiddelde van een vaste steekproef van 400 moleculen van U per polariteit (A3 nam alle andere spectra; dat kostte een uur rekentijd voor bijna hetzelfde getal). A3 vervalt op dit punt. De poorten G2 en G3 toetsen L2 nu dus ook op natuurstoffen.
+* Z3 verandert niet en blijft de vergelijking.
+
+## A4.2 Extra armen: beide domeinen even zwaar
+In Z4c telt R3DEV voor ongeveer 7% mee, omdat U dertien keer zoveel moleculen heeft. De keuzeregel (A2) weegt U en R3DEV allebei voor de helft.
+* **Z4b**: als Z4c, maar de gewichten van R3DEV zijn zo geschaald dat beide sets samen even zwaar tellen.
+* **Z4be**: Z4b zonder de 95 kenmerken die alleen de structuur beschrijven.
+* De gewichten hebben in alle armen gemiddeld 1.
+* Z4u (alleen U) doet niet mee in de keuze. Hij draait alleen als beschrijving, als er tijd over is.
+
+## A4.3 De keuze is code
+`z4_train.py choose` past de regels toe en schrijft `choice.json` één keer:
+1. Per weging wint de arm zonder structuurkenmerken als hij op U (out-of-fold, vrij) hooguit 0,010 verliest (A1.5).
+2. Z4j doet alleen mee als G4 slaagt. L2 alleen als G5 slaagt (A3).
+3. Van de paren arm × stand die G1, G2 en G3 halen, wint de hoogste 0,5·U + 0,5·R3DEV. Binnen 0,003 geldt de volgorde: Z4b-versie, Z4c-versie, Z4j; dan route, slot, vrij.
+4. Hooguit twee modellen gaan verder: het beste zonder L2 en het beste met L2.
+
+## A4.4 Set V: één keer lezen als natuurstoftoets
+* **Wat:** 1.273 natuurstofachtige moleculen (2.868 spectra) met dezelfde uitsluitingen als set U: niet in de training van FPNet v7 en niet in de training van enige actieve ranker (`receipts/V_exposure_check.json`: overal 0). Niet in U, niet op timsTOF gemeten. De precursor ligt binnen 10 ppm van de theoretische massa.
+* **Vorm:** het testbestand zegt `timsTOF` bij elk spectrum, want het notebook vertakt op dat label. V volgt zo dezelfde route als de echte test. Het echte instrument staat in de labels.
+* **Verschil met de echte test:** de spectra zijn niet op een timsTOF gemeten, en bij 61% ontbreekt de botsingsenergie.
+* **sha256:** `V_test.parquet` `0f42c626e9328933…`, `V_labels.parquet` `b6a1d177234559da…`.
+* **Rol:** V traint niets en kiest niets. Nadat `choice.json` en de eindmodellen vastliggen, leest `z4_train.py veto` V één keer.
+* **Regel:** het eindmodel min Z3 in dezelfde stand moet op V ≥ 0 zijn (gemiddelde over alle moleculen, interval erbij). Anders gaat dat model niet in een notebook, wat U ook zegt.
+* **Volgorde:** eerst V, daarna pas U-vast. Haalt geen model V, dan blijft U-vast dicht.
+* **Klok:** is V om 17:00Z op 12-12 niet klaar, dan gaat Z4 door zonder V en vermeldt het verslag dat.
+* **Tot die lezing** worden er geen scores, bins of documenten van V gemaakt. De pariteitscontrole van de lijsten draait met `--blind`.
+* Na de lezing is V geen ongeziene set meer. Gebruik als trainingsdata vraagt een nieuwe preregistratie.
+
+## A4.5 Bevestiging op U-vast
+Ongewijzigd (A1.1), nu voor hooguit twee modellen in één leesbeurt (A3). Een model gaat alleen door als het V én U-vast haalt.

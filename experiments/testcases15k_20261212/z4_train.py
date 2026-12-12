@@ -5,7 +5,9 @@
   check-r3dev  the saved Z3 fold boosters must give back mrr_A2 / mrr_A2_unlocked of zoo_views.parquet, view by view
   cv           5-fold training of one arm, scored on ALL candidates of the held-out molecules
   report       tables, paired bootstrap and the gates over the finished arms
+  choose       the preregistered choice rules on report.json, frozen in choice.json
   final        the chosen arm on all training data, three seeds
+  veto         one read of set V (natural-product-like, A4) with the frozen final models; refuses a second read
   confirm      one read of the reserved block (shards 35-44); refuses a second read
 
 Shards 35-44 are never loaded by any command except confirm. Polars and numpy only."""
@@ -35,8 +37,15 @@ _BASE = {'hba', 'hbd', 'heavy', 'logp', 'mass', 'rings', 'rotatable', 'sp3', 'tp
 _CTX = {'F_H_pos_x_amine', 'F_H_neg_x_acid', 'F_H_pos_x_acid', 'F_H_neg_x_amine', 'F_H_naK_x_O', 'F_H_nh4_x_O', 'F_H_prec_x_heavy',
         'F_G_ce_range_x_heavy', 'F_G_ce_mean_x_rot'}
 STRUCTURE_ONLY = [f for f in A2 if f.startswith(('F_A_', 'F_I_')) or f in _BASE or f in _CTX or (f.startswith('F_C_') and f.endswith('_fp_density'))]
-# arm -> (training sets, uses JEV, uses structure-only features)
-ARMS = {'Z4u': (('U',), False, True), 'Z4c': (('U', 'R'), False, True), 'Z4j': (('U', 'R'), True, True), 'Z4e': (('U', 'R'), False, False)}
+# A4: U is all timsTOF with a collision energy, R3DEV has neither, so these columns tell the two training sources apart (ctx_tims x ... with
+# AUC 1.000). The hidden test is timsTOF with natural products: a model that uses them would treat it like U. Blank in every arm.
+SOURCE_FLAGS = [f for f in A2 if f.startswith('F_H_ctx_')] + [f for f in A2 if f.startswith('F_G_ce_')]
+# arm -> (training sets, extra feature blocks, uses structure-only features). Z4b = Z4c with equal total weight for U and R3DEV (A4). Extra blocks: J = JEV; N = out-of-fold L2-tims minus its
+# spectrum-free null; L = N plus the raw L2 score (A3). R3DEV has out-of-fold L2 scores too (A4).
+ARMS = {'Z4u': (('U',), '', True), 'Z4c': (('U', 'R'), '', True), 'Z4b': (('U', 'R'), '', True), 'Z4j': (('U', 'R'), 'J', True), 'Z4e': (('U', 'R'), '', False),
+        'Z4be': (('U', 'R'), '', False), 'Z4L': (('U', 'R'), 'L', True), 'Z4N': (('U', 'R'), 'N', True), 'Z4Ne': (('U', 'R'), 'N', False)}
+BALANCED = ('Z4b', 'Z4be')
+L2_FEATURES = [f'{a}_{b}' for a in ('n', 'l') for b in ('raw', 'z', 'gap_best', 'logrank', 'vs_e5_top1')]   # first five: L2 - null, last five: L2
 T0 = time.time()
 
 
@@ -71,6 +80,7 @@ class Block:
         self.z3 = m['z3'].to_numpy() if 'z3' in m.columns else None
         lib = np.array(self.X[:, A2.index('library')], dtype=np.float32)
         self.strong = np.array([bool(np.nanmax(np.r_[lib[q:w], -1.0]) >= ROUTE) for q, w in zip(self.start, self.stop)])
+        self.l2_file, self._L = base / f'{name}_L2.npy', None
         self.prod = self.allowed = None
         if runs is not None:
             w = runs / name / 'work'
@@ -83,6 +93,26 @@ class Block:
             j = m.select('molecule_id', 'cand_key').with_row_index('_i').join(c.with_columns(pl.lit(True).alias('_in')), on=['molecule_id', 'cand_key'], how='left').sort('_i')
             assert j.height == m.height
             self.allowed = j['_in'].fill_null(False).to_numpy()
+
+
+    @property
+    def L(self):
+        """Ten L2 features per row (see L2_FEATURES), NaN when the block has no L2 scores."""
+        if self._L is None:
+            n = self.X.shape[0]
+            self._L = np.full((n, len(L2_FEATURES)), np.nan, np.float32)
+            if self.l2_file.is_file():
+                r = np.load(self.l2_file)
+                assert r.shape == (n, 4)
+                l2, nul = r[:, 0] / 0.1 + 2.0 * r[:, 1], r[:, 2] / 0.1 + 2.0 * r[:, 3]
+                for a, z in zip(self.start, self.stop):
+                    first = int(np.argmin(self.rk[a:z]))
+                    for j, v in enumerate((l2[a:z] - nul[a:z], l2[a:z])):
+                        if np.isfinite(v).all():
+                            rank = np.empty(len(v))
+                            rank[np.argsort(-v, kind='stable')] = np.arange(1, len(v) + 1)
+                            self._L[a:z, 5 * j:5 * j + 5] = np.stack([v, (v - v.mean()) / (v.std() + 1e-9), v.max() - v, np.log(rank), v - v[first]], 1)
+        return self._L
 
 
 def compose(prod, order, scored, lock):
@@ -146,18 +176,19 @@ def load_labels(p):
 
 
 def columns(arm):
-    """(columns to blank, uses JEV). Blanked columns stay in the matrix as NaN, so every arm without JEV keeps the notebook's 524
+    """(columns to blank, extra blocks). Blanked columns stay in the matrix as NaN, so every arm without extras keeps the notebook's 524
     features in the same order and its boosters are a drop-in for Stage 10c; no tree can split on a blanked column."""
-    _, jev, struct = ARMS[arm]
-    return np.array([] if struct else [A2.index(f) for f in STRUCTURE_ONLY], dtype=int), jev
+    _, extra, struct = ARMS[arm]
+    return np.array(sorted({A2.index(f) for f in SOURCE_FLAGS + ([] if struct else STRUCTURE_ONLY)}), dtype=int), extra
 
 
 def matrix(b, rows, blank, jev):
-    """float32 rows x features (the 524 A2 columns, then the JEV columns)."""
+    """float32 rows x features (the 524 A2 columns, then the extra blocks)."""
     X = np.array(b.X[rows], dtype=np.float32)
     if len(blank):
         X[:, blank] = np.nan
-    return np.hstack([X, np.asarray(b.J[rows], dtype=np.float32)]) if jev else X
+    parts = [X] + [np.asarray(b.J[rows], dtype=np.float32) if e == 'J' else b.L[rows][:, :5] if e == 'N' else b.L[rows] for e in jev]
+    return np.hstack(parts) if len(parts) > 1 else X
 
 
 def used_features(bst, blank):
@@ -185,15 +216,16 @@ def fraction(mid, share):
     return int.from_bytes(hashlib.sha256(f'z4-curve|{mid}'.encode()).digest()[:8], 'big') % 1000 < 1000 * share
 
 
-def assemble(blocks, blank, jev, take):
-    """DMatrix over the training rows of every molecule for which take(block, i) is true. Each molecule weighs the same."""
+def assemble(blocks, blank, jev, take, balanced=False):
+    """DMatrix over the training rows of every molecule for which take(block, i) is true. Each molecule weighs the same; with balanced the
+    weights of R3DEV are scaled so that its total equals the total of U."""
     import xgboost as xgb
     views = {}
     for b in blocks:
         for i in range(len(b.mids)):
             if take(b, i):
                 views[b.metric[i]] = views.get(b.metric[i], 0) + 1
-    Xs, ys, gs, ws = [], [], [], []
+    Xs, ys, gs, ws, src = [], [], [], [], []
     for b in blocks:
         sel = []
         for i in range(len(b.mids)):
@@ -205,6 +237,7 @@ def assemble(blocks, blank, jev, take):
             sel.append(q)
             gs.append(len(q))
             ws.append(1.0 / views[b.metric[i]])
+            src.append(b.name == 'r3dev')
         if sel:
             q = np.concatenate(sel)
             o = np.argsort(q, kind='stable')
@@ -214,7 +247,11 @@ def assemble(blocks, blank, jev, take):
     X, y = np.vstack(Xs), np.concatenate(ys)
     d = xgb.DMatrix(X, label=y, missing=np.nan)
     d.set_group(np.array(gs))
-    d.set_weight(np.array(ws, np.float32))
+    ws, src = np.array(ws), np.array(src)
+    if balanced:
+        assert src.any() and not src.all()
+        ws[src] *= ws[~src].sum() / ws[src].sum()
+    d.set_weight((ws / ws.mean()).astype(np.float32))
     return d, len(gs), X.shape
 
 
@@ -265,7 +302,8 @@ def cmd_check_lists(a):
             o = np.argsort(b.rk[b.start[i]:b.stop[i]], kind='stable')[:25]
             rr['E5'].append(rr_of([b.key[b.start[i] + j] for j in o], t))
             rr['production'].append(rr_of(b.prod.get(m, []), t))
-    res['mrr'] = {k: round(float(np.mean(v)), 4) for k, v in rr.items()}
+    if not a.blind:
+        res['mrr'] = {k: round(float(np.mean(v)), 4) for k, v in rr.items()}
     res['pass'] = res['V39cp_equal'] == res['V39cq_equal'] == res['molecules']
     return res
 
@@ -274,7 +312,7 @@ def cmd_check_r3dev(a):
     import xgboost as xgb
     b = Block(Path(a.z4), 'r3dev')
     ref = {str(r['molecule_id']): r for r in pl.read_parquet(Z3 / 'zoo_views.parquet').to_dicts()}
-    blank, jev = columns('Z4c')
+    blank, jev = np.array([], dtype=int), ''      # the saved Z3 boosters use all 524 columns
     worst = {'mrr_A0': 0.0, 'mrr_A2': 0.0, 'mrr_A2_unlocked': 0.0}
     rows, diff = [], 0
     for k in range(5):
@@ -306,11 +344,12 @@ def cmd_cv(a):
     labels = load_labels(a.labels)
     u, r = open_blocks(a, a.shards)
     train = (u if 'U' in sets else []) + (r if 'R' in sets else [])
+    assert not set('NL') & set(jev) or all(b.l2_file.is_file() for b in u + r), 'L2 scores are missing for a block'
     tag = a.arm + ('' if a.share == 1.0 else f'_{int(100 * a.share)}pct')
     rows, lists = [], []
     for k in range(5):
         t = time.time()
-        d, groups, shape = assemble(train, blank, jev, lambda b, i: b.fold[i] != k and (a.share == 1.0 or b.name == 'r3dev' or fraction(b.mids[i], a.share)))
+        d, groups, shape = assemble(train, blank, jev, lambda b, i: b.fold[i] != k and (a.share == 1.0 or b.name == 'r3dev' or fraction(b.mids[i], a.share)), a.arm in BALANCED)
         bst = xgb.train({**PARAMS, 'device': 'cpu', 'nthread': a.nthread, 'seed': SEEDS[0]}, d, num_boost_round=a.rounds)
         t_fit = time.time() - t
         gap = []
@@ -339,7 +378,7 @@ def cmd_cv(a):
             bst.save_model(str(Path(a.out) / 'models' / f'{tag}_fold{k}.json'))
     pl.DataFrame(rows, infer_schema_length=None).write_parquet(Path(a.out) / f'cv_{tag}.parquet')
     pl.DataFrame(lists).write_parquet(Path(a.out) / f'cv_{tag}_lists.parquet')
-    return {'arm': tag, 'shards': a.shards, 'rounds': a.rounds, 'features': len(A2) - len(blank) + (u[0].J.shape[1] if jev else 0), 'molecules': len(rows)}
+    return {'arm': tag, 'shards': a.shards, 'rounds': a.rounds, 'features': len(A2) - len(blank) + sum({'J': u[0].J.shape[1], 'N': 5, 'L': 10}[e] for e in jev), 'molecules': len(rows)}
 
 
 def boot(keys, delta, n=2000, seed=20261212):
@@ -429,22 +468,35 @@ def cmd_report(a):
             e[lock].update(G1=bool(d.mean() >= 0.02 and ci[0] > 0), G2=bool(dr.mean() >= 0), G3=bool(all(v >= -0.02 for c, v in g3.items() if c in ('class1', 'class2'))))
         cmp[x] = e
     rep['arms'] = cmp
-    best_now = max(('Z3_locked', 'Z3_unlocked'), key=lambda c: float(U[c].mean()))
+    best_now = max(('E5', 'Z3_locked', 'Z3_unlocked'), key=lambda c: float(U[c].mean()))
     table = [{'arm': x, 'mode': m, 'U': round(float(U[f'{x}_{m}'].mean()), 4), 'R3DEV': round(float(R[f'{x}_{m}'].mean()), 4), 'gates': all(cmp[x][m][g] for g in ('G1', 'G2', 'G3')),
-              'U_delta_vs_best_current': round(float((U[f'{x}_{m}'] - U[best_now]).mean()), 4)} for x in arms for m in MODES]
+              'U_delta_vs_best_current': round(float((U[f'{x}_{m}'] - U[best_now]).mean()), 4), 'U_ci95_vs_best_current': boot(U['metric_key'].to_list(), (U[f'{x}_{m}'] - U[best_now]).to_numpy())} for x in arms for m in MODES]
     rep['choice_table'] = {'best_current_list_on_U': best_now, 'rows': sorted(table, key=lambda r: -(r['U'] + r['R3DEV']))}
     if 'Z4j' in arms and 'Z4c' in arms:
         d = (U['Z4j_unlocked'] - U['Z4c_unlocked']).to_numpy()
         ci = boot(U['metric_key'].to_list(), d)
         rep['G4_jev'] = {'delta': round(float(d.mean()), 4), 'ci95': ci, 'pass': bool(d.mean() >= 0.005 and ci[0] > 0)}
-    if 'Z4e' in arms and 'Z4c' in arms:
-        d = (U['Z4e_unlocked'] - U['Z4c_unlocked']).to_numpy()
-        rep['evidence_only'] = {'delta_vs_Z4c': round(float(d.mean()), 4), 'ci95': boot(U['metric_key'].to_list(), d), 'choose_Z4e': bool(d.mean() >= -0.010),
-                                'structure_only_features_removed': len(STRUCTURE_ONLY)}
+    for x in ('Z4N', 'Z4L', 'Z4Ne'):      # A3: what the out-of-fold L2 score adds to the same ranker
+        if x in arms and 'Z4c' in arms:
+            d = (U[f'{x}_unlocked'] - U['Z4c_unlocked']).to_numpy()
+            ci = boot(U['metric_key'].to_list(), d)
+            rep.setdefault('G5_l2', {})[x] = {'delta_vs_Z4c': round(float(d.mean()), 4), 'ci95': ci, 'pass': bool(d.mean() >= 0.010 and ci[0] > 0)}
+    for lean, full in (('Z4e', 'Z4c'), ('Z4be', 'Z4b')):
+        if lean in arms and full in arms:
+            d = (U[f'{lean}_unlocked'] - U[f'{full}_unlocked']).to_numpy()
+            dr = (R[f'{lean}_unlocked'] - R[f'{full}_unlocked']).to_numpy()
+            rep.setdefault('evidence_only', {})[lean] = {f'delta_vs_{full}': round(float(d.mean()), 4), 'ci95': boot(U['metric_key'].to_list(), d), 'R3DEV': round(float(dr.mean()), 4), 'prefer': bool(d.mean() >= -0.010),
+                                                         'structure_only_features_removed': len(STRUCTURE_ONLY)}
     for p in sorted(out.glob('cv_Z4*_*pct.parquet')):
         c = pl.read_parquet(p).filter(pl.col('set') == 'U')
         rep.setdefault('learning_curve_unlocked', {})[p.stem[3:]] = round(float(c['unlocked'].mean()), 4)
-    G = subgroups(a.labels, a.shards_dir, a.shards).join(U, on='molecule_id', how='inner')
+    G = subgroups(a.labels, a.shards_dir, a.shards)
+    nn = Path(a.labels).with_name('U_nn.parquet')
+    if nn.is_file():      # highest Tanimoto to a training molecule: the hidden test is expected at the low end
+        q = pl.read_parquet(nn, columns=['molecule_id', 'nn_all']).with_columns(
+            pl.when(pl.col('nn_all') < 0.5).then(pl.lit('gelijkenis < 0,5')).when(pl.col('nn_all') < 0.6).then(pl.lit('gelijkenis 0,5-0,6')).when(pl.col('nn_all') < 0.7).then(pl.lit('gelijkenis 0,6-0,7')).otherwise(pl.lit('gelijkenis >= 0,7')).alias('groep'))
+        G = pl.concat([G, q.select('molecule_id', 'groep')])
+    G = G.join(U, on='molecule_id', how='inner')
     rep['subgroups_U'] = {r['groep']: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items() if k != 'groep'}
                           for r in G.group_by('groep').agg(pl.len().alias('n'), *[pl.col(c).mean() for c in val]).sort('groep').to_dicts()}
     U.write_parquet(out / 'report_U.parquet')
@@ -458,7 +510,9 @@ def cmd_final(a):
     blank, jev = columns(a.arm)
     u, r = open_blocks(a, a.shards)
     assert a.shards == list(range(35)), 'the final model uses exactly shards 0-34'
-    d, groups, shape = assemble((u if 'U' in sets else []) + (r if 'R' in sets else []), blank, jev, lambda b, i: True)
+    assert a.arm in [c['arm'] for c in json.loads((Path(a.out) / 'choice.json').read_text())['models']], 'only the chosen arms get a final model'
+    assert not set('NL') & set(jev) or all(b.l2_file.is_file() for b in u + r), 'L2 scores are missing for a block'
+    d, groups, shape = assemble((u if 'U' in sets else []) + (r if 'R' in sets else []), blank, jev, lambda b, i: True, a.arm in BALANCED)
     o = Path(a.out) / 'final'
     o.mkdir(exist_ok=True)
     fs = []
@@ -472,61 +526,141 @@ def cmd_final(a):
     return {'arm': a.arm, 'groups': groups, 'rows': shape[0], 'columns': shape[1], 'blanked': len(blank), 'models': fs}
 
 
+def cmd_choose(a):
+    """The choice rules of the preregistration (A1.5, A2, A3, A4) applied to report.json, without any manual step. Writes choice.json once."""
+    out = Path(a.out)
+    f = out / 'choice.json'
+    assert not f.exists(), 'the choice is frozen'
+    rep = json.loads((out / 'report.json').read_text())['result']
+    row = {(r['arm'], r['mode']): r for r in rep['choice_table']['rows']}
+    u = lambda x: rep['mrr_U'][f'{x}_unlocked']
+    lean = lambda full, less, loss: less if u(less) >= u(full) - loss else full
+    total = lambda r: 0.5 * r['U'] + 0.5 * r['R3DEV']
+
+    def best(arms):
+        """Highest 0.5 U + 0.5 R3DEV over the (arm, mode) pairs that pass G1, G2 and G3; within 0.003 the order of arms, then route, locked, unlocked."""
+        c = [(x, m) for x in arms for m in ('route', 'locked', 'unlocked') if row[x, m]['gates']]
+        if not c:
+            return None
+        top = max(total(row[k]) for k in c)
+        return next(k for k in c if total(row[k]) >= top - 0.003)
+    plain = [lean('Z4b', 'Z4be', 0.010), lean('Z4c', 'Z4e', 0.010)] + (['Z4j'] if rep['G4_jev']['pass'] else [])
+    G5 = rep.get('G5_l2', {})
+    l2 = None
+    if {'Z4L', 'Z4N', 'Z4Ne'} <= set(G5):
+        l2 = lean('Z4L', 'Z4N', 0.005)
+        l2 = lean('Z4N', 'Z4Ne', 0.010) if l2 == 'Z4N' else l2
+    models = []
+    for kind, arms in (('zonder L2', plain), ('met L2', [l2] if l2 and G5[l2]['pass'] else [])):
+        k = best(arms) if arms else None
+        if k:
+            models.append({'kind': kind, 'arm': k[0], 'mode': k[1], 'U': row[k]['U'], 'R3DEV': row[k]['R3DEV']})
+    res = {'candidates_without_L2': plain, 'L2_arm': l2 or 'not measured', 'L2_arm_passes_G5': bool(l2 and G5[l2]['pass']), 'models': models}
+    f.write_text(json.dumps(res, indent=1) + '\n')
+    return res
+
+
 def fpval_class(ik14):
     """The FPNet v7 split class of a molecule: 0, 1, 2 = held out, 99 = exclusion list."""
     k = int.from_bytes(hashlib.sha256((ik14 + 'fpval').encode()).digest()[:8], 'big') % 100
     return k if k <= 2 else 99
 
 
-def cmd_confirm(a):
-    """The one read of shards 35-44. --extra NAME=FILE adds frozen lists of another ranker (parquet: molecule_id, keys = ordered cand_keys)."""
+def load_final(out, arm, nthread):
+    """The three final boosters of an arm. Their sha256 must equal the receipt of the final training: frozen."""
     import xgboost as xgb
-    o = Path(a.out)
-    mark = o / 'confirm_read.json'
-    assert not mark.exists(), 'the reserved block has been read already'
-    blank, jev = columns(a.arm)
-    labels = load_labels(a.labels)
-    a.shards = list(HOLDOUT)
-    u, _ = open_blocks(a, a.shards, r3dev=False)
+    bst = []
+    for m in json.loads((out / f'final_{arm}.json').read_text())['result']['models']:
+        p = out / 'final' / m['file']
+        assert sha(p) == m['sha256'], f'{p.name} changed after the final training'
+        b = xgb.Booster()
+        b.load_model(str(p))
+        b.set_param({'device': 'cpu', 'nthread': nthread})
+        bst.append(b)
+    assert len(bst) == len(SEEDS)
+    return bst
+
+
+def read_once(a, mark, groups, rule):
+    """One read of a set that no model and no choice has seen, with the frozen models of choice.json (at most two, A3)."""
+    out = Path(a.out)
+    mark = out / mark
+    assert not mark.exists(), f'{mark.name} exists: this set has been read already'
+    choice = json.loads((out / 'choice.json').read_text())['models']
+    assert 1 <= len(choice) <= 2
+    frozen = {c['arm']: (load_final(out, c['arm'], a.nthread), *columns(c['arm'])) for c in choice}      # before any label is read
     extra = {}
     for e in a.extra:
         n, _, f = e.partition('=')
         extra[n] = {str(m): list(k) for m, k in pl.read_parquet(f).select('molecule_id', 'keys').iter_rows()}
-    bst = []
-    for s in SEEDS:
-        b = xgb.Booster()
-        b.load_model(str(o / 'final' / f'{a.arm}_final_seed{s}.json'))
-        b.set_param({'device': 'cpu', 'nthread': a.nthread})
-        bst.append(b)
-    U = baselines_u(a, a.shards, labels)
-    rows, lists = [], []
-    for b in u:
-        for i, s in predict(bst, b, blank, jev, list(range(len(b.mids)))).items():
-            t, m = truth_keys(b, i, labels), b.mids[i]
-            L = {q: lists_u(b, i, s, q) for q in MODES}
-            rows.append({'molecule_id': m, 'klasse': fpval_class(labels[m][1]), **{f'Z4_{q}': rr_of(v, t) for q, v in L.items()},
-                         **{n: (rr_of(v[m], t) if m in v else None) for n, v in extra.items()}})
-            lists += [{'molecule_id': m, 'mode': q, 'keys': v} for q, v in L.items()]
-    U = U.join(pl.DataFrame(rows, infer_schema_length=None), on='molecule_id', how='left')
-    rep = {'arm': a.arm, 'sets': {}}
-    for name, T in (('alle (1.040)', U), ('klasse 1-2 (door geen enkele ranker gezien)', U.filter(pl.col('klasse').is_in([1, 2])))):
-        val = ['E5', 'production', *[f'Z3_{q}' for q in MODES], *[f'Z4_{q}' for q in MODES], *[n for n in extra if T[n].null_count() == 0]]
-        r = {'molecules': T.height, 'mrr': {c: round(float(T[c].mean()), 4) for c in val}, 'top1': {c: round(float((T[c] == 1.0).mean()), 4) for c in val},
-             'missing': {n: T[n].null_count() for n in extra}}
-        for c, ref in [*[(f'Z4_{q}', f'Z3_{q}') for q in MODES], *[(n, 'production') for n in extra if n in val], *[('Z4_route', n) for n in extra if n in val]]:
-            d = (T[c] - T[ref]).to_numpy()
-            ci = boot(T['metric_key'].to_list(), d)
-            r[f'{c} - {ref}'] = {'mean': round(float(d.mean()), 4), 'ci95': ci, 'confirmed': bool(d.mean() > 0 and ci[0] > 0)}
+    u, _ = open_blocks(a, a.shards, r3dev=False)
+    for c in choice:
+        if 'N' in ARMS[c['arm']][1] or 'L' in ARMS[c['arm']][1]:
+            assert all(b.l2_file.is_file() for b in u), 'L2 scores are missing'
+    labels = load_labels(a.labels)
+    T = baselines_u(a, a.shards, labels)
+    rows, lists = {m: {'molecule_id': m} for b in u for m in b.mids}, []
+    for arm, (bst, blank, jev) in frozen.items():
+        for b in u:
+            for i, s in predict(bst, b, blank, jev, list(range(len(b.mids)))).items():
+                m, t = b.mids[i], truth_keys(b, i, labels)
+                for q in MODES:
+                    L = lists_u(b, i, s, q)
+                    rows[m][f'{arm}_{q}'] = rr_of(L, t)
+                    lists.append({'molecule_id': m, 'arm': arm, 'mode': q, 'keys': L})
+    for n, v in extra.items():
+        for b in u:
+            for i, m in enumerate(b.mids):
+                rows[m][n] = rr_of(v[m], truth_keys(b, i, labels)) if m in v else None
+    T = T.join(pl.DataFrame(list(rows.values()), infer_schema_length=None), on='molecule_id', how='left')
+    T = T.join(pl.read_parquet(a.labels), on='molecule_id', how='left', suffix='_label')
+    rep = {'models': choice, 'sets': {}}
+    for name, S in groups(T):
+        val = ['E5', 'production', *[f'Z3_{q}' for q in MODES], *[f'{x}_{q}' for x in frozen for q in MODES], *[n for n in extra if S[n].null_count() == 0]]
+        r = {'molecules': S.height, 'mrr': {c: round(float(S[c].mean()), 4) for c in val}, 'top1': {c: round(float((S[c] == 1.0).mean()), 4) for c in val}, 'missing': {n: S[n].null_count() for n in extra}}
+        pairs = [(f"{c['arm']}_{c['mode']}", f"Z3_{c['mode']}") for c in choice] + [('Z3_locked', 'production'), ('Z3_unlocked', 'production'), ('E5', 'production')]
+        pairs += [(n, 'production') for n in extra if n in val] + [(f"{c['arm']}_{c['mode']}", n) for c in choice for n in extra if n in val]
+        for c, ref in pairs:
+            d = (S[c] - S[ref]).to_numpy()
+            r[f'{c} - {ref}'] = {'mean': round(float(d.mean()), 4), 'ci95': boot(S['metric_key'].to_list(), d)}
         rep['sets'][name] = r
-    U.write_parquet(o / 'confirm_U.parquet')
-    pl.DataFrame(lists).write_parquet(o / 'confirm_lists.parquet')
+    first = rep['sets'][groups(T)[0][0]]
+    rep['verdict'] = {c['arm']: {'mode': c['mode'], **first[f"{c['arm']}_{c['mode']} - Z3_{c['mode']}"]} for c in choice}
+    for v in rep['verdict'].values():
+        v['pass'] = rule(v)
+    T.drop('smiles_truth', 'inchikey14_raw').write_parquet(mark.with_suffix('.parquet'))
+    pl.DataFrame(lists).write_parquet(mark.with_name(mark.stem + '_lists.parquet'))
     mark.write_text(json.dumps(rep, indent=1) + '\n')
+    return rep
+
+
+def cmd_veto(a):
+    """A4: set V, natural-product-like and unseen. A frozen model that is worse than Z3 in the same mode does not go into a notebook."""
+    a.z4, a.runs = '/dev/shm/testcases15k/z4_V', '/dev/shm/testcases15k/runs/V39cp_v2_V'
+    a.labels = str(K / 'testcases15k_20261212/V/V_labels.parquet')
+    a.shards = list(range(14))
+    g = lambda T: [(f'alle ({T.height})', T), ('natuurstofscore >= 1', T.filter(pl.col('np_score') >= 1)), ('waarheid in de pool', T.filter(pl.col('in_pool')))]
+    return read_once(a, 'veto_read.json', g, lambda v: v['mean'] >= 0)
+
+
+def cmd_confirm(a):
+    """The one read of shards 35-44 (A1.1). --extra NAME=FILE adds frozen lists of another ranker (parquet: molecule_id, keys = ordered cand_keys)."""
+    v = Path(a.out) / 'veto_read.json'
+    assert a.without_veto or any(x['pass'] for x in json.loads(v.read_text())['verdict'].values()), 'no model passed the veto on V: U-vast stays closed'
+    a.shards = list(HOLDOUT)
+    g = lambda T: [(f'alle ({T.height})', T), ('klasse 1-2 (door geen enkele ranker gezien)', T.filter(pl.col('inchikey14_raw').map_elements(fpval_class, return_dtype=pl.Int64).is_in([1, 2])))]
+    rep = read_once(a, 'confirm_read.json', g, lambda v: v['mean'] > 0 and v['ci95'][0] > 0)
+    veto = json.loads(v.read_text())['verdict'] if v.exists() else {}
+    for arm, x in rep['verdict'].items():
+        x['veto_V_pass'] = veto.get(arm, {}).get('pass')
+        x['go'] = bool(x['pass'] and x['veto_V_pass'] is not False)
+    (Path(a.out) / 'confirm_read.json').write_text(json.dumps(rep, indent=1) + '\n')
     return rep
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['check-lists', 'check-r3dev', 'cv', 'report', 'final', 'confirm'])
+    ap.add_argument('cmd', choices=['check-lists', 'check-r3dev', 'cv', 'report', 'choose', 'final', 'veto', 'confirm'])
     ap.add_argument('--arm', choices=list(ARMS), default='Z4c')
     ap.add_argument('--shards', default='0-34')
     ap.add_argument('--share', type=float, default=1.0, help='cv: share of the U training molecules (learning curve)')
@@ -538,6 +672,8 @@ def main():
     ap.add_argument('--old16', default=str(K / 'testcases15k_20261212/receipts/U_old16.json'))
     ap.add_argument('--shards-dir', default='/dev/shm/testcases15k/shardsU')
     ap.add_argument('--out', default='/dev/shm/testcases15k/z4out')
+    ap.add_argument('--blind', action='store_true', help='check-lists: parity only, no score (set V before its one read)')
+    ap.add_argument('--without-veto', action='store_true', help='confirm: only after the clock time of A4 when V is not ready')
     ap.add_argument('--extra', action='append', default=[], help='confirm: NAME=lists.parquet of another frozen ranker')
     a = ap.parse_args()
     s = []
@@ -546,9 +682,9 @@ def main():
         s += list(range(int(x), int(y or x) + 1))
     a.shards = s
     Path(a.out).mkdir(parents=True, exist_ok=True)
-    res = {'check-lists': cmd_check_lists, 'check-r3dev': cmd_check_r3dev, 'cv': cmd_cv, 'report': cmd_report, 'final': cmd_final, 'confirm': cmd_confirm}[a.cmd](a)
+    res = {'check-lists': cmd_check_lists, 'check-r3dev': cmd_check_r3dev, 'cv': cmd_cv, 'report': cmd_report, 'choose': cmd_choose, 'final': cmd_final, 'veto': cmd_veto, 'confirm': cmd_confirm}[a.cmd](a)
     rec = {'cmd': a.cmd, 'utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'code_sha256': sha(__file__)[:16], 'seconds': round(time.time() - T0, 1), 'shards': a.shards, 'result': res}
-    name = a.cmd + (f'_{res["arm"]}' if a.cmd in ('cv', 'final', 'confirm') else '')
+    name = a.cmd + (f'_{res["arm"]}' if a.cmd in ('cv', 'final') else '')
     (Path(a.out) / f'{name}.json').write_text(json.dumps(rec, indent=1, default=str) + '\n')
     print(json.dumps(rec, indent=1, default=str), flush=True)
     if a.cmd.startswith('check') and not res['pass']:

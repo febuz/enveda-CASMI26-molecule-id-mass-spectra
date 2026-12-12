@@ -401,7 +401,7 @@ def cmd_tree(a):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--set', default='U', choices=['H', 'U'])
+    ap.add_argument('--set', default='U', choices=['H', 'U', 'V'])
     sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('mask')
     s = sp.add_parser('shards')
