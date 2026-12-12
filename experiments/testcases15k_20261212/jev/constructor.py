@@ -42,7 +42,9 @@ SEEN = 'door FPNet gezien'
 EV_LABEL = {'ev_c104_lib_t2_guard': 'bibliotheekbewijs (C104)', 'ev_peel_xlib_consensus': 'consensus tussen bibliotheken', 'ev_bruker_timstof_cal': 'timsTOF-massakalibratie',
             'ev_bit_loglik': 'fingerprint-likelihood', 'ev_neighbor_net': 'buurnetwerk van spectra', 'ev_formula_docs': 'bekendheid van de formule', 'ev_aprior_adduct': 'adduct-prior',
             'ev_vt0_parent': 'VT0-ouder', 'ev_stability_peel': 'stabiliteit bij weglaten', 'ev_bio5_feedback': 'bio5-terugkoppeling'}
-VERSIONS = ('V39cp', 'V39cq', 'production')
+# the final list per notebook version; a version without its file in a shard was not run there and is left out
+NOTEBOOKS = {'V39cp': 'molecule_detail.jsonl', 'V39cq': 'molecule_detail_v39cq.jsonl', 'V39cu': 'molecule_detail_v39cu.jsonl'}
+VERSIONS = (*NOTEBOOKS, 'production')
 
 
 def split_bucket(ik14):
@@ -140,8 +142,7 @@ class ShardData:
             self.ev_cols = []
         z = pl.read_parquet(work / 'zoo' / 'zoo_scores.parquet').select(['molecule_id', 'cand_key', 'zoo_score', 'zoo_rank'])
         self.zoo_by = {str(k[0]): g for k, g in z.group_by(['molecule_id'], maintain_order=True)}
-        self.lists = {'V39cp': read_lists(work / 'molecule_detail.jsonl'), 'V39cq': read_lists(work / 'molecule_detail_v39cq.jsonl'),
-                      'production': read_lists(work / 'pre_compose_lists.jsonl')}
+        self.lists = {v: read_lists(work / f) for v, f in {**NOTEBOOKS, 'production': 'pre_compose_lists.jsonl'}.items() if (work / f).exists()}
         self.labels = {}
         if labels is not None:
             lab = pl.read_parquet(labels)
@@ -159,7 +160,7 @@ def case_features(sd: ShardData, mid, mk: MetricKey, cache):
     """Rows for the JEV ranker: one per candidate of every version's final list (base rank, rule features, truth flag)."""
     truth_key = sd.labels[mid]['metric_key'] if mid in sd.labels else None
     rows = []
-    for ver in VERSIONS:
+    for ver in sd.lists:
         for i, (smi, key) in enumerate(sd.lists[ver].get(mid, [])):
             f, dem = ranker_features(smi, sd.spectra[mid], cache)
             rows.append({'case_id': mid, 'version': ver, 'rank': i + 1, 'cand_key': key, 'smiles': smi, 'demote': dem,
@@ -191,7 +192,7 @@ def case_core(sd: ShardData, mid, mk: MetricKey, cache):
     truth_row = None
     if dump is not None and lab:
         keys = [k for k in (truth_key, ik14) if k]
-        keys += [k for v in VERSIONS for smi, k in sd.lists[v].get(mid, []) if mk(smi) == truth_key]   # a pool row may carry another tautomer's key
+        keys += [k for v in sd.lists for smi, k in sd.lists[v].get(mid, []) if mk(smi) == truth_key]   # a pool row may carry another tautomer's key
         hit = dump.filter(pl.col('cand_key').is_in(keys))
         truth_row = hit.row(0, named=True) if hit.height else None
     models = []
@@ -218,7 +219,7 @@ def case_core(sd: ShardData, mid, mk: MetricKey, cache):
         provenance['bron van de waarheid in de pool'] = ', '.join(
             n for n, c in (('NP-expansie', 'expansion'), ('bibliotheek', 'library'), ('COCONUT', 'coconut')) if truth_row.get(c)) or 'PubChem-laag'
     cands = {}
-    for ver in VERSIONS[:2]:
+    for ver in (v for v in NOTEBOOKS if v in sd.lists):
         rows = []
         for i, (smi, key) in enumerate(sd.lists[ver].get(mid, [])):
             ctx, rr = evaluate(smi, spectra, cache)

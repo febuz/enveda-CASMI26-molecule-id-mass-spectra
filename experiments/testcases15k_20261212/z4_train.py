@@ -14,6 +14,7 @@
 A6 (12-12, before any Z4 model existed): every list on U, V and the reserved block is built on the lists of V39cu (E5 as the last step of the
 notebook, written blind by stage11_sim.py lists), not on the production lists. "Rank 1 fixed" then means the E5 rank 1, as it always did on R3DEV.
 A Z4 model must also beat those V39cu lists (G6). check-lists keeps the production lists: it is the parity test with the notebooks.
+A8 (12-12): two more modes, mix30 and mix50: the ranker score is a fixed share of the leading score instead of replacing the order.
 
 Shards 35-44 are never loaded by any command except confirm. Polars and numpy only."""
 import argparse
@@ -35,8 +36,10 @@ SEEDS = (20261210, 20261211, 20261212)
 PARAMS = dict(objective='rank:ndcg', eta=0.05, max_depth=6, min_child_weight=10, subsample=0.8, colsample_bytree=0.5, reg_lambda=5.0,
               tree_method='hist', lambdarank_pair_method='topk', lambdarank_num_pair_per_sample=25, ndcg_exp_gain=False, eval_metric='ndcg@25')
 ROUNDS, TOP_E5, N_RANDOM = 500, 100, 50
-MODES = ('locked', 'unlocked', 'route')      # rank 1 fixed, free, or fixed only when some candidate has library >= ROUTE (A2)
+MIX = {'mix30': 0.3, 'mix50': 0.5}      # A8: leading score = (1-w) z(E5) + w z(ranker) over the pool of the molecule, then the last step of V39cu
+MODES = ('locked', 'unlocked', 'route', *MIX)      # rank 1 fixed, free, or fixed only when some candidate has library >= ROUTE (A2); or a mix
 ROUTE = 0.7
+E5_R3 = K / 'zoo_20261211/inputs_prodpool/e5_dump.parquet'
 A2 = json.loads((CODE / 'features_a2.json').read_text())['A2'] if (CODE / 'features_a2.json').exists() else []
 _BASE = {'hba', 'hbd', 'heavy', 'logp', 'mass', 'rings', 'rotatable', 'sp3', 'tpsa', 'fp_density'}
 _CTX = {'F_H_pos_x_amine', 'F_H_neg_x_acid', 'F_H_pos_x_acid', 'F_H_neg_x_amine', 'F_H_naK_x_O', 'F_H_nh4_x_O', 'F_H_prec_x_heavy',
@@ -87,6 +90,9 @@ class Block:
         self.strong = np.array([bool(np.nanmax(np.r_[lib[q:w], -1.0]) >= ROUTE) for q, w in zip(self.start, self.stop)])
         self.l2_file, self._L = base / f'{name}_L2.npy', None
         self.prod = self.allowed = self.base = None
+        ids = [pl.col('molecule_id').cast(pl.Utf8), pl.col('cand_key').cast(pl.Utf8)]
+        if runs is None:      # R3DEV: the E5 score per key and the number of table rows per key, for the mix modes
+            c = pl.read_parquet(E5_R3, columns=['molecule_id', 'cand_key', '_e5']).with_columns(*ids, ((pl.col('_e5') - pl.col('_e5').mean()) / pl.col('_e5').std(ddof=0)).over('molecule_id').alias('_e'), pl.lit(True).alias('_s'))
         if runs is not None:
             w = runs / name / 'work'
             self.prod = {}
@@ -94,9 +100,13 @@ class Block:
                 if line.strip():
                     r = json.loads(line)
                     self.prod[str(r['molecule_id'])] = [k for s, k in zip(r['smiles'], r['keys']) if s and k]
-            c = pl.read_parquet(w / 'ctx_candidates_stage10.parquet', columns=['molecule_id', 'cand_key']).with_columns(pl.col('molecule_id').cast(pl.Utf8), pl.col('cand_key').cast(pl.Utf8)).unique()
-            j = m.select('molecule_id', 'cand_key').with_row_index('_i').join(c.with_columns(pl.lit(True).alias('_in')), on=['molecule_id', 'cand_key'], how='left').sort('_i')
-            assert j.height == m.height
+            c = pl.read_parquet(w / 'ctx_candidates_stage10.parquet', columns=['molecule_id', 'cand_key', 'e5_unbiased', 'canonical_isomeric_smiles']).with_columns(
+                *ids, pl.col('e5_unbiased').alias('_e'), (pl.col('canonical_isomeric_smiles').fill_null('') != '').alias('_s'))
+        c = c.group_by('molecule_id', 'cand_key').agg(pl.col('_e').filter(pl.col('_s')).max(), pl.len().alias('_n'), pl.lit(True).alias('_in'))
+        j = m.select('molecule_id', 'cand_key').with_row_index('_i').join(c, on=['molecule_id', 'cand_key'], how='left').sort('_i')
+        assert j.height == m.height
+        self.e5, self.mult = j['_e'].cast(pl.Float64).fill_null(float('nan')).to_numpy(), j['_n'].fill_null(0).to_numpy().astype(float)
+        if runs is not None:
             self.allowed = j['_in'].fill_null(False).to_numpy()
             f = base / f'{name}_e5final.parquet'
             if f.is_file():
@@ -145,8 +155,40 @@ def locked(b, i, mode):
     return bool(mode) if isinstance(mode, (bool, int)) else mode == 'locked' or (mode == 'route' and bool(b.strong[i]))
 
 
+def mixed(b, i, score, w):
+    """Leading score of a mix mode (A8): (1-w) z(E5) + w z(ranker), both over all table rows of the molecule (a key can have more than one row)."""
+    a, z = b.start[i], b.stop[i]
+    n, s = b.mult[a:z], np.asarray(score, dtype=float)
+    m = (n * s).sum() / n.sum()
+    sd = np.sqrt((n * (s - m) ** 2).sum() / n.sum())
+    return (1 - w) * b.e5[a:z] + w * ((s - m) / sd if sd > 1e-12 else 0 * s)
+
+
+def last_step(keys):
+    """The last step of V39cu on keys in leading order: 14 places, then first the keys with a new 8-character prefix, then the rest."""
+    top, rest = keys[:14], keys[14:]
+    used, pre = set(top), {k[:8] for k in top}
+    for first in (True, False):
+        for k in rest:
+            if len(top) == 25:
+                return top
+            if k not in used and (not first or k[:8] not in pre):
+                used.add(k), pre.add(k[:8]), top.append(k)
+    return top
+
+
+def mix_list(b, i, score, w):
+    """The final 25 keys of a mix mode; w = 0 gives the V39cu list."""
+    a, z = b.start[i], b.stop[i]
+    v = mixed(b, i, score, w)
+    ok = np.flatnonzero(np.isfinite(v))      # a key without a SMILES cannot be in a list
+    return last_step([b.key[a + j] for j in ok[np.lexsort((b.rk[a:z][ok], -v[ok]))]])
+
+
 def lists_u(b, i, score, mode, prod=False):
     """The final 25 keys on top of the V39cu lists (prod=True: on top of the production lists, for the parity test and for reference)."""
+    if mode in MIX:
+        return mix_list(b, i, score, MIX[mode])
     a, z = b.start[i], b.stop[i]
     o = np.lexsort((b.rk[a:z], -score))
     ok = b.allowed[a:z]
@@ -173,7 +215,7 @@ def rr_r3dev(b, i, score, mode):
     y, r = b.y[a:z], b.rk[a:z]
     if y.max() <= 0:
         return 0.0
-    o = np.lexsort((r, -score))
+    o = np.lexsort((r, -(mixed(b, i, score, MIX[mode]) if mode in MIX else score)))
     if locked(b, i, mode):
         f = int(np.argmin(r))
         o = np.r_[f, o[o != f]]
@@ -312,7 +354,7 @@ def open_blocks(a, shards, r3dev=True):
 def cmd_check_lists(a):
     labels = load_labels(a.labels)
     u, _ = open_blocks(a, a.shards, r3dev=False)
-    res = {'molecules': 0, 'V39cp_equal': 0, 'V39cq_equal': 0, 'different': []}
+    res = {'molecules': 0, 'V39cp_equal': 0, 'V39cq_equal': 0, 'V39cu_equal': 0, 'different': []}
     rr = {'V39cp': [], 'V39cq': [], 'E5': [], 'production': []}
     for b in u:
         w = Path(a.runs) / b.name / 'work'
@@ -330,12 +372,16 @@ def cmd_check_lists(a):
                 if not same and len(res['different']) < 20:
                     res['different'].append([m, v, next((p + 1 for p, (x, y) in enumerate(zip(mine, ref[v].get(m, []))) if x != y), None), len(mine), len(ref[v].get(m, []))])
                 rr[v].append(rr_of(mine, t))
+            mine = mix_list(b, i, s, 0.0)      # A8: the mix code with weight 0 must give the V39cu lists of stage11_sim.py
+            res['V39cu_equal'] += mine == b.base[m]
+            if mine != b.base[m] and len(res['different']) < 20:
+                res['different'].append([m, 'V39cu', next((p + 1 for p, (x, y) in enumerate(zip(mine, b.base[m])) if x != y), None), len(mine), len(b.base[m])])
             o = np.argsort(b.rk[b.start[i]:b.stop[i]], kind='stable')[:25]
             rr['E5'].append(rr_of([b.key[b.start[i] + j] for j in o], t))
             rr['production'].append(rr_of(b.prod.get(m, []), t))
     if not a.blind:
         res['mrr'] = {k: round(float(np.mean(v)), 4) for k, v in rr.items()}
-    res['pass'] = res['V39cp_equal'] == res['V39cq_equal'] == res['molecules']
+    res['pass'] = res['V39cp_equal'] == res['V39cq_equal'] == res['V39cu_equal'] == res['molecules']
     return res
 
 
@@ -361,11 +407,11 @@ def cmd_check_r3dev(a):
             for c, v in mine.items():
                 worst[c] = max(worst[c], abs(v - ref[b.mids[i]][c]))
             diff += any(abs(v - ref[b.mids[i]][c]) > 1e-9 for c, v in mine.items())
-            rows.append({'molecule_id': b.mids[i], 'metric_key': b.metric[i], 'cls': b.cls[i], 'fold': k, 'E5': mine['mrr_A0'], 'Z3_locked': mine['mrr_A2'], 'Z3_unlocked': mine['mrr_A2_unlocked'], 'Z3_route': rr_r3dev(b, i, s, 'route')})
+            rows.append({'molecule_id': b.mids[i], 'metric_key': b.metric[i], 'cls': b.cls[i], 'fold': k, 'E5': mine['mrr_A0'], 'Z3_locked': mine['mrr_A2'], 'Z3_unlocked': mine['mrr_A2_unlocked'], 'Z3_route': rr_r3dev(b, i, s, 'route'), **{f'Z3_{q}': rr_r3dev(b, i, s, q) for q in MIX}})
         log(step='r3dev_fold', fold=k, views=len(idx))
     T = pl.DataFrame(rows)
     T.write_parquet(Path(a.out) / 'r3dev_z3_oof.parquet')
-    return {'views': len(rows), 'views_different': diff, 'max_abs_diff': worst, 'mean': {c: round(float(T[c].mean()), 4) for c in ('E5', 'Z3_locked', 'Z3_unlocked', 'Z3_route')}, 'strong_library': round(float(b.strong.mean()), 4), 'pass': diff == 0 and len(rows) == len(ref)}
+    return {'views': len(rows), 'views_different': diff, 'max_abs_diff': worst, 'mean': {c: round(float(T[c].mean()), 4) for c in ('E5', *[f'Z3_{q}' for q in MODES])}, 'strong_library': round(float(b.strong.mean()), 4), 'pass': diff == 0 and len(rows) == len(ref)}
 
 
 def cmd_cv(a):
@@ -504,11 +550,17 @@ def cmd_report(a):
             ci = e[lock]['U_ci95']
             q, qr = (U[f'{x}_{lock}'] - U['E5final']).to_numpy(), (R[f'{x}_{lock}'] - R['E5']).to_numpy()
             e[lock].update({'U_delta_vs_E5final': round(float(q.mean()), 4), 'U_ci95_vs_E5final': boot(U['metric_key'].to_list(), q), 'R3DEV_delta_vs_E5': round(float(qr.mean()), 4)})
-            e[lock].update(G1=bool(d.mean() >= 0.02 and ci[0] > 0), G2=bool(dr.mean() >= 0), G3=bool(all(v >= -0.02 for c, v in g3.items() if c in ('class1', 'class2'))),
+            e[lock].update(G1=bool(d.mean() >= 0.02 and ci[0] > 0) if lock not in MIX else bool(ci[0] > 0 and q.mean() >= 0.02 and e[lock]['U_ci95_vs_E5final'][0] > 0), G2=bool(dr.mean() >= 0), G3=bool(all(v >= -0.02 for c, v in g3.items() if c in ('class1', 'class2'))),
                            G6=bool(e[lock]['U_ci95_vs_E5final'][0] > 0 and qr.mean() >= 0))
         cmp[x] = e
     rep['arms'] = cmp
-    best_now = max(('E5final', 'Z3_locked', 'Z3_unlocked', 'Z3_route'), key=lambda c: float(U[c].mean()))
+    rep['z3_mix'] = {}      # A8.4: the existing ranker in a mix mode, with nothing retrained
+    for q in MIX:
+        d, dr = (U[f'Z3_{q}'] - U['E5final']).to_numpy(), (R[f'Z3_{q}'] - R['E5']).to_numpy()
+        ci = boot(U['metric_key'].to_list(), d)
+        rep['z3_mix'][q] = {'U': round(float(U[f'Z3_{q}'].mean()), 4), 'R3DEV': round(float(R[f'Z3_{q}'].mean()), 4), 'U_delta_vs_E5final': round(float(d.mean()), 4), 'U_ci95': ci, 'R3DEV_delta_vs_E5': round(float(dr.mean()), 4),
+                            'R3DEV_ci95': boot(R['metric_key'].to_list(), dr), 'pass': bool(ci[0] > 0 and dr.mean() >= 0)}
+    best_now = max(('E5final', *[f'Z3_{q}' for q in MODES]), key=lambda c: float(U[c].mean()))
     table = [{'arm': x, 'mode': m, 'U': round(float(U[f'{x}_{m}'].mean()), 4), 'R3DEV': round(float(R[f'{x}_{m}'].mean()), 4), 'gates': all(cmp[x][m][g] for g in ('G1', 'G2', 'G3', 'G6')),
               'U_delta_vs_best_current': round(float((U[f'{x}_{m}'] - U[best_now]).mean()), 4), 'U_ci95_vs_best_current': boot(U['metric_key'].to_list(), (U[f'{x}_{m}'] - U[best_now]).to_numpy())} for x in arms for m in MODES]
     rep['choice_table'] = {'best_current_list_on_U': best_now, 'rows': sorted(table, key=lambda r: -(r['U'] + r['R3DEV']))}
@@ -616,13 +668,13 @@ def cmd_choose(a):
     total = lambda r: 0.5 * r['U'] + 0.5 * r['R3DEV']
 
     def best(arms):
-        """Highest 0.5 U + 0.5 R3DEV over the (arm, mode) pairs that pass G1, G2, G3 and G6; within 0.003 the order of arms, then route, locked, unlocked."""
-        c = [(x, m) for x in arms for m in ('route', 'locked', 'unlocked') if row[x, m]['gates']]
+        """Highest 0.5 U + 0.5 R3DEV over the (arm, mode) pairs that pass G1, G2, G3 and G6; within 0.003 the order of arms, then mix30, mix50, route, locked, unlocked."""
+        c = [(x, m) for x in arms for m in (*MIX, 'route', 'locked', 'unlocked') if row[x, m]['gates']]
         if not c:
             return None
         top = max(total(row[k]) for k in c)
         return next(k for k in c if total(row[k]) >= top - 0.003)
-    plain = [lean('Z4b', 'Z4be', 0.010), lean('Z4c', 'Z4e', 0.010)] + (['Z4j'] if rep['G4_jev']['pass'] else [])
+    plain = [lean('Z4b', 'Z4be', 0.010), lean('Z4c', 'Z4e', 0.010)] + (['Z4j'] if rep.get('G4_jev', {}).get('pass') else [])
     G5 = rep.get('G5_l2', {})
     l2 = None
     if {'Z4L', 'Z4N', 'Z4Ne'} <= set(G5):
@@ -633,7 +685,9 @@ def cmd_choose(a):
         k = best(arms) if arms else None
         if k:
             models.append({'kind': kind, 'arm': k[0], 'mode': k[1], 'U': row[k]['U'], 'R3DEV': row[k]['R3DEV']})
-    res = {'candidates_without_L2': plain, 'L2_arm': l2 or 'not measured', 'L2_arm_passes_G5': bool(l2 and G5[l2]['pass']), 'models': models}
+    ok = [q for q in MIX if rep['z3_mix'][q]['pass']]
+    z3 = max(ok, key=lambda q: total(rep['z3_mix'][q]), default=None)
+    res = {'z3_mix': z3 and {'mode': z3, **rep['z3_mix'][z3]}, 'candidates_without_L2': plain, 'L2_arm': l2 or 'not measured', 'L2_arm_passes_G5': bool(l2 and G5[l2]['pass']), 'models': models}
     f.write_text(json.dumps(res, indent=1) + '\n')
     return res
 
@@ -664,8 +718,9 @@ def read_once(a, mark, groups, rule):
     out = Path(a.out)
     mark = out / mark
     assert not mark.exists(), f'{mark.name} exists: this set has been read already'
-    choice = json.loads((out / 'choice.json').read_text())['models']
-    assert 1 <= len(choice) <= 2
+    chosen = json.loads((out / 'choice.json').read_text())
+    choice = chosen['models']
+    assert len(choice) <= 2 and (choice or chosen.get('z3_mix'))
     frozen = {c['arm']: (load_final(out, c['arm'], a.nthread), *columns(c['arm'])) for c in choice}      # before any label is read
     extra = {}
     for e in a.extra:
@@ -697,7 +752,7 @@ def read_once(a, mark, groups, rule):
     for name, S in groups(T):
         val = ['E5', 'E5final', 'production', 'V39cp', 'V39cq', *[f'Z3_{q}' for q in MODES], *[f'{x}_{q}' for x in frozen for q in MODES], *[n for n in extra if S[n].null_count() == 0]]
         r = {'molecules': S.height, 'mrr': {c: round(float(S[c].mean()), 4) for c in val}, 'top1': {c: round(float((S[c] == 1.0).mean()), 4) for c in val}, 'missing': {n: S[n].null_count() for n in extra}}
-        pairs = [(f"{c['arm']}_{c['mode']}", ref) for c in choice for ref in (f"Z3_{c['mode']}", 'E5final')] + [('E5final', 'production'), ('V39cq', 'V39cp')] + [(f'Z3_{q}', 'E5final') for q in MODES]
+        pairs = [(f"{c['arm']}_{c['mode']}", ref) for c in choice for ref in (f"Z3_{c['mode']}", 'E5final')] + [('E5final', 'production'), ('V39cq', 'V39cp')] + [(f'Z3_{q}', 'E5final') for q in MODES] + [(f'Z3_{q}', 'production') for q in MIX]
         pairs += [(n, ref) for n in extra if n in val for ref in ('production', 'E5final')] + [(f"{c['arm']}_{c['mode']}", n) for c in choice for n in extra if n in val]
         for c, ref in pairs:
             d = (S[c] - S[ref]).to_numpy()
@@ -709,6 +764,7 @@ def read_once(a, mark, groups, rule):
         v['pass'] = rule(v)
     # arms that are not a Z4 model: only a minimum, never a choice
     rep['verdict_other'] = {'V39cu (E5final)': {'vs_production': first['E5final - production'], 'pass': first['E5final - production']['mean'] >= 0},
+                            **{f'Z3_{q}': {'vs_production': first[f'Z3_{q} - production'], 'vs_E5final': first[f'Z3_{q} - E5final'], 'pass': min(first[f'Z3_{q} - production']['mean'], first[f'Z3_{q} - E5final']['mean']) >= 0} for q in MIX},
                             **{n: {'vs_production': first[f'{n} - production'], 'vs_E5final': first[f'{n} - E5final'], 'pass': min(first[f'{n} - production']['mean'], first[f'{n} - E5final']['mean']) >= 0} for n in extra if f'{n} - production' in first}}
     T.drop('smiles_truth', 'inchikey14_raw').write_parquet(mark.with_suffix('.parquet'))
     pl.DataFrame(lists).write_parquet(mark.with_name(mark.stem + '_lists.parquet'))
@@ -721,7 +777,7 @@ def cmd_veto(a):
     into a notebook. V39cu itself needs at least the production lists."""
     a.z4, a.runs = '/dev/shm/testcases15k/z4_V', '/dev/shm/testcases15k/runs/V39cp_v2_V'
     a.labels = str(K / 'testcases15k_20261212/V/V_labels.parquet')
-    a.shards = list(range(14))
+    a.shards = list(range(9))           # A7: shards 00-08, 819 molecules; every shard is a random sample (sha256 order)
     g = lambda T: [(f'alle ({T.height})', T), ('natuurstofscore >= 1', T.filter(pl.col('np_score') >= 1)), ('waarheid in de pool', T.filter(pl.col('in_pool')))]
     return read_once(a, 'veto_read.json', g, lambda v: v['vs_Z3']['mean'] >= 0 and v['vs_E5final']['mean'] >= 0)
 

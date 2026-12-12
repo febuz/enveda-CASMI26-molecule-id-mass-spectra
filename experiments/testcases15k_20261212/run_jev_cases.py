@@ -68,7 +68,7 @@ def pass1(job):
         feats += C.case_features(D, mid, mk, cache)
         lab = D.labels.get(mid)
         tk = lab['metric_key'] if lab else None
-        ranks = {v: C.rank_of_truth(D.lists[v].get(mid, []), tk, mk) if tk else None for v in C.VERSIONS}
+        ranks = {v: C.rank_of_truth(D.lists[v].get(mid, []), tk, mk) if tk else None for v in D.lists}
         meta.append({'case_id': mid, 'metric_key': tk or mid, 'bucket': C.exposure_group(lab), 'ranks': ranks})
         if core_fh:
             core = C.case_core(D, mid, mk, cache)
@@ -218,16 +218,17 @@ def main():
     ap.add_argument('--bins-root', default='/media/knight2/claude-data/knight1/analyse/case15000')
     ap.add_argument('--weights', default=None, help='directory with jev_ranker_<version>.json of an earlier run: no fitting, labels (if any) only give the truth')
     ap.add_argument('--open-holdout', action='store_true', help='allow the reserved shards 35-44 of set U together with labels (only after the models are frozen)')
-    ap.add_argument('--versions', default=','.join(VERSIONS))
+    ap.add_argument('--versions', default=None, help='default: V39cp, V39cq and every later version whose lists exist in all shards')
     ap.add_argument('--test-set', default='U: 4.615 timsTOF-moleculen die FPNet v7 en de rankers niet in training hadden, test-sha 87461b0b05f4')
     ap.add_argument('--procs', type=int, default=8)
     a = ap.parse_args()
     t0 = time.time()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    versions = a.versions.split(',')
     jobs = shard_dirs(a)
     assert jobs, 'geen afgeronde shards'
+    from jev.constructor import NOTEBOOKS
+    versions = a.versions.split(',') if a.versions else [v for v, f in NOTEBOOKS.items() if v in VERSIONS or all((Path(wk) / f).exists() for _, _, wk in jobs)]
     reserved = sorted(k for k, _, _ in jobs if int(k[-2:]) in HOLDOUT_U) if a.labels and 'U_labels' in str(a.labels) else []
     assert not reserved or a.open_holdout, f'shards {reserved} zijn het achtergehouden deel (PREREG Z4, A1.1); pas openen na bevriezen, met --open-holdout'
     assert not reserved or a.weights, 'op het achtergehouden deel wordt niets gefit: geef --weights'
@@ -239,7 +240,8 @@ def main():
     import polars as pl
     from jev.ranker import FEATURES, fit_oof, fold_of
     rr = json.loads((Path(jobs[0][2]) / 'runner_receipt.json').read_text())
-    nb_sha = {'V39cp': rr.get('nb_sha256', ''), 'V39cq': rr.get('v39cq_nb_sha256', '')}
+    derived = HERE / f'receipts/v39cu_lists_{Path(a.runs).name}.json'      # V39cu: computed from this run, see v39cu_lists.py
+    nb_sha = {'V39cp': rr.get('nb_sha256', ''), 'V39cq': rr.get('v39cq_nb_sha256', ''), 'V39cu': json.loads(derived.read_text())['notebook_sha256']['V39cu'] if derived.exists() else ''}
     weights, metrics = {}, {'cases': sum(x['cases'] for x in p1), 'log': a.log, 'test_set': a.test_set if a.labels else 'live'}
     meta = {m['case_id']: m for k, _, _ in jobs for m in json.loads((out / f'meta_{k}.json').read_text())}
     feat = pl.concat([pl.read_parquet(out / f'features_{k}.parquet') for k, _, _ in jobs])

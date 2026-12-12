@@ -212,3 +212,76 @@ rule takes only pairs that pass G1, G2, G3 and G6.
 **A6.6 Clock.** A4 set 17:00Z as the latest time for set V. The runs of V take longer, because they share memory node 1 with another training. The new
 latest time is 19:00Z on 12-12. Waiting costs no slot: the next one opens at 00:00Z. If V is not complete at 19:00Z, Z4 goes on without V and the
 report says so.
+
+## Amendment A7 (2026-12-12, 15:08Z per date -u): set V shrinks to 9 of its 14 shards
+
+Written before any score on set V was computed and before any V label was read; at this time two shards of V had finished their notebook run.
+
+**A7.1 Why.** The owner asked at 15:02Z to lower the load on node2 and to move work to Colab CPU notebooks and short runs.
+
+**A7.2 What.** V is read on shards 00-08, 819 of the 1,273 molecules. The molecules of V were numbered in the order of sha256(key + salt), so every shard
+is a random sample and the first nine are too. Shards 09-11 were stopped at 25 to 40 of 91 molecules, 12 and 13 never started. Their molecules stay
+unread. They may serve later as a fresh set, under a new preregistration.
+
+**A7.3 Unchanged.** One read, one script, all arms frozen before it; the rules of A6.4; the latest time of 19:00Z. The interval around a mean difference
+becomes about 25% wider. V still only rejects, on the sign of the mean.
+
+## Amendment A8 (2026-12-12, 15:44Z per date -u): the ranker as a share of the leading score
+
+Written before any mix of a Z4 model was scored, and before any read of set V or of the reserved block.
+
+**A8.1 Already seen.**
+- The existing Z3 ranker as a share of the leading score, on the 1,229 open molecules of U and on R3DEV (679 views), against the V39cu lists / E5:
+
+| Share | U, open part | R3DEV |
+|---|---|---|
+| 0.1 | +0.0033 [0.0003; 0.0063] | +0.0060 [0.0006; 0.0133] |
+| 0.2 | +0.0039 [0.0004; 0.0075] | +0.0090 [0.0028; 0.0165] |
+| 0.3 | +0.0079 [0.0028; 0.0136] | +0.0120 [0.0045; 0.0206] |
+| 0.4 | +0.0069 [0.0004; 0.0137] | +0.0180 [0.0092; 0.0277] |
+| 0.5 | +0.0055 [-0.0026; 0.0135] | +0.0206 [0.0101; 0.0316] |
+| 0.6 | +0.0005 [-0.0085; 0.0090] | +0.0229 [0.0113; 0.0355] |
+
+- Z4b and Z4c out of fold in the three old modes (U 3,575 molecules, V39cu lists 0.6922; R3DEV, E5 0.5045):
+
+| Arm | U fixed / free / route | R3DEV fixed / free / route | R3DEV class 1 / 2 / 3, free |
+|---|---|---|---|
+| Z4b | 0.7072 / 0.7566 / 0.7283 | 0.5178 / 0.5335 / 0.5248 | 0.712 / 0.583 / 0.393 |
+| Z4c | 0.7083 / 0.7611 / 0.7310 | 0.5126 / 0.5232 / 0.5189 | 0.678 / 0.593 / 0.375 |
+| E5 | 0.6922 | 0.5045 | 0.738 / 0.596 / 0.295 |
+
+**A8.2 Why.** A ranker that replaces the order wins where the truth is only in PubChem (class 3) and loses where a library knows the answer (class 1).
+The hidden test has both. A share keeps the library evidence of E5 in the score.
+
+**A8.3 What.** Two more modes for every arm and for Z3: `mix30` and `mix50`. Leading score = (1 - w) z(E5) + w z(ranker), z over all table rows of the
+molecule, w = 0.3 or 0.5, then the last step of V39cu. No other weight is tried on a Z4 model. Check: with w = 0 the code gives back the V39cu lists.
+
+**A8.4 Gates.** For a mix mode G1 becomes: at least +0.02 above the V39cu lists on U out of fold with the lower 95% bound > 0, and the lower bound of the
+difference with Z3 in the same mode > 0. G2, G3 and G6 are unchanged. The choice rule stays the highest 0.5 U + 0.5 R3DEV; within 0.003 the order of arms,
+then mix30, mix50, route, fixed, free.
+Z3 itself in a mix mode needs no training and is a fallback: lower 95% bound > 0 against the V39cu lists on U (3,575 molecules) and >= 0 on R3DEV.
+
+**A8.5 Set V.** Unchanged: one read, 9 shards, V only rejects. The two mix modes of Z3 are read along and need >= 0 against production and against the V39cu
+lists.
+
+## Amendment A9 (2026-12-12, 16:10Z per date -u): the joint read of set V and the order of preference
+
+Written after the review in bus message #2698 and before any score of set V. Nothing in the gates or in the choice rule changes.
+
+**A9.1 One read for all arms.** Set V (shards 00-08, 819 molecules) is read once, for production (P), the V39cu lists (E), the chosen Z4 model, the two mix modes of Z3,
+and the four frozen arms of the other session (T, B, F, C; C for information only). Their lists, sha256: V_T 748c5176468101b9, V_B 2d216c928a547be7,
+V_F d9dd8e15397bf8c1, V_C a82d378d50a37300, V_E5 c3b964bb8b33418f (equal to my V39cu lists for 819 of 819 molecules).
+
+**A9.2 Set V only rejects.** It does not choose between arms. A Z4 model that passes set V and U-vast goes before F, B and T, in that order.
+
+**A9.3 Extra numbers, no gate.** For the chosen mode the report also gives the gain over E weighted by the expected classes of the hidden test:
+G(q) = 0.12 d1 + 0.88 ((1 - q) d2 + q d3) for q = 0.5 and q = 0.81, with the differences per class on R3DEV and a 95% interval over identities.
+
+**A9.4 No stacking.** The Z4 ranker is not combined with the CAS9 step of the other session without a test of its own: both lean on the same molecules of set U.
+
+**A9.5 Expectation.** The chosen pair is the best of many arm-mode pairs, so its score out of fold on shards 00-34 is somewhat too high.
+The expected score comes from U-vast (shards 35-44).
+
+**A9.6 Time.** If the folds of Z4j are not in at 18:30Z, the choice is made without Z4j and the read goes on.
+
+**A9.7 Cat27.** No arm of this preregistration has category features. Such an arm needs its own amendment before its first score.

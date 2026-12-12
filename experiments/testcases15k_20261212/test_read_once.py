@@ -21,7 +21,7 @@ for arm in ('Z4b', 'Z4e'):
         shutil.copy(src / 'models' / f'{arm}_fold{k}.json', p)
         ms.append({'file': p.name, 'sha256': Z.sha(p)})
     (out / f'final_{arm}.json').write_text(json.dumps({'result': {'models': ms}}))
-(out / 'choice.json').write_text(json.dumps({'models': [{'arm': 'Z4b', 'mode': 'route'}, {'arm': 'Z4e', 'mode': 'unlocked'}]}))
+(out / 'choice.json').write_text(json.dumps({'z3_mix': {'mode': 'mix50'}, 'models': [{'arm': 'Z4b', 'mode': 'mix50'}, {'arm': 'Z4e', 'mode': 'unlocked'}]}))
 a = argparse.Namespace(cmd='confirm', out=str(out), nthread=8, extra=[], z4='/dev/shm/testcases15k/z4', runs='/dev/shm/testcases15k/runs/V39cp_v2_U', shards=[0, 1],
                        labels=str(Z.K / 'testcases15k_20261212/U/U_labels.parquet'), without_veto=False)
 # 1. the veto path: the same groups as cmd_veto, with a score column that U does not have
