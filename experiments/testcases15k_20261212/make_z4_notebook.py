@@ -41,8 +41,7 @@ if ZOO_OK and ZOO_MIX > 0:
 '''
 MD10C = """## Stage 10c — Zoo ranker {arm} over ALL candidates (xgboost `rank:ndcg`, child process), mode `{mode}`
 Boosters: the final refit of arm {arm} of `experiments/testcases15k_20261212/z4_train.py` (PREREG_ZOO_Z4_U_20261212.md), three seeds, 500 rounds: 3,575 timsTOF molecules of the
-official train set that no network and no active ranker had seen (set U, shards 00-34) plus the 679 R3DEV views. 20 columns that tell the two training sources apart are blank in
-training. Features, order and code are those of V39cp: 69 `e5_dump` columns and 455 `feature_factory_500` columns, computed here, hard assert on every name, no zero fill.
+official train set that no network and no active ranker had seen (set U, shards 00-34) plus the 679 R3DEV views. {blank} in training. Features, order and code are those of V39cp: 69 `e5_dump` columns and 455 `feature_factory_500` columns, computed here, hard assert on every name, no zero fill.
 {text}
 Any failure stops the notebook in the commit and in the rerun: a silent fallback would be read as a ranker result."""
 TEXT = {'unlocked': 'Stage 11: every position follows the ranker order, except entries without a ranker score, which keep their place.',
@@ -131,7 +130,8 @@ def main():
     i = one(cells, lambda c: c['cell_type'] == 'code' and src(c).startswith('import csv\n_by_mid, _fin = CTX.finalize_cascade_and_late_dedup('), 'code11')
     put(cells[i], sub1(src(cells[i]), "if ZOO_OK:\n    _by_mid, _fin['zoo_compose'] = zoo_compose(_by_mid)", "if ZOO_OK and not ZOO_MIX:\n    _by_mid, _fin['zoo_compose'] = zoo_compose(_by_mid)"))
     i = one(cells, lambda c: c['cell_type'] == 'markdown' and src(c).startswith('## Stage 10c'), 'md10c')
-    put(cells[i], MD10C.format(arm=a.arm, mode=a.mode, text=TEXT['mix' if w else a.mode].format(w=w)))
+    blank = '20 columns that tell the two training sources apart' + (' and 95 structure-only columns (2 are in both groups)' if a.arm in ('Z4be', 'Z4e') else '') + ' are blank'
+    put(cells[i], MD10C.format(arm=a.arm, mode=a.mode, blank=blank, text=TEXT['mix' if w else a.mode].format(w=w)))
     for c in cells:
         if c['cell_type'] == 'code':
             compile(src(c), 'cell', 'exec')

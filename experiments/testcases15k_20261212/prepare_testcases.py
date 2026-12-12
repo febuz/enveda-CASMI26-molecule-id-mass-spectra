@@ -358,6 +358,9 @@ def cmd_shards(a):
 
 def cmd_tree(a):
     roots, missing = source_roots()
+    if a.zoo_dir:   # a notebook with another ranker dataset: exactly one zoo dataset is mounted, as on Kaggle
+        roots.pop('casmi26-zoo-z3a2-20261211', None)
+        roots[a.zoo_slug] = ('datasets', Path(a.zoo_dir))
     mm = json.loads(MAP.read_text())
     swap = mm['swap']
     shard = Path(a.shards_dir) / f'shard_{a.shard:02d}'
@@ -411,6 +414,8 @@ if __name__ == '__main__':
     s = sp.add_parser('tree')
     s.add_argument('--shard', type=int, required=True)
     s.add_argument('--dst', required=True)
+    s.add_argument('--zoo-slug', default=None, help='Kaggle slug of the ranker dataset that replaces casmi26-zoo-z3a2-20261211')
+    s.add_argument('--zoo-dir', default=None, help='local copy of that dataset')
     s.add_argument('--shards-dir', default=str(SHM / 'shards'))
     a = ap.parse_args()
     select_set(a.set)
