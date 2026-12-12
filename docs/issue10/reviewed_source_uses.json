@@ -225,6 +225,18 @@
       "sha256": "1386153a00660cc185175e1baea8121ebd1874ee830b5a0392f15c9064cb1c9c",
       "role": "reference_or_unaffected_components",
       "evidence": "Cell 5 names the CAS9 fold-safe identity split only inside the source-registry evidence string of the own UltraMS U-head (a split provenance; no model). Cell 7: the embedded shadow_prune_cascade.py lists the feature name 'cas9_jepa' among optional forward-feature names that are used only if the mounted panel's kept_features.json (cell 17) contains it; casmi_datamodel_v1.py declares a schema column m5_cas9_jepa and documents cas9_bi/cas9_jepa as feature names. No CAS9 checkpoint, encoder class, CAS9Spec or encode_spec call is loaded or invoked. The torch.load sites load only the own FPNet checkpoints (fpnet_mlp/tf/cnn.pt, weights_only=True), and inside the embedded fpnet_train.py training source its own fpnet_*.pt, val_probs_*.pt and world_model.pt. Not opened in this review: the mounted panel's kept_features.json (Kaggle API 403 for this token); if cas9_jepa is kept, cell 17 zero-fills a missing column or reads the E5 table column, which the reviewed E5 generation (entry for prepare_e5_full.py) writes as a typed null. Independent exact-source review by zcode, 12 December 2026 (AgentBus #2654 request, claim #2661). Cell 19 is a no-op stub: the L2 stage is disabled in this variant."
+    },
+    {
+      "path": "tools/casusindex/kennisgraaf/aanvulling.py",
+      "sha256": "6e8212e3f58311354c22de43cfdad7215f7ef5d5bd9c872c35528006b88b96a8",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of PR #187 (AgentBus #2710): the script reads JSON, Markdown and git metadata to build a knowledge graph. CAS9 appears only in theme patterns and descriptive text. No CAS9 checkpoint, encoder class, CAS9Spec, encode_spec call, torch.load, spectrum scoring or CAS9 feature values are loaded or executed. The script does not certify or admit CAS9 outputs."
+    },
+    {
+      "path": "tools/casusindex/testcases15k/bouw/bouw_kennis.py",
+      "sha256": "d907ea33ef8788df1e2dee241219100d7a6f3c300771f1d110670e11dbc7e41c",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of PR #187 (AgentBus #2711): the builder packages local JSON/Markdown metadata and fixed explanatory definitions into browser assets. CAS9 appears in labels and documentation only. No CAS9 checkpoint, encoder class, CAS9Spec, encode_spec call, torch.load, spectrum scoring or CAS9 feature values are loaded or executed. The generated page remains an analysis view and does not authorize CAS9 inference."
     }
   ]
 }
