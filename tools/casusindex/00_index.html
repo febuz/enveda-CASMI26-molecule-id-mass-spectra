@@ -1,0 +1,136 @@
+<!doctype html><html lang="nl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASMI26 | Casusindex: testcases en 455 casussen</title><style>
+:root{color-scheme:light;--ink:#183143;--muted:#4f6573;--accent:#086c66;
+      --line:#d1e2e4;--light:#eff7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.53 Arial,sans-serif;background:#f8fbfc}
+main{max-width:1390px;margin:auto;padding:35px 30px 60px}
+header{border-top:5px solid var(--accent);padding:24px 0 16px}
+h1{font:700 clamp(25px,4vw,48px)/1.07 Georgia,serif;margin:0 0 10px}
+h2{font:700 22px/1.2 Georgia,serif;margin:0 0 10px}
+p{margin:0 0 13px}
+.muted{color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 19px}
+.pill{display:inline-block;background:var(--light);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+details{border:1px solid var(--line);background:#fff;border-radius:8px;padding:12px 15px;margin-bottom:18px}
+details p{margin:8px 0}
+summary{font-weight:bold;cursor:pointer}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(125px,1fr)) minmax(160px,1.35fr);gap:10px;margin-bottom:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:bold}
+input,select{width:100%;font:inherit;padding:8px;color:var(--ink);background:#fff;border:1px solid #aebfc6;border-radius:6px}
+.table{overflow:auto;background:white;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;white-space:nowrap}
+tr:nth-child(even){background:var(--light)}
+td:nth-child(1){white-space:nowrap}
+td:nth-child(5),td:nth-child(6){text-align:center}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid #bc6e20;outline-offset:2px}
+.small{font-size:13px;margin:6px 0}
+@media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(105px,1fr))}main{padding:18px 14px}}
+</style><link rel="stylesheet" href="testcases15k/app.css"><link rel="stylesheet" href="testcases15k/vergelijk.css"><link rel="stylesheet" href="testcases15k/kennis.css"><main>
+<header><h1>CASMI26-casusindex</h1>
+<p>De <span id="setspectra">…</span> testspectra (testset <span id="setnaam">…</span>) per MRR-klasse, met selectie, bewijs en een stap-voor-stap weergave per case. Intern: bevat antwoorden uit de trainingsdata, niet publiceren.</p>
+<div class="pills" id="pils"></div></header>
+<nav aria-label="MRR-klassen"><div class="tabs" role="tablist" id="tabs"></div>
+<div class="views"><span class="muted">Andere weergaven:</span>
+<button type="button" class="btn" data-view="vergelijk">Twee modellen vergelijken</button>
+<button type="button" class="btn" data-view="bouw">Architectuur samenstellen</button>
+<button type="button" class="btn" data-view="alle">Alle cases (<span id="n_alle">…</span>)</button>
+<button type="button" class="btn" data-view="wacht">Nog geen score (<span id="n_wacht">…</span>)</button>
+<button type="button" class="btn" data-view="c455">455 aanvullende casussen</button><span class="grow"></span><button type="button" class="lnk" data-go="ruimte">Naar 3D-analyse</button><button type="button" class="lnk" data-go="loop">Naar case doorlopen</button></div></nav>
+<section id="h15">
+<p class="warn" id="lek" hidden></p>
+<p class="warn"><strong id="setkop"></strong> <span id="settekst"></span></p>
+<details open><summary>Selectie en bewijs</summary><div id="bewijs"><p>Gegevens laden…</p></div></details>
+<div class="filters">
+<label>Meetpunt voor rang en MRR<select id="punt"></select></label>
+<label>Weergave<select id="weergave"><option value="molecuul">Per molecuul</option><option value="spectrum">Per spectrum</option></select></label>
+<label>Split<select id="split"><option value="">DEV en TRAIN</option><option>DEV</option><option>TRAIN</option></select></label>
+<label>Adduct<select id="adduct"><option value="">Alle adducten</option></select></label>
+<label>Stand van het log<select id="stand"><option value="">Alle standen</option></select></label>
+<label>Effect JEV-ranker<select id="jev"><option value="">Alle cases</option><option value="1">Waarheid stijgt</option><option value="-1">Waarheid zakt</option><option value="0">Gelijk</option></select></label>
+<label>Sorteer<select id="sorteer"><option value="id">Case-ID</option><option value="rang">Rang, beste eerst</option><option value="rangaf">Rang, slechtste eerst</option><option value="massa">Massa</option></select></label>
+<label>Zoek<input id="zoek15" type="search" placeholder="ID, formule, sleutel, adduct of shard"></label></div>
+<p class="small muted" aria-live="polite" id="getoond15"></p>
+<div class="bar"><button type="button" class="btn" id="selzicht">Vink alle getoonde aan</button><button type="button" class="btn" id="selwis">Wis vinkjes</button>
+<label style="flex-direction:row;align-items:center"><input type="checkbox" id="alleensel" style="width:auto">Alleen aangevinkt</label>
+<button type="button" class="btn" id="selcsv">Download CSV met bewijs</button><button type="button" class="btn" id="selids">Kopieer ID’s</button><span class="grow"></span>
+<button type="button" class="btn" id="vorigep">Vorige</button><span class="small" id="pagina"></span><button type="button" class="btn" id="volgendep">Volgende</button></div>
+<div class="table"><table><thead><tr id="kop"></tr></thead><tbody id="rijen"></tbody></table></div>
+<section id="vgl" aria-label="Twee modellen vergelijken" hidden><h2>Twee modellen vergelijken</h2>
+<div class="kies"><label>Model A<select id="vA"></select></label><button type="button" class="btn" id="vwissel">Wissel A en B</button><label>Model B<select id="vB"></select></label></div>
+<p class="zin" id="vzin" aria-live="polite"></p><div class="tegels" id="vtegels"></div><p class="small muted" id="vlet"></p>
+<h3>Waar de waarheid verschuift</h3><div id="vmatrix"></div>
+<h3>Per processtap</h3><div id="vstappen"></div>
+<h3>Per groep cases</h3><div id="vgroepen"></div>
+<div id="vcases"></div></section>
+<section id="bouw15" aria-label="Architectuur samenstellen" hidden><h2>Architectuur samenstellen</h2><div id="binhoud"><p class="muted">Gegevens laden…</p></div></section>
+<section id="ruimte" aria-label="3D-analyse"><h2>3D-analyse</h2>
+<p class="muted">Elk punt is een molecuul; gekleurde punten volgen de tab en de filters hierboven. Sleep om te draaien, klik op een punt om de case te openen en sleep met shift om een groep aan te vinken.</p>
+<div class="combi"><fieldset><legend>Kenmerken combineren</legend><div id="blokken"></div></fieldset>
+<div class="filters"><label>X-as<select id="asx"></select></label><label>Y-as<select id="asy"></select></label><label>Z-as<select id="asz"></select></label><label>Kleur<select id="kleur"></select></label></div></div>
+<div class="bar"><button type="button" class="btn" id="zettsne">Assen: t-SNE</button><button type="button" class="btn" id="zetpca">Assen: PCA</button>
+<label style="flex-direction:row;align-items:center"><input type="checkbox" id="rest" style="width:auto" checked>Toon overige cases in grijs</label><span class="grow"></span>
+<button type="button" class="btn" id="uit3" aria-label="Zoom uit">−</button><button type="button" class="btn" id="in3" aria-label="Zoom in">+</button><button type="button" class="btn" id="terug3">Beginstand</button></div>
+<canvas id="wolk" tabindex="0" aria-label="Puntenwolk van de moleculen; draai met de pijltjestoetsen. Dezelfde cases staan in de tabel hierboven."></canvas>
+<div id="legenda"></div><p class="small muted" id="wolkinfo">Gegevens laden…</p>
+<details><summary>Hoe deze kaarten zijn gemaakt</summary><p>Vier kenmerkblokken per molecuul: structuur (Morgan-fingerprint, straal 2), chemie (15 eigenschappen), spectrum (pieken per 1 Da) en meting (adduct, polariteit, energie, aantallen). Elk blok weegt even zwaar in een combinatie. Structuur en chemie komen van de ware structuur, dus dit is analyse en geen modelinvoer. Modelscores en rangen zitten niet in de kaart, alleen in de kleur. t-SNE: perplexity 30, vaste seed.</p></details></section>
+<section id="loop" aria-label="Case doorlopen"><h2>Case doorlopen</h2>
+<p class="muted">Kies een case in de tabel of typ een nummer. Klik op een kandidaat om zijn structuur naast de waarheid te zetten.</p>
+<div class="pick"><label>Case<input id="caseid" list="caselijst" autocomplete="off"><datalist id="caselijst"></datalist></label>
+<button type="button" class="btn" id="vorigec">Vorige case in de lijst</button><button type="button" class="btn" id="volgendec">Volgende case in de lijst</button><button type="button" class="btn" id="kiescase">Aan selectie toevoegen</button></div>
+<div class="mols" id="mols"></div><div class="walk"><ol class="steps" id="stappen"></ol><div class="step" id="stapinhoud"></div></div></section>
+</section>
+<section id="c455" hidden>
+<header><h2>455 aanvullende CASMI26-casussen</h2>
+<p>Individuele rapporten uit de daadwerkelijke trainingsdata, geordend op klasse, catalogusannotatie en E0-rangdiagnose.</p>
+<div class="pills"><span class="pill">Klasse 1 <b>110</b></span><span class="pill">Klasse 2 <b>160</b></span><span class="pill">Klasse 3 <b>185</b></span><span class="pill">R3DEV <b>217</b></span><span class="pill">R3TRAIN <b>238</b></span></div></header>
+<details open><summary>Selectie en bewijs</summary>
+<p>De 45 bestaande R3DEV-cases en de overlappende taxonomische reeks vertegenwoordigen samen 56 uitgesloten identiteiten.
+De 5 en 20 eerder uitgewerkte voorbeelden vallen binnen de 45. Deze map bevat 455 andere metrische identiteiten.</p>
+<p><strong>Catalogusannotaties</strong> Bacterie 56 · Dier 31 · Gemengde catalogusannotatie 83 · Onduidelijk 137 · Plant 84 · Schimmel 64</p>
+<p><strong>E0-rangdiagnoses</strong> Buiten top 25 62 · Rang 1 144 · Rang 2–5 98 · Rang 6–25 75 · Referentie ontbreekt in E0-pool 76</p>
+<p>R3DEV: E0 MRR@25 0,4672, C104 0,4916. 192/217 referenties in de E0-pool. R3TRAIN: E0 MRR@25 0,3749, C104 0,3855. 187/238 referenties in de E0-pool. Deze cijfers beschrijven de geselecteerde diagnosecases.
+C104 gebruikt voor R3TRAIN identiteitsgebonden out-of-fold-scores.</p>
+<p><a href="00_leeswijzer.md">Selectiemethode</a> ·
+<a href="audit/rapport_manifest.json">PDF-, bron- en modelbonnen</a></p></details>
+<div class="filters">
+<label>Cohort<select id="cohort"><option value="">Alle cohorten</option></select></label>
+<label>Klasse<select id="klasse"><option value="">Alle klassen</option></select></label>
+<label>Catalogusannotatie<select id="taxon"><option value="">Alle annotaties</option></select></label>
+<label>E0-rangdiagnose<select id="diagnose"><option value="">Alle diagnoses</option></select></label>
+<label>Zoek<input id="zoek" type="search" placeholder="ID, formule, instrument of motief"></label></div>
+<p class="small muted" aria-live="polite" id="getoond">455 van 455 cases</p>
+<div class="table"><table><thead><tr>
+<th scope="col">PDF / cohort</th><th scope="col">Klasse</th><th scope="col">Catalogusannotatie</th>
+<th scope="col">E0-diagnose</th><th scope="col">E0-rang</th><th scope="col">C104-rang</th>
+<th scope="col">Formule / sleutel</th><th scope="col">Instrument / motieven</th></tr></thead>
+<tbody id="rijen455"><tr><td colspan="8">Niet in deze kopie: 455 gevallen uit de trainingsdata, met hun PDF-rapporten.</td></tr></tbody></table></div></section></main><script src="testcases15k/drie-d.js"></script><script src="testcases15k/vergelijk.js"></script><script src="testcases15k/rekenkern.js"></script><script src="testcases15k/samenstellen.js"></script><script src="testcases15k/app.js"></script><script>
+const fields=[["cohort","team"],["klasse","class"],["taxon","taxon"],["diagnose","band"]];
+const overview=[...document.querySelectorAll("#rijen455 tr")];
+for(const [id,key] of fields){
+  const element=document.getElementById(id);
+  for(const name of [...new Set(overview.map(row=>row.dataset[key]))].sort((a,b)=>a.localeCompare(b,"nl"))){
+    const option=document.createElement("option");option.value=name;option.textContent=name;element.appendChild(option);
+  }
+  element.addEventListener("change",refresh);
+}
+const search=document.getElementById("zoek");
+search.addEventListener("input",refresh);
+function refresh(){
+  const target=search.value.toLocaleLowerCase("nl").trim();
+  let total=0;
+  for(const row of overview){
+    const visible=fields.every(([id,key])=>{
+      const value=document.getElementById(id).value;
+      return !value || value===row.dataset[key];
+    }) && (!target || row.dataset.search.includes(target));
+    row.hidden=!visible;
+    if(visible) total++;
+  }
+  document.getElementById("getoond").textContent=total+" van "+overview.length+" cases";
+}
+</script><script src="testcases15k/kennis.js"></script></html>
