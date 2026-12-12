@@ -26,12 +26,12 @@ window.BLOKKEN = (n, b64) => { got[n] = H.unpack(b64); };
 const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src + ' ontbreekt')); document.head.append(s); });
 async function file(n) { if (!got[n]) { await script(`${DIR}blokken_${n}.js`); } return got[n]; }
 async function load() {
-  for (const s of SETS) S[s] = K.decode(await file(s));
+  for (const s of SETS) { S[s] = K.decode(await file(s)); S[s].naam = {Z3: 'Z3', Z4: S[s].z4}; }
   const np = S.U.cases.filter(c => c.np).length; S.np = np;
 }
 async function net(v) { for (const s of SETS) if (!S[s].z[v]) K.addVariant(S[s], v, await file(`${s}_${v}`)); }
 
-const clone = c => ({...c, w: c.w.slice(), ev: {...c.ev}}), key = c => JSON.stringify([c.fp, c.w, c.pop, c.l2, c.zoomix, c.e5w, c.ev, c.gate, c.tail, c.zoo, c.jev, c.jevset]);
+const clone = c => ({...c, w: c.w.slice(), ev: {...c.ev}}), key = c => JSON.stringify([c.fp, c.w, c.pop, c.l2, c.zoomix, c.e5w, c.ev, c.gate, c.tail, c.zoo, c.zoo !== 'uit' || c.zoomix ? c.zm : '', c.jev, c.jevset]);
 const rrOf = r => Float64Array.from(r, x => x ? 1 / x : 0), avg = a => { let s = 0; for (const x of a) s += x; return a.length ? s / a.length : 0; };
 function calc(c, s) {      // ranks of the truth, remembered per composition
   const k = s + key(c); let r = memo.get(k);
@@ -58,7 +58,7 @@ function title(c) {
   const p = K.PRESET[from](), t = [];
   if (c.fp !== p.fp) t.push('netwerk ' + NET[c.fp].t); if (String(c.w) !== String(p.w) || c.pop !== p.pop) t.push('andere rankergewichten'); if (c.l2 !== p.l2) t.push('L2 ' + V.dec(c.l2, 2));
   if (evOn(c) !== evOn(p)) t.push(evOn(c) ? 'met bewijskanalen' : 'zonder bewijskanalen'); else if (key({...p, ev: c.ev, gate: c.gate, e5w: c.e5w, tail: c.tail}) !== key(p)) t.push('andere laatste stap');
-  if (c.zoo !== p.zoo) t.push({uit: 'zonder zoo', vast: 'zoo met rang 1 vast', vrij: 'zoo met rang 1 vrij'}[c.zoo]); if (c.zoomix !== p.zoomix) t.push('zoo meegewogen ' + V.dec(c.zoomix, 2)); if (c.jev !== p.jev) t.push('JEV ' + V.dec(c.jev, 2));
+  const zm = c.zoo !== 'uit' || c.zoomix ? S.U.naam[c.zm] : ''; if (c.zoo !== p.zoo || (c.zoo !== 'uit' && c.zm !== p.zm)) t.push(c.zoo === 'uit' ? 'zonder zoo' : `${zm} met rang 1 ${c.zoo}`); if (c.zoomix !== p.zoomix) t.push(`${zm} meegewogen ${V.dec(c.zoomix, 2)}`); if (c.jev !== p.jev) t.push('JEV ' + V.dec(c.jev, 2));
   return from + (t.length ? ' met ' + t.join(', ') : '');
 }
 function seconds(c) {
@@ -85,6 +85,7 @@ function blocks() {
     for (const k of Object.keys(K.EVW)) L.push({id: k, sub: 1, t: EVT[k], u: k, ctl: slide('ev.' + k, c.ev[k], .3, .01, EVT[k]), on: c.ev[k] > 0, alt: set(x => { x.ev[k] = c.ev[k] ? 0 : K.EVW[k]; if (!ev) { x.e5w = b.e5w; } }), sec: '', lb: k === 'ev_bio5_feedback' ? LBTXT.bio5 : '', onlyU: 1});
   }
   L.push({id: 'zoo', t: 'Zoo-ranker', u: 'XGBoost met 524 kenmerken, drie seeds, over alle kandidaten', ctl: `<select data-k="zoo" aria-label="Zoo-ranker">${opt(c.zoo, [['uit', 'uit'], ['vast', 'rang 1 vast (V39cp)'], ['vrij', 'ook rang 1 vrij (V39cq)']])}</select>`, on: c.zoo !== 'uit', alt: set(x => { x.zoo = c.zoo !== 'uit' ? 'uit' : 'vrij'; }), def: 'met rang 1 vrij', sec: hm(SEC.zoo), lb: LBTXT.zoo});
+  L.push({id: 'zm', sub: 1, t: 'Model van de zoo-ranker', u: c.zm === 'Z4' ? 'ook getraind op testset U; elke case is gescoord door een model dat hem niet zag' : 'alleen getraind op R3DEV; elke meting daarvan is gescoord door een model dat haar niet zag', ctl: `<select data-k="zm" aria-label="Model van de zoo-ranker">${opt(c.zm, [['Z3', 'Z3 (V39cp, V39cq)'], ['Z4', S.U.naam.Z4 + ' (nieuw)']])}</select>`, on: c.zm === 'Z4', alt: set(x => { x.zm = c.zm === 'Z4' ? 'Z3' : 'Z4'; }), vs: 1, sec: '', lb: ''});
   L.push({id: 'zoomix', sub: 1, t: 'Zoo meewegen', u: 'zooscore als deel van de hoofdscore, in plaats van erna; nog niet ingediend', ctl: slide('zoomix', c.zoomix, .7, .05, 'Aandeel zooscore'), on: c.zoomix > 0, alt: set(x => { x.zoomix = c.zoomix ? 0 : .3; }), def: 'op 0,30', sec: '', lb: ''});
   L.push({id: 'tail', t: 'Spreiding op plaats 15–25', u: 'alleen kandidaten met een andere structuurkern; dat zijn ze in deze lijsten al', ctl: `<select data-k="tail" aria-label="Spreiding">${opt(c.tail ? '1' : '0', [['1', 'aan'], ['0', 'uit']])}</select>`, on: c.tail, alt: set(x => { x.tail = !c.tail; }), sec: '', lb: ''});
   L.push({id: 'jev', t: 'JEV-ranker', u: 'negen chemische regels, gewichten buiten de eigen fold', ctl: slide('jev', c.jev, 2, .25, 'Sterkte JEV'), on: c.jev > 0, alt: set(x => { x.jev = c.jev ? 0 : 1; }), def: 'op 1', sec: hm(SEC.jev), lb: LBTXT.jev});
@@ -108,7 +109,7 @@ function start(h) {
 function merge(c, o) {       // only numbers and known names from the link
   const n = (x, d, hi) => Number.isFinite(x) && x >= 0 && x <= hi ? x : d;
   if (NET[o.fp]) c.fp = o.fp; if (Array.isArray(o.w) && o.w.length === 5) c.w = o.w.map((x, i) => n(x, c.w[i], 2)); c.pop = n(o.pop, c.pop, 2); c.l2 = n(o.l2, c.l2, 1); c.zoomix = n(o.zoomix, c.zoomix, 1); c.e5w = n(o.e5w, c.e5w, 5); c.gate = n(o.gate, c.gate, 999); c.jev = n(o.jev, c.jev, 5);
-  if (typeof o.tail === 'boolean') c.tail = o.tail; if (['uit', 'vast', 'vrij'].includes(o.zoo)) c.zoo = o.zoo; if (o.ev) for (const k of Object.keys(c.ev)) c.ev[k] = n(o.ev[k], c.ev[k], 2);
+  if (typeof o.tail === 'boolean') c.tail = o.tail; if (['Z3', 'Z4'].includes(o.zm)) c.zm = o.zm; if (['uit', 'vast', 'vrij'].includes(o.zoo)) c.zoo = o.zoo; if (o.ev) for (const k of Object.keys(c.ev)) c.ev[k] = n(o.ev[k], c.ev[k], 2);
   return c;
 }
 function link() {
@@ -123,7 +124,7 @@ function change(t) {
   if (t.dataset.eigen) { own[t.dataset.eigen] = +v; return ownNet(); }
   if (!k) return;
   const c = cfg = clone(cfg), b = K.base();
-  if (k === 'fp' || k === 'zoo') c[k] = v; else if (k === 'tail') c.tail = v === '1'; else if (k.startsWith('w.')) c.w[+k.slice(2)] = +v;
+  if (k === 'fp' || k === 'zoo' || k === 'zm') c[k] = v; else if (k === 'tail') c.tail = v === '1'; else if (k.startsWith('w.')) c.w[+k.slice(2)] = +v;
   else if (k === 'ev') { if (v === 'aan') { c.ev = {...b.ev}; c.e5w = b.e5w; c.gate = b.gate; } else if (v === 'uit') { for (const x in c.ev) c.ev[x] = 0; c.e5w = 1; c.gate = 999; } }
   else if (k.startsWith('ev.')) { if (!evOn(c)) { c.e5w = b.e5w; c.gate = b.gate; } c.ev[k.slice(3)] = +v; if (!evOn(c)) { c.e5w = 1; c.gate = 999; } }
   else if (k === 'gate') c.gate = +v >= 5 ? 999 : +v; else c[k] = +v;
@@ -139,7 +140,7 @@ async function show() {
   try { await ready; } catch (e) { $('binhoud').innerHTML = `<p>De rekengegevens ontbreken: ${H.esc(e.message)}. Maak ze met <code>bouw/ververs.sh</code>.</p>`; return; }
   draw();
 }
-const eff = (x, on, o) => { const g = on ? {d: -x.d, c: [-x.c[1], -x.c[0]]} : x, z = Math.abs(g.d) < .00005 && g.c[0] === 0 && g.c[1] === 0; return z ? '<span class="muted">geen effect</span>' : `<b class="${g.c[0] > 0 ? 'plus' : g.c[1] < 0 ? 'min' : ''}">${V.sign(g.d)}</b><br><span class="muted">${V.ci(g.c)}</span>${on ? '' : `<br><span class="muted">als je het aanzet${o ? ' ' + o : ''}</span>`}`; };
+const eff = (x, on, o, vs) => { const g = on ? {d: -x.d, c: [-x.c[1], -x.c[0]]} : x, z = Math.abs(g.d) < .00005 && g.c[0] === 0 && g.c[1] === 0; return z ? '<span class="muted">geen effect</span>' : `<b class="${g.c[0] > 0 ? 'plus' : g.c[1] < 0 ? 'min' : ''}">${V.sign(g.d)}</b><br><span class="muted">${V.ci(g.c)}</span>${vs ? `<br><span class="muted">${on ? 'tegen Z3' : `als je ${S.U.naam.Z4} kiest`}</span>` : on ? '' : `<br><span class="muted">als je het aanzet${o ? ' ' + o : ''}</span>`}`; };
 
 async function draw() {
   const me = ++job; link();
@@ -153,7 +154,7 @@ async function draw() {
 <p>Zet blokken aan of uit en verander gewichten. De pagina rekent de score meteen opnieuw uit met de bewaarde scores van elk model. Er draait dus geen nieuw notebook.</p>
 <div class="kies"><label>Begin bij <select id="bvan">${opt(from, Object.keys(K.PRESET).map(k => [k, k + ({V39co: ' (zonder zoo)', V39cp: ' (zoo, rang 1 vast)', V39cq: ' (zoo, rang 1 vrij)', V39cu: ' (alleen E5-volgorde)'}[k])]))}</select></label>
 <label>Vergelijk met <select id="bref">${opt(ref, Object.keys(K.PRESET).map(k => [k, k]))}</select></label><button type="button" class="btn" data-terug>Terug naar ${from}</button><button type="button" class="btn" data-case>Bekijk per case</button></div>
-<p class="zin" aria-live="polite"><b>${H.esc(title(cfg))}</b> scoort <b>${V.dec(mu)}</b> op testset U${same ? '. Verander hieronder een blok om het verschil te zien' : `, ${du.d === 0 ? 'gelijk aan' : V.dec(Math.abs(du.d)) + (du.d > 0 ? ' hoger dan' : ' lager dan')} ${ref} (${V.verdict(du.c)})`}.</p>
+<p class="zin" aria-live="polite"><b>${H.esc(title(cfg))}</b> scoort <b>${V.dec(mu)}</b> op testset U${same ? '. Verander hieronder een blok om het verschil te zien' : `, ${du.d === 0 ? 'gelijk aan' : V.dec(Math.abs(du.d)) + (du.d > 0 ? ' hoger dan' : ' lager dan')} ${ref} (${du.c[0] > 0 || du.c[1] < 0 ? 'aantoonbaar' : 'niet aantoonbaar'})`}.</p>
 <div class="tegels">${tile('MRR@25 op testset U', V.dec(mu), same ? `${H.int(U.length)} open cases` : `${V.sign(du.d)} ${V.ci(du.c)} tegen ${ref}`)}${tile('MRR@25 op R3DEV', V.dec(mr), same ? `${H.int(R.length)} metingen van natuurstoffen` : `${V.sign(dr.d)} ${V.ci(dr.c)} tegen ${ref}`)}${tile('Op rang 1 (U)', H.int(one(U)), same ? `van ${H.int(U.length)}` : `${ref}: ${H.int(one(u0))}`)}${tile('Natuurstoffen in U', ix.length ? V.dec(np) : '–', `${ix.length} cases${same ? '' : `, ${ref}: ${V.dec(np0)}`}`)}${tile('Rekentijd op Kaggle', hm(tot), `van 9 uur, voor 400 moleculen`)}</div>
 <p class="small muted"><b>${ex ? 'Gemeten.' : 'Schatting.'}</b> ${ex ? 'De rangen volgen rechtstreeks uit de bewaarde scores.' : 'De bewijskanalen en de zoo-ranker zijn berekend met netwerk v7. Met een ander netwerk zouden hun scores iets veranderen; dat zit hier niet in.'} De verborgen test bestaat uit natuurstoffen op een timsTOF. Testset U heeft dat apparaat, maar vooral synthetische stoffen. R3DEV heeft natuurstoffen, maar andere apparaten. Kies daarom alleen een blok dat op geen van beide verliest.</p>
 <h3>Blokken</h3><div class="table"><table id="bblok"><thead><tr><th>Blok</th><th>Instelling</th><th class="num">Effect op U</th><th class="num">Effect op R3DEV</th><th class="num">Rekentijd</th><th>Leaderboard eerder</th></tr></thead><tbody>${L.map(b => `<tr class="${b.on ? '' : 'af'}${b.sub ? ' sub' : ''}" data-b="${b.id}"><td><b>${b.t}</b><br><span class="muted">${b.u}</span></td><td>${b.ctl}</td><td class="num" data-u>…</td><td class="num" data-r>${b.onlyU ? '<span class="muted">niet te meten</span>' : '…'}</td><td class="num">${b.sec}</td><td>${b.lb}</td></tr>`).join('')}</tbody></table></div>
@@ -163,8 +164,8 @@ async function draw() {
   for (const b of L) {
     await tick(); if (me !== job) return;
     const tr = document.querySelector(`#bblok tr[data-b="${b.id}"]`); if (!b.alt) { tr.querySelector('[data-u]').textContent = tr.querySelector('[data-r]').textContent = 'volgt'; continue; } if (b.alt.c.fp !== cfg.fp) await net(b.alt.c.fp); if (me !== job) return;
-    tr.querySelector('[data-u]').innerHTML = eff(diff(U, calc(b.alt.c, 'U'), 'U'), b.on, b.def);
-    if (!b.onlyU) { await tick(); if (me !== job) return; tr.querySelector('[data-r]').innerHTML = eff(diff(R, calc(b.alt.c, 'R'), 'R'), b.on, b.def); }
+    tr.querySelector('[data-u]').innerHTML = eff(diff(U, calc(b.alt.c, 'U'), 'U'), b.on, b.def, b.vs);
+    if (!b.onlyU) { await tick(); if (me !== job) return; tr.querySelector('[data-r]').innerHTML = eff(diff(R, calc(b.alt.c, 'R'), 'R'), b.on, b.def, b.vs); }
   }
   await nets(me, U, R);
 }

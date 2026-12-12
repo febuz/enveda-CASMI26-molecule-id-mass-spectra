@@ -28,6 +28,8 @@ Zonder stap 1 werken alleen de tabs Data en notebooks en Kennisgrafen.
 ## Controle
 
 - Twintig vaste vragen aan de kennisbank: `node kennisgraaf/toets20.mjs testcases15k`. Stand 12-12: 19 van 20 in de top 3. De misser vraagt naar een tabel die niet zo heet.
+- Wedstrijddata: `python3 toets_kopie.py <map>` op node2. De toets pakt ook de gecomprimeerde grafiekbestanden uit. Op deze map: geen trainingssleutels, geen gesloten sleutels, geen geheimen. Op de werkmap slaat hij wel aan, zoals het hoort.
+- Sleutels die in verslagtekst van de kennisbank stonden, vervangt `kopieer.py` door `[sleutel]`; het aantal staat in `MANIFEST.json`.
 - Rekenkern van de vergelijking: `node testcases15k/bouw/test_rekenkern.js`.
 - CI: de CAS9-controle wijst `bouw_kennis.py` en `aanvulling.py` aan, omdat ze de naam van het model noemen. Of ze in het register mogen, beslist de reviewer.
 - Gesloten gevallen: van testset U zijn alleen de vrijgegeven uitslagen te zien; testset V staat nergens in de pagina.

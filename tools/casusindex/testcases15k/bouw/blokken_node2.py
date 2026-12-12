@@ -8,6 +8,7 @@ blocks and weights. Claude 0440f7, 12-12-2026.
                                                    one DIR/tabel_<name>.tar per shard, for Colab CPU machines; no labels inside
   BLOKKEN_PAK=DIR blokken_node2.py score ...       the same scoring from such a folder
   blokken_node2.py z3 --procs N                    out-of-fold scores of the Z3 zoo ranker on the R3DEV views, per candidate (saved fold models)
+  blokken_node2.py z4 --arm Z4b --procs N          out-of-fold scores of a Z4 ranker for the open cases and R3DEV, and the ranks that z4_train.py measured with them
   blokken_node2.py pack  --set U|R --out DIR       candidates that can matter per case, columns and pool statistics -> DIR/blokken_<SET>.js
 U = the open cases of set U (closed() and RESERVED of export_node2.py decide; the closed ones are dropped before anything is computed).
 R = the 679 R3DEV views: the second opinion, with natural products but without timsTOF.
@@ -285,11 +286,40 @@ def z3_r3dev(nthread):
     print(json.dumps({'views': len(b.mids), 'rows': len(out)}))
 
 
+def z4_oof(arm, nthread):
+    """Per candidate the score of the Z4 model that did not train on this molecule, in the row order of the Z4 tables; NaN for cases that are not open."""
+    sys.path.insert(0, str(N))
+    import polars as pl
+    import z4_train as z
+    by, out = {}, TMP / 'z4oof'
+    out.mkdir(exist_ok=True)
+    for m, s in open_cases().items():
+        by.setdefault(s, set()).add(m)
+    blank, jev = z.columns(arm)
+    a = argparse.Namespace(boosters=f'/dev/shm/testcases15k/z4boost_cpu/{arm}', rounds=z.ROUNDS, nthread=nthread)
+    bst = [z.booster(a, f'{arm}_fold{k}', None) for k in range(5)]
+    n = 0
+    for name in [*sorted(by), 'r3dev']:
+        b = z.Block(Z4, name, None if name == 'r3dev' else RUN)
+        s4 = np.full(len(b.y), np.nan, np.float32)
+        for k in range(5):
+            for i, s in z.predict([bst[k]], b, blank, jev, [i for i, m in enumerate(b.mids) if b.fold[i] == k and (name == 'r3dev' or m in by[name])]).items():
+                s4[b.start[i]:b.stop[i]] = s
+                n += 1
+        np.save(out / f'{name}.npy', s4)
+    c = pl.read_parquet(f'/dev/shm/testcases15k/z4out/cv_{arm}.parquet')
+    ok = set().union(*by.values())
+    rank = lambda v: [round(1 / x) if x else 0 for x in v]
+    (out / 'controle.json').write_text(json.dumps({'arm': arm, **{s: {r['molecule_id']: rank([r[m] for m in z.MODES]) for r in c.filter(pl.col('set') == s).to_dicts() if s == 'R' or r['molecule_id'] in ok} for s in 'UR'}, 'standen': list(z.MODES)}))
+    print(json.dumps({'arm': arm, 'cases': n, 'shards': len(by)}))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=('score', 'z3', 'pack', 'pakket'))
+    ap.add_argument('cmd', choices=('score', 'z3', 'z4', 'pack', 'pakket'))
     ap.add_argument('--set', default='U', help='U, R or, for pakket, U,R')
     ap.add_argument('--procs', type=int, default=10)
+    ap.add_argument('--arm', default='Z4b')
     ap.add_argument('--only', default=None, help='one shard or slice, to time it')
     ap.add_argument('--out', default='/dev/shm/index15k_20261212/out')
     ap.add_argument('--basis', action='store_true', help='pack: only the running version, when the networks have not been scored yet')
@@ -300,6 +330,8 @@ def main():
     TMP.mkdir(parents=True, exist_ok=True)
     if a.cmd == 'z3':
         return z3_r3dev(a.procs)
+    if a.cmd == 'z4':
+        return z4_oof(a.arm, a.procs)
     if a.cmd == 'pakket':
         return pakket(a.set.split(','), Path(a.out))
     if PAK:

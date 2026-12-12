@@ -86,7 +86,7 @@ def pools(which, basis=False):
         else:
             o = np.load(B.TMP / 'r3dev_z3_oof.npy')
         M = {m: g for (m,), g in meta.group_by('molecule_id', maintain_order=True)}
-        L2, J = np.asarray(L2), np.asarray(J)
+        L2, J, O4 = np.asarray(L2), np.asarray(J), np.load(B.TMP / f'z4oof/{name}.npy')
         for (m,), g in c.group_by('molecule_id', maintain_order=True):
             n, mm = g.height, M[m]
             key, smi = g['cand_key'].fill_null('').to_list(), g['cand_smiles'].fill_null('').to_list()
@@ -128,6 +128,11 @@ def pools(which, basis=False):
                         pos[k] = seen
                 r['zoo'], r['zr'] = s.astype(float), np.array([pos[k] for k in key])
                 r['e5'] = g['_e5'].to_numpy().astype(np.float64)
+            o4, pos = O4[mm['_i'].to_numpy()], {}                              # Z4, out of fold: the same tie rule
+            assert np.isfinite(o4).all(), (m, 'geen Z4-score')
+            for j in np.lexsort((mm['rank_e5'].to_numpy(), -o4)):
+                pos.setdefault(mm['cand_key'][int(j)], len(pos) + 1)
+            r['zoo4'], r['zr4'] = O4[ix].astype(float), np.array([pos[k] for k in key])
             yield r
         print(json.dumps({'ingelezen': name, 'seconden': round(time.time() - t0, 1)}), flush=True)
 
@@ -144,6 +149,7 @@ def choose(r, lists, rng):
         keep += [top(ev, TOP['mix']), top(ev - .09 * r['ev'][1], TOP['variant'])] + [top(e, TOP['ev']) for e in r['ev'] if np.ptp(e) > 0]
     z = np.nan_to_num(r['zoo'], nan=-1e9)
     keep += [np.flatnonzero((r['zr'] > 0) & (r['zr'] <= 45)), top(zn(np.nan_to_num(r['zoo'], nan=np.nanmin(r['zoo']) if np.isfinite(r['zoo']).any() else 0.)) + mix[0], 40)]
+    keep += [np.flatnonzero(r['zr4'] <= 45), top(zn(r['zoo4']) + mix[0], 40), top(.7 * mix[0] + .3 * zn(r['zoo4']), 40)]
     need = r['y'] | lists
     keep.append(np.array([i for i, k in enumerate(r['key']) if k in need], int))
     k = np.unique(np.concatenate(keep)).astype(int)
@@ -196,7 +202,8 @@ def main(a):
                 for x in r['candidates']:
                     recs.setdefault(r['case_id'], {})[x['key']] = [x['jev_features'].get(f, 0.0) or 0.0 for f in ('f_hc_out', 'f_hetero_viol', 'f_elem_rare', 'f_loss_support', 'f_ion_support', 'f_mass_pen', 'f_frag_cov', 'f_bond_energy', 'f_adduct_pen')] + [float(x['demote'])]
     NP = set(json.loads(Path('/media/knight2/claude-data/knight1/kaggle_input_stage_20261211/casmi26-fpnet-v7-node2-a5000-20261128/fpnet_excluded_identities.json').read_text()))      # natural products kept out of every network
-    P, cols, variants, miss = [], {k: [] for k in ('w', 'pop', 'l2', 'zoo', 'zr', 'kid', 'pid', 'y', 'J', 'rl', 're')}, {}, 0
+    z4c = json.loads((B.TMP / 'z4oof/controle.json').read_text())
+    P, cols, variants, miss = [], {k: [] for k in ('w', 'pop', 'l2', 'zoo', 'zr', 'zoo4', 'zr4', 'kid', 'pid', 'y', 'J', 'rl', 're')}, {}, 0
     place = lambda v: np.argsort(np.argsort(-v, kind='stable'), kind='stable')      # exact place in the full pool, for the two orders that were run
     Z0, EVc, mom = [], [], []
     nv = None
@@ -217,7 +224,8 @@ def main(a):
             if x is not None:
                 miss += int(np.abs(J[j] - np.array(x)).max() > 1e-3)
                 J[j] = x
-        FULL = np.vstack([r['pop'], r['l2'], zz, r['ev']])                   # columns that do not depend on the network
+        z4 = zn(r['zoo4'])
+        FULL = np.vstack([r['pop'], r['l2'], zz, z4, r['ev']])                   # columns that do not depend on the network
         m0 = FULL.mean(1)
         C0 = np.cov(FULL, bias=True) if r['n'] > 1 else np.zeros((len(FULL),) * 2)
         mom.append(np.r_[m0, C0[np.triu_indices(len(FULL))]])
@@ -239,7 +247,7 @@ def main(a):
                 t = max((best[k] for k in r['y'] if k in best), default=None)
                 variants[v]['solo'].append(0 if t is None else 1 + sum(q > t for q in best.values()))
         e = .24 * r['e5'] + np.array([EVW[q] for q in EV]) @ r['ev'] if len(r['ev']) else r['e5']
-        for c, v in (('rl', place(r['e5'])[ix]), ('re', place(e)[ix]), ('w', wt), ('pop', r['pop'][ix]), ('l2', r['l2'][ix]), ('zoo', zz[ix]), ('zr', r['zr'][ix]), ('kid', ks), ('pid', ps), ('y', [r['key'][i] in r['y'] for i in ix]), ('J', J)):
+        for c, v in (('rl', place(r['e5'])[ix]), ('re', place(e)[ix]), ('w', wt), ('pop', r['pop'][ix]), ('l2', r['l2'][ix]), ('zoo', zz[ix]), ('zr', r['zr'][ix]), ('zoo4', z4[ix]), ('zr4', r['zr4'][ix]), ('kid', ks), ('pid', ps), ('y', [r['key'][i] in r['y'] for i in ix]), ('J', J)):
             cols[c].append(np.asarray(v))
         EVc.append(r['ev'][:, ix])
         P.append({'id': r['id'], 'n': r['n'], 'k': len(ix), 'cls': r['cls'], 'metric': r['metric'], 'fold': fold_of(r['metric']), 'np': int(r['metric'] in NP)})
@@ -252,7 +260,8 @@ def main(a):
         return b64(np.rint(x * s).astype(np.int16))
     Z = {v: np.concatenate(d['z'], 1) for v, d in variants.items()}
     obj = {'set': a.set, 'cases': P, 'rankers': list(B.RK), 'ev': EV if a.set == 'U' else [], 'evw': EVW, 'w5': W5.tolist(), 'scale': scale, 'varianten': V[:nv],
-           'z': b64(Z[0].astype(np.float32)), 'pop': b64(cat['pop'].astype(np.float32)), 'l2': i16(cat['l2'], 'l2'), 'zoo': i16(cat['zoo'], 'zoo'), 'zr': b64(np.minimum(cat['zr'], 65535).astype(np.uint16)), 'w': b64(cat['w'].astype(np.float32)), 'rl': b64(np.minimum(cat['rl'], 65535).astype(np.uint16)), 're': b64(np.minimum(cat['re'], 65535).astype(np.uint16)),
+           'z': b64(Z[0].astype(np.float32)), 'pop': b64(cat['pop'].astype(np.float32)), 'l2': i16(cat['l2'], 'l2'), 'zoo': i16(cat['zoo'], 'zoo'), 'zr': b64(np.minimum(cat['zr'], 65535).astype(np.uint16)), 'zoo4': i16(cat['zoo4'], 'zoo4'), 'zr4': b64(np.minimum(cat['zr4'], 65535).astype(np.uint16)), 'z4': z4c['arm'],
+           'z4controle': {'standen': z4c['standen'], 'rang': z4c[a.set]}, 'w': b64(cat['w'].astype(np.float32)), 'rl': b64(np.minimum(cat['rl'], 65535).astype(np.uint16)), 're': b64(np.minimum(cat['re'], 65535).astype(np.uint16)),
            'kid': b64(cat['kid'].astype(np.uint16)), 'pid': b64(cat['pid'].astype(np.uint16)), 'y': b64(cat['y'].astype(np.uint8)), 'evz': b64(np.concatenate(EVc, 1).astype(np.float32)) if a.set == 'U' else '',
            'J': b64(cat['J'].astype(np.float32)), 'jev': {**jev_weights(), 'teken': [float(x) for x in SIGN]}, 'mom': b64(np.stack(mom).astype(np.float32)), 'momz': b64(np.stack(variants[0]['m']).astype(np.float32)),
            'solo': {V[v]: d['solo'] for v, d in variants.items() if d['solo']}}

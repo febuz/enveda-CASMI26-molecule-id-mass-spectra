@@ -13,7 +13,7 @@ B0 gaf exact arm B van proef 10 terug (0,7049), dus de meting sluit aan op het r
 
 ## Fout in de bevroren code
 
-De oplosser van het lijstmodel (Newton zonder stapbeperking) liep bij L1 weg: doelwaarde −292.235 in plaats van −367. Ik zag dat pas na de uitslag, omdat de controle met dezelfde opzet niets verloor. `diagnose.py` lost hetzelfde doel op met stapbeperking. Alleen het gerepareerde getal zegt iets. Het oordeel verandert er niet door.
+De oplosser van het lijstmodel (Newton zonder stapbeperking) liep bij L1 weg: doelwaarde −292.235 in plaats van −367. Ik zag dat pas na de uitslag, omdat de controle met dezelfde opzet niets verloor. `diagnose.py` lost hetzelfde doel op met stapbeperking. Dat gerepareerde getal is niet vooraf vastgelegd. Het past bij het oordeel, maar draagt het niet: de afwijzing rust op de primaire vergelijking.
 
 ## Waarom het niets toevoegt
 
@@ -35,3 +35,5 @@ Van de 1.162 juiste antwoorden staat er geen een in L350F. Bij 20.000 andere tim
 ## Bijvangst, niet vooraf als arm bedoeld
 
 L0, een lijstmodel over de top 25 met de 21 bestaande kenmerken (ook CAS9), haalt 0,7285. Dat is +0,0236 [0,0152; 0,0321] boven arm B; arm F haalt 0,7257. Het is gekozen na het zien van de uitslag, alleen op U gemeten, en heeft dus geen bewijskracht voor R3DEV of het leaderboard.
+
+Besluit van sessie 1907 (bus #2694): niet opgenomen. Amendement 4 sluit nieuwe armen op R3DEV uit, en het verschil van +0,0028 met arm F is klein naast de onzekerheid.

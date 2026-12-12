@@ -9,6 +9,7 @@ import numpy as np, polars as pl
 O = Path('/media/knight2/claude-data/knight1/kennisgraaf_arm_20261212'); sys.path.insert(0, str(O)); B = O.parent
 from kg_arm import chem_all, tani, delta
 from multiprocessing import Pool
+sys.path.insert(0, str(B/'element_v_20261212')); from uitsluiting import closed as gesloten
 NB = 12
 def extra(smis):
     from rdkit import Chem, RDLogger
@@ -23,7 +24,7 @@ def main():
     closed = lambda k: int.from_bytes(hashlib.sha256((k+'fpval').encode()).digest()[:8], 'big') % 100 in (1, 2)
     d = pl.read_parquet(O/'kandidaten_U0.parquet').sort('rij').with_columns(pl.int_range(pl.len()).over('molecule_id').alias('r')).filter(pl.col('r') < 25); ids = d['molecule_id'].unique(maintain_order=True).to_list()
     lab = {m: (k, r) for m, k, r in pl.scan_parquet(B/'testcases15k_20261212/U/U_labels.parquet').filter(pl.col('molecule_id').is_in(ids)).select('molecule_id', 'metric_key', 'inchikey14_raw').collect().iter_rows()}; assert not any(closed(r) for _, r in lab.values()) and len(lab) == len(ids)
-    nb = pl.read_parquet(O/'buren_U0.parquet').filter(pl.col('plaats') <= NB).sort('molecule_id', 'plaats'); N = {k[0]: v for k, v in nb.partition_by('molecule_id', as_dict=True).items()}; rules = {r for r, _ in json.loads((O/'regels.json').read_text())['regels']}
+    dicht = gesloten(); nb = pl.read_parquet(O/'buren_U0.parquet').filter(pl.col('plaats') <= NB).sort('molecule_id', 'plaats'); n0 = nb.height; nb = nb.filter(~pl.col('ik14').is_in(sorted(dicht))); print('buren uit gesloten sets weggelaten:', n0-nb.height); N = {k[0]: v for k, v in nb.partition_by('molecule_id', as_dict=True).items()}; rules = {r for r, _ in json.loads((O/'regels.json').read_text())['regels']}
     smi = sorted(set(d['cand_smiles'])|set(nb['smiles'])); q = chem_all(smi); parts = [smi[i:i+500] for i in range(0, len(smi), 500)]
     with Pool(8) as P: ex = dict(zip(smi, (x for p in P.imap(extra, parts) for x in p)))
     rc = {a: (s, r, list(x)) for a, s, r, x in pl.read_parquet(O/'bereik_U0.parquet').iter_rows()}
