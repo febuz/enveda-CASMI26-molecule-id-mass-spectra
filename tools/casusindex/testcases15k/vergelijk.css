@@ -1,0 +1,42 @@
+/* comparison of two models and the composer (vergelijk.js, samenstellen.js) */
+#h15[data-mode=vergelijk]>:not(#vgl):not(#loop),#h15[data-mode=bouw]>:not(#bouw15){display:none}
+#vgl h3,#bouw15 h3{font:700 19px/1.2 Georgia,serif;margin:26px 0 8px}
+#vgl h4,#bouw15 h4{margin:16px 0 6px;font-size:14px}
+#vgl td:nth-child(5),#vgl td:nth-child(6),#bouw15 td:nth-child(5),#bouw15 td:nth-child(6){text-align:left}
+#vgl td.num,#vgl th.num,#bouw15 td.num,#bouw15 th.num{text-align:right;font-variant-numeric:tabular-nums}
+.kies{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 12px}
+.kies label{min-width:270px}
+.zin{font-size:17px;margin:0 0 12px}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 8px}
+.tegel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.tegel span{display:block;font-size:13px;color:var(--muted)}
+.tegel b{display:block;font-size:25px;line-height:1.25}
+.tegel small{color:var(--muted)}
+.stip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.matrix{width:auto;background:#fff;border:1px solid var(--line);border-radius:8px;border-collapse:separate;border-spacing:2px}
+.matrix th{background:none;color:var(--ink);border:0;padding:6px 12px;font-weight:bold}
+.matrix td{border:0;padding:0;text-align:center!important;min-width:96px;height:38px;vertical-align:middle;font-variant-numeric:tabular-nums}
+.matrix tr{background:none!important}
+.matrix button{font:inherit;font-weight:bold;color:var(--ink);background:none;border:0;width:100%;height:38px;cursor:pointer}
+.matrix button:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.matrix button[aria-pressed=true]{outline:2px solid #bc6e20;outline-offset:-2px}
+#vgl svg,#bouw15 svg{display:block;max-width:100%}
+@media(max-width:850px){.kies label{min-width:100%}.matrix td{min-width:54px}.matrix th{padding:4px 6px}}
+.matrix tbody th{vertical-align:middle}
+#vstappen table{table-layout:fixed;min-width:900px}
+#vstappen th:nth-child(1){width:29%}#vstappen th:nth-child(2){width:11%}#vstappen th:nth-child(3){width:14%}#vstappen th:nth-child(4){width:12%}#vstappen th:nth-child(5){width:14%}
+/* composer */
+.schuif{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0}
+.schuif input{width:130px;accent-color:var(--accent)}
+.schuif output{min-width:34px;font-variant-numeric:tabular-nums}
+#bblok td{vertical-align:middle}
+#bblok td:nth-child(2) select{width:auto;max-width:230px}
+#bblok tr.sub td:first-child{padding-left:30px}
+#bblok tr.af td:first-child{opacity:.62}
+#bouw15 tr.gekozen td:first-child{box-shadow:inset 4px 0 0 #c2410c}
+#bouw15 .plus{color:#1c5fb0}#bouw15 .min{color:#a8380a}
+#bouw15 figure{margin:14px 0}#bouw15 figcaption{margin-bottom:6px}
+#bouw15 .as{font-size:12px;fill:#4d5b61}
+.kies.smal label{min-width:150px}
+#bblok td:nth-child(3),#bblok td:nth-child(4){min-width:148px}
+#bblok td:nth-child(5){white-space:nowrap}
