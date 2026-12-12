@@ -156,3 +156,59 @@ In Z4c telt R3DEV voor ongeveer 7% mee, omdat U dertien keer zoveel moleculen he
 
 ## A4.5 Bevestiging op U-vast
 Ongewijzigd (A1.1), nu voor hooguit twee modellen in één leesbeurt (A3). Een model gaat alleen door als het V én U-vast haalt.
+
+## Amendment A5 (2026-12-12, 13:05Z per date -u): place of training, and what L2 may lead to
+
+Written before any Z4 arm was trained on more than two shards, and before any read of set V.
+
+**A5.1 Training on a Kaggle T4.** My runs on node2 slow the GPU training that shares the machine, also when they only use processors of memory
+node 0 (12:55Z: its GPU0 went from 98% to 48%, and back to 94% after my job left node 0). The rankers are therefore trained on a Kaggle T4.
+- `z4_train.py export` writes the training rows, groups and weights of every fit. `z4_gpu_train.py` trains from them.
+- Rows, groups, weights, blank columns, parameters, rounds and seeds are unchanged. Only the device differs (cuda instead of cpu).
+- Check: on shards 0-1 with 20 rounds on a processor, 10 of 10 models (Z4b and Z4j, five folds) are byte-identical to those of the A4 code.
+- All scoring of held-out molecules stays in `z4_train.py` on node2. The Kaggle kernel computes no score.
+- The final models of every arm are trained in the same run, to save a second run. Only those named in `choice.json` are ever scored or used.
+
+**A5.2 L2.** Two reads on open data came in before this amendment (E5 blended with the out-of-fold L2-tims score, no ranker):
+- Set U, shards 0-34 without 26, 3,471 molecules: E5 0.6913, with weight 0.5 on L2 0.7316 (+0.040).
+- R3DEV, 679 views: weight 0.3 gives +0.0027 [-0.0052; 0.0108]. Class 3 +0.0154 [0.0067; 0.0260], class 1 and class 2 both -0.0057.
+- The spectrum-free null scores 0.002 alone on both sets, so library likeness does not explain the L2 score.
+
+The arms with L2 are measured as registered. The owner removed L2 from Track A on 10-12. A model with L2 goes into a submission only after a new,
+explicit owner decision, whatever the gates say.
+
+**A5.3** The learning curve (25% and 50% of U) and Z4u stay descriptive. They are run only if time is left.
+
+## Amendment A6 (2026-12-12, 13:35Z per date -u): E5 as the last step is the bar, and the clock of set V
+
+Written while the Kaggle training run is still queued: no Z4 model exists, and nobody has computed a score on set V.
+
+**A6.1 Why.** The last step of the notebook (Stage 11) is worse than the E5 order it starts from. On U, shards 0-34, 3,575 molecules: production
+0.6536, E5 as the last step ("V39cu lists") 0.6922. The existing Z3 ranker does not reach that bar either. Z4 could therefore pass G1 (better than
+Z3) and still add nothing to V39cu. Known at the time of writing, with the existing Z3 on top of the V39cu lists:
+
+| Order | U (3,575) | against V39cu | R3DEV (679) | against E5 |
+|---|---|---|---|---|
+| V39cu lists / E5 | 0.6922 | | 0.5045 | |
+| Z3, rank 1 fixed | 0.6894 | -0.0029 [-0.0051; -0.0007] | 0.5180 | +0.0135 [0.0074; 0.0199] |
+| Z3, rank 1 free | 0.6828 | -0.0094 [-0.0164; -0.0027] | 0.5257 | +0.0211 [0.0049; 0.0383] |
+| Z3, route | 0.6791 | -0.0132 [-0.0188; -0.0075] | 0.5219 | +0.0173 [0.0030; 0.0328] |
+
+**A6.2 Base lists.** All lists on U, V and the reserved block are built on the V39cu lists instead of the production lists. "Rank 1 fixed" then means
+the E5 rank 1, as it always did on R3DEV. `stage11_sim.py lists` writes the V39cu lists without reading a label, and stops when the production
+settings do not give back the notebook's own lists. A Z4 notebook uses the settings of V39cu for Stage 11.
+
+**A6.3 Extra gate G6.** A Z4 arm in a mode must beat the V39cu lists: on U out of fold the lower 95% bound of the paired difference is > 0, and on
+R3DEV (the same 679 views) the mean difference with E5 is >= 0. G1 to G5 keep their thresholds; the reference Z3 now has the same base. The choice
+rule takes only pairs that pass G1, G2, G3 and G6.
+
+**A6.4 Set V.** One read, one script, every arm frozen with its sha256 on the bus before the read. V can only reject.
+- Z4 (at most two models): mean difference >= 0 against Z3 in the same mode and >= 0 against the V39cu lists.
+- V39cu: mean difference >= 0 against production.
+- A ranker of the other session, if frozen in time: >= 0 against production and >= 0 against the V39cu lists.
+
+**A6.5 Reserved block.** Z4 needs a lower 95% bound > 0 against Z3 in the same mode (as before) and a mean difference > 0 against the V39cu lists.
+
+**A6.6 Clock.** A4 set 17:00Z as the latest time for set V. The runs of V take longer, because they share memory node 1 with another training. The new
+latest time is 19:00Z on 12-12. Waiting costs no slot: the next one opens at 00:00Z. If V is not complete at 19:00Z, Z4 goes on without V and the
+report says so.
