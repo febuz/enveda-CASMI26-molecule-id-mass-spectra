@@ -1,0 +1,36 @@
+{
+ "generated_notebook_sha256": "55c15a972843bde8cfc62dd0710f106cc452df0d6559a9360d35ee6894c003e1",
+ "registry_sha256": "6dd66a66178827da42eb7b8b452bb705f061b71a775fb9d42a84778453c11471",
+ "registry_path": "experiments/v39cv_20261212/kaggle/v39cv-z4-mix50/source_registry.json",
+ "builder_agent": "claude",
+ "builder_session": "0440f7",
+ "label": "V39cv-Z4-Mix50",
+ "kernel": "develuse/v39cv-z4-mix50",
+ "variant": "mix50",
+ "arm": "Z4be",
+ "zoo_device": "cpu",
+ "cells_changed": [
+  0,
+  1,
+  7,
+  26,
+  27,
+  29
+ ],
+ "base": {
+  "kernel": "develuse/v39cp-zoo-z3a2",
+  "notebook": "notebook.ipynb",
+  "sha256": "bdec00ddb4a39e7008050edd87b5a75645036a83d171e60c9e63f84c6bb9654a",
+  "label": "V39cp-Zoo-Z3A2-AllCand"
+ },
+ "changes": [
+  "CFG: candidate label, zoo_lock_rank1, zoo_mix_weight, rank1_swap_margin_gate 999.0, evidence_weights e5_unbiased 1.0 and the other 13 channels 0.0 (V39cu)",
+  "develuse/casmi26-zoo-z3a2-20261211 -> develuse/casmi26-zoo-z4be-20261212 in registry, reference list and metadata",
+  "Stage 10c: mix block at the end (inactive when zoo_mix_weight is 0)",
+  "Stage 11: zoo_compose is skipped in a mix mode",
+  "header and Stage 10c text",
+  "kernel slug"
+ ],
+ "builder_sha256": "a0ab83d95529e9d0ca1bc2f45d69c5d697bf0617f2bcbc7a0a2735becfa0d65a",
+ "built_utc": "2026-12-12T16:22:57+00:00"
+}
