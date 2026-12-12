@@ -1,7 +1,8 @@
 #!/bin/bash
 # Haal de nieuwste logs van de testset (H of U) op en werk de gegevens van 00_index.html bij. Herlaad daarna de pagina in de browser.
 # node2 wordt alleen gelezen; de export staat op de RAM-disk (/dev/shm). Lage prioriteit en alleen geheugenknoop 1, want op node2 draait een GPU-training.
-# De netwerkscores voor "Architectuur samenstellen" rekent blokken_colab.sh uit op Colab-CPU; hier worden ze alleen ingepakt.
+# De netwerkscores voor "Architectuur samenstellen" staan al op node2 in $R/blokken (kopie: claude-data/knight1/casusindex_blokken_20261212); hier worden ze alleen ingepakt.
+# Opnieuw rekenen: blokken_node2.py score op node2, of op Colab-CPU met de scripts in tools/casusindex/colab_20261212/.
 set -euo pipefail
 cd "$(dirname "$0")"; R=/dev/shm/index15k_20261212; V="export NUMPY_MADVISE_HUGEPAGE=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=4; cd $R"; P="nice -n 15 numactl --membind=1,2 --physcpubind=30-47,78-95"
 ssh -o BatchMode=yes node2 "mkdir -p $R/out"

@@ -43,6 +43,6 @@ Gevonden bij de review van PR #187 (kop `e2ce34e5`, toets gedraaid op node2):
 - Scripts en `testcases15k/kennis/catalogus.js` bevatten thuispaden van de Mac en van node2.
 - De eerste commit van PR #187 (`e1d72a9e`) bevatte in `lightrag.js` zeven trainingssleutels en zes gesloten sleutels. De PR is samengeperst gemerged en de tak is verwijderd, dus die commit zit niet in `main`.
 
-## Ontbreekt in deze map
+## Netwerkscores voor "Architectuur samenstellen"
 
-- `testcases15k/bouw/ververs.sh` noemt `blokken_colab.sh` voor de netwerkscores van "Architectuur samenstellen". Dat script staat niet in deze map en ook niet in de werkmap waaruit `kopieer.py` kopieert.
+`ververs.sh` pakt de netwerkscores alleen in; het rekent ze niet uit. Ze staan op node2. Hoe ze op Colab-CPU zijn gerekend, en waar de kopie staat, lees je in `colab_20261212/LEESMIJ.md`.
