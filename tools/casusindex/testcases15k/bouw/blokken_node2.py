@@ -8,7 +8,7 @@ blocks and weights. Claude 0440f7, 12-12-2026.
                                                    one DIR/tabel_<name>.tar per shard, for Colab CPU machines; no labels inside
   BLOKKEN_PAK=DIR blokken_node2.py score ...       the same scoring from such a folder
   blokken_node2.py z3 --procs N                    out-of-fold scores of the Z3 zoo ranker on the R3DEV views, per candidate (saved fold models)
-  blokken_node2.py z4 --arm Z4b --procs N          out-of-fold scores of a Z4 ranker for the open cases and R3DEV, and the ranks that z4_train.py measured with them
+  blokken_node2.py z4 --arm Z4be --procs N         out-of-fold scores of a Z4 ranker for the open cases and R3DEV, and the ranks that z4_train.py measured with them
   blokken_node2.py pack  --set U|R --out DIR       candidates that can matter per case, columns and pool statistics -> DIR/blokken_<SET>.js
 U = the open cases of set U (closed() and RESERVED of export_node2.py decide; the closed ones are dropped before anything is computed).
 R = the 679 R3DEV views: the second opinion, with natural products but without timsTOF.
@@ -319,7 +319,7 @@ def main():
     ap.add_argument('cmd', choices=('score', 'z3', 'z4', 'pack', 'pakket'))
     ap.add_argument('--set', default='U', help='U, R or, for pakket, U,R')
     ap.add_argument('--procs', type=int, default=10)
-    ap.add_argument('--arm', default='Z4b')
+    ap.add_argument('--arm', default='Z4be')
     ap.add_argument('--only', default=None, help='one shard or slice, to time it')
     ap.add_argument('--out', default='/dev/shm/index15k_20261212/out')
     ap.add_argument('--basis', action='store_true', help='pack: only the running version, when the networks have not been scored yet')

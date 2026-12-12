@@ -226,8 +226,8 @@ function drawMol(d) {
 }
 function mols() {
   const L = mainList(), k = picked || (L && cur.l[L][0]), c = k && cur.c[k], n = L && k ? cur.l[L].indexOf(k) + 1 : 0;
-  $('mols').innerHTML = `<div class="mol"><strong>Waarheid</strong> <span class="muted">${esc(cur.t.f)} · ${num(cur.t.m, 4)} Da · ${esc(cur.t.k)}</span>${drawMol(cur.t.d)}<code>${esc(cur.t.s)}</code></div>
-<div class="mol">${c ? `<strong>${n ? `Kandidaat op rang ${n}` : 'Kandidaat'}</strong> <span class="muted">${esc(c.f)} · ${num(c.m, 4)} Da · ${esc(k)}${anyTruth(k) ? ' · dit is de waarheid' : ''}</span>${drawMol(c.d)}<code>${esc(c.s)}</code>` : '<strong>Kandidaat</strong><p class="muted">Nog geen kandidatenlijst voor deze case.</p>'}</div>`;
+  $('mols').innerHTML = `<div class="mol"><strong>Waarheid</strong> ${cur.z ? `<span class="muted">${num(cur.t.m, 4)} Da</span><p class="muted">De structuur blijft dicht tot de eindkeuze.</p>` : `<span class="muted">${esc(cur.t.f)} · ${num(cur.t.m, 4)} Da · ${esc(cur.t.k)}</span>${drawMol(cur.t.d)}<code>${esc(cur.t.s)}</code>`}</div>
+<div class="mol">${c ? `<strong>${n ? `Kandidaat op rang ${n}` : 'Kandidaat'}</strong> <span class="muted">${esc(c.f)} · ${num(c.m, 4)} Da · ${esc(k)}${anyTruth(k) ? ' · dit is de waarheid' : ''}</span>${drawMol(c.d)}<code>${esc(c.s)}</code>` : `<strong>Kandidaat</strong><p class="muted">${cur.z ? 'De kandidaten blijven dicht tot de eindkeuze.' : 'Nog geen kandidatenlijst voor deze case.'}</p>`}</div>`;
 }
 const table = (head, rows) => `<div class="table"><table><thead><tr>${head.map(h => `<th${h[0] === '#' ? ' class="num"' : ''}>${esc(h.replace(/^#/, ''))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 const tr = (cells, head, k, list) => `<tr${k ? ` data-k="${esc(k)}" tabindex="0"` : ''} class="${k && (list ? isTruth(k, list) : anyTruth(k)) ? 'truth' : ''}${k && k === picked ? ' pickd' : ''}">${cells.map((c, i) => `<td${head[i][0] === '#' ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`;

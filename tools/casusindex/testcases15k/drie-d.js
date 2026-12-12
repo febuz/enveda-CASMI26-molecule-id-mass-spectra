@@ -103,7 +103,7 @@ cv.addEventListener('pointermove', e => {
   }
   const i = nearest(...p); if (i !== hot) { hot = i; paint(); }
   const r = i >= 0 && window.H15.rows[i], n = r && window.H15.rankOf(r);
-  cv.dataset.tip = r ? `${r.id} · ${r.f} · ${dec(r.m)} Da · ${r.sp[0][1]} · ${n === undefined ? (r.lvl === 4 ? 'dicht tot de eindkeuze' : 'nog geen score') : n === null ? 'buiten de top-25' : 'rang ' + n}` : ''; cv.style.cursor = r ? 'pointer' : 'grab';
+  cv.dataset.tip = r ? `${r.id} · ${r.f ? r.f + ' · ' : ''}${dec(r.m)} Da · ${r.sp[0][1]} · ${n === undefined ? (r.lvl === 4 ? 'dicht tot de eindkeuze' : 'nog geen score') : n === null ? 'buiten de top-25' : 'rang ' + n}` : ''; cv.style.cursor = r ? 'pointer' : 'grab';
 });
 cv.addEventListener('pointerup', e => {
   if (!drag) return; const d = drag; drag = null;

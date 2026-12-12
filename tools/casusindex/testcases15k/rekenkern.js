@@ -8,6 +8,7 @@ const W5 = [.40, .20, .15, .10, .15];
 // gate: margin for a swap at rank 1; zoo: 'uit', 'vast' (rank 1 locked), 'vrij'; zm: which ranker, 'Z3' or 'Z4' (out of fold); jev: strength of the JEV features; jevset: fold weights of which version
 const base = () => ({fp: 'v7', w: W5.slice(), pop: .15, l2: 0, zoomix: 0, e5w: .24, ev: {...EVW}, gate: 1.25, tail: true, zoo: 'uit', zm: 'Z4', jev: 0});
 const PRESET = {V39co: base, V39cp: () => ({...base(), zoo: 'vast', zm: 'Z3'}), V39cq: () => ({...base(), zoo: 'vrij', zm: 'Z3'}), V39cu: () => ({...base(), e5w: 1, ev: Object.fromEntries(Object.keys(EVW).map(k => [k, 0])), gate: 999})};
+PRESET.V39cv = () => ({...PRESET.V39cu(), zoomix: .5});      // half E5, half the new ranker (zm 'Z4', out of fold)
 
 const bytes = s => typeof atob === 'function' ? Uint8Array.from(atob(s), c => c.charCodeAt(0)) : new Uint8Array(Buffer.from(s, 'base64'));
 const arr = (T, s) => { const b = bytes(s); return new T(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
