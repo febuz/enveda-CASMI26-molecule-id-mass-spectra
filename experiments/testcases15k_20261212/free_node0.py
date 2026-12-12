@@ -3,7 +3,8 @@
 
 Rank 0 of that training lives on node 0. My runs filled node 0, so the kernel demoted part of its pages to the slow memory (node 2) and
 every step got slower: 5,649 s per epoch instead of 3,503 s. This script only touches processes of this experiment (see pin_mine.py):
-  report   memory of node 0 and the part of my processes in it
+  report   memory of node 0 and the part of my processes in it (changes nothing)
+  pin      every run gets the free processors of the node where most of its memory is
   move     per run: processors and memory to node 1, as long as node 1 keeps KEEP GB free; the other runs stay on node 0
 New runs must start under: numactl --membind=1,2 (never node 0)."""
 import os
@@ -37,10 +38,25 @@ def on_node(p, n):
     return s / 1048576
 
 
-mine = sorted(p for p, (cmd, sid, uid) in M.P.items() if uid == M.me and sid in M.heads and 'cas9_pilot' not in cmd)
+mine = sorted(p for p, (cmd, sid, uid) in M.P.items() if uid == M.me and sid in M.heads and p not in M.G)
 size = {p: on_node(p, 0) for p in mine}
 a = node(0)
 print('knoop 0: vrij %.1f  anon %.1f  bestand %.1f  shmem %.1f GB | knoop 1 vrij %.1f GB | mijn processen %d met %.1f GB op knoop 0' % (a['MemFree'], a['AnonPages'], a['FilePages'], a['Shmem'], node(1)['MemFree'], len(mine), sum(size.values())))
+NODE_CPUS = {0: set(range(6, 24)) | set(range(54, 72)), 1: set(range(30, 48)) | set(range(78, 96))}
+if sys.argv[1:] == ['pin']:
+    ses, count = {}, {0: 0, 1: 0}
+    for p in mine:
+        ses.setdefault(M.P[p][1], []).append(p)
+    for g, v in ses.items():
+        n = int(sum(on_node(p, 1) for p in v) >= sum(size[p] for p in v))
+        count[n] += 1
+        for p in v:
+            try:
+                for th in os.listdir(f'/proc/{p}/task'):
+                    os.sched_setaffinity(int(th), NODE_CPUS[n])
+            except OSError:
+                pass
+    print('runs per knoop:', count)
 if sys.argv[1:] == ['move']:
     ses = {}
     for p in mine:
@@ -49,7 +65,7 @@ if sys.argv[1:] == ['move']:
     room = node(1)['MemFree'] - KEEP
     for g in sorted(ses, key=lambda g: -(load[g][1] - load[g][0] * 0.2)):      # sessions that already live on node 1 first
         to1 = load[g][0] <= room
-        cpus = set(range(30, 48)) | set(range(78, 96)) if to1 else set(range(6, 24)) | set(range(54, 72))
+        cpus = NODE_CPUS[int(to1)]
         for p in ses[g]:
             try:
                 for th in os.listdir(f'/proc/{p}/task'):
