@@ -1,0 +1,25 @@
+{
+ "generated_notebook_sha256": "975a21acfb016f31ae770380ab4030baef02341375c89d908349ae1478deacb2",
+ "registry_sha256": "410dd390f7a033caf6812cadc6962622ba1af3ea165d3209ea2599f19190746f",
+ "registry_path": "experiments/v39cu_20261212/kaggle/v39cu-e5-final/source_registry.json",
+ "builder_agent": "claude",
+ "builder_session": "0440f7",
+ "label": "V39cu-E5Final",
+ "kernel": "develuse/v39cu-e5-final",
+ "base": {
+  "kernel": "develuse/v39co-riskon-nol2-k1500",
+  "notebook": "v39co-riskon-nol2-k1500.ipynb",
+  "sha256": "1a1d656eb7abbaaad06307c6b0d3f31cefab08d891491d57fd6fe892b26e29f8",
+  "public_lb": 0.384,
+  "submission": 59674354
+ },
+ "changes": [
+  "CFG: candidate label, full_limit_commit 12 -> 0",
+  "CFG: rank1_swap_margin_gate 1.25 -> 999.0",
+  "CFG: evidence_weights e5_unbiased 1.0, the other 13 channels 0.0",
+  "header text",
+  "kernel-metadata: slug, code_file, id_no removed"
+ ],
+ "make_v39cu_sha256": "f1adeda169391c77b6d18b956c4b98d5b1159a7f784731fc08e67687cbb5cef0",
+ "built_utc": "2026-12-12T13:24:12+00:00"
+}
