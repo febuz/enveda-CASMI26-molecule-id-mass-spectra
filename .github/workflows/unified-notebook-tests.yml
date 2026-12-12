@@ -1,0 +1,19 @@
+name: Unified M1-M9 notebook (data-free checks)
+# CPU only, no data, no secrets: structure, fail-fast without inputs, metric identity, M7 rules/funnel arithmetic, QM-1 on caffeine.
+on:
+  pull_request:
+    paths: ["notebooks/unified_m1_m9/**", ".github/workflows/unified-notebook-tests.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "rdkit==2026.3.3" numpy scipy pandas pyarrow lightgbm tblite nbformat nbclient ipykernel
+      - run: python -m ipykernel install --user --name python3
+      - run: python notebooks/unified_m1_m9/src/test_unified.py
