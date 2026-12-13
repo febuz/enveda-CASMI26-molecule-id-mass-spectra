@@ -75,7 +75,7 @@ class TestJEVTypeScriptParity(unittest.TestCase):
 
     def test_recorded_proof_metrics(self):
         p = json.loads((Path(__file__).parent / "mod4_jev_ts_swap_proof.json").read_text())
-        self.assertTrue(p["typescript_parity"]["synthetic_1511"]["gelijk"])
+        self.assertTrue(p["typescript_parity"]["synthetic_1511"]["exact_match"])
         self.assertTrue(p["typescript_parity"]["real_u0_exact_match"])
         self.assertGreater(p["protected_swap_2_3"]["U0_oof"]["ci95"][0], 0.0)
         self.assertGreater(p["protected_swap_2_3"]["Set_V_transfer"]["ci95"][0], 0.0)

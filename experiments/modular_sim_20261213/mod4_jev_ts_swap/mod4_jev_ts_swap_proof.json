@@ -1,5 +1,6 @@
 {
-  "utc": "2026-12-13T00:01:07Z",
+  "utc": "2026-12-13T06:07:42Z",
+  "input_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
   "frozen_jev_weights": {
     "mass_and_adduct": 1.0,
     "neutral_loss": 0.5,
@@ -8,17 +9,13 @@
   },
   "typescript_parity": {
     "synthetic_1511": {
-      "gevallen": 1511,
-      "afwijkend": [],
-      "gelijk": true,
-      "volgorde_veranderd": 614,
-      "terecht_geweigerd": 2,
-      "sha256": {
-        "jev_policy.ts": "ec566eb003f9b27c92060fb1ffd074c6b4b7987d3530563069264544ee4b4f1d",
-        "fixtures.json": "7db19d0f498f81323e5479a4118a54db697dcd3b902919038eb39c5cefc8a212",
-        "rerank_core.py": "450aea205f4689f8a77e330b827d3b36c9f545e6096fb915d43453049e380ba3"
-      },
-      "utc": "2026-12-12T13:56:49Z"
+      "cases": 1511,
+      "mismatches": [],
+      "exact_match": true,
+      "reordered_cases": 614,
+      "rejected_malformed_cases": 2,
+      "fixtures_sha256": "4c60e9be0bcbd45fa7ee8f386a162f0243b8d2a74fcd78f02cc47a3c07243d6e",
+      "jev_policy_ts_sha256": "ec566eb003f9b27c92060fb1ffd074c6b4b7987d3530563069264544ee4b4f1d"
     },
     "real_u0_queries_tested": 200,
     "real_u0_mismatches": 0,
@@ -121,24 +118,6 @@
       "worsened": 113,
       "top1_gained": 26,
       "top1_lost": 28
-    },
-    "Set_V_lb_forecast": {
-      "set": "V",
-      "offline": 0.5321,
-      "ankers": 3,
-      "factor": 0.716,
-      "factor_sd": 0.0158,
-      "verwacht_LB": 0.381,
-      "sd": 0.02,
-      "band_1sd": [
-        0.361,
-        0.401
-      ],
-      "band_2sd": [
-        0.341,
-        0.421
-      ],
-      "nodig_voor_0.80": 1.117
     }
   },
   "protected_swap_2_3": {
@@ -306,5 +285,6 @@
         "negative_cases": 124
       }
     }
-  }
+  },
+  "generator_sha256": "42f12370282dfc9275797ebbc938cb02fa2aa501af08cef96db1e5e0fbc95aea"
 }

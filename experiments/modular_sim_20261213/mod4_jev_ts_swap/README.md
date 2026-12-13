@@ -14,3 +14,11 @@ Consolidates:
 | **Python ↔ TypeScript (`jev_policy.ts`)** | `1,511 / 1,511` synthetic + `200 / 200` real `U0` exact match (`0` divergences, `3,903` audit events) | — | — | **100% deterministic parity** |
 
 **Shapley Explainability (`U0` → `R3DEV` / `Set V`):** On `U0`, `bond_energy` contributes `+0.01504` Shapley ΔMRR@25 and `neutral_loss` `+0.00433`, whereas on `R3DEV` Class 1 unshielded `bond_energy` + `mass_and_adduct` displace known spectral-library leaders (`-0.03016`), proving why rank-1 protection (`2↔3` lock or early library shield) is essential.
+
+## Exact Reproduction on `node2` (Persistent Disk Inputs)
+
+All panel frames and SHA-256 hashes are frozen on persistent disk at `/media/knight2/claude-data/knight1/modular_sim_inputs_20261213/` (documented in `sim_inputs.json`; zero `/dev/shm` dependencies and zero closed holdout labels in Git). To recompute `mod4_jev_ts_swap_proof.json` from scratch or verify byte-level metric parity:
+
+```bash
+ssh node2 "python3 <repo>/experiments/modular_sim_20261213/mod4_jev_ts_swap/generate_proof.py --verify"
+```
