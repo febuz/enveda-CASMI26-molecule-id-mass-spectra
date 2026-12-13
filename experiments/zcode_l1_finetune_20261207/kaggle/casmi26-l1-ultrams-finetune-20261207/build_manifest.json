@@ -1,0 +1,19 @@
+{
+  "builder": "zcode",
+  "purpose": "L1 fine-tune campaign (PREREGISTRATION_L1.md)",
+  "notebook_sha256": "cddadfd931c58fe99a2761dc1362a4f4ae73e168a5ca7dfc85468d248b3c7ccc",
+  "sealed_sources": {
+    "ums_load_l1.py": "5a875268f28c9d5cc0322985c906cfecb6180ed42387d65e6803c2008b296b10",
+    "fpnet_excluded_identities.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "inputs": {
+    "competition_sources": [
+      "enveda-CASMI26-molecule-id-mass-spectra"
+    ]
+  },
+  "gpu": true,
+  "bounded_steps": 20000,
+  "wall_guard_s": 27000.0,
+  "holdout_evaluated": false,
+  "official_submission": false
+}

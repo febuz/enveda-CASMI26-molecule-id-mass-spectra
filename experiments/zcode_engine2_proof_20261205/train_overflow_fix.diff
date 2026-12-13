@@ -1,0 +1,58 @@
+--- a/train.py
++++ b/train.py
+@@ -16,2 +16,4 @@
+ from vendor.fpmodel import FPNet
++
++MAX_CONSECUTIVE_SKIPS = 25   # fp16 steps skipped by the GradScaler before a phase is declared broken
+ 
+@@ -49,2 +51,3 @@
+     recipe = config[name]; seed = int(recipe['seed'])
++    resumed_step = 0
+     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+@@ -61,2 +64,3 @@
+     best = float('inf'); selected_step = 0; steps = 0; started = time.monotonic()
++    skipped = 0; consecutive_skips = 0; last_log = started
+     phase_deadline = min(deadline, started+recipe['max_seconds'])
+@@ -82,7 +86,17 @@
+         if not torch.isfinite(norm):
+-            raise FloatingPointError('nonfinite gradient')
++            # Normal in fp16: the backward pass overflowed at the current loss scale. scaler.step skips this
++            # step and scaler.update halves the scale. Only a run of skipped steps is fatal. (The first campaign
++            # of 05-12 stopped on the old raise at step ~19,100, one growth interval after the scale reached 2**25.)
++            skipped += 1; consecutive_skips += 1
++            if consecutive_skips >= MAX_CONSECUTIVE_SKIPS:
++                raise FloatingPointError('nonfinite gradient in %d consecutive steps' % consecutive_skips)
++        else:
++            consecutive_skips = 0
+         scaler.step(optimizer); scaler.update(); steps += 1
+         if steps % 100 == 0:
+-            print(json.dumps({'phase': name, 'step': steps, 'loss': float(loss),
+-                              'seconds': time.monotonic()-started}), flush=True)
++            now = time.monotonic()
++            print(json.dumps({'phase': name, 'step': steps, 'loss': float(loss), 'lr': optimizer.param_groups[0]['lr'],
++                              'skipped': skipped, 'loss_scale': scaler.get_scale(),
++                              'seconds_per_100_steps': round(now-last_log, 1)}), flush=True)
++            last_log = now
+         if steps % config['validation_every'] == 0:
+@@ -104,2 +118,3 @@
+               'initial_dev_bce': initial, 'final_dev_bce': final,
++              'overflowed_steps_skipped': skipped, 'final_loss_scale': scaler.get_scale(), 'resumed_from_step': resumed_step,
+               'checkpoint_sha256': own_sha(checkpoint), 'seconds': time.monotonic()-started,
+@@ -136,5 +151,9 @@
+                                              'fp_bits_sha256': own_sha(args.prepared/'fp_bits.npy')})
+-    results = []
++    results = []; failed = []
+     for phase in ('single', 'merged'):
+-        results.append(engine2_train_phase(phase, data, cfg, args.out, deadline, 'cuda'))
++        try:
++            results.append(engine2_train_phase(phase, data, cfg, args.out, deadline, 'cuda'))
++        except Exception as error:   # one failed phase must not take the other checkpoint and the report down
++            failed.append({'phase': phase, 'error': repr(error)[:300], 'seconds': time.monotonic()-started})
++            print(json.dumps({'phase': phase, 'artifact_state': 'PHASE_FAILED', **failed[-1]}), flush=True)
+     root = Path(__file__).parent
+@@ -142,3 +161,4 @@
+     source_files += sorted((root/'recovered_prepare').glob('*.py'))
+-    report = {'state': 'FP_MODELS_TRAINED_UNPROMOTED', 'models': results,
++    report = {'state': 'FP_MODELS_TRAINED_UNPROMOTED' if not failed else 'FP_PHASE_FAILED', 'models': results,
++              'failed_phases': failed,
+               'seconds': time.monotonic()-started,

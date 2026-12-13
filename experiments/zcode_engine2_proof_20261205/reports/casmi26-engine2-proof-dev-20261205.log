@@ -1,0 +1,192 @@
+[{"stream_name":"stderr","time":10.844067366,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.844144585,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.844157203,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.844161309,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.814416339,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.81445655,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.81446281,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.814467342,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.4252525,"data":"Instellingen: 20261205 10.0 0.003 3000 4 32 2000 12\n"}
+,{"stream_name":"stdout","time":19.163683297,"data":"Gezegelde bron: 7 bestanden, hashes kloppen; torch 2.11.0+cpu numpy 2.1.3\n"}
+,{"stream_name":"stdout","time":35.162081702,"data":"Voorbereide data : /kaggle/input/notebooks/develuse/casmi26-own-fp-prepare-20261204/own_inputs\n"}
+,{"stream_name":"stdout","time":35.162122419,"data":"Identiteiten     : 91,004 | spectra: 1,301,173 | bruikbaar: 1,290,440 | bits: 6710\n"}
+,{"stream_name":"stdout","time":35.162128025,"data":"Rollen           : {'dev': 2705, 'holdout': 1783, 'ranker': 9071, 'train': 77445}\n"}
+,{"stream_name":"stdout","time":35.162132122,"data":"Uitgesloten      : 183191 identiteiten uit de bibliotheken ['enveda-np-examples', 'enveda-180']\n"}
+,{"stream_name":"stdout","time":35.162136354,"data":"Model single   : /kaggle/input/datasets/develuse/casmi26-own-fp-single-20261205\n"}
+,{"stream_name":"stdout","time":35.162140565,"data":"Model merged   : niet gevonden (dat deel van stap B wordt overgeslagen)\n"}
+,{"stream_name":"stdout","time":35.162144442,"data":"Versies          : numpy 2.1.3 | torch 2.11.0+cpu\n"}
+,{"stream_name":"stdout","time":35.237466327,"data":"spectra                            1301173\n"}
+,{"stream_name":"stdout","time":35.237507613,"data":"usable_spectra                     1290440\n"}
+,{"stream_name":"stdout","time":35.237513267,"data":"identities                         91004\n"}
+,{"stream_name":"stdout","time":35.23751741,"data":"bits                               6710\n"}
+,{"stream_name":"stdout","time":35.237521468,"data":"role_counts                        {'train': 77445, 'ranker': 9071, 'dev': 2705, 'holdout': 1783}\n"}
+,{"stream_name":"stdout","time":35.23752577,"data":"spectra_per_role                   {'train': 1100737, 'ranker': 127985, 'dev': 36364, 'holdout': 25354}\n"}
+,{"stream_name":"stdout","time":35.237532142,"data":"views_per_identity                 {'mean': 14.18, 'median': 7.0, 'max': 1429, 'identities_without_usable_spectrum': 13}\n"}
+,{"stream_name":"stdout","time":35.23754204,"data":"view_groups                        208978\n"}
+,{"stream_name":"stdout","time":35.237546112,"data":"views_per_group                    {'mean': 6.18, 'max': 461, 'share_single_view': 0.269}\n"}
+,{"stream_name":"stdout","time":35.237550353,"data":"mode                               {'positive_spectra': 939896, 'negative_spectra': 350544}\n"}
+,{"stream_name":"stdout","time":35.237553959,"data":"peaks_per_spectrum_median          40.0\n"}
+,{"stream_name":"stdout","time":36.7610231,"data":"\n"}
+,{"stream_name":"stdout","time":36.761093265,"data":"Per adduct: hoeveel spectra vallen binnen 10 ppm van de eigen exacte massa?\n"}
+,{"stream_name":"stdout","time":36.761121996,"data":"adduct         index  spectra  share_within_10ppm  median_abs_ppm  p90_abs_ppm  no_derivable_mass\n"}
+,{"stream_name":"stdout","time":36.761127114,"data":"[M+H]+         0      684358   0.9176              0.1360          7.6100       0                \n"}
+,{"stream_name":"stdout","time":36.761131566,"data":"[M+NH4]+       1      47576    0.9608              0.0940          1.5400       0                \n"}
+,{"stream_name":"stdout","time":36.761135722,"data":"[M+Na]+        2      145909   0.7760              2.7980          16.6100      0                \n"}
+,{"stream_name":"stdout","time":36.761139839,"data":"[M+K]+         3      17067    0.9368              0.1270          2.3100       0                \n"}
+,{"stream_name":"stdout","time":36.761143868,"data":"[M-H2O+H]+     4      20680    0.9196              0.1570          4.2400       0                \n"}
+,{"stream_name":"stdout","time":36.761148418,"data":"[M-2H2O+H]+    5      3221     0.8119              0.2770          1908.8300    0                \n"}
+,{"stream_name":"stdout","time":36.76115252,"data":"[M]+           6      8723     0.9176              1.5120          5.5700       0                \n"}
+,{"stream_name":"stdout","time":36.761156582,"data":"[M-H]-         7      263119   0.9415              0.0970          2.0200       0                \n"}
+,{"stream_name":"stdout","time":36.761160702,"data":"[M-H2O-H]-     8      273      0.8498              0.9160          9070.6100    0                \n"}
+,{"stream_name":"stdout","time":36.761164834,"data":"[M+CH2O2-H]-   9      54548    0.9984              0.0700          0.1700       0                \n"}
+,{"stream_name":"stdout","time":36.761176245,"data":"[M+C2H4O2-H]-  10     7045     0.9639              0.0590          5.0700       0                \n"}
+,{"stream_name":"stdout","time":36.761180303,"data":"[M+Cl]-        11     23605    0.9983              0.0710          0.1700       0                \n"}
+,{"stream_name":"stdout","time":36.761212162,"data":"[M]-           12     433      0.7506              1.3790          524.3600     0                \n"}
+,{"stream_name":"stdout","time":36.761217145,"data":"[M+2H]2+       13     1691     0.8474              0.6440          505.2100     0                \n"}
+,{"stream_name":"stdout","time":36.761221976,"data":"[M-2H]-        14     452      0.9049              0.0530          3.4800       0                \n"}
+,{"stream_name":"stdout","time":36.761226343,"data":"[2M+H]+        15     2423     0.9620              0.5570          3.5400       0                \n"}
+,{"stream_name":"stdout","time":36.761230501,"data":"[2M+Na]+       16     1784     0.9787              0.4780          3.0200       0                \n"}
+,{"stream_name":"stdout","time":36.761234676,"data":"[2M+NH4]+      17     361      0.9945              0.7600          5.0000       0                \n"}
+,{"stream_name":"stdout","time":36.761238772,"data":"[2M-H]-        18     2991     0.9886              0.3850          1.5100       0                \n"}
+,{"stream_name":"stdout","time":36.761244394,"data":"[2M+K]+        19     108      0.9630              0.5800          2.7000       0                \n"}
+,{"stream_name":"stdout","time":36.761248545,"data":"[2M+CH2O2-H]-  20     6        1.0000              1.0390          1.3000       0                \n"}
+,{"stream_name":"stdout","time":36.761252617,"data":"[2M+Na-2H]-    22     1331     1.0000              0.3250          1.6600       0                \n"}
+,{"stream_name":"stdout","time":36.761256538,"data":"[M-H2O]+       24     606      1.0000              0.0890          0.2400       0                \n"}
+,{"stream_name":"stdout","time":36.761266159,"data":"\u003cunk\u003e          25     2130     0.0023              102149.3630     666666.6400  0                \n"}
+,{"stream_name":"stdout","time":36.761270939,"data":"Adducten waar minder dan 95 % binnen 10 ppm valt: ['[M+H]+', '[M+Na]+', '[M+K]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M]+', '[M-H]-', '[M-H2O-H]-', '[M]-', '[M+2H]2+', '[M-2H]-', '\u003cunk\u003e']\n"}
+,{"stream_name":"stdout","time":36.835796073,"data":"\n"}
+,{"stream_name":"stdout","time":36.835837097,"data":"train: 77,445 identiteiten, gemiddeld 10.48 andere in het venster, 91.3% met minstens 2 kandidaten\n"}
+,{"stream_name":"stdout","time":36.835842843,"data":"anderen in venster  aandeel identiteiten\n"}
+,{"stream_name":"stdout","time":36.835846835,"data":"0                   0.0866              \n"}
+,{"stream_name":"stdout","time":36.835851103,"data":"1                   0.0816              \n"}
+,{"stream_name":"stdout","time":36.835854996,"data":"2                   0.0713              \n"}
+,{"stream_name":"stdout","time":36.835859454,"data":"3-5                 0.1782              \n"}
+,{"stream_name":"stdout","time":36.835864189,"data":"6-20                0.4240              \n"}
+,{"stream_name":"stdout","time":36.835867975,"data":"meer dan 20         0.1584              \n"}
+,{"stream_name":"stdout","time":36.835871853,"data":"\n"}
+,{"stream_name":"stdout","time":36.835875569,"data":"ranker: 9,071 identiteiten, gemiddeld 10.39 andere in het venster, 90.9% met minstens 2 kandidaten\n"}
+,{"stream_name":"stdout","time":36.835879675,"data":"anderen in venster  aandeel identiteiten\n"}
+,{"stream_name":"stdout","time":36.835883451,"data":"0                   0.0909              \n"}
+,{"stream_name":"stdout","time":36.835887184,"data":"1                   0.0775              \n"}
+,{"stream_name":"stdout","time":36.835890968,"data":"2                   0.0685              \n"}
+,{"stream_name":"stdout","time":36.835894821,"data":"3-5                 0.1786              \n"}
+,{"stream_name":"stdout","time":36.835898928,"data":"6-20                0.4307              \n"}
+,{"stream_name":"stdout","time":36.835903021,"data":"meer dan 20         0.1538              \n"}
+,{"stream_name":"stdout","time":36.835906793,"data":"\n"}
+,{"stream_name":"stdout","time":36.835910452,"data":"dev: 2,705 identiteiten, gemiddeld 10.56 andere in het venster, 91.6% met minstens 2 kandidaten\n"}
+,{"stream_name":"stdout","time":36.835914545,"data":"anderen in venster  aandeel identiteiten\n"}
+,{"stream_name":"stdout","time":36.835918457,"data":"0                   0.0835              \n"}
+,{"stream_name":"stdout","time":36.835922163,"data":"1                   0.0806              \n"}
+,{"stream_name":"stdout","time":36.835925962,"data":"2                   0.0725              \n"}
+,{"stream_name":"stdout","time":36.835930414,"data":"3-5                 0.1767              \n"}
+,{"stream_name":"stdout","time":36.835934683,"data":"6-20                0.4292              \n"}
+,{"stream_name":"stdout","time":36.835938721,"data":"meer dan 20         0.1575              \n"}
+,{"stream_name":"stdout","time":36.83594282,"data":"\n"}
+,{"stream_name":"stdout","time":36.835946403,"data":"holdout: 1,783 identiteiten, gemiddeld 10.36 andere in het venster, 90.8% met minstens 2 kandidaten\n"}
+,{"stream_name":"stdout","time":36.835950507,"data":"anderen in venster  aandeel identiteiten\n"}
+,{"stream_name":"stdout","time":36.835954348,"data":"0                   0.0925              \n"}
+,{"stream_name":"stdout","time":36.835958858,"data":"1                   0.0701              \n"}
+,{"stream_name":"stdout","time":36.835983454,"data":"2                   0.0752              \n"}
+,{"stream_name":"stdout","time":36.835988162,"data":"3-5                 0.1716              \n"}
+,{"stream_name":"stdout","time":36.83599197,"data":"6-20                0.4420              \n"}
+,{"stream_name":"stdout","time":36.835996764,"data":"meer dan 20         0.1486              \n"}
+,{"stream_name":"stdout","time":39.266707851,"data":"single: stap 18000, dev-BCE van dit checkpoint 0.1341, sha256 75c37c92c9d92d97\n"}
+,{"stream_name":"stdout","time":39.266786058,"data":"   geen trainingsrapport naast het checkpoint: de fase is niet afgerond, dus dit is een tussenstand\n"}
+,{"stream_name":"stdout","time":39.266796506,"data":"Beschikbaar: ['single']\n"}
+,{"stream_name":"stdout","time":39.715821128,"data":"dev-groepen: 6042 in totaal, 3000 meedoend, 1794 unieke identiteiten\n"}
+,{"stream_name":"stdout","time":39.715869776,"data":"weergaven per groep: {1: 783, 2: 392, 3: 187, 4: 115, 5: 439, 6: 148, 7: 123, 8: 309, 9: 117, 10: 66, 11: 25, 12: 20, 13: 25, 14: 22, 15: 16, 16: 26, 17: 13, 18: 17, 19: 14, 20: 11, 21: 10, 22: 6, 23: 3, 24: 7, 25: 8, 26: 11, 27: 4, 28: 3, 29: 4, 30: 8, 31: 2, 32: 1, 33: 4, 34: 2, 35: 5, 36: 6, 37: 1, 38: 5, 39: 2, 40: 4, 41: 1, 42: 1, 43: 1, 44: 2, 45: 2, 46: 2, 48: 4, 49: 2, 50: 3, 51: 1, 52: 1, 53: 1, 54: 1, 55: 1, 57: 1, 58: 1, 59: 1, 61: 1, 62: 1, 66: 2, 67: 1, 68: 1, 72: 2, 84: 1, 100: 1}\n"}
+,{"stream_name":"stdout","time":39.715881472,"data":"adduct: {'[M+H]+': 1372, '[M+NH4]+': 153, '[M+Na]+': 294, '[M+K]+': 47, '[M-H2O+H]+': 93, '[M-2H2O+H]+': 17, '[M]+': 24, '[M-H]-': 636, '[M-H2O-H]-': 1, '[M+CH2O2-H]-': 151, '[M+C2H4O2-H]-': 24, '[M+Cl]-': 84, '[M]-': 3, '[M+2H]2+': 24, '[2M+H]+': 21, '[2M+Na]+': 11, '[2M+NH4]+': 5, '[2M-H]-': 15, '[2M+K]+': 1, '[2M+Na-2H]-': 5, '[M-H2O]+': 2, '\u003cunk\u003e': 17}\n"}
+,{"stream_name":"stdout","time":196.653472603,"data":"S1                  3000 groepen in  156.7 s\n"}
+,{"stream_name":"stdout","time":643.706859596,"data":"Sv                  3000 groepen in  447.0 s\n"}
+,{"stream_name":"stdout","time":797.19528963,"data":"S1_zonder_pieken    3000 groepen in  153.6 s\n"}
+,{"stream_name":"stdout","time":797.195334082,"data":"Gemaakt: S1, Sv, S1_zonder_pieken, S1_shuffle, prior\n"}
+,{"stream_name":"stdout","time":823.77768287,"data":"kandidaten per groep: {0: 90, 1: 255, 2: 242, 3: 245, 4: 161, 5: 149, 6: 155, 7: 148, 8: 122, 9: 131, 10: 102, 11: 92, 12: 134, 13: 65, 14: 59, 15: 67, 16: 97, 17: 63, 18: 60, 19: 48, 20: 31, 21: 56, 22: 35, 23: 29, 24: 33, 25: 33, 26: 23, 27: 13, 28: 12, 29: 40, 30: 22, 31: 13, 32: 15, 33: 10, 34: 27, 35: 16, 36: 26, 37: 13, 38: 8, 39: 3, 40: 6, 41: 13, 42: 6, 43: 5, 44: 1, 45: 6, 46: 2, 47: 1, 48: 2, 49: 5, 50: 1, 51: 1, 53: 4, 54: 3, 61: 1}\n"}
+,{"stream_name":"stdout","time":823.777792295,"data":"eigen molecuul niet in het venster: 232 van 3000\n"}
+,{"stream_name":"stdout","time":823.777803978,"data":"\n"}
+,{"stream_name":"stdout","time":823.777810787,"data":"Top-1: eigen molecuul op plaats 1 tussen zelfde-massa-kandidaten (LLR = vooraf gecorrigeerde log-likelihood)\n"}
+,{"stream_name":"stdout","time":823.77781809,"data":"voorspeller       top1 \u003e=2  top1 \u003e=3  top1 \u003e=6  MRR \u003e=2  toeval \u003e=2  n \u003e=2  n \u003e=6  top1 loglik \u003e=2\n"}
+,{"stream_name":"stdout","time":823.777829187,"data":"S1                0.5083    0.4918    0.4498    0.6690   0.1578      2534   1794   0.4609         \n"}
+,{"stream_name":"stdout","time":823.777834782,"data":"Sv                0.5296    0.5142    0.4788    0.6848   0.1578      2534   1794   0.4633         \n"}
+,{"stream_name":"stdout","time":823.777840694,"data":"S1_zonder_pieken  0.1669    0.1376    0.1020    0.3664   0.1578      2534   1794   0.1705         \n"}
+,{"stream_name":"stdout","time":823.777884149,"data":"S1_shuffle        0.2534    0.2282    0.1784    0.4418   0.1578      2534   1794   0.2435         \n"}
+,{"stream_name":"stdout","time":823.777890366,"data":"prior             0.1413    0.1057    0.0758    0.3417   0.1578      2534   1794   0.1634         \n"}
+,{"stream_name":"stdout","time":823.808255042,"data":"\n"}
+,{"stream_name":"stdout","time":823.808294262,"data":"== Top-1 per adduct ==\n"}
+,{"stream_name":"stdout","time":823.808304089,"data":"S1                 [M+H]+ (n=1208): 0.5679  [M-H]- (n=528): 0.5019  [M+Na]+ (n=231): 0.4675  [M+CH2O2-H]- (n=137): 0.4964  [M+NH4]+ (n=119): 0.3445  [M-H2O+H]+ (n=78): 0.359  [M+Cl]- (n=77): 0.3766  [M+K]+ (n=37): 0.3784  [M+C2H4O2-H]- (n=22): 0.4091  [2M+H]+ (n=19): 0.2632  [M]+ (n=16): 0.875  [2M-H]- (n=15): 0.2667  [M-2H2O+H]+ (n=11): 0.2727  [M+2H]2+ (n=11): 0.6364  [2M+Na]+ (n=10): 0.2  [2M+NH4]+ (n=5): 0.6  [2M+Na-2H]- (n=5): 0.0  [M-H2O]+ (n=2): 0.0  [M-H2O-H]- (n=1): 1.0  [M]- (n=1): 0.0  [2M+K]+ (n=1): 1.0\n"}
+,{"stream_name":"stdout","time":823.808311186,"data":"Sv                 [M+H]+ (n=1208): 0.5993  [M-H]- (n=528): 0.517  [M+Na]+ (n=231): 0.4848  [M+CH2O2-H]- (n=137): 0.4964  [M+NH4]+ (n=119): 0.3361  [M-H2O+H]+ (n=78): 0.3846  [M+Cl]- (n=77): 0.4545  [M+K]+ (n=37): 0.3514  [M+C2H4O2-H]- (n=22): 0.4091  [2M+H]+ (n=19): 0.2632  [M]+ (n=16): 0.875  [2M-H]- (n=15): 0.2  [M-2H2O+H]+ (n=11): 0.2727  [M+2H]2+ (n=11): 0.5455  [2M+Na]+ (n=10): 0.2  [2M+NH4]+ (n=5): 0.6  [2M+Na-2H]- (n=5): 0.0  [M-H2O]+ (n=2): 0.0  [M-H2O-H]- (n=1): 1.0  [M]- (n=1): 0.0  [2M+K]+ (n=1): 1.0\n"}
+,{"stream_name":"stdout","time":823.808317716,"data":"S1_shuffle         [M+H]+ (n=1208): 0.2094  [M-H]- (n=528): 0.2727  [M+Na]+ (n=231): 0.355  [M+CH2O2-H]- (n=137): 0.3577  [M+NH4]+ (n=119): 0.2437  [M-H2O+H]+ (n=78): 0.2051  [M+Cl]- (n=77): 0.3117  [M+K]+ (n=37): 0.3243  [M+C2H4O2-H]- (n=22): 0.1364  [2M+H]+ (n=19): 0.2105  [M]+ (n=16): 0.3125  [2M-H]- (n=15): 0.2  [M-2H2O+H]+ (n=11): 0.3636  [M+2H]2+ (n=11): 0.6364  [2M+Na]+ (n=10): 0.2  [2M+NH4]+ (n=5): 0.4  [2M+Na-2H]- (n=5): 0.0  [M-H2O]+ (n=2): 0.5  [M-H2O-H]- (n=1): 1.0  [M]- (n=1): 0.0  [2M+K]+ (n=1): 1.0\n"}
+,{"stream_name":"stdout","time":823.808325935,"data":"S1_zonder_pieken   [M+H]+ (n=1208): 0.1308  [M-H]- (n=528): 0.2027  [M+Na]+ (n=231): 0.1818  [M+CH2O2-H]- (n=137): 0.2044  [M+NH4]+ (n=119): 0.2689  [M-H2O+H]+ (n=78): 0.0769  [M+Cl]- (n=77): 0.1818  [M+K]+ (n=37): 0.1351  [M+C2H4O2-H]- (n=22): 0.1818  [2M+H]+ (n=19): 0.1579  [M]+ (n=16): 0.75  [2M-H]- (n=15): 0.1333  [M-2H2O+H]+ (n=11): 0.1818  [M+2H]2+ (n=11): 0.2727  [2M+Na]+ (n=10): 0.1  [2M+NH4]+ (n=5): 0.0  [2M+Na-2H]- (n=5): 0.2  [M-H2O]+ (n=2): 1.0  [M-H2O-H]- (n=1): 0.0  [M]- (n=1): 0.0  [2M+K]+ (n=1): 1.0\n"}
+,{"stream_name":"stdout","time":823.808333024,"data":"prior              [M+H]+ (n=1208): 0.1341  [M-H]- (n=528): 0.1269  [M+Na]+ (n=231): 0.1861  [M+CH2O2-H]- (n=137): 0.2044  [M+NH4]+ (n=119): 0.1429  [M-H2O+H]+ (n=78): 0.1026  [M+Cl]- (n=77): 0.0909  [M+K]+ (n=37): 0.0811  [M+C2H4O2-H]- (n=22): 0.2727  [2M+H]+ (n=19): 0.1053  [M]+ (n=16): 0.125  [2M-H]- (n=15): 0.1333  [M-2H2O+H]+ (n=11): 0.2727  [M+2H]2+ (n=11): 0.1818  [2M+Na]+ (n=10): 0.3  [2M+NH4]+ (n=5): 0.2  [2M+Na-2H]- (n=5): 0.0  [M-H2O]+ (n=2): 0.5  [M-H2O-H]- (n=1): 0.0  [M]- (n=1): 0.0  [2M+K]+ (n=1): 1.0\n"}
+,{"stream_name":"stdout","time":823.808339766,"data":"\n"}
+,{"stream_name":"stdout","time":823.808344359,"data":"== Top-1 per instrument ==\n"}
+,{"stream_name":"stdout","time":823.808349904,"data":"S1                 Orbitrap (n=1638): 0.5495  QTOF (n=602): 0.4585  overig (n=238): 0.4076  IT (n=56): 0.2679\n"}
+,{"stream_name":"stdout","time":823.808362624,"data":"Sv                 Orbitrap (n=1638): 0.5781  QTOF (n=602): 0.4767  overig (n=238): 0.3866  IT (n=56): 0.2857\n"}
+,{"stream_name":"stdout","time":823.808368289,"data":"S1_shuffle         Orbitrap (n=1638): 0.2369  QTOF (n=602): 0.2708  overig (n=238): 0.3151  IT (n=56): 0.2857\n"}
+,{"stream_name":"stdout","time":823.808393463,"data":"S1_zonder_pieken   Orbitrap (n=1638): 0.1435  QTOF (n=602): 0.206  overig (n=238): 0.2185  IT (n=56): 0.2143\n"}
+,{"stream_name":"stdout","time":823.80839901,"data":"prior              Orbitrap (n=1638): 0.1313  QTOF (n=602): 0.1628  overig (n=238): 0.1681  IT (n=56): 0.0893\n"}
+,{"stream_name":"stdout","time":846.795234858,"data":"\n"}
+,{"stream_name":"stdout","time":846.795283575,"data":"Vingerafdruk per bit (dev-groepen)\n"}
+,{"stream_name":"stdout","time":846.795296689,"data":"voorspeller       bce     bce_prior_only  precision_top20  precision_top20_prior_only  precision_top50  precision_top50_prior_only  bits_with_5_positives  mean_average_precision  mean_average_precision_prior_only\n"}
+,{"stream_name":"stdout","time":846.795303646,"data":"S1                0.1488  0.2160          0.9795           0.8542                      0.9547           0.7770                      6699                   188.0869                0.0904                           \n"}
+,{"stream_name":"stdout","time":846.795314527,"data":"Sv                0.1442  0.2160          0.9832           0.8542                      0.9613           0.7770                      6699                   191.4387                0.0904                           \n"}
+,{"stream_name":"stdout","time":846.795318337,"data":"S1_zonder_pieken  0.2223  0.2160          0.8397           0.8542                      0.7665           0.7770                      6699                   106.1484                0.0904                           \n"}
+,{"stream_name":"stdout","time":846.795322121,"data":"prior             0.2160  0.2160          0.8542           0.8542                      0.7770           0.7770                      6699                   81.5853                 0.0904                           \n"}
+,{"stream_name":"stdout","time":847.046984525,"data":"\n"}
+,{"stream_name":"stdout","time":847.047031236,"data":"Kalibratie S1: verwachte kalibratiefout 0.0087\n"}
+,{"stream_name":"stdout","time":847.047037691,"data":"\n"}
+,{"stream_name":"stdout","time":847.047042674,"data":"kansblokken: voorspelde kans tegenover waargenomen aandeel\n"}
+,{"stream_name":"stdout","time":847.047047896,"data":"from    n         predicted  observed\n"}
+,{"stream_name":"stdout","time":847.047052871,"data":"0.0000  16394669  0.0108     0.0150  \n"}
+,{"stream_name":"stdout","time":847.047057875,"data":"0.1000  1146246   0.1450     0.1677  \n"}
+,{"stream_name":"stdout","time":847.047062917,"data":"0.2000  666053    0.2459     0.2585  \n"}
+,{"stream_name":"stdout","time":847.047067645,"data":"0.3000  419249    0.3463     0.3438  \n"}
+,{"stream_name":"stdout","time":847.047083265,"data":"0.4000  280391    0.4470     0.4259  \n"}
+,{"stream_name":"stdout","time":847.047086833,"data":"0.5000  203843    0.5476     0.5081  \n"}
+,{"stream_name":"stdout","time":847.047090142,"data":"0.6000  160337    0.6486     0.5894  \n"}
+,{"stream_name":"stdout","time":847.047093543,"data":"0.7000  140886    0.7493     0.6679  \n"}
+,{"stream_name":"stdout","time":847.047097042,"data":"0.8000  145156    0.8513     0.7609  \n"}
+,{"stream_name":"stdout","time":847.047100374,"data":"0.9000  573170    0.9805     0.9432  \n"}
+,{"stream_name":"stdout","time":847.247719888,"data":"S1: tegen shuffle +0.2549 [+0.2373, +0.2727], tegen zonder pieken +0.3414 [+0.3194, +0.3645] -\u003e informatief (n = 2534)\n"}
+,{"stream_name":"stdout","time":847.247791929,"data":"Sv: tegen shuffle +0.2762 [+0.2574, +0.2958], tegen zonder pieken +0.3627 [+0.3399, +0.3865] -\u003e informatief (n = 2534)\n"}
+,{"stream_name":"stdout","time":847.290448939,"data":"Sv tegen S1 (alleen rapportage): +0.0213 [+0.0124, +0.0310]\n"}
+,{"stream_name":"stdout","time":847.618146158,"data":"\n"}
+,{"stream_name":"stdout","time":847.618183338,"data":"Cc1cc(C(=O)NCC2CCN(c3ccccn3)CC2)no1  [[M+H]+, 7 weergaven, 54 kandidaten]  rang per voorspeller: {'S1': 1, 'Sv': 1, 'S1_zonder_pieken': 43, 'S1_shuffle': 40, 'prior': 35}\n"}
+,{"stream_name":"stdout","time":847.618189147,"data":"     1     0.03 ppm  NIAFCZJNOVLWDQ  \u003c-- eigen molecuul  S1=0.0665  Sv=0.0702  S1_zonder_pieken=-0.0234  S1_shuffle=-0.1594  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618194817,"data":"     2     0.03 ppm  ICMQJARWAMTWQC    S1=0.0522  Sv=0.0625  S1_zonder_pieken=-0.0213  S1_shuffle=-0.1602  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618199616,"data":"     3     0.03 ppm  FPSSDARJLNGYIM    S1=0.0202  Sv=0.0277  S1_zonder_pieken=-0.0223  S1_shuffle=-0.1736  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618204604,"data":"     4     0.03 ppm  FPOJXRABNYQMSN    S1=-0.0009  Sv=0.014  S1_zonder_pieken=-0.0195  S1_shuffle=-0.1619  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618209517,"data":"     5     0.03 ppm  GQCBIRKNKCZODU    S1=-0.0038  Sv=0.0049  S1_zonder_pieken=-0.0155  S1_shuffle=-0.1252  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618214867,"data":"     6     0.03 ppm  QOTBDIFRKAQGKF    S1=-0.0145  Sv=0.0068  S1_zonder_pieken=-0.0224  S1_shuffle=-0.1432  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618219465,"data":"     7     0.03 ppm  ABCQZMQEKXPIFP    S1=-0.0153  Sv=-0.0031  S1_zonder_pieken=-0.0188  S1_shuffle=-0.1358  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618223627,"data":"     8     0.03 ppm  LXUJGTBHJQWXSN    S1=-0.0184  Sv=0.0041  S1_zonder_pieken=-0.0222  S1_shuffle=-0.1831  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618228896,"data":"     9     0.03 ppm  GJXHCZMARQTWOA    S1=-0.0197  Sv=0.0027  S1_zonder_pieken=-0.0267  S1_shuffle=-0.1739  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618233725,"data":"    10     0.03 ppm  FAXUMUMKWFOJIE    S1=-0.0216  Sv=-0.0093  S1_zonder_pieken=-0.0353  S1_shuffle=-0.1694  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618238716,"data":"\n"}
+,{"stream_name":"stdout","time":847.618243578,"data":"CCCCCCCc1nc(CCC(=O)N=CC(=O)O)cs1  [[M+H]+, 1 weergaven, 61 kandidaten]  rang per voorspeller: {'S1': 40, 'Sv': 40, 'S1_zonder_pieken': 3, 'S1_shuffle': 59, 'prior': 38}\n"}
+,{"stream_name":"stdout","time":847.618247725,"data":"     1     9.61 ppm  KCKWHOYVERGQQD    S1=0.0429  Sv=0.0429  S1_zonder_pieken=-0.0382  S1_shuffle=-0.0142  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618251604,"data":"     2     9.61 ppm  JVELAWNBCWPQEW    S1=0.006  Sv=0.006  S1_zonder_pieken=-0.0664  S1_shuffle=-0.0191  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.61825584,"data":"     3     9.61 ppm  GCPNYWSAMHDFDQ    S1=0.0025  Sv=0.0025  S1_zonder_pieken=-0.0721  S1_shuffle=-0.0265  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618260093,"data":"     4     9.61 ppm  PNAWTFJTMRPPFD    S1=-0.0014  Sv=-0.0014  S1_zonder_pieken=-0.0747  S1_shuffle=-0.0101  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618265463,"data":"     5     9.61 ppm  QAYPAEBGKLCARB    S1=-0.0024  Sv=-0.0024  S1_zonder_pieken=-0.0744  S1_shuffle=-0.0212  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618269482,"data":"     6     9.61 ppm  MPGZCHLUELIOSU    S1=-0.0099  Sv=-0.0099  S1_zonder_pieken=-0.061  S1_shuffle=0.0148  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618273463,"data":"     7     9.61 ppm  PZBIEGWGPIBJQH    S1=-0.0137  Sv=-0.0137  S1_zonder_pieken=-0.0811  S1_shuffle=-0.0134  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618277638,"data":"     8     9.61 ppm  IJVYORXACCFYOZ    S1=-0.0214  Sv=-0.0214  S1_zonder_pieken=-0.0433  S1_shuffle=-0.0118  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618282496,"data":"     9     9.61 ppm  VBBRIMXMTDBSFD    S1=-0.025  Sv=-0.025  S1_zonder_pieken=-0.1399  S1_shuffle=-0.018  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618306891,"data":"    10     9.61 ppm  GRWVBLRIPRGGPD    S1=-0.0259  Sv=-0.0259  S1_zonder_pieken=-0.0505  S1_shuffle=-0.0329  prior=0.0\n"}
+,{"stream_name":"stdout","time":847.618313129,"data":"\n"}
+,{"stream_name":"stdout","time":847.618317328,"data":"12 voorbeelden naar debug_voorbeelden.json\n"}
+,{"stream_name":"stdout","time":847.745109757,"data":"Klaar in\n"}
+,{"stream_name":"stdout","time":847.74514915,"data":"  828.4\n"}
+,{"stream_name":"stdout","time":847.745154859,"data":"  s. Uitvoer:\n"}
+,{"stream_name":"stdout","time":847.745158894,"data":"  /kaggle/working/engine2_proof_summary.json\n"}
+,{"stream_name":"stdout","time":847.745162917,"data":"  /kaggle/working/per_query.parquet\n"}
+,{"stream_name":"stdout","time":847.745167084,"data":"  /kaggle/working/debug_voorbeelden.json\n"}
+,{"stream_name":"stderr","time":852.351165916,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":852.351210509,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":852.588545735,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":852.58858806,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":853.596191915,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":853.71192653,"data":"[NbConvertApp] Writing 112970 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":857.137961942,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":858.067360507,"data":"[NbConvertApp] Writing 610838 bytes to __results__.html\n"}
+]

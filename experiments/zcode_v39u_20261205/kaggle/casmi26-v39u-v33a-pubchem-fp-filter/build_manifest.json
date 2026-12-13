@@ -1,0 +1,17 @@
+{
+  "candidate": "V39u-V33a-PubChem-FPFilter",
+  "kernel_slug": "casmi26-v39u-v33a-pubchem-fp-filter",
+  "generated_notebook_sha256": "2b59c1a5df1675ba97a09707f372580c1b73213e70094097903a6251fd1fba2f",
+  "notebook_sha256": "2b59c1a5df1675ba97a09707f372580c1b73213e70094097903a6251fd1fba2f",
+  "registry_path": "experiments/zcode_v39u_20261205/kaggle/casmi26-v39u-v33a-pubchem-fp-filter/source_registry.json",
+  "registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "base": "V33a nb 746be0ac (public 0.385, ref 59219019)",
+  "casmi_final_sha256": "2ee9655382bc624586ff6a848cb144d63d1c20b9ad9499fa9095708627ecfdbc",
+  "diff": "args --pubchem-k 300 --pubchem-popw 0 --pubchem-k2 0 (was 150/0.3/300); pre-FP window cap 30000 -> 150000",
+  "same_edits_as": "experiments/v39n_pubchem_filter_20261204 (CAP_NEW/ARG_NEW byte-equal), applied to frozen V33a instead of V39m",
+  "window_preregistered": "[0.375, 0.415], point 0.391 (+0.006 vs V33a), decision rule as V39n PREREGISTRATION.md",
+  "baseline_delta_guard": "passed (cells 4, 6+ identical; one cap line; one args substring; manifest hash; labels; build note)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "zcode"
+}

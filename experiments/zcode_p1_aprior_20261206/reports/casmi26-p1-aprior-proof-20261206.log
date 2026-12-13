@@ -1,0 +1,67 @@
+[{"stream_name":"stderr","time":7.005837031,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.005892931,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.005897751,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.005900041,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.569705891,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.569737931,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.569743201,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.569746701,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.625203566,"data":"Instellingen: 20261205 10.0 0.003 3000 0.5 200 2000\n"}
+,{"stream_name":"stdout","time":24.308809223,"data":"Gezegelde bron: 9 bestanden, hashes kloppen; torch 2.11.0+cpu lightgbm 4.6.0\n"}
+,{"stream_name":"stdout","time":32.075254774,"data":"Voorbereide data: /kaggle/input/notebooks/develuse/casmi26-own-fp-prepare-20261204/own_inputs | identiteiten: 91,004\n"}
+,{"stream_name":"stdout","time":32.075297954,"data":"single.pt: /kaggle/input/datasets/develuse/casmi26-own-fp-single-20261205\n"}
+,{"stream_name":"stdout","time":218.919264425,"data":"\n"}
+,{"stream_name":"stdout","time":218.919296615,"data":"LightGBM per adduct (train-role)\n"}
+,{"stream_name":"stdout","time":218.919302265,"data":"adduct          positives  trained  scale_pos_weight\n"}
+,{"stream_name":"stdout","time":218.919306535,"data":"[M+H]+          63845      True     0.2100          \n"}
+,{"stream_name":"stdout","time":218.919310665,"data":"[M+NH4]+        5978       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919314785,"data":"[M+Na]+         13248      True     4.8500          \n"}
+,{"stream_name":"stdout","time":218.919318775,"data":"[M+K]+          3003       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919323035,"data":"[M-H2O+H]+      4612       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919327105,"data":"[M-2H2O+H]+     849        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919331375,"data":"[M]+            1163       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919335645,"data":"[M-H]-          26877      True     1.8800          \n"}
+,{"stream_name":"stdout","time":218.919339525,"data":"[M-H2O-H]-      124        False    -               \n"}
+,{"stream_name":"stdout","time":218.919343535,"data":"[M+CH2O2-H]-    8463       True     8.1500          \n"}
+,{"stream_name":"stdout","time":218.91934753499999,"data":"[M+C2H4O2-H]-   1687       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919351545,"data":"[M+Cl]-         4821       True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919356365,"data":"[M]-            128        False    -               \n"}
+,{"stream_name":"stdout","time":218.919360935,"data":"[M+2H]2+        825        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919365505,"data":"[M-2H]-         30         False    -               \n"}
+,{"stream_name":"stdout","time":218.919370175,"data":"[2M+H]+         828        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919375745,"data":"[2M+Na]+        665        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919390295,"data":"[2M+NH4]+       111        False    -               \n"}
+,{"stream_name":"stdout","time":218.919394115,"data":"[2M-H]-         878        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919397555,"data":"[2M+K]+         65         False    -               \n"}
+,{"stream_name":"stdout","time":218.919400875,"data":"[2M+CH2O2-H]-   4          False    -               \n"}
+,{"stream_name":"stdout","time":218.919404165,"data":"[2M+C2H4O2-H]-  0          False    -               \n"}
+,{"stream_name":"stdout","time":218.919407445,"data":"[2M+Na-2H]-     283        True     10.0000         \n"}
+,{"stream_name":"stdout","time":218.919410735,"data":"[M+Na-2H]-      0          False    -               \n"}
+,{"stream_name":"stdout","time":218.919414255,"data":"[M-H2O]+        84         False    -               \n"}
+,{"stream_name":"stdout","time":218.919417575,"data":"Kenmerken: 1051 | niet-parseerbaar: 0\n"}
+,{"stream_name":"stdout","time":219.180652974,"data":"dev-groepen: 6042 totaal, 3000 meedoend\n"}
+,{"stream_name":"stdout","time":335.703461422,"data":"LLR-kansen: (3000, 6710)\n"}
+,{"stream_name":"stdout","time":355.769682546,"data":"kandidaten met kenmerken: 17516 | niet-parseerbaar: 0\n"}
+,{"stream_name":"stdout","time":369.15223606,"data":"kandidaten per groep: {0: 90, 1: 255, 2: 242, 3: 245, 4: 161, 5: 149, 6: 155, 7: 148, 8: 122, 9: 131, 10: 102, 11: 92, 12: 134, 13: 65, 14: 59, 15: 67, 16: 97, 17: 63, 18: 60, 19: 48, 20: 31, 21: 56, 22: 35, 23: 29, 24: 33, 25: 33, 26: 23, 27: 13, 28: 12, 29: 40, 30: 22, 31: 13, 32: 15, 33: 10, 34: 27, 35: 16, 36: 26, 37: 13, 38: 8, 39: 3, 40: 6, 41: 13, 42: 6, 43: 5, 44: 1, 45: 6, 46: 2, 47: 1, 48: 2, 49: 5, 50: 1, 51: 1, 53: 4, 54: 3, 61: 1}\n"}
+,{"stream_name":"stdout","time":369.15228792,"data":"\n"}
+,{"stream_name":"stdout","time":369.15229435,"data":"Top-1 binnen zelfde-massa-pools (\u003e=2 kandidaten)\n"}
+,{"stream_name":"stdout","time":369.15230021,"data":"voorspeller  n     top1    mrr     recall5  chance_top1  top1\u003e=6\n"}
+,{"stream_name":"stdout","time":369.15230506,"data":"LLR          2534  0.5083  0.6690  0.8729   0.1578       0.4498 \n"}
+,{"stream_name":"stdout","time":369.15230964,"data":"LLR+AP       2534  0.1448  0.3230  0.5225   0.1578       0.0975 \n"}
+,{"stream_name":"stdout","time":369.15231417,"data":"AP           2534  0.0868  0.2753  0.4909   0.1578       0.0407 \n"}
+,{"stream_name":"stdout","time":369.15231852,"data":"AP_shuffle   2534  0.1413  0.3417  0.5868   0.1578       0.0758 \n"}
+,{"stream_name":"stdout","time":369.15232297,"data":"toeval       2534  0.1413  0.3417  0.5868   0.1578       0.0758 \n"}
+,{"stream_name":"stdout","time":369.279794449,"data":"LLR+AP vs LLR: -0.3635 [-0.3870, -0.3392]\n"}
+,{"stream_name":"stdout","time":369.279830439,"data":"AP vs AP_shuffle: -0.0545 [-0.0744, -0.0343]\n"}
+,{"stream_name":"stdout","time":369.279836139,"data":"AP vs toeval: -0.0545 [-0.0744, -0.0343]\n"}
+,{"stream_name":"stdout","time":369.279841559,"data":"APRIOR-informatief: False\n"}
+,{"stream_name":"stdout","time":369.334874811,"data":"Klaar in 345.0 s -\u003e /kaggle/working/aprior_proof_summary.json\n"}
+,{"stream_name":"stderr","time":373.157701905,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":373.157736295,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":373.308733119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":373.308758229,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":373.981214571,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":374.050288687,"data":"[NbConvertApp] Writing 86791 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":376.508033902,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":377.009229315,"data":"[NbConvertApp] Writing 498534 bytes to __results__.html\n"}
+]

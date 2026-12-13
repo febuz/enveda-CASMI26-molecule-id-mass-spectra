@@ -1,0 +1,266 @@
+{
+ "builder": "zcode",
+ "design": "PREREGISTRATION.md",
+ "config": {
+  "seed": 20261205,
+  "lam": 0.5,
+  "max_groups": 3000,
+  "min_positives": 200,
+  "boot": 2000
+ },
+ "source_hashes": {
+  "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+  "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+  "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+  "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+  "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+  "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+  "engine2_mass.py": "be0773a9937c8927f645c8a4dfec315464c9380f89335198c8c0e48653032751",
+  "engine2_eval.py": "dcd216a6d62902708e1260ef7b29cb7a13f3cc156cda563854ca97c69939fb45",
+  "aprior_eval.py": "c1563cb9c10c9f22ed4edd90601515cc1235afa9017190adff2c5bc05c9b4587"
+ },
+ "aprior_training": {
+  "table": [
+   {
+    "adduct": "[M+H]+",
+    "positives": 63845,
+    "trained": true,
+    "scale_pos_weight": 0.21
+   },
+   {
+    "adduct": "[M+NH4]+",
+    "positives": 5978,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M+Na]+",
+    "positives": 13248,
+    "trained": true,
+    "scale_pos_weight": 4.85
+   },
+   {
+    "adduct": "[M+K]+",
+    "positives": 3003,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M-H2O+H]+",
+    "positives": 4612,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M-2H2O+H]+",
+    "positives": 849,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M]+",
+    "positives": 1163,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M-H]-",
+    "positives": 26877,
+    "trained": true,
+    "scale_pos_weight": 1.88
+   },
+   {
+    "adduct": "[M-H2O-H]-",
+    "positives": 124,
+    "trained": false
+   },
+   {
+    "adduct": "[M+CH2O2-H]-",
+    "positives": 8463,
+    "trained": true,
+    "scale_pos_weight": 8.15
+   },
+   {
+    "adduct": "[M+C2H4O2-H]-",
+    "positives": 1687,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M+Cl]-",
+    "positives": 4821,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M]-",
+    "positives": 128,
+    "trained": false
+   },
+   {
+    "adduct": "[M+2H]2+",
+    "positives": 825,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M-2H]-",
+    "positives": 30,
+    "trained": false
+   },
+   {
+    "adduct": "[2M+H]+",
+    "positives": 828,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[2M+Na]+",
+    "positives": 665,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[2M+NH4]+",
+    "positives": 111,
+    "trained": false
+   },
+   {
+    "adduct": "[2M-H]-",
+    "positives": 878,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[2M+K]+",
+    "positives": 65,
+    "trained": false
+   },
+   {
+    "adduct": "[2M+CH2O2-H]-",
+    "positives": 4,
+    "trained": false
+   },
+   {
+    "adduct": "[2M+C2H4O2-H]-",
+    "positives": 0,
+    "trained": false
+   },
+   {
+    "adduct": "[2M+Na-2H]-",
+    "positives": 283,
+    "trained": true,
+    "scale_pos_weight": 10.0
+   },
+   {
+    "adduct": "[M+Na-2H]-",
+    "positives": 0,
+    "trained": false
+   },
+   {
+    "adduct": "[M-H2O]+",
+    "positives": 84,
+    "trained": false
+   }
+  ],
+  "train_identities": 77445,
+  "unparseable": 0,
+  "feature_dim": 1051,
+  "feature_names": [
+   "morgan1024",
+   "smarts0",
+   "smarts1",
+   "smarts2",
+   "smarts3",
+   "smarts4",
+   "smarts5",
+   "smarts6",
+   "smarts7",
+   "smarts8",
+   "smarts9",
+   "smarts10",
+   "smarts11",
+   "smarts12",
+   "smarts13",
+   "smarts14",
+   "smarts15",
+   "ExactMolWt",
+   "MolLogP",
+   "TPSA",
+   "HBD",
+   "HBA",
+   "NumRings",
+   "Rotatable",
+   "FrCSP3",
+   "HeavyAtoms",
+   "AromRings",
+   "FormalCharge"
+  ]
+ },
+ "gate": {
+  "LLR+AP vs LLR": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": -0.3635,
+   "lo90": -0.387,
+   "hi90": -0.3392
+  },
+  "AP vs AP_shuffle": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": -0.0545,
+   "lo90": -0.0744,
+   "hi90": -0.0343
+  },
+  "AP vs toeval": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": -0.0545,
+   "lo90": -0.0744,
+   "hi90": -0.0343
+  },
+  "informatief": false
+ },
+ "ranks": {
+  "LLR": {
+   "n": 2534,
+   "top1": 0.5083,
+   "mrr": 0.669,
+   "recall5": 0.8729,
+   "chance_top1": 0.1578
+  },
+  "LLR+AP": {
+   "n": 2534,
+   "top1": 0.1448,
+   "mrr": 0.323,
+   "recall5": 0.5225,
+   "chance_top1": 0.1578
+  },
+  "AP": {
+   "n": 2534,
+   "top1": 0.0868,
+   "mrr": 0.2753,
+   "recall5": 0.4909,
+   "chance_top1": 0.1578
+  },
+  "AP_shuffle": {
+   "n": 2534,
+   "top1": 0.1413,
+   "mrr": 0.3417,
+   "recall5": 0.5868,
+   "chance_top1": 0.1578
+  },
+  "toeval": {
+   "n": 2534,
+   "top1": 0.1413,
+   "mrr": 0.3417,
+   "recall5": 0.5868,
+   "chance_top1": 0.1578
+  }
+ },
+ "holdout_evaluated": false,
+ "model_selection": false,
+ "official_submission": false,
+ "pandas_imported": true,
+ "seconds": 345.0
+}

@@ -1,0 +1,24 @@
+{
+  "builder": "zcode",
+  "purpose": "read-only L2 search-projection panel proof (PREREGISTRATION_L2.md)",
+  "notebook_sha256": "ba0ea249150bb2f32e1356e702bc7ca83d97b0fde829856b90b77254e661382b",
+  "sealed_sources": {
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+    "engine2_mass.py": "be0773a9937c8927f645c8a4dfec315464c9380f89335198c8c0e48653032751",
+    "ums_load_kaggle.py": "f96dd38bee679efbd9588ff092181aacf6ce1d08f9a36c2519562645357f749b",
+    "l2_eval.py": "d4dbeaf350b95b994ded10de9c69dea2966e43b53795a7369ef8ffbd30d60ca3"
+  },
+  "inputs": {
+    "kernel_sources": [
+      "develuse/casmi26-own-fp-prepare-20261204"
+    ]
+  },
+  "gpu": false,
+  "training": false,
+  "holdout_evaluated": false,
+  "official_submission": false
+}
