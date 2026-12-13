@@ -1,0 +1,263 @@
+{
+ "utc": "2026-12-05T16:40:18.078293+00:00",
+ "agent": "zcode",
+ "label": "V39u",
+ "kernel": "develuse/casmi26-v39u-v33a-pubchem-fp-filter",
+ "kernel_version": 1,
+ "notebook_sha256": "2b59c1a5df1675ba97a09707f372580c1b73213e70094097903a6251fd1fba2f",
+ "checks": {
+  "commit_mode": true,
+  "winner_logged": true,
+  "done_passed": true,
+  "all_molecules": true,
+  "no_degraded_fallback": true,
+  "no_full_limit": true,
+  "own_prior_loaded": true,
+  "no_pandas": true,
+  "no_traceback": true,
+  "zero_trust_guard": true,
+  "source_policy_passed": true,
+  "no_third_party_dataset": true,
+  "source_policy_matches_inputs": true,
+  "output_ids_match_official_sample": true,
+  "output_detail_matches_csv": true,
+  "output_smiles_valid_rdkit_2026_03_3": true,
+  "output_metric_keys_unique": true,
+  "output_candidate_counts_1_to_25": true,
+  "output_hash_matches_kernel_audit": true,
+  "output_audit_passed": true,
+  "output_no_degraded_fallback": true,
+  "output_no_full_limit": true,
+  "output_source_policy_passed": true,
+  "kernel_output_audit_complete": true,
+  "daily_quota_available": true,
+  "no_duplicate_submission": true,
+  "builder_matches_submitter": true,
+  "reviewer_not_submitter": true,
+  "bus_claim_verified": true
+ },
+ "contingency_details": {
+  "duplicate": {
+   "local_receipt_duplicates": [],
+   "live_kaggle_duplicates": []
+  },
+  "builder": {
+   "submitter": "zcode",
+   "builder": "zcode",
+   "builder_source": "build_manifest.json:builder",
+   "via_handoff": false
+  },
+  "reviewer": {
+   "submitter": "zcode",
+   "reviewer_conflict": null
+  },
+  "bus_claim": {
+   "latest_claim": {
+    "offset": 1693,
+    "ts": "2026-12-05T13:13:06Z",
+    "age_minutes": 207.2
+   },
+   "min_wait_minutes": 10.0,
+   "wait_satisfied": true,
+   "objections_after_claim": []
+  }
+ },
+ "runtime_projection": {
+  "available": true,
+  "accelerator": "CPU (9h wall-clock limit)",
+  "commit_seconds": 4774.0,
+  "commit_hours": 1.33,
+  "commit_molecules": 400,
+  "est_s_per_mol": 11.8,
+  "max_full_molecules_before_7p5h_budget": 2283,
+  "max_molecules_before_9h_hard_limit": 2741,
+  "tail_fallback_risk_at_1000_mols": false,
+  "projections": {
+   "400": {
+    "est_hours": 1.33,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   },
+   "600": {
+    "est_hours": 1.98,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   },
+   "800": {
+    "est_hours": 2.64,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   },
+   "1000": {
+    "est_hours": 3.29,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   },
+   "1200": {
+    "est_hours": 3.95,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   },
+   "1500": {
+    "est_hours": 4.93,
+    "within_7p5h_full": true,
+    "within_9h_hard": true
+   }
+  }
+ },
+ "done_report": {
+  "t": 4774,
+  "stage": "done",
+  "status": "passed",
+  "molecules": 400,
+  "degraded": 0,
+  "full_limit": 0,
+  "winner": "R+fp",
+  "w_pop": 0.15,
+  "pop_keys": 724680,
+  "expansion_products": 2764724,
+  "expansion_median_per_molecule": 245.0,
+  "expansion_gated_molecules": 0,
+  "pubchem_median_per_molecule": 293.0,
+  "t2_median_per_molecule": 0.0,
+  "gpu": false,
+  "ranker_mode": "E5_specR4",
+  "fpnet_use_tf_mlp_mean": true,
+  "csi_logodds_blend": 0.5,
+  "csi_prior": {
+   "status": "computed",
+   "source": "competition training library refs.parquet",
+   "source_sha256": "e5a44c9054c255a75945aed489f344df8211a0bddec6131aaf61e7cc8ba0f67e",
+   "eligible_unique_smiles": 276605,
+   "selected_smiles": 25000,
+   "valid_rdkit_molecules": 25000,
+   "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+   "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+   "prior_dtype": "float64",
+   "fingerprint": "Morgan radius=2 fpSize=4096",
+   "smoothing_alpha": 1.0,
+   "seed": 42,
+   "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+   "blend": 0.5
+  },
+  "h2e_ens_spec": false,
+  "bio5_11100": true,
+  "bio5_w": 0.28,
+  "pandas_imported": false,
+  "input_repairs": 0,
+  "submission_sha256": "a1eb9537904bc7ee885ee13fed2d77a34566ae0a248e7b35a96cc77f56809a92",
+  "seconds": 4773.543120093
+ },
+ "kernel_output_audit": {
+  "downloaded_files": [
+   "casmi26-v39u-v33a-pubchem-fp-filter.log",
+   "molecule_detail.jsonl",
+   "source_manifest.json",
+   "source_policy_report.json",
+   "submission.csv",
+   "submission_audit.json"
+  ],
+  "submission_sha256": "a1eb9537904bc7ee885ee13fed2d77a34566ae0a248e7b35a96cc77f56809a92",
+  "official_sample_ids": 400,
+  "output_rows": 400,
+  "detail_rows": 400,
+  "candidate_count_min": 25,
+  "candidate_count_max": 25,
+  "rdkit_version": "2026.03.3",
+  "submission_audit": {
+   "status": "passed",
+   "molecules": 400,
+   "degraded": 0,
+   "full_limit": 0,
+   "winner": "R+fp",
+   "w_pop": 0.15,
+   "pop_keys": 724680,
+   "expansion_products": 2764724,
+   "expansion_median_per_molecule": 245.0,
+   "expansion_gated_molecules": 0,
+   "pubchem_median_per_molecule": 293.0,
+   "t2_median_per_molecule": 0.0,
+   "gpu": false,
+   "ranker_mode": "E5_specR4",
+   "fpnet_use_tf_mlp_mean": true,
+   "csi_logodds_blend": 0.5,
+   "csi_prior": {
+    "status": "computed",
+    "source": "competition training library refs.parquet",
+    "source_sha256": "e5a44c9054c255a75945aed489f344df8211a0bddec6131aaf61e7cc8ba0f67e",
+    "eligible_unique_smiles": 276605,
+    "selected_smiles": 25000,
+    "valid_rdkit_molecules": 25000,
+    "selected_smiles_sha256": "1569d3406b395abda6902ccee0172061fe41fe431ee35d01d9bd10886f30a34e",
+    "prior_vector_sha256": "6f0e566d42816a6db26c7575cebc7673c686b1db0976e7a8a6e9e83f4a7f0893",
+    "prior_dtype": "float64",
+    "fingerprint": "Morgan radius=2 fpSize=4096",
+    "smoothing_alpha": 1.0,
+    "seed": 42,
+    "sampling": "sorted unique normalized_smiles; NumPy default_rng choice without replacement, max 25000",
+    "blend": 0.5
+   },
+   "h2e_ens_spec": false,
+   "bio5_11100": true,
+   "bio5_w": 0.28,
+   "pandas_imported": false,
+   "input_repairs": 0,
+   "submission_sha256": "a1eb9537904bc7ee885ee13fed2d77a34566ae0a248e7b35a96cc77f56809a92",
+   "seconds": 4773.543120093
+  },
+  "source_policy": {
+   "source_policy": "passed",
+   "registry_sha256": "be40b97ca54bb8cbeffbc6d38b955471b5ba190b2a644ed34cda08a4af888d27",
+   "checked_sources": [
+    "competition:enveda-CASMI26-molecule-id-mass-spectra",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-audit-v4-np-train",
+    "develuse/casmi26-bio5-m234-evidence",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-ensemble-assets",
+    "develuse/casmi26-fpnet-foldsafe-v5",
+    "develuse/casmi26-fpnet-foldsafe-v5-tf",
+    "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-fresh-np-manifest",
+    "develuse/casmi26-h1b-nplike-llr",
+    "develuse/casmi26-h2e-rkfix",
+    "develuse/casmi26-h2g-regularized-ranker",
+    "develuse/casmi26-library-asset",
+    "develuse/casmi26-np-expansion-full",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-v4-identity-list",
+    "source:coconut",
+    "source:pubchem"
+   ],
+   "scope": "declared lineage only; asset bytes and unknown historical exposure require separate audits"
+  }
+ },
+ "inputs": [
+  "develuse/casmi26-ensemble-assets",
+  "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+  "develuse/casmi26-fragment-ablation-and-audit",
+  "develuse/casmi26-canonical-structure-cache",
+  "develuse/casmi26-library-asset",
+  "develuse/casmi26-audit-v4-analysis",
+  "develuse/casmi26-h2e-rkfix",
+  "develuse/casmi26-own-prior-fast",
+  "develuse/casmi26-np-expansion-full",
+  "develuse/casmi26-own-pubchem",
+  "develuse/casmi26-quantized-np-library",
+  "develuse/casmi26-h2g-regularized-ranker",
+  "develuse/casmi26-bio5-m234-evidence"
+ ],
+ "submissions_today_before": 1,
+ "predicted_public_lb_window": [
+  0.375,
+  0.415
+ ],
+ "third_party_inputs": {},
+ "authorized_by": "eigenaar 05-12: doe de eerst mogelijke submissie (via claude #1671); pubchem vensterfilter fix gevraagd 04-12",
+ "award_claim": false,
+ "source_policy_snapshot_comparison": null
+}
+dry run: all pre-checks (incl. contingencies 1 & 2) pass, nothing submitted

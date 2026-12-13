@@ -1,0 +1,16 @@
+{
+  "candidate": "V39y-V33a-BIO5-M3only",
+  "kernel_slug": "casmi26-v39y-v33a-bio5-m3only",
+  "generated_notebook_sha256": "6043da9a9ec8923791741094fde0c40ca6007c39ee4ca6419e3fde07af956a1a",
+  "notebook_sha256": "6043da9a9ec8923791741094fde0c40ca6007c39ee4ca6419e3fde07af956a1a",
+  "registry_path": "experiments/zcode_v39y_20261206/kaggle/casmi26-v39y-v33a-bio5-m3only/source_registry.json",
+  "registry_sha256": "6f07f521582c2bbe4358ad1efc816f9d39080f2ffeee14bc8ba7a0a03a262160",
+  "base": "V33a nb 746be0ac (public 0.385, ref 59219019)",
+  "casmi_final_sha256": "e4ec87990676e6bc24cc00f0c74fbce2457876178fd02782ac0fd412da2dd021",
+  "diff": "one insertion in the driver: bio5_m2_sc = {} before the M3 load (M1+M3 stay at 0.28)",
+  "window_preregistered": "[0.377, 0.389], point 0.383 (-0.002 if the panel transfers); adopt only at >= 0.389, restore M2 at <= 0.381, tie -> V33a",
+  "baseline_delta_guard": "passed (cell 4, 5, 6+ identical; one driver insertion; labels; build note)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "zcode"
+}

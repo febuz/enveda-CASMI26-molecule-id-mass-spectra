@@ -1,0 +1,88 @@
+{
+ "builder": "zcode",
+ "design": "PREREGISTRATION_L2.md",
+ "config": {
+  "seed": 20261205,
+  "mass_ppm": 10.0,
+  "max_groups": 3000,
+  "boot": 2000
+ },
+ "source_hashes": {
+  "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+  "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+  "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+  "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+  "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+  "engine2_mass.py": "be0773a9937c8927f645c8a4dfec315464c9380f89335198c8c0e48653032751",
+  "ums_load_kaggle.py": "f96dd38bee679efbd9588ff092181aacf6ce1d08f9a36c2519562645357f749b",
+  "l2_eval.py": "d4dbeaf350b95b994ded10de9c69dea2966e43b53795a7369ef8ffbd30d60ca3"
+ },
+ "search_ckpt_sha256": "b5975a2431a0a29e01930de8cf9250aa50876ee1bc877ae9806c112cb91d0c5c",
+ "gate": {
+  "SEARCH vs COSINE": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": -0.0438,
+   "lo90": -0.0572,
+   "hi90": -0.0296
+  },
+  "SEARCH vs MCOS": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": -0.0237,
+   "lo90": -0.0376,
+   "hi90": -0.0095
+  },
+  "SEARCH vs SEARCH_shuffle": {
+   "n": 2534,
+   "identities": 1584,
+   "delta_top1": 0.3923,
+   "lo90": 0.3731,
+   "hi90": 0.4132
+  },
+  "informatief": false
+ },
+ "ranks": {
+  "SEARCH": {
+   "n": 2534,
+   "top1": 0.6555,
+   "mrr": 0.7437,
+   "recall5": 0.8532,
+   "chance_top1": 0.1578
+  },
+  "COSINE": {
+   "n": 2534,
+   "top1": 0.6993,
+   "mrr": 0.7742,
+   "recall5": 0.8686,
+   "chance_top1": 0.1578
+  },
+  "MCOS": {
+   "n": 2534,
+   "top1": 0.6792,
+   "mrr": 0.7572,
+   "recall5": 0.8544,
+   "chance_top1": 0.1578
+  },
+  "SEARCH_shuffle": {
+   "n": 2534,
+   "top1": 0.2632,
+   "mrr": 0.4385,
+   "recall5": 0.6539,
+   "chance_top1": 0.1578
+  },
+  "COSINE_shuffle": {
+   "n": 2534,
+   "top1": 0.2936,
+   "mrr": 0.4602,
+   "recall5": 0.6654,
+   "chance_top1": 0.1578
+  }
+ },
+ "groups_selected": 3000,
+ "holdout_evaluated": false,
+ "model_selection": false,
+ "official_submission": false,
+ "pandas_imported": true,
+ "seconds": 9932.6
+}

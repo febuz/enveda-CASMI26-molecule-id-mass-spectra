@@ -1,0 +1,16 @@
+{
+  "candidate": "V39ac-V39s-StereoPreserve",
+  "kernel_slug": "casmi26-v39ac-v39s-stereopreserve",
+  "generated_notebook_sha256": "0fe3806c5beb86517ecff8f357f511a902e2c8e2b057acb32ec7583afd3ab81a",
+  "notebook_sha256": "0fe3806c5beb86517ecff8f357f511a902e2c8e2b057acb32ec7583afd3ab81a",
+  "registry_path": "experiments/zcode_v39ac_20261207/kaggle/casmi26-v39ac-v39s-stereopreserve/source_registry.json",
+  "registry_sha256": "38b98f0d11d33c72fbf0081623c229dc0963796b76342a4c27cd590d3e8316b5",
+  "base": "V39s nb 0b50013f (public 0.385, ref 59387036)",
+  "casmi_final_sha256": "d3154f64ccdc5c6a60983d4fa171e20bc7e301fa2217b4c24a6699cb3064e1cf",
+  "diff": "one insertion+replacement in the driver dedup block: key seen on the FULL InChIKey (stereoisomers survive; tautomers still collapse)",
+  "window_preregistered": "[0.370, 0.400], point 0.385; panel cannot measure (0 stereo in FRESHDEV truths, #1884) - LB is the only measurement",
+  "baseline_delta_guard": "passed (cell 4, 5, 6+ identical; one dedup block; labels; build note)",
+  "source_policy": "passed",
+  "snapshot_guard": "passed",
+  "builder": "zcode"
+}

@@ -1,0 +1,28 @@
+{
+  "builder": "zcode",
+  "purpose": "read-only P1 APRIOR panel proof (PREREGISTRATION.md)",
+  "notebook_sha256": "b28e0668c3b9d76a22aefe6f14f4aeb188a2051b50d48600acb347969a41a233",
+  "sealed_sources": {
+    "runtime_contract.py": "4da1b42cecdf833319701cdafaea0e9b03de79b0e92509795f2b0ec2ea050e6b",
+    "recovered_prepare/common.py": "875b3bc16b261a20412dbc0e59739976c784724f29a17bd4db8ff94a09f8d1d9",
+    "recovered_prepare/config.json": "996eded9c8ea650ff60ff27671aa75c44d4fa45dd98412ae75816e400ff6690e",
+    "recovered_prepare/prepare.py": "3541bcbe85bbdd042276582fa9d5e17fbbe2dadf8b9382aa433508cf2354eef6",
+    "recovered_prepare/source_binding.json": "34729fbb77bc0450c71864f2fff9a748a1540bdf405c2410a1af5936f6674eef",
+    "vendor/fpmodel.py": "69f2656778a08233e22235bf4853f0b3d2420b431390a32d6c8ed453cde85c76",
+    "engine2_mass.py": "be0773a9937c8927f645c8a4dfec315464c9380f89335198c8c0e48653032751",
+    "engine2_eval.py": "dcd216a6d62902708e1260ef7b29cb7a13f3cc156cda563854ca97c69939fb45",
+    "aprior_eval.py": "c1563cb9c10c9f22ed4edd90601515cc1235afa9017190adff2c5bc05c9b4587"
+  },
+  "inputs": {
+    "kernel_sources": [
+      "develuse/casmi26-own-fp-prepare-20261204"
+    ],
+    "dataset_sources": [
+      "develuse/casmi26-own-fp-single-20261205"
+    ]
+  },
+  "gpu": false,
+  "training": false,
+  "holdout_evaluated": false,
+  "official_submission": false
+}
