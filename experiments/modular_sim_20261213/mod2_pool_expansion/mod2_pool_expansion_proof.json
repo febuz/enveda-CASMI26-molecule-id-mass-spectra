@@ -1,8 +1,54 @@
 {
-  "utc": "2026-12-13T00:01:01Z",
+  "utc": "2026-12-13T06:07:19Z",
+  "input_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "u0_shard_denominator_reconciliation": {
+    "U0_dev_shards_00_34_n1162": {
+      "n_molecules": 1162,
+      "hits_at_25": 1090,
+      "hits_at_60": 1112,
+      "hits_at_100": 1118,
+      "recall_at_25": 0.93804,
+      "recall_at_60": 0.95697,
+      "recall_at_100": 0.96213
+    },
+    "U0_holdout_shards_35_44_n333": {
+      "n_molecules": 333,
+      "hits_at_25": 314,
+      "hits_at_60": 318,
+      "hits_at_100": 320,
+      "recall_at_25": 0.94294,
+      "recall_at_60": 0.95495,
+      "recall_at_100": 0.96096
+    },
+    "U0_all_shards_00_44_n1495": {
+      "n_molecules": 1495,
+      "hits_at_25": 1404,
+      "hits_at_60": 1430,
+      "hits_at_100": 1438,
+      "recall_at_25": 0.93913,
+      "recall_at_60": 0.95652,
+      "recall_at_100": 0.96187
+    },
+    "mixed_numerator_00_34_over_1495_diagnostic": {
+      "explanation": "Dividing shards 00-34 hits (1090/1112/1118) by all-45-shards denominator (1495) treats the 333 unjoined shards 35-44 molecules as 0-hit misses.",
+      "apparent_rate_at_25_60_100": [
+        0.7291,
+        0.74381,
+        0.74783
+      ]
+    }
+  },
   "panels": {
     "U0": {
       "n_molecules": 1162,
+      "e5_pool_hits": {
+        "hits_at_1": 651,
+        "hits_at_5": 981,
+        "hits_at_10": 1036,
+        "hits_at_25": 1090,
+        "hits_at_60": 1112,
+        "hits_at_100": 1118
+      },
       "e5_pool_recall_curve": {
         "recall_at_1": 0.56024,
         "recall_at_5": 0.84423,
@@ -10,11 +56,6 @@
         "recall_at_25": 0.93804,
         "recall_at_60": 0.95697,
         "recall_at_100": 0.96213
-      },
-      "oracle_bounds": {
-        "oracle_mrr_width_25": 0.93804,
-        "oracle_mrr_width_60": 0.95697,
-        "oracle_mrr_width_100": 0.96213
       },
       "shortlist_rescoring": {
         "rescore_width_25": {
@@ -128,6 +169,14 @@
     },
     "R3": {
       "n_molecules": 750,
+      "e5_pool_hits": {
+        "hits_at_1": 301,
+        "hits_at_5": 467,
+        "hits_at_10": 523,
+        "hits_at_25": 585,
+        "hits_at_60": 619,
+        "hits_at_100": 636
+      },
       "e5_pool_recall_curve": {
         "recall_at_1": 0.40133,
         "recall_at_5": 0.62267,
@@ -135,11 +184,6 @@
         "recall_at_25": 0.78,
         "recall_at_60": 0.82533,
         "recall_at_100": 0.848
-      },
-      "oracle_bounds": {
-        "oracle_mrr_width_25": 0.78,
-        "oracle_mrr_width_60": 0.82533,
-        "oracle_mrr_width_100": 0.848
       },
       "shortlist_rescoring": {
         "rescore_width_25": {
@@ -253,6 +297,14 @@
     },
     "V": {
       "n_molecules": 819,
+      "e5_pool_hits": {
+        "hits_at_1": 344,
+        "hits_at_5": 557,
+        "hits_at_10": 610,
+        "hits_at_25": 659,
+        "hits_at_60": 686,
+        "hits_at_100": 696
+      },
       "e5_pool_recall_curve": {
         "recall_at_1": 0.42002,
         "recall_at_5": 0.6801,
@@ -260,11 +312,6 @@
         "recall_at_25": 0.80464,
         "recall_at_60": 0.83761,
         "recall_at_100": 0.84982
-      },
-      "oracle_bounds": {
-        "oracle_mrr_width_25": 0.80464,
-        "oracle_mrr_width_60": 0.83761,
-        "oracle_mrr_width_100": 0.84982
       },
       "shortlist_rescoring": {
         "rescore_width_25": {
@@ -376,5 +423,6 @@
         }
       }
     }
-  }
+  },
+  "generator_sha256": "18de71bd152c8d2f86f3b2d6294fb9d94cededdc40e3c384257fb8370754a3ee"
 }
