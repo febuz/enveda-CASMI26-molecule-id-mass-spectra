@@ -1,0 +1,30 @@
+{
+  "node2_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "reproduce_command": "ssh node2 'python3 <repo>/experiments/modular_sim_20261213/mod5_champion_gate/generate_proof.py --verify'",
+  "inputs": {
+    "V_open_00_08_labels_n819.parquet": {
+      "bytes": 39581,
+      "sha256": "72cbd6d6dfa05a633f1fdd22e91b1ba7525d53251426abc13d5e168657e4be0f"
+    },
+    "V_E5.parquet": {
+      "bytes": 190186,
+      "sha256": "c3b964bb8b33418f98e948c65083fb4daeafbab74765887a93fd350ae57e1713"
+    },
+    "V_T.parquet": {
+      "bytes": 190204,
+      "sha256": "748c5176468101b97c0638b1b4d7422def57f1ff1e7cb7d11964b9669f03e51e"
+    },
+    "V_B.parquet": {
+      "bytes": 190183,
+      "sha256": "2d216c928a547be7a427f7ea61661f56731be8052b145164172e49aecf3e93d4"
+    },
+    "V_C.parquet": {
+      "bytes": 190358,
+      "sha256": "a82d378d50a3730063700a50d5f0d7e4b1109fec13399cd968f4629dc2a9e93f"
+    },
+    "V_F.parquet": {
+      "bytes": 190674,
+      "sha256": "d9dd8e15397bf8c1c0a07d08e9224cd79f70fa9575270083cad211c6ba010671"
+    }
+  }
+}

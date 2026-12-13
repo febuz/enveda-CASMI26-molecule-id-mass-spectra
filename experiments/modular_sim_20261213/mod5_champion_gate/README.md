@@ -14,3 +14,11 @@ Extracts clean modular Python tools from three CI-blocked PRs (`#169`, `#179`, `
 | **Arm `B` (early-gated `1↔2`)** | `0.54806` | **`+0.01099` (`+2.05%`)** | `[+0.00183, +0.02015]` | `[-0.01284, +0.00549]` | `0.392 ± 0.020` | **PASS** |
 | **Arm `C` (broad neural rerank)** | `0.54814` | `+0.01107` (`+2.06%`) | `[-0.00561, +0.02798]` | `[-0.02108, +0.01264]` | `0.392 ± 0.020` | **REJECT (`CI_low < 0`)** |
 | **Arm `F` (broad combined)** | `0.55140` | `+0.01433` (`+2.67%`) | `[-0.00210, +0.03112]` | `[-0.00597, +0.02697]` | `0.395 ± 0.020` | **REJECT (`CI_low < 0`)** |
+
+## Exact Reproduction on `node2` (Persistent Disk Inputs)
+
+All panel frames and SHA-256 hashes are frozen on persistent disk at `/media/knight2/claude-data/knight1/modular_sim_inputs_20261213/` (documented in `sim_inputs.json`; zero `/dev/shm` dependencies and zero closed holdout labels in Git). To recompute `mod5_champion_gate_proof.json` from scratch or verify byte-level metric parity:
+
+```bash
+ssh node2 "python3 <repo>/experiments/modular_sim_20261213/mod5_champion_gate/generate_proof.py --verify"
+```
