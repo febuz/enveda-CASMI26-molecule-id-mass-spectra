@@ -1,0 +1,60 @@
+{
+ "n": 819,
+ "mrr_e5_only": 0.53707,
+ "mrr_dj_slag": 0.54401,
+ "delta": 0.00694,
+ "ci95": [
+  0.00212,
+  0.01201
+ ],
+ "wins": 78,
+ "losses": 53,
+ "checks": {
+  "molecules": 819,
+  "shield_identical": 254,
+  "shielded": 255,
+  "first_place_changed": 0,
+  "untouched": 255,
+  "untouched_identical": 254
+ },
+ "stage_status": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "stage_first_place_changed": 0,
+ "expected": {
+  "delta": 0.0069,
+  "band": [
+   0.0,
+   0.013
+  ],
+  "mrr_dj_slag": 0.544,
+  "leaderboard": {
+   "expected": 0.38,
+   "band": [
+    0.365,
+    0.393
+   ]
+  }
+ },
+ "v39dj_same_set": 0.54354,
+ "seconds_stage_10d": {
+  "shard_00": 64.2,
+  "shard_01": 62.8,
+  "shard_02": 70.0,
+  "shard_03": 60.1,
+  "shard_04": 80.6,
+  "shard_05": 61.1,
+  "shard_06": 64.2,
+  "shard_07": 59.9,
+  "shard_08": 71.5
+ },
+ "passed": true
+}
