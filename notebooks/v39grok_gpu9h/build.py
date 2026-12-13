@@ -833,7 +833,7 @@ md("""
 
 A LightGBM LambdaRank model reads, per candidate, the fingerprint score, the ppm error, the rank inside its list and the crystal columns. It is trained on half A of the holdout and measured on half B. Before the final fit a random N(0,1) column is added. Every feature with less gain than that column is removed, and then the column itself. Three numbers are printed for half B: the formula of the previous cell, the same ranker without the crystal columns, and the ranker with them. The difference between the last two is what the crystal dimension adds.
 
-The crystal ranker writes the final `submission.csv` because `USE_CRYSTAL` is on. The earlier file, without crystal features, is kept as `submission_no_crystal.csv`.
+When at least one crystal feature survives the selection, the crystal ranker writes the final `submission.csv`, and the earlier file is kept as `submission_no_crystal.csv`. When none survives, there is no crystal information left to rank with, and the submission of the last member stands.
 
 A separate test on public MassBank spectra found that crystal features do not improve the prediction of spectrum properties (see `CRYSTAL_TEST.md`). The half-B numbers below show whether they help ranking on this data.
 """)
@@ -910,9 +910,13 @@ if USE_CRYSTAL:
         crystal_gain_share=round(float(gain[is_cry].sum() / max(gain.sum(), 1e-12)), 4),
         top_features=[(n, round(float(v / max(gain.sum(), 1e-12)), 4)) for v, n in sorted(zip(gain, names), reverse=True)[:8]],
     )
+    CRYSTAL["crystal_ranker_wrote_submission"] = bool(is_cry.any())
     print(json.dumps(CRYSTAL, indent=1))
-    shutil.copy(OUT_DIR / "submission.csv", OUT_DIR / "submission_no_crystal.csv")
-    DIGEST = audit_and_write(final_lists(test_ens, a, ranker_order(m_cry, keep_cry, True)), "crystal")
+    if is_cry.any():
+        shutil.copy(OUT_DIR / "submission.csv", OUT_DIR / "submission_no_crystal.csv")
+        DIGEST = audit_and_write(final_lists(test_ens, a, ranker_order(m_cry, keep_cry, True)), "crystal")
+    else:
+        print("no crystal feature has more gain than the random column; the submission of the last member stands")
 else:
     print("USE_CRYSTAL is off; the submission of the last member stands")
 """)
