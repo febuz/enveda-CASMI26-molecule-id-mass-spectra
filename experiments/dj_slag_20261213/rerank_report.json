@@ -1,0 +1,466 @@
+{
+ "grid": {
+  "beta 0.5, leaves 7": 0.70517,
+  "beta 0.5, leaves 15": 0.70534,
+  "beta 1.0, leaves 7": 0.70506,
+  "beta 1.0, leaves 15": 0.70498,
+  "beta 2.0, leaves 7": 0.70314,
+  "beta 2.0, leaves 15": 0.70327
+ },
+ "chosen": {
+  "beta": 1.0,
+  "leaves": 7
+ },
+ "U0": {
+  "e5": 0.68769,
+  "oof": 0.70506,
+  "train": 0.71065,
+  "gap_pct": 0.79
+ },
+ "importance": [
+  [
+   "gap_cas9_jepa",
+   0.3467
+  ],
+  [
+   "z_cas9_jepa",
+   0.12
+  ],
+  [
+   "gap_cas9_bi",
+   0.1118
+  ],
+  [
+   "gap_f_bond_energy",
+   0.0978
+  ],
+  [
+   "z_jev_model",
+   0.0673
+  ],
+  [
+   "z_pop_e1",
+   0.0655
+  ],
+  [
+   "gap_jev_model",
+   0.0417
+  ],
+  [
+   "z_cas9_bi",
+   0.0338
+  ],
+  [
+   "z_f_bond_energy",
+   0.0308
+  ],
+  [
+   "z_fp_mlp",
+   0.0208
+  ],
+  [
+   "gap_fp_mlp",
+   0.0141
+  ],
+  [
+   "analog",
+   0.0084
+  ],
+  [
+   "gap__zB",
+   0.0036
+  ],
+  [
+   "gap_jev_against",
+   0.0034
+  ],
+  [
+   "gap__zP",
+   0.0026
+  ],
+  [
+   "gap__zS",
+   0.0024
+  ],
+  [
+   "gap_cut_match_precision",
+   0.0023
+  ],
+  [
+   "z_jev_loss",
+   0.002
+  ],
+  [
+   "z_jev_for",
+   0.0019
+  ],
+  [
+   "gap_jev_for",
+   0.0018
+  ],
+  [
+   "z_jev_against",
+   0.0018
+  ],
+  [
+   "gap_jev_ion",
+   0.0017
+  ],
+  [
+   "gap_jev_loss",
+   0.0016
+  ],
+  [
+   "gap_pop_e1",
+   0.0015
+  ],
+  [
+   "z__zP",
+   0.0013
+  ],
+  [
+   "gap_mass_error_ppm",
+   0.0013
+  ],
+  [
+   "z_jev_ion",
+   0.0013
+  ],
+  [
+   "z__e5",
+   0.0011
+  ],
+  [
+   "z_cut_match_precision",
+   0.001
+  ],
+  [
+   "z_v2_precision",
+   0.001
+  ],
+  [
+   "gap_jev_contrast",
+   0.001
+  ],
+  [
+   "z_mass_error_ppm",
+   0.0009
+  ],
+  [
+   "z__zS",
+   0.0008
+  ],
+  [
+   "z_jev_contrast",
+   0.0008
+  ],
+  [
+   "z_f_frag_cov",
+   0.0007
+  ],
+  [
+   "gap__zR4s",
+   0.0006
+  ],
+  [
+   "gap_v2_precision",
+   0.0005
+  ],
+  [
+   "z_f_adduct_pen",
+   0.0005
+  ],
+  [
+   "z_baseline",
+   0.0004
+  ],
+  [
+   "z__zB",
+   0.0003
+  ],
+  [
+   "gap__e5",
+   0.0002
+  ],
+  [
+   "gap__zR4b",
+   0.0002
+  ],
+  [
+   "z_f_mass_pen",
+   0.0002
+  ],
+  [
+   "gap_f_frag_cov",
+   0.0002
+  ],
+  [
+   "z_v2_int12w",
+   0.0001
+  ],
+  [
+   "z__zR4b",
+   0.0
+  ],
+  [
+   "z__zR4s",
+   0.0
+  ],
+  [
+   "gap_baseline",
+   0.0
+  ],
+  [
+   "z_cut_intensity_coverage",
+   0.0
+  ],
+  [
+   "gap_cut_intensity_coverage",
+   0.0
+  ],
+  [
+   "gap_v2_int12w",
+   0.0
+  ],
+  [
+   "z_loss_intensity_coverage",
+   0.0
+  ],
+  [
+   "gap_loss_intensity_coverage",
+   0.0
+  ],
+  [
+   "gap_f_mass_pen",
+   0.0
+  ],
+  [
+   "gap_f_adduct_pen",
+   0.0
+  ],
+  [
+   "z_f_loss_support",
+   0.0
+  ],
+  [
+   "gap_f_loss_support",
+   0.0
+  ],
+  [
+   "coconut",
+   0.0
+  ]
+ ],
+ "sets": {
+  "V": {
+   "n": 819,
+   "e5": 0.53707,
+   "v39dj": 0.54341,
+   "dj_slag": 0.54401,
+   "shielded": 255,
+   "vs_e5": {
+    "delta": 0.00694,
+    "ci95": [
+     0.00198,
+     0.012
+    ],
+    "wins": 78,
+    "losses": 53
+   },
+   "vs_v39dj": {
+    "delta": 0.0006,
+    "ci95": [
+     -0.00341,
+     0.0047
+    ],
+    "wins": 75,
+    "losses": 56
+   },
+   "v39dj_vs_e5": {
+    "delta": 0.00634,
+    "ci95": [
+     0.0004,
+     0.01232
+    ],
+    "wins": 82,
+    "losses": 70
+   },
+   "without_jev_overlap": {
+    "n": 819,
+    "vs_e5": {
+     "delta": 0.00694,
+     "ci95": [
+      0.00198,
+      0.012
+     ],
+     "wins": 78,
+     "losses": 53
+    },
+    "vs_v39dj": {
+     "delta": 0.0006,
+     "ci95": [
+      -0.00341,
+      0.0047
+     ],
+     "wins": 75,
+     "losses": 56
+    }
+   },
+   "per_class_vs_v39dj": {
+    "open": 0.0006
+   },
+   "per_class_vs_v39dj_no_overlap": {
+    "open": 0.0006
+   },
+   "per_class": {
+    "open": {
+     "n": 819,
+     "e5": 0.5371,
+     "v39dj": 0.5434,
+     "dj_slag": 0.544,
+     "delta": 0.00694,
+     "ci95": [
+      0.00198,
+      0.012
+     ],
+     "wins": 78,
+     "losses": 53
+    }
+   }
+  },
+  "R3DEV": {
+   "n": 750,
+   "e5": 0.50153,
+   "v39dj": 0.50595,
+   "dj_slag": 0.50671,
+   "shielded": 199,
+   "vs_e5": {
+    "delta": 0.00518,
+    "ci95": [
+     -0.00194,
+     0.01233
+    ],
+    "wins": 91,
+    "losses": 88
+   },
+   "vs_v39dj": {
+    "delta": 0.00076,
+    "ci95": [
+     -0.00345,
+     0.00483
+    ],
+    "wins": 93,
+    "losses": 62
+   },
+   "v39dj_vs_e5": {
+    "delta": 0.00442,
+    "ci95": [
+     -0.00347,
+     0.01218
+    ],
+    "wins": 91,
+    "losses": 94
+   },
+   "without_jev_overlap": {
+    "n": 716,
+    "vs_e5": {
+     "delta": 0.00654,
+     "ci95": [
+      -0.00055,
+      0.01374
+     ],
+     "wins": 90,
+     "losses": 84
+    },
+    "vs_v39dj": {
+     "delta": 0.00103,
+     "ci95": [
+      -0.00329,
+      0.00527
+     ],
+     "wins": 90,
+     "losses": 60
+    }
+   },
+   "per_class_vs_v39dj": {
+    "class1": 0.00125,
+    "class2": 0.00257,
+    "class3": -0.00131
+   },
+   "per_class_vs_v39dj_no_overlap": {
+    "class1": 0.00107,
+    "class2": 0.00259,
+    "class3": -0.00053
+   },
+   "per_class": {
+    "class1": {
+     "n": 150,
+     "e5": 0.7254,
+     "v39dj": 0.7169,
+     "dj_slag": 0.7182,
+     "delta": -0.00725,
+     "ci95": [
+      -0.01854,
+      0.00349
+     ],
+     "wins": 3,
+     "losses": 16
+    },
+    "class2": {
+     "n": 300,
+     "e5": 0.5964,
+     "v39dj": 0.5895,
+     "dj_slag": 0.5921,
+     "delta": -0.00436,
+     "ci95": [
+      -0.01379,
+      0.00517
+     ],
+     "wins": 24,
+     "losses": 44
+    },
+    "class3": {
+     "n": 300,
+     "e5": 0.2947,
+     "v39dj": 0.3169,
+     "dj_slag": 0.3156,
+     "delta": 0.02093,
+     "ci95": [
+      0.01134,
+      0.03108
+     ],
+     "wins": 64,
+     "losses": 28
+    }
+   }
+  }
+ },
+ "test": {
+  "1 winst tegen E5 op V en R3DEV": true,
+  "2 geen klasse van R3DEV onder -0,005 tegen V39dj": true,
+  "3 gemiddeld minstens V39dj": true
+ },
+ "passed": true,
+ "explain": {
+  "zonder JEV-samenvatting": {
+   "U0_oof": 0.70222,
+   "V": 0.54617,
+   "R3DEV": 0.50623
+  },
+  "zonder monotone voorwaarden": {
+   "U0_oof": 0.70494,
+   "V": 0.54384,
+   "R3DEV": 0.50491
+  },
+  "schild 0,80": {
+   "U0_oof": 0.711,
+   "V": 0.5441,
+   "R3DEV": 0.50824
+  },
+  "lijst 100": {
+   "U0_oof": 0.70544,
+   "V": 0.54615,
+   "R3DEV": 0.50733
+  }
+ }
+}
