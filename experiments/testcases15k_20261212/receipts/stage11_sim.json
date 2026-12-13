@@ -1,0 +1,160 @@
+{
+ "U_molecules": 3575,
+ "lists_equal_to_notebook": 1.0,
+ "median_pool": 2076.0,
+ "mrr_U": {
+  "notebook": {
+   "mrr": 0.6536,
+   "top1": 0.5144,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "productie": {
+   "mrr": 0.6536,
+   "top1": 0.5144,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "zonder wissel op plaats 1": {
+   "mrr": 0.6843,
+   "top1": 0.5734,
+   "delta": 0.0307,
+   "ci95": [
+    0.0259,
+    0.0357
+   ]
+  },
+  "zonder consensus": {
+   "mrr": 0.6808,
+   "top1": 0.5642,
+   "delta": 0.0272,
+   "ci95": [
+    0.022,
+    0.0326
+   ]
+  },
+  "zonder consensus en zonder wissel": {
+   "mrr": 0.6857,
+   "top1": 0.5734,
+   "delta": 0.0321,
+   "ci95": [
+    0.0269,
+    0.0376
+   ]
+  },
+  "consensus begrensd op 3": {
+   "mrr": 0.683,
+   "top1": 0.5673,
+   "delta": 0.0294,
+   "ci95": [
+    0.0242,
+    0.0348
+   ]
+  },
+  "zonder consensus en lib_t2_guard": {
+   "mrr": 0.6862,
+   "top1": 0.567,
+   "delta": 0.0326,
+   "ci95": [
+    0.0274,
+    0.0382
+   ]
+  },
+  "alleen E5": {
+   "mrr": 0.6922,
+   "top1": 0.5734,
+   "delta": 0.0386,
+   "ci95": [
+    0.0337,
+    0.0441
+   ]
+  }
+ },
+ "R3DEV_views": 596,
+ "mrr_R3DEV": {
+  "productie": {
+   "mrr": 0.491,
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "class1": 0.7318,
+   "class2": 0.5845,
+   "class3": 0.2786
+  },
+  "zonder wissel op plaats 1": {
+   "mrr": 0.4902,
+   "delta": -0.0008,
+   "ci95": [
+    -0.0054,
+    0.0039
+   ],
+   "class1": 0.7262,
+   "class2": 0.5865,
+   "class3": 0.2772
+  },
+  "zonder consensus": {
+   "mrr": 0.4854,
+   "delta": -0.0056,
+   "ci95": [
+    -0.0126,
+    0.001
+   ],
+   "class1": 0.7305,
+   "class2": 0.586,
+   "class3": 0.2639
+  },
+  "zonder consensus en zonder wissel": {
+   "mrr": 0.4871,
+   "delta": -0.0039,
+   "ci95": [
+    -0.0104,
+    0.0023
+   ],
+   "class1": 0.7262,
+   "class2": 0.5881,
+   "class3": 0.2681
+  },
+  "consensus begrensd op 3": {
+   "mrr": 0.4883,
+   "delta": -0.0027,
+   "ci95": [
+    -0.0087,
+    0.003
+   ],
+   "class1": 0.7311,
+   "class2": 0.5878,
+   "class3": 0.269
+  },
+  "zonder consensus en lib_t2_guard": {
+   "mrr": 0.4853,
+   "delta": -0.0057,
+   "ci95": [
+    -0.012,
+    0.0003
+   ],
+   "class1": 0.7249,
+   "class2": 0.5884,
+   "class3": 0.264
+  },
+  "alleen E5": {
+   "mrr": 0.4902,
+   "delta": -0.0008,
+   "ci95": [
+    -0.0069,
+    0.0054
+   ],
+   "class1": 0.7209,
+   "class2": 0.5836,
+   "class3": 0.2829
+  }
+ },
+ "median_pool_R3DEV": 594.0
+}
