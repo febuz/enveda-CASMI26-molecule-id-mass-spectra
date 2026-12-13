@@ -15,3 +15,11 @@ Consolidates modular metrology components from:
 | **C1-01 (Dapsone discordant)** | 5 spectra | Stage-1 naive median vs instrument-precision anchor | `-220.401 ppm` (pool miss) → **`-0.005 ppm`** (`248.061948 Da`, pool admitted) |
 
 **Explainability conclusion:** Precursor metrology and signed-ppm priors act at **Stage-1 candidate retrieval** (rescuing multi-instrument discordant queries such as C1-01 Dapsone where 3 nominal QQ spectra at `247.0000` pull the naive median out of the 10 ppm window), whereas post-retrieval ppm reranking cannot separate same-formula isomers (which account for 88.8% of the Set-U deficit).
+
+## Exact Reproduction on `node2` (Persistent Disk Inputs)
+
+All panel frames and SHA-256 hashes are frozen on persistent disk at `/media/knight2/claude-data/knight1/modular_sim_inputs_20261213/` (documented in `sim_inputs.json`; zero `/dev/shm` dependencies and zero closed holdout labels in Git). To recompute `mod1_metrology_proof.json` from scratch or verify byte-level metric parity:
+
+```bash
+ssh node2 "python3 <repo>/experiments/modular_sim_20261213/mod1_metrology/generate_proof.py --verify"
+```
