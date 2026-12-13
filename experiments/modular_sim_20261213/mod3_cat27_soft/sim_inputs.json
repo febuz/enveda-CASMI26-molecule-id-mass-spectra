@@ -1,0 +1,30 @@
+{
+  "node2_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "reproduce_command": "ssh node2 'python3 <repo>/experiments/modular_sim_20261213/mod3_cat27_soft/generate_proof.py --verify'",
+  "inputs": {
+    "panel_U0_shards00_34_n1162.parquet": {
+      "bytes": 11507069,
+      "sha256": "e599d2ea51f939e4d7f46b0934dc2f2a09941a8e1e11c5514503f6bd6265d582"
+    },
+    "panel_R3DEV_n750.parquet": {
+      "bytes": 5389176,
+      "sha256": "7d59c9933fb5270202d5c22094ab20d4ab668699cb550ae7f4c3020eea7d05bc"
+    },
+    "panel_SetV_shards00_08_n819.parquet": {
+      "bytes": 8092310,
+      "sha256": "62f06234669c577defed6432e60754af5f9cdecc1d90786325bd96b0a3be0482"
+    },
+    "g27_classifier_holdout.json": {
+      "bytes": 225,
+      "sha256": "fd477adcea0fb70c9e6c6132f74fa9e7cdbb65045cf02eb3b37d12d8835d7048"
+    },
+    "g27_candidate_roots.parquet": {
+      "bytes": 2391128,
+      "sha256": "3ad97a3edb15a714d8675a432f4f6e939580d4032d34dc77e65f09c25fe4298f"
+    },
+    "g27_query_posteriors.parquet": {
+      "bytes": 461487,
+      "sha256": "bedd4b0b7da2aa737a77340b5d2c0bb5b3249c4027bbc405df2dd107039d45da"
+    }
+  }
+}

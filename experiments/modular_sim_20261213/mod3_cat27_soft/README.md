@@ -14,3 +14,11 @@ Extracts and modularizes the Cat27 / G27 research components trapped in conflict
    - `75.85%` (`Set V`), `79.70%` (`R3DEV`), and `85.44%` (`U0`) of wrong first places **already share the true G27 root**.
    - True-root oracle headroom on `Set V` is **`+0.05027` (`+9.36%`) unlocked** and **`+0.01769` (`+3.29%`) top-1 locked**.
    - Exposes the chemistry shift between `U0` (`74%` of deficit in `n_heterocycle`, `halogenated`, `organosulfur`) and `R3DEV` / `Set V` (dominated by `phenolic`, `terpenoid`, `steroid`, `oligosaccharide`), and reconciles Manuscript Ch. 9 (`1,128 = 652 + 476`: 1 of 653 `metric_key` top-1 matches differs in SMILES tautomer G27 assignment).
+
+## Exact Reproduction on `node2` (Persistent Disk Inputs)
+
+All panel frames and SHA-256 hashes are frozen on persistent disk at `/media/knight2/claude-data/knight1/modular_sim_inputs_20261213/` (documented in `sim_inputs.json`; zero `/dev/shm` dependencies and zero closed holdout labels in Git). To recompute `mod3_cat27_soft_proof.json` from scratch or verify byte-level metric parity:
+
+```bash
+ssh node2 "python3 <repo>/experiments/modular_sim_20261213/mod3_cat27_soft/generate_proof.py --verify"
+```
