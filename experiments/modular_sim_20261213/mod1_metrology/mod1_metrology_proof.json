@@ -1,0 +1,198 @@
+{
+  "utc": "2026-12-13T06:07:16Z",
+  "input_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "panels": {
+    "U0": {
+      "n_molecules": 1162,
+      "true_candidate_ppm_median": 2.153,
+      "true_candidate_ppm_iqr": [
+        1.446,
+        2.777
+      ],
+      "true_candidate_ppm_p01_p99": [
+        0.11,
+        4.093
+      ],
+      "signed_vs_unsigned_rerank": {
+        "mrr25": 0.68755,
+        "ref_mrr25": 0.68769,
+        "delta_mrr25": -0.00014,
+        "delta_pct": -0.02,
+        "ci95": [
+          -0.00043,
+          1e-05
+        ],
+        "p_one_sided": 0.7654,
+        "improved": 1,
+        "worsened": 1,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "class_breakdown": null
+    },
+    "R3": {
+      "n_molecules": 750,
+      "true_candidate_ppm_median": 0.806,
+      "true_candidate_ppm_iqr": [
+        0.199,
+        2.308
+      ],
+      "true_candidate_ppm_p01_p99": [
+        0.006,
+        17.08
+      ],
+      "signed_vs_unsigned_rerank": {
+        "mrr25": 0.50153,
+        "ref_mrr25": 0.50153,
+        "delta_mrr25": 0.0,
+        "delta_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "improved": 0,
+        "worsened": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "class_breakdown": {
+        "all": {
+          "mrr25": 0.50153,
+          "ref_mrr25": 0.50153,
+          "delta_mrr25": 0.0,
+          "delta_pct": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_one_sided": 1.0,
+          "improved": 0,
+          "worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0
+        },
+        "class_class1": {
+          "mrr25": 0.72544,
+          "ref_mrr25": 0.72544,
+          "delta_mrr25": 0.0,
+          "delta_pct": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_one_sided": 1.0,
+          "improved": 0,
+          "worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "n_views": 150
+        },
+        "class_class2": {
+          "mrr25": 0.59645,
+          "ref_mrr25": 0.59645,
+          "delta_mrr25": 0.0,
+          "delta_pct": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_one_sided": 1.0,
+          "improved": 0,
+          "worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "n_views": 300
+        },
+        "class_class3": {
+          "mrr25": 0.29465,
+          "ref_mrr25": 0.29465,
+          "delta_mrr25": 0.0,
+          "delta_pct": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_one_sided": 1.0,
+          "improved": 0,
+          "worsened": 0,
+          "top1_gained": 0,
+          "top1_lost": 0,
+          "n_views": 300
+        },
+        "veto_triggered_0005": false
+      }
+    },
+    "V": {
+      "n_molecules": 819,
+      "true_candidate_ppm_median": 0.261,
+      "true_candidate_ppm_iqr": [
+        0.062,
+        1.129
+      ],
+      "true_candidate_ppm_p01_p99": [
+        0.002,
+        7.378
+      ],
+      "signed_vs_unsigned_rerank": {
+        "mrr25": 0.53707,
+        "ref_mrr25": 0.53707,
+        "delta_mrr25": 0.0,
+        "delta_pct": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "p_one_sided": 1.0,
+        "improved": 0,
+        "worsened": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "class_breakdown": null
+    }
+  },
+  "u0_precursor_audit": {
+    "experiment": "01",
+    "primair": {
+      "arm": "bovengrens: elke misser met massafout > 10 ppm teruggewonnen",
+      "tegen": "bestaand venster",
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0
+    },
+    "eisen": {},
+    "moleculen": 1162,
+    "missers": 30,
+    "missers_massafout_boven_10ppm": 0,
+    "missers_massafout_mediaan_ppm": 2.23,
+    "afwijking_mediaan_ppm": 2.16,
+    "venster_99pct_ppm": [
+      -1.9,
+      4.29
+    ],
+    "moleculen_met_spectra_over_5ppm_uiteen": 0,
+    "moleculen_met_enig_spectrum_boven_10ppm": 0,
+    "onbekend_adduct": 0,
+    "code_sha256": {
+      "run_exp.py": "1e358bf46aafbbe4b5131ef08c125d65e4b74dc1ab5174bcc57bea7b3436dd55",
+      "rerank_core.py": "450aea205f4689f8a77e330b827d3b36c9f545e6096fb915d43453049e380ba3",
+      "register.json": "e882bd5820b9471952635aed166c9e0e95c2cc908ce64f1f14445031ef3a68ed"
+    },
+    "utc": "2026-12-12T14:19:13Z"
+  },
+  "c1_01_dapsone_anchor_proof": {
+    "reference_smiles": "Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1",
+    "reference_inchikey14": "MQJKPEGWNLWLTK",
+    "exact_neutral_mass_da": 248.061949,
+    "naive_median_neutral_da": 248.007276,
+    "naive_error_ppm": -220.401,
+    "instrument_weighted_neutral_da": 248.061948,
+    "instrument_weighted_error_ppm": -0.005,
+    "admitted_within_10ppm_window": true
+  },
+  "generator_sha256": "b06ba2068f163a0e4458f3e24f7329e3e26db98f914714898c0eb7da5b6ff919"
+}
