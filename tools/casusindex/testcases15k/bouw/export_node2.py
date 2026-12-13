@@ -93,7 +93,9 @@ def pick_run(name=None):
     for d in (Path(x) for g in RUNS for x in sorted(glob.glob(g))):
         c = first_id(d)
         if c and name in (None, d.name) and d.name not in {r.name for r in runs}:
-            if c.split('_')[0] in SETS:
+            if not any(int(x.name[6:]) < 35 for x in d.glob('shard_[0-9][0-9]')):      # benchmark runs on shards 35-44 hold closed cases only
+                print(f'overgeslagen: run {d.name} heeft geen open cases', file=sys.stderr)
+            elif c.split('_')[0] in SETS:
                 runs.append(d)
             else:
                 print(f"overgeslagen: run {d.name}, testset {c.split('_')[0]} staat niet in SETS", file=sys.stderr)
@@ -360,8 +362,9 @@ def main():
     rows, new = [], 0
     diff = sum(c.pop('chk', 0) for c in done)      # own rank against the rank in the JEV record, same list
     for c in done:
-        if c['z']:
+        if c['z']:          # a closed case keeps its spectra and its mass; structure, key and formula stay on node2
             keep.pop(c['id'], None)
+            c['t'] = {'m': c['t']['m'], 'k': '', 'f': ''}
         elif 'Stage 5' in c['rk']:
             keep[c['id']] = c['rk']['Stage 5']
         elif c['id'] in keep:

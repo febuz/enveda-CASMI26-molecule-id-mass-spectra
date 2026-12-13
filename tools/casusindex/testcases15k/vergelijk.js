@@ -3,11 +3,17 @@
 (() => {
 const $ = id => document.getElementById(id), BAND = [['rang 1', 1], ['rang 2', 2], ['rang 3–5', 5], ['rang 6–25', 25], ['buiten top-25', null]], PAGE = 25;
 const COL = ['#257de0', '#c2410c'];      // model A, model B; validated pair
-let H, own = {}, A, B, cell = null, page = 0, list = [];
-const key = i => (i ? B : A), name = k => own[k] ? own[k].naam : (H.points.find(p => p[0] === k) || [k, k])[1], short = k => own[k] ? own[k].naam : k === 'production' ? 'V39co' : k;
+let H, own = {}, A, B, cell = null, page = 0, list = [], wait;
+// versions without a run of their own on the open cases: the composer gives the ranks, from rankers that did not see the case
+const LATER = {V39cv: 'V39cv: helft E5, helft ranker Z4be'};
+// every version on three yardsticks: [name, list in the export, score on U if it is not in the export, set V (819 unseen molecules, read once on 12-12 at 16:20Z), leaderboard]
+const MAAT = [['V39co', 'production', null, .5308, .384], ['V39cp', 'V39cp', null, .5242, .381], ['V39cq', 'V39cq', null, .5216, .364], ['V39cu', 'V39cu', null, .5371, null], ['V39cv', 'V39cv', .75184, .5494, null]];
+const lb = k => { const m = MAAT.find(x => x[1] === k); return m && m[4] != null ? dec(m[4]) : '–'; };
+const key = i => (i ? B : A), name = k => own[k] ? own[k].naam : LATER[k] || (H.points.find(p => p[0] === k) || [k, k])[1], short = k => LATER[k] ? k : own[k] ? own[k].naam : k === 'production' ? 'V39co' : k;
+async function need(k) { if (LATER[k] && !own[k]) { $('vzin').textContent = `Scores van ${k} laden…`; own[k] = {naam: LATER[k], rk: await window.H15_BOUW.ranks(k), basis: 'V39cu'}; } }
 const rk = (r, k) => own[k] ? own[k].rk[r.id] : k in r.rk ? r.rk[k] : undefined, mrr = x => x ? 1 / x : 0;
 const band = x => x == null ? 4 : x === 1 ? 0 : x === 2 ? 1 : x <= 5 ? 2 : 3;
-const dec = (x, d = 3) => Number(x).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d}), sign = (x, d = 3) => (x > 0 ? '+' : x < 0 ? '−' : '') + dec(Math.abs(x), d);
+const dec = (x, d = 3) => Number(x).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d}), sign = (x, d = 3) => { const t = dec(Math.abs(x), d); return (/[1-9]/.test(t) ? x > 0 ? '+' : '−' : '') + t; };
 
 // paired bootstrap over the cases (one identity per case), fixed seed so a reload gives the same interval
 function boot(d, n = 2000) {
@@ -22,12 +28,13 @@ const verdict = c => c[0] > 0 ? 'beter' : c[1] < 0 ? 'slechter' : 'niet aantoonb
 
 // process steps per model: [name, stage, state after the step, log keys]. The E5 order without later steps is the V39cu list
 const E5 = ['E5-blend', 'Stage 0–5: kandidaten, FPNet en vijf rankers', 'V39cu', ['5_retrieval_and_e5_base', '5_casmi_final_inprocess']];
-const LAST = ['Bewijskanalen en laatste stap', 'Stage 6–11: elf kanalen, wissel op rang 1', 'production', ['per_adduct_aprior', 'margin_gated_vt0_parent', '7_stability_rag_m7', 'cross_library_inverse_peel_consensus', 'cascade_and_late_dedup']];
+const LAST = ['Bewijskanalen en laatste stap', 'Stage 6–11: tien kanalen, wissel op rang 1', 'production', ['per_adduct_aprior', 'margin_gated_vt0_parent', '7_stability_rag_m7', 'cross_library_inverse_peel_consensus', 'cascade_and_late_dedup']];
 const KEEP = ['Laatste stap', 'Stage 6–11: houdt de E5-volgorde', 'V39cu', LAST[3]];
+const MIX = ['Ranker Z4be weegt mee', 'Stage 10c en 11: helft E5, helft Z4be', 'V39cv', ['10c_zoo', 'cascade_and_late_dedup']];
 const ZOO = v => ['Zoo-ranker', v === 'V39cp' ? 'Stage 10c: rang 1 vast' : 'Stage 10c: ook rang 1 vrij', v, ['10c_zoo']];
 const JEV = v => ['JEV-ranker', 'regelkenmerken, gewichten buiten de eigen fold', v + ' + JEV', 'jev'];
 function chain(k) {
-  const v = k.replace(' + JEV', ''), c = {production: [E5, LAST], V39cp: [E5, LAST, ZOO(v)], V39cq: [E5, LAST, ZOO(v)], V39cu: [E5, KEEP]}[v];
+  const v = k.replace(' + JEV', ''), c = {production: [E5, LAST], V39cp: [E5, LAST, ZOO(v)], V39cq: [E5, LAST, ZOO(v)], V39cu: [E5, KEEP], V39cv: [E5, MIX]}[v];
   return c && (k.endsWith('JEV') ? [...c, JEV(v)] : c);
 }
 function seconds(keys) {      // seconds per molecule over all finished shards
@@ -37,14 +44,17 @@ function seconds(keys) {      // seconds per molecule over all finished shards
 }
 const sum = f => H.meta.shards.reduce((a, x) => a + (x.stap && f(x.stap) || 0), 0);
 const COUNT = {[LAST[0]]: () => { const n = sum(x => x.moleculen), w = sum(x => x.wissels_rang1); return `${H.int(w)} wissels op rang 1 in ${H.int(n)} moleculen`; },
-               [KEEP[0]]: () => 'geen wissels: alle bewijskanalen hebben gewicht 0', [ZOO('V39cp')[0]]: () => `${H.int(sum(x => x.zoo_lijsten_gewijzigd))} lijsten gewijzigd, ${H.int(sum(x => x.zoo_van_buiten_top25))} kandidaten van buiten de top-25 gehaald`,
+               [KEEP[0]]: () => 'geen wissels: alle bewijskanalen hebben gewicht 0', [MIX[0]]: () => 'tijd: de zoo-ranker in de run van V39cp', [ZOO('V39cp')[0]]: () => `${H.int(sum(x => x.zoo_lijsten_gewijzigd))} lijsten gewijzigd, ${H.int(sum(x => x.zoo_van_buiten_top25))} kandidaten van buiten de top-25 gehaald`,
                [E5[0]]: () => `${H.int(sum(x => x.rijen_pool))} kandidaatrijen gescoord`, 'JEV-ranker': () => 'gemeten op de open cases'};
 
 function start(h) {
   H = window.H15;
-  const keys = H.points.map(p => p[0]).filter(k => k !== 'Stage 5');
+  const keys = [...H.points.map(p => p[0]).filter(k => k !== 'Stage 5'), ...Object.keys(LATER)];
   A = keys.includes(h.a) ? h.a : keys.includes('V39cp') ? 'V39cp' : keys[0]; B = keys.includes(h.b) ? h.b : keys.includes('V39cu') ? 'V39cu' : keys[1] || keys[0];
-  $('vA').onchange = e => { A = e.target.value; reset(); }; $('vB').onchange = e => { B = e.target.value; reset(); };
+  const fail = e => { $('vzin').textContent = `De rekengegevens ontbreken: ${e.message}. Maak ze met bouw/ververs.sh.`; };
+  const pick = set => async e => { const v = e.target.value; try { await need(v); } catch (x) { options(); return fail(x); } set(v); reset(); };
+  $('vA').onchange = pick(v => { A = v; }); $('vB').onchange = pick(v => { B = v; });
+  wait = Promise.resolve().then(() => Promise.all([need(A), need(B)])).catch(e => { if (LATER[A]) A = 'V39cp'; if (LATER[B]) B = 'V39cu'; fail(e); });      // after the composer has started
   $('vwissel').onclick = () => { [A, B] = [B, A]; reset(); };
   $('vgl').addEventListener('click', e => {
     const c = e.target.closest('[data-cel]'), o = e.target.closest('[data-vopen]'), p = e.target.closest('[data-vpag]');
@@ -54,10 +64,10 @@ function start(h) {
   });
 }
 function options() {
-  const keys = [...H.points.map(p => p[0]).filter(k => k !== 'Stage 5'), ...Object.keys(own)];
+  const keys = [...new Set([...H.points.map(p => p[0]).filter(k => k !== 'Stage 5'), ...Object.keys(LATER), ...Object.keys(own)])];
   for (const [id, v] of [['vA', A], ['vB', B]]) $(id).innerHTML = keys.map(k => `<option value="${H.esc(k)}"${k === v ? ' selected' : ''}>${H.esc(name(k))}</option>`).join('');
 }
-function reset() { cell = null; page = 0; draw(); H.hash({a: own[A] ? null : A, b: own[B] ? null : B}); if (H.cur()) H.open(H.cur().id); }
+function reset() { cell = null; page = 0; draw(); H.hash({a: own[A] && !LATER[A] ? null : A, b: own[B] && !LATER[B] ? null : B}); if (H.cur()) H.open(H.cur().id); }
 const both = () => H.rows.filter(r => rk(r, A) !== undefined && rk(r, B) !== undefined);
 
 function draw() {
@@ -65,19 +75,24 @@ function draw() {
   const R = both(), a = R.map(r => rk(r, A)), b = R.map(r => rk(r, B)), d = R.map((r, i) => mrr(b[i]) - mrr(a[i])), n = R.length, c = boot(d), D = mean(d);
   if (!n) { $('vzin').textContent = 'Deze twee modellen hebben geen cases gemeen.'; $('vtegels').innerHTML = $('vmatrix').innerHTML = $('vcases').innerHTML = $('vstappen').innerHTML = $('vgroepen').innerHTML = ''; return; }
   const won = b.filter((x, i) => x === 1 && a[i] !== 1).length, lost = a.filter((x, i) => x === 1 && b[i] !== 1).length, same = d.filter(x => !x).length, one = x => x.filter(y => y === 1).length, top = x => x.filter(y => y).length;
-  const est = [A, B].filter(k => own[k]);
-  $('vzin').innerHTML = A === B ? 'Kies twee verschillende modellen.' : `<b>${H.esc(short(B))}</b> scoort ${D === 0 ? 'gelijk aan' : `${dec(Math.abs(D))} ${D > 0 ? 'hoger' : 'lager'} dan`} <b>${H.esc(short(A))}</b> (${c[0] > 0 || c[1] < 0 ? 'aantoonbaar' : 'niet aantoonbaar: het interval bevat nul'}).${est.length ? ' Je eigen samenstelling is herberekend uit opgeslagen scores, niet opnieuw gedraaid.' : ''}`;
+  const est = [A, B].filter(k => own[k] && !LATER[k]), later = [A, B].find(k => LATER[k]);
+  $('vzin').innerHTML = A === B ? 'Kies twee verschillende modellen.' : `<b>${H.esc(short(B))}</b> scoort ${D === 0 ? 'gelijk aan' : `${dec(Math.abs(D))} ${D > 0 ? 'hoger' : 'lager'} dan`} <b>${H.esc(short(A))}</b> (${c[0] > 0 || c[1] < 0 ? 'aantoonbaar' : 'niet aantoonbaar: het interval bevat nul'}).${est.length ? ' Je eigen samenstelling is herberekend uit opgeslagen scores, niet opnieuw gedraaid.' : ''}${later ? ` ${later} is op elke case gescoord door rankers die deze case niet zagen.` : ''}`;
   const tile = (t, v, x) => `<div class="tegel"><span>${t}</span><b>${v}</b><small>${x}</small></div>`, dot = i => `<i class="stip" style="background:${COL[i]}"></i>`;
   $('vtegels').innerHTML = tile(dot(0) + 'MRR@25 ' + H.esc(short(A)), dec(mean(a.map(mrr))), `${H.int(n)} open cases`) + tile(dot(1) + 'MRR@25 ' + H.esc(short(B)), dec(mean(b.map(mrr))), `dezelfde ${H.int(n)} cases`) +
-    tile('Verschil B − A', sign(D), `95%-interval ${ci(c)}`) + tile('Op rang 1', `${H.int(one(a))} → ${H.int(one(b))}`, `${won} erbij, ${lost} eraf`) + tile('In de top-25', `${H.int(top(a))} → ${H.int(top(b))}`, `${H.int(same)} cases met dezelfde rang`);
-  $('vlet').textContent = `Gemeten op de open cases van testset ${H.set}. Dat zijn vooral synthetische stoffen, terwijl de verborgen test uit natuurstoffen bestaat. Een verschil hier is dus geen voorspelling van de leaderboard.`;
+    tile('Verschil B − A', sign(D), `95%-interval ${ci(c)}`) + tile('Op rang 1', `${H.int(one(a))} → ${H.int(one(b))}`, `${won} erbij, ${lost} eraf`) + tile('In de top-25', `${H.int(top(a))} → ${H.int(top(b))}`, `${H.int(same)} cases met dezelfde rang`) + tile('Leaderboard', `${lb(A)} → ${lb(B)}`, lb(A) === '–' || lb(B) === '–' ? '– is niet ingediend' : 'verborgen test; ± 0,01 is toeval');
+  $('vlet').textContent = `Gemeten op de open cases van testset ${H.set}. Dat zijn vooral synthetische stoffen, terwijl de verborgen test uit natuurstoffen bestaat. Een verschil hier voorspelt het leaderboard dus niet: V39cq staat hier 0,014 boven V39cp en haalde daar 0,017 minder.`;
   const M = BAND.map(() => BAND.map(() => 0)); R.forEach((r, i) => M[band(a[i])][band(b[i])]++);
   const hi = Math.max(1, ...M.flatMap((x, i) => x.filter((_, j) => i !== j)));
   $('vmatrix').innerHTML = `<table class="matrix"><thead><tr><td></td><th colspan="5" scope="colgroup">${dot(1)}Rang in ${H.esc(short(B))}</th></tr><tr><th scope="col">${dot(0)}Rang in ${H.esc(short(A))}</th>${BAND.map(x => `<th scope="col">${x[0]}</th>`).join('')}</tr></thead><tbody>${M.map((x, i) => `<tr><th scope="row">${BAND[i][0]}</th>${x.map((v, j) => {
     const bg = i === j ? '#eef2f3' : !v ? '#fff' : `rgba(${j < i ? '37,125,224' : '194,65,12'},${(.1 + .4 * Math.sqrt(v / hi)).toFixed(3)})`, id = `${i}-${j}`;
     return `<td style="background:${bg}">${v && i !== j ? `<button type="button" data-cel="${id}" aria-pressed="${cell === id}" title="Toon deze ${v} cases">${H.int(v)}</button>` : H.int(v)}</td>`;
   }).join('')}</tr>`).join('')}</tbody></table><p class="small muted"><span class="key"><i style="background:rgba(37,125,224,.4)"></i>hoger in B</span><span class="key"><i style="background:rgba(194,65,12,.4)"></i>lager in B</span><span class="key"><i style="background:#eef2f3"></i>zelfde groep</span> Klik op een getal om die cases te zien.</p>`;
-  cases(); steps(); groups(R, d);
+  cases(); steps(); groups(R, d); yardsticks();
+}
+
+function yardsticks() {      // the three yardsticks side by side: only set V had the order of the leaderboard
+  const u = (k, x) => { const r = H.rows.filter(q => rk(q, k) !== undefined); return r.length ? mean(r.map(q => mrr(rk(q, k)))) : x; };
+  $('vmaat').innerHTML = `<div class="table"><table><thead><tr><th>Versie</th><th class="num">Testset U<br><span class="muted">open cases, vooral synthetisch</span></th><th class="num">Set V<br><span class="muted">819 ongeziene, natuurstofachtige moleculen</span></th><th class="num">Leaderboard<br><span class="muted">verborgen test</span></th></tr></thead><tbody>${MAAT.map(([n, k, x, v, l]) => `<tr${k === A || k === B ? ' class="gekozen"' : ''}><td><b>${n}</b></td><td class="num">${dec(u(k, x))}</td><td class="num">${dec(v)}</td><td class="num">${l == null ? 'nog niet ingediend' : dec(l)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Set V zet de drie ingediende versies in dezelfde volgorde als het leaderboard; testset U zet ze precies andersom. Drie versies zijn geen bewijs, maar geef set V voorrang. Set V is één keer gelezen en dient niet meer om te kiezen.</p>`;
 }
 
 function cases() {
@@ -91,13 +106,13 @@ function cases() {
 function steps() {
   const ks = A === B ? [A] : [A, B], R0 = H.rows.filter(r => 'V39cu' in r.rk);
   $('vstappen').innerHTML = ks.map((k, m) => {
-    const c = own[k] ? null : chain(k);
+    const c = own[k] && !LATER[k] ? null : chain(k);
     if (!c) return `<h4>${H.esc(name(k))}</h4><p class="muted">${own[k] ? 'De stappen van je eigen samenstelling staan onder ‘Architectuur samenstellen’.' : 'Geen stappen bekend.'}</p>`;
     let prev = null;
     const rows = c.map(([t, sub, p, log]) => {
-      const R = R0.filter(r => p in r.rk), x = R.map(r => r.rk[p]), sec = seconds(log), q = prev; prev = p;
+      const R = R0.filter(r => rk(r, p) !== undefined), x = R.map(r => rk(r, p)), sec = seconds(log), q = prev; prev = p;
       let e = '<td class="num">–</td><td class="num">–</td>';
-      if (q) { const y = R.map(r => r.rk[q]), d = R.map((r, i) => mrr(x[i]) - mrr(y[i])), w = x.filter((v, i) => v === 1 && y[i] !== 1).length, l = y.filter((v, i) => v === 1 && x[i] !== 1).length; e = q === p ? '<td class="num">0, zelfde lijst</td><td class="num">0 / 0</td>' : `<td class="num">${sign(mean(d))}<br><span class="muted">${ci(boot(d))}</span></td><td class="num">${w} / ${l}</td>`; }
+      if (q) { const y = R.map(r => rk(r, q)), d = R.map((r, i) => mrr(x[i]) - mrr(y[i])), w = x.filter((v, i) => v === 1 && y[i] !== 1).length, l = y.filter((v, i) => v === 1 && x[i] !== 1).length; e = q === p ? '<td class="num">0, zelfde lijst</td><td class="num">0 / 0</td>' : `<td class="num">${sign(mean(d))}<br><span class="muted">${ci(boot(d))}</span></td><td class="num">${w} / ${l}</td>`; }
       return `<tr><td><b>${t}</b><br><span class="muted">${sub}</span></td><td class="num">${dec(mean(x.map(mrr)))}</td>${e}<td class="num">${sec == null ? '–' : H.num(sec, sec < 1 ? 2 : 1)}</td><td>${COUNT[t] ? COUNT[t]() : ''}</td></tr>`;
     });
     return `<h4><i class="stip" style="background:${COL[m]}"></i>${H.esc(name(k))}</h4><div class="table"><table><thead><tr><th>Stap</th><th class="num">MRR@25 erna</th><th class="num">Effect van de stap</th><th class="num">Rang 1 erbij / eraf</th><th class="num">Seconden per molecuul</th><th>Uit het log</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
@@ -117,6 +132,6 @@ function groups(R, d) {
   $('vgroepen').innerHTML = `<div class="table"><table><thead><tr><th>Groep</th><th class="num">Cases</th><th class="num">MRR ${H.esc(short(A))}</th><th class="num">MRR ${H.esc(short(B))}</th><th class="num">Verschil</th><th>Verschil met 95%-interval</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.g}: ${r.t}</td><td class="num">${H.int(r.n)}</td><td class="num">${dec(r.a)}</td><td class="num">${dec(r.b)}</td><td class="num">${sign(r.d)}</td><td><svg viewBox="0 0 ${W} 20" width="${W}" height="20" role="img" aria-label="${sign(r.d)}, interval ${ci(r.c)}"><line x1="${W / 2}" x2="${W / 2}" y1="0" y2="20" stroke="#aebfc6"/><line x1="${x(r.c[0])}" x2="${x(r.c[1])}" y1="10" y2="10" stroke="#4f6573" stroke-width="2" stroke-linecap="round"/><circle cx="${x(r.d)}" cy="10" r="5" fill="#183143" stroke="#fff" stroke-width="2"/><rect width="${W}" height="20" fill="transparent" data-tip="${r.t}: ${sign(r.d)}, 95%-interval ${ci(r.c)}"/></svg></td></tr>`).join('')}</tbody></table></div><p class="small muted">Links van de lijn is A beter, rechts B. Bij ${rows.length} groepen is één opvallend verschil makkelijk toeval.</p>`;
 }
 
-window.H15_VGL = {start, show: () => draw(), boot, sign, dec, ci, mean, verdict, seconds, point: i => { const k = key(i === 0 ? 0 : 1); return own[k] ? own[k].basis : k; },
+window.H15_VGL = {start, show: () => { wait.then(draw); }, need, maat: MAAT, boot, sign, dec, ci, mean, verdict, seconds, point: i => { const k = key(i === 0 ? 0 : 1); return LATER[k] ? 'V39cu' : own[k] ? own[k].basis : k; },
   add: (k, naam, ranks, basis, against) => { own[k] = {naam, rk: ranks, basis}; B = k; if (against) A = against; cell = null; page = 0; }};
 })();

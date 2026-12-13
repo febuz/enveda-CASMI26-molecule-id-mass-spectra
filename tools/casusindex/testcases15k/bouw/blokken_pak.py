@@ -264,7 +264,7 @@ def main(a):
            'z4controle': {'standen': z4c['standen'], 'rang': z4c[a.set]}, 'w': b64(cat['w'].astype(np.float32)), 'rl': b64(np.minimum(cat['rl'], 65535).astype(np.uint16)), 're': b64(np.minimum(cat['re'], 65535).astype(np.uint16)),
            'kid': b64(cat['kid'].astype(np.uint16)), 'pid': b64(cat['pid'].astype(np.uint16)), 'y': b64(cat['y'].astype(np.uint8)), 'evz': b64(np.concatenate(EVc, 1).astype(np.float32)) if a.set == 'U' else '',
            'J': b64(cat['J'].astype(np.float32)), 'jev': {**jev_weights(), 'teken': [float(x) for x in SIGN]}, 'mom': b64(np.stack(mom).astype(np.float32)), 'momz': b64(np.stack(variants[0]['m']).astype(np.float32)),
-           'solo': {V[v]: d['solo'] for v, d in variants.items() if d['solo']}}
+           'solo': {V[v]: d['solo'] for v, d in variants.items() if d['solo'] and V[v] != 'uit'}}      # without a network all candidates tie: no rank
     for f in ('U', 'R'):
         p = B.TMP / f'score_{f}.json'
         if p.exists() and f == a.set:
