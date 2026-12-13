@@ -1,0 +1,94 @@
+{
+ "smoke": false,
+ "rows": 3237826,
+ "molecules": 1500,
+ "features": 72,
+ "reps": 3,
+ "lpt_shard_rows": [
+  1618913,
+  1618913
+ ],
+ "lpt_imbalance_pct": 0.0,
+ "A_single_gpu_runs": [
+  {
+   "total_s": 13.880005343000022,
+   "feature_s": 6.470214835000007,
+   "predict_s": 7.409790508000015
+  },
+  {
+   "total_s": 14.239316457000001,
+   "feature_s": 6.778663282999986,
+   "predict_s": 7.460653174000015
+  },
+  {
+   "total_s": 14.301867645000016,
+   "feature_s": 6.882186130000008,
+   "predict_s": 7.419681515000008
+  }
+ ],
+ "A_median_total_s": 14.2393,
+ "E2_startup": [
+  {
+   "ready": true,
+   "startup_s": 1.5099
+  },
+  {
+   "ready": true,
+   "startup_s": 1.6631
+  }
+ ],
+ "E2_startup_wall_s": 2.688,
+ "E2_runs": [
+  {
+   "wall_s": 11.60806303199999,
+   "worker_feature_s": [
+    5.9375,
+    5.9902
+   ],
+   "worker_predict_s": [
+    5.567,
+    5.499
+   ]
+  },
+  {
+   "wall_s": 10.901431092999985,
+   "worker_feature_s": [
+    5.2588,
+    5.5367
+   ],
+   "worker_predict_s": [
+    5.4599,
+    5.2786
+   ]
+  },
+  {
+   "wall_s": 10.793089606999985,
+   "worker_feature_s": [
+    5.4216,
+    5.2543
+   ],
+   "worker_predict_s": [
+    5.3115,
+    5.3318
+   ]
+  }
+ ],
+ "E2_median_wall_s": 10.9014,
+ "E2_parity": [
+  {
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "exact": true,
+   "max_abs_diff": 0.0
+  },
+  {
+   "exact": true,
+   "max_abs_diff": 0.0
+  }
+ ],
+ "E2_all_runs_exact": true,
+ "speedup_E2_vs_A_x": 1.306,
+ "note": "speedup excludes worker start-up; Polars threads are shared between concurrent workers"
+}
