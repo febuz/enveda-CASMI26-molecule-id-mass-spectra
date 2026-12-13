@@ -1,0 +1,22 @@
+{
+  "node2_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "reproduce_command": "ssh node2 'python3 <repo>/experiments/modular_sim_20261213/mod2_pool_expansion/generate_proof.py --verify'",
+  "inputs": {
+    "panel_U0_shards00_34_n1162.parquet": {
+      "bytes": 11507069,
+      "sha256": "e599d2ea51f939e4d7f46b0934dc2f2a09941a8e1e11c5514503f6bd6265d582"
+    },
+    "panel_R3DEV_n750.parquet": {
+      "bytes": 5389176,
+      "sha256": "7d59c9933fb5270202d5c22094ab20d4ab668699cb550ae7f4c3020eea7d05bc"
+    },
+    "panel_SetV_shards00_08_n819.parquet": {
+      "bytes": 8092310,
+      "sha256": "62f06234669c577defed6432e60754af5f9cdecc1d90786325bd96b0a3be0482"
+    },
+    "u0_c0_all45shards_n1495_ranks.parquet": {
+      "bytes": 2546623,
+      "sha256": "bb52e2bfa8902e282ef84b51d77894860506f998e58cb605c6aa2775f9ec1a33"
+    }
+  }
+}

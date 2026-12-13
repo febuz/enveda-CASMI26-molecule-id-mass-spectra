@@ -1,0 +1,43 @@
+{
+ "builder": "claude",
+ "source": "m7_expand_rules_v1 step 1, packed",
+ "pack_manifest_sha256": "b38acfb8e71ff7f9f55972ce7bae144f39851ebfced1fe0d145770d4e6c2c2cb",
+ "rows_in_pack": 29160251,
+ "rows_in_tier": 28688179,
+ "rows_dropped_non_ascii": 0,
+ "filters": "formal_charge == 0, in_pubchem false, in_seeds false",
+ "prefix": "m7_",
+ "lp_const": -7.6640625,
+ "lp_source": "median of ishankarnick/casmi26-vtlp vt_lp_e1.npy (float16, 47702392 rows, sha256 3f25f53c...), node2 07-12",
+ "mass_range": [
+  60.021129368000004,
+  1499.9690876679995
+ ],
+ "files": {
+  "m7_mass.npy": {
+   "sha256": "609d5746a38708b02e422829e0e8f1b566a6258b38b6c76cf2337ccf3cc8c2b0",
+   "bytes": 229505560
+  },
+  "m7_off.npy": {
+   "sha256": "cc6c6e3e630410684e94c89e0c231d75ca626c0d6ce4fe819cb46efb9b4868f6",
+   "bytes": 229505568
+  },
+  "m7_smiles.npy": {
+   "sha256": "6720621759cf5eef04912016f46d7385556242744edba0a366d0a8f79f78e92c",
+   "bytes": 2903505049
+  },
+  "m7_pc.npy": {
+   "sha256": "3108bdcd0c4fc45048c8249b4654ce9822b617785426c121fb63c0a14c857b4f",
+   "bytes": 28688307
+  },
+  "m7_lp.npy": {
+   "sha256": "6136ee69be2b66a5542b0762235cd7304df22256f128b0c2215501dadf866461",
+   "bytes": 57376486
+  }
+ },
+ "vt_cfg_line": "VT_CFG['EXTRA'] = [['m7_mass.npy', 'm7_lp.npy']]",
+ "track_tags": [
+  "A"
+ ],
+ "prereg": "PREREG_TRACKB.md addendum TB-M7 (22:41 UTC 07-12)"
+}
