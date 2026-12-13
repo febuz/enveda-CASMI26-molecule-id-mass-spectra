@@ -1,0 +1,218 @@
+{
+ "_leeswijzer": "Alle termen uit de publieke informatie van Enveda Therapeutics, Inc. (site enveda.com inclusief llms.txt-index, en de kernpersberichten 2024-2026), gevangen op 13-12-2026. Enveda is private; er bestaat geen officieel jaarverslag - dit is de feitelijke jaarronde-capture. SMILES-koppelingen verwijzen naar PubChem-resoluties en naar de wedstrijdtrainingsset op node2.",
+ "bedrijf": {
+  "naam": "Enveda Therapeutics, Inc.",
+  "gevestigd": "Boulder, CO (5700 Flatiron Parkway) + Enveda Therapeutics India Pvt Ltd, Genome Valley, Hyderabad",
+  "opgericht": 2019,
+  "ceo": "Viswa Colluru (founder)",
+  "financiering": [
+   {
+    "datum": "2024-06-14",
+    "ronde": "Series C+ / extension",
+    "bedrag": "$55M",
+    "bron": "TechCrunch"
+   },
+   {
+    "datum": "2024-11-21",
+    "ronde": "Series D deel 1",
+    "bedrag": "$130M",
+    "bron": "Bloomberg"
+   },
+   {
+    "datum": "2025-09-04",
+    "ronde": "Series D",
+    "bedrag": "$150M",
+    "bron": "Business Wire/Axios/Endpoints (unicorn-status)"
+   },
+   {
+    "datum": "2026-09-23",
+    "ronde": "Series E",
+    "bedrag": "$311M",
+    "lead": "Catalio Capital Management",
+    "mede": [
+     "Durable Capital",
+     "ICONIQ",
+     "Lightspeed",
+     "Surveyor Capital (Citadel)",
+     "T. Rowe Price",
+     "Digitalis Ventures",
+     "Alderline Group",
+     "Baillie Gifford",
+     "Premji Invest",
+     "FPV",
+     "True Ventures",
+     "Kinnevik",
+     "Dimension",
+     "Lifeforce",
+     "Lux"
+    ],
+    "waardering": "$2 mrd (WSJ 2026-09-23: 'doubles in value')"
+   }
+  ],
+  "samenwerkingen": [
+   {
+    "partner": "Bill & Melinda Gates Foundation",
+    "doel": "anti-infectiva: tuberculose, malaria, globale gezondheid"
+   },
+   {
+    "partner": "Anthropic",
+    "datum": "2026-10-27",
+    "doel": "Claude-gedreven workflows voor GMP-batchrecordreview (-89% doorlooptijd) en IND-concepten; intern genaamd CDP (CMC Document Processor)"
+   }
+  ]
+ },
+ "platform_en_technologie": {
+  "naam": "PRISM (Pretrained Representations Informed by Spectral Masking)",
+  "omschrijving": "AI-native platform voor het identificeren van biologisch actieve moleculen uit de natuur; foundation model getraind op 1,2 mrd kleine-molecuul-massaspectra (grootste ooit)",
+  "auteurs": [
+   "David Healey",
+   "Daniel Domingo-Fernandez",
+   "J Taylor",
+   "Christoph Krettler",
+   "Rose Lightheart",
+   "Tyson Park",
+   "Tobias Kind",
+   "August Allen",
+   "Viswa Colluru"
+  ],
+  "componenten": [
+   "werelds grootste doorzoekbare bibliotheek van natuurmonsters (plantenmoleculen)",
+   "vertaal-AI (massaspectrometrie naar structuur/eigenschap, 10.000 moleculen tegelijk)",
+   "volledig geautomatiseerd lab voor activiteitsscreening"
+  ],
+  "toekomstdomeinen": [
+   "agriculture",
+   "nutrition",
+   "manufacturing"
+  ],
+  "biodiversiteitsbeleid": "CBD access-and-benefit-sharing compliance"
+ },
+ "pipeline": [
+  {
+   "code": "ENV-294",
+   "mechanisme": "novel (non-kinase)",
+   "indicatie": "atopische dermatitis (fase 2a) en astma (fase 2a)",
+   "profiel": "eerst-in-klasse oraal small molecule met Dupi-like (dupilumab-achtig) werkzaamheid/safety; pan-endotype; pipeline-in-a-product",
+   "structuur": "proprietair, geen publieke SMILES",
+   "biologisch_anker": "dupilumab = biologic, geen SMILES"
+  },
+  {
+   "code": "ENV-308",
+   "mechanisme": "novel (hormoonmimetisch)",
+   "indicatie": "gewichtsbehoud na staken van GLP-1 (fase 2 gepland); positieve fase 1 (88 vrijwilligers, leptin-verlaging, spiervasthoudend in diermodel)",
+   "profiel": "eerste pil ontworpen vanuit de chemie van lichaamsbeweging; mimiek van Lac-Phe, een pseudo-dipeptide-hormoon na intensieve inspanning",
+   "structuur": "proprietair, geen publieke SMILES",
+   "biologisch_anker": {
+    "naam": "Lac-Phe (N-lactoyl-L-fenylalanine)",
+    "SMILES": "C[C@@H](C(=O)N[C@@H](CC1=CC=CC=C1)C(=O)O)O",
+    "InChIKey": "IIRJJZHHNGABMQ-WPRPVWTQSA-N",
+    "in_wedstrijdtrain": false
+   }
+  },
+  {
+   "code": "ENV-6946",
+   "mechanisme": "novel (TL1A+-route-remmer)",
+   "indicatie": "inflammatoire darmziekte (fase 1)",
+   "profiel": "darm-gericht, eenmaal daags oraal small molecule, 'multi-biologic in a pill'",
+   "structuur": "proprietair, geen publieke SMILES",
+   "biologisch_anker": "TL1A/TNFSF15 = eiwitroute, geen SMILES"
+  }
+ ],
+ "pijplijntelling": {
+  "klinische_assets": 3,
+  "indicaties": 4,
+  "ind_enabling": 6,
+  "development_candidates": 17
+ },
+ "chemische_scope": {
+  "wat_ze_doen": [
+   "natuurstoffen, gedomineerd door plantenmoleculen (site: 'searchable library of plant molecules', tomaat-voorbeeld, ethnobotanie-blog, artemisinine/malaria-blog)",
+   "orale small molecules, ontworpen vanuit natuurchemie (alle drie de klinische assets zijn oral small molecules)",
+   "anti-infectiva (Gates: tuberculose, malaria)",
+   "inflammatoire en immuunindicaties (I&I), metabolische gezondheid",
+   "voorbeelden die zij zelf noemen: artemisinine-klasse (malaria)"
+  ],
+  "wat_ze_niet_doen": [
+   "metallurgische/minerale chemie: staalslak-achtige oxiden en silicaten (CaO, SiO2, Fe2O3, Al2O3, MgO, CaSiO3) - alles zonder koolstof",
+   "metaalverbindingen, waaronder vanadium (V) - nergens in hun materialen; ook in de hele wedstrijdtrainingsset staat 0 vanadium-structuur",
+   "organoboor, -silicium, -arseen, -selenium, -tin verbindingen: wel in publieke spectraalbibliotheken (GNPS, MassBank, MoNA, RIKEN, Pluskal), niet in Enveda's eigen libraries",
+   "biologics als produkt (dupilumab-achtig betekent 'profiel', niet molecuul)"
+  ]
+ },
+ "koppeling_naar_bestaande_smiles": {
+  "enveda_np_examples": {
+   "omschrijving": "de eigen bibliotheek van de organisator, als ingest_lib in de wedstrijdtrain; de recept van de verborgen test",
+   "n": 251,
+   "pass_filter": 251,
+   "reject_filter": 0
+  },
+  "enveda_180": {
+   "omschrijving": "interne bibliotheek van Enveda in de wedstrijdtrain (synthetische schermen)",
+   "n": 182941,
+   "pass_filter": 182941,
+   "reject_filter": 0
+  },
+  "lac_phe": {
+   "in_train": false,
+   "opmerking": "het biologische anker van ENV-308 zit niet in de wedstrijdtrain"
+  },
+  "artemisinine": {
+   "SMILES": "C[C@@H]1CC[C@H]2[C@H](C(=O)O[C@H]3[C@@]24[C@H]1CC[C@](O3)(OO4)C)C",
+   "InChIKey": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+   "in_train": false,
+   "rol": "zelfgekozen voorbeeld uit hun malaria-blog; klasse-anker voor anti-infectiva"
+  }
+ },
+ "bronnen": [
+  {
+   "url": "https://enveda.com/",
+   "wat": "home",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/pipeline/",
+   "wat": "pipeline ENV-294/308/6946 + tellingen",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/platform/",
+   "wat": "platform, library, 75%-11x-4x-statistieken",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/purpose/",
+   "wat": "naamsverklaring, Gates-partnerschap, CBD, toekomstdomeinen",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/llms.txt",
+   "wat": "volledige pagina- en blogindex (PRISM, CDP, ethnobotanie, artemisinine)",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/news/enveda-raises-311-million/",
+   "wat": "Serie E $311M, 2026-09-23",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/news/308-phase1/",
+   "wat": "ENV-308 fase 1, Lac-Phe-mimetiek, 2026-08-18",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/news/enveda-collaborates-with-anthropic-to-accelerate-drug-development/",
+   "wat": "Anthropic/CDP, 2026-10-27",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://enveda.com/prism-a-foundation-model-for-lifes-chemistry/",
+   "wat": "PRISM-blog, 1,2 mrd spectra, auteurs",
+   "gevangen": "2026-12-13"
+  },
+  {
+   "url": "https://www.wsj.com/tech/biotech/ai-biotech-enveda-doubles-in-value-to-2-billion-7be74e94",
+   "wat": "waardering $2 mrd (paywall, alleen kop geciteerd)",
+   "gevangen": "2026-12-13"
+  }
+ ]
+}
