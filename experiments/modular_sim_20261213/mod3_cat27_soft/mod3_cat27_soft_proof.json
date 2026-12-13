@@ -1,0 +1,504 @@
+{
+  "utc": "2026-12-13T06:07:29Z",
+  "input_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "rules_sha256": "f766385fd12645341876a2b3c609b24f9baa920b93ee789be1eae01bc036f3fc",
+  "classifier_holdout": {
+    "n_train_spectra": 44817,
+    "n_holdout_spectra": 4807,
+    "disjoint_from_U_V_R3DEV": true,
+    "meta_only_top1": 0.4025,
+    "meta_only_top3": 0.7029,
+    "spectrum_plus_meta_top1": 0.4206,
+    "spectrum_plus_meta_top3": 0.7366
+  },
+  "U0_root_top1_accuracy": {
+    "mass_adduct": 0.4857,
+    "spectrum_plus_meta": 0.5242,
+    "e5_leader": 0.9392
+  },
+  "U0_oof_arms": {
+    "mass_adduct": {
+      "mrr25": 0.68877,
+      "ref_mrr25": 0.68769,
+      "delta_mrr25": 0.00107,
+      "delta_pct": 0.156,
+      "ci95": [
+        -0.00069,
+        0.00309
+      ],
+      "p_one_sided": 0.1298,
+      "improved": 34,
+      "worsened": 23,
+      "top1_gained": 3,
+      "top1_lost": 0
+    },
+    "spectrum": {
+      "mrr25": 0.68691,
+      "ref_mrr25": 0.68769,
+      "delta_mrr25": -0.00078,
+      "delta_pct": -0.114,
+      "ci95": [
+        -0.00381,
+        0.00221
+      ],
+      "p_one_sided": 0.6955,
+      "improved": 49,
+      "worsened": 38,
+      "top1_gained": 4,
+      "top1_lost": 2
+    },
+    "pool": {
+      "mrr25": 0.68648,
+      "ref_mrr25": 0.68769,
+      "delta_mrr25": -0.00121,
+      "delta_pct": -0.176,
+      "ci95": [
+        -0.00259,
+        -0.00016
+      ],
+      "p_one_sided": 0.9917,
+      "improved": 10,
+      "worsened": 11,
+      "top1_gained": 0,
+      "top1_lost": 1
+    },
+    "spectrum_plus_pool": {
+      "mrr25": 0.68669,
+      "ref_mrr25": 0.68769,
+      "delta_mrr25": -0.001,
+      "delta_pct": -0.145,
+      "ci95": [
+        -0.00364,
+        0.00152
+      ],
+      "p_one_sided": 0.7843,
+      "improved": 33,
+      "worsened": 23,
+      "top1_gained": 2,
+      "top1_lost": 2
+    }
+  },
+  "selected_median_weights": {
+    "mass_adduct": 0.1,
+    "spectrum": 0.35,
+    "pool": 0.0,
+    "spectrum_plus_pool": 0.05
+  },
+  "R3DEV_transfer_oof_weight": {
+    "all": {
+      "mrr25": 0.50104,
+      "ref_mrr25": 0.50153,
+      "delta_mrr25": -0.00049,
+      "delta_pct": -0.097,
+      "ci95": [
+        -0.00149,
+        0.00012
+      ],
+      "p_one_sided": 0.8693,
+      "improved": 8,
+      "worsened": 10,
+      "top1_gained": 0,
+      "top1_lost": 0
+    },
+    "class_class1": {
+      "mrr25": 0.72433,
+      "ref_mrr25": 0.72544,
+      "delta_mrr25": -0.00111,
+      "delta_pct": -0.153,
+      "ci95": [
+        -0.00333,
+        0.0
+      ],
+      "p_one_sided": 1.0,
+      "improved": 0,
+      "worsened": 1,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 150
+    },
+    "class_class2": {
+      "mrr25": 0.59559,
+      "ref_mrr25": 0.59645,
+      "delta_mrr25": -0.00086,
+      "delta_pct": -0.145,
+      "ci95": [
+        -0.0022,
+        -3e-05
+      ],
+      "p_one_sided": 0.9879,
+      "improved": 2,
+      "worsened": 7,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 300
+    },
+    "class_class3": {
+      "mrr25": 0.29486,
+      "ref_mrr25": 0.29465,
+      "delta_mrr25": 0.0002,
+      "delta_pct": 0.069,
+      "ci95": [
+        -4e-05,
+        0.00061
+      ],
+      "p_one_sided": 0.0917,
+      "improved": 6,
+      "worsened": 2,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 300
+    },
+    "veto_triggered_0005": false
+  },
+  "R3DEV_transfer_fixed_soft_005": {
+    "all": {
+      "mrr25": 0.50104,
+      "ref_mrr25": 0.50153,
+      "delta_mrr25": -0.00049,
+      "delta_pct": -0.097,
+      "ci95": [
+        -0.00149,
+        0.00012
+      ],
+      "p_one_sided": 0.8693,
+      "improved": 8,
+      "worsened": 10,
+      "top1_gained": 0,
+      "top1_lost": 0
+    },
+    "class_class1": {
+      "mrr25": 0.72433,
+      "ref_mrr25": 0.72544,
+      "delta_mrr25": -0.00111,
+      "delta_pct": -0.153,
+      "ci95": [
+        -0.00333,
+        0.0
+      ],
+      "p_one_sided": 1.0,
+      "improved": 0,
+      "worsened": 1,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 150
+    },
+    "class_class2": {
+      "mrr25": 0.59559,
+      "ref_mrr25": 0.59645,
+      "delta_mrr25": -0.00086,
+      "delta_pct": -0.145,
+      "ci95": [
+        -0.0022,
+        -3e-05
+      ],
+      "p_one_sided": 0.9879,
+      "improved": 2,
+      "worsened": 7,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 300
+    },
+    "class_class3": {
+      "mrr25": 0.29486,
+      "ref_mrr25": 0.29465,
+      "delta_mrr25": 0.0002,
+      "delta_pct": 0.069,
+      "ci95": [
+        -4e-05,
+        0.00061
+      ],
+      "p_one_sided": 0.0917,
+      "improved": 6,
+      "worsened": 2,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "n_views": 300
+    },
+    "veto_triggered_0005": false
+  },
+  "Set_V_transfer_fixed_soft_005": {
+    "mrr25": 0.53757,
+    "ref_mrr25": 0.53707,
+    "delta_mrr25": 0.0005,
+    "delta_pct": 0.094,
+    "ci95": [
+      -0.00091,
+      0.00221
+    ],
+    "p_one_sided": 0.2742,
+    "improved": 13,
+    "worsened": 14,
+    "top1_gained": 1,
+    "top1_lost": 0
+  },
+  "root_explainability": {
+    "U0": {
+      "pool_present_queries": 1118,
+      "e5_leader_matches_true_root_rate": 0.9392,
+      "wrong_leaders_with_pool_truth": 467,
+      "wrong_leaders_already_in_true_root": 399,
+      "wrong_leaders_same_root_pct": 85.44,
+      "true_root_oracle_unlocked": {
+        "mrr25": 0.71544,
+        "ref_mrr25": 0.68769,
+        "delta_mrr25": 0.02775,
+        "delta_pct": 4.035,
+        "ci95": [
+          0.02148,
+          0.03444
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 123,
+        "worsened": 0,
+        "top1_gained": 36,
+        "top1_lost": 0
+      },
+      "true_root_oracle_top1_locked": {
+        "mrr25": 0.69775,
+        "ref_mrr25": 0.68769,
+        "delta_mrr25": 0.01006,
+        "delta_pct": 1.463,
+        "ci95": [
+          0.00757,
+          0.01276
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 94,
+        "worsened": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "top_deficit_roots": {
+        "n_heterocycle": {
+          "n_pool_present": 312,
+          "e5_mrr25": 0.66741,
+          "wrong_leader_same_root": 135,
+          "deficit_share": 0.2859
+        },
+        "halogenated": {
+          "n_pool_present": 367,
+          "e5_mrr25": 0.7488,
+          "wrong_leader_same_root": 128,
+          "deficit_share": 0.254
+        },
+        "organosulfur": {
+          "n_pool_present": 216,
+          "e5_mrr25": 0.74458,
+          "wrong_leader_same_root": 77,
+          "deficit_share": 0.152
+        },
+        "amino_acid": {
+          "n_pool_present": 59,
+          "e5_mrr25": 0.66592,
+          "wrong_leader_same_root": 19,
+          "deficit_share": 0.0543
+        },
+        "peptide": {
+          "n_pool_present": 49,
+          "e5_mrr25": 0.74137,
+          "wrong_leader_same_root": 10,
+          "deficit_share": 0.0349
+        },
+        "other": {
+          "n_pool_present": 28,
+          "e5_mrr25": 0.66326,
+          "wrong_leader_same_root": 8,
+          "deficit_share": 0.026
+        },
+        "amine": {
+          "n_pool_present": 19,
+          "e5_mrr25": 0.60503,
+          "wrong_leader_same_root": 8,
+          "deficit_share": 0.0207
+        },
+        "carboxylic_acid": {
+          "n_pool_present": 17,
+          "e5_mrr25": 0.63361,
+          "wrong_leader_same_root": 7,
+          "deficit_share": 0.0172
+        }
+      }
+    },
+    "R3DEV": {
+      "pool_present_queries": 636,
+      "e5_leader_matches_true_root_rate": 0.8931,
+      "wrong_leaders_with_pool_truth": 335,
+      "wrong_leaders_already_in_true_root": 267,
+      "wrong_leaders_same_root_pct": 79.7,
+      "true_root_oracle_unlocked": {
+        "mrr25": 0.53459,
+        "ref_mrr25": 0.50153,
+        "delta_mrr25": 0.03306,
+        "delta_pct": 6.593,
+        "ci95": [
+          0.02301,
+          0.04435
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 100,
+        "worsened": 0,
+        "top1_gained": 23,
+        "top1_lost": 0
+      },
+      "true_root_oracle_top1_locked": {
+        "mrr25": 0.51622,
+        "ref_mrr25": 0.50153,
+        "delta_mrr25": 0.01469,
+        "delta_pct": 2.928,
+        "ci95": [
+          0.01076,
+          0.01895
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 86,
+        "worsened": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "top_deficit_roots": {
+        "phenolic": {
+          "n_pool_present": 99,
+          "e5_mrr25": 0.54957,
+          "wrong_leader_same_root": 47,
+          "deficit_share": 0.1193
+        },
+        "terpenoid": {
+          "n_pool_present": 65,
+          "e5_mrr25": 0.33632,
+          "wrong_leader_same_root": 41,
+          "deficit_share": 0.1154
+        },
+        "steroid": {
+          "n_pool_present": 65,
+          "e5_mrr25": 0.55978,
+          "wrong_leader_same_root": 29,
+          "deficit_share": 0.0765
+        },
+        "oligosaccharide": {
+          "n_pool_present": 38,
+          "e5_mrr25": 0.37333,
+          "wrong_leader_same_root": 27,
+          "deficit_share": 0.0637
+        },
+        "glycerolipid": {
+          "n_pool_present": 24,
+          "e5_mrr25": 0.41183,
+          "wrong_leader_same_root": 16,
+          "deficit_share": 0.0378
+        },
+        "peptide": {
+          "n_pool_present": 50,
+          "e5_mrr25": 0.72071,
+          "wrong_leader_same_root": 21,
+          "deficit_share": 0.0374
+        },
+        "n_heterocycle": {
+          "n_pool_present": 41,
+          "e5_mrr25": 0.67735,
+          "wrong_leader_same_root": 10,
+          "deficit_share": 0.0354
+        },
+        "amine": {
+          "n_pool_present": 34,
+          "e5_mrr25": 0.62705,
+          "wrong_leader_same_root": 11,
+          "deficit_share": 0.0339
+        }
+      }
+    },
+    "Set_V": {
+      "pool_present_queries": 696,
+      "e5_leader_matches_true_root_rate": 0.8779,
+      "wrong_leaders_with_pool_truth": 352,
+      "wrong_leaders_already_in_true_root": 267,
+      "wrong_leaders_same_root_pct": 75.85,
+      "true_root_oracle_unlocked": {
+        "mrr25": 0.58734,
+        "ref_mrr25": 0.53707,
+        "delta_mrr25": 0.05027,
+        "delta_pct": 9.359,
+        "ci95": [
+          0.03934,
+          0.0624
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 116,
+        "worsened": 0,
+        "top1_gained": 48,
+        "top1_lost": 0
+      },
+      "true_root_oracle_top1_locked": {
+        "mrr25": 0.55476,
+        "ref_mrr25": 0.53707,
+        "delta_mrr25": 0.01769,
+        "delta_pct": 3.293,
+        "ci95": [
+          0.01355,
+          0.02236
+        ],
+        "p_one_sided": 0.0001,
+        "improved": 94,
+        "worsened": 0,
+        "top1_gained": 0,
+        "top1_lost": 0
+      },
+      "top_deficit_roots": {
+        "phenolic": {
+          "n_pool_present": 102,
+          "e5_mrr25": 0.58404,
+          "wrong_leader_same_root": 42,
+          "deficit_share": 0.1119
+        },
+        "terpenoid": {
+          "n_pool_present": 58,
+          "e5_mrr25": 0.46171,
+          "wrong_leader_same_root": 38,
+          "deficit_share": 0.0823
+        },
+        "steroid": {
+          "n_pool_present": 74,
+          "e5_mrr25": 0.63308,
+          "wrong_leader_same_root": 25,
+          "deficit_share": 0.0716
+        },
+        "glycerophospholipid": {
+          "n_pool_present": 54,
+          "e5_mrr25": 0.56206,
+          "wrong_leader_same_root": 28,
+          "deficit_share": 0.0624
+        },
+        "oligosaccharide": {
+          "n_pool_present": 48,
+          "e5_mrr25": 0.52075,
+          "wrong_leader_same_root": 28,
+          "deficit_share": 0.0607
+        },
+        "glycerolipid": {
+          "n_pool_present": 50,
+          "e5_mrr25": 0.55989,
+          "wrong_leader_same_root": 27,
+          "deficit_share": 0.058
+        },
+        "alcohol_polyol": {
+          "n_pool_present": 52,
+          "e5_mrr25": 0.72154,
+          "wrong_leader_same_root": 9,
+          "deficit_share": 0.0382
+        },
+        "carboxylic_acid": {
+          "n_pool_present": 26,
+          "e5_mrr25": 0.52763,
+          "wrong_leader_same_root": 10,
+          "deficit_share": 0.0324
+        }
+      }
+    }
+  },
+  "manuscript_ch9_reconciliation_note": {
+    "viewer_u_1229_top1_by_metric_key": 653,
+    "viewer_u_1229_matched_leader_root_by_smiles": 1128,
+    "viewer_u_1229_wrong_leader_same_root": 476,
+    "explanation": "1 of 653 rank-1 matches by canonical competition metric_key has a tautomer/isomer SMILES assigned to a different G27 root by category_of_mol (652 + 476 = 1128)."
+  },
+  "generator_sha256": "bf2ab52405ef76afe4ecc44126dcc7814e9e74cca21500085b731a635901d0c6"
+}
