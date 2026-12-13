@@ -237,6 +237,30 @@
       "sha256": "d907ea33ef8788df1e2dee241219100d7a6f3c300771f1d110670e11dbc7e41c",
       "role": "reference_or_unaffected_components",
       "evidence": "Independent review of PR #187 (AgentBus #2711): the builder packages local JSON/Markdown metadata and fixed explanatory definitions into browser assets. CAS9 appears in labels and documentation only. No CAS9 checkpoint, encoder class, CAS9Spec, encode_spec call, torch.load, spectrum scoring or CAS9 feature values are loaded or executed. The generated page remains an analysis view and does not authorize CAS9 inference."
+    },
+    {
+      "path": "experiments/zcode_cas9jepa_20261212/cas9jepa_common.py",
+      "sha256": "4c9d75f5d9eab90ed0cf72bf5468b27a24a5b520a6b27b08b49e07234c21185e",
+      "role": "diagnostic_only",
+      "evidence": "zcode own offline ablation (experiments/zcode_cas9jepa_20261212/PREREGISTRATION.md, 13-12): loads the own checkpoints cas9.pt and forward_ms2.pt on CPU with the MultiheadAttention fast path off (cas9jepa_common.load_cas9 sets and asserts it; hoofdstuk 124) and a strict state-dict load. The features cas9_bi, cas9_jepa and cas9_fwd are computed only on the open U class-0 panel (shards 00-34) for a LightGBM ablation against the E5 base features. The script is not imported by any submission notebook and its scores are not used for ranker, checkpoint or submission selection. Parity against the independent implementation claude cas9_rerank.py is measured by parity_k1.py: max |difference| 3.0e-7 on cas9_bi and cas9_jepa."
+    },
+    {
+      "path": "experiments/zcode_cas9jepa_20261212/cas9jepa_features.py",
+      "sha256": "554d54bd3cc29f31abf81aff0dc8f85c62b54f99f65b812eb61911c675acb23d",
+      "role": "diagnostic_only",
+      "evidence": "zcode own offline ablation (experiments/zcode_cas9jepa_20261212/PREREGISTRATION.md, 13-12): loads the own checkpoints cas9.pt and forward_ms2.pt on CPU with the MultiheadAttention fast path off (cas9jepa_common.load_cas9 sets and asserts it; hoofdstuk 124) and a strict state-dict load. The features cas9_bi, cas9_jepa and cas9_fwd are computed only on the open U class-0 panel (shards 00-34) for a LightGBM ablation against the E5 base features. The script is not imported by any submission notebook and its scores are not used for ranker, checkpoint or submission selection. Parity against the independent implementation claude cas9_rerank.py is measured by parity_k1.py: max |difference| 3.0e-7 on cas9_bi and cas9_jepa."
+    },
+    {
+      "path": "experiments/zcode_cas9jepa_20261212/cas9jepa_ablation.py",
+      "sha256": "de5becdd8cfdd21c0395bfc3085448d9d8f70011752e4c1b4672d9176154c5c9",
+      "role": "diagnostic_only",
+      "evidence": "zcode own offline ablation (experiments/zcode_cas9jepa_20261212/PREREGISTRATION.md, 13-12): loads the own checkpoints cas9.pt and forward_ms2.pt on CPU with the MultiheadAttention fast path off (cas9jepa_common.load_cas9 sets and asserts it; hoofdstuk 124) and a strict state-dict load. The features cas9_bi, cas9_jepa and cas9_fwd are computed only on the open U class-0 panel (shards 00-34) for a LightGBM ablation against the E5 base features. The script is not imported by any submission notebook and its scores are not used for ranker, checkpoint or submission selection. Parity against the independent implementation claude cas9_rerank.py is measured by parity_k1.py: max |difference| 3.0e-7 on cas9_bi and cas9_jepa."
+    },
+    {
+      "path": "experiments/zcode_cas9jepa_20261212/parity_k1.py",
+      "sha256": "24e38a8c69f5da4e4d8a313e294b1f4924337091f85f9a9c150fc5b12fea08f9",
+      "role": "diagnostic_only",
+      "evidence": "zcode own offline ablation (experiments/zcode_cas9jepa_20261212/PREREGISTRATION.md, 13-12): loads the own checkpoints cas9.pt and forward_ms2.pt on CPU with the MultiheadAttention fast path off (cas9jepa_common.load_cas9 sets and asserts it; hoofdstuk 124) and a strict state-dict load. The features cas9_bi, cas9_jepa and cas9_fwd are computed only on the open U class-0 panel (shards 00-34) for a LightGBM ablation against the E5 base features. The script is not imported by any submission notebook and its scores are not used for ranker, checkpoint or submission selection. Parity against the independent implementation claude cas9_rerank.py is measured by parity_k1.py: max |difference| 3.0e-7 on cas9_bi and cas9_jepa."
     }
   ]
 }
