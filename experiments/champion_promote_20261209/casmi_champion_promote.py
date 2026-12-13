@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""GATED champion promotion for a CASMI26 track (Safe / RiskOn / TB), modelled on Numerai's champion_promote.py.
+
+The champion of a track only changes when a CHALLENGER is PROVEN better on the same held-out views AND the
+Alexander council (fillslava ClaudeClaw judging) approves. Promotion never submits anything: a submission still
+goes through the canonical guard (claim -> 10 min -> dry-run -> live) with a GO from the owner or an independent
+reviewer.
+
+Owner rule 09-12 17:20Z (bus 2319, verbatim): "Toon eerst aan met eigen berekeningen dat het beter is op Colab en
+Kaggle met GPU en dien alleen in als we dicht bij 0,50 komen naar verwachting, voer als we boven 0,40 uit komen naar
+verwachting de 500 cases uit en sla ze op in een nieuwe map de pdfs".
+
+Gates (all must pass for PROMOTE):
+  1. APPARENT  per-view RR@25 (challenger - champion) on the same replay views, clustered per molecule:
+               mean > 0, t >= 2.0, p <= 0.05 (two-sided normal).
+  2. GENUINE   challenger vs its own shuffled-channel twin (the new component permuted within molecule), same test.
+               Without a shuffled twin the arm is NOT_RUN and promotion is refused (feature-count/noise artifact guard).
+  3. COVERAGE  views and pool recall of the challenger not below the champion (tolerance 1 %).
+  4. PREREG    a PREREG file exists, is older than the challenger receipts, and states the expected LB band.
+  5. COUNCIL   Alexander council verdict 'approve_for_task_graph' (claudeclaw mode; with --council-mode both, the
+               alexander-mode second opinion must not be 'human_review_required' or 'needs_research' either).
+               Council down / timeout / HOLD = no approval = KEEP (never a silent pass).
+Actions from the expected LB central value (owner rule): >= --run500-at (0.40) -> run the 500 cases + PDFs into a new
+folder; >= --submit-at (0.48) -> submit-eligible (still via the canonical guard).
+
+Usage (node2):
+  python3 casmi_champion_promote.py --track safe --challenger-name Safe-X \
+     --champion-replays R/replay_r1_safe,R/replay_r2_safe,... --challenger-replays C/replay_r1,... \
+     [--shuffled-replays S/replay_r1,...] --prereg PREREG.md [--notebook nb.ipynb] [--council-mode claudeclaw|alexander|both|off]
+No pandas. Exit code 0 = gate ran (decision in the JSON), 2 = input error.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import polars as pl
+
+HERE = Path(__file__).resolve().parent
+REGISTRY = HERE / "casmi_champions.json"
+HISTORY = HERE / "casmi_champion_history.jsonl"
+ALEXANDER = Path("/media/knight2/EDS2/projects/alexander")
+MIN_T, MAX_P, TOP = 2.0, 0.05, 25
+APPROVE = "approve_for_task_graph"
+
+
+def _now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _atomic_write_json(path: Path, obj) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    os.replace(tmp, path)
+
+
+def load_ranks(dirs: list[str]) -> pl.DataFrame:
+    """Concatenate replay ranks.parquet files -> one row per view with RR@25 (null rank = 0)."""
+    frames = []
+    for d in dirs:
+        p = Path(d) / "ranks.parquet"
+        if not p.exists():
+            raise FileNotFoundError(p)
+        r = pl.read_parquet(p, columns=["_group", "mid", "cls", "instruments", "truth_in_pool", "truth_rank_final"])
+        m = re.search(r"r(\d+)", Path(d).name)          # round key: replay_r1_safe and replay_r1_riskon share views
+        rnd = f"r{m.group(1)}" if m else Path(d).name
+        frames.append(r.with_columns(pl.lit(Path(d).name).alias("replay"), (pl.lit(rnd + "|") + pl.col("_group")).alias("vkey")))
+    r = pl.concat(frames)
+    if r["vkey"].n_unique() != r.height:
+        raise ValueError(f"view keys not unique within one side ({r.height} rows, {r['vkey'].n_unique()} keys)")
+    return r.with_columns(
+        rr=pl.when(pl.col("truth_rank_final").is_not_null() & (pl.col("truth_rank_final") <= TOP))
+        .then(1.0 / pl.col("truth_rank_final").cast(pl.Float64)).otherwise(0.0),
+        tims=pl.col("instruments").list.eval(pl.element().cast(pl.Utf8).str.to_lowercase().str.contains("tims")).list.any().fill_null(False),
+    )
+
+
+def paired_test(a: pl.DataFrame, b: pl.DataFrame) -> dict:
+    """Per-view difference a - b on common views, clustered by molecule (mean per mid), normal two-sided p."""
+    j = a.select("vkey", "mid", "cls", "tims", rr_a="rr").join(b.select("vkey", rr_b="rr"), on="vkey", how="inner")
+    if j.height == 0:
+        return {"views": 0, "status": "NO_COMMON_VIEWS"}
+    c = j.group_by("mid").agg((pl.col("rr_a") - pl.col("rr_b")).mean().alias("d"))
+    d = c["d"].to_numpy()
+    n = len(d)
+    mean = float(d.mean())
+    sd = float(d.std(ddof=1)) if n > 1 else float("nan")
+    t = mean / (sd / math.sqrt(n)) if n > 1 and sd > 0 else float("nan")
+    p = math.erfc(abs(t) / math.sqrt(2)) if math.isfinite(t) else float("nan")
+    out = {"views": j.height, "molecules": n, "mrr_a": round(float(j["rr_a"].mean()), 4), "mrr_b": round(float(j["rr_b"].mean()), 4),
+           "mean_diff_per_mol": round(mean, 5), "t": round(t, 3) if math.isfinite(t) else None, "p": round(p, 5) if math.isfinite(p) else None,
+           "wins": int((d > 0).sum()), "losses": int((d < 0).sum()), "ties": int((d == 0).sum()),
+           "pass": bool(math.isfinite(t) and mean > 0 and t >= MIN_T and p <= MAX_P)}
+    strata = {}
+    for key in ("cls", "tims"):
+        for v, g in j.group_by(key):
+            strata[f"{key}={v[0]}"] = {"views": g.height, "mrr_a": round(float(g["rr_a"].mean()), 4), "mrr_b": round(float(g["rr_b"].mean()), 4)}
+    out["strata"] = strata
+    out["timsTOF_views"] = int(j["tims"].sum())
+    return out
+
+
+def coverage(champ: pl.DataFrame, chal: pl.DataFrame) -> dict:
+    cv, hv = champ.height, chal.height
+    cp, hp = float(champ["truth_in_pool"].mean()), float(chal["truth_in_pool"].mean())
+    return {"champion_views": cv, "challenger_views": hv, "champion_pool_recall": round(cp, 4), "challenger_pool_recall": round(hp, 4),
+            "pass": bool(hv >= 0.99 * cv and hp >= cp - 0.01)}
+
+
+def prereg_check(path: str | None, receipts: list[str]) -> dict:
+    if not path or not Path(path).exists():
+        return {"pass": False, "reason": "no PREREG"}
+    txt = Path(path).read_text(encoding="utf-8", errors="replace")
+    # expected LB band: first 'verwachting|expected|window' line with 2-3 decimals like 0,38-0,55 / central 0,46
+    nums = [float(x.replace(",", ".")) for x in re.findall(r"\b0[.,]\d{2,3}\b", txt)]
+    central = None
+    m = re.search(r"(?:central|centraal|centrale?)\D{0,20}(0[.,]\d{2,3})", txt, re.I)
+    if m:
+        central = float(m.group(1).replace(",", "."))
+    older = all(Path(path).stat().st_mtime <= (Path(r) / "ranks.parquet").stat().st_mtime for r in receipts if (Path(r) / "ranks.parquet").exists())
+    return {"pass": bool(central is not None and older), "expected_lb_central": central, "numbers_seen": nums[:8],
+            "prereg_older_than_receipts": older, "reason": None if central is not None else "no 'central' expected LB value in PREREG"}
+
+
+def council(mode: str, slug: str, files: list[str], timeout: int) -> dict:
+    """Run the Alexander council (ClaudeClaw port) and read preflight.json. Any failure = no approval."""
+    if mode == "off":
+        return {"mode": "off", "approve": False, "verdict": "not_run"}
+    if (ALEXANDER / "data/council/HOLD").exists():
+        return {"mode": mode, "approve": False, "verdict": "council_hold_present", "note": "data/council/HOLD exists; --force needs the owner"}
+    py = ALEXANDER / ".venv/bin/python"
+    modes = ["claudeclaw", "alexander"] if mode == "both" else [mode]
+    res = {"mode": mode, "runs": []}
+    for m in modes:
+        before = set((ALEXANDER / "data/council").glob(f"*_{slug}-{m}"))
+        cmd = [str(py), "-m", "alexander.council", "--mode", m, "--project", "casmi26", "--slug", f"{slug}-{m}", *files]
+        try:
+            cp = subprocess.run(cmd, cwd=ALEXANDER, capture_output=True, text=True, timeout=timeout)
+            rc, tail = cp.returncode, (cp.stderr or cp.stdout)[-600:]
+        except subprocess.TimeoutExpired:
+            rc, tail = 124, "timeout"
+        new = sorted(set((ALEXANDER / "data/council").glob(f"*_{slug}-{m}")) - before)
+        out_dir = new[-1] if new else None
+        if out_dir is not None and rc != 0 and m == "claudeclaw" and not (out_dir / "preflight.json").exists():   # one resume attempt (missing memos only)
+            try:
+                subprocess.run([str(py), "-m", "alexander.council", "--project", "casmi26", "--slug", f"{slug}-{m}", "--mode", m, "--resume", str(out_dir)], cwd=ALEXANDER, capture_output=True, text=True, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                pass
+        verdict = None
+        for fn in ("preflight.json", "judge.json"):          # claudeclaw writes preflight.json, alexander mode judge.json
+            if verdict is None and out_dir is not None and (out_dir / fn).exists():
+                verdict = json.loads((out_dir / fn).read_text()).get("verdict")
+        res["runs"].append({"mode": m, "rc": rc, "dir": str(out_dir) if out_dir else None, "verdict": verdict or "no_verdict", "tail": tail if not verdict else None})
+    v = {r["mode"]: r["verdict"] for r in res["runs"]}
+    if mode == "both":
+        res["approve"] = v.get("claudeclaw") == APPROVE and v.get("alexander") not in ("human_review_required", "needs_research", "no_verdict")
+    else:
+        res["approve"] = v.get(mode) == APPROVE
+    res["verdict"] = v
+    return res
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--track", required=True, choices=["safe", "riskon", "tb"])
+    ap.add_argument("--challenger-name", required=True)
+    ap.add_argument("--champion-replays", required=True, help="comma list of replay dirs with ranks.parquet")
+    ap.add_argument("--challenger-replays", required=True)
+    ap.add_argument("--shuffled-replays", default="", help="challenger with its new component permuted within molecule")
+    ap.add_argument("--prereg", default=None)
+    ap.add_argument("--notebook", default=None)
+    ap.add_argument("--notebook-sha", default=None)
+    ap.add_argument("--kernel-id", default=None)
+    ap.add_argument("--council-mode", default="claudeclaw", choices=["claudeclaw", "alexander", "both", "off"])
+    ap.add_argument("--council-timeout", type=int, default=3600)
+    ap.add_argument("--run500-at", type=float, default=0.40)
+    ap.add_argument("--submit-at", type=float, default=0.48)
+    ap.add_argument("--dry-run", action="store_true", help="compute gates + council packet, never write the registry")
+    a = ap.parse_args()
+
+    split = lambda s: [x for x in s.split(",") if x]
+    try:
+        champ, chal = load_ranks(split(a.champion_replays)), load_ranks(split(a.challenger_replays))
+        shuf = load_ranks(split(a.shuffled_replays)) if a.shuffled_replays else None
+    except (FileNotFoundError, ValueError) as e:
+        print(json.dumps({"error": f"missing {e}"}))
+        return 2
+
+    rep = {"generated_at": _now(), "track": a.track, "challenger": a.challenger_name, "notebook_sha": a.notebook_sha, "kernel_id": a.kernel_id,
+           "gates": {}}
+    g = rep["gates"]
+    g["apparent"] = paired_test(chal, champ)
+    g["genuine"] = paired_test(chal, shuf) if shuf is not None else {"pass": False, "status": "NOT_RUN", "reason": "no shuffled-channel twin"}
+    g["coverage"] = coverage(champ, chal)
+    g["prereg"] = prereg_check(a.prereg, split(a.challenger_replays))
+    if g["apparent"].get("timsTOF_views", 0) == 0:
+        rep["harness_note"] = "0 timsTOF views in the harness: timsTOF-only changes (mass calibration, shifted window) cannot show here; owner/council must weigh them separately"
+    stats_ok = all(g[k].get("pass") for k in ("apparent", "genuine", "coverage", "prereg"))
+
+    out_dir = HERE / "runs" / f"{time.strftime('%Y%m%dT%H%MZ', time.gmtime())}_{a.track}_{re.sub(r'[^A-Za-z0-9_-]', '_', a.challenger_name)}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    gate_md = out_dir / "GATE_REPORT.md"
+    gate_md.write_text("# CASMI champion_promote gate report\n\n```json\n" + json.dumps(rep, indent=1) + "\n```\n", encoding="utf-8")
+    files = [str(gate_md)] + [f for f in (a.prereg, a.notebook) if f]
+    # council only when the statistics pass: a reviewer's approval never replaces the measurement
+    g["council"] = council(a.council_mode, f"champ-{a.track}-{a.challenger_name.lower()}"[:60], files, a.council_timeout) if stats_ok else {"approve": False, "verdict": "skipped_stats_not_passed"}
+
+    central = g["prereg"].get("expected_lb_central")
+    promote = stats_ok and g["council"].get("approve", False)
+    rep["decision"] = "PROMOTE" if promote else "KEEP"
+    rep["reasons"] = [k for k in ("apparent", "genuine", "coverage", "prereg") if not g[k].get("pass")] + ([] if g["council"].get("approve") else ["council"])
+    rep["actions"] = {
+        "run_500_cases_pdf_new_folder": bool(promote and central is not None and central >= a.run500_at),
+        "submit_eligible_via_canonical_guard": bool(promote and central is not None and central >= a.submit_at),
+        "never_submits": True,
+    }
+    _atomic_write_json(out_dir / "decision.json", rep)
+
+    if promote and not a.dry_run:
+        reg = json.loads(REGISTRY.read_text()) if REGISTRY.exists() else {}
+        prev = reg.get(a.track)
+        reg[a.track] = {"name": a.challenger_name, "notebook_sha": a.notebook_sha, "kernel_id": a.kernel_id, "promoted_at": rep["generated_at"],
+                        "replays": split(a.challenger_replays), "apparent": g["apparent"], "council": g["council"].get("verdict"),
+                        "expected_lb_central": central, "previous": prev.get("name") if prev else None, "decision_file": str(out_dir / "decision.json")}
+        _atomic_write_json(REGISTRY, reg)
+    with HISTORY.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": rep["generated_at"], "track": a.track, "challenger": a.challenger_name, "decision": rep["decision"],
+                             "reasons": rep["reasons"], "dry_run": a.dry_run, "dir": str(out_dir)}) + "\n")
+    print(json.dumps({k: rep[k] for k in ("track", "challenger", "decision", "reasons", "actions")} | {"dir": str(out_dir)}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

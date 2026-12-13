@@ -1,0 +1,185 @@
+{
+  "utc": "2026-12-13T06:07:51Z",
+  "input_dir": "/media/knight2/claude-data/knight1/modular_sim_inputs_20261213",
+  "set_V_819_champion_gate": {
+    "T": {
+      "mrr25": 0.53972,
+      "ref_mrr25": 0.53707,
+      "delta_mrr25": 0.00265,
+      "delta_pct": 0.493,
+      "ci95": [
+        0.00081,
+        0.00448
+      ],
+      "p_one_sided": 0.0026,
+      "improved": 18,
+      "worsened": 5,
+      "top1_gained": 0,
+      "top1_lost": 0,
+      "shuffled_twin_null_mean": -0.00142,
+      "shuffled_twin_null_ci95": [
+        -0.00346,
+        0.00041
+      ],
+      "leaderboard_forecast_V_only": {
+        "set": "V",
+        "offline": 0.5397,
+        "ankers": 3,
+        "factor": 0.716,
+        "factor_sd": 0.0158,
+        "verwacht_LB": 0.386,
+        "sd": 0.02,
+        "band_1sd": [
+          0.366,
+          0.406
+        ],
+        "band_2sd": [
+          0.346,
+          0.426
+        ],
+        "nodig_voor_0.80": 1.117
+      },
+      "champion_gate_pass": true
+    },
+    "B": {
+      "mrr25": 0.54806,
+      "ref_mrr25": 0.53707,
+      "delta_mrr25": 0.01099,
+      "delta_pct": 2.046,
+      "ci95": [
+        0.00183,
+        0.02015
+      ],
+      "p_one_sided": 0.0124,
+      "improved": 39,
+      "worsened": 21,
+      "top1_gained": 39,
+      "top1_lost": 21,
+      "shuffled_twin_null_mean": -0.00366,
+      "shuffled_twin_null_ci95": [
+        -0.01284,
+        0.00549
+      ],
+      "leaderboard_forecast_V_only": {
+        "set": "V",
+        "offline": 0.5481,
+        "ankers": 3,
+        "factor": 0.716,
+        "factor_sd": 0.0158,
+        "verwacht_LB": 0.392,
+        "sd": 0.02,
+        "band_1sd": [
+          0.372,
+          0.412
+        ],
+        "band_2sd": [
+          0.352,
+          0.432
+        ],
+        "nodig_voor_0.80": 1.117
+      },
+      "champion_gate_pass": true
+    },
+    "C": {
+      "mrr25": 0.54814,
+      "ref_mrr25": 0.53707,
+      "delta_mrr25": 0.01107,
+      "delta_pct": 2.061,
+      "ci95": [
+        -0.00561,
+        0.02798
+      ],
+      "p_one_sided": 0.098,
+      "improved": 111,
+      "worsened": 109,
+      "top1_gained": 60,
+      "top1_lost": 47,
+      "shuffled_twin_null_mean": -0.00433,
+      "shuffled_twin_null_ci95": [
+        -0.02108,
+        0.01264
+      ],
+      "leaderboard_forecast_V_only": {
+        "set": "V",
+        "offline": 0.5481,
+        "ankers": 3,
+        "factor": 0.716,
+        "factor_sd": 0.0158,
+        "verwacht_LB": 0.392,
+        "sd": 0.02,
+        "band_1sd": [
+          0.372,
+          0.412
+        ],
+        "band_2sd": [
+          0.352,
+          0.432
+        ],
+        "nodig_voor_0.80": 1.117
+      },
+      "champion_gate_pass": false
+    },
+    "F": {
+      "mrr25": 0.5514,
+      "ref_mrr25": 0.53707,
+      "delta_mrr25": 0.01433,
+      "delta_pct": 2.669,
+      "ci95": [
+        -0.0021,
+        0.03112
+      ],
+      "p_one_sided": 0.044,
+      "improved": 121,
+      "worsened": 101,
+      "top1_gained": 60,
+      "top1_lost": 44,
+      "shuffled_twin_null_mean": 0.01044,
+      "shuffled_twin_null_ci95": [
+        -0.00597,
+        0.02697
+      ],
+      "leaderboard_forecast_V_only": {
+        "set": "V",
+        "offline": 0.5514,
+        "ankers": 3,
+        "factor": 0.716,
+        "factor_sd": 0.0158,
+        "verwacht_LB": 0.395,
+        "sd": 0.02,
+        "band_1sd": [
+          0.375,
+          0.415
+        ],
+        "band_2sd": [
+          0.355,
+          0.435
+        ],
+        "nodig_voor_0.80": 1.117
+      },
+      "champion_gate_pass": false
+    }
+  },
+  "set_V_E5_baseline": {
+    "n_molecules": 819,
+    "mrr25": 0.53707,
+    "leaderboard_forecast_V_only": {
+      "set": "V",
+      "offline": 0.5371,
+      "ankers": 3,
+      "factor": 0.716,
+      "factor_sd": 0.0158,
+      "verwacht_LB": 0.385,
+      "sd": 0.02,
+      "band_1sd": [
+        0.365,
+        0.405
+      ],
+      "band_2sd": [
+        0.345,
+        0.425
+      ],
+      "nodig_voor_0.80": 1.117
+    }
+  },
+  "generator_sha256": "a1f8f860062889e73fe74e8099af5942d4424735da1d1bd723ba96bf4c2c18fc"
+}
