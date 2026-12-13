@@ -93,6 +93,9 @@ else:
     EVAL_EVERY = 1
     REQUIRE_GPU = False
 
+USE_CRYSTAL = True                   # the crystal dimension: needs cod_crystal_features.parquet (build_cod_crystal_table.py)
+if os.environ.get("CASMI_CRYSTAL") in ("0", "1"):
+    USE_CRYSTAL = os.environ["CASMI_CRYSTAL"] == "1"
 SKELETON_ROUNDS = 80                 # the skeleton's 27-stratum fit; it is the tail filler, so both branches keep its proven setting
 PPM_WINDOW = 10.0
 MAX_CANDIDATES = 300
@@ -166,6 +169,10 @@ TEST_PATH = find_one("test.parquet")
 CATALOG_PATHS = find_all("*candidate*catalog*.parquet")
 if not CATALOG_PATHS:
     raise SystemExit("no *candidate*catalog*.parquet is mounted; the candidate windows need a real catalogue")
+CRYSTAL_PATHS = find_all("cod_crystal_features.parquet")
+if USE_CRYSTAL and not CRYSTAL_PATHS:
+    raise SystemExit("USE_CRYSTAL is on but cod_crystal_features.parquet is not mounted; build it with build_cod_crystal_table.py "
+                     "and attach it, or set USE_CRYSTAL = False")
 OUT_DIR = Path("/kaggle/working") if Path("/kaggle/working").is_dir() else Path(os.environ.get("CASMI_WORK", "/tmp/v39grok_gpu9h_out"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 print("train", TRAIN_PATH, pq.ParquetFile(TRAIN_PATH).metadata.num_rows, "rows")
@@ -722,12 +729,12 @@ def choose_weight(hold_probs):
     report_b = mrr25(HOLD, hold_probs, best, HALF_B)[0]
     return best, on_a, report_b
 
-def final_lists(test_probs, a):
+def final_lists(test_probs, a, order_fn=None):
     rows = []
     for j, mid in enumerate(order):
         q = TEST[mid]
         chosen, keys = [], set()
-        for i in ranked(q, test_probs[mid], a) if len(q["cand"]) else []:
+        for i in (order_fn or ranked)(q, test_probs[mid], a) if len(q["cand"]) else []:
             sm, key = POOL_SMILES[q["cand"][i]], q["keys"][i]
             if key in keys or sm == "CCO":
                 continue
@@ -820,6 +827,97 @@ if not MEMBERS:
 """)
 
 md("""
+## The crystal dimension
+
+`cod_crystal_features.parquet` holds, for every candidate identity that has a crystal structure in the Crystallography Open Database: the number of COD entries, the cell, the density, the space group and a simulated powder-diffraction pattern in 50 detector bins. A candidate without a COD entry has `in_cod = 0` and empty crystal columns.
+
+A LightGBM LambdaRank model reads, per candidate, the fingerprint score, the ppm error, the rank inside its list and the crystal columns. It is trained on half A of the holdout and measured on half B. Before the final fit a random N(0,1) column is added. Every feature with less gain than that column is removed, and then the column itself. Three numbers are printed for half B: the formula of the previous cell, the same ranker without the crystal columns, and the ranker with them. The difference between the last two is what the crystal dimension adds.
+
+The crystal ranker writes the final `submission.csv` because `USE_CRYSTAL` is on. The earlier file, without crystal features, is kept as `submission_no_crystal.csv`.
+
+A separate test on public MassBank spectra found that crystal features do not improve the prediction of spectrum properties (see `CRYSTAL_TEST.md`). The half-B numbers below show whether they help ranking on this data.
+""")
+code("""
+CRYSTAL = None
+if USE_CRYSTAL:
+    import shutil
+    ctab = pd.read_parquet(CRYSTAL_PATHS[0])
+    CRY_COLS = [c for c in ctab.columns if c not in ("ik14", "cod_id", "crystal_parsed", "n_cod_entries")]
+    cry_vec = {k: np.concatenate([[1.0, n], v]).astype(np.float32)
+               for k, n, v in zip(ctab.ik14, ctab.n_cod_entries, ctab[CRY_COLS].to_numpy(np.float32))}
+    CRY_EMPTY = np.concatenate([[0.0, 0.0], np.full(len(CRY_COLS), np.nan)]).astype(np.float32)
+    BASE_NAMES = ["soft_tanimoto", "ppm", "rank_frac", "list_size", "score_gap_to_top"]
+    CRY_NAMES = ["in_cod", "n_cod_entries"] + CRY_COLS
+
+    def pair_features(q, p):
+        s = soft_tanimoto(p, q["fp"])
+        n = len(s)
+        rank = np.empty(n); rank[np.argsort(-s, kind="stable")] = np.arange(n)
+        base = np.column_stack([s, q["ppm"], rank / max(n, 1), np.full(n, n), s.max() - s]).astype(np.float32)
+        cry = np.vstack([cry_vec.get(k, CRY_EMPTY) for k in q["keys"]])
+        return base, cry
+
+    def fit_ranker(keys, with_crystal):
+        X, y, groups = [], [], []
+        for k in keys:
+            q = HOLD[k]
+            if k not in q["keys"] or len(q["keys"]) < 2:
+                continue
+            base, cry = pair_features(q, hold_ens[k])
+            X.append(np.column_stack([base, cry]) if with_crystal else base)
+            y.append(np.array([kk == k for kk in q["keys"]], np.int32)); groups.append(len(q["keys"]))
+        if len(groups) < 20:
+            raise SystemExit("only %d holdout lists can train the crystal ranker" % len(groups))
+        params = dict(objective="lambdarank", learning_rate=0.05, num_leaves=15, min_data_in_leaf=20, feature_fraction=0.7,
+                      lambda_l2=1.0, lambdarank_truncation_level=25, verbose=-1, num_threads=4, seed=SEED, deterministic=True, force_row_wise=True)
+        X, y = np.vstack(X), np.concatenate(y)
+        # random-probe selection: one N(0,1) column; every feature with less gain than the probe is removed, then the probe
+        probe = np.random.default_rng(SEED).standard_normal(len(y)).astype(np.float32)
+        gain = lgb.train(params, lgb.Dataset(np.column_stack([X, probe]), y, group=groups), 200).feature_importance("gain")
+        keep = np.flatnonzero(gain[:-1] > gain[-1])
+        if len(keep) == 0:
+            keep = np.array([0])
+        return lgb.train(params, lgb.Dataset(X[:, keep], y, group=groups), 200), keep, len(groups)
+
+    def ranker_order(model, keep, with_crystal):
+        def order_fn(q, p, a):
+            base, cry = pair_features(q, p)
+            X = np.column_stack([base, cry]) if with_crystal else base
+            return np.argsort(-model.predict(X[:, keep]), kind="stable")
+        return order_fn
+
+    def mrr25_with(order_fn, keys):
+        rr = []
+        for k in keys:
+            q = HOLD[k]
+            ks = [q["keys"][i] for i in order_fn(q, hold_ens[k], a)[:25]]
+            rr.append(1.0 / (ks.index(k) + 1) if k in ks else 0.0)
+        return float(np.mean(rr))
+
+    m_plain, keep_plain, n_lists = fit_ranker(HALF_A, False)
+    m_cry, keep_cry, _ = fit_ranker(HALF_A, True)
+    names = [(BASE_NAMES + CRY_NAMES)[i] for i in keep_cry]
+    gain = m_cry.feature_importance("gain"); is_cry = keep_cry >= len(BASE_NAMES)
+    covered = float(np.mean([any(k in cry_vec for k in TEST[m]["keys"]) for m in order]))
+    CRYSTAL = dict(
+        table=str(CRYSTAL_PATHS[0]), identities_in_table=int(len(ctab)), training_lists=n_lists,
+        candidates_in_cod_share=round(float(np.mean([k in cry_vec for m in order for k in TEST[m]["keys"]])), 4),
+        test_lists_with_a_cod_candidate=round(covered, 4),
+        half_b_formula=round(mrr25(HOLD, hold_ens, a, HALF_B)[0], 4),
+        half_b_ranker_without_crystal=round(mrr25_with(ranker_order(m_plain, keep_plain, False), HALF_B), 4),
+        half_b_ranker_with_crystal=round(mrr25_with(ranker_order(m_cry, keep_cry, True), HALF_B), 4),
+        crystal_features_kept=[n for n, c in zip(names, is_cry) if c], crystal_features_offered=len(CRY_NAMES),
+        crystal_gain_share=round(float(gain[is_cry].sum() / max(gain.sum(), 1e-12)), 4),
+        top_features=[(n, round(float(v / max(gain.sum(), 1e-12)), 4)) for v, n in sorted(zip(gain, names), reverse=True)[:8]],
+    )
+    print(json.dumps(CRYSTAL, indent=1))
+    shutil.copy(OUT_DIR / "submission.csv", OUT_DIR / "submission_no_crystal.csv")
+    DIGEST = audit_and_write(final_lists(test_ens, a, ranker_order(m_cry, keep_cry, True)), "crystal")
+else:
+    print("USE_CRYSTAL is off; the submission of the last member stands")
+""")
+
+md("""
 ## Receipt
 
 The receipt records the branch, the GPU, the inputs and their row counts, the members, the holdout history and the hash of the file that was written last. It is not a score.
@@ -829,7 +927,7 @@ receipt = dict(
     notebook="v39grok_gpu9h", branch=BRANCH, gpu=GPU_NAME, wall_seconds_used=round(time.time() - T0, 1),
     train_path=str(TRAIN_PATH), test_path=str(TEST_PATH), catalogs=[str(p) for p in CATALOG_PATHS],
     training_spectra=int(len(train_spec)), holdout_identities=len(HOLD), pool=int(len(POOL)),
-    members=MEMBERS, history=HISTORY, submission_sha256=DIGEST,
+    members=MEMBERS, history=HISTORY, crystal=CRYSTAL, submission_sha256=DIGEST,
     note="holdout MRR@25 is a molecule-disjoint development number on training identities, not a leaderboard score",
 )
 (OUT_DIR / "receipt_v39grok_gpu9h.json").write_text(json.dumps(receipt, indent=1))
