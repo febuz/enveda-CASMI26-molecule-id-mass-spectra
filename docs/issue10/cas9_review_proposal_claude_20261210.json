@@ -1,0 +1,170 @@
+{
+ "schema": "cas9_review_proposal_v1",
+ "created_utc": "2026-12-10T22:56:43Z",
+ "author": "claude lane1 (implementer side; not a review)",
+ "request": "Independent (non-Claude) reviewer: verify each entry against the exact bytes and, if correct, add it to docs/issue10/reviewed_source_uses.json with your own evidence line. All listed notebooks were built by Claude sessions, so Claude must not self-certify them (implementer != reviewer).",
+ "entries": [
+  {
+   "path": "experiments/finalists_20261208/kaggle/finalist-1-safe-l2lead/finalist-1-safe-l2lead.ipynb",
+   "sha256": "fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee64e",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/main",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/finalists_20261208/kaggle/v39cm-safe-nol2/v39cm-safe-nol2.ipynb",
+   "sha256": "f65cdff62ac63d6c6287432501bc382b0658c0358a387bcf14dfe4ece024d8df",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/main",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": false
+  },
+  {
+   "path": "experiments/finalists_20261208/kaggle/v39cn-riskon-nol2/v39cn-riskon-nol2.ipynb",
+   "sha256": "1386153a00660cc185175e1baea8121ebd1874ee830b5a0392f15c9064cb1c9c",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/main",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": false
+  },
+  {
+   "path": "experiments/cap0385_l2pc_20261209/kaggle/finalist-1-safe-l2pc/finalist-1-safe-l2pc.ipynb",
+   "sha256": "aebefc8b951b8f706a3500719575eeec5597834773e22986109a6f971dececf5",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/claude/l2pc-20261209",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/cap0385_l2pc_20261209/kaggle/finalist-2-riskon-l2pc/finalist-2-riskon-l2pc.ipynb",
+   "sha256": "8a1c098ea7fc826891dd41460503c310da9368baef7b6e507cb784b4e246d41c",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/claude/l2pc-20261209",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/cap0385_l2pc_20261209/riskon_rc9_10_v1_base.ipynb",
+   "sha256": "81655c4883ef5df3cc4959adab5149d9f1bd79fc954ecf28b20a33721baf98a4",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as (a) source_registry attribution of the UltraMS U-head fold split (\"CAS9 fold-safe identity split\"), (b) datamodel schema/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa kept only if present in feat_idx). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "origin/claude/l2pc-20261209",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/finalists_20261208/kaggle/finalist-1-safe-max/finalist-1-safe-max.ipynb",
+   "sha256": "d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/finalists_20261208/kaggle/finalist-1-safe-popw/finalist-1-safe-popw.ipynb",
+   "sha256": "9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_loo/v39ch-safe-loo-v39ag/v39ch-safe-loo-v39ag.ipynb",
+   "sha256": "240dcf7dc8f3b0c65614750944c7765e46f5ae8aef731d325f66e87824357c3e",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_loo/v39ci-safe-loo-catalogfp/v39ci-safe-loo-catalogfp.ipynb",
+   "sha256": "6f2cfe9f21ddcfe47ad0142b202eefa8fc07fed1f4bc4391739b257c007f624b",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_loo/v39cj-safe-loo-ltims/v39cj-safe-loo-ltims.ipynb",
+   "sha256": "1720eb7b48e5f4970ff5857da16abeeecb3daea7595566f131ee64b513d25cda",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_loo/v39ck-safe-loo-k1000/v39ck-safe-loo-k1000.ipynb",
+   "sha256": "37dea2ad5836e3c8023b1f5a9301656852e41a82e086acbe1e2121faba9294c6",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_loo/v39cl-safe-filter-only/v39cl-safe-filter-only.ipynb",
+   "sha256": "a2496bc72bf8bbcdb658ebdb7767e960370ec5beb472fe8f787f47c174ae6e3b",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_riskon_v2/v39ce-riskon-5mart.ipynb",
+   "sha256": "127ccbc7ca879883c8f8bd2b8d55adb3727b69ebed2fd28fbaa5979d41e5df7c",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_riskon_v3/v39cg-riskon-5mart-cat27zacht.ipynb",
+   "sha256": "aa73a1316b6b453ab56ca6cd60679d4c4e48f96004717eaa3279f7401008dcf9",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_safe_v2/v39cd-safe-5mart.ipynb",
+   "sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/five_mart_20261210/kaggle_safe_v3/v39cf-safe-5mart-cat27zacht.ipynb",
+   "sha256": "7b8a2302e9c316eb1e225783703adea04e279ba30b982e56e5c737856fb255e0",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  },
+  {
+   "path": "experiments/riskon_submission_20261210/kaggle/finalist-2-riskon-l2pc/v39ca-riskon-l2pc-e5lead.ipynb",
+   "sha256": "90619853acafd9b37938d87e741a6a641e21219a40e0a3491b37bb562582de2e",
+   "proposed_role": "reference_or_unaffected_components",
+   "proposed_evidence": "PROPOSED by claude lane1, to be verified by a non-Claude reviewer: CAS9 text occurs only as source_registry attribution of the UltraMS U-head fold split and as datamodel/feature names (m5_cas9_jepa, cas9_bi, cas9_jepa). The encode_spec match is model.encode_spectra of the L2_tims two-tower scorer, not a CAS9 spectrum tower. No CAS9Spec, CAS9 checkpoint load or CAS9 spectral-attention call.",
+   "ref": "claude/tb-531-ours-l2tims-owner-waiver",
+   "cas9spec_present": false,
+   "l2_encode_spectra_present": true
+  }
+ ]
+}

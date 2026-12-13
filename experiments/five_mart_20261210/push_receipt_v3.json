@@ -1,0 +1,13 @@
+{
+ "pushed_utc": "2026-12-10T15:30:25Z",
+ "pushed_from": "node2 /tmp/claude_push_v3 (claude-data disk unavailable), /home/knight2/.local/bin/kaggle 2.2.5",
+ "git_commit": "bc896dea",
+ "kernels": {
+  "develuse/v39cf-safe-5mart-cat27zacht": {"version": 1, "notebook_sha256": "7b8a2302e9c316eb1e225783703adea04e279ba30b982e56e5c737856fb255e0", "base_v2_notebook_sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815"},
+  "develuse/v39cg-riskon-5mart-cat27zacht": {"version": 1, "notebook_sha256": "aa73a1316b6b453ab56ca6cd60679d4c4e48f96004717eaa3279f7401008dcf9", "base_v2_notebook_sha256": "127ccbc7ca879883c8f8bd2b8d55adb3727b69ebed2fd28fbaa5979d41e5df7c"}
+ },
+ "type": "test commit run, CPU, private, no submission",
+ "datasets": "unchanged from push_receipt_v2.json",
+ "acceptance_checks_on_complete": ["status COMPLETE", "runtime <= 8.0 h", "400/400 molecules", "submission_audit v39ag degraded null", "finalize.tail_compose.top1_changed == 0", "finalize.mixture_filter.on true and stage JSON 11a_mixture_filter present", "finalize.tail_compose.cat27zacht_on true; report cat27zacht_molecules / entered_top25"],
+ "prereg": "PREREG_5MART.md amendment 3"
+}

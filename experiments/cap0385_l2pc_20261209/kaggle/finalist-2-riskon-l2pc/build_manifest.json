@@ -1,0 +1,20 @@
+{
+ "builder": "claude",
+ "candidate": "Finalist-2-RiskOn-L2PC",
+ "kernel": "develuse/finalist-2-riskon-l2pc",
+ "notebook_sha256": "8a1c098ea7fc826891dd41460503c310da9368baef7b6e507cb784b4e246d41c",
+ "policy_profile": "RISK_ON_MAX",
+ "enable_gpu": true,
+ "derived_from": {
+  "l2pc_notebook_sha256": "aebefc8b951b8f706a3500719575eeec5597834773e22986109a6f971dececf5",
+  "riskon_v1_sha256": "81655c4883ef5df3cc4959adab5149d9f1bd79fc954ecf28b20a33721baf98a4"
+ },
+ "changes": [
+  "cells 0/1/3/20 from RiskOn-RC9-10 v1 (CFG K2 600, forward_topk 150, vt0 25, tail diversity, OWN_ONLY False)",
+  "rank1_swap_margin_gate 999 (L2 leader as L2Lead)",
+  "everything else = Finalist-1-Safe-L2PC"
+ ],
+ "new_inputs": [],
+ "third_party_datasets": [],
+ "prereg": "experiments/cap0385_l2pc_20261209/PREREG_L2PC.md (RiskOn amendment)"
+}

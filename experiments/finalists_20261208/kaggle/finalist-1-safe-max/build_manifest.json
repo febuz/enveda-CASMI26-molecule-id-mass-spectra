@@ -1,0 +1,43 @@
+{
+ "builder": "claude",
+ "candidate": "Finalist-1-Safe-Max",
+ "cell_count": 26,
+ "code_cells": 13,
+ "enable_gpu": true,
+ "kernel": "develuse/finalist-1-safe-max",
+ "markdown_cells": 13,
+ "notebook_sha256": "d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17",
+ "policy_profile": "SAFE_COMPLIANT",
+ "registry_sha256": "4459e34fc9c5a6591db4f613b19e717698983680746efa128774b2bb9d128a6c",
+ "risk_tier": "CONSERVATIVE_HOST_PERMITTED",
+ "root_causes_addressed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "derived_from": {
+  "kernel": "develuse/finalist-1-safe-060",
+  "version": 3,
+  "notebook_sha256_submitted": "db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607"
+ },
+ "changes": [
+  "PopW: PubChem z(fp)+1.0*z(pop), 0.10 clamp lifted",
+  "A2 no 30k pre-trim",
+  "A4 PubChem without FPNet probs (pop-only)",
+  "A3 quota max(75,K//4)",
+  "A8 CSI prior on all SMILES (--csi-max 0)",
+  "B4 signed ppm timsTOF calibration (session-2 V3 a912b56c)",
+  "label Finalist-1-Safe-Max"
+ ],
+ "prereg": "experiments/finalist_ma_c104_20261209/PREREG_SAFE_POPW.md (Max amendment, before the build run)",
+ "build": {
+  "script": "experiments/finalist_ma_c104_20261209/max_on_safe_v3.py",
+  "receipt": "experiments/finalist_ma_c104_20261209/max_build_receipt.json"
+ }
+}

@@ -1,0 +1,9 @@
+casmi26:
+  target: node2
+  outputs:
+    node2:
+      type: duckdb
+      path: /media/knight2/claude-data/knight1/dbt_casmi26/casmi26.duckdb
+      threads: 8
+      settings:
+        memory_limit: 64GB
