@@ -1,0 +1,234 @@
+{
+ "name": "cat27zacht",
+ "version": 1,
+ "rules_sha256": "f766385fd12645341876a2b3c609b24f9baa920b93ee789be1eae01bc036f3fc",
+ "lambda": 0.5,
+ "wmax": 1.0,
+ "pseudocount_A": 20.0,
+ "n_np_examples": 211,
+ "weights": {
+  "alcohol_polyol": 0.033,
+  "aliphatic_hydrocarbon": -1.0,
+  "amine": -0.3567,
+  "amino_acid": 0.4518,
+  "aromatic_hydrocarbon": -1.0,
+  "carboxylic_acid": -0.4774,
+  "fatty_acyl": -1.0,
+  "flavin_pterin": 1.0,
+  "glycerolipid": -1.0,
+  "glycerophospholipid": -1.0,
+  "halogenated": -0.5373,
+  "inorganic_or_multicomponent": -1.0,
+  "macrolide": 1.0,
+  "monosaccharide": -1.0,
+  "n_heterocycle": -0.0085,
+  "nucleobase": 1.0,
+  "nucleotide": 1.0,
+  "oligosaccharide": -0.2091,
+  "organophosphorus": -1.0,
+  "organosulfur": -0.4729,
+  "other": -0.3094,
+  "peptide": -0.0086,
+  "phenolic": 0.1634,
+  "porphyrin": 1.0,
+  "sphingolipid": -1.0,
+  "steroid": 0.6196,
+  "terpenoid": -0.1427
+ },
+ "weights_sha256": "2f0e5c1ada1a8f57c206dbed657289f36ec7a48ed2b63ce04231bbaa47401128",
+ "source": {
+  "file": "claude-verbeteringen-20261209/experiments/cat27_v2_20261210/results/exclusion_g27.json",
+  "sha256": "5d27b07b054181afac50c3ebf0323100a848b494c33c9e20b9d8e3bb9f1a4f58"
+ },
+ "detail": {
+  "phenolic": {
+   "np_k": 45,
+   "public_share": 0.0641,
+   "p_truth": 0.20035,
+   "q_pool": 0.17016,
+   "w": 0.1634
+  },
+  "steroid": {
+   "np_k": 39,
+   "public_share": 0.0578,
+   "p_truth": 0.17384,
+   "q_pool": 0.09355,
+   "w": 0.6196
+  },
+  "terpenoid": {
+   "np_k": 19,
+   "public_share": 0.0318,
+   "p_truth": 0.085,
+   "q_pool": 0.09805,
+   "w": -0.1427
+  },
+  "alcohol_polyol": {
+   "np_k": 15,
+   "public_share": 0.0318,
+   "p_truth": 0.06769,
+   "q_pool": 0.06549,
+   "w": 0.033
+  },
+  "n_heterocycle": {
+   "np_k": 15,
+   "public_share": 0.1427,
+   "p_truth": 0.07729,
+   "q_pool": 0.07795,
+   "w": -0.0085
+  },
+  "oligosaccharide": {
+   "np_k": 10,
+   "public_share": 0.0246,
+   "p_truth": 0.04542,
+   "q_pool": 0.05598,
+   "w": -0.2091
+  },
+  "other": {
+   "np_k": 9,
+   "public_share": 0.0353,
+   "p_truth": 0.04202,
+   "q_pool": 0.05725,
+   "w": -0.3094
+  },
+  "peptide": {
+   "np_k": 9,
+   "public_share": 0.0563,
+   "p_truth": 0.04384,
+   "q_pool": 0.04421,
+   "w": -0.0086
+  },
+  "halogenated": {
+   "np_k": 8,
+   "public_share": 0.1815,
+   "p_truth": 0.05035,
+   "q_pool": 0.08616,
+   "w": -0.5373
+  },
+  "macrolide": {
+   "np_k": 7,
+   "public_share": 0.0036,
+   "p_truth": 0.03061,
+   "q_pool": 0.00737,
+   "w": 1.0
+  },
+  "nucleobase": {
+   "np_k": 7,
+   "public_share": 0.0251,
+   "p_truth": 0.03248,
+   "q_pool": 0.00941,
+   "w": 1.0
+  },
+  "amino_acid": {
+   "np_k": 6,
+   "public_share": 0.0518,
+   "p_truth": 0.03046,
+   "q_pool": 0.01939,
+   "w": 0.4518
+  },
+  "amine": {
+   "np_k": 5,
+   "public_share": 0.0325,
+   "p_truth": 0.02446,
+   "q_pool": 0.03494,
+   "w": -0.3567
+  },
+  "carboxylic_acid": {
+   "np_k": 5,
+   "public_share": 0.0291,
+   "p_truth": 0.02416,
+   "q_pool": 0.03895,
+   "w": -0.4774
+  },
+  "organosulfur": {
+   "np_k": 5,
+   "public_share": 0.1185,
+   "p_truth": 0.0319,
+   "q_pool": 0.05119,
+   "w": -0.4729
+  },
+  "nucleotide": {
+   "np_k": 3,
+   "public_share": 0.0044,
+   "p_truth": 0.01337,
+   "q_pool": 0.00417,
+   "w": 1.0
+  },
+  "glycerolipid": {
+   "np_k": 2,
+   "public_share": 0.0314,
+   "p_truth": 0.01138,
+   "q_pool": 0.03384,
+   "w": -1.0
+  },
+  "flavin_pterin": {
+   "np_k": 1,
+   "public_share": 0.0001,
+   "p_truth": 0.00434,
+   "q_pool": 0.00011,
+   "w": 1.0
+  },
+  "porphyrin": {
+   "np_k": 1,
+   "public_share": 0.0005,
+   "p_truth": 0.00437,
+   "q_pool": 0.00061,
+   "w": 1.0
+  },
+  "aliphatic_hydrocarbon": {
+   "np_k": 0,
+   "public_share": 0.0001,
+   "p_truth": 1e-05,
+   "q_pool": 0.00083,
+   "w": -1.0
+  },
+  "aromatic_hydrocarbon": {
+   "np_k": 0,
+   "public_share": 0.0,
+   "p_truth": 1e-05,
+   "q_pool": 0.00017,
+   "w": -1.0
+  },
+  "fatty_acyl": {
+   "np_k": 0,
+   "public_share": 0.0184,
+   "p_truth": 0.00159,
+   "q_pool": 0.00849,
+   "w": -1.0
+  },
+  "glycerophospholipid": {
+   "np_k": 0,
+   "public_share": 0.0365,
+   "p_truth": 0.00316,
+   "q_pool": 0.02742,
+   "w": -1.0
+  },
+  "inorganic_or_multicomponent": {
+   "np_k": 0,
+   "public_share": 0.0002,
+   "p_truth": 2e-05,
+   "q_pool": 0.0,
+   "w": -1.0
+  },
+  "monosaccharide": {
+   "np_k": 0,
+   "public_share": 0.0012,
+   "p_truth": 0.0001,
+   "q_pool": 0.0023,
+   "w": -1.0
+  },
+  "organophosphorus": {
+   "np_k": 0,
+   "public_share": 0.007,
+   "p_truth": 0.00061,
+   "q_pool": 0.00571,
+   "w": -1.0
+  },
+  "sphingolipid": {
+   "np_k": 0,
+   "public_share": 0.0137,
+   "p_truth": 0.00119,
+   "q_pool": 0.0063,
+   "w": -1.0
+  }
+ }
+}
