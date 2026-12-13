@@ -10,7 +10,7 @@ hoofdstuk 85 nog uitstelde. Per-teamnamen en publicatierijen staan alleen in de 
 
 * **Klassement**: Kaggle-API, 7.300 teams, gesorteerd op score (ex aequo op inzendingstijdpad).
 * **Publicatiekoppeling**: naamovereenkomst. Van de 7.300 teamnamen voldoen 2.931 (38,6%) aan het patroon van een
-  echte persoonsnaam (2-4 titelwoorden, geen cijfers of wedstrijd-jargon). Voor elke unieke naam (2.924) is een
+  echte persoonsnaam (2-4 titelwoorden, geen cijfers of wedstrijd-jargon). Voor 2.903 van de 2.924 unieke namen is een
   openbare bibliometriedatabase geraadpleegd. **Dit is en blijft een inferentie**: een naamovereenkomst is geen
   identiteitsbewijs; homoniemen bestaan.
   * OpenAlex (auteurprofielen: werktelling, h-index, affiliatie) viel na 57 namen stil: het anonieme dagbudget van
@@ -73,21 +73,22 @@ ligt binnen 0,040 van het plateau.
 ## 5. De publicatiekoppeling (naamovereenkomst)
 
 Van de 7.300 teamnamen voldoen 2.931 aan het patroon van een echte persoonsnaam (2.924 uniek). Daarvan zijn er
-2.761 bevraagd in een openbare bibliometriedatabase; 1.400 (50,7%) heeft minstens één werk waarvan de auteurslijst
-exact de naamtokens bevat (of achternaam + initialen). Per band:
+2.903 unieke namen bevraagd in een openbare bibliometriedatabase; 1.473 (50,7%) heeft minstens één werk waarvan de
+auteurslijst exact de naamtokens bevat (of achternaam + initialen). Dat betreft 1.479 teams, want enkele namen staan
+op meer dan één team. Per band (teams met een bevraagde naam):
 
 | band | bevraagde namen | met publicaties | aandeel |
 |---|---|---|---|
 | G1 (1-10) | 3 | 0 | 0% |
 | G2 (11-100) | 28 | 10 | 35,7% |
-| G3 (101-500) | 115 | 61 | 53,0% |
-| G4 (501-1.437) | 291 | 153 | 52,6% |
-| G5 (1.438-2.000) | 215 | 115 | 53,5% |
-| G6 (2.001+) | 2.109 | 1.061 | 50,3% |
+| G3 (101-500) | 125 | 66 | 52,8% |
+| G4 (501-1.437) | 299 | 156 | 52,2% |
+| G5 (1.438-2.000) | 227 | 121 | 53,3% |
+| G6 (2.001+) | 2.229 | 1.126 | 50,5% |
 
 Drie lezingen. **Eén**: de kop draait volledig onder pseudoniemen — van de tien toplagen zijn er maar drie onder
 een plausibele naam en geen daarvan matcht een werk; dat bevestigt hoofdstuk 85 ("de top publiceert niets").
-**Twee**: binnen de bij naam bekende populatie is het aandeel academisch actieven opvallend vlak (50-54%) over
+**Twee**: binnen de bij naam bekende populatie is het aandeel academisch actieven opvallend vlak (50-53%) over
 alle banden — een publicatieverledum voorspelt de rangband dus vrijwel niet. **Drie**: de gematchte productie is
 bescheiden (mediaan 6 werken per naam, p90 20; de 39 OpenAlex-profielen die vóór het IP-budget binnenkwamen:
 mediaan 9 werken, h-index mediaan 2, maximum h 57).
@@ -95,7 +96,7 @@ mediaan 9 werken, h-index mediaan 2, maximum h 57).
 Beperkingen, allemaal gerapporteerd en niet te verhelpen vóór de deadline: het is en blijft een naam-inferentie
 (homoniemen tellen mee, vooral bij voorkomende namen); alleen soloteams onder een echte naam zijn bevraagd
 (ledenverrijking via Meta Kaggle is voor dit account geblokkeerd, 403); Crossref heeft geen auteurprofielen
-(geen h-index per naam); 163 namen zijn door API-throttling nog niet bevraagd (hervatbaar logboek).
+(geen h-index per naam); 21 namen zijn door API-throttling niet bevraagd (hervatbaar logboek); zij wegen niet mee in de totalen.
 
 ## 6. Bestanden (privé, `~/outputs/CASMI26/spelers_6000_20261212/`)
 
