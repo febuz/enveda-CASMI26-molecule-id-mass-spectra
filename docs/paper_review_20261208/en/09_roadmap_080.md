@@ -4,7 +4,7 @@
 
 Claim C15. MRR@25 of 0.80 is an ambition. This review derives no theoretical ceiling and predicts no date for reaching it. The earlier historical score table contained versions without receipts rechecked per row and causally attributed jumps to modules. It is therefore not republished as a completely verified chronology. Historical records remain in their original files; a current score table requires each row to link to an exact notebook version, source hash and official score receipt.
 
-The reported historical Track-A range around 0.383-0.385 motivates investigation; it is not a measurement of the new architecture. This paper likewise publishes no current leader score without fresh verification. The question is which measurable failures between generation and final ranking must disappear to make 0.80 possible.
+The reported historical Track-A range around 0.383-0.385 motivates investigation; it is not a measurement of the new architecture. The final chapter records the verified submission snapshot for the project account. The question is which measurable failures between generation and final ranking must disappear to make 0.80 possible.
 
 ## 9.2 Exact decomposition
 
@@ -69,7 +69,7 @@ def rmse(errors):
     return sqrt(mean(value ** 2 for value in values)) if values else None
 ```
 
-[Runnable notebook with all cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Lineage and 45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json) · [Metric fields and scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
+[Runnable notebook with all cases](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/CASMI26_code_review.ipynb) · [Lineage and 45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json) · [Metric fields and scope](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L806-L850)
 
 | Class | In pool | Mass MRR | Mass RMSE | E0 MRR | E0 RMSE | E1U MRR | E1U RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

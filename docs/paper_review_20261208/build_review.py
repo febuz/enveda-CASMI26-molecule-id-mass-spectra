@@ -56,7 +56,7 @@ def markup(line):
     return re.sub(r'`([^`]+)`', r'<font name="Courier" size="8.6">\1</font>', ''.join(formatted))
 
 files = {lang: sorted((ROOT / lang).glob('*.md')) for lang in ('nl', 'en')}
-assert len(files['nl']) == len(files['en']) == 11
+assert len(files['nl']) == len(files['en']) == 12
 report = {'chapters': [], 'automated_checks': 'PASS',
           'semantic_review': 'Authored paired revision compared by reviewer; structural checks are not a semantic proof.',
           'visual_review': 'PENDING separate page inspection', 'pdfs': {}}
@@ -99,6 +99,42 @@ for nl, en in zip(files['nl'], files['en']):
         'en_sha256': hashlib.sha256(right.encode()).hexdigest(),
         'nl_words': len(left.split()), 'en_words': len(right.split()),
         'code_excerpt_parity': 'PASS', 'source_links': len(left_links)})
+
+
+evidence_path = ROOT / 'evidence_snapshot_20261210.json'
+evidence = json.loads(evidence_path.read_text())
+for lang, chapters in files.items():
+    current = next(path for path in chapters if path.name.startswith('12_')).read_text()
+    for official in evidence['official_selected']:
+        assert official['status'] == 'COMPLETE' and official['public_score'] is not None
+        score = official['public_score'].replace('.', ',') if lang == 'nl' else official['public_score']
+        if official['ref'] == '59513718':
+            historic = next(path for path in chapters if path.name.startswith('06_')).read_text()
+            assert all(value in historic for value in (official['ref'], score))
+        else:
+            row = f"| {official['label']} | {official['ref']} | {score} |"
+            assert row in current, (lang, official['ref'], 'official score row')
+    l2 = evidence['l2_fixed_pool']['summary']['all']
+    for model in ('e5', 'l2', 'e5_top1_l2_tail'):
+        value = f"{l2['models'][model]['mrr25']:.5f}"
+        assert (value.replace('.', ',') if lang == 'nl' else value) in current
+
+cat27 = evidence['cat27']
+assert round(100 * cat27['unique_link'] / cat27['all_cases'], 2) == 2.15
+assert round(100 * cat27['correct_unique_link_from_source_report'] / cat27['all_cases'], 2) == 1.72
+assert round(100 * cat27['correct_unique_link_from_source_report'] / cat27['unique_link'], 1) == 79.8
+case_counts = evidence['old500_counts']
+assert sum(case_counts['cohort'].values()) == sum(case_counts['classes'].values()) == case_counts['unique_metric_keys'] == 500
+assert case_counts['protected_holdout_cases'] == 0
+alpha = evidence['alphafill_455']
+assert alpha['E0_pool_recall_n'] + alpha['E0_missing'] == alpha['cases'] == 455
+assert alpha['E0_pool_recall_n'] == alpha['E0_union_AlphaFill_mass_recall_n']
+assert alpha['AlphaFill_stereo_only_addition'] == alpha['AlphaFill_correct_new_E0_key'] == 0
+report['current_evidence'] = {
+    'snapshot_sha256': hashlib.sha256(evidence_path.read_bytes()).hexdigest(),
+    'official_rows_checked': len(evidence['official_selected']),
+    'registered_case_counts_and_cat27_denominators': 'PASS',
+}
 
 roadmap_nl = next(path for path in files['nl'] if path.name.startswith('09_')).read_text()
 roadmap_en = next(path for path in files['en'] if path.name.startswith('09_')).read_text()
@@ -181,8 +217,8 @@ report['case_review'] = {
 
 for lang in ('nl', 'en'):
     title = 'CASMI26: kritische paperreview' if lang == 'nl' else 'CASMI26: critical paper review'
-    subtitle = ('Elf hoofdstukken | 8 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
-                else 'Eleven chapters | 8 December 2026 | Research target 0.80')
+    subtitle = ('Twaalf hoofdstukken | 10 december 2026 | Onderzoeksdoel 0,80' if lang == 'nl'
+                else 'Twelve chapters | 10 December 2026 | Research target 0.80')
     scope = ('De hoofdstukken koppelen meting, kandidaatdekking en rangschikking aan broncode, datamodel en bewijs. Het bijbehorende notebook rekent 45 gelabelde DEV-cases door en beoordeelt het concept per codeblok.' if lang == 'nl'
              else 'The chapters connect measurement, candidate coverage and ranking to source code, the data model and evidence. The companion notebook works through 45 labelled DEV cases and reviews the draft code block by block.')
     full_text = '# ' + title + '\n\n' + subtitle + '\n\n' + scope + '\n\n' + '\n\n'.join(p.read_text() for p in files[lang])
@@ -248,7 +284,7 @@ for lang in ('nl', 'en'):
     reader = PdfReader(str(pdf))
     extracted = '\n'.join(page.extract_text() or '' for page in reader.pages)
     assert '\ufffd' not in extracted
-    for claim in [f'C{i:02}' for i in range(1, 26)]:
+    for claim in [f'C{i:02}' for i in range(1, 33)]:
         assert claim in extracted, (lang, claim)
     expected_links = {url for _, url in LINK.findall(full_text)}
     actual_links = {action['/URI'] for page in reader.pages for annotation in page.get('/Annots', [])

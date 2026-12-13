@@ -74,7 +74,7 @@ def join_lines(lines):
 
 files = sorted((ROOT / 'yue').glob('*.md'))
 english = sorted((ROOT / 'en').glob('*.md'))
-assert len(files) == len(english) == 11, (len(files), len(english))
+assert len(files) == len(english) == 12, (len(files), len(english))
 report = {'source_language': 'en', 'chapters': [], 'automated_checks': 'PASS',
           'semantic_review': 'Translation of the English edition; structural checks are not a semantic proof.'}
 for path, source in zip(files, english):
@@ -90,7 +90,7 @@ for path, source in zip(files, english):
         'en_sha256': hashlib.sha256(source.read_bytes()).hexdigest(), 'parity_with_en': 'PASS'})
 
 title = 'CASMI26：批判性論文評審（粵語版）'
-subtitle = '十一章 | 2026 年 12 月 8 日 | 研究目標 0.80'
+subtitle = '十二章 | 2026 年 12 月 10 日 | 研究目標 0.80'
 scope = ('各章將量度、候選覆蓋同排名，連返原始碼、數據模型同證據。配套嘅 notebook 逐個計算 45 個有標籤嘅 DEV 個案，'
          '並且逐個代碼塊評審初稿。呢個粵語版譯自英文版；如有出入，以英文版為準。')
 full_text = '# ' + title + '\n\n' + subtitle + '\n\n' + scope + '\n\n' + '\n\n'.join(p.read_text() for p in files)
@@ -149,7 +149,7 @@ SimpleDocTemplate(str(pdf), pagesize=A4, rightMargin=48, leftMargin=48, topMargi
 reader = PdfReader(str(pdf))
 extracted = '\n'.join(page.extract_text() or '' for page in reader.pages)
 assert '�' not in extracted
-for claim in [f'C{i:02}' for i in range(1, 26)]:
+for claim in [f'C{i:02}' for i in range(1, 33)]:
     assert claim in extracted, claim
 expected_links = {url for _, url in LINK.findall(full_text)}
 actual_links = {action['/URI'] for page in reader.pages for annotation in page.get('/Annots', [])

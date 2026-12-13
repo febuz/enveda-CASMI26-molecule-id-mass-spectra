@@ -4,7 +4,7 @@
 
 Claim C11. The ten earlier root-cause items are code observations and research hypotheses, not a causal decomposition of the leaderboard gap. The historical scorer contains an unscaled popularity term; truncating before additional scoring may discard candidates; early metric deduplication may discard full-structure variants; a BIO5 anchor based on its own leading candidates may reinforce errors. These are concrete mechanisms to test. Their joint existence does not establish how many official points each mechanism costs.
 
-The current finalist proposals also face startup, export and integration problems. An improved CFG source representation addresses the JSON/Python confusion but requires a clean-process test. Late CTX binding does not fix the first cutoff. Existing score hooks do not establish full model inference. Tolerance for missing mandatory features remains inconsistent with the intended fail-fast contract. These are functional defects to fix before attributing performance, rather than questions for future model research.
+The finalist drafts reviewed on day one also showed startup, export and integration problems. The completed versions are documented in the final chapter. An improved CFG source representation addresses the JSON/Python confusion but requires a clean-process test. Late CTX binding does not fix the first cutoff. Existing score hooks do not establish full model inference. Tolerance for missing mandatory features remains inconsistent with the intended fail-fast contract. These are functional defects to fix before attributing performance, rather than questions for future model research.
 
 ## 6.2 Comparing public notebooks
 
@@ -18,7 +18,7 @@ The first table records, per labelled molecule, which source first inserts the t
 
 Compare Safe and Risk-On initially with identical ranker, weights, margins and tie-breaks. Change only the source set and measure differences in raw union, selected pool and official metric on the same labelled panel. Then vary ranking separately. This establishes whether a second finalist adds complementary candidates or merely different tuning.
 
-An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Accepted submission 59513718 is an execution fact, while this review did not refresh its public score. New finalists do not inherit the historical V39ac score.
+An independent error analysis also reports negative outcomes. The historical MassGuard execution changed no visible top-25 lists; this does not establish a quality gain. Submission 59513718 subsequently returned public MRR@25 of 0.527, equal to TB-base at displayed precision. New finalists do not inherit the historical V39ac score.
 
 ## 6.4 Where does the correct candidate disappear?
 
@@ -32,4 +32,4 @@ The collector compares the stored upstream panel with the prepared pool. Its lab
             raise ValueError("A case does not reconcile to raw-panel membership and metric labels")
 ```
 
-[Panel construction and source flags](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels and relationships](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Candidate provenance](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/main/docs/paper_review_20261208/case_evidence.json)
+[Panel construction and source flags](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/f32ced29906513d554cc509be0b3c1d1dbc2d7cc/archive/2026-12-05/experiments/audit_20261119/harness_t9.py#L323-L431) · [Labels and relationships](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L1069-L1114) · [Candidate provenance](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/37d7dc3d8edb55ce71f793e14b61cd3b1d54da8a/experiments/data_model_v1_20261207/PHYSICAL_TABLES.rst#L148-L182) · [45 case records](https://github.com/febuz/enveda-CASMI26-molecule-id-mass-spectra/blob/0931bf8fef157d9df4c3a8294ee2936ac0f17a08/docs/paper_review_20261208/case_evidence.json)

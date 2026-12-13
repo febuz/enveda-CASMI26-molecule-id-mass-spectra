@@ -1,11 +1,15 @@
 # Actuele modellen en officieel bewijs
 
-Peildatum van deze herziening: 2026-12-03T10:50:43.368057+00:00.
+Peildatum van deze herziening: 2026-12-10T19:09:01.896574+00:00 (geauthenticeerde Kaggle-uitlezing).
 
 Deze tabel bevat officiële publieke MRR@25. De score is geen top1-percentage. Een lege score blijft onbekend; zij wordt niet door nul of door een ontwikkelverwachting vervangen.
 
 | Model | Publieke MRR@25 | Status | Officiële referentie |
 |---|---:|---|---|
+| Safe — V39cb-Safe-PopW | 0,385 | COMPLETE | 59636882 |
+| RiskOn — Finalist-2-RiskOn-RC9-10 | 0,377 | COMPLETE | 59576145 |
+| Safe — Finalist-1-Safe-L2Lead | 0,179 | COMPLETE | 59597225 |
+| Track B — TB-531-fix-extlib | 0,531 | COMPLETE | 59546601 |
 | V26e | 0,381 | COMPLETE | 59042373 |
 | V33a | 0,385 | COMPLETE | 59219019 |
 | V34a | 0,379 | COMPLETE | 59218818 |
@@ -16,10 +20,10 @@ Deze tabel bevat officiële publieke MRR@25. De score is geen top1-percentage. E
 | V39a | 0,380 | COMPLETE | 59266448 |
 | V39b | 0,377 | COMPLETE | 59266468 |
 | V39c | 0,379 | COMPLETE | 59269170 |
-| V39e | Nog geen score | PENDING | 59294620 |
-| V39f | Nog geen score | PENDING | 59294690 |
+| V39e | 0,354 | COMPLETE | 59294620 |
+| V39f | 0,353 | COMPLETE | 59294690 |
 
-Het hoogste bevestigde resultaat is V33a met 0,385. De volledige officiële uitlezing is gehasht in het herzieningsverslag. Deze selectie geeft recente referenties; de historische meetreeks blijft in hoofdstuk 49 beschreven.
+V33a en de genoemde Safe-versie delen 0,385. De hoogste publieke score in deze accountuitlezing is 0,531 voor Track B, dat een gecrediteerde openbare pijplijn reproduceert. De tabel scheidt die route van onze eigen Safe- en RiskOn-recepten. De volledige uitlezing staat in `metadata/official_scores.json`. Hoofdstuk 49 blijft de historische meetreeks beschrijven.
 
 Sinds 2 december vereist een volgend modelhoofdnummer eerst een officiële scoregrens: de V39-reeks moet minimaal 0,390 halen voordat V40 is toegestaan. Voorspellingen, DEV-resultaten en PENDING-inzendingen ontgrendelen dat nummer niet. Technische slugs die eerder een te hoog nummer kregen blijven herkenningscodes; een modelalias legt de bedoelde versie vast.
 

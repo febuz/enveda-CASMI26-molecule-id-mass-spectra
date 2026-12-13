@@ -10,8 +10,8 @@
         "C02",
         "C03"
       ],
-      "yue_sha256": "0dee00633b2d56997dc3fe4fa1c1a982acdc7c6de809831d7f500962b83ff7c4",
-      "en_sha256": "318d6b0d2c9201f99345b6da3005c9153611b02a23a537604163aae0a9364ca4",
+      "yue_sha256": "f6590cf9ad9ac31fdcd8723988bc417a7a8d003cb7e53c43738babe105a958ab",
+      "en_sha256": "c932847b59441c49d5cd434dfb94dd4150b264d6ab4a7c5fb9c1f76b2139ea03",
       "parity_with_en": "PASS"
     },
     {
@@ -34,8 +34,8 @@
         "C06",
         "C07"
       ],
-      "yue_sha256": "207d3170a764dcf7f4dd1aba010c182a53f10fb1be0ac3f391a0be9a436eb4bb",
-      "en_sha256": "a6796e95efec381739ac1b55142fb7a495ae262f4cc57b55579fc3621b05c8b4",
+      "yue_sha256": "988be1d89e84de822423edfcf436d3ea6629d648259d3ef89966e7a543af2cdc",
+      "en_sha256": "4c68218b3299185a5757328a6071fee01bb6a675dc45c46ad7f31146fcdacac8",
       "parity_with_en": "PASS"
     },
     {
@@ -68,8 +68,8 @@
       "claims": [
         "C11"
       ],
-      "yue_sha256": "3a8be2daf711e899363563139c694ca5038765aa7596b5ccd70b67e16e2b3a90",
-      "en_sha256": "4bfe43d5d428c3874039350c19ad4022a0de49c9b4ff5decc40fec3359aa9786",
+      "yue_sha256": "c66d0d013c7a3fb9677ffb932e808594f8a58670862070f214f7ce02b38b599f",
+      "en_sha256": "d3af60bc43217491921ee9d95f94ea109e5a5a1ed618a07dbb304a5a4383f191",
       "parity_with_en": "PASS"
     },
     {
@@ -79,8 +79,8 @@
       "claims": [
         "C12"
       ],
-      "yue_sha256": "71f3b8045c00f42a9cfde55404833fd4bd3db659d5a631459b54c3f143e7fe90",
-      "en_sha256": "f7369a1c95d93f9a9ef56a0dd29e10349ba092e48523fcf781c3099e4739904c",
+      "yue_sha256": "4c431a93e250afd9020519925bd6083b2a55f40a09cab9ff99e76a0a7ffceed2",
+      "en_sha256": "44dcbf0c2a27738ce9470947a36357fdf5c10e2e91944b3e970406cb797cdc8d",
       "parity_with_en": "PASS"
     },
     {
@@ -104,8 +104,8 @@
         "C16",
         "C17"
       ],
-      "yue_sha256": "ba7c2c4f56fd2de34b44b828e04558184ffbb3e329e92edda0b080a42bcc54fb",
-      "en_sha256": "7f3084db0704f8eae2f7de9d88ea9f0cd6999d4bb1e21dec585838dd81678441",
+      "yue_sha256": "f3f8e2da05a21413641e42517741c0f647884cffc9d40d65e663db651dcc657d",
+      "en_sha256": "49f69356f913342fff92ea8bc5f1751675e2f1c04ec0cfbd0b4a3b27ac307bad",
       "parity_with_en": "PASS"
     },
     {
@@ -119,8 +119,8 @@
         "C21",
         "C22"
       ],
-      "yue_sha256": "d881f06a76eb591de495dc334498b992278e5d3870a770f1c6a402f9884e402b",
-      "en_sha256": "d1b5a84979d52b04cb739f3688bc2bf395100890c7d4f5f31e2f0cda53bce48d",
+      "yue_sha256": "35bdb0e87848a9158224ada005091ef6b570bbafd4ed09b99b3a60ca09db908d",
+      "en_sha256": "ce9bb1ec724223b0897d7a5cc246586101edece5d23495e1530dcfc2c3062746",
       "parity_with_en": "PASS"
     },
     {
@@ -132,8 +132,25 @@
         "C24",
         "C25"
       ],
-      "yue_sha256": "07fb68564a144e7e45dfa230e7f81a1ed0194edbf5268c1269f723075530d25d",
-      "en_sha256": "e7b53cf3c56706914096591b34e4d8e5012ef1f5cb79eaace080043734f13730",
+      "yue_sha256": "210e14bcf6f39b103226b235bcc0a995a3a180fe1eb369d72d951945758b84ca",
+      "en_sha256": "5f7d2b4242f24010d300f631d3cbb0e761c80176ac6a8762bb38e4a281dad2e8",
+      "parity_with_en": "PASS"
+    },
+    {
+      "chapter": 12,
+      "yue": "yue/12_current_evidence.md",
+      "en": "en/12_current_evidence.md",
+      "claims": [
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32"
+      ],
+      "yue_sha256": "0ee525bf861b40fe0ddbfd3e913251f17272497b1b7353757b244b1b1ed16165",
+      "en_sha256": "f29db54b2fefd9e56f615b289f3bed18cde3886d72a5c83029dea166f5eef5fd",
       "parity_with_en": "PASS"
     }
   ],
@@ -141,10 +158,15 @@
   "semantic_review": "Translation of the English edition; structural checks are not a semantic proof.",
   "pdf": {
     "path": "output/pdf/CASMI26_review_YUE.pdf",
-    "pages": 21,
-    "sha256": "733f4ce93aac6305efe8b6197fe9b879164b40ca9d0771d3d2e3f8b1519a6852",
+    "pages": 23,
+    "sha256": "137fabdba782f1009874f880917e7a12b5cf0fe6d70f5e941264cf877e8cafbd",
     "text_extraction": "PASS",
-    "distinct_clickable_source_links": 60,
-    "bytes": 515412
+    "distinct_clickable_source_links": 65,
+    "bytes": 536044
+  },
+  "visual_review": "PASS: rendered all pages to review pagination and tables. Inspected new score table, technical code and Cantonese text at larger scale.",
+  "repository_source_links": {
+    "distinct": 39,
+    "blob_and_line_anchor_checks": "PASS"
   }
 }

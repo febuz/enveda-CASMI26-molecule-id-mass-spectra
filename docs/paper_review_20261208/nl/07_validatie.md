@@ -14,7 +14,7 @@ Rapporteer per operationele conditie aantallen en ontbrekende labels. Onbekende 
 
 ## 7.3 Status van de finalisten
 
-De namen Finalist-1-Safe-060 en Finalist-2-RiskOn-RC9-10 benoemen voorgestelde uitvoerprofielen. Hun namen en 24 cellen bewijzen geen score boven 0,60. De eerder gedrukte korte notebookhashes zijn niet hergebruikt: een rebuild verandert de relevante bytes. Het finale manifest moet de daadwerkelijk ingediende volledige hashes bevatten.
+De namen Finalist-1-Safe-060 en Finalist-2-RiskOn-RC9-10 benoemen uitvoerprofielen. Het laatste hoofdstuk geeft de daarna behaalde officiële scores. Hun namen en 24 cellen bewijzen geen score boven 0,60. De eerder gedrukte korte notebookhashes zijn niet hergebruikt: een rebuild verandert de relevante bytes. Het finale manifest moet de daadwerkelijk ingediende volledige hashes bevatten.
 
 De eerdere V39bc-uitvoering liep tegen de CatBoost-querylimiet aan; 1.136 kandidaten overschreden de grens van 1.023. Een aangepaste fallback of herstart is een nieuwe run en erft geen succesvolle uitvoering. Historische voortgangstabellen met RUNNING worden daarom niet als actuele resultaten overgenomen. De paneluitkomsten blijven gerapporteerde DEV-metingen met de in hoofdstuk 5 genoemde beperkingen.
 

@@ -1,6 +1,6 @@
 # Summary
 
-This monograph studies how tandem mass spectra can be converted into a short ranked list of molecular structures, and which improvements survive transfer beyond development data. Its organizing distinction is between candidate availability, conditional ranking quality and operational feasibility. The highest confirmed public MRR@25 in the evidence snapshot used for this revision is 0.385, achieved by V33a. Development gains from separate model components cannot be assumed to add up. The next research stage therefore tests complementary spectral evidence and formula-constrained generation under a common evaluation contract.
+This monograph studies how tandem mass spectra can be converted into a short ranked list of molecular structures, and which improvements survive transfer beyond development data. Its organizing distinction is between candidate availability, conditional ranking quality and operational feasibility. The 10 December 2026 Kaggle readback records 0.385 for Safe-PopW (59636882), 0.377 for RiskOn-RC9-10 (59576145), and 0.531 for the credited Track B reproduction (59546601). V33a had already reached 0.385 on the project-developed line. Development gains from separate model components cannot be assumed to add up. The next research stage therefore tests complementary spectral evidence and formula-constrained generation under a common evaluation contract.
 
 ## Problem and inference chain
 

@@ -137,7 +137,7 @@ Codex 喺 node2 CPU 上運行呢個診斷，只用已量度嘅前體離子 m/z�
 
 ## 11.8 Antigravity 決賽方案同下一步
 
-Antigravity 用同一套共用代碼庫構建咗兩個決賽方案：Finalist-1-Safe-060 只用主辦方容許嘅來源同自己嘅神經 ensemble，Finalist-2-RiskOn-RC9-10 額外使用外部 checkpoint 同 vt0。兩個都未有排行榜 (leaderboard) 分數。Finalist-1 第一次喺 Kaggle 嘅執行 (v1) 喺階段 3、218 s 之後停咗：一個冇用過嘅頂層 import (shadow_prune_cascade) 經 catboost 載入咗 pandas，ZeroPandas 守門檢查 (guard) 將佢攔截。階段 0 至 2 成功。Finalist-2 仲未喺 Kaggle 啟動。
+Antigravity 用同一套共用代碼庫構建咗兩個決賽方案：Finalist-1-Safe-060 只用主辦方容許嘅來源同自己嘅神經 ensemble，Finalist-2-RiskOn-RC9-10 額外使用外部 checkpoint 同 vt0。喺嗰次個案評審嘅截點，兩個都未有排行榜 (leaderboard) 分數。之後嘅正式結果見最後一章。Finalist-1 第一次喺 Kaggle 嘅執行 (v1) 喺階段 3、218 s 之後停咗：一個冇用過嘅頂層 import (shadow_prune_cascade) 經 catboost 載入咗 pandas，ZeroPandas 守門檢查 (guard) 將佢攔截。階段 0 至 2 成功。Finalist-2 當時仲未喺 Kaggle 啟動。
 
 Antigravity 嘅本地 v2 只喺階段 8 先載入嗰個模組，而且只喺嗰個階段有權重時先載入。佢亦加入咗 L2_tims 階段 8b、一個 timsTOF 漂移校正，以及跨譜庫同逆向剝離嘅共識。根據 Antigravity，漂移校正令 FRESHDEV 上命中結果嘅 m/z RMSE 降低 22.5 %；呢點喺此處未經驗證。對 12 月 8 日 21:46 UTC 重建嘅本地 notebook 做嘅初步審閱，冇發現使用標籤、冇將 0.5·dmax 當作熵、冇 pop 阻尼，亦冇 N1。已量度嘅 C104 排名模型仲未包括喺內：呢啲 notebook 用嘅係手動設定、未量度嘅守門檢查 (guard)。
 

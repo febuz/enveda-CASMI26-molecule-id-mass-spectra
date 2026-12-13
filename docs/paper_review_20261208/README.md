@@ -1,4 +1,4 @@
-# CASMI26 paper review: paired Dutch and English edition
+# CASMI26 paper review in Dutch, English and Cantonese
 
 This is a critical revision of the original nine-chapter draft in Gemini's
 `paper_v2_20261208` directory. It preserves that uncommitted source manuscript;
@@ -18,7 +18,7 @@ against its English source with `check_yue.py` (sections, claims, the
 identical code excerpt, links, numeric parity, references and table shapes)
 and checks glyph coverage; `YUE_GLOSSARY.md` holds the translation brief.
 
-All eleven chapters now include a worked code excerpt with links to the physical
+All twelve chapters include a worked code excerpt with links to the physical
 v1 tables, pinned source and available evidence. The single companion
 [review notebook](CASMI26_code_review.ipynb) includes the executed outputs.
 It explains all 60 cells in the pinned draft and works through 15 existing
@@ -29,6 +29,21 @@ The [Alexander review on node2](ALEXANDER_REVIEW_20261208.md) verifies
 the four absent metric identities and the paired E0/E1U rank changes
 against the same case evidence. It links the review receipts and the
 resulting held-out test design.
+
+## Internal revision of 10 December 2026
+
+Chapter 12 incorporates the authenticated account submission snapshot, the paired
+L2 diagnosis, the 500-case ledger, Cat27, and the AlphaFill retrieval audit. The
+chapter records which claims come from official submissions, fixed-pool replays,
+retrospective oracle analyses and proposals. The data sources and hashes for the
+new aggregate claims are in [the evidence snapshot](evidence_snapshot_20261210.json).
+Historical experiment statuses in chapters 6, 7, 9 and 11 are dated or linked to
+the updated results. The chapter 9 score targets retain their original scope.
+
+The full review has the same twelve chapters and thirty-two numbered claims in
+Dutch, English, and written Cantonese. This is the trilingual review, distinct
+from the much longer Dutch monograph. The latter has updated summary and score
+front matter. The Cat27 case evidence remains internal under the source terms.
 
 ## Human review on Colab and Kaggle
 
@@ -69,6 +84,7 @@ not counted a second time toward the 8,000-word reporting milestone.
 | 9 | Derive requirements for 0.80; distinguish union and top-25 recall; stopping criteria | C15-C17 |
 | 10 | Measure adduct-specific residuals and matched-fragment agreement, with scope limits on analytical precision | C18-C22 |
 | 11 | Case analyses: measured C104 swap versus unmeasured or oracle-based points, preregistered test of point 14 and N1, label-free mass diagnostic, R01-R20 proposals | C23-C25 |
+| 12 | Official scores by recipe, paired L2, evidence ledger, Cat27 denominators, AlphaFill recovery | C26-C32 |
 
 Historical score tables and third-party notebook gains remain in the original
 draft rather than being repeated as reverified measurements. Missing receipts
@@ -93,6 +109,16 @@ layout reviews are recorded separately in `validation.json`.
 
 The third checkpoint covers 25,048 cumulative Dutch source words. The next
 review milestone is 32,000 cumulative Dutch source words.
+
+## Illustrated editions
+
+`python add_illustrations.py --out <directory>` appends two figure pages to each
+verified PDF. The source chapters, link annotations and page order are preserved.
+The four figures trace the candidate pipeline, compare E5 and L2 on the same
+R3DEV pool, show the denominators of the Cat27 structure-side counts, and compare
+AlphaFill candidate coverage on the same cases. Figure values come from the
+frozen evidence snapshot. The build records source and output hashes for each
+edition. The new pages were rendered and inspected in all three languages.
 
 ## Remaining work outside this document revision
 
