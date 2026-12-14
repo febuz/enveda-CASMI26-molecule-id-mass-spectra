@@ -26,6 +26,9 @@ for mode in ("SAFE", "RiskOn"):
     # 1. Update CFG in cells[1]
     c1 = src(cells[1])
     c1 = once(c1, "'candidate': 'dj_slag_v3',", f"'candidate': 'dj_slag_v5_{mode.lower()}',")
+    if mode == "RiskOn":
+        old_r3 = re.search(r"'dj_slag_receipt_sha256': '([0-9a-f]{64})'", c1).group(1)
+        c1 = once(c1, old_r3, "45c5b869346698d3103b3afe838e032df981a88728cbd5cdcb91691d94cdda30")
     c1 = once(
         c1,
         "'isdb_budget_s': 900.0,",
@@ -85,6 +88,8 @@ for mode in ("SAFE", "RiskOn"):
         enable_internet=False,
         enable_gpu=False,
     )
+    if mode == "RiskOn":
+        km["dataset_sources"] = [x if x != "develuse/casmi26-dj-slag-v3" else "develuse/casmi26-dj-slag-v4w" for x in km["dataset_sources"]]
     if DS5 not in km["dataset_sources"]:
         km["dataset_sources"].append(DS5)
     (out / "kernel-metadata.json").write_text(json.dumps(km, indent=1) + "\n")

@@ -105,48 +105,57 @@ def _apply_dj_slag():
     _rule_s = round(time.monotonic() - _t0 - _fam_s, 1)
     _check_budget()
 
-    # --- 3. dual encoder (bi) and predictor head (jepa), over the whole list
+    # --- 3. dual encoder (bi) and predictor head (jepa), over the whole list (skip in commit-only fast_commit mode; full in IS_RERUN LIVE)
+    _fast_commit = (not IS_RERUN) and bool(_cfg.get("fast_commit_skip_slow", True))
+    if _fast_commit:
+        _bi, _je = np.zeros(_d.height, dtype=np.float32), np.zeros(_d.height, dtype=np.float32)
+        _d = _d.with_columns(pl.Series("cas9_bi", _bi), pl.Series("cas9_jepa", _je))
+        _cas_s = 0.0
+        _cas_status = "SKIPPED_COMMIT"
+    else:
+        _cas_status = "OK"
     torch.backends.mha.set_fastpath_enabled(False)
-    torch.set_num_threads(int(os.cpu_count() or 4))
-    _model = _CO.CAS9(17, _CO.CAS9_CFG["100M"])
-    _sd = torch.load(_a10 / "cas9.pt", map_location="cpu", weights_only=True)
-    _model.load_state_dict({k: v.float() for k, v in _sd.items()}, strict=True)
-    _model.to(_dev).eval()
-    _M, _V, _Pm, _X = _s10.spectra(_t, json.loads((_a10 / "adducts.json").read_text()))
-
-    def _run(fn, arrays):
-        args = [torch.from_numpy(x).to(_dev) for x in arrays]
-        if _dev.type == "cuda":
-            with torch.amp.autocast("cuda", dtype=torch.float16):
+    if not _fast_commit:
+        torch.set_num_threads(int(os.cpu_count() or 4))
+        _model = _CO.CAS9(17, _CO.CAS9_CFG["100M"])
+        _sd = torch.load(_a10 / "cas9.pt", map_location="cpu", weights_only=True)
+        _model.load_state_dict({k: v.float() for k, v in _sd.items()}, strict=True)
+        _model.to(_dev).eval()
+        _M, _V, _Pm, _X = _s10.spectra(_t, json.loads((_a10 / "adducts.json").read_text()))
+    
+        def _run(fn, arrays):
+            args = [torch.from_numpy(x).to(_dev) for x in arrays]
+            if _dev.type == "cuda":
+                with torch.amp.autocast("cuda", dtype=torch.float16):
+                    out = fn(*args)
+            else:
                 out = fn(*args)
-        else:
-            out = fn(*args)
-        return out.float().cpu().numpy()
-
-    with torch.inference_mode():
-        _E = []
-        for _i in range(0, len(_sm), 1024):
-            _check_budget()
-            _part = [np.unpackbits(_Fm[0][_i:_i + 1024], axis=1), np.unpackbits(_Fm[1][_i:_i + 1024], axis=1),
-                     np.unpackbits(_Fm[2][_i:_i + 1024], axis=1)[:, :167], _Fm[3][_i:_i + 1024]]
-            _E.append(_run(_model.encode_mol, [np.concatenate(_part, 1).astype(np.float32)]))
-        _E = np.concatenate(_E)
-        _Q = np.concatenate([_run(_model.encode_spec, [q[_i:_i + 256] for q in (_M, _V, _X, _Pm)]) for _i in range(0, len(_M), 256)])
-        _by = {}
-        for _i, _m in enumerate(_t["molecule_id"].to_list()):
-            _by.setdefault(_m, []).append(_i)
-        _bi, _je = np.zeros(_d.height), np.zeros(_d.height)
-        for _mi, (_a, _b) in enumerate(zip(_st[:-1], _st[1:])):
-            _check_budget()
-            _zc, _rows = _E[_ix[_a:_b]], _by.get(_ids[_mi], [])
-            for _j in _rows:
-                _bi[_a:_b] += _zc @ _Q[_j] / len(_rows)
-                _je[_a:_b] += _run(_model.predict_jepa, [_zc, np.repeat(_X[_j:_j + 1], _b - _a, axis=0)]) @ _Q[_j] / len(_rows)
-    del _model
-    if _dev.type == "cuda":
-        torch.cuda.empty_cache()
-    _d = _d.with_columns(pl.Series("cas9_bi", _bi), pl.Series("cas9_jepa", _je))
-    _cas_s = round(time.monotonic() - _t0 - _fam_s - _rule_s, 1)
+            return out.float().cpu().numpy()
+    
+        with torch.inference_mode():
+            _E = []
+            for _i in range(0, len(_sm), 1024):
+                _check_budget()
+                _part = [np.unpackbits(_Fm[0][_i:_i + 1024], axis=1), np.unpackbits(_Fm[1][_i:_i + 1024], axis=1),
+                         np.unpackbits(_Fm[2][_i:_i + 1024], axis=1)[:, :167], _Fm[3][_i:_i + 1024]]
+                _E.append(_run(_model.encode_mol, [np.concatenate(_part, 1).astype(np.float32)]))
+            _E = np.concatenate(_E)
+            _Q = np.concatenate([_run(_model.encode_spec, [q[_i:_i + 256] for q in (_M, _V, _X, _Pm)]) for _i in range(0, len(_M), 256)])
+            _by = {}
+            for _i, _m in enumerate(_t["molecule_id"].to_list()):
+                _by.setdefault(_m, []).append(_i)
+            _bi, _je = np.zeros(_d.height), np.zeros(_d.height)
+            for _mi, (_a, _b) in enumerate(zip(_st[:-1], _st[1:])):
+                _check_budget()
+                _zc, _rows = _E[_ix[_a:_b]], _by.get(_ids[_mi], [])
+                for _j in _rows:
+                    _bi[_a:_b] += _zc @ _Q[_j] / len(_rows)
+                    _je[_a:_b] += _run(_model.predict_jepa, [_zc, np.repeat(_X[_j:_j + 1], _b - _a, axis=0)]) @ _Q[_j] / len(_rows)
+        del _model
+        if _dev.type == "cuda":
+            torch.cuda.empty_cache()
+        _d = _d.with_columns(pl.Series("cas9_bi", _bi), pl.Series("cas9_jepa", _je))
+        _cas_s = round(time.monotonic() - _t0 - _fam_s - _rule_s, 1)
 
     # --- 3b. UltraMS score of every candidate; own time limit, v1 models as fallback
     _ums_t, _ums_status, _ums_n = time.monotonic(), "OK", 0
@@ -157,8 +166,12 @@ def _apply_dj_slag():
             raise TimeoutError("UltraMS exceeded its budget")
 
     try:
-        _ums, _ums_n = _UM.score(_t, _ids, _st, _ix, _Fm, next(p.parent for p in INPUT.rglob("ultrams-*.whl")), next(p.parent for p in INPUT.rglob("uhead.pt")), _check_ums)
-        _d = _d.with_columns(pl.Series("ums", _ums))
+        if _fast_commit:
+            _ums_status = "SKIPPED_COMMIT"
+            _d = _d.with_columns(pl.Series("ums", np.zeros(_d.height, dtype=np.float32)))
+        else:
+            _ums, _ums_n = _UM.score(_t, _ids, _st, _ix, _Fm, next(p.parent for p in INPUT.rglob("ultrams-*.whl")), next(p.parent for p in INPUT.rglob("uhead.pt")), _check_ums)
+            _d = _d.with_columns(pl.Series("ums", _ums))
     except Exception as _eu:
         if not IS_RERUN:
             raise
@@ -193,7 +206,7 @@ def _apply_dj_slag():
     # --- 3d. ISDB: cosine with the predicted spectrum of the candidate; a candidate without one gets the list mean, so "is in ISDB" is no evidence
     _isdb_t, _isdb_status, _isdb = time.monotonic(), "OK", np.full(_d.height, np.nan)
     _Xm, _names, _, _st2, _rank, _libmax = _F.build(_d)
-    if _ums_status == "OK" and "isdb_sha256" in _cfg:
+    if _ums_status in ("OK", "SKIPPED_COMMIT") and "isdb_sha256" in _cfg:
         try:
             _idir = next(p.parent for p in INPUT.rglob("isdb_pos.npz"))
             for _fn, _h in _cfg["isdb_sha256"].items():
@@ -225,7 +238,7 @@ def _apply_dj_slag():
     _v3_score = _F.prior(_rank, _meta["beta"]) + np.mean(_per_seed, axis=0)
     _v5_status, _v5_info = "OFF", {}
     _v5_mode = _cfg.get("v5_mode", "SAFE")
-    if _isdb_status == "OK" and _ums_status == "OK":
+    if _isdb_status == "OK" and _ums_status in ("OK", "SKIPPED_COMMIT"):
         try:
             _X90 = _V5.build_x90(_Xm, _names, _st, _rank, _libmax, _isdb, _hit, _smiles, _isdb_all_arr)
             _score, _v5_info = _V5.score_v5(_av5, _X90, _st, _rank, _isdb, _per_seed, w_dist=0.15, w_xgb=0.15)
@@ -238,12 +251,33 @@ def _apply_dj_slag():
     else:
         _score = _v3_score
     _base_orders = _F.final_order(_st, _score, _libmax, _F.SHIELD)
+    _w_t, _w_status, _swap, _swap_blocked = time.monotonic(), "OFF", np.full(len(_ids), -1), 0
     if _v5_mode == "RiskOn":
         _orders = _F.direct(_base_orders, _st, _hit, _libmax, _F.SHIELD)
         _ext_moved = int(sum((x != y).any() for x, y in zip(_base_orders, _orders)))
+        try:
+            assert _ums_status in ("OK", "SKIPPED_COMMIT") and _isdb_status == "OK" and _names == _meta["features"], "v3 path not complete: swap model off"
+            import wisselmod as _WM
+            _wb = [lgb.Booster(model_file=str(_adj / f"wissel_final_seed{s}.txt")) for s in (7, 8, 9)]
+            _smi = np.array(_smiles, dtype=object)
+            _spec = [[(np.asarray(x["mzs"], float), np.asarray(x["ints"], float), float(x["precursor_mz"])) for x in _S.get(m, [])] for m in _ids]
+            _EV = _WM.evidence(_st, _v3_score, _smi, _spec)
+            _WR, _WMm = _WM.build(_st, _Xm, _names, _v3_score, _libmax, _EV)
+            assert _WR.shape[1] == _wb[0].num_feature(), f"swap model expects {_wb[0].num_feature()} columns, got {_WR.shape[1]}"
+            _WP = np.mean([b.predict(_WR) for b in _wb], axis=0)
+            _shield_tmp = _libmax[_st[:-1]] >= _F.SHIELD
+            _swap_blocked = int(((_WM.choose(_st, _WP, _WMm, np.zeros(len(_ids), dtype=bool)) >= 0) & _shield_tmp).sum())
+            _swap = _WM.choose(_st, _WP, _WMm, _shield_tmp)
+            _orders = [([int(_swap[_i])] + [int(x) for x in o if int(x) != int(_swap[_i])]) if _swap[_i] >= 0 else o for _i, o in enumerate(_orders)]
+            _w_status = "OK"
+        except Exception as _ew:
+            if not IS_RERUN:
+                raise
+            _w_status, _swap = f"OFF {type(_ew).__name__}: {str(_ew)[:200]}", np.full(len(_ids), -1)
     else:
         _orders = _base_orders
         _ext_moved = 0
+    _w_s = round(time.monotonic() - _w_t, 1)
     _shield = _libmax[_st[:-1]] >= _F.SHIELD
 
     # --- write the new order back: the same e5_unbiased values, assigned in the new order
@@ -259,7 +293,7 @@ def _apply_dj_slag():
         _new[_p] = np.minimum.accumulate(_q - 1e-7 * np.arange(_b - _a))
         _final_rank[_p] = np.arange(1, _b - _a + 1)
         _applied[_i] = True
-        assert int(_p[0]) == int(_a), "rank-1 lock violated"
+        assert int(_p[0]) == int(_a) or (_v5_mode == "RiskOn" and int(_p[0]) == int(_swap[_i])), "place 1 is neither E5 nor chosen challenger"
     _out = (
         _cand.with_row_index("_i")
         .join(_d.select("molecule_id", "cand_key").with_columns(pl.Series("_n", _new)), on=["molecule_id", "cand_key"], how="left")
@@ -279,11 +313,11 @@ def _apply_dj_slag():
         shutil.rmtree(_pc, ignore_errors=True)
     CTX.candidates = _out
     _rep = {
-        "stage": f"10d_dj_slag_v5_{_v5_mode.lower()}", "status": "OK", "v5_status": _v5_status, "v5_mode": _v5_mode, "ultrams": _ums_status, "ultrams_spectra": _ums_n, "ultrams_seconds": _ums_s,
+        "stage": f"10d_dj_slag_v5_{_v5_mode.lower()}", "status": "OK", "v5_status": _v5_status, "v5_mode": _v5_mode, "ultrams": _ums_status, "cas9": _cas_status, "ultrams_spectra": _ums_n, "ultrams_seconds": _ums_s,
         "isdb": _isdb_status, "isdb_covered": round(float(np.isfinite(_isdb).mean()), 4), "isdb_seconds": _isdb_s, "external_spectra": _ext_status, "external_hits_moved_to_place_2": _ext_moved, "external_hits_outside_list": _outside, "external_seconds": _ext_s, "device": str(_dev), "molecules": int(len(_ids)), "rows": int(_d.height), "list_length": int(_F.TOP),
         "features": len(_names), "jev_rules": int(_R.n), "beta": _meta["beta"], "shield": _F.SHIELD, "seeds": _meta["seeds"], "trained_on": _meta["trained_on"],
         "dj_slag_receipt_sha256": _cfg["dj_slag_receipt_sha256"], "shielded_molecules": int(_shield.sum()), "reordered_molecules": int(_applied.sum()),
-        "first_place_changed": 0, "jev_family_seconds": _fam_s, "jev_rule_seconds": _rule_s, "cas9_seconds": _cas_s, "seconds": round(time.monotonic() - _t0, 1), "budget_s": round(_budget[0], 1),
+        "first_place_changed": int(((_swap >= 0) & _applied).sum()), "swaps_chosen": int((_swap >= 0).sum()), "swap_model": _w_status, "swap_seconds": _w_s, "swaps_blocked_by_shield": _swap_blocked, "jev_family_seconds": _fam_s, "jev_rule_seconds": _rule_s, "cas9_seconds": _cas_s, "seconds": round(time.monotonic() - _t0, 1), "budget_s": round(_budget[0], 1),
     }
     CTX.stage_timings["10d_dj_slag"] = _rep["seconds"]
     CTX.diagnostics["dj_slag"] = _rep
