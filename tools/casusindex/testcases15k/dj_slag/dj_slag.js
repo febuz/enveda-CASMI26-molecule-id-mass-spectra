@@ -12,20 +12,21 @@ const rounds = P.rounds || [], last = rounds[rounds.length - 1], kept = (P.final
 const V4 = D.v4, SF = D.safe, RK = D.riskon, AM = D.automl, Z = D.zero || {}, PRS = D.prs || [], SY = D.sync, LB = D.lb || {};
 const ci = (x, d = 4) => x ? `${sg(x[0], d)} tot ${sg(x[1], d)}` : '–';
 const dbar = (x, m, thr) => { const p = Math.min(50, 50 * Math.abs(x || 0) / m); return `<span class="db" title="${sg(x)}"><i class="${x >= 0 ? 'pos' : 'neg'}" style="${x >= 0 ? 'left' : 'right'}:50%;width:${p.toFixed(1)}%"></i>${thr != null ? `<b style="left:${Math.min(100, 50 + 50 * thr / m).toFixed(1)}%"></b>` : ''}</span>`; };
+const A5 = D.automl5k, VD = D.vondsten || {};
 const AMB = AM && AM.gpu && AM.gpu.length ? AM.gpu.reduce((a, r) => r.d > a.d ? r : a) : null;
 const fails = t => { const f = Object.entries(t || {}).filter(([, v]) => !v).map(([k]) => k.split(' ')[0]); return f.length ? 'regel ' + f.join(', ') : 'schijnregel'; };
 const VAR = {
   v3: {lab: 'v3', st: 'ingediend', node: 'csv', doel: ['isdb', 'lgbm', 'plus', 'slot', 'csv'], sub: {csv: 'ingediend 08:51Z'},
     note: 'De ingediende versie: ISDB-cosinus als kenmerk, LightGBM leert de afwijking van de E5-volgorde, plaats 1 en het schild vast.'},
-  v4: {lab: 'v4', st: 'gestopt = v3', node: 'v4', doel: ['lgbm', 'isdb', 'leer'], sub: {lgbm: '12 pogingen, 0 aangenomen'},
-    note: 'Twaalf extra kenmerken en instellingen op v3. Geen enkele haalde de vooraf vastgelegde regel: v4 = v3, geen notebook.'},
+  v4: {lab: 'v4', st: A5 ? 'iteraties = v3 · AutoML loopt' : 'gestopt = v3', node: 'v4', doel: ['lgbm', 'isdb', 'leer', 'h2o'], sub: {lgbm: '12 pogingen, 0 aangenomen', h2o: '5000 kenm. · loopt'},
+    note: 'Twaalf extra kenmerken en instellingen op v3: geen enkele haalde de vooraf vastgelegde regel (v4 = v3). Daarna de AutoML-toets met ~5000 kenmerken op Kaggle; die loopt nog' + (A5 ? ` (klaar ${A5.klaar})` : '') + '.'},
   safe: {lab: 'SAFE', st: 'gestopt = v3', node: 'safe', doel: ['plus', 'slot'], sub: {plus: 'λ 1 · geen poort = v3'},
     note: 'E5-anker λ en een poort per molecuul tussen LightGBM en het slot. De keuze buiten de vouw was v3 zelf; set V is niet geopend.'},
   riskon: {lab: 'RiskOn', st: AMB ? 'getoetst, niet aangenomen' : 'getoetst · AutoML loopt', node: 'riskon', doel: ['plus', 'h2o'], sub: {plus: '+ risk4-regel (0 van 8)', h2o: AMB ? `beste ${sg(AMB.d)} · eis +0,005` : 'XGBoost op GPU · loopt'},
     note: AMB ? `Eén extra regel na LightGBM (acht armen, geen vrijgegeven) en H2O AutoML gemengd met LightGBM: beste menging w = ${nl(AMB.w, 2)} geeft ${sg(AMB.d)}, onder de eis van +0,005. Het notebook draait als proefrun op node2.`
       : 'Eén extra regel na LightGBM (acht armen getoetst, geen vrijgegeven) en H2O AutoML als tweede model naast LightGBM (loopt nog).'}};
-const OF = {v4: 'v4', safe: 'safe', riskon: 'riskon', h2o: 'riskon'};
-const ON = {v4: ['lgbm', 'isdb', 'leer'], safe: ['plus', 'slot'], riskon: ['plus', 'slot'], h2o: ['plus', 'lgbm'], tims: ['lgbm'], nojev: ['som', 'lgbm'], nbr: ['lgbm']};
+const OF = {v4: 'v4', safe: 'safe', riskon: 'riskon'};
+const ON = {cfmneg: ['isdb'], cat27: ['lgbm'], v4: ['lgbm', 'isdb', 'leer', 'h2o'], safe: ['plus', 'slot'], riskon: ['plus', 'slot'], h2o: ['plus', 'lgbm'], tims: ['lgbm'], nojev: ['som', 'lgbm'], nbr: ['lgbm']};
 let active = false, node = 'lgbm', ver = 'v3';
 
 const N = {}, add = (id, x, y, w, h, label, sub, tag) => { N[id] = {id, x, y, w, h, label, sub, tag}; };
@@ -54,11 +55,12 @@ add('snoei', 355, 560, 190, 50, 'Tien snoeirondes', `${int(P.start || 21423)} �
 add('setU', 590, 560, 140, 50, 'Set U0', '1.162 moleculen', 'leren');
 add('leer', 775, 560, 150, 50, 'Herranker leren', 'β en bladeren kiezen', 'leren');
 add('toets', 970, 560, 140, 50, 'Toets', 'set V en R3DEV', 'leren');
-add('h2o', 800, 248, 125, 50, 'H2O AutoML', 'naast LightGBM', AMB ? (AM.gpu.some(r => r.ok) ? 'nieuw' : 'afgewezen') : 'loopt');
+add('h2o', 800, 248, 125, 50, 'H2O AutoML', A5 ? '65 klaar · 5000 loopt' : 'naast LightGBM', A5 ? 'loopt' : AMB ? (AM.gpu.some(r => r.ok) ? 'nieuw' : 'afgewezen') : 'loopt');
 [['v4', 'v4: 12 iteraties', '0 van 12 aangenomen → v3', 'afgewezen'], ['safe', 'SAFE: λ en poort', '28 instellingen → v3 zelf', 'gestopt'],
-  ['riskon', 'RiskOn: risk4-regels', 'beste +0,0003, eis +0,0015', 'afgewezen'], ['tims', 'L2_tims als kenmerk', Z.tims ? `${sg(Z.tims.d)} · schijn ${sg(Z.tims.sham)}` : 'nul', 'nul'],
-  ['nojev', 'Zonder JEV-scores', Z.nojev ? `${sg(Z.nojev.d)} · eis +0,0020` : 'nul', 'nul'], ['nbr', 'Netwerk in de testset', Z.nbr ? `${sg(Z.nbr.d)} · schijn ${sg(Z.nbr.sham)}` : 'nul', 'nul']]
-  .forEach(([id, l, s, t], i) => add(id, 10 + i * 210, 692, 195, 52, l, s, t));
+  ['riskon', 'RiskOn: risk4-regels', 'beste +0,0003 < +0,0015', 'afgewezen'], ['tims', 'L2_tims als kenmerk', Z.tims ? `${sg(Z.tims.d)} · schijn ${sg(Z.tims.sham)}` : 'nul', 'nul'],
+  ['nojev', 'Zonder JEV-scores', Z.nojev ? `${sg(Z.nojev.d)} · eis +0,0020` : 'nul', 'nul'], ['nbr', 'Netwerk in de testset', Z.nbr ? `${sg(Z.nbr.d)} · schijn ${sg(Z.nbr.sham)}` : 'nul', 'nul'],
+  ['cat27', 'Stofklasse-dummies', Z.cat27 ? `${sg(Z.cat27.d)} · schijn ${sg(Z.cat27.sham)}` : 'nul', 'nul'], ['cfmneg', 'Negatieve ISDB (cfm)', 'V +38 antw. ≈ +0,0007', 'nul']]
+  .forEach(([id, l, s, t], i) => add(id, 10 + i * 157, 692, 150, 52, l, s, t));
 const E = [['spectra', 'stages', ''], ['spectra', 'enc', ''], ['spectra', 'fam', ''], ['spectra', 'regels', 'signaalstand'], ['stages', 'lijst', ''], ['lijst', 'prior', 'rang'], ['lijst', 'scores', ''], ['lijst', 'enc', ''], ['lijst', 'fam', ''],
   ['lijst', 'regels', 'structuurdelen'], ['lijst', 'ums', ''], ['spectra', 'ums', ''], ['ums', 'lgbm', ''], ['lijst', 'isdb', ''], ['spectra', 'isdb', ''], ['isdb', 'lgbm', ''], ['ext', 'slot', ''], ['lijst', 'lib', ''], ['lijst', 'query', ''], ['regels', 'som', ''], ['scores', 'lgbm', ''], ['enc', 'lgbm', ''], ['fam', 'lgbm', ''], ['som', 'lgbm', ''], ['prior', 'plus', ''], ['lgbm', 'plus', 'afwijking'],
   ['plus', 'slot', ''], ['slot', 'final', ''], ['final', 'csv', ''], ['lgbm', 'parquet', ''], ['setS', 'snoei', ''], ['snoei', 'regels', 'overblijvers'], ['setU', 'leer', ''], ['leer', 'lgbm', 'bevroren model'], ['leer', 'toets', ''], ['leer', 'h2o', 'zelfde vouwen'], ['h2o', 'plus', 'mengen w']];
@@ -79,7 +81,7 @@ const INFO = {
   query: ['Adduct, toestel, botsingsenergie en aantal pieken.', 'Vervallen: voor alle kandidaten van een molecuul gelijk en zonder meetbare winst.'],
   lgbm: ['LightGBM lambdarank, drie zaden. Leert alleen de afwijking van de E5-volgorde.', `Gewijzigd: ${leaves || '7 of 15'} bladeren, en meer bewijs verlaagt de score nooit.`],
   plus: ['Eindscore = startscore + gemiddelde van de drie LightGBM-modellen.', 'Nieuw.'],
-  slot: ['Plaats 1 van E5 blijft altijd staan. Bij een bibliotheektreffer vanaf 0,70 in de lijst blijft de hele E5-volgorde staan.', 'Het schild ging van 0,80 naar 0,70.'],
+  slot: ['Plaats 1 van E5 blijft altijd staan. Bij een bibliotheektreffer vanaf 0,70 in de lijst blijft de hele E5-volgorde staan.', 'Het schild ging van 0,80 naar 0,70. ' + (VD.zicht || '')],
   final: ['De slotstap van het notebook: isomeren samenvoegen en 25 antwoorden exporteren.', 'Niets gewijzigd.'], csv: ['Het bestand dat Kaggle scoort.', 'Zelfde vorm.'],
   parquet: ['Alle voorspellingen, JEV-scores, kenmerken (x_*), scores per zaad en de rang voor en na, per kandidaat.', 'Vervangt lgbm_all_predictions.parquet.'],
   setS: ['Een apart deel van de wedstrijdtraining met eigen kandidatenlijsten. Geen moleculen uit U, V of R3DEV; 34 van de 660 R3DEV-antwoorden komen wel elders in het JEV-domein voor en worden apart getoetst.', 'Nieuw.'],
@@ -87,8 +89,8 @@ const INFO = {
   setU: ['Open moleculen met lijsten uit het echte notebook. Bij 467 staat het juiste antwoord op plaats 2–100.', 'Zelfde leerset als V39dj.'],
   leer: ['Zes instellingen (β × bladeren) in vijf vouwen. De beste gaat door.', 'V en R3DEV doen hier niet aan mee.'],
   toets: ['Eén lezing met vooraf vastgelegde eisen.', R ? (R.passed ? 'Gehaald.' : 'Niet gehaald: V39dj blijft de inzending.') : 'Loopt nog.'],
-  h2o: ['H2O AutoML zoekt per buitenvouw het beste XGBoost-model (GPU) dat per kandidaat voorspelt of het het juiste antwoord is, op dezelfde 65 kenmerken als LightGBM (62 van v3 plus E5-rang, bibliotheektreffer en ISDB). De uitkomst (logit) wordt gemengd met de v3-score: (1 − w) · v3 + w · AutoML, w = 0,25 tot 1.',
-    AMB ? `Klaar om 10:00Z, 5 van 5 buitenvouwen (andere sessie, map risk4codex/fast/automl op node2; alleen gelezen). Beste menging w = ${nl(AMB.w, 2)}: ${sg(AMB.d)} [${ci(AMB.ci)}] tegen v3, ${AMB.wi} beter en ${AMB.l} slechter. Geen enkele w haalt de eis (v4-regels én minstens +0,005), dus AutoML gaat niet in v3.`
+  h2o: ['Twee toetsen van H2O AutoML als tweede model naast de finale LightGBM: klein (65 kenmerken, node2, klaar) en groot (~5000 kenmerken, Kaggle, loopt). De kleine: H2O AutoML zoekt per buitenvouw het beste XGBoost-model (GPU) dat per kandidaat voorspelt of het het juiste antwoord is, op dezelfde 65 kenmerken als LightGBM (62 van v3 plus E5-rang, bibliotheektreffer en ISDB). De uitkomst (logit) wordt gemengd met de v3-score: (1 − w) · v3 + w · AutoML, w = 0,25 tot 1.',
+    AMB ? (A5 ? `Groot: ${A5.status}, gestart ${A5.start}, klaar ${A5.klaar}; regel Δ(B − L) ≥ +0,005. ` : '') + `Klein: klaar om 10:00Z, 5 van 5 buitenvouwen (andere sessie, map risk4codex/fast/automl op node2; alleen gelezen). Beste menging w = ${nl(AMB.w, 2)}: ${sg(AMB.d)} [${ci(AMB.ci)}] tegen v3, ${AMB.wi} beter en ${AMB.l} slechter. Geen enkele w haalt de eis (v4-regels én minstens +0,005), dus AutoML gaat niet in v3.`
       : 'Loopt nog (andere sessie, map risk4codex/fast/automl op node2; alleen gelezen). Er is nog geen MRR-uitslag; die komt na de laatste vouw in automl_gpu.json. Toelaatbaar alleen bij de v4-regels én minstens +0,005 tegen v3.'],
   v4: ['Twaalf verbeteringen op v3, één voor één, telkens bovenop wat al was aangenomen. Buiten de vouw op U0 en R3DEV (1.873 moleculen, 3 × 5 vouwen); set V blijft dicht.',
     'Geen enkele iteratie haalde de regel. v4 = v3: er is geen v4-notebook gebouwd en set V is niet geopend.'],
@@ -101,7 +103,11 @@ const INFO = {
   nojev: ['v3 zonder de 12 JEV-kenmerken (verbeterpunt 2). In v1 gaf weglaten op set V 0,5462 tegen 0,5440.',
     'Nul-uitslag: zonder is lager, niet beter. De JEV-kenmerken blijven in v3. Set V niet geopend.'],
   nbr: ['Buursteun van spectraal verwante stoffen binnen dezelfde set als kenmerk, met de netwerkcode uit de RiskOn-audit (PR #170).',
-    'Nul-uitslag: gelijk aan de schijnarm. In U0 had geen enkel juist antwoord buursteun. Set V niet geopend.']};
+    'Nul-uitslag: gelijk aan de schijnarm. In U0 had geen enkel juist antwoord buursteun. Set V niet geopend. ' + (VD.netwerk || '')],
+  cat27: ['33 kenmerken: stofklasse-dummies (27cat) en de overeenstemming van de kandidaat met de klassen in de E5-top, als extra kenmerken van de v3-ranker.',
+    'Nul-uitslag: gelijk aan de beste schijnarm. Set V niet geopend. Dezelfde dummies zitten ook in de AutoML-set met ~5000 kenmerken.'],
+  cfmneg: ['Voorspelde spectra in negatieve modus (cfm_neg.zip, 374.799 nieuwe stoffen) als uitbreiding van ISDB.',
+    VD.cfm || 'Niet gebouwd: verwachte winst te klein.']};
 function v4Table() {
   if (!V4) return '';
   return `<p>Start v3 buiten de vouw: ${nl(V4.start)}. Een iteratie blijft als: gemiddeld ≥ +0,0015 (oranje streep), R3DEV ≥ 0, U0 ≥ −0,001, geen klasse onder −0,005; bij 4–10 ook beter dan de schijnversie.</p><div class="scroll"><table class="wide"><thead><tr><th class="num">Nr</th><th>Iteratie</th><th>Wat</th><th>Verschil met v3</th><th class="num">95%</th><th class="num">U0</th><th class="num">R3DEV</th><th class="num">klasse 1 · 2 · 3</th><th class="num">schijn</th><th>Uitslag</th></tr></thead><tbody>${V4.steps.map(s => `<tr><td class="num">${s.nr}</td><td><b>${esc(s.arm)}</b></td><td>${esc(s.wat)}</td><td>${dbar(s.d, .003, .0015)} ${sg(s.d)}</td><td class="num muted">${ci(s.ci)}</td><td class="num">${sg(s.u0)}</td><td class="num">${sg(s.r3)}</td><td class="num">${s.k.map(x => sg(x)).join(' · ')}</td><td class="num">${s.sham == null ? '–' : sg(s.sham)}</td><td>${s.keep ? '✓ aangenomen' : '✗ ' + fails(s.test)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -118,17 +124,19 @@ function riskonTable() {
 function automlView() {
   if (!AM) return '';
   const gpu = AM.gpu ? `<h4>H2O AutoML gemengd met v3: (1 − w) · v3 + w · AutoML (MRR@25, buiten de vouw, n = ${int(AM.n)})</h4><div class="scroll"><table class="wide"><thead><tr><th class="num">w</th><th class="num">MRR</th><th>Verschil met v3 (${nl(AM.base)})</th><th class="num">95%</th><th class="num">beter/slechter</th><th class="num">U0</th><th class="num">R3DEV</th><th class="num">klasse 1 · 2 · 3</th><th>Toelaatbaar</th></tr></thead><tbody>${AM.gpu.map(r => `<tr${r === AMB ? ' class="djpick"' : ''}><td class="num">${nl(r.w, 2)}</td><td class="num">${nl(r.mrr)}</td><td>${dbar(r.d, .01, .005)} ${sg(r.d)}</td><td class="num muted">${ci(r.ci)}</td><td class="num">${r.wi}/${r.l}</td><td class="num">${sg(r.u0)}</td><td class="num">${sg(r.r3)}</td><td class="num">${r.k.map(x => sg(x)).join(' · ')}</td><td>${r.ok ? '✓' : '✗ ' + (r.keep ? 'onder +0,005' : fails(r.test))}</td></tr>`).join('')}</tbody></table></div><p class="muted">Eis: de v4-regels én minstens +0,005 (oranje streep). Groen: beste w.</p>` : '';
-  return `<p><b>Stand ${esc(AM.stand)} (date -u op node2):</b> ${AM.folds_klaar} van ${AM.folds} buitenvouwen klaar. ${esc(AM.cfg)}.</p>${gpu}<div class="two"><div><h4>Beste model per vouw (AUCPR)</h4><table><thead><tr><th>Vouw</th><th class="num">AUCPR binnen de vouw</th></tr></thead><tbody>${AM.aucpr.map(([f, v]) => `<tr><td>${f}</td><td class="num">${nl(v)}</td></tr>`).join('')}</tbody></table><p class="muted">AUCPR is de leermaat van H2O (juist antwoord ja/nee), geen MRR. Niet vergelijken met de MRR-getallen hiernaast.</p></div>
+  const big = A5 ? `<h4>Groot: ~${int(A5.plafond)} kenmerken op Kaggle · ${esc(A5.status)} (stand ${esc(A5.stand)})</h4><p>Kernel <a href="${A5.url}" target="_blank" rel="noopener">${esc(A5.kernel)}</a> v${A5.versie}, gestart ${esc(A5.start)}, klaar ${esc(A5.klaar)} (bus ${esc(A5.bus)}). Dataset ${esc(A5.dataset)}. ${esc(A5.data)}.</p><div class="two"><div><table><thead><tr><th>Kenmerkgroep</th><th class="num">aantal</th></tr></thead><tbody>${A5.kenmerken.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="num">${typeof n === 'number' ? int(n) : esc(n)}</td></tr>`).join('')}<tr><td><b>plafond</b></td><td class="num"><b>${int(A5.plafond)}</b></td></tr></tbody></table></div><div><table><thead><tr><th>Arm</th><th>Wat (zelfde vouwen, U0 buiten de vouw)</th></tr></thead><tbody>${A5.armen.map(([k, t]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(t)}</td></tr>`).join('')}</tbody></table><p><b>Regel:</b> ${esc(A5.regel)}. Uitgesloten: ${esc(A5.uitgesloten)}.</p></div></div><h4>Klein: 65 kenmerken op node2 (klaar)</h4>` : '';
+  return `${big}<p><b>Stand ${esc(AM.stand)} (date -u op node2):</b> ${AM.folds_klaar} van ${AM.folds} buitenvouwen klaar. ${esc(AM.cfg)}.</p>${gpu}<div class="two"><div><h4>Beste model per vouw (AUCPR)</h4><table><thead><tr><th>Vouw</th><th class="num">AUCPR binnen de vouw</th></tr></thead><tbody>${AM.aucpr.map(([f, v]) => `<tr><td>${f}</td><td class="num">${nl(v)}</td></tr>`).join('')}</tbody></table><p class="muted">AUCPR is de leermaat van H2O (juist antwoord ja/nee), geen MRR. Niet vergelijken met de MRR-getallen hiernaast.</p></div>
   <div><h4>Al getoetst: XGBoost-ranker op GPU, gemengd met v3 (MRR@25)</h4><table><thead><tr><th class="num">w</th><th>Verschil met v3 (${nl(AM.base)})</th><th class="num">95%</th><th>Toelaatbaar</th></tr></thead><tbody>${AM.cuda.map(c => `<tr><td class="num">${nl(c.w, 2)}</td><td>${dbar(c.d, .01, .005)} ${sg(c.d)}</td><td class="num muted">${ci(c.ci)}</td><td>${c.ok ? '✓' : '✗'}</td></tr>`).join('')}</tbody></table><p class="muted">Eis: v4-regels én minstens +0,005 (oranje streep). Zelfde toets als voor AutoML hierboven.</p></div></div>`;
 }
 function zeroView(k) {
   const z = Z[k]; if (!z) return '';
   return `<table><thead><tr><th>Arm (alleen U0, 5 × 3 vouwen)</th><th class="num">MRR@25</th><th class="num">verschil (95%)</th><th class="num">beter/slechter</th><th class="num">beste schijnarm</th><th class="num">leren-toetsen</th></tr></thead><tbody><tr><td>N = v3</td><td class="num">${nl(z.N)}</td><td></td><td></td><td></td><td></td></tr><tr><td>${esc(z.arm)}</td><td class="num">${nl(z.A)}</td><td class="num">${sg(z.d)}<br><span class="muted">${ci(z.ci)}</span></td><td class="num">${z.w}/${z.l}</td><td class="num">${sg(z.sham)}</td><td class="num">${nl(z.gap, 2)}%</td></tr></tbody></table>`;
 }
-const EXTRA = {v4: v4Table, safe: safeTable, riskon: riskonTable, h2o: automlView, tims: () => zeroView('tims'), nojev: () => zeroView('nojev'), nbr: () => zeroView('nbr')};
+const EXTRA = {v4: v4Table, safe: safeTable, riskon: riskonTable, h2o: automlView, tims: () => zeroView('tims'), nojev: () => zeroView('nojev'), nbr: () => zeroView('nbr'), cat27: () => zeroView('cat27')};
 const LINK = {isdb: ['isdbmod.py', 'isdb_build.py', 'PREREG_DJ_SLAG_V3_20261213.md', 'v3i_report.json'], ums: ['umsmod.py', 'PREREG_DJ_SLAG_V2_20261213.md', 'rerank_v2_report.json'], ext: ['extmod.py', 'ext_report.json'], regels: ['jevmod.py', 'djparts.py'], som: ['jevmod.py'], snoei: ['jev_prune.py', 'prune_report.json'], lgbm: ['djfeat.py', 'rerank.py'], prior: ['djfeat.py'], slot: ['djfeat.py'], plus: ['stage_cell_dj.py'], leer: ['rerank.py', 'rerank_report.json'], toets: ['PREREG_DJ_SLAG_20261213.md', 'rerank_report.json'], enc: ['stage_cell_dj.py'], fam: ['stage_cell_dj.py'], lijst: ['stage_cell_dj.py'], parquet: ['stage_cell_dj.py'],
   v4: ['PREREG_DJ_SLAG_V4_20261214.md', 'iter12.log', 'iter12.json', 'iter12.py', 'feat4.py'], safe: ['PREREG_DJ_SLAG_SAFE_20261214.md', 'safe_oof_am1.json', 'safe_select.py', 'sha_voor_score.txt'],
-  riskon: ['risk4_policy.py', 'risk4_results.json'], h2o: ['automl_resume.py', 'automl_blend.py', 'automl_gpu.json', 'automl_cuda_rank.json', 'automl_rank.log'],
+  riskon: ['risk4_policy.py', 'risk4_results.json'], h2o: ['PREREG_DJ_SLAG_V4_AUTOML_20261214.md', 'v4automl_prep_report.json', 'automl_resume.py', 'automl_blend.py', 'automl_gpu.json', 'automl_cuda_rank.json', 'automl_rank.log'],
+  cat27: ['PREREG_DJ_SLAG_CAT27_20261214.md', 'step_cat27_report.json'],
   tims: ['PREREG_DJ_SLAG_TIMS_20261214.md', 'step_tims_report.json'], nojev: ['PREREG_DJ_SLAG_NOJEV_20261214.md', 'step_nojev_report.json'], nbr: ['PREREG_DJ_SLAG_NBR_20261214.md', 'step_nbr_report.json']};
 const OLD = {spectra: 'spectra', stages: 'stages', lijst: 'matrix', scores: 'e5', enc: 'bi', fam: 'jloss', lib: 'lib', query: 'query', lgbm: 'lgbm', slot: 'lock', final: 'final', csv: 'csv', parquet: 'parquet'};
 
@@ -158,10 +166,10 @@ const panel = () => { const n = N[node], i = INFO[node] || ['', ''], f = LINK[no
   const io = lane ? `<p>Werkt in op: ${(ON[node] || []).map(chip).join(' ')}</p>` : `<p>Invoer: ${inout(node, 1, 0)}<br>Uitvoer: ${inout(node, 0, 1)}${ON[node] ? `<br>Werkt in op: ${ON[node].map(chip).join(' ')}` : ''}</p>`;
   return `<h3>${esc(n.label)}</h3> <span class="pill ${n.tag}">${TAG[n.tag]}</span><p>${esc(i[0])}</p><p><b>${nu ? 'Uitslag' : 'Tegenover V39dj'}:</b> ${esc(i[1])}</p>${EXTRA[node] ? EXTRA[node]() : ''}${io}${f.length ? `<p>Bestanden: ${f.map(x => `<a href="${FILES + x}" target="_blank" rel="noopener">${esc(x)}</a>`).join(' · ')}</p>` : ''}${rel.length ? `<p>PR’s: ${rel.map(p => `<a href="${p.url}" target="_blank" rel="noopener">#${p.n}</a> <span class="muted">(${esc(p.st)})</span> ${esc(p.txt)}`).join('<br>')}</p>` : ''}${OLD[node] ? `<p><a href="#v39dj=alle&amp;knoop=${OLD[node]}">Zelfde onderdeel in V39dj, met waarden per molecuul</a></p>` : ''}`; };
 function variantsTable() {
-  const lb = LB.v3 == null ? `volgt (±12:00Z); venster ${nl(LB.venster ? LB.venster[0] : .365, 3)}–${nl(LB.venster ? LB.venster[1] : .396, 3)}, verwacht ${nl(LB.verwacht || .381, 3)}` : `<b>${nl(LB.v3, 3)}</b>`;
+  const lb = LB.v3 == null ? `${esc(LB.stand || 'volgt')}, score ±12:00Z; venster ${nl(LB.venster ? LB.venster[0] : .365, 3)}–${nl(LB.venster ? LB.venster[1] : .396, 3)}, verwacht ${nl(LB.verwacht || .381, 3)}` : `<b>${nl(LB.v3, 3)}</b>`;
   const best4 = V4 ? V4.steps.reduce((a, s) => s.d > a.d ? s : a) : null, bestR = RK ? RK.arms.reduce((a, s) => s.d > a.d ? s : a) : null, k = SF ? SF.keuze : null;
   const rows = [['v3', 'basis: ISDB-cosinus als kenmerk; LightGBM leert de afwijking van −β·ln(E5-rang)', k ? `${nl(k.mrr)} (E5 ${nl(SF.e5)}; ${sg(k.alle)})` : '–', B3 ? `${nl(B3.mrr_dj_slag)} (E5 ${nl(B3.mrr_e5_only)})` : '0,5494', `notebook e089bde0 · ingediend ${esc(LB.ingediend || '08:51Z')}, ref ${esc(LB.ref || '59857408')}`, `leaderboard ${lb}`],
-    ['v4', '12 extra kenmerken en instellingen, één voor één', best4 ? `beste ${esc(best4.arm)} ${sg(best4.d)}; geen haalt +0,0015` : '–', 'niet geopend', 'geen notebook', 'gestopt: v4 = v3'],
+    ['v4', '12 extra kenmerken en instellingen, één voor één', best4 ? `beste ${esc(best4.arm)} ${sg(best4.d)}; geen haalt +0,0015${A5 ? '; AutoML met ~5000 kenmerken loopt' : ''}` : '–', 'niet geopend', A5 ? `geen inzendnotebook; AutoML-kernel ${esc(A5.kernel)} (privé, onderzoek)` : 'geen notebook', A5 ? `iteraties: v4 = v3; AutoML klaar ${esc(A5.klaar)}` : 'gestopt: v4 = v3'],
     ['safe', 'E5-anker λ en een poort per molecuul', k ? `keuze λ ${nl(k.lambda, 1)}, poort ${esc(k.poort)} = v3; R3DEV zonder ISDB ${sg(k.R3DEV_zonder_isdb)}` : '–', 'niet geopend', 'geen notebook', 'gestopt: SAFE = v3'],
     ['riskon', 'risk4-regel na LightGBM; H2O AutoML naast LightGBM', bestR ? `regel: beste ${esc(bestR.arm)} ${sg(bestR.d)} [${ci(bestR.ci)}]; AutoML: ${AMB ? `beste w ${nl(AMB.w, 2)} ${sg(AMB.d)} [${ci(AMB.ci)}]` : 'loopt'}` : '–', 'niet geopend', 'proefrun op node2 (andere sessie); geen claim of inzending op de bus', AMB ? 'regels en AutoML niet aangenomen (eisen +0,0015 en +0,005)' : 'regels afgewezen; AutoML loopt'],
     ['', 'E5-lijn: geen herranker', SF ? nl(SF.e5) : '–', B3 ? nl(B3.mrr_e5_only) : '0,5371', 'V39cb 0,385 · V39cu 0,383 (leaderboard)', 'bestaande voorzichtige finale']];

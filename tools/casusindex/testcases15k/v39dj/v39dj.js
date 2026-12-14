@@ -258,7 +258,7 @@ function overview() {
   return `<div class="grid2"><section><h3>Elk model apart op set V (MRR@25, n=${D.n})</h3>${hbars(bars, 3)}<p class="muted">Losse signalen rangschikken dezelfde E5-top 100. „LightGBM alleen” is zonder slot en schild. Op R3DEV scoorde die vrije variant 0,029 lager, daarom blijven slot en schild aan.</p></section>
     <section><h3>Waar de ranker op let (15 van 65)</h3>${hbars(imp, 3)}<p class="muted">Gemiddelde absolute bijdrage per kandidaat vanaf E5-rang 2. CAS9 (bi en jepa) is de grootste groep: ${pct((D.share.bi || 0) + (D.share.jepa || 0))} hier, ongeveer 60% van de leerwinst op de trainingsset. Op set V is de ranker niet aantoonbaar beter dan de vaste CAS9-regel (+0,0016).</p></section></div>${verloop()}`;
 }
-const OFFLINE = {'V39co-RiskOn-NoL2-K1500': .5308, 'V39cp-Zoo-Z3A2-AllCand': .5242, 'V39cq-Zoo-Z3A2-AllCand-Unlocked': .5216, 'V39cu-E5Final': .5371, 'V39cv-Z4-Mix50': .5494, 'V39cz-Volledig': .5563};
+const OFFLINE = {'V39co-RiskOn-NoL2-K1500': .5308, 'V39cp-Zoo-Z3A2-AllCand': .5242, 'V39cq-Zoo-Z3A2-AllCand-Unlocked': .5216, 'V39cu-E5Final': .5371, 'V39cv-Z4-Mix50': .5494, 'V39cz-Volledig': .5563, 'dj_slag-v3': .5494};
 const offline = l => OFFLINE[l] ?? Object.entries(OFFLINE).find(([k]) => l.startsWith(k.split('-')[0] + '-'))?.[1] ?? null;
 function verloop() {
   const subs = window.V39DJ.subs || [], own = subs.filter(x => trackb || !x.trackb);
