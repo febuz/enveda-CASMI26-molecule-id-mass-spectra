@@ -1,0 +1,17 @@
+{
+ "generated_notebook_sha256": "99551ed726585f5cdffb18c9825da72d614d5ed176c86a19380967bc6a29a0e9",
+ "registry_sha256": "6aef380d6f2b7c34a0b19f3626ca53ba3006ba24472ccd1b278e730a6be9a0d4",
+ "registry_path": "experiments/v39dj_20261213/kaggle/v39dj-lgbm-all-lock1/source_registry.json",
+ "builder_agent": "claude",
+ "label": "V39dj-LGBM-All-Lock1",
+ "kernel": "develuse/v39dj-lgbm-all-lock1",
+ "base": {
+  "kernel": "develuse/v39cu-e5-final",
+  "public_lb": 0.383,
+  "via": "V39dh 24acab95e3368725 (Stage 10d replaced)"
+ },
+ "changes": [
+  "Stage 10d: LightGBM ranker over all individual model predictions and query features; E5 place 1 fixed; shield 0.80; model embedded; one output file lgbm_all_predictions.parquet"
+ ],
+ "built_utc": "2026-12-13T17:34:35+00:00"
+}
