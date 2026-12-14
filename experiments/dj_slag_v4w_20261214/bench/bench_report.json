@@ -1,0 +1,121 @@
+{
+ "n": 819,
+ "mrr_e5_only": 0.53707,
+ "mrr_dj_slag": 0.55615,
+ "delta": 0.01907,
+ "ci95": [
+  0.00587,
+  0.03221
+ ],
+ "wins": 118,
+ "losses": 80,
+ "checks": {
+  "molecules": 819,
+  "shield_identical": 254,
+  "shielded": 255,
+  "first_place_changed": 181,
+  "untouched": 255,
+  "untouched_identical": 254
+ },
+ "stage_status": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "stage_first_place_changed": 181,
+ "expected": {
+  "mrr_dj_slag": 0.55615,
+  "delta": 0.01908,
+  "band": [
+   0.0185,
+   0.0197
+  ],
+  "delta_vs_v3": 0.00674,
+  "swaps_vs_v3": 181,
+  "note": "exact parity with wissel_v.py arm A on V; v3 bench 0.54941",
+  "leaderboard": {
+   "expected": "v3 LB +/- noise",
+   "band": [
+    0.365,
+    0.396
+   ]
+  }
+ },
+ "v39dj_same_set": 0.54354,
+ "seconds_stage_10d": {
+  "shard_00": 148.0,
+  "shard_01": 100.3,
+  "shard_02": 118.7,
+  "shard_03": 140.1,
+  "shard_04": 244.2,
+  "shard_05": 165.0,
+  "shard_06": 99.3,
+  "shard_07": 118.7,
+  "shard_08": 134.3
+ },
+ "ultrams": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "external_spectra": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "external_moved": 0,
+ "notebook_status": {
+  "shard_00": "ok",
+  "shard_01": "ok",
+  "shard_02": "ok",
+  "shard_03": "ok",
+  "shard_04": "ok",
+  "shard_05": "ok",
+  "shard_06": "ok",
+  "shard_07": "ok",
+  "shard_08": "ok"
+ },
+ "isdb": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "passed": true,
+ "swap_model": {
+  "shard_00": "OK",
+  "shard_01": "OK",
+  "shard_02": "OK",
+  "shard_03": "OK",
+  "shard_04": "OK",
+  "shard_05": "OK",
+  "shard_06": "OK",
+  "shard_07": "OK",
+  "shard_08": "OK"
+ },
+ "swaps_applied": 181,
+ "swaps_blocked_by_shield": 101
+}
