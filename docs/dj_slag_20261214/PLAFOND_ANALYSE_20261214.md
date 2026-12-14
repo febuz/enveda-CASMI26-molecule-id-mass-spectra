@@ -42,10 +42,10 @@ Eigen inzendingen: V39cb 0,385 · V39co 0,384 · V39cu 0,383 · V39cp 0,381 · d
 ## 3. Wat na de deadline te verhelpen is
 - **Recall (oorzaak 1):**
   - een kandidatengenerator met één bewerking rond PubChem, geselecteerd op timsTOF-bewijs in plaats van op bekendheid;
-  - COCONUT 12-2026;
+  - (COCONUT 12-2026 getoetst 15:30Z: 0 nieuwe stoffen, valt af; zie POORT_SECTIE3_BRONNEN_20261214.md);
   - meten per bak: in de pool / verborgen / ontbrekend.
 - **Domeinverschuiving (oorzaak 2):**
-  - leren en meten op timsTOF-natuurstoffen (TIMS-Bench, GNPS-timsTOF/REFRAME);
+  - leren en meten op timsTOF-natuurstoffen: de 1,15 M enveda-180-spectra in train.parquet (TIMS-Bench REFRAME/plant voegt niets toe: alle stoffen staan al in train, getoetst 15:30Z);
   - training over instrumentcondities heen (arXiv 2609.14360);
   - een leerset zonder de U0-vertekeningen.
 - **Plaats 1 (oorzaak 3):** een wisselmodel dat buiten de vouw op natuurstoffen is geleerd; v4-wissel is de eerste stap (V +0,0067, 181 wissels).
