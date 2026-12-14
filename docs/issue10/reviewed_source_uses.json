@@ -387,6 +387,30 @@
       "sha256": "bc73d52311362d73b5b746357533b03fbbcd0e65624ceceae265868b3ee10333",
       "role": "reference_or_unaffected_components",
       "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/dj_slag_v4w_20261214/out4w/notebook.ipynb",
+      "sha256": "9c896f023fa0a94ec91521b4005b43d4a1641ffea2565e79a9fe9173790c0424",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate. PR #213, AgentBus #3360, exact notebook cell 26 matches stage."
+    },
+    {
+      "path": "experiments/dj_slag_v4w_20261214/stage_cell_v4w.py",
+      "sha256": "dd1f84bfdeab41c4561f7f975ccf6f10030ebeb01471e485041a87fbe045e71d",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate. PR #213, AgentBus #3360, exact notebook cell 26 matches stage."
+    },
+    {
+      "path": "experiments/dj_slag_v5_20261214/stage_cell_dj5.py",
+      "sha256": "488f98ade1b7ab197c6d8c6deab4a121a88e949875602e349496961b2080f228",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate. PR #212. Source file only, not a review of a regenerated Kaggle notebook."
+    },
+    {
+      "path": "experiments/dj_slag_v5_20261214/v5mod.py",
+      "sha256": "98c865d101a29d2eab4c42e4d429da9acc905e68036655d63550ac2e7ce025a8",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Feature names only for cas9_bi and cas9_jepa. No CAS9 load or forward call. Consumes upstream predictions."
     }
   ]
 }

@@ -1,0 +1,52 @@
+{"rows": 5, "failed": 0, "shards": 3, "reused_shards": 0, "new_rows": 5, "invocation_seconds": 0.024362670999835245, "new_structures_per_second": 205.23201253400387, "descriptor_seconds": 0.017933281967998482, "write_hash_seconds": 0.0042173950059805065, "payload_bytes": 55209, "forward_spectra": 0, "forward_status": "not_generated", "stability_status": "not_measured", "pandas_imported": false}
+{"rows": 5, "failed": 1, "shards": 3, "reused_shards": 0, "new_rows": 5, "invocation_seconds": 0.01814389599894639, "new_structures_per_second": 275.5747718290685, "descriptor_seconds": 0.012262742995517328, "write_hash_seconds": 0.0036997789866290987, "payload_bytes": 45301, "forward_spectra": 0, "forward_status": "not_generated", "stability_status": "not_measured", "pandas_imported": false}
+{"rows": 5, "failed": 0, "shards": 3, "reused_shards": 3, "new_rows": 0, "invocation_seconds": 0.0021492369996849447, "new_structures_per_second": 0.0, "descriptor_seconds": 0.017933281967998482, "write_hash_seconds": 0.0042173950059805065, "payload_bytes": 55209, "forward_spectra": 0, "forward_status": "not_generated", "stability_status": "not_measured", "pandas_imported": false}
+{"device": "cpu", "raw_structure_rows": 9, "unique_neutral_structures_this_worker": 8, "requested_spectra": 16, "ok_spectra": 16, "missing_or_empty": 0, "cli_seconds_total": 0.19235674300580285, "cold_cli_requested_spectra_per_second": 83.17878411736949, "invocation_seconds": 0.2014286500052549, "new_requests": 16, "new_requested_spectra_per_second": 79.4325931270581, "reused_shards": 0, "payload_bytes": 11153, "timing_scope": "cold CLI calls including model load + graph preparation + prediction; not GPU-only timing", "stability_status": "not_measured", "binding": {"inputs": {"/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00000.parquet": "22f11291ab36084e2f72d0e69b5bc598c604fb58596388b2764c3fc88f9a6d3d", "/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00001.parquet": "8b7112abe5211b2c7e131b608462cdd4e393db1dd04de09724220db84b45edd6", "/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00002.parquet": "5bb8b91499d7823490493e4f3325f90e414ef1f8da1985407587e7d08163b910", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00000.parquet": "d6e5fb645415f42e1c38d22ab129724643a022d58f575c13d1c2fd8f682f4aa2", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00001.parquet": "b899fd05610c85eaa3c32f77fd76fad933b0c30d08d4c74a703d9b2e16e535f4", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00002.parquet": "3ffec3658260e5cde0f6a4232cd702e0d30822fdd19e1662e4b910a2d8fd98f2"}, "model_manifest_sha256": "057dfe49805286cef99467245f44fe2b3b3d9fc3fc3ed7dd40a70e6eac280468", "worker_sha256": "f48088f19aa74c1c8ca39eca6520568373b46ebc9782b6a317a143bb470f9d3a", "factory_sha256": "3c94a92270947a773db39c7cb3a17ad57a643452555a66b62f2cd9cbfd817d54", "conditions": [{"adduct": "[M+H]+", "ce_ev": 20.0}, {"adduct": "[M-H]-", "ce_ev": 40.0}], "workers": 1, "worker_id": 0, "chunk_size": 3, "device": "cpu", "timeout": 900, "cuda_visible_devices": ""}}
+{"device": "cpu", "raw_structure_rows": 9, "unique_neutral_structures_this_worker": 8, "requested_spectra": 16, "ok_spectra": 16, "missing_or_empty": 0, "cli_seconds_total": 0.19235674300580285, "cold_cli_requested_spectra_per_second": 83.17878411736949, "invocation_seconds": 0.000366011998266913, "new_requests": 0, "new_requested_spectra_per_second": 0.0, "reused_shards": 3, "payload_bytes": 11153, "timing_scope": "cold CLI calls including model load + graph preparation + prediction; not GPU-only timing", "stability_status": "not_measured", "binding": {"inputs": {"/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00000.parquet": "22f11291ab36084e2f72d0e69b5bc598c604fb58596388b2764c3fc88f9a6d3d", "/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00001.parquet": "8b7112abe5211b2c7e131b608462cdd4e393db1dd04de09724220db84b45edd6", "/tmp/tmp36jdjk2y/run/worker-00-of-02/structures-00002.parquet": "5bb8b91499d7823490493e4f3325f90e414ef1f8da1985407587e7d08163b910", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00000.parquet": "d6e5fb645415f42e1c38d22ab129724643a022d58f575c13d1c2fd8f682f4aa2", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00001.parquet": "b899fd05610c85eaa3c32f77fd76fad933b0c30d08d4c74a703d9b2e16e535f4", "/tmp/tmp36jdjk2y/run/worker-01-of-02/structures-00002.parquet": "3ffec3658260e5cde0f6a4232cd702e0d30822fdd19e1662e4b910a2d8fd98f2"}, "model_manifest_sha256": "057dfe49805286cef99467245f44fe2b3b3d9fc3fc3ed7dd40a70e6eac280468", "worker_sha256": "f48088f19aa74c1c8ca39eca6520568373b46ebc9782b6a317a143bb470f9d3a", "factory_sha256": "3c94a92270947a773db39c7cb3a17ad57a643452555a66b62f2cd9cbfd817d54", "conditions": [{"adduct": "[M+H]+", "ce_ev": 20.0}, {"adduct": "[M-H]-", "ce_ev": 40.0}], "workers": 1, "worker_id": 0, "chunk_size": 3, "device": "cpu", "timeout": 900, "cuda_visible_devices": ""}}
+{"rows": 10, "failed": 1, "shards": 4, "reused_shards": 0, "new_rows": 10, "invocation_seconds": 0.01532933599082753, "new_structures_per_second": 652.3439766721536, "descriptor_seconds": 0.008118390003801323, "write_hash_seconds": 0.004866164017585106, "payload_bytes": 63614, "forward_spectra": 0, "forward_status": "not_generated", "stability_status": "not_measured", "pandas_imported": false}
+{
+  "checks": {
+    "deterministic_panel": true,
+    "partition_no_loss_no_overlap": true,
+    "raw_smiles_exact": true,
+    "invalid_row_retained": true,
+    "enantiomer_full_keys_distinct": true,
+    "enantiomer_metric_equal": true,
+    "chiral_fp_distinct": true,
+    "ez_distinct": true,
+    "unknown_stereo_remains_unknown": true,
+    "isotope_preserved": true,
+    "atom_order_same_representation": true,
+    "packed_fingerprints_512bytes": true,
+    "resume_reuses_valid_shards": true,
+    "descriptor_not_forward": true,
+    "resume_rejects_reconfiguration": true,
+    "reverse_join_preserves_stereo_variants": true,
+    "formula_constraint": true,
+    "adduct_[M-H]-": true,
+    "adduct_[M+Na]+": true,
+    "adduct_[M+K]+": true,
+    "adduct_[M+2H]2+": true,
+    "adduct_[M-2H2O+H]+": true,
+    "adduct_[M-H2O-H]-": true,
+    "ppm_excludes_distant": true,
+    "query_truth_rejected": true,
+    "unknown_adduct_rejected": true,
+    "mgf_peak_values_preserved": true,
+    "mgf_reject_truncated": true,
+    "mgf_reject_duplicate": true,
+    "mgf_reject_nonfinite": true,
+    "forward_cli_exact_request_coverage": true,
+    "forward_resume": true,
+    "forward_reject_model_change": true,
+    "corrupt_completed_shard_rejected": true,
+    "metric_deferred_by_default": true,
+    "deferred_full_structures_equal": true,
+    "no_pandas": true
+  },
+  "passed": true,
+  "passed_count": 37,
+  "total": 37,
+  "worker_sha256": "3c94a92270947a773db39c7cb3a17ad57a643452555a66b62f2cd9cbfd817d54",
+  "scope": "CPU contract; fixture chemistry, identity retention, reverse mass join, synthetic CLI adapter; no spectral-quality or GPU result"
+}
