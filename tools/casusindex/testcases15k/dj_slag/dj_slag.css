@@ -1,0 +1,37 @@
+#djslag{margin-top:14px;color:var(--ink)}
+#djslag h2{margin:0 0 4px;font-size:21px}#djslag h3{margin:20px 0 6px;font-size:17px}#djslag h4{margin:12px 0 4px;font-size:14px}
+#djslag .intro,#djslag p,#djslag li{font-size:13.5px;max-width:980px}#djslag .intro{margin:0 0 8px}
+#djslag .diagram{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fbfdfd;padding:6px}
+#djslag .diagram svg{display:block;width:100%;min-width:980px;height:auto}
+#djslag .lane{fill:#f2f5f6}#djslag .lt{font-size:11.5px;fill:var(--muted)}
+#djslag .edge{fill:none;stroke:#9db8bd;stroke-width:1.3}#djslag .edge.on{stroke:var(--accent);stroke-width:2.4}#djslag .edge.off{stroke-dasharray:3 4;opacity:.6}#djslag .edge.train{stroke-dasharray:7 4}
+#djslag .el{font-size:10.5px;fill:var(--muted);paint-order:stroke;stroke:#fbfdfd;stroke-width:4px}
+#djslag .node{cursor:pointer}#djslag .node:focus{outline:none}
+#djslag .box{fill:#fff;stroke:#aebfc6;stroke-width:1.2}#djslag .node.nieuw .box{fill:#e3f2ef;stroke:#086c66}#djslag .node.gewijzigd .box{fill:#fdf1e8;stroke:#c2410c}#djslag .node.vervallen .box{fill:#f4f5f6;stroke:#9aa7ac;stroke-dasharray:4 4}#djslag .node.leren .box{fill:#eaf1fa;stroke:#257de0}
+#djslag .node:hover .box,#djslag .node:focus-visible .box{stroke-width:2.2}#djslag .node.sel .box{stroke-width:3.2}
+#djslag .t{font-size:12.5px;font-weight:600;fill:var(--ink)}#djslag .s{font-size:10.5px;fill:var(--muted)}#djslag .node.vervallen .t{text-decoration:line-through;fill:#5d6b70}
+#djslag .tag{fill:#5d6b70}#djslag .node.nieuw .tag{fill:#086c66}#djslag .node.gewijzigd .tag{fill:#b23a0a}#djslag .node.leren .tag{fill:#1b5fae}#djslag .tt{font-size:9.5px;font-weight:600;fill:#fff;text-anchor:middle}
+#djslag .pill{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:#5d6b70;border-radius:999px;padding:1px 9px}#djslag .pill.nieuw{background:#086c66}#djslag .pill.gewijzigd{background:#b23a0a}#djslag .pill.leren{background:#1b5fae}#djslag .pill.vervallen{background:#fff;color:#5d6b70;box-shadow:inset 0 0 0 1px #9aa7ac;text-decoration:line-through}
+#djslag .panel{border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:10px}#djslag .panel h3{display:inline;margin:0 8px 0 0}#djslag .panel p{margin:7px 0}
+#djslag .chip{font:inherit;font-size:12px;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;padding:1px 9px;margin:2px 0;cursor:pointer}#djslag .chip:hover{background:var(--accent);color:#fff}
+#djslag table{border-collapse:collapse;font-size:13px;width:100%;max-width:980px}#djslag th,#djslag td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}#djslag .num{text-align:right;font-variant-numeric:tabular-nums}#djslag .scroll{overflow-x:auto}
+#djslag .bar{display:block;height:11px;min-width:2px;background:var(--accent);border-radius:0 4px 4px 0}#djslag td.w{width:45%}#djslag .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;max-width:980px}#djslag code{font-size:11.5px}
+#djslag table.wide{max-width:none}#djslag td.good{background:#d9efe9;font-weight:600}
+/* 14-12: variants, H2O AutoML, zero tests, PR links */
+#djslag .lane.v{fill:#f7f4fb}
+#djslag .node.afgewezen .box{fill:#f5f0fa;stroke:#6b3fa0}#djslag .node.afgewezen .tag{fill:#6b3fa0}
+#djslag .node.gestopt .box{fill:#fbeff0;stroke:#a11d24}#djslag .node.gestopt .tag{fill:#a11d24}
+#djslag .node.nul .box{fill:#f4f5f6;stroke:#9aa7ac;stroke-dasharray:5 3}#djslag .node.nul .tag{fill:#6b777c}
+#djslag .node.loopt .box{fill:#fff8e6;stroke:#b7791f;stroke-dasharray:6 3}#djslag .node.loopt .tag{fill:#92600e}
+#djslag .node.doel .box{stroke:#d97706;stroke-width:3;stroke-dasharray:7 3}#djslag .node.dim{opacity:.42}
+#djslag .edge.plan{stroke:#b7791f;stroke-dasharray:2 3}
+#djslag .pill.afgewezen{background:#6b3fa0}#djslag .pill.gestopt{background:#a11d24}#djslag .pill.nul{background:#6b777c}#djslag .pill.loopt{background:#92600e}
+#djslag .vsw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+#djslag .vsw button{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 14px;cursor:pointer;min-width:120px}
+#djslag .vsw button small{font-size:11px;color:var(--muted)}#djslag .vsw button[aria-pressed="true"]{border:2px solid #d97706;background:#fff8e6}
+#djslag .vnote{margin:2px 0 8px;font-size:13px}
+#djslag tr.djpick td{background:#e3f2ef}#djslag table.vt td{vertical-align:top}
+#djslag .db{position:relative;display:inline-block;vertical-align:middle;width:120px;height:12px;background:linear-gradient(#cfd8db,#cfd8db) 50% 0/1px 100% no-repeat}
+#djslag .db i{position:absolute;top:1px;height:10px;border-radius:2px}#djslag .db i.pos{background:#086c66}#djslag .db i.neg{background:#b4232a}
+#djslag .db b{position:absolute;top:-2px;height:16px;border-left:2px dashed #d97706}
+#djslag .muted{color:var(--muted)}

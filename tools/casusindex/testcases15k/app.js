@@ -20,6 +20,7 @@ const BINLABEL = {'MRR0-02': 'MRR 0–0,2', 'MRR02-04': 'MRR 0,2–0,4', 'MRR04-
 const LEVEL = ['alleen invoer', 'Stage 5 (voorlopig)', 'eindlijst', 'volledig JEV-log', 'dicht tot de eindkeuze'];
 const VERS = ['V39cp', 'V39cq', 'V39cu'];      // notebook versions with an own final list and JEV record; 'production' is the list before the zoo step, which is V39co
 const POINTS = [...VERS.map(v => [v, v + ' eindlijst']), ['production', 'V39co eindlijst (vóór de zoo-stap)'], ...VERS.map(v => [v + ' + JEV', v + ' + JEV-ranker (OOF)']), ['Stage 5', 'Stage 5, voorlopig']];
+let NBS = [];                                   // own notebook versions with a final list but without a JEV record (notebooks.js)
 const MODES = ['vergelijk', 'bouw'];             // views that replace the case table
 const baseOf = p => VERS.includes(p.replace(' + JEV', '')) ? p.replace(' + JEV', '') : VERS[0];
 const PAGE = 50;
@@ -38,10 +39,38 @@ window.H_INDEX = async b64 => {
   try { sel = new Set(JSON.parse(localStorage.getItem(selKey()) || '[]')); } catch (e) { /* private mode */ }
   ROWS = d.rows.map(x => ({id: x[0], b: x[1], lvl: x[2], sh: x[3], f: x[4], m: x[5], k: x[6], rk: x[7], pool: x[8], sp: x[9],
     q: [x[0], x[4], x[6], 'shard_' + x[3], ...x[9].flatMap(s => [s[0], s[1]])].join(' ').toLowerCase()}));
+  try {
+    await addScript('testcases15k/node2-u.js');
+    const data=window.U1229, rows=ROWS.filter(r=>'V39cp' in r.rk);
+    if(META.run.status==='geldig'&&data.made===META.made&&rows.length===1229&&rows.every(r=>data.r[r.id]?.cp===r.rk.V39cp)){
+      sim=data;
+      for(const row of rows)for(const arm of Object.keys(arms))row.rk[arm]=data.r[row.id][arm];
+    }
+  }catch(err){console.warn('Node2-simulatie niet geladen',err)}
+  try {      // own notebook versions, with a link per notebook and per case
+    await addScript('testcases15k/notebooks.js');
+    if (META.run.status === 'geldig' && META.set.naam === 'U') { const p = await window.H15_NB.laad(ROWS, {addScript, unpack, esc, num, int, rows: () => ROWS}); NBS = window.H15_NB.ids; POINTS.splice(VERS.length, 0, ...p); }
+  } catch (err) { NBS = []; console.warn('Notebookgegevens niet geladen', err); }
+  if(sim)try {await addScript('testcases15k/elementen.js')}catch(err){console.warn(err)}
   setup();
 };
 window.H_CHUNK = (n, b64) => { chunks[n] = unpack(b64); };
 
+let sim, elementFilter;
+const arms={Z50:'Z5c mix50',Z50J:'Z5c mix50 + Top50',Z70:'Z5c mix70',Z70J:'Z5c mix70 + Top50',F:'F · CAS9 + JEV + paarmodel',fusion:'Mix50 + Top50 met F'};
+function simCard(k){
+  if(!sim||!Object.hasOwn(arms,k))return '';
+  const row=sim.cases[cur.id],score=sim.summary[k];
+  if(!row)return '<p>Deze casus valt buiten de 1.229 open simulatiecases.</p>';
+  const labels=['1','2','3–5','6–25','buiten 25'];
+  const matrix=score.matrix.map((line,j)=>'<tr><th>'+labels[j]+'</th>'+line.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('');
+  return '<section style="padding:14px;border:1px solid #90b8ba;border-radius:10px;background:#effaf8;color:#173b40"><h3>Node2 · '+arms[k]+' · '+esc(cur.id)+'</h3>'+
+    '<p>V39cp → simulatie · <b>'+rankTxt(cur.row.rk,'V39cp')+' → '+rankTxt(cur.row.rk,k)+'</b> · evaluatiefold '+row.fold+' van 0–4</p>'+
+    '<p>Top 3 · '+row[k].map(esc).join(' → ')+'</p>'+
+    '<p>1.229 open cases · MRR@25 '+num(score.mrr,6)+' · verschil met V39cp '+num(score.mrr-sim.summary.cp.mrr,6)+' · 95%-interval '+score.interval.cp.map(v=>num(v,5)).join(' tot ')+'</p>'+
+    '<details><summary>Rangverschuivingen en methode</summary><p>Rijen zijn de V39cp-rangen, kolommen de nieuwe rangen.</p><table><tr><th>Van / naar</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+matrix+'</table>'+
+    '<p>Simulatie op opgeslagen kandidaatdata met vijf folds per metrische sleutel. Z5c behoudt E5 bij een bibliotheekscore vanaf 0,7. F gebruikt 1.162 cases met E5 als terugval voor 67. Bootstrap per molecuulskelet. De open set is eerder gebruikt voor ontwikkeling en FPNet-checkpointkeuze. Geen Kaggle-score.</p></details></section><h4>Oorspronkelijk casuslog · V39cp</h4>';
+}
 function setup() {
   const n = {};
   for (const [p] of POINTS) n[p] = ROWS.filter(r => p in r.rk).length;
@@ -52,6 +81,16 @@ function setup() {
   $('weergave').options[0].text = `Per molecuul (${int(META.set.moleculen)})`; $('weergave').options[1].text = `Per spectrum (${int(META.set.spectra)})`;
   $('caseid').placeholder = ROWS[0].id;
   $('punt').innerHTML = avail.map(([p, t]) => `<option value="${esc(p)}"${best && p === best[0] ? ' selected' : ''}>${bad() ? 'Ongeldig: ' : ''}${esc(t)} (${int(n[p])})</option>`).join('') || '<option value="">nog geen uitkomsten</option>';
+  if(sim){
+    for(const [k,v] of Object.entries(arms))$('punt').add(new Option('Node2 · '+v+' (1.229)',k));
+    const key=new URLSearchParams(location.hash.slice(1)).get('sim');
+    if(Object.hasOwn(arms,key))$('punt').value=key;
+    $('punt').addEventListener('change',()=>{
+      const k=$('punt').value;
+      hash({sim:Object.hasOwn(arms,k)?k:null});
+      if(cur){picked=null;render()}
+    });
+  }
   $('adduct').innerHTML += [...new Set(ROWS.flatMap(r => r.sp.map(s => s[1])))].sort().map(a => `<option>${esc(a)}</option>`).join('');
   $('stand').innerHTML += LEVEL.map((t, i) => i === 4 && !META.set.dicht ? '' : `<option value="${i}">${t} (${int(ROWS.filter(r => r.lvl === i).length)})</option>`).join('');
   for (const id of ['punt', 'weergave', 'split', 'adduct', 'stand', 'jev', 'sorteer', 'alleensel']) $(id).addEventListener('change', () => { page = 0; refresh(); });
@@ -70,7 +109,7 @@ function setup() {
   $('rijen').addEventListener('click', e => {
     const c = e.target.closest('input[data-sel]'), o = e.target.closest('[data-open]');
     if (c) { c.checked ? sel.add(c.dataset.sel) : sel.delete(c.dataset.sel); keep(false); }
-    if (o) open(o.dataset.open, true);
+    if (o && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(o.dataset.open, true); }
   });
   $('caseid').addEventListener('change', e => { const v = e.target.value.trim().toUpperCase(), id = /^\d+$/.test(v) ? ROWS[0].id.slice(0, 4) + v.padStart(4, '0') : v; open(id); });
   $('caselijst').innerHTML = ROWS.map(r => `<option value="${r.id}">`).join('');
@@ -78,16 +117,25 @@ function setup() {
   $('kiescase').onclick = () => { if (!cur) return; sel.has(cur.id) ? sel.delete(cur.id) : sel.add(cur.id); keep(); };
   evidence();
   const h = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
-  const tab = h.tab && document.querySelector(`[data-view="${CSS.escape(h.tab)}"]`) ? h.tab : best ? 'MRR0-02' : 'alle';
+  kiesPunt(h);
+  if(sim&&window.elementTables)elementFilter=window.elementTables(ROWS,new Map([...avail,...Object.entries(arms)]),esc,(e,movement)=>{
+    page=0;hash({element:e||'alle',beweging:movement||null});if(movement)show('alle');else refresh();
+  });
+  const tab = tabVan(h, best);
   show(MODES.includes(tab) ? 'MRR0-02' : tab);
   const first = h.case || (shown[0] || ROWS[0]).id;
   step = Math.min(STEPS.length - 1, Math.max(0, (Number(h.stap) || 1) - 1));
   open(first);
-  window.H15 = {set: META.set.naam, meta: META, rows: ROWS, points: avail, levels: LEVEL, sel, bad, esc, num, int, rankTxt, mrrOf, show, hash, table, unpack, shown: () => shown, cur: () => cur,
+  window.H15 = {readCase, set: META.set.naam, meta: META, rows: ROWS, points: avail, levels: LEVEL, sel, bad, esc, num, int, rankTxt, mrrOf, show, hash, table, unpack, shown: () => shown, cur: () => cur,
     open: (id, at, scroll) => { if (at != null) step = at; return open(id, scroll); }, list: ids => { const q = new Set(ids); shown = ROWS.filter(r => q.has(r.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id)); },
     select: ids => { ids.forEach(i => sel.add(i)); keep(); },
     rankOf: r => { const p = $('punt').value; return p in r.rk ? r.rk[p] : undefined; }, punt: () => $('punt').selectedOptions[0].textContent.replace(/ \(\d.*/, '')};
   window.H15_3D.start();
+  addEventListener('hashchange', () => {
+    const q = Object.fromEntries(new URLSearchParams(location.hash.slice(1))); if (q.kennis) return location.reload();
+    if (q.sim && Object.hasOwn(arms, q.sim)) $('punt').value = q.sim; else kiesPunt(q);
+    if (q.stap) step = Math.min(STEPS.length - 1, Math.max(0, Number(q.stap) - 1 || 0)); show(tabVan(q, best)); open(q.case || (shown[0] || ROWS[0]).id, !!q.case);
+  });
   for (const m of [window.H15_VGL, window.H15_BOUW]) if (m) m.start(h);
   if (MODES.includes(tab)) show(tab);
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (view === 'c455' || (MODES.includes(view) && b.dataset.go === 'ruimte')) show('MRR0-02'); $(b.dataset.go).scrollIntoView({behavior: 'smooth'}); }));
@@ -107,6 +155,22 @@ function evidence() {
 <details><summary>Controlesommen en bronnen</summary><pre>${Object.entries(r.sha256).map(([a, b]) => `${a}  ${b}`).join('\n')}\nnode2: ${esc(META.node2)}</pre></details>`;
 }
 
+const kaal = p => VERS.includes(p) || NBS.includes(p) || p === 'production';      // a notebook version itself, not a variant of it
+function kiesPunt(h) {     // #notebook=V39dc, or #punt=... for the other measurement points
+  const v = h.notebook ? (window.H15_NB ? window.H15_NB.naar(h.notebook) : h.notebook) : h.punt, o = v && [...$('punt').options].find(x => x.value === v);
+  if (o) $('punt').value = v;
+  else if (h.notebook) { const x = window.H15_NB && window.H15_NB.info(h.notebook); $('lek').hidden = false; $('lek').innerHTML = `<strong>Notebook ${esc(h.notebook)} heeft hier geen testcases.</strong> ${esc(x && x.geen || 'De eindlijsten van deze versie zijn nog niet opgenomen.')} De pagina toont nu ${esc($('punt').selectedOptions[0]?.textContent || 'niets')}.`; }
+}
+function tabVan(h, best) {
+  if (h.tab && document.querySelector(`[data-view="${CSS.escape(h.tab)}"]`)) return h.tab;
+  const r = h.case && ROWS.find(x => x.id === h.case), m = r && mrrOf(r, $('punt').value);
+  return m != null ? binOf(m) : best ? 'MRR0-02' : 'alle';
+}
+function keysOf(id = cur && cur.id, st = step + 1) {      // everything a link needs to open the same view
+  const p = $('punt').value, h = new URLSearchParams(location.hash.slice(1)), vgl = MODES.includes(view), s = sim && Object.hasOwn(arms, p);
+  return {notebook: !s && kaal(p) ? (window.H15_NB ? window.H15_NB.van(p) : p) : null, punt: !s && p && !kaal(p) ? p : null, sim: s ? p : null, tab: view, case: id, stap: st, ...(vgl ? {a: h.get('a'), b: h.get('b'), m: h.get('m')} : {})};
+}
+const linkTo = (id, st) => '#' + new URLSearchParams(Object.entries(keysOf(id, st)).filter(x => x[1] != null));
 function show(v) {
   view = v; page = 0;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute(b.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed', String(b.dataset.view === v)));
@@ -117,14 +181,19 @@ function show(v) {
 }
 function hash(extra = {}) {     // keys of other parts of the page stay as they are
   const h = new URLSearchParams(location.hash.slice(1));
-  for (const [k, v] of Object.entries({tab: view, ...(cur ? {case: cur.id, stap: step + 1} : {}), ...extra})) v == null ? h.delete(k) : h.set(k, v);
+  const q = keysOf();
+  for (const [k, v] of Object.entries({notebook: q.notebook, punt: q.punt, tab: view, ...(cur ? {case: cur.id, stap: step + 1} : {}), ...extra})) v == null ? h.delete(k) : h.set(k, v);
   try { history.replaceState(null, '', '#' + h); } catch (e) { /* file:// without history */ }
 }
 
 function refresh() {
   if (MODES.includes(view)) return;
   const p = $('punt').value, g = id => $(id).value, q = g('zoek15').toLowerCase().trim(), jp = baseOf(p), add = g('adduct');
-  const base = ROWS.filter(r => {
+  const simulated=sim&&Object.hasOwn(arms,p);
+  $('jev').disabled=!!simulated;
+  if(simulated)$('jev').value='';
+  let base = ROWS.filter(r => {
+    if(simulated&&!(p in r.rk))return false;
     if (g('split') && r.b !== g('split')) return false;
     if (g('stand') !== '' && r.lvl !== +g('stand')) return false;
     if (add && !r.sp.some(s => s[1] === add)) return false;
@@ -136,6 +205,7 @@ function refresh() {
     }
     return !q || q.split(/\s+/).every(w => r.q.includes(w));
   });
+  if(elementFilter)base=elementFilter(base,p);
   const cnt = {};
   for (const r of base) { const b = binOf(mrrOf(r, p)) || (r.lvl === 4 ? 'dicht' : 'wacht'); cnt[b] = (cnt[b] || 0) + 1; }
   for (const b of BINS) $('t_' + b[0]).querySelector('span').textContent = `${int(cnt[b[0]] || 0)} cases · ${b[3]}`;
@@ -151,11 +221,12 @@ function refresh() {
   $('pagina').textContent = `Pagina ${page + 1} van ${pages}`; $('vorigep').disabled = !page; $('volgendep').disabled = page >= pages - 1;
   $('selcsv').disabled = $('selids').disabled = $('selwis').disabled = !sel.size;
   $('kop').innerHTML = `<th>Kies</th><th>Case</th>${spec ? '<th>Spectrum</th><th>Adduct</th><th class="num">CE (eV)</th><th class="num">Precursor m/z</th><th class="num">Pieken</th>' : '<th>Adducten</th><th class="num">Spectra</th>'}<th class="num">Rang waarheid</th><th class="num">MRR</th><th class="num">Na JEV (${jp})</th><th class="num">Poolrang E5</th><th>Formule / sleutel</th><th>Split</th><th>Log</th>`;
-  $('rijen').innerHTML = list.slice(page * PAGE, page * PAGE + PAGE).map(([r, x]) => `<tr class="${cur && cur.id === r.id ? 'cur' : ''}"><td><input type="checkbox" data-sel="${r.id}" aria-label="Kies ${r.id}"${sel.has(r.id) ? ' checked' : ''}></td><td><button type="button" class="lnk" data-open="${r.id}">${r.id}</button></td>${spec
+  $('rijen').innerHTML = list.slice(page * PAGE, page * PAGE + PAGE).map(([r, x]) => `<tr class="${cur && cur.id === r.id ? 'cur' : ''}"><td><input type="checkbox" data-sel="${r.id}" aria-label="Kies ${r.id}"${sel.has(r.id) ? ' checked' : ''}></td><td><a class="lnk" data-open="${r.id}" href="${esc(linkTo(r.id, 9))}">${r.id}</a></td>${spec
     ? `<td>${esc(x[0])}</td><td>${esc(x[1])}</td><td class="num">${ce(x[2])}</td><td class="num">${num(x[3], 4)}</td><td class="num">${x[4]}</td>`
     : `<td>${esc([...new Set(r.sp.map(s => s[1]))].join(', '))}</td><td class="num">${r.sp.length}</td>`}<td class="num">${rankTxt(r.rk, p)}</td><td class="num">${num(mrrOf(r, p))}</td><td class="num">${rankTxt(r.rk, jp + ' + JEV')}</td><td class="num">${r.pool[0] === false ? 'niet in pool' : r.pool[1] ? `${int(r.pool[1])} van ${int(r.pool[2])}` : '–'}</td><td>${esc(r.f)}<br>${esc(r.k)}</td><td>${r.b}</td><td>${LEVEL[r.lvl]}</td></tr>`).join('')
     || `<tr><td colspan="12" class="empty">${view === 'MRR06-08' ? 'Dit tabblad blijft per case altijd leeg: de MRR van één case is 1/rang, dus 1 of 0,5 of 0,33 enzovoort. Cases op rang 2 staan onder MRR 0,4–0,6.' : !p ? 'De shards hebben nog geen uitkomst. Bekijk ‘Alle cases’ voor de invoer.' : 'Geen cases met deze filters.'}</td></tr>`;
   window.H15_3D.update();
+  if (window.H15_NB) window.H15_NB.tabel(window.H15_NB.van(p));
 }
 function keep(all = true) {
   window.H15_3D.update();
@@ -164,7 +235,7 @@ function keep(all = true) {
   if (cur) $('kiescase').textContent = sel.has(cur.id) ? 'Uit selectie halen' : 'Aan selectie toevoegen';
 }
 function exportCsv() {
-  const pts = POINTS.map(p => p[0]), q = v => /[",\n]/.test(v = String(v ?? '')) ? `"${v.replace(/"/g, '""')}"` : v;
+  const pts = POINTS.map(p => p[0]).concat(sim?Object.keys(arms):[]), q = v => /[",\n]/.test(v = String(v ?? '')) ? `"${v.replace(/"/g, '""')}"` : v;
   const head = ['case_id', 'split', 'log', 'shard', 'metric_key', 'formule', 'massa', 'spectra', 'adducten', ...pts.map(p => 'rang ' + p), 'in_pool', 'poolrang_e5', 'poolgrootte', 'run', 'run_status', 'stand_logs', 'test_sha256'];
   const body = ROWS.filter(r => sel.has(r.id)).map(r => [r.id, r.b, LEVEL[r.lvl], 'shard_' + r.sh, r.k, r.f, r.m, r.sp.map(s => s[0]).join(' '), [...new Set(r.sp.map(s => s[1]))].join(' '),
     ...pts.map(p => p in r.rk ? r.rk[p] ?? 'niet in top-25' : ''), r.pool[0], r.pool[1], r.pool[2], META.run.name, META.run.status, META.made, META.set.test_sha256]);
@@ -179,11 +250,15 @@ function hop(d) {
   const i = cur ? shown.findIndex(r => r.id === cur.id) : -1;
   open(shown[(i + d + shown.length) % shown.length].id);
 }
+async function readCase(id){
+  const i=ROWS.findIndex(r=>r.id===id); if(i<0)return null;
+  const n = String(Math.floor(i / META.per_file)).padStart(3, '0');
+  if (!chunks[n]) await addScript(`${BASE}cases/${n}.js?v=${encodeURIComponent(META.made)}`); const c = (await chunks[n])[i % META.per_file]; if (window.H15_NB && NBS.length) await window.H15_NB.vul(c); return c;
+}
 async function open(id, scroll) {
   const i = ROWS.findIndex(r => r.id === id);
   if (i < 0) { $('stapinhoud').innerHTML = `<p>Case ${esc(id)} bestaat niet. Gebruik ${ROWS[0].id} tot en met ${ROWS[ROWS.length - 1].id}.</p>`; return; }
-  const n = String(Math.floor(i / META.per_file)).padStart(3, '0');
-  try { if (!chunks[n]) await addScript(`${BASE}cases/${n}.js?v=${encodeURIComponent(META.made)}`); cur = (await chunks[n])[i % META.per_file]; }
+  try { cur = await readCase(id); }
   catch (e) { $('stapinhoud').innerHTML = `<p>De casusgegevens zijn niet geladen: ${esc(e.message)}. Draai <code>testcases15k/bouw/ververs.sh</code> en herlaad de pagina.</p>`; return; }
   cur.row = ROWS[i]; picked = null;
   $('caseid').value = id; $('kiescase').textContent = sel.has(id) ? 'Uit selectie halen' : 'Aan selectie toevoegen';
@@ -264,11 +339,11 @@ const STEPS = [
    return h + table(H, rowKeys(L).map(([k, i]) => { const c = cur.c[k]; return tr([i, esc(k), esc(c.f), c.zr ?? '–', num(c.zs), num(c.ch?._e5)], H, k, L); }));
  }],
  ['Eindlijst', 'Stage 11', ['11_'], () => cur.l.V39cp ? 1 : 0, () => {
-   let h = '<p>Stelt de top-25 samen. V39co mengt de E5-volgorde met de bewijskanalen en kan rang 1 wisselen. V39cp laat de zoo-ranker de rest herschikken en houdt rang 1 vast; V39cq laat ook rang 1 door de zoo bepalen. V39cu houdt de E5-volgorde.</p>';
+   let h = '<p>Stelt de top-25 samen. V39co mengt de E5-volgorde met de bewijskanalen en kan rang 1 wisselen. V39cp laat de zoo-ranker de rest herschikken en houdt rang 1 vast; V39cq laat ook rang 1 door de zoo bepalen. V39cu houdt de E5-volgorde. V39da mengt daar de ranker Z5c bij; V39db en V39dc voegen zelf gemaakte stoffen toe.</p>';
    if (!cur.l.V39cp) return h + wait('De eindlijst bestaat nog niet.');
-   const L = mainList() === 'Stage 5' ? 'V39cp' : mainList(), at = (l, k) => { const i = (cur.l[l] || []).indexOf(k); return i < 0 ? '–' : i + 1; }, C = ['production', ...VERS].filter(l => cur.l[l]), H = ['Kandidaat', 'Formule', ...C.map(l => '#' + (l === 'production' ? 'V39co' : l))];
+   const L = mainList() === 'Stage 5' ? 'V39cp' : mainList(), at = (l, k) => { const i = (cur.l[l] || []).indexOf(k); return i < 0 ? '–' : i + 1; }, C = ['production', ...VERS, ...NBS].filter(l => cur.l[l]), nw = cur.l[L].some(k => cur.c[k].mk), H = ['Kandidaat', 'Formule', ...(nw ? ['Zelf gemaakt'] : []), ...C.map(l => '#' + (l === 'production' ? 'V39co' : l))];
    const keys = view === 'vergelijk' ? [...new Set([window.H15_VGL.point(0), window.H15_VGL.point(1)].flatMap(p => cur.l[p.replace(' + JEV', '')] || []))] : cur.l[L];
-   return h + (view === 'vergelijk' ? '<p>Alle kandidaten uit de top-25 van model A of B.</p>' : '') + table(H, keys.map(k => tr([esc(k), esc(cur.c[k].f), ...C.map(l => at(l, k))], H, k)));
+   return h + (view === 'vergelijk' ? '<p>Alle kandidaten uit de top-25 van model A of B.</p>' : '') + table(H, keys.map(k => tr([esc(k), esc(cur.c[k].f), ...(nw ? [cur.c[k].mk ? 'ja: ' + esc(cur.c[k].mk) : ''] : []), ...C.map(l => at(l, k))], H, k)));
  }],
  ['JEV-regels', 'constructor', [], () => full() ? 1 : 0, () => {
    let h = '<p>Toetst elke kandidaat aan vaste regels uit chemie en fysica. Geen regel verwijdert een kandidaat: DEMOTE zet hem onderaan, SOFT geeft een kenmerk aan de ranker, FLAG en INFO markeren alleen.</p>';
@@ -288,7 +363,7 @@ const STEPS = [
      table(H, cur.l[L].map((k, i) => [k, i + 1, r.js[k]]).sort((a, b) => a[2][1] - b[2][1]).map(([k, i, s]) => tr([s[1], i, esc(k), num(s[2]), ...w.map(x => num(cur.c[k].jf?.[x[0]]))], H, k, L)));
  }],
  ['Uitkomst', 'score en verklaring', [], () => Object.keys(cur.rk).length ? 1 : 0, () => {
-   const P = ['Stage 5', 'production', ...VERS.flatMap(v => [v, v + ' + JEV'])].filter(p => p in cur.rk).map(p => POINTS.find(x => x[0] === p)), H = ['Meetpunt', '#Rang waarheid', '#MRR@25'];
+   const P = ['Stage 5', 'production', ...VERS.flatMap(v => [v, v + ' + JEV']), ...NBS].filter(p => p in cur.rk).map(p => POINTS.find(x => x[0] === p)), H = ['Meetpunt', '#Rang waarheid', '#MRR@25'];
    let h = '<p>Waar de waarheid is geëindigd, per meetpunt.</p>' + (P.length ? table(H, P.map(([p, t]) => tr([esc(t), rankTxt(cur.rk, p), num(cur.rk[p] ? 1 / cur.rk[p] : 0)], H))) : wait('Er is nog geen uitkomst.'));
    if (!full()) return h + (P.length ? wait('Dit is nog niet de eindscore met JEV-log.') : '');
    const L = ver(), r = cur.r[L], S = ['Spectrum', '#m/z', '#Intensiteit', 'Ion uit de waarheid', '#ppm', 'Ion uit rang 1', '#ppm'], m = cur.rk[L] ? 1 / cur.rk[L] : 0;
@@ -314,8 +389,12 @@ function render() {
   const s = STEPS[step], log = shardOf(cur.row).log.filter(l => s[2].some(p => l[0].startsWith(p)));
   mols();
   $('stappen').innerHTML = STEPS.map((x, i) => `<li><button type="button" data-step="${i}"${i === step ? ' aria-current="step"' : ''}>${i + 1}. ${x[0]}<small>${x[1]} · ${x[3]() ? 'gelogd' : cur.z ? 'dicht' : 'wacht op run'}</small></button></li>`).join('');
-  $('stapinhoud').innerHTML = `<h3>${step + 1}. ${s[0]}</h3>${bad() && step !== 1 ? '<p class="warn bad">Uit de ongeldige run: gebruik dit om de stappen te bekijken, niet om te meten.</p>' : ''}${s[4]()}${log.length ? `<details><summary>Notebooklog van ${shardOf(cur.row).shard} (geldt voor de hele shard)</summary>${log.map(l => `<pre><b>${esc(l[0])}</b> ${esc(l[1])}</pre>`).join('')}</details>` : ''}<div class="bar"><button type="button" class="btn" data-step="${step - 1}"${step ? '' : ' disabled'}>Vorige stap</button><button type="button" class="btn" data-step="${step + 1}"${step < STEPS.length - 1 ? '' : ' disabled'}>Volgende stap</button></div>`;
+  $('stapinhoud').innerHTML = `<h3>${step + 1}. ${s[0]}</h3>${bad() && step !== 1 ? '<p class="warn bad">Uit de ongeldige run: gebruik dit om de stappen te bekijken, niet om te meten.</p>' : ''}${NBS.includes(punt()) && [3, 4, 6, 7].includes(step) ? `<p class="warn">Deze details zijn gelogd voor V39cp. ${esc(punt())} rekent stage 0–5 gelijk, maar heeft een eigen ranker; zijn eindlijst staat bij stap 6 en 9.</p>` : ''}${s[4]()}${log.length ? `<details><summary>Notebooklog van ${shardOf(cur.row).shard} (geldt voor de hele shard)</summary>${log.map(l => `<pre><b>${esc(l[0])}</b> ${esc(l[1])}</pre>`).join('')}</details>` : ''}<div class="bar"><button type="button" class="btn" data-step="${step - 1}"${step ? '' : ' disabled'}>Vorige stap</button><button type="button" class="btn" data-step="${step + 1}"${step < STEPS.length - 1 ? '' : ' disabled'}>Volgende stap</button></div>`;
+  if(!MODES.includes(view)&&sim&&Object.hasOwn(arms,punt())){
+    $('mols').innerHTML=simCard(punt());
+  }
   hash();
+  if (window.H15_NB) { const q = keysOf(), v = q.notebook; window.H15_NB.knop(q, v, step, `${v || q.punt || q.sim || ''} · ${cur.id} · stap ${step + 1}`); }
 }
 $('loop').addEventListener('click', e => {
   const b = e.target.closest('[data-step]'), k = e.target.closest('tr[data-k]');

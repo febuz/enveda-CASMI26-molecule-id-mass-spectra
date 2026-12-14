@@ -1,0 +1,63 @@
+{
+ "graph_U0": {
+  "status": "APPLIED",
+  "nodes": 1162,
+  "edges": 6973
+ },
+ "U0_rows_with_support": 47,
+ "U0_answer_rows_with_support": 0,
+ "U0_answers": 1126,
+ "oof": {
+  "N": {
+   "mrr": 0.70526,
+   "train": 0.71252,
+   "gap_pct": 1.02
+  },
+  "B": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  },
+  "S1": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  },
+  "S2": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  },
+  "S3": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  },
+  "S4": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  },
+  "S5": {
+   "mrr": 0.70561,
+   "train": 0.71261,
+   "gap_pct": 0.98
+  }
+ },
+ "delta_B_N": {
+  "delta": 0.00035,
+  "ci95": [
+   -3e-05,
+   0.00077
+  ],
+  "wins": 17,
+  "losses": 15
+ },
+ "delta_sham_max": 0.00035,
+ "rule": {
+  "a": false,
+  "b": false,
+  "c": false
+ },
+ "passed": false
+}
