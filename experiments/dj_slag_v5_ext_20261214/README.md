@@ -27,7 +27,7 @@ Score: `head14 + 0,15·z(pc_distill) + 0,15·z(xgb_pc)`.
 
 ## Waarom v5 en niet v6
 
-v6 voegde stemmen van PyCaret en H2O toe. Buiten de vouw (n = 1.873, oude encoder) was v6 − v5 = −0,0004 [−0,0011; +0,0003]. Van de 109 moleculen die v6 verbeterde ten opzichte van v3, verbeterde v5 er 103 ook, plus 16 die v6 niet had. Van de winst van v5 op v3 (+0,00437) komt +0,00408 uit antwoorden die al in de top 25 stonden.
+v6 was het plan om aan de v5-score nog twee stemmen van 0,15 toe te voegen: PyCaret en H2O. Buiten de vouw (n = 1.873, oude encoder) was v6 − v5 = −0,0004 [−0,0011; +0,0003]. Van de 111 moleculen die v6 verbeterde ten opzichte van v3, verbeterde v5 er 104 ook, plus 15 die v6 niet had. Van de winst van v5 op v3 (+0,00437) komt +0,00408 uit antwoorden die al in de top 25 stonden.
 
 ## Gemeten op epoch 23, buiten de vouw (U0 + R3DEV, n = 1873)
 
