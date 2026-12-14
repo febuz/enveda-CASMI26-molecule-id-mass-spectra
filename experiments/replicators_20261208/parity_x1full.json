@@ -1,0 +1,61 @@
+{
+  "name": "x1full",
+  "n_molecules": 1000,
+  "mrr25_orig": 0.8569796305144131,
+  "mrr25_rep": 0.8597067274830433,
+  "delta_mrr25": 0.0027270969686302715,
+  "top1_orig": 0.772,
+  "top1_rep": 0.78,
+  "top1_agreement": 0.872,
+  "spearman_rank": 0.671778036621446,
+  "orig": {
+    "pt": "/media/knight2/claude-data/knight1/replicators_20261208/orig/x1full/final_model.pt",
+    "sha256": "67dcec2aafe2020abf4e2d1f8ac489ca5b22c3266cd691a89cb2976f63cd8a15",
+    "cfg": {
+      "width": 192,
+      "heads": 6,
+      "layers": 3,
+      "embedding": 192,
+      "dropout": 0.1,
+      "fp_bits": 2048,
+      "max_peaks": 96,
+      "n_adduct_ids": 11
+    },
+    "epoch_stage": [
+      210,
+      "full_refit"
+    ]
+  },
+  "rep": {
+    "pt": "/media/knight2/claude-data/knight1/replicators_20261208/x1full_rep/bundle/final_model.pt",
+    "sha256": "bd1d46e05d2985675a19c79a8a448918175af4e9abda3adf2a233b892db7025a",
+    "cfg": {
+      "width": 192,
+      "heads": 6,
+      "layers": 3,
+      "embedding": 192,
+      "dropout": 0.1,
+      "fp_bits": 2048,
+      "max_peaks": 96,
+      "n_adduct_ids": 11
+    },
+    "epoch_stage": [
+      210,
+      "full_refit"
+    ]
+  },
+  "diagnostic": {
+    "work": "/media/knight2/claude-data/knight1/trackb_20261207/s1_v80/work",
+    "seed": 20261023,
+    "val_candidates": 256,
+    "max_validation_molecules": 1000
+  },
+  "note": "both models trained on all molecules: parity read, not a quality estimate",
+  "seconds": 111,
+  "refit_last_loss_orig": 1.32945028591156,
+  "refit_epochs_orig": 210,
+  "refit_last_loss_rep": 1.324265997171402,
+  "refit_epochs_rep": 210,
+  "refit_loss_ratio": 0.9961004267740607,
+  "within_delta": true
+}

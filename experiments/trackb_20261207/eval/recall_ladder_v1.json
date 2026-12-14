@@ -1,0 +1,58 @@
+{
+  "release": "/media/knight2/claude-data/knight1/casmi_data_production_20261208/release_v1",
+  "folds": "cv5/cv5_folds.parquet",
+  "key_rule": "keyjoin_e180x.keys (InChIKey-14, stereo removed, canonical tautomer)",
+  "pool_metric_keys": {
+    "coconut": 452313,
+    "pubchem": 1436667,
+    "union": 1830604
+  },
+  "strata": {
+    "all": {
+      "identities": 273833,
+      "coconut": {
+        "hits": 25162,
+        "recall": 0.0919
+      },
+      "pubchem": {
+        "hits": 17908,
+        "recall": 0.0654
+      },
+      "union": {
+        "hits": 34479,
+        "recall": 0.1259
+      }
+    },
+    "T": {
+      "identities": 179943,
+      "coconut": {
+        "hits": 300,
+        "recall": 0.0017
+      },
+      "pubchem": {
+        "hits": 1828,
+        "recall": 0.0102
+      },
+      "union": {
+        "hits": 1942,
+        "recall": 0.0108
+      }
+    },
+    "kit_validation_T": {
+      "identities": 17991,
+      "coconut": {
+        "hits": 22,
+        "recall": 0.0012
+      },
+      "pubchem": {
+        "hits": 183,
+        "recall": 0.0102
+      },
+      "union": {
+        "hits": 193,
+        "recall": 0.0107
+      }
+    }
+  },
+  "seconds": 10451.1
+}

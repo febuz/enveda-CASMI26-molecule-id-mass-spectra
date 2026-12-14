@@ -1,0 +1,51 @@
+{
+ "arm": "/media/knight2/claude-data/knight1/trackb_20261207/s1_v80/bundle",
+ "work": "/media/knight2/claude-data/knight1/trackb_20261207/s1_v80/work",
+ "checkpoint": "best_validation_model.pt",
+ "strata": {
+  "A": {
+   "mrr25": 0.33158671766549125,
+   "identities": 98,
+   "spectra": 104763
+  },
+  "B": {
+   "mrr25": 0.6699866687650936,
+   "identities": 979,
+   "spectra": 1964606
+  },
+  "T": {
+   "mrr25": 0.7111547418755918,
+   "identities": 657,
+   "spectra": 823144
+  },
+  "ALL": {
+   "mrr25": 0.6627974936866726,
+   "identities": 1000,
+   "spectra": 2430327
+  }
+ },
+ "strata_ext": {
+  "A": {
+   "mrr25": 0.3350037452474999,
+   "identities": 2523
+  },
+  "B": {
+   "mrr25": 0.6623006941011453,
+   "identities": 26638
+  },
+  "T": {
+   "mrr25": 0.717089053539472,
+   "identities": 17991
+  },
+  "ALL": {
+   "mrr25": 0.6467261930898854,
+   "identities": 27383
+  }
+ },
+ "gap": {
+  "train_mrr25": 0.699495100518695,
+  "train_identities": 2000,
+  "val_mrr25": 0.6467261930898854,
+  "gap_pct": 7.54
+ }
+}

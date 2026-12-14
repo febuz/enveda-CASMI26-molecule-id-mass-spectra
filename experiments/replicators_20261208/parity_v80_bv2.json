@@ -1,0 +1,56 @@
+{
+  "name": "v80_vs_bgunshui_v2",
+  "n_molecules": 1000,
+  "mrr25_orig": 0.7117618007409874,
+  "mrr25_rep": 0.7125143931618777,
+  "delta_mrr25": 0.000752592420890319,
+  "top1_orig": 0.588,
+  "top1_rep": 0.593,
+  "top1_agreement": 0.813,
+  "spearman_rank": 0.7200101682003955,
+  "orig": {
+    "pt": "/media/knight2/claude-data/knight1/replicators_20261208/orig/bv2/final_model.pt",
+    "sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+    "cfg": {
+      "width": 192,
+      "heads": 6,
+      "layers": 3,
+      "embedding": 192,
+      "dropout": 0.1,
+      "fp_bits": 2048,
+      "max_peaks": 96,
+      "n_adduct_ids": 11
+    },
+    "epoch_stage": [
+      52,
+      "full_refit"
+    ]
+  },
+  "rep": {
+    "pt": "/media/knight2/claude-data/knight1/trackb_20261207/s1_v80/bundle/final_model.pt",
+    "sha256": "81b148423b1c7f0f9cd25a0fd0b2f638f0cd9d4b35b49bdb3b4d8797c1447faf",
+    "cfg": {
+      "width": 192,
+      "heads": 6,
+      "layers": 3,
+      "embedding": 192,
+      "dropout": 0.1,
+      "fp_bits": 2048,
+      "max_peaks": 96,
+      "n_adduct_ids": 11
+    },
+    "epoch_stage": [
+      53,
+      "full_refit"
+    ]
+  },
+  "diagnostic": {
+    "work": "/media/knight2/claude-data/knight1/trackb_20261207/s1_v80/work",
+    "seed": 20261023,
+    "val_candidates": 256,
+    "max_validation_molecules": 1000
+  },
+  "note": "both models trained on all molecules: parity read, not a quality estimate",
+  "seconds": 107,
+  "within_delta": true
+}
