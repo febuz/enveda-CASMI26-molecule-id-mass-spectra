@@ -402,15 +402,57 @@
     },
     {
       "path": "experiments/dj_slag_v5_20261214/stage_cell_dj5.py",
-      "sha256": "488f98ade1b7ab197c6d8c6deab4a121a88e949875602e349496961b2080f228",
+      "sha256": "507db3253ec0f875baf1720889af1b6571d49565d0853d6b7c290d805ba60ec5",
       "role": "experimental_score_intake_blocked",
-      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate. PR #212. Source file only, not a review of a regenerated Kaggle notebook."
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. PR #215: optional commit-only skip (off by default) and an optional encoder that loads only with a pinned sha256. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate. Not the cell of the submitted v5 notebooks; that is 488f98ad (SAFE) and fd4c275c (RiskOn)."
     },
     {
       "path": "experiments/dj_slag_v5_20261214/v5mod.py",
       "sha256": "98c865d101a29d2eab4c42e4d429da9acc905e68036655d63550ac2e7ce025a8",
       "role": "reference_or_unaffected_components",
       "evidence": "Feature names only for cas9_bi and cas9_jepa. No CAS9 load or forward call. Consumes upstream predictions."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/build_v5x.py",
+      "sha256": "79ef5e4bc23f5dad81467fe4ff058da64e43cc69c1b0683ee49f46d90c4022fd",
+      "role": "checkpoint_bookkeeping",
+      "evidence": "Copies and hashes the checkpoint into the package and edits notebook text. No CAS9 load or forward call."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/fit_v5x.py",
+      "sha256": "3578a12d0102dd31d167cdd35b1b7086810a3de7ef8ebf5346a8b84ff6382062",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Reads stored cas9_bi and cas9_jepa columns and fits rankers. No CAS9 load or forward call."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/out_riskon/notebook.ipynb",
+      "sha256": "a1fec70c2c501f1b886db611d21388c99ad80f715a97f77dd61233b144d5ea38",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Cell 26 equals stage_cell_v5x.py. PR #217. Not pushed to Kaggle, not submitted. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/out_safe/notebook.ipynb",
+      "sha256": "a7e9f5e72c1127b2bf61a990ede9aedbb60910ee929a740ef4ab14eea25e1800",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Cell 26 equals stage_cell_v5x.py. PR #216. Not pushed to Kaggle, not submitted. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/push_v5x.sh",
+      "sha256": "7c2f9f669843e5095da9f911b0f507f132d9f3e877e28dcfd804895e10d5782b",
+      "role": "checkpoint_bookkeeping",
+      "evidence": "Checks the checkpoint hash and uploads. No CAS9 load or forward call."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/stage_cell_dj5_e7fc473b.py",
+      "sha256": "fd4c275c3cfbed22c8b9f1030bf5a949c724ecd8ce9fd1d1f7323d33fc66945c",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Exact cell 26 of the submitted v5-riskon v2 (notebook e7fc473b). Source review only. Checkpoint admission, numerical parity and score eligibility remain separate."
+    },
+    {
+      "path": "experiments/dj_slag_v5_ext_20261214/stage_cell_v5x.py",
+      "sha256": "675ad426f6bed7babd0531209e3206f6947cbf5b2b8491b54a69fec3fd6779bb",
+      "role": "experimental_score_intake_blocked",
+      "evidence": "Ranking stage disables torch MHA fast path before CAS9 construction, uses weights_only and strict state loading. CPU and CUDA autocast paths differ. Cell 26 of v5-riskon v2 with one package and the encoder from that package. Source review only. Checkpoint admission, numerical parity and score eligibility remain separate."
     }
   ]
 }
