@@ -1,0 +1,49 @@
+{
+ "assigned_null_l1": 0,
+ "candidates": 471685,
+ "answer_in_universum_U0": 0.015097690746188164,
+ "all_in_universum_U0": 0.043359722942113876,
+ "oof": {
+  "N": {
+   "mrr": 0.70526,
+   "train": 0.71252,
+   "gap_pct": 1.02
+  },
+  "C": {
+   "mrr": 0.70559,
+   "train": 0.71309,
+   "gap_pct": 1.05
+  },
+  "S1": {
+   "mrr": 0.7054,
+   "train": 0.71279,
+   "gap_pct": 1.04
+  },
+  "S2": {
+   "mrr": 0.70562,
+   "train": 0.71302,
+   "gap_pct": 1.04
+  },
+  "S3": {
+   "mrr": 0.70558,
+   "train": 0.71271,
+   "gap_pct": 1.0
+  }
+ },
+ "delta_C_N": {
+  "delta": 0.00034,
+  "ci95": [
+   -0.00031,
+   0.00101
+  ],
+  "wins": 29,
+  "losses": 33
+ },
+ "delta_sham_max": 0.00036,
+ "rule": {
+  "a": false,
+  "b": false,
+  "c": false
+ },
+ "passed": false
+}

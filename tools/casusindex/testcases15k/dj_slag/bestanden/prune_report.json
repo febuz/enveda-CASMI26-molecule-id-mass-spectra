@@ -1,0 +1,217 @@
+{
+ "start": 21423,
+ "n": 24798,
+ "base": 0.78706,
+ "plain_sum_of_all": {
+  "0.003": 0.79191,
+  "0.01": 0.79698,
+  "0.03": 0.71796
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "rules_in": 21423,
+   "used": 2548,
+   "shadow_p99": 14.3,
+   "shadow_used": 48,
+   "shadows": 2000,
+   "rules_stay": 2028,
+   "base_heldout": 0.79027,
+   "mrr_train": 0.84824,
+   "mrr_heldout": 0.82946,
+   "seconds": [
+    56,
+    64,
+    25
+   ]
+  },
+  {
+   "round": 2,
+   "rules_in": 2028,
+   "used": 1558,
+   "shadow_p99": 29.3,
+   "shadow_used": 150,
+   "shadows": 2000,
+   "rules_stay": 1066,
+   "base_heldout": 0.79094,
+   "mrr_train": 0.84517,
+   "mrr_heldout": 0.83311,
+   "seconds": [
+    62,
+    13,
+    25
+   ]
+  },
+  {
+   "round": 3,
+   "rules_in": 1066,
+   "used": 1008,
+   "shadow_p99": 27.0,
+   "shadow_used": 118,
+   "shadows": 1066,
+   "rules_stay": 908,
+   "base_heldout": 0.78141,
+   "mrr_train": 0.84536,
+   "mrr_heldout": 0.83158,
+   "seconds": [
+    44,
+    9,
+    23
+   ]
+  },
+  {
+   "round": 4,
+   "rules_in": 908,
+   "used": 893,
+   "shadow_p99": 39.2,
+   "shadow_used": 117,
+   "shadows": 908,
+   "rules_stay": 781,
+   "base_heldout": 0.78082,
+   "mrr_train": 0.84534,
+   "mrr_heldout": 0.8313,
+   "seconds": [
+    48,
+    7,
+    26
+   ]
+  },
+  {
+   "round": 5,
+   "rules_in": 781,
+   "used": 765,
+   "shadow_p99": 38.5,
+   "shadow_used": 130,
+   "shadows": 781,
+   "rules_stay": 700,
+   "base_heldout": 0.79126,
+   "mrr_train": 0.84472,
+   "mrr_heldout": 0.83023,
+   "seconds": [
+    56,
+    8,
+    26
+   ]
+  },
+  {
+   "round": 6,
+   "rules_in": 700,
+   "used": 693,
+   "shadow_p99": 45.3,
+   "shadow_used": 115,
+   "shadows": 700,
+   "rules_stay": 638,
+   "base_heldout": 0.79027,
+   "mrr_train": 0.84398,
+   "mrr_heldout": 0.82726,
+   "seconds": [
+    47,
+    7,
+    43
+   ]
+  },
+  {
+   "round": 7,
+   "rules_in": 638,
+   "used": 633,
+   "shadow_p99": 42.9,
+   "shadow_used": 120,
+   "shadows": 638,
+   "rules_stay": 603,
+   "base_heldout": 0.79094,
+   "mrr_train": 0.84297,
+   "mrr_heldout": 0.83503,
+   "seconds": [
+    42,
+    7,
+    30
+   ]
+  },
+  {
+   "round": 8,
+   "rules_in": 603,
+   "used": 603,
+   "shadow_p99": 50.6,
+   "shadow_used": 111,
+   "shadows": 603,
+   "rules_stay": 582,
+   "base_heldout": 0.78141,
+   "mrr_train": 0.84346,
+   "mrr_heldout": 0.82941,
+   "seconds": [
+    57,
+    6,
+    27
+   ]
+  },
+  {
+   "round": 9,
+   "rules_in": 582,
+   "used": 580,
+   "shadow_p99": 60.3,
+   "shadow_used": 123,
+   "shadows": 582,
+   "rules_stay": 560,
+   "base_heldout": 0.78082,
+   "mrr_train": 0.84364,
+   "mrr_heldout": 0.82955,
+   "seconds": [
+    39,
+    6,
+    26
+   ]
+  },
+  {
+   "round": 10,
+   "rules_in": 560,
+   "used": 559,
+   "shadow_p99": 48.3,
+   "shadow_used": 118,
+   "shadows": 560,
+   "rules_stay": 540,
+   "base_heldout": 0.79126,
+   "mrr_train": 0.84381,
+   "mrr_heldout": 0.82853,
+   "seconds": [
+    31,
+    6,
+    32
+   ]
+  }
+ ],
+ "device": {
+  "seconds_per_tree_on_10pct": {
+   "cpu": 0.107,
+   "gpu": -0.135
+  },
+  "used": "A5000 (OpenCL)"
+ },
+ "final": {
+  "rules": 540,
+  "mrr_oof": 0.83937,
+  "mrr_train": 0.86068,
+  "gain_ci95": [
+   0.04976,
+   0.05487
+  ],
+  "loss_rules": 257,
+  "contrast_rules": 331
+ },
+ "coverage": {
+  "U0": {
+   "truth_with_rule_for": 1126,
+   "truths": 1126,
+   "rules_per_candidate": 78.3
+  },
+  "V": {
+   "truth_with_rule_for": 667,
+   "truths": 702,
+   "rules_per_candidate": 50.4
+  },
+  "R3DEV": {
+   "truth_with_rule_for": 631,
+   "truths": 654,
+   "rules_per_candidate": 55.3
+  }
+ }
+}

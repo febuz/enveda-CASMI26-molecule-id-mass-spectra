@@ -1,0 +1,527 @@
+{
+ "accepted": [],
+ "steps": [
+  {
+   "start": 0.63027,
+   "train": 0.64062
+  },
+  {
+   "all": {
+    "delta": -0.00083,
+    "ci95": [
+     -0.00185,
+     0.00024
+    ],
+    "wins": 97,
+    "losses": 114
+   },
+   "U0": {
+    "delta": -0.00104,
+    "ci95": [
+     -0.00211,
+     4e-05
+    ],
+    "wins": 33,
+    "losses": 50
+   },
+   "R3DEV": {
+    "delta": -0.00049,
+    "ci95": [
+     -0.00256,
+     0.00173
+    ],
+    "wins": 64,
+    "losses": 64
+   },
+   "class1": 0.00103,
+   "class2": 0.00277,
+   "class3": -0.0045,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": false,
+    "3 U0 minstens -0,001": false,
+    "4 geen klasse onder -0,005": true
+   },
+   "keep": false,
+   "arm": "doel",
+   "mrr": 0.62944,
+   "train": 0.64295
+  },
+  {
+   "all": {
+    "delta": -0.00015,
+    "ci95": [
+     -0.00044,
+     0.00015
+    ],
+    "wins": 40,
+    "losses": 65
+   },
+   "U0": {
+    "delta": -0.00024,
+    "ci95": [
+     -0.00061,
+     0.00011
+    ],
+    "wins": 14,
+    "losses": 23
+   },
+   "R3DEV": {
+    "delta": 1e-05,
+    "ci95": [
+     -0.00051,
+     0.00052
+    ],
+    "wins": 26,
+    "losses": 42
+   },
+   "class1": -4e-05,
+   "class2": -0.00065,
+   "class3": 0.00069,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true
+   },
+   "keep": false,
+   "arm": "dekking",
+   "mrr": 0.63012,
+   "train": 0.64064
+  },
+  {
+   "all": {
+    "delta": 0.00024,
+    "ci95": [
+     -0.00027,
+     0.00076
+    ],
+    "wins": 78,
+    "losses": 57
+   },
+   "U0": {
+    "delta": 4e-05,
+    "ci95": [
+     -0.00024,
+     0.00033
+    ],
+    "wins": 21,
+    "losses": 17
+   },
+   "R3DEV": {
+    "delta": 0.00058,
+    "ci95": [
+     -0.0007,
+     0.00182
+    ],
+    "wins": 57,
+    "losses": 40
+   },
+   "class1": 0.0003,
+   "class2": -0.00053,
+   "class3": 0.00181,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true
+   },
+   "keep": false,
+   "arm": "krimp",
+   "mrr": 0.63051,
+   "train": 0.64092
+  },
+  {
+   "all": {
+    "delta": 6e-05,
+    "ci95": [
+     -0.00024,
+     0.00036
+    ],
+    "wins": 66,
+    "losses": 61
+   },
+   "U0": {
+    "delta": 9e-05,
+    "ci95": [
+     -0.00028,
+     0.00046
+    ],
+    "wins": 20,
+    "losses": 24
+   },
+   "R3DEV": {
+    "delta": 3e-05,
+    "ci95": [
+     -0.0005,
+     0.00052
+    ],
+    "wins": 46,
+    "losses": 37
+   },
+   "class1": 0.00021,
+   "class2": -0.00035,
+   "class3": 0.00031,
+   "sham": -0.00014,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "entropie",
+   "mrr": 0.63033,
+   "train": 0.64067
+  },
+  {
+   "all": {
+    "delta": 8e-05,
+    "ci95": [
+     -0.00044,
+     0.00062
+    ],
+    "wins": 74,
+    "losses": 70
+   },
+   "U0": {
+    "delta": -0.00028,
+    "ci95": [
+     -0.00066,
+     7e-05
+    ],
+    "wins": 19,
+    "losses": 25
+   },
+   "R3DEV": {
+    "delta": 0.00068,
+    "ci95": [
+     -0.00059,
+     0.00196
+    ],
+    "wins": 55,
+    "losses": 45
+   },
+   "class1": -9e-05,
+   "class2": 0.00031,
+   "class3": 0.00142,
+   "sham": -5e-05,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "verklaard",
+   "mrr": 0.63035,
+   "train": 0.64076
+  },
+  {
+   "all": {
+    "delta": -0.00016,
+    "ci95": [
+     -0.00045,
+     0.00013
+    ],
+    "wins": 46,
+    "losses": 64
+   },
+   "U0": {
+    "delta": 4e-05,
+    "ci95": [
+     -0.00032,
+     0.00041
+    ],
+    "wins": 17,
+    "losses": 22
+   },
+   "R3DEV": {
+    "delta": -0.00049,
+    "ci95": [
+     -0.00097,
+     -2e-05
+    ],
+    "wins": 29,
+    "losses": 42
+   },
+   "class1": -0.00011,
+   "class2": -0.00096,
+   "class3": -0.0002,
+   "sham": -0.0002,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": false,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "buren",
+   "mrr": 0.63011,
+   "train": 0.64042
+  },
+  {
+   "all": {
+    "delta": 0.0001,
+    "ci95": [
+     -0.00052,
+     0.00066
+    ],
+    "wins": 92,
+    "losses": 75
+   },
+   "U0": {
+    "delta": 0.00069,
+    "ci95": [
+     6e-05,
+     0.00134
+    ],
+    "wins": 42,
+    "losses": 23
+   },
+   "R3DEV": {
+    "delta": -0.00085,
+    "ci95": [
+     -0.00207,
+     0.00016
+    ],
+    "wins": 50,
+    "losses": 52
+   },
+   "class1": -0.00024,
+   "class2": -0.00122,
+   "class3": -0.00079,
+   "sham": -0.00014,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": false,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "burensteun",
+   "mrr": 0.63037,
+   "train": 0.64138
+  },
+  {
+   "all": {
+    "delta": 0.00048,
+    "ci95": [
+     2e-05,
+     0.00097
+    ],
+    "wins": 92,
+    "losses": 70
+   },
+   "U0": {
+    "delta": 0.0007,
+    "ci95": [
+     0.0002,
+     0.00124
+    ],
+    "wins": 36,
+    "losses": 16
+   },
+   "R3DEV": {
+    "delta": 0.00014,
+    "ci95": [
+     -0.00081,
+     0.00104
+    ],
+    "wins": 56,
+    "losses": 54
+   },
+   "class1": 0.00018,
+   "class2": -2e-05,
+   "class3": 0.00028,
+   "sham": -0.00019,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "eerste",
+   "mrr": 0.63075,
+   "train": 0.64149
+  },
+  {
+   "all": {
+    "delta": -0.00046,
+    "ci95": [
+     -0.00133,
+     0.00034
+    ],
+    "wins": 97,
+    "losses": 97
+   },
+   "U0": {
+    "delta": 0.00011,
+    "ci95": [
+     -0.00045,
+     0.00069
+    ],
+    "wins": 36,
+    "losses": 29
+   },
+   "R3DEV": {
+    "delta": -0.00141,
+    "ci95": [
+     -0.00348,
+     0.00049
+    ],
+    "wins": 61,
+    "losses": 68
+   },
+   "class1": -0.00033,
+   "class2": -0.00076,
+   "class3": -0.0026,
+   "sham": -0.00012,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": false,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": false
+   },
+   "keep": false,
+   "arm": "samen",
+   "mrr": 0.6298,
+   "train": 0.63988
+  },
+  {
+   "all": {
+    "delta": 0.00063,
+    "ci95": [
+     -0.00025,
+     0.0016
+    ],
+    "wins": 108,
+    "losses": 96
+   },
+   "U0": {
+    "delta": 0.0008,
+    "ci95": [
+     -3e-05,
+     0.00169
+    ],
+    "wins": 40,
+    "losses": 30
+   },
+   "R3DEV": {
+    "delta": 0.00035,
+    "ci95": [
+     -0.00152,
+     0.00246
+    ],
+    "wins": 68,
+    "losses": 66
+   },
+   "class1": 3e-05,
+   "class2": -7e-05,
+   "class3": 0.00094,
+   "sham": 2e-05,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": true,
+    "5 beter dan de schijnversie": true
+   },
+   "keep": false,
+   "arm": "stemmen",
+   "mrr": 0.6309,
+   "train": 0.64001
+  },
+  {
+   "all": {
+    "delta": 0.00048,
+    "ci95": [
+     -0.00031,
+     0.00129
+    ],
+    "wins": 115,
+    "losses": 84
+   },
+   "U0": {
+    "delta": -0.0012,
+    "ci95": [
+     -0.002,
+     -0.00044
+    ],
+    "wins": 26,
+    "losses": 48
+   },
+   "R3DEV": {
+    "delta": 0.00322,
+    "ci95": [
+     0.00161,
+     0.00491
+    ],
+    "wins": 89,
+    "losses": 36
+   },
+   "class1": 0.00086,
+   "class2": -0.00046,
+   "class3": 0.00805,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": true,
+    "3 U0 minstens -0,001": false,
+    "4 geen klasse onder -0,005": true
+   },
+   "keep": false,
+   "arm": "gewicht",
+   "mrr": 0.63074,
+   "train": 0.64271
+  },
+  {
+   "all": {
+    "delta": -0.00142,
+    "ci95": [
+     -0.00212,
+     -0.0008
+    ],
+    "wins": 52,
+    "losses": 113
+   },
+   "U0": {
+    "delta": -0.00087,
+    "ci95": [
+     -0.00148,
+     -0.00033
+    ],
+    "wins": 16,
+    "losses": 35
+   },
+   "R3DEV": {
+    "delta": -0.00232,
+    "ci95": [
+     -0.00384,
+     -0.00098
+    ],
+    "wins": 36,
+    "losses": 78
+   },
+   "class1": -2e-05,
+   "class2": -0.00058,
+   "class3": -0.00519,
+   "test": {
+    "1 gemiddeld minstens +0,0015": false,
+    "2 R3DEV minstens 0": false,
+    "3 U0 minstens -0,001": true,
+    "4 geen klasse onder -0,005": false
+   },
+   "keep": false,
+   "arm": "ensemble",
+   "mrr": 0.62885,
+   "train": 0.63774
+  }
+ ]
+}

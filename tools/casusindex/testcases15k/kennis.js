@@ -34,14 +34,69 @@ const S = document.createElement('div'); S.innerHTML = `
 <div class="ktabs" role="tablist" id="ksub">${[['bronnen', 'Datasets en notebooks'], ['model', 'Datamodel'], ['woorden', 'Data glossary'], ['tijden', 'Looptijden']].map(([k, t]) => `<button type="button" role="tab" data-sub="${k}">${t}</button>`).join('')}</div>
 <div id="kbronnen"></div><div id="kmodel" hidden></div><div id="kwoorden" hidden></div><div id="ktijden" hidden></div></section>
 <section id="kgrafen" class="kennis" hidden aria-label="Kennisgrafen"><h2>Kennisgrafen</h2>
-<p class="muted">Vijf grafen over hetzelfde project. Klik op een punt om zijn verbanden te zien, sleep om te verschuiven en scrol om te zoomen.</p>
-<div class="ktabs" role="tablist" id="kgtabs">${[['moleculen', 'Moleculen'], ['lightrag', 'LightRAG'], ['gitnexus', 'GitNexus'], ['codegraph', 'CodeGraph'], ['chemfield', 'ChemField']].map(([k, t]) => `<button type="button" role="tab" data-graaf="${k}">${t}</button>`).join('')}</div>
+<p class="muted">Verken de projectgrafen of bekijk het MOLGANG-universum met 100.000 categoriebladen in 3D.</p>
+<div class="ktabs" role="tablist" id="kgtabs">${[['moleculen', 'Moleculen'], ['lightrag', 'LightRAG'], ['gitnexus', 'GitNexus'], ['codegraph', 'CodeGraph'], ['chemfield', 'ChemField'], ['molgang', 'MOLGANG · Verwantschap']].map(([k, t]) => `<button type="button" role="tab" data-graaf="${k}">${t}</button>`).join('')}</div>
+<div id="mgbar" class="bar" hidden><button type="button" class="btn" id="mgopen">3D · PCA · t-SNE</button><button type="button" class="btn" id="mgexample">Volg U5K_0007</button><span class="muted">Zoek op notebook, testcase, blad of molecuul.</span></div>
+<div id="evbar" class="bar" hidden><strong>Bewijsgraaf</strong>
+<button class="btn" data-ev="jev">JEV · CPMG</button><button class="btn" data-ev="val">Val-immonium</button>
+<button class="btn" data-ev="spectra">MS/MS</button><button class="btn" data-ev="model">FPNet</button>
+<button class="btn" data-ev="vote">vBank · concept</button><span class="muted">Lokale analyse · geen actieve stemming</span></div>
+<dialog id="mgview" aria-label="MOLGANG en verwantschap">
+<div class="bar"><strong>MOLGANG · 3D / PCA / t-SNE</strong><a id="mgsource" href="../../../verwantschap_20261212/verwantschap.html" target="_blank" rel="noopener">Open in nieuw tabblad ↗</a>
+<button type="button" class="btn" id="mgclose">Terug naar CodeGraph</button></div>
+<div id="mgframe"></div></dialog>
+<div id="kgclassic">
 <p id="kguitleg"></p><div id="kvraag" hidden></div><div id="kgeval" hidden></div>
 <div class="kf"><label>Zoek een punt<input id="kgzoek" type="search" autocomplete="off" placeholder="Naam, versie, functie of bron"></label><label>Aantal buren in beeld<select id="kgmax"><option>30</option><option selected>60</option><option>120</option></select></label><label>Diepte<select id="kgdiep"><option value="1">Directe buren</option><option value="2">Twee stappen</option></select></label></div>
 <div id="kgtreffers" class="chips"></div>
 <div class="bar"><button type="button" class="btn" id="kgover">Overzicht</button><button type="button" class="btn" id="kgterug" disabled>Vorige</button><button type="button" class="btn" id="kguit" aria-label="Zoom uit">−</button><button type="button" class="btn" id="kgin" aria-label="Zoom in">+</button><button type="button" class="btn" id="kgpas">Alles in beeld</button></div>
-<div class="graafdeel"><div><div class="doek"><canvas id="kdoek" tabindex="0" aria-label="Graaf. Dezelfde verbanden staan als lijst in het paneel ernaast."></canvas><span class="stand" id="kgstand"></span></div><div class="klegenda" id="kglegenda"></div></div><div class="kaart zij" id="kgkaart"></div></div></section>`;
+<section hidden id="smilePanel" style="border:1px solid #9bc9bf;border-left:5px solid #167668;border-radius:10px;padding:12px 16px;margin:12px 0;background:#f6fcfb;color:#213e44;overflow-wrap:anywhere;max-height:340px;overflow:auto"></section><div class="graafdeel"><div><div class="doek"><canvas id="kdoek" tabindex="0" aria-label="Graaf. Dezelfde verbanden staan als lijst in het paneel ernaast."></canvas><span class="stand" id="kgstand"></span></div><div class="klegenda" id="kglegenda"></div></div><div class="kaart zij" id="kgkaart"></div></div></div></section>`;
 mrr.before(...S.children);
+const mg = $('#mgview');
+function showUniverse(overlay) {
+  if(mg.open && overlay) { mg.scrollIntoView({block:'start'}); return; }
+  if (!mg.open) {
+    if (overlay) mg.showModal(); else mg.show();
+  }
+  if (!$('#mgframe iframe')) {
+    const frame = document.createElement('iframe');
+    frame.title = 'Verwantschap van 100.000 cat27-bladen, moleculen en notebooks';
+    const leaf=g?.n[gekozen]?.[2].leaf;
+    frame.src = $('#mgsource').href + (leaf==null?'#merged':'#merged='+leaf);
+    frame.allowFullscreen = true;
+    $('#mgframe').append(frame);
+  }
+}
+function hideUniverse() {
+  if (mg.open) mg.close();
+  $('#mgframe').replaceChildren();
+}
+$('#mgopen').onclick = () => showUniverse(true);
+$('#mgexample').onclick = () => {if(g?.universe)kies(g.universe.cases[0]);};
+function sendLeaf(i){
+  $('#mgframe iframe')?.contentWindow?.postMessage({type:'select-leaf',leaf:g?.n[i]?.[2].leaf??-1},'*');
+}
+window.addEventListener('message',e=>{
+  if(!g?.universe || e.source!==$('#mgframe iframe')?.contentWindow)return;
+  if(e.data?.type==='maps-ready'){sendLeaf(gekozen);return;}
+  if(!['molgang-leaf','map-change'].includes(e.data?.type))return;
+  const i=e.data.leaf;
+  if(!Number.isInteger(i)||i< -1||i>=g.universe.count)return;
+  if(e.data.type==='map-change'){
+    if(mg.matches(':modal'))return;
+    if(i===-1){if(g.n[gekozen]?.[2].leaf!=null)overzicht();}
+    else if(g.n[gekozen]?.[2].leaf!==i)kies(g.universe.first+i);
+    return;
+  }
+  if(mg.matches(':modal')) hideUniverse();
+  if(i>=0)kies(g.universe.first+i);
+  $('#kgclassic').scrollIntoView();
+});
+$('#mgclose').onclick = () => {
+  if (mg.matches(':modal')) hideUniverse();
+  else { graaf('codegraph',st.knoop); }
+};
+mg.addEventListener('close', () => { if (!mg.open) $('#mgframe').replaceChildren(); });
 
 function hash() {
   if (!st.deel) return;
@@ -50,6 +105,7 @@ function hash() {
   try { history.replaceState(null, '', '#' + new URLSearchParams(p)); } catch (e) { /* no history on file:// */ }
 }
 function deel(k) {
+  if (k !== 'grafen') hideUniverse();
   st.deel = k; main.classList.toggle('kennismodus', !!k);
   $$('[data-deel]', nav).forEach(b => b.dataset.deel === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#kdata').hidden = k !== 'data'; $('#kgrafen').hidden = k !== 'grafen';
@@ -126,8 +182,9 @@ function dskaart(d) {
 ${(d.tab || []).length ? `<h4>Tabellen en kolommen</h4>${d.tab.map(t => `<details><summary>${esc(t.naam)} · ${int(t.rijen)} rijen${t.bestanden > 1 ? ` in ${int(t.bestanden)} bestanden` : ''} · ${t.kol.length} kolommen</summary><div class="chips">${t.kol.map(k => `<button type="button" class="chip" data-woord="${esc(k[0])}" title="${esc(k[1])}">${esc(k[0])} <span class="muted">${esc(k[1])}</span></button>`).join('')}</div></details>`).join('')}` : ''}
 ${(d.top || []).length ? `<details><summary>Grootste bestanden</summary><dl>${d.top.map(f => `<dt>${mb(f[1])}</dt><dd>${esc(f[0])}</dd>`).join('')}</dl></details>` : ''}`;
 }
+const testcases = n => { const N = window.H15_NB, x = N && N.info(n.v); return x && (x.n || ['V39co', 'V39cp', 'V39cq', 'V39cu'].includes(x.v)) ? `<a href="${esc(N.url({notebook: x.v, tab: 'MRR0-02'}))}" target="_blank" rel="noopener">Testcases van dit notebook</a>` : ''; };      // link to the case index, see notebooks.js
 function nbkaart(n) {
-  return `<h3>${esc(nbnaam(n))}</h3><div class="bar"><a href="${nblink(n)}" target="_blank" rel="noopener">Open notebook op Kaggle</a>${n.f ? `<a href="file://${esc(encodeURI(n.f))}" target="_blank">Open lokale kopie</a>` : ''}<button type="button" class="btn" data-naar="codegraph|nb:${esc(n.k)}">Toon in CodeGraph</button></div>
+  return `<h3>${esc(nbnaam(n))}</h3><div class="bar"><a href="${nblink(n)}" target="_blank" rel="noopener">Open notebook op Kaggle</a>${n.f ? `<a href="file://${esc(encodeURI(n.f))}" target="_blank">Open lokale kopie</a>` : ''}<button type="button" class="btn" data-naar="codegraph|nb:${esc(n.k)}">Toon in CodeGraph</button>${testcases(n)}</div>
 <p class="small muted">Eigen notebooks zijn privé: de link werkt alleen als je bij Kaggle bent ingelogd als develuse.</p>
 <dl>${rij('Versie', esc(n.v === 'TB' ? 'Track B' : n.v))}${rij('Laatste run', dag(n.d))}${rij('Bronnenlijst', n.ok ? (n.live ? 'van Kaggle, 12-12' : 'uit de kopie in git') : 'niet bekend')}</dl>
 <h4>Inzendingen</h4>${n.s.length ? `<div class="table"><table><thead><tr><th>Datum</th><th class="num">Publieke score</th><th>Status</th><th>Versie</th></tr></thead><tbody>${n.s.map(x => `<tr><td>${dag(x[0])} ${esc(x[0].slice(11))}</td><td class="num">${x[1] ? sc(x[1]) : '–'}</td><td>${esc({COMPLETE: x[1] ? 'gescoord' : 'geen score', PENDING: 'loopt', ERROR: 'fout'}[x[2]] || x[2])}</td><td><a href="https://www.kaggle.com${esc(x[3])}" target="_blank" rel="noopener">exacte versie</a></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Niet ingezonden.</p>'}
@@ -203,17 +260,150 @@ function bereid(G) {
   const c = G.soorten.map((s, i) => [G.n.filter(n => n[1] === i).length, i]).sort((a, b) => b[0] - a[0]); G.tel = c; G.kleur = {}; c.forEach(([, i], r) => { G.kleur[i] = r < 6 ? KLEUR[r] : GRIJS; });
   G.q = G.n.map(n => norm(n[0] + ' ' + (n[2].p || ''))); return G;
 }
+function evidenceGraph(G, versions, cases) {
+  const B=D.evidence;
+  if(!B||G.ev)return;
+  const types={'ms-rule-evidence':'JEV-regel gemeten','casmi-jev-rule':'JEV · CPMG','casmi-spectrum':'MS/MS-spectrum','casmi-spectral-signal':'Spectraal signaal','casmi-motif':'JEV-structuurdeel','casmi-rr':'Modeluitkomst','casmi-model-file':'Modelbestand','casmi-notebook':'Notebook','casmi-case':'Testcase','chemfield-vbank-review':'vBank · concept','casmi-evaluation':'JEV-evaluatie','ms-fragment-ion':'Fragmention','ms-neutral-loss':'Neutraal verlies','ms-atom-environment':'Structuurdeel','ms-fragment-fact':'Fragmentmeting','casmi-kg-component':'Methode'};
+  const names={strongSignal:'sterk signaal',weakSignal:'zwak signaal',massCompatible:'massa past bij',testsSignal:'toetst signaal 1',testsSignal2:'toetst signaal 2',partOf:'onderdeel van',hasSpectrum:'heeft spectrum',predictionFor:'score voor',byVersion:'score van',reviews:'beoordelingsconcept voor',referencesModelFile:'verwijst in code naar',nameSuggests:'naam wijst op',interprets:'legt uit',deelA:'structuurdeel A',deelB:'structuurdeel B',documents:'documenteert',evaluates:'evalueert',baseline:'basisversie',hasObject:'object',hasSubject:'onderwerp'};
+  const existing=new Map(G.n.map((n,i)=>[G.soorten[n[1]]+'|'+n[0],i]));
+  const sample=new Map((cases||[]).map(i=>[G.n[i][0],i]));
+  const index=(arr,label)=>arr.includes(label)?arr.indexOf(label):arr.push(label)-1;
+  const targets={},byCid=new Map();
+  const ids=B.n.map(([label,kind,t,anchor,key])=>{
+    const type=types[kind]||kind;
+    const [tag,ref]=anchor||[];
+    let i;
+    if(cases&&tag==='case')i=sample.get(ref);
+    if(cases&&tag==='version')i=versions[D.molgang.namen.indexOf(ref)];
+    if(cases&&tag==='code'&&G.n[ref]?.[0]===label)i=ref;
+    if(!cases && tag!=='code')i=existing.get(type+'|'+label);
+    if(i==null)i=G.n.push([label,index(G.soorten,type),{t}])-1;
+    const meta=G.n[i][2];
+    meta.cid=key;
+    if(tag==='spectrum'&&sample.has(ref))meta.leaf=G.n[sample.get(ref)][2].leaf;
+    if(kind==='chemfield-vbank-review')meta.draft=true;
+    byCid.set(key,i);
+    if(label==='CPMG-01')targets.jev=i;
+    if(label==='JEV ion: Val-immonium')targets.val=i;
+    if(label.startsWith('S893444 · '))targets.spectra=i;
+    if(kind==='casmi-model-file'&&label.includes('fpnet')&&targets.model==null)targets.model=i;
+    if(label==='vBank · CPMG-01')targets.vote=i;
+    return i;
+  });
+  const existingEdges=new Set(G.e.map(([i,j,k])=>i+'|'+j+'|'+k));
+  for(const [a,rel,b] of B.e){
+    if(cases && B.n[a][3]?.[0]==='code' && B.n[b][3]?.[0]==='code' &&
+       ids[a]===B.n[a][3][1] && ids[b]===B.n[b][3][1])continue;
+    const r=index(G.rel,names[rel]||rel);
+    if(!existingEdges.has(ids[a]+'|'+ids[b]+'|'+r))G.e.push([ids[a],ids[b],r,1]);
+  }
+  G.ev={targets,byCid};
+}
+function mergeUniverse(G, U) {
+  if (G.universe) return;
+  const unpack = (v,T) => new T(Uint8Array.from(atob(v), c=>c.charCodeAt(0)).buffer);
+  const K=unpack(U.k,Uint32Array), sim=unpack(U.kc,Uint8Array), parent=unpack(U.p3,Uint16Array);
+  const members=unpack(U.leden,Uint32Array), train=unpack(U.train,Uint16Array);
+  const count=U.n, base=G.n.length;
+  if (K.length!==8*count || sim.length!==K.length || parent.length!==count) throw Error('Onvolledige MOLGANG-data');
+  const rel=G.rel.length, kind=G.soorten.length;
+  G.rel.push('omvat','bevat testcase','gemeten op','verwant aan');
+  G.soorten.push('Categorie','Groep','Subgroep','Blad','Testcase','Scoreversie');
+  const add=(label,t,meta={})=>G.n.push([label,kind+t,meta])-1;
+  const connect=(a,b,t,w=1)=>G.e.push([a,b,rel+t,w]);
+  const versions=U.namen.map(v=>{
+    const ids=[];
+    G.n.slice(0,base).forEach(([name,t,f],i)=>{
+      if(G.soorten[t]==='Notebook' && C.nb[f.nb]?.v===v) ids.push(i);
+    });
+    return ids.length===1 ? ids[0] : add(v,5,{t:'Alleen scoregegevens. Geen unieke codeversie in CodeGraph.'});
+  });
+  const cats=U.cats.map((s,i)=>add(s+' · '+U.catnaam[i],0));
+  const groups=U.l2.id.map((s,i)=>add(s+' · '+U.l2.naam[i].split('|')[0],1));
+  const subs=U.l3.id.map((s,i)=>add(s+' · '+U.l3.naam[i].split('|')[0],2));
+  groups.forEach((v,i)=>connect(cats[U.cats.indexOf(U.l2.id[i].split('.')[0])],v,0));
+  subs.forEach((v,i)=>connect(groups[U.l3.p[i]],v,0));
+  const first=G.n.length;
+  for(let i=0;i<count;i++){
+    const [label,formula]=U.naam[i].split('|');
+    const v=add(U.id[i]+' · '+label,3,{leaf:i,t:[formula,int(members[i])+' stoffen',int(train[i])+' in training'].filter(Boolean).join(' · ')});
+    connect(subs[parent[i]],v,0);
+  }
+  const cases=U.mol.map(m=>{
+    const v=add(m.id,4,{leaf:m.leaf,t:m.set+' · '+m.massa+' Da · RR per notebook: '+U.namen.map((s,j)=>s+' '+sc(m.rr[j])).join(' · ')});
+    connect(first+m.leaf,v,1);
+    versions.forEach((a,j)=>connect(a,v,2,m.rr[j]));
+    return v;
+  });
+  // Store incoming leaf neighbours as linked indices. Expand only visible neighbourhoods.
+  const head=new Int32Array(count).fill(-1), next=new Int32Array(K.length);
+  for(let e=0;e<K.length;e++){ next[e]=head[K[e]]; head[K[e]]=e; }
+  evidenceGraph(G,versions,cases);
+  bereid(G);
+  const adj=G.buur;
+  G.buur=new Proxy(adj,{get(arr,key){
+    if(typeof key!=='string' || !(key>=first && key<first+count))return arr[key];
+    const i=key-first, list=arr[key].slice();
+    for(let e=i*8;e<i*8+8;e++)list.push([first+K[e],rel+3,1,sim[e]/255]);
+    for(let e=head[i];e!==-1;e=next[e])list.push([first+(e>>3),rel+3,0,sim[e]/255]);
+    return list;
+  }});
+  ['#993d85','#9d6330','#117694','#16856d','#d55331','#604bb7'].forEach((c,i)=>G.kleur[kind+i]=c);
+  G.universe={versions,cases,first,count,links:K.length,rel};
+  G.uitleg='CodeGraph × MOLGANG · Volg een notebook via een testcase naar het blad, de acht verwante bladen en de categorie. RR is de reciproke rang per testcase.';
+  G.bron='De koppeling gebruikt unieke versienamen. Scoreversies zonder code blijven afzonderlijk herkenbaar.';
+  G.preview=()=>{
+    const ids=new Set(versions);
+    for(const v of versions)adj[v].filter(b=>b[0]<base).slice(0,6).forEach(b=>ids.add(b[0]));
+    const sample=st.graaf==='molgang' ? [...new Map(cases.map(c=>[U.id[G.n[c][2].leaf].slice(0,3),c])).values()] : cases.slice(0,6);
+    for(const c of sample){
+      ids.add(c);
+      let v=first+G.n[c][2].leaf;
+      for(let j=0;j<4;j++){ids.add(v);v=adj[v].find(b=>b[1]===rel&&!b[2])?.[0];}
+      const i=G.n[c][2].leaf;
+      for(let j=0;j<(st.graaf==='molgang'?1:3);j++)ids.add(first+K[i*8+j]);
+    }
+    return [...ids].filter(mag);
+  };
+}
 async function graaf(naam, knoop) {
-  if (!OVER[naam]) naam = 'lightrag';
-  st.graaf = naam; $$('#kgtabs [data-graaf]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.graaf === naam))); $('#kguitleg').textContent = 'Graaf laden…'; $('#kvraag').hidden = naam !== 'lightrag'; $('#kgeval').hidden = naam !== 'moleculen'; $('#kgtreffers').innerHTML = ''; $('#kgzoek').value = '';
-  let G; try { [G] = await Promise.all([laad(naam), laad('catalogus')]); } catch (e) { return fout(e); }
+  if (naam==='verwantschap') naam='molgang';
+  const merged=naam==='codegraph'||naam==='molgang';
+  if (!merged && !OVER[naam]) naam='lightrag';
+  panel.hidden=true; ++revision;
+  hideUniverse();
+  $('#kgclassic').hidden=false;
+  $('#mgbar').hidden=!merged;
+  $('#evbar').hidden=true;
+  st.graaf=naam;
+  $$('#kgtabs [data-graaf]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.graaf===naam)));
+  $('#kguitleg').textContent='Graaf laden…';
+  $('#kvraag').hidden=naam!=='lightrag'; $('#kgeval').hidden=naam!=='moleculen';
+  $('#kgtreffers').innerHTML=''; $('#kgzoek').value='';
+  let G;
+  try {
+    const evidence=(merged||naam==='chemfield')?laad('evidence').catch(()=>null):null;
+    [G]=await Promise.all([laad(merged?'codegraph':naam),laad('catalogus'),merged?laad('molgang'):null,evidence]);
+    C=D.catalogus;
+    if(merged)mergeUniverse(G,D.molgang);
+    if(naam==='chemfield')evidenceGraph(G);
+  } catch(e){return fout(e);}
   if (st.graaf !== naam) return;
-  C = D.catalogus; if (naam === 'moleculen') G = gevalgraaf(G); g = bereid(G); gk = naam; uit = new Set(); spoor = [];
-  $('#kguitleg').innerHTML = `${esc(g.uitleg)} <span class="muted">${esc(g.bron)} In deze graaf: ${int(g.n.length)} punten en ${int(g.e.length)} verbanden.</span>`;
+  C = D.catalogus; if (naam === 'moleculen') G = gevalgraaf(G); g = bereid(G); gk = merged?'codegraph':naam; uit = new Set(); spoor = [];
+  $('#evbar').hidden=!g.ev;
+  if(g.ev){
+    for(const btn of $$('#evbar button'))btn.disabled=g.ev.targets[btn.dataset.ev]==null;
+    const palette={'JEV · CPMG':'#a2438e','vBank · concept':'#a16a08','MS/MS-spectrum':'#147e92','Spectraal signaal':'#0e8461','Modeluitkomst':'#4c52aa','JEV-regel gemeten':'#cf5270','Modelbestand':'#6b4ca8'};
+    g.soorten.forEach((s,i)=>{if(palette[s])g.kleur[i]=palette[s]});
+  }
+  $('#kguitleg').innerHTML = `${esc(g.uitleg)} <span class="muted">${esc(g.bron)} In deze graaf: ${int(g.n.length)} punten en ${int(g.e.length+(g.universe?.links||0))} verbanden.</span>`;
   $('#kglegenda').innerHTML = g.tel.map(([n, i]) => `<label><input type="checkbox" checked data-soort="${i}"><i style="background:${g.kleur[i]}"></i>${esc(g.soorten[i])} (${int(n)})</label>`).join('');
   if (naam === 'lightrag') vraagvak();
   let i = -1; if (knoop) { const m = /^(nb|ds):(.*)/.exec(knoop); i = m ? g.n.findIndex(n => m[1] === 'nb' ? n[2].nb != null && C.nb[n[2].nb].k === m[2] : n[2].ds != null && C.ds[n[2].ds].id === m[2]) : g.n.findIndex(n => n[0] === knoop); }
+  if(g.ev?.byCid.has(knoop))i=g.ev.byCid.get(knoop);
   i >= 0 ? kies(i) : overzicht();
+  if(naam==='molgang' && st.deel==='grafen')showUniverse(false);
+  if(start.lens==='1'&&i>=0&&g.universe)panel.scrollIntoView({block:'center'});
 }
 const mag = i => !uit.has(g.n[i][1]), graad = i => g.buur[i].length;
 function zet(ids, extra) {   // ids = node numbers in view
@@ -242,9 +432,171 @@ function teken() {
   ctx.font = '12px Arial'; ctx.textBaseline = 'middle'; const bezet = [], rang = P.map((p, i) => i).sort((a, b) => (b === hover) - (a === hover) || (P[b].i === gekozen) - (P[a].i === gekozen) || P[b].d - P[a].d);
   for (const i of rang) { const p = P[i]; let t = g.n[p.i][0]; if (t.length > 38 && i !== hover) t = t.slice(0, 37) + '…'; const tw = ctx.measureText(t).width, x = X(p) + straal(p) + 4, y = Y(p), v = [x - 2, y - 8, x + tw + 2, y + 8]; if (i !== hover && (v[2] > w || bezet.some(q => v[0] < q[2] && v[2] > q[0] && v[1] < q[3] && v[3] > q[1]))) continue; bezet.push(v); ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.fillRect(v[0], v[1], v[2] - v[0], 16); ctx.fillStyle = '#183143'; ctx.fillText(t, x, y); }
 }
+async function compareLogged(host,r){
+  const api=window.H15;
+  if(!api||!['casmi-case','casmi-spectrum'].includes(r.kind))return;
+  const [spectrum,id]=r.kind==='casmi-case'?[null,r.name]:r.name.split(' · ');
+  const row=api.rows.find(x=>x.id===id);
+  if(!row||api.bad()){host.textContent='Geen geldige lokale kandidaatlog voor deze casus.';return}
+  const c=await api.readCase(id);
+  if(!c||c.id!==id||c.z||(spectrum&&!c.sp.some(x=>x.id===spectrum))){host.textContent='Geen vrijgegeven, overeenkomende kandidaten.';return}
+  const versions=Object.keys(c.r).filter(v=>c.l[v]?.length>1&&c.r[v].js);
+  if(!versions.length){host.textContent='Geen vergelijkbaar kandidatenpaar gelogd.';return}
+  host.innerHTML='<h4>Vergelijk kandidaten · '+esc(id)+'</h4><p>Casuslog '+esc(api.meta.run.name)+' · historische JEV-bijdragen over de casus, geen losse spectrumclaims.</p><div class="bar"><label>Model <select id="smVersion">'+versions.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label><label>A <select id="smA"></select></label><label>B <select id="smB"></select></label></div><div id="smDiff"></div>';
+  const [version,a,b]=host.querySelectorAll('select'),dest=host.querySelector('#smDiff');
+  function diff(){
+    const log=c.r[version.value], pair=[a.value,b.value];
+    if(a.value===b.value){dest.textContent='Kies twee verschillende kandidaten.';return}
+    const rows=Object.entries(log.jr?.weights||{}).map(([name,w])=>{
+      const values=pair.map(k=>c.c[k]?.jf?.[name]);
+      if(!values.every(Number.isFinite)||!Number.isFinite(w))return '';
+      const d=(values[0]-values[1])*w;
+      return '<tr><td>'+esc(name)+'</td>'+values.map(v=>'<td>'+dec(v,6)+'</td>').join('')+'<td>'+dec(w)+'</td><td>'+dec(d,6)+(d>0?' · A':d<0?' · B':'')+'</td></tr>';
+    }).join('');
+    dest.innerHTML=pair.map((k,j)=>{
+      const x=c.c[k],s=log.js[k];
+      return '<p><b>'+('AB'[j])+' · '+esc(k)+'</b> · '+esc(x?.f)+' · rang '+(s?.[0]??'–')+' → '+(s?.[1]??'–')+' · JEV '+(Number.isFinite(s?.[2])?dec(s[2],6):'–')+'<br><code>'+esc(x?.s)+'</code></p>';
+    }).join('')+(rows?'<div style="overflow:auto"><table><thead><tr><th>Kenmerk</th><th>A</th><th>B</th><th>Gewicht</th><th>(A − B) × gewicht</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'Geen volledige regelbijdragen.')+'<p>Positief pleit voor A, negatief voor B. De opgeslagen volgorde blijft intact.</p>';
+  }
+  version.onchange=()=>{
+    const rank=k=>c.r[version.value].js[k]?.[0]??Infinity;
+    a.innerHTML=b.innerHTML=[...c.l[version.value]].sort((x,y)=>rank(x)-rank(y)).map((k,j)=>'<option value="'+esc(k)+'">'+(Number.isFinite(rank(k))?rank(k):'–')+' · '+esc(k)+'</option>').join('');
+    b.selectedIndex=1;diff();
+  };
+  a.onchange=b.onchange=diff;
+  version.onchange();
+}
+
+const panel=$('#smilePanel');
+let pinned=null, lensGraph, revision=0;
+function lensPath(a,b){
+  const prev=new Int32Array(g.n.length).fill(-1),via=[],queue=[a];
+  prev[a]=a;
+  for(let h=0;h<queue.length && prev[b]<0;h++){
+    const u=queue[h];
+    for(const edge of g.buur[u]){
+      const v=edge[0];
+      if(prev[v]>=0)continue;
+      prev[v]=u;via[v]=edge;queue.push(v);
+      if(v===b)break;
+    }
+  }
+  if(prev[b]<0)return null;
+  const path=[];
+  while(b!==a){path.push(via[b]);b=prev[b]}
+  return path.reverse();
+}
+function lensButton(i){
+  return '<button type="button" class="lnk" data-knoop="'+i+'">'+esc(g.n[i][0])+'</button>';
+}
+function lensView(i){
+  const rev=++revision;
+  if(lensGraph!==g){
+    const cid=pinned==null?null:lensGraph?.n[pinned]?.[2].cid;
+    pinned=cid?(g.ev?.byCid.get(cid)??null):null;
+    lensGraph=g;
+  }
+  panel.hidden=!(g?.universe||g?.ev);
+  if(panel.hidden)return;
+  const active=i>=0;
+  panel.scrollTop=0;
+  panel.innerHTML='<div class="bar"><strong style="color:#13665b">SMILE Lens</strong>'+
+    (active?lensButton(i)+'<button class="btn" id="smPin">Kies als beginpunt</button>':'Kies een knoop in de graaf of op de kaart.')+
+    (pinned!=null?' Vanaf '+lensButton(pinned)+' <button class="btn" id="smClear">Wis beginpunt</button>':'')+'</div><div id="smPath"></div><div id="smFacts" aria-live="polite"></div>';
+  if(g.universe){
+    const button=document.createElement('button');
+    button.className='btn';button.id='smCoverage';button.textContent='Controleer bereik';
+    panel.querySelector('.bar').append(button);
+    button.onclick=()=>{
+      const seen=new Uint8Array(g.n.length),queue=[active?i:0];
+      seen[queue[0]]=1;
+      for(let j=0;j<queue.length;j++){
+        for(const [v] of g.buur[queue[j]])if(!seen[v]){seen[v]=1;queue.push(v)}
+      }
+      button.textContent=int(queue.length)+' / '+int(g.n.length)+' bereikbaar · '+int(g.e.length+g.universe.links)+' relaties';
+    };
+  }
+  if(window.H15?.meta.run.status==='geldig'){
+    const details=document.createElement('details');
+    details.id='smBench';
+    details.innerHTML='<summary>Historische benchmark · MRR@25 vóór en na JEV</summary>';
+    details.ontoggle=()=>{
+      if(!details.open||details.querySelector('table'))return;
+      const api=window.H15,rr=n=>n>=1&&n<=25?1/n:0;
+      const versions=[...new Set(api.rows.flatMap(x=>Object.keys(x.rk).filter(k=>k.endsWith(' + JEV')).map(k=>k.slice(0,-6))))];
+      details.insertAdjacentHTML('beforeend','<p>'+esc(api.meta.run.name)+' · Alleen gekoppelde logs, ontbrekende rang binnen een gelogde lijst telt als 0. Deze vergelijking meet de historische JEV-stap. De Lens verandert zelf geen rang.</p><table><thead><tr><th>Model</th><th>N</th><th>Voor</th><th>Na</th><th>Δ</th><th>Winst</th><th>Verlies</th></tr></thead><tbody>'+versions.map(v=>{
+        const k=v+' + JEV', pairs=api.rows.filter(x=>v in x.rk&&k in x.rk).map(x=>[rr(x.rk[v]),rr(x.rk[k])]);
+        if(!pairs.length)return '';
+        const avg=j=>pairs.reduce((s,x)=>s+x[j],0)/pairs.length;
+        return '<tr>'+[esc(v),pairs.length,dec(avg(0),6),dec(avg(1),6),dec(avg(1)-avg(0),6),pairs.filter(([a,b])=>b>a).length,pairs.filter(([a,b])=>b<a).length].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+      }).join('')+'</tbody></table>');
+    };
+    panel.querySelector('.bar').after(details);
+  }
+  if(pinned!=null)$('#smClear').onclick=()=>{pinned=null;lensView(i)};
+  if(!active)return;
+  $('#smPin').onclick=()=>{pinned=i;lensView(i)};
+  if(pinned!=null){
+    const path=lensPath(pinned,i);
+    $('#smPath').innerHTML=!path?'Geen verbinding in deze graaf.':!path.length?'Selecteer een tweede knoop.':
+      '<p><b>'+path.length+(path.length===1?' stap':' stappen')+'</b> · kortste pad door de volledige graaf, inclusief verborgen soorten. Pijlen tonen de bronrichting.</p>'+
+      (path.some(([,r])=>['mentionsMethod','mentionsCase','indexes'].includes(g.rel[r]))?'<p><strong>Bronverwijzing</strong> · Dit pad loopt via een vermelding of register. Het toont geen bewezen chemisch verband.</p>':'')+
+      lensButton(pinned)+path.map(([v,r,out,w])=>' <span style="color:#725521">'+(out?'→ ':'← ')+esc(g.rel[r])+(g.universe&&r===g.universe.rel+3?' · cos '+sc(w):'')+(out?' →':' ←')+'</span> '+lensButton(v)).join('')+
+      '<p class="small">Een graafpad of nabijheid in PCA en t-SNE bewijst geen chemische identiteit.</p>';
+    if(path?.length){
+      const draw=document.createElement('button'); draw.className='btn';draw.textContent='Teken alleen dit pad';draw.id='smDraw';
+      draw.onclick=()=>{
+        const nodes=[pinned,...path.map(e=>e[0])];
+        zet(nodes,path.map(([v,r,out,w],j)=>out?[nodes[j],v,r,w]:[v,nodes[j],r,w]));
+        $('#kgstand').textContent='SMILE Lens · '+nodes.length+' knopen op het pad';
+        $('#kdoek').scrollIntoView({block:'nearest'});
+      };
+      $('#smPath').append(draw);
+    }
+  }
+  const meta=g.n[i][2], facts=$('#smFacts');
+  if(!meta.cid){
+    const cases=g.universe&&meta.leaf!=null?g.buur[g.universe.first+meta.leaf].filter(e=>e[1]===g.universe.rel+1).map(e=>e[0]):[];
+    facts.innerHTML=cases.length?'Testcases bij dit blad · '+cases.map(lensButton).join(' · '):'Contextknoop zonder eigen ChemField-record.';
+    return;
+  }
+  facts.textContent='Bronnen laden…';
+  laad('smile').then(L=>{
+    if(rev!==revision)return;
+    L.idx??=new Map(L.keys.map((k,j)=>[k,j]));
+    const row=L.rows[L.idx.get(meta.cid)];
+    if(!row){facts.textContent='Deze CID ontbreekt in de lokale Lens-export.';return}
+    const [query,links,frags,r]=row;
+    const jump=j=>g.ev.byCid.has(L.keys[j])?lensButton(g.ev.byCid.get(L.keys[j])):esc(L.rows[j][3].name);
+    const select=rel=>links.filter(x=>rel.includes(x[0])).map(x=>x[1]);
+    const signals=select(['strongSignal','weakSignal','testsSignal','testsSignal2']).filter(j=>L.rows[j][3].kind==='casmi-spectral-signal');
+    const hypotheses=new Set([...frags,...signals.flatMap(j=>L.rows[j][2])]);
+    const rules=new Set(signals.flatMap(j=>L.rows[j][1].filter(e=>e[0].startsWith('testsSignal')).map(e=>e[1])));
+    const list=(name,ids)=>ids.length?'<p><b>'+name+' ('+ids.length+')</b> · '+ids.slice(0,8).map(jump).join(' · ')+(ids.length>8?'<details><summary>Alle overige</summary>'+ids.slice(8).map(jump).join(' · ')+'</details>':'')+'</p>':'';
+    const group={};
+    for(const [rel,j,out] of links)(group[(out?'→ ':'← ')+rel]??=[]).push(j);
+    facts.innerHTML='<p><b>'+esc(r.kind)+'</b> · '+esc(query)+' · '+links.length+' directe relaties in deze analyse</p>'+
+      (r.kind==='chemfield-vbank-review'?'<p>vBank · '+esc(r.status)+' · '+esc(r.choices.join(' / '))+' · geen stem uitgebracht via deze pagina.</p>':'')+
+      (r.kind==='casmi-rr'?'<p>Historische modeluitkomst · RR '+sc(r.rr_e6/1e6)+'. Alleen voor evaluatie.</p>':'')+
+      list('JEV-regels bij deze signalen',[...rules])+list('Mogelijke fragmenten',[...hypotheses])+
+      (hypotheses.size?'<p>Massaverenigbaarheid alleen geeft geen exclusieve toewijzing of straf.</p>':'')+
+      (r.kind==='casmi-spectrum'?'<p>Geen vertrouwde kandidaatclaims in deze export. Geen voorkeursvolgorde.</p>':'')+
+      Object.entries(group).sort((a,b)=>a[1].length-b[1].length).map(([k,v])=>list(esc(k),v)).join('')+
+      '<details><summary>Bronrecord en snapshot</summary><pre style="white-space:pre-wrap">'+esc(JSON.stringify({cid:meta.cid,state_root:L.root,record:r},null,2))+'</pre></details>';
+    const compare=document.createElement('div');
+    facts.prepend(compare);
+    compareLogged(compare,r).catch(()=>{compare.textContent='Logbestand kon niet worden geladen.'});
+  }).catch(err=>{if(rev===revision)facts.textContent='Lens-export niet beschikbaar · '+err.message});
+}
+
 function overzicht() {
+  lensView(-1);
+  sendLeaf(-1);
   gekozen = -1; st.knoop = null; const o = OVER[gk]; let tekst;
-  if (o.groep) {   // groups as points, calls between groups as links
+  if(g.universe){
+    zet(g.preview());
+    tekst='Uitsnede van de gedeelde graaf · 5 versies met scores, 3.021 testcases, 100.000 bladen en 27 categorieën. Zoek om alle knopen te bereiken.';
+  } else if (o.groep) {   // groups as points, calls between groups as links
     const gs = g.soorten.indexOf(o.groep), hoort = g.rel.indexOf('hoort bij'), van = {}; g.e.forEach(e => { if (e[2] === hoort) van[e[0]] = e[1]; }); const tel = {}; g.e.forEach(e => { if (e[2] === hoort) return; const a = van[e[0]], b = van[e[1]]; if (a != null && b != null && a !== b) tel[a + '|' + b] = (tel[a + '|' + b] || 0) + 1; });
     const kr = {}; Object.keys(tel).forEach(k => k.split('|').forEach(x => { kr[x] = (kr[x] || 0) + 1; })); const ids = g.n.map((n, i) => i).filter(i => g.n[i][1] === gs && mag(i) && kr[i]).sort((a, b) => kr[b] - kr[a] || graad(b) - graad(a)).slice(0, o.n); zet(ids, Object.entries(tel).map(([k, w]) => [...k.split('|').map(Number), 0, w])); tekst = `${ids.length} groepen die code met elkaar delen; een lijn betekent dat functies elkaar aanroepen. Klik op een groep voor zijn functies.`;
   } else if (gk === 'moleculen') { const ids = g.n.map((n, i) => i).filter(mag); zet(ids); tekst = g.kort; } else { const t = {}; let ids = g.n.map((n, i) => i).filter(i => mag(i) && o.k(g.n[i], i, g)).sort((a, b) => graad(b) - graad(a)).filter(i => { const s = g.soorten[g.n[i][1]]; t[s] = (t[s] || 0) + 1; return !o.per || t[s] <= o.per[s]; }).slice(0, o.n); const in_ = new Set(ids), los = ids.length; ids = ids.filter(i => g.buur[i].some(b => b[0] !== i && in_.has(b[0]))); zet(ids); tekst = gk === 'codegraph' ? `${ids.filter(i => g.n[i][2].nb != null).length} notebooks met een officiële score en hun meest gebruikte bronnen.` : `De ${ids.length} punten met de meeste verbanden.`; }
@@ -254,16 +606,36 @@ function overzicht() {
 }
 const knop = (i, extra = '') => `<li><button type="button" class="lnk" data-knoop="${i}">${esc(g.n[i][0])}</button> <span class="muted">${esc(g.soorten[g.n[i][1]])}${extra ? ', ' + extra : ''}</span></li>`;
 function kies(i, terug) {
+  lensView(i);
+  sendLeaf(i);
   if (!terug && gekozen >= 0) spoor.push(gekozen); if (!terug && gekozen < 0) spoor.push(-1); $('#kgterug').disabled = !spoor.length;
   gekozen = i; hover = -1; st.knoop = g.n[i][2].nb != null ? 'nb:' + C.nb[g.n[i][2].nb].k : g.n[i][2].ds != null ? 'ds:' + C.ds[g.n[i][2].ds].id : g.n[i][0];
-  const max = +$('#kgmax').value, vr = (VOORRANG[gk] || []).map(s => g.soorten.indexOf(s)), w = x => (vr.includes(g.n[x][1]) ? 1e7 : 0) + graad(x), uniek = l => [...new Set(l)], b1 = uniek(g.buur[i].map(b => b[0])).filter(x => x !== i && mag(x)).sort((a, b) => w(b) - w(a)); let ids = [i, ...b1.slice(0, max)], meer = '';
+  if(g.n[i][2].cid)st.knoop=g.n[i][2].cid;
+  const max = +$('#kgmax').value, vr = (VOORRANG[gk] || []).map(s => g.soorten.indexOf(s)), w = x => (g.universe && g.n[x][2].leaf!=null && g.n[i][2].nb!=null ? -1e6 : 0) + (vr.includes(g.n[x][1]) ? 1e7 : 0) + graad(x), uniek = l => [...new Set(l)], b1 = uniek(g.buur[i].map(b => b[0])).filter(x => x !== i && mag(x)).sort((a, b) => w(b) - w(a)); let ids = [i, ...b1.slice(0, max)], meer = '';
   if ($('#kgdiep').value === '2') { const b2 = uniek(b1.slice(0, 25).flatMap(x => g.buur[x].map(b => b[0]))).filter(x => mag(x) && !ids.includes(x)).sort((a, b) => w(b) - w(a)).slice(0, Math.max(0, max + 60 - ids.length)); ids = ids.concat(b2); meer = `, plus ${b2.length} punten op twee stappen`; }
+  if(g.universe?.versions.includes(i)){
+    const sample=g.universe.cases.slice(0,6);
+    ids=uniek([i,...sample,...sample.map(c=>g.universe.first+g.n[c][2].leaf),...ids]).filter(mag).slice(0,max+1);
+  }
+  if(g.universe && g.n[i][2].leaf!=null){
+    const leaf=g.universe.first+g.n[i][2].leaf;
+    const tests=g.buur[leaf].filter(b=>b[1]===g.universe.rel+1).map(b=>b[0]);
+    ids=uniek([...ids,leaf,...tests.slice(0,5),...(tests.length?g.universe.versions:[]),...g.buur[leaf].filter(b=>b[2]).map(b=>b[0])]).filter(mag);
+  }
+  if(g.n[i][2].cid){
+    const related=g.buur[i].filter(([b])=>g.n[b][2].draft||['Spectraal signaal','MS/MS-spectrum','JEV · CPMG','Testcase'].includes(g.soorten[g.n[b][1]])).slice(0,8).map(b=>b[0]);
+    ids=uniek([i,...related,...ids]).filter(mag);
+  }
   zet(ids); $('#kgstand').textContent = `${Math.min(max, b1.length)} van ${b1.length} buren in beeld${meer}.`; kaart(i);
 }
 function kaart(i) {
   const n = g.n[i], f = n[2], per = {}; for (const [b, r, v] of g.buur[i]) { if (b === i) continue; const k = v ? g.rel[r] : 'van: ' + g.rel[r]; (per[k] = per[k] || new Set()).add(b); }
   const v = /^V\d+[a-z]*/.exec(n[0]), nb = f.nb != null ? C.nb[f.nb] : g.soorten[n[1]] === 'Notebookversie' && v ? C.nb.find(x => x.v === v[0] && x.b != null) || C.nb.find(x => x.v === v[0]) : null, ds = f.ds != null ? C.ds[f.ds] : C.ds.find(d => d.id === n[0]);
   $('#kgkaart').innerHTML = `<h3>${esc(n[0])}</h3><p>${vlag(g.soorten[n[1]])}</p>${f.t ? `<p>${esc(f.t)}</p>` : ''}${f.p ? `<p><code>${esc(f.p)}</code></p>` : ''}${f.eerst ? `<p class="small">Eerst gezien in ${esc(f.eerst)}.</p>` : ''}
+${g.universe && f.leaf!=null?'<button class="btn" type="button" data-open3d>Bekijk in 3D, PCA en t-SNE</button>':''}
+${f.cid?'<p class="small" style="overflow-wrap:anywhere">Knitweb CID · '+esc(f.cid)+'</p><button class="btn" type="button" data-bridge="'+esc(f.cid)+'">'+(gk==='chemfield'?'Toon in MOLGANG':'Toon in ChemField')+'</button>':''}
+${f.draft?'<p>Beoordelingsopties · afwijzen, nader onderzoeken of ondersteunen. De CID is de voorgestelde vBank poll-ID.</p>':''}
+${g.universe?g.buur[i].filter(b=>b[2]&&b[1]===g.universe.rel+3).map(b=>'<div><button class="lnk" data-knoop="'+b[0]+'">'+esc(g.n[b[0]][0])+'</button> · cos '+sc(b[3])+'</div>').join(''):''}
 <div class="bar">${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${/github/.test(f.u) ? 'Open op GitHub' : 'Open bron'}</a>` : ''}${nb ? `<a href="${nblink(nb)}" target="_blank" rel="noopener">Open notebook</a><button type="button" class="btn" data-kat="nb|${esc(nb.k)}">Toon bronnen</button>` : ''}${ds ? `<button type="button" class="btn" data-kat="ds|${esc(ds.id)}">Toon metadata</button>` : ''}</div>
 ${Object.entries(per).sort((a, b) => (/importeert/.test(a[0]) - /importeert/.test(b[0])) || a[0].startsWith('van: ') - b[0].startsWith('van: ') || a[1].size - b[1].size).map(([k, s]) => { const l = [...s].sort((a, b) => graad(b) - graad(a)), t = k.startsWith('van: ') ? `Andersom, ${k.slice(5)}` : k[0].toUpperCase() + k.slice(1); return `<h4>${esc(t)} (${int(l.length)})</h4><ul>${l.slice(0, 40).map(x => knop(x)).join('')}${l.length > 40 ? `<li class="muted">en ${int(l.length - 40)} andere</li>` : ''}</ul>`; }).join('') || '<p class="muted">Dit punt heeft geen verbanden.</p>'}
 ${f.c && g.tekst ? (() => { const t = g.tekst.find(x => x[0] === f.c); return t ? `<h4>Tekst bij dit punt</h4><p class="small">${esc(t[1].slice(0, 900))}${t[1].length > 900 ? '…' : ''}</p>` : ''; })() : ''}`; $('#kgkaart').scrollTop = 0;
@@ -312,7 +684,16 @@ function gevalkiezer(M) {
   $('#kgeval').addEventListener('click', e => { const b = e.target.closest('[data-stap]'); if (b) stap(+b.dataset.stap); }); $('#kgvo').onclick = () => { const id = st.geval; deel(''); if (window.H15) window.H15.open(id, 0, true); };
 }
 $('#kgtabs').addEventListener('click', e => { const b = e.target.closest('[data-graaf]'); if (b) { st.knoop = null; graaf(b.dataset.graaf); } });
-$('#kgrafen').addEventListener('click', e => { const k = e.target.closest('[data-knoop]'), c = e.target.closest('[data-kat]'); if (k) kies(+k.dataset.knoop); if (c) { const [s, id] = c.dataset.kat.split('|'); st.ds = s === 'ds' ? id : null; st.nb = s === 'nb' ? id : null; st.sub = 'bronnen'; deel('data'); } });
+$('#evbar').addEventListener('click',e=>{
+  const i=g?.ev?.targets[e.target.dataset.ev];
+  if(i!=null){kies(i);$('#kgclassic').scrollIntoView();}
+});
+$('#kgkaart').addEventListener('click',async e=>{
+  if(!e.target.dataset.bridge)return;
+  await graaf(gk==='chemfield'?'molgang':'chemfield',e.target.dataset.bridge);
+  $('#kgclassic').scrollIntoView();
+});
+$('#kgrafen').addEventListener('click', e => { if(e.target.closest('[data-open3d]'))showUniverse(true); const k = e.target.closest('[data-knoop]'), c = e.target.closest('[data-kat]'); if (k) kies(+k.dataset.knoop); if (c) { const [s, id] = c.dataset.kat.split('|'); st.ds = s === 'ds' ? id : null; st.nb = s === 'nb' ? id : null; st.sub = 'bronnen'; deel('data'); } });
 $('#kgzoek').addEventListener('input', e => { const q = norm(e.target.value).split(/\s+/).filter(Boolean); if (!q.length || !g) { $('#kgtreffers').innerHTML = ''; return; } const r = g.q.map((t, i) => i).filter(i => q.every(w => g.q[i].includes(w))).sort((a, b) => (g.q[b].startsWith(q[0]) - g.q[a].startsWith(q[0])) || graad(b) - graad(a)); $('#kgtreffers').innerHTML = r.slice(0, 24).map(i => `<button type="button" class="chip" data-knoop="${i}">${esc(g.n[i][0])} <span class="muted">${esc(g.soorten[g.n[i][1]])}</span></button>`).join('') + (r.length > 24 ? `<span class="muted">en ${int(r.length - 24)} andere</span>` : r.length ? '' : '<span class="muted">Niets gevonden in deze graaf.</span>'); });
 $('#kgzoek').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('#kgtreffers [data-knoop]'); if (b) kies(+b.dataset.knoop); } });
 const opnieuw = () => gekozen >= 0 ? kies(gekozen, true) : overzicht();

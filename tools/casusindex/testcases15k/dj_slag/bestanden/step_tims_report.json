@@ -1,0 +1,78 @@
+{
+ "prereg_sha256": "cf81b9ea34fa3a7a0de958f9cdc830d2a8df422d4e257e93a58c8f02069950aa",
+ "n_U0": 1162,
+ "tims_nan_rows": 0,
+ "rows": 290500,
+ "leak_check_single_tims_U0": 0.53176,
+ "single_e5_U0": 0.68769,
+ "amendment_1": {
+  "held_out_300": 0.53129,
+  "in_fold_300": 0.72071,
+  "leak": false
+ },
+ "oof": {
+  "N": {
+   "mrr": 0.70526,
+   "train": 0.71252,
+   "gap_pct": 1.02
+  },
+  "T": {
+   "mrr": 0.70575,
+   "train": 0.71305,
+   "gap_pct": 1.02
+  },
+  "S1": {
+   "mrr": 0.70545,
+   "train": 0.71266,
+   "gap_pct": 1.01
+  },
+  "S2": {
+   "mrr": 0.70543,
+   "train": 0.71263,
+   "gap_pct": 1.01
+  },
+  "S3": {
+   "mrr": 0.70557,
+   "train": 0.71267,
+   "gap_pct": 1.0
+  },
+  "S4": {
+   "mrr": 0.7054,
+   "train": 0.71263,
+   "gap_pct": 1.01
+  },
+  "S5": {
+   "mrr": 0.70587,
+   "train": 0.71268,
+   "gap_pct": 0.96
+  }
+ },
+ "delta_T_N": {
+  "delta": 0.00049,
+  "ci95": [
+   -0.00031,
+   0.0013
+  ],
+  "wins": 41,
+  "losses": 30
+ },
+ "delta_sham_max": 0.00061,
+ "per_class": {
+  "open": {
+   "delta": 0.00049,
+   "ci95": [
+    -0.00031,
+    0.0013
+   ],
+   "wins": 41,
+   "losses": 30
+  }
+ },
+ "rule": {
+  "delta": 0.00049,
+  "a_ge_0.003": false,
+  "b_lo_gt_0": false,
+  "c_gt_sham": false
+ },
+ "passed": false
+}

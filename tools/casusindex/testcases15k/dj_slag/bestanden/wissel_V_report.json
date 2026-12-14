@@ -1,0 +1,73 @@
+{
+ "n": 819,
+ "v3_V": 0.54941,
+ "v3_V_rapport": {
+  "n": 819,
+  "e5": 0.53707,
+  "v2": 0.54467,
+  "v3": 0.54941,
+  "vs_v2": {
+   "delta": 0.00474,
+   "ci95": [
+    0.00087,
+    0.00871
+   ],
+   "wins": 66,
+   "losses": 39
+  },
+  "vs_e5": {
+   "delta": 0.01234,
+   "ci95": [
+    0.00738,
+    0.01752
+   ],
+   "wins": 93,
+   "losses": 42
+  },
+  "external_rule": {
+   "lists_changed_by_rule": 0,
+   "effect_of_rule": 0.0
+  },
+  "answer_in_isdb": {
+   "n": 427,
+   "delta": 0.01535,
+   "ci95": [
+    0.00936,
+    0.02192
+   ],
+   "wins": 55,
+   "losses": 6
+  },
+  "answer_not_in_isdb": {
+   "n": 392,
+   "delta": -0.0068,
+   "ci95": [
+    -0.01132,
+    -0.0024
+   ],
+   "wins": 11,
+   "losses": 33
+  }
+ },
+ "A_schild_blijft": {
+  "mrr": 0.55615,
+  "delta": 0.00674,
+  "ci95": [
+   -0.00448,
+   0.01803
+  ],
+  "wins": 45,
+  "losses": 43
+ },
+ "B_ook_onder_schild": {
+  "mrr": 0.55987,
+  "delta": 0.01046,
+  "ci95": [
+   -0.00406,
+   0.0248
+  ],
+  "wins": 86,
+  "losses": 84
+ },
+ "afgeschermd_V": 255
+}

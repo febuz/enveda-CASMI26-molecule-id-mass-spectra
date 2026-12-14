@@ -30,12 +30,13 @@ a{color:var(--accent);text-underline-offset:2px}
 :focus-visible{outline:2px solid #bc6e20;outline-offset:2px}
 .small{font-size:13px;margin:6px 0}
 @media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(105px,1fr))}main{padding:18px 14px}}
-</style><link rel="stylesheet" href="testcases15k/app.css"><link rel="stylesheet" href="testcases15k/vergelijk.css"><link rel="stylesheet" href="testcases15k/kennis.css"><main>
+</style><link rel="stylesheet" href="testcases15k/app.css"><link rel="stylesheet" href="testcases15k/vergelijk.css"><link rel="stylesheet" href="testcases15k/kennis.css"><link rel="stylesheet" href="testcases15k/v39dj/v39dj.css"><link rel="stylesheet" href="testcases15k/dj_slag/dj_slag.css"><main>
 <header><h1>CASMI26-casusindex</h1>
 <p>De <span id="setspectra">…</span> testspectra (testset <span id="setnaam">…</span>) per MRR-klasse, met selectie, bewijs en een stap-voor-stap weergave per case. Intern: bevat antwoorden uit de trainingsdata, niet publiceren.</p>
 <div class="pills" id="pils"></div></header>
 <nav aria-label="MRR-klassen"><div class="tabs" role="tablist" id="tabs"></div>
 <div class="views"><span class="muted">Andere weergaven:</span>
+<button type="button" class="btn" data-v39 aria-pressed="false"><b>V39dj: architectuur en voorspellingen</b></button> <button type="button" class="btn" data-djslag aria-pressed="false"><b>dj_slag: architectuur v3 · v4 · SAFE · RiskOn</b></button>
 <button type="button" class="btn" data-view="vergelijk">Twee modellen vergelijken</button>
 <button type="button" class="btn" data-view="bouw">Architectuur samenstellen</button>
 <button type="button" class="btn" data-view="alle">Alle cases (<span id="n_alle">…</span>)</button>
@@ -85,6 +86,8 @@ a{color:var(--accent);text-underline-offset:2px}
 <button type="button" class="btn" id="vorigec">Vorige case in de lijst</button><button type="button" class="btn" id="volgendec">Volgende case in de lijst</button><button type="button" class="btn" id="kiescase">Aan selectie toevoegen</button></div>
 <div class="mols" id="mols"></div><div class="walk"><ol class="steps" id="stappen"></ol><div class="step" id="stapinhoud"></div></div></section>
 </section>
+<section id="v39dj" aria-label="V39dj: architectuur en voorspellingen" hidden><p class="muted">Gegevens laden…</p></section>
+<section id="djslag" aria-label="dj_slag: architectuur v3 · v4 · SAFE · RiskOn" hidden></section>
 <section id="c455" hidden>
 <header><h2>455 aanvullende CASMI26-casussen</h2>
 <p>Individuele rapporten uit de daadwerkelijke trainingsdata, geordend op klasse, catalogusannotatie en E0-rangdiagnose.</p>
@@ -134,4 +137,4 @@ function refresh(){
   }
   document.getElementById("getoond").textContent=total+" van "+overview.length+" cases";
 }
-</script><script src="testcases15k/kennis.js"></script></html>
+</script><script src="testcases15k/kennis.js"></script><script src="testcases15k/v39dj/v39dj.js"></script><script src="testcases15k/dj_slag/data.js"></script><script src="testcases15k/dj_slag/dj_slag.js"></script></html>

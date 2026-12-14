@@ -55,3 +55,13 @@
 .tijd b.over{background:#b3261e}
 .tijd u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 #kmodel code{overflow-wrap:anywhere}
+#mgbar[hidden],#kgclassic[hidden],#mgview:not([open]){display:none}
+#mgview{box-sizing:border-box;color:var(--ink);background:white;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+#mgview[open]{display:flex;flex-direction:column;position:static;width:100%;max-width:none;height:88vh;max-height:none;margin:0}
+#mgview:modal{position:fixed;inset:0;margin:auto;width:96vw;height:94dvh;box-shadow:0 12px 60px #10253344}
+#mgview::backdrop{background:#10253399}
+body:has(#mgview:modal){overflow:hidden}
+#mgview .bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);margin:0}
+#mgview strong{margin-right:auto}
+#mgframe{flex:1;min-height:0}
+#mgframe iframe{display:block;width:100%;height:100%;border:0}
