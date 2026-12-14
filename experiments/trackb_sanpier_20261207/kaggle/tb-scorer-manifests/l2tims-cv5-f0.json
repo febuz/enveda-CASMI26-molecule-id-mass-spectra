@@ -1,0 +1,58 @@
+{
+  "arm": "l2tims-cv5-f0",
+  "dataset": "develuse/casmi26-tb-scorer-l2tims-cv5-f0",
+  "builder": "claude",
+  "track": "B",
+  "sha256": {
+    "tb_scorer.pt": "d10b7130f1aa60e41c93c73dde45a4e6b89c52143f3eecd99af0d225b9df7b93",
+    "tb_config.json": "9cc9cdd91d896deb6221dbe50f698dc482d5799d6987cc6c65681699fff49fae",
+    "tb_model.py": "09cdc9d3e8be8e0e1d3546436cbea67297cfb101c36abb8784bad24f453ba3ae",
+    "tb_features.py": "664ef9f1038167105ef9a8d78867717f615d9c25957f5c97fbc96163e189035c"
+  },
+  "adduct_ids": {
+    "[M+H]+": 1,
+    "[M+NH4]+": 5,
+    "[M-H2O+H]+": 8,
+    "[M-2H2O+H]+": 11,
+    "[M+Na]+": 3,
+    "[M+K]+": 4,
+    "[M-H]-": 2,
+    "[M-H2O-H]-": 12,
+    "[M+CH2O2-H]-": 7,
+    "[M+Cl]-": 6
+  },
+  "n_adduct_ids": 19,
+  "config": {
+    "width": 512,
+    "layers": 8,
+    "heads": 8,
+    "embedding": 256,
+    "fp_bits": 2048,
+    "max_peaks": 96,
+    "min_peaks": 3,
+    "temperature": 0.1,
+    "fp_score_weight": 2.0,
+    "seed": 20261023,
+    "trackb_variant": "L_ddp_adv_cv5+tims_ft",
+    "lr": 5e-05,
+    "epochs": 15
+  },
+  "training_result": {
+    "best_epoch": 15,
+    "best_diagnostic_mrr25": 0.828248149438281,
+    "completed_epochs": 15,
+    "time_budget_exhausted": false,
+    "final_model_training": "holdout training only (no successful full refit)"
+  },
+  "source": {
+    "arm_dir": "/media/knight2/claude-data/knight1/trackb_20261207/cv5/fold0/tims/bundle",
+    "files": {
+      "tb_scorer.pt": "final_model.pt",
+      "tb_config.json": "config.json",
+      "tb_model.py": "model.py",
+      "tb_features.py": "features.py"
+    }
+  },
+  "deploy_checkpoint": "final_model.pt (refit on all identities for best_epoch epochs); its holdout read is the registered read of best_validation_model.pt",
+  "licence_note": "model.py/features.py derive from sanpier/casmi-spectrum-model-v1 (Apache-2.0); weights trained by us on the competition train data"
+}

@@ -1,0 +1,155 @@
+{
+ "builder": "build_5mart_loo.py",
+ "source": "kaggle_safe_v3/v39cf-safe-5mart-cat27zacht.ipynb",
+ "source_sha256": "7b8a2302e9c316eb1e225783703adea04e279ba30b982e56e5c737856fb255e0",
+ "variants": {
+  "v39ch-safe-loo-v39ag": {
+   "label": "V39ch-Safe-LOO-V39ag",
+   "kernel_id": "develuse/v39ch-safe-loo-v39ag",
+   "notebook_sha256": "240dcf7dc8f3b0c65614750944c7765e46f5ae8aef731d325f66e87824357c3e",
+   "mixture_filter_on": false,
+   "cat27zacht_on": false,
+   "variant_sets": {
+    "'v39ag_tail_on': True": "'v39ag_tail_on': False"
+   },
+   "edits": [
+    {
+     "cell": 1,
+     "what": "CFG: label, switches, variant value",
+     "sha256_before": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82",
+     "sha256_after": "84dd1a3b01d7e03ae4380be0058d1d0cbe898025dd6ddd0ffb89cf98b2408e9c"
+    },
+    {
+     "cell": 25,
+     "what": "tail_compose reads v39ag_tail_on",
+     "sha256_before": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb",
+     "sha256_after": "2f35e67d49a041351f30e97b6098f4ebccdfc719d67ce750b26a37e515173a83"
+    },
+    {
+     "cell": 19,
+     "what": "Stage 8b reads ltims_on",
+     "sha256_before": "dda1b4946462a6071aec757b07b5388fcf4690b7d1f9fff5daab2a6b97a75246",
+     "sha256_after": "7b40baad5226cc61ac49a6ae4a3a37800757b2bfdeb33c51cd484209ecbe05c4"
+    }
+   ]
+  },
+  "v39ci-safe-loo-catalogfp": {
+   "label": "V39ci-Safe-LOO-catalogfp",
+   "kernel_id": "develuse/v39ci-safe-loo-catalogfp",
+   "notebook_sha256": "6f2cfe9f21ddcfe47ad0142b202eefa8fc07fed1f4bc4391739b257c007f624b",
+   "mixture_filter_on": false,
+   "cat27zacht_on": false,
+   "variant_sets": {
+    "'catalog_k': 1700,": "'catalog_k': 0,"
+   },
+   "edits": [
+    {
+     "cell": 1,
+     "what": "CFG: label, switches, variant value",
+     "sha256_before": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82",
+     "sha256_after": "e1094cb4713abd06e9fa7d691c181f1f55ec932a4b6f47ed0789de14cc3f5703"
+    },
+    {
+     "cell": 25,
+     "what": "tail_compose reads v39ag_tail_on",
+     "sha256_before": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb",
+     "sha256_after": "2f35e67d49a041351f30e97b6098f4ebccdfc719d67ce750b26a37e515173a83"
+    },
+    {
+     "cell": 19,
+     "what": "Stage 8b reads ltims_on",
+     "sha256_before": "dda1b4946462a6071aec757b07b5388fcf4690b7d1f9fff5daab2a6b97a75246",
+     "sha256_after": "7b40baad5226cc61ac49a6ae4a3a37800757b2bfdeb33c51cd484209ecbe05c4"
+    }
+   ]
+  },
+  "v39cj-safe-loo-ltims": {
+   "label": "V39cj-Safe-LOO-ltims",
+   "kernel_id": "develuse/v39cj-safe-loo-ltims",
+   "notebook_sha256": "1720eb7b48e5f4970ff5857da16abeeecb3daea7595566f131ee64b513d25cda",
+   "mixture_filter_on": false,
+   "cat27zacht_on": false,
+   "variant_sets": {
+    "'ltims_on': True": "'ltims_on': False"
+   },
+   "edits": [
+    {
+     "cell": 1,
+     "what": "CFG: label, switches, variant value",
+     "sha256_before": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82",
+     "sha256_after": "8269b1e2204ae036cb91b318c63d48fccd88f62fe60eadc4ddf1d36b05ad9bb3"
+    },
+    {
+     "cell": 25,
+     "what": "tail_compose reads v39ag_tail_on",
+     "sha256_before": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb",
+     "sha256_after": "2f35e67d49a041351f30e97b6098f4ebccdfc719d67ce750b26a37e515173a83"
+    },
+    {
+     "cell": 19,
+     "what": "Stage 8b reads ltims_on",
+     "sha256_before": "dda1b4946462a6071aec757b07b5388fcf4690b7d1f9fff5daab2a6b97a75246",
+     "sha256_after": "7b40baad5226cc61ac49a6ae4a3a37800757b2bfdeb33c51cd484209ecbe05c4"
+    }
+   ]
+  },
+  "v39ck-safe-loo-k1000": {
+   "label": "V39ck-Safe-LOO-K1000",
+   "kernel_id": "develuse/v39ck-safe-loo-k1000",
+   "notebook_sha256": "37dea2ad5836e3c8023b1f5a9301656852e41a82e086acbe1e2121faba9294c6",
+   "mixture_filter_on": false,
+   "cat27zacht_on": false,
+   "variant_sets": {
+    "'pubchem_k2': 1500,": "'pubchem_k2': 1000,"
+   },
+   "edits": [
+    {
+     "cell": 1,
+     "what": "CFG: label, switches, variant value",
+     "sha256_before": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82",
+     "sha256_after": "97c9a23bb6563cf427244c2146d2dc848d3a0a522cbe985ebb9adc03beccb149"
+    },
+    {
+     "cell": 25,
+     "what": "tail_compose reads v39ag_tail_on",
+     "sha256_before": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb",
+     "sha256_after": "2f35e67d49a041351f30e97b6098f4ebccdfc719d67ce750b26a37e515173a83"
+    },
+    {
+     "cell": 19,
+     "what": "Stage 8b reads ltims_on",
+     "sha256_before": "dda1b4946462a6071aec757b07b5388fcf4690b7d1f9fff5daab2a6b97a75246",
+     "sha256_after": "7b40baad5226cc61ac49a6ae4a3a37800757b2bfdeb33c51cd484209ecbe05c4"
+    }
+   ]
+  },
+  "v39cl-safe-filter-only": {
+   "label": "V39cl-Safe-FilterOnly",
+   "kernel_id": "develuse/v39cl-safe-filter-only",
+   "notebook_sha256": "a2496bc72bf8bbcdb658ebdb7767e960370ec5beb472fe8f787f47c174ae6e3b",
+   "mixture_filter_on": true,
+   "cat27zacht_on": false,
+   "variant_sets": {},
+   "edits": [
+    {
+     "cell": 1,
+     "what": "CFG: label, switches, variant value",
+     "sha256_before": "89d273ada89d79b94d3eb2736c0d51c0aeab84d6d36c23f31197d34111962b82",
+     "sha256_after": "8b37153eed286d0c07ba63deb05f5d346997e99a7ddccae3b7588b20c1f19c42"
+    },
+    {
+     "cell": 25,
+     "what": "tail_compose reads v39ag_tail_on",
+     "sha256_before": "8961605b965f17a90285016c290649624134f0befc4ad971c61f7e10a157f8bb",
+     "sha256_after": "2f35e67d49a041351f30e97b6098f4ebccdfc719d67ce750b26a37e515173a83"
+    },
+    {
+     "cell": 19,
+     "what": "Stage 8b reads ltims_on",
+     "sha256_before": "dda1b4946462a6071aec757b07b5388fcf4690b7d1f9fff5daab2a6b97a75246",
+     "sha256_after": "7b40baad5226cc61ac49a6ae4a3a37800757b2bfdeb33c51cd484209ecbe05c4"
+    }
+   ]
+  }
+ }
+}

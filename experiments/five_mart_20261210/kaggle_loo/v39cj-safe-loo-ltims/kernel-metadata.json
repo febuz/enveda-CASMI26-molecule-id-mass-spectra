@@ -1,0 +1,45 @@
+{
+  "id": "develuse/v39cj-safe-loo-ltims",
+  "title": "v39cj-safe-loo-ltims",
+  "code_file": "v39cj-safe-loo-ltims.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "develuse/casmi26-catalog-fp-20261207",
+    "develuse/casmi26-e5full-foldsafe",
+    "develuse/casmi26-ensemble-assets",
+    "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+    "develuse/casmi26-tb-scorer-l2tims",
+    "develuse/casmi26-tb-scorer-ltims",
+    "develuse/casmi26-ultrams-head-20261206",
+    "develuse/casmi26-v39ag-nopope1-20261210",
+    "develuse/casmi26-v39ag-runtime-20261210",
+    "develuse/casmi26-v40a-panel-weights"
+  ],
+  "kernel_sources": [
+    "develuse/casmi26-fragment-ablation-and-audit",
+    "develuse/casmi26-canonical-structure-cache",
+    "develuse/casmi26-library-asset",
+    "develuse/casmi26-audit-v4-analysis",
+    "develuse/casmi26-own-pubchem",
+    "develuse/casmi26-own-prior-fast",
+    "develuse/casmi26-np-expansion-full",
+    "develuse/casmi26-quantized-np-library",
+    "develuse/casmi26-h2e-rkfix",
+    "develuse/casmi26-bio5-m234-evidence",
+    "develuse/casmi26-h2g-regularized-ranker",
+    "develuse/casmi26-library-asset-all",
+    "develuse/casmi26-atlas-fetch-20261205",
+    "develuse/casmi26-ultrams-unsup-fetch"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf"
+}

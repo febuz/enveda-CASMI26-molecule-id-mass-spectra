@@ -1,0 +1,140 @@
+version: 2
+
+# Every physical table the finalists and experiments read. meta per table:
+#   kaggle_input   - the Kaggle source (dataset / kernel output / competition) and the file pattern the notebook resolves
+#   used_by        - notebook stage(s) that read it (Safe v3 cell numbers, db239bc9)
+#   key_level      - DATAMODEL_V1 §1: representation_key | structure_key | ik14_std | metric_key | query_id | spectrum_row_id | none
+#   track_tags     - DATAMODEL_V1 §5: A (own + allowlisted) | B (sanpier exception) | S (UltraMS Search) | R (research only)
+#   datamodel      - the T1-T7 table it feeds
+# external_location is set where a node2 mirror exists; the rest are declared for lineage (exposures) only.
+
+sources:
+  - name: competition
+    description: Host data (competition enveda-CASMI26-molecule-id-mass-spectra).
+    meta: {kaggle_input: "competition:enveda-CASMI26-molecule-id-mass-spectra", track_tags: [A]}
+    tables:
+      - name: train
+        description: Labelled MS/MS spectra (2,539,608 rows). Source of T2 (train/dev) and T5 labels; library asset input.
+        config: {external_location: "read_parquet('/home/knight2/casmi26/data/train.parquet')"}
+        meta: {key_level: ik14_std, datamodel: [T2, T5], used_by: [harness_t9 panels, FPNet/L2/E5 training, library asset]}
+        columns:
+          - name: inchikey14
+            description: Standard IK14 (ik14_std), NOT the metric key.
+      - name: test
+        description: Visible test (1,213 spectra, 400 molecule_id) = execution fixture (train copy). The hidden test exists only in the rerun.
+        config: {external_location: "read_parquet('/home/knight2/casmi26/data/test.parquet')"}
+        meta: {key_level: query_id, datamodel: [T2], used_by: ["Safe v3 cell 1 (TEST sha gate)", "cell 9", "Stage 5 --test", "Stage 8b spectra"]}
+        columns:
+          - name: spectrum_id
+            tests: [unique, not_null]
+          - name: molecule_id
+            tests: [not_null]
+      - name: sample_submission
+        description: Output contract (molecule_id order). Read in cell 25 (export check).
+        meta: {key_level: query_id, datamodel: [T6], used_by: ["Safe v3 cell 25"], node2_mirror: null}
+
+  - name: own_pubchem
+    description: Kernel output develuse/casmi26-own-pubchem (own PubChem layer, 50-Da mass bands; NCBI FTP).
+    meta: {kaggle_input: "notebooks/develuse/casmi26-own-pubchem", track_tags: [A]}
+    tables:
+      - name: pubchem_layer
+        description: 102,780,720 rows (cid, ik14, mono_mass, pop, smiles, lsid/lpmid counts). Safe Stage 5 X7 PubChem channel (--pubchem-layer); ±10 ppm window, top K2 by z(fp)+popw*z(pop).
+        config: {external_location: "read_parquet('/mnt/pmem1/casmi26/runs/r3/data/casmi26-own-pubchem/out/pubchem_own_*.parquet')"}
+        meta: {key_level: ik14_std, datamodel: [T1 source], used_by: ["Safe v3 cell 3 PCLD", "Stage 5 casmi_final X7"], file_pattern: "pubchem_own_0*.parquet"}
+      - name: own_pool_popularity
+        description: Popularity prior (754,296 rows) with three key levels (metric_key, std_ik14, inchikey14). casmi_final POP groups by inchikey14; PPOP (parent prior) by std_ik14.
+        config: {external_location: "read_parquet('/mnt/pmem1/casmi26/runs/r3/data/casmi26-own-pubchem/out/own_pool_popularity.parquet')"}
+        meta: {key_level: "metric_key + std_ik14 + inchikey14", datamodel: [T4 f4_ features], used_by: ["Safe v3 cell 3 OWN_POPF/PPF", "Stage 5 --pop / --parent-prior"]}
+
+  - name: structure_index
+    description: T1 export + L4 sidecar built on node2 (experiments/structure_index_20261210, 10-12) from own_pubchem.pubchem_layer.
+    meta: {kaggle_input: null, track_tags: [A]}
+    tables:
+      - name: structure_index
+        description: One row per source row; representation_key, metric_key (RemoveStereo -> canonical tautomer -> IK14), ik14_std, formula, exact_mass, fp2048_packed, emb (L2_tims structure tower, 256-d f16), status/error, provenance.
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/structure_index_20261210/out/structure_index_*.parquet')"}
+        meta: {key_level: representation_key, datamodel: [T1, "L4 structure_embeddings"], used_by: [key audit, "planned: Stage 8b fingerprint/embedding cache"]}
+
+  - name: kaggle_assets
+    description: Remaining Safe v3 inputs. Declared for lineage; no node2 mirror is queried by dbt.
+    meta: {track_tags: [A]}
+    tables:
+      - name: ensemble_assets_references
+        meta: {kaggle_input: "datasets/develuse/casmi26-ensemble-assets (references.parquet, rdkit wheels, coconut_catalog, validation_manifest)", used_by: ["cell 3 ASSETS", "Stage 5 --assets"], key_level: ik14_std, datamodel: [T1 source]}
+      - name: library_asset
+        meta: {kaggle_input: "notebooks/develuse/casmi26-library-asset (library cap 3 per host key)", used_by: ["cell 3 LIBCAP", "Stage 5 --library-cap"], key_level: ik14_std, datamodel: [T4 library features]}
+      - name: library_asset_all
+        meta: {kaggle_input: "notebooks/develuse/casmi26-library-asset-all (all 2.54M reference spectra)", used_by: ["cell 3 LIB", "Stage 5 --library (direct match)"], key_level: ik14_std, datamodel: [T4 library features]}
+      - name: canonical_structure_cache
+        meta: {kaggle_input: "notebooks/develuse/casmi26-canonical-structure-cache", used_by: ["cell 3 CACHE", "Stage 5 --cache"], key_level: metric_key, datamodel: [T1]}
+      - name: np_expansion
+        meta: {kaggle_input: "notebooks/develuse/casmi26-np-expansion-full (np_expansion_*.parquet)", used_by: ["cell 3 EXPS", "Stage 5 --expansion"], key_level: metric_key, datamodel: [T1 source]}
+      - name: quantized_np_library
+        meta: {kaggle_input: "notebooks/develuse/casmi26-quantized-np-library", used_by: ["cell 3 BIO5_NP", "Stage 5 --bio5-np-dir"], key_level: ik14_std, datamodel: [T4 f4_]}
+      - name: bio5_m234_evidence
+        meta: {kaggle_input: "notebooks/develuse/casmi26-bio5-m234-evidence (m2_enzyme_orthology, m3_molecule_alphafold)", used_by: ["cell 3 BIO5_M234", "Stage 5 --bio5-m234-dir"], key_level: ik14_std, datamodel: [T4 f4_]}
+      - name: fragment_ablation_ranker
+        meta: {kaggle_input: "notebooks/develuse/casmi26-fragment-ablation-and-audit (experimental_ranker.txt sha e82e3775)", used_by: ["cell 3 MODEL", "Stage 5 --model"], key_level: none, datamodel: [model]}
+      - name: audit_v4_rankers
+        meta: {kaggle_input: "notebooks/develuse/casmi26-audit-v4-analysis (final_config.json)", used_by: ["cell 3 RANKERS", "Stage 5 --ranker-dir (winner R+fp)"], key_level: none, datamodel: [model]}
+      - name: h2e_rkfix
+        meta: {kaggle_input: "notebooks/develuse/casmi26-h2e-rkfix", used_by: ["Stage 5 --h2e-ranker-dir"], key_level: none, datamodel: [model]}
+      - name: h2g_regularized_ranker
+        meta: {kaggle_input: "notebooks/develuse/casmi26-h2g-regularized-ranker", used_by: ["Stage 5 --e5-r4-dir"], key_level: none, datamodel: [model]}
+      - name: own_prior_fast
+        meta: {kaggle_input: "notebooks/develuse/casmi26-own-prior-fast (own_pool_popularity csv/parquet, preferred)", used_by: ["cell 3 OWN_POPF/PPF"], key_level: "metric_key + std_ik14", datamodel: [T4 f4_]}
+      - name: fpnet_v7
+        meta: {kaggle_input: "datasets/develuse/casmi26-fpnet-v7-node2-a5000-20261128 (fpnet_tf.pt, fpnet_mlp)", used_by: ["Stage 5 --fpnet (PubChem fp score, fp_mlp feature)"], key_level: none, datamodel: [model]}
+      - name: e5full_foldsafe
+        meta: {kaggle_input: "datasets/develuse/casmi26-e5full-foldsafe", used_by: ["Stage 5 E5 weights"], key_level: none, datamodel: [model]}
+      - name: v40a_panel_weights
+        meta: {kaggle_input: "datasets/develuse/casmi26-v40a-panel-weights (kept_features.json, lgb_p2, xgb_p2)", used_by: ["cell 17"], key_level: none, datamodel: [model]}
+      - name: tb_scorer_l2tims
+        meta: {kaggle_input: "datasets/develuse/casmi26-tb-scorer-l2tims (tb_scorer.pt sha 9152c751)", used_by: ["cell 19 Stage 8b L2_tims"], key_level: none, datamodel: [model, "L4 structure tower"]}
+      - name: ultrams_head
+        meta: {kaggle_input: "datasets/develuse/casmi26-ultrams-head-20261206", used_by: ["cell 21 channel scan (*ums*score*)"], key_level: none, track_tags: [S], datamodel: [model]}
+      - name: ultrams_unsup_fetch
+        meta: {kaggle_input: "notebooks/develuse/casmi26-ultrams-unsup-fetch", used_by: ["cell 21 channel scan"], key_level: none, datamodel: [T6 scores]}
+      - name: atlas_fetch
+        meta: {kaggle_input: "notebooks/develuse/casmi26-atlas-fetch-20261205 (ICEBERG/GLACIER per structure)", used_by: ["cell 21 channel scan (*atlas*score*)"], key_level: ik14_std, datamodel: [T6 scores]}
+      - name: vt0
+        meta: {kaggle_input: "any *vt0*.parquet under /kaggle/input", used_by: ["cell 13 vt0 inserts (allow_precomputed_vt0 false in Safe)"], key_level: metric_key, datamodel: [T4]}
+
+  - name: safe_v3_output
+    description: Kernel output of develuse/finalist-1-safe-060 v3 (ref 59573514, LB 0.382), mirrored to knight1/dbt_data/safe_v3.
+    meta: {track_tags: [A]}
+    tables:
+      - name: e5_dump
+        description: Stage-5 candidate matrix (382,995 rows, 400 molecules) = T4 for the visible test.
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/dbt_data/safe_v3/e5_dump.parquet')"}
+        meta: {key_level: "query_id + metric_key (cand_key)", datamodel: [T4]}
+      - name: submission
+        description: Final top-25 per molecule (submission.csv).
+        config: {external_location: "read_csv('/media/knight2/claude-data/knight1/dbt_data/safe_v3/submission.csv', header=true)"}
+        meta: {key_level: query_id, datamodel: [T6]}
+
+  - name: r3_experiment
+    description: Fold-safe R3 cohorts (R3TRAIN 1,200 / R3DEV 300 identities) and the V5 retention measurements (09-12/10-12).
+    meta: {track_tags: [R]}
+    tables:
+      - name: view_truths_v2
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/finalist_ma_c104_20261209/limits_v5/view_truths_v2.parquet')"}
+        meta: {key_level: "query_id(mid) + metric_key", datamodel: [T5]}
+      - name: v5_per_mid
+        description: Truth rank per PubChem selection variant (Safe z010, z030..z100, l010..l200, pop, rk) and window sizes.
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/finalist_ma_c104_20261209/limits_v5/full_r2/v5_per_mid.parquet')"}
+        meta: {key_level: "query_id(mid)", datamodel: [T6 diagnostics]}
+
+  - name: finalist_replay
+    description: Frozen fold-safe R3DEV frame for the finalist replay (stages 6-11), 750 views.
+    meta: {track_tags: [R]}
+    tables:
+      - name: replay_e5_dump
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/finalist_replay_20261209/inputs/e5_dump.parquet')"}
+        meta: {key_level: "query_id + metric_key (cand_key)", datamodel: [T4]}
+      - name: replay_labels
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/finalist_replay_20261209/inputs/labels.parquet')"}
+        meta: {key_level: "query_id + metric_key (cand_key)", datamodel: [T5]}
+      - name: replay_views
+        config: {external_location: "read_parquet('/media/knight2/claude-data/knight1/finalist_replay_20261209/inputs/views.parquet')"}
+        meta: {key_level: "query_id(_group)", datamodel: [T5]}

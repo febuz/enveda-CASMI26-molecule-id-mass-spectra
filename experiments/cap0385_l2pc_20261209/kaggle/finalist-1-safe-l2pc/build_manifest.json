@@ -1,0 +1,26 @@
+{
+ "builder": "claude",
+ "candidate": "Finalist-1-Safe-L2PC",
+ "kernel": "develuse/finalist-1-safe-l2pc",
+ "notebook_sha256": "aebefc8b951b8f706a3500719575eeec5597834773e22986109a6f971dececf5",
+ "policy_profile": "SAFE_COMPLIANT",
+ "risk_tier": "CONSERVATIVE_HOST_PERMITTED",
+ "enable_gpu": true,
+ "derived_from": {
+  "kernel": "develuse/finalist-1-safe-l2lead",
+  "version": 1,
+  "notebook_sha256_base": "fb0530f5b8d707240f7b5f051359a31c195c4d32d18e481749ee50fa273ee64e"
+ },
+ "casmi_final_sha256": {
+  "old": "73e6a191541e4eca6d9fce2c9117d4a7e52125dadd2248b4f5b008d3e37a6177",
+  "new": "f3dcb1f4a840cb291293524204b87922c49526b949e1b49b0c85d1f1c1049b0d"
+ },
+ "patches": 4,
+ "changes": [
+  "PubChem prefilter score = L2_tims (deploy tb_scorer.pt, fast fingerprint) instead of z(fp)+0.1 z(pop); K2 300, 75 undocumented slots, 30k rule, +-10 ppm window unchanged",
+  "Stage 5 passes --pubchem-l2-bundle (dataset already mounted for Stage 8b)",
+  "CFG candidate label"
+ ],
+ "new_inputs": [],
+ "prereg": "experiments/cap0385_l2pc_20261209/PREREG_L2PC.md"
+}

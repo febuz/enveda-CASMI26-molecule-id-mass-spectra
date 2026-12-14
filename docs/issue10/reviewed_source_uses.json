@@ -261,6 +261,132 @@
       "sha256": "24e38a8c69f5da4e4d8a313e294b1f4924337091f85f9a9c150fc5b12fea08f9",
       "role": "diagnostic_only",
       "evidence": "zcode own offline ablation (experiments/zcode_cas9jepa_20261212/PREREGISTRATION.md, 13-12): loads the own checkpoints cas9.pt and forward_ms2.pt on CPU with the MultiheadAttention fast path off (cas9jepa_common.load_cas9 sets and asserts it; hoofdstuk 124) and a strict state-dict load. The features cas9_bi, cas9_jepa and cas9_fwd are computed only on the open U class-0 panel (shards 00-34) for a LightGBM ablation against the E5 base features. The script is not imported by any submission notebook and its scores are not used for ranker, checkpoint or submission selection. Parity against the independent implementation claude cas9_rerank.py is measured by parity_k1.py: max |difference| 3.0e-7 on cas9_bi and cas9_jepa."
+    },
+    {
+      "path": "experiments/cap0385_l2pc_20261209/kaggle/finalist-1-safe-l2pc/finalist-1-safe-l2pc.ipynb",
+      "sha256": "aebefc8b951b8f706a3500719575eeec5597834773e22986109a6f971dececf5",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/cap0385_l2pc_20261209/kaggle/finalist-2-riskon-l2pc/finalist-2-riskon-l2pc.ipynb",
+      "sha256": "8a1c098ea7fc826891dd41460503c310da9368baef7b6e507cb784b4e246d41c",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/cap0385_l2pc_20261209/riskon_rc9_10_v1_base.ipynb",
+      "sha256": "81655c4883ef5df3cc4959adab5149d9f1bd79fc954ecf28b20a33721baf98a4",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/tb_ladder_20261210/kaggle/casmi26-ladder-r2-ens3/notebook.ipynb",
+      "sha256": "507c3dc013df2f31b6a39f852e7232512c43585118bc70ac08a2c937997662b7",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/tb_ladder_20261210/kaggle/casmi26-ladder-r3-ens3-cv5/notebook.ipynb",
+      "sha256": "ff4b975777c8cc9b9a613955f8cf058e4420e22922b8175531b9891c6ed70c2d",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/tb_ladder_20261210/kaggle/casmi26-ladder-r4-replicas/notebook.ipynb",
+      "sha256": "7e3a58756bcd3eda2cb4d085ef59efc753c5fb6b11fff396e99e81e13f389626",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/tb_ladder_20261210/kaggle/casmi26-tb-531-ours-l2tims/notebook.ipynb",
+      "sha256": "5b1f87fcab84425fe161b13c80b35bc2598c5570060f6b850cf7a2cbe9a82d28",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/finalists_20261208/kaggle/finalist-1-safe-max/finalist-1-safe-max.ipynb",
+      "sha256": "d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/finalists_20261208/kaggle/finalist-1-safe-popw/finalist-1-safe-popw.ipynb",
+      "sha256": "9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_loo/v39ch-safe-loo-v39ag/v39ch-safe-loo-v39ag.ipynb",
+      "sha256": "240dcf7dc8f3b0c65614750944c7765e46f5ae8aef731d325f66e87824357c3e",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_loo/v39ci-safe-loo-catalogfp/v39ci-safe-loo-catalogfp.ipynb",
+      "sha256": "6f2cfe9f21ddcfe47ad0142b202eefa8fc07fed1f4bc4391739b257c007f624b",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_loo/v39cj-safe-loo-ltims/v39cj-safe-loo-ltims.ipynb",
+      "sha256": "1720eb7b48e5f4970ff5857da16abeeecb3daea7595566f131ee64b513d25cda",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_loo/v39ck-safe-loo-k1000/v39ck-safe-loo-k1000.ipynb",
+      "sha256": "37dea2ad5836e3c8023b1f5a9301656852e41a82e086acbe1e2121faba9294c6",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_loo/v39cl-safe-filter-only/v39cl-safe-filter-only.ipynb",
+      "sha256": "a2496bc72bf8bbcdb658ebdb7767e960370ec5beb472fe8f787f47c174ae6e3b",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_riskon_v2/v39ce-riskon-5mart.ipynb",
+      "sha256": "127ccbc7ca879883c8f8bd2b8d55adb3727b69ebed2fd28fbaa5979d41e5df7c",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_riskon_v3/v39cg-riskon-5mart-cat27zacht.ipynb",
+      "sha256": "aa73a1316b6b453ab56ca6cd60679d4c4e48f96004717eaa3279f7401008dcf9",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_safe_v2/v39cd-safe-5mart.ipynb",
+      "sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/five_mart_20261210/kaggle_safe_v3/v39cf-safe-5mart-cat27zacht.ipynb",
+      "sha256": "7b8a2302e9c316eb1e225783703adea04e279ba30b982e56e5c737856fb255e0",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "experiments/riskon_submission_20261210/kaggle/finalist-2-riskon-l2pc/v39ca-riskon-l2pc-e5lead.ipynb",
+      "sha256": "90619853acafd9b37938d87e741a6a641e21219a40e0a3491b37bb562582de2e",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #169/#179/#183/#184 takeover, zcode 13-12): same embedded-module family as the three finalist notebooks reviewed in PR #186. CAS9 appears only as (1) the split-provenance string (official train parquet with the CAS9 fold-safe identity split), (2) optional forward-feature names (cas9_bi/cas9_jepa) in the embedded shadow_prune_cascade.py panel, used only if present in kept_features.json, and (3) the m5_cas9_jepa schema column. No encode_spec call, no CAS9 checkpoint load: every torch.load site loads own FPNet/L2_tims checkpoints. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "notebooks/v39grok_gpu9h/skeleton_v39grok_quick.ipynb",
+      "sha256": "7bce97d810a7a41bb08de1c0d0a1e1875753443165bb296b32f98be2aa0492de",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
+    },
+    {
+      "path": "notebooks/v39grok_gpu9h/v39grok_gpu9h.ipynb",
+      "sha256": "bc73d52311362d73b5b746357533b03fbbcd0e65624ceceae265868b3ee10333",
+      "role": "reference_or_unaffected_components",
+      "evidence": "Independent review of the historical submission-notebook lanes (PRs #179/#184 takeover, zcode 13-12): this notebook contains no CAS9 reference at all; it is included in the takeover archive for completeness and its sha256 pins the archived blob. Diagnostic historical record; not imported by any active submission notebook."
     }
   ]
 }

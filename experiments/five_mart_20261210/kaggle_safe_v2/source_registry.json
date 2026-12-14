@@ -1,0 +1,541 @@
+{
+  "_policy_profile": {
+    "allow_precomputed_vt0": true,
+    "allow_third_party_checkpoints": false,
+    "policy": "SAFE_COMPLIANT",
+    "risk_tier": "CONSERVATIVE_HOST_PERMITTED"
+  },
+  "competition:enveda-CASMI26-molecule-id-mass-spectra": {
+    "dependencies": [],
+    "evidence": "Official host-provided data; competition-source exception in ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-atlas-fetch-20261205": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-v39s-v33a-library-hybrid"
+    ],
+    "evidence": "Per-structure ICEBERG and GLACIER PubChem-atlas predictions for the V39s top-25 candidates, retrieved by experiments/v39x_atlas_20261205/atlas_fetch.py from /api/query_smiles; raw JSON bodies with sha256 in atlas_receipt.json.",
+    "nist_status": "host_permitted_nist_trained_predictions",
+    "owner_exception": "ICEBERG atlas: host ruling relayed by the owner 04-12 (retrieval code included); GLACIER atlas: owner 05-12, on the owner's responsibility",
+    "retrieval_code": "experiments/v39x_atlas_20261205/atlas_lib.py + atlas_fetch.py (embedded in develuse/casmi26-atlas-fetch-20261205)"
+  },
+  "develuse/casmi26-audit-v4-analysis": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-audit-v4-np-train": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-fragment-ablation-and-audit",
+      "develuse/casmi26-canonical-structure-cache"
+    ],
+    "evidence": "Own harness v4 NP TRAIN panels; experiments/audit_20261119/kaggle/casmi26-audit-v4-np-train",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-bio5-m234-evidence": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-quantized-np-library"
+    ],
+    "evidence": "Own primary CC-BY-4.0 biological asset (Rhea rhea-reaction-smiles/rhea2ec/rhea2uniprot_sprot + Google DeepMind AlphaFold DB v6 + AlphaFill 2.1.1 3D pockets); audited in reports/bio5_m234_evidence_20261124/out/bio5_m234_audit.json; zero pandas, zero NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-canonical-structure-cache": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-e5full-foldsafe": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "V39bc/V39bd foldsafe R3TRAIN/R3DEV/FRESHDEV e5full panels (truth_* stripped, no test leakage, no NIST)",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-ensemble-assets": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-foldsafe-v4": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-v4-identity-list"
+    ],
+    "evidence": "Own fold-safe FPNet v4 (experiments/fpnet_20261119/kaggle/casmi26-fpnet-foldsafe-v4): trained on competition train spectra with the v4 identity exclusion list (fpnet_excluded_identities.json); inputs competition, casmi26-ensemble-assets, casmi26-v4-identity-list only; zero NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-foldsafe-v5": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-v4-identity-list",
+      "develuse/casmi26-fresh-np-manifest"
+    ],
+    "evidence": "Own FPNet MLP, fold-safe: 3,110 identities excluded (v4 list + fresh 1,200); experiments/fpnet_20261119/make_fpnet_jobs.py target v5; pinned in experiments/checkpoint_guard_20261124/foldsafe_v5_manifest.json; independent check zcode bus #320",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-foldsafe-v5-tf": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-v4-identity-list",
+      "develuse/casmi26-fresh-np-manifest"
+    ],
+    "evidence": "Own FPNet PeakTransformer, fold-safe: 3,110 identities excluded (v4 list + fresh 1,200); experiments/fpnet_20261119/make_fpnet_jobs.py target v5-tf; pinned in experiments/fpnet_20261119/foldsafe_v5_tf_manifest.json; gap audit reports/fpnet_gap_audit_20261124/foldsafe_v5_tf.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-nas-colab": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-production": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fpnet-v7-node2-a5000-20261128": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-fpnet-foldsafe-v5",
+      "develuse/casmi26-fpnet-foldsafe-v5-tf"
+    ],
+    "evidence": "Node2 A5000 FPNet retraining, with 3,110 fold-safe identities excluded; training trainset hash, output hashes, and paired development-screen caveat are recorded in reports/fpnet_v7_node2_20261127/run_manifest.json.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fragment-ablation-and-audit": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-fresh-np-manifest": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "source:coconut",
+      "develuse/casmi26-v4-identity-list",
+      "develuse/casmi26-audit-v4-np-train"
+    ],
+    "evidence": "Metadata-only fresh NP selection (DEV-1000 + CONFIRM-200 keys); experiments/fresh_np_manifest/select.py reads train, test adducts, coconut_catalog, v4_identities, v4 NP TRAIN panel keys and the validation manifest. The notebook template also mounts dmitriigluzdov/casmi26-pubchem-popularity-prior, which select.py does not read; the output is used only as an exclusion key list.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h1b-nplike-llr": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "source:pubchem",
+      "develuse/casmi26-own-pubchem",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own H1b Bernoulli LLR base rates + Ertl-style NP-likeness weights (own COCONUT+LOTUS+NPAtlas CC-BY-4.0 vs own PubChem); reports/h1b_nplike_llr_20261123/out/h1b_nplike_llr_report.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h2b-ranker": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "source:pubchem",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own H2b class-2-protected + coconut-blind LambdaRank ensemble; experiments/breakthrough_20261123/analyze_h2b.py & reports/h2b_ranker_20261123/out/h2b_analysis.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h2d-nplike-ranker": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "source:pubchem",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-h2b-ranker",
+      "develuse/casmi26-h1b-nplike-llr",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-np-expansion-full",
+      "develuse/casmi26-own-pubchem",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own H2d continuous H1b NP-likeness + H6 + H89 LambdaRank ensemble; experiments/taxonomy_strategy_20261124/analyze_h2d.py",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h2e-rkfix": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-fragment-ablation-and-audit"
+    ],
+    "evidence": "Own H2e ranker retrained with fix_rk (truth-row COCONUT leak removed from rk/fusion); E_spec drops coconut/rk/fusion entirely; Claude #285 verified replaces_V16_ranker=True on T2u and H1-PCP300; zero pandas, zero NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h2g-regularized-ranker": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-h2e-rkfix",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-fragment-ablation-and-audit",
+      "develuse/casmi26-quantized-np-library"
+    ],
+    "evidence": "Own regularized H2g ranker (5-fold TRAIN OOF CV winner R4_extratrees: oof_wmrr=0.53403 vs R0=0.52368, Owner Rule #341 H1 overfit gap cut from +48.99% to +18.57%; E5_specR4+M1w28 hits H1_PCP300=0.47055 / Top-1=0.3872 in reports/h2g_blend_20261125/out/h2g_blend_report.json); zero pandas, zero NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-h2h-rankers": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-fragment-ablation-and-audit",
+      "develuse/casmi26-own-pubchem",
+      "develuse/casmi26-t9-expansion",
+      "develuse/casmi26-fpnet-foldsafe-v4"
+    ],
+    "evidence": "Own H2h rankers (Claude 26-11): the H2e experts E_bal/E_spec retrained by h2h_retrain.py (commit a648d22) on own production-faithful NP TRAIN panels (PCP300 + T2 k80 + novel-hide truth, fix_rk, B7); TRAIN disjoint from DEV/HOLDOUT (asserted); zero pandas, zero NIST; provenance_manifest.json with file hashes in the dataset.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-library-asset": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-library-asset-all": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md; C10 variant with every train spectrum (build_library_asset.py --cap 0, experiments/c10_library_all_20261205)",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-np-expansion-full": {
+    "dependencies": [
+      "source:coconut"
+    ],
+    "evidence": "Own reaction enumeration; experiments/candidate_expansion/build_np_expansion.py",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-own-prior-fast": {
+    "dependencies": [
+      "source:pubchem",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-own-pubchem": {
+    "dependencies": [
+      "source:pubchem"
+    ],
+    "evidence": "Own PubChem rebuild; source and manifest in experiments/own_assets",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-protein-ligand-prior-audit": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own Bio-3 biological-function prior from primary RCSB PDB-CCD (CC0, AlphaFold 3 ligand dictionary) + Rhea (CC-BY-4.0) + LIPID MAPS LMSD (CC-BY-4.0); reports/protein_ligand_prior_20261124/out/protein_ligand_audit.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-quantized-np-library": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-h1b-nplike-llr",
+      "develuse/casmi26-own-prior-fast"
+    ],
+    "evidence": "Own 1-bit bit-packed multi-kingdom NP library (478,914 molecules from primary LOTUS CC-BY-4.0 + NPAtlas CC-BY-4.0 + COCONUT CC0); reports/quantized_np_lib_20261124/out/quantized_np_manifest.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-spectrum-cat-classifier": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "Own CatNet v1 spectrum-to-category classifier (LOTUS CC-BY-4.0 + NPAtlas CC-BY-4.0 + competition train, 3110 exclusions incl DEV-1000+CONFIRM-200); reports/catnet_v1_20261124/out/catnet_metrics.json",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-t9-expansion": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "source:coconut",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-own-prior-fast"
+    ],
+    "evidence": "Own T9 expansion kernel (experiments/audit_20261119/kaggle/casmi26-t9-expansion; AUDIT T9 phase 1, 22-11, v1 463 s): candidate expansion from own COCONUT-derived assets + own prior; inputs competition, casmi26-ensemble-assets, casmi26-own-prior-fast only; zero NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-tb-scorer-l2tims": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Own A5000 trained L2_tims neural scorer (competition data only, public repro develuse/casmi26-tb-scorer-l2tims-repro v3 COMPLETE, parity pass #2155 max abs diff 2.1e-6)",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-ultrams-head-20261206": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ultrams-unsup-fetch"
+    ],
+    "evidence": "Own U-head (uhead.pt sha256 68971f65...), trained on node2 only on the official CASMI26 train parquet (sha256 9423f90e...) with the CAS9 fold-safe identity split (exclusions 0c1b5b28...), over frozen UltraMS embeddings; scripts in experiments/ultrams_v39z_20261206/src (hashes in head_config.json); pre-registered pool proof passed (results/ums_pool_test.json).",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-ultrams-unsup-fetch": {
+    "dependencies": [],
+    "evidence": "UltraMS-Unsupervised model.pt (HF dsadd4/UltraMS-Unsupervised, revision ecf8d5280f63, sha256 33fee6cd..., Apache-2.0) and the ultrams 0.3.2.post1 wheel (PyPI, sha256 ae28da50...), downloaded byte-identical by experiments/ultrams_v39z_20261206/ums_fetch.py (receipt ultrams_receipt.json). Pretraining (authors' code and data cards): 160,641,162 MS/MS spectra from GNPS-labelled MassIVE open-format files, label-free (masked peaks; RT and polarity from file metadata); the file list (Zenodo 10.5281/zenodo.23966050) names raw experimental files only, no NIST or library files. Recorded gaps: the raw-file-to-shard code is not released; no published corpus/test overlap check.",
+    "nist_status": "excluded_by_documented_lineage",
+    "owner_decision": "06-12: 'ga voor de 4 hybride incl UltraMS voor inzending v39z'"
+  },
+  "develuse/casmi26-v24-fpnet-n128-inst-gpu": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-fpnet-production",
+      "develuse/casmi26-fpnet-foldsafe-v5",
+      "develuse/casmi26-fpnet-foldsafe-v5-tf"
+    ],
+    "evidence": "Own N128 instrument/CE-aware PeakTransformer, trained on the CASMI26 competition train set; 2,320,687 non-excluded spectra, 3,110 fold-safe identity exclusions, six epochs, no NIST. Kaggle kernel develuse/casmi26-v24-fpnet-n128-inst-gpu completed 2026-11-26. Output model SHA-256=26985c834577adb97b305e173fb970168b32e75de8c672374df3db47901fd8a4, config SHA-256=33bc718110ff31679c2fbcd0bd8a425bb85eb896a3aa48a039287bb318f1c044, exclusion manifest SHA-256=0c1b5b28ef380249c94b9616e3dcecd5a4008a81ce1ac181eb6a93d14e6182f5. Reports/v24_fpnet_n128_inst_gpu_20261126/out/v24_n128_inst_verdict.json records GO; reports/v25_freshdev_transfer_20261126/v25_freshdev_e2e_verdict.json records 300/300 FRESHDEV exclusions.",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-v39s-v33a-library-hybrid": {
+    "dependencies": [
+      "develuse/casmi26-ensemble-assets",
+      "develuse/casmi26-fpnet-v7-node2-a5000-20261128",
+      "develuse/casmi26-fragment-ablation-and-audit",
+      "develuse/casmi26-canonical-structure-cache",
+      "develuse/casmi26-library-asset",
+      "develuse/casmi26-audit-v4-analysis",
+      "develuse/casmi26-h2e-rkfix",
+      "develuse/casmi26-own-prior-fast",
+      "develuse/casmi26-np-expansion-full",
+      "develuse/casmi26-own-pubchem",
+      "develuse/casmi26-quantized-np-library",
+      "develuse/casmi26-h2g-regularized-ranker",
+      "develuse/casmi26-bio5-m234-evidence",
+      "develuse/casmi26-library-asset-all",
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "V39s-V33a-LibHybrid kernel output (nb 0b50013f, LB 0.385); used only to select which candidate structures the atlas retrieval asks for",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-v4-identity-list": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-ensemble-assets"
+    ],
+    "evidence": "InChIKey14 list of harness v4 identities (exclusion keys only); experiments/audit_20261119/kaggle/casmi26-v4-identity-list",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-v40a-panel-weights": {
+    "dependencies": [
+      "develuse/casmi26-e5full-foldsafe"
+    ],
+    "evidence": "V40a/V39bd 2-Pass Shadow-Pruned Multi-Ranker Panel weights (59/84 kept features, foldsafe, zero pandas)",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "source:coconut": {
+    "dependencies": [],
+    "evidence": "Primary COCONUT CC0 release; source manifest ASSET_PROVENANCE.md",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "source:pubchem": {
+    "dependencies": [],
+    "evidence": "NCBI PubChem FTP own rebuild; build_pubchem source and output manifest",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-tb-scorer-ltims": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "sanpier/casmi-spectrum-model-v1"
+    ],
+    "evidence": "tb_scorer_manifest.json 03179949dc2a615a; trained on node2 by tb_train_ddp.py / tb_finetune.py (experiments/trackb_sanpier_20261207), registered reads in PREREG_TRACKB.md; public repro notebook per dataset",
+    "in_third_party_allowlist": false,
+    "kaggle_version": "to be recorded at upload",
+    "kind": "dataset",
+    "licence": "own; code derived from sanpier/casmi-spectrum-model-v1 (Apache-2.0); trained on competition train data only",
+    "nist_status": "excluded_by_documented_lineage",
+    "owner": "develuse",
+    "role": "Track B scorer arm ltims: member of the seed-ensemble second scorer (Stage 2 + outside candidates)",
+    "track": "B",
+    "weights_pinned": {
+      "tb_config.json": "b608348bf42952d84c79709fbb058b86a537e212a5feb40a53f23745bf62fccf",
+      "tb_features.py": "664ef9f1038167105ef9a8d78867717f615d9c25957f5c97fbc96163e189035c",
+      "tb_model.py": "09cdc9d3e8be8e0e1d3546436cbea67297cfb101c36abb8784bad24f453ba3ae",
+      "tb_scorer.pt": "7c0ab5a7ac3fab06df7e743a816bf3cec80f5bd718eec5f087b23819f81c6868"
+    },
+    "weights_unpinned": []
+  },
+  "sanpier/casmi-spectrum-model-v1": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 (pulled sha256 266918c6cc62...), identical to the inputs of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36, decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-23T17:40:23.580000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:42Z",
+    "kind": "dataset",
+    "licence": "Apache 2.0 (dataset card; v80 header: \"Saner Turhaner's public training kit ... Apache-2.0\")",
+    "licence_api": "Apache 2.0",
+    "licence_nc": false,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "sanpier",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Neural scorer bundle (public anchor): Stage 2 scores the final 25 and outsiders, 0.5*z(public)+0.5*z(v80); its model.py/features.py/config.json are also used for the v80 weights (K9 _swap_to_ours). Training kit of v80, x1full and bgunshui",
+    "source_run_version": "see dataSources in the pulled sanpier v2 notebook metadata (ID-to-slug mapping not established)",
+    "track": "B",
+    "weights_pinned": {
+      "config.json": "563fb2a2a81ca48ea094f9ab78c157a48a6e9a5503e85e6ce8f0fb3615c1cc03",
+      "features.py": "a97ad9b3ab3711517864d56e497e1672cb29bb05683c72b52db9f9b0a17b1455",
+      "final_model.pt": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+      "model.py": "2547418857386d1c2513fd1ab6c70961e6a96e73d9d495bbfe3052197e69dc39"
+    },
+    "weights_unpinned": []
+  },
+  "ishankarnick/casmi26-vt0": {
+    "data_unpinned": [],
+    "dependencies": [
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark"
+    ],
+    "evidence": "Input of sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 (pulled sha256 266918c6cc62...), identical to the inputs of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36, decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 1. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-11-10T05:42:30.247000",
+    "kaggle_version": 1,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:24Z",
+    "kind": "dataset",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); code ishankarnick/casmi26-vt-training-code (MIT, allowlist) [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "ishankarnick",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "VT (K33): virtual natural-product candidate tier (47.7 M; vt_tfmask/vt_mass/vt_fam .npy)",
+    "source_run_version": "see dataSources in the pulled sanpier v2 notebook metadata (ID-to-slug mapping not established)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "dmitriigluzdov/casmi26-natural-product-panel-benchmark": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 (pulled sha256 266918c6cc62...), identical to the inputs of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36, decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 10. No unpinned weight files.",
+    "in_third_party_allowlist": true,
+    "kaggle_last_updated": "2026-10-20T18:45:09.140000",
+    "kaggle_version": 10,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:53:57Z",
+    "kind": "dataset",
+    "licence": "Other (specified in description): derived from the competition training file, competition data terms; no spectra [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "panel.parquet (250 labelled train natural products): read by FROZEN.c05/c16 for a displayed summary; no ranking use found",
+    "source_run_version": "see dataSources in the pulled sanpier v2 notebook metadata (ID-to-slug mapping not established)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": []
+  },
+  "dmitriigluzdov/casmi26-pubchem-popularity-prior": {
+    "data_unpinned": [],
+    "dependencies": [],
+    "evidence": "Input of sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 (pulled sha256 266918c6cc62...), identical to the inputs of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36, decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 13. No unpinned weight files.",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-27T17:07:06.607000",
+    "kaggle_version": 13,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:00Z",
+    "kind": "dataset",
+    "licence": "Other (specified in description): PubChem data courtesy of the U.S. NLM (NCBI data-use policy); LOTUS membership CC0; NPAtlas CC BY-NC 4.0 [non-commercial (NC) terms]",
+    "licence_api": "Other (specified in description)",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "PubChem 105.9 M tier + popularity prior (pc_*.npy, pc_np, pc_src_mask, aligned_public_priors.py) for the PubChem channel; pool_popularity.csv for K13 DocPrior",
+    "source_run_version": "see dataSources in the pulled sanpier v2 notebook metadata (ID-to-slug mapping not established)",
+    "track": "B",
+    "weights_pinned": {
+      "aligned_public_priors.py (code, FROZEN.c26)": "89873c7312c16be2180d44bb9eb3c4e9ce19c821e74ab92bb41666ea0c0f9248"
+    },
+    "weights_unpinned": []
+  },
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets": {
+    "data_unpinned": [],
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra"
+    ],
+    "evidence": "Input of sanpier/casmi26-lb-0-531-neural-rank-1-swap v2 (pulled sha256 266918c6cc62...), identical to the inputs of kozykappa/casmi26-lb-0-527-6-scorer-fusion-analog-n12 v36, decoded as data only (ANALYSIS_PUBLIC_TOP.md section 2). Current Kaggle version 9. Weight files read without a hash assert: casmi26-v3-models/fpnet_*.pt (FPNet A+B); casmi26-v3-models/ranker_*.pkl; casmi26-fpnet-full1/fpnet_full1.pt; casmi26-v4b-models fpnet_0.pt and its 4 LightGBM models (loaded by dataset code); prvsiyan fp-models-v2 fp_*.pt; duplicate ICEBERG/GLACIER copies (shortest-path rglob can pick them).",
+    "in_third_party_allowlist": false,
+    "kaggle_last_updated": "2026-10-28T06:09:19.363000",
+    "kaggle_version": 9,
+    "kaggle_version_source": "Kaggle API get_dataset 2026-12-07T02:54:03Z",
+    "kind": "dataset",
+    "licence": "CC BY-NC-SA 4.0 (dataset card); each folder keeps its source licence (ATTRIBUTION.md); competition- and COCONUT-derived files non-commercial with attribution [non-commercial (NC) terms]",
+    "licence_api": "CC BY-NC-SA 4.0",
+    "licence_nc": true,
+    "nist_status": "owner_exception_sanpier",
+    "owner": "dmitriigluzdov",
+    "owner_exception": "07-12 owner: the sanpier stack is allowed in 1 of our 2 final submissions (Track B); our own engine is Track A",
+    "role": "Engines 1 and 2 of the frozen 0.465 pipeline and the PubChem channel. Bundled folders: ahmedberatozer casmi26-v4b-models (casmi package code, 4 LightGBM, generator), -v3-models (FPNet A+B, ranker_*.pkl), -fpnet-full1, -v2-pool, PubChem tier; prvsiyan -fp-models-v2, -ranker-features, COCONUT and ChEBI/LIPID MAPS candidates; megayak simulated ranker rows; sergiomalv ChEBI/LMSD; franciscoangulo (cosmicbe PubChemLite) fingerprints; hengck23 DreaMS candidates; eveliaveldrine rdkit wheels; duplicate ICE/GL copies",
+    "source_run_version": "see dataSources in the pulled sanpier v2 notebook metadata (ID-to-slug mapping not established)",
+    "track": "B",
+    "weights_pinned": {},
+    "weights_unpinned": [
+      "casmi26-v3-models/fpnet_*.pt (FPNet A+B)",
+      "casmi26-v3-models/ranker_*.pkl",
+      "casmi26-fpnet-full1/fpnet_full1.pt",
+      "casmi26-v4b-models fpnet_0.pt and its 4 LightGBM models (loaded by dataset code)",
+      "prvsiyan fp-models-v2 fp_*.pt",
+      "duplicate ICEBERG/GLACIER copies (shortest-path rglob can pick them)"
+    ]
+  },
+  "develuse/casmi26-catalog-fp-20261207": {
+    "dependencies": [
+      "ishankarnick/casmi26-vt0"
+    ],
+    "nist_status": "excluded_by_documented_lineage",
+    "evidence": "zcode stage-1 catalog experiment (PREREGISTRATION_CATALOG.md): deterministic mass-stratified 9,021,886-row subset (seed 20261205, cap 10M) of the allowlisted ishankarnick/casmi26-vt0 tier (owner 03-12); catalog_build_report.json no_test_data true; README Apache-2.0"
+  },
+  "develuse/casmi26-v39ag-nopope1-20261210": {
+    "dependencies": [
+      "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "develuse/casmi26-e5full-foldsafe"
+    ],
+    "evidence": "V39ag nopope1 rankers (XGBoost/CatBoost/LightGBM, 5 identity folds each; EXCLUDE = nofix + pop_e1 + coconut, 63 base features) trained on the foldsafe e5full panels (develuse/casmi26-e5full-foldsafe, competition train.parquet); research notebook sha256 87e55378 (= the run_a5000_nofix V39ag notebook + EXCLUDE pop_e1, coconut), node2 GPU1 run 10-12-2026, spec sha256 20886800; FRESHDEV fused vs incumbent +0.0178 [0.0129, 0.0230]; no test data, no NIST, no third-party weights",
+    "nist_status": "excluded_by_documented_lineage"
+  },
+  "develuse/casmi26-v39ag-runtime-20261210": {
+    "dependencies": [],
+    "evidence": "Runtime only: PyPI wheel xgboost_cpu-3.0.0-py3-none-manylinux_2_28_x86_64.whl (XGBoost 3.0.0, Apache-2.0; sha256 54f80f521ad73f5b861d840ab8ddd8ea4855d582081646dbf8d7ed7fa89bc132), the version that saved the V39ag xgb models; installed offline into a private --target dir. No data, no weights, no test data, no NIST.",
+    "nist_status": "excluded_by_documented_lineage"
+  }
+}

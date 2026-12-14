@@ -1,0 +1,93 @@
+version: 2
+
+# One exposure per finalist notebook and per experiment: depends_on = exactly the tables it reads (Safe v3 cell 3 input
+# resolution, db239bc9). PopW and Max read the same tables as Safe v3 (only the PubChem selection rule / caps differ).
+
+exposures:
+  - name: finalist_1_safe_060_v3
+    label: Finalist-1-Safe-060 v3 (ref 59573514, LB 0.382)
+    type: ml
+    maturity: high
+    url: https://www.kaggle.com/code/develuse/finalist-1-safe-060
+    description: Notebook sha db239bc9. PubChem selection z(fp) + min(popw, 0.10)*z(pop), K2 300.
+    owner: {name: claude-lane1}
+    depends_on: &safe_inputs
+    - source('competition', 'test')
+    - source('competition', 'sample_submission')
+    - source('own_pubchem', 'pubchem_layer')
+    - source('own_pubchem', 'own_pool_popularity')
+    - source('kaggle_assets', 'ensemble_assets_references')
+    - source('kaggle_assets', 'library_asset')
+    - source('kaggle_assets', 'library_asset_all')
+    - source('kaggle_assets', 'canonical_structure_cache')
+    - source('kaggle_assets', 'np_expansion')
+    - source('kaggle_assets', 'quantized_np_library')
+    - source('kaggle_assets', 'bio5_m234_evidence')
+    - source('kaggle_assets', 'fragment_ablation_ranker')
+    - source('kaggle_assets', 'audit_v4_rankers')
+    - source('kaggle_assets', 'h2e_rkfix')
+    - source('kaggle_assets', 'h2g_regularized_ranker')
+    - source('kaggle_assets', 'own_prior_fast')
+    - source('kaggle_assets', 'fpnet_v7')
+    - source('kaggle_assets', 'e5full_foldsafe')
+    - source('kaggle_assets', 'v40a_panel_weights')
+    - source('kaggle_assets', 'tb_scorer_l2tims')
+    - source('kaggle_assets', 'ultrams_head')
+    - source('kaggle_assets', 'ultrams_unsup_fetch')
+    - source('kaggle_assets', 'atlas_fetch')
+    - source('kaggle_assets', 'vt0')
+    meta: {track_tags: [A, S], notebook_sha256: db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607, lb: 0.382}
+
+  - name: finalist_1_safe_popw
+    label: Finalist-1-Safe-PopW v1 (PREREG f901c243)
+    type: ml
+    maturity: medium
+    url: https://www.kaggle.com/code/develuse/finalist-1-safe-popw
+    description: Safe v3 with PubChem popw 1.0 (0.10 clamp lifted). Notebook 9c38a842.
+    owner: {name: claude-lane1}
+    depends_on: *safe_inputs
+    meta: {track_tags: [A, S], notebook_sha256: 9c38a8428b3324178e1746ccb048bbc524e1523f29b05a1cfae1ceece21a9252, lb: null}
+
+  - name: finalist_1_safe_max
+    label: Finalist-1-Safe-Max v1 (PREREG amendment 03:17Z)
+    type: ml
+    maturity: medium
+    url: https://www.kaggle.com/code/develuse/finalist-1-safe-max
+    description: PopW + A2/A4/A3/A8 + signed ppm. Notebook d4296d3a.
+    owner: {name: claude-lane1}
+    depends_on: *safe_inputs
+    meta: {track_tags: [A, S], notebook_sha256: d4296d3afc3b8f95a92f866c23ada3f24250751bfbd5c0dd0f8bc3d1ce08be17, lb: null}
+
+  - name: v5_pubchem_retention
+    label: V5 PubChem selection retention (R3, fold-safe FPNet v5)
+    type: analysis
+    maturity: medium
+    description: experiments/finalist_ma_c104_20261209/v5_retention.py + v5_variants.py (commits 394e102b, 70fc0ec5).
+    owner: {name: claude-lane1}
+    depends_on:
+      - source('competition', 'train')
+      - source('own_pubchem', 'pubchem_layer')
+      - source('r3_experiment', 'view_truths_v2')
+      - source('r3_experiment', 'v5_per_mid')
+
+  - name: finalist_replay_r3dev
+    label: Finalist replay stages 6-11 on R3DEV
+    type: analysis
+    maturity: medium
+    description: finalist_replay_20261209/src/replay.py; Safe finalist 0.4927 vs E5 0.4924 MRR@25 (478 views).
+    owner: {name: claude-lane1}
+    depends_on:
+      - ref('t5_labels_r3dev')
+      - source('finalist_replay', 'replay_e5_dump')
+
+  - name: structure_index_build
+    label: T1 structure_index + L4 embeddings (node2, 10-12)
+    type: analysis
+    maturity: low
+    description: experiments/structure_index_20261210/structure_index_build.py (RDKit 2026.03.3, tb_scorer.pt 9152c751).
+    owner: {name: claude-lane1}
+    depends_on:
+      - source('own_pubchem', 'pubchem_layer')
+      - source('kaggle_assets', 'tb_scorer_l2tims')
+      - ref('t1_structure_index')
+      - ref('key_audit_structure_index')

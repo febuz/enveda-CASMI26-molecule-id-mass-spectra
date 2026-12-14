@@ -1,0 +1,27 @@
+# CASMI26 table lineage (Claude, 2026-12-10; owner: "houd netjes bij welke tabellen gebruikt worden met dbt").
+# Follows docs/DATAMODEL_V1_2026-12-07.md (T1-T7, key hierarchy, track tags). Runs on node2 with dbt-duckdb over the
+# physical Parquet files (views, no copies). Kaggle-only inputs are declared as sources with meta, so every notebook's
+# exposure lists exactly the tables it reads.
+name: casmi26
+version: "1.0.0"
+config-version: 2
+profile: casmi26
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+vars:
+  data_root: /home/knight2/casmi26/data
+  pubchem_layer: /mnt/pmem1/casmi26/runs/r3/data/casmi26-own-pubchem/out
+  knight1: /media/knight2/claude-data/knight1
+models:
+  casmi26:
+    +materialized: view
+    audit:
+      +materialized: table
+seeds:
+  casmi26:
+    adducts:
+      +column_types: {adduct: varchar, delta_da: double, charge: integer, ionization_mode: varchar}

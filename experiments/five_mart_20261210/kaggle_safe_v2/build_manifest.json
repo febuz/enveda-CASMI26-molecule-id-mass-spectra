@@ -1,0 +1,49 @@
+{
+ "builder": "claude",
+ "candidate": "V39cd-Safe-5mart",
+ "cell_count": 31,
+ "code_cells": 17,
+ "enable_gpu": false,
+ "kernel": "develuse/v39cd-safe-5mart",
+ "markdown_cells": 14,
+ "notebook_sha256": "84cc4d9667ff439aceae39d7e6879bc2aa619fe2e8b016fbd7b0dc7335ef8815",
+ "policy_profile": "SAFE_COMPLIANT",
+ "registry_sha256": "dfcab976d06545a9b8065b7212797d20be2e7cfe085962f2e5c0429fa3e5a63e",
+ "risk_tier": "CONSERVATIVE_HOST_PERMITTED",
+ "root_causes_addressed": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "derived_from": {
+  "kernel": "develuse/finalist-1-safe-060",
+  "version": 3,
+  "notebook_sha256_submitted": "db239bc9cbb6b206d3c0b0972405a32b8565e782ace56e31e6779cc4f96b6607"
+ },
+ "changes": [
+  "5mart v2: Safe-Max + catalog-fp channel (catalog_vt, K 1700) + PubChem K1500 with window sidecar + ltims (shared fps) + hub",
+  "E6 removed (bus #2170 class-3 pop_e1 leak, PREREG_5MART amendment 1)",
+  "V39ag clean top-100 reranker, spec-driven (develuse/casmi26-v39ag-nopope1-20261210; CPU inference; xgboost 3.0.0 wheel; CatBoost in a child process) as the last ranking step: library shield (production rank-1 dmax >= 0.80 keeps the list), else production rank 1 locked and V39ag order for ranks 2-25, rest in production order; grok28 hook off",
+  "E1U out (leak family pop_e1, not a rank-1 gate; main session 10-12)",
+  "wall-clock time guard (30600 s): Stage 8b and Stage 10b skip when elapsed + estimate exceeds the budget; finalize always runs",
+  "track B label via vt0 (catalog-fp) and ltims (sanpier spectrum model) closures; owner 10-12 accepted"
+ ],
+ "prereg": "experiments/five_mart_20261210/PREREG_5MART.md",
+ "build": {
+  "script": "experiments/five_mart_20261210/build_5mart.py",
+  "tail": "experiments/five_mart_20261210/v39ag_port.py",
+  "kernel_folder": "experiments/five_mart_20261210/make_5mart_kernel.py"
+ },
+ "tail_arms": [
+  "v39ag"
+ ],
+ "v39ag_dataset": "develuse/casmi26-v39ag-nopope1-20261210",
+ "lib_shield_tau": 0.8,
+ "grok28_on": false
+}
