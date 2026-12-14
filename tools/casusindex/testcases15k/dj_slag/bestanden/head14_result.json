@@ -1,0 +1,334 @@
+{
+  "times": [
+    {
+      "context": 0.7066080299991881,
+      "fit": 2.228464788000565,
+      "predict": 0.18249264499172568,
+      "n": 98545
+    },
+    {
+      "context": 0.6805511749989819,
+      "fit": 1.4543873660004465,
+      "predict": 0.13370270100131165,
+      "n": 87137
+    },
+    {
+      "context": 0.6815179559926037,
+      "fit": 1.7265090129949385,
+      "predict": 0.138121341005899,
+      "n": 85566
+    },
+    {
+      "context": 0.6727731529972516,
+      "fit": 1.5208219890046166,
+      "predict": 0.14198746100009885,
+      "n": 96589
+    },
+    {
+      "context": 0.6937004969950067,
+      "fit": 1.9618653070065193,
+      "predict": 0.13284619800106157,
+      "n": 94056
+    }
+  ],
+  "total_before_eval": 16.35160354799882,
+  "total": 17.897468713999842,
+  "features": [
+    "z__e5",
+    "gap__e5",
+    "z__zP",
+    "gap__zP",
+    "z__zB",
+    "gap__zB",
+    "z__zS",
+    "gap__zS",
+    "z__zR4b",
+    "gap__zR4b",
+    "z__zR4s",
+    "gap__zR4s",
+    "z_pop_e1",
+    "gap_pop_e1",
+    "z_baseline",
+    "gap_baseline",
+    "z_fp_mlp",
+    "gap_fp_mlp",
+    "z_cut_intensity_coverage",
+    "gap_cut_intensity_coverage",
+    "z_cut_match_precision",
+    "gap_cut_match_precision",
+    "z_v2_int12w",
+    "gap_v2_int12w",
+    "z_v2_precision",
+    "gap_v2_precision",
+    "z_loss_intensity_coverage",
+    "gap_loss_intensity_coverage",
+    "z_cas9_bi",
+    "gap_cas9_bi",
+    "z_cas9_jepa",
+    "gap_cas9_jepa",
+    "z_f_mass_pen",
+    "gap_f_mass_pen",
+    "z_f_adduct_pen",
+    "gap_f_adduct_pen",
+    "z_f_loss_support",
+    "gap_f_loss_support",
+    "z_f_frag_cov",
+    "gap_f_frag_cov",
+    "z_f_bond_energy",
+    "gap_f_bond_energy",
+    "z_ums",
+    "gap_ums",
+    "z_mass_error_ppm",
+    "gap_mass_error_ppm",
+    "z_jev_model",
+    "gap_jev_model",
+    "z_jev_ion",
+    "gap_jev_ion",
+    "z_jev_loss",
+    "gap_jev_loss",
+    "z_jev_contrast",
+    "gap_jev_contrast",
+    "z_jev_for",
+    "gap_jev_for",
+    "z_jev_against",
+    "gap_jev_against",
+    "coconut",
+    "analog",
+    "z_isdb",
+    "gap_isdb",
+    "e5_rank",
+    "libmax",
+    "isdb_raw",
+    "ext_direct",
+    "isdb_cov",
+    "isdb_best",
+    "z_isdb_krimp",
+    "gap_isdb_krimp",
+    "z_isdb_ent",
+    "gap_isdb_ent",
+    "z_isdb_expl",
+    "gap_isdb_expl",
+    "z_isdb_top5",
+    "gap_isdb_top5",
+    "z_isdb_buur",
+    "gap_isdb_buur",
+    "buur_bi",
+    "buur_jepa",
+    "buur_ums",
+    "tan_plaats1",
+    "tan_top5",
+    "som_isdb_jepa",
+    "som_isdb_bi",
+    "som_isdb_ums",
+    "min_bi_jepa_ums",
+    "rrf",
+    "n_top1",
+    "n_top5",
+    "v3_mean",
+    "seed_std",
+    "rank90",
+    "binary90",
+    "rank90_minus_v3",
+    "margin_v3",
+    "margin_rank90",
+    "margin_binary90",
+    "agreement",
+    "isdb_coverage",
+    "fp_signal_sd",
+    "E5_gap"
+  ],
+  "params": {
+    "device": "cuda:0",
+    "objective": "rank:ndcg",
+    "tree_method": "hist",
+    "max_bin": 128,
+    "max_depth": 3,
+    "eta": 0.025,
+    "min_child_weight": 5,
+    "reg_lambda": 30,
+    "nthread": 4,
+    "seed": 143,
+    "lambdarank_num_pair_per_sample": 25,
+    "subsample": 0.85,
+    "colsample_bytree": 0.8
+  },
+  "ref": 0.6303226141451761,
+  "top1": 931,
+  "recall25": 1668,
+  "arms": {
+    "0": {
+      "all": {
+        "delta": -0.00041,
+        "ci95": [
+          -0.00108,
+          0.00023
+        ],
+        "wins": 35,
+        "losses": 49
+      },
+      "U0": {
+        "delta": 0.00027,
+        "ci95": [
+          -0.00042,
+          0.00098
+        ],
+        "wins": 14,
+        "losses": 11
+      },
+      "R3DEV": {
+        "delta": -0.00151,
+        "ci95": [
+          -0.00288,
+          -0.00033
+        ],
+        "wins": 21,
+        "losses": 38
+      },
+      "class1": -4e-05,
+      "class2": 0.00046,
+      "class3": -0.00421,
+      "test": {
+        "1 gemiddeld minstens +0,0015": false,
+        "2 R3DEV minstens 0": false,
+        "3 U0 minstens -0,001": true,
+        "4 geen klasse onder -0,005": true
+      },
+      "keep": false,
+      "mrr": 0.629915483434353,
+      "matched": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "top1": 931,
+      "recall25": 1671,
+      "byfold": [
+        -0.0005908553479842648,
+        0.00038081113995997747,
+        0.0001816021513500505,
+        -0.0018858550714738007,
+        3.1328669304675216e-05
+      ]
+    },
+    "0.5": {
+      "all": {
+        "delta": 0.00085,
+        "ci95": [
+          -5e-05,
+          0.00173
+        ],
+        "wins": 71,
+        "losses": 41
+      },
+      "U0": {
+        "delta": 0.00067,
+        "ci95": [
+          -0.00013,
+          0.00154
+        ],
+        "wins": 19,
+        "losses": 9
+      },
+      "R3DEV": {
+        "delta": 0.00115,
+        "ci95": [
+          -0.00078,
+          0.00298
+        ],
+        "wins": 52,
+        "losses": 32
+      },
+      "class1": -0.00086,
+      "class2": -0.00085,
+      "class3": 0.00414,
+      "test": {
+        "1 gemiddeld minstens +0,0015": false,
+        "2 R3DEV minstens 0": true,
+        "3 U0 minstens -0,001": true,
+        "4 geen klasse onder -0,005": true
+      },
+      "keep": false,
+      "mrr": 0.6311752465236918,
+      "matched": {
+        "delta": 0.00126,
+        "ci95": [
+          0.00044,
+          0.0021
+        ],
+        "wins": 67,
+        "losses": 30
+      },
+      "top1": 931,
+      "recall25": 1673,
+      "byfold": [
+        0.0007281775171832638,
+        0.000998135270031983,
+        0.0008205921063063919,
+        -0.0005383066085407227,
+        0.0023096882595563337
+      ]
+    },
+    "1.0": {
+      "all": {
+        "delta": 0.00288,
+        "ci95": [
+          0.00153,
+          0.00426
+        ],
+        "wins": 100,
+        "losses": 49
+      },
+      "U0": {
+        "delta": 0.00193,
+        "ci95": [
+          0.00073,
+          0.00326
+        ],
+        "wins": 29,
+        "losses": 12
+      },
+      "R3DEV": {
+        "delta": 0.00442,
+        "ci95": [
+          0.00142,
+          0.00737
+        ],
+        "wins": 71,
+        "losses": 37
+      },
+      "class1": -0.00052,
+      "class2": 0.00052,
+      "class3": 0.01078,
+      "test": {
+        "1 gemiddeld minstens +0,0015": true,
+        "2 R3DEV minstens 0": true,
+        "3 U0 minstens -0,001": true,
+        "4 geen klasse onder -0,005": true
+      },
+      "keep": true,
+      "mrr": 0.6331989712324357,
+      "matched": {
+        "delta": 0.00328,
+        "ci95": [
+          0.002,
+          0.00462
+        ],
+        "wins": 97,
+        "losses": 42
+      },
+      "top1": 931,
+      "recall25": 1674,
+      "byfold": [
+        0.0021525393841885223,
+        0.002749620083067941,
+        0.0010757657172527472,
+        0.0031252164780592876,
+        0.005166966265364435
+      ]
+    }
+  }
+}
