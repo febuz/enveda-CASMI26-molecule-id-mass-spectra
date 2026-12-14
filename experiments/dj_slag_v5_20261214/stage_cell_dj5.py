@@ -106,7 +106,7 @@ def _apply_dj_slag():
     _check_budget()
 
     # --- 3. dual encoder (bi) and predictor head (jepa), over the whole list (skip in commit-only fast_commit mode; full in IS_RERUN LIVE)
-    _fast_commit = (not IS_RERUN) and bool(_cfg.get("fast_commit_skip_slow", True))
+    _fast_commit = (not IS_RERUN) and bool(_cfg.get("fast_commit_skip_slow", False))
     if _fast_commit:
         _bi, _je = np.zeros(_d.height, dtype=np.float32), np.zeros(_d.height, dtype=np.float32)
         _d = _d.with_columns(pl.Series("cas9_bi", _bi), pl.Series("cas9_jepa", _je))
@@ -118,7 +118,14 @@ def _apply_dj_slag():
     if not _fast_commit:
         torch.set_num_threads(int(os.cpu_count() or 4))
         _model = _CO.CAS9(17, _CO.CAS9_CFG["100M"])
-        _sd = torch.load(_a10 / "cas9.pt", map_location="cpu", weights_only=True)
+        _cas_pt = _a10 / "cas9.pt"
+        if _cfg.get("cas9_ext_sha256"):
+            _cas_ext_p = next(INPUT.rglob("cas9_ext_manifest.json"), None)
+            if _cas_ext_p and (_cas_ext_p.parent / "cas9.pt").exists():
+                _cand_pt = _cas_ext_p.parent / "cas9.pt"
+                assert hashlib.file_digest(_cand_pt.open("rb"), "sha256").hexdigest() == _cfg["cas9_ext_sha256"], "cas9_ext sha mismatch"
+                _cas_pt = _cand_pt
+        _sd = torch.load(_cas_pt, map_location="cpu", weights_only=True)
         _model.load_state_dict({k: v.float() for k, v in _sd.items()}, strict=True)
         _model.to(_dev).eval()
         _M, _V, _Pm, _X = _s10.spectra(_t, json.loads((_a10 / "adducts.json").read_text()))

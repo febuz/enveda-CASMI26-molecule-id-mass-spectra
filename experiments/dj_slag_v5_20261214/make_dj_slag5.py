@@ -47,8 +47,20 @@ for mode in ("SAFE", "RiskOn"):
         "evidence": "Own dj_slag v5 package: feat4 extra features, 5-fold headbase14 LightGBM models, 5-fold head14 XGBoost rank:ndcg models, 5-fold zero-pandas XGBClassifier (PyCaret xgb refit), and 5-fold zero-pandas XGBRegressor (pc150 distillation); all pinned by dj_slag_v5_receipt.json."
     }
     anchor = "\"develuse/casmi26-dj-slag-v3\": "
-    c5 = once(c5, anchor, f"{json.dumps(DS5)}: {json.dumps(ds5_entry)}, {anchor}")
-    c5 = once(c5, "sp.validate_sources(['develuse/casmi26-dj-slag-v3',", f"sp.validate_sources(['{DS5}', 'develuse/casmi26-dj-slag-v3',")
+    if mode == "RiskOn":
+        ds4w = "develuse/casmi26-dj-slag-v4w"
+        ds4w_entry = dict(reg["develuse/casmi26-dj-slag-v3"])
+        ds4w_entry["evidence"] = ds4w_entry["evidence"].replace("Own dj_slag v3 package", "Own dj_slag v4-wissel package (= v3 package)") + " Plus the place-1 swap model (wisselmod.py and wissel_final_seed{7,8,9}.txt, arm A)."
+        ds5_entry["dependencies"] = [ds4w]
+        p0 = c5.index(anchor)
+        ent3, n3 = json.JSONDecoder().raw_decode(c5[p0 + len(anchor):])
+        c5 = once(c5, c5[p0 : p0 + len(anchor) + n3], f"{json.dumps(DS5)}: {json.dumps(ds5_entry)}, {json.dumps(ds4w)}: {json.dumps(ds4w_entry)}")
+        c5 = once(c5, "sp.validate_sources(['develuse/casmi26-dj-slag-v3',", f"sp.validate_sources(['{DS5}', '{ds4w}',")
+        del reg["develuse/casmi26-dj-slag-v3"]
+        reg[ds4w] = ds4w_entry
+    else:
+        c5 = once(c5, anchor, f"{json.dumps(DS5)}: {json.dumps(ds5_entry)}, {anchor}")
+        c5 = once(c5, "sp.validate_sources(['develuse/casmi26-dj-slag-v3',", f"sp.validate_sources(['{DS5}', 'develuse/casmi26-dj-slag-v3',")
     put(cells[i5], c5)
     ast.parse(c5)
     reg[DS5] = ds5_entry
@@ -92,13 +104,17 @@ for mode in ("SAFE", "RiskOn"):
         km["dataset_sources"] = [x if x != "develuse/casmi26-dj-slag-v3" else "develuse/casmi26-dj-slag-v4w" for x in km["dataset_sources"]]
     if DS5 not in km["dataset_sources"]:
         km["dataset_sources"].append(DS5)
+
     (out / "kernel-metadata.json").write_text(json.dumps(km, indent=1) + "\n")
-    (out / "source_registry.json").write_text(json.dumps(reg, indent=1, sort_keys=True) + "\n")
+    reg_bytes = (json.dumps(reg, indent=1, sort_keys=True) + "\n").encode()
+    (out / "source_registry.json").write_bytes(reg_bytes)
     man = {
         "notebook_sha256": sha(data),
         "bytes": len(data),
         "version": f"v5_{mode.lower()}",
         "v5_receipt_sha256": rec5_sha,
+        "registry_sha256": sha(reg_bytes),
+        "registry_path": f"experiments/dj_slag_v5_20261214/out5_{mode.lower()}/source_registry.json",
         "base": "dj_slag v3 " + sha(base_bytes)[:16],
         "kernel": km["id"],
     }

@@ -48,18 +48,18 @@
   "evidence": "Documented own build from official competition data and recorded open sources; docs/ASSET_PROVENANCE.md",
   "nist_status": "excluded_by_documented_lineage"
  },
- "develuse/casmi26-dj-slag-v3": {
+ "develuse/casmi26-dj-slag-v4w": {
   "dependencies": [
    "competition:enveda-CASMI26-molecule-id-mass-spectra",
    "develuse/casmi26-ultrams-head-20261206",
    "develuse/casmi26-ultrams-unsup-fetch"
   ],
-  "evidence": "Own dj_slag v3 package: the v1 rules and rule model, a LightGBM reranker fitted on 1,873 open molecules (set U0 and R3DEV), the v2 and v1 models as fallback and the channel code; dj_slag_receipt.json pins every file.",
+  "evidence": "Own dj_slag v4-wissel package (= v3 package): the v1 rules and rule model, a LightGBM reranker fitted on 1,873 open molecules (set U0 and R3DEV), the v2 and v1 models as fallback and the channel code; dj_slag_receipt.json pins every file. Plus the place-1 swap model (wisselmod.py and wissel_final_seed{7,8,9}.txt, arm A).",
   "nist_status": "excluded_by_documented_lineage"
  },
  "develuse/casmi26-dj-slag-v5": {
   "dependencies": [
-   "develuse/casmi26-dj-slag-v3"
+   "develuse/casmi26-dj-slag-v4w"
   ],
   "evidence": "Own dj_slag v5 package: feat4 extra features, 5-fold headbase14 LightGBM models, 5-fold head14 XGBoost rank:ndcg models, 5-fold zero-pandas XGBClassifier (PyCaret xgb refit), and 5-fold zero-pandas XGBRegressor (pc150 distillation); all pinned by dj_slag_v5_receipt.json.",
   "nist_status": "excluded_by_documented_lineage"
