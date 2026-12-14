@@ -1,0 +1,115 @@
+{
+ "_leeswijzer": "Uitslagen van het harde Enveda-scopefilter (enveda_scope_filter.py) over de wedstrijdtrainingsset op node2 (train.parquet, /home/knight2/casmi26/data), 13-12-2026. Elementen toegestaan: C,H,N,O,S,P,F,Cl,Br,I; alles met een ander element of zonder koolstof wordt geweigerd.",
+ "validatie_op_de_eigen_bibliotheken_van_de_organisator": {
+  "enveda_np_examples": {
+   "pass": 251,
+   "reject": 0,
+   "conclusie": "de recept van de verborgen test valt volledig binnen het filter"
+  },
+  "enveda_180": {
+   "pass": 182941,
+   "reject": 0,
+   "conclusie": "de interne bibliotheek van Enveda valt volledig binnen het filter"
+  }
+ },
+ "per_ingest_lib_unieke_smiles_bronparen": {
+  "totaal_uniek": 335965,
+  "totaal_pass": 335812,
+  "totaal_reject": 153,
+  "rijen": {
+   "enveda-180": {
+    "pass": 182941,
+    "reject": 0
+   },
+   "pluskal_ms2": {
+    "pass": 46783,
+    "reject": 42
+   },
+   "gnps": {
+    "pass": 46316,
+    "reject": 51
+   },
+   "riken": {
+    "pass": 16436,
+    "reject": 18
+   },
+   "mona": {
+    "pass": 11697,
+    "reject": 14
+   },
+   "msdial": {
+    "pass": 9410,
+    "reject": 7
+   },
+   "spectraverse": {
+    "pass": 9641,
+    "reject": 2
+   },
+   "massbank": {
+    "pass": 9384,
+    "reject": 16
+   },
+   "masaryk": {
+    "pass": 416,
+    "reject": 1
+   },
+   "drug_plus": {
+    "pass": 2537,
+    "reject": 2
+   },
+   "enveda-np-examples": {
+    "pass": 251,
+    "reject": 0
+   }
+  },
+  "redenen_geaggregeerd": {
+   "element B": 59,
+   "element Si": 35,
+   "element As": 19,
+   "geen koolstof": 19,
+   "element Se": 14,
+   "element Sn": 6,
+   "element V": 0
+  }
+ },
+ "rijniveau_scan_hele_kolom": {
+  "rows": 2539608,
+  "pass": 2538603,
+  "reject": 1005,
+  "opmerking": "rijen met duplicaten; zie unieke scan boven voor de schone telling"
+ },
+ "gevonden_voorbeelden_van_weigeringen": {
+  "geen_koolstof": [
+   "O=S(=O)(O)S (zwavelzuur)",
+   "O=P(O)(O)OP(=O)(O)O (pyrofosforzuur)",
+   "NO (stikstofmonoxide, drug_plus)"
+  ],
+  "arseen": [
+   "arsenosugar/phytochelatine-achtig, alleen in gnps/riken/massbank/mona"
+  ],
+  "silicium": [
+   "COc1cccc(CN2C[Si](C)(C)O[Si](C)(C)C2)c1 (siloxane, alleen in publieke bibliotheken)"
+  ],
+  "vanadium": {
+   "aantal_in_train": 0,
+   "opmerking": "het door de eigenaar genoemde voorbeeld komt in de hele trainingsset niet voor; het filter weigert elk V-element alsnog hard"
+  }
+ },
+ "koppelingen": {
+  "lac_phe": {
+   "SMILES": "C[C@@H](C(=O)N[C@@H](CC1=CC=CC=C1)C(=O)O)O",
+   "InChIKey": "IIRJJZHHNGABMQ-WPRPVWTQSA-N",
+   "PubChem_bevestigd": true,
+   "in_wedstrijdtrain": false,
+   "rol": "biologisch anker van ENV-308 (hormoonmimetica)"
+  },
+  "artemisinine": {
+   "SMILES": "C[C@@H]1CC[C@H]2[C@H](C(=O)O[C@H]3[C@@]24[C@H]1CC[C@](O3)(OO4)C)C",
+   "InChIKey": "BLUAFEHZUWYNDE-NNWCWBAJSA-N",
+   "PubChem_bevestigd": true,
+   "in_wedstrijdtrain": false,
+   "rol": "zelfgekozen klasse-anker anti-infectiva (malaria-blog van Enveda)"
+  },
+  "ENV_294_ENV_308_ENV_6946": "proprietair; geen publieke SMILES (alleen codes, mechanismen en indicaties)"
+ }
+}
