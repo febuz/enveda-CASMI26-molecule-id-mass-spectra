@@ -1,0 +1,9 @@
+45 open U0-moleculen (40 zonder en 5 met schild), pandas geblokkeerd; gewone tests op CPU zoals op Kaggle, de drie storingstests op GPU
+SAFE, gewoon: place 1 changed 0 | places 2-25 changed 40 | shielded and unchanged 5 of 45 | OK
+SAFE, v5-hoofden stuk: place 1 changed 0 | places 2-25 changed 40 | shielded and unchanged 5 of 45 | OK: v3 ranker
+RiskOn, gewoon: place 1 changed 18 | places 2-25 changed 40 | shielded and unchanged 5 of 45 | OK
+RiskOn, wisselmodel stuk: place 1 changed 0 | places 2-25 changed 40 | shielded and unchanged 5 of 45 | OK: no swap
+RiskOn, hele stap stuk:  | OK: E5 order untouched
+Vergelijking met de losse berekening:
+safe molecules 45 score max diff 0.001951789855956676 median of max 0.0 same top 25 by score 45
+riskon molecules 45 score max diff 0.001951789855956676 median of max 0.0 same top 25 by score 45
