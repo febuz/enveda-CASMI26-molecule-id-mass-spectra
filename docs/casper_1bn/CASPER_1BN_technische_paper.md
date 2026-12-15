@@ -386,8 +386,13 @@ float64 is een **rekentype**, afgeleid op het moment van gebruik.
 
 **Raster [M, rekenwerk].** Met pico-Da ($10^{-12}$ Da) als eenheid is 1159 Da gelijk aan
 $1{,}159\cdot10^{15} < 2^{53}$ (7,8× marge), dus elke rasterwaarde is ook exact als float64; nano-Da heeft 7771×
-marge. De atoommassa-tabel (AME2020) heeft voor H elf decimalen, dus pico-Da bewaart de tabel
-zonder verlies, nano-Da verliest $\approx2\cdot10^{-10}$ Da per H-atoom. **Gehele som is associatief**:
+marge. Het onbewerkte AME2020-bestand geeft atoommassa's in micro-u met 5 of 6 decimalen (dus
+tot $10^{-12}$ u), zodat pico-Da de tabel zonder verlies bewaart; nano-Da rondt per atoom
+tot $5\cdot10^{-10}$ Da af (bij H $1{,}0\cdot10^{-10}$ Da). **De versie telt**: dat bestand geeft
+H-1 als 1,007825031898 u, terwijl de oudere waarde die ik uit mijn hoofd kende
+(1,00782503223 u) $3{,}3\cdot10^{-10}$ u afwijkt; een tabel zonder vastgepinde sha256 is dus niet
+reproduceerbaar op het niveau dat de gehele-getalsbank belooft. De bank is gebouwd in
+`ChemField/mbank` (privé), met de bronsha256 en 36 tests [M]. **Gehele som is associatief**:
 de formulemassa $M=\sum_e n_e\,m_e$ is dan onafhankelijk van de sommatievolgorde, wat
 bij float64 niet geldt (verschillen in de laatste bits, dus verschillende "ties").
 
@@ -532,8 +537,10 @@ $\rho_s=0.72$ (exacte permutatietoets, $p=0.034$), maar die waarde komt uit de t
 grof mislukte configuraties (publiek ≈ 0,44, privé ≈ 0,40). Over de zeven overige is
 $\rho_s=0.40$ ($p=0.38$, n=7 vraagt $\rho_s\ge0{,}786$): **binnen de dichte top
 voorspelt de publieke score de privé-volgorde niet**, wat de eerdere bevinding van tanakaai24
-bevestigt maar niet versterkt (zelfde soort gegevens, kleine $n$). Het verschil in gap
-tussen dit team en de stack-inzendingen is een **waarneming, geen bewijs**: de
+bevestigt maar niet versterkt (zelfde soort gegevens, kleine $n$). chronoscop (18e) laat hetzelfde zien: final A 0,438 → 0,409 (gap 0,029) en final B 0,443 → 0,438
+(gap 0,005) [B: writeup 18e plaats, §8]. Beide teams selecteerden op een eigen,
+vooraf vastgelegde lokale CV en gebruikten de publieke score alleen als veto (zie §9.3). Het verschil in gap
+tussen deze teams en de stack-inzendingen is een **waarneming, geen bewijs**: de
 scoreniveaus en de pijplijnen verschillen en $n$ is klein. Het past wel bij de hypothese dat
 selectie op de publieke 0,53-stack winst koopt die niet overdraagt. [Gaps en exacte
 permutatietoets: `repro/technische_getallen.py`, onderdeel (13); invoer is de tabel uit hun §7.]
@@ -919,6 +926,51 @@ tegenvallers, worden gerapporteerd.
 
 ---
 
+### 9.3 Folds als componenten: chronoscop (18e) en onze AlphaFill-opzet  [B/A/V]
+
+**Wat chronoscop doet [B: writeup §2; repository `chronoscop/Enveda-CASMI-2026`, MIT].**
+Vijf folds, gegroepeerd met union-find over de officiële sleutel, de aangeleverde InChIKey14
+en bekende conflict- en bijna-kopierijen. Het protocol heet `fivefold_balanced_components_shared_representatives_v1`;
+de kandidaatcatalogus wordt **vóór** de foldtoewijzing bevroren; er is een controle dat
+`official_key`, `component_id` en `spectrum_hash` nooit tussen train en held-out voorkomen en dat elke fold niet leeg is
+(`src/casmi/pipelines/fivefold.py`). Twee lijsten uit hun audit van `train.parquet` voeden de
+koppelingen: 44 rijen (22 groepen) met identieke spectra maar verschillende structuren, en 20
+gecontroleerde bijna-kopieparen plus één controlelink (`data_contracts/`). Elke CV-kenmerk komt van fold-modellen met een
+fold-beperkte bibliotheek, en bronvlaggen zijn als kenmerk verboden. Verder: weergaven (A, A\_np, A\_x, B, B\_pc, C\_gen, E) die elk één
+testsituatie nabootsen, externe sets, vooraf gehashte metingen, een placebo met geschudde spectra en een
+onafhankelijke herimplementatie die 718 getallen reproduceerde.
+
+**Formeel [A].** Zij $\sim_k$ de gelijkwaardigheid op sleutelniveau $k$ (representatie, structuur, IK14, metric-key,
+spectrumhash) en $E$ de verzameling extra kanten (conflicten, bijna-kopieën). De component van een
+rij is de verbonden component van de graaf op $\bigcup_k\!\sim_k\;\cup\;E$. Een foldfunctie $f$ is **lekvrij**
+dan en slechts dan als $f$ constant is op elke component: dan deelt geen train- met een held-outrij
+enige gekoppelde identiteit. Hasht men op één sleutel (zoals onze `sha256(key|zout)`), dan is $f$ constant
+op die sleutel, maar niet op een component die meerdere sleutels overspant: een bijna-kopie met een andere
+sleutel kan dan in een andere fold vallen. Component-niveau is dus strikt veiliger dan sleutelniveau, en het
+rooster van §2.2 geeft de volgorde waarin de gelijkwaardigheden worden toegevoegd.
+
+**Koppeling met AlphaFill [A/V].** Onze AlphaFill-opzet bouwt kandidaten uit een anker met hooguit twee bewerkingen
+(M7-`RULES` plus HPO3, Gly-, Tau- en Cys-amide, N-acetyl en CH2) en meet de constructieplafond en de
+reconstructie@1/5/25 per klasse, met een bibliotheekablatie waarin elk anker met dezelfde `metric_key` als de waarheid
+wordt uitgesloten [M: `PREREG_case1000_alphafill.md`, 10-12]. Dat is een **sleutelniveau-regel**. De hierboven
+afgeleide eis is dat de ablatie op **componentniveau** gebeurt: elk anker uit dezelfde component als de waarheid
+(dus ook een bijna-kopie met een andere sleutel) wordt uitgesloten, en de ankers komen alleen uit de trainingsfolds
+van de case. Pas dan meet de constructieplafond echt klasse 3 (waarheid in geen enkele bron). Dit is een
+**voorstel [V]**; ik heb niet nagegaan of onze implementatie al componenten gebruikte. Het sluit aan op wat
+het 4e-plaatsteam vond: lokale regio-isomeren (verplaatsen van substituenten) gaven 0,454 tegenover 0,472 voor Stage 1 alleen,
+en gesimuleerde nieuwheid beloont elke verschuiving naar generatie (§6.4). De constructieplafond is dus een
+bovengrens op wat generatie kan oogsten, geen voorspelling van de MRR.
+
+**De lessen van chronoscop die elders in dit paper terugkomen [B].** (i) Onderparametrisatie: een geërfd 8-epochrecept
+verborg winst van trainen tot 24 epochs (+0,0033 voor de rankers); relevant voor §8 en Addendum A. (ii) Een sleutelruimtefout in één
+join (populariteit op standaard-IK14, bevraagd met de tautomeer-sleutel) zette een prior stilzwijgend op nul en kostte
+0,0088: dat is precies het risico van de sleutelhiërarchie van §2.1. (iii) 94 % van de in-lijst klasse-2-verliezen
+zijn isomeren met dezelfde formule, en gemeten spectra scheiden 62–68 % van die foutparen; antwoorden die ontbreken in
+de lijst zijn zeldzaam (2,6 % bij PubChem-only CV, 8,2 % bij externe natuurproducten). Buiten klasse 3 ligt de grens dus bij de
+bewijsmodellen, niet bij de recall. (iv) Instrumentinvoer liet een herranker timsTOF herkennen (AUC 0,994) en kostte
+0,0079 op de timsTOF-natuurproducten: bronidentificerende invoer hoort niet in geleerde lagen boven voorwaartse
+bewijzen (past bij §8.5, punt 1).
+
 ## 10. Wat gemeten, afgeleid, bron en voorstel is
 
 | Hoofdstuk | Hoofdzakelijk | Opmerking |
@@ -951,3 +1003,183 @@ tegenvallers, worden gerapporteerd.
 
 **Reproductie van alle getallen:**
 `python3 -I docs/casper_1bn/repro/technische_getallen.py <map met tanakaai24's dataset>`
+
+---
+
+## 11. Conclusie: het plan richting 0,80 MRR@25
+
+Het doel van het miljardparametermodel is een score van 0,80 op een wedstrijd als CASMI26. Dit hoofdstuk
+zegt wat dat doel vraagt, wat de bekende oplossingen samen laten zien en welke stappen het plan bevat, met
+voor elke stap een falsifieerbare poort. **Niets in dit paper toont dat 0,80 haalbaar is; er is geen model van deze
+grootte getraind.**
+
+### 11.1 Wat 0,80 per klasse vraagt  [A, met invoer [B]]
+
+De hosts onderscheiden drie klassen: referentiespectra in een openbare bibliotheek (1), structuur in PubChem of COCONUT
+zonder spectra (2) en in geen van beide (3). Het planningsaandeel van klasse 1 en 2 samen is $f_{12}\approx0{,}6$–$0{,}7$
+[B: chronoscop §1]; het privé-aandeel is niet bekend. Met $m_{12}$ de gemiddelde MRR over klasse 1 en 2 geldt
+$\mathrm{MRR}=f_{12}\,m_{12}+(1-f_{12})\,m_3$, dus de vereiste MRR in klasse 3 voor 0,80 is
+$m_3=(0{,}80-f_{12}m_{12})/(1-f_{12})$:
+
+| $f_{12}$ | $m_{12}=0{,}80$ | $m_{12}=0{,}90$ | $m_{12}=1{,}00$ |
+|---|---:|---:|---:|
+| 0,60 | 0,800 | 0,650 | 0,500 |
+| 0,65 | 0,800 | 0,614 | 0,429 |
+| 0,70 | 0,800 | 0,567 | 0,333 |
+
+Chronoscop mat op zijn CV ongeveer 0,93 voor klasse-1-natuurproducten, 0,72–0,74 voor klasse 2 en ongeveer 0,27 voor
+klasse 3 die door generatie bereikbaar is [B: §1]. Zelfs bij een foutloze klasse 1 en 2 ($m_{12}=1$) vraagt 0,80
+een klasse-3-MRR van 0,33–0,50, en bij realistische $m_{12}\approx0{,}9$ ongeveer 0,57–0,65: een verdubbeling tot
+verdrievoudiging van de gemeten 0,27. De recall van generatie is daarbij het knelpunt: de off-the-shelf
+fingerprint-naar-SMILES-decoder van chronoscop haalde top-100 in 62 % van de gevallen vanuit ware bits en 0,2 % vanuit
+voorspelde bits [B: §9]. De drie configuraties van het 4e-plaatsteam met een poortverschuiving naar generatie scoorden
+privé lager dan Stage 1 alleen (0,464; 0,400; 0,397 tegen 0,472), al veranderden er telkens meer instellingen tegelijk (§6.4). **Het miljardmodel moet dus vooral klasse 3 en de isomeervolgorde in klasse 2 verbeteren; schaal op zichzelf
+is daarvoor geen bewijs.**
+
+### 11.2 Wat de bekende oplossingen samen laten zien  [B/M]
+
+1. De publieke score is een veto, geen liniaal; teams met eigen lekvrije CV en vooraf vastgelegde metingen hebben een
+   kleine publiek-privé-val (4e: 0,040–0,061; 18e: 0,005–0,029) tegen 0,136–0,167 bij inzendingen uit de publieke stack (§5.5).
+2. Buiten klasse 3 is recall zelden het probleem; de winst zit in de volgorde van isomeren met dezelfde formule (§9.3, iii).
+3. Een poort tussen databasebewijs en generatiebewijs (§6.4) en een marge alleen op rang 1 bewaren wat de database weet.
+4. Alle gemeten stappen zijn klein (orde 0,01) en vragen gepaarde metingen op duizenden moleculen (§5.4, Addendum A.6).
+5. Data zijn de grens, niet rekenkracht: de beschikbare tokens dragen ruwweg 6–20 M parameters volgens de
+   rekenoptimale vuistregel (Addendum A.3), en de commerciële licentieregel halveert de bruikbare data (§4.5).
+
+### 11.3 Het plan in vijf stappen met poorten  [V]
+
+| Stap | Inhoud | Poort (falsifieerbaar) | Rekenkosten |
+|---|---|---|---|
+| M0 | reproductie van de sterkste openbare oplossingen en onze kruistoets (§9.2, `docs/casper_1bn/repro/`) | reproductie binnen ±0,01 van de gemelde privé-score, of een gedocumenteerde reden | CPU/T4, klein |
+| M1 | datafundament: componentfolds (§9.3), licentie per rij en twee manifesten, onderzoeks- en commerciële lijn (§4.5), `mbank` voor massa's (§4.6) | alle leakage-controles groen; licentiepoort $G(A)$ van §4.5 bestaat en is getest | CPU |
+| M2 | schaalladder 20 M → 60 M → 236 M op identieke data en folds | $L(P)=E+A\,P^{-\alpha}$ gepast; **ga naar 1 B alleen als de voorspelde winst van 236 M naar 1 B groter is dan het MDD** (A.6) | 6–27 uur |
+| M3 | gegevensuitbreiding: schone open corpora en gesimuleerde spectra | per toegevoegde bron een gepaard verschil op held-out componenten | afhankelijk van de simulator |
+| M4 | gefaseerde training van E\_s, E\_c en R, daarna optioneel gezamenlijke 1 B-fine-tuning | gevalideerd op klasse-gewogen CV met placebo; het 0,80-doel wordt getoetst op klasse 3 volgens de tabel van §11.1 | 3–12 dagen totaal (A.4) |
+
+De ablatievolgorde is van boven naar onder; geen stap start voordat de vorige zijn poort haalt.
+
+### 11.4 Wat dit plan niet is
+
+Het is geen voorspelling dat 0,80 wordt gehaald, geen bewijs dat meer parameters helpen (de data dragen 50–156× minder) en
+geen juridisch advies over de wedstrijddata (§4.5). De klassemix van de private test is onbekend en de tabel van §11.1
+hangt van die aanname af. Alle hardwaregetallen in Addendum A zijn [A] en moeten op de machine zelf worden gemeten.
+
+---
+
+## Addendum A. Trainingsstrategie en -plan (4 × RTX 4000 Ada, AMD EPYC 9254)
+
+Alles hier is [A] of [V]. Er is niets getraind. De rekenscripts staan in `repro/compute_4x4000ada.py` (uitvoer in
+`compute_4x4000ada.out.txt`).
+
+### A.1 Machine en aannames
+
+| Onderdeel | Waarde | Bron en voorbehoud |
+|---|---|---|
+| GPU | 4 × RTX 4000 Ada, 20 GB GDDR6 met ECC, 360 GB/s, FP32 26,7 TFLOPS, 130 W, PCIe 4.0 x16 | NVIDIA-datasheet [B]; geen NVLink vermeld (afleiding, niet bevestigd) |
+| tensorpiek | 327,6 of 427,6 TFLOPS in twee bronnen | **conflicterend**; waarschijnlijk FP8 met sparsity (niet bevestigd) |
+| CPU | AMD EPYC 9254: 24 kernen, 48 threads, 2,9 GHz basis, PCIe 5.0 met 128 banen | AMD/WikiChip/technical.city [B]; L3 en kanaalaantal niet bevestigd |
+| geheugenbandbreedte host | 460,8 GB/s | technical.city (consistent met 12 × DDR5-4800) |
+| werkelijk BF16-dicht per GPU | 41 of 82 TFLOPS (laag/hoog) | aanname: 327,6/4 = 81,9 als FP8-sparse; **meten met een matmul-benchmark** |
+| MFU | 0,25 of 0,40 | aanname voor PCIe-gekoppelde kaarten; meten |
+| PCIe-doorvoer GPU-GPU | 20 GB/s per richting | aanname; meten met `nccl-tests` en `p2pBandwidthLatencyTest` |
+
+Gevolg: de effectieve doorvoer is 10,2 / 16,4 / 20,5 / 32,8 TFLOPS per GPU in de vier combinaties.
+
+### A.2 Waarom gefaseerd trainen
+
+Met AdamW in gemengde precisie kost een parameter 16 byte (bf16 gewicht en gradiënt 2+2, fp32 master 4, momenten 8):
+
+| Model | Toestanden | Past DDP in 20 GB? | FSDP over 4 GPU |
+|---|---:|---|---:|
+| E\_s of E\_c (236 M) | 3,77 GB | ja | 0,94 GB |
+| E\_s + E\_c (472 M) | 7,55 GB | ja | 1,89 GB |
+| R (453 M) | 7,25 GB | ja | 1,81 GB |
+| alles (1,0 B) | 16,0 GB | **nee** (laat te weinig voor activaties) | 4,00 GB |
+
+**Conclusie [A]:** elke toren en de ranker passen afzonderlijk met gewone data-parallellie; FSDP is alleen nodig voor de optionele
+gezamenlijke 1 B-fase. Gefaseerd trainen vermijdt dus de duurste communicatievorm en past bij de out-of-fold-eis (A.5).
+Met FlashAttention en volledige activatiecheckpointing is de maximale micro-batch per GPU ongeveer 2.990 sequenties van 64 tokens
+(E\_s en E\_c) en 424 lijsten van 250 kandidaten (R), als bovengrens (logits en werkruimte niet afgetrokken).
+
+### A.3 Gegevens bepalen de grootte, niet rekenkracht  [A]
+
+Rekenoptimaal ($D\approx20P$) dragen de beschikbare tokens slechts: alle pieken $4{,}0\cdot10^8$ tokens $\to$ **20,1 M**
+parameters; hoogstens 100 pieken $1{,}3\cdot10^8\to$ 6,6 M; witte open spectra (aanname) $1{,}3\cdot10^8\to$ 6,4 M. Een
+model van 1 B is 50 tot 156× te groot voor die data. De vuistregel is **niet gevalideerd voor dit domein**; precies daarom bestaat
+stap M2. Herhaling van data (meerdere epochs) vergroot het effectieve aantal tokens, maar met afnemende opbrengst, en dat effect
+is hier niet gemeten.
+
+### A.4 Rekenbudget  [A]
+
+Trainings-FLOP $=6PD$, plus een derde extra bij activatiecheckpointing ($8PD$). Doorvoer van de 236 M-toren voor vier GPU's:
+28.963 tot 92.683 tokens/s, ofwel 453 tot 1.448 spectra/s bij 64 tokens (voor de EPYC 9254 is dat 19 tot 60 spectra/s per kern,
+met voorgetokeniseerde invoer). De hele trainingsset in RAM kost 2,41 GB (alle pieken, f32+f16) of 0,80 GB (cap 100).
+
+| Fase | FLOP | Tijd (beste .. slechtste) |
+|---|---:|---:|
+| F1 schaalladder 20/60/236 M, 4 epochs, één run elk | $3{,}0\cdot10^{18}$ | 6,4 .. 27,1 u |
+| F2 E\_s en E\_c elk 5-voudig out-of-fold ($\times4$) | $1{,}8\cdot10^{19}$ | 38,5 .. 164 u |
+| F3 ranker R, 275.810 lijsten × 250 kandidaten, 10 epochs | $1{,}9\cdot10^{18}$ | 4,0 .. 16,9 u |
+| F4 gezamenlijke 1 B (FSDP), 4 epochs alle pieken | $9{,}6\cdot10^{18}$ | 20,4 .. 87,1 u |
+| F4 idem, 10 epochs | $2{,}4\cdot10^{19}$ | 51,0 .. 218 u |
+| **F1–F4 samen (F4 met 4 epochs)** | $3{,}3\cdot10^{19}$ | **2,9 .. 12,3 dagen** |
+| ter vergelijking: 1 B volgens $D=20P$ (2,0·10¹⁰ tokens) | $1{,}2\cdot10^{20}$ | 10,6 .. 33,9 dagen |
+
+De factor 4 in F2 komt uit vijf folds die elk op 80 % trainen. **De rekentijd is niet het knelpunt; de data zijn dat.**
+Communicatie bij FSDP is 4,5 GB per GPU per stap (0,23 s bij 20 GB/s) tegen 12–38 s rekentijd per stap van 262.144 tokens, dus
+onder 10 % mits de P2P-doorvoer werkt (te meten).
+
+### A.5 Strategie per fase  [V]
+
+**F0, data.** Twee manifesten met licentievelden (§4.5): een onderzoekslijn (`train.parquet` en alles) en een commerciële
+kandidaatlijn (alleen CC0 en CC BY). Folds op componentniveau (§9.3), de catalogus eerst bevroren. De massa's worden gehele
+getallen via `mbank` (§4.6). Elke bron wordt één keer binnengehaald; de tabel hieronder is de
+verzamel­lijst.
+
+| Bron | Licentie | Omvang | Status |
+|---|---|---|---|
+| `train.parquet` (wedstrijd) | CC BY-NC 4.0 + data-security | 3.033 MB, 2.539.608 spectra | op node2; alleen onderzoekslijn |
+| `extlib_v3` (eigen) | gemengd, o.a. CC BY-SA | 100,5 MB, 294.257 spectra | op node2; ShareAlike-risico |
+| japanopendatalab laag 1 (structuren) | CC BY 4.0 | 259 MB, 4.160.142 structuren | alleen metadata gelezen; **niet gedownload** |
+| japanopendatalab laag 2 (spectra) | CC BY 4.0 | 295 MB, 811.943 spectra | alleen metadata gelezen; **niet gedownload** |
+| COCONUT, PubChem | CC0 / publiek domein | niet bepaald | niet binnengehaald |
+| gesimuleerde spectra | n.v.t. | af te leiden | voorwaarde voor de commerciële lijn (§8.3) |
+
+**F1, schaalladder (M2).** Drie groottes, dezelfde data en folds, dezelfde evaluatie; pas $L(P)=E+AP^{-\alpha}$; keuze 1 B alleen
+volgens de poort in §11.3.
+
+**F2, torens.** E\_s (spectrum, pieken als verzameling met precursor, adduct en CE-tokens, hoogstens 100 pieken) en E\_c (structuur
+en formule) met contrastief verlies (§8.2). Negatieven: 16 isomeren, 8 zelfde formule, 8 massatreffers binnen 10 ppm [B: Machalica]. Een
+naïeve implementatie kost 33 kandidaatcodes per voorbeeld; **deel een negatievenbank per batch** in plaats van die 33 per
+voorbeeld, anders domineert de kandidaattoren de rekentijd. Voor elke fold een eigen model.
+
+**F3, ranker.** R traint op de out-of-fold-kenmerken van F2 (listwise softmax-kruisentropie, §8.2) met pinning van
+trainingsbibliotheekstructuren zoals chronoscop doet. Geen kenmerk dat lidmaatschap van de trainingsverzameling verraadt (§8.5).
+
+**F4, gezamenlijke fine-tuning, optioneel.** FSDP over vier GPU's; alleen na poort M2.
+
+**Optimalisatie [V, startwaarden te tuinen op de ladder].** AdamW ($\beta=(0{,}9;0{,}95)$, gewichtsverval 0,05–0,1, clip 1,0),
+cosine-schema met warm-up, bf16, activatiecheckpointing, EMA 0,999 zoals chronoscop en het 4e-plaatsteam. De leersnelheid van
+hun kleine herrankers (4·10⁻⁴) draagt niet over op 236 M–1 B; die wordt op de ladder gepast.
+
+### A.6 Validatie en selectie  [A/B]
+
+Selectie op lekvrije CV met klassegewichten die vóór de selectie zijn vastgelegd (het 4e-plaatsteam: een derde per klasse), op
+duizenden moleculen. Het MDD (80 % power, tweezijdig $\alpha=0{,}05$, $2{,}80\,\mathrm{SD}_d/\sqrt n$ met $\mathrm{SD}_d=0{,}111$) is
+**0,0187 bij 276 moleculen, 0,0046 bij 4.499 en 0,0022 bij 20.000**: de stappen van orde 0,01 uit de write-ups zijn alleen op de
+CV meetbaar, niet op de privé-set. Vaste onderdelen: placebo met geschudde spectra, een gewogen ondergrens $>0$ op CV en
+externe sets, een veto op bronidentificerende invoer en vooraf gehashte metingen die één keer worden gelezen.
+
+### A.7 Betrouwbaarheid en meten vóór de eerste run  [V]
+
+1. `nccl-tests all_reduce_perf` en `p2pBandwidthLatencyTest` (P2P over PCIe zonder NVLink is niet gegarandeerd).
+2. Een matmul-benchmark in BF16 en FP8 om de piek van A.1 te bepalen, in plaats van uit een datasheetcijfer te rekenen.
+3. Vier enkelslots-kaarten van 130 W in één chassis: temperatuur en kloksnelheid onder aanhoudende belasting; elke 15–30 min een checkpoint.
+4. RAM en NVMe op de machine nog te bepalen; de EPYC 9254 levert ruim voldoende PCIe-banen.
+5. Eén verificatie van rekenbudget en doorvoer met de 20 M-run vóór de ladder, zodat een afwijking van meer dan 30 % het schema herziet.
+
+### A.8 Wat ik van de eigenaar nodig heb
+
+Toegang tot de machine, de hoeveelheid RAM en schijfruimte, en het akkoord om de japanopendatalab-sets (één download per bron, 259 en 295 MB) en
+COCONUT/PubChem binnen te halen voor de commerciële lijn.
+

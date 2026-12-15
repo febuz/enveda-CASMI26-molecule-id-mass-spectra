@@ -141,6 +141,14 @@ een geleerde, asymmetrische weging, geen gelijke verdeling.
   timsTOF-queries, een label-shift-offset en het verwijderen van een geërfde
   klasse-1-poort.
 - **De publieke ranglijst alleen als veto gebruikt**, nooit als selectiecriterium.
+- **Folds als componenten:** union-find over de officiële sleutel, IK14 en bekende conflict- en bijna-kopierijen
+  (`fivefold_balanced_components_shared_representatives_v1`), catalogus vóór de foldtoewijzing bevroren,
+  controle dat sleutel, component en spectrumhash nooit tussen train en held-out voorkomen. Eigen
+  repository `chronoscop/Enveda-CASMI-2026` (MIT, 17 MB, gelezen, niet uitgevoerd). Koppeling aan onze
+  AlphaFill-opzet: technische paper §9.3.
+- **Privé:** final A 0,409 en final B (18e) 0,438, publiek 0,438 en 0,443; kleine val.
+- **Wat het leert voor het plan:** 94 % van de in-lijst klasse-2-verliezen zijn isomeren met dezelfde formule; een sleutelruimtefout in
+  één join kostte 0,0088; geërfde korte trainingsrecepten verborgen winst (technische paper §9.3 en §11).
 
 > **Correctie op onze eigen H136.** Wij schreven de spectrapermutatie op als
 > voorgestelde, nog niet uitgevoerde toets. Dat klopt niet meer: chronoscop noemt
@@ -239,6 +247,9 @@ voorspelling niet laten winnen van de publieke score bij de eindselectie. Dat is
 dezelfde fout die tanakaai24 (63e) en Deveshu Pathak beschrijven.
 
 ## Deel V — Naar CASPER van een miljard parameters
+
+> **Stand 15-12:** het plan en de trainingsstrategie staan nu uitgewerkt in de technische paper, hoofdstuk 11 (conclusie)
+> en Addendum A (4 × RTX 4000 Ada, EPYC 9254, met rekenscript). Doel: 0,80 MRR@25; de vereiste per klasse staat in §11.1.
 
 *Te schrijven. Leidende vragen:*
 
