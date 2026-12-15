@@ -201,6 +201,9 @@ Het datamodel dwingt deze af; hier als formele zinnen.
 C5 is uit een meting gekomen: twee van de tien test-adducten vielen terug op een
 ±proton-aanname in de externe bibliotheek, en dat is gecorrigeerd [M: datamodel §3, T3].
 
+**Voorgesteld, nog niet in `casmi-dm/1` [V]:** C9 (licentiemonotonie) en C10 (geen
+licentieconflict), uitgewerkt in §4.5.
+
 ### 3.4 Hypotheselaag L0  [M]
 
 Met lading $z$ en adductverschuiving $\delta$ geldt
@@ -291,6 +294,86 @@ massadichtheid** over 140–1300 Da bevat een venster van $\pm10$ ppm rond 350 D
 ongeveer 546 kandidaten (273 bij $\pm5$ ppm; 1.247 rond 800 Da bij $\pm10$ ppm). De
 werkelijke dichtheid is niet uniform; dit is een grootteorde, geen meting.
 
+### 4.5 Herkomst en licentie als eerste-klas gegevens  [M/B/V]
+
+**De bepalende vondst [M, primaire bron].** De wedstrijddata zijn niet vrij
+commercieel te gebruiken. De Kaggle-datapagina vermeldt voor de drie bestanden (3,04 GB)
+*"Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)"*, en de regels (§4a) zeggen
+dat de data alleen mogen worden gebruikt *"for non-commercial purposes only, including for
+participating in the Competition and on Kaggle.com forums, and for academic research and
+education"*. §4b (Data Security) verbiedt doorgeven aan niet-deelnemers. Beide pagina's
+zijn op 15-12 uitgelezen. japanopendatalab (119e) komt onafhankelijk tot dezelfde lezing
+[B: topic 768230].
+
+**Gevolg onder de voorzichtige lezing [A].** Trainen is een vorm van gebruik. Een model
+dat op `train.parquet` is getraind valt dan onder de niet-commerciële beperking, ongeacht
+de licentie die op de gewichten of de code wordt gezet. Dit is een lezing van de tekst,
+**geen juridisch advies**; of getrainde gewichten als afgeleid werk gelden is hier niet
+beoordeeld. Wel is zichtbaar dat de regels voor winnaars (§5) een open-sourcelicentie op
+*code en modellen die daarvan afhangen* eisen, en dat die eis de data-beperking van §4a
+niet opheft.
+
+**Een licentievector [V].** Voor de Creative-Commons-familie volstaat
+$v=(\mathrm{sa},\mathrm{nc})\in\{0,1\}^2$ (alle licenties behalve CC0 en publiek domein eisen
+bronvermelding, dus die as is constant). Voor een bewerking $A$ uit invoeren $I$:
+$$v(A)=\bigvee_{i\in I}v(i)\quad(\text{componentsgewijs}),\qquad
+\text{conflict}\iff\exists\,i,j\in I:\ \mathrm{sa}(i)=1\ \wedge\ \mathrm{nc}(j)=1.$$
+Commercieel gebruik is alleen mogelijk als $\mathrm{nc}(A)=0$ en er geen conflict is
+(BY-SA vraagt dezelfde licentie voor bewerkingen en staat commercieel gebruik toe; BY-NC
+verbiedt dat; beide tegelijk zijn dus niet te vervullen). Dit is een vereenvoudiging:
+versiecompatibiliteit en het verschil tussen *verzamelwerk* en *bewerking* zijn weggelaten.
+Zij vormt wel de basis voor C9 ($\mathrm{nc}$ en $\mathrm{sa}$ zijn monotoon over de
+afhankelijkheidsgraaf) en C10 (geen conflict binnen één bewerkt artefact).
+
+| Bron | Licentie | $(\mathrm{sa},\mathrm{nc})$ | Commercieel |
+|---|---|---|---|
+| Wedstrijddata (train, test) | CC BY-NC 4.0 + Data Security | $(0,1)$ | **nee**, en niet doorgeven |
+| wuliaokaola, modelassets (4 gecontroleerd) | CC BY-NC 4.0 | $(0,1)$ | **nee** |
+| MassBank 2026.11 | CC BY, CC BY-SA of CC0 per record | $(0\text{ of }1,\,0)$ | ja; SA bij bewerking |
+| GNPS multiplex; MSnLib | CC0; CC BY 4.0 | $(0,0)$ | ja |
+| kadirov0, gewichten | CC0-1.0 **verklaard** | $(0,0)$ verklaard | **onbekend** |
+
+De laatste rij is een waarschuwing: een verklaarde CC0 op gewichten zegt niets over de
+licentie van de data waarmee ze zijn afgestemd. Het label zegt *domain-adapted* op
+timsTOF-spectra; de enige bron daarvoor die wij kennen is de wedstrijddata. Dit is niet
+gecontroleerd.
+
+**Wat ontbrak bij ons [M].** `source_registry.json` (49 bronnen) kent per bron
+`dependencies`, `evidence` en `nist_status`, maar **geen gestructureerd licentieveld**;
+licenties staan alleen in vrije tekst. T1 van `casmi-dm/1` heeft `source_id` en
+`source_sha256` maar geen licentiekolom. Een licentiepoort laat zich zo niet
+machinaal afdwingen.
+
+**Wat japanopendatalab doet [B].** Licentie per rij (SPDX), mechanische poorten en een
+`THIRD_PARTY_NOTICES.md`. Hun audit liep van 9.572.454 ruwe records naar 6.346.194; 112.767
+niet-commerciële en 2.916.946 uitgesloten corpusrecords zijn in quarantaine gezet. De
+vermelde posten tellen op tot 9.375.907; **196.547 records (2,05 %) worden in de post niet
+gespecificeerd**. Zij publiceerden twee datasets (Hugging Face, tag `cc-by-4.0`):
+
+| Laag | Inhoud | Schaal | Licenties |
+|---|---|---|---|
+| 1, chemische catalogus | structuren | 4.160.142 structuren; 4.686.070 herkomstrijen uit 9 bronnen | CC BY 4.0: 2.774.835; publiek domein: 1.867.341; CC0: 43.894 |
+| 2, witte MS/MS-spectra | MSnLib, GNPS, MassBank 2026.11 | 811.943 spectra; 139.194 sleutels (volgens hen) | CC BY 4.0: 444.127; CC0: 367.816 |
+
+**Wat ik heb geverifieerd [M].** Via de datasets-server van Hugging Face (geen download):
+4.686.070 herkomstrijen, 4.160.142 structuren en 811.943 spectra kloppen exact; de licentietag
+is `cc-by-4.0`; `SHA256SUMS.txt` en `THIRD_PARTY_NOTICES.md` bestaan. **Niet
+geverifieerd:** het aantal sleutels (139.194) en formules (653.788), de tellingen per
+licentie, de uitgesloten ShareAlike-rijen en de poortwaarden. Hun laag 2 laat de
+CC BY-SA-records van MassBank bewust weg; onze `extlib_v3` behoudt ze (CC BY-SA 4.0), met
+ShareAlike-verplichtingen bij bewerking als gevolg ($\mathrm{sa}=1$).
+
+**Voorstel P5 voor `casmi-dm/2` [V].** Kolommen `licence_spdx`, `nc` en `sa` op T1 en T2;
+in het manifest een `licence_closure` ($=\bigvee$ over de invoeren); en een poort
+$G(A)=\neg(\mathrm{nc}(A)\wedge\text{commercieel doel})\wedge\neg\text{conflict}$ als
+automatische manifesttoets.
+
+**Drie routes naar een commerciële CASPER [A].** (R1) Toestemming van de sponsor voor de
+wedstrijddata. (R2) Alleen trainen op CC0- en CC BY-bronnen: de witte spectra van
+japanopendatalab zijn 32,0 % van het aantal spectra in `train.parquet` (811.943 tegen
+2.539.608). (R3) CASPER onderzoeksmatig houden. Deze keuze is aan de eigenaar en aan een
+jurist; de paper beveelt er geen aan.
+
 ---
 
 ## 5. Statistiek van de evaluatie
@@ -330,6 +413,10 @@ benadering voor de test].
 
 Dit sluit aan bij de schatting van chronoscop (18e) van ongeveer 0,04 op 124 moleculen
 [B: chronoscop, topic 768144], onafhankelijk verkregen.
+
+De splitsing zelf is bevestigd door een derde: 400 testmoleculen met 1.213 spectra, ongeveer
+31 % publiek en 69 % privé [B: japanopendatalab, topic 768230]. Dat komt overeen met 124 en
+276 moleculen en met het zichtbare `test.parquet` (1.213 spectra, 400 moleculen) [M].
 
 ### 5.4 Gepaarde verschillen en kleinste detecteerbare effect  [M/A]
 
@@ -377,6 +464,25 @@ van **0,167** tussen publiek 0,531 en privé 0,364 voor onze reproductie van die
 aanname van onafhankelijke, even goede inzendingen is onhoudbaar, en het privé-verschil
 bevat ook verdelingsverschuiving. Het laat wel zien dat de waargenomen val wiskundig
 niet verbazingwekkend is.
+
+**Vier onafhankelijke teams, dezelfde val.** Inzendingen die zijn afgeleid van de publieke
+0,53-stack:
+
+| Bron | Publiek | Privé | Gap |
+|---|---:|---:|---:|
+| japanopendatalab, 119e [B: 768230] | 0,535 | 0,399 | 0,136 |
+| wuliaokaola, beste fusie [B: 768161] | 0,569 | 0,427 | 0,142 |
+| tanakaai24, variant J en A [M: `methods.csv`] | 0,540 | 0,386 en 0,394 | 0,154 en 0,146 |
+| dit team, TB531 [M] | 0,531 | 0,364 | 0,167 |
+
+Gemiddeld 0,149 over de vier teams (bereik 0,136–0,167), binnen het modelbereik
+$+0{,}124$ ($K=1.000$) tot $+0{,}175$ ($K=262.000$). Voorbehouden: de gaps bevatten ook
+niet-selectieve verschuiving; de vier inzendingen delen één stack en zijn dus geen
+onafhankelijke trekkingen; en de modelinput $\sigma_p$ komt uit een niet-timsTOF set.
+De overeenstemming is dus een consistentiecontrole, geen bevestiging van het model.
+japanopendatalab meldt bovendien, zonder getallen, dat een strikt herkomstgefilterde
+variant hun hoogste-publieke gemengde variant privé versloeg [B: 768230]; dat is een vijfde
+waarneming van hetzelfde patroon, maar niet gekwantificeerd.
 
 ### 5.6 Rangcorrelatie tussen lokaal, publiek en privé  [A]
 
@@ -550,6 +656,8 @@ Vier regels, afgeleid van wat in `casmi-dm/1` werkte of ontbrak:
   onzekerheid; piekposities in ppm-eenheid zijn dan een afgeleide.
 - **P4 Eén identiteitsfunctie per kandidaattype**, met dezelfde drie eisen als §2.3
   (determinisme, idempotentie, representatie-invariantie) en een versiepin.
+- **P5 Licentie per rij** (§4.5): `licence_spdx`, `nc`, `sa`, met afleiding over de
+  afhankelijkheidsgraaf en een mechanische poort.
 
 `claim_level` generaliseert van $\{\kappa_{\text{met}},\text{formule},\text{klasse}\}$ naar
 een geordend verband per type, bijvoorbeeld voor XRF
@@ -605,6 +713,7 @@ gevalideerd voor dit domein**) vraagt $2{,}0\cdot10^{10}$ tokens voor $P=1\,\mat
 | `train.parquet`, alle pieken | $4{,}02\cdot10^{8}$ | 49,8× |
 | idem, hoogstens 100 pieken | $1{,}33\cdot10^{8}$ | 150,8× |
 | 2,54 M spectra × 100 (Machalica) | $2{,}54\cdot10^{8}$ | 78,7× |
+| witte open spectra (japanopendatalab), 811.943 × 158,2 pieken (**aanname**) | $1{,}28\cdot10^{8}$ | 156× |
 
 **Gevolg.** Een model van deze grootte is, op de huidige gegevens, 50 tot 150 keer
 gegevensarm. Twee uitwegen, beide [V]: (a) **gesimuleerde spectra** uit een voorwaarts
@@ -612,6 +721,13 @@ model, zoals wuliaokaola (2e) deed met GLACIER hertraind op echte spectra [B: to
 768161] en Machalica met synthetische spectra [B: topic 768179]; (b) **voorafgaand
 trainen over meerdere technieken**, wat precies de reden is dat §7.4 een gedeeld model
 nodig heeft. Er is geen meting die zegt dat het werkt.
+
+**De commerciële beperking is hier bindend [A].** Volgens §4.5 valt `train.parquet` onder
+CC BY-NC. Een commerciële CASPER kan dan niet op de 2,54 M spectra rekenen maar op de
+schone open corpora, ruwweg 0,81 M spectra. Het tekort ten opzichte van de vuistregel is
+dan van de orde 150×, onder de aanname dat de witte spectra gemiddeld net zoveel pieken
+hebben als train. Simulatie (a) is dan niet een optie maar een voorwaarde, en het
+voorwaartse model dat spectra simuleert moet zelf op schone data zijn getraind.
 
 ### 8.4 Rekenkosten  [A]
 
@@ -674,7 +790,7 @@ tegenvallers, worden gerapporteerd.
 | 1 Probleemstelling | [A] | Stelling 1 is bewezen; $\mathcal C(y)$ is een definitie |
 | 2 `casmi-dm/1` | [M] | bestaand ontwerp (7-12); idempotentie en 4,93 % zijn open of niet herberekend |
 | 3 Logisch model | [M]/[A] | constraints staan in het ontwerp; afhankelijkheden afgeleid |
-| 4 Fysiek model | [M]/[A] | schema's en tellingen gemeten; indexgrootte afgeleid, uniforme dichtheid aangenomen |
+| 4 Fysiek model en licentie | [M]/[B]/[V] | schema's en tellingen gemeten; indexgrootte afgeleid (uniforme dichtheid aangenomen); licentieregel uit de primaire bron gelezen; derden-cijfers deels geverifieerd (§4.5) |
 | 5 Statistiek | [A] met [M]-invoer | $s$ uit hun niet-timsTOF set; $K$-onafhankelijkheid onhoudbaar |
 | 6 Rangschikking | [A] | Stellingen 2–3 bewezen; de correctie op `00_OPZET.md` is een eigen herziening |
 | 7 Multi-evidentie | [V] | alleen het MS/MS-geval is gemeten |
@@ -692,6 +808,10 @@ tegenvallers, worden gerapporteerd.
    plafond op de MRR is onbekend.
 5. Er is geen enkele meting van CASPER op een andere techniek dan MS/MS.
 6. Idempotentie van $\kappa_{\text{met}}$ (§2.3) is een open eigenschapstest.
+7. De licentie-uitleg in §4.5 is een lezing van de regeltekst en geen juridisch advies; of
+   getrainde gewichten als afgeleid werk gelden is niet beoordeeld. De vereenvoudiging tot
+   $(\mathrm{sa},\mathrm{nc})$ laat versiecompatibiliteit en het onderscheid tussen
+   verzamelwerk en bewerking weg.
 
 **Reproductie van alle getallen:**
 `python3 -I docs/casper_1bn/repro/technische_getallen.py <map met tanakaai24's dataset>`

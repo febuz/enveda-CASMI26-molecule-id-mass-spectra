@@ -56,6 +56,11 @@ De vier gevallen splitsen zuiver in twee paren, en dat is het eigenlijke bewijs:
 
 Het verschil zit niet in de modellen maar in het selectiecriterium.
 
+Een vijfde team bevestigt het patroon zonder getallen: japanopendatalab (119e, publiek
+452e naar privé 119e) meldt dat een strikt herkomstgefilterde variant hun hoogste-publieke
+gemengde variant privé versloeg [B: topic 768230]. Voor de kwantitatieve vergelijking van
+de publiek-privé-val over vier teams, zie technische paper §5.5.
+
 **Nagerekend (15-12, eigen berekening uit hun openbare tabellen).** tanakaai24
 publiceerde `ranks.csv` en `methods.csv` (790 moleculen, 16 inzendingen). Uit die
 tabellen volgt Spearman lokaal↔privé **+0,962** en publiek↔privé **−0,572**, exact
@@ -166,9 +171,27 @@ top is die fragmentatie fysisch modelleert in plaats van statistisch.
 
 ### III.9 Herkomstbeheer (japanopendatalab, 119e, 0,399 — writeup 768230)
 
-Van publiek 452e naar privé 119e. Documenteert herkomstbeheer en geaggregeerde
-verificatie in plaats van modeldetails. Relevant voor commercialisatie: dit is hoe
-je aantoont dat een pijplijn gebruikt wat hij zegt te gebruiken.
+Van publiek 452e (0,535) naar privé 119e (0,399). Bewust geen modeldetails of code:
+de post beperkt zich tot geaggregeerde verificatie en herkomstbeheer. Daarin zit de
+bijdrage die voor commercialisatie het zwaarst weegt.
+
+- **Licentie per rij en mechanische poorten.** Audit van 9.572.454 ruwe records naar
+  6.346.194, met 112.767 niet-commerciële en 2.916.946 uitgesloten corpusrecords in
+  quarantaine en 0 residuen na verificatie. De vermelde posten tellen op tot 9.375.907;
+  196.547 records (2,05 %) worden niet gespecificeerd.
+- **Primaire bronnen gelezen.** Zij concluderen dat de wedstrijddata zelf CC BY-NC 4.0
+  zijn met een data-securitybepaling. Dat is door ons nagelezen op de Kaggle-datapagina en
+  in de regels (§4a en §4b) en klopt (technische paper §4.5).
+- **Twee openbare datasets onder CC BY 4.0** op Hugging Face: een chemische catalogus
+  (4.160.142 structuren) en 811.943 witte MS/MS-spectra uit MSnLib, GNPS en MassBank
+  2026.11. De rijtellingen zijn door ons geverifieerd via de datasets-server; de overige
+  cijfers (sleutels, formules, tellingen per licentie, poortwaarden) niet.
+- **Verificatiepoorten vóór en na uitvoering:** parity 0,0, 0 ongeldige parses over 400
+  doelen, 0 dubbele sleutels, 0 NaN/Inf, 0 SHA-256-afwijkingen over 104 uitvoerbestanden.
+  Dit zijn hun eigen opgave en zijn niet herberekend.
+
+**Wat dit voor ons verandert.** Onze `source_registry.json` heeft geen gestructureerd
+licentieveld; hun aanpak wel. Dat is het gat dat technische paper §4.5 sluit met P5.
 
 ## Deel IV — Waar wij ernaast zaten
 
@@ -258,6 +281,7 @@ zijn dus voorlopig.
 | tanakaai24 | 63 | 0,411 | notebook + dataset `casmi26-local-cv-790` | evaluatieset, 790 moleculen | tabellen CC BY-SA 4.0, notebook Apache 2.0, brondata eigen voorwaarden | ja, en nagerekend |
 | ianchute | 79 | 0,405 | kernel `79th-solution-0-405-gnps-learned-blend` | bouwt op sanpiers publieke notebook | niet via API vast te stellen | gedeeltelijk |
 | Ali en Elias | 104 | 0,400 | GitHub `aliozanmemeto/casmi26-solution` (1,4 MB), driver die elk model herbouwt | getraind op `train.parquet` | MIT | **ja, ontworpen daarvoor** |
+| japanopendatalab | 119 | 0,399 | bewust geen | 2 datasets: chemische catalogus (4,16 M structuren) en 811.943 witte spectra | CC BY 4.0 | data ja; model niet openbaar |
 | kadirov0 | — | 0,382 | 2 publieke kernels, GitHub `TriTetra/enveda-casmi26` | dataset met gewichten | dataset **CC0-1.0**, repo **geen licentie** | ja (kernel loopt) |
 
 **Wat dit betekent voor commercialisatie, in volgorde van gewicht:**
@@ -266,15 +290,24 @@ zijn dus voorlopig.
    modelassets van wuliaokaola staan onder CC BY-NC 4.0. De sterkste eind-tot-eind-route
    kan daarmee leerstof zijn, geen bouwsteen. Een commerciële CASPER moet die lijn
    zelf opnieuw trainen op eigen data.
-2. **MIT is de schone route:** de winnaar, chronoscop en Ali en Elias. Alleen bij de
-   laatste is herbouw ontworpen als eigenschap.
+2. **MIT dekt de code, niet de data.** Winnaar, chronoscop en Ali en Elias publiceren
+   code onder MIT. Of de daarmee getrainde gewichten commercieel bruikbaar zijn, hangt
+   af van de trainingsdata, en die zijn de wedstrijddata (CC BY-NC 4.0, regels §4a).
+   Alleen bij Ali en Elias is herbouw ontworpen als eigenschap. Een eerdere versie van
+   dit document noemde MIT hier "de schone route"; dat was te kort door de bocht.
 3. **Een repository zonder licentie is niet vrij** (standaard: alle rechten
    voorbehouden). `TriTetra/enveda-casmi26` is bruikbaar als lectuur, niet als basis,
-   tot de auteur een licentie toevoegt. Zijn Kaggle-dataset (CC0) is wel vrij.
-4. **Nog niet onderzocht:** de voorwaarden van de wedstrijddata zelf en van de externe
-   bronnen (o.a. GNPS, MassBank). Die bepalen of op deze data getrainde gewichten
-   commercieel mogen worden gebruikt, ongeacht de licentie op de code. Dat vraagt
-   lezing van de wedstrijdregels en de externe-datathread (writeup 750330).
+   tot de auteur een licentie toevoegt. Zijn Kaggle-dataset is als CC0 verklaard; of dat
+   standhoudt hangt af van de data waarop de gewichten zijn afgestemd (technische paper §4.5).
+4. **De wedstrijddata zijn niet commercieel te gebruiken.** De Kaggle-datapagina vermeldt
+   CC BY-NC 4.0 en de regels (§4a) staan gebruik alleen toe voor niet-commerciële doelen,
+   deelname en academisch onderzoek; §4b verbiedt doorgeven. Gelezen op 15-12, en
+   onafhankelijk door japanopendatalab zo gelezen. Dit is een lezing van de tekst, geen
+   juridisch advies. Gevolg: een commerciële CASPER kan niet zonder meer op `train.parquet`
+   worden getraind. Routes: toestemming van de sponsor, trainen op alleen CC0/CC BY-data
+   (ongeveer 0,81 M spectra), of onderzoeksmatig houden. De keuze is aan de eigenaar. De
+   voorwaarden van de externe bronnen (GNPS, MassBank) zijn bij ons per record vastgelegd
+   (CC0, CC BY, CC BY-SA); CC BY-SA legt bij bewerking ShareAlike op.
 
 **Kruistoets set V ↔ tanakaai24: voorbereid, niet uitgevoerd** (`docs/casper_1bn/repro/KRUISTOETS_SET_V.md`).
 Hun set is voor onze pijplijn niet schoon: 108 van hun 790 moleculen (13,7%) zitten in

@@ -118,3 +118,27 @@ for n in (42, 43, 44, 45): print(f"   H_{n}/{n} = {Hn(n)/n:.4f}")
 r_, n_ = 0.944, 5; df = n_ - 2; t = r_ * math.sqrt(df) / math.sqrt(1 - r_ ** 2)
 x = t / math.sqrt(3); cdf = 0.5 + (x / (1 + x * x) + math.atan(x)) / math.pi
 print(f"   Pearson r={r_} n={n_}: t={t:.3f}, tweezijdige p={2*(1-cdf):.4f}; kritiek |r|={3.182/math.sqrt(3.182**2+df):.3f}")
+
+# --- (11) gap publiek -> privé voor inzendingen afgeleid van de publieke ~0,53-stack
+meth = {r["method"]: r for r in csv.DictReader(open(D / "methods.csv"))}
+rows = [("japanopendatalab (119e)  [B 768230]", 0.535, 0.399),
+        ("wuliaokaola, beste fusie [B 768161]", 0.569, 0.427),
+        ("tanakaai24, variant J    [M methods.csv]", float(meth["J"]["public_mrr"]), float(meth["J"]["private_mrr"])),
+        ("tanakaai24, variant A    [M methods.csv]", float(meth["A"]["public_mrr"]), float(meth["A"]["private_mrr"])),
+        ("dit team, TB531          [M Kaggle]", 0.531, 0.364)]
+print("\n== gap publiek->privé, inzendingen afgeleid van de publieke 0,53-stack")
+gaps = []
+for nm, pu, pr in rows:
+    gaps.append(pu - pr); print(f"   {nm:42s} {pu:.3f} -> {pr:.3f}  gap {pu-pr:.3f}")
+team_gaps = [gaps[0], gaps[1], (gaps[2] + gaps[3]) / 2, gaps[4]]       # tanakaai24 telt als één team
+print(f"   4 onafhankelijke teams: gemiddeld {mean(team_gaps):.3f}, bereik {min(team_gaps):.3f}-{max(team_gaps):.3f}")
+print(f"   model (par. 5.5): K=1000 +{emax(1000)*sig_pub:.3f} .. K=262000 +{emax(262000)*sig_pub:.3f}")
+
+# --- (12) boekhouding van de licentie-audit van japanopendatalab (alle cijfers uit hun post, topic 768230)
+print("\n== licentie-audit japanopendatalab: optelling van hun eigen cijfers")
+raw, nc, spec, post = 9_572_454, 112_767, 2_916_946, 6_346_194
+print(f"   {raw:,} ruw = {nc:,} NC + {spec:,} uitgesloten corpus + {post:,} resterend + rest {raw-nc-spec-post:,} ({(raw-nc-spec-post)/raw:.2%}), niet gespecificeerd")
+print(f"   aandelen: NC {nc/raw:.2%} | corpus {spec/raw:.2%} | resterend {post/raw:.2%}")
+print(f"   laag 1 rijen {2_774_835+1_867_341+43_894:,} (post: 4.686.070)  | laag 2 {444_127+367_816:,} (post: 811.943)")
+print(f"   laag 2 t.o.v. train.parquet: spectra {811_943/2_539_608:.1%}; sleutels {139_194/275_810:.1%} (139.194 niet geverifieerd)")
+print(f"   laag 2 x 158,2 pieken/spectrum (aanname) = {811_943*158.22:.3e} tokens -> {2.0e10/(811_943*158.22):.0f}x tekort t.o.v. 2,0e10")
