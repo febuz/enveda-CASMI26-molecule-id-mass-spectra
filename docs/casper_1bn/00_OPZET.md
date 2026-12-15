@@ -7,8 +7,9 @@ op een CASPER-architectuur van ongeveer een miljard parameters.*
 ## Waarom deze omzetting
 
 De monografie v77 beschrijft wat wij hebben gebouwd. Dat is de verkeerde eenheid van
-analyse. Onze eindplaats was 4.832 van 7.425; de winnende logica is grotendeels niet
-van ons. Een verslag dat iets waard is voor commercialisatie beschrijft de beste
+analyse. Onze voorlopige privéplaats was 4.832 van 7.425 (0,340; de uitslag staat nog als
+*Preliminary*), tegen plaats 2.148 publiek (0,531); de winnende logica is grotendeels
+niet van ons. Een verslag dat iets waard is voor commercialisatie beschrijft de beste
 beschikbare logica en zegt er eerlijk bij van wie zij is.
 
 Leidend beginsel: **ere wie ere toekomt.** Elke methodische uitspraak krijgt een
@@ -31,13 +32,25 @@ Vier teams, onafhankelijk van elkaar, met dezelfde uitkomst:
 |---|---|---|---|---|
 | bamps53 | 3 | sprong van 12 plaatsen door validatie, niet modelaantal | — | writeup 768212 |
 | tanakaai24 | 63 | Spearman **+0,962** | Spearman **−0,572** | writeup 768115 |
-| dit team | 4.832 | Pearson **+0,944** (set V, n=5) | **−0,36** (n=5) | eigen meting, 15-12 |
+| dit team | 4.832 (voorlopig) | Pearson **+0,944** (set V, n=5) | **−0,36** (n=5) | eigen meting, 15-12 |
 | wuliaokaola | 2 | e2e-alleen 0,46–0,49 privé | elke fusie met de publieke stack 0,36–0,45 | writeup 768161 |
 
 **Dit is de centrale les van CASMI 2026.** Een lekvrije eigen validatieset voorspelt
 het verborgen deel; de publieke ranglijst voorspelt het niet en werkt in meerdere
-gevallen averechts. Drie van de vier teams noemen expliciet dat de publieke score hen
-van hun beste inzending heeft afgepraat.
+gevallen averechts.
+
+De vier gevallen splitsen zuiver in twee paren, en dat is het eigenlijke bewijs:
+
+- **Wie de publieke score negeerde, won.** bamps53 koos op CV en externe sets;
+  wuliaokaola liet bewust hun hoogste publieke score (0,569) vallen. Zij eindigden
+  3e en 2e. chronoscop (18e) formuleert de regel het scherpst: *de publieke ranglijst
+  alleen als veto, nooit als selectiecriterium.*
+- **Wie de publieke score liet meewegen bij de eindkeuze, verloor plaatsen.**
+  tanakaai24 schrijft letterlijk: "We let H's public score talk us out of our best
+  entry" (0,418 geworden 0,411). Wij deden hetzelfde. machalx (6e) koos S119 met
+  0,455 terwijl zijn eerdere S109 privé 0,483 haalde.
+
+Het verschil zit niet in de modellen maar in het selectiecriterium.
 
 ## Deel III — De ideale logica, met bronvermelding
 
@@ -85,6 +98,11 @@ PubChem-deelverzameling).
 
 Hij selecteerde S119 (0,455) terwijl zijn S109 privé 0,483 haalde. Opnieuw dezelfde
 fout als in deel II.
+
+**Voor de kanaalweging is zijn aanpak het enige gemeten precedent in de top.** Beide
+modellen gebruikten een specialist voor ionen buiten [M+H]+ en [M−H]−, en wanneer een
+directe ion een bruikbare scan opleverde, woog hij de overige scans op 0,25×. Dat is
+een geleerde, asymmetrische weging, geen gelijke verdeling.
 
 ### III.5 Voorwaartse modellen en herrangschikking op piekniveau (chronoscop, 18e, 0,438 — writeup 768144)
 
@@ -194,6 +212,17 @@ Zonder reproductie is dit een literatuurstudie, geen verslag. Benodigd:
 2. De eind-tot-eind-route van de 2e plaats, voor zover de code openbaar is.
 3. De CV-opzet van de 3e plaats op onze eigen data, als toets op onze set V.
 4. Per reproductie vastleggen: bron, commit, licentie, en of het getal uitkomt.
+
+**Reproduceerbaarheid van de top is zelf een bevinding.** MarvinTMB (1e) heeft geen
+publieke datasets en geen publieke notebooks: zijn zeven afhankelijkheden zijn privé
+en de code telt circa 628.000 regels Python. Zijn 0,509 is alleen narekenbaar door
+vanaf de broncode te hertrainen. kadirov0 (0,382) levert daarentegen een notebook met
+28 publieke datasets die direct forkbaar is, en tanakaai24 publiceerde evaluatieset
+en scorenotebook, waarmee hun +0,962 tegen onze set V toetsbaar is. Voor
+commercialisatie telt dit zwaar: de beste oplossing is de minst overdraagbare.
+
+**Lopende reproductie:** `develuse/repro-kadirov0-e006` (privé, GPU, geen internet),
+verwachte privé-score 0,382 volgens de auteur. Licentie nog vast te leggen.
 
 **Rekenwerk is het knelpunt.** Dit gaat niet op de laptop en node2 draait op load 45
 tot 55. Dit vraagt een expliciet besluit over rekenkracht.
