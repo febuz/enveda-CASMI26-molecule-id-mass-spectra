@@ -29,3 +29,17 @@ B. **Componenten** (bijv. E5-retrieval, CAS9-25m, FPNet) afzonderlijk op de 682.
    voorspelt. Goedkoper; haalbaarheid per component nog niet geverifieerd.
 C. **Alleen rapporteren** wat nu vaststaat (hun claim nagerekend, lekkaart gemaakt) en
    de toets als open punt laten staan.
+
+## Uitvoering (15-12-2026, na preregistratie f1816677)
+- Gekozen: optie **A**. Substituut-dataset `develuse/casmi26-xtest-tanaka680` (privé, 680
+  moleculen, 1.119 spectra, geen antwoorden).
+- Patch per notebook = twee regels: `TEST = next(INPUT.rglob("xtest_test.parquet"))` en
+  `_sample_sub_files = []` (volgorde dan uit het substituutbestand; het audit-bestand
+  meldt `export_order_source: dedup_test_parquet`). Hashes in `xtest_manifest.json`.
+- Trouw: de 15 codecellen van het lokale `safe/notebook.ipynb` zijn cel-voor-cel
+  identiek aan het live Kaggle-notebook. De bytehash komt niet overeen met de in H135
+  genoemde (395.476 byte) omdat de JSON-serialisatie verschilt; de code is gelijk.
+- Scorer: `score_xtest.py`, gevalideerd op node2 (RDKit 2026.03.3): alle 680
+  antwoordsleutels reproduceren en synthetische posities [1,2,25,0] komen exact terug.
+- Kaggle staat maximaal 5 gelijktijdige CPU-sessies toe; V39cz wacht op een vrije plek.
+- TB531 (GPU, andere structuur) volgt apart.
