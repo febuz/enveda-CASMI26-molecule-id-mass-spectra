@@ -193,6 +193,43 @@ bijdrage die voor commercialisatie het zwaarst weegt.
 **Wat dit voor ons verandert.** Onze `source_registry.json` heeft geen gestructureerd
 licentieveld; hun aanpak wel. Dat is het gat dat technische paper §4.5 sluit met P5.
 
+### III.10 Gepoorte rangschikking en balans in de validatie (4e plaats, 0,465 — writeup `casmi-2026-4th-place-solution`)
+
+Team Jensen's mole(cule)s (vijf auteurs), 4e van 7.425, privé 0,465, publiek 0,526. Stage 1 alleen:
+0,512 publiek en 0,472 privé; hun conservatieve blend 0,524 en 0,476. De bijdrage zit in de
+methode en in het eerlijk melden van wat hun lokale toetsen misleidde.
+
+- **Kandidaten uit twee routes:** zoeken op neutrale massa in PubChem, LOTUS, COCONUT, LIPID MAPS,
+  ChEBI, PubChemLite en NPAtlas, plus spectrumvergelijking met MSnLib, MassBank, GNPS, MoNA en de
+  trainingsbibliotheek (cosinus ≥ 0,95 en voorsprong ≥ 0,03 geeft een *beschermde* vraag die
+  niets meer verandert), plus Transformers met bundelzoeken (128 en 2×64) die tot acht nieuwe
+  structuren per vraag toevoegen.
+- **Zeven modelfamilies, 35 scoremodellen, 106 kenmerken:** FormulaCF, MIST, FRNet, fragment-cross-encoder,
+  hoge-resolutie-spectrumvoorspeller, GINE en SpecGPT; ranker is een ensemble van 36 LightGBM, 12 XGBoost
+  en 4 ListNet, met monotone beperkingen op geselecteerde kenmerken.
+- **Drie gepoorte rankers** ($s=g\,p_D+(1-g)\,p_G$) zodat extra gegenereerde voorstellen een sterke
+  databasetreffer niet verdunnen (technische paper §6.4).
+- **Vier Transformers in twee richtingen** (peaks→structuur en structuur→peaks), LoRA in vijf folds,
+  isomerenronde met 23 formule-gelijke alternatieven, INT8-opslag; checkpoints gekozen op een apart
+  paneel met 176 klasse-3-moleculen.
+- **Variantiebehoudende herweging:** de herranker bepaalt wie leidt binnen een kop, Stage 1 houdt de
+  scherpte; daarna een veiligheidsmarge alleen op rang 1 en een lichte voorkeur voor natuurproducten
+  onder rang 1.
+- **Balans in de validatie:** elke klasse een derde van de score, gewichten vastgelegd vóór selectie;
+  grouped CV op 498.699 spectra, 256.710 structuren; antwoorden alleen bij een coördinator.
+- **Sleutelvolgorde:** eerst stereochemie weg, dan tautomeer-canonicalisatie, dan de eerste 14
+  tekens van de InChIKey. Eigen meting van hen: de volgorde verandert 0,52 % van de
+  natuurproduct-sleutels. Dit is dezelfde `metric_key` als de onze.
+- **Herkomst:** NIST20/23, METLIN, commerciële AnalytiCon/MEGx-subsets, AGPL-bibliotheken en historische
+  CASMI-testsets bewust uitgesloten (zie technische paper §4.5).
+- **Wat misleidde:** gesimuleerde nieuwheid beloont elke verschuiving naar generatie (technische paper
+  §6.4); lokale regio-isomeren (−0,018 privé); rangfusie gaf geen winst; publiek verschil van 0,002
+  tussen twee blends was ruis.
+
+Code, adapters en gewichten zijn onder MIT aangekondigd maar nog privé tijdens de prijsverificatie
+(15-12). MIT op de code verandert niets aan de beperking op gewichten getraind met wedstrijddata
+(zie VII.5 punt 4). Dit wordt niet gereproduceerd zolang de repository niet openbaar is.
+
 ## Deel IV — Waar wij ernaast zaten
 
 Eerlijkheid is hier het nut. Onze eigen lijn gebruikte populariteitsweging en een

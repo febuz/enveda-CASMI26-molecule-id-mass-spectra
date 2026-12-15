@@ -142,3 +142,23 @@ print(f"   aandelen: NC {nc/raw:.2%} | corpus {spec/raw:.2%} | resterend {post/r
 print(f"   laag 1 rijen {2_774_835+1_867_341+43_894:,} (post: 4.686.070)  | laag 2 {444_127+367_816:,} (post: 811.943)")
 print(f"   laag 2 t.o.v. train.parquet: spectra {811_943/2_539_608:.1%}; sleutels {139_194/275_810:.1%} (139.194 niet geverifieerd)")
 print(f"   laag 2 x 158,2 pieken/spectrum (aanname) = {811_943*158.22:.3e} tokens -> {2.0e10/(811_943*158.22):.0f}x tekort t.o.v. 2,0e10")
+
+# --- (13) 4e plaats: negen configuraties (publiek, privé) uit hun writeup §7; exacte permutatietoets
+import itertools
+pub9 = [0.524, 0.512, 0.517, 0.526, 0.523, 0.513, 0.505, 0.443, 0.439]
+prv9 = [0.476, 0.472, 0.470, 0.465, 0.464, 0.464, 0.454, 0.400, 0.397]
+def _rk(v):
+    s_ = sorted(v); return [(s_.index(x) + 1 + len(s_) - s_[::-1].index(x)) / 2 for x in v]
+def _corr(a, b):
+    n = len(a); ma = sum(a) / n; mb = sum(b) / n
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / ((sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** .5)
+def _perm(a, b):
+    ra, rb = _rk(a), _rk(b); r0 = _corr(ra, rb); ge = tot = 0
+    for p in itertools.permutations(rb):
+        tot += 1; ge += abs(_corr(ra, list(p))) >= abs(r0) - 1e-12
+    return r0, ge / tot
+print("\n== 4e plaats: gaps en rangcorrelatie publiek-privé")
+g9 = [a - b for a, b in zip(pub9, prv9)]
+print(f"   gaps {min(g9):.3f}-{max(g9):.3f}, gemiddeld {sum(g9)/9:.3f}")
+for lab, a, b in (("alle 9", pub9, prv9), ("7 zonder shift 12/30", pub9[:7], prv9[:7])):
+    r, p = _perm(a, b); print(f"   {lab:22s} rho={r:.3f} exacte p={p:.4f}")

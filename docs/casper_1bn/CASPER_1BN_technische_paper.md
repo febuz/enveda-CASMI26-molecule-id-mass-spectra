@@ -376,6 +376,44 @@ jurist; de paper beveelt er geen aan.
 
 ---
 
+### 4.6 Numerieke representatie van massa: float64 alleen waar het telt  [M/A/V]
+
+**Randvoorwaarde [M, code].** De canonieke encoder van knitweb weigert floats
+(`knitweb/core/canonical.py`, `CanonicalError: floats are forbidden in canonical encoding`),
+en het ChemField-schema schrijft voor dat massa's als geheel getal of vaste komma worden opgeslagen.
+"float64 in een ondertekend record" bestaat dus niet. De canonieke vorm is een geheel getal;
+float64 is een **rekentype**, afgeleid op het moment van gebruik.
+
+**Raster [M, rekenwerk].** Met pico-Da ($10^{-12}$ Da) als eenheid is 1159 Da gelijk aan
+$1{,}159\cdot10^{15} < 2^{53}$ (7,8× marge), dus elke rasterwaarde is ook exact als float64; nano-Da heeft 7771×
+marge. De atoommassa-tabel (AME2020) heeft voor H elf decimalen, dus pico-Da bewaart de tabel
+zonder verlies, nano-Da verliest $\approx2\cdot10^{-10}$ Da per H-atoom. **Gehele som is associatief**:
+de formulemassa $M=\sum_e n_e\,m_e$ is dan onafhankelijk van de sommatievolgorde, wat
+bij float64 niet geldt (verschillen in de laatste bits, dus verschillende "ties").
+
+**Wat float32 niet kan [M, rekenwerk; `repro/massgrid_check.py`].**
+Halve ulp: 0,049 / 0,030 / 0,053 ppm bij 157 / 500 / 1159 Da. In één bin van 1 Da bij 500 Da
+liggen 86.669 verschillende CHNOPS-combinaties (**bovengrens**: geen valentie- of ringregel,
+tellingen begrensd op C≤41, N≤12, O≤16, P≤4, S≤5). **93,4 %** van de aangrenzende paren ligt
+dichter bij elkaar dan één float32-ulp (0,061 ppm); de kleinste gap is 0,0012 ppm. Float32
+kan buurformules dus niet betrouwbaar ordenen; float64 of een geheel raster wel.
+
+**Wat het voor de voorspelling betekent [A, nog niet gemeten].** Een venster van $\pm10$ ppm
+bevat in die bin $\approx$ 870 ongefilterde formules; de meetruis van het instrument is groter dan 0,06 ppm
+(**te meten**: de SD van `precursor_error_ppm` in `train.parquet`). Daarmee onderscheidt massa
+alleen nooit twee buurformules, ongeacht float32 of float64. Isomeren (88,8 % van het gemeten
+tekort op de U-moleculen, zelfde formule) hebben dezelfde massa en vallen buiten bereik. Float64
+levert daarom **determinisme van tiebreaks en foutloze accumulatie** (neutrale massa uit m/z,
+adductcorrecties, massadefect, sommen over fragmenten), geen extra onderscheidend vermogen.
+Dit sluit aan bij de vbank-meting (float32 gaf 0 andere top-25 lijsten, [M]).
+
+**Poort [V].** float64 of het gehele raster wordt alleen ingezet waar een meting laat zien dat
+het een top-25 lijst of een tiebreak verandert. Voorstel voor die meting op echte kandidaatlijsten
+(node2, nog niet uitgevoerd): (i) aantal kandidaatparen met verschillende formule en
+$|\Delta\mathrm{ppm}|$ onder de float32-resolutie; (ii) aantal lijsten waarvan de top-25 verandert
+als de tiebreak van float32 naar het gehele raster gaat; (iii) de SD van de precursorfout.
+Tot dan is de float64-eis een **voorstel [V]**.
+
 ## 5. Statistiek van de evaluatie
 
 ### 5.1 Nulverwachting  [A]
@@ -484,6 +522,22 @@ japanopendatalab meldt bovendien, zonder getallen, dat een strikt herkomstgefilt
 variant hun hoogste-publieke gemengde variant privé versloeg [B: 768230]; dat is een vijfde
 waarneming van hetzelfde patroon, maar niet gekwantificeerd.
 
+**Een team met eigen validatie: een kleinere en gelijkmatigere val.** Het 4e-plaatsteam
+publiceert negen volledige configuraties met publiek en privé [B: writeup
+`casmi-2026-4th-place-solution`, tabel in hun §7]. Hun gaps (publiek min privé) liggen tussen
+0,040 en 0,061 (gemiddeld 0,050), tegen 0,136–0,167 voor de vier inzendingen uit de
+publieke 0,53-stack hierboven. Hun gekozen configuratie ging van 0,526 naar 0,465 (privé
+vierde van negen), hun conservatieve blend van 0,524 naar 0,476. Over alle negen is
+$\rho_s=0.72$ (exacte permutatietoets, $p=0.034$), maar die waarde komt uit de twee
+grof mislukte configuraties (publiek ≈ 0,44, privé ≈ 0,40). Over de zeven overige is
+$\rho_s=0.40$ ($p=0.38$, n=7 vraagt $\rho_s\ge0{,}786$): **binnen de dichte top
+voorspelt de publieke score de privé-volgorde niet**, wat de eerdere bevinding van tanakaai24
+bevestigt maar niet versterkt (zelfde soort gegevens, kleine $n$). Het verschil in gap
+tussen dit team en de stack-inzendingen is een **waarneming, geen bewijs**: de
+scoreniveaus en de pijplijnen verschillen en $n$ is klein. Het past wel bij de hypothese dat
+selectie op de publieke 0,53-stack winst koopt die niet overdraagt. [Gaps en exacte
+permutatietoets: `repro/technische_getallen.py`, onderdeel (13); invoer is de tabel uit hun §7.]
+
 ### 5.6 Rangcorrelatie tussen lokaal, publiek en privé  [A]
 
 De exacte permutatieverdeling van Spearman's $\rho$ (geen gelijke rangen) geeft de
@@ -567,6 +621,88 @@ na permutatie nog ver boven $\mu_0$ scoort, leest iets anders dan de spectra (pr
 populariteit, bibliotheeklidmaatschap).
 
 ---
+
+### 6.4 Gepoorte rangschikking en variantiebehoudende herweging  [B/A]
+
+Het 4e-plaatsteam rangschikt twee soorten kandidaten samen: databasekandidaten (D) en alleen
+gegenereerde (G) [B: writeup 4e plaats, §3 en §5]. Elke ranker heeft twee koppen met kansen
+$p_D$ en $p_G$ en een poort $g\in(0,1)$ die uit de oorspronkelijke lijst wordt geleerd:
+$$s(c)=g\,p_D(c)+(1-g)\,p_G(c).$$
+Een alleen-gegenereerde kandidaat krijgt $p_D=0$ en dus alleen de term $(1-g)p_G$. Een hoge $g$
+beschermt een sterke databasetreffer tegen verdunning.
+
+**Herweging.** Zij $x=\log p$ de logits van de bijgewerkte kandidaten, $z$ de geklemde
+standaardscore van de herranker en $a=w\,\mathrm{clip}(\mathrm{sd}(x),1,4)$:
+$$u=x+a\,z,\qquad v=\bar x+(u-\bar u)\,\frac{\mathrm{sd}(x)}{\mathrm{sd}(u)},\qquad
+p'=P\cdot\mathrm{softmax}(v),\quad P=\sum p.$$
+
+**Lemma [A].** (i) $\bar v=\bar x$ en $\mathrm{sd}(v)=\mathrm{sd}(x)$; (ii) $v$ is een stijgende
+affiene functie van $u$, dus de volgorde binnen de kop is die van $x+az$; (iii) $\sum p'=P$.
+*Bewijs.* (i) en (iii) volgen uit de constructie; (ii) uit $\mathrm{sd}(x)/\mathrm{sd}(u)>0$. $\square$
+De herranker bepaalt dus **wie leidt binnen een kop**; hoe scherp die kop is (spreiding van de
+logits) en hoeveel massa hij heeft, blijven zoals Stage 1 ze gaf, zodat $g$ zijn betekenis houdt.
+Entropie blijft niet exact behouden (die hangt van de vorm af): alleen gemiddelde, SD en
+totaalmassa.
+
+**Hun rekenvoorbeeld, herrekend [M, rekenwerk].** Kop D met $p_A=0{,}6$, $p_B=0{,}4$, kop G met
+$p_C=1$, $g=0{,}60$: $s=(0{,}360;\,0{,}240;\,0{,}400)$. SD van de D-logits is $0{,}2027$ ($\ln 1{,}5/2$). Een
+herranker die $z=(-1,+1)$ geeft met $a\approx0{,}79$ brengt SD op $0{,}997$, $p_B=0{,}880$ en
+$s_B=0{,}528>s_C$. Na herstel is $p_B=0{,}6$, $s_B=0{,}360<s_C=0{,}400$: B voorbij A, niet voorbij C. Dat
+$a\approx0{,}79$ volgt uit hun getal $0{,}997$ en past bij geen van hun genoemde gewichten (0,15; 1,20; 2,00):
+het voorbeeld is dus illustratief.
+
+**Veiligheidsmarge op rang 1 [B/A].** Leidt een niet-databasekandidaat, dan verdubbelen zij de
+database-odds in elke poort ($g=0{,}60\to0{,}75$, een verschuiving van $\ln2$) en promoveren de
+databasekandidaat als die dan leidt. Stelling 2 geeft de reden: een ruil op rang 1–2 weegt
+$1/2$, op rang 2–3 slechts $1/6$, dus **drie keer zo zwaar**; een marge hoort waar de kosten het
+grootst zijn. Stelling 3 zegt ook dat de grootte van die marge geschat hoort te worden
+($\delta^*=|\mu|\sigma^2/\tau^2$); $\ln 2$ is hier een vaste keuze, geen schatting.
+
+**De les over gesimuleerde nieuwheid [A].** Bij twee bronnen is
+$$\mathrm{MRR}=a_D\,E_D+a_G\,E_G,$$
+met $a_D$ ($a_G$) het aandeel moleculen dat alleen via D (G) wordt gevonden en $E$ de
+voorwaardelijke gemiddelde reciproke rang. Een verschuiving van de poort naar G verhoogt
+$E_G$ en verlaagt $E_D$. Hun test hield alleen moleculen over waarvoor de generator het
+antwoord had gevonden en haalde de databasecredit weg, dus $a_D=0$ en
+$\Delta\mathrm{MRR}=a_G\Delta E_G>0$ **voor elke verschuiving naar G**: de test kan niet anders
+dan die verschuivingen belonen. Zo kwam shift 30 lokaal op 0,670 en privé op 0,397, terwijl de
+50 % rangmix lokaal 0,127 en privé 0,464 haalde [B: hun §7]. Voorschrift voor ons: poortwijzigingen
+beoordelen op de **volledige** replaylijst en per bron $a_D$, $a_G$, $E_D$ en $E_G$ rapporteren.
+
+### 6.5 Wat 0,80 vraagt: ontleding van de MRR  [A]
+
+Laat $R$ de recall@25 zijn en $\bar E=\mathbb E[1/r\mid\text{gevonden}]$. Dan is
+$\mathrm{MRR@25}=R\cdot\bar E$ en voor 0,80 geldt $R\ge0{,}80$ (want $\bar E\le1$) en $\bar E\ge0{,}80/R$.
+
+| $R$ | 0,85 | 0,90 | 0,95 | 1,00 |
+|---|---:|---:|---:|---:|
+| vereist $\bar E$ | 0,941 | 0,889 | 0,842 | 0,800 |
+| minimaal aandeel op rang 1, als de rest op rang 2 zit ($p_1\ge2\bar E-1$) | 0,882 | 0,778 | 0,684 | 0,600 |
+
+De onderste rij is een **ondergrens** (best case: alles buiten rang 1 staat op rang 2); realistisch
+ligt $p_1$ hoger. Ter vergelijking: de winnaar haalde privé 0,509 en het 4e-plaatsteam 0,465–0,476
+[B]; 0,80 is $+0{,}29$ (57 % relatief) boven de winnaar. **Dit document beweert niet dat 0,80
+haalbaar is.** De privé-recall per klasse is alleen bij de organisator bekend, dus we kunnen niet
+zeggen of $R$ of $\bar E$ de beperking is. Op de U-moleculen mat ons team dat 88,8 % van het
+tekort isomeren met dezelfde formule zijn [M, intern], wat naar $\bar E$ wijst; of dat op de
+private set ook geldt is niet gemeten.
+
+**De bouwstenen uit de bekende oplossingen, geordend naar waar ze in $R\cdot\bar E$ ingrijpen [B/V]:**
+
+| Bouwsteen | Bron | Grijpt in op |
+|---|---|---|
+| meerdere kandidaatbronnen (database, bibliotheken, generator) in één lijst | 4e plaats | $R$ |
+| leren hoeveel elke bron gewicht krijgt (poort) | 4e plaats; ianchute | $R$ en $\bar E$ |
+| herrangschikken van isomeren in twee richtingen (P2S en S2P) | 4e plaats; chronoscop | $\bar E$ |
+| variantiebehoudende herweging, marge op rang 1 | 4e plaats | $\bar E$, zonder poortverlies |
+| balans over klassen in de CV, lekvrije folds | 4e plaats; tanakaai24; bamps53 | selectie (vermindert de val) |
+| zes technieken weglaten die publiek lijken te helpen | 1e plaats | selectie |
+| licentiepoort per rij | japanopendatalab | voorwaarde voor commercieel gebruik |
+
+Wat ontbreekt is een meting van hoeveel elke bouwsteen oplevert **in dezelfde pijplijn**; de
+bronnen leveren dat alleen als verschillen tussen volledige configuraties (hun §7: $\pm0{,}01$,
+binnen de ruis van §5.4). De route naar 0,80 is daarom eerst een **ablatieprogramma** (één
+verandering tegelijk, gepaarde verschillen, MDD 0,0188 op 276 privémoleculen), niet een stapeling.
 
 ## 7. Multi-evidentie en generalisatie naar andere technieken
 
