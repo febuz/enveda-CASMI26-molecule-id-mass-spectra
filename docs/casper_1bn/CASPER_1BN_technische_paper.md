@@ -525,7 +525,7 @@ waarneming van hetzelfde patroon, maar niet gekwantificeerd.
 **Een team met eigen validatie: een kleinere en gelijkmatigere val.** Het 4e-plaatsteam
 publiceert negen volledige configuraties met publiek en privé [B: writeup
 `casmi-2026-4th-place-solution`, tabel in hun §7]. Hun gaps (publiek min privé) liggen tussen
-0,040 en 0,061 (gemiddeld 0,050), tegen 0,136–0,167 voor de vier inzendingen uit de
+0,040 en 0,061 (gemiddeld 0,049), tegen 0,136–0,167 voor de vier inzendingen uit de
 publieke 0,53-stack hierboven. Hun gekozen configuratie ging van 0,526 naar 0,465 (privé
 vierde van negen), hun conservatieve blend van 0,524 naar 0,476. Over alle negen is
 $\rho_s=0.72$ (exacte permutatietoets, $p=0.034$), maar die waarde komt uit de twee
