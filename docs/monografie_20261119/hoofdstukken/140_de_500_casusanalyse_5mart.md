@@ -122,3 +122,25 @@ Meet daarom afzonderlijk:
 3. **Selectie.** Wat zou een achteraf gekozen maximum hebben opgeleverd? Dit is geen resultaat maar een bovengrens, en hoort in een eigen kolom naast de werkelijk geselecteerde inzending.
 
 Voor de vergelijking op dezelfde 500 identiteiten en vaste kandidatenlijsten gelden vier condities: A behoudt de basis, B wijzigt alleen de eerste keuze, C gebruikt alleen de paarsgewijze route, D kiest per spectrum één volledige lijst volgens een vooraf vastgelegde regel. Gebruik alleen waarneembare signalen, train de keuze buiten de evaluatiefold, en registreer per identiteit de oude en nieuwe rang, winst en verlies op rang 1, MRR@25, recall@25 en rekentijd. Rapporteer per klasse gepaarde verschillen met een bootstrapinterval per molecuul.
+
+## De 455-casusuitbreiding en de V39cp-testcaseronde (toegevoegd 15 december 2026)
+
+Naast de 500-casusopzet hierboven bestaat een tweede, grotere casusverzameling met een eigen index. Deze paragraaf legt vast wat daaruit af te lezen is. Bron: de casusindexpagina `casmi26_455_extra_20261209/00_index.html`, uitgelezen op 15 december 2026 in de toestand notebook V39cp, emmer MRR 0–0,2, casus U5K_0007.
+
+**De ronde.** Notebook `V39cp_v2_U`, sha256 `bdec00ddb4a39e70`, met de zoo-ranker Z3/A2 en plaats 1 vastgezet. Over 1.229 casussen geeft die ronde MRR 0,672, met 653 casussen op rang 1. De publieke score van de bijbehorende inzending was 0,381, ingediend op 12 december.
+
+| Emmer | Casussen | Wat die rang betekent |
+|---|---:|---|
+| MRR 0,8–1,0 | 653 | rang 1 |
+| MRR 0,6–0,8 | 0 | geen rang mogelijk |
+| MRR 0,4–0,6 | 224 | rang 2 |
+| MRR 0,2–0,4 | 163 | rang 3, 4 of 5 |
+| MRR 0–0,2 | 189 | rang 6 of hoger, of buiten de top 25 |
+
+De lege emmer is geen gat in de waarneming maar een eigenschap van de maat: de reciproke rang neemt alleen de waarden $1, \tfrac12, \tfrac13, \ldots$ aan, en tussen 0,5 en 1,0 ligt geen enkele daarvan. Dat de telling precies op 1.229 uitkomt en de verboden emmer leeg blijft, is een geslaagde sluitcontrole op de index zelf: het sluit uit dat de emmers uit een afgeleide of afgeronde grootheid zijn gevuld.
+
+**Afscherming en lekcontrole.** Voor deze ronde zijn 4.615 InChIKey-blokken verwijderd uit de spectrabibliotheken (50.399 rijen in de volledige, 18.151 in de cap-3-variant), uit de referentiecatalogus (2.080 rijen), uit de trainingscatalogus (4.615 rijen) en uit de trainingsvlag van de prior. De lekscan vond het antwoord daarna niet terug in bibliotheken, referenties of trainingscatalogus, en geen actief model is op deze moleculen getraind (bus #2641 en #2644). Dit is een negatieve controle op datalekken, niet op structuurprioren; de permutatietoets uit hoofdstuk 136 blijft daarnaast nodig.
+
+**Wat bewust buiten de index blijft.** Van 3.386 moleculen staan de uitkomsten niet op de pagina: de controleklassen 1 en 2 van FPNet v7 (bus #2643) en het vooraf vastgelegde deel in de shards 35 tot en met 44 (preregistratie Z4, A1.1). De eigenlijke eindtoets is de doorsnede van die twee: **688 moleculen die geen enkele ranker heeft gezien** (bus #2646). Zolang die doorsnede niet is uitgelezen, is elke uitspraak over generalisatie van deze ronde voorlopig.
+
+**Status.** De pagina merkt de ronde aan als nog niet bevestigd. De cijfers hierboven zijn daarom een vastlegging van wat de index toont, geen bevestigd resultaat. Bij bevestiging hoort te worden gemeld welke van de 688 moleculen zijn gebruikt en of de afscherming op dat moment nog gold.
