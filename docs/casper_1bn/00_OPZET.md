@@ -1,0 +1,141 @@
+# CASPER 1BN — opzet van het algemene verslag
+
+*Status: skelet, 15 december 2026. Dit vervangt de opzet "verslag van onze oplossing"
+door een vakverslag over de beste logica van CASMI 2026, met bronvermelding, gericht
+op een CASPER-architectuur van ongeveer een miljard parameters.*
+
+## Waarom deze omzetting
+
+De monografie v77 beschrijft wat wij hebben gebouwd. Dat is de verkeerde eenheid van
+analyse. Onze eindplaats was 4.832 van 7.425; de winnende logica is grotendeels niet
+van ons. Een verslag dat iets waard is voor commercialisatie beschrijft de beste
+beschikbare logica en zegt er eerlijk bij van wie zij is.
+
+Leidend beginsel: **ere wie ere toekomt.** Elke methodische uitspraak krijgt een
+auteur en een vindplaats. Waar wij iets zelf hebben gemeten, staat dat als eigen
+meting; waar wij iets overnemen, staat de bron. Waar wij ons hebben vergist, staat dat.
+
+## Deel I — Wat de wedstrijd werkelijk mat
+
+De publieke ranglijst besloeg ongeveer 125 moleculen. Eén molecuul dat op rang 1
+verschuift, verandert de publieke score met ongeveer 0,008. Daartegenover stonden
+ruim 7.400 teams met meer dan 262.000 inzendingen (wuliaokaola, 2e plaats). Een
+publieke score is onder die verhouding geen meting maar een loterij met geheugen:
+wie er honderden keren op selecteert, selecteert ruis.
+
+## Deel II — De convergente bevinding
+
+Vier teams, onafhankelijk van elkaar, met dezelfde uitkomst:
+
+| Bron | Plaats | Lokale CV ↔ privé | Publiek ↔ privé | Vindplaats |
+|---|---|---|---|---|
+| bamps53 | 3 | sprong van 12 plaatsen door validatie, niet modelaantal | — | writeup 768212 |
+| tanakaai24 | 63 | Spearman **+0,962** | Spearman **−0,572** | writeup 768115 |
+| dit team | 4.832 | Pearson **+0,944** (set V, n=5) | **−0,36** (n=5) | eigen meting, 15-12 |
+| wuliaokaola | 2 | e2e-alleen 0,46–0,49 privé | elke fusie met de publieke stack 0,36–0,45 | writeup 768161 |
+
+**Dit is de centrale les van CASMI 2026.** Een lekvrije eigen validatieset voorspelt
+het verborgen deel; de publieke ranglijst voorspelt het niet en werkt in meerdere
+gevallen averechts. Drie van de vier teams noemen expliciet dat de publieke score hen
+van hun beste inzending heeft afgepraat.
+
+## Deel III — De ideale logica, met bronvermelding
+
+### III.1 Wat de winnaar wegliet (MarvinTMB, 1e, 0,509 — writeup 768119)
+
+Van plaats 2452 publiek naar plaats 1 privé. Zijn oplossing bevat **geen**
+library-cosine shields, **geen** rank-1 locks of swap-marges, **geen** ppm-herordening,
+**geen** regels op trainingsset-lidmaatschap, **geen** NP-likeness-overrides en
+**geen** populariteitsterm bij het rangschikken. Code onder MIT, reproductiebasis
+tag `v13-winning-submission`, commit `4f4a5b34e81a42bb91c2193a0ee28ab0bb33bdbb`.
+
+Dit is geen stijlkeuze maar de kern van het resultaat: elk van die zes technieken
+koopt publieke score door de trainingsverdeling te exploiteren, en elk ervan vervalt
+op een verborgen testset met andere chemie. **Wij gebruikten er minstens twee**
+(populariteitsweging in Safe-PopW, rang-1-vergrendeling in de zoo-ranker). Zie deel IV.
+
+### III.2 Validatie als eerste klasse (bamps53, 3e — writeup 768212)
+
+- Strikte 2D-structuurisolatie: elke overlappende 14-teken-InChIKey en elke
+  stereochemie-gestripte tautomeer uit alle bovenstroomse modellen verwijderd.
+- Samengestelde driedelige CV: twee externe holdouts (~1.960 moleculen) plus
+  gesimuleerde klasse 2 en klasse 3 timsTOF-toetsen.
+- Vooraf vastgelegde poorten en lekaudits; elke wijziging moest standhouden onder
+  100-voudige geneste scaffold-CV én een feature-shuffle-controle binnen het molecuul.
+- Rangschikkers met paarsgewijze structuurgelijkenis-attentie tussen kandidaten.
+
+### III.3 Eind-tot-eind boven stapelen (wuliaokaola, 2e — writeup 768161)
+
+Eén model van spectrum naar SMILES, met GLACIER hertraind op echte spectra als
+simulator voor de downstream-modellen. Zij lieten hun hoogste publieke score (0,569)
+bewust vallen wegens onreproduceerbaarheid van de publieke stack en overfitting;
+die inzending bleek privé 0,427, tegen 0,486 voor wat zij wel kozen.
+
+### III.4 Nog te verwerken
+
+Nog niet gelezen of gereproduceerd: 6e (machalx, 768179), 18e (chronoscop, 768144),
+79e (ianchute, 768083), 104e (aliozanmemetoglu, 768094), de fysicaroute (kadirov0,
+768189) en de aggregatie van japanopendatalab (768230).
+
+## Deel IV — Waar wij ernaast zaten
+
+Eerlijkheid is hier het nut. Onze eigen lijn gebruikte populariteitsweging en een
+vaste eerste plaats: precies twee van de zes technieken die de winnaar bewust wegliet.
+Onze set V voorspelde de private uitslag goed (r = 0,944), maar wij hebben die
+voorspelling niet laten winnen van de publieke score bij de eindselectie. Dat is
+dezelfde fout die tanakaai24 (63e) en Deveshu Pathak beschrijven.
+
+## Deel V — Naar CASPER van een miljard parameters
+
+*Te schrijven. Leidende vragen:*
+
+1. Welke onderdelen verdienen parameters en welke horen in de data? De winnaar laat
+   zien dat heuristieken die de trainingsverdeling exploiteren niet generaliseren;
+   een groot model moet die verleiding structureel uitsluiten, niet per regel.
+2. Eén eind-tot-eind-model (2e plaats) of een gescheiden voorwaarts/achterwaarts
+   stelsel? Het verschil bepaalt waar de miljard parameters landen.
+3. Paarsgewijze structuurattentie (3e plaats) als rangschikkingslaag binnen een
+   vaste formulepool.
+4. Hoe de validatiediscipline uit III.2 in de trainingslus zelf wordt verankerd.
+
+## Deel VI — Generalisatie buiten MS/MS
+
+*Te schrijven. Vraag van de eigenaar, 15 december.*
+
+De hypothese is dat de CASPER-logica niet aan massaspectrometrie hangt maar aan de
+vorm van het probleem: **een meting die een stof onderbepaalt, plus een kandidatenruimte,
+plus een rangschikking onder bewijs.** Per techniek uit te werken:
+
+| Techniek | Wat de meting zegt | Kandidatenruimte | Wat CASPER zou toevoegen |
+|---|---|---|---|
+| XRF | elementsamenstelling, geen binding | mineralen en fasen met die elementen | fasetoekenning onder matrixeffecten |
+| ICP-OES | elementconcentraties, destructief | samenstellingsbalans | massabalans-sluiting als harde eis |
+| UV-VIS en VIS | elektronische overgangen, chromoforen | gekleurde complexen, oxidatietoestanden | toestandstoekenning, bijvoorbeeld vanadium-redox |
+| IR en Raman | functionele groepen en bindingen | substructuren | substructuur naar structuur, als MS/MS-fragmenten |
+| pH en potentiometrie | speciatie bij gegeven pH | protonatietoestanden en complexen | randvoorwaarde die kandidaten uitsluit |
+
+Twee aantekeningen die in het verslag moeten staan:
+
+- **Feitelijke correctie.** De Bruker Impact II is een UHR-QTOF-massaspectrometer, geen
+  ICP-OES. Voor ICP-OES gaat het om instrumenten als de Agilent 5800, de PerkinElmer
+  Avio of de Thermo iCAP. Dat onderscheid moet kloppen in een commercieel stuk.
+- **Eigen apparatuur als ankerpunt.** De Hitachi X-MET8000 maakt XRF de eerste techniek
+  waarop dit met eigen metingen te toetsen is, en die sluit aan op de staalslak- en
+  vanadiumlijn.
+
+De sterkste commerciële these is niet één techniek maar de **fusie**: XRF geeft
+elementen, IR geeft bindingen, UV-VIS geeft oxidatietoestand, pH geeft speciatie.
+Elk alleen onderbepaalt de stof; samen bepalen ze haar. Dat is precies het
+meervoudig-bewijsprobleem dat CASMI 2026 voor MS/MS heeft opgelost.
+
+## Deel VII — Wat gereproduceerd moet worden
+
+Zonder reproductie is dit een literatuurstudie, geen verslag. Benodigd:
+
+1. De winnende oplossing op tag `v13-winning-submission` draaien en de 0,509 narekenen.
+2. De eind-tot-eind-route van de 2e plaats, voor zover de code openbaar is.
+3. De CV-opzet van de 3e plaats op onze eigen data, als toets op onze set V.
+4. Per reproductie vastleggen: bron, commit, licentie, en of het getal uitkomt.
+
+**Rekenwerk is het knelpunt.** Dit gaat niet op de laptop en node2 draait op load 45
+tot 55. Dit vraagt een expliciet besluit over rekenkracht.
