@@ -52,7 +52,15 @@ Prior en beslisregel zijn vastgelegd op 7 december om 01:45 UTC, voordat het pro
 
 V39ab is op 7 december om 06:38 UTC ingediend (referentie 59479087, COMPLETE). De publieke score is **$P = 0{,}120$**. Die ligt binnen de band en dicht bij de prior van 0,135.
 
-* **Ontleding.** $U = 0{,}385 - 0{,}120 = 0{,}265$. Van de V39s-score komt ongeveer **31%** uit vergrendelde views en **69%** uit onvergrendelde views.
+* **Ontleding, publiek.** $U = 0{,}385 - 0{,}120 = 0{,}265$. Van de publieke V39s-score komt **31,2%** uit vergrendelde views en 68,8% uit onvergrendelde views.
+* **Ontleding, privé (toegevoegd 15 december 2026).** Dezelfde twee inzendingen zijn na de deadline opnieuw uitgelezen: V39s (59387036) scoort privé 0,328 en de LockOnly-probe (59479087) scoort privé 0,129.
+
+  | Deel | Vergrendeld | Rest | Aandeel vergrendeld in de score |
+  |---|---:|---:|---:|
+  | Publiek | 0,120 | 0,265 | 31,2% |
+  | Privé | 0,129 | 0,199 | 39,3% |
+
+  De restbijdrage daalt met 0,066 en de vergrendelde bijdrage stijgt met 0,009; samen verklaart dat rekenkundig de totale daling van 0,057. Een aandeel zegt hoeveel punten uit die groep komen, niet hoe groot de groep is. De vergrendelde fractie $f_L$ en de MRR binnen elke groep blijven ook privé onbekend. Beide aandelen zijn afgeleid uit afgeronde scores en gelden daarom met een afrondingsmarge. De ontleding veronderstelt dat de behouden vergrendelde lijsten in beide inzendingen gelijk zijn en dat de vervanging elders nul oplevert; bij reproductie moet die gelijkheid eerst worden gecontroleerd.
 * **Ondergrens voor het vergrendelde aandeel.** Een view draagt hoogstens $1/N$ bij. Het aandeel vergrendelde moleculen $f_L = |L|/N$ is dus minstens $P$. In het publieke deel is ten minste 12% van de moleculen vergrendeld.
 * **Kwaliteit binnen beide groepen.** Die hangt af van $f_L$, en $f_L$ is niet gemeten:
 
@@ -64,6 +72,8 @@ V39ab is op 7 december om 06:38 UTC ingediend (referentie 59479087, COMPLETE). D
 ## 6. Wat de uitslag beslist
 
 De vooraf vastgelegde tak $P \le 0{,}15$ is van toepassing. **Het grootste deel van de score van de eigen engine, en dus van de ruimte die de huidige indeling laat zien, ligt in de onvergrendelde views: in rangschikking zonder betrouwbare bibliotheekhit en in recall.** Dit is een beslisregel voor de volgorde van het werk, geen causaal bewijs tegen bibliotheekuitbreiding (zie hieronder).
+
+> **Toets op het private deel (15 december 2026).** De tak blijft van toepassing, maar met minder marge dan publiek. Privé komt 39,3% van de score uit vergrendelde views tegen 31,2% publiek, zodat het onvergrendelde deel daalt van 68,8% naar 60,7%. De richting van de beslisregel verandert daarmee niet; de omvang van het verschil tussen beide delen wel. De vooraf vastgelegde band [0,04; 0,33] bevat beide uitkomsten, 0,120 publiek en 0,129 privé; de prior van 0,135 ligt dichter bij de private waarde dan bij de publieke.
 
 * **Vervolgwerk eigen engine.** Eerst recall-diagnostiek: welke poolbronnen bereiken de verborgen moleculen. Daarna onvergrendelde rangschikking.
 * **Lagere prioriteit.** Bibliotheekdekking, zoals de beleidsroute voor GNPS-NIST14-MATCHES, krijgt volgens de beslisregel geen voorrang meer.

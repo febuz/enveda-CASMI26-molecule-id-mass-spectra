@@ -14,7 +14,26 @@ Claim C26. The authenticated Kaggle readback on 10 December 2026 separates the i
 | TB-531-sanpier-repro | 59537462 | 0.531 |
 | TB-531-fix-extlib | 59546601 | 0.531 |
 
-Safe-PopW matches the best recorded score of the independent line at displayed precision. Track B reproduces the public stack at a higher score. Its ExtLib adduct correction produced no visible increment over TB-531-sanpier-repro at displayed precision. This is compatible with a real correction that does not alter enough public ranks to raise the reported score. RiskOn-L2PC passed export checks and has no score in this readback. The NoL2 recipes V39cm and V39cn are bound to build receipts. Their development replay records 0.48706 against 0.49109 on the shared panel. Their names changed after replay, so the renamed build must be traced via the label-only change in the preregistration. The readback contains no official score for either.
+### 12.1b Private readback after the deadline (added 15 December 2026)
+
+Claim C30. The competition closed on 14 December 2026 at 23:59 UTC. The authenticated readback of 15 December adds a private score beside every public one. The public table above is unchanged and remains the position of 10 December.
+
+| Recipe | Submission | Public | Private | Private − public |
+| --- | --- | ---: | ---: | ---: |
+| V39cb-Safe-PopW | 59636882 | 0.385 | 0.327 | −0.058 |
+| Finalist-1-Safe-060 | 59573514 | 0.382 | 0.330 | −0.052 |
+| Finalist-2-RiskOn-RC9-10 | 59576145 | 0.377 | 0.331 | −0.046 |
+| Finalist-1-Safe-L2Lead | 59597225 | 0.179 | 0.175 | −0.004 |
+| TB-base-kozykappa-repro | 59513297 | 0.527 | 0.362 | −0.165 |
+| TB-531-sanpier-repro | 59537462 | 0.531 | 0.364 | −0.167 |
+| TB-531-fix-extlib | 59546601 | 0.531 | 0.364 | −0.167 |
+| dj_slag v5 SAFE | 59882412 | 0.379 | 0.332 | −0.047 |
+| dj_slag v5 RiskOn v2 (counted) | 59882417 | 0.381 | 0.340 | −0.041 |
+| dj_slag CAS9-2.5M JEV PyCaret | 59886751 | 0.377 | 0.329 | −0.048 |
+
+Two pairs change places. Safe-060 trailed Safe-PopW by 0.003 in public and leads it by 0.003 in private. Safe-PopW and RiskOn-RC9-10 also reverse: Safe led by 0.008 in public and trails by 0.004 in private. The lead of Track B over Safe-PopW shrank from 0.146 to 0.037. The two v5 submissions kept their order. Safe-L2Lead stays last in private as well, so the L2 failure in 12.2 is not an artefact of the public split. These differences establish no cause; without paired per-molecule outcomes their uncertainty cannot be determined.
+
+**Conversion for lines without an official score.** Across the five lines where both set V and the private score are known, private $= 0.691 \cdot V - 0.047$ with $r = 0.944$; converted values differ from measured ones by 0.002 to 0.003. The same conversion from the public score does not work: within our own line $r = -0.36$. Public therefore does not predict private there, while set V does. Converted figures are marked as such and are never presented as official scores.
 
 ## 12.2 Why the L2 forecast failed
 

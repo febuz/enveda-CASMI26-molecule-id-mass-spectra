@@ -80,3 +80,19 @@ De geverifieerde write-up-set is klein en domeinbreed. De CASMI-spelersscan is a
 - GOCurator, *1st Place Solution for the CAFA5*, discussion topic 466917. https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/466917
 - Vigg, *1st place solution: Transformer model with Dynamic positional encoding + CNN for BPPM features*, Stanford Ribonanza RNA Folding discussion topic 460121. https://www.kaggle.com/competitions/stanford-ribonanza-rna-folding/discussion/460121
 - De Kaggle CASMI 2026-regels en leaderboard zijn dynamische bronnen. De stand moet bij elke publicatie opnieuw worden gecontroleerd.
+
+## Overzicht na de deadline (15 december 2026)
+
+De scan hierboven is een momentopname van 22 november 2026 en blijft ongewijzigd staan. Onderstaand overzicht is apart opgenomen omdat het op andere gegevens berust: de oplossingsverslagen die na het sluiten van de wedstrijd zijn gepubliceerd. **Alle scores in deze tabel zijn door de teams zelf gerapporteerd.** Onze controle van de bijbehorende code was statisch; er is geen enkele claim onafhankelijk opnieuw uitgevoerd.
+
+Geselecteerde inzendingen en achteraf gevonden maxima staan in aparte kolommen. Een achteraf gevonden maximum is geen resultaat van de wedstrijd: het is wat een team had kunnen halen met kennis die het bij de selectie niet had.
+
+| Plaats | Auteur / team | Gerapporteerde methode | Geselecteerd (privé) | Achteraf hoogste (privé) | Bewijsstatus |
+|---|---|---|---:|---:|---|
+| 1 | MarvinTMB | De-novogeneratie met post-hoc PMI, drie fysicafamilies binnen dezelfde formule, beslislaag met 29 parameters | 0,509 | — | Auteursclaim; code onder MIT, versie `v13-winning-submission` statisch gelezen |
+| 2 | wuliaokaola e.a. | Formule- en SMILES-generatie met rangtraining op lastige kandidaten met gelijke formule | 0,486 en 0,483 (beide publiek 0,551) | 0,427 bij publiek 0,569 | Auteursclaim; niet nagerekend |
+| 6 | machalx | 25 gissingen, twee eindkeuzes | 0,455 | 0,483 | Auteursclaim; niet nagerekend |
+| 18 | chronoscop | Voorwaartse modellen met herrangschikking op piekniveau | 0,409 | 0,438 | Auteursclaim; meerdere onderdelen tegelijk gewijzigd |
+| 104 | aliozanmemeto | Gepubliceerde reconstructie met materiaalherkomst en massafiltering | — | — | Bruikbaar als extra controle op herkomst |
+
+Twee waarschuwingen bij deze tabel. Bij plaats 2 haalde de publiek sterkste fusie (0,569) privé 0,427, ruim onder de twee geselecteerde runs: een eindscore alleen onderbouwt dus geen uitspraak over klasse-3-recall. Bij plaats 18 veranderden meerdere onderdelen tegelijk, zodat het verschil van 0,029 niet volledig aan herrangschikking op piekniveau mag worden toegeschreven. Een nieuwe uitvoering van code bewijst bovendien geen eerste publicatiedatum.

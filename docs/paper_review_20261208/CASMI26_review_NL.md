@@ -1,6 +1,6 @@
 # CASMI26: kritische paperreview
 
-Twaalf hoofdstukken | 10 december 2026 | Onderzoeksdoel 0,80
+Twaalf hoofdstukken | 10 december 2026, met private toets van 15 december 2026 in 12.1b | Onderzoeksdoel 0,80
 
 De hoofdstukken koppelen meting, kandidaatdekking en rangschikking aan broncode, datamodel en bewijs. Het bijbehorende notebook rekent 45 gelabelde DEV-cases door en beoordeelt het concept per codeblok.
 
@@ -680,7 +680,27 @@ Claim C26. De geauthenticeerde Kaggle-uitlezing van 10 december 2026 houdt de ei
 | TB-531-sanpier-repro | 59537462 | 0,531 |
 | TB-531-fix-extlib | 59546601 | 0,531 |
 
-Safe-PopW evenaart de beste vastgelegde score van de eigen lijn op de getoonde precisie. Track B reproduceert de openbare combinatie op een hogere score. Zijn adductcorrectie in ExtLib gaf op de getoonde precisie geen zichtbare winst boven TB-531-sanpier-repro. Een echte correctie kan te weinig publieke rangen veranderen om de getoonde score te verhogen. RiskOn-L2PC doorstond de exportcontrole en heeft geen score in deze uitlezing. De NoL2-recepten V39cm en V39cn zijn vastgelegd met bouwbewijzen. Hun ontwikkelreplay geeft 0,48706 tegen 0,49109 op het gedeelde panel. Hun namen zijn na de replay gewijzigd. De voorafregistratie legt vast dat daarbij alleen labels veranderden. In de uitlezing ontbreekt een officiële score voor beide versies.
+
+### 12.1b Private uitlezing na de deadline (toegevoegd 15 december 2026)
+
+Claim C30. De wedstrijd sloot op 14 december 2026 om 23:59 UTC. De geauthenticeerde uitlezing van 15 december geeft naast elke publieke score ook de private score. De publieke tabel hierboven blijft ongewijzigd als de stand van 10 december.
+
+| Recept | Inzending | Publiek | Privé | Privé − publiek |
+| --- | --- | ---: | ---: | ---: |
+| V39cb-Safe-PopW | 59636882 | 0,385 | 0,327 | −0,058 |
+| Finalist-1-Safe-060 | 59573514 | 0,382 | 0,330 | −0,052 |
+| Finalist-2-RiskOn-RC9-10 | 59576145 | 0,377 | 0,331 | −0,046 |
+| Finalist-1-Safe-L2Lead | 59597225 | 0,179 | 0,175 | −0,004 |
+| TB-base-kozykappa-repro | 59513297 | 0,527 | 0,362 | −0,165 |
+| TB-531-sanpier-repro | 59537462 | 0,531 | 0,364 | −0,167 |
+| TB-531-fix-extlib | 59546601 | 0,531 | 0,364 | −0,167 |
+| dj_slag v5 SAFE | 59882412 | 0,379 | 0,332 | −0,047 |
+| dj_slag v5 RiskOn v2 (geteld) | 59882417 | 0,381 | 0,340 | −0,041 |
+| dj_slag CAS9-2.5M JEV PyCaret | 59886751 | 0,377 | 0,329 | −0,048 |
+
+Twee paren wisselen van plaats. Safe-060 lag publiek 0,003 achter op Safe-PopW en ligt privé 0,003 voor. Ook Safe-PopW en RiskOn-RC9-10 keren om: publiek lag Safe 0,008 voor, privé ligt het 0,004 achter. De voorsprong van Track B op Safe-PopW kromp van 0,146 naar 0,037. Bij de twee v5-inzendingen bleef de volgorde gelijk. Safe-L2Lead blijft ook privé onderaan, zodat de L2-fout uit 12.2 geen artefact van de publieke splitsing is. Deze verschillen tonen geen oorzaak aan; zonder gepaarde uitkomsten per molecuul is hun onzekerheid niet te bepalen.
+
+**Omrekening voor lijnen zonder officiële score.** Op de vijf lijnen waarvan zowel set V als de private score bekend is, geldt privé $= 0{,}691 \cdot V - 0{,}047$ met $r = 0{,}944$; de omgerekende waarden wijken 0,002 tot 0,003 van de gemeten af. Dezelfde omrekening vanaf de publieke score werkt niet: binnen onze eigen lijn is $r = -0{,}36$. Publiek voorspelt privé daar dus niet, set V wel. Omgerekende cijfers worden als zodanig gemarkeerd en nooit als officiële score gepresenteerd.
 
 ## 12.2 Waarom de L2-prognose faalde
 
