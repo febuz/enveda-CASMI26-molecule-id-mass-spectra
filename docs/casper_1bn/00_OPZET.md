@@ -268,5 +268,12 @@ zijn dus voorlopig.
    commercieel mogen worden gebruikt, ongeacht de licentie op de code. Dat vraagt
    lezing van de wedstrijdregels en de externe-datathread (writeup 750330).
 
+**Kruistoets set V ↔ tanakaai24: voorbereid, niet uitgevoerd** (`docs/casper_1bn/repro/KRUISTOETS_SET_V.md`).
+Hun set is voor onze pijplijn niet schoon: 108 van hun 790 moleculen (13,7%) zitten in
+onze eigen externe bibliotheek, waarvan 107 van de 114 MassBank-2026.11-moleculen.
+Een eerlijke toets draait op de 682 overige. De volledige keten (`safe` heeft 14
+kernel-bronnen) opnieuw doorrekenen past niet in het rekenbudget; een toets per
+component is wel denkbaar maar toetst iets anders dan de privé-voorspelling.
+
 **Rekenwerk is het knelpunt.** Dit gaat niet op de laptop en node2 draait op load 45
 tot 55. Dit vraagt een expliciet besluit over rekenkracht.
