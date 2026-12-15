@@ -17,7 +17,8 @@ import latex_omml
 
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = ROOT / "hoofdstukken"
-OUTPUT = ROOT / "Molecuulidentificatie_CASMI2026_Conceptmonografie_2026-11-22_v19.docx"
+OUTPUT = ROOT / "CASPER_Molecuulidentificatie_CASMI2026_Monografie_2026-12-15_v77.docx"
+COVER_FIG = ROOT / "figuren" / "cover_trajectory.png"
 
 
 def chapter_key(path: Path) -> tuple[int, str]:
@@ -31,7 +32,8 @@ PARTS = [(1, 29, "Deel I", "Grondslagen: chemie, fysica en het probleem"),
          (59, 89, "Deel IV", "Theorie en verdieping"),
          (90, 99, "Deel V", "Vooruitblik, bronnen en verder onderzoek"),
          (100, 115, "Deel VI", "Causaliteit en technische procesuitwerking"),
-         (116, 139, "Deel VII", "Finalefase: modelontwikkeling, kalibratie van het klassement en notatie")]
+         (116, 139, "Deel VII", "Finalefase: modelontwikkeling, kalibratie van het klassement en notatie"),
+         (140, 149, "Deel VIII", "Slotfase: private uitslag, toetsing en verantwoording")]
 FRONT = ROOT / "voorwerk"
 
 
@@ -153,34 +155,37 @@ def configure_document(document: Document) -> None:
 
 
 def add_cover(document: Document, total_words: int) -> None:
-    for _ in range(6):
+    for _ in range(2):
         document.add_paragraph()
+    kicker = document.add_paragraph(); kicker.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = kicker.add_run("ENVEDA CASMI 2026  /  MONOGRAFIE"); r.font.size = Pt(9); r.bold = True; r.font.color.rgb = RGBColor(0x25, 0x7D, 0xE0)
     title = document.add_paragraph(style="Title")
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    title.add_run("Molecuulidentificatie uit tandemmassaspectra")
+    title.add_run("CASPER: a neural network for molecule identification from mass spectrometry")
     subtitle = document.add_paragraph(style="Subtitle")
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    subtitle.add_run("Een academische conceptmonografie over chemie, fysica, quantumrekenen, biologie en lerende systemen")
-    document.add_paragraph()
+    subtitle.add_run("Molecuulidentificatie uit tandemmassaspectra: een academische monografie over chemie, fysica, quantumrekenen, biologie en lerende systemen")
+    if COVER_FIG.exists():
+        fig = document.add_paragraph(); fig.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fig.add_run().add_picture(str(COVER_FIG), width=Cm(15.5))
+        cap = document.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        rc = cap.add_run("Alle 96 gescoorde inzendingen: publieke score (blauw) en private score (oranje) per inzending; ruiten zijn kopieen van openbare notebookstacks.")
+        rc.font.size = Pt(8.5); rc.italic = True
     author = document.add_paragraph()
     author.alignment = WD_ALIGN_PARAGRAPH.CENTER
     author.add_run("Edwin Hauwert\n").bold = True
-    author.add_run("CASMI 2026 onderzoeksprogramma")
-    document.add_paragraph()
-    metadata = document.add_table(rows=4, cols=2)
+    author.add_run("Kaggle: develuse  /  CASMI 2026 onderzoeksprogramma")
+    metadata = document.add_table(rows=2, cols=4)
     metadata.style = "Table Grid"
-    entries = [
-        ("Versie", "Conceptmonografie 30 (proefschriftopmaak)"),
-        ("Datum", date(2026, 11, 22).isoformat()),
-        ("Omvang", f"{total_words:,} woorden in deze versie".replace(",", ".")),
-        ("Status", "Onderzoek in uitvoering; resultaten en voorstellen zijn gescheiden"),
-    ]
-    for row, (label, value) in zip(metadata.rows, entries):
-        row.cells[0].text = label
-        row.cells[1].text = value
-        set_cell_shading(row.cells[0], "D9E2F3")
-        for paragraph in row.cells[0].paragraphs:
-            paragraph.runs[0].bold = True
+    tiles = [("0,340", "private MRR@25, telt"), ("4.832 / 7.425", "plaats, voorlopig"), ("102", "inzendingen"), (f"{total_words:,}".replace(",", "."), "woorden")]
+    for i, (value, label) in enumerate(tiles):
+        c0 = metadata.cell(0, i); c0.text = ""; rv = c0.paragraphs[0].add_run(value); rv.bold = True; rv.font.size = Pt(14)
+        c0.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER; set_cell_shading(c0, "EAF2FC")
+        c1 = metadata.cell(1, i); c1.text = ""; rl = c1.paragraphs[0].add_run(label); rl.font.size = Pt(8.5)
+        c1.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    status = document.add_paragraph(); status.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    rs = status.add_run("Versie 77, 15 december 2026, na de voorlopige private uitslag en na verwerking van de externe review van 15 december. Slothoofdstuk 141 bevat de uitslag, de toetsing en de verantwoording.")
+    rs.font.size = Pt(9)
     document.add_page_break()
 
 
@@ -360,7 +365,7 @@ def main() -> None:
     for path in statements:
         document.add_page_break()
         add_chapter(document, path)
-    document.core_properties.title = "Molecuulidentificatie uit tandemmassaspectra"
+    document.core_properties.title = "CASPER: a neural network for molecule identification from mass spectrometry"
     document.core_properties.author = "Edwin Hauwert"
     document.core_properties.subject = "CASMI 2026 conceptmonografie"
     document.save(OUTPUT)
