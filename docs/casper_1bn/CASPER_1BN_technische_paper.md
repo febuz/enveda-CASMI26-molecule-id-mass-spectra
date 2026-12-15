@@ -1,0 +1,697 @@
+# CASPER 1BN — technische paper
+
+*Formeel model, canoniek datamodel, statistiek van de evaluatie en architectuur.*
+*Status: 15 december 2026, ontwerpversie. Aanvulling op `00_OPZET.md` (verhalend deel,
+bronvermelding per team); dit deel is het formele fundament.*
+
+**Herkomst van elke bewering.** Elke alinea draagt een tag. **[M]** gemeten door dit team,
+met vindplaats. **[A]** afgeleid: wiskundig of rekenkundig volgt het uit [M] en uit de
+genoemde aannames; alle getallen staan in `repro/technische_getallen.py`. **[B]** bron:
+bewering van een ander team of auteur, met naam en topic-id (*ere wie ere toekomt*).
+**[V]** voorstel: ontwerpkeuze of hypothese zonder meting. Een [V] is geen resultaat.
+
+---
+
+## 0. Notatie
+
+| Symbool | Betekenis |
+|---|---|
+| $\Omega$ | ruimte van stoffen (kandidaat-identiteiten) |
+| $\mathcal{Y}$ | ruimte van metingen |
+| $y\in\mathcal Y$ | een query: de verzameling spectra $\{s_j\}$ van één molecuul met metadata |
+| $\kappa:\Omega\to\mathcal K$ | identiteitsfunctie (canonieke sleutel) |
+| $c\sim c' \iff \kappa(c)=\kappa(c')$ | gelijkwaardigheid onder $\kappa$ |
+| $k^{*}=\kappa(c^{*})$ | verborgen waarheid, als sleutel |
+| $\mathcal C(y)\subset\Omega$ | kandidatenpool van query $y$ |
+| $\ell=(k_1,\dots,k_K)$ | geordende lijst van $K$ verschillende sleutels, $K=25$ |
+| $r(\ell,k^{*})$ | positie van $k^{*}$ in $\ell$, of $\infty$ als afwezig |
+| $\rho(\ell,k^{*})=1/r$ | reciproke rang; $0$ als $r=\infty$ |
+| $\mathrm{MRR}@K=\mathbb E[\rho]$ | de wedstrijdmaat, gemiddeld over moleculen |
+| $H_n=\sum_{k=1}^n 1/k$ | harmonisch getal |
+
+---
+
+## 1. Probleemstelling
+
+### 1.1 Het inverse probleem met eindige kandidaatruimte  [A]
+
+Een query $y$ is een meting van een onbekende stof $c^{*}\in\Omega$ via een voorwaarts
+proces $y=F(c^{*})+\varepsilon$. Omdat $F$ niet inverteerbaar is (verschillende stoffen
+geven vrijwel dezelfde meting) wordt de inversie een **rangschikking** van een eindige
+pool. De pool volgt uit de massabeperking (§3.4):
+$$\mathcal C(y)=\{c\in\Omega:\ \exists h\in H(y),\ |m(c)-M_h(y)|\le \tau\,M_h(y)\},$$
+met $H(y)$ de adducthypothesen en $\tau$ een ppm-tolerantie. Gegeven een prior $\pi$ op
+$\Omega$ en een aannemelijkheid $L(y\mid c)$ is de posterior op sleutelniveau
+$$p(k\mid y)\ \propto \sum_{c\in\mathcal C(y):\,\kappa(c)=k}\pi(c)\,L(y\mid c).$$
+
+### 1.2 De maat werkt op het quotiënt  [A]
+
+De wedstrijd scoort op $\kappa_{\text{met}}$ (§2), niet op structuren. De ruimte waarop
+gerangschikt wordt is dus het quotiënt $\Omega/{\sim}$; twee stereo-isomeren of tautomeren
+van dezelfde stof zijn **hetzelfde antwoord** en nemen maar één plek in $\ell$ in. Dit is
+geen detail: het bepaalt de grootte van de rangschikkingsruimte (§2.4) en daarmee de
+nulverwachting (§5.1).
+
+### 1.3 Stelling 1: de MRR-optimale volgorde  [A]
+
+*Zij $w_1\ge w_2\ge\dots\ge w_K\ge0$ een niet-stijgend gewicht (voor MRR: $w_r=1/r$). Voor
+elke posterior $p$ wordt de verwachte reward $\sum_r w_r\,p(k_r)$ gemaximaliseerd door de
+sleutels naar dalende $p$ te ordenen.*
+
+*Bewijs.* De som is het inproduct van twee rijen, $w$ (niet-stijgend) en $(p(k_r))_r$. Dit
+is maximaal wanneer beide rijen gelijk geordend zijn (herschikkingsongelijkheid van
+Hardy–Littlewood–Pólya). $\square$
+
+**Gevolg.** Een MRR-optimale rangschikker is een *posterior-sorteerder*. Elke verbetering
+is een betere schatting $\hat p$ van $p$. Een truc die de volgorde wijzigt zonder $\hat p$
+te verbeteren is een gok op de miskalibratie van $\hat p$; §6 werkt dat uit.
+
+---
+
+## 2. Het canonieke datamodel `casmi-dm/1`  [M]
+
+De specificatie staat in `docs/DATAMODEL_V1_2026-12-07.md` (Claude, 7 december 2026,
+bouwend op Codex' fabriek, issue #120 en PR #121, en op `identities.py`). Hier wordt zij
+formeel gemaakt. **Dit is ons eigen canonieke model**; de overige hoofdstukken verwijzen
+ernaar.
+
+### 2.1 Sleutelfuncties
+
+Voor een structuur $x$ (moleculaire graaf, eventueel met stereo) zijn vier sleutels
+gedefinieerd, alle berekend met RDKit 2026.03.3 in één functie:
+
+| Sleutel | Definitie | Type |
+|---|---|---|
+| $\kappa_{\text{rep}}(x)$ | $\mathrm{sha256}$ van de canonieke isomerische SMILES | String(64) |
+| $\kappa_{\text{str}}(x)$ | volledige standaard-InChIKey (met stereoblok) | String(27) |
+| $\kappa_{14}(x)$ | $\kappa_{\text{str}}(x)[0{:}14]$, "ik14_std" | String(14) |
+| $\kappa_{\text{met}}(x)$ | $\mathrm{IK}(\mathrm{Taut}(\mathrm{Strip}(x)))[0{:}14]$ | String(14) |
+
+met $\mathrm{Strip}$ = `RemoveStereochemistry` en $\mathrm{Taut}$ = canonieke tautomeer
+(`TautomerEnumerator.Canonicalize`). **$\kappa_{\text{met}}$ is de eenheid van
+rangschikking, deduplicatie, labels en inzending.**
+
+### 2.2 Een rooster van gelijkwaardigheden  [A]
+
+Elke sleutel induceert een partitie van $\Omega$. De bedoelde verfijningsketen is
+$$\sim_{\text{rep}}\ \subseteq\ \sim_{\text{str}}\ \subseteq\ \sim_{14}\ \subseteq\ \sim_{\text{met}},$$
+waarbij de laatste twee inclusies **strikt** zijn (het model schrijft dit zo voor):
+
+| Relatie tussen twee structuren | Herkenbaar aan | Telt in de maat? |
+|---|---|---|
+| constitutioneel isomeer | zelfde formule, andere $\kappa_{\text{met}}$ | **ja** |
+| tautomeer | zelfde $\kappa_{\text{met}}$, andere $\kappa_{14}$ | nee |
+| stereo-isomeer | zelfde $\kappa_{14}$, andere $\kappa_{\text{str}}$ | nee |
+
+**Join-regel (formeel).** Omdat $\sim_{14}\subsetneq\sim_{\text{met}}$ geldt in het
+algemeen $\kappa_{14}\ne\kappa_{\text{met}}$. Een join tussen twee tabellen op
+verschillend sleutelniveau loopt daarom altijd via de structuurregistry als brug; nooit
+$\kappa_{14}=\kappa_{\text{met}}$ aannemen.
+
+**Gemeten gevolg.** De sleutelaudit D1 vond dat priors op $\kappa_{14}$ waren gebouwd maar
+met $\kappa_{\text{met}}$ werden opgezocht; aliaskandidaten kregen daardoor prior 0, met
+een aliasaandeel van **4,93 %** [M: `ASSET_PROVENANCE.md`, rij D1; de noemer staat in die
+audit en is hier niet herberekend].
+
+### 2.3 Wat "canoniek" hier wél en niet betekent  [A]
+
+$\kappa_{\text{met}}$ is een **operationele** gelijkwaardigheid: zij hangt af van het
+algoritme en de versie (`Taut` kapt het aantal tautomeren af en kent regels). Het is
+geen chemische waarheid. Drie eisen maken haar bruikbaar:
+
+1. **Determinisme en versiepin:** zelfde invoer en versie geeft dezelfde sleutel.
+2. **Idempotentie:** $\kappa(\mathrm{Taut}(\mathrm{Strip}(x)))=\kappa(x)$. Dit is een
+   [V]: te toetsen met een eigenschapstest op willekeurige SMILES-schrijfwijzen.
+3. **Representatie-invariantie:** $\kappa(x)$ hangt niet af van hoe $x$ is opgeschreven.
+
+Eis 1 is gemeten voor één onafhankelijke bron: alle 680 antwoordsleutels uit
+tanakaai24's set zijn met RDKit 2026.03.3 bit-exact te reproduceren [M: eigen run op
+node2, 15-12; set en sleutels van tanakaai24, topic 768115].
+
+### 2.4 Isomeerdruk  [A]
+
+Voor een hypothese $h$ met formule $f$ zij
+$$n_{\text{iso}}(h)=\bigl|\{\kappa_{\text{met}}(c):c\in\mathcal C(h),\ \mathrm{formula}(c)=f\}\bigr|,$$
+het aantal concurrerende constitutionele isomeren. Het model definieert dit als afgeleide
+view `isomer_pressure`. $n_{\text{iso}}$ is de moeilijkheidsmaat waarmee de
+nulverwachting (§5.1) en het plafond worden geijkt.
+
+### 2.5 Waarom de peel een filtratie is  [A]
+
+De inverse peel (L0–L7 in het datamodel) levert een dalende keten van poolen
+$\mathcal C_0\supseteq\mathcal C_1\supseteq\cdots\supseteq\mathcal C_5$. Met de recall per
+laag $r_i=\Pr(k^{*}\in\mathcal C_i\mid k^{*}\in\mathcal C_{i-1})$ geldt
+$$\mathrm{MRR}@K\ \le\ \mathrm{hit}@K\ \le\ \Pr(k^{*}\in\mathcal C_5)=\prod_i r_i,$$
+omdat $\rho\le1$ en laag L6 alleen de top-$K$ herordent. Het datamodel schrijft per laag
+een recallmeting voor (L3 moet exact $r=1$ geven, als controle op het samenvallen). Die
+tabel is **nog niet** gemeten voor de eindpijplijnen.
+
+---
+
+## 3. Logisch datamodel
+
+### 3.1 Entiteiten en sleutels  [M]
+
+Zeven relaties, elk met een vermelde sleutel (`key_level`) in het manifest:
+
+| Relatie | Primaire sleutel | Inhoud |
+|---|---|---|
+| T1 `structures` | (`source_id`,`source_sha256`,`source_row_id`) | structuurregistry; uniek op $\kappa_{\text{rep}}$ in de afgeleide index |
+| T2 `spectra` | `spectrum_row_id` | queryzijde: spectrum, adduct, precursor, instrument, collision energy |
+| T3 `query_hypotheses` | `hypothesis_id` = sha256(`query_id`,`adduct`,`precursor_mz`) | adducthypothese, neutrale massa |
+| T4 `query_candidates` | (`hypothesis_id`,$\kappa_{\text{met}}$) | kandidaatmatrix; kenmerken en scores |
+| T5 `labels` | `query_id` | alleen train en dev |
+| T6 `predictions` | `rankings`: (`run_id`,`query_id`,`rank`) | uitvoer van een run |
+| T7 `manifest` | (`dataset_ref`,`version`,`table`) | herkomst, hashes, softwareversies |
+
+```mermaid
+erDiagram
+    STRUCTURES ||--o{ QUERY_CANDIDATES : "metric_key"
+    SPECTRA }o--|| QUERY_HYPOTHESES : "query_id"
+    QUERY_HYPOTHESES ||--o{ QUERY_CANDIDATES : "hypothesis_id"
+    QUERY_CANDIDATES ||--o{ RANKINGS : "metric_key"
+    LABELS }o--|| SPECTRA : "query_id"
+    MANIFEST ||--o{ STRUCTURES : "describes"
+```
+
+### 3.2 Functionele afhankelijkheden  [A]
+
+Uit de definities volgt, voor één structuurrij:
+$$\kappa_{\text{rep}}\ \to\ \kappa_{\text{str}}\ \to\ \kappa_{14},\qquad \kappa_{\text{rep}}\ \to\ \kappa_{\text{met}},\qquad \kappa_{\text{rep}}\to(\text{formula},\,m),$$
+en **niet** omgekeerd: $\kappa_{\text{met}}\not\to\kappa_{\text{rep}}$ (één metriekidentiteit heeft vele
+representaties). Dat verklaart de kolom `representation_keys` (lijst) in T4. De
+afhankelijkheid $\kappa_{14}\to\kappa_{\text{met}}$ geldt **niet**, en dat is precies de
+bron van de aliasfout uit §2.2.
+
+### 3.3 Integriteitsvoorwaarden  [M]
+
+Het datamodel dwingt deze af; hier als formele zinnen.
+
+| # | Voorwaarde |
+|---|---|
+| C1 | $\forall q:\ 1\le|\ell_q|\le25\ \wedge\ \kappa_{\text{met}}$ verschillend binnen $\ell_q$ (K07 `well_formed`) |
+| C2 | Geen pad in de inferentie-afhankelijkheidsgraaf bereikt T5 (labels nooit in inferentie) |
+| C3 | DEV en TRAIN zijn disjunct per compound- en aliasgroep |
+| C4 | Elke join over twee sleutelniveaus gaat via T1 |
+| C5 | Elk adduct staat in de adducttabel, anders een **fout**, nooit een ±proton-terugval |
+| C6 | Lineage is monotoon: $\mathrm{tags}(\text{afgeleid})=\bigcup\mathrm{tags}(\text{invoer})$; een finale bevat hoogstens één `B` en één `S`; `R` nooit |
+| C7 | Twee machines met dezelfde invoer en code leveren per shard dezelfde sha256 |
+| C8 | Massavenster: $|m(c)-M_h|\le\tau M_h$ |
+
+C5 is uit een meting gekomen: twee van de tien test-adducten vielen terug op een
+±proton-aanname in de externe bibliotheek, en dat is gecorrigeerd [M: datamodel §3, T3].
+
+### 3.4 Hypotheselaag L0  [M]
+
+Met lading $z$ en adductverschuiving $\delta$ geldt
+$$M_h=|z|\cdot \mathrm{mz}_{\text{prec}}-\delta(\text{adduct}),$$
+met één adducttabel voor de hele pijplijn (tien wedstrijdspellingen):
+$\delta([M{+}H]^+)=+1{,}007276$, $[M{+}NH_4]^+$ $+18{,}033823$, $[M{-}H_2O{+}H]^+$ $-17{,}003289$,
+$[M{-}2H_2O{+}H]^+$ $-35{,}013854$, $[M{+}Na]^+$ $+22{,}989218$, $[M{+}K]^+$ $+38{,}963158$,
+$[M{-}H]^-$ $-1{,}007276$, $[M{-}H_2O{-}H]^-$ $-19{,}017841$, $[M{+}CH_2O_2{-}H]^-$ $+44{,}998201$,
+$[M{+}Cl]^-$ $+34{,}969402$ (in Da). De waarden wijken minder dan $3\cdot10^{-6}$ Da af van
+herberekening uit atoommassa's.
+
+---
+
+## 4. Fysiek datamodel
+
+### 4.1 De drie gemeten tabellen  [M]
+
+Schema's uitgelezen met pyarrow op node2, 15-12-2026.
+
+| Tabel | Rijen | Kolommen | Rijgroepen | Compressie | Grootte |
+|---|---:|---:|---:|---|---:|
+| `train.parquet` | 2.539.608 | 18 | 21 | ZSTD | 3.033 MB |
+| `test.parquet` (zichtbaar) | 1.213 | 12 | 1 | Snappy | 4,8 MB |
+| `extlib_v3.parquet` (eigen) | 294.257 | 19 | 2 | ZSTD | 100,5 MB |
+
+`train` en `test` delen tien kolommen (`ms2_mzs`, `ms2_normalized_intensities`,
+`base_peak_intensity`, `adduct`, `ionization_mode`, `instrument_type`, `precursor_mz`,
+`collision_energy_ev`, `collision_energy_orig`, `collision_energy_orig_units`). `test`
+voegt de twee handles `molecule_id` en `spectrum_id` toe (12 in totaal); `train` heeft die
+niet en voegt acht kolommen toe (18 in totaal): `ingest_lib`, `normalized_smiles`,
+`inchikey`, `inchikey14`, `molecular_formula`, `adduct_orig`, `precursor_error_ppm`,
+`num_peaks`. Types: piekarrays als `list<double>`; in `extlib_v3` als `large_list<float>`
+(float32).
+
+### 4.2 Statistiek van `train.parquet`  [M]
+
+| Grootheid | Waarde |
+|---|---:|
+| spectra | 2.539.608 |
+| unieke $\kappa_{14}$ | 275.810 |
+| spectra per $\kappa_{14}$ | gemiddeld 9,21; mediaan 6; p90 14; max 1.468 |
+| moleculen met één spectrum | 6,2 % |
+| pieken per spectrum | gemiddeld 158,2; mediaan 42; p95 628; max 73.318 |
+| totaal aantal pieken | $4{,}018\cdot10^{8}$ |
+| som van $\min(\text{pieken},100)$ | $1{,}326\cdot10^{8}$ (33,0 % van de piekrecords) |
+| instrument | timsTOF 1.154.969 (45,5 %), Orbitrap 745.562, QTOF 125.936, LC-ESI-QTOF 104.482, ESI-QFT 77.342 |
+| polariteit | positief 1.899.640 (74,8 %), negatief 639.968 |
+| gecomprimeerd | 7,55 B per piek (ruw 16 B als twee float64) |
+
+**Waarnemingen.**
+
+- De piekverdeling is zwaar-staartig (gemiddelde 158 tegen mediaan 42): een harde afkap
+  op een vast aantal pieken is een modelkeuze met een kostprijs, geen formaliteit. Een
+  afkap op 100 behoudt een derde van de piekrecords; het intensiteitsaandeel dat dat
+  vertegenwoordigt is **niet** gemeten.
+- De tabel is gedenormaliseerd: structuurkolommen staan op elke spectrumrij, gemiddeld
+  9,21 keer per structuur. `casmi-dm/1` splitst dat in T1 (per structuur) en T2 (per
+  spectrum).
+- **Instrumentvocabulaire is niet gecontroleerd**: `QTOF` naast `LC-ESI-QTOF` in train;
+  `unknown` (406) naast `Unknown` (10) in tanakaai24's set [M: eigen uitlezing]. Zonder
+  gecontroleerde klassen is "instrument" geen betrouwbare kenmerk.
+- Het patroon **genormaliseerd naast origineel** komt al voor (`adduct`/`adduct_orig`,
+  `collision_energy_ev`/`collision_energy_orig`/`_units`). Dit wordt een regel (§7.4).
+
+### 4.3 Precisie van de piekpositie  [A]
+
+float32 heeft een relatieve precisie van $2^{-24}\approx0{,}060$ ppm (afrondingsfout
+hoogstens de helft: $0{,}030$ ppm). Bij massatoleranties van 5–10 ppm is dat verwaarloosbaar:
+de float32-opslag in `extlib_v3` verliest geen informatie die de maat gebruikt.
+
+### 4.4 Indexgrootte en venster  [A]
+
+Voor een kandidaatindex van $N=90{,}4\cdot10^{6}$ structuren (de schaal van Ali en Elias,
+104e plaats [B: aliozanmemetoglu, topic 768094]):
+
+| Onderdeel | Grootte |
+|---|---:|
+| sleutels (14 B $\kappa_{\text{met}}$ + 8 B massa + 32 B $\kappa_{\text{rep}}$) | 4,9 GB |
+| structuurembeddings fp16, $d=256$ | 46,3 GB |
+| idem, $d=512$ | 92,6 GB |
+| idem, $d=1024$ | 185,1 GB |
+
+Het vooraf berekenen van embeddings voor de héle index (laag L4) is dus bij $d\ge256$
+groter dan de beschikbare schijf op node2 (12 GB vrij op 15-12). Het is alleen
+haalbaar voor een voorgeselecteerd massavenster. Een binaire zoekactie op de gesorteerde
+massakolom kost $\log_2 N=26{,}4$ vergelijkingen. Bij **aanname van een uniforme
+massadichtheid** over 140–1300 Da bevat een venster van $\pm10$ ppm rond 350 Da
+ongeveer 546 kandidaten (273 bij $\pm5$ ppm; 1.247 rond 800 Da bij $\pm10$ ppm). De
+werkelijke dichtheid is niet uniform; dit is een grootteorde, geen meting.
+
+---
+
+## 5. Statistiek van de evaluatie
+
+### 5.1 Nulverwachting  [A]
+
+Rangschikt men de $n$ sleutels van een pool uniform willekeurig en is de waarheid aanwezig,
+dan is
+$$\mathbb E[\rho]=\frac1n\sum_{r=1}^{n}\frac1r=\frac{H_n}{n}.$$
+Dit is de MRR van de *nulrangschikker* en geen universele drempel:
+
+| $n$ | 10 | 25 | 50 | 250 |
+|---|---:|---:|---:|---:|
+| $H_n/n$ | 0,2929 | 0,1526 | 0,0900 | 0,0244 |
+
+Algemener: is de posterior uniform over $n_{\text{eff}}=\exp H(p(\cdot\mid y))$ sleutels,
+dan is de verwachte MRR $H_{n_{\text{eff}}}/n_{\text{eff}}$. Een vaste drempel van 0,100 is
+dus alleen juist voor $n\approx43$ ($H_{43}/43=0{,}1012$, $H_{44}/44=0{,}0994$).
+
+### 5.2 Eindige waarden  [A]
+
+$\rho\in\{1,\tfrac12,\tfrac13,\dots,\tfrac1{25},0\}$. Per molecuul is de waarde dus
+*discreet* en er bestaat **geen** molecuul met $\rho\in(\tfrac12,1)$: elke $\rho>\tfrac12$
+is gelijk aan 1. Een histogramklasse over $(0{,}5;\,1)$ moet structureel leeg zijn; dat
+is een gratis sluitingscontrole op een tabel.
+
+### 5.3 Schatter en standaardfout  [M/A]
+
+Met $s$ de standaardafwijking van $\rho$ over moleculen is $\mathrm{SE}(\widehat{\mathrm{MRR}})=s/\sqrt n$.
+Uit tanakaai24's 790 moleculen en 16 varianten volgt $s\in[0{,}407;\,0{,}437]$,
+gemiddeld $0{,}424$ [M: eigen berekening uit hun `ranks.csv`; niet-timsTOF, dus een
+benadering voor de test].
+
+| $n$ | 124 (publiek) | 276 (privé) | 400 | 680 | 790 |
+|---|---:|---:|---:|---:|---:|
+| $\mathrm{SE}$ | 0,0381 | 0,0255 | 0,0212 | 0,0163 | 0,0151 |
+
+Dit sluit aan bij de schatting van chronoscop (18e) van ongeveer 0,04 op 124 moleculen
+[B: chronoscop, topic 768144], onafhankelijk verkregen.
+
+### 5.4 Gepaarde verschillen en kleinste detecteerbare effect  [M/A]
+
+Twee varianten op dezelfde moleculen zijn gecorreleerd; het verschil heeft een kleinere
+spreiding. Uit hun zeven gedocumenteerde stappen is gemiddeld $\mathrm{SD}_d=0{,}111$
+(bereik $0{,}072$–$0{,}144$). Het kleinste verschil dat met 80 % kracht en tweezijdig
+$\alpha=0{,}05$ detecteerbaar is:
+$$\mathrm{MDD}=(1{,}96+0{,}84)\,\frac{\mathrm{SD}_d}{\sqrt n}.$$
+
+| $n$ | 124 | 276 | 680 | 790 |
+|---|---:|---:|---:|---:|
+| MDD | 0,0280 | 0,0188 | 0,0120 | 0,0111 |
+
+**Gevolg voor ons, onder een aanname.** Onze vijf dj_slag-eindinzendingen hebben
+privé-scores van 0,329 tot 0,340: een spreiding van 0,011, kleiner dan de MDD van 0,0188
+op 276 privé-moleculen. Dat geldt **alleen als** de gepaarde spreiding van onze paren
+vergelijkbaar is met de 0,111 van tanakaai24's stappen. Dat is niet gemeten: de
+rangen per privé-molecuul van onze inzendingen zijn niet beschikbaar. Voor bijna
+identieke varianten, die maar op enkele moleculen verschillen, kan $\mathrm{SD}_d$ veel
+kleiner zijn en de MDD ook. Wat vaststaat: de spreiding van 0,011 is niet groter dan
+tweemaal de ruis van één score ($2\times0{,}0255$), dus de volgorde is **niet zonder
+gepaarde gegevens te beoordelen**.
+
+### 5.5 Selectie op de publieke ranglijst: de vloek van de winnaar  [A]
+
+Zij $\hat\theta_k=\theta_k+\varepsilon_k$, $\varepsilon_k\sim\mathcal N(0,\sigma_p^2)$, de publieke
+score van inzending $k$ met werkelijke kwaliteit $\theta_k$. Wie de beste van $K$ kiest,
+krijgt een verwachte opwaartse bias
+$$B(K)=\sigma_p\,\mathbb E[Z_{(K)}],\qquad Z_{(K)}=\max_{k\le K}Z_k,\ Z_k\sim\mathcal N(0,1).$$
+Numerieke integratie met $\sigma_p=0{,}0381$:
+
+| $K$ | 7 | 16 | 101 | 1.000 | 262.000 |
+|---|---:|---:|---:|---:|---:|
+| $\mathbb E[Z_{(K)}]$ | 1,352 | 1,766 | 2,511 | 3,241 | 4,590 |
+| $B(K)$ | +0,052 | +0,067 | +0,096 | +0,124 | +0,175 |
+
+**Lezing, met voorbehoud.** Onze eigen 101 inzendingen kunnen, bij gelijke kwaliteit en
+onafhankelijke ruis, ongeveer $+0{,}10$ winst door selectie vertonen; correlatie tussen
+inzendingen verkleint dat, dus het is een bovengrens onder die aanname. Voor
+een stack die door een hele gemeenschap op de publieke ranglijst is bijgeslepen is de
+relevante $K$ van de orde van het totaal aantal inzendingen (meer dan 262.000 volgens
+wuliaokaola [B: topic 768161]). De bias $+0{,}175$ ligt dichtbij het waargenomen verschil
+van **0,167** tussen publiek 0,531 en privé 0,364 voor onze reproductie van die stack
+[M: Kaggle-uitlezing 15-12]. Dit is een **overeenstemming in grootteorde, geen toets**: de
+aanname van onafhankelijke, even goede inzendingen is onhoudbaar, en het privé-verschil
+bevat ook verdelingsverschuiving. Het laat wel zien dat de waargenomen val wiskundig
+niet verbazingwekkend is.
+
+### 5.6 Rangcorrelatie tussen lokaal, publiek en privé  [A]
+
+De exacte permutatieverdeling van Spearman's $\rho$ (geen gelijke rangen) geeft de
+kritieke waarden voor tweezijdig $\alpha=0{,}05$:
+
+| $n$ | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|
+| $\lvert\rho\rvert\ge$ | 1,000 | 0,886 | 0,786 | 0,738 |
+| exacte $p$ | 0,0167 | 0,0333 | 0,0480 | 0,0458 |
+
+Met vijf varianten is alleen een perfecte rangschikking significant. De twee
+kwantitatieve waarnemingen:
+
+| Bron | $n$ | lokaal↔privé | publiek↔privé | Statistiek en status |
+|---|---:|---:|---:|---|
+| tanakaai24 (63e) | 16 | $+0{,}962$ | $-0{,}572$ | Spearman; [M] nagerekend uit hun tabellen; lokaal↔publiek $-0{,}494$ |
+| dit team, set V | 5 | $+0{,}944$ | $-0{,}36$ | **Pearson** $r$; [M] eigen; zie hieronder |
+
+Voor Pearson met $n=5$ (df $=3$) is $|r|\ge0{,}878$ de kritieke waarde en geeft
+$r=0{,}944$ een tweezijdige $p\approx0{,}016$. Dat is een andere statistiek dan Spearman
+hierboven; de twee rijen zijn dus niet direct vergelijkbaar. De vijf punten zijn
+varianten van één lijn, dus de $p$-waarde veronderstelt onafhankelijkheid die er niet
+is. Hetzelfde geldt voor tanakaai24's zestien: een naïeve $p$-waarde is te optimistisch.
+
+---
+
+## 6. Rangschikkingstheorie: vergrendelingen en marges
+
+### 6.1 Stelling 2: gevoeligheid per positie  [A]
+
+*Staan de sleutels $a$ en $b$ op de buurposities $r$ en $r+1$, dan is het verschil in
+verwachte reward tussen de ordening $(a,b)$ en $(b,a)$ gelijk aan*
+$$\Delta_r=\frac{p_a-p_b}{r(r+1)}.$$
+
+*Bewijs.* $(p_a/r+p_b/(r+1))-(p_b/r+p_a/(r+1))=(p_a-p_b)\bigl(\tfrac1r-\tfrac1{r+1}\bigr)$. $\square$
+
+Het gewicht $1/(r(r+1))$ is $0{,}5$ op $r=1$, $0{,}167$ op $r=2$, $0{,}033$ op $r=5$ en
+$0{,}0017$ op $r=24$. **Een verwisseling aan de top (rang 1 en 2) weegt dus drie keer zoveel als
+op rang 2 en 3, en vijftien keer zoveel als op rang 5 en 6.** Dat verklaart waarom
+"swap"- en "lock"-technieken zich op rang 1 richten, en waarom zij zo gevoelig zijn voor
+ruis in $\hat p$.
+
+Voor de publieke maat: één molecuul dat van mis naar rang 1 gaat verandert de score met
+$1/124=0{,}00806$; van rang 2 naar 1 met $0{,}00403$.
+
+### 6.2 Stelling 3: een marge is krimp (empirische Bayes)  [A]
+
+Zij $a$ de zittende op rang 1 en $b$ een uitdager. Zij $d=p_b-p_a$ het werkelijke
+voordeel van de uitdager, geschat door $\hat d=d+\eta$, $\eta\sim\mathcal N(0,\sigma^2)$, met
+prior $d\sim\mathcal N(\mu,\tau^2)$ en $\mu<0$ (de zittende is gemiddeld beter). Een regel
+*"wissel als $\hat d>\delta$"* heeft verwachte winst
+$$G(\delta)=\tfrac12\,\mathbb E\!\bigl[d\cdot\mathbf 1\{\hat d>\delta\}\bigr].$$
+Omdat $\mathbb E[d\mid\hat d]=\mu+\lambda(\hat d-\mu)$ met $\lambda=\tau^2/(\tau^2+\sigma^2)$, is
+$G'(\delta)\propto-\mathbb E[d\mid\hat d=\delta]\,f(\delta)$, dus $G$ is maximaal bij
+$$\delta^{*}=|\mu|\,\frac{\sigma^2}{\tau^2}.$$
+
+**Betekenis.** (i) Een vaste marge $\delta>0$ is *rationeel* wanneer de zittende gemiddeld
+beter is en de schatter ruis bevat: de optimale marge groeit met de ruis $\sigma^2$ en
+krimpt met de spreiding $\tau^2$ van de werkelijke voordelen. (ii) Een volledige
+vergrendeling ($\delta=\infty$) is optimaal alleen als $\lambda\to0$. (iii) De marge is
+een **geschatte** grootheid: $\mu,\tau^2,\sigma^2$ moeten uit data komen. Afstellen op
+124 publieke moleculen (SE 0,038 tegenover effecten van 0,003–0,01) kan dat niet, en wie
+veel marges probeert, betaalt de vloek van §5.5.
+
+**Een correctie op ons eigen verhaal.** In `00_OPZET.md` stond dat de zes technieken
+die de winnaar wegliet "publieke score kopen door de trainingsverdeling te exploiteren".
+Dat is **onze interpretatie**, niet wat de winnaar schrijft. Hij noemt de technieken als
+weggelaten en beschrijft het stapelen van honderden marginale wijzigingen, geselecteerd
+op publieke score, als zijn vermoeden over de concurrentie [B: MarvinTMB, topic 768119]. De
+wiskunde hierboven onderbouwt een *voorzichtiger* uitspraak: vergrendelingen en marges zijn
+niet fout, maar hun parameters zijn niet te schatten uit een publieke set van 124
+moleculen.
+
+### 6.3 De placebotoets  [B/A]
+
+chronoscop (18e) gebruikt *shuffled-spectra placebos* als vast onderdeel van de
+validatie [B: topic 768144]. Formeel: onder $H_0$ (spectra willekeurig aan moleculen
+toegewezen) is $\mathbb E[\rho]=\overline{H_n/n}$ gemiddeld over de poolgroottes. Een
+model met $\widehat{\mathrm{MRR}}-\mu_0\gg\mathrm{SE}_0$ heeft echt signaal. Een model dat
+na permutatie nog ver boven $\mu_0$ scoort, leest iets anders dan de spectra (prior,
+populariteit, bibliotheeklidmaatschap).
+
+---
+
+## 7. Multi-evidentie en generalisatie naar andere technieken
+
+### 7.1 Eén formeel kader  [A]
+
+Voor techniek $\tau$ zij $F_\tau:\Omega_\tau\to\mathcal Y_\tau$ het voorwaartse model en
+$L_\tau(y_\tau\mid c)$ de aannemelijkheid. Onder **voorwaardelijke onafhankelijkheid van de
+technieken gegeven de stof** is de posterior van de combinatie
+$$\log p(c\mid y_1,\dots,y_M)=\log\pi(c)+\sum_{m=1}^{M}\log L_m(y_m\mid c)+\text{const}.$$
+De informatiewinst van een extra techniek is, door de kettingregel,
+$$I(C;Y_1,Y_2)=I(C;Y_1)+I(C;Y_2\mid Y_1)\ \ge\ I(C;Y_1),$$
+met gelijkheid precies als $Y_2$ niets toevoegt gegeven $Y_1$. De onafhankelijkheidsaanname
+is **onjuist** wanneer technieken dezelfde matrix of monstervoorbereiding
+delen (matrixeffecten gaan in beide mee). Dan moet de fusie een geleerde afhankelijkheid
+bevatten, bijvoorbeeld een koppelfunctie, en de som boven is een bovengrens op de
+winst.
+
+### 7.2 Per techniek  [A]
+
+| Techniek | Meetmodel | Kandidaatruimte | Identiteitssleutel (voorstel [V]) |
+|---|---|---|---|
+| **MS/MS** (basis) | pieklijst $\{(m_i,I_i)\}$; $L\propto\exp(\beta\,\mathrm{sim}(y,F(c)))$ | structuren in een massavenster | $\kappa_{\text{met}}$ |
+| **XRF** | lijnintensiteiten $I_j$ per element; $w\in\Delta^{J}$ (massafracties) | samenstellingen en fasen | $\kappa_{\text{comp}}$: hash van (elementenverzameling, $w$ op resolutie $\delta$) |
+| **ICP-OES** | $c_j=(I_j-b_j)/a_j$; $\mathrm{LOD}=3\sigma_b/a$, $\mathrm{LOQ}=10\sigma_b/a$ | concentratievectoren | $\kappa_{\text{comp}}$ plus massabalans |
+| **UV-VIS / VIS** | $A(\lambda)=l\sum_k\varepsilon_k(\lambda)c_k+e(\lambda)$ (Lambert–Beer) | soorten met bekende $\varepsilon_k$ | $\kappa_{\text{spec}}$: (formule, lading, oxidatietoestand) |
+| **IR / Raman** | $A(\nu)=\sum_b h_b\,\mathcal L(\nu;\nu_b,\gamma_b)$ | substructuren, dan structuren | $\kappa_{\text{met}}$ via substructuurfilter |
+| **pH / potentiometrie** | speciatiefracties $\alpha_i(\mathrm{pH})$ | protonatietoestanden | $\kappa_{\text{spec}}$ met protonatietelling |
+
+**Uitwerking per techniek.**
+
+*UV-VIS.* Met $E=[\varepsilon_k(\lambda_i)]$ is de schatting van de concentraties
+$\hat c=\arg\min_{c\ge0}\lVert A-lEc\rVert_2^2$ (niet-negatieve kleinste kwadraten); de
+identificeerbaarheid wordt begrensd door de rang en het conditiegetal van $E$. Zijn twee
+soorten spectraal bijna dezelfde kolommen, dan is het conditiegetal groot en is de
+schatting onbepaald, precies zoals twee constitutionele isomeren met gelijke
+fragmentatie.
+
+*pH.* Voor een tweewaardig zuur $\mathrm{H_2A}$ met $[\mathrm H^+]=h$ en
+$D=h^2+K_1h+K_1K_2$ zijn de fracties
+$\alpha_0=h^2/D,\ \alpha_1=K_1h/D,\ \alpha_2=K_1K_2/D$, met $\sum\alpha_i=1$. Een soort met
+$\alpha_i(\mathrm{pH})<\epsilon$ valt als kandidaat af; dat is een harde
+randvoorwaarde in de prior, geen kenmerk dat geleerd hoeft te worden.
+
+*XRF en ICP-OES.* Beide leveren elementen, geen bindingen. De sterkste randvoorwaarde is
+**massabalans**: voor een volledig geanalyseerd monster geldt
+$\sum_j w_j=1\pm\delta$ (als oxiden voor slak), en elke kandidaatfase moet daar binnen
+passen. Dit is het analogon van het massavenster in laag L1.
+
+*IR.* Bandposities leveren *substructuren*; dat is dezelfde rol als de fragmenten bij
+MS/MS. De stap van substructuur naar structuur is een filter op de kandidaatpool.
+
+### 7.3 Het MS/MS-ankerpunt blijft het enige gemeten punt  [M]
+
+Alles in §7.1–7.2 is een **[V]** behalve het MS/MS-geval. Er is geen enkele meting van
+CASPER op XRF, ICP-OES, UV-VIS, IR of pH. De formeel zuivere stap is bewezen
+(Stelling 1 geldt voor elk quotiënt); de empirische bewering dat de architectuur
+overdraagt, niet.
+
+*Twee instrumentfeiten.* De Bruker Impact II is een UHR-QTOF-massaspectrometer en
+geen ICP-OES; voor ICP-OES gaat het om een Agilent 5800, PerkinElmer Avio of Thermo iCAP.
+De Hitachi X-MET8000 van dit team is een XRF-instrument en daarmee de eerste techniek
+waarop §7.2 met eigen metingen te toetsen is.
+
+### 7.4 Voorstel: `casmi-dm/2`, een techniekonafhankelijk canoniek model  [V]
+
+Kernidee: **scheid wat de meting is van wat de kandidaat is**, en geef elk een eigen
+identiteitsfunctie.
+
+| Entiteit | Velden (kern) |
+|---|---|
+| `Sample` | `sample_id`, matrix, voorbereiding, herkomst |
+| `Acquisition` | `acq_id`, `sample_id`, techniek $\tau$, `instrument_id`, parameters |
+| `Signal` | `sig_id`, `acq_id`, assen (naam, eenheid, array), waarden, **onzekerheid** |
+| `Hypothesis` | `hyp_id`, `acq_id`, context (adduct, lading, pH, oxidatietoestand) |
+| `Candidate` | `cand_id`, type $\in\{$molecuul, samenstelling, fase, soort$\}$, representatie, sleutels |
+| `Ranking` | `run_id`, `hyp_id`, rang, sleutel, score, `claim_level` |
+| `Manifest` | zoals in `casmi-dm/1` |
+
+Vier regels, afgeleid van wat in `casmi-dm/1` werkte of ontbrak:
+
+- **P1 Genormaliseerd naast origineel.** Elk genormaliseerd veld heeft een `_orig`-schaduw
+  (zoals `adduct`/`adduct_orig` al bestaat), zodat normalisatie omkeerbaar en toetsbaar is.
+- **P2 Gecontroleerd vocabulaire.** `instrument_type` wordt een klasse uit een vaste lijst
+  met alias-tabel; de waargenomen `QTOF`/`LC-ESI-QTOF` en `unknown`/`Unknown`
+  verdwijnen dan als bron van ruis (§4.2).
+- **P3 Eenheden in SI met onzekerheid.** Elke $\mathrm{Signal}$-as draagt eenheid en
+  onzekerheid; piekposities in ppm-eenheid zijn dan een afgeleide.
+- **P4 Eén identiteitsfunctie per kandidaattype**, met dezelfde drie eisen als §2.3
+  (determinisme, idempotentie, representatie-invariantie) en een versiepin.
+
+`claim_level` generaliseert van $\{\kappa_{\text{met}},\text{formule},\text{klasse}\}$ naar
+een geordend verband per type, bijvoorbeeld voor XRF
+$\{\text{fase}\prec\text{samenstelling}\prec\text{elementenverzameling}\}$.
+
+---
+
+## 8. Architectuur van CASPER 1BN  [V]
+
+Alles in dit hoofdstuk is een ontwerpvoorstel met rekenkundige consequenties. Er is geen
+model van deze grootte getraind.
+
+### 8.1 Parameterbudget  [A]
+
+Een transformerlaag met feed-forwardfactor 4 heeft $4d^2$ (aandacht) $+\,8d^2$ (MLP)
+$=12d^2$ parameters, dus $P\approx12\,L\,d^2$. Een voorstel dat optelt tot ongeveer één miljard:
+
+| Onderdeel | $L$ | $d$ | Parameters |
+|---|---:|---:|---:|
+| spectrumtoren $E_s$ (pieken als verzameling) | 12 | 1280 | 235,9 M |
+| kandidaattoren $E_c$ (structuur en formule) | 12 | 1280 | 235,9 M |
+| lijstranker $R$ (aandacht over kandidaten) | 16 | 1536 | 453,0 M |
+| embeddings en koppen (aanname) | | | 75,0 M |
+| **totaal** | | | **1,000 B** |
+
+De drieledige opzet is niet nieuw: de spectrum- en structuurtoren volgen de round-trip
+encoder van Kamil Machalica (6e) [B: topic 768179], en de lijstranker met aandacht tussen
+kandidaten volgt de paarsgewijze structuurgelijkenis van bamps53 (3e) [B: topic
+768212]. Nieuw is alleen de schaal en de keuze van het canonieke datamodel eronder.
+
+### 8.2 Doelfuncties  [A/B]
+
+*Contrastief (spectrum-structuur).* Met $s(x,y)$ de cosinus van de embeddings en
+temperatuur $\tau$:
+$$\mathcal L_{\text{NCE}}=-\log\frac{\exp(s(x,y^+)/\tau)}{\sum_{y\in\mathcal N\cup\{y^+\}}\exp(s(x,y)/\tau)}.$$
+Machalica kiest per positief voorbeeld 16 nabije isomeren, 8 structuren met dezelfde
+formule en 8 massatreffers binnen 10 ppm [B: topic 768179]. In de taal van §2 zijn dat
+precies negatieven met hoge isomeerdruk $n_{\text{iso}}$.
+
+*Lijst (ranker).* Omdat MRR niet differentieerbaar is, een zachte rang
+$\tilde r(c^{*})=1+\sum_{c\ne c^{*}}\sigma\bigl((s_c-s_{c^{*}})/T\bigr)$ en verlies $\mathcal L=\log\tilde r$ of,
+eenvoudiger, de listwise softmax-kruisentropie $-\log\mathrm{softmax}(s)_{c^{*}}$, die een
+eigenlijke scoringsregel is (de log-score): haar optimum is de ware posterior. Stelling 1
+zegt dat sorteren op die posterior MRR-optimaal is.
+
+### 8.3 Gegevensbehoefte  [A]
+
+De rekenoptimale vuistregel $D\approx20P$ tokens (Hoffmann et al., 2022; **niet
+gevalideerd voor dit domein**) vraagt $2{,}0\cdot10^{10}$ tokens voor $P=1\,\mathrm B$.
+
+| Gegevensbron (tokens = pieken) | Aantal | Tekort |
+|---|---:|---:|
+| `train.parquet`, alle pieken | $4{,}02\cdot10^{8}$ | 49,8× |
+| idem, hoogstens 100 pieken | $1{,}33\cdot10^{8}$ | 150,8× |
+| 2,54 M spectra × 100 (Machalica) | $2{,}54\cdot10^{8}$ | 78,7× |
+
+**Gevolg.** Een model van deze grootte is, op de huidige gegevens, 50 tot 150 keer
+gegevensarm. Twee uitwegen, beide [V]: (a) **gesimuleerde spectra** uit een voorwaarts
+model, zoals wuliaokaola (2e) deed met GLACIER hertraind op echte spectra [B: topic
+768161] en Machalica met synthetische spectra [B: topic 768179]; (b) **voorafgaand
+trainen over meerdere technieken**, wat precies de reden is dat §7.4 een gedeeld model
+nodig heeft. Er is geen meting die zegt dat het werkt.
+
+### 8.4 Rekenkosten  [A]
+
+Zonder vooraf berekende embeddings kost één query bij 250 kandidaten van ongeveer 50
+tokens en $2P_c=2\cdot235{,}9\cdot10^6$ FLOP per token ruwweg
+$250\cdot50\cdot4{,}72\cdot10^{8}\approx5{,}9$ TFLOP. Dat is binnen bereik van een enkele GPU
+voor 400 queries, maar niet voor de 90 M-index zonder voorselectie (§4.4).
+
+### 8.5 Ontwerpbeperkingen  [V]
+
+Uit §5 en §6 volgt wat het ontwerp moet afdwingen, niet per regel maar structureel:
+
+1. **Geen kenmerk dat een functie is van lidmaatschap van de trainingsverzameling** in
+   het rangschikkingspad. Toets: de placebotoets van §6.3.
+2. **Marges en vergrendelingen alleen met geleerde parameters** op een holdout die geen
+   scorer heeft gezien, zoals ianchute (79e) deed [B: topic 768083].
+3. **Eén selectiecriterium:** de lekvrije lokale CV; de publieke score alleen als veto
+   [B: chronoscop, topic 768144].
+
+---
+
+## 9. Validatieprotocol en de lopende kruistoets
+
+### 9.1 Lekvrije CV  [B]
+
+bamps53 (3e) beschrijft strikte 2D-structuurisolatie (elke overlappende InChIKey14 en
+tautomeer uit alle bovenstroomse modellen verwijderd), een driedelige samengestelde CV,
+vooraf vastgelegde poorten en een feature-shuffle-controle binnen het molecuul, onder
+100-voudige geneste scaffold-CV [B: topic 768212]. In termen van §2 is dat: groepeer op
+$\kappa_{\text{met}}$ en scaffold, nooit op spectrum.
+
+### 9.2 Onze kruistoets  [M, lopend]
+
+Vraag: rangschikt tanakaai24's lokale set onze eigen eindinzendingen zoals de privé-uitslag?
+Opzet vastgelegd vóór enige run (15:01Z, `PREREG_KRUISTOETS_20261215.md`): zeven
+inzendingen, 680 schone moleculen (108 verwijderd wegens overlap met onze eigen bibliotheek,
+2 zonder ondersteund adduct), beslisregel $\rho\ge0{,}786$.
+
+**Lekkaart [M].** Overlap tussen hun 790 antwoorden en `train.parquet`: 0. Met onze
+`extlib-v3` (MassBank 2026.11, GNPS-multiplex, MSnLib): **108 van 790 (13,7 %)**, waarvan
+107 van de 114 MassBank-moleculen. Dit is een ondergrens (alleen exacte sleutelgelijkheid;
+tautomeerverschillen kunnen overlap missen).
+
+**Vermogen [A].** Met zeven varianten is $|\rho|\ge0{,}786$ vereist (§5.6). Vijf van onze
+zeven liggen binnen 0,011 van elkaar (0,329–0,340). Of dat onder de detecteerbaarheidsgrens
+valt hangt af van een niet gemeten gepaarde spreiding (§5.4). **De toets heeft daarom
+waarschijnlijk beperkt onderscheidend vermogen, en de uitkomst kan vooral iets zeggen via
+de twee uitschieters** (V39cz 0,318 en de externe reproductie TB531 0,364). Dit is vooraf
+opgeschreven in de preregistratie.
+
+**Status.** Vijf kernels draaien; er is geen enkel resultaat. Alle uitkomsten, ook
+tegenvallers, worden gerapporteerd.
+
+---
+
+## 10. Wat gemeten, afgeleid, bron en voorstel is
+
+| Hoofdstuk | Hoofdzakelijk | Opmerking |
+|---|---|---|
+| 1 Probleemstelling | [A] | Stelling 1 is bewezen; $\mathcal C(y)$ is een definitie |
+| 2 `casmi-dm/1` | [M] | bestaand ontwerp (7-12); idempotentie en 4,93 % zijn open of niet herberekend |
+| 3 Logisch model | [M]/[A] | constraints staan in het ontwerp; afhankelijkheden afgeleid |
+| 4 Fysiek model | [M]/[A] | schema's en tellingen gemeten; indexgrootte afgeleid, uniforme dichtheid aangenomen |
+| 5 Statistiek | [A] met [M]-invoer | $s$ uit hun niet-timsTOF set; $K$-onafhankelijkheid onhoudbaar |
+| 6 Rangschikking | [A] | Stellingen 2–3 bewezen; de correctie op `00_OPZET.md` is een eigen herziening |
+| 7 Multi-evidentie | [V] | alleen het MS/MS-geval is gemeten |
+| 8 Architectuur | [V] | geen model getraind; parameters en tekorten rekenkundig |
+| 9 Validatie | [B]/[M] | kruistoets loopt, geen resultaat |
+
+**Beperkingen die in elk geval blijven.**
+
+1. $s=0{,}424$ komt uit een niet-timsTOF set; de echte spreiding op de wedstrijdtest kan
+   afwijken. De orde van grootte wordt bevestigd door chronoscops onafhankelijke 0,04.
+2. De vloek-van-de-winnaarcijfers veronderstellen onafhankelijke, even goede inzendingen.
+   Beide aannames zijn onjuist; de getallen zijn bovengrenzen en grootteordes.
+3. Het aliasaandeel 4,93 % is overgenomen, niet herberekend.
+4. De recalltabel per peellaag (§2.5) is nog niet gemeten voor de eindpijplijnen, dus het
+   plafond op de MRR is onbekend.
+5. Er is geen enkele meting van CASPER op een andere techniek dan MS/MS.
+6. Idempotentie van $\kappa_{\text{met}}$ (§2.3) is een open eigenschapstest.
+
+**Reproductie van alle getallen:**
+`python3 -I docs/casper_1bn/repro/technische_getallen.py <map met tanakaai24's dataset>`

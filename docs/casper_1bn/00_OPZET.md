@@ -1,5 +1,9 @@
 # CASPER 1BN — opzet van het algemene verslag
 
+*Het formele fundament (wiskundig model, canoniek datamodel `casmi-dm`, statistiek van
+de evaluatie, architectuur) staat in `CASPER_1BN_technische_paper.md`; dit document is
+het verhalende deel.*
+
 *Status: skelet, 15 december 2026. Dit vervangt de opzet "verslag van onze oplossing"
 door een vakverslag over de beste logica van CASMI 2026, met bronvermelding, gericht
 op een CASPER-architectuur van ongeveer een miljard parameters.*
@@ -71,9 +75,13 @@ library-cosine shields, **geen** rank-1 locks of swap-marges, **geen** ppm-heror
 **geen** populariteitsterm bij het rangschikken. Code onder MIT, reproductiebasis
 tag `v13-winning-submission`, commit `4f4a5b34e81a42bb91c2193a0ee28ab0bb33bdbb`.
 
-Dit is geen stijlkeuze maar de kern van het resultaat: elk van die zes technieken
-koopt publieke score door de trainingsverdeling te exploiteren, en elk ervan vervalt
-op een verborgen testset met andere chemie. **Wij gebruikten er minstens twee**
+Dat de winnaar deze technieken wegliet is een feit uit zijn write-up. Dat zij de reden
+van zijn resultaat zijn, is **onze interpretatie** en niet door hem geclaimd; hij noemt
+als vermoeden over de concurrentie het stapelen van honderden marginale wijzigingen,
+geselecteerd op publieke score. De technische paper (`CASPER_1BN_technische_paper.md`,
+§6) onderbouwt een voorzichtiger uitspraak: vergrendelingen en marges zijn niet
+per se fout, maar hun parameters zijn niet te schatten uit 124 publieke moleculen.
+**Wij gebruikten er minstens twee**
 (populariteitsweging in Safe-PopW, rang-1-vergrendeling in de zoo-ranker). Zie deel IV.
 
 ### III.2 Validatie als eerste klasse (bamps53, 3e — writeup 768212)
