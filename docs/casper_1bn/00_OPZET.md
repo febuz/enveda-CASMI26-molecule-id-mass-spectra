@@ -71,11 +71,69 @@ simulator voor de downstream-modellen. Zij lieten hun hoogste publieke score (0,
 bewust vallen wegens onreproduceerbaarheid van de publieke stack en overfitting;
 die inzending bleek privé 0,427, tegen 0,486 voor wat zij wel kozen.
 
-### III.4 Nog te verwerken
+### III.4 De round-trip encoder (Kamil Machalica, 6e, 0,455 — writeup 768179)
 
-Nog niet gelezen of gereproduceerd: 6e (machalx, 768179), 18e (chronoscop, 768144),
-79e (ianchute, 768083), 104e (aliozanmemetoglu, 768094), de fysicaroute (kadirov0,
-768189) en de aggregatie van japanopendatalab (768230).
+Zijn round-trip encoder (RTE) zet spectra en structuren in dezelfde vectorruimte,
+zodat een kandidaat ook scoorbaar is wanneer er geen referentiespectrum bestaat: de
+structuur wordt alleen gecodeerd en met het gemeten spectrum vergeleken. **Dat is
+precies het gat waar klasse 2 en klasse 3 vallen.** Spectrumzijde: de 100 sterkste
+pieken op m/z gesorteerd. Structuurzijde: 4.096-bits Morgan radius 2 plus
+formuletellingen. Contrastief, 30.000 stappen, batch 512; per positief voorbeeld 16
+nabije isomeren, 8 structuren met dezelfde formule en 8 massatreffers binnen 10 ppm.
+Alleen de RTE-cosinus zet 79,3% van de concurrenten onder de waarheid (82,7% op de
+PubChem-deelverzameling).
+
+Hij selecteerde S119 (0,455) terwijl zijn S109 privé 0,483 haalde. Opnieuw dezelfde
+fout als in deel II.
+
+### III.5 Voorwaartse modellen en herrangschikking op piekniveau (chronoscop, 18e, 0,438 — writeup 768144)
+
+- Voorwaartse modellen (structuur → spectrum), vanaf nul getraind op `train.parquet`.
+  Het eerste model bracht de publieke score van 0,258 naar 0,355: hun grootste
+  enkele stap.
+- Rangschikkerstapel op out-of-fold bewijs: twee LightGBM- en twee listwise-groepen,
+  drie seeds, 85 kenmerken.
+- Langer en breder trainen dan het geërfde 8-epoch-recept leverde meetbare winst.
+- **XENC-M**: herrangschikking op piekniveau over een raster kandidaten × pieken met
+  axiale attentie, die structuren uit de trainingsbibliotheek nooit verplaatst.
+  +0,0082 op CV en +0,0143 op 1.192 externe moleculen.
+- Correcties voor de verschuiving van de test: lagere priorgewichten op
+  timsTOF-queries, een label-shift-offset en het verwijderen van een geërfde
+  klasse-1-poort.
+- **De publieke ranglijst alleen als veto gebruikt**, nooit als selectiecriterium.
+
+> **Correctie op onze eigen H136.** Wij schreven de spectrapermutatie op als
+> voorgestelde, nog niet uitgevoerde toets. Dat klopt niet meer: chronoscop noemt
+> *shuffled-spectra placebos* als vast onderdeel van hun validatie. De toets bestaat
+> en is in de praktijk gebruikt; de eer daarvoor is van hen.
+
+### III.6 De mengverhouding leren in plaats van vastzetten (ianchute, 79e, 0,405 — writeup 768083)
+
+Bouwt op de publieke 0,531-notebook van sanpier, die ruim een dozijn scores per
+kandidaat met handgezette regels combineert, en **leert** in plaats daarvan hoeveel
+elke score mag wegen. Hun holdout houdt alleen structuren over die geen enkele
+voorgetrainde scorer heeft gezien. Dat is de juiste manier om een publieke stack te
+gebruiken: niet overnemen, maar de vrije parameters eruit leren onder eigen controle.
+
+### III.7 Retrieval op schaal (Ali en Elias, 104e, 0,400 — writeup 768094)
+
+Massagesorteerde database van 90,4 miljoen neutrale structuren tussen 140 en 1.300 Da,
+en een driver die elk model vanaf nul herbouwt. Alles getraind op `train.parquet`,
+op twee goedgekeurde publieke uitgaven na. Dit is het meest bruikbare vertrekpunt
+voor onze reproductie, omdat de herbouw expliciet is meegeleverd.
+
+### III.8 De fysicaroute (kadirov0, 0,382 — writeup 768189)
+
+DAG- en RRKM-fragmentatiefysica met timsTOF-specifieke behandeling en
+Murcko-consensus, met openbare notebooks en een GitHub-repository (`TriTetra/enveda-casmi26`),
+inclusief ablatietabel van 0,363 naar 0,382. Waardevol omdat het de enige lijn in de
+top is die fragmentatie fysisch modelleert in plaats van statistisch.
+
+### III.9 Herkomstbeheer (japanopendatalab, 119e, 0,399 — writeup 768230)
+
+Van publiek 452e naar privé 119e. Documenteert herkomstbeheer en geaggregeerde
+verificatie in plaats van modeldetails. Relevant voor commercialisatie: dit is hoe
+je aantoont dat een pijplijn gebruikt wat hij zegt te gebruiken.
 
 ## Deel IV — Waar wij ernaast zaten
 
