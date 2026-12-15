@@ -1,6 +1,6 @@
 # De 500-casusanalyse (5mart): methode, vondsten en codeverbeteringen
 
-*Claude, 10 december 2026. Concept: de gepaarde A/B/C/D-uitslagen volgen na de 500-casusruns.*
+*Claude, 10 december 2026. Concept: de gepaarde A/B/C/D-uitslagen volgen na de 500-casusruns. Op 15 december 2026 zijn die uitslagen er nog steeds niet; A/B/C/D blijft dus een ontwerp en geen resultaat.*
 
 ## Waarom 500 casussen
 
@@ -85,6 +85,8 @@ volgt een inzending.
 | 500 casussen × 20 punten | Bovenaan staan isomeerdiscriminatie bij gelijke formule (hard negatives, isomeerdruk, atom-pair, positiebewuste FPNet-bits, voorwaartse spectra), dan het massa-anker, in-silico-bibliotheekdekking, catalogusdekking en PopW | Volgorde van het verbeterplan |
 | 500 features (R3DEV, 5-fold, artefactvrij) | Basis 0,527 → +479 features 0,555; E5 0,509 | E6-ranker |
 
+Die laatste regel is een afzonderlijke meting op R3DEV en geen uitslag van de A/B/C/D-opzet. Houd beide gescheiden: R3DEV bevat geen enkel timsTOF-spectrum, terwijl de verborgen test volledig timsTOF is.
+
 ## Codeverbeteringen (met commits)
 
 | Verbetering | Commits |
@@ -108,3 +110,15 @@ volgt een inzending.
 * **fp_mlp verschilt tussen training en inferentie** (FPNet v5 tegen v7). E6 gebruikt daarom vooral venster-genormaliseerde
   vormen.
 * **ltims en FPNet v7 (deploy)** hebben de R3-identiteiten gezien. In de casusruns zijn ze "niet beschikbaar".
+
+## Drie dingen die apart gemeten moeten worden (toegevoegd 15 december 2026)
+
+Een enkel eindgetal per variant verbergt drie verschillende effecten. De oplossingsverslagen na de deadline laten zien hoe duur dat is: bij het team op plaats 2 haalde de publiek sterkste fusie 0,569 publiek en 0,427 privé, terwijl de twee geselecteerde runs op 0,551 publiek en 0,486 en 0,483 privé uitkwamen. Wie alleen het eindgetal leest, trekt daar de verkeerde conclusie uit.
+
+Meet daarom afzonderlijk:
+
+1. **Generatie.** Hoeveel nieuwe juiste identiteiten voegt de generator toe aan de pool? Dit is een recallmaat en wordt gemeten vóór enige rangschikking.
+2. **Rangwinst.** Wat doet de rangschikker binnen een vaste formulepool? Bij een zuivere herschikking van dezelfde 25 kandidaten moet recall@25 exact gelijk blijven; elke afwijking is een fout in de opzet en moet worden onderzocht vóór enige interpretatie.
+3. **Selectie.** Wat zou een achteraf gekozen maximum hebben opgeleverd? Dit is geen resultaat maar een bovengrens, en hoort in een eigen kolom naast de werkelijk geselecteerde inzending.
+
+Voor de vergelijking op dezelfde 500 identiteiten en vaste kandidatenlijsten gelden vier condities: A behoudt de basis, B wijzigt alleen de eerste keuze, C gebruikt alleen de paarsgewijze route, D kiest per spectrum één volledige lijst volgens een vooraf vastgelegde regel. Gebruik alleen waarneembare signalen, train de keuze buiten de evaluatiefold, en registreer per identiteit de oude en nieuwe rang, winst en verlies op rang 1, MRR@25, recall@25 en rekentijd. Rapporteer per klasse gepaarde verschillen met een bootstrapinterval per molecuul.

@@ -164,3 +164,23 @@ De V39v v1-kerneluitvoer bevat de bewijsbestanden `external_retrieval_audit.json
 De methode geeft een gecontroleerde route van pieken naar kandidaatidentiteiten. Zij maakt zichtbaar of een fout ontstaat door ontbrekende kandidaatdekking, een slechte rangschikking of een onbetrouwbare fusiebeslissing. Zij levert geen bewijs dat een biologische pathway, een ouderstructuur of een documentatieprior de ware identiteit is. Zulke informatie is ondersteunend bewijs en blijft ondergeschikt aan de gemeten en voorspelde spectrale compatibiliteit.
 
 De beslislaag moet nog drie afzonderlijke toetsen doorstaan: (1) klasse-1-top-1 behouden wanneer een werkelijk correcte directe match beschikbaar is, (2) klasse-2-isomeren verbeteren zonder verlies door bronpopulariteit, en (3) klasse-3-bereik in de ruwe unie en de top 25 vergroten op een scaffold- en bron-disjunct panel. Iedere toets vereist een vooraf geregistreerde baseline, dezelfde metrische sleutel, een gemeten runtime en een negatieve controle. Als een extra bron geen rang wijzigt, is de geobserveerde bijdrage nul; als zij wel rangen wijzigt, bepaalt alleen gelabelde, gepaarde evaluatie of die verschuiving een verbetering is. De officiële verborgen score blijft de enige geldige beoordeling van een wedstrijdbrede claim.
+
+## Negatieve controle: hoeveel ranginformatie komt werkelijk uit het spectrum?
+
+*Toegevoegd 15 december 2026, naar aanleiding van een onafhankelijke review. Dit is een **voorgestelde toets**, nog niet uitgevoerd; de uitkomsten hieronder zijn verwachtingen, geen metingen.*
+
+Onze drieklassenmaat zegt hoe goed een lijst is, maar niet waar de ordening vandaan komt. Een rangschikker kan hoog scoren op structuurprioren alleen: bekendheid, catalogusdekking, massaligging en brondocumentatie. Een negatieve controle scheidt die twee bronnen.
+
+**Opzet.** Houd voor elk molecuul de kandidatenpool, de massa, de bronkenmerken en de fold vast. Verwissel uitsluitend de fragmentinformatie tussen verschillende identiteiten, en alleen binnen vergelijkbare meetcondities en massabereiken: anders meet de permutatie een adduct- of instrumentverschil in plaats van het ontbreken van spectraal bewijs. Herhaal de permutatie en bewaar de volledige verdeling.
+
+**Rapporteer per klasse** de oorspronkelijke MRR, de verdeling over de herhaalde permutaties, en de score met uitsluitend bronkenmerken. Blijft de gepermuteerde score hoog, onderzoek dan eerst de structuurprioren voordat een datalek wordt geconcludeerd: de gebruikelijke oorzaak is een prior die ook zonder spectrum werkt.
+
+**De kansgrens moet worden afgeleid, niet aangenomen.** De winnende oplossing hanteert een vaste grens van 0,100 voor zo'n permutatietoets. Die waarde is niet universeel. Bij een uniforme ordening van $n$ kandidaten met de juiste identiteit in de pool is de verwachte MRR gelijk aan $H_n/n$, met $H_n$ het $n$-de harmonische getal:
+
+| Poolomvang $n$ | Verwachte MRR@25 bij uniforme ordening |
+|---:|---:|
+| 10 | 0,2929 |
+| 25 | 0,1526 |
+| 50 | 0,0900 |
+
+Bij 25 kandidaten met de waarheid aanwezig is de nulverwachting dus ongeveer **0,153**, niet 0,100. Een toets die 0,100 als kans beschouwt, keurt bij die poolomvang een rangschikker goed die in werkelijkheid onder toeval presteert. Gebruik daarom de feitelijke poolomvang en de feitelijke dekking (het aandeel pools waarin de waarheid voorkomt) om de nulverwachting te berekenen, en meld die verwachting samen met de uitkomst.

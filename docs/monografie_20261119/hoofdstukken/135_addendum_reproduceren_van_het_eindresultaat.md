@@ -1,4 +1,4 @@
-# Addendum: hoe het eindresultaat te reproduceren
+# Addendum: hoe het eindresultaat te reproduceren (V39e en V39f van 3 december 2026)
 
 ## Doel en maatstaf
 
@@ -151,3 +151,25 @@ De audit van 3 december vond drie gaten en één documentatiefout. Ze staan hier
 | Bekendheidsgenerator en pariteit | `experiments/v39e_knownness_20261203/`; AUDIT bc301d7, c5e509f |
 | FPNet v7 | Kaggle-dataset `casmi26-fpnet-v7-node2-a5000-20261128` (`run_manifest.json`, `RESULT.md`) |
 | Opmerkingen van de organisator | discussies 746430 en 750330; de vraag van de eigenaar in 764288 (3 december nog onbeantwoord) |
+
+## Na de deadline: de twee geselecteerde eindinzendingen (15 december 2026)
+
+Dit hoofdstuk beschrijft de reconstructie van V39e en V39f, de inzendingen van 3 december. Die twee zijn **niet** de uiteindelijk geselecteerde finales. Voor de wedstrijdcontrole telt onderstaande tabel; zij is per inzending afzonderlijk vastgelegd.
+
+| Veld | dj_slag v5 RiskOn v2 (geteld) | dj_slag v5 SAFE |
+|---|---|---|
+| Inzending | 59882417 | 59882412 |
+| Kernel | `develuse/dj-slag-v5-riskon` | `develuse/dj-slag-v5-safe` |
+| Notebook sha256 | `e7fc473bd436bc46a1146187e7cd42b6ed202688b965fddb5be07f6278151f40` | `f4a6bb721ca37ecbf12856bba8d601074861768e110ace98082a8219f96f9f8d` |
+| Notebookomvang | 395.499 byte | 395.476 byte |
+| Basis | dj_slag v3, `e089bde0b7725bf3` | dj_slag v3, `e089bde0b7725bf3` |
+| Gewichtenpakket | `casmi26-dj-slag-v5`, receipt `036c5d01001fb674c85b575b213793292406d661be5a4d404dcb3fb65ff3d9ae` | idem |
+| Bronnenregister | 49 vermelde bronnen (`source_registry.json`) | 49 vermelde bronnen |
+| Publiek / privé | 0,381 / 0,340 | 0,379 / 0,332 |
+| Uitvoercontrole | COMPLETE; 400 moleculen, 25 unieke identiteiten per molecuul | COMPLETE; idem |
+
+Het bronnenregister legt per bron de afhankelijkheden en het bewijs vast, maar bevat geen licentieveld. De licenties staan per dataset op Kaggle en in hoofdstuk 46; wie de inzending narekent, moet ze daar en niet in het register opzoeken. Dat is een tekortkoming van het register, niet van de inzending.
+
+## Het narekenen van een claim van derden
+
+Een gemelde score is een auteursclaim totdat zij is nagerekend. Wie dat wil doen, heeft de exacte versie nodig, niet de huidige stand van een tak. De winnende inzending meldt 0,509 privé; de bijbehorende code staat onder MIT en de te gebruiken versie is de tag `v13-winning-submission`, commit `4f4a5b34e81a42bb91c2193a0ee28ab0bb33bdbb`. De latere herschrijving op `main` is een andere oplossing en is dus de verkeerde basis voor reproductie van die claim. In die vastgelegde versie leest `scripts/forward_v6/eval_forward_v6.py` op de regels 494 tot 518 zowel de correcte als de gepermuteerde koppelingen in; die structuur is onafhankelijk nagelezen (15 december 2026) en vormt de aanleiding voor de negatieve controle in hoofdstuk 136.
