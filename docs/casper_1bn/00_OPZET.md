@@ -52,6 +52,15 @@ De vier gevallen splitsen zuiver in twee paren, en dat is het eigenlijke bewijs:
 
 Het verschil zit niet in de modellen maar in het selectiecriterium.
 
+**Nagerekend (15-12, eigen berekening uit hun openbare tabellen).** tanakaai24
+publiceerde `ranks.csv` en `methods.csv` (790 moleculen, 16 inzendingen). Uit die
+tabellen volgt Spearman lokaal↔privé **+0,962** en publiek↔privé **−0,572**, exact
+hun claim. Ook lokaal↔publiek is negatief (−0,494): de publieke score meet iets
+anders dan de lokale. Beperkingen: dit controleert de statistiek, niet dat de 790
+moleculen lekvrij zijn; de zestien varianten zijn aan elkaar verwant; en de set is
+zelf geïtereerd (zij noemen de uitkomst retrospectief). Een kruistoets tegen onze set V
+vraagt dat onze pijplijn op hun spectra draait en is nog niet gedaan.
+
 ## Deel III — De ideale logica, met bronvermelding
 
 ### III.1 Wat de winnaar wegliet (MarvinTMB, 1e, 0,509 — writeup 768119)
@@ -223,6 +232,41 @@ commercialisatie telt dit zwaar: de beste oplossing is de minst overdraagbare.
 
 **Lopende reproductie:** `develuse/repro-kadirov0-e006` (privé, GPU, geen internet),
 verwachte privé-score 0,382 volgens de auteur. Licentie nog vast te leggen.
+
+### VII.5 Inventaris: wat is openbaar, onder welke licentie
+
+Gezocht op de Kaggle-API (kernels en datasets per gebruiker) en GitHub, 15 december.
+"Niet gevonden" betekent: niet onder dezelfde naam aangetroffen. Links die alleen in
+de opmaak van een write-up staan, zijn in de tekstexport niet zichtbaar; die cellen
+zijn dus voorlopig.
+
+| Team | Plaats | Privé | Openbare code | Openbare data en gewichten | Licentie | Herbouw mogelijk |
+|---|---|---|---|---|---|---|
+| MarvinTMB | 1 | 0,509 | GitHub `CarsonBurke/casmi` (78 MB) | geen; 7 Kaggle-datasets privé | MIT | alleen door hertraining |
+| wuliaokaola | 2 | 0,486 | niet gevonden | 18 `casmi26-*` datasets (o.a. `e2e-mix5`, `fpnet-prodreal`, `fp-libsearch`) | **CC BY-NC 4.0** | assets ja, trainingscode niet gevonden |
+| bamps53 | 3 | 0,473 | niet gevonden | niet gevonden | n.v.t. | onbekend |
+| Machalica | 6 | 0,455 | niet gevonden | niet gevonden | n.v.t. | onbekend |
+| chronoscop | 18 | 0,438 | GitHub `chronoscop/Enveda-CASMI-2026` (8 MB) | geen | MIT | ja, code |
+| tanakaai24 | 63 | 0,411 | notebook + dataset `casmi26-local-cv-790` | evaluatieset, 790 moleculen | tabellen CC BY-SA 4.0, notebook Apache 2.0, brondata eigen voorwaarden | ja, en nagerekend |
+| ianchute | 79 | 0,405 | kernel `79th-solution-0-405-gnps-learned-blend` | bouwt op sanpiers publieke notebook | niet via API vast te stellen | gedeeltelijk |
+| Ali en Elias | 104 | 0,400 | GitHub `aliozanmemeto/casmi26-solution` (1,4 MB), driver die elk model herbouwt | getraind op `train.parquet` | MIT | **ja, ontworpen daarvoor** |
+| kadirov0 | — | 0,382 | 2 publieke kernels, GitHub `TriTetra/enveda-casmi26` | dataset met gewichten | dataset **CC0-1.0**, repo **geen licentie** | ja (kernel loopt) |
+
+**Wat dit betekent voor commercialisatie, in volgorde van gewicht:**
+
+1. **De 2e plaats is niet commercieel bruikbaar zoals gepubliceerd.** Alle gecontroleerde
+   modelassets van wuliaokaola staan onder CC BY-NC 4.0. De sterkste eind-tot-eind-route
+   kan daarmee leerstof zijn, geen bouwsteen. Een commerciële CASPER moet die lijn
+   zelf opnieuw trainen op eigen data.
+2. **MIT is de schone route:** de winnaar, chronoscop en Ali en Elias. Alleen bij de
+   laatste is herbouw ontworpen als eigenschap.
+3. **Een repository zonder licentie is niet vrij** (standaard: alle rechten
+   voorbehouden). `TriTetra/enveda-casmi26` is bruikbaar als lectuur, niet als basis,
+   tot de auteur een licentie toevoegt. Zijn Kaggle-dataset (CC0) is wel vrij.
+4. **Nog niet onderzocht:** de voorwaarden van de wedstrijddata zelf en van de externe
+   bronnen (o.a. GNPS, MassBank). Die bepalen of op deze data getrainde gewichten
+   commercieel mogen worden gebruikt, ongeacht de licentie op de code. Dat vraagt
+   lezing van de wedstrijdregels en de externe-datathread (writeup 750330).
 
 **Rekenwerk is het knelpunt.** Dit gaat niet op de laptop en node2 draait op load 45
 tot 55. Dit vraagt een expliciet besluit over rekenkracht.
